@@ -19,6 +19,7 @@
 #include "RigBuilder.h"
 #include "FanfareConstants.h"
 #include "PluginBuildGate.h"
+#include "SetupMidiTriggers.h"
 #include "StripState.h"
 #include "LushReverb.h"
 #include "PedalboardProcessor.h"
@@ -1042,6 +1043,19 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
           "H2: master FX staging key is non-empty");
 
     if (juce::String(argv[1]) == "--unit") {
+        auto& triggers = SetupMidiTriggers::getInstance();
+        check(!triggers.trackClickCcPress(104, 0, 3) &&
+                  triggers.trackClickCcPress(104, 64, 3),
+              "Click MIDI: a CC press is detected at the activation threshold");
+        check(!triggers.trackClickCcPress(104, 127, 3) &&
+                  !triggers.trackClickCcPress(104, 63, 3) &&
+                  !triggers.trackClickCcPress(104, 65, 3),
+              "Click MIDI: a held slider and jitter around the threshold don't retrigger");
+        check(!triggers.trackClickCcPress(104, 0, 4) &&
+                  !triggers.trackClickCcPress(104, 127, 3) &&
+                  !triggers.trackClickCcPress(104, 48, 3) &&
+                  triggers.trackClickCcPress(104, 127, 3),
+              "Click MIDI: only releasing the same CC on the same channel rearms it");
         runDefectRegressionTests(check);
         runOfflineRenderTest(check);
         runSoloRenderTest(check);
