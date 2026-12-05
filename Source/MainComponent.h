@@ -129,8 +129,12 @@ public:
   void saveConfirmOverwritePreference() const;
   void saveProgramChangeModePreference() const;
   void toggleIemClickTrack() {
+    setIemClickTrackEnabled(!engine.getClickTrack().isEnabled());
+  }
+
+  void setIemClickTrackEnabled(bool enabled) {
     auto &clk = engine.getClickTrack();
-    clk.setEnabled(!clk.isEnabled());
+    clk.setEnabled(enabled);
     const bool on = clk.isEnabled();
     clickBtn.setToggleState(on, juce::dontSendNotification);
     clickBtn.setButtonText(
@@ -595,9 +599,10 @@ private:
       midiMonitorPanel->addMidiMessage(msg);
     }
 
-    const bool clickCcPressed = msg.isController() &&
-        SetupMidiTriggers::getInstance().trackClickCcPress(
-            msg.getControllerNumber(), msg.getControllerValue(), msg.getChannel());
+    auto clickCcEdge = SetupMidiTriggers::ClickCcEdge::none;
+    if (msg.isController())
+      clickCcEdge = SetupMidiTriggers::getInstance().trackClickCcEdge(
+          msg.getControllerNumber(), msg.getControllerValue(), msg.getChannel());
 
     // Intercept for Library MIDI Trigger Learning
     if (libraryPanel != nullptr && libraryPanel->isLearning()) {
@@ -717,22 +722,34 @@ private:
           safeThis->recallSnapshot(pgNum);
       });
       return;
-    } else if (msg.isController() &&
-               msg.getControllerValue() >= SetupMidiTriggers::kClickPressValue) {
+    } else if (msg.isController()) {
       int ccNum = msg.getControllerNumber();
       int channel = msg.getChannel();
-      juce::String setupFile = SetupMidiTriggers::getInstance().findSetupForTrigger(false, ccNum, channel);
-      if (setupFile == SetupMidiTriggers::kClickToggleKey) {
-        if (clickCcPressed) {
+      int value = msg.getControllerValue();
+      auto &triggers = SetupMidiTriggers::getInstance();
+      auto clickTrigger = triggers.getTrigger(SetupMidiTriggers::kClickToggleKey);
+      if (!clickTrigger.isProgramChange && clickTrigger.number == ccNum &&
+          (clickTrigger.channel == 0 || clickTrigger.channel == channel)) {
+        const bool isPress = clickCcEdge == SetupMidiTriggers::ClickCcEdge::press;
+        const bool isRelease = clickCcEdge == SetupMidiTriggers::ClickCcEdge::release;
+        const bool follow = clickTrigger.followCcValue;
+        if (isPress || (follow && isRelease)) {
           juce::Component::SafePointer<MainComponent> safeThis(this);
-          juce::MessageManager::callAsync([safeThis]() {
-            if (safeThis != nullptr)
+          juce::MessageManager::callAsync([safeThis, follow, isPress]() {
+            if (safeThis == nullptr)
+              return;
+            if (follow)
+              safeThis->setIemClickTrackEnabled(isPress);
+            else
               safeThis->toggleIemClickTrack();
           });
         }
-        return;
+        if (follow || value >= SetupMidiTriggers::kClickPressValue)
+          return;
       }
-      if (setupFile.isNotEmpty() && msg.getControllerValue() > 64) {
+      auto setupFile = value > 64 ? triggers.findSetupForTrigger(false, ccNum, channel)
+                                  : juce::String{};
+      if (setupFile.isNotEmpty() && setupFile != SetupMidiTriggers::kClickToggleKey) {
         juce::Component::SafePointer<MainComponent> safeThis(this);
         if (setupFile == SetupMidiTriggers::kPdfNextPageKey) {
           juce::MessageManager::callAsync([safeThis]() {

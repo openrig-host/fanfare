@@ -1044,17 +1044,19 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
 
     if (juce::String(argv[1]) == "--unit") {
         auto& triggers = SetupMidiTriggers::getInstance();
-        check(!triggers.trackClickCcPress(104, 0, 3) &&
-                  triggers.trackClickCcPress(104, 64, 3),
+        using ClickCcEdge = SetupMidiTriggers::ClickCcEdge;
+        check(triggers.trackClickCcEdge(104, 0, 3) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 64, 3) == ClickCcEdge::press,
               "Click MIDI: a CC press is detected at the activation threshold");
-        check(!triggers.trackClickCcPress(104, 127, 3) &&
-                  !triggers.trackClickCcPress(104, 63, 3) &&
-                  !triggers.trackClickCcPress(104, 65, 3),
+        check(triggers.trackClickCcEdge(104, 127, 3) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 63, 3) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 65, 3) == ClickCcEdge::none,
               "Click MIDI: a held slider and jitter around the threshold don't retrigger");
-        check(!triggers.trackClickCcPress(104, 0, 4) &&
-                  !triggers.trackClickCcPress(104, 127, 3) &&
-                  !triggers.trackClickCcPress(104, 48, 3) &&
-                  triggers.trackClickCcPress(104, 127, 3),
+        check(triggers.trackClickCcEdge(104, 0, 4) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 127, 3) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 48, 3) == ClickCcEdge::release &&
+                  triggers.trackClickCcEdge(104, 0, 3) == ClickCcEdge::none &&
+                  triggers.trackClickCcEdge(104, 127, 3) == ClickCcEdge::press,
               "Click MIDI: only releasing the same CC on the same channel rearms it");
         runDefectRegressionTests(check);
         runOfflineRenderTest(check);
