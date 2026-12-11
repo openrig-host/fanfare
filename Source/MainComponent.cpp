@@ -15,6 +15,7 @@
 #include <limits>
 
 #include "AppSettings.h"
+#include "AudioSettingsXml.h"
 #include "CCMappingComponent.h"
 #include "CpuTopology.h"
 #include "FanfareLogoData.h"
@@ -1131,20 +1132,49 @@ void MainComponent::checkAndRecoverAudioDevice() {
   const bool deviceMissingOrClosed = (dev == nullptr) || !dev->isOpen() ||
                                      !dev->isPlaying() ||
                                      dev->getActiveOutputChannels().isZero();
+  const juce::int64 nowMs = (juce::int64)juce::Time::getMillisecondCounter();
+
+  // A device can open and report itself playing without ever calling back.
+  // lastCbTicks stays 0 for the whole session, so the stall check below never
+  // fires; time it from the session start instead.
+  const juce::int64 deviceStartMs =
+      audioDeviceStartMs.load(std::memory_order_relaxed);
+  const bool callbackNeverStarted =
+      dev != nullptr && dev->isOpen() && lastCbTicks == 0 && deviceStartMs > 0 &&
+      nowMs - deviceStartMs > FanfareConstants::kFirstAudioCallbackTimeoutMs;
+  // The one case reopening is known to fix: CoreAudio pairs a separate input
+  // device with the output and runs the callback only from the input side.
+  // An input with no active channels feeds the engine nothing, so leaving it
+  // out costs nothing. Anything else (a slow driver, an input in use) is only
+  // reported, so recovery never takes away an input someone relies on.
+  const bool hasUnusedCoreAudioInput =
+      deviceManager.getCurrentAudioDeviceType() == "CoreAudio" &&
+      deviceManager.getAudioDeviceSetup().inputDeviceName.isNotEmpty() &&
+      dev != nullptr && dev->getActiveInputChannels().isZero();
+  const bool shouldDropUnusedInput = callbackNeverStarted && hasUnusedCoreAudioInput;
+  if (callbackNeverStarted && !shouldDropUnusedInput &&
+      silentAudioStartReportedMs != deviceStartMs) {
+    silentAudioStartReportedMs = deviceStartMs;
+    LOG_WARN("Audio device '" + dev->getName() + "' has not called back " +
+             juce::String(FanfareConstants::kFirstAudioCallbackTimeoutMs) +
+             " ms after starting; Fanfare is silent until it does.");
+  }
+
   const bool callbackStalled =
       (dev != nullptr && dev->isOpen() && lastCbTicks > 0 &&
-       msSinceLastCallback > 1500.0);
+       msSinceLastCallback > 1500.0) ||
+      shouldDropUnusedInput;
 
   if (!deviceMissingOrClosed && !callbackStalled) {
     if (inAudioRecoveryMode) {
       inAudioRecoveryMode = false;
       audioRecoveryAttemptCount = 0;
+      shouldRecoverWithoutInputDevice = false;
       LOG_INFO("Audio interface streaming normally again.");
     }
     return;
   }
 
-  const juce::int64 nowMs = (juce::int64)juce::Time::getMillisecondCounter();
 #if JUCE_MAC
   // Give CoreAudio + macOS TCC permission prompt time to settle on startup
   // so auto-recovery never re-opens the device and triggers duplicate mic dialogs.
@@ -1156,11 +1186,15 @@ void MainComponent::checkAndRecoverAudioDevice() {
     inAudioRecoveryMode = true;
     audioRecoveryAttemptCount = 0;
     lastAudioRecoveryAttemptMs = nowMs - 1300;
+    shouldRecoverWithoutInputDevice = !deviceMissingOrClosed && shouldDropUnusedInput;
     engine.triggerPanic();
     liveMidiMonitor.clearNotes();
-    LOG_WARN("Audio interface disconnected or stopped responding (" +
-             juce::String(deviceMissingOrClosed ? "device closed"
-                                                : "callbacks stalled") +
+    const juce::String reason =
+        deviceMissingOrClosed ? "device closed"
+        : shouldRecoverWithoutInputDevice
+            ? "no callback since start; reopening without its unused input device"
+            : "callbacks stalled";
+    LOG_WARN("Audio interface disconnected or stopped responding (" + reason +
              ") - entering USB auto-recovery mode for '" +
              desiredAudioSetup.outputDeviceName + "'");
     return;
@@ -1184,21 +1218,25 @@ void MainComponent::checkAndRecoverAudioDevice() {
   }
 
   auto recoverySetup = desiredAudioSetup;
+  bool shouldRecoverOutputOnly = shouldRecoverWithoutInputDevice;
 #if JUCE_MAC
   // Never repeatedly trigger macOS Microphone permission dialogs during recovery
   // if audio input permission hasn't been granted; recover output-only instead.
-  if (!juce::RuntimePermissions::isGranted(juce::RuntimePermissions::recordAudio)) {
+  if (!juce::RuntimePermissions::isGranted(juce::RuntimePermissions::recordAudio))
+    shouldRecoverOutputOnly = true;
+#endif
+  if (shouldRecoverOutputOnly) {
     recoverySetup.inputDeviceName.clear();
     recoverySetup.inputChannels.clear();
     recoverySetup.useDefaultInputChannels = false;
   }
-#endif
   juce::String err = deviceManager.setAudioDeviceSetup(recoverySetup, true);
   auto *newDev = deviceManager.getCurrentAudioDevice();
   if (err.isEmpty() && newDev != nullptr && newDev->isOpen() &&
       newDev->isPlaying()) {
     inAudioRecoveryMode = false;
     audioRecoveryAttemptCount = 0;
+    shouldRecoverWithoutInputDevice = false;
     syncHotplugMidiInputs(false);
     LOG_INFO("USB Audio Auto-Recovery succeeded: '" + newDev->getName() +
              "' is back online!");
@@ -1267,6 +1305,7 @@ void MainComponent::loadAudioSettings() {
     if (xml != nullptr) {
       if (xml->hasTagName("DEVICESETUP")) {
         deduplicateMidiInputsXml(*xml, {}, midiOpenFailCounts);
+        Fanfare::AudioSettingsXml::dropInputDeviceWithoutChannels(*xml);
 #if JUCE_MAC
         desiredAudioDeviceType = xml->getStringAttribute("deviceType", "CoreAudio");
 #else
@@ -1726,6 +1765,8 @@ void MainComponent::audioDeviceAboutToStart(juce::AudioIODevice *device) {
   // first callback of the new session measures a gap against a stale
   // timestamp and logs a giant false "glitch" (the 800ms log entries).
   glitchTelemetry.resetLastCallbackTicks();
+  audioDeviceStartMs.store((juce::int64)juce::Time::getMillisecondCounter(),
+                           std::memory_order_relaxed);
 }
 
 void MainComponent::audioDeviceStopped() {}
