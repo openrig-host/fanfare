@@ -16,6 +16,7 @@ namespace Fanfare {
 namespace {
 
 constexpr int kCardWidth = 410;
+constexpr int kCardMaxWidth = 560;
 constexpr int kCardHeight = 172;
 constexpr int kCloudCardHeight = 244;
 constexpr int kCardGap = 16;
@@ -329,10 +330,13 @@ public:
         const int cardH = activeCardHeight();
         const int col = index % columns;
         const int row = index / columns;
-        const int totalWidth = columns * kCardWidth + (columns - 1) * kCardGap;
-        const int x = (getWidth() - totalWidth) / 2 + col * (kCardWidth + kCardGap);
+        const int usable = juce::jmax(kCardWidth, getWidth() - kGridPadding * 2);
+        const int stretched = (usable - (columns - 1) * kCardGap) / juce::jmax(1, columns);
+        const int cardW = juce::jlimit(kCardWidth, kCardMaxWidth, stretched);
+        const int totalWidth = columns * cardW + (columns - 1) * kCardGap;
+        const int x = (getWidth() - totalWidth) / 2 + col * (cardW + kCardGap);
         const int y = kGridPadding + row * (cardH + kCardGap);
-        return {x, y, kCardWidth, cardH};
+        return {x, y, cardW, cardH};
     }
 
     int indexAt(juce::Point<int> p) const {
@@ -1836,7 +1840,7 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
         } else {
             summary = juce::String(cached) + " INSTALLED " + dot() + " " +
                       juce::String((int)userPatchInstruments.size()) + " USER PATCHES " + dot() +
-                      " " + juce::String(cloudRemaining) + " IN CLOUD";
+                      " " + juce::String(cloudRemaining) + " TO DOWNLOAD";
         }
 
         g.setColour(faint);
@@ -2498,7 +2502,15 @@ void SoundLibraryBrowser::handleCardAction(const SoundInstrument& inst, bool rem
             return;
         }
         if (actions.onLoadUserPatch) {
-            const auto status = actions.onLoadUserPatch(it->second);
+            const auto& patch = it->second;
+            if (!juce::File(patch.sf2Path).existsAsFile()) {
+                const auto pack = patch.bankName.isNotEmpty() ? patch.bankName
+                                                              : juce::File(patch.sf2Path).getFileName();
+                showToast(inst.name + " needs " + pack + ", which isn't installed. Get it from Download Sounds.",
+                          true);
+                return;
+            }
+            const auto status = actions.onLoadUserPatch(patch);
             if (status.isNotEmpty()) {
                 activeInstrumentId = inst.id;
                 showToast(status, false);

@@ -589,13 +589,6 @@ private:
         }
     }
 
-    bool hasActiveTransposedNotes() const {
-        for (int8_t v : activeNoteMap)
-            if (v >= 0)
-                return true;
-        return false;
-    }
-
     std::unique_ptr<SoundFontEngine> engine;
     std::unique_ptr<SfzEngine> sfzEngine;
     bool usingSfz = false;

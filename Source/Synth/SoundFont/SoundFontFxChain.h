@@ -395,15 +395,20 @@ private:
             if (targetMix >= 0.999f && leslieMixSmoother.current >= 0.999f) {
                 leslie.process(left, right, numSamples);
             } else {
-                const int n = juce::jmin(numSamples, static_cast<int>(leslieDryL.size()));
-                std::copy_n(left, n, leslieDryL.data());
-                std::copy_n(right, n, leslieDryR.data());
-                leslie.process(left, right, numSamples);
-                for (int i = 0; i < n; ++i) {
-                    const float wet = leslieMixSmoother.next();
-                    const float dry = 1.0f - wet;
-                    left[i] = leslieDryL[static_cast<size_t>(i)] * dry + left[i] * wet;
-                    right[i] = leslieDryR[static_cast<size_t>(i)] * dry + right[i] * wet;
+                const int chunkCapacity = static_cast<int>(leslieDryL.size());
+                for (int offset = 0; offset < numSamples; offset += chunkCapacity) {
+                    const int n = juce::jmin(chunkCapacity, numSamples - offset);
+                    float* l = left + offset;
+                    float* r = right + offset;
+                    std::copy_n(l, n, leslieDryL.data());
+                    std::copy_n(r, n, leslieDryR.data());
+                    leslie.process(l, r, n);
+                    for (int i = 0; i < n; ++i) {
+                        const float wet = leslieMixSmoother.next();
+                        const float dry = 1.0f - wet;
+                        l[i] = leslieDryL[static_cast<size_t>(i)] * dry + l[i] * wet;
+                        r[i] = leslieDryR[static_cast<size_t>(i)] * dry + r[i] * wet;
+                    }
                 }
             }
             leslieWasActive = true;

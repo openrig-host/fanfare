@@ -647,6 +647,12 @@ public:
             ccAssignments[(size_t)idx].store(cc >= 0 && cc <= 127 ? cc : -1, std::memory_order_relaxed);
     }
 
+    void resetCCAssignmentsToDefaults() {
+        const auto& table = ccParamTable();
+        for (int i = 0; i < kTotalCcParams; ++i)
+            ccAssignments[(size_t)i].store(table[(size_t)i].defaultCC, std::memory_order_relaxed);
+    }
+
     static int defaultCCForParam(const juce::String& id) {
         const int idx = ccParamIndex(id);
         return idx >= 0 ? ccParamTable()[(size_t)idx].defaultCC : -1;

@@ -47,6 +47,7 @@
 #include "SoundLibrary/SoundLibraryStore.h"
 #include "SoundLibrary/PkwareExplode.h"
 #include "SoundLibrary/RolandDiskExtractor.h"
+#include "Synth/SoundFont/ui/NowPlayingThumbResolver.h"
 #include <atomic>
 #include <cmath>
 #include <limits>
@@ -2717,6 +2718,97 @@ void runSoundFontSlotTests(CheckFn&& check) {
               "UserSoundPatchStore: removePatchesForFile cleans up dependent user patches");
         patchRoot.deleteRecursively();
 
+        // UserSoundPatch round-trip: description, thumbnailId, leslieMix and MIDI Learn ccMap persist
+        {
+            const auto rtRoot = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                    .getChildFile("fanfare-user-patch-roundtrip");
+            rtRoot.deleteRecursively();
+            rtRoot.createDirectory();
+            upStore.refresh(rtRoot);
+            UserSoundPatch rt;
+            rt.name = "Roundtrip Organ";
+            rt.description = "Test description";
+            rt.thumbnailId = "rock_b3";
+            rt.leslieMix = 0.4f;
+            rt.ccMap["leslieFast"] = 64;
+            rt.sf2Path = rtRoot.getChildFile("organ.sf2").getFullPathName();
+            upStore.savePatch(rt);
+            upStore.refresh(rtRoot);
+            juce::String savedId;
+            for (const auto& p : upStore.patches())
+                if (p.name == "Roundtrip Organ")
+                    savedId = p.id;
+            const auto loaded = upStore.findPatch(savedId);
+            check(loaded.has_value() && loaded->description == "Test description" &&
+                      loaded->thumbnailId == "rock_b3" && std::abs(loaded->leslieMix - 0.4f) < 1.0e-4f &&
+                      loaded->ccMap.count("leslieFast") == 1 && loaded->ccMap.at("leslieFast") == 64,
+                  "UserSoundPatch: description, thumbnailId, leslieMix and ccMap survive save/reload");
+
+            bool hasRockB3 = false;
+            juce::String rockId;
+            for (const auto& p : upStore.patches())
+                if (p.name == "Rock B3") {
+                    hasRockB3 = true;
+                    rockId = p.id;
+                }
+            check(hasRockB3, "UserSoundPatch: bundled patches merge into an empty library");
+            upStore.removePatch(rockId);
+            upStore.refresh(rtRoot);
+            bool rockBack = false;
+            for (const auto& p : upStore.patches())
+                rockBack = rockBack || p.name == "Rock B3";
+            check(!rockBack, "UserSoundPatch: a deleted bundled patch stays deleted after refresh");
+            rtRoot.deleteRecursively();
+        }
+
+        // Bundled merge survives an ID collision (local patch reusing a bundled patch's id)
+        {
+            const auto colRoot = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                     .getChildFile("fanfare-user-patch-collision");
+            colRoot.deleteRecursively();
+            colRoot.createDirectory();
+            colRoot.getChildFile(UserSoundPatchStore::kFileName)
+                .replaceWithText(R"({"version":1,"patches":[{"id":"user_e8996e4110724f8c9b4bc8ccb31d75fd",)"
+                                 R"("name":"Fanfare Pad","sf2Path":"","bank":0,"preset":0}]})");
+            upStore.refresh(colRoot);
+            int pads = 0;
+            bool grand = false;
+            for (const auto& p : upStore.patches()) {
+                pads += p.name == "Fanfare Pad" ? 1 : 0;
+                grand = grand || p.name == "Fanfare Grand (Chateau Piano)";
+            }
+            check(pads == 1 && grand,
+                  "UserSoundPatch: bundled Fanfare Grand still appears when a local patch reuses its id");
+            colRoot.deleteRecursively();
+        }
+
+        // Now Playing thumbnails: explicit mapping, whole-word keywords, no substring false hits
+        {
+            using namespace Fanfare::NowPlayingThumbs;
+            check(resolvePresetId("Deep Bass").isEmpty() && resolvePresetId("Step Sequence").isEmpty(),
+                  "Thumbs: 'ep' inside other words does not pick an electric piano photo");
+            check(resolvePresetId("12 String Guitar").isEmpty(),
+                  "Thumbs: guitar presets never get the orchestra photo");
+            check(resolveUserPatchId({}, "Fanfare Pad", "synth_pads") == "fanfare_pad" &&
+                      resolveUserPatchId({}, "Rock B3", "piano_keys") == "rock_b3",
+                  "Thumbs: bundled patch names map to their own photos");
+            check(resolveUserPatchId({}, "My Funky Clav", "piano_keys") == "stage_clavinet",
+                  "Thumbs: keywords in a custom patch name beat the category fallback");
+            check(resolveUserPatchId("phased_rhodes", "Anything", "bass") == "phased_rhodes",
+                  "Thumbs: explicit thumbnailId wins");
+        }
+
+        // MIDI Learn: CC assignments reset to defaults so they never bleed between patches
+        {
+            SoundFontProcessor ccProc;
+            ccProc.setCCForParam("leslieFast", 64);
+            ccProc.setCCForParam("leslieMix", 20);
+            ccProc.resetCCAssignmentsToDefaults();
+            check(ccProc.getCCForParam("leslieFast") == SoundFontProcessor::defaultCCForParam("leslieFast") &&
+                      ccProc.getCCForParam("leslieMix") == SoundFontProcessor::defaultCCForParam("leslieMix"),
+                  "SoundFont: resetCCAssignmentsToDefaults clears learned CCs");
+        }
+
         // Native SFZ engine (sfizz) playback test
         const auto sfzDir = juce::File::getSpecialLocation(juce::File::tempDirectory)
                                 .getChildFile("fanfare-sfz-engine-test");
@@ -2751,6 +2843,32 @@ void runSoundFontSlotTests(CheckFn&& check) {
                 sfzEnergy += sfzOut.getSample(0, i) * sfzOut.getSample(0, i);
             check(sfzEnergy > 1.0e-4 && sfzProc.activeVoiceCount() > 0,
                   "SfzEngine: note-on renders audible audio natively via sfizz");
+
+            // Coarse tune moved while a key is held: the note-off must still release the voice
+            const auto loopSfz = sfzDir.getChildFile("loop.sfz");
+            loopSfz.replaceWithText("<region> sample=a4.wav lokey=0 hikey=127 pitch_keycenter=69 "
+                                    "loop_mode=loop_continuous loop_start=0 loop_end=4000 ampeg_release=0.01\n");
+            SoundFontProcessor tuneProc;
+            tuneProc.prepare(44100.0, 512);
+            tuneProc.enabled.store(true);
+            if (tuneProc.loadFile(loopSfz)) {
+                juce::AudioBuffer<float> tuneOut(2, 512);
+                juce::MidiBuffer on;
+                on.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)100), 0);
+                tuneProc.processBlock(tuneOut, on);
+                tuneProc.coarseTune.store(7.0f);
+                juce::MidiBuffer none;
+                tuneProc.processBlock(tuneOut, none);
+                juce::MidiBuffer off;
+                off.addEvent(juce::MidiMessage::noteOff(1, 60), 0);
+                tuneProc.processBlock(tuneOut, off);
+                for (int b = 0; b < 40; ++b)
+                    tuneProc.processBlock(tuneOut, none);
+                check(tuneProc.activeVoiceCount() == 0,
+                      "SoundFont: changing coarse tune while a key is held leaves no stuck note");
+            } else {
+                check(false, "SoundFont: coarse-tune stuck-note test could not load its looped SFZ");
+            }
         }
         sfzDir.deleteRecursively();
     }

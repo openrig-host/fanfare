@@ -272,6 +272,16 @@ private:
         bool isCd2 = false;
     };
 
+    static juce::String formatBankSize(juce::int64 bytes) {
+        constexpr double kKiB = 1024.0;
+        constexpr double kMiB = kKiB * 1024.0;
+        if (bytes <= 0)
+            return {};
+        if (bytes < static_cast<juce::int64>(kMiB))
+            return juce::String(juce::jmax(1, juce::roundToInt(static_cast<double>(bytes) / kKiB))) + " KB";
+        return juce::String(juce::roundToInt(static_cast<double>(bytes) / kMiB)) + " MB";
+    }
+
     static juce::String cleanDisplayName(const juce::String& raw) {
         auto s = juce::URL::removeEscapeChars(raw);
         s = s.replace("27s20", "'s ").replace("%20", " ").replaceCharacter('_', ' ').trim();
@@ -337,11 +347,10 @@ private:
             if (label.isEmpty())
                 label = cleanDisplayName(f.getFileNameWithoutExtension());
 
-            const auto mb = juce::roundToInt(static_cast<double>(f.getSize()) / (1024.0 * 1024.0));
             SourceRow row;
             row.kind = SourceKind::Bank;
             row.label = label;
-            row.subLabel = mb > 0 ? (juce::String(mb) + " MB") : "<1 MB";
+            row.subLabel = formatBankSize(f.getSize());
             row.file = f;
             row.recordId = rec.id;
 

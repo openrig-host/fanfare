@@ -177,6 +177,9 @@ set(FANFARE_SHARED_SOURCES
     Source/SoundLibrary/SoundLibraryStore.cpp
     Source/SoundLibrary/SoundLibrarySha256.cpp
     Source/SoundLibrary/RolandDiskExtractor.cpp
+    Source/SoundLibrary/UserPatchThumbs.cpp
+    Source/Synth/SoundFont/ui/NowPlayingThumbResolver.cpp
+    Source/Synth/SoundFont/ui/NowPlayingCard.cpp
     $<$<PLATFORM_ID:Darwin>:Source/ClapMacGuiHelper.mm>
     Source/Web/OpenRigWebServer.cpp
     Source/Web/PluginMirrorCapture.cpp

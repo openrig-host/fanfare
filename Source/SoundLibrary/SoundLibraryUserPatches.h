@@ -7,6 +7,7 @@
 #include <map>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <vector>
 
 namespace Fanfare {
@@ -15,6 +16,7 @@ struct UserSoundPatch {
     juce::String id;
     juce::String name;
     juce::String description;
+    juce::String thumbnailId;
     juce::String sf2Path;
     juce::String bankName;
     juce::String categoryToken;
@@ -148,6 +150,7 @@ struct UserSoundPatch {
 class UserSoundPatchStore {
 public:
     static constexpr const char* kFileName = "user_patches.json";
+    static constexpr const char* kDismissedBundledKey = "dismissedBundled";
     static constexpr int kSchemaVersion = 1;
 
     static UserSoundPatchStore& getInstance() {
@@ -159,6 +162,7 @@ public:
         std::lock_guard<std::mutex> lock(mutex);
         rootDir = libraryRoot;
         items.clear();
+        dismissedBundledNames.clear();
 
         const auto file = patchesFileLocked();
         if (file.existsAsFile()) {
@@ -169,6 +173,9 @@ public:
                 const auto entries = obj->getProperty("patches");
                 if (entries.isArray())
                     loadArrayLocked(entries);
+                if (const auto* dismissed = obj->getProperty(kDismissedBundledKey).getArray())
+                    for (const auto& name : *dismissed)
+                        dismissedBundledNames.insert(name.toString().toLowerCase());
             }
         }
         mergeBundledPatchesLocked(libraryRoot);
@@ -205,11 +212,17 @@ public:
         ensureRootLocked();
 
         const auto prevSize = items.size();
+        juce::String removedName;
+        for (const auto& p : items)
+            if (p.id == id)
+                removedName = p.name;
         items.erase(std::remove_if(items.begin(), items.end(),
                                    [&id](const UserSoundPatch& p) { return p.id == id; }),
                     items.end());
         if (items.size() == prevSize)
             return false;
+        if (removedName.isNotEmpty() && isBundledPatchName(removedName))
+            dismissedBundledNames.insert(removedName.toLowerCase());
 
         return writeLocked();
     }
@@ -309,6 +322,12 @@ private:
         for (const auto& patch : items)
             list.add(varFromPatch(patch));
         rootObj->setProperty("patches", list);
+        if (!dismissedBundledNames.empty()) {
+            juce::Array<juce::var> dismissed;
+            for (const auto& name : dismissedBundledNames)
+                dismissed.add(name);
+            rootObj->setProperty(kDismissedBundledKey, dismissed);
+        }
 
         const auto json = juce::JSON::toString(juce::var(rootObj.release()), true);
         const auto target = patchesFileLocked();
@@ -331,6 +350,8 @@ private:
         p.name = obj->getProperty("name").toString();
         if (obj->hasProperty("description"))
             p.description = obj->getProperty("description").toString();
+        if (obj->hasProperty("thumbnailId"))
+            p.thumbnailId = obj->getProperty("thumbnailId").toString();
         p.sf2Path = obj->getProperty("sf2Path").toString();
         p.bankName = obj->getProperty("bankName").toString();
         p.categoryToken = obj->getProperty("categoryToken").toString();
@@ -488,6 +509,8 @@ private:
         obj->setProperty("name", p.name);
         if (p.description.isNotEmpty())
             obj->setProperty("description", p.description);
+        if (p.thumbnailId.isNotEmpty())
+            obj->setProperty("thumbnailId", p.thumbnailId);
         obj->setProperty("sf2Path", p.sf2Path);
         obj->setProperty("bankName", p.bankName);
         obj->setProperty("categoryToken", p.categoryToken);
@@ -736,30 +759,51 @@ private:
         }
     }
 
-    void mergeBundledPatchesLocked(const juce::File& libraryRoot) {
+    static juce::var bundledPatchEntries() {
         const auto parsed = juce::JSON::parse(juce::String::fromUTF8(kBundledUserPatchesJson));
-        auto* obj = parsed.getDynamicObject();
-        if (obj == nullptr)
-            return;
-        const auto entries = obj->getProperty("patches");
+        if (auto* obj = parsed.getDynamicObject())
+            return obj->getProperty("patches");
+        return {};
+    }
+
+    static bool isBundledPatchName(const juce::String& name) {
+        const auto entries = bundledPatchEntries();
+        if (const auto* arr = entries.getArray())
+            for (const auto& entry : *arr)
+                if (entry.getProperty("name", {}).toString().equalsIgnoreCase(name))
+                    return true;
+        return false;
+    }
+
+    void mergeBundledPatchesLocked(const juce::File& libraryRoot) {
+        const auto entries = bundledPatchEntries();
         if (!entries.isArray())
             return;
         for (const auto& entry : *entries.getArray()) {
             auto p = patchFromVar(entry);
             if (p.id.isEmpty())
                 continue;
+            if (dismissedBundledNames.count(p.name.toLowerCase()) > 0)
+                continue;
             bool exists = false;
             for (auto& cur : items) {
-                if (cur.id == p.id || cur.name.equalsIgnoreCase(p.name)) {
-                    if (cur.description.isEmpty() && p.description.isNotEmpty() &&
-                        cur.name.equalsIgnoreCase(p.name))
+                if (cur.name.equalsIgnoreCase(p.name)) {
+                    if (cur.description.isEmpty() && p.description.isNotEmpty())
                         cur.description = p.description;
+                    if (cur.thumbnailId.isEmpty() && p.thumbnailId.isNotEmpty())
+                        cur.thumbnailId = p.thumbnailId;
                     exists = true;
                     break;
                 }
             }
             if (exists)
                 continue;
+            for (const auto& cur : items) {
+                if (cur.id == p.id) {
+                    p.id = "user_bundled_" + juce::String::toHexString(p.name.hashCode64());
+                    break;
+                }
+            }
             resolvePortableSf2Path(libraryRoot, p.bankName, p.sf2Path);
             if (p.partBEnabled)
                 resolvePortableSf2Path(libraryRoot, p.partBBankName, p.partBSf2Path);
@@ -774,6 +818,7 @@ private:
     mutable std::mutex mutex;
     juce::File rootDir;
     std::vector<UserSoundPatch> items;
+    std::set<juce::String> dismissedBundledNames;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(UserSoundPatchStore)
 };

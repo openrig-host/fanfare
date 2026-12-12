@@ -17,7 +17,9 @@
 #include "QuadraSoundPickerPopover.h"
 #include "../../../SoundLibrary/SoundLibraryPaths.h"
 #include "../../../SoundLibrary/SoundLibraryArtwork.h"
-#include "../../../SoundLibrary/UserPatchThumbs.h"
+#include "NowPlayingCard.h"
+#include "QuadraLibraryDrawer.h"
+#include "QuadraUiConstants.h"
 #include "../../../SoundLibrary/SoundLibraryBrowser.h"
 #include "../../../SoundLibrary/SoundLibraryCatalog.h"
 #include "../../../SoundLibrary/SoundLibraryDownloader.h"
@@ -72,6 +74,7 @@ public:
         librarySidebarOpen = !librarySidebarOpen;
       resized();
       repaint();
+      focusDrawerIfOpen();
     };
     addAndMakeVisible(sidebarToggleBtn);
 
@@ -809,6 +812,7 @@ public:
         }
         for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p)
           parts[(size_t)p].filterBox.setText({}, false);
+        proc.resetCCAssignmentsToDefaults();
         proc.applyState(juce::var(sfState));
         clearStripAutoFx();
         refreshMixerButtons();
@@ -822,6 +826,8 @@ public:
         activeUserPatchName = up.name;
         activeUserPatchCategory = up.categoryToken;
         activeUserPatchDescription = up.description;
+        activeUserPatchThumbnailId = up.thumbnailId;
+        activeUserPatchEdited = false;
         repaint();
         return "Loaded " + up.name + " into Quadra";
       };
@@ -1036,45 +1042,13 @@ public:
           g.strokePath(chev, juce::PathStrokeType(1.3f));
         }
       }
-      paintNowPlayingCard(g, nowPlayingBounds);
+      Fanfare::paintNowPlayingCard(g, nowPlayingBounds, buildNowPlayingModel());
       return;
     }
 
     // --- EDIT MODE: Always-visible 4-Part Mixer Strip + Dual Pair Editor + FX + EQ ---
-    if (!collapsedLibRailBounds.isEmpty()) {
-      const auto rr = collapsedLibRailBounds.toFloat();
-      g.setColour(juce::Colour(0xFF131922));
-      g.fillRoundedRectangle(rr, 5.0f);
-      g.setColour(juce::Colour(0xFFFF8C00).withAlpha(0.65f));
-      g.fillRoundedRectangle(rr.withWidth(2.5f).reduced(0.0f, 3.0f), 1.2f);
-      g.setColour(ThemeManager::get(Theme::Role::border).withAlpha(0.75f));
-      g.drawRoundedRectangle(rr.reduced(0.5f), 5.0f, 1.0f);
-
-      // Subtle double-chevron near the top pointing right to signal expand/slide-out
-      g.setColour(juce::Colour(0xFFFFA726).withAlpha(0.90f));
-      const float cx = rr.getCentreX() + 0.5f;
-      const float cy = rr.getY() + 18.0f;
-      for (int k = 0; k < 2; ++k) {
-        const float ox = (k == 0) ? -3.0f : 1.5f;
-        juce::Path chev;
-        chev.startNewSubPath(cx + ox - 2.0f, cy - 4.0f);
-        chev.lineTo(cx + ox + 2.0f, cy);
-        chev.lineTo(cx + ox - 2.0f, cy + 4.0f);
-        g.strokePath(chev, juce::PathStrokeType(1.4f));
-      }
-
-      // Vertical "LIBRARY" label along the collapsed rail
-      {
-        juce::Graphics::ScopedSaveState ss(g);
-        g.addTransform(juce::AffineTransform::rotation(-juce::MathConstants<float>::halfPi,
-                                                       rr.getCentreX(), rr.getCentreY()));
-        g.setColour(ThemeManager::get(Theme::Role::textDim).brighter(0.25f));
-        g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-        g.drawText("LIBRARY",
-                   juce::Rectangle<float>(rr.getCentreX() - 48.0f, rr.getCentreY() - 10.0f, 96.0f, 20.0f),
-                   juce::Justification::centred, false);
-      }
-    }
+    if (!collapsedLibRailBounds.isEmpty())
+      Fanfare::paintCollapsedLibraryRail(g, collapsedLibRailBounds.toFloat());
 
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       const auto &cb = mixer[p].cardBounds;
@@ -1336,7 +1310,7 @@ public:
 
     // Collapsible full-height Left Patch & Library Sidebar (docked when wide, slide-over drawer when narrow)
     const auto fullBodyBounds = bounds;
-    isNarrowEditLayout = (bounds.getWidth() < 1020);
+    isNarrowEditLayout = (bounds.getWidth() < Fanfare::QuadraUi::Layout::kNarrowEditWidth);
     if (!isNarrowEditLayout)
       libraryDrawerOpen = false;
     const bool libVisible = isNarrowEditLayout ? libraryDrawerOpen : librarySidebarOpen;
@@ -1345,7 +1319,9 @@ public:
     if (libVisible && !isNarrowEditLayout) {
       collapsedLibRailBounds = {};
       drawerBackdrop.setVisible(false);
-      const int sideW = juce::jlimit(295, 355, (bounds.getWidth() * 23) / 100);
+      const int sideW = juce::jlimit(Fanfare::QuadraUi::Layout::kDockedSidebarMinWidth,
+                                     Fanfare::QuadraUi::Layout::kDockedSidebarMaxWidth,
+                                     (bounds.getWidth() * Fanfare::QuadraUi::Layout::kDockedSidebarPercent) / 100);
       auto sideArea = bounds.removeFromLeft(sideW);
       bounds.removeFromLeft(gap);
 
@@ -1363,12 +1339,14 @@ public:
         embeddedLibrary->setBounds(sideArea);
       }
     } else {
-      collapsedLibRailBounds = bounds.removeFromLeft(22);
-      bounds.removeFromLeft(5);
+      collapsedLibRailBounds = bounds.removeFromLeft(Fanfare::QuadraUi::Layout::kCollapsedRailWidth);
+      bounds.removeFromLeft(Fanfare::QuadraUi::Layout::kCollapsedRailGap);
 
       if (libVisible && isNarrowEditLayout) {
-        const int drawerW = juce::jlimit(270, 330, (fullBodyBounds.getWidth() * 36) / 100);
-        drawerBackdrop.drawerWidth = drawerW;
+        const int drawerW = juce::jlimit(Fanfare::QuadraUi::Layout::kDrawerMinWidth,
+                                         Fanfare::QuadraUi::Layout::kDrawerMaxWidth,
+                                         (fullBodyBounds.getWidth() * Fanfare::QuadraUi::Layout::kDrawerWidthPercent) / 100);
+        drawerBackdrop.setDrawerWidth(drawerW);
         drawerBackdrop.setBounds(fullBodyBounds);
         drawerBackdrop.setVisible(true);
         drawerBackdrop.toFront(false);
@@ -1775,15 +1753,17 @@ private:
     const int mode = juce::jlimit(0, 2, proc.modFxType.load(std::memory_order_relaxed));
     const bool fast = proc.leslieFast.load(std::memory_order_relaxed);
     modTypeBox.setSelectedId(mode + 1, juce::dontSendNotification);
-    leslieSpeedBtn.setToggleState(fast, juce::dontSendNotification);
-    leslieSpeedBtn.setEnabled(mode == Fanfare::SoundFontFxChain::ModLeslie);
-    leslieSpeedBtn.setButtonText(fast ? "FAST" : "SLOW");
-    leslieSpeedBtn.setColour(juce::TextButton::buttonColourId,
-                             mode != Fanfare::SoundFontFxChain::ModLeslie
-                                 ? ThemeManager::get(Theme::Role::panel)
-                                 : (fast ? juce::Colour(0xFFB35300) : juce::Colour(0xFF2B6E68)));
-    const bool active = (mode != Fanfare::SoundFontFxChain::ModOff);
     const bool isLeslie = (mode == Fanfare::SoundFontFxChain::ModLeslie);
+    leslieSpeedBtn.setToggleState(fast && isLeslie, juce::dontSendNotification);
+    leslieSpeedBtn.setEnabled(isLeslie);
+    leslieSpeedBtn.setButtonText(fast ? "FAST" : "SLOW");
+    const auto speedColour = !isLeslie ? ThemeManager::get(Theme::Role::panel)
+                                       : (fast ? Fanfare::QuadraUi::Colours::kLeslieFast
+                                               : Fanfare::QuadraUi::Colours::kLeslieSlow);
+    leslieSpeedBtn.setColour(juce::TextButton::buttonColourId, speedColour);
+    leslieSpeedBtn.setColour(juce::TextButton::buttonOnColourId, speedColour);
+    leslieSpeedBtn.setAlpha(isLeslie ? 1.0f : 0.45f);
+    const bool active = (mode != Fanfare::SoundFontFxChain::ModOff);
     modRateSlider.setEnabled(active);
     modDepthSlider.setEnabled(active);
     leslieMixSlider.setEnabled(isLeslie);
@@ -1976,6 +1956,7 @@ private:
             librarySidebarOpen = true;
           resized();
           repaint();
+          focusDrawerIfOpen();
           return;
         }
         if (eqCurveBounds.contains(pos)) {
@@ -2887,8 +2868,16 @@ private:
       layer.preset.store(progNum, std::memory_order_relaxed);
       layer.resetMacrosToDefault(false);
     }
+    markUserPatchEdited();
     clearStripAutoFx();
     syncControlsFromProc();
+  }
+
+  void markUserPatchEdited() {
+    if (activeUserPatchId.isNotEmpty() && !activeUserPatchEdited) {
+      activeUserPatchEdited = true;
+      repaint();
+    }
   }
 
   void loadPatchIntoPart(int p, const juce::File &file, int bankNum, int progNum) {
@@ -2909,6 +2898,7 @@ private:
       layer.loadFileAsync(file);
       refreshMixerButtons();
     }
+    markUserPatchEdited();
     clearStripAutoFx();
     syncControlsFromProc();
     slotRef.refreshAutoNameIfSoleInstrument();
@@ -2999,8 +2989,8 @@ private:
     if (auto *cb = alert->getComboBoxComponent("category"))
       cb->setSelectedItemIndex(defaultCatIdx, juce::dontSendNotification);
     if (hasExistingUserPatch) {
-      alert->addButton("Update Existing", 2, juce::KeyPress(juce::KeyPress::returnKey));
-      alert->addButton("Save as New", 1);
+      alert->addButton("Save as New", 1, juce::KeyPress(juce::KeyPress::returnKey));
+      alert->addButton("Overwrite \"" + activeUserPatchName + "\"", 2);
     } else {
       alert->addButton("Save", 1, juce::KeyPress(juce::KeyPress::returnKey));
     }
@@ -3028,6 +3018,7 @@ private:
           if (result == 2 && safe->activeUserPatchId.isNotEmpty()) {
             up.id = safe->activeUserPatchId;
             up.description = safe->activeUserPatchDescription;
+            up.thumbnailId = safe->activeUserPatchThumbnailId;
           }
           up.name = patchName;
           up.sf2Path = loaded.getFullPathName();
@@ -3168,6 +3159,8 @@ private:
           safe->activeUserPatchName = up.name;
           safe->activeUserPatchCategory = up.categoryToken;
           safe->activeUserPatchDescription = up.description;
+          safe->activeUserPatchThumbnailId = up.thumbnailId;
+          safe->activeUserPatchEdited = false;
           safe->refreshEmbeddedLibrary();
         }));
   }
@@ -3430,6 +3423,8 @@ private:
     activeUserPatchName.clear();
     activeUserPatchCategory.clear();
     activeUserPatchDescription.clear();
+    activeUserPatchThumbnailId.clear();
+    activeUserPatchEdited = false;
     proc.resetMacrosToDefault();
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p)
       initializePart(p);
@@ -3657,223 +3652,70 @@ public:
   bool getIsPoppedOut() const noexcept { return isPoppedOut; }
 
 private:
-  void paintNowPlayingCard(juce::Graphics &g, juce::Rectangle<int> area) const {
-    if (area.isEmpty())
-      return;
-    const auto r = area.toFloat();
-    g.setColour(juce::Colour(0xFF0E1218));
-    g.fillRoundedRectangle(r, 7.0f);
-    g.setColour(juce::Colour(0xFFFF8C00).withAlpha(0.70f));
-    g.fillRoundedRectangle(r.withHeight(2.5f), 1.5f);
-    g.setColour(ThemeManager::get(Theme::Role::border).withAlpha(0.7f));
-    g.drawRoundedRectangle(r.reduced(0.5f), 7.0f, 1.0f);
+  void focusDrawerIfOpen() {
+    if (drawerBackdrop.isVisible())
+      drawerBackdrop.grabKeyboardFocus();
+  }
 
-    auto inner = area.reduced(12, 10);
-    // Header row: NOW PLAYING pill + active part count
-    auto hdr = inner.removeFromTop(18);
-    g.setColour(juce::Colour(0xFFFF8C00));
-    g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-    g.drawText("NOW PLAYING", hdr.removeFromLeft(96), juce::Justification::centredLeft, false);
-
+  Fanfare::NowPlayingModel buildNowPlayingModel() const {
+    Fanfare::NowPlayingModel m;
+    m.loaded = proc.isLoaded();
     int activeCount = 0;
-    juce::StringArray partSummary;
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       if (proc.layer(p).active.load(std::memory_order_relaxed) && proc.layer(p).isLoaded()) {
         ++activeCount;
-        partSummary.add("Deck " + partLetter(p) + ": " + currentPresetDisplayForPart(p));
+        m.deckSummaries.add("Deck " + partLetter(p) + ": " + currentPresetDisplayForPart(p));
       }
     }
-    const juce::String countText = juce::String(juce::jmax(1, activeCount)) + "-PART";
-    g.setColour(juce::Colour(0xFF64D8FF));
-    g.setFont(BoutiqueLookAndFeel::monoFont(9.0f, true));
-    g.drawText(countText, hdr, juce::Justification::centredRight, false);
+    m.activePartCount = activeCount;
 
-    inner.removeFromTop(6);
-    // Thumbnail well
-    const int thumbH = juce::jlimit(78, 128, inner.getHeight() / 3);
-    auto thumbBox = inner.removeFromTop(thumbH).toFloat();
-    g.setColour(juce::Colour(0xFF151B24));
-    g.fillRoundedRectangle(thumbBox, 6.0f);
+    const bool hasUserPatch = activeUserPatchName.isNotEmpty();
+    const auto deckAName = currentPresetDisplayForPart(0);
+    m.title = hasUserPatch ? (activeUserPatchEdited ? activeUserPatchName + " (edited)" : activeUserPatchName)
+                           : (m.loaded ? deckAName : juce::String("No Preset Loaded"));
+    if (hasUserPatch && !activeUserPatchEdited)
+      m.description = activeUserPatchDescription;
 
-    // Resolve bespoke User Patch / preset stage photo first, then pack thumbnail, then vector art
-    bool drewThumb = false;
-    const auto pTitleLower = (activeUserPatchName + " " + currentPresetDisplayForPart(0)).toLowerCase();
-    const auto matchKey = activeUserPatchName.isNotEmpty()
-                              ? activeUserPatchName.toLowerCase()
-                              : currentPresetDisplayForPart(0).toLowerCase();
-    if (proc.isLoaded() || activeUserPatchName.isNotEmpty()) {
-      const unsigned char *rawPtr = nullptr;
-      std::size_t rawSize = 0;
-      if (matchKey.contains("bombastic") || matchKey.contains("orchestra") ||
-          matchKey.contains("symphon") || matchKey.contains("timpani") ||
-          (matchKey.contains("string") && !matchKey.contains("guitar"))) {
-        rawPtr = Fanfare::UserPatchThumbs::kBombasticOrchestra;
-        rawSize = Fanfare::UserPatchThumbs::kBombasticOrchestraSize;
-      } else if (matchKey.contains("leslie") && matchKey.contains("clav")) {
-        rawPtr = Fanfare::UserPatchThumbs::kLesliedClavinet;
-        rawSize = Fanfare::UserPatchThumbs::kLesliedClavinetSize;
-      } else if (matchKey.contains("phased") && matchKey.contains("clav")) {
-        rawPtr = Fanfare::UserPatchThumbs::kPhasedClavinet;
-        rawSize = Fanfare::UserPatchThumbs::kPhasedClavinetSize;
-      } else if (matchKey.contains("stage") && matchKey.contains("clav")) {
-        rawPtr = Fanfare::UserPatchThumbs::kStageClavinet;
-        rawSize = Fanfare::UserPatchThumbs::kStageClavinetSize;
-      } else if (matchKey.contains("clav")) {
-        rawPtr = Fanfare::UserPatchThumbs::kStageClavinet;
-        rawSize = Fanfare::UserPatchThumbs::kStageClavinetSize;
-      } else if (matchKey.contains("phased") && matchKey.contains("rhodes")) {
-        rawPtr = Fanfare::UserPatchThumbs::kPhasedRhodes;
-        rawSize = Fanfare::UserPatchThumbs::kPhasedRhodesSize;
-      } else if (matchKey.contains("rock b3") || matchKey.contains("b3") ||
-                 matchKey.contains("hammond") || matchKey.contains("organ")) {
-        rawPtr = Fanfare::UserPatchThumbs::kRockB3;
-        rawSize = Fanfare::UserPatchThumbs::kRockB3Size;
-      } else if (matchKey.contains("fanfare pad") || matchKey.contains("pad")) {
-        rawPtr = Fanfare::UserPatchThumbs::kFanfarePad;
-        rawSize = Fanfare::UserPatchThumbs::kFanfarePadSize;
-      } else if (matchKey.contains("chateau")) {
-        rawPtr = Fanfare::UserPatchThumbs::kChateauGrand;
-        rawSize = Fanfare::UserPatchThumbs::kChateauGrandSize;
-      } else if (matchKey.contains("yamaha") || matchKey.contains("c5")) {
-        rawPtr = Fanfare::UserPatchThumbs::kYamahaC5;
-        rawSize = Fanfare::UserPatchThumbs::kYamahaC5Size;
-      } else if (matchKey.contains("don't stop") || matchKey.contains("grand") ||
-                 matchKey.contains("piano")) {
-        rawPtr = Fanfare::UserPatchThumbs::kArenaGrand;
-        rawSize = Fanfare::UserPatchThumbs::kArenaGrandSize;
-      } else if (matchKey.contains("synth") || matchKey.contains("rhodes") ||
-                 matchKey.contains("wurli") || matchKey.contains("ep") ||
-                 matchKey.contains("lead")) {
-        rawPtr = Fanfare::UserPatchThumbs::kStageSynths;
-        rawSize = Fanfare::UserPatchThumbs::kStageSynthsSize;
-      }
-      if (rawPtr != nullptr && rawSize > 0) {
-        const juce::Image img = juce::ImageCache::getFromMemory(rawPtr, static_cast<int>(rawSize));
-        if (img.isValid()) {
-          juce::Graphics::ScopedSaveState ss(g);
-          juce::Path clip;
-          clip.addRoundedRectangle(thumbBox, 6.0f);
-          g.reduceClipRegion(clip);
-          g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-          g.drawImageWithin(img,
-                            juce::roundToInt(thumbBox.getX()), juce::roundToInt(thumbBox.getY()),
-                            juce::roundToInt(thumbBox.getWidth()), juce::roundToInt(thumbBox.getHeight()),
-                            juce::RectanglePlacement::fillDestination, false);
-          drewThumb = true;
-        }
-      }
-    }
+    if (hasUserPatch)
+      m.photo = Fanfare::NowPlayingThumbs::forUserPatch(activeUserPatchThumbnailId, activeUserPatchName,
+                                                        activeUserPatchCategory);
+    else if (m.loaded)
+      m.photo = Fanfare::NowPlayingThumbs::forPresetName(deckAName);
+    m.packThumbnailId = Fanfare::packThumbnailIdFor(hasUserPatch ? activeUserPatchName : deckAName,
+                                                    proc.loadedFile().getFullPathName());
+    m.fallbackIconId = activeUserPatchCategory.isNotEmpty() ? ("icon_" + activeUserPatchCategory)
+                                                            : juce::String("icon_piano_keys");
 
-    const auto fPath = proc.loadedFile().getFullPathName().toLowerCase();
-    juce::String thumbId = "bank-2grands-plus-v40";
-    if (pTitleLower.contains("horn") || pTitleLower.contains("brass") || pTitleLower.contains("call me al") ||
-        fPath.contains("nice-instruments") || fPath.contains("nice instruments"))
-      thumbId = "bank-nice-instruments-v13";
-    else if (pTitleLower.contains("rhodes") || pTitleLower.contains("wurli") || pTitleLower.contains("ep") ||
-             fPath.contains("essential"))
-      thumbId = "bank-essential-keys-v96";
-    else if (fPath.contains("fazioli"))
-      thumbId = "bank-fazioli-f308-v26";
-    else if (fPath.contains("dsoundfont"))
-      thumbId = "bank-dsoundfont-v4";
-    else if (fPath.contains("tyros"))
-      thumbId = "bank-yamaha-tyros-4";
-    else if (fPath.contains("synth02") || fPath.contains("sfcd"))
-      thumbId = "sfcd-ii-synth02s";
-
-    if (!drewThumb && (!proc.isLoaded() || !Fanfare::SoundLibraryArtwork::paintPackThumbnail(g, thumbId, thumbBox, 6.0f))) {
-      const juce::String artId = activeUserPatchCategory.isNotEmpty()
-          ? ("icon_" + activeUserPatchCategory)
-          : juce::String("icon_piano_keys");
-      Fanfare::SoundLibraryArtwork::paint(g, artId, thumbBox.reduced(16.0f, 10.0f), juce::Colour(0xFFFF9800));
-    }
-    g.setColour(juce::Colours::white.withAlpha(0.12f));
-    g.drawRoundedRectangle(thumbBox.reduced(0.5f), 6.0f, 1.0f);
-
-    inner.removeFromTop(10);
-    // Big bold preset title
-    const juce::String titleText = activeUserPatchName.isNotEmpty()
-        ? activeUserPatchName
-        : (proc.isLoaded() ? currentPresetDisplayForPart(0) : juce::String("No Preset Loaded"));
-    g.setColour(ThemeManager::get(Theme::Role::text));
-    g.setFont(BoutiqueLookAndFeel::uiFont(16.0f, true));
-    g.drawFittedText(titleText, inner.removeFromTop(38), juce::Justification::topLeft, 2, 0.88f);
-
-    inner.removeFromTop(6);
-    if (proc.isLoaded() && activeUserPatchDescription.isNotEmpty()) {
-      const int descH = juce::jmin(92, juce::jmax(48, inner.getHeight() / 2));
-      g.setColour(ThemeManager::get(Theme::Role::text).withAlpha(0.88f));
-      g.setFont(BoutiqueLookAndFeel::uiFont(12.0f));
-      g.drawFittedText(activeUserPatchDescription, inner.removeFromTop(descH),
-                       juce::Justification::topLeft, 5, 0.90f);
-      inner.removeFromTop(6);
-    }
-
-    // Paragraph blurb summarizing decks + active FX
-    juce::String blurb;
-    if (!proc.isLoaded()) {
-      blurb = "Select any User Patch from the library on the right, or click a tape deck above to load a sound.";
-    } else {
-      blurb = partSummary.joinIntoString("  |  ") + ".";
-      juce::StringArray fxList;
-      if (proc.modFxType.load(std::memory_order_relaxed) == 1) fxList.add("Tremolo");
-      else if (proc.modFxType.load(std::memory_order_relaxed) == 2) fxList.add("Leslie 122");
+    if (m.loaded) {
+      const int modType = proc.modFxType.load(std::memory_order_relaxed);
+      if (modType == Fanfare::SoundFontFxChain::ModTremolo)
+        m.activeFx.add("Tremolo");
+      else if (modType == Fanfare::SoundFontFxChain::ModLeslie)
+        m.activeFx.add("Leslie 122");
       for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
         if (!proc.layer(p).active.load(std::memory_order_relaxed) || !proc.layer(p).isLoaded())
           continue;
-        auto pfx = const_cast<Fanfare::SoundFontProcessor&>(proc).partFx(p);
+        auto pfx = const_cast<Fanfare::SoundFontProcessor &>(proc).partFx(p);
         if (pfx.ampType.load(std::memory_order_relaxed) > 0 && pfx.ampMix.load(std::memory_order_relaxed) > 0.01f)
-          fxList.addIfNotAlreadyThere("Amp Drive");
+          m.activeFx.addIfNotAlreadyThere("Amp Drive");
         if (pfx.chorusMix.load(std::memory_order_relaxed) > 0.01f) {
           const int ct = pfx.chorusType.load(std::memory_order_relaxed);
-          fxList.addIfNotAlreadyThere(ct == 1 ? "Phaser" : (ct == 2 ? "Flanger" : "Juno Chorus"));
+          m.activeFx.addIfNotAlreadyThere(ct == 1 ? "Phaser" : (ct == 2 ? "Flanger" : "Juno Chorus"));
         }
         if (pfx.delayMix.load(std::memory_order_relaxed) > 0.01f)
-          fxList.addIfNotAlreadyThere("Delay");
+          m.activeFx.addIfNotAlreadyThere("Delay");
       }
       if (proc.reverbMix.load(std::memory_order_relaxed) > 0.01f) {
         const int rt = proc.reverbType.load(std::memory_order_relaxed);
-        fxList.add(rt == 1 ? "Room Reverb" : (rt == 2 ? "Plate Reverb" : "Hall Reverb"));
+        m.activeFx.add(rt == 1 ? "Room Reverb" : (rt == 2 ? "Plate Reverb" : "Hall Reverb"));
       }
-      if (!fxList.isEmpty())
-        blurb << "\n\nActive FX: " << fxList.joinIntoString(", ") << ".";
     }
-    g.setColour(ThemeManager::get(Theme::Role::textDim));
-    g.setFont(BoutiqueLookAndFeel::uiFont(11.0f));
-    g.drawFittedText(blurb, inner, juce::Justification::topLeft, 8, 0.90f);
+    return m;
   }
-
-  struct DrawerBackdrop : public juce::Component {
-    int drawerWidth = 300;
-    std::function<void()> onDismiss;
-
-    void paint(juce::Graphics &g) override {
-      const auto r = getLocalBounds().toFloat();
-      const float dw = static_cast<float>(juce::jmin(drawerWidth, getWidth()));
-      g.setColour(juce::Colours::black.withAlpha(0.45f));
-      g.fillRect(r.withTrimmedLeft(dw));
-      juce::ColourGradient shadow(juce::Colours::black.withAlpha(0.55f), dw, 0.0f,
-                                  juce::Colours::transparentBlack, dw + 14.0f, 0.0f, false);
-      g.setGradientFill(shadow);
-      g.fillRect(dw, 0.0f, 14.0f, r.getHeight());
-      const auto panel = r.withWidth(dw);
-      g.setColour(juce::Colour(0xFF0E1218));
-      g.fillRoundedRectangle(panel, 6.0f);
-      g.setColour(juce::Colour(0xFFFF8C00).withAlpha(0.75f));
-      g.fillRoundedRectangle(panel.withWidth(2.5f).reduced(0.0f, 3.0f), 1.2f);
-      g.setColour(ThemeManager::get(Theme::Role::border).withAlpha(0.85f));
-      g.drawRoundedRectangle(panel.reduced(0.5f), 6.0f, 1.0f);
-    }
-
-    void mouseDown(const juce::MouseEvent &e) override {
-      if (e.x > drawerWidth && onDismiss)
-        onDismiss();
-    }
-  };
 
   juce::Rectangle<int> rackChassisBounds, realisticBadgeBounds, masterLedBounds, masterScopeBounds, nowPlayingBounds;
   juce::Rectangle<int> collapsedLibRailBounds;
-  DrawerBackdrop drawerBackdrop;
+  Fanfare::QuadraLibraryDrawerBackdrop drawerBackdrop;
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelAngles{0.0f, 0.8f, 1.6f, 2.4f};
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelVel{0.0f, 0.0f, 0.0f, 0.0f};
   bool perfNeedsSettleRepaint = true;
@@ -3917,6 +3759,8 @@ private:
   bool keyLearnHigh = false;
   uint32_t keyLearnBaselineSeq = 0;
   juce::String activeUserPatchId, activeUserPatchName, activeUserPatchCategory, activeUserPatchDescription;
+  juce::String activeUserPatchThumbnailId;
+  bool activeUserPatchEdited = false;
   int draggedEqBand = -1;
   int draggedAdsrPart = -1;
   int draggedAdsrPoint = -1;
