@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Logger.h"
+#include "MidiLearnBus.h"
 #include "PluginBuildGate.h"
 #include "PluginQuarantine.h"
 #include "RackSlot.h"
@@ -130,6 +131,11 @@ void setPreventPowerThrottling(bool prevent) noexcept {
 static void applyThreadHighQoS(bool disableEcoQoS) noexcept;
 void applyBackgroundThreadTuning() const noexcept;
 int getNumSlots() const { return (int)slots.size(); }
+void setActiveSlotLimit(int limit) {
+  activeSlotLimit.store(juce::jlimit(1, FanfareConstants::kNumSlots, limit),
+                        std::memory_order_release);
+}
+int getActiveSlotLimit() const { return activeSlotLimit.load(std::memory_order_acquire); }
   
 RackSlot *getSlot(int index) { return slots[index].get(); }
 
@@ -222,7 +228,7 @@ struct ScanResults {
     std::vector<PluginInfo> missingPlugins;
   };
 std::function<void(ScanResults)> onScanFinished;
-void scanForPlugins();
+void scanForPlugins(bool quickScan = false);
 void applyScanResults(const std::vector<PluginInfo> &toAdd,
                         const std::vector<PluginInfo> &toRemove);
 void savePluginList();
@@ -327,6 +333,8 @@ void processAudio(const float *const *inputData, int numInputs,
         audioUnderrunFlag.store(true, std::memory_order_relaxed);
         aux1Bus.clear(0, numSamples);
         aux2Bus.clear(0, numSamples);
+        aux3Bus.clear(0, numSamples);
+        aux4Bus.clear(0, numSamples);
         return;
       }
       engineWedged.store(false, std::memory_order_release);
@@ -377,6 +385,10 @@ void processAudio(const float *const *inputData, int numInputs,
             if (slot->isChainSlotEp(c) ||
                 (c == 0 && slot->getEpPiano(0).enabled.load(std::memory_order_relaxed))) {
               slot->getEpPiano(c).requestPanic();
+            }
+            if (slot->isChainSlotSoundFont(c) ||
+                (c == 0 && slot->getSoundFont(0).enabled.load(std::memory_order_relaxed))) {
+              slot->getSoundFont(c).requestPanic();
             }
           }
         }
@@ -491,8 +503,9 @@ void processAudio(const float *const *inputData, int numInputs,
             slotMidiBuffers[i].addEvent(msg, pos);
         } else if (msg.isController()) {
           const int ccNum = msg.getControllerNumber();
+          const bool learnBypass = Fanfare::MidiLearnBus::getInstance().isArmed();
           const bool routed =
-              slotAcceptsChannel(i, msgChannel) && slots[i]->isCCAllowed(ccNum);
+              slotAcceptsChannel(i, msgChannel) && (learnBypass || slots[i]->isCCAllowed(ccNum));
           auto &patchRemain = slots[i]->getPatchRemain();
           if (ccNum == 64) {
             // Sustain is tracked per strip with multi-device OR-merging so lifting
@@ -689,6 +702,8 @@ void processAudio(const float *const *inputData, int numInputs,
         maxHelpers <= 0 || numDspCandidates <= 1) {
       aux1Bus.clear(0, numSamples);
       aux2Bus.clear(0, numSamples);
+      aux3Bus.clear(0, numSamples);
+      aux4Bus.clear(0, numSamples);
       for (int i = 0; i < numActiveSlots; ++i) {
         executeSlotDsp(i, inputData, numInputs, false, numSamples);
         if (!audible[i])
@@ -696,12 +711,12 @@ void processAudio(const float *const *inputData, int numInputs,
 
         int target = slots[i]->getOutputTarget();
         if (slots[i]->isSubgroupTarget() && target < numActiveSlots && target > i) {
-          slots[i]->sumToSubgroup(scratchBuffers[i], scratchBuffers[target], aux1Bus, aux2Bus, numSamples);
+          slots[i]->sumToSubgroup(scratchBuffers[i], scratchBuffers[target], aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
           slots[i]->sumToIemBus(scratchBuffers[i], iemBus, numSamples);
         } else if (isSubgroupTgt[i]) {
-          slots[i]->sumToFohBusOnly(scratchBuffers[i], fohBus, aux1Bus, aux2Bus, numSamples);
+          slots[i]->sumToFohBusOnly(scratchBuffers[i], fohBus, aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
         } else {
-          slots[i]->sumToBuses(scratchBuffers[i], fohBus, iemBus, aux1Bus, aux2Bus, numSamples);
+          slots[i]->sumToBuses(scratchBuffers[i], fohBus, iemBus, aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
         }
       }
     } else {
@@ -712,9 +727,12 @@ void processAudio(const float *const *inputData, int numInputs,
       // helper wake is ever delayed by Windows, the Priority-24 ASIO thread
       // renders the remaining slots itself without stalling!
       int numDspJobs = 0;
+      const int slotLimit = activeSlotLimit.load(std::memory_order_relaxed);
       for (int i = 0; i < numActiveSlots; ++i) {
         const bool isTgt = isSubgroupTgt[i];
         const bool hasDsp = slots[i]->hasActivePlugins() && slots[i]->isAudioActive();
+        if (i >= slotLimit && !hasDsp && !isTgt && !slots[i]->isAudioActive())
+          continue;
         if (hasDsp && !isTgt) {
           dspSlotQueue[numDspJobs++] = i;
         } else {
@@ -797,18 +815,22 @@ void processAudio(const float *const *inputData, int numInputs,
         iemBus.clear(0, numSamples);
         aux1Bus.clear(0, numSamples);
         aux2Bus.clear(0, numSamples);
+        aux3Bus.clear(0, numSamples);
+        aux4Bus.clear(0, numSamples);
         return;
       } else {
         consecutiveParallelTimeouts.store(0, std::memory_order_relaxed);
         // Step 1: Accumulate subgroup sends and IEM mixes
         aux1Bus.clear(0, numSamples);
         aux2Bus.clear(0, numSamples);
+        aux3Bus.clear(0, numSamples);
+        aux4Bus.clear(0, numSamples);
         for (int i = 0; i < numActiveSlots; ++i) {
           if (!audible[i])
             continue;
           int target = slots[i]->getOutputTarget();
           if (slots[i]->isSubgroupTarget() && target < numActiveSlots && target > i) {
-            slots[i]->sumToSubgroup(scratchBuffers[i], scratchBuffers[target], aux1Bus, aux2Bus, numSamples);
+            slots[i]->sumToSubgroup(scratchBuffers[i], scratchBuffers[target], aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
             slots[i]->sumToIemBus(scratchBuffers[i], iemBus, numSamples);
           }
         }
@@ -831,9 +853,9 @@ void processAudio(const float *const *inputData, int numInputs,
           if (slots[i]->isSubgroupTarget() && target < numActiveSlots && target > i)
             continue;
           if (isSubgroupTgt[i]) {
-            slots[i]->sumToFohBusOnly(scratchBuffers[i], fohBus, aux1Bus, aux2Bus, numSamples);
+            slots[i]->sumToFohBusOnly(scratchBuffers[i], fohBus, aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
           } else {
-            slots[i]->sumToBuses(scratchBuffers[i], fohBus, iemBus, aux1Bus, aux2Bus, numSamples);
+            slots[i]->sumToBuses(scratchBuffers[i], fohBus, iemBus, aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
           }
         }
       }
@@ -857,9 +879,10 @@ void processAudio(const float *const *inputData, int numInputs,
     dummyAux1.clear(0, numSamples);
     dummyAux2.clear(0, numSamples);
 
-    for (int i = 0; i < (int)auxReturns.size(); ++i) {
+    juce::AudioBuffer<float> *auxBuses[4] = {&aux1Bus, &aux2Bus, &aux3Bus, &aux4Bus};
+    for (int i = 0; i < (int)auxReturns.size() && i < 4; ++i) {
       auto &scratch = scratchBuffers[slots.size() + i];
-      auto &bus = (i == 0) ? aux1Bus : aux2Bus;
+      auto &bus = *auxBuses[i];
 
       // Copy aux bus to return slot input
       for (int ch = 0; ch < 2; ++ch)
@@ -1631,6 +1654,8 @@ juce::AudioBuffer<float> iemBus;
   MasterWavRecorder masterWavRecorder;
 juce::AudioBuffer<float> aux1Bus;
 juce::AudioBuffer<float> aux2Bus;
+juce::AudioBuffer<float> aux3Bus;
+juce::AudioBuffer<float> aux4Bus;
 // Pre-allocated per-block reusable buffers (avoid heap allocs on audio thread)
   juce::AudioBuffer<float> dummyAux1;
   juce::AudioBuffer<float> dummyAux2;
@@ -1658,6 +1683,7 @@ const float *const *dspRawInput = nullptr;
 int dspNumInputs = 0;
 std::atomic<int> dspActiveSamples{512};
 std::atomic<int> consecutiveParallelTimeouts{0};
+std::atomic<int> activeSlotLimit{FanfareConstants::kNumSlots};
 std::atomic<int> dspNextJobIdx{FanfareConstants::kNumSlots};
 std::atomic<int> dspJobCount{0};
 std::atomic<int> dspInFlightWorkers{0};

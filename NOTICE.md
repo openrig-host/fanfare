@@ -3,6 +3,20 @@
 Fanfare is licensed under GPL v3 (see [LICENSE](LICENSE)). The following
 third-party code is included in this repository:
 
+## TinySoundFont — `Source/Synth/SoundFont/tsf.h`
+
+- Copyright (c) 2017-2025 Bernhard Schelling.
+- From [TinySoundFont](https://github.com/schellingb/TinySoundFont) (v0.9), based on
+  SFZero (Copyright (c) 2012 Steve Folta).
+- Licensed under the **MIT License** (compatible with GPL v3).
+- Vendored as a single header with small, clearly marked Fanfare modifications
+  (every change carries a `/* [Fanfare] ... */` comment: global envelope,
+  filter and tuning macro hooks used by the built-in SoundFont instrument, and
+  MIDI CC1 mod-wheel filter lift). The MIT license header is retained in full.
+  The implementation is compiled in exactly one translation unit
+  (`Source/Synth/SoundFont/SoundFontEngine.cpp`). Fanfare's `SoundFontEngine`
+  and `SoundFontProcessor` wrappers are original Fanfare code under GPL v3.
+
 ## msfa FM synthesis core — `Source/Synth/Fm/msfa/`
 
 Files: `aligned_buf.h`, `controllers.h`, `env.cc/h`, `exp2.cc/h`,

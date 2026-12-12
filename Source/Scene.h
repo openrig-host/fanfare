@@ -18,6 +18,8 @@ struct SlotState {
   bool fadersLinked = true;
   float aux1Send = 0.0f;
   float aux2Send = 0.0f;
+  float aux3Send = 0.0f;
+  float aux4Send = 0.0f;
   float iemOffset = 1.0f;
   int lowNote = 0;
   int highNote = 127;

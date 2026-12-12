@@ -598,6 +598,44 @@ public:
       slot.setAux2Send((float)aux2Knob.getValue());
     };
 
+    addAndMakeVisible(aux3Label);
+    styleMiniHeader(aux3Label, "AUX 3", ThemeManager::get(Theme::Role::engrave));
+
+    addAndMakeVisible(aux3Knob);
+    aux3Knob.setRange(0.0, 1.0, 0.01);
+    aux3Knob.setDoubleClickReturnValue(true, 0.0);
+    aux3Knob.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 64, 18);
+    aux3Knob.textFromValueFunction = [](double val) {
+      return juce::String(juce::roundToInt(val * 100.0)) + "%";
+    };
+    aux3Knob.valueFromTextFunction = [](const juce::String &txt) {
+      return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
+    };
+    aux3Knob.setValue(slot.getAux3Send(), juce::dontSendNotification);
+    aux3Knob.setTooltip("Post-fader send level to Aux 3 return");
+    aux3Knob.onValueChange = [this] {
+      slot.setAux3Send((float)aux3Knob.getValue());
+    };
+
+    addAndMakeVisible(aux4Label);
+    styleMiniHeader(aux4Label, "AUX 4", ThemeManager::get(Theme::Role::engrave));
+
+    addAndMakeVisible(aux4Knob);
+    aux4Knob.setRange(0.0, 1.0, 0.01);
+    aux4Knob.setDoubleClickReturnValue(true, 0.0);
+    aux4Knob.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 64, 18);
+    aux4Knob.textFromValueFunction = [](double val) {
+      return juce::String(juce::roundToInt(val * 100.0)) + "%";
+    };
+    aux4Knob.valueFromTextFunction = [](const juce::String &txt) {
+      return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
+    };
+    aux4Knob.setValue(slot.getAux4Send(), juce::dontSendNotification);
+    aux4Knob.setTooltip("Post-fader send level to Aux 4 return");
+    aux4Knob.onValueChange = [this] {
+      slot.setAux4Send((float)aux4Knob.getValue());
+    };
+
     // --- MUSETTE DETUNER ---
     addAndMakeVisible(musetteGroup);
     styleGroup(musetteGroup, "MUSETTE DETUNER");
@@ -991,16 +1029,22 @@ public:
     const int auxX = 630;
     const int auxW = getWidth() - auxX - 10;
     auxGroup.setBounds(auxX, custY - 10, auxW, 96);
-    const int colW = (auxW - 24) / 3;
-    const int c0 = auxX + 8;
-    const int c1 = c0 + colW + 4;
-    const int c2 = c1 + colW + 4;
+    const int colW = (auxW - 24) / 5;
+    const int c0 = auxX + 6;
+    const int c1 = c0 + colW + 3;
+    const int c2 = c1 + colW + 3;
+    const int c3 = c2 + colW + 3;
+    const int c4 = c3 + colW + 3;
     iemLevelLabel.setBounds(c0, custY + 4, colW, 14);
     iemLevelKnob.setBounds(c0, custY + 19, colW, 64);
     aux1Label.setBounds(c1, custY + 4, colW, 14);
     aux1Knob.setBounds(c1, custY + 19, colW, 64);
     aux2Label.setBounds(c2, custY + 4, colW, 14);
     aux2Knob.setBounds(c2, custY + 19, colW, 64);
+    aux3Label.setBounds(c3, custY + 4, colW, 14);
+    aux3Knob.setBounds(c3, custY + 19, colW, 64);
+    aux4Label.setBounds(c4, custY + 4, colW, 14);
+    aux4Knob.setBounds(c4, custY + 19, colW, 64);
 
     // Row 3: Stereo / Ping-Pong / Mono / Tape Delay (left) + Convolution IR (right)
     const int row3Y = custY + 94;
@@ -1161,6 +1205,10 @@ private:
   BigKnob aux1Knob{""};
   juce::Label aux2Label;
   BigKnob aux2Knob{""};
+  juce::Label aux3Label;
+  BigKnob aux3Knob{""};
+  juce::Label aux4Label;
+  BigKnob aux4Knob{""};
 
   // Musette Detuner UI
   juce::GroupComponent musetteGroup;

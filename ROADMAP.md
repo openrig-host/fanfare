@@ -5,7 +5,7 @@ are honest and dated. **Done** means it shipped in a release. **In flight**
 means the code exists but is not on trunk. **Planned** means decided and
 not started. **Open** questions get answered when the work starts.
 
-Audited against trunk v1.89 (`1.8.90`) on 2026-12-07.
+Audited against trunk v1.90 (`1.9.0`) on 2026-12-09.
 
 ## 0. Reliability first
 
@@ -43,21 +43,53 @@ FOH and IEM outputs.
   reparented plugin UIs). Kept separate from the scan/load/limiter package
   so it does not risk the real-time audio engine or delay shipping.
 
-## 2. Done: per-strip solo (v1.85)
+## 2. Curated SF2 / SFZ Sample Player
+
+**The idea:** turn great open-source and community SF2/SFZ banks into a
+curated, lightweight, gig-useful sample workstation right inside Fanfare —
+no multi-gigabyte bloatware required, just fast-loading, playable sounds
+with real shaping tools.
+
+- **Done (v1.90):**
+  - Unified Player + Local Library + Cloud Catalog + Download Queue with
+    pausable/resumable HTTP Range transfers.
+  - Dual-layer **Part A + Part B** stacking architecture with per-part
+    ADSR faders, Filter faders, **Coarse (`-24..+24 st`)** and **Fine
+    (`-100..+100 ct`)** tuning, and layer mix levels.
+  - Shared onboard FX chain: **Juno Chorus**, **Stereo Delay**, **Lush
+    Reverb**, and **3-Band Sweepable EQ**, plus savable **User Patches**
+    tracked against their parent SF2 bank.
+  - SF2 `pmod`/`imod` filter modulator support, per-sample envelope
+    ramping (click-free attack/release), and CC-gated SFZ region filtering.
+- **Planned (next builds):**
+  - **Full MIDI Learn & CC mapping** on every player parameter (Part A/B,
+    tuning, filter, delay, 3-band EQ, and FX).
+  - **Curated pack catalog & gig ratings:** 2-sentence pack loglines
+    highlighting each library's strengths, curated patch ratings to surface
+    the stage-ready gems over filler GM slots, and offline DSP/LLM-assisted
+    default recipes.
+  - **Native SFZ streaming engine** alongside SF2 compilation so large
+    multi-velocity/round-robin SFZ libraries play directly from disk without
+    hitting SF2's 65,535-generator or 4 GB limits.
+  - **Signature naming:** name the 4-part SoundFont/SFZ workstation **Quadra** alongside
+    Doo-B Organ, HotelBar EP, Poloshirt FM, and Hairspray, and rename the
+    backing-track player to **Mixtape** (keeping the `MP3` strip button).
+
+## 3. Done: per-strip solo (v1.85)
 
 Shipped in v1.85 (`ebf4bfa`). An `S` beside `MUTE` on every strip. Only bus
 sums are gated, so release is instant. Group rules follow the audible path.
 Solo hits FOH and IEM together, so it lands in the main WAV recording;
 direct hardware outs are untouched.
 
-## 3. Done: controller template library (v1.85)
+## 4. Done: controller template library (v1.85)
 
 Shipped in v1.85 (`ebf4bfa`, `ControllerTemplateLibrary.h`): JSON v1 schema,
 75 embedded factory templates, plus user drop-in folders in
 `<appdata>/Fanfare/controller_templates/` and `controller_templates/` next
 to the executable.
 
-## 4. On-Load MIDI and the feedback channel
+## 5. On-Load MIDI and the feedback channel
 
 Shipped: outgoing MIDI (Program Change, CC, SysEx) fires per song and per
 scene on load, from the Rig menu or a scene tile's right click.
@@ -65,7 +97,7 @@ scene on load, from the Rig menu or a scene tile's right click.
 Next: template requests and feature requests through the feedback endpoint
 that is already live server side. The app side has not started.
 
-## 5. Worth taking from the fork
+## 6. Worth taking from the fork
 
 The `surface` fork branch carries three clean ideas:
 
@@ -78,7 +110,7 @@ The `surface` fork branch carries three clean ideas:
 Do not port its IEM to FOH fold. It puts the click on FOH and writes to
 outputs 1+2 instead of `fohOff`.
 
-## 6. Ideas, not started
+## 7. Ideas, not started
 
 None of these is committed to a date.
 

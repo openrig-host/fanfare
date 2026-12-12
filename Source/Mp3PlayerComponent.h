@@ -36,7 +36,7 @@ public:
         setWantsKeyboardFocus(true);
 
         // Header Title & Close
-        titleLabel.setText("FANFARE DUAL-DECK DJ & BREAK MUSIC", juce::dontSendNotification);
+        titleLabel.setText("MIXTAPE  -  DUAL-DECK DJ & BACKING PLAYER", juce::dontSendNotification);
         titleLabel.setFont(juce::FontOptions("Barlow Condensed", 15.5f, juce::Font::bold));
         titleLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(titleLabel);

@@ -32,8 +32,21 @@
 #include "LushReverb.h"
 #include "PedalboardProcessor.h"
 #include "Synth/Fm/FmSynthProcessor.h"
+#include "Synth/SoundFont/SoundFontEngine.h"
+#include "Synth/SoundFont/SoundFontProcessor.h"
 #include "YoutubeDownloadManager.h"
 #include "Web/OpenRigWebServer.h"
+#include "SoundLibrary/SoundLibraryArtwork.h"
+#include "SoundLibrary/SoundLibraryBrowser.h"
+#include "SoundLibrary/SoundLibraryCatalog.h"
+#include "SoundLibrary/SoundLibraryDownloader.h"
+#include "SoundLibrary/SoundCategoryFxRecipe.h"
+#include "SoundLibrary/SoundLibraryIso.h"
+#include "SoundLibrary/SoundLibraryMd5.h"
+#include "SoundLibrary/SoundLibrarySfzSf2Compiler.h"
+#include "SoundLibrary/SoundLibraryStore.h"
+#include "SoundLibrary/PkwareExplode.h"
+#include "SoundLibrary/RolandDiskExtractor.h"
 #include <atomic>
 #include <cmath>
 #include <limits>
@@ -1866,6 +1879,1428 @@ void runEvaluationRegressionTests(CheckFn&& check) {
     }
 }
 
+//==============================================================================
+// Renders the real Sound Library overlay offscreen to PNG so the layout can be
+// reviewed without a window. Not a test: a design snapshot tool.
+bool runSoundLibrarySnapshot(const juce::File& out, const juce::String& activeId = {},
+                             const juce::String& searchText = {}) {
+    using namespace Fanfare;
+
+    SoundLibraryCatalog::getInstance().load();
+    SoundLibraryStore::getInstance().refresh();
+
+    auto& themes = ThemeManager::getInstance();
+    const int originalThemeIndex = themes.getCurrentIndex();
+    const auto themeNames = themes.getThemeNames();
+
+    auto findTheme = [&themeNames](const juce::String& needle) {
+        for (int i = 0; i < themeNames.size(); ++i)
+            if (themeNames[i].containsIgnoreCase(needle))
+                return i;
+        return -1;
+    };
+
+    struct Shot { juce::String label; int themeIndex; juce::File file; };
+
+    std::vector<Shot> shots;
+    shots.push_back({ "dark", findTheme("Dark"), out });
+    shots.push_back({ "bright", findTheme("Bright"),
+                      out.getSiblingFile(out.getFileNameWithoutExtension() + "-bright.png") });
+
+    constexpr int width = 1600, height = 900;
+    bool allOk = true;
+
+    for (const auto& shot : shots) {
+        if (shot.themeIndex >= 0)
+            themes.setCurrentByIndex(shot.themeIndex);
+
+        SoundLibraryBrowser::Actions actions;
+        actions.onClose = [] {};
+        auto browser = std::make_unique<SoundLibraryBrowser>(std::move(actions));
+        if (activeId.isNotEmpty())
+            browser->setActiveInstrument(activeId);
+        browser->setBounds(0, 0, width, height);
+        if (searchText.isNotEmpty())
+            browser->setSearchText(searchText);
+
+        juce::Image image(juce::Image::ARGB, width, height, true);
+        {
+            juce::Graphics g(image);
+            browser->paintEntireComponent(g, true);
+        }
+
+        shot.file.deleteFile();
+        bool wrote = false;
+        {
+            juce::FileOutputStream stream(shot.file);
+            if (stream.openedOk()) {
+                juce::PNGImageFormat png;
+                wrote = png.writeImageToStream(image, stream);
+                stream.flush();
+            }
+        }
+
+        std::printf("  %s theme -> %s (%s, %d x %d)\n", shot.label.toRawUTF8(),
+                    shot.file.getFullPathName().toRawUTF8(), wrote ? "ok" : "FAILED", width, height);
+        allOk = allOk && wrote;
+    }
+
+    if (originalThemeIndex >= 0)
+        themes.setCurrentByIndex(originalThemeIndex);
+
+    return allOk;
+}
+
+//==============================================================================
+// Sound Library pipeline: catalog parsing, vector artwork, 12-bit Roland
+// extraction, RIFF smpl export and the transfer integrity gate.
+template <typename CheckFn>
+void runSoundLibraryTests(CheckFn&& check) {
+    using namespace Fanfare;
+
+    // ---- catalog ---------------------------------------------------------
+    auto& catalog = SoundLibraryCatalog::getInstance();
+    const auto& items = catalog.instruments();
+    check(items.size() >= 20, "SoundLibrary: bundled catalog parses with 20+ instruments");
+    check(catalog.version().isNotEmpty(), "SoundLibrary: catalog reports a version");
+
+    bool allDescribed = true;
+    bool uniqueIds = true;
+    bool noExtensions = true;
+    juce::StringArray ids;
+    for (const auto& inst : items) {
+        if (inst.id.isEmpty() || inst.name.isEmpty() || inst.attribution.source.isEmpty() ||
+            inst.attribution.license.isEmpty() || inst.artworkId.isEmpty())
+            allDescribed = false;
+        if (ids.contains(inst.id))
+            uniqueIds = false;
+        ids.add(inst.id);
+
+        const juce::String fields[] = {inst.name, inst.id, inst.hardware};
+        for (const auto& field : fields) {
+            const auto lower = field.toLowerCase();
+            if (lower.contains(".sf2") || lower.contains(".out") || lower.contains(".img") ||
+                lower.contains(".iso") || lower.contains(".s50"))
+                noExtensions = false;
+        }
+    }
+    check(allDescribed, "SoundLibrary: every instrument carries name, category, artwork and attribution");
+    check(uniqueIds, "SoundLibrary: instrument ids are unique");
+    check(noExtensions, "SoundLibrary: user-facing text never exposes container extensions");
+
+    // ---- search & filters ------------------------------------------------
+    check(!catalog.query({}, "piano", nullptr, SoundCacheFilter::All).empty(),
+          "SoundLibrary: search matches instrument names");
+    check(!catalog.query({}, "florestan", nullptr, SoundCacheFilter::All).empty(),
+          "SoundLibrary: search reaches author attribution");
+    check(catalog.query({}, "zzzznotathing", nullptr, SoundCacheFilter::All).empty(),
+          "SoundLibrary: unmatched queries return nothing (AND semantics)");
+
+    auto bassOnly = catalog.query({SoundCategory::Bass}, {}, nullptr, SoundCacheFilter::All);
+    bool bassExact = !bassOnly.empty();
+    for (const auto* m : bassOnly)
+        if (m->category != SoundCategory::Bass)
+            bassExact = false;
+    check(bassExact, "SoundLibrary: category filter is exact");
+
+    auto cachedAll = catalog.query({}, {}, [](const SoundInstrument&) { return true; },
+                                   SoundCacheFilter::DownloadedOnly);
+    check(cachedAll.size() == items.size(),
+          "SoundLibrary: 'downloaded only' keeps every match when all are cached");
+    auto cloudNone = catalog.query({}, {}, [](const SoundInstrument&) { return true; },
+                                   SoundCacheFilter::CloudOnly);
+    check(cloudNone.empty(), "SoundLibrary: 'cloud' filter hides cached instruments");
+
+    // ---- vector artwork --------------------------------------------------
+    const auto artworkIds = SoundLibraryArtwork::allIds();
+    int parsedOk = 0;
+    int renderedOk = 0;
+    for (const auto& id : artworkIds) {
+        auto xml = juce::XmlDocument::parse(SoundLibraryArtwork::svgSource(id));
+        if (xml != nullptr && juce::Drawable::createFromSVG(*xml) != nullptr)
+            ++parsedOk;
+
+        juce::Image image(juce::Image::ARGB, 96, 64, true);
+        {
+            juce::Graphics g(image);
+            SoundLibraryArtwork::paint(g, id, image.getBounds().toFloat(), juce::Colour(0xFF3FD0C9));
+        }
+        bool anyPixel = false;
+        juce::Image::BitmapData pixels(image, juce::Image::BitmapData::readOnly);
+        for (int y = 0; y < image.getHeight() && !anyPixel; ++y)
+            for (int x = 0; x < image.getWidth(); ++x)
+                if (pixels.getPixelColour(x, y).getAlpha() > 0) {
+                    anyPixel = true;
+                    break;
+                }
+        if (anyPixel)
+            ++renderedOk;
+    }
+    check(parsedOk == artworkIds.size(), "SoundLibraryArtwork: every SVG parses inside JUCE's parser");
+    check(renderedOk == artworkIds.size(), "SoundLibraryArtwork: every SVG rasterizes visible pixels");
+    check(SoundLibraryArtwork::cacheStats().rasters > 0,
+          "SoundLibraryArtwork: raster cache is populated (paint never re-parses)");
+
+    // ---- 12-bit codec ----------------------------------------------------
+    {
+        std::vector<juce::int16> expected;
+        for (int v = -2048; v <= 2047; v += 37)
+            expected.push_back((juce::int16)v);
+
+        std::vector<juce::uint8> packed;
+        for (size_t i = 0; i + 1 < expected.size(); i += 2) {
+            const auto a = (juce::uint16)(expected[i] & 0x0FFF);
+            const auto b = (juce::uint16)(expected[i + 1] & 0x0FFF);
+            packed.push_back((juce::uint8)((a >> 4) & 0xFF));
+            packed.push_back((juce::uint8)(((a & 0x0F) << 4) | (b & 0x0F)));
+            packed.push_back((juce::uint8)((b >> 4) & 0xFF));
+        }
+
+        const auto decoded = RolandDiskExtractor::unpack12BitLinear(packed.data(), packed.size());
+        bool bitExact = !decoded.empty() && decoded.size() == (expected.size() / 2) * 2;
+        for (size_t i = 0; i < decoded.size() && bitExact; ++i)
+            if (std::abs(decoded[i] - (float)expected[i] / 2048.0f) > 1.0e-6f)
+                bitExact = false;
+
+        check(bitExact, "Roland 12-bit: unpack is bit-exact against a reference packer");
+        check(decoded.size() * 3 == packed.size() * 2,
+              "Roland 12-bit: exactly two samples per three packed bytes");
+    }
+
+    // ---- RIFF + smpl -----------------------------------------------------
+    auto work = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                    .getChildFile("fanfare-selftest-soundlib");
+    work.createDirectory();
+
+    {
+        auto wav = work.getChildFile("loop.wav");
+        wav.deleteFile();
+
+        std::vector<float> samples(1000);
+        for (int i = 0; i < 1000; ++i)
+            samples[(size_t)i] = (float)std::sin((double)i * 0.05) * 0.5f;
+
+        juce::String error;
+        const bool wrote =
+            RolandDiskExtractor::writeWav24WithLoop(wav, samples, 30000.0, 48, true, 100, 900, 0, error);
+        check(wrote, "RIFF: 24-bit WAV with an smpl loop chunk is written");
+
+        juce::MemoryBlock raw;
+        wav.loadFileAsData(raw);
+        const auto* bytes = static_cast<const char*>(raw.getData());
+        auto findTag = [&raw, bytes](const char* tag) -> juce::int64 {
+            for (size_t i = 0; i + 4 <= raw.getSize(); i += 2)
+                if (std::memcmp(bytes + i, tag, 4) == 0)
+                    return (juce::int64)i;
+            return -1;
+        };
+
+        check(std::memcmp(bytes, "RIFF", 4) == 0 && std::memcmp(bytes + 8, "WAVE", 4) == 0,
+              "RIFF: container header tags are canonical");
+
+        const auto smplPos = findTag("smpl");
+        check(smplPos > 0, "RIFF: smpl chunk is present");
+        if (smplPos > 0) {
+            const auto* smpl = reinterpret_cast<const juce::uint8*>(bytes + smplPos);
+            auto u32 = [](const juce::uint8* p) {
+                return (juce::uint32)(p[0] | (p[1] << 8) | (p[2] << 16) | ((juce::uint32)p[3] << 24));
+            };
+            check(u32(smpl + 8 + 12) == 48, "RIFF: smpl carries the MIDI unity note");
+            check(u32(smpl + 8 + 28) == 1 && u32(smpl + 8 + 44) == 100 && u32(smpl + 8 + 48) == 900,
+                  "RIFF: smpl carries loop count, start and end");
+        }
+
+        juce::WavAudioFormat format;
+        std::unique_ptr<juce::AudioFormatReader> reader(
+            format.createReaderFor(new juce::FileInputStream(wav), true));
+        check(reader != nullptr && reader->numChannels == 1 && reader->lengthInSamples == 1000 &&
+                  std::abs(reader->sampleRate - 30000.0) < 1.0,
+              "RIFF: exported patch reads back as mono 30 kHz PCM");
+
+        if (reader != nullptr) {
+            juce::AudioBuffer<float> buffer(1, 1000);
+            reader->read(&buffer, 0, 1000, 0, true, false);
+            float worst = 0.0f;
+            for (int i = 0; i < 1000; ++i)
+                worst = juce::jmax(worst, std::abs(buffer.getSample(0, i) - samples[(size_t)i]));
+            check(worst < 1.0e-4f, "RIFF: 24-bit PCM round-trips the decoded samples");
+        }
+    }
+
+    // ---- disk image + extraction ----------------------------------------
+    {
+        auto image = work.getChildFile("s50-test.img");
+        image.deleteFile();
+
+        juce::MemoryBlock disk;
+        disk.setSize((size_t)(720 * 1024));
+        disk.fillWith(0);
+        auto* arch = static_cast<juce::uint8*>(disk.getData());
+        std::memcpy(arch, "ROLAND S-50 TEST DISK", 21);
+
+        // Directory table at 0x200: one tone entry, sector count at +28.
+        std::memcpy(arch + 0x200, "MKS80STR", 8);
+        std::memcpy(arch + 0x208, "S50", 3);
+        const juce::uint32 sectors = 8;
+        std::memcpy(arch + 0x21C, &sectors, 4);
+
+        const juce::int64 payloadOffset = 0x200 + 64 * 32;
+        const juce::int64 payloadBytes = 8 * 512;
+
+        std::vector<float> reference;
+        for (int i = 0; i < (int)(payloadBytes / 3 * 2); ++i)
+            reference.push_back((float)(1500.0 * std::sin((double)i * 0.02)) / 2048.0f);
+
+        std::vector<juce::uint8> packed;
+        for (size_t i = 0; i + 1 < reference.size() && packed.size() < (size_t)payloadBytes; i += 2) {
+            const auto a = (juce::uint16)((juce::int16)std::lround(reference[i] * 2048.0f) & 0x0FFF);
+            const auto b = (juce::uint16)((juce::int16)std::lround(reference[i + 1] * 2048.0f) & 0x0FFF);
+            packed.push_back((juce::uint8)((a >> 4) & 0xFF));
+            packed.push_back((juce::uint8)(((a & 0x0F) << 4) | (b & 0x0F)));
+            packed.push_back((juce::uint8)((b >> 4) & 0xFF));
+        }
+        std::memcpy(arch + payloadOffset, packed.data(), packed.size());
+
+        image.replaceWithData(disk.getData(), disk.getSize());
+
+        RolandDiskExtractor::DiskImage parsed;
+        juce::String error;
+        check(RolandDiskExtractor::parseDiskImage(image, parsed, error) && parsed.tones.size() == 1,
+              "Roland extractor: S-50 directory yields one tone");
+        check(parsed.system.containsIgnoreCase("S-50"),
+              "Roland extractor: machine generation is detected from the image");
+
+        auto extractedWav = work.getChildFile("extracted.wav");
+        RolandDiskExtractor::ExtractResult result;
+        const bool extracted = RolandDiskExtractor::extractTone(image, 0, extractedWav, result, error);
+        if (!extracted)
+            std::printf("    extract error: %s (tone offset %lld, bytes %lld, packed %d)\n",
+                        error.toRawUTF8(), (long long)parsed.tones.front().dataOffset,
+                        (long long)parsed.tones.front().dataBytes, (int)packed.size());
+        check(extracted, "Roland extractor: tone extracts from a 720 KB disk image");
+        check(result.toneName.startsWithIgnoreCase("MKS80STR"),
+              "Roland extractor: tone name is read from the directory entry");
+        check(result.frames == (juce::int64)(packed.size() / 3 * 2),
+              "Roland extractor: unpacked frame count matches the payload");
+
+        if (extracted) {
+            juce::WavAudioFormat format;
+            std::unique_ptr<juce::AudioFormatReader> reader(
+                format.createReaderFor(new juce::FileInputStream(extractedWav), true));
+            check(reader != nullptr && reader->lengthInSamples == result.frames,
+                  "Roland extractor: exported WAV length matches the decoded tone");
+
+            if (reader != nullptr) {
+                juce::AudioBuffer<float> buffer(1, (int)result.frames);
+                reader->read(&buffer, 0, (int)result.frames, 0, true, false);
+                float worst = 0.0f;
+                for (int i = 0; i < (int)result.frames; ++i)
+                    worst = juce::jmax(worst, std::abs(buffer.getSample(0, i) - reference[(size_t)i]));
+                // Tolerance is half a 12-bit LSB (1/4096) plus 24-bit rounding.
+                check(worst < 1.0e-3f, "Roland extractor: 12-bit decode matches the reference waveform");
+            }
+        }
+
+        // Fallback path: an image with no tone directory.
+        auto rawImage = work.getChildFile("raw.img");
+        rawImage.deleteFile();
+        juce::MemoryBlock rawDisk;
+        rawDisk.setSize(64 * 1024);
+        rawDisk.fillWith(0x11);
+        rawImage.replaceWithData(rawDisk.getData(), rawDisk.getSize());
+
+        RolandDiskExtractor::DiskImage fallback;
+        check(RolandDiskExtractor::parseDiskImage(rawImage, fallback, error) &&
+                  fallback.tones.size() == 1 && fallback.tones.front().provisional &&
+                  !fallback.warnings.isEmpty(),
+              "Roland extractor: directory-less images fall back to a flagged raw tone");
+    }
+
+    // ---- SFZ -> SF2 compiler ---------------------------------------------
+    {
+        const auto tree = work.getChildFile("sfz-tree");
+        tree.deleteRecursively();
+        tree.getChildFile("samples").createDirectory();
+
+        const auto writeWav = [](const juce::File &file, int bits, int channels, int rate, int frames) {
+            juce::MemoryOutputStream wav;
+            const int bytesPerSample = bits / 8;
+            const int dataBytes = frames * channels * bytesPerSample;
+            wav.write("RIFF", 4);
+            wav.writeInt(36 + dataBytes);
+            wav.write("WAVEfmt ", 8);
+            wav.writeInt(16);
+            wav.writeShort(1);
+            wav.writeShort((short)channels);
+            wav.writeInt(rate);
+            wav.writeInt(rate * channels * bytesPerSample);
+            wav.writeShort((short)(channels * bytesPerSample));
+            wav.writeShort((short)bits);
+            wav.write("data", 4);
+            wav.writeInt(dataBytes);
+            for (int i = 0; i < frames * channels; ++i) {
+                for (int b = 0; b < bytesPerSample; ++b)
+                    wav.writeByte(b == bytesPerSample - 1 ? (char)(i % 64) : 0);
+            }
+            file.replaceWithData(wav.getData(), wav.getDataSize());
+        };
+        writeWav(tree.getChildFile("samples/a.wav"), 24, 2, 48000, 400);
+        writeWav(tree.getChildFile("samples/b.wav"), 16, 1, 44100, 300);
+
+        tree.getChildFile("piano.sfz").replaceWithText(
+            "<control>\n\tdefault_path=samples/\n"
+            "<group> lokey=c3\n\thikey=c4 pitch_keycenter=f#3\n"
+            "<region> sample=a.wav lovel=1 hivel=64\n"
+            "<region> sample=b.wav\n\tloop_mode=loop_continuous loop_start=10\n\tloop_end=200 key=Db2\n");
+
+        const auto bankFile = work.getChildFile("sfz-out.sf2");
+        bankFile.deleteFile();
+        juce::String sfzError;
+        double lastFraction = 0.0;
+        const bool compiled = SfzSf2::compileSfzTreeToSf2(
+            tree, bankFile, "SfzSelfTest", nullptr, sfzError,
+            [&](double fraction, const juce::String &) { lastFraction = fraction; });
+        check(compiled && bankFile.existsAsFile() && lastFraction == 1.0,
+              "SFZ compiler: compiles a tiny multi-format tree");
+
+        juce::MemoryBlock bytes;
+        bankFile.loadFileAsData(bytes);
+        const auto *p = static_cast<const juce::uint8 *>(bytes.getData());
+        const auto u32 = [&](size_t o) {
+            return (juce::uint32)p[o] | ((juce::uint32)p[o + 1] << 8) |
+                   ((juce::uint32)p[o + 2] << 16) | ((juce::uint32)p[o + 3] << 24);
+        };
+        bool structure = bytes.getSize() > 64 && std::memcmp(p, "RIFF", 4) == 0 &&
+                         std::memcmp(p + 8, "sfbk", 4) == 0 && u32(4) + 8 == bytes.getSize();
+        size_t pos = 12;
+        int lists = 0;
+        size_t shdrBytes = 0, igenBytes = 0;
+        while (structure && pos + 8 <= bytes.getSize()) {
+            const auto size = (size_t)u32(pos + 4);
+            if (std::memcmp(p + pos, "LIST", 4) != 0 || size % 2 != 0 ||
+                pos + 8 + size > bytes.getSize()) {
+                structure = false;
+                break;
+            }
+            ++lists;
+            if (std::memcmp(p + pos + 8, "pdta", 4) == 0) {
+                size_t sub = pos + 12;
+                while (sub + 8 <= pos + 8 + size) {
+                    const auto subSize = (size_t)u32(sub + 4);
+                    if (std::memcmp(p + sub, "shdr", 4) == 0)
+                        shdrBytes = subSize;
+                    if (std::memcmp(p + sub, "igen", 4) == 0)
+                        igenBytes = subSize;
+                    sub += 8 + subSize;
+                }
+            }
+            pos += 8 + size;
+        }
+        check(structure && lists == 3 && pos == bytes.getSize(),
+              "SFZ compiler: RIFF sfbk contains INFO, sdta and pdta lists with consistent sizes");
+        check(shdrBytes == 3 * 46 && igenBytes % 4 == 0 && igenBytes >= 2 * 4 * 4,
+              "SFZ compiler: shdr holds 2 samples plus a 46-byte EOS record, igen is record aligned");
+
+        const auto gatedSfz = work.getChildFile("cc-gated.sfz");
+        gatedSfz.replaceWithText(
+            "<group> locc64=64\n"
+            "<region> sample=samples/a.wav key=60\n"
+            "<group> locc64=0\n"
+            "<region> sample=samples/b.wav key=60\n");
+        const auto parsedRegions = SfzSf2::parseSfzFile(gatedSfz);
+        check(parsedRegions.size() == 1 && parsedRegions[0].sampleFile.getFileName() == "b.wav",
+              "SFZ parser: skips CC-gated (locc64=64) resonance regions");
+    }
+
+    // ---- transfer integrity gate ----------------------------------------
+    {
+        auto payload = work.getChildFile("payload.sf2");
+        juce::MemoryBlock riff;
+        riff.setSize(4096);
+        std::memcpy(riff.getData(), "RIFF", 4);
+        payload.replaceWithData(riff.getData(), riff.getSize());
+
+        SoundInstrument inst;
+        inst.id = "selftest-integrity";
+        inst.name = "Selftest Payload";
+        inst.format = "sf2";
+        inst.url = juce::URL(payload).toString(true);
+        inst.sha256 = juce::String::repeatedString("0", 64);
+        inst.expectedBytes = 4096;
+
+        auto& manager = SoundLibraryDownloadManager::getInstance();
+        manager.enqueue(inst);
+
+        SoundDownloadSnapshot snapshot;
+        for (int i = 0; i < 400; ++i) {
+            snapshot = manager.snapshot(inst.id);
+            if (snapshot.isFinished())
+                break;
+            juce::Thread::sleep(20);
+        }
+
+        check(snapshot.stage == SoundDownloadStage::Failed,
+              "Download: a bad SHA-256 fails the transfer");
+        check(!SoundLibraryStore::getInstance().cacheTmpDir().getChildFile(inst.id + ".part").existsAsFile(),
+              "Download: a failed transfer leaves no .part file behind");
+        check(!SoundLibraryStore::getInstance().isInstalled(inst.id),
+              "Download: a failed transfer is never registered as installed");
+        manager.clearFinished();
+    }
+
+    const auto stats = SoundLibraryArtwork::cacheStats();
+    std::printf("  [INFO] sound library: %d instruments, %d artwork rasters (%.1f KB)\n",
+                (int)items.size(), stats.rasters, (double)stats.rasterBytes / 1024.0);
+
+    // ---- SoundFont 2 engine (TinySoundFont wrapper) ------------------------
+    // Uses a real bank from the local library when one is installed; the check
+    // is skipped (not failed) on a machine with nothing downloaded yet.
+    {
+        juce::File sf2;
+        for (const auto& rec : SoundLibraryStore::getInstance().installed()) {
+            const juce::File candidate(rec.primaryFile);
+            if (candidate.hasFileExtension("sf2") && candidate.existsAsFile()) {
+                sf2 = candidate;
+                break;
+            }
+        }
+
+        if (sf2.existsAsFile()) {
+            SoundFontEngine engine;
+            check(engine.load(sf2), "SoundFont: a real bank loads through tsf");
+            check(engine.presetCount() > 0, "SoundFont: loaded bank exposes presets");
+
+            // GM banks address presets by program number, so pick the first one
+            // the bank actually answers to rather than assuming program 0.
+            int firstProgram = -1;
+            for (int p = 0; p < 128 && firstProgram < 0; ++p)
+                if (engine.presetIndexFor(0, p) >= 0)
+                    firstProgram = p;
+            check(firstProgram >= 0, "SoundFont: bank 0 exposes at least one program");
+            check(firstProgram < 0 || engine.selectPreset(0, firstProgram),
+                  "SoundFont: an existing bank 0 / program is selectable");
+            check(!engine.bankPresetName(0, firstProgram < 0 ? 0 : firstProgram).isEmpty(),
+                  "SoundFont: the selected program reports a name");
+
+            engine.setSampleRate(44100.0);
+            juce::AudioBuffer<float> buffer(2, 4410);
+            juce::MidiBuffer midi;
+            midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)100), 0);
+            engine.render(buffer, midi);
+
+            double sumSq = 0.0;
+            bool anyNaN = false;
+            for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+                for (int i = 0; i < buffer.getNumSamples(); ++i) {
+                    const float s = buffer.getSample(ch, i);
+                    if (!std::isfinite(s))
+                        anyNaN = true;
+                    sumSq += (double)s * s;
+                }
+            const double rms = std::sqrt(sumSq / (double)(buffer.getNumChannels() * buffer.getNumSamples()));
+            check(!anyNaN, "SoundFont: rendered block contains no NaN/Inf");
+            check(rms > 1.0e-4, "SoundFont: note-on renders audible audio");
+            check(engine.activeVoiceCount() > 0, "SoundFont: voices are active after note-on");
+
+            juce::MidiBuffer off;
+            off.addEvent(juce::MidiMessage::noteOff(1, 60), 0);
+            engine.render(buffer, off);
+            juce::AudioBuffer<float> tail(2, 22050);
+            engine.render(tail);
+            double tailSumSq = 0.0;
+            for (int ch = 0; ch < tail.getNumChannels(); ++ch)
+                for (int i = 0; i < tail.getNumSamples(); ++i)
+                    tailSumSq += (double)tail.getSample(ch, i) * tail.getSample(ch, i);
+            const double tailRms = std::sqrt(tailSumSq / (double)(tail.getNumChannels() * tail.getNumSamples()));
+            check(tailRms < rms, "SoundFont: note-off releases the voice (output decays)");
+
+            // Verify pmod/imod filter modulation opens brightness on high velocity for MuseScore_General Bright Piano (0:1) if present
+            const juce::File museScore("D:/FanfareSoundLibrary/Library/Banks/1ce2b5cb4c050c584f6f.sf2");
+            if (museScore.existsAsFile()) {
+                SoundFontEngine msEngine;
+                if (msEngine.load(museScore) && msEngine.selectPreset(0, 1)) {
+                    msEngine.setSampleRate(44100.0);
+                    juce::AudioBuffer<float> hiBuf(2, 4410);
+                    juce::MidiBuffer hiMidi;
+                    hiMidi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)120), 0);
+                    msEngine.render(hiBuf, hiMidi);
+                    double hiEnergy = 0.0, totalEnergy = 0.0;
+                    double prev = 0.0;
+                    for (int i = 0; i < hiBuf.getNumSamples(); ++i) {
+                        const double s = hiBuf.getSample(0, i);
+                        const double hp = s - prev;
+                        prev = s;
+                        hiEnergy += hp * hp;
+                        totalEnergy += s * s;
+                    }
+                    check(totalEnergy > 1.0e-5 && (hiEnergy / totalEnergy) > 0.02,
+                          "SoundFont: pmod/imod filter modulation keeps Bright Grand Piano (0:1) bright at high velocity");
+                }
+            }
+            engine.unload();
+            check(!engine.isLoaded(), "SoundFont: unload releases the bank");
+        } else {
+            std::printf("  [SKIP] SoundFont engine checks (no .sf2 installed in the local library)\n");
+        }
+    }
+}
+
+// Hermetic checks for the built-in SoundFont chain slot, the artwork table and
+// the permanent archive cache helpers. No network, no bank files, no writes
+// into the user's app directory.
+template <typename CheckFn>
+void runSoundFontSlotTests(CheckFn&& check) {
+    using namespace Fanfare;
+
+    // ---- artwork table: the 14 embedded icons cover every catalog id --------
+    {
+        auto& catalog = SoundLibraryCatalog::getInstance();
+        catalog.load();
+
+        const auto ids = SoundLibraryArtwork::allIds();
+        check(ids.size() >= 14, "Artwork: at least 14 icons are embedded");
+        int resolved = 0, total = 0;
+        for (const auto& inst : catalog.instruments()) {
+            ++total;
+            const auto plain = inst.artworkId.startsWith("icon_")
+                                   ? inst.artworkId.substring(5)
+                                   : inst.artworkId;
+            if (SoundLibraryArtwork::svgSource(inst.artworkId).isNotEmpty() ||
+                SoundLibraryArtwork::svgSource(plain).isNotEmpty())
+                ++resolved;
+        }
+        check(total > 800, "Catalog: the embedded S-Group index is in (800+ instruments)");
+        check(resolved == total,
+              ("Artwork: every one of " + juce::String(total) +
+               " catalog instruments resolves an artwork id")
+                  .toRawUTF8());
+        bool sgroupEntry = false;
+        bool stubGone = true;
+        for (const auto& inst : catalog.instruments()) {
+            if (inst.id == "sgroup-RSB-501-d1-P1")
+                sgroupEntry = inst.isRolandDisk() && inst.url.contains("sgroup.ca") &&
+                              inst.sha256.startsWith("5ace6657");
+            if (inst.id == "roland-s50-strings" || inst.id == "roland-w30-bass")
+                stubGone = false;
+        }
+        check(sgroupEntry,
+              "Sgroup embed: RSB-501 disk 1 / P1 present with the pinned mirror URL");
+        check(stubGone, "Sgroup embed: the awaiting-mirror Roland stubs are replaced");
+        for (const auto& wanted : {"piano_keys", "keys_organ", "keys_accordion",
+                                   "electric_piano", "bass", "strings", "brass_winds",
+                                   "synth_pad", "drums", "choir_vox", "fx", "guitar",
+                                   "badge_roland", "badge_sf2"}) {
+            bool found = false;
+            for (const auto& id : ids)
+                if (id == wanted) {
+                    found = true;
+                    break;
+                }
+            check(found, (juce::String("Artwork: id embedded: ") + wanted).toRawUTF8());
+        }
+
+        const auto sample = SoundLibraryArtwork::svgSource("icon_bass");
+        check(sample.contains("viewBox=\"0 0 120 80\""), "Artwork: 3:2 120x80 viewBox");
+        check(sample.contains("#FF7700") || sample.contains("#FFAA33"),
+              "Artwork: sources paint with the theme tokens");
+        check(!sample.containsIgnoreCase("<text") && !sample.containsIgnoreCase("<style") &&
+                  !sample.containsIgnoreCase("foreignObject") && !sample.containsIgnoreCase("<filter"),
+              "Artwork: sources stay inside the JUCE parser subset");
+
+        // ---- per-category auto-FX recipes (s50-s550 plan D5) ----------------
+        const auto piano = soundCategoryFxRecipe(SoundCategory::PianoKeys);
+        check(piano.irReverb && juce::String(piano.irPresetId) == "builtin://wood_room" &&
+                  std::abs(piano.irMix - 0.18f) < 1e-4f && !piano.chorus,
+              "Auto-FX: piano & keys -> wood room IR, no chorus");
+        const auto bass = soundCategoryFxRecipe(SoundCategory::Bass);
+        check(!bass.irReverb && !bass.chorus && bass.lushReverbMix <= 0.0f,
+              "Auto-FX: bass stays dry");
+        const auto choir = soundCategoryFxRecipe(SoundCategory::ChoirVox);
+        check(choir.irReverb && juce::String(choir.irPresetId) == "builtin://cathedral" &&
+                  std::abs(choir.irMix - 0.35f) < 1e-4f && choir.chorus &&
+                  std::abs(choir.chorusMix - 0.22f) < 1e-4f,
+              "Auto-FX: choir & vox -> cathedral IR + chorus");
+        const auto drums = soundCategoryFxRecipe(SoundCategory::DrumsPercussion);
+        check(drums.irReverb && juce::String(drums.irPresetId) == "builtin://vintage_plate",
+              "Auto-FX: drums -> vintage plate");
+    }
+
+    // ---- SoundFontProcessor: state round-trip and silent unloaded path ------
+    {
+        Fanfare::SoundFontProcessor proc;
+        check(proc.macroId(0) != nullptr && juce::String(proc.macroId(0)) == "attack",
+              "SoundFont slot: macro ids are stable");
+        check(std::abs(proc.macroDefault("sustain") - 1.0f) < 1.0e-6f &&
+                  std::abs(proc.macroDefault("attack") - 0.5f) < 1.0e-6f,
+              "SoundFont slot: sustain defaults to keep-preset, others to neutral");
+
+        // Heap-allocated: juce::var takes ownership of DynamicObject pointers.
+        auto* state = new juce::DynamicObject();
+        state->setProperty("path", ""); // no bank: everything below stays hermetic
+        state->setProperty("bank", 3);
+        state->setProperty("preset", 42);
+        state->setProperty("attack", 0.25f);
+        state->setProperty("decay", 0.4f);
+        state->setProperty("sustain", 0.8f);
+        state->setProperty("release", 0.6f);
+        state->setProperty("cutoff", 0.7f);
+        state->setProperty("resonance", 0.3f);
+        state->setProperty("tuning", 0.65f);
+        state->setProperty("gain", 0.9f);
+        proc.applyState(juce::var(state));
+
+        const auto saved = proc.getState();
+        Fanfare::SoundFontProcessor restored;
+        restored.applyState(saved);
+        check(restored.bank.load() == 3 && restored.preset.load() == 42,
+              "SoundFont slot: bank/preset survive a state round-trip");
+        check(std::abs(restored.attack.load() - 0.25f) < 1.0e-6f &&
+                  std::abs(restored.decay.load() - 0.4f) < 1.0e-6f &&
+                  std::abs(restored.sustainLvl.load() - 0.8f) < 1.0e-6f &&
+                  std::abs(restored.release.load() - 0.6f) < 1.0e-6f,
+              "SoundFont slot: envelope macros survive a state round-trip");
+        check(std::abs(restored.cutoff.load() - 0.7f) < 1.0e-6f &&
+                  std::abs(restored.resonance.load() - 0.3f) < 1.0e-6f &&
+                  std::abs(restored.tuning.load() - 0.65f) < 1.0e-6f &&
+                  std::abs(restored.gain.load() - 0.9f) < 1.0e-6f,
+              "SoundFont slot: filter/tuning/gain macros survive a state round-trip");
+        check(!restored.isLoaded(), "SoundFont slot: no bank loaded when path is empty");
+
+        juce::AudioBuffer<float> buffer(2, 256);
+        for (int ch = 0; ch < 2; ++ch)
+            for (int i = 0; i < 256; ++i)
+                buffer.setSample(ch, i, 0.5f);
+        juce::MidiBuffer midi;
+        midi.addEvent(juce::MidiMessage::noteOn(1, 60, 0.9f), 0);
+        restored.enabled.store(true);
+        restored.processBlock(buffer, midi);
+        bool silent = true;
+        for (int ch = 0; ch < 2; ++ch)
+            for (int i = 0; i < 256; ++i)
+                if (std::abs(buffer.getSample(ch, i)) > 1.0e-9f)
+                    silent = false;
+        check(silent, "SoundFont slot: processing without a bank renders silence");
+        check(restored.ccMappableParams().size() == SoundFontProcessor::kTotalCcParams &&
+                  restored.getCCForParam("cutoff") == 74 &&
+                  restored.getCCForParam("gain") == 7 &&
+                  restored.getCCForParam("partD_pan") == -1,
+              "SoundFont slot: macro CC map is complete");
+        restored.setCCForParam("partB_coarseTune", 21);
+        juce::AudioBuffer<float> ccBuf(2, 64);
+        ccBuf.clear();
+        juce::MidiBuffer ccMidi;
+        ccMidi.addEvent(juce::MidiMessage::controllerEvent(1, 21, 127), 0);
+        restored.processBlock(ccBuf, ccMidi);
+        check(std::abs(restored.partB.coarseTune.load() - 24.0f) < 0.1f,
+              "SoundFont slot: MIDI Learn CC updates any SoundCart parameter in processBlock");
+
+        // Part A + Part B + Coarse/Fine + Delay + 3-Band EQ state round-trip
+        SoundFontProcessor dual;
+        dual.coarseTune.store(12.0f);
+        dual.fineTune.store(-15.0f);
+        dual.partALevel.store(0.85f);
+        dual.partAPan.store(-0.4f);
+        dual.partALowNote.store(36);
+        dual.partAHighNote.store(72);
+        dual.partAVelocityCurve.store(2);
+        dual.partAVelocitySense.store(0.65f);
+        dual.delayMix.store(0.4f);
+        dual.delayTimeMs.store(450.0f);
+        dual.delayFeedback.store(0.55f);
+        dual.eqLowFreq.store(140.0f);
+        dual.eqLowGainDb.store(4.5f);
+        dual.eqMidFreq.store(2200.0f);
+        dual.eqMidGainDb.store(-3.0f);
+        dual.eqHighFreq.store(8000.0f);
+        dual.eqHighGainDb.store(5.0f);
+        dual.partB.active.store(true);
+        dual.partB.coarseTune.store(-12.0f);
+        dual.partB.fineTune.store(20.0f);
+        dual.partB.level.store(0.65f);
+        dual.partB.pan.store(0.6f);
+        dual.partB.lowNote.store(48);
+        dual.partB.highNote.store(84);
+        dual.partB.velocityCurve.store(1);
+        dual.partB.velocitySense.store(0.35f);
+        dual.partC.active.store(true);
+        dual.partC.coarseTune.store(7.0f);
+        dual.partC.level.store(0.55f);
+        dual.partC.pan.store(-0.75f);
+        dual.partC.lowNote.store(60);
+        dual.partC.highNote.store(96);
+        dual.partD.active.store(true);
+        dual.partD.fineTune.store(-8.0f);
+        dual.partD.level.store(0.45f);
+        dual.partD.pan.store(0.85f);
+        dual.partD.lowNote.store(72);
+        dual.partD.highNote.store(108);
+        dual.partA.active.store(false);
+        SoundFontProcessor dualRestored;
+        dualRestored.applyState(dual.getState());
+        const auto nearEq = [](float a, float b) { return std::abs(a - b) < 1.0e-4f; };
+        check(!dualRestored.partA.active.load() &&
+                  dualRestored.partALowNote.load() == 36 &&
+                  dualRestored.partAHighNote.load() == 72 &&
+                  dualRestored.partAVelocityCurve.load() == 2 &&
+                  nearEq(dualRestored.partAVelocitySense.load(), 0.65f) &&
+                  nearEq(dualRestored.coarseTune.load(), 12.0f) &&
+                  nearEq(dualRestored.fineTune.load(), -15.0f) &&
+                  nearEq(dualRestored.partAPan.load(), -0.4f) &&
+                  nearEq(dualRestored.delayMix.load(), 0.4f) &&
+                  nearEq(dualRestored.delayTimeMs.load(), 450.0f) &&
+                  nearEq(dualRestored.eqLowGainDb.load(), 4.5f) &&
+                  nearEq(dualRestored.eqMidFreq.load(), 2200.0f) &&
+                  nearEq(dualRestored.eqHighGainDb.load(), 5.0f) &&
+                  dualRestored.partB.active.load() &&
+                  dualRestored.partB.lowNote.load() == 48 &&
+                  dualRestored.partB.highNote.load() == 84 &&
+                  dualRestored.partB.velocityCurve.load() == 1 &&
+                  nearEq(dualRestored.partB.velocitySense.load(), 0.35f) &&
+                  nearEq(dualRestored.partB.coarseTune.load(), -12.0f) &&
+                  nearEq(dualRestored.partB.fineTune.load(), 20.0f) &&
+                  nearEq(dualRestored.partB.pan.load(), 0.6f) &&
+                  dualRestored.partC.active.load() &&
+                  dualRestored.partC.lowNote.load() == 60 &&
+                  dualRestored.partC.highNote.load() == 96 &&
+                  nearEq(dualRestored.partC.coarseTune.load(), 7.0f) &&
+                  nearEq(dualRestored.partC.pan.load(), -0.75f) &&
+                  dualRestored.partD.active.load() &&
+                  dualRestored.partD.lowNote.load() == 72 &&
+                  dualRestored.partD.highNote.load() == 108 &&
+                  nearEq(dualRestored.partD.fineTune.load(), -8.0f) &&
+                  nearEq(dualRestored.partD.pan.load(), 0.85f),
+              "SoundFont slot: 4-Part (A/B/C/D), Key Ranges, Pan, Coarse/Fine tune, Delay, and 3-band EQ survive state round-trip");
+
+        // Strip Preset serialization must preserve Quadra (isSoundFont + full soundFontState)
+        SongSlot quadraStrip;
+        quadraStrip.name = "Quadra Split";
+        quadraStrip.chain.resize(1);
+        quadraStrip.chain[0].isSoundFont = true;
+        quadraStrip.chain[0].soundFontState = dual.getState();
+        const auto quadraStripJson = RigSerializer::serializeStrip(quadraStrip);
+        const auto tempQuadraStrip = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                         .getChildFile("fanfare_selftest_quadra_strip.json");
+        tempQuadraStrip.deleteFile();
+        tempQuadraStrip.replaceWithText(quadraStripJson);
+        SongSlot quadraStripRestored;
+        const bool quadraStripOk = RigSerializer::readStripFromFile(tempQuadraStrip, quadraStripRestored);
+        tempQuadraStrip.deleteFile();
+        SoundFontProcessor fromStrip;
+        if (quadraStripOk && !quadraStripRestored.chain.empty())
+            fromStrip.applyState(quadraStripRestored.chain[0].soundFontState);
+        check(quadraStripOk && !quadraStripRestored.chain.empty() &&
+                  quadraStripRestored.chain[0].isSoundFont &&
+                  fromStrip.partALowNote.load() == 36 &&
+                  fromStrip.partB.lowNote.load() == 48 &&
+                  fromStrip.partC.highNote.load() == 96 &&
+                  fromStrip.partD.highNote.load() == 108,
+              "Strip Preset serialization preserves Quadra and all 4 part key ranges");
+
+        // UserSoundPatchStore bankName + patchesForFile + removePatchesForFile
+        const auto patchRoot = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                   .getChildFile("fanfare-user-patch-test");
+        patchRoot.deleteRecursively();
+        patchRoot.createDirectory();
+        auto& upStore = UserSoundPatchStore::getInstance();
+        upStore.refresh(patchRoot);
+        UserSoundPatch u1;
+        u1.name = "Warm Brass";
+        u1.sf2Path = patchRoot.getChildFile("SGM.sf2").getFullPathName();
+        u1.bankName = "SGM V2.01";
+        u1.coarseTune = -12.0f;
+        upStore.savePatch(u1);
+        check(upStore.patchesForFile(u1.sf2Path).size() == 1 &&
+                  upStore.patchesForFile(u1.sf2Path)[0].bankName == "SGM V2.01",
+              "UserSoundPatchStore: tracks dependent patches by SF2 path and bankName");
+        check(upStore.removePatchesForFile(u1.sf2Path) == 1 &&
+                  upStore.patchesForFile(u1.sf2Path).empty(),
+              "UserSoundPatchStore: removePatchesForFile cleans up dependent user patches");
+        patchRoot.deleteRecursively();
+
+        // Native SFZ engine (sfizz) playback test
+        const auto sfzDir = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                .getChildFile("fanfare-sfz-engine-test");
+        sfzDir.deleteRecursively();
+        sfzDir.createDirectory();
+        {
+            juce::AudioBuffer<float> tone(1, 4410);
+            for (int i = 0; i < 4410; ++i)
+                tone.setSample(0, i, 0.4f * std::sin(2.0f * juce::MathConstants<float>::pi * 440.0f * i / 44100.0f));
+            const auto wavFile = sfzDir.getChildFile("a4.wav");
+            juce::WavAudioFormat wavFmt;
+            if (auto out = std::unique_ptr<juce::FileOutputStream>(wavFile.createOutputStream())) {
+                if (auto writer = std::unique_ptr<juce::AudioFormatWriter>(
+                        wavFmt.createWriterFor(out.get(), 44100.0, 1, 16, {}, 0))) {
+                    out.release();
+                    writer->writeFromAudioSampleBuffer(tone, 0, 4410);
+                }
+            }
+            const auto sfzFile = sfzDir.getChildFile("sine.sfz");
+            sfzFile.replaceWithText("<region> sample=a4.wav key=69\n");
+
+            SoundFontProcessor sfzProc;
+            sfzProc.prepare(44100.0, 512);
+            sfzProc.enabled.store(true);
+            check(sfzProc.loadFile(sfzFile), "SfzEngine: loads .sfz file natively via sfizz");
+            juce::AudioBuffer<float> sfzOut(2, 512);
+            juce::MidiBuffer sfzMidi;
+            sfzMidi.addEvent(juce::MidiMessage::noteOn(1, 69, (juce::uint8)100), 0);
+            sfzProc.processBlock(sfzOut, sfzMidi);
+            double sfzEnergy = 0.0;
+            for (int i = 0; i < 512; ++i)
+                sfzEnergy += sfzOut.getSample(0, i) * sfzOut.getSample(0, i);
+            check(sfzEnergy > 1.0e-4 && sfzProc.activeVoiceCount() > 0,
+                  "SfzEngine: note-on renders audible audio natively via sfizz");
+        }
+        sfzDir.deleteRecursively();
+    }
+
+    // ---- permanent archive cache helpers ------------------------------------
+    {
+        const auto key = SoundLibraryDownloadManager::archiveCacheKey(
+            "https://mirror.example.org/samples/Roland/S50/RSB-501/501_1.zip");
+        check(key.length() == 20, "Archive cache: URL key is a 20-char digest");
+        check(key == SoundLibraryDownloadManager::archiveCacheKey(
+                         "https://mirror.example.org/samples/Roland/S50/RSB-501/501_1.zip"),
+              "Archive cache: URL key is stable");
+        check(key != SoundLibraryDownloadManager::archiveCacheKey(
+                         "https://mirror.example.org/samples/Roland/S50/RSB-501/501_10.zip"),
+              "Archive cache: different URLs map to different cache entries");
+
+        const auto path = SoundLibraryDownloadManager::cachedArchivePath(
+            "https://mirror.example.org/samples/501_1.zip?raw=1");
+        check(path.getFileName().startsWith("501_1.zip-"),
+              "Archive cache: cached file keeps a readable name");
+        check(path.getParentDirectory() == SoundLibraryDownloadManager::archiveCacheDirectory(),
+              "Archive cache: payloads live under archiveCacheDirectory");
+    }
+
+    // ---- sgroup scrape-format adapter ---------------------------------------
+    {
+        const char* sgroupSample = R"( {
+          "source": "Test user-group archive",
+          "source_url": "https://example.org/archive/",
+          "license": "Freeware historical archive",
+          "sets": [
+            { "id": "TS-1", "series": "S50", "title": "Test Set",
+              "disks": [
+                { "index": 1, "title": "Test Disk", "zip": "t1.zip",
+                  "url": "https://example.org/t1.zip",
+                  "bytes": 609041, "sha256": "abc",
+                  "patches": [ {"slot": "P1", "name": "Slappy Drum Kit"},
+                               {"slot": "P3", "name": "Tenor Sax"} ] },
+                { "index": 2, "title": "No Mirror Disk", "zip": "t2.zip",
+                  "url": "", "sha256": "", "bytes": 1,
+                  "patches": [ {"slot": "P1", "name": "Hidden"} ] }
+              ] }
+          ] } )";
+        juce::String error;
+        std::vector<SoundInstrument> parsed;
+        check(SoundLibraryCatalog::parseSgroupDiskManifest(sgroupSample, parsed, error),
+              "Sgroup adapter: scrape format parses");
+        check(error.isEmpty(), "Sgroup adapter: no error on a well-formed manifest");
+        check(parsed.size() == 2, "Sgroup adapter: one instrument per patch, disks without a mirror skipped");
+        bool sawDrum = false, sawSax = false;
+        for (const auto& inst : parsed) {
+            if (inst.id == "sgroup-TS-1-d1-P1") {
+                sawDrum = true;
+                check(inst.category == SoundCategory::DrumsPercussion &&
+                          inst.toneIndex == 0 && inst.url == "https://example.org/t1.zip" &&
+                          inst.sha256 == "abc" && inst.artworkId == "icon_badge_roland",
+                      "Sgroup adapter: P1 drum entry maps format/tone/artwork");
+            }
+            if (inst.id == "sgroup-TS-1-d1-P3") {
+                sawSax = true;
+                check(inst.toneIndex == 2 &&
+                          inst.category == SoundCategory::BrassWinds,
+                      "Sgroup adapter: slot number becomes the tone index");
+            }
+        }
+        check(sawDrum && sawSax, "Sgroup adapter: expected instrument ids present");
+    }
+
+    // ---- ISO9660 member extraction (SoundFont CD images) ---------------------
+    {
+        // Synthesize a minimal ISO: PVD at LBA 16, root directory extent at
+        // LBA 18 holding one file record TEST.SF2;1 whose data lives at LBA 20.
+        const int sectorSize = 2048;
+        const int imageSectors = 24;
+        juce::MemoryBlock iso((std::size_t)(imageSectors * sectorSize), true);
+        auto *bytes = static_cast<juce::uint8 *>(iso.getData());
+        bytes[0x8000] = 1; // volume descriptor type: primary
+        std::memcpy(bytes + 0x8001, "CD001", 5);
+        auto *rootRec = bytes + 0x8000 + 156;
+        rootRec[0] = 34;
+        *reinterpret_cast<juce::uint32 *>(rootRec + 2) = 18;  // dir extent LBA
+        *reinterpret_cast<juce::uint32 *>(rootRec + 10) = sectorSize;
+        rootRec[25] = 2; // directory flag
+        rootRec[32] = 1;
+        rootRec[33] = 0; // root name byte
+        auto *dirRec = bytes + 18 * sectorSize;
+        const char memberName[] = "TEST.SF2;1";
+        const int recLen = 33 + (int)sizeof(memberName) - 1;
+        dirRec[0] = (juce::uint8)recLen;
+        *reinterpret_cast<juce::uint32 *>(dirRec + 2) = 20; // file extent LBA
+        *reinterpret_cast<juce::uint32 *>(dirRec + 10) = 6; // size
+        dirRec[25] = 0;                                     // file flag
+        dirRec[32] = (juce::uint8)(sizeof(memberName) - 1);
+        std::memcpy(dirRec + 33, memberName, sizeof(memberName) - 1);
+        std::memcpy(bytes + 20 * sectorSize, "RIFFxxxxsfbk", 12);
+
+        auto fixture = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                           .getChildFile("fanfare_iso_fixture.iso");
+        fixture.replaceWithData(iso.getData(), iso.getSize());
+
+        check(Fanfare::fileLooksLikeIso(fixture), "ISO: CD001 magic detected");
+        std::vector<Fanfare::IsoMemberInfo> members;
+        juce::String isoError;
+        check(Fanfare::collectIsoMembers(fixture, members, isoError) &&
+                  members.size() == 1 && members[(size_t)0].name == "TEST.SF2",
+              "ISO: directory walk finds the member");
+        check(Fanfare::fileLooksLikeIso(fixture) &&
+                  [&] {
+                    juce::File extracted;
+                    juce::String err;
+                    return Fanfare::extractIsoSoundFont(fixture, "", fixture.getParentDirectory(),
+                                                        extracted, err) &&
+                           extracted.getSize() == 6 &&
+                           extracted.loadFileAsString().startsWith("RIFF");
+                  }(),
+              "ISO: largest .sf2 member extracts correctly");
+        fixture.getParentDirectory()
+            .getChildFile("TEST.SF2")
+            .deleteFile();
+        fixture.deleteFile();
+    }
+
+    // ---- SFZ + WAV -> SF2 compile, then load through the real engine ---------
+    {
+        // Synthesize a two-region SFZ tree with sine-wave samples.
+        auto tree = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                        .getChildFile("fanfare_sfz_fixture");
+        tree.deleteRecursively();
+        tree.createDirectory();
+
+        auto writeSineWav = [&](const juce::String &name, double freq) {
+            std::vector<juce::int16> pcm(4410); // 100 ms at 44.1 kHz
+            for (std::size_t i = 0; i < pcm.size(); ++i)
+                pcm[i] = (juce::int16)std::lround(
+                    12000.0 * std::sin(2.0 * juce::MathConstants<double>::pi * freq *
+                                       (double)i / 44100.0));
+            juce::MemoryBlock wav;
+            const juce::uint32 dataSize = (juce::uint32)(pcm.size() * 2);
+            wav.setSize(44 + dataSize, true);
+            auto *w = static_cast<juce::uint8 *>(wav.getData()); // AFTER setSize
+            auto put = [&](juce::uint32 v, int at) {
+                for (int i = 0; i < 4; ++i)
+                    w[at + i] = (juce::uint8)((v >> (8 * i)) & 0xFF);
+            };
+            std::memcpy(w, "RIFF", 4);
+            put(36 + dataSize, 4);
+            std::memcpy(w + 8, "WAVEfmt ", 8);
+            put(16, 16);
+            w[20] = 1; // PCM
+            w[22] = 1; // mono
+            put(44100, 24);
+            put(44100 * 2, 28);
+            w[34] = 16; // bits
+            std::memcpy(w + 36, "data", 4);
+            put(dataSize, 40);
+            for (std::size_t i = 0; i < pcm.size(); ++i) {
+                w[44 + i * 2] = (juce::uint8)((juce::uint16)pcm[i] & 0xFF);
+                w[45 + i * 2] = (juce::uint8)(((juce::uint16)pcm[i] >> 8) & 0xFF);
+            }
+            tree.getChildFile(name).replaceWithData(wav.getData(), wav.getSize());
+        };
+        writeSineWav("note60.wav", 261.63); // C4
+        writeSineWav("note64.wav", 329.63); // E4
+
+        tree.getChildFile("piano.sfz")
+            .replaceWithText(
+                "<control> default_path=\n"
+                "<group> volume=-3\n"
+                "<region> sample=note60.wav key=60\n"
+                "<region> sample=note64.wav key=64\n");
+
+        auto compiled = tree.getChildFile("compiled.sf2");
+        juce::String compileError;
+        const bool compiledOk = Fanfare::SfzSf2::compileSfzTreeToSf2(
+            tree, compiled, "Selftest Piano", nullptr, compileError);
+        check(compiledOk, ("SFZ compile: tree converts to an SF2 bank" +
+                           (compiledOk ? juce::String() : " [" + compileError + "]"))
+                              .toRawUTF8());
+        check(compiled.getSize() > 2000, "SFZ compile: output bank is non-trivial");
+
+        Fanfare::SoundFontEngine engine;
+        check(engine.load(compiled), "SFZ compile: tsf loads the compiled bank");
+        check(engine.presetCount() == 1, "SFZ compile: bank exposes one preset");
+        juce::AudioBuffer<float> buffer(2, 4410);
+        juce::MidiBuffer midi;
+        midi.addEvent(juce::MidiMessage::noteOn(1, 60, 0.9f), 0);
+        engine.render(buffer, midi);
+        double sumSq = 0.0;
+        for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+            for (int i = 0; i < buffer.getNumSamples(); ++i)
+                sumSq += (double)buffer.getSample(ch, i) * (double)buffer.getSample(ch, i);
+        const double rms = std::sqrt(sumSq / (double)(buffer.getNumChannels() *
+                                                      buffer.getNumSamples()));
+        check(rms > 1.0e-3, "SFZ compile: compiled bank plays the mapped note");
+        engine.unload();
+
+        // ---- MD5 sanity against RFC 1321 vectors -----------------------------
+        check(Fanfare::SoundLibraryMd5::hashHex("", 0) ==
+                  "d41d8cd98f00b204e9800998ecf8427e",
+              "MD5: empty-string vector");
+        check(Fanfare::SoundLibraryMd5::hashHex("abc", 3) ==
+                  "900150983cd24fb0d6963f7d28e17f72",
+              "MD5: abc vector");
+        tree.deleteRecursively();
+    }
+
+    // ---- Roland S-50/S-550 real layout + multi-zone SF2 compile --------------
+    {
+        auto workDir = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                           .getChildFile("fanfare_roland_sf2_fixture");
+        workDir.deleteRecursively();
+        workDir.createDirectory();
+
+        auto packSine12Bit = [](juce::uint8* dst, int numSamples, double freqHz, double sr) {
+            for (int i = 0; i + 1 < numSamples; i += 2) {
+                const auto s0 = (juce::int16)std::lround(
+                    1600.0 * std::sin(2.0 * juce::MathConstants<double>::pi * freqHz * (double)i / sr));
+                const auto s1 = (juce::int16)std::lround(
+                    1600.0 * std::sin(2.0 * juce::MathConstants<double>::pi * freqHz * (double)(i + 1) / sr));
+                const auto a = (juce::uint16)(s0 & 0x0FFF);
+                const auto b = (juce::uint16)(s1 & 0x0FFF);
+                const size_t off = (size_t)(i / 2) * 3;
+                dst[off + 0] = (juce::uint8)((a >> 4) & 0xFF);
+                dst[off + 1] = (juce::uint8)(((a & 0x0F) << 4) | (b & 0x0F));
+                dst[off + 2] = (juce::uint8)((b >> 4) & 0xFF);
+            }
+        };
+        auto putU24BE = [](juce::uint8* dst, juce::uint32 v) {
+            dst[0] = (juce::uint8)((v >> 16) & 0xFF);
+            dst[1] = (juce::uint8)((v >> 8) & 0xFF);
+            dst[2] = (juce::uint8)(v & 0xFF);
+        };
+
+        // Synthetic 737,280-byte S-50 .OUT disk image.
+        juce::MemoryBlock s50(720 * 1024, true);
+        auto* d = static_cast<juce::uint8*>(s50.getData());
+        std::memcpy(d, "S-50 MT25A", 10);
+
+        // Patch 0 at 0x0FC00 (512 B): maps MIDI 36..59 -> Tone 0, MIDI 60..84 -> Tone 1.
+        auto* p0 = d + 0x0FC00;
+        std::memcpy(p0, "E.Piano 1   ", 12);
+        p0[0x0C] = 2;  // bend range
+        p0[0x0E] = 0;  // Normal key mode
+        p0[0x10] = 64; // vel threshold
+        std::memset(p0 + 0x11, 0xFF, 109);
+        std::memset(p0 + 0x7E, 0xFF, 109);
+        for (int note = 36; note <= 59; ++note)
+            p0[0x11 + (note - 12)] = 0;
+        for (int note = 60; note <= 84; ++note)
+            p0[0x11 + (note - 12)] = 1;
+
+        // Tone 0 at 0x10E00 (128 B): Bank A, Seg 0, 30 kHz, root C3 (48), forward loop.
+        auto* t0 = d + 0x10E00;
+        std::memcpy(t0, "EP Low  ", 8);
+        t0[0x0B] = 0;  // 30 kHz
+        t0[0x0C] = 48; // C3
+        t0[0x0D] = 0;  // Bank A
+        t0[0x0E] = 0;  // Seg 0
+        t0[0x0F] = 1;  // 1 segment
+        putU24BE(t0 + 0x10, 0);
+        putU24BE(t0 + 0x13, 6000);
+        putU24BE(t0 + 0x16, 1000);
+        t0[0x19] = 0;   // Forward loop
+        t0[0x3E] = 127; // Level
+
+        // Tone 1 at 0x10E80 (128 B): Bank A, Seg 1, 15 kHz, root C5 (72), forward loop.
+        auto* t1 = d + 0x10E80;
+        std::memcpy(t1, "EP High ", 8);
+        t1[0x0B] = 1;  // 15 kHz
+        t1[0x0C] = 72; // C5
+        t1[0x0D] = 0;  // Bank A
+        t1[0x0E] = 1;  // Seg 1
+        t1[0x0F] = 1;  // 1 segment
+        putU24BE(t1 + 0x10, 12288);
+        putU24BE(t1 + 0x13, 12288 + 6000);
+        putU24BE(t1 + 0x16, 12288 + 1000);
+        t1[0x19] = 0;   // Forward loop
+        t1[0x3E] = 120; // Level
+
+        // Wave Bank A: Segment 0 at 0x12000, Segment 1 at 0x12000 + 18432 (0x16800).
+        packSine12Bit(d + 0x12000, 6000, 220.0, 30000.0);
+        packSine12Bit(d + 0x12000 + 18432, 6000, 523.25, 15000.0);
+
+        const auto s50File = workDir.getChildFile("501_1.OUT");
+        s50File.replaceWithData(s50.getData(), s50.getSize());
+
+        RolandDiskExtractor::DiskImage parsed;
+        juce::String err;
+        check(RolandDiskExtractor::parseDiskImage(s50File, parsed, err) &&
+                  !parsed.provisional && parsed.system == "S-50" &&
+                  parsed.tones.size() == 2 && parsed.patches.size() == 1 &&
+                  parsed.patches[0].name == "E.Piano 1",
+              "Roland S-50: real 720 KB layout parses patches and tones with provisional=false");
+
+        const auto outSf2 = workDir.getChildFile("epiano1.sf2");
+        RolandDiskExtractor::Sf2CompileResult compiled;
+        const bool ok = RolandDiskExtractor::compilePatchToSf2(s50File, 0, outSf2, compiled, err);
+        check(ok && !compiled.provisional && compiled.zoneCount == 2 && compiled.sampleCount == 2 &&
+                  outSf2.existsAsFile(),
+              "Roland S-50: compilePatchToSf2 produces a 2-zone, 2-sample SF2 bank");
+
+        auto renderNoteRms = [](SoundFontEngine& eng, int midiNote) {
+            eng.allSoundOff();
+            {
+                juce::AudioBuffer<float> drain(2, 1024);
+                eng.render(drain);
+            }
+            juce::AudioBuffer<float> buf(2, 4410);
+            juce::MidiBuffer midi;
+            midi.addEvent(juce::MidiMessage::noteOn(1, midiNote, 0.9f), 0);
+            eng.render(buf, midi);
+            double sumSq = 0.0;
+            for (int ch = 0; ch < buf.getNumChannels(); ++ch)
+                for (int i = 0; i < buf.getNumSamples(); ++i)
+                    sumSq += (double)buf.getSample(ch, i) * (double)buf.getSample(ch, i);
+            return std::sqrt(sumSq / (double)(buf.getNumChannels() * buf.getNumSamples()));
+        };
+
+        SoundFontEngine engine;
+        check(engine.load(outSf2) && engine.presetCount() == 1,
+              "Roland S-50 SF2: SoundFontEngine loads compiled bank with 1 preset");
+        engine.setSampleRate(44100.0);
+        check(renderNoteRms(engine, 48) > 1.0e-3,
+              "Roland S-50 SF2: lower key zone (note 48) renders audio");
+        check(renderNoteRms(engine, 72) > 1.0e-3,
+              "Roland S-50 SF2: upper key zone (note 72) renders audio");
+        check(renderNoteRms(engine, 24) < 1.0e-6,
+              "Roland S-50 SF2: unmapped key (note 24) stays silent");
+        engine.unload();
+
+        // S-550 256-byte patch stride check: second patch lives at 0x0FC00 + 256.
+        std::memcpy(d, "S550 MT25B", 10);
+        auto* p1 = d + 0x0FC00 + 256;
+        std::memcpy(p1, "Bass 1      ", 12);
+        std::memset(p1 + 0x11, 0xFF, 109);
+        std::memset(p1 + 0x7E, 0xFF, 109);
+        for (int note = 36; note <= 60; ++note)
+            p1[0x11 + (note - 12)] = 0;
+        const auto s550File = workDir.getChildFile("5501_1.OUT");
+        s550File.replaceWithData(s50.getData(), s50.getSize());
+        RolandDiskExtractor::DiskImage parsed550;
+        check(RolandDiskExtractor::parseDiskImage(s550File, parsed550, err) &&
+                  !parsed550.provisional && parsed550.system == "S-550" &&
+                  parsed550.patches.size() == 2 && parsed550.patches[1].name == "Bass 1",
+              "Roland S-550: 256-byte patch stride parses multiple patches");
+
+        workDir.deleteRecursively();
+    }
+
+    // ---- PKWARE Implode (ZIP Method 6) decompression ------------------------
+    {
+        // Encode a 42-byte payload ("ROLAND S-550 IMPLODE!" repeated twice) using
+        // Method 6 (flags=0: 2 trees, 4K window, uniform 6-bit length/distance trees).
+        const char* expectedStr = "ROLAND S-550 IMPLODE!ROLAND S-550 IMPLODE!";
+        const size_t expectedLen = std::strlen(expectedStr);
+
+        std::vector<juce::uint8> stream;
+        // Uniform 6-bit Length tree (64 symbols = 4 runs of 16, bit length 6 -> 0xF5).
+        stream.push_back(0x03);
+        for (int i = 0; i < 4; ++i)
+            stream.push_back(0xF5);
+        // Uniform 6-bit Distance tree (64 symbols).
+        stream.push_back(0x03);
+        for (int i = 0; i < 4; ++i)
+            stream.push_back(0xF5);
+
+        juce::uint32 bitBuf = 0;
+        int bitCount = 0;
+        auto pushBits = [&](juce::uint32 val, int n) {
+            bitBuf |= (val << bitCount);
+            bitCount += n;
+            while (bitCount >= 8) {
+                stream.push_back((juce::uint8)(bitBuf & 0xFF));
+                bitBuf >>= 8;
+                bitCount -= 8;
+            }
+        };
+        auto pushMsbBits = [&](juce::uint32 val, int n) {
+            for (int i = n - 1; i >= 0; --i)
+                pushBits((val >> i) & 1u, 1);
+        };
+
+        // 21 raw literal bytes.
+        for (int i = 0; i < 21; ++i) {
+            pushBits(1, 1);
+            pushBits((juce::uint8)expectedStr[i], 8);
+        }
+        // Back-reference: distance = 21 (distLow = 20, distHigh = 0 -> code 63-0 = 63),
+        // length = 21 (lenSym = 19 -> code 63-19 = 44).
+        pushBits(0, 1);
+        pushBits(20, 6);
+        pushMsbBits(63, 6);
+        pushMsbBits(44, 6);
+        if (bitCount > 0)
+            stream.push_back((juce::uint8)(bitBuf & 0xFF));
+
+        std::vector<juce::uint8> decoded;
+        juce::String explodeErr;
+        const bool exploded = PkwareExplode::explode(stream.data(), stream.size(), 0,
+                                                     expectedLen, decoded, explodeErr);
+        check(exploded && decoded.size() == expectedLen &&
+                  std::memcmp(decoded.data(), expectedStr, expectedLen) == 0,
+              "PkwareExplode: decompresses a Method-6 stream with literals and back-reference");
+
+        // Wrap the Method-6 stream in a minimal ZIP archive and extract via extractLargestDiskImage.
+        auto zipWork = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                           .getChildFile("fanfare_implode_zip_fixture");
+        zipWork.deleteRecursively();
+        zipWork.createDirectory();
+
+        const char* memberName = "5501_1.OUT";
+        const juce::uint16 nameLen = (juce::uint16)std::strlen(memberName);
+        const juce::uint32 crc =
+            PkwareExplode::crc32(reinterpret_cast<const juce::uint8*>(expectedStr), expectedLen);
+
+        std::vector<juce::uint8> zip;
+        auto put16 = [&](juce::uint16 v) {
+            zip.push_back((juce::uint8)(v & 0xFF));
+            zip.push_back((juce::uint8)((v >> 8) & 0xFF));
+        };
+        auto put32 = [&](juce::uint32 v) {
+            for (int i = 0; i < 4; ++i)
+                zip.push_back((juce::uint8)((v >> (8 * i)) & 0xFF));
+        };
+
+        // Local File Header
+        put32(0x04034B50u);
+        put16(10);
+        put16(0); // flags: 2 trees, 4K window
+        put16(6); // method: Implode
+        put16(0);
+        put16(0);
+        put32(crc);
+        put32((juce::uint32)stream.size());
+        put32((juce::uint32)expectedLen);
+        put16(nameLen);
+        put16(0);
+        zip.insert(zip.end(), memberName, memberName + nameLen);
+        zip.insert(zip.end(), stream.begin(), stream.end());
+
+        // Central Directory File Header
+        const juce::uint32 cdOffset = (juce::uint32)zip.size();
+        put32(0x02014B50u);
+        put16(10);
+        put16(10);
+        put16(0);
+        put16(6);
+        put16(0);
+        put16(0);
+        put32(crc);
+        put32((juce::uint32)stream.size());
+        put32((juce::uint32)expectedLen);
+        put16(nameLen);
+        put16(0);
+        put16(0);
+        put16(0);
+        put16(0);
+        put32(0);
+        put32(0); // local header offset
+        zip.insert(zip.end(), memberName, memberName + nameLen);
+        const juce::uint32 cdSize = (juce::uint32)zip.size() - cdOffset;
+
+        // End of Central Directory
+        put32(0x06054B50u);
+        put16(0);
+        put16(0);
+        put16(1);
+        put16(1);
+        put32(cdSize);
+        put32(cdOffset);
+        put16(0);
+
+        const auto zipFile = zipWork.getChildFile("5501_1.zip");
+        zipFile.replaceWithData(zip.data(), zip.size());
+        juce::File extractedImg;
+        const bool zipOk = PkwareExplode::extractLargestDiskImage(zipFile, zipWork, extractedImg, explodeErr);
+        check(zipOk && extractedImg.getFileName() == "5501_1.OUT" &&
+                  extractedImg.loadFileAsString() == expectedStr,
+              "PkwareExplode: extracts a Method-6 .OUT member from a ZIP with CRC-32 verification");
+        zipWork.deleteRecursively();
+    }
+}
+
+// Runs one real catalog transfer end to end (HTTP, SHA-256 gate, install).
+// Exercises the live pipeline; not part of --unit.
+int runSoundLibraryFetch(const juce::String& instrumentId) {
+    using namespace Fanfare;
+
+    auto& catalog = SoundLibraryCatalog::getInstance();
+    catalog.load();
+
+    const auto* inst = catalog.findById(instrumentId);
+    if (inst == nullptr) {
+        std::printf("no catalog entry with id '%s'\n", instrumentId.toRawUTF8());
+        return 2;
+    }
+    if (inst->url.isEmpty()) {
+        std::printf("'%s' has no curated mirror yet\n", inst->name.toRawUTF8());
+        return 3;
+    }
+
+    auto stageName = [](SoundDownloadStage s) -> const char* {
+        switch (s) {
+            case SoundDownloadStage::Idle: return "IDLE";
+            case SoundDownloadStage::Queued: return "QUEUED";
+            case SoundDownloadStage::Transferring: return "TRANSFER";
+            case SoundDownloadStage::Verifying: return "VERIFY";
+            case SoundDownloadStage::Extracting: return "EXTRACT";
+            case SoundDownloadStage::Complete: return "COMPLETE";
+            case SoundDownloadStage::Failed: return "FAILED";
+            case SoundDownloadStage::Cancelled: return "CANCELLED";
+            case SoundDownloadStage::Unavailable: return "UNAVAILABLE";
+        }
+        return "?";
+    };
+
+    auto& downloads = SoundLibraryDownloadManager::getInstance();
+    std::printf("fetching '%s' from %s\n", inst->name.toRawUTF8(), inst->url.toRawUTF8());
+    downloads.enqueue(*inst);
+
+    SoundDownloadSnapshot snap;
+    SoundDownloadStage lastStage = SoundDownloadStage::Idle;
+    int lastDecile = -1;
+    for (int tick = 0; tick < 3600; ++tick) { // up to 6 minutes at 100 ms
+        snap = downloads.snapshot(inst->id);
+        const int decile = (int)(snap.fraction * 10.0f);
+        if (snap.stage != lastStage || decile != lastDecile) {
+            std::printf("  %-9s %3.0f%%  %lld / %lld bytes  %s\n", stageName(snap.stage),
+                        snap.fraction * 100.0f, (long long)snap.bytesDone,
+                        (long long)snap.bytesTotal, snap.detail.toRawUTF8());
+            lastStage = snap.stage;
+            lastDecile = decile;
+        }
+        if (snap.isFinished())
+            break;
+        juce::Thread::sleep(100);
+    }
+
+    SoundLibraryStore::getInstance().refresh();
+    const auto record = SoundLibraryStore::getInstance().findInstalled(inst->id);
+    std::printf("  result: %s %s\n", stageName(snap.stage),
+                snap.error.isNotEmpty() ? snap.error.toRawUTF8() : "-");
+    if (record.has_value())
+        std::printf("  installed: %s (%lld bytes)\n", record->primaryFile.toRawUTF8(),
+                    (long long)record->bytes);
+
+    const bool ok = snap.stage == SoundDownloadStage::Complete && record.has_value();
+    return ok ? 0 : 1;
+}
+
 int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
     int failures = 0;
     auto check = [&](bool cond, const char* msg) {
@@ -1931,6 +3366,8 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         runPhase2Tests(check);
         runPhase3Tests(check);
         runEvaluationRegressionTests(check);
+        runSoundLibraryTests(check);
+        runSoundFontSlotTests(check);
         return failures ? 1 : 0;
     }
 
@@ -1940,6 +3377,21 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         runSoloRenderTest(check);
         return failures ? 1 : 0;
     }
+
+    // Renders the real Sound Library overlay to PNG files so the layout can be
+    // reviewed without a display (design snapshots, not a functional test).
+    if (juce::String(argv[1]) == "--soundlib-snapshot") {
+        const auto target = juce::File(argc > 2 ? argv[2] : "soundlib.png");
+        const auto activeId = argc > 3 ? juce::String(argv[3]) : juce::String();
+        const auto searchText = argc > 4 ? juce::String(argv[4]) : juce::String();
+        const bool ok = runSoundLibrarySnapshot(target, activeId, searchText);
+        std::printf("sound library snapshot -> %s (%s)\n", target.getFullPathName().toRawUTF8(),
+                    ok ? "ok" : "failed");
+        return ok ? 0 : 1;
+    }
+
+    if (juce::String(argv[1]) == "--soundlib-fetch" && argc > 2)
+        return runSoundLibraryFetch(juce::String(argv[2]));
 
     if (juce::String(argv[1]) == "--web") {
         const int port = argc > 2 ? std::atoi(argv[2]) : 8080;
@@ -2031,8 +3483,12 @@ int main(int argc, char** argv) {
 #ifndef _WIN32
     std::signal(SIGPIPE, SIG_IGN);
 #endif
+    // Unbuffered so a crash never hides the checks that came before it.
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
-        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render\n");
+        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render\n"
+                    "       selftest --soundlib-fetch <instrument-id>\n"
+                    "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;
     }
 

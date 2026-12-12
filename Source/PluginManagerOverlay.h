@@ -21,7 +21,7 @@ namespace Fanfare {
 class PluginManagerOverlay : public juce::Component {
 public:
     PluginManagerOverlay(FanfareEngine& eng,
-                         std::function<void()> onTriggerScan,
+                         std::function<void(bool quickScan)> onTriggerScan,
                          std::function<void()> onCloseCb)
         : engine(eng),
           onScan(std::move(onTriggerScan)),
@@ -31,11 +31,21 @@ public:
         setWantsKeyboardFocus(true);
 
         // Header actions
+        quickScanBtn.setButtonText("Quick Scan");
+        setButtonRole(quickScanBtn, ButtonRole::Primary);
+        quickScanBtn.setTooltip("Scan only newly added plugins, skipping already-registered ones.");
+        quickScanBtn.onClick = [this] {
+            if (onScan)
+                onScan(true);
+        };
+        addAndMakeVisible(quickScanBtn);
+
         rescanBtn.setButtonText("Rescan Now");
-        setButtonRole(rescanBtn, ButtonRole::Primary);
+        setButtonRole(rescanBtn, ButtonRole::Standard);
+        rescanBtn.setTooltip("Full rescan of all plugin folders.");
         rescanBtn.onClick = [this] {
             if (onScan)
-                onScan();
+                onScan(false);
         };
         addAndMakeVisible(rescanBtn);
 
@@ -196,6 +206,8 @@ public:
         closeBtn.setBounds(hdr.removeFromRight(64));
         hdr.removeFromRight(8);
         rescanBtn.setBounds(hdr.removeFromRight(104));
+        hdr.removeFromRight(8);
+        quickScanBtn.setBounds(hdr.removeFromRight(104));
 
         area.removeFromTop(10);
 
@@ -477,7 +489,7 @@ private:
     }
 
     FanfareEngine& engine;
-    std::function<void()> onScan;
+    std::function<void(bool quickScan)> onScan;
     std::function<void()> onClose;
 
     FilterMode filterMode = FilterMode::All;
@@ -487,7 +499,7 @@ private:
     FolderListModel folderModel;
     PluginListModel pluginModel;
 
-    juce::TextButton rescanBtn, closeBtn;
+    juce::TextButton quickScanBtn, rescanBtn, closeBtn;
     juce::TextButton addFolderBtn, removeFolderBtn;
     juce::ListBox folderList;
     juce::TextEditor searchBox;

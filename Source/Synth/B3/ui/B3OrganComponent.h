@@ -1478,6 +1478,15 @@ public:
     };
     addAndMakeVisible(minBtn);
 
+    popOutBtn.setButtonText("POP");
+    popOutBtn.setTooltip("Pop B3 Organ out to a separate window (for a second screen) or dock back");
+    Fanfare::setButtonRole(popOutBtn, Fanfare::ButtonRole::Standard);
+    popOutBtn.onClick = [this] {
+      if (onTogglePopOut)
+        onTogglePopOut();
+    };
+    addAndMakeVisible(popOutBtn);
+
     closeBtn.setButtonText("X");
     Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Standard);
     closeBtn.onClick = [this] {
@@ -2010,6 +2019,7 @@ public:
     initBtn.setBounds(header.removeFromLeft(44).reduced(2, 2));
 
     closeBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
+    popOutBtn.setBounds(header.removeFromRight(40).reduced(2, 3));
     minBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
     opacityBtn.setBounds(header.removeFromRight(42).reduced(2, 3));
     meterRect = header.removeFromRight(36).reduced(3, 4);
@@ -2181,7 +2191,13 @@ private:
   std::function<void()> closeCallback;
 
   juce::Label title, regBadge;
-  juce::TextButton prevPresetBtn, nextPresetBtn, saveBtn, initBtn, midiBtn, opacityBtn, minBtn, closeBtn;
+public:
+  std::function<void()> onTogglePopOut;
+  void setPoppedOut(bool popped) {
+    popOutBtn.setButtonText(popped ? "DOCK" : "POP");
+  }
+private:
+  juce::TextButton prevPresetBtn, nextPresetBtn, saveBtn, initBtn, midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
   bool minimized = false;
   int opacityStep = 0;
   juce::ComboBox presetBox, ccProfileBox;

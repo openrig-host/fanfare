@@ -317,6 +317,7 @@ void MainComponent::onStartupSplashFinished() {
 }
 
 MainComponent::~MainComponent() {
+  soundLibraryCloudWindow.reset();
   Fanfare::FeedbackClient::shutdown();
   engine.removeNotesListener(this);
   for (int i = 0; i < engine.getNumSlots(); ++i) {
@@ -482,6 +483,93 @@ void MainComponent::restoreWindowsPowerMode() {
 }
 #endif
 
+void MainComponent::syncVisibleStripsToRig(bool shrinkUnused) {
+  const int maxChannelStrips = juce::jmax(1, rackSlotComponents.size() - 1);
+  int highestUsed = 0;
+  for (int i = 1; i < rackSlotComponents.size(); ++i) {
+    if (!rackSlotComponents[i]->isUnusedEmptyStrip())
+      highestUsed = i;
+  }
+  const int minNeeded = juce::jlimit(kDefaultVisibleChannelStrips, maxChannelStrips, highestUsed);
+  if (shrinkUnused)
+    visibleChannelStrips = minNeeded;
+  else
+    visibleChannelStrips = juce::jlimit(minNeeded, maxChannelStrips, visibleChannelStrips);
+
+  engine.setActiveSlotLimit(visibleChannelStrips + 1);
+}
+
+void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
+  if (owner == nullptr)
+    return;
+  auto bounds = getLocalBounds().toFloat().reduced(3.0f, 4.0f);
+  const auto accent = ThemeManager::get(Theme::Role::accent);
+  const auto bg = hovered ? ThemeManager::get(Theme::Role::raised)
+                          : ThemeManager::get(Theme::Role::panelAlt).withAlpha(0.55f);
+  g.setColour(bg);
+  g.fillRoundedRectangle(bounds, 6.0f);
+
+  g.setColour(hovered ? accent.withAlpha(0.75f)
+                      : ThemeManager::get(Theme::Role::border).withAlpha(0.65f));
+  g.drawRoundedRectangle(bounds.reduced(0.5f), 6.0f, hovered ? 1.5f : 1.0f);
+
+  const auto cx = bounds.getCentreX();
+  const auto cy = bounds.getCentreY() - 14.0f;
+  const float arm = 16.0f;
+  g.setColour(hovered ? accent : ThemeManager::get(Theme::Role::textDim));
+  g.fillRoundedRectangle(cx - arm, cy - 2.0f, arm * 2.0f, 4.0f, 2.0f);
+  g.fillRoundedRectangle(cx - 2.0f, cy - arm, 4.0f, arm * 2.0f, 2.0f);
+
+  g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.10f));
+  g.drawText("ADD STRIP", bounds.withY(cy + 24.0f).withHeight(18.0f),
+             juce::Justification::centred, false);
+
+  const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
+  g.setColour(ThemeManager::get(Theme::Role::textFaint));
+  g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
+  g.drawText(juce::String(owner->visibleChannelStrips) + " / " + juce::String(maxCh),
+             bounds.withY(cy + 44.0f).withHeight(16.0f),
+             juce::Justification::centred, false);
+}
+
+void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
+  if (owner == nullptr)
+    return;
+  if (e.mods.isPopupMenu()) {
+    juce::PopupMenu menu;
+    menu.addItem(1, "Add Next Strip");
+    menu.addItem(2, "Hide Empty Trailing Strips");
+    juce::Component::SafePointer<MainComponent> safe(owner);
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),
+                       [safe](int res) {
+                         if (safe == nullptr)
+                           return;
+                         if (res == 1) {
+                           const int maxCh = juce::jmax(1, safe->rackSlotComponents.size() - 1);
+                           if (safe->visibleChannelStrips < maxCh) {
+                             ++safe->visibleChannelStrips;
+                             safe->rackSlotComponents[safe->visibleChannelStrips]->setCollapsed(false);
+                             safe->engine.setActiveSlotLimit(safe->visibleChannelStrips + 1);
+                             safe->resized();
+                             safe->ensureStripVisibleInRack(safe->rackSlotComponents[safe->visibleChannelStrips]);
+                           }
+                         } else if (res == 2) {
+                           safe->syncVisibleStripsToRig(true);
+                           safe->resized();
+                         }
+                       });
+    return;
+  }
+  const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
+  if (owner->visibleChannelStrips < maxCh) {
+    ++owner->visibleChannelStrips;
+    owner->rackSlotComponents[owner->visibleChannelStrips]->setCollapsed(false);
+    owner->engine.setActiveSlotLimit(owner->visibleChannelStrips + 1);
+    owner->resized();
+    owner->ensureStripVisibleInRack(owner->rackSlotComponents[owner->visibleChannelStrips]);
+  }
+}
+
 void MainComponent::setRackScrollX(int newX) {
   const int maxScroll =
       juce::jmax(0, rackStripContainer.getWidth() - rackViewport.getWidth());
@@ -588,6 +676,58 @@ void MainComponent::setFocusedStrip(int slotIdx) {
   stripRulerBar.repaint();
 }
 
+namespace {
+struct RulerChip {
+  RackSlotComponent *comp = nullptr;
+  int idx = -1;
+  juce::String label;
+  juce::Rectangle<int> box;
+};
+
+std::vector<RulerChip> buildRulerChips(const juce::OwnedArray<RackSlotComponent> &slots,
+                                       const juce::Viewport &viewport,
+                                       const juce::Component &stripContainer,
+                                       int barWidth, int barHeight, int yInset) {
+  std::vector<RulerChip> chips;
+  chips.reserve((size_t)slots.size());
+  for (int i = 1; i < slots.size(); ++i) {
+    if (auto *c = slots[i]; c != nullptr && c->isVisible())
+      chips.push_back({c, i, juce::String(i), {}});
+  }
+  if (slots.size() > 0) {
+    if (auto *c = slots[0]; c != nullptr && c->isVisible())
+      chips.push_back({c, 0, "M", {}});
+  }
+  if (chips.empty())
+    return chips;
+
+  const int viewX = viewport.getViewPositionX();
+  const bool scrolling = stripContainer.getWidth() > viewport.getWidth() + 2;
+  const int boxH = juce::jmax(10, barHeight - yInset * 2);
+
+  if (!scrolling) {
+    // When all strips fit on screen, align each chip directly beneath its strip.
+    for (auto &chip : chips) {
+      const int x0 = chip.comp->getX() - viewX + 1;
+      const int w = juce::jmax(14, chip.comp->getWidth() - 2);
+      chip.box = juce::Rectangle<int>(x0, yInset, w, boxH);
+    }
+    return chips;
+  }
+
+  const int pad = 6;
+  const int gap = 3;
+  const int n = (int)chips.size();
+  const int availW = juce::jmax(1, barWidth - pad * 2 - gap * (n - 1));
+  for (int k = 0; k < n; ++k) {
+    const int x0 = pad + (int)std::round((double)k * availW / n) + k * gap;
+    const int x1 = pad + (int)std::round((double)(k + 1) * availW / n) + k * gap;
+    chips[(size_t)k].box = juce::Rectangle<int>(x0, yInset, juce::jmax(14, x1 - x0), boxH);
+  }
+  return chips;
+}
+} // namespace
+
 void MainComponent::StripRulerBar::paint(juce::Graphics &g) {
   if (owner == nullptr)
     return;
@@ -598,33 +738,15 @@ void MainComponent::StripRulerBar::paint(juce::Graphics &g) {
 
   const int viewX = owner->rackViewport.getViewPositionX();
   const int viewRight = viewX + owner->rackViewport.getWidth();
-
-  struct Chip { RackSlotComponent *comp; int idx; juce::String label; };
-  std::vector<Chip> chips;
-  chips.reserve((size_t)owner->rackSlotComponents.size());
-  for (int i = 1; i < owner->rackSlotComponents.size(); ++i) {
-    if (auto *c = owner->rackSlotComponents[i]; c != nullptr && c->isVisible())
-      chips.push_back({c, i, juce::String(i)});
-  }
-  if (owner->rackSlotComponents.size() > 0) {
-    if (auto *c = owner->rackSlotComponents[0]; c != nullptr && c->isVisible())
-      chips.push_back({c, 0, "M"});
-  }
+  const auto chips = buildRulerChips(owner->rackSlotComponents, owner->rackViewport,
+                                     owner->rackStripContainer, getWidth(), getHeight(), 3);
   if (chips.empty())
     return;
 
-  const int pad = 6;
-  const int gap = 3;
-  const int n = (int)chips.size();
-  const int availW = juce::jmax(1, getWidth() - pad * 2 - gap * (n - 1));
-
-  for (int k = 0; k < n; ++k) {
-    const int x0 = pad + (int)std::round((double)k * availW / n) + k * gap;
-    const int x1 = pad + (int)std::round((double)(k + 1) * availW / n) + k * gap;
-    auto box = juce::Rectangle<int>(x0, 3, juce::jmax(14, x1 - x0), getHeight() - 6);
-    auto *c = chips[(size_t)k].comp;
-    const int idx = chips[(size_t)k].idx;
-    const bool isCur = (idx == owner->focusedStripIndex);
+  for (const auto &chip : chips) {
+    const auto &box = chip.box;
+    auto *c = chip.comp;
+    const bool isCur = (chip.idx == owner->focusedStripIndex);
     const bool isVis = (c->getRight() > viewX && c->getX() < viewRight);
 
     if (isCur) {
@@ -642,7 +764,7 @@ void MainComponent::StripRulerBar::paint(juce::Graphics &g) {
       g.setColour(isVis ? t.text : t.textFaint);
       g.setFont(BoutiqueLookAndFeel::monoFont(10.5f, false));
     }
-    g.drawText(chips[(size_t)k].label, box, juce::Justification::centred, false);
+    g.drawText(chip.label, box, juce::Justification::centred, false);
   }
 }
 
@@ -650,34 +772,13 @@ void MainComponent::StripRulerBar::mouseDown(const juce::MouseEvent &e) {
   if (owner == nullptr)
     return;
 
-  struct Chip { RackSlotComponent *comp; int idx; };
-  std::vector<Chip> chips;
-  chips.reserve((size_t)owner->rackSlotComponents.size());
-  for (int i = 1; i < owner->rackSlotComponents.size(); ++i) {
-    if (auto *c = owner->rackSlotComponents[i]; c != nullptr && c->isVisible())
-      chips.push_back({c, i});
-  }
-  if (owner->rackSlotComponents.size() > 0) {
-    if (auto *c = owner->rackSlotComponents[0]; c != nullptr && c->isVisible())
-      chips.push_back({c, 0});
-  }
-  if (chips.empty())
-    return;
-
-  const int pad = 6;
-  const int gap = 3;
-  const int n = (int)chips.size();
-  const int availW = juce::jmax(1, getWidth() - pad * 2 - gap * (n - 1));
-
-  for (int k = 0; k < n; ++k) {
-    const int x0 = pad + (int)std::round((double)k * availW / n) + k * gap;
-    const int x1 = pad + (int)std::round((double)(k + 1) * availW / n) + k * gap;
-    auto box = juce::Rectangle<int>(x0, 0, juce::jmax(14, x1 - x0), getHeight());
-    if (box.contains(e.getPosition())) {
-      const int idx = chips[(size_t)k].idx;
-      owner->setFocusedStrip((owner->focusedStripIndex == idx) ? -1 : idx);
+  const auto chips = buildRulerChips(owner->rackSlotComponents, owner->rackViewport,
+                                     owner->rackStripContainer, getWidth(), getHeight(), 0);
+  for (const auto &chip : chips) {
+    if (chip.box.contains(e.getPosition())) {
+      owner->setFocusedStrip((owner->focusedStripIndex == chip.idx) ? -1 : chip.idx);
       if (owner->focusedStripIndex >= 0)
-        owner->ensureStripVisibleInRack(chips[(size_t)k].comp);
+        owner->ensureStripVisibleInRack(chip.comp);
       return;
     }
   }
@@ -1901,7 +2002,7 @@ void MainComponent::paint(juce::Graphics &g) {
     auto fohMeter = juce::Rectangle<float>(
         fohBounds.getRight() + 2.0f, fohBounds.getY() + 4.0f, 13.0f,
         juce::jmax(16.0f, fohBounds.getHeight() - 8.0f));
-    int segs = juce::jlimit(12, 24, (int)(fohMeter.getHeight() / 9.0f));
+    int segs = juce::jlimit(24, FanfareConstants::kMeterSegments, (int)(fohMeter.getHeight() / 4.0f));
     BoutiqueLookAndFeel::drawStereoSegmentedMeter(g, fohMeter, masterFohL,
                                                   masterFohR, segs, t.meterLow,
                                                   t.meterMid, t.meterPeak);
@@ -1912,7 +2013,7 @@ void MainComponent::paint(juce::Graphics &g) {
     auto iemMeter = juce::Rectangle<float>(
         iemBounds.getRight() + 2.0f, iemBounds.getY() + 4.0f, 13.0f,
         juce::jmax(16.0f, iemBounds.getHeight() - 8.0f));
-    int segs = juce::jlimit(12, 24, (int)(iemMeter.getHeight() / 9.0f));
+    int segs = juce::jlimit(24, FanfareConstants::kMeterSegments, (int)(iemMeter.getHeight() / 4.0f));
     BoutiqueLookAndFeel::drawStereoSegmentedMeter(g, iemMeter, masterIemL,
                                                   masterIemR, segs, t.iem,
                                                   t.meterMid, t.meterPeak);
@@ -2186,35 +2287,35 @@ void MainComponent::resized() {
         liveMode ? juce::jmax(preferredExpandedWidth, 210)
                  : preferredExpandedWidth);
 
-    // 1. Pin Aux Returns on the right: collapsed Aux Returns shrink to 28px!
+    // 1. Pin Aux Returns on the right in a 2x2 grid:
+    //    Top half: Aux 1 & Aux 2; Bottom half: Aux 3 & Aux 4 (no logo below).
     const int returnExpandedW =
         juce::jlimit(68, 84, juce::jmax(68, r.getWidth() / 11));
+    lastWaltzLogoComponent.setVisible(false);
     if (numReturns > 0) {
-      int returnsTotalW = 0;
-      for (auto *c : auxReturnComponents)
-        returnsTotalW +=
-            c->getIsCollapsed() ? mutedCollapsedWidth : returnExpandedW;
+      auto widthForAux = [&](int idx) {
+        return (idx < numReturns && !auxReturnComponents[idx]->getIsCollapsed())
+                   ? returnExpandedW
+                   : mutedCollapsedWidth;
+      };
+      const int col0W = juce::jmax(widthForAux(0), widthForAux(2));
+      const int col1W = (numReturns > 1) ? juce::jmax(widthForAux(1), widthForAux(3)) : 0;
+      const int returnsTotalW = col0W + col1W;
 
       auto returnsArea =
           r.removeFromRight(juce::jmin(r.getWidth() / 2, returnsTotalW));
-      juce::Rectangle<int> lwLogoArea;
-      for (auto *c : auxReturnComponents) {
-        const int cw =
-            c->getIsCollapsed() ? mutedCollapsedWidth : returnExpandedW;
-        auto col =
-            returnsArea.removeFromLeft(juce::jmin(cw, returnsArea.getWidth()));
-        int stripH =
-            juce::jmin(col.getHeight(), juce::jmax(160, col.getHeight() / 2));
-        c->setBounds(col.removeFromTop(stripH).reduced(1, 2));
-        lwLogoArea = lwLogoArea.isEmpty() ? col : lwLogoArea.getUnion(col);
-      }
-      lastWaltzLogoComponent.setVisible(lastWaltzLogoImage.isValid() &&
-                                        lwLogoArea.getWidth() >= 48 &&
-                                        lwLogoArea.getHeight() >= 48);
-      if (lastWaltzLogoComponent.isVisible())
-        lastWaltzLogoComponent.setBounds(lwLogoArea.reduced(2));
-    } else {
-      lastWaltzLogoComponent.setVisible(false);
+      const int halfH = returnsArea.getHeight() / 2;
+      auto col0 = returnsArea.removeFromLeft(juce::jmin(col0W, returnsArea.getWidth()));
+      auto col1 = returnsArea;
+
+      if (numReturns >= 1)
+        auxReturnComponents[0]->setBounds(col0.withHeight(halfH).reduced(1, 2));
+      if (numReturns >= 2)
+        auxReturnComponents[1]->setBounds(col1.withHeight(halfH).reduced(1, 2));
+      if (numReturns >= 3)
+        auxReturnComponents[2]->setBounds(col0.withTrimmedTop(halfH).reduced(1, 2));
+      if (numReturns >= 4)
+        auxReturnComponents[3]->setBounds(col1.withTrimmedTop(halfH).reduced(1, 2));
     }
 
     // 2. When Stage Compact is ON, collapse all unused empty strips into a
@@ -2248,10 +2349,17 @@ void MainComponent::resized() {
       }
     }
 
+    syncVisibleStripsToRig(false);
+
     const int focusedWidth = juce::jmax(176, expandedWidth);
+    const bool showAddStrip = visibleChannelStrips < (rackSlotComponents.size() - 1);
     int totalStripsWidth = 0;
     for (int i = 1; i < rackSlotComponents.size(); ++i) {
       auto *comp = rackSlotComponents[i];
+      if (i > visibleChannelStrips) {
+        comp->setVisible(false);
+        continue;
+      }
       const bool isEmptyCollapsed =
           comp->getIsCollapsed() && comp->isUnusedEmptyStrip();
       const bool hideExtraEmpty =
@@ -2264,6 +2372,8 @@ void MainComponent::resized() {
         totalStripsWidth += comp->getIsCollapsed() ? cw : ew;
       }
     }
+    if (showAddStrip)
+      totalStripsWidth += kAddStripColumnWidth;
     if (rackSlotComponents.size() > 0) {
       auto *comp = rackSlotComponents[0];
       comp->setVisible(true);
@@ -2313,6 +2423,12 @@ void MainComponent::resized() {
       xPos += w;
     }
 
+    addStripColumn.setVisible(showAddStrip);
+    if (showAddStrip) {
+      addStripColumn.setBounds(xPos, 0, kAddStripColumnWidth, stripAreaH);
+      xPos += kAddStripColumnWidth;
+    }
+
     // Place Monitor In (index 0) after the main channels, adjacent to Aux
     // Returns
     if (rackSlotComponents.size() > 0) {
@@ -2320,9 +2436,10 @@ void MainComponent::resized() {
       const int ew = comp->getIsFocused() ? focusedWidth : expandedWidth;
       const int w =
           comp->getIsCollapsed() ? mutedCollapsedWidth : ew;
+      const int monX = juce::jmax(xPos, rackStripContainer.getWidth() - w);
       comp->setBounds(
-          juce::Rectangle<int>(xPos, 0, w, stripAreaH).reduced(1, 0));
-      xPos += w;
+          juce::Rectangle<int>(monX, 0, w, stripAreaH).reduced(1, 0));
+      xPos = monX + w;
     }
 
     // Sync scrollbar range and clamp scroll offset if rack shrank
@@ -2349,8 +2466,12 @@ void MainComponent::resized() {
     synthOverlay->updateForHostBounds(getLocalBounds());
   if (fmOverlay)
     fmOverlay->updateForHostBounds(getLocalBounds());
-  if (b3Overlay)
+  if (b3Overlay && b3Overlay->getParentComponent() == this)
     b3Overlay->updateForHostBounds(getLocalBounds());
+  if (epOverlay && epOverlay->getParentComponent() == this)
+    epOverlay->updateForHostBounds(getLocalBounds());
+  if (soundFontOverlay && soundFontOverlay->getParentComponent() == this)
+    soundFontOverlay->updateForHostBounds(getLocalBounds());
   if (mp3Overlay)
     mp3Overlay->centreWithSize(juce::jmin(getWidth() - 28, 780),
                                juce::jmin(getHeight() - 28, 580));

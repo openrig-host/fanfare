@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanfare Sound Library - Category Icon Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #20242b;
+    color: #d8dde3;
+    padding: 24px;
+  }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  p.sub { font-size: 12px; color: #8a929c; margin-bottom: 20px; }
+  .panels { display: flex; gap: 20px; flex-wrap: wrap; }
+  .panel { flex: 1 1 560px; border-radius: 10px; padding: 18px; }
+  .panel.dark  { background: #12161b; border: 1px solid #262c34; }
+  .panel.light { background: #f2f4f7; border: 1px solid #d9dee5; }
+  .panel h2 { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+  .panel.dark h2  { color: #6b7480; }
+  .panel.light h2 { color: #7a828c; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 10px; border-radius: 8px; }
+  .panel.dark  .tile { background: #181d24; border: 1px solid #232a33; }
+  .panel.light .tile { background: #ffffff; border: 1px solid #e2e6ec; }
+  .tile img { width: 120px; height: 80px; display: block; }
+  .tile span { font-size: 10.5px; letter-spacing: 0.04em; }
+  .panel.dark  .tile span { color: #7d8691; }
+  .panel.light .tile span { color: #6b737d; }
+  .tile.badge img { width: 80px; }
+</style>
+</head>
+<body>
+  <h1>Fanfare - Sound Library category icons</h1>
+  <p class="sub">12 standalone SVGs &middot; viewBox 0 0 120 80 &middot; tokens #FF7700 / #FFAA33 &middot; JUCE createFromSVG subset (presentation attributes only)</p>
+  <div class="panels">
+    <div class="panel dark">
+      <h2>Dark theme #12161b</h2>
+      <div class="grid">
+        <div class="tile"><img src="icon_piano_keys.svg" alt="Piano and Keys"><span>icon_piano_keys</span></div>
+        <div class="tile"><img src="icon_electric_piano.svg" alt="EP Clav Organ"><span>icon_electric_piano</span></div>
+        <div class="tile"><img src="icon_bass.svg" alt="Bass"><span>icon_bass</span></div>
+        <div class="tile"><img src="icon_strings.svg" alt="Strings and Orchestral"><span>icon_strings</span></div>
+        <div class="tile"><img src="icon_guitar.svg" alt="Guitar Plucked"><span>icon_guitar</span></div>
+        <div class="tile"><img src="icon_brass_winds.svg" alt="Brass and Winds"><span>icon_brass_winds</span></div>
+        <div class="tile"><img src="icon_synth_pad.svg" alt="Synth and Pads"><span>icon_synth_pad</span></div>
+        <div class="tile"><img src="icon_drums.svg" alt="Drums and Percussion"><span>icon_drums</span></div>
+        <div class="tile"><img src="icon_choir_vox.svg" alt="Choir and Vox"><span>icon_choir_vox</span></div>
+        <div class="tile"><img src="icon_fx.svg" alt="FX Sound Design"><span>icon_fx</span></div>
+        <div class="tile badge"><img src="icon_badge_roland.svg" alt="Roland floppy badge"><span>icon_badge_roland</span></div>
+        <div class="tile badge"><img src="icon_badge_sf2.svg" alt="SF2 SoundFont badge"><span>icon_badge_sf2</span></div>
+      </div>
+    </div>
+    <div class="panel light">
+      <h2>Bright theme #f2f4f7</h2>
+      <div class="grid">
+        <div class="tile"><img src="icon_piano_keys.svg" alt="Piano and Keys"><span>icon_piano_keys</span></div>
+        <div class="tile"><img src="icon_electric_piano.svg" alt="EP Clav Organ"><span>icon_electric_piano</span></div>
+        <div class="tile"><img src="icon_bass.svg" alt="Bass"><span>icon_bass</span></div>
+        <div class="tile"><img src="icon_strings.svg" alt="Strings and Orchestral"><span>icon_strings</span></div>
+        <div class="tile"><img src="icon_guitar.svg" alt="Guitar Plucked"><span>icon_guitar</span></div>
+        <div class="tile"><img src="icon_brass_winds.svg" alt="Brass and Winds"><span>icon_brass_winds</span></div>
+        <div class="tile"><img src="icon_synth_pad.svg" alt="Synth and Pads"><span>icon_synth_pad</span></div>
+        <div class="tile"><img src="icon_drums.svg" alt="Drums and Percussion"><span>icon_drums</span></div>
+        <div class="tile"><img src="icon_choir_vox.svg" alt="Choir and Vox"><span>icon_choir_vox</span></div>
+        <div class="tile"><img src="icon_fx.svg" alt="FX Sound Design"><span>icon_fx</span></div>
+        <div class="tile badge"><img src="icon_badge_roland.svg" alt="Roland floppy badge"><span>icon_badge_roland</span></div>
+        <div class="tile badge"><img src="icon_badge_sf2.svg" alt="SF2 SoundFont badge"><span>icon_badge_sf2</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

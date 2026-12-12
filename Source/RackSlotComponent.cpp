@@ -885,6 +885,15 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
       onShowMp3Player();
   };
 
+  addAndMakeVisible(quadraButton);
+  quadraButton.setButtonText("QUADRA");
+  Fanfare::setButtonRole(quadraButton, Fanfare::ButtonRole::Standard);
+  quadraButton.setTooltip("Open Quadra 4-Part SoundFont/SFZ Workstation (Right-click to Bypass or Remove)");
+  quadraButton.onClick = [this] {
+    if (onShowSoundFont)
+      onShowSoundFont();
+  };
+
   addAndMakeVisible(synthButton);
   synthButton.setButtonText("SYN");
   Fanfare::setButtonRole(synthButton, Fanfare::ButtonRole::Standard);
@@ -942,7 +951,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   noteRangeLabel.addMouseListener(&noteRangeLabelListener, false);
 
   for (auto *b : {&ccButton, &noteRangeButton, &customizeButton, &arpButton,
-                  &samplerButton, &mp3Button, &synthButton, &bypassButton, &soloButton, &fohRoutingBtn, &iemRoutingBtn,
+                  &samplerButton, &mp3Button, &quadraButton, &synthButton, &bypassButton, &soloButton, &fohRoutingBtn, &iemRoutingBtn,
                   &saveStripBtn, &loadStripBtn})
     b->addMouseListener(this, false);
 
@@ -1002,7 +1011,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   };
 
   prevUnusedEmpty = isUnusedEmptyStrip();
-  startTimer(50);
+  startTimer(25);
 }
 
 RackSlotComponent::~RackSlotComponent() {
@@ -1031,7 +1040,7 @@ bool RackSlotComponent::isUnusedEmptyStrip() const {
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     if (slot.getPluginInstance(i) != nullptr || slot.isChainSlotMidiOut(i) ||
         slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
-        slot.isChainSlotEp(i))
+        slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i))
       return false;
   }
   const auto n = slot.getName().trim();
@@ -1104,15 +1113,15 @@ void RackSlotComponent::Mp3BadgeButton::paintButton(juce::Graphics &g,
 }
 
 void RackSlotComponent::timerCallback() {
-  float decay = 0.85f;
+  const float decay = 0.90f;
 
   float peakL = FanfareLog::amplitudeToLogScale(slot.getLeftPeak() *
                                                 slot.getChannelLevel());
   float peakR = FanfareLog::amplitudeToLogScale(slot.getRightPeak() *
                                                 slot.getChannelLevel());
 
-  curLeft = std::max(peakL, curLeft * decay);
-  curRight = std::max(peakR, curRight * decay);
+  curLeft = (peakL > curLeft) ? (curLeft + (peakL - curLeft) * 0.65f) : (curLeft * decay);
+  curRight = (peakR > curRight) ? (curRight + (peakR - curRight) * 0.65f) : (curRight * decay);
 
   const int lastNote = slot.getAndClearLastMidiNote();
   const bool hadMidi = slot.getAndClearMidiActivity();
@@ -1176,6 +1185,32 @@ void RackSlotComponent::timerCallback() {
       }
       mp3BadgeBtn.setTooltip(tip);
       mp3Button.setTooltip(tip);
+    }
+
+    bool quadraActive = false;
+    for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+      if (slot.isChainSlotSoundFont(c) && slot.getSoundFont(c).enabled.load(std::memory_order_relaxed)) {
+        quadraActive = true;
+        break;
+      }
+    }
+    if (quadraActive != prevQuadraActive) {
+      prevQuadraActive = quadraActive;
+      Fanfare::setButtonRole(quadraButton, quadraActive ? Fanfare::ButtonRole::Primary
+                                                        : Fanfare::ButtonRole::Standard);
+      if (quadraActive) {
+        quadraButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF6D4C9E));
+        quadraButton.setColour(juce::TextButton::buttonOnColourId, juce::Colour(0xFF6D4C9E));
+        quadraButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+        quadraButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
+      } else {
+        quadraButton.removeColour(juce::TextButton::buttonColourId);
+        quadraButton.removeColour(juce::TextButton::buttonOnColourId);
+        quadraButton.removeColour(juce::TextButton::textColourOffId);
+        quadraButton.removeColour(juce::TextButton::textColourOnId);
+      }
+      quadraButton.setToggleState(quadraActive, juce::dontSendNotification);
+      quadraButton.repaint();
     }
   }
 
@@ -1247,7 +1282,8 @@ void RackSlotComponent::timerCallback() {
       stateChanged = true;
     }
     bool isSynth = slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) ||
-                   slot.isChainSlotB3(i) || slot.isChainSlotEp(i);
+                   slot.isChainSlotB3(i) || slot.isChainSlotEp(i) ||
+                   slot.isChainSlotSoundFont(i);
     bool hasPlugin = slot.getPluginInstance(i) != nullptr || isMidiOut || isSynth;
     if (hasPlugin)
       anyPlugin = true;
@@ -1862,7 +1898,7 @@ void RackSlotComponent::drawVerticalMeter(juce::Graphics &g, juce::Rectangle<int
                                           juce::Colour mid, juce::Colour high) {
   if (area.isEmpty())
     return;
-  int segs = juce::jlimit(10, 22, area.getHeight() / 9);
+  int segs = juce::jlimit(24, FanfareConstants::kMeterSegments, area.getHeight() / 4);
   BoutiqueLookAndFeel::drawStereoSegmentedMeter(g, area.toFloat(), L, R, segs, low, mid, high);
 }
 
@@ -1885,6 +1921,7 @@ void RackSlotComponent::resized() {
     samplerButton.setVisible(false);
     synthButton.setVisible(false);
     mp3Button.setVisible(false);
+    quadraButton.setVisible(false);
     saveStripBtn.setVisible(false);
     loadStripBtn.setVisible(false);
     stripMenuBtn.setVisible(false);
@@ -1973,6 +2010,7 @@ void RackSlotComponent::resized() {
   arpButton.setVisible(!isReturn && !isMonitorIn);
   samplerButton.setVisible(!isReturn && !isMonitorIn);
   mp3Button.setVisible(!isReturn && !isMonitorIn);
+  quadraButton.setVisible(!isReturn && !isMonitorIn);
   synthButton.setVisible(!isReturn && !isMonitorIn && !studio);
   saveStripBtn.setVisible(!isReturn && !studio);
   loadStripBtn.setVisible(!isReturn && !studio);
@@ -2066,6 +2104,7 @@ void RackSlotComponent::resized() {
         ccButton.setBounds(ctrlRow1.removeFromLeft(colWidth).reduced(2, 1));
         noteRangeButton.setBounds(ctrlRow1.reduced(2, 1));
       } else {
+        auto quadraRow = bounds.removeFromBottom(21);
         auto ctrlRow2 = bounds.removeFromBottom(20);
         auto ctrlRow1 = bounds.removeFromBottom(20);
         int w1 = ctrlRow1.getWidth() / 3;
@@ -2076,6 +2115,7 @@ void RackSlotComponent::resized() {
         arpButton.setBounds(ctrlRow2.removeFromLeft(w2).reduced(2, 1));
         samplerButton.setBounds(ctrlRow2.removeFromLeft(w2).reduced(1, 1));
         mp3Button.setBounds(ctrlRow2.reduced(2, 1));
+        quadraButton.setBounds(quadraRow.reduced(2, 1));
       }
     }
     bounds.removeFromBottom(3);
@@ -2251,6 +2291,7 @@ void RackSlotComponent::resized() {
   const int w = getWidth();
   if (studio) {
     mp3Button.setVisible(false);
+    quadraButton.setVisible(false);
     int centerSpanLeft = 8;
     int centerSpanRight = w - 8;
     int centerSpanW = juce::jmax(32, centerSpanRight - centerSpanLeft);
@@ -2441,6 +2482,43 @@ void RackSlotComponent::mouseDown(const juce::MouseEvent &e) {
   }
 
   if (e.mods.isRightButtonDown()) {
+    if (e.eventComponent == &quadraButton) {
+      int sfChain = -1;
+      for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+        if (slot.isChainSlotSoundFont(c)) {
+          sfChain = c;
+          break;
+        }
+      }
+      juce::PopupMenu m;
+      m.addItem(1, "Open Quadra Workstation");
+      if (sfChain >= 0) {
+        const bool isOn = slot.getSoundFont(sfChain).enabled.load(std::memory_order_relaxed);
+        m.addItem(2, isOn ? "Turn Off / Bypass Quadra" : "Turn On Quadra");
+        m.addSeparator();
+        m.addItem(3, "Remove Quadra from Strip");
+      }
+      juce::Component::SafePointer<RackSlotComponent> safe(this);
+      m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&quadraButton),
+                      [safe, sfChain](int res) {
+                        if (safe == nullptr) return;
+                        if (res == 1 && safe->onShowSoundFont) {
+                          safe->onShowSoundFont();
+                        } else if (res == 2 && sfChain >= 0) {
+                          auto &sf = safe->slot.getSoundFont(sfChain);
+                          const bool next = !sf.enabled.load(std::memory_order_relaxed);
+                          sf.enabled.store(next, std::memory_order_release);
+                          if (!next)
+                            sf.requestPanic();
+                          safe->repaint();
+                        } else if (res == 3 && sfChain >= 0) {
+                          safe->slot.getSoundFont(sfChain).requestPanic();
+                          safe->slot.setChainSlotSoundFont(sfChain, false);
+                          safe->repaint();
+                        }
+                      });
+      return;
+    }
     if (e.eventComponent != nullptr && e.eventComponent != this) {
       showButtonHelpPopup(e.eventComponent);
       return;
@@ -2703,6 +2781,7 @@ void RackSlotComponent::showStripActionsMenu() {
     menu.addItem(12, "Poloshirt FM...");
     menu.addItem(13, "Doo-B organ...");
     menu.addItem(14, "HotelBar e-piano...");
+    menu.addItem(17, "Quadra (SF2/SFZ)...");
     if (kMp3DecksEnabled)
       menu.addItem(6, "MP3 playlist deck...");
     menu.addSeparator();
@@ -2741,6 +2820,7 @@ void RackSlotComponent::showStripActionsMenu() {
           case 12: if (safe->onShowFm) safe->onShowFm(); break;
           case 13: if (safe->onShowB3) safe->onShowB3(); break;
           case 14: if (safe->onShowEp) safe->onShowEp(); break;
+          case 17: if (safe->onShowSoundFont) safe->onShowSoundFont(); break;
           default: break;
         }
       });
@@ -2808,7 +2888,8 @@ void RackSlotComponent::showPluginConfigMenu(int chainIndex) {
       !slot.isChainSlotSynth(chainIndex) &&
       !slot.isChainSlotFm(chainIndex) &&
       !slot.isChainSlotB3(chainIndex) &&
-      !slot.isChainSlotEp(chainIndex))
+      !slot.isChainSlotEp(chainIndex) &&
+      !slot.isChainSlotSoundFont(chainIndex))
     return;
 
   auto *comp = new PluginStackConfigComp(slot, chainIndex);
@@ -2928,7 +3009,7 @@ juce::String RackSlotComponent::getActiveNoteRangeString() const {
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     bool isInst = slot.isChainSlotMidiOut(i) || slot.isChainSlotSynth(i) ||
                   slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
-                  slot.isChainSlotEp(i);
+                  slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i);
     if (auto *p = slot.getPluginInstance(i))
       isInst = isInst || p->getPluginDescription().isInstrument;
     if (isInst && slot.getChainSlotSettings(i).enabled.load()) {
@@ -3075,6 +3156,10 @@ juce::Rectangle<int> RackSlotComponent::getDynButtonBounds() const {
 
 juce::Rectangle<int> RackSlotComponent::getMp3ButtonBounds() const {
   return mp3Button.getBounds();
+}
+
+juce::Rectangle<int> RackSlotComponent::getQuadraButtonBounds() const {
+  return quadraButton.getBounds();
 }
 
 juce::Rectangle<int> RackSlotComponent::getSamplerButtonBounds() const {

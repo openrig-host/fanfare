@@ -122,6 +122,14 @@ public:
     };
     addAndMakeVisible(minBtn);
 
+    popOutBtn.setButtonText("POP");
+    popOutBtn.setTooltip("Pop HotelBar EP out to a separate window (for a second screen) or dock back");
+    popOutBtn.onClick = [this] {
+      if (onTogglePopOut)
+        onTogglePopOut();
+    };
+    addAndMakeVisible(popOutBtn);
+
     closeBtn.setButtonText("X");
     closeBtn.setTooltip("Close HotelBar editor");
     closeBtn.onClick = [this] {
@@ -336,6 +344,7 @@ public:
     header.removeFromLeft(4);
     learnBtn.setBounds(header.removeFromLeft(74).reduced(2));
     closeBtn.setBounds(header.removeFromRight(28).reduced(2));
+    popOutBtn.setBounds(header.removeFromRight(40).reduced(2));
     minBtn.setBounds(header.removeFromRight(28).reduced(2));
     opacityBtn.setBounds(header.removeFromRight(42).reduced(2));
 
@@ -589,7 +598,13 @@ private:
   HotelBarKnobLnf knobLnf;
   juce::Label titleLbl;
   juce::ToggleButton powerBtn;
-  juce::TextButton prevBtn, nextBtn, saveBtn, panicBtn, learnBtn, opacityBtn, minBtn, closeBtn;
+public:
+  std::function<void()> onTogglePopOut;
+  void setPoppedOut(bool popped) {
+    popOutBtn.setButtonText(popped ? "DOCK" : "POP");
+  }
+private:
+  juce::TextButton prevBtn, nextBtn, saveBtn, panicBtn, learnBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
   Fanfare::SynthMidiLearnHelper learnHelper;
   bool minimized = false;
   int opacityStep = 0;

@@ -10,7 +10,7 @@ if(APPLE)
         set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "macOS architectures" FORCE)
     endif()
 endif()
-project(Fanfare VERSION 1.8.90 LANGUAGES C CXX)
+project(Fanfare VERSION 2.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -63,6 +63,41 @@ if(FANFARE_ENABLE_CLAP)
     else()
         message(WARNING "Fanfare: CLAP headers not found - building without .clap hosting")
     endif()
+endif()
+
+# Native SFZ streaming engine (sfizz, BSD-2-Clause)
+set(SFIZZ_SHARED OFF CACHE BOOL "" FORCE)
+set(SFIZZ_JACK OFF CACHE BOOL "" FORCE)
+set(SFIZZ_RENDER OFF CACHE BOOL "" FORCE)
+set(SFIZZ_BENCHMARKS OFF CACHE BOOL "" FORCE)
+set(SFIZZ_TESTS OFF CACHE BOOL "" FORCE)
+set(SFIZZ_DEMOS OFF CACHE BOOL "" FORCE)
+set(SFIZZ_DEVTOOLS OFF CACHE BOOL "" FORCE)
+set(SFIZZ_USE_SNDFILE OFF CACHE BOOL "" FORCE)
+set(SFIZZ_GIT_SUBMODULE_CHECK OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    sfizz
+    GIT_REPOSITORY https://github.com/sfztools/sfizz.git
+    GIT_TAG        1.2.3
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(sfizz)
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+    function(_fanfare_fix_sfizz_crt dir)
+        get_property(_tgts DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(_t IN LISTS _tgts)
+            get_target_property(_type "${_t}" TYPE)
+            if(NOT _type STREQUAL "INTERFACE_LIBRARY" AND NOT _type STREQUAL "UTILITY")
+                set_property(TARGET "${_t}" PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+            endif()
+        endforeach()
+        get_property(_subdirs DIRECTORY "${dir}" PROPERTY SUBDIRECTORIES)
+        foreach(_sd IN LISTS _subdirs)
+            _fanfare_fix_sfizz_crt("${_sd}")
+        endforeach()
+    endfunction()
+    _fanfare_fix_sfizz_crt("${sfizz_SOURCE_DIR}")
 endif()
 
 # Clean-room VST 2.x interface headers (Source/Vst2SDK/pluginterfaces/vst2.x).
@@ -135,6 +170,13 @@ set(FANFARE_SHARED_SOURCES
     Source/ClapPluginInstance.cpp
     Source/ClapPluginInstanceHost.cpp
     Source/StageKeyboardDock.cpp
+    Source/SoundLibrary/SoundLibraryArtwork.cpp
+    Source/SoundLibrary/SoundLibraryBrowser.cpp
+    Source/SoundLibrary/SoundLibraryCatalog.cpp
+    Source/SoundLibrary/SoundLibraryDownloader.cpp
+    Source/SoundLibrary/SoundLibraryStore.cpp
+    Source/SoundLibrary/SoundLibrarySha256.cpp
+    Source/SoundLibrary/RolandDiskExtractor.cpp
     $<$<PLATFORM_ID:Darwin>:Source/ClapMacGuiHelper.mm>
     Source/Web/OpenRigWebServer.cpp
     Source/Web/PluginMirrorCapture.cpp
@@ -143,6 +185,7 @@ set(FANFARE_SHARED_SOURCES
     Source/Web/StageHotspotController.cpp
     Source/Web/StageRemoteModalOverlay.cpp
     Source/Synth/Fm/FmSupport.cpp
+    Source/Synth/SoundFont/SoundFontEngine.cpp
     Source/Synth/Fm/msfa/sin.cc
     Source/Synth/Fm/msfa/exp2.cc
     Source/Synth/Fm/msfa/freqlut.cc
@@ -232,8 +275,8 @@ endif()
 
 set_source_files_properties(Source/NamEngine.cpp PROPERTIES CXX_STANDARD 20)
 
-target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} nam_core)
-target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} nam_core)
+target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} nam_core sfizz::static)
+target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} nam_core sfizz::static)
 
 if(WIN32)
     set_property(TARGET Fanfare PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

@@ -840,6 +840,7 @@ private:
                                (bool)pv.getProperty("isFm", false) ||
                                (bool)pv.getProperty("isB3", false) ||
                                (bool)pv.getProperty("isEp", false) ||
+                               (bool)pv.getProperty("isSoundFont", false) ||
                                (bool)pv.getProperty("isMidiOut", false);
         row.isBuiltin = isBuiltin;
         if (isBuiltin) {
@@ -850,6 +851,7 @@ private:
                 else if ((bool)pv.getProperty("isFm", false)) row.pluginName = "Poloshirt FM";
                 else if ((bool)pv.getProperty("isSynth", false)) row.pluginName = "Hairspray Polysynth";
                 else if ((bool)pv.getProperty("isEp", false)) row.pluginName = "HotelBar E-Piano";
+                else if ((bool)pv.getProperty("isSoundFont", false)) row.pluginName = "Quadra";
                 else if ((bool)pv.getProperty("isMidiOut", false)) row.pluginName = "MIDI Output";
             }
         } else {
