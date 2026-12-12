@@ -114,6 +114,10 @@ public:
         resized();
       repaint();
     };
+    header.popOutBtn.onClick = [this] {
+      if (onTogglePopOut)
+        onTogglePopOut();
+    };
     header.closeBtn.onClick = [this] {
       if (closeCallback)
         closeCallback();
@@ -140,6 +144,13 @@ public:
   std::function<void()> onOpenNoteRange;
   std::function<void()> onOpenCCDialog;
   std::function<void()> onOpenMidiEffects;
+  std::function<void()> onTogglePopOut;
+
+  void setPoppedOut(bool popped) {
+    header.popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
+    if (resizer != nullptr)
+      resizer->setVisible(!popped && !minimized);
+  }
 
   juce::Rectangle<int> getMidiButtonScreenBounds() const {
     return header.midiBtn.getScreenBounds();

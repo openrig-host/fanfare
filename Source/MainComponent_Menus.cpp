@@ -515,9 +515,9 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
       }
       if (midiEffectsOverlay) { midiEffectsOverlay.reset(); return true; }
       if (channelStripOverlay) { channelStripOverlay.reset(); return true; }
-      if (fmOverlay) { fmOverlay.reset(); return true; }
-      if (b3Overlay) { b3Overlay.reset(); return true; }
-      if (synthOverlay) { synthOverlay.reset(); return true; }
+      if (fmOverlay) { closeFloatingWindowFor(fmOverlay.get()); fmOverlay.reset(); return true; }
+      if (b3Overlay) { closeFloatingWindowFor(b3Overlay.get()); b3Overlay.reset(); return true; }
+      if (synthOverlay) { closeFloatingWindowFor(synthOverlay.get()); synthOverlay.reset(); return true; }
       return false;
     };
     if (closeTopOverlay()) {

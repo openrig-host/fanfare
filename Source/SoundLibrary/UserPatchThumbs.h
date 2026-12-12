@@ -27,4 +27,15 @@ extern const std::size_t kStageClavinetSize;
 extern const unsigned char kFanfarePad[];
 extern const std::size_t kFanfarePadSize;
 
+extern const unsigned char kGloriousElGuitar[];
+extern const std::size_t kGloriousElGuitarSize;
+extern const unsigned char kStringOrchestra4Pt[];
+extern const std::size_t kStringOrchestra4PtSize;
+extern const unsigned char kWoodwindSection[];
+extern const std::size_t kWoodwindSectionSize;
+extern const unsigned char kOktoberfest[];
+extern const std::size_t kOktoberfestSize;
+extern const unsigned char kRevelation[];
+extern const std::size_t kRevelationSize;
+
 } // namespace Fanfare::UserPatchThumbs

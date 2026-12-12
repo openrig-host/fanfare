@@ -1478,7 +1478,7 @@ public:
     };
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POP");
+    popOutBtn.setButtonText("POPOUT");
     popOutBtn.setTooltip("Pop B3 Organ out to a separate window (for a second screen) or dock back");
     Fanfare::setButtonRole(popOutBtn, Fanfare::ButtonRole::Standard);
     popOutBtn.onClick = [this] {
@@ -2019,7 +2019,7 @@ public:
     initBtn.setBounds(header.removeFromLeft(44).reduced(2, 2));
 
     closeBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
-    popOutBtn.setBounds(header.removeFromRight(40).reduced(2, 3));
+    popOutBtn.setBounds(header.removeFromRight(56).reduced(2, 3));
     minBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
     opacityBtn.setBounds(header.removeFromRight(42).reduced(2, 3));
     meterRect = header.removeFromRight(36).reduced(3, 4);
@@ -2194,7 +2194,7 @@ private:
 public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
-    popOutBtn.setButtonText(popped ? "DOCK" : "POP");
+    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
   }
 private:
   juce::TextButton prevPresetBtn, nextPresetBtn, saveBtn, initBtn, midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;

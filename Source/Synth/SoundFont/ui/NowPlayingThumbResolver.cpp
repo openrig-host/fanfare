@@ -19,6 +19,11 @@ constexpr const char* kPhasedRhodes = "phased_rhodes";
 constexpr const char* kRockB3 = "rock_b3";
 constexpr const char* kStageClavinet = "stage_clavinet";
 constexpr const char* kFanfarePad = "fanfare_pad";
+constexpr const char* kGloriousElGuitar = "glorious_el_guitar";
+constexpr const char* kStringOrchestra4Pt = "string_orchestra_4pt";
+constexpr const char* kWoodwindSection = "woodwind_section";
+constexpr const char* kOktoberfest = "oktoberfest";
+constexpr const char* kRevelation = "revelation";
 } // namespace Ids
 
 struct AssetEntry {
@@ -27,9 +32,9 @@ struct AssetEntry {
     const std::size_t* size;
 };
 
-const std::array<AssetEntry, 11>& assetTable() {
+const std::array<AssetEntry, 16>& assetTable() {
     using namespace Fanfare::UserPatchThumbs;
-    static const std::array<AssetEntry, 11> table = {{
+    static const std::array<AssetEntry, 16> table = {{
         {Ids::kArenaGrand, kArenaGrand, &kArenaGrandSize},
         {Ids::kChateauGrand, kChateauGrand, &kChateauGrandSize},
         {Ids::kYamahaC5, kYamahaC5, &kYamahaC5Size},
@@ -41,6 +46,11 @@ const std::array<AssetEntry, 11>& assetTable() {
         {Ids::kRockB3, kRockB3, &kRockB3Size},
         {Ids::kStageClavinet, kStageClavinet, &kStageClavinetSize},
         {Ids::kFanfarePad, kFanfarePad, &kFanfarePadSize},
+        {Ids::kGloriousElGuitar, kGloriousElGuitar, &kGloriousElGuitarSize},
+        {Ids::kStringOrchestra4Pt, kStringOrchestra4Pt, &kStringOrchestra4PtSize},
+        {Ids::kWoodwindSection, kWoodwindSection, &kWoodwindSectionSize},
+        {Ids::kOktoberfest, kOktoberfest, &kOktoberfestSize},
+        {Ids::kRevelation, kRevelation, &kRevelationSize},
     }};
     return table;
 }
@@ -50,7 +60,7 @@ struct NameMapping {
     const char* id;
 };
 
-constexpr std::array<NameMapping, 11> kBundledPatchThumbs = {{
+constexpr std::array<NameMapping, 16> kBundledPatchThumbs = {{
     {"fanfare grand (chateau piano)", Ids::kChateauGrand},
     {"amped rhodes", Ids::kStageSynths},
     {"don't stop believing - 2 pianos + chorus", Ids::kArenaGrand},
@@ -62,6 +72,11 @@ constexpr std::array<NameMapping, 11> kBundledPatchThumbs = {{
     {"rock b3", Ids::kRockB3},
     {"stage clavinet", Ids::kStageClavinet},
     {"fanfare pad", Ids::kFanfarePad},
+    {"glorious el guitar", Ids::kGloriousElGuitar},
+    {"string orchestra - 4 pt", Ids::kStringOrchestra4Pt},
+    {"woodwind section", Ids::kWoodwindSection},
+    {"oktoberfest: tuba and accordions", Ids::kOktoberfest},
+    {"revelation: pipe organ + distorted guitar", Ids::kRevelation},
 }};
 
 constexpr std::array<NameMapping, 3> kCategoryThumbs = {{

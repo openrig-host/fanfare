@@ -2446,6 +2446,12 @@ void MainComponent::resized() {
     rackHScrollBar.setRangeLimits(0.0, (double)rackStripContainer.getWidth(),
                                   juce::dontSendNotification);
     setRackScrollX(rackViewport.getViewPositionX());
+
+    if (totalStripsWidth != lastAutoFitStripsWidth) {
+      lastAutoFitStripsWidth = totalStripsWidth;
+      const int nonRackW = getWidth() - r.getWidth();
+      scheduleAutoFitWindowWidth(nonRackW + totalStripsWidth);
+    }
   }
 
   if (channelStripOverlay)
@@ -2462,9 +2468,9 @@ void MainComponent::resized() {
     noteRangeOverlay->updateForHostBounds(dockClearedBounds);
   if (samplerOverlay)
     samplerOverlay->updateForHostBounds(dockClearedBounds);
-  if (synthOverlay)
+  if (synthOverlay && synthOverlay->getParentComponent() == this)
     synthOverlay->updateForHostBounds(getLocalBounds());
-  if (fmOverlay)
+  if (fmOverlay && fmOverlay->getParentComponent() == this)
     fmOverlay->updateForHostBounds(getLocalBounds());
   if (b3Overlay && b3Overlay->getParentComponent() == this)
     b3Overlay->updateForHostBounds(getLocalBounds());
@@ -3003,4 +3009,54 @@ void MainComponent::onToolRail(int tool) {
   default:
     break;
   }
+}
+
+bool MainComponent::hasDockedInstrumentOverlayOpen() const noexcept {
+  auto isDocked = [this](const juce::Component *c) noexcept {
+    return c != nullptr && c->isVisible() && c->getParentComponent() == this;
+  };
+  return isDocked(soundFontOverlay.get()) || isDocked(b3Overlay.get()) ||
+         isDocked(epOverlay.get()) || isDocked(synthOverlay.get()) ||
+         isDocked(fmOverlay.get()) || isDocked(mp3Overlay.get()) ||
+         isDocked(pedalboardOverlay.get());
+}
+
+void MainComponent::scheduleAutoFitWindowWidth(int targetContentWidth) {
+  if (autoFitResizeScheduled || targetContentWidth <= 0)
+    return;
+  autoFitResizeScheduled = true;
+  juce::Component::SafePointer<MainComponent> safe(this);
+  juce::MessageManager::callAsync([safe, targetContentWidth] {
+    if (safe == nullptr)
+      return;
+    safe->autoFitResizeScheduled = false;
+    auto *tlw = dynamic_cast<juce::DocumentWindow *>(safe->getTopLevelComponent());
+    if (tlw == nullptr || tlw->isFullScreen() || tlw->isMinimised())
+      return;
+    const auto *disp =
+        juce::Desktop::getInstance().getDisplays().getDisplayForRect(tlw->getScreenBounds());
+    if (disp == nullptr)
+      disp = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay();
+    if (disp == nullptr)
+      return;
+    const auto ua = disp->userArea;
+    if (tlw->getWidth() >= ua.getWidth() - 4)
+      return;
+
+    constexpr int kMinAutoFitWidth = 940;
+    const int frameExtraW = juce::jmax(0, tlw->getWidth() - safe->getWidth());
+    const int maxContentW = juce::jmax(kMinAutoFitWidth, ua.getWidth() - frameExtraW - 16);
+    int desiredContentW = juce::jlimit(kMinAutoFitWidth, maxContentW, targetContentWidth);
+    if (safe->hasDockedInstrumentOverlayOpen() && desiredContentW < safe->getWidth())
+      return;
+    if (std::abs(desiredContentW - safe->getWidth()) < 8)
+      return;
+
+    const int newWinW = desiredContentW + frameExtraW;
+    auto b = tlw->getBounds();
+    b.setWidth(newWinW);
+    if (b.getRight() > ua.getRight())
+      b.setX(juce::jmax(ua.getX(), ua.getRight() - newWinW));
+    tlw->setBounds(b);
+  });
 }

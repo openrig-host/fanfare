@@ -87,7 +87,7 @@ public:
     };
     addChildComponent(drawerBackdrop);
 
-    popOutBtn.setButtonText("POP");
+    popOutBtn.setButtonText("POPOUT");
     popOutBtn.setTooltip("Pop Quadra out into a separate window (drag to a second monitor) or dock back into Fanfare");
     popOutBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF252D38));
     popOutBtn.onClick = [this] {
@@ -1190,7 +1190,7 @@ public:
 
       voicePillLbl.setBounds(header.removeFromLeft(compactHeader ? 58 : 68).reduced(0, 5));
       closeBtn.setBounds(header.removeFromRight(30).reduced(0, 3));
-      popOutBtn.setBounds(header.removeFromRight(40).reduced(0, 3));
+      popOutBtn.setBounds(header.removeFromRight(56).reduced(0, 3));
       header.removeFromRight(3);
       powerBtn.setBounds(header.removeFromRight(46).reduced(0, 3));
       panicBtn.setBounds(header.removeFromRight(56).reduced(0, 3));
@@ -1295,7 +1295,7 @@ public:
 
     voicePillLbl.setBounds(header.removeFromLeft(70).reduced(0, 4));
     closeBtn.setBounds(header.removeFromRight(32).reduced(0, 2));
-    popOutBtn.setBounds(header.removeFromRight(42).reduced(0, 2));
+    popOutBtn.setBounds(header.removeFromRight(56).reduced(0, 2));
     header.removeFromRight(3);
     powerBtn.setBounds(header.removeFromRight(48).reduced(0, 2));
     panicBtn.setBounds(header.removeFromRight(60).reduced(0, 2));
@@ -1554,7 +1554,7 @@ private:
         controls[(size_t)idx].setBounds(
             cell.withSizeKeepingCentre(faderW, juce::jmax(34, cell.getHeight() - 1)));
       } else {
-        const int knobSize = juce::jmin(62, cell.getHeight() - 1);
+        const int knobSize = juce::jlimit(24, 46, juce::jmin(cell.getWidth() - 6, cell.getHeight() - 4));
         controls[(size_t)idx].setBounds(cell.withSizeKeepingCentre(knobSize, knobSize));
       }
     }
@@ -1709,7 +1709,7 @@ private:
       const int pi = juce::roundToInt(std::abs(v) * 100.0f);
       txt = (v < -0.02f) ? ("L" + juce::String(pi)) : ((v > 0.02f) ? ("R" + juce::String(pi)) : "CENTER");
     } else if (k == 2) {
-      txt = "FLT " + juce::String(juce::roundToInt(v * 100.0f)) + "%";
+      txt = "FILTER " + juce::String(juce::roundToInt(v * 100.0f)) + "%";
     } else {
       const int st = juce::roundToInt(v);
       txt = "TUNE " + juce::String(st > 0 ? "+" : "") + juce::String(st);
@@ -3645,7 +3645,7 @@ public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
     isPoppedOut = popped;
-    popOutBtn.setButtonText(popped ? "DOCK" : "POP");
+    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
     if (resizer != nullptr)
       resizer->setVisible(!popped);
   }

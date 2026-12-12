@@ -202,7 +202,9 @@ void MainComponent::setupSlotComponents() {
 
     // Safe clear-layer helper (shared by right-click "Remove / Clear layer" and Plugin Picker)
     comp->onClearLayer = [this, i, slot, comp](int chainIndex) {
+      closeFloatingWindowFor(synthOverlay.get());
       synthOverlay.reset();
+      closeFloatingWindowFor(fmOverlay.get());
       fmOverlay.reset();
       b3Overlay.reset();
       epOverlay.reset();
@@ -260,7 +262,9 @@ void MainComponent::setupSlotComponents() {
         if (safeThis == nullptr || slot == nullptr)
           return;
         auto dismissBuiltinOverlays = [&]() {
+          safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
           safeThis->synthOverlay.reset();
+          safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
           safeThis->fmOverlay.reset();
           safeThis->b3Overlay.reset();
           safeThis->epOverlay.reset();
@@ -286,30 +290,36 @@ void MainComponent::setupSlotComponents() {
           slot->setChainSlotSynth(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
           safeThis->synthOverlay.reset(new FanfareSynthComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
                   safeThis->synthOverlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("Hairspray - " + slot->getName(), safeThis->synthOverlay);
           safeThis->addAndMakeVisible(safeThis->synthOverlay.get());
           safeThis->synthOverlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -5) {
           slot->setChainSlotFm(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
           safeThis->fmOverlay.reset(new FmSynthComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
                   safeThis->fmOverlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("Poloshirt FM - " + slot->getName(), safeThis->fmOverlay);
           safeThis->addAndMakeVisible(safeThis->fmOverlay.get());
           safeThis->fmOverlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -6) {
@@ -399,7 +409,9 @@ void MainComponent::setupSlotComponents() {
       cbs.onSelectPluginIndex = [safeThis, i, slot, safeComp, chainIndex](int pluginIdx) {
         if (safeThis == nullptr)
           return;
+        safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
         safeThis->synthOverlay.reset();
+        safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
         safeThis->fmOverlay.reset();
         safeThis->b3Overlay.reset();
         safeThis->epOverlay.reset();
@@ -441,7 +453,9 @@ void MainComponent::setupSlotComponents() {
 
       cbs.onMidiOut = [safeThis, i, chainIndex]() {
         if (safeThis == nullptr) return;
+        safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
         safeThis->synthOverlay.reset();
+        safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
         safeThis->fmOverlay.reset();
         safeThis->b3Overlay.reset();
         safeThis->epOverlay.reset();
@@ -477,25 +491,31 @@ void MainComponent::setupSlotComponents() {
     // Editor open callback
     comp->onOpenEditor = [this, i, slot, comp, wireB3Ext](int chainIndex) {
       if (slot != nullptr && slot->isChainSlotSynth(chainIndex)) {
+        closeFloatingWindowFor(synthOverlay.get());
         synthOverlay.reset(new FanfareSynthComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(synthOverlay.get());
               synthOverlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("Hairspray - " + slot->getName(), synthOverlay);
         addAndMakeVisible(synthOverlay.get());
         synthOverlay->updateForHostBounds(getLocalBounds());
         return;
       }
       if (slot != nullptr && slot->isChainSlotFm(chainIndex)) {
+        closeFloatingWindowFor(fmOverlay.get());
         fmOverlay.reset(new FmSynthComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(fmOverlay.get());
               fmOverlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("Poloshirt FM - " + slot->getName(), fmOverlay);
         addAndMakeVisible(fmOverlay.get());
         fmOverlay->updateForHostBounds(getLocalBounds());
         return;
@@ -769,13 +789,16 @@ void MainComponent::setupSlotComponents() {
         slot->setChainSlotSynth(targetChain, true);
         comp->repaint();
       }
+      closeFloatingWindowFor(synthOverlay.get());
       synthOverlay.reset(new FanfareSynthComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(synthOverlay.get());
             synthOverlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("Hairspray - " + slot->getName(), synthOverlay);
 
       synthOverlay->onOpenNoteRange = [this, slot, i, targetChain] {
         openNoteRangeOverlay(slot, i, targetChain);
@@ -821,13 +844,16 @@ void MainComponent::setupSlotComponents() {
         }
         comp->repaint();
       }
+      closeFloatingWindowFor(fmOverlay.get());
       fmOverlay.reset(new FmSynthComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(fmOverlay.get());
             fmOverlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("Poloshirt FM - " + slot->getName(), fmOverlay);
 
       fmOverlay->onOpenNoteRange = [this, slot, i, targetChain] {
         openNoteRangeOverlay(slot, i, targetChain);

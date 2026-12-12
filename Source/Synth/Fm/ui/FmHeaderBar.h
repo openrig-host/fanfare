@@ -211,6 +211,10 @@ public:
     minBtn.setTooltip("Minimize / restore Poloshirt FM editor");
     addAndMakeVisible(minBtn);
 
+    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setTooltip("Pop Poloshirt FM out to a separate window (for a second monitor) or dock back");
+    addAndMakeVisible(popOutBtn);
+
     closeBtn.setButtonText("X");
     closeBtn.setTooltip("Close Poloshirt FM editor");
     addAndMakeVisible(closeBtn);
@@ -290,6 +294,8 @@ public:
 
     closeBtn.setBounds(b.removeFromRight(28).reduced(1, 3));
     b.removeFromRight(2);
+    popOutBtn.setBounds(b.removeFromRight(56).reduced(1, 3));
+    b.removeFromRight(2);
     minBtn.setBounds(b.removeFromRight(28).reduced(1, 3));
     b.removeFromRight(2);
     opacityBtn.setBounds(b.removeFromRight(42).reduced(1, 3));
@@ -313,7 +319,7 @@ public:
   juce::TextButton enableBtn;
   FmPatchLcd lcd;
   juce::TextButton prevBtn, nextBtn, syxBtn, compareBtn, initBtn, saveBtn,
-      delBtn, midiBtn, opacityBtn, minBtn, closeBtn;
+      delBtn, midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
 
 private:
   FmSynthProcessor &proc;

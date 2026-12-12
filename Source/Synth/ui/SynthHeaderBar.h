@@ -277,6 +277,10 @@ public:
     minBtn.setTooltip("Minimize / restore Hairspray editor");
     addAndMakeVisible(minBtn);
 
+    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setTooltip("Pop synth out to a separate window (for a second monitor) or dock back");
+    addAndMakeVisible(popOutBtn);
+
     closeBtn.setButtonText("X");
     closeBtn.setTooltip("Close synth editor");
     addAndMakeVisible(closeBtn);
@@ -391,6 +395,8 @@ public:
 
     closeBtn.setBounds(b.removeFromRight(28).reduced(1, 3));
     b.removeFromRight(2);
+    popOutBtn.setBounds(b.removeFromRight(56).reduced(1, 3));
+    b.removeFromRight(2);
     minBtn.setBounds(b.removeFromRight(28).reduced(1, 3));
     b.removeFromRight(2);
     opacityBtn.setBounds(b.removeFromRight(42).reduced(1, 3));
@@ -412,7 +418,7 @@ public:
   SynthKeyButton enableBtn;
   SynthPatchLcd lcd;
   SynthKeyButton prevBtn, nextBtn, compareBtn, initBtn, saveBtn, delBtn,
-      midiBtn, opacityBtn, minBtn, closeBtn;
+      midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
 
 private:
   FanfareSynthProcessor &proc;

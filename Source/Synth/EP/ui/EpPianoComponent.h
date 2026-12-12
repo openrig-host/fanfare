@@ -122,7 +122,7 @@ public:
     };
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POP");
+    popOutBtn.setButtonText("POPOUT");
     popOutBtn.setTooltip("Pop HotelBar EP out to a separate window (for a second screen) or dock back");
     popOutBtn.onClick = [this] {
       if (onTogglePopOut)
@@ -344,7 +344,7 @@ public:
     header.removeFromLeft(4);
     learnBtn.setBounds(header.removeFromLeft(74).reduced(2));
     closeBtn.setBounds(header.removeFromRight(28).reduced(2));
-    popOutBtn.setBounds(header.removeFromRight(40).reduced(2));
+    popOutBtn.setBounds(header.removeFromRight(56).reduced(2));
     minBtn.setBounds(header.removeFromRight(28).reduced(2));
     opacityBtn.setBounds(header.removeFromRight(42).reduced(2));
 
@@ -601,7 +601,7 @@ private:
 public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
-    popOutBtn.setButtonText(popped ? "DOCK" : "POP");
+    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
   }
 private:
   juce::TextButton prevBtn, nextBtn, saveBtn, panicBtn, learnBtn, opacityBtn, minBtn, popOutBtn, closeBtn;

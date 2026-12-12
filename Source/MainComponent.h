@@ -339,6 +339,11 @@ private:
   EngineTuningModal::Settings engineTuningSettings;
   bool hasExplicitPCoresSetting = false;
 
+  int lastAutoFitStripsWidth = -1;
+  bool autoFitResizeScheduled = false;
+  void scheduleAutoFitWindowWidth(int targetContentWidth);
+  bool hasDockedInstrumentOverlayOpen() const noexcept;
+
   void suppressGlitchDetectionForMs(int durationMs) noexcept;
   void showEngineTuningModal();
   void applyEngineTuningSettings();
