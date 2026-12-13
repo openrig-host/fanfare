@@ -715,7 +715,9 @@ enum MenuIds {
   miRemote,
   miIemClick,
   miBackupKeyboard,
-  miPcIgnore,
+  miStageSetups,
+  miStageSetupSwitchBase = 600,
+  miPcIgnore = 700,
   miPcSwitch,
   miPcForward,
   miManual = 400,
@@ -875,6 +877,18 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     break;
   }
   case 2: // Rig
+    m.addItem(menuItem(miStageSetups, "Stage setups..."));
+    {
+      juce::PopupMenu setupsMenu;
+      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
+      const auto activeId = Fanfare::StageSetupManager::getInstance().getActiveSetupId();
+      for (int i = 0; i < (int)allSetups.size() && i < 64; ++i) {
+        setupsMenu.addItem(menuItem(miStageSetupSwitchBase + i, allSetups[(size_t)i].name, {},
+                                    allSetups[(size_t)i].id == activeId));
+      }
+      m.addSubMenu("Switch stage setup", setupsMenu);
+    }
+    m.addSeparator();
     m.addItem(menuItem(miAudio, "Audio & MIDI settings..."));
     m.addItem(menuItem(miBus, "Bus routing..."));
     m.addItem(menuItem(miControllerProfile, "Controller profile..."));
@@ -1098,6 +1112,9 @@ void MainComponent::menuItemSelected(int id, int) {
   case miBackupKeyboard:
     showBackupKeyboardDialog();
     break;
+  case miStageSetups:
+    showStageSetupsDialog();
+    break;
   case miChecklist:
     showPrePerformanceChecklist(false);
     break;
@@ -1149,6 +1166,14 @@ void MainComponent::menuItemSelected(int id, int) {
     showAboutDialog();
     break;
   default:
+    if (id >= miStageSetupSwitchBase && id < miStageSetupSwitchBase + 64) {
+      const int idx = id - miStageSetupSwitchBase;
+      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
+      if (idx >= 0 && idx < (int)allSetups.size()) {
+        Fanfare::StageSetupManager::getInstance().setActiveSetupById(allSetups[(size_t)idx].id);
+        applyStageSetup(allSetups[(size_t)idx]);
+      }
+    }
     break;
   }
 }
@@ -2292,4 +2317,99 @@ void MainComponent::showBackupKeyboardDialog() {
       std::unique_ptr<juce::Component>(comp),
       getScreenBounds().removeFromTop(36).withWidth(260),
       this);
+}
+
+void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
+  refreshSlotMidiDeviceRouting();
+
+  juce::String toast = "Stage Setup: " + setup.name;
+
+  if (setup.audio.includeAudio && setup.audio.outputDeviceName.isNotEmpty()) {
+    bool found = false;
+    for (auto *type : deviceManager.getAvailableDeviceTypes()) {
+      if (type->getTypeName() == setup.audio.deviceTypeName) {
+        type->scanForDevices();
+        const auto outs = type->getDeviceNames(false);
+        if (outs.contains(setup.audio.outputDeviceName))
+          found = true;
+        break;
+      }
+    }
+
+    if (found) {
+      if (setup.audio.deviceTypeName.isNotEmpty())
+        deviceManager.setCurrentAudioDeviceType(setup.audio.deviceTypeName, true);
+
+      auto as = deviceManager.getAudioDeviceSetup();
+      as.outputDeviceName = setup.audio.outputDeviceName;
+      as.inputDeviceName = setup.audio.inputDeviceName;
+      if (setup.audio.sampleRate > 0.0)
+        as.sampleRate = setup.audio.sampleRate;
+      if (setup.audio.bufferSize > 0)
+        as.bufferSize = setup.audio.bufferSize;
+      if (setup.audio.outputChannelsBitString.isNotEmpty()) {
+        as.outputChannels.parseString(setup.audio.outputChannelsBitString, 2);
+        as.useDefaultOutputChannels = false;
+      }
+      if (setup.audio.inputChannelsBitString.isNotEmpty()) {
+        as.inputChannels.parseString(setup.audio.inputChannelsBitString, 2);
+        as.useDefaultInputChannels = false;
+      }
+
+      const auto err = deviceManager.setAudioDeviceSetup(as, true);
+      if (err.isEmpty()) {
+        engine.setFohOutputOffset(setup.audio.fohOutputOffset);
+        engine.setIemOutputOffset(setup.audio.iemOutputOffset);
+        captureDesiredAudioSetup();
+        saveAudioSettings();
+        toast += " (Audio: " + setup.audio.outputDeviceName + ")";
+      } else {
+        toast += " (Audio switch error: " + err + ")";
+      }
+    } else {
+      toast += " (MIDI switched; audio '" + setup.audio.outputDeviceName + "' unplugged)";
+    }
+  }
+
+  showSongStatus(toast);
+}
+
+void MainComponent::showStageSetupsDialog() {
+  Fanfare::StageSetupModalComponent::Callbacks cbs;
+
+  cbs.captureCurrentAudio = [this]() -> Fanfare::AudioSetupSnapshot {
+    Fanfare::AudioSetupSnapshot snap;
+    snap.includeAudio = true;
+    snap.deviceTypeName = deviceManager.getCurrentAudioDeviceType();
+    const auto as = deviceManager.getAudioDeviceSetup();
+    snap.outputDeviceName = as.outputDeviceName;
+    snap.inputDeviceName = as.inputDeviceName;
+    snap.sampleRate = as.sampleRate > 0.0 ? as.sampleRate : 48000.0;
+    snap.bufferSize = as.bufferSize > 0 ? as.bufferSize : 128;
+    snap.inputChannelsBitString = as.inputChannels.toString(2);
+    snap.outputChannelsBitString = as.outputChannels.toString(2);
+    snap.fohOutputOffset = engine.getFohOutputOffset();
+    snap.iemOutputOffset = engine.getIemOutputOffset();
+    return snap;
+  };
+
+  cbs.isAudioDeviceAvailable = [this](const juce::String &devType,
+                                      const juce::String &outName) -> bool {
+    if (outName.isEmpty())
+      return false;
+    for (auto *type : deviceManager.getAvailableDeviceTypes()) {
+      if (devType.isEmpty() || type->getTypeName() == devType) {
+        type->scanForDevices();
+        if (type->getDeviceNames(false).contains(outName))
+          return true;
+      }
+    }
+    return false;
+  };
+
+  cbs.activateSetup = [this](const Fanfare::StageSetupProfile &setup) {
+    applyStageSetup(setup);
+  };
+
+  Fanfare::showStageSetupsWindow(std::move(cbs));
 }

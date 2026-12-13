@@ -1756,8 +1756,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "hardware": "RECOMMENDED",
       "format": "sf2",
       "url": "https://github.com/openrig-host/Fanfare-Core-Library/releases/download/v1.0/Fanfare-Core-v1.sf2",
-      "bytes": 1293182500,
-      "sha256": "cac933dfebaef62996a6bfeca333e3cd07c056fc281f23db13d51ee5d6a32bd4",
+      "bytes": 1289779902,
+      "sha256": "8e34fc2db1eaf25f000e08db2b5f7456ca5c64ebcd4428272c7a19483bb2009b",
       "target_tone": { "bank_index": 0, "preset_index": 0 },
       "attribution": {
         "source": "Fanfare Core Library (GitHub)",
@@ -1770,20 +1770,20 @@ const char* const kCatalogJson = R"FANFAREJSON(
     },
     {
       "id": "bank-fanfare-orchestra-guitars-v1",
-      "name": "Fanfare Orchestra & Guitars v1.0 (CC0)",
+      "name": "Fanfare Orchestra & Guitars v1.0",
       "category": "strings_orch",
-      "tags": ["orchestra", "strings", "brass", "winds", "pipe organ", "guitar", "strat", "bass", "vsco", "cc0"],
+      "tags": ["orchestra", "strings", "brass", "saxes", "winds", "timpani", "percussion", "pipe organ", "guitar", "strat", "bass", "nbo", "cc0"],
       "artwork": "icon_strings",
       "hardware": "RECOMMENDED",
       "format": "sf2",
       "url": "https://github.com/openrig-host/Fanfare-Core-Library/releases/download/v1.0/Fanfare-Orchestra-Guitars-v1.sf2",
-      "bytes": 1101944156,
-      "sha256": "1f3bdad65993541077cf8aa9458a7b5994efe1b68dc166682698b5220f4b2db0",
+      "bytes": 781633862,
+      "sha256": "08f99f320e456e0a50f437c02faadbca53eab53e2449176d43a20fd5a7a2d272",
       "target_tone": { "bank_index": 0, "preset_index": 0 },
       "attribution": {
         "source": "Fanfare Core Library (GitHub)",
-        "author": "Versilian Studios / Sam Gossner (VSCO 2 CE), FreePats contributors",
-        "license": "CC0 1.0 Public Domain (Commercial OK)",
+        "author": "Jeff Glatt (No Budget Orchestra), S. Christian Collins (GeneralUser GS), Versilian Studios (VSCO 2 CE), FreePats contributors",
+        "license": "CC BY / CC0 / GeneralUser v2.0 (Commercial OK)",
         "license_terms": "100% CC0 Public Domain orchestral & electric guitar/bass companion pack: 19 VSCO 2 CE orchestral presets (stage-leveled) plus FreePats Amped Clean, Jazz & Overdrive Strat guitars and Yamaha RBX / Lately basses.",
         "source_url": "https://github.com/openrig-host/Fanfare-Core-Library",
         "media_title": "Fanfare-Orchestra-Guitars-v1.sf2"
@@ -2145,6 +2145,7 @@ juce::String soundCategoryLabel(SoundCategory c) {
         case SoundCategory::DrumsPercussion: return "Drums & Percussion";
         case SoundCategory::ChoirVox: return "Choir & Vox";
         case SoundCategory::FX: return "FX";
+        case SoundCategory::MultiInstrument: return "Multi-Instrument / Full Banks";
         case SoundCategory::Count:
         default: return {};
     }
@@ -2160,6 +2161,7 @@ juce::String soundCategoryShort(SoundCategory c) {
         case SoundCategory::DrumsPercussion: return "DRUMS";
         case SoundCategory::ChoirVox: return "VOX";
         case SoundCategory::FX: return "FX";
+        case SoundCategory::MultiInstrument: return "MULTI";
         case SoundCategory::Count:
         default: return {};
     }
@@ -2175,6 +2177,7 @@ juce::String soundCategoryToken(SoundCategory c) {
         case SoundCategory::DrumsPercussion: return "drums_percussion";
         case SoundCategory::ChoirVox: return "choir_vox";
         case SoundCategory::FX: return "fx";
+        case SoundCategory::MultiInstrument: return "multi_instrument";
         case SoundCategory::Count:
         default: return {};
     }

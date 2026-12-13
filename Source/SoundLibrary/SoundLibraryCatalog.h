@@ -27,6 +27,7 @@ enum class SoundCategory {
     DrumsPercussion,
     ChoirVox,
     FX,
+    MultiInstrument,
     Count
 };
 

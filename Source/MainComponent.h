@@ -55,6 +55,8 @@
 #include "SoundLibrary/SoundLibraryBrowser.h"
 #include "SoundLibrary/SoundLibraryCloudWindow.h"
 #include "BackupKeyboardMap.h"
+#include "StageSetupManager.h"
+#include "StageSetupModal.h"
 #include "Web/OpenRigWebServer.h"
 #include "Web/WebHostInterface.h"
 #include "Web/StageHotspotController.h"
@@ -156,6 +158,8 @@ public:
   void showMidiFeedbackDialog();
   void showPrePerformanceChecklist(bool fromLiveMode = false);
   void showBackupKeyboardDialog();
+  void showStageSetupsDialog();
+  void applyStageSetup(const Fanfare::StageSetupProfile &setup);
   void showConfigOverlay();
   void setActiveMidiNoteLearner(juce::Component* learner) {
     activeMidiNoteLearner = learner;
@@ -656,6 +660,9 @@ private:
   // the message the instant it is set.
   juce::String heldSongStatus;
   juce::Time songStatusHoldUntil;
+  bool soundDlActive = false;
+  bool soundDlPrevActive = false;
+  float soundDlProgress = 0.0f;
   void showSongStatus(const juce::String &text) {
     heldSongStatus = text;
     songStatusHoldUntil = juce::Time::getCurrentTime() + juce::RelativeTime::seconds(5.0);
@@ -698,8 +705,11 @@ private:
       }
     }
 
+    const juce::String srcDevName = source ? source->getName() : juce::String();
+    const juce::MidiMessage conditionedMsg =
+        Fanfare::StageSetupManager::getInstance().conditionIncomingMidi(srcDevName, incomingMsg);
     const juce::MidiMessage msg =
-        Fanfare::BackupKeyboardMap::getInstance().remapIncoming(incomingMsg);
+        Fanfare::BackupKeyboardMap::getInstance().remapIncoming(conditionedMsg);
 
     // Status-bar readout of the last playable event (see noteMidiStatus).
     noteMidiStatus(msg);

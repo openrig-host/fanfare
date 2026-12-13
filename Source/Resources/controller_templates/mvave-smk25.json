@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "mvave-smk25",
+ "make": "M-VAVE",
+ "model": "SMK-25",
+ "kind": "controller",
+ "mode": "Default USB/Bluetooth preset (editable in CubeSuite/MidiSuite)",
+ "channel": 0,
+ "match": {
+  "ports": [
+   "smk[\\s-]*25",
+   "m-?vave"
+  ]
+ },
+ "controls": [
+  { "name": "Mod Strip", "type": "slider", "cc": 1 },
+  { "name": "Sustain Pedal", "type": "pedal", "cc": 64 },
+  { "name": "Knob 1", "type": "knob", "cc": 30 },
+  { "name": "Knob 2", "type": "knob", "cc": 31 },
+  { "name": "Knob 3", "type": "knob", "cc": 32 },
+  { "name": "Knob 4", "type": "knob", "cc": 33 },
+  { "name": "Knob 5", "type": "knob", "cc": 34 },
+  { "name": "Knob 6", "type": "knob", "cc": 35 },
+  { "name": "Knob 7", "type": "knob", "cc": 36 },
+  { "name": "Knob 8", "type": "knob", "cc": 37 },
+  { "name": "Pad 1", "type": "pad", "note": 36 },
+  { "name": "Pad 2", "type": "pad", "note": 37 },
+  { "name": "Pad 3", "type": "pad", "note": 38 },
+  { "name": "Pad 4", "type": "pad", "note": 39 },
+  { "name": "Pad 5", "type": "pad", "note": 40 },
+  { "name": "Pad 6", "type": "pad", "note": 41 },
+  { "name": "Pad 7", "type": "pad", "note": 42 },
+  { "name": "Pad 8", "type": "pad", "note": 43 }
+ ],
+ "drawbars9": null,
+ "verified": false,
+ "notes": "M-VAVE SMK-25 / SMK-25 II (25-key USB/Bluetooth controller with 8 rotary encoders and 8 pads). Knob CCs vary by CubeSuite preset; use Learn in Controller Profile if your preset differs."
+}

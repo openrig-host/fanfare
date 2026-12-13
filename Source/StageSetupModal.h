@@ -1,0 +1,925 @@
+#pragma once
+
+#include <JuceHeader.h>
+#include <functional>
+#include <memory>
+#include <vector>
+
+#include "BoutiqueLookAndFeel.h"
+#include "ButtonRoles.h"
+#include "FanfareThumbsBinaryData.h"
+#include "StageSetupManager.h"
+#include "ThemeManager.h"
+
+namespace Fanfare {
+
+inline juce::Image loadStageSetupArtwork(const juce::String& key) {
+    if (key == "dual_rig")
+        return juce::ImageCache::getFromMemory(FanfareThumbsData::setup_dual_rig_jpg,
+                                               FanfareThumbsData::setup_dual_rig_jpgSize);
+    if (key == "rack_interface")
+        return juce::ImageCache::getFromMemory(FanfareThumbsData::setup_rack_interface_jpg,
+                                               FanfareThumbsData::setup_rack_interface_jpgSize);
+    if (key == "home_studio")
+        return juce::ImageCache::getFromMemory(FanfareThumbsData::setup_home_studio_jpg,
+                                               FanfareThumbsData::setup_home_studio_jpgSize);
+    if (key == "synth_fortress")
+        return juce::ImageCache::getFromMemory(FanfareThumbsData::setup_synth_fortress_jpg,
+                                               FanfareThumbsData::setup_synth_fortress_jpgSize);
+    return juce::ImageCache::getFromMemory(FanfareThumbsData::setup_single_board_jpg,
+                                           FanfareThumbsData::setup_single_board_jpgSize);
+}
+
+// Compact popover to edit per-device MIDI conditioning (force channel,
+// transpose, sustain polarity invert, and CC remap).
+class DeviceConditioningPopover : public juce::Component {
+public:
+    DeviceConditioningPopover(DeviceAliasBinding initial,
+                              std::function<void(const DeviceAliasBinding&)> onApply)
+        : binding(std::move(initial)), applyCb(std::move(onApply)) {
+        titleLbl.setText("CONDITIONING: " + binding.aliasName.toUpperCase(), juce::dontSendNotification);
+        titleLbl.setFont(juce::FontOptions("Barlow Condensed", 13.5f, juce::Font::bold));
+        titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+        addAndMakeVisible(titleLbl);
+
+        hintLbl.setText("Adjusts incoming MIDI from this device before your songs see it.",
+                        juce::dontSendNotification);
+        hintLbl.setFont(juce::FontOptions(11.0f));
+        hintLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+        addAndMakeVisible(hintLbl);
+
+        auto styleLbl = [](juce::Label& l, const juce::String& t) {
+            l.setText(t, juce::dontSendNotification);
+            l.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
+            l.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
+        };
+
+        styleLbl(chLbl, "FORCE CHANNEL"); addAndMakeVisible(chLbl);
+        chCombo.addItem("Keep Original", 1);
+        for (int c = 1; c <= 16; ++c)
+            chCombo.addItem("Channel " + juce::String(c), c + 1);
+        chCombo.setSelectedId(juce::jlimit(0, 16, binding.forceChannel) + 1, juce::dontSendNotification);
+        addAndMakeVisible(chCombo);
+
+        styleLbl(transLbl, "TRANSPOSE (ST)"); addAndMakeVisible(transLbl);
+        transSlider.setSliderStyle(juce::Slider::IncDecButtons);
+        transSlider.setRange(-24, 24, 1);
+        transSlider.setValue(binding.transposeSemis, juce::dontSendNotification);
+        addAndMakeVisible(transSlider);
+
+        invertSusToggle.setButtonText("Invert Sustain Pedal Polarity (CC 64)");
+        invertSusToggle.setToggleState(binding.invertSustain, juce::dontSendNotification);
+        addAndMakeVisible(invertSusToggle);
+
+        styleLbl(ccLbl, "CC REMAP (e.g. 7->11, 20->1)"); addAndMakeVisible(ccLbl);
+        ccEditor.setTextToShowWhenEmpty("Leave blank for none (format: 7->11, 20->1)",
+                                        ThemeManager::get(Theme::Role::textDim));
+        juce::StringArray parts;
+        for (const auto& rm : binding.ccRemaps)
+            parts.add(juce::String(rm.srcCC) + "->" + juce::String(rm.dstCC));
+        ccEditor.setText(parts.joinIntoString(", "), false);
+        addAndMakeVisible(ccEditor);
+
+        applyBtn.setButtonText("APPLY");
+        Fanfare::setButtonRole(applyBtn, Fanfare::ButtonRole::Primary);
+        applyBtn.onClick = [this] {
+            binding.forceChannel = chCombo.getSelectedId() - 1;
+            binding.transposeSemis = (int)transSlider.getValue();
+            binding.invertSustain = invertSusToggle.getToggleState();
+            binding.ccRemaps.clear();
+            juce::StringArray toks;
+            toks.addTokens(ccEditor.getText(), ",;", "");
+            for (const auto& tok : toks) {
+                const int arrow = tok.indexOf("->");
+                const int colon = tok.indexOfChar(':');
+                const int sep = (arrow >= 0) ? arrow : colon;
+                const int sepLen = (arrow >= 0) ? 2 : 1;
+                if (sep > 0) {
+                    const int s = tok.substring(0, sep).trim().getIntValue();
+                    const int d = tok.substring(sep + sepLen).trim().getIntValue();
+                    if (s >= 0 && s <= 127 && d >= 0 && d <= 127)
+                        binding.ccRemaps.push_back({ s, d });
+                }
+            }
+            if (applyCb) applyCb(binding);
+            if (auto* cb = findParentComponentOfClass<juce::CallOutBox>())
+                cb->dismiss();
+        };
+        addAndMakeVisible(applyBtn);
+
+        setSize(330, 236);
+    }
+
+    void paint(juce::Graphics& g) override {
+        g.fillAll(ThemeManager::get(Theme::Role::panel));
+    }
+
+    void resized() override {
+        auto r = getLocalBounds().reduced(12);
+        titleLbl.setBounds(r.removeFromTop(20));
+        hintLbl.setBounds(r.removeFromTop(18));
+        r.removeFromTop(8);
+
+        auto r1 = r.removeFromTop(26);
+        chLbl.setBounds(r1.removeFromLeft(115));
+        chCombo.setBounds(r1);
+        r.removeFromTop(8);
+
+        auto r2 = r.removeFromTop(26);
+        transLbl.setBounds(r2.removeFromLeft(115));
+        transSlider.setBounds(r2);
+        r.removeFromTop(8);
+
+        invertSusToggle.setBounds(r.removeFromTop(24));
+        r.removeFromTop(8);
+
+        ccLbl.setBounds(r.removeFromTop(16));
+        ccEditor.setBounds(r.removeFromTop(26));
+        r.removeFromTop(10);
+
+        applyBtn.setBounds(r.removeFromRight(90).removeFromTop(28));
+    }
+
+private:
+    DeviceAliasBinding binding;
+    std::function<void(const DeviceAliasBinding&)> applyCb;
+    juce::Label titleLbl, hintLbl, chLbl, transLbl, ccLbl;
+    juce::ComboBox chCombo;
+    juce::Slider transSlider;
+    juce::ToggleButton invertSusToggle;
+    juce::TextEditor ccEditor;
+    juce::TextButton applyBtn;
+};
+
+// Visual card item in the left Stage Setup list.
+class StageSetupCardButton : public juce::Component {
+public:
+    StageSetupCardButton(const StageSetupProfile& profile, bool isSelected, bool isActive,
+                         std::function<void()> onClick)
+        : setup(profile), selected(isSelected), active(isActive), clickCb(std::move(onClick)) {
+        thumb = loadStageSetupArtwork(profile.artworkKey);
+        setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    }
+
+    void paint(juce::Graphics& g) override {
+        auto b = getLocalBounds().toFloat().reduced(2.0f);
+        g.setColour(selected ? ThemeManager::get(Theme::Role::sunken).brighter(0.14f)
+                             : ThemeManager::get(Theme::Role::sunken));
+        g.fillRoundedRectangle(b, 6.0f);
+
+        // Thumbnail on left
+        auto imgArea = b.removeFromLeft(88.0f).reduced(5.0f);
+        if (thumb.isValid()) {
+            juce::Graphics::ScopedSaveState ss(g);
+            juce::Path clip;
+            clip.addRoundedRectangle(imgArea, 4.0f);
+            g.reduceClipRegion(clip);
+            g.drawImage(thumb, imgArea, juce::RectanglePlacement::fillDestination);
+        }
+
+        auto textArea = b.reduced(6.0f, 5.0f);
+        auto topRow = textArea.removeFromTop(18.0f);
+        if (active) {
+            auto badge = topRow.removeFromRight(48.0f).reduced(0.0f, 1.0f);
+            g.setColour(ThemeManager::get(Theme::Role::foh).withAlpha(0.25f));
+            g.fillRoundedRectangle(badge, 3.0f);
+            g.setColour(ThemeManager::get(Theme::Role::foh));
+            g.setFont(juce::FontOptions(9.5f, juce::Font::bold));
+            g.drawText("ACTIVE", badge, juce::Justification::centred);
+        }
+
+        g.setColour(ThemeManager::get(Theme::Role::text));
+        g.setFont(juce::FontOptions(12.5f, juce::Font::bold));
+        g.drawText(setup.name, topRow, juce::Justification::centredLeft, true);
+
+        g.setColour(ThemeManager::get(Theme::Role::textDim));
+        g.setFont(juce::FontOptions(10.5f));
+        const juce::String snippet = setup.description.trim().isNotEmpty()
+            ? setup.description.trim().replaceCharacters("\r\n", "  ")
+            : (setup.audio.includeAudio && setup.audio.outputDeviceName.isNotEmpty()
+                   ? ("Audio: " + setup.audio.outputDeviceName)
+                   : "No stage notes yet");
+        g.drawFittedText(snippet, textArea.toNearestInt(), juce::Justification::topLeft, 2);
+
+        g.setColour(selected ? ThemeManager::get(Theme::Role::accent)
+                             : ThemeManager::get(Theme::Role::border));
+        g.drawRoundedRectangle(getLocalBounds().toFloat().reduced(2.0f), 6.0f, selected ? 1.8f : 1.0f);
+    }
+
+    void mouseDown(const juce::MouseEvent&) override {
+        if (clickCb) clickCb();
+    }
+
+private:
+    StageSetupProfile setup;
+    juce::Image thumb;
+    bool selected = false;
+    bool active = false;
+    std::function<void()> clickCb;
+};
+
+// Full Stage Setups manager window.
+class StageSetupModalComponent : public juce::Component,
+                                 private juce::ChangeListener,
+                                 private juce::Timer {
+public:
+    struct Callbacks {
+        std::function<AudioSetupSnapshot()> captureCurrentAudio;
+        std::function<void(const StageSetupProfile&)> activateSetup;
+        std::function<bool(const juce::String& deviceType, const juce::String& outputDeviceName)> isAudioDeviceAvailable;
+    };
+
+    explicit StageSetupModalComponent(Callbacks cbs)
+        : callbacks(std::move(cbs)) {
+        auto& mgr = StageSetupManager::getInstance();
+        mgr.addChangeListener(this);
+        editingSetup = mgr.getActiveSetup();
+
+        // Top live MIDI monitor bar
+        monitorLbl.setText("Live MIDI Monitor: Play any key, pedal, or fader (CK88, nanoKONTROL2, Bluetooth...) to verify connections.",
+                           juce::dontSendNotification);
+        monitorLbl.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 12.0f, juce::Font::bold));
+        monitorLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+        addAndMakeVisible(monitorLbl);
+
+        // Left sidebar header & buttons
+        listHeader.setText("STAGE SETUPS", juce::dontSendNotification);
+        listHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
+        listHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+        addAndMakeVisible(listHeader);
+
+        setupListViewport.setViewedComponent(&setupListContent, false);
+        setupListViewport.setScrollBarsShown(true, false);
+        addAndMakeVisible(setupListViewport);
+
+        newSetupBtn.setButtonText("+ NEW");
+        Fanfare::setButtonRole(newSetupBtn, Fanfare::ButtonRole::Primary);
+        newSetupBtn.onClick = [this] {
+            commitEditsToManager(false);
+            const auto id = StageSetupManager::getInstance().createSetup("New Stage Setup");
+            selectSetupById(id);
+        };
+        addAndMakeVisible(newSetupBtn);
+
+        dupSetupBtn.setButtonText("DUPLICATE");
+        Fanfare::setButtonRole(dupSetupBtn, Fanfare::ButtonRole::Standard);
+        dupSetupBtn.onClick = [this] {
+            commitEditsToManager(false);
+            const auto id = StageSetupManager::getInstance().createSetup(editingSetup.name + " (Copy)", editingSetup.id);
+            selectSetupById(id);
+        };
+        addAndMakeVisible(dupSetupBtn);
+
+        delSetupBtn.setButtonText("DELETE");
+        Fanfare::setButtonRole(delSetupBtn, Fanfare::ButtonRole::Danger);
+        delSetupBtn.onClick = [this] {
+            if (StageSetupManager::getInstance().deleteSetup(editingSetup.id))
+                selectSetupById(StageSetupManager::getInstance().getActiveSetupId());
+        };
+        addAndMakeVisible(delSetupBtn);
+
+        exportBtn.setButtonText("EXPORT...");
+        Fanfare::setButtonRole(exportBtn, Fanfare::ButtonRole::Standard);
+        exportBtn.onClick = [this] {
+            commitEditsToManager(false);
+            fileChooser = std::make_unique<juce::FileChooser>(
+                "Export Stage Setups",
+                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
+                    .getChildFile("Fanfare-Stage-Setups.json"),
+                "*.json");
+            fileChooser->launchAsync(
+                juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
+                [this](const juce::FileChooser& fc) {
+                    const auto f = fc.getResult();
+                    if (f != juce::File())
+                        StageSetupManager::getInstance().exportToFile(f);
+                });
+        };
+        addAndMakeVisible(exportBtn);
+
+        importBtn.setButtonText("IMPORT...");
+        Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
+        importBtn.onClick = [this] {
+            fileChooser = std::make_unique<juce::FileChooser>(
+                "Import Stage Setups",
+                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory),
+                "*.json");
+            fileChooser->launchAsync(
+                juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                [this](const juce::FileChooser& fc) {
+                    const auto f = fc.getResult();
+                    if (f.existsAsFile() && StageSetupManager::getInstance().importFromFile(f))
+                        selectSetupById(StageSetupManager::getInstance().getActiveSetupId());
+                });
+        };
+        addAndMakeVisible(importBtn);
+
+        // Right detail panel
+        auto styleEngraved = [](juce::Label& l, const juce::String& t) {
+            l.setText(t, juce::dontSendNotification);
+            l.setFont(juce::FontOptions("Barlow Condensed", 12.5f, juce::Font::bold));
+            l.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
+        };
+
+        styleEngraved(nameLbl, "SETUP NAME"); addAndMakeVisible(nameLbl);
+        nameEditor.setFont(juce::FontOptions(14.0f, juce::Font::bold));
+        nameEditor.onTextChange = [this] { editingSetup.name = nameEditor.getText(); };
+        addAndMakeVisible(nameEditor);
+
+        styleEngraved(artLbl, "CARD ART"); addAndMakeVisible(artLbl);
+        artCombo.addItem("1-Board Stage", 1);
+        artCombo.addItem("2-Board Rig", 2);
+        artCombo.addItem("Rack & Interface", 3);
+        artCombo.addItem("Home Studio", 4);
+        artCombo.addItem("1984 Synth Fortress", 5);
+        artCombo.onChange = [this] {
+            static constexpr const char* kKeys[5] = { "single_board", "dual_rig", "rack_interface", "home_studio", "synth_fortress" };
+            const int idx = juce::jlimit(0, 4, artCombo.getSelectedId() - 1);
+            editingSetup.artworkKey = kKeys[idx];
+            heroArt = loadStageSetupArtwork(editingSetup.artworkKey);
+            repaint();
+        };
+        addAndMakeVisible(artCombo);
+
+        styleEngraved(descLbl, "DESCRIPTION & STAGE NOTES (cabling, MIDI channels, IEM/FOH reminders)");
+        addAndMakeVisible(descLbl);
+        descEditor.setMultiLine(true, true);
+        descEditor.setReturnKeyStartsNewLine(true);
+        descEditor.setFont(juce::FontOptions(12.5f));
+        descEditor.setTextToShowWhenEmpty("Example: CK88 bottom (USB Ch 1), KeyLab 61 top (Ch 2), nanoKONTROL2 on USB hub, UMC1820 Out 1-2 FOH / Out 3-4 IEM.",
+                                          ThemeManager::get(Theme::Role::textDim));
+        descEditor.onTextChange = [this] { editingSetup.description = descEditor.getText(); };
+        addAndMakeVisible(descEditor);
+
+        // MIDI Device Aliases section
+        styleEngraved(midiHeader, "MIDI KEYBOARDS & CONTROLLERS (UP TO 31 SIMULTANEOUS DEVICES)");
+        midiHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
+        addAndMakeVisible(midiHeader);
+
+        midiHint.setText("Bind strips to a Role (e.g. @Main Keys or @Control Surface). Switch setups here and every song automatically follows your physical gear.",
+                         juce::dontSendNotification);
+        midiHint.setFont(juce::FontOptions(11.0f));
+        midiHint.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+        addAndMakeVisible(midiHint);
+
+        addAliasBtn.setButtonText("+ ADD ROLE");
+        addAliasBtn.setTooltip("Add a new keyboard or MIDI controller role (e.g. Synth 3, nanoKONTROL2, Bluetooth Faders, Keytar).");
+        Fanfare::setButtonRole(addAliasBtn, Fanfare::ButtonRole::Standard);
+        addAliasBtn.onClick = [this] { promptAddAlias(); };
+        addAndMakeVisible(addAliasBtn);
+
+        aliasViewport.setViewedComponent(&aliasListContent, false);
+        aliasViewport.setScrollBarsShown(true, false);
+        addAndMakeVisible(aliasViewport);
+
+        // Audio / ASIO routing section
+        styleEngraved(audioHeader, "AUDIO INTERFACE & ASIO ROUTING");
+        audioHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+        addAndMakeVisible(audioHeader);
+
+        includeAudioToggle.setButtonText("Switch Audio / ASIO Interface & FOH/IEM outputs when activating this setup");
+        includeAudioToggle.onClick = [this] {
+            editingSetup.audio.includeAudio = includeAudioToggle.getToggleState();
+            updateAudioSummary();
+        };
+        addAndMakeVisible(includeAudioToggle);
+
+        captureAudioBtn.setButtonText("CAPTURE CURRENT AUDIO / ASIO");
+        captureAudioBtn.setTooltip("Saves your currently active ASIO/WASAPI interface, sample rate, buffer size, and FOH/IEM output channels into this setup.");
+        Fanfare::setButtonRole(captureAudioBtn, Fanfare::ButtonRole::Standard);
+        captureAudioBtn.onClick = [this] {
+            if (callbacks.captureCurrentAudio) {
+                editingSetup.audio = callbacks.captureCurrentAudio();
+                editingSetup.audio.includeAudio = true;
+                includeAudioToggle.setToggleState(true, juce::dontSendNotification);
+                updateAudioSummary();
+            }
+        };
+        addAndMakeVisible(captureAudioBtn);
+
+        audioSummaryLbl.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 11.5f, juce::Font::bold));
+        audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
+        addAndMakeVisible(audioSummaryLbl);
+
+        // Bottom actions
+        helpGuideBtn.setButtonText("? HOW IT WORKS");
+        Fanfare::setButtonRole(helpGuideBtn, Fanfare::ButtonRole::Standard);
+        helpGuideBtn.onClick = [this] { showHowItWorksDialog(); };
+        addAndMakeVisible(helpGuideBtn);
+
+        saveBtn.setButtonText("SAVE CHANGES");
+        Fanfare::setButtonRole(saveBtn, Fanfare::ButtonRole::Standard);
+        saveBtn.onClick = [this] {
+            commitEditsToManager(false);
+            rebuildSetupList();
+        };
+        addAndMakeVisible(saveBtn);
+
+        activateBtn.setButtonText("ACTIVATE THIS SETUP");
+        Fanfare::setButtonRole(activateBtn, Fanfare::ButtonRole::Primary);
+        activateBtn.onClick = [this] {
+            commitEditsToManager(true);
+            rebuildSetupList();
+        };
+        addAndMakeVisible(activateBtn);
+
+        loadEditingSetupIntoUI();
+        rebuildSetupList();
+        setSize(940, 620);
+        startTimerHz(10);
+    }
+
+    ~StageSetupModalComponent() override {
+        stopTimer();
+        StageSetupManager::getInstance().cancelLearn();
+        StageSetupManager::getInstance().removeChangeListener(this);
+    }
+
+    void paint(juce::Graphics& g) override {
+        g.fillAll(ThemeManager::get(Theme::Role::panel));
+
+        // Top live MIDI monitor bar
+        const auto monBox = juce::Rectangle<float>(12.0f, 10.0f, (float)getWidth() - 24.0f, 30.0f);
+        g.setColour(ThemeManager::get(Theme::Role::sunken));
+        g.fillRoundedRectangle(monBox, 5.0f);
+        g.setColour(midiFlashAlpha > 0.05f ? ThemeManager::get(Theme::Role::foh).withAlpha(midiFlashAlpha)
+                                           : ThemeManager::get(Theme::Role::border));
+        g.drawRoundedRectangle(monBox, 5.0f, midiFlashAlpha > 0.05f ? 1.6f : 1.0f);
+
+        // Vertical divider between left sidebar and right details
+        g.setColour(ThemeManager::get(Theme::Role::hairline));
+        g.drawVerticalLine(274, 48.0f, (float)getHeight() - 12.0f);
+
+        // Hero artwork preview in top-right of detail pane
+        if (heroArt.isValid() && !heroRect.isEmpty()) {
+            juce::Graphics::ScopedSaveState ss(g);
+            juce::Path clip;
+            clip.addRoundedRectangle(heroRect.toFloat(), 6.0f);
+            g.reduceClipRegion(clip);
+            g.drawImage(heroArt, heroRect.toFloat(), juce::RectanglePlacement::fillDestination);
+            g.setColour(ThemeManager::get(Theme::Role::border));
+            g.drawRoundedRectangle(heroRect.toFloat(), 6.0f, 1.0f);
+        }
+
+        // Audio card frame
+        if (!audioCardRect.isEmpty()) {
+            g.setColour(ThemeManager::get(Theme::Role::sunken));
+            g.fillRoundedRectangle(audioCardRect.toFloat(), 6.0f);
+            g.setColour(ThemeManager::get(Theme::Role::border));
+            g.drawRoundedRectangle(audioCardRect.toFloat(), 6.0f, 1.0f);
+        }
+    }
+
+    void resized() override {
+        auto r = getLocalBounds().reduced(12, 10);
+
+        // Top live MIDI monitor bar
+        monitorLbl.setBounds(r.removeFromTop(30).reduced(10, 2));
+        r.removeFromTop(10);
+
+        // Left sidebar (254px)
+        auto left = r.removeFromLeft(254);
+        r.removeFromLeft(16);
+
+        listHeader.setBounds(left.removeFromTop(22));
+        left.removeFromTop(4);
+
+        auto leftBtns2 = left.removeFromBottom(26);
+        left.removeFromBottom(6);
+        auto leftBtns1 = left.removeFromBottom(28);
+        left.removeFromBottom(8);
+
+        int bw1 = leftBtns1.getWidth() / 3;
+        newSetupBtn.setBounds(leftBtns1.removeFromLeft(bw1).reduced(2, 0));
+        dupSetupBtn.setBounds(leftBtns1.removeFromLeft(bw1).reduced(2, 0));
+        delSetupBtn.setBounds(leftBtns1.reduced(2, 0));
+
+        int bw2 = leftBtns2.getWidth() / 2;
+        exportBtn.setBounds(leftBtns2.removeFromLeft(bw2).reduced(2, 0));
+        importBtn.setBounds(leftBtns2.reduced(2, 0));
+
+        setupListViewport.setBounds(left);
+        layoutSetupCards();
+
+        // Right detail pane
+        auto bottomBar = r.removeFromBottom(32);
+        r.removeFromBottom(10);
+        helpGuideBtn.setBounds(bottomBar.removeFromLeft(130));
+        activateBtn.setBounds(bottomBar.removeFromRight(180));
+        bottomBar.removeFromRight(8);
+        saveBtn.setBounds(bottomBar.removeFromRight(120));
+
+        // Top metadata row + hero thumbnail on the right
+        auto metaArea = r.removeFromTop(122);
+        heroRect = metaArea.removeFromRight(196).reduced(0, 2);
+        metaArea.removeFromRight(12);
+
+        auto nameRow = metaArea.removeFromTop(44);
+        auto artCol = nameRow.removeFromRight(140);
+        nameRow.removeFromRight(8);
+        nameLbl.setBounds(nameRow.removeFromTop(16));
+        nameEditor.setBounds(nameRow);
+        artLbl.setBounds(artCol.removeFromTop(16));
+        artCombo.setBounds(artCol);
+
+        metaArea.removeFromTop(6);
+        descLbl.setBounds(metaArea.removeFromTop(16));
+        descEditor.setBounds(metaArea);
+        r.removeFromTop(10);
+
+        // Audio / ASIO card at bottom of right pane
+        audioCardRect = r.removeFromBottom(96);
+        auto audioInner = audioCardRect.reduced(10, 8);
+        auto audioTop = audioInner.removeFromTop(24);
+        audioHeader.setBounds(audioTop.removeFromLeft(audioTop.getWidth() - 210));
+        captureAudioBtn.setBounds(audioTop);
+        audioInner.removeFromTop(4);
+        includeAudioToggle.setBounds(audioInner.removeFromTop(22));
+        audioInner.removeFromTop(4);
+        audioSummaryLbl.setBounds(audioInner);
+        r.removeFromBottom(10);
+
+        // MIDI Device Aliases section (fills remaining middle space)
+        auto midiTop = r.removeFromTop(24);
+        midiHeader.setBounds(midiTop.removeFromLeft(midiTop.getWidth() - 104));
+        addAliasBtn.setBounds(midiTop);
+        midiHint.setBounds(r.removeFromTop(18));
+        r.removeFromTop(4);
+        aliasViewport.setBounds(r);
+        layoutAliasRows();
+    }
+
+private:
+    void changeListenerCallback(juce::ChangeBroadcaster*) override {
+        // Refresh if Click-to-Learn completed on MIDI thread
+        for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
+            if (s.id == editingSetup.id) {
+                editingSetup.bindings = s.bindings;
+                break;
+            }
+        }
+        rebuildAliasRows();
+        rebuildSetupList();
+    }
+
+    void timerCallback() override {
+        const auto snap = StageSetupManager::getInstance().getLastLiveMidi();
+        if (snap.timestampMs != lastSeenMidiTs && snap.summary.isNotEmpty()) {
+            lastSeenMidiTs = snap.timestampMs;
+            midiFlashAlpha = 1.0f;
+            monitorLbl.setText("Live MIDI:  " + snap.deviceName + "   |   " + snap.summary,
+                               juce::dontSendNotification);
+            repaint();
+        } else if (midiFlashAlpha > 0.0f) {
+            midiFlashAlpha = juce::jmax(0.0f, midiFlashAlpha - 0.12f);
+            repaint();
+        }
+    }
+
+    void selectSetupById(const juce::String& id) {
+        for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
+            if (s.id == id) {
+                editingSetup = s;
+                break;
+            }
+        }
+        loadEditingSetupIntoUI();
+        rebuildSetupList();
+    }
+
+    void commitEditsToManager(bool alsoActivate) {
+        editingSetup.name = nameEditor.getText().trim().isNotEmpty()
+            ? nameEditor.getText().trim() : "Unnamed Stage Setup";
+        editingSetup.description = descEditor.getText();
+        auto& mgr = StageSetupManager::getInstance();
+        mgr.updateSetup(editingSetup);
+        if (alsoActivate) {
+            mgr.setActiveSetupById(editingSetup.id);
+            if (callbacks.activateSetup)
+                callbacks.activateSetup(editingSetup);
+        }
+    }
+
+    void loadEditingSetupIntoUI() {
+        nameEditor.setText(editingSetup.name, false);
+        descEditor.setText(editingSetup.description, false);
+        int artId = 1;
+        if (editingSetup.artworkKey == "dual_rig") artId = 2;
+        else if (editingSetup.artworkKey == "rack_interface") artId = 3;
+        else if (editingSetup.artworkKey == "home_studio") artId = 4;
+        else if (editingSetup.artworkKey == "synth_fortress") artId = 5;
+        artCombo.setSelectedId(artId, juce::dontSendNotification);
+        heroArt = loadStageSetupArtwork(editingSetup.artworkKey);
+        includeAudioToggle.setToggleState(editingSetup.audio.includeAudio, juce::dontSendNotification);
+        updateAudioSummary();
+        rebuildAliasRows();
+        repaint();
+    }
+
+    void updateAudioSummary() {
+        const auto& a = editingSetup.audio;
+        if (a.outputDeviceName.isEmpty()) {
+            audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+            audioSummaryLbl.setText("No audio interface captured yet. Click 'Capture Current Audio / ASIO' while your interface is connected.",
+                                    juce::dontSendNotification);
+            return;
+        }
+        bool avail = true;
+        if (callbacks.isAudioDeviceAvailable)
+            avail = callbacks.isAudioDeviceAvailable(a.deviceTypeName, a.outputDeviceName);
+
+        juce::String status = avail ? "[CONNECTED] " : "[UNPLUGGED] ";
+        audioSummaryLbl.setColour(juce::Label::textColourId,
+                                  avail ? ThemeManager::get(Theme::Role::foh)
+                                        : ThemeManager::get(Theme::Role::textDim));
+        juce::String txt = status + a.deviceTypeName + ": " + a.outputDeviceName
+            + " @ " + juce::String((int)a.sampleRate) + " Hz / " + juce::String(a.bufferSize) + " buf"
+            + "  |  FOH Out " + juce::String(a.fohOutputOffset + 1) + "-" + juce::String(a.fohOutputOffset + 2)
+            + "  |  IEM Out " + juce::String(a.iemOutputOffset + 1) + "-" + juce::String(a.iemOutputOffset + 2);
+        audioSummaryLbl.setText(txt, juce::dontSendNotification);
+    }
+
+    void rebuildSetupList() {
+        setupCards.clear();
+        setupListContent.removeAllChildren();
+        const auto all = StageSetupManager::getInstance().getAllSetups();
+        const auto activeId = StageSetupManager::getInstance().getActiveSetupId();
+        for (const auto& s : all) {
+            auto* card = new StageSetupCardButton(
+                s, s.id == editingSetup.id, s.id == activeId,
+                [this, id = s.id] {
+                    commitEditsToManager(false);
+                    selectSetupById(id);
+                });
+            setupCards.add(card);
+            setupListContent.addAndMakeVisible(card);
+        }
+        delSetupBtn.setEnabled(all.size() > 1);
+        layoutSetupCards();
+    }
+
+    void layoutSetupCards() {
+        const int w = juce::jmax(180, setupListViewport.getWidth() - 12);
+        const int cardH = 66;
+        int y = 0;
+        for (auto* c : setupCards) {
+            c->setBounds(0, y, w, cardH);
+            y += cardH + 6;
+        }
+        setupListContent.setSize(w, juce::jmax(y, setupListViewport.getHeight()));
+    }
+
+    struct AliasRowComp : public juce::Component {
+        juce::Label statusPill;
+        juce::Label aliasLbl;
+        juce::ComboBox deviceCombo;
+        juce::TextButton learnBtn;
+        juce::TextButton tweakBtn;
+        juce::TextButton removeBtn;
+
+        void resized() override {
+            auto r = getLocalBounds().reduced(2, 2);
+            statusPill.setBounds(r.removeFromLeft(84));
+            r.removeFromLeft(6);
+            aliasLbl.setBounds(r.removeFromLeft(128));
+            r.removeFromLeft(6);
+            removeBtn.setBounds(r.removeFromRight(26));
+            r.removeFromRight(4);
+            tweakBtn.setBounds(r.removeFromRight(76));
+            r.removeFromRight(4);
+            learnBtn.setBounds(r.removeFromRight(86));
+            r.removeFromRight(6);
+            deviceCombo.setBounds(r);
+        }
+    };
+
+    void rebuildAliasRows() {
+        aliasRows.clear();
+        aliasListContent.removeAllChildren();
+
+        const auto available = juce::MidiInput::getAvailableDevices();
+        juce::StringArray availNames;
+        for (const auto& d : available)
+            availNames.add(d.name);
+
+        const auto& mgr = StageSetupManager::getInstance();
+        const bool learnArmed = mgr.isLearnArmed();
+        const juce::String learnAlias = mgr.getLearnAliasName();
+
+        for (size_t i = 0; i < editingSetup.bindings.size(); ++i) {
+            const auto& b = editingSetup.bindings[i];
+            auto* row = new AliasRowComp();
+
+            const bool isAssigned = b.physicalDeviceName.isNotEmpty();
+            const bool isConnected = isAssigned && availNames.contains(b.physicalDeviceName);
+
+            row->statusPill.setJustificationType(juce::Justification::centred);
+            row->statusPill.setFont(juce::FontOptions(10.0f, juce::Font::bold));
+            if (isConnected) {
+                row->statusPill.setText("CONNECTED", juce::dontSendNotification);
+                row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::foh).withAlpha(0.22f));
+                row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+            } else if (isAssigned) {
+                row->statusPill.setText("UNPLUGGED", juce::dontSendNotification);
+                row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
+                row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+            } else {
+                row->statusPill.setText("UNASSIGNED", juce::dontSendNotification);
+                row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::accent).withAlpha(0.18f));
+                row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+            }
+            row->addAndMakeVisible(row->statusPill);
+
+            row->aliasLbl.setText("@" + b.aliasName, juce::dontSendNotification);
+            row->aliasLbl.setFont(juce::FontOptions(12.5f, juce::Font::bold));
+            row->aliasLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
+            row->addAndMakeVisible(row->aliasLbl);
+
+            row->deviceCombo.addItem("(Not Assigned)", 1);
+            int selectedId = 1;
+            int nextId = 2;
+            for (const auto& nm : availNames) {
+                row->deviceCombo.addItem(nm, nextId);
+                if (nm.equalsIgnoreCase(b.physicalDeviceName))
+                    selectedId = nextId;
+                ++nextId;
+            }
+            if (isAssigned && !isConnected) {
+                row->deviceCombo.addItem(b.physicalDeviceName + " (UNPLUGGED)", nextId);
+                selectedId = nextId;
+            }
+            row->deviceCombo.setSelectedId(selectedId, juce::dontSendNotification);
+            row->deviceCombo.onChange = [this, i, combo = &row->deviceCombo, availNames] {
+                const int id = combo->getSelectedId();
+                if (id <= 1) {
+                    editingSetup.bindings[i].physicalDeviceName.clear();
+                } else if (id - 2 < availNames.size()) {
+                    editingSetup.bindings[i].physicalDeviceName = availNames[id - 2];
+                }
+                rebuildAliasRows();
+            };
+            row->addAndMakeVisible(row->deviceCombo);
+
+            const bool thisLearning = learnArmed && learnAlias.equalsIgnoreCase(b.aliasName);
+            row->learnBtn.setButtonText(thisLearning ? "TAP KEY..." : "LEARN");
+            row->learnBtn.setTooltip("Click then press any key or move any fader on the physical device to assign it.");
+            Fanfare::setButtonRole(row->learnBtn, thisLearning ? Fanfare::ButtonRole::Danger
+                                                               : Fanfare::ButtonRole::Standard);
+            row->learnBtn.onClick = [this, alias = b.aliasName, thisLearning] {
+                auto& m = StageSetupManager::getInstance();
+                if (thisLearning) {
+                    m.cancelLearn();
+                } else {
+                    commitEditsToManager(false);
+                    m.armLearnForAlias(editingSetup.id, alias);
+                }
+                rebuildAliasRows();
+            };
+            row->addAndMakeVisible(row->learnBtn);
+
+            const bool hasCond = (b.forceChannel > 0 || b.transposeSemis != 0 ||
+                                  b.invertSustain || !b.ccRemaps.empty());
+            row->tweakBtn.setButtonText(hasCond ? "TWEAK *" : "TWEAK");
+            row->tweakBtn.setTooltip("Set per-device Force Channel, Transpose, Invert Sustain, or CC Remaps.");
+            Fanfare::setButtonRole(row->tweakBtn, hasCond ? Fanfare::ButtonRole::Primary
+                                                          : Fanfare::ButtonRole::Standard);
+            row->tweakBtn.onClick = [this, i, btn = &row->tweakBtn] {
+                auto content = std::make_unique<DeviceConditioningPopover>(
+                    editingSetup.bindings[i],
+                    [this, i](const DeviceAliasBinding& updated) {
+                        if (i < editingSetup.bindings.size()) {
+                            editingSetup.bindings[i] = updated;
+                            rebuildAliasRows();
+                        }
+                    });
+                juce::CallOutBox::launchAsynchronously(
+                    std::move(content), btn->getScreenBounds(), nullptr);
+            };
+            row->addAndMakeVisible(row->tweakBtn);
+
+            row->removeBtn.setButtonText("X");
+            row->removeBtn.setTooltip("Remove this global device role from all setups.");
+            Fanfare::setButtonRole(row->removeBtn, Fanfare::ButtonRole::Standard);
+            row->removeBtn.onClick = [this, alias = b.aliasName] {
+                commitEditsToManager(false);
+                StageSetupManager::getInstance().removeGlobalAlias(alias);
+                selectSetupById(editingSetup.id);
+            };
+            row->addAndMakeVisible(row->removeBtn);
+
+            aliasRows.add(row);
+            aliasListContent.addAndMakeVisible(row);
+        }
+        layoutAliasRows();
+    }
+
+    void layoutAliasRows() {
+        const int w = juce::jmax(400, aliasViewport.getWidth() - 14);
+        const int rowH = 32;
+        int y = 0;
+        for (auto* r : aliasRows) {
+            r->setBounds(0, y, w, rowH);
+            y += rowH + 4;
+        }
+        aliasListContent.setSize(w, juce::jmax(y, aliasViewport.getHeight()));
+    }
+
+    void showHowItWorksDialog() {
+        const juce::String guide =
+            "WHAT STAGE SETUPS DOES\n"
+            "Stage Setups separates your physical hardware (keyboards, fader controllers, pedals, and ASIO audio interface) from your saved songs.\n"
+            "Instead of tying a song to a raw USB port like '2- Yamaha CK88', your strips target logical Roles like @Main Keys, @Upper Keys, or @Control Surface.\n\n"
+            "HOW TO USE IT (3 STEPS)\n"
+            "1. Assign Devices: On each Role row, pick your physical keyboard/controller from the dropdown - or click LEARN and tap any key or fader.\n"
+            "2. Bind Your Strips: In a strip's MIDI Input menu, choose a Stage Setup Role (e.g. @Main Keys) instead of a physical port.\n"
+            "3. Switch Setups Anytime: Create setups for each band or studio rig (with your own Name, Notes, Card Art, and optional Audio/ASIO routing). Switch from Rig > Switch Stage Setup with zero song edits.\n\n"
+            "REAL-WORLD USE CASES\n"
+            "- 1-Board vs. 2-Board Bands: In your 2-board setup, map @Main Keys = CK88 and @Upper Keys = KeyLab 61. For a 1-board gig, point BOTH @Main Keys and @Upper Keys to your CK88.\n"
+            "- Swapping Audio Interfaces: Click 'Capture Current Audio / ASIO' to save your CK88 onboard audio (FOH Out 1-2) in one setup and your rack interface (e.g. Behringer UMC1820 ASIO, FOH Out 1-2, IEM Out 3-4) in another.\n"
+            "- Swapping Fader Controllers: Swap a nanoKONTROL2 for an M-VAVE SMC-Mixer or Bluetooth box on @Control Surface, and click TWEAK to remap CCs or invert sustain polarity if needed.\n"
+            "- Windows USB Port Renaming: If Windows renames a port to '2- MIDI Device' on another USB hub, click LEARN once here instead of editing every song in your setlist.";
+        juce::AlertWindow::showMessageBoxAsync(
+            juce::MessageBoxIconType::InfoIcon,
+            "Stage Setups — Quick Guide",
+            guide,
+            "Got It");
+    }
+
+    void promptAddAlias() {
+        auto* aw = new juce::AlertWindow("Add MIDI Device Role",
+                                         "Enter a role name (e.g. Synth 3, nanoKONTROL2, Bluetooth Faders, Keytar):",
+                                         juce::MessageBoxIconType::NoIcon);
+        aw->addTextEditor("alias", "", "Role Name:");
+        aw->addButton("Add", 1, juce::KeyPress(juce::KeyPress::returnKey));
+        aw->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+        aw->enterModalState(true, juce::ModalCallbackFunction::create([this, aw](int res) {
+            if (res == 1) {
+                const auto name = aw->getTextEditorContents("alias").trim();
+                if (name.isNotEmpty()) {
+                    commitEditsToManager(false);
+                    StageSetupManager::getInstance().addGlobalAlias(name);
+                    selectSetupById(editingSetup.id);
+                }
+            }
+            delete aw;
+        }));
+    }
+
+    Callbacks callbacks;
+    StageSetupProfile editingSetup;
+    juce::Image heroArt;
+    juce::Rectangle<int> heroRect;
+    juce::Rectangle<int> audioCardRect;
+
+    juce::Label monitorLbl;
+    juce::int64 lastSeenMidiTs = 0;
+    float midiFlashAlpha = 0.0f;
+
+    juce::Label listHeader;
+    juce::Viewport setupListViewport;
+    juce::Component setupListContent;
+    juce::OwnedArray<StageSetupCardButton> setupCards;
+    juce::TextButton newSetupBtn, dupSetupBtn, delSetupBtn, exportBtn, importBtn;
+
+    juce::Label nameLbl, artLbl, descLbl;
+    juce::TextEditor nameEditor, descEditor;
+    juce::ComboBox artCombo;
+
+    juce::Label midiHeader, midiHint;
+    juce::TextButton addAliasBtn;
+    juce::Viewport aliasViewport;
+    juce::Component aliasListContent;
+    juce::OwnedArray<AliasRowComp> aliasRows;
+
+    juce::Label audioHeader, audioSummaryLbl;
+    juce::ToggleButton includeAudioToggle;
+    juce::TextButton captureAudioBtn;
+
+    juce::TextButton helpGuideBtn, saveBtn, activateBtn;
+    std::unique_ptr<juce::FileChooser> fileChooser;
+};
+
+class StageSetupDialogWindow final : public juce::DialogWindow {
+public:
+    StageSetupDialogWindow(StageSetupModalComponent* content)
+        : juce::DialogWindow("Stage Setups — Keyboards, Controllers & Audio Routing",
+                             ThemeManager::get(Theme::Role::panel), true, true) {
+        setContentOwned(content, true);
+        setUsingNativeTitleBar(true);
+        setResizable(false, false);
+        centreWithSize(getWidth(), getHeight());
+        setVisible(true);
+    }
+
+    void closeButtonPressed() override {
+        setVisible(false);
+        delete this;
+    }
+};
+
+inline void showStageSetupsWindow(StageSetupModalComponent::Callbacks callbacks) {
+    auto* comp = new StageSetupModalComponent(std::move(callbacks));
+    new StageSetupDialogWindow(comp);
+}
+
+} // namespace Fanfare

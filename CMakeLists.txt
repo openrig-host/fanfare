@@ -305,6 +305,11 @@ juce_add_binary_data(FanfareThumbs
         Source/Resources/thumbs/packs/pack_nice_instruments_horns.jpg
         Source/Resources/thumbs/packs/pack_sgm_sal_guit_bass.jpg
         Source/Resources/thumbs/packs/pack_guitars_universal.jpg
+        Source/Resources/thumbs/setup_single_board.jpg
+        Source/Resources/thumbs/setup_dual_rig.jpg
+        Source/Resources/thumbs/setup_rack_interface.jpg
+        Source/Resources/thumbs/setup_home_studio.jpg
+        Source/Resources/thumbs/setup_synth_fortress.jpg
 )
 
 target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)

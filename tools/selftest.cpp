@@ -22,6 +22,7 @@
 #include "PianoKeyGeometry.h"
 #include "SamplerDragPayloads.h"
 #include "StageKeyboardDock.h"
+#include "StageSetupManager.h"
 #include "OutOfProcessPluginScanner.h"
 #include "PluginQuarantine.h"
 #include "RigBuilder.h"
@@ -3427,6 +3428,107 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   extractedImg.loadFileAsString() == expectedStr,
               "PkwareExplode: extracts a Method-6 .OUT member from a ZIP with CRC-32 verification");
         zipWork.deleteRecursively();
+    }
+
+    // Scale Harmony & Chord Trigger (Ripchord .rpc import + stuck-note proof release)
+    {
+        OctaveHarmonizer h;
+        h.prepare(48000.0);
+        // A Major diatonic 3rd below: E4 (64) -> C#4 (61), D4 (62) -> B3 (59)
+        const int e4Harm = OctaveHarmonizer::computeHarmonyNote(64, 9, OctaveHarmonizer::ScaleMajor, -2, 0);
+        const int d4Harm = OctaveHarmonizer::computeHarmonyNote(62, 9, OctaveHarmonizer::ScaleMajor, -2, 0);
+        const int fixed4th = OctaveHarmonizer::computeHarmonyNote(64, 9, OctaveHarmonizer::ScaleMajor,
+                                                                  OctaveHarmonizer::fixedSemisSpec(-5), 0);
+        check(e4Harm == 61 && d4Harm == 59 && fixed4th == 59,
+              "ScaleHarmony: A Major diatonic 3rds below & fixed -5 st compute exact notes");
+
+        // Ripchord .rpc XML import + Chord Trigger playback + clean NoteOff release
+        const juce::String rpcXml =
+            "<ripchord><preset name=\"Test Pack\">"
+            "<input note=\"48\"><chord name=\"Cmaj7\" notes=\"48;52;55;59\"/></input>"
+            "</preset></ripchord>";
+        juce::String presetName;
+        int trigCount = 0;
+        const bool okRpc = h.importRipchordXml(rpcXml, presetName, trigCount);
+        check(okRpc && presetName == "Test Pack" && trigCount == 1 &&
+              h.getChordForTrigger(48).size() == 4,
+              "ChordTrigger: Ripchord (.rpc) XML parses trigger and 4-note chord");
+
+        h.enabled.store(true);
+        h.mode.store(OctaveHarmonizer::ModeChordTrigger);
+        juce::MidiBuffer mb;
+        mb.addEvent(juce::MidiMessage::noteOn(1, 48, (juce::uint8)100), 0);
+        h.processBlock(mb, 256, nullptr, 0);
+        int noteOns = 0;
+        for (const auto meta : mb)
+            if (meta.getMessage().isNoteOn()) ++noteOns;
+        check(noteOns == 4, "ChordTrigger: pressing trigger note 48 emits all 4 chord NoteOns");
+
+        // Even if the chord map is cleared while key 48 is held, NoteOff still releases all 4 notes!
+        h.clearAllChords();
+        juce::MidiBuffer mbOff;
+        mbOff.addEvent(juce::MidiMessage::noteOff(1, 48), 0);
+        h.processBlock(mbOff, 256, nullptr, 0);
+        int noteOffs = 0;
+        for (const auto meta : mbOff)
+            if (meta.getMessage().isNoteOff()) ++noteOffs;
+        check(noteOffs >= 4, "ChordTrigger: NoteOff releases all generated voices with zero stuck notes");
+    }
+
+    // StageSetupManager: alias resolution, 1-board collapse, per-device conditioning, JSON round-trip
+    {
+        auto& sm = Fanfare::StageSetupManager::getInstance();
+        const auto savedBackup = sm.toJsonVar();
+
+        juce::var testJson = juce::JSON::parse(R"({
+            "version": 1,
+            "activeSetupId": "s-1board",
+            "globalAliases": ["Main Keys", "Upper Keys", "Control Surface"],
+            "setups": [
+                {
+                    "id": "s-2board",
+                    "name": "Cover Band 2-Board",
+                    "description": "CK88 + KeyLab 61",
+                    "artworkKey": "dual_rig",
+                    "bindings": [
+                        { "aliasName": "Main Keys", "physicalDeviceName": "Yamaha CK88" },
+                        { "aliasName": "Upper Keys", "physicalDeviceName": "Arturia KeyLab 61" },
+                        { "aliasName": "Control Surface", "physicalDeviceName": "nanoKONTROL2" }
+                    ]
+                },
+                {
+                    "id": "s-1board",
+                    "name": "Solo 1-Board",
+                    "description": "CK88 only",
+                    "artworkKey": "single_board",
+                    "bindings": [
+                        { "aliasName": "Main Keys", "physicalDeviceName": "Yamaha CK88", "transposeSemis": 2, "invertSustain": true,
+                          "ccRemaps": [ { "srcCC": 7, "dstCC": 11 } ] },
+                        { "aliasName": "Upper Keys", "physicalDeviceName": "Yamaha CK88" },
+                        { "aliasName": "Control Surface", "physicalDeviceName": "M-VAVE SMC-Mixer" }
+                    ]
+                }
+            ]
+        })");
+        check(sm.fromJsonVar(testJson), "StageSetups: JSON loads cleanly");
+
+        const auto rMain = sm.resolveDeviceName("@Main Keys");
+        const auto rUpper = sm.resolveDeviceName("@Upper Keys");
+        const auto rRaw = sm.resolveDeviceName("Legacy Raw Board");
+        check(rMain.size() == 1 && rMain[0] == "Yamaha CK88" &&
+              rUpper.size() == 1 && rUpper[0] == "Yamaha CK88" &&
+              rRaw.size() == 1 && rRaw[0] == "Legacy Raw Board",
+              "StageSetups: 1-board rig maps both @Main Keys and @Upper Keys to CK88; raw names pass through");
+
+        const auto condNote = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::noteOn(1, 60, (juce::uint8)90));
+        const auto condSus  = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::controllerEvent(1, 64, 127));
+        const auto condCc   = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::controllerEvent(1, 7, 80));
+        check(condNote.getNoteNumber() == 62 &&
+              condSus.getControllerNumber() == 64 && condSus.getControllerValue() == 0 &&
+              condCc.getControllerNumber() == 11 && condCc.getControllerValue() == 80,
+              "StageSetups: per-device transpose (+2), sustain polarity invert, and CC 7->11 remap apply cleanly");
+
+        sm.fromJsonVar(savedBackup);
     }
 }
 

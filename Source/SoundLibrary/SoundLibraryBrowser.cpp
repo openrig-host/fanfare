@@ -2917,8 +2917,14 @@ juce::String SoundLibraryBrowser::emptyStateHint() const {
 void SoundLibraryBrowser::promptImport(juce::Rectangle<int> anchorScreenBounds) {
     juce::PopupMenu menu;
     menu.addSectionHeader("Import a SoundFont or disk image into");
-    for (int i = 0; i < (int)SoundCategory::Count; ++i)
+    menu.addItem((int)SoundCategory::MultiInstrument + 1,
+                 soundCategoryLabel(SoundCategory::MultiInstrument));
+    menu.addSeparator();
+    for (int i = 0; i < (int)SoundCategory::Count; ++i) {
+        if ((SoundCategory)i == SoundCategory::MultiInstrument)
+            continue;
         menu.addItem(i + 1, soundCategoryLabel((SoundCategory)i));
+    }
 
     juce::Component::SafePointer<SoundLibraryBrowser> safe(this);
     menu.showMenuAsync(

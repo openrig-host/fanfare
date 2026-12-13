@@ -728,8 +728,8 @@ private:
     auto &mgr = SoundLibraryDownloadManager::getInstance();
     const auto s1 = mgr.snapshot("bank-fanfare-core-v1");
     const auto s2 = mgr.snapshot("bank-fanfare-orchestra-guitars-v1");
-    const juce::int64 t1 = s1.bytesTotal > 0 ? s1.bytesTotal : 1293182500LL;
-    const juce::int64 t2 = s2.bytesTotal > 0 ? s2.bytesTotal : 1101944156LL;
+    const juce::int64 t1 = s1.bytesTotal > 0 ? s1.bytesTotal : 1289779902LL;
+    const juce::int64 t2 = s2.bytesTotal > 0 ? s2.bytesTotal : 781633862LL;
     const juce::int64 d1 = (s1.stage == SoundDownloadStage::Complete) ? t1 : s1.bytesDone;
     const juce::int64 d2 = (s2.stage == SoundDownloadStage::Complete) ? t2 : s2.bytesDone;
     quadraDoneBytes = d1 + d2;

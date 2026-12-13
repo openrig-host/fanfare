@@ -58,6 +58,14 @@ struct HarmParams {
     int octavesDown = 0;
     int africaMode = 0;
     int harmonyTargetSlot = -1; // -1 = local VST, >=0 = route generated notes to this slot
+    int mode = 0;               // 0 = Octaver, 1 = ScaleHarmony, 2 = ChordTrigger
+    int scaleRoot = 9;          // 0..11 (9 = A)
+    int scaleType = 0;          // OctaveHarmonizer::ScaleType
+    int voice1Spec = -2;        // -2 = 3rd below in scale
+    int voice2Spec = 0;         // 0 = Off
+    bool muteOriginal = false;
+    bool unmappedPassThrough = true;
+    juce::String chordMap;      // Compact "trig:n1,n2;..." map
 };
 
 inline void writeStripToObject(juce::DynamicObject& obj,
@@ -194,10 +202,19 @@ inline void writeHarmToObject(juce::DynamicObject& obj,
                               const HarmParams& h,
                               bool scenePrefixed = false) {
     obj.setProperty(scenePrefixed ? "harmEnabled" : "enabled", h.enabled);
+    obj.setProperty(scenePrefixed ? "harmMode" : "mode", h.mode);
     obj.setProperty(scenePrefixed ? "harmOctavesUp" : "octavesUp", h.octavesUp);
     obj.setProperty(scenePrefixed ? "harmOctavesDown" : "octavesDown", h.octavesDown);
     obj.setProperty(scenePrefixed ? "harmAfricaMode" : "africaMode", h.africaMode);
     obj.setProperty(scenePrefixed ? "harmTargetSlot" : "harmonyTargetSlot", h.harmonyTargetSlot);
+    obj.setProperty(scenePrefixed ? "harmScaleRoot" : "scaleRoot", h.scaleRoot);
+    obj.setProperty(scenePrefixed ? "harmScaleType" : "scaleType", h.scaleType);
+    obj.setProperty(scenePrefixed ? "harmVoice1Spec" : "voice1Spec", h.voice1Spec);
+    obj.setProperty(scenePrefixed ? "harmVoice2Spec" : "voice2Spec", h.voice2Spec);
+    obj.setProperty(scenePrefixed ? "harmMuteOriginal" : "muteOriginal", h.muteOriginal);
+    obj.setProperty(scenePrefixed ? "harmUnmappedPass" : "unmappedPassThrough", h.unmappedPassThrough);
+    if (h.chordMap.isNotEmpty())
+        obj.setProperty(scenePrefixed ? "harmChordMap" : "chordMap", h.chordMap);
 }
 
 inline void readHarmFromObject(const juce::var& v,
@@ -207,10 +224,18 @@ inline void readHarmFromObject(const juce::var& v,
         return;
 
     out.enabled = v.getProperty(scenePrefixed ? "harmEnabled" : "enabled", false);
+    out.mode = (int)v.getProperty(scenePrefixed ? "harmMode" : "mode", 0);
     out.octavesUp = (int)v.getProperty(scenePrefixed ? "harmOctavesUp" : "octavesUp", 1);
     out.octavesDown = (int)v.getProperty(scenePrefixed ? "harmOctavesDown" : "octavesDown", 0);
     out.africaMode = (int)v.getProperty(scenePrefixed ? "harmAfricaMode" : "africaMode", 0);
     out.harmonyTargetSlot = (int)v.getProperty(scenePrefixed ? "harmTargetSlot" : "harmonyTargetSlot", -1);
+    out.scaleRoot = (int)v.getProperty(scenePrefixed ? "harmScaleRoot" : "scaleRoot", 9);
+    out.scaleType = (int)v.getProperty(scenePrefixed ? "harmScaleType" : "scaleType", 0);
+    out.voice1Spec = (int)v.getProperty(scenePrefixed ? "harmVoice1Spec" : "voice1Spec", -2);
+    out.voice2Spec = (int)v.getProperty(scenePrefixed ? "harmVoice2Spec" : "voice2Spec", 0);
+    out.muteOriginal = (bool)v.getProperty(scenePrefixed ? "harmMuteOriginal" : "muteOriginal", false);
+    out.unmappedPassThrough = (bool)v.getProperty(scenePrefixed ? "harmUnmappedPass" : "unmappedPassThrough", true);
+    out.chordMap = v.getProperty(scenePrefixed ? "harmChordMap" : "chordMap", juce::String()).toString();
 }
 
 } // namespace Fanfare

@@ -1,4 +1,5 @@
 #include "RackSlotComponent.h"
+#include "StageSetupManager.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
 #include "Logger.h"
@@ -545,15 +546,35 @@ private:
     menu.addItem(1, "All MIDI Inputs", true, selected.isEmpty());
     menu.addSeparator();
 
-    const auto available = juce::MidiInput::getAvailableDevices();
     juce::StringArray menuDeviceNames;
+
+    // 1. Stage Setup Roles (Aliases) — recommended so songs follow rig swaps
+    const auto &stageMgr = Fanfare::StageSetupManager::getInstance();
+    const auto aliases = stageMgr.getGlobalAliasNames();
+    if (!aliases.isEmpty()) {
+      menu.addSectionHeader("Stage Setup Roles (" + stageMgr.getActiveSetupName() + ")");
+      for (const auto &alias : aliases) {
+        const auto token = Fanfare::StageSetupManager::toAliasToken(alias);
+        const int idx = menuDeviceNames.size();
+        menuDeviceNames.add(token);
+        menu.addItem(2 + idx, stageMgr.describeAliasMapping(alias), true,
+                     selected.contains(token) || selected.contains(alias));
+      }
+      menu.addSeparator();
+    }
+
+    // 2. Direct Physical MIDI Ports (backwards-compatible)
+    menu.addSectionHeader("Physical MIDI Ports");
+    const auto available = juce::MidiInput::getAvailableDevices();
     for (int i = 0; i < available.size(); ++i) {
       const auto &nm = available[i].name;
+      const int idx = menuDeviceNames.size();
       menuDeviceNames.add(nm);
-      menu.addItem(2 + i, nm, true, selected.contains(nm));
+      menu.addItem(2 + idx, nm, true, selected.contains(nm));
     }
     for (const auto &saved : selected) {
-      if (!menuDeviceNames.contains(saved)) {
+      if (!menuDeviceNames.contains(saved) &&
+          !menuDeviceNames.contains(Fanfare::StageSetupManager::toAliasToken(saved))) {
         const int idx = menuDeviceNames.size();
         menuDeviceNames.add(saved);
         menu.addItem(2 + idx, saved + " (offline)", true, true);

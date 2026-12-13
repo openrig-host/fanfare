@@ -1856,11 +1856,15 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
     }
     uint32_t mask = 0u;
     for (const auto &want : devs) {
-      for (int d = 0; d < devCount; ++d) {
-        if (!activeMidiInputIds.contains(idsCopy[(size_t)d]))
-          continue;
-        if (namesCopy[(size_t)d].equalsIgnoreCase(want)) {
-          mask |= (1u << d);
+      const auto resolvedNames =
+          Fanfare::StageSetupManager::getInstance().resolveDeviceName(want);
+      for (const auto &physWant : resolvedNames) {
+        for (int d = 0; d < devCount; ++d) {
+          if (!activeMidiInputIds.contains(idsCopy[(size_t)d]))
+            continue;
+          if (namesCopy[(size_t)d].equalsIgnoreCase(physWant)) {
+            mask |= (1u << d);
+          }
         }
       }
     }
@@ -1975,6 +1979,18 @@ void MainComponent::paint(juce::Graphics &g) {
         g.drawVerticalLine(lbl->getRight(),
                            (float)statusBarBounds.getY() + 5.0f,
                            (float)statusBarBounds.getBottom() - 5.0f);
+    if (soundDlActive && !preloadStatusLabel.getBounds().isEmpty()) {
+      auto bar = preloadStatusLabel.getBounds().toFloat().reduced(2.0f, 3.0f);
+      g.setColour(t.sunken);
+      g.fillRoundedRectangle(bar, 4.0f);
+      if (soundDlProgress > 0.005f) {
+        g.setColour(t.accent.withAlpha(0.32f));
+        g.fillRoundedRectangle(
+            bar.withWidth(bar.getWidth() * juce::jlimit(0.0f, 1.0f, soundDlProgress)), 4.0f);
+      }
+      g.setColour(t.accent.withAlpha(0.65f));
+      g.drawRoundedRectangle(bar, 4.0f, 1.0f);
+    }
   }
 
   // Master Console Column Face
@@ -2663,6 +2679,45 @@ void MainComponent::timerCallback() {
 
   if (stageKeyboardDock != nullptr && showStageKeyboard)
     stageKeyboardDock->tickFromTimer();
+
+  // Live Sound Library download progress in bottom status bar (persists after clicking Next in wizard)
+  {
+    auto &dlMgr = Fanfare::SoundLibraryDownloadManager::getInstance();
+    const int activeDl = dlMgr.activeCount();
+    if (activeDl > 0) {
+      juce::int64 doneB = 0, totalB = 0;
+      for (const auto &job : dlMgr.allJobs()) {
+        const auto st = job.snapshot.stage;
+        if (st == Fanfare::SoundDownloadStage::Queued ||
+            st == Fanfare::SoundDownloadStage::Transferring ||
+            st == Fanfare::SoundDownloadStage::Verifying ||
+            st == Fanfare::SoundDownloadStage::Extracting) {
+          doneB += job.snapshot.bytesDone;
+          totalB += job.snapshot.bytesTotal;
+        }
+      }
+      const float frac = (totalB > 0) ? juce::jlimit(0.0f, 1.0f, (float)((double)doneB / (double)totalB)) : 0.0f;
+      soundDlActive = true;
+      soundDlPrevActive = true;
+      soundDlProgress = frac;
+      const int pct = (int)std::round(frac * 100.0f);
+      const int doneMb = (int)std::round((double)doneB / (1024.0 * 1024.0));
+      const int totalMb = (int)std::round((double)totalB / (1024.0 * 1024.0));
+      preloadStatusLabel.setVisible(true);
+      preloadStatusLabel.setText(
+          totalMb > 0
+              ? ("Downloading Sounds: " + juce::String(pct) + "% (" + juce::String(doneMb) + " / " + juce::String(totalMb) + " MB)")
+              : ("Downloading Sounds (" + juce::String(activeDl) + " active)..."),
+          juce::dontSendNotification);
+      repaint(preloadStatusLabel.getBounds());
+    } else if (soundDlPrevActive) {
+      soundDlActive = false;
+      soundDlPrevActive = false;
+      soundDlProgress = 0.0f;
+      showSongStatus("Sound Library download complete! Ready to play.");
+      repaint(preloadStatusLabel.getBounds());
+    }
+  }
 
   if (stripWidthSavePending && ++stripWidthSaveTicks >= 10) {
     stripWidthSavePending = false;
