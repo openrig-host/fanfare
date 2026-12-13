@@ -146,6 +146,7 @@ MainComponent::MainComponent() {
   // Listen for audio/MIDI/setlist changes
   deviceManager.addChangeListener(this);
   Fanfare::SetlistManager::getInstance().addChangeListener(this);
+  Fanfare::StageSetupManager::getInstance().addChangeListener(this);
 
   // Load persisted theme before applying the look and feel so the LnF reflects
   // the user's saved choice on first paint.
@@ -350,6 +351,7 @@ MainComponent::~MainComponent() {
   activePluginWindows.clear();
   deviceManager.removeChangeListener(this);
   Fanfare::SetlistManager::getInstance().removeChangeListener(this);
+  Fanfare::StageSetupManager::getInstance().removeChangeListener(this);
   ThemeManager::getInstance().removeChangeListener(this);
   saveAudioSettings();
   stopUsbDeviceWatcher();
@@ -1800,6 +1802,8 @@ void MainComponent::changeListenerCallback(juce::ChangeBroadcaster *source) {
     updatePreloadStatus();
     if (webServer)
       webServer->notifySetlistChanged();
+  } else if (source == &Fanfare::StageSetupManager::getInstance()) {
+    refreshSlotMidiDeviceRouting();
   }
 }
 
@@ -1855,9 +1859,14 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
       continue;
     }
     uint32_t mask = 0u;
+    bool hasUnresolvedAlias = false;
+    const auto &stageMgr = Fanfare::StageSetupManager::getInstance();
     for (const auto &want : devs) {
-      const auto resolvedNames =
-          Fanfare::StageSetupManager::getInstance().resolveDeviceName(want);
+      if (stageMgr.isUnresolvedAlias(want)) {
+        hasUnresolvedAlias = true;
+        continue;
+      }
+      const auto resolvedNames = stageMgr.resolveDeviceName(want);
       for (const auto &physWant : resolvedNames) {
         for (int d = 0; d < devCount; ++d) {
           if (!activeMidiInputIds.contains(idsCopy[(size_t)d]))
@@ -1868,6 +1877,11 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
         }
       }
     }
+    // Fail-safe for live performance: if a strip targets an unassigned/missing
+    // Stage Setup role and nothing else resolved, fall back to All MIDI Inputs
+    // rather than silently killing the strip on stage.
+    if (mask == 0u && hasUnresolvedAlias)
+      mask = RackSlot::kAllMidiDevicesMask;
     slot->setMidiInputDeviceMask(mask);
   }
 }
@@ -2714,7 +2728,31 @@ void MainComponent::timerCallback() {
       soundDlActive = false;
       soundDlPrevActive = false;
       soundDlProgress = 0.0f;
-      showSongStatus("Sound Library download complete! Ready to play.");
+      int completedCount = 0;
+      int failedCount = 0;
+      int cancelledCount = 0;
+      juce::String firstFailDetail;
+      for (const auto &job : dlMgr.allJobs()) {
+        const auto st = job.snapshot.stage;
+        if (st == Fanfare::SoundDownloadStage::Complete)
+          ++completedCount;
+        else if (st == Fanfare::SoundDownloadStage::Failed ||
+                 st == Fanfare::SoundDownloadStage::Unavailable) {
+          ++failedCount;
+          if (firstFailDetail.isEmpty())
+            firstFailDetail = job.snapshot.detail;
+        } else if (st == Fanfare::SoundDownloadStage::Cancelled) {
+          ++cancelledCount;
+        }
+      }
+      if (failedCount > 0) {
+        showSongStatus("Sound Library download failed" +
+                       (firstFailDetail.isNotEmpty() ? (": " + firstFailDetail) : "."));
+      } else if (cancelledCount > 0 && completedCount == 0) {
+        showSongStatus("Sound Library download cancelled.");
+      } else {
+        showSongStatus("Sound Library download complete! Ready to play.");
+      }
       repaint(preloadStatusLabel.getBounds());
     }
   }

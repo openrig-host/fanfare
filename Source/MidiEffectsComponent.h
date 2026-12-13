@@ -419,7 +419,8 @@ private:
         // Quick Presets dropdown
         harmPresetCombo.addItem("Quick Presets...", 1);
         harmPresetCombo.addItem("Africa Part 1 (Parallel 4ths)", 2);
-        harmPresetCombo.addItem("Africa Part 2 (A Major 3rds Below)", 3);
+        harmPresetCombo.addItem("Africa Part 2 (Exact Legacy Map)", 3);
+        harmPresetCombo.addItem("Africa: Play in C Split", 7);
         harmPresetCombo.addItem("Octave + 5th Power Stack", 4);
         harmPresetCombo.addItem("C Major Triads (1-Finger C3-C4)", 5);
         harmPresetCombo.addItem("A Minor 7ths (1-Finger C3-C4)", 6);
@@ -437,12 +438,11 @@ private:
                 harmonizer.voice2Spec.store(0);
                 harmonizer.muteOriginal.store(false);
             } else if (id == 3) {
-                harmonizer.mode.store(OctaveHarmonizer::ModeScaleHarmony);
-                harmonizer.scaleRoot.store(9); // A
-                harmonizer.scaleType.store(OctaveHarmonizer::ScaleMajor);
-                harmonizer.voice1Spec.store(-2); // 3rd below in scale
-                harmonizer.voice2Spec.store(0);
-                harmonizer.muteOriginal.store(false);
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateLegacyAfricaPart2(36, 96);
+            } else if (id == 7) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateLegacyPlayInCSplit(24, 96);
             } else if (id == 4) {
                 harmonizer.mode.store(OctaveHarmonizer::ModeScaleHarmony);
                 harmonizer.voice1Spec.store(OctaveHarmonizer::fixedSemisSpec(7));

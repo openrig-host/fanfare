@@ -2853,7 +2853,9 @@ public:
     return midiInputDeviceMask.load(std::memory_order_acquire);
   }
   void setMidiInputDeviceMask(uint32_t mask) {
-    midiInputDeviceMask.store(mask, std::memory_order_release);
+    const uint32_t prev = midiInputDeviceMask.exchange(mask, std::memory_order_acq_rel);
+    if (prev != mask)
+      unbypassPanicPending.store(true, std::memory_order_release);
   }
 
 private:

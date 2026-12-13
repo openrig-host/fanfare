@@ -706,10 +706,14 @@ private:
     }
 
     const juce::String srcDevName = source ? source->getName() : juce::String();
+    bool didStageCondition = false;
     const juce::MidiMessage conditionedMsg =
-        Fanfare::StageSetupManager::getInstance().conditionIncomingMidi(srcDevName, incomingMsg);
+        Fanfare::StageSetupManager::getInstance().conditionIncomingMidi(
+            srcDevName, incomingMsg, &didStageCondition);
     const juce::MidiMessage msg =
-        Fanfare::BackupKeyboardMap::getInstance().remapIncoming(conditionedMsg);
+        didStageCondition
+            ? conditionedMsg
+            : Fanfare::BackupKeyboardMap::getInstance().remapIncoming(conditionedMsg);
 
     // Status-bar readout of the last playable event (see noteMidiStatus).
     noteMidiStatus(msg);

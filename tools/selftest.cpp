@@ -3523,12 +3523,72 @@ void runSoundFontSlotTests(CheckFn&& check) {
         const auto condNote = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::noteOn(1, 60, (juce::uint8)90));
         const auto condSus  = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::controllerEvent(1, 64, 127));
         const auto condCc   = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::controllerEvent(1, 7, 80));
+        bool didCond = false;
+        (void)sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::noteOn(1, 60, (juce::uint8)90), &didCond);
+        bool didNotCond = true;
+        (void)sm.conditionIncomingMidi("Unrelated Board", juce::MidiMessage::noteOn(1, 60, (juce::uint8)90), &didNotCond);
         check(condNote.getNoteNumber() == 62 &&
               condSus.getControllerNumber() == 64 && condSus.getControllerValue() == 0 &&
-              condCc.getControllerNumber() == 11 && condCc.getControllerValue() == 80,
-              "StageSetups: per-device transpose (+2), sustain polarity invert, and CC 7->11 remap apply cleanly");
+              condCc.getControllerNumber() == 11 && condCc.getControllerValue() == 80 &&
+              didCond && !didNotCond,
+              "StageSetups: per-device transpose (+2), sustain invert, CC 7->11 remap & didCondition flag work");
+
+        // Per-note transpose tracking: changing transpose to 0 while note 60 is held
+        // must still emit NoteOff for 62 (the transposed note), preventing stuck notes!
+        auto activeCopy = sm.getActiveSetup();
+        for (auto& b : activeCopy.bindings)
+            if (b.aliasName == "Main Keys") b.transposeSemis = 0;
+        sm.updateSetup(activeCopy);
+        const auto condOff = sm.conditionIncomingMidi("Yamaha CK88", juce::MidiMessage::noteOff(1, 60));
+        check(condOff.getNoteNumber() == 62,
+              "StageSetups: NoteOff uses transpose recorded at NoteOn (no stuck notes on mid-hold edit)");
+
+        // Unassigned alias detection (fail-safe triggers All Inputs fallback in MainComponent)
+        check(sm.isUnresolvedAlias("@Missing Role") && !sm.isUnresolvedAlias("Legacy Raw Board"),
+              "StageSetups: unresolved aliases are flagged while raw physical names pass through");
 
         sm.fromJsonVar(savedBackup);
+    }
+
+    // Full HarmParams round-trip (all new fields) + Exact Legacy Africa Part 2 & C Split presets
+    {
+        Fanfare::HarmParams hs;
+        hs.enabled = true;
+        hs.mode = OctaveHarmonizer::ModeChordTrigger;
+        hs.scaleRoot = 4;
+        hs.scaleType = OctaveHarmonizer::ScaleDorian;
+        hs.voice1Spec = -3;
+        hs.voice2Spec = OctaveHarmonizer::fixedSemisSpec(7);
+        hs.muteOriginal = true;
+        hs.unmappedPassThrough = false;
+        hs.chordMap = "48:48,52,55;50:50,53,57";
+        for (bool scenePref : {false, true}) {
+            juce::DynamicObject::Ptr o = new juce::DynamicObject();
+            Fanfare::writeHarmToObject(*o, hs, scenePref);
+            Fanfare::HarmParams hd;
+            Fanfare::readHarmFromObject(juce::var(o.get()), hd, scenePref);
+            check(hd.mode == hs.mode && hd.scaleRoot == hs.scaleRoot &&
+                  hd.scaleType == hs.scaleType && hd.voice1Spec == hs.voice1Spec &&
+                  hd.voice2Spec == hs.voice2Spec && hd.muteOriginal == hs.muteOriginal &&
+                  hd.unmappedPassThrough == hs.unmappedPassThrough && hd.chordMap == hs.chordMap,
+                  scenePref ? "HarmParams: all new Scale/Chord fields round-trip (scene)"
+                            : "HarmParams: all new Scale/Chord fields round-trip (song)");
+        }
+
+        OctaveHarmonizer hLegacy;
+        hLegacy.populateLegacyAfricaPart2(36, 96);
+        const auto e4 = hLegacy.getChordForTrigger(64); // E4 -> {60 (C4), 64 (E4)}
+        const auto a4 = hLegacy.getChordForTrigger(69); // A4 -> {65 (F4), 69 (A4)}
+        check(e4.size() == 2 && e4[0] == 60 && e4[1] == 64 &&
+              a4.size() == 2 && a4[0] == 65 && a4[1] == 69,
+              "Africa Part 2 exact preset: E4->C4 and A4->F4 match legacy pitch-class table");
+
+        hLegacy.populateLegacyPlayInCSplit(24, 96);
+        const auto c3 = hLegacy.getChordForTrigger(48); // >=48: 47 (B2) & 42 (F#2)
+        const auto c2 = hLegacy.getChordForTrigger(36); // <48:  71 (B4) & 66 (F#4)
+        check(c3.size() == 2 && c3[0] == 42 && c3[1] == 47 &&
+              c2.size() == 2 && c2[0] == 66 && c2[1] == 71,
+              "Africa Play in C Split exact preset matches legacy africaMode == 3");
     }
 }
 

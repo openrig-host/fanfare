@@ -233,6 +233,7 @@ public:
         : callbacks(std::move(cbs)) {
         auto& mgr = StageSetupManager::getInstance();
         mgr.addChangeListener(this);
+        mgr.setLiveMonitorActive(true);
         editingSetup = mgr.getActiveSetup();
 
         // Top live MIDI monitor bar
@@ -392,6 +393,7 @@ public:
                 editingSetup.audio = callbacks.captureCurrentAudio();
                 editingSetup.audio.includeAudio = true;
                 includeAudioToggle.setToggleState(true, juce::dontSendNotification);
+                audioAvailCache.clear();
                 updateAudioSummary();
             }
         };
@@ -431,8 +433,10 @@ public:
 
     ~StageSetupModalComponent() override {
         stopTimer();
-        StageSetupManager::getInstance().cancelLearn();
-        StageSetupManager::getInstance().removeChangeListener(this);
+        auto& mgr = StageSetupManager::getInstance();
+        mgr.setLiveMonitorActive(false);
+        mgr.cancelLearn();
+        mgr.removeChangeListener(this);
     }
 
     void paint(juce::Graphics& g) override {
@@ -625,8 +629,16 @@ private:
             return;
         }
         bool avail = true;
-        if (callbacks.isAudioDeviceAvailable)
-            avail = callbacks.isAudioDeviceAvailable(a.deviceTypeName, a.outputDeviceName);
+        if (callbacks.isAudioDeviceAvailable) {
+            const juce::String cacheKey = a.deviceTypeName + "|" + a.outputDeviceName;
+            auto it = audioAvailCache.find(cacheKey);
+            if (it == audioAvailCache.end()) {
+                avail = callbacks.isAudioDeviceAvailable(a.deviceTypeName, a.outputDeviceName);
+                audioAvailCache[cacheKey] = avail;
+            } else {
+                avail = it->second;
+            }
+        }
 
         juce::String status = avail ? "[CONNECTED] " : "[UNPLUGGED] ";
         audioSummaryLbl.setColour(juce::Label::textColourId,
@@ -639,6 +651,20 @@ private:
         audioSummaryLbl.setText(txt, juce::dontSendNotification);
     }
 
+    void scheduleRebuildSetupList() {
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        juce::MessageManager::callAsync([safe] {
+            if (safe != nullptr) safe->rebuildSetupList();
+        });
+    }
+
+    void scheduleRebuildAliasRows() {
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        juce::MessageManager::callAsync([safe] {
+            if (safe != nullptr) safe->rebuildAliasRows();
+        });
+    }
+
     void rebuildSetupList() {
         setupCards.clear();
         setupListContent.removeAllChildren();
@@ -649,7 +675,10 @@ private:
                 s, s.id == editingSetup.id, s.id == activeId,
                 [this, id = s.id] {
                     commitEditsToManager(false);
-                    selectSetupById(id);
+                    juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+                    juce::MessageManager::callAsync([safe, id] {
+                        if (safe != nullptr) safe->selectSetupById(id);
+                    });
                 });
             setupCards.add(card);
             setupListContent.addAndMakeVisible(card);
@@ -756,7 +785,7 @@ private:
                 } else if (id - 2 < availNames.size()) {
                     editingSetup.bindings[i].physicalDeviceName = availNames[id - 2];
                 }
-                rebuildAliasRows();
+                scheduleRebuildAliasRows();
             };
             row->addAndMakeVisible(row->deviceCombo);
 
@@ -773,7 +802,7 @@ private:
                     commitEditsToManager(false);
                     m.armLearnForAlias(editingSetup.id, alias);
                 }
-                rebuildAliasRows();
+                scheduleRebuildAliasRows();
             };
             row->addAndMakeVisible(row->learnBtn);
 
@@ -803,7 +832,11 @@ private:
             row->removeBtn.onClick = [this, alias = b.aliasName] {
                 commitEditsToManager(false);
                 StageSetupManager::getInstance().removeGlobalAlias(alias);
-                selectSetupById(editingSetup.id);
+                juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+                const auto curId = editingSetup.id;
+                juce::MessageManager::callAsync([safe, curId] {
+                    if (safe != nullptr) safe->selectSetupById(curId);
+                });
             };
             row->addAndMakeVisible(row->removeBtn);
 
@@ -897,6 +930,7 @@ private:
 
     juce::TextButton helpGuideBtn, saveBtn, activateBtn;
     std::unique_ptr<juce::FileChooser> fileChooser;
+    std::map<juce::String, bool> audioAvailCache;
 };
 
 class StageSetupDialogWindow final : public juce::DialogWindow {

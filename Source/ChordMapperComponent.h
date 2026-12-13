@@ -187,9 +187,7 @@ public:
     ChordMapperComponent(OctaveHarmonizer& harm, const juce::String& stripName,
                          std::function<void()> onChanged = {})
         : harmonizer(harm), stripTitle(stripName), changedCallback(std::move(onChanged)) {
-        harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
-        harmonizer.enabled.store(true);
-        harmonizer.needsFlush.store(true);
+        // Do not silently force-enable the harmonizer just by opening the window.
 
         // Step-by-step instruction banner
         guideBanner.setFont(juce::FontOptions(13.0f, juce::Font::bold));

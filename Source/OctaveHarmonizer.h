@@ -259,6 +259,36 @@ public:
         }
     }
 
+    // Populates the exact legacy "Africa Part 2" pitch-class harmony table
+    // (E->C, A->F, etc.) as an editable per-key Chord Trigger map.
+    void populateLegacyAfricaPart2(int lowNote = 36, int highNote = 96) {
+        clearAllChords();
+        static constexpr int8_t kOffsets[12] = { -3, -3, -4, -4, -4, -3, -3, -3, -4, -4, -3, -3 };
+        for (int note = juce::jmax(0, lowNote); note <= juce::jmin(127, highNote); ++note) {
+            const int harm = note + (int)kOffsets[note % 12];
+            std::vector<int> chord{ note };
+            if (harm >= 0 && harm <= 127)
+                chord.push_back(harm);
+            setChordForTrigger(note, chord);
+        }
+    }
+
+    // Populates the exact legacy "Play in C Split" (africaMode == 3) mapping
+    // as an editable per-key Chord Trigger map.
+    void populateLegacyPlayInCSplit(int lowNote = 24, int highNote = 96) {
+        clearAllChords();
+        for (int note = juce::jmax(0, lowNote); note <= juce::jmin(127, highNote); ++note) {
+            const int transposed = note - 1;
+            const int base = (note >= 48) ? transposed : (transposed + 36);
+            const int harm = base - 5;
+            std::vector<int> chord;
+            if (base >= 0 && base <= 127) chord.push_back(base);
+            if (harm >= 0 && harm <= 127) chord.push_back(harm);
+            if (!chord.empty())
+                setChordForTrigger(note, chord);
+        }
+    }
+
     // Copies the current Scale Harmony voices across [lowNote..highNote] into the per-key Chord Trigger map
     // so the user can fine-tune individual accidentals.
     void copyScaleHarmonyToChordMap(int lowNote = 36, int highNote = 96) {

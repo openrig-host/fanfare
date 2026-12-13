@@ -525,18 +525,30 @@ private:
 
   void refreshMidiInButtonText() {
     const auto devs = slot.getMidiInputDevices();
+    const auto &stageMgr = Fanfare::StageSetupManager::getInstance();
+    bool anyUnresolved = false;
+    for (const auto &d : devs) {
+      if (stageMgr.isUnresolvedAlias(d)) {
+        anyUnresolved = true;
+        break;
+      }
+    }
     if (devs.isEmpty()) {
       midiInBtn.setButtonText("All MIDI Inputs");
       midiInBtn.setTooltip("All connected MIDI devices route to this strip. Click to select specific devices.");
     } else if (devs.size() == 1) {
-      midiInBtn.setButtonText(devs[0]);
-      midiInBtn.setTooltip("MIDI Input: " + devs[0]);
+      midiInBtn.setButtonText(anyUnresolved ? (devs[0] + " (UNASSIGNED -> All)") : devs[0]);
+      midiInBtn.setTooltip(anyUnresolved
+          ? ("Role " + devs[0] + " has no device assigned in the active Stage Setup - falling back to All MIDI Inputs. Open Rig > Stage Setups to assign it.")
+          : ("MIDI Input: " + devs[0]));
     } else if (devs.size() == 2) {
-      midiInBtn.setButtonText(devs[0] + ", " + devs[1]);
-      midiInBtn.setTooltip("MIDI Inputs: " + devs.joinIntoString(", "));
+      midiInBtn.setButtonText(devs[0] + ", " + devs[1] + (anyUnresolved ? " (!)" : ""));
+      midiInBtn.setTooltip("MIDI Inputs: " + devs.joinIntoString(", ") +
+                           (anyUnresolved ? " (one or more roles unassigned)" : ""));
     } else {
-      midiInBtn.setButtonText(juce::String(devs.size()) + " MIDI devices");
-      midiInBtn.setTooltip("MIDI Inputs: " + devs.joinIntoString(", "));
+      midiInBtn.setButtonText(juce::String(devs.size()) + " MIDI devices" + (anyUnresolved ? " (!)" : ""));
+      midiInBtn.setTooltip("MIDI Inputs: " + devs.joinIntoString(", ") +
+                           (anyUnresolved ? " (one or more roles unassigned)" : ""));
     }
   }
 

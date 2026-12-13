@@ -148,6 +148,24 @@ public:
         return aliasName + "  ->  " + resolved[0];
     }
 
+    bool isAliasTokenOrKnown(const juce::String& nameOrAlias) const {
+        if (nameOrAlias.startsWith(kAliasPrefix))
+            return true;
+        const juce::SpinLock::ScopedLockType sl(lock);
+        for (const auto& a : globalAliases)
+            if (a.equalsIgnoreCase(nameOrAlias))
+                return true;
+        return false;
+    }
+
+    bool isUnresolvedAlias(const juce::String& nameOrAlias) const {
+        return isAliasTokenOrKnown(nameOrAlias) && resolveDeviceName(nameOrAlias).isEmpty();
+    }
+
+    void setLiveMonitorActive(bool active) {
+        liveMonitorActive.store(active, std::memory_order_release);
+    }
+
     // --- Mutations ---
     void setActiveSetupById(const juce::String& id) {
         {
@@ -157,6 +175,7 @@ public:
                 if (s.id == id) { found = true; break; }
             if (!found) return;
             activeSetupId = id;
+            rebuildConditioningCacheLocked();
         }
         save();
         sendChangeMessage();
@@ -187,6 +206,7 @@ public:
             }
             setups.push_back(p);
             activeSetupId = p.id;
+            rebuildConditioningCacheLocked();
         }
         save();
         sendChangeMessage();
@@ -203,6 +223,7 @@ public:
                     break;
                 }
             }
+            rebuildConditioningCacheLocked();
         }
         save();
         sendChangeMessage();
@@ -220,6 +241,7 @@ public:
             setups.erase(it, setups.end());
             if (activeSetupId == id)
                 activeSetupId = setups.front().id;
+            rebuildConditioningCacheLocked();
         }
         save();
         sendChangeMessage();
@@ -301,12 +323,18 @@ public:
     }
 
     // Called from MainComponent::handleIncomingMidiMessage for every physical MIDI event.
-    // Updates the live monitor, completes click-to-Learn if armed, and applies any
-    // per-device conditioning (channel force, transpose, sustain invert, CC remaps).
+    // Updates the live monitor (only when modal is open), completes click-to-Learn if armed,
+    // and applies per-device conditioning using a flat pre-built cache + per-note transpose
+    // tracking so NoteOffs never stick even if transpose changes mid-hold.
     juce::MidiMessage conditionIncomingMidi(const juce::String& physicalDeviceName,
-                                            const juce::MidiMessage& in) {
-        // 1. Update live monitor (ignore active sensing / clock noise)
-        if (!in.isActiveSense() && !in.isMidiClock()) {
+                                            const juce::MidiMessage& in,
+                                            bool* outDidCondition = nullptr) {
+        if (outDidCondition != nullptr)
+            *outDidCondition = false;
+
+        // 1. Update live monitor ONLY when Stage Setups UI is open (zero allocs otherwise)
+        if (liveMonitorActive.load(std::memory_order_acquire) &&
+            !in.isActiveSense() && !in.isMidiClock()) {
             const juce::int64 now = juce::Time::currentTimeMillis();
             juce::String summary;
             if (in.isNoteOn() && in.getVelocity() > 0)
@@ -351,6 +379,8 @@ public:
                     }
                     learnSetupId.clear();
                     learnAliasName.clear();
+                    if (learned)
+                        rebuildConditioningCacheLocked();
                 }
             }
             if (learned) {
@@ -361,25 +391,39 @@ public:
             }
         }
 
-        // 3. Apply per-device conditioning from the active Stage Setup
-        DeviceAliasBinding matched;
+        // 3. Apply per-device conditioning from the flat pre-built cache (no vector copies)
+        CachedConditioningEntry matched;
         bool hasConditioning = false;
-        {
-            const juce::SpinLock::ScopedLockType sl(lock);
-            for (const auto& s : setups) {
-                if (s.id == activeSetupId) {
-                    for (const auto& b : s.bindings) {
-                        if (b.physicalDeviceName.isNotEmpty() &&
-                            b.physicalDeviceName.equalsIgnoreCase(physicalDeviceName)) {
-                            if (b.forceChannel > 0 || b.transposeSemis != 0 ||
-                                b.invertSustain || !b.ccRemaps.empty()) {
-                                matched = b;
-                                hasConditioning = true;
-                            }
-                            break;
-                        }
-                    }
+        if (hasAnyActiveConditioning.load(std::memory_order_acquire)) {
+            const juce::SpinLock::ScopedLockType csl(condCacheLock);
+            for (int i = 0; i < condCacheCount; ++i) {
+                if (condCache[(size_t)i].physicalDeviceName.equalsIgnoreCase(physicalDeviceName)) {
+                    matched = condCache[(size_t)i];
+                    hasConditioning = true;
                     break;
+                }
+            }
+        }
+
+        // Even if transpose was just turned off, check if a held note had an active transpose recorded!
+        const bool isNoteOnMsg  = in.isNoteOn() && in.getVelocity() > 0;
+        const bool isNoteOffMsg = in.isNoteOff() || (in.isNoteOn() && in.getVelocity() == 0);
+        int8_t noteTransposeToUse = hasConditioning ? (int8_t)matched.transposeSemis : (int8_t)0;
+
+        if (isNoteOnMsg || isNoteOffMsg) {
+            const int rawNote = in.getNoteNumber();
+            if (rawNote >= 0 && rawNote < 128) {
+                const juce::SpinLock::ScopedLockType nsl(noteStateLock);
+                const int devHash = std::abs(physicalDeviceName.hashCode()) % kNoteTrackBuckets;
+                if (isNoteOnMsg) {
+                    activeNoteTranspose[(size_t)devHash][(size_t)rawNote] = noteTransposeToUse;
+                } else {
+                    const int8_t prevTr = activeNoteTranspose[(size_t)devHash][(size_t)rawNote];
+                    activeNoteTranspose[(size_t)devHash][(size_t)rawNote] = 0;
+                    if (prevTr != 0) {
+                        noteTransposeToUse = prevTr;
+                        hasConditioning = true;
+                    }
                 }
             }
         }
@@ -387,12 +431,15 @@ public:
         if (!hasConditioning)
             return in;
 
+        if (outDidCondition != nullptr)
+            *outDidCondition = true;
+
         juce::MidiMessage m = in;
         if (matched.forceChannel >= 1 && matched.forceChannel <= 16 && m.getChannel() > 0)
             m.setChannel(matched.forceChannel);
 
-        if (matched.transposeSemis != 0 && (m.isNoteOn() || m.isNoteOff())) {
-            const int n = juce::jlimit(0, 127, m.getNoteNumber() + matched.transposeSemis);
+        if (noteTransposeToUse != 0 && (isNoteOnMsg || isNoteOffMsg)) {
+            const int n = juce::jlimit(0, 127, m.getNoteNumber() + (int)noteTransposeToUse);
             m.setNoteNumber(n);
         }
 
@@ -401,7 +448,8 @@ public:
             int val = m.getControllerValue();
             if (matched.invertSustain && cc == 64)
                 val = 127 - val;
-            for (const auto& rm : matched.ccRemaps) {
+            for (int r = 0; r < matched.ccRemapCount; ++r) {
+                const auto& rm = matched.ccRemaps[(size_t)r];
                 if (rm.srcCC >= 0 && rm.srcCC <= 127 &&
                     rm.dstCC >= 0 && rm.dstCC <= 127 &&
                     cc == rm.srcCC) {
@@ -473,6 +521,7 @@ public:
             activeSetupId = setups.front().id;
             for (const auto& s : setups)
                 if (s.id == loadedActive) { activeSetupId = loadedActive; break; }
+            rebuildConditioningCacheLocked();
         }
         return true;
     }
@@ -528,6 +577,48 @@ private:
         ensureAllGlobalAliasesPresentLocked(def);
         setups.push_back(std::move(def));
         activeSetupId = setups.front().id;
+        rebuildConditioningCacheLocked();
+    }
+
+    static constexpr int kMaxCachedCondEntries = 32;
+    static constexpr int kMaxCachedCcRemaps    = 16;
+    static constexpr int kNoteTrackBuckets     = 16;
+
+    struct CachedConditioningEntry {
+        juce::String physicalDeviceName;
+        int forceChannel = 0;
+        int transposeSemis = 0;
+        bool invertSustain = false;
+        int ccRemapCount = 0;
+        std::array<MidiCcRemap, kMaxCachedCcRemaps> ccRemaps{};
+    };
+
+    void rebuildConditioningCacheLocked() {
+        const juce::SpinLock::ScopedLockType csl(condCacheLock);
+        condCacheCount = 0;
+        for (const auto& s : setups) {
+            if (s.id != activeSetupId)
+                continue;
+            for (const auto& b : s.bindings) {
+                if (b.physicalDeviceName.isEmpty())
+                    continue;
+                if (b.forceChannel == 0 && b.transposeSemis == 0 &&
+                    !b.invertSustain && b.ccRemaps.empty())
+                    continue;
+                if (condCacheCount >= kMaxCachedCondEntries)
+                    break;
+                auto& entry = condCache[(size_t)condCacheCount++];
+                entry.physicalDeviceName = b.physicalDeviceName;
+                entry.forceChannel = b.forceChannel;
+                entry.transposeSemis = b.transposeSemis;
+                entry.invertSustain = b.invertSustain;
+                entry.ccRemapCount = juce::jmin((int)b.ccRemaps.size(), kMaxCachedCcRemaps);
+                for (int r = 0; r < entry.ccRemapCount; ++r)
+                    entry.ccRemaps[(size_t)r] = b.ccRemaps[(size_t)r];
+            }
+            break;
+        }
+        hasAnyActiveConditioning.store(condCacheCount > 0, std::memory_order_release);
     }
 
     void ensureAllGlobalAliasesPresentLocked(StageSetupProfile& s) const {
@@ -647,6 +738,15 @@ private:
 
     mutable juce::SpinLock monitorLock;
     LiveMidiSnapshot lastLiveMidi;
+    std::atomic<bool> liveMonitorActive{false};
+
+    mutable juce::SpinLock condCacheLock;
+    std::array<CachedConditioningEntry, kMaxCachedCondEntries> condCache{};
+    int condCacheCount = 0;
+    std::atomic<bool> hasAnyActiveConditioning{false};
+
+    mutable juce::SpinLock noteStateLock;
+    std::array<std::array<int8_t, 128>, kNoteTrackBuckets> activeNoteTranspose{};
 };
 
 } // namespace Fanfare
