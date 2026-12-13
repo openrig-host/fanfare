@@ -157,6 +157,7 @@ struct SongSlot {
     int transposeOctaves = 0;
     int transposeSemitones = 0;
     float velocityCurve = 0.0f;
+    float velocityCurveMidX = 0.5f;
     int velocityMin = 1;
     int velocityMax = 127;
     bool allowSustain = true;

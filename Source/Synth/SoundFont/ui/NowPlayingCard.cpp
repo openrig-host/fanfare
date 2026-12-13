@@ -11,7 +11,7 @@ namespace {
 
 constexpr const char* kEmptyStateBlurb =
     "Select any User Patch from the library on the right, or click a tape deck above to load a sound.";
-constexpr const char* kDefaultPackThumb = "bank-2grands-plus-v40";
+constexpr const char* kDefaultPackThumb = "bank-fanfare-core-v1";
 
 void paintThumbnail(juce::Graphics& g, juce::Rectangle<float> box, const NowPlayingModel& model) {
     using namespace QuadraUi;
@@ -44,6 +44,10 @@ void paintThumbnail(juce::Graphics& g, juce::Rectangle<float> box, const NowPlay
 
 juce::String packThumbnailIdFor(const juce::String& title, const juce::String& loadedFilePath) {
     const auto path = loadedFilePath.toLowerCase();
+    if (path.contains("fanfare-core"))
+        return "bank-fanfare-core-v1";
+    if (path.contains("fanfare-orchestra"))
+        return "bank-fanfare-orchestra-guitars-v1";
     if (path.contains("bank-sgm-sal-guit-bass") || path.contains("sal-guit-bass"))
         return "bank-sgm-sal-guit-bass-v13";
     if (path.contains("bank-guitars-universal") || path.contains("guitars-universal"))

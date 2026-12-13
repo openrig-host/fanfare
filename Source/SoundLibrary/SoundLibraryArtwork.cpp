@@ -200,11 +200,13 @@ bool paintPackThumbnail(juce::Graphics& g, const juce::String& instrumentId,
         data = FanfareThumbsData::pack_essential_keys_v96_jpg;
         size = FanfareThumbsData::pack_essential_keys_v96_jpgSize;
         slot = 3;
-    } else if (instrumentId == "bank-fazioli-f308-v26" || instrumentId == "bank-2grands-plus-v40") {
+    } else if (instrumentId == "bank-fazioli-f308-v26" || instrumentId == "bank-2grands-plus-v40" ||
+               instrumentId == "bank-fanfare-core-v1") {
         data = FanfareThumbsData::pack_fazioli_f308_jpg;
         size = FanfareThumbsData::pack_fazioli_f308_jpgSize;
         slot = 4;
-    } else if (instrumentId == "bank-nice-instruments-v13") {
+    } else if (instrumentId == "bank-nice-instruments-v13" ||
+               instrumentId == "bank-fanfare-orchestra-guitars-v1") {
         data = FanfareThumbsData::pack_nice_instruments_horns_jpg;
         size = FanfareThumbsData::pack_nice_instruments_horns_jpgSize;
         slot = 5;

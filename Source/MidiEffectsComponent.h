@@ -13,8 +13,8 @@ class VelocityCurveGraph : public juce::Component,
 public:
     explicit VelocityCurveGraph(RackSlot& s) : slot(s) {
         setRepaintsOnMouseActivity(true);
-        setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
-        setTooltip("Drag up/down to bow velocity curve. Drag left/right edges for Min/Max velocity. Double-click to reset.");
+        setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+        setTooltip("Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset.");
     }
 
     void paint(juce::Graphics& g) override {
@@ -39,16 +39,16 @@ public:
         g.drawLine(plot.getX(), plot.getBottom(), plot.getRight(), plot.getY(), 1.0f);
 
         const float curve = slot.getVelocityCurve();
+        const float midX = slot.getVelocityCurveMidX();
         const int vMin = slot.getVelocityMin();
         const int vMax = juce::jmax(vMin, slot.getVelocityMax());
-        const float expVal = std::pow(2.5f, -juce::jlimit(-1.0f, 1.0f, curve));
 
         juce::Path p;
         juce::Path fillP;
-        const int steps = 40;
+        const int steps = 48;
         for (int i = 0; i <= steps; ++i) {
             float x = (float)i / (float)steps;
-            float yNorm = std::pow(x, expVal);
+            float yNorm = RackSlot::evalVelocityCurve(x, curve, midX);
             float outNorm = ((float)vMin + yNorm * (float)(vMax - vMin)) / 127.0f;
             float px = plot.getX() + x * plot.getWidth();
             float py = plot.getBottom() - outNorm * plot.getHeight();
@@ -70,14 +70,15 @@ public:
         g.setColour(accent);
         g.strokePath(p, juce::PathStrokeType(2.2f));
 
-        // Center bow handle dot + Min/Max dots
-        float midOut = ((float)vMin + std::pow(0.5f, expVal) * (float)(vMax - vMin)) / 127.0f;
-        float mx = plot.getCentreX();
-        float my = plot.getBottom() - midOut * plot.getHeight();
+        // 2D movable knee handle dot + Min/Max dots
+        const float midYNorm = RackSlot::evalVelocityCurve(midX, curve, midX);
+        const float midOut = ((float)vMin + midYNorm * (float)(vMax - vMin)) / 127.0f;
+        const float mx = plot.getX() + midX * plot.getWidth();
+        const float my = plot.getBottom() - midOut * plot.getHeight();
         g.setColour(juce::Colours::white);
-        g.fillEllipse(mx - 4.0f, my - 4.0f, 8.0f, 8.0f);
+        g.fillEllipse(mx - 4.5f, my - 4.5f, 9.0f, 9.0f);
         g.setColour(accent);
-        g.drawEllipse(mx - 4.0f, my - 4.0f, 8.0f, 8.0f, 1.5f);
+        g.drawEllipse(mx - 4.5f, my - 4.5f, 9.0f, 9.0f, 1.6f);
 
         float minY = plot.getBottom() - ((float)vMin / 127.0f) * plot.getHeight();
         float maxY = plot.getBottom() - ((float)vMax / 127.0f) * plot.getHeight();
@@ -87,20 +88,33 @@ public:
 
         g.setColour(ThemeManager::get(Theme::Role::textDim));
         g.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 10.0f, juce::Font::plain));
-        juce::String label = (std::abs(curve) < 0.02f ? "LIN" : (curve > 0.0f ? ("+" + juce::String(curve, 2)) : juce::String(curve, 2)))
+        const bool isLin = std::abs(curve) < 0.02f && std::abs(midX - 0.5f) < 0.02f;
+        const int inKnee = juce::roundToInt(midX * 127.0f);
+        const int outKnee = juce::roundToInt(midOut * 127.0f);
+        juce::String label = (isLin ? juce::String("LIN")
+                                    : (juce::String(inKnee) + "->" + juce::String(outKnee)))
                            + "  [" + juce::String(vMin) + ".." + juce::String(vMax) + "]";
         g.drawText(label, plot.reduced(2.0f), juce::Justification::topLeft, false);
     }
 
+    void mouseMove(const juce::MouseEvent& e) override {
+        const float w = (float)getWidth();
+        if (e.x < w * 0.12f || e.x > w * 0.88f)
+            setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
+        else
+            setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+    }
+
     void mouseDown(const juce::MouseEvent& e) override {
         float w = (float)getWidth();
-        if (e.x < w * 0.14f) dragMode = 1;
-        else if (e.x > w * 0.86f) dragMode = 2;
+        if (e.x < w * 0.12f) dragMode = 1;
+        else if (e.x > w * 0.88f) dragMode = 2;
         else dragMode = 0;
         dragStartY = (float)e.y;
-        dragStartCurve = slot.getVelocityCurve();
         dragStartMin = slot.getVelocityMin();
         dragStartMax = slot.getVelocityMax();
+        if (dragMode == 0)
+            updateMidPointFromMouse(e.position);
     }
 
     void mouseDrag(const juce::MouseEvent& e) override {
@@ -114,24 +128,38 @@ public:
             int nv = juce::jlimit(slot.getVelocityMin(), 127, dragStartMax + delta);
             slot.setVelocityMax(nv);
         } else {
-            float nc = juce::jlimit(-1.0f, 1.0f, dragStartCurve + ((dragStartY - (float)e.y) / (h * 0.45f)));
-            slot.setVelocityCurve(nc);
+            updateMidPointFromMouse(e.position);
         }
         repaint();
     }
 
     void mouseDoubleClick(const juce::MouseEvent&) override {
         slot.setVelocityCurve(0.0f);
+        slot.setVelocityCurveMidX(0.5f);
         slot.setVelocityMin(1);
         slot.setVelocityMax(127);
         repaint();
     }
 
 private:
+    void updateMidPointFromMouse(juce::Point<float> pos) {
+        auto plot = getLocalBounds().toFloat().reduced(8.0f);
+        if (plot.getWidth() < 10.0f || plot.getHeight() < 10.0f)
+            return;
+        const float nx = juce::jlimit(0.06f, 0.94f, (pos.x - plot.getX()) / plot.getWidth());
+        const float outNorm = juce::jlimit(0.0f, 1.0f, (plot.getBottom() - pos.y) / plot.getHeight());
+        const int vMin = slot.getVelocityMin();
+        const int vMax = juce::jmax(vMin + 1, slot.getVelocityMax());
+        const float yNorm = juce::jlimit(0.06f, 0.94f,
+            (outNorm * 127.0f - (float)vMin) / (float)(vMax - vMin));
+        const float nc = juce::jlimit(-1.0f, 1.0f, (yNorm - 0.5f) / 0.44f);
+        slot.setVelocityCurveMidX(nx);
+        slot.setVelocityCurve(nc);
+    }
+
     RackSlot& slot;
     int dragMode = 0;
     float dragStartY = 0.0f;
-    float dragStartCurve = 0.0f;
     int dragStartMin = 1;
     int dragStartMax = 127;
 };

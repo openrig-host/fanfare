@@ -90,14 +90,21 @@ inline juce::String packDescriptionFor(const SoundInstrument& inst) {
                       inst.attribution.mediaTitle)
                          .toLowerCase();
 
+    if (key.contains("fanfare-core"))
+        return "Recommended first download: Fanfare's 1.2 GB commercial-safe flagship bank (271 presets) - "
+               "Chateau Grand + 6-layer Salamander C5, 5-layer 1977 Rhodes MkI, Wurlitzer EP200, Yamaha CP80, "
+               "Hohner Pianet T & Accordion, DX7 FM Pianos, full MuseScore General GM/drums, and FreePats basses. Commercial OK.";
+    if (key.contains("fanfare-orchestra"))
+        return "1.05 GB 100% CC0 Public Domain orchestral & guitar companion pack (31 presets): "
+               "19 stage-leveled VSCO 2 CE orchestral sections/soloists, 6 orchestral ensembles (Slow Strings, Full Strings, "
+               "Full Brass, Full Woodwinds, Full Orchestra, Bass & Timpani), plus FreePats Amped Clean, Jazz & Overdrive Strat guitars and basses.";
     if (key.contains("2grands"))
-        return "Recommended first download: John Nebauer's 722 MB Soundfonts4U stage flagship (84 presets) - "
-               "expressive concert grands plus punchy Rhodes & Wurlitzer EPs, organs, strings, guitars, and pads voiced to sit "
-               "cleanly in a live band mix. Fast direct CDN download from HuggingFace - just click Download.";
+        return "Optional community Soundfonts4U stage bank (722 MB, 84 presets, CC BY-NC-SA) - "
+               "concert grands, Rhodes & Wurlitzer EPs, organs, strings, guitars, and pads for personal / non-commercial use.";
     if (key.contains("nice-instruments") || key.contains("nice instruments"))
-        return "The ideal 382 MB companion pack (94 presets) covering lush orchestral strings, solo winds, "
-               "tight horn sections, acoustic/electric guitars, basses, and warm synth beds for layering "
-               "and splits across Parts A-D. Fast direct CDN download from HuggingFace - just click Download.";
+        return "Optional community Soundfonts4U band & orchestral bank (382 MB, 94 presets, CC BY-NC-SA) - "
+               "strings, solo winds, horn sections, guitars, basses, and synth beds for personal / non-commercial use. "
+               "Direct CDN download from HuggingFace.";
     if (key.contains("essential-keys") || key.contains("essential keys"))
         return "John Nebauer's 969 MB Soundfonts4U stage keys collection - "
                "concert grands, Rhodes & Wurlitzer EPs, drawbar organs, clavs, and lush pads voiced for live playing. "

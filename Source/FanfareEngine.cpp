@@ -1438,6 +1438,7 @@ void FanfareEngine::loadPluginList()
       st->setProperty("transposeOctaves", s->getTransposeOctaves());
       st->setProperty("transposeSemitones", s->getTransposeSemitones());
       st->setProperty("velocityCurve", (double)s->getVelocityCurve());
+      st->setProperty("velocityCurveMidX", (double)s->getVelocityCurveMidX());
       st->setProperty("velocityMin", s->getVelocityMin());
       st->setProperty("velocityMax", s->getVelocityMax());
       st->setProperty("allowSustain", s->getAllowSustain());
@@ -1892,6 +1893,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
         s->setTransposeOctaves(v.getProperty("transposeOctaves", 0));
         s->setTransposeSemitones(v.getProperty("transposeSemitones", 0));
         s->setVelocityCurve((float)(double)v.getProperty("velocityCurve", 0.0));
+        s->setVelocityCurveMidX((float)(double)v.getProperty("velocityCurveMidX", 0.5));
         s->setVelocityMin((int)v.getProperty("velocityMin", 1));
         s->setVelocityMax((int)v.getProperty("velocityMax", 127));
         s->setAllowSustain((bool)v.getProperty("allowSustain", true));
@@ -2533,6 +2535,7 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
     songSlot.transposeOctaves = s->getTransposeOctaves();
     songSlot.transposeSemitones = s->getTransposeSemitones();
     songSlot.velocityCurve = s->getVelocityCurve();
+    songSlot.velocityCurveMidX = s->getVelocityCurveMidX();
     songSlot.velocityMin = s->getVelocityMin();
     songSlot.velocityMax = s->getVelocityMax();
     songSlot.allowSustain = s->getAllowSustain();
@@ -2719,6 +2722,7 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
     s->setTransposeOctaves(songSlot.transposeOctaves);
     s->setTransposeSemitones(songSlot.transposeSemitones);
     s->setVelocityCurve(songSlot.velocityCurve);
+    s->setVelocityCurveMidX(songSlot.velocityCurveMidX);
     s->setVelocityMin(songSlot.velocityMin);
     s->setVelocityMax(songSlot.velocityMax);
     s->setAllowSustain(songSlot.allowSustain);

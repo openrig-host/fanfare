@@ -1264,8 +1264,8 @@ public:
       }
     }
 
-    // Always-visible 4-Part Mixer Strip (A | B | C | D: Power + Level + Pan)
-    auto mixRow = bounds.removeFromTop(30);
+    // Always-visible 4-Part Mixer Strip (A | B | C | D: Power + stacked Level / Pan for full slider throw)
+    auto mixRow = bounds.removeFromTop(46);
     const int cardGap = 6;
     const int cardW = (mixRow.getWidth() - cardGap * 3) / 4;
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
@@ -1274,15 +1274,15 @@ public:
         mixRow.removeFromLeft(cardGap);
       mixer[p].cardBounds = card;
       auto inner = card.reduced(5, 3);
-      mixer[p].powerBtn.setBounds(inner.removeFromLeft(44));
-      inner.removeFromLeft(5);
-      const int halfMix = (inner.getWidth() - 6) / 2;
-      auto lvlArea = inner.removeFromLeft(halfMix);
+      mixer[p].powerBtn.setBounds(inner.removeFromLeft(38));
       inner.removeFromLeft(6);
+      const int rowH = (inner.getHeight() - 2) / 2;
+      auto lvlArea = inner.removeFromTop(rowH);
+      inner.removeFromTop(2);
       auto panArea = inner;
-      mixer[p].levelLbl.setBounds(lvlArea.removeFromLeft(42));
+      mixer[p].levelLbl.setBounds(lvlArea.removeFromLeft(48));
       mixer[p].levelSlider.setBounds(lvlArea);
-      mixer[p].panLbl.setBounds(panArea.removeFromLeft(36));
+      mixer[p].panLbl.setBounds(panArea.removeFromLeft(48));
       mixer[p].panSlider.setBounds(panArea);
     }
 
@@ -1624,7 +1624,7 @@ private:
     if (p < 0 || p >= Fanfare::SoundFontProcessor::kNumParts)
       return;
     const int pct = juce::roundToInt(static_cast<float>(mixer[p].levelSlider.getValue()) * 100.0f);
-    mixer[p].levelLbl.setText("L:" + juce::String(pct) + "%", juce::dontSendNotification);
+    mixer[p].levelLbl.setText("Vol:" + juce::String(pct) + "%", juce::dontSendNotification);
     const float pan = static_cast<float>(mixer[p].panSlider.getValue());
     const int panInt = juce::roundToInt(std::abs(pan) * 100.0f);
     juce::String panStr = "C";
@@ -1632,7 +1632,7 @@ private:
       panStr = "L" + juce::String(panInt);
     else if (pan > 0.02f)
       panStr = "R" + juce::String(panInt);
-    mixer[p].panLbl.setText("P:" + panStr, juce::dontSendNotification);
+    mixer[p].panLbl.setText("Pan:" + panStr, juce::dontSendNotification);
   }
 
   void refreshModFxUi() {
@@ -2976,11 +2976,11 @@ private:
 
     auto *alert = new juce::AlertWindow(
         "Welcome to Quadra - Sample Library Setup",
-        "Quadra ships with two curated starter packs: 2Grands Plus Instruments (~720 MB, recommended) "
-        "and Nice Instruments Extended (~380 MB) - about 1.1 GB combined.\n\n"
-        "Do you have to download them? No. Should you? Totally - 720 MB is modest in sampled piano "
-        "terms and these sounds punch way above their weight. Even if you usually use larger libraries, "
-        "having them onboard makes larger setups more manageable and faster to load.\n\n"
+        "Quadra ships with two commercial-safe starter packs: Fanfare Core v1.0 (~922 MB, recommended) "
+        "and Fanfare Orchestra & Guitars v1.0 (~1.05 GB, CC0) - about 2 GB combined.\n\n"
+        "Do you have to download them? No. Should you? Totally - Chateau Grand, 6-layer Salamander C5, "
+        "full stage keys/organs/GM banks, VSCO 2 CE orchestral ensembles, and 3-layer Strat guitars "
+        "give you a gig-ready instrument out of the box, completely free for commercial use.\n\n"
         "First, pick a roomy drive or folder where Fanfare will store your offline sound packs "
         "(you can delete or add packs anytime).",
         juce::MessageBoxIconType::NoIcon);
@@ -3018,15 +3018,15 @@ private:
             safe->embeddedLibrary->setBrowseCloud(true);
 
           auto *dlAlert = new juce::AlertWindow(
-              "Download Quadra 2-Pack Library (~1.1 GB Total)?",
+              "Download Quadra 2-Pack Library (~2 GB Total)?",
               "Library folder set to:\n" + dir.getFullPathName() +
                   "\n\nWe strongly recommend grabbing BOTH companion packs together:\n"
-                  "  1. 2Grands Plus Instruments (722 MB) - flagship grands, Rhodes, Wurli, organs, strings & guitars\n"
-                  "  2. Nice Instruments Extended (382 MB) - stereo horn section, orchestral strings, CP80, clav & synths\n\n"
-                  "Together they unlock Quadra's full Curated Library (~1.1 GB total). Downloads run in the "
+                  "  1. Fanfare Core v1.0 (922 MB) - Chateau Grand, 6-layer Salamander C5, EPs, clavinets, organs, full GM & drums\n"
+                  "  2. Fanfare Orchestra & Guitars v1.0 (1.05 GB, CC0) - 19 VSCO 2 CE orchestral sections, 6 orchestral ensembles & Amped Strat guitars\n\n"
+                  "Together they unlock Quadra's full commercial-safe library (~2 GB total). Downloads run in the "
                   "background while you keep playing, and you can delete or re-download either pack anytime.",
               juce::MessageBoxIconType::NoIcon);
-          dlAlert->addButton("Download Both Packs (~1.1 GB)", 1, juce::KeyPress(juce::KeyPress::returnKey));
+          dlAlert->addButton("Download Both Packs (~2 GB)", 1, juce::KeyPress(juce::KeyPress::returnKey));
           dlAlert->addButton("Browse Packs First", 0, juce::KeyPress(juce::KeyPress::escapeKey));
 
           dlAlert->enterModalState(
@@ -3037,9 +3037,9 @@ private:
                   return;
                 auto &catalog = Fanfare::SoundLibraryCatalog::getInstance();
                 catalog.load();
-                if (const auto *inst1 = catalog.findById("bank-2grands-plus-v40"))
+                if (const auto *inst1 = catalog.findById("bank-fanfare-core-v1"))
                   Fanfare::SoundLibraryDownloadManager::getInstance().enqueue(*inst1);
-                if (const auto *inst2 = catalog.findById("bank-nice-instruments-v13"))
+                if (const auto *inst2 = catalog.findById("bank-fanfare-orchestra-guitars-v1"))
                   Fanfare::SoundLibraryDownloadManager::getInstance().enqueue(*inst2);
               }));
         });

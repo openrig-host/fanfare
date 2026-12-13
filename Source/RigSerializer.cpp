@@ -116,6 +116,7 @@ juce::DynamicObject* writeMp3PlayerToObject(const Mp3PlayerSettings& mp3) {
 
 void readSlotMidiFilters(const juce::var& v, SongSlot& slot) {
     slot.velocityCurve = (float)(double)v.getProperty("velocityCurve", 0.0);
+    slot.velocityCurveMidX = (float)(double)v.getProperty("velocityCurveMidX", 0.5);
     slot.velocityMin = (int)v.getProperty("velocityMin", 1);
     slot.velocityMax = (int)v.getProperty("velocityMax", 127);
     slot.allowSustain = (bool)v.getProperty("allowSustain", true);
@@ -127,6 +128,7 @@ void readSlotMidiFilters(const juce::var& v, SongSlot& slot) {
 
 void writeSlotMidiFilters(juce::DynamicObject* st, const SongSlot& s) {
     st->setProperty("velocityCurve", (double)s.velocityCurve);
+    st->setProperty("velocityCurveMidX", (double)s.velocityCurveMidX);
     st->setProperty("velocityMin", s.velocityMin);
     st->setProperty("velocityMax", s.velocityMax);
     st->setProperty("allowSustain", s.allowSustain);

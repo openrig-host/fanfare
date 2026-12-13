@@ -276,7 +276,9 @@ private:
             return;
 
         if (p.chorusType == ChorusPhaser) {
-            const double rateHz = 0.15 + static_cast<double>(juce::jlimit(0.0f, 1.0f, p.chorusRate)) * 4.5;
+            // Musical exponential taper: 0.05 Hz (0%) -> 0.39 Hz (50% sweet spot) -> 3.0 Hz (100%)
+            const double normRate = static_cast<double>(juce::jlimit(0.0f, 1.0f, p.chorusRate));
+            const double rateHz = 0.05 * std::pow(60.0, normRate);
             const float depth = juce::jlimit(0.05f, 1.0f, p.chorusDepth);
             const float fb = juce::jlimit(0.0f, 0.82f, p.chorusFeedback * 0.82f);
             const double phaseInc = juce::MathConstants<double>::twoPi * rateHz / sr;
@@ -310,7 +312,9 @@ private:
                     phaserPhase -= juce::MathConstants<double>::twoPi;
             }
         } else if (p.chorusType == ChorusFlanger) {
-            const double rateHz = 0.08 + static_cast<double>(juce::jlimit(0.0f, 1.0f, p.chorusRate)) * 2.5;
+            // Musical exponential taper: 0.04 Hz (0%) -> 0.28 Hz (50% sweet spot) -> 2.0 Hz (100%)
+            const double normRate = static_cast<double>(juce::jlimit(0.0f, 1.0f, p.chorusRate));
+            const double rateHz = 0.04 * std::pow(50.0, normRate);
             const float depth = juce::jlimit(0.0f, 1.0f, p.chorusDepth);
             const float fb = juce::jlimit(0.0f, 0.78f, p.chorusFeedback * 0.78f);
             const double phaseInc = juce::MathConstants<double>::twoPi * rateHz / sr;

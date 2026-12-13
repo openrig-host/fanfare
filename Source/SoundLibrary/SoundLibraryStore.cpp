@@ -82,7 +82,7 @@ SoundLibraryStore& SoundLibraryStore::getInstance() {
 juce::File SoundLibraryStore::libraryRoot() const {
     const auto root = soundLibraryStorageRoot();
     if (root.getFullPathName().isNotEmpty())
-        return root.getChildFile("Library");
+        return root.getFileName().equalsIgnoreCase("Library") ? root : root.getChildFile("Library");
     return juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
         .getChildFile("Fanfare")
         .getChildFile("Library");

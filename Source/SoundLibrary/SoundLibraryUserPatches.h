@@ -315,6 +315,10 @@ public:
         const auto lower = bankName.toLowerCase();
         if (lower.isEmpty())
             return {};
+        if (lower.contains("fanfare-core") || lower.contains("fanfare core"))
+            return "bank-fanfare-core-v1";
+        if (lower.contains("fanfare-orchestra") || lower.contains("fanfare orchestra"))
+            return "bank-fanfare-orchestra-guitars-v1";
         if (lower.contains("2grands"))
             return "bank-2grands-plus-v40";
         if (lower.contains("nice-instruments") || lower.contains("nice instruments"))

@@ -2703,9 +2703,24 @@ public:
     }
   }
 
+  static float evalVelocityCurve(float x, float curve, float midX) noexcept {
+    x = juce::jlimit(0.0f, 1.0f, x);
+    if (x <= 0.0f)
+      return 0.0f;
+    if (x >= 1.0f)
+      return 1.0f;
+    const float mx = juce::jlimit(0.06f, 0.94f, midX);
+    const float my = juce::jlimit(0.06f, 0.94f, 0.5f + juce::jlimit(-1.0f, 1.0f, curve) * 0.44f);
+    if (std::abs(mx - 0.5f) < 0.001f && std::abs(my - 0.5f) < 0.001f)
+      return x;
+    const float p = juce::jlimit(0.12f, 8.0f, std::log(my) / std::log(mx));
+    return std::pow(x, p);
+  }
+
   // --- Midi Mapping ---
   void applyVelocityAndEventFilters(juce::MidiBuffer &midiMessages) {
     const float curve = velocityCurve.load(std::memory_order_relaxed);
+    const float midX = velocityCurveMidX.load(std::memory_order_relaxed);
     const int vMin = juce::jlimit(1, 127, velocityMin.load(std::memory_order_relaxed));
     const int vMax = juce::jlimit(vMin, 127, velocityMax.load(std::memory_order_relaxed));
     const bool aSus = allowSustain.load(std::memory_order_relaxed);
@@ -2714,11 +2729,10 @@ public:
     const bool aAt = allowAftertouch.load(std::memory_order_relaxed);
     const bool aPc = allowProgramChange.load(std::memory_order_relaxed);
 
-    if (std::abs(curve) < 0.001f && vMin == 1 && vMax == 127 &&
+    if (std::abs(curve) < 0.001f && std::abs(midX - 0.5f) < 0.001f && vMin == 1 && vMax == 127 &&
         aSus && aMod && aBend && aAt && aPc)
       return;
 
-    const float expVal = std::pow(2.5f, -juce::jlimit(-1.0f, 1.0f, curve));
     mixerCCScratch.clear();
     for (const auto &meta : midiMessages) {
       auto msg = meta.getMessage();
@@ -2734,7 +2748,7 @@ public:
         continue;
       } else if (msg.isNoteOn()) {
         float x = juce::jlimit(0.0f, 1.0f, (float)msg.getVelocity() / 127.0f);
-        float y = std::pow(x, expVal);
+        float y = evalVelocityCurve(x, curve, midX);
         int outV = juce::jlimit(1, 127, juce::roundToInt((float)vMin + y * (float)(vMax - vMin)));
         msg.setVelocity((float)outV / 127.0f);
       }
@@ -2745,6 +2759,8 @@ public:
 
   void setVelocityCurve(float c) { velocityCurve.store(juce::jlimit(-1.0f, 1.0f, c), std::memory_order_relaxed); }
   float getVelocityCurve() const { return velocityCurve.load(std::memory_order_relaxed); }
+  void setVelocityCurveMidX(float x) { velocityCurveMidX.store(juce::jlimit(0.06f, 0.94f, x), std::memory_order_relaxed); }
+  float getVelocityCurveMidX() const { return velocityCurveMidX.load(std::memory_order_relaxed); }
   void setVelocityMin(int v) { velocityMin.store(juce::jlimit(1, 127, v), std::memory_order_relaxed); }
   int getVelocityMin() const { return velocityMin.load(std::memory_order_relaxed); }
   void setVelocityMax(int v) { velocityMax.store(juce::jlimit(1, 127, v), std::memory_order_relaxed); }
@@ -2887,6 +2903,7 @@ private:
   std::atomic<bool> muteCCArmed{false}; // mute press-edge detector (transient)
 
   std::atomic<float> velocityCurve{0.0f};
+  std::atomic<float> velocityCurveMidX{0.5f};
   std::atomic<int> velocityMin{1};
   std::atomic<int> velocityMax{127};
   std::atomic<bool> allowSustain{true};
