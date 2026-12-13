@@ -616,6 +616,24 @@ public:
                 }
                 g.drawText(hw, hwChip.toNearestInt(), juce::Justification::centred, false);
             }
+
+            const bool isNonCommercial = inst.attribution.license.containsIgnoreCase("non-commercial") ||
+                                         inst.attribution.license.containsIgnoreCase("-NC");
+            if (isNonCommercial && pills.getWidth() >= 68) {
+                pills.removeFromLeft(6);
+                g.setFont(BoutiqueLookAndFeel::condensedFont(9.0f, 0.08f));
+                const juce::String ncLabel = pills.getWidth() >= 106 ? "NON-COMMERCIAL" : "NC ONLY";
+                const int ncWidth = juce::jmin(pills.getWidth(),
+                                               juce::roundToInt(g.getCurrentFont().getStringWidthFloat(ncLabel)) + 12);
+                auto ncChip = pills.removeFromLeft(ncWidth).toFloat().withTrimmedBottom(4.0f);
+                const auto warnCol = ThemeManager::get(Theme::Role::warn);
+                g.setColour(warnCol.withAlpha(dark ? 0.16f : 0.12f));
+                g.fillRoundedRectangle(ncChip, 3.0f);
+                g.setColour(warnCol.withAlpha(0.75f));
+                g.drawRoundedRectangle(ncChip.reduced(0.5f), 3.0f, 1.0f);
+                g.setColour(warnCol.brighter(dark ? 0.20f : 0.0f));
+                g.drawText(ncLabel, ncChip.toNearestInt(), juce::Justification::centred, false);
+            }
         }
 
         // --- tags -----------------------------------------------------------

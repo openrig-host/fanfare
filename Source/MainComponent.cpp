@@ -3047,9 +3047,8 @@ void MainComponent::scheduleAutoFitWindowWidth(int targetContentWidth) {
     const int frameExtraW = juce::jmax(0, tlw->getWidth() - safe->getWidth());
     const int maxContentW = juce::jmax(kMinAutoFitWidth, ua.getWidth() - frameExtraW - 16);
     int desiredContentW = juce::jlimit(kMinAutoFitWidth, maxContentW, targetContentWidth);
-    if (safe->hasDockedInstrumentOverlayOpen() && desiredContentW < safe->getWidth())
-      return;
-    if (std::abs(desiredContentW - safe->getWidth()) < 8)
+    // Only grow to accommodate added strips; never shrink a window the user may have sized.
+    if (desiredContentW <= safe->getWidth() + 8)
       return;
 
     const int newWinW = desiredContentW + frameExtraW;

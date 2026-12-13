@@ -1,8 +1,10 @@
 #include "NowPlayingThumbResolver.h"
 
-#include "../../../SoundLibrary/UserPatchThumbs.h"
+#include "FanfareThumbsBinaryData.h"
+#include "../../../SoundLibrary/BundledUserPatches.h"
 
 #include <array>
+#include <map>
 
 namespace Fanfare::NowPlayingThumbs {
 namespace {
@@ -28,56 +30,56 @@ constexpr const char* kRevelation = "revelation";
 
 struct AssetEntry {
     const char* id;
-    const unsigned char* data;
-    const std::size_t* size;
+    const char* data;
+    int size;
 };
 
 const std::array<AssetEntry, 16>& assetTable() {
-    using namespace Fanfare::UserPatchThumbs;
+    using namespace FanfareThumbsData;
     static const std::array<AssetEntry, 16> table = {{
-        {Ids::kArenaGrand, kArenaGrand, &kArenaGrandSize},
-        {Ids::kChateauGrand, kChateauGrand, &kChateauGrandSize},
-        {Ids::kYamahaC5, kYamahaC5, &kYamahaC5Size},
-        {Ids::kStageSynths, kStageSynths, &kStageSynthsSize},
-        {Ids::kBombasticOrchestra, kBombasticOrchestra, &kBombasticOrchestraSize},
-        {Ids::kLesliedClavinet, kLesliedClavinet, &kLesliedClavinetSize},
-        {Ids::kPhasedClavinet, kPhasedClavinet, &kPhasedClavinetSize},
-        {Ids::kPhasedRhodes, kPhasedRhodes, &kPhasedRhodesSize},
-        {Ids::kRockB3, kRockB3, &kRockB3Size},
-        {Ids::kStageClavinet, kStageClavinet, &kStageClavinetSize},
-        {Ids::kFanfarePad, kFanfarePad, &kFanfarePadSize},
-        {Ids::kGloriousElGuitar, kGloriousElGuitar, &kGloriousElGuitarSize},
-        {Ids::kStringOrchestra4Pt, kStringOrchestra4Pt, &kStringOrchestra4PtSize},
-        {Ids::kWoodwindSection, kWoodwindSection, &kWoodwindSectionSize},
-        {Ids::kOktoberfest, kOktoberfest, &kOktoberfestSize},
-        {Ids::kRevelation, kRevelation, &kRevelationSize},
+        {Ids::kArenaGrand, patch_arena_grand_jpg, patch_arena_grand_jpgSize},
+        {Ids::kChateauGrand, patch_chateau_grand_jpg, patch_chateau_grand_jpgSize},
+        {Ids::kYamahaC5, patch_yamaha_c5_jpg, patch_yamaha_c5_jpgSize},
+        {Ids::kStageSynths, patch_stage_synths_jpg, patch_stage_synths_jpgSize},
+        {Ids::kBombasticOrchestra, patch_bombastic_orchestra_jpg, patch_bombastic_orchestra_jpgSize},
+        {Ids::kLesliedClavinet, patch_leslied_clavinet_jpg, patch_leslied_clavinet_jpgSize},
+        {Ids::kPhasedClavinet, patch_phased_clavinet_jpg, patch_phased_clavinet_jpgSize},
+        {Ids::kPhasedRhodes, patch_phased_rhodes_jpg, patch_phased_rhodes_jpgSize},
+        {Ids::kRockB3, patch_rock_b3_jpg, patch_rock_b3_jpgSize},
+        {Ids::kStageClavinet, patch_stage_clavinet_jpg, patch_stage_clavinet_jpgSize},
+        {Ids::kFanfarePad, patch_fanfare_pad_jpg, patch_fanfare_pad_jpgSize},
+        {Ids::kGloriousElGuitar, patch_glorious_el_guitar_jpg, patch_glorious_el_guitar_jpgSize},
+        {Ids::kStringOrchestra4Pt, patch_string_orchestra_4pt_jpg, patch_string_orchestra_4pt_jpgSize},
+        {Ids::kWoodwindSection, patch_woodwind_section_jpg, patch_woodwind_section_jpgSize},
+        {Ids::kOktoberfest, patch_oktoberfest_jpg, patch_oktoberfest_jpgSize},
+        {Ids::kRevelation, patch_revelation_jpg, patch_revelation_jpgSize},
     }};
     return table;
+}
+
+const std::map<juce::String, juce::String>& bundledPatchThumbMap() {
+    static const auto map = [] {
+        std::map<juce::String, juce::String> m;
+        const auto parsed = juce::JSON::parse(juce::String::fromUTF8(Fanfare::kBundledUserPatchesJson));
+        if (auto* obj = parsed.getDynamicObject()) {
+            if (const auto* arr = obj->getProperty("patches").getArray()) {
+                for (const auto& entry : *arr) {
+                    const auto name = entry.getProperty("name", {}).toString().trim().toLowerCase();
+                    const auto thumb = entry.getProperty("thumbnailId", {}).toString().trim().toLowerCase();
+                    if (name.isNotEmpty() && thumb.isNotEmpty())
+                        m[name] = thumb;
+                }
+            }
+        }
+        return m;
+    }();
+    return map;
 }
 
 struct NameMapping {
     const char* name;
     const char* id;
 };
-
-constexpr std::array<NameMapping, 16> kBundledPatchThumbs = {{
-    {"fanfare grand (chateau piano)", Ids::kChateauGrand},
-    {"amped rhodes", Ids::kStageSynths},
-    {"don't stop believing - 2 pianos + chorus", Ids::kArenaGrand},
-    {"yamaha c5 grand", Ids::kYamahaC5},
-    {"bombastic orchestra", Ids::kBombasticOrchestra},
-    {"leslie'd clavinet", Ids::kLesliedClavinet},
-    {"phased clavinet", Ids::kPhasedClavinet},
-    {"phased rhodes", Ids::kPhasedRhodes},
-    {"rock b3", Ids::kRockB3},
-    {"stage clavinet", Ids::kStageClavinet},
-    {"fanfare pad", Ids::kFanfarePad},
-    {"glorious el guitar", Ids::kGloriousElGuitar},
-    {"string orchestra - 4 pt", Ids::kStringOrchestra4Pt},
-    {"woodwind section", Ids::kWoodwindSection},
-    {"oktoberfest: tuba and accordions", Ids::kOktoberfest},
-    {"revelation: pipe organ + distorted guitar", Ids::kRevelation},
-}};
 
 constexpr std::array<NameMapping, 3> kCategoryThumbs = {{
     {"piano_keys", Ids::kArenaGrand},
@@ -103,6 +105,8 @@ constexpr std::array<KeywordRule, 9> kPresetKeywordRules = {{
     {{"synth", "lead", "poly", nullptr}, Ids::kStageSynths},
 }};
 
+} // namespace
+
 juce::StringArray wordTokens(const juce::String& text) {
     juce::StringArray tokens;
     tokens.addTokens(text.toLowerCase().retainCharacters("abcdefghijklmnopqrstuvwxyz0123456789 "), " ", {});
@@ -110,14 +114,13 @@ juce::StringArray wordTokens(const juce::String& text) {
     return tokens;
 }
 
-} // namespace
-
 Blob forThumbnailId(const juce::String& thumbnailId) {
     if (thumbnailId.isEmpty())
         return {};
     for (const auto& entry : assetTable())
         if (thumbnailId.equalsIgnoreCase(entry.id))
-            return {entry.data, *entry.size};
+            return {reinterpret_cast<const unsigned char*>(entry.data),
+                    static_cast<std::size_t>(entry.size)};
     return {};
 }
 
@@ -127,9 +130,9 @@ juce::String resolveUserPatchId(const juce::String& thumbnailId,
     if (forThumbnailId(thumbnailId).isValid())
         return thumbnailId.toLowerCase();
     const auto lowerName = patchName.trim().toLowerCase();
-    for (const auto& m : kBundledPatchThumbs)
-        if (lowerName == m.name)
-            return m.id;
+    const auto& bundled = bundledPatchThumbMap();
+    if (const auto it = bundled.find(lowerName); it != bundled.end())
+        return it->second;
     if (const auto byKeyword = resolvePresetId(patchName); byKeyword.isNotEmpty())
         return byKeyword;
     for (const auto& m : kCategoryThumbs)

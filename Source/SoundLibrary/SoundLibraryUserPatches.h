@@ -18,6 +18,7 @@ struct UserSoundPatch {
     juce::String description;
     juce::String thumbnailId;
     juce::String sf2Path;
+    juce::String catalogId;
     juce::String bankName;
     juce::String categoryToken;
     int bank = 0;
@@ -89,6 +90,7 @@ struct UserSoundPatch {
     struct AuxPart {
         bool enabled = false;
         juce::String sf2Path;
+        juce::String catalogId;
         juce::String bankName;
         int bank = 0;
         int preset = 0;
@@ -120,6 +122,7 @@ struct UserSoundPatch {
     float fineTune = 0.0f;
     bool partBEnabled = false;
     juce::String partBSf2Path;
+    juce::String partBCatalogId;
     juce::String partBBankName;
     int partBBank = 0;
     int partBPreset = 0;
@@ -177,6 +180,15 @@ public:
                     for (const auto& name : *dismissed)
                         dismissedBundledNames.insert(name.toString().toLowerCase());
             }
+        }
+        for (auto& p : items) {
+            resolvePortableSf2Path(libraryRoot, p.catalogId, p.bankName, p.sf2Path);
+            if (p.partBEnabled)
+                resolvePortableSf2Path(libraryRoot, p.partBCatalogId, p.partBBankName, p.partBSf2Path);
+            if (p.partC.enabled)
+                resolvePortableSf2Path(libraryRoot, p.partC.catalogId, p.partC.bankName, p.partC.sf2Path);
+            if (p.partD.enabled)
+                resolvePortableSf2Path(libraryRoot, p.partD.catalogId, p.partD.bankName, p.partD.sf2Path);
         }
         mergeBundledPatchesLocked(libraryRoot);
     }
@@ -282,6 +294,139 @@ public:
         return patchesFileLocked();
     }
 
+    static juce::String catalogIdForInstalledFile(const juce::File& file) {
+        const auto target = normalizedPath(file.getFullPathName());
+        if (target.isEmpty())
+            return {};
+        const auto installed = SoundLibraryStore::getInstance().installed();
+        for (const auto& rec : installed) {
+            if (normalizedPath(rec.primaryFile).equalsIgnoreCase(target))
+                return rec.id;
+        }
+        return {};
+    }
+
+    static bool isGenericPatchFileName(const juce::String& fileName) {
+        const auto lower = fileName.toLowerCase();
+        return lower == "patch.sf2" || lower == "patch.sfz" || lower == "patch.wav";
+    }
+
+    static juce::String legacyCatalogIdForBankName(const juce::String& bankName) {
+        const auto lower = bankName.toLowerCase();
+        if (lower.isEmpty())
+            return {};
+        if (lower.contains("2grands"))
+            return "bank-2grands-plus-v40";
+        if (lower.contains("nice-instruments") || lower.contains("nice instruments"))
+            return "bank-nice-instruments-v13";
+        if (lower.contains("fazioli") || lower.contains("f308"))
+            return "bank-fazioli-f308-v26";
+        if (lower.contains("essential keys") || lower.contains("essential-keys"))
+            return "bank-essential-keys-v96";
+        if (lower.contains("tyros"))
+            return "bank-yamaha-tyros-4";
+        if (lower.contains("dsoundfont"))
+            return "bank-dsoundfont-v4";
+        if (lower.contains("sgm-v2.01") || lower.contains("sgm v2.01") || lower.contains("sal-guit-bass"))
+            return "bank-sgm-sal-guit-bass-v13";
+        if (lower.contains("guitars-universal") || lower.contains("guitars universal"))
+            return "bank-guitars-universal-v15";
+        if (lower.contains("synth02") || lower.contains("sfcd"))
+            return "sfcd-ii-synth02s";
+        return {};
+    }
+
+    static void resolvePortableSf2Path(const juce::File& libraryRoot,
+                                       const juce::String& catalogId,
+                                       const juce::String& bankName,
+                                       juce::String& path,
+                                       const std::vector<InstalledInstrument>& installed) {
+        if (path.isEmpty())
+            return;
+        if (juce::File(path).existsAsFile())
+            return;
+
+        const auto slashPath = path.replaceCharacter('\\', '/');
+        const auto lastSlash = slashPath.lastIndexOfChar('/');
+        const auto fileName = lastSlash >= 0 ? slashPath.substring(lastSlash + 1) : slashPath;
+        juce::String parentDir;
+        if (lastSlash > 0) {
+            const auto withoutFile = slashPath.substring(0, lastSlash);
+            const auto prevSlash = withoutFile.lastIndexOfChar('/');
+            parentDir = prevSlash >= 0 ? withoutFile.substring(prevSlash + 1) : withoutFile;
+        }
+
+        auto findByCatalogId = [&installed](const juce::String& targetId) -> juce::String {
+            if (targetId.isEmpty())
+                return {};
+            for (const auto& rec : installed) {
+                if (rec.id.equalsIgnoreCase(targetId) && juce::File(rec.primaryFile).existsAsFile())
+                    return juce::File(rec.primaryFile).getFullPathName();
+            }
+            return {};
+        };
+
+        // Pass 1: explicit catalogId
+        if (const auto hit = findByCatalogId(catalogId); hit.isNotEmpty()) {
+            path = hit;
+            return;
+        }
+
+        // Pass 2: parent folder name matches an installed catalog ID (e.g. .../bank-2grands-plus-v40/patch.sf2)
+        if (parentDir.isNotEmpty()) {
+            if (const auto hit = findByCatalogId(parentDir); hit.isNotEmpty()) {
+                path = hit;
+                return;
+            }
+        }
+
+        // Pass 3: exact filename match, ONLY when the filename is not a generic "patch.sf2"
+        if (fileName.isNotEmpty() && !isGenericPatchFileName(fileName)) {
+            for (const auto& rec : installed) {
+                const juce::File rf(rec.primaryFile);
+                if (rf.existsAsFile() && rf.getFileName().equalsIgnoreCase(fileName)) {
+                    path = rf.getFullPathName();
+                    return;
+                }
+            }
+        }
+
+        // Pass 4: exact bankName matches installed record name or ID
+        if (bankName.isNotEmpty()) {
+            for (const auto& rec : installed) {
+                const juce::File rf(rec.primaryFile);
+                if (rf.existsAsFile() &&
+                    (rec.name.equalsIgnoreCase(bankName) || rec.id.equalsIgnoreCase(bankName))) {
+                    path = rf.getFullPathName();
+                    return;
+                }
+            }
+        }
+
+        // Pass 5: legacy bundled bank name -> exact catalog ID
+        if (const auto inferredId = legacyCatalogIdForBankName(bankName); inferredId.isNotEmpty()) {
+            if (const auto hit = findByCatalogId(inferredId); hit.isNotEmpty()) {
+                path = hit;
+                return;
+            }
+        }
+
+        // Pass 6: local library folder fallback (non-generic filename only)
+        if (libraryRoot.isDirectory() && fileName.isNotEmpty() && !isGenericPatchFileName(fileName)) {
+            const auto candidate = libraryRoot.getChildFile("Piano & Keys").getChildFile(fileName);
+            if (candidate.existsAsFile())
+                path = candidate.getFullPathName();
+        }
+    }
+
+    static void resolvePortableSf2Path(const juce::File& libraryRoot,
+                                       const juce::String& catalogId,
+                                       const juce::String& bankName,
+                                       juce::String& path) {
+        resolvePortableSf2Path(libraryRoot, catalogId, bankName, path,
+                               SoundLibraryStore::getInstance().installed());
+    }
+
 private:
     UserSoundPatchStore() = default;
 
@@ -353,6 +498,8 @@ private:
         if (obj->hasProperty("thumbnailId"))
             p.thumbnailId = obj->getProperty("thumbnailId").toString();
         p.sf2Path = obj->getProperty("sf2Path").toString();
+        if (obj->hasProperty("catalogId"))
+            p.catalogId = obj->getProperty("catalogId").toString().trim();
         p.bankName = obj->getProperty("bankName").toString();
         p.categoryToken = obj->getProperty("categoryToken").toString();
         p.bank = static_cast<int>(obj->getProperty("bank"));
@@ -460,6 +607,8 @@ private:
             p.fineTune = static_cast<float>(static_cast<double>(obj->getProperty("fineTune")));
         p.partBEnabled = static_cast<bool>(obj->getProperty("partBEnabled"));
         p.partBSf2Path = obj->getProperty("partBSf2Path").toString();
+        if (obj->hasProperty("partBCatalogId"))
+            p.partBCatalogId = obj->getProperty("partBCatalogId").toString().trim();
         p.partBBankName = obj->getProperty("partBBankName").toString();
         p.partBBank = static_cast<int>(obj->getProperty("partBBank"));
         p.partBPreset = static_cast<int>(obj->getProperty("partBPreset"));
@@ -512,6 +661,8 @@ private:
         if (p.thumbnailId.isNotEmpty())
             obj->setProperty("thumbnailId", p.thumbnailId);
         obj->setProperty("sf2Path", p.sf2Path);
+        if (p.catalogId.isNotEmpty())
+            obj->setProperty("catalogId", p.catalogId);
         obj->setProperty("bankName", p.bankName);
         obj->setProperty("categoryToken", p.categoryToken);
         obj->setProperty("bank", p.bank);
@@ -570,6 +721,8 @@ private:
         obj->setProperty("fineTune", p.fineTune);
         obj->setProperty("partBEnabled", p.partBEnabled);
         obj->setProperty("partBSf2Path", p.partBSf2Path);
+        if (p.partBCatalogId.isNotEmpty())
+            obj->setProperty("partBCatalogId", p.partBCatalogId);
         obj->setProperty("partBBankName", p.partBBankName);
         obj->setProperty("partBBank", p.partBBank);
         obj->setProperty("partBPreset", p.partBPreset);
@@ -609,6 +762,8 @@ private:
                             UserSoundPatch::AuxPart& out) {
         out.enabled = static_cast<bool>(obj->getProperty(prefix + "Enabled"));
         out.sf2Path = obj->getProperty(prefix + "Sf2Path").toString();
+        if (obj->hasProperty(prefix + "CatalogId"))
+            out.catalogId = obj->getProperty(prefix + "CatalogId").toString().trim();
         out.bankName = obj->getProperty(prefix + "BankName").toString();
         out.bank = static_cast<int>(obj->getProperty(prefix + "Bank"));
         out.preset = static_cast<int>(obj->getProperty(prefix + "Preset"));
@@ -640,6 +795,8 @@ private:
                              const UserSoundPatch::AuxPart& in) {
         obj->setProperty(prefix + "Enabled", in.enabled);
         obj->setProperty(prefix + "Sf2Path", in.sf2Path);
+        if (in.catalogId.isNotEmpty())
+            obj->setProperty(prefix + "CatalogId", in.catalogId);
         obj->setProperty(prefix + "BankName", in.bankName);
         obj->setProperty(prefix + "Bank", in.bank);
         obj->setProperty(prefix + "Preset", in.preset);
@@ -731,43 +888,6 @@ private:
         return false;
     }
 
-    static void resolvePortableSf2Path(const juce::File& libraryRoot,
-                                       const juce::String& bankName,
-                                       juce::String& path) {
-        if (path.isEmpty())
-            return;
-        if (juce::File(path).existsAsFile())
-            return;
-        const auto fileName = juce::File(path.replaceCharacter('\\', '/')).getFileName();
-        const auto& installed = SoundLibraryStore::getInstance().installed();
-        const auto lowerBank = bankName.toLowerCase();
-        for (const auto& rec : installed) {
-            const juce::File rf(rec.primaryFile);
-            if (!rf.existsAsFile())
-                continue;
-            if ((fileName.isNotEmpty() && rf.getFileName().equalsIgnoreCase(fileName)) ||
-                (lowerBank.contains("2grands") && rf.getFullPathName().toLowerCase().contains("2grands")) ||
-                (lowerBank.contains("nice-instruments") && rf.getFullPathName().toLowerCase().contains("nice-instruments")) ||
-                ((lowerBank.contains("fazioli") || lowerBank.contains("f308")) &&
-                 (rf.getFullPathName().toLowerCase().contains("fazioli") || rf.getFullPathName().toLowerCase().contains("f308"))) ||
-                (lowerBank.contains("essential") && rf.getFullPathName().toLowerCase().contains("essential")) ||
-                (lowerBank.contains("tyros") && rf.getFullPathName().toLowerCase().contains("tyros")) ||
-                (lowerBank.contains("dsoundfont") && rf.getFullPathName().toLowerCase().contains("dsoundfont")) ||
-                (lowerBank.contains("sgm") && rf.getFullPathName().toLowerCase().contains("sgm")) ||
-                (lowerBank.contains("guitars-universal") && rf.getFullPathName().toLowerCase().contains("guitars-universal")) ||
-                ((lowerBank.contains("synth02") || lowerBank.contains("sfcd")) &&
-                 (rf.getFullPathName().toLowerCase().contains("synth02") || rf.getFullPathName().toLowerCase().contains("sfcd")))) {
-                path = rf.getFullPathName();
-                return;
-            }
-        }
-        if (libraryRoot.isDirectory() && fileName.isNotEmpty()) {
-            const auto candidate = libraryRoot.getChildFile("Piano & Keys").getChildFile(fileName);
-            if (candidate.existsAsFile())
-                path = candidate.getFullPathName();
-        }
-    }
-
     static juce::var bundledPatchEntries() {
         const auto parsed = juce::JSON::parse(juce::String::fromUTF8(kBundledUserPatchesJson));
         if (auto* obj = parsed.getDynamicObject())
@@ -813,13 +933,13 @@ private:
                     break;
                 }
             }
-            resolvePortableSf2Path(libraryRoot, p.bankName, p.sf2Path);
+            resolvePortableSf2Path(libraryRoot, p.catalogId, p.bankName, p.sf2Path);
             if (p.partBEnabled)
-                resolvePortableSf2Path(libraryRoot, p.partBBankName, p.partBSf2Path);
+                resolvePortableSf2Path(libraryRoot, p.partBCatalogId, p.partBBankName, p.partBSf2Path);
             if (p.partC.enabled)
-                resolvePortableSf2Path(libraryRoot, p.partC.bankName, p.partC.sf2Path);
+                resolvePortableSf2Path(libraryRoot, p.partC.catalogId, p.partC.bankName, p.partC.sf2Path);
             if (p.partD.enabled)
-                resolvePortableSf2Path(libraryRoot, p.partD.bankName, p.partD.sf2Path);
+                resolvePortableSf2Path(libraryRoot, p.partD.catalogId, p.partD.bankName, p.partD.sf2Path);
             const bool requiresInstalled = static_cast<bool>(entry.getProperty("requiresInstalledPack", false));
             if (requiresInstalled && !juce::File(p.sf2Path).existsAsFile())
                 continue;

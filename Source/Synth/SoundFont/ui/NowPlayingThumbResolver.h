@@ -30,4 +30,7 @@ juce::String resolveUserPatchId(const juce::String& thumbnailId,
                                 const juce::String& categoryToken);
 juce::String resolvePresetId(const juce::String& presetName);
 
+/** Lowercase alphanumeric whole-word tokens used by thumbnail and pack resolvers. */
+juce::StringArray wordTokens(const juce::String& text);
+
 } // namespace Fanfare::NowPlayingThumbs

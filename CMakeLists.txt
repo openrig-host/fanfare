@@ -177,7 +177,6 @@ set(FANFARE_SHARED_SOURCES
     Source/SoundLibrary/SoundLibraryStore.cpp
     Source/SoundLibrary/SoundLibrarySha256.cpp
     Source/SoundLibrary/RolandDiskExtractor.cpp
-    Source/SoundLibrary/UserPatchThumbs.cpp
     Source/Synth/SoundFont/ui/NowPlayingThumbResolver.cpp
     Source/Synth/SoundFont/ui/NowPlayingCard.cpp
     $<$<PLATFORM_ID:Darwin>:Source/ClapMacGuiHelper.mm>
@@ -278,8 +277,38 @@ endif()
 
 set_source_files_properties(Source/NamEngine.cpp PROPERTIES CXX_STANDARD 20)
 
-target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} nam_core sfizz::static)
-target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} nam_core sfizz::static)
+juce_add_binary_data(FanfareThumbs
+    HEADER_NAME "FanfareThumbsBinaryData.h"
+    NAMESPACE FanfareThumbsData
+    SOURCES
+        Source/Resources/thumbs/patches/patch_arena_grand.jpg
+        Source/Resources/thumbs/patches/patch_chateau_grand.jpg
+        Source/Resources/thumbs/patches/patch_yamaha_c5.jpg
+        Source/Resources/thumbs/patches/patch_stage_synths.jpg
+        Source/Resources/thumbs/patches/patch_bombastic_orchestra.jpg
+        Source/Resources/thumbs/patches/patch_leslied_clavinet.jpg
+        Source/Resources/thumbs/patches/patch_phased_clavinet.jpg
+        Source/Resources/thumbs/patches/patch_phased_rhodes.jpg
+        Source/Resources/thumbs/patches/patch_rock_b3.jpg
+        Source/Resources/thumbs/patches/patch_stage_clavinet.jpg
+        Source/Resources/thumbs/patches/patch_fanfare_pad.jpg
+        Source/Resources/thumbs/patches/patch_glorious_el_guitar.jpg
+        Source/Resources/thumbs/patches/patch_string_orchestra_4pt.jpg
+        Source/Resources/thumbs/patches/patch_woodwind_section.jpg
+        Source/Resources/thumbs/patches/patch_oktoberfest.jpg
+        Source/Resources/thumbs/patches/patch_revelation.jpg
+        Source/Resources/thumbs/packs/pack_dsoundfont_v4.jpg
+        Source/Resources/thumbs/packs/pack_yamaha_tyros_4.jpg
+        Source/Resources/thumbs/packs/pack_sfcd_synth2.jpg
+        Source/Resources/thumbs/packs/pack_essential_keys_v96.jpg
+        Source/Resources/thumbs/packs/pack_fazioli_f308.jpg
+        Source/Resources/thumbs/packs/pack_nice_instruments_horns.jpg
+        Source/Resources/thumbs/packs/pack_sgm_sal_guit_bass.jpg
+        Source/Resources/thumbs/packs/pack_guitars_universal.jpg
+)
+
+target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)
+target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)
 
 if(WIN32)
     set_property(TARGET Fanfare PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

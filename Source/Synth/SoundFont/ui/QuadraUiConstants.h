@@ -14,6 +14,12 @@ inline const juce::Colour kPartCountCyan{0xFF64D8FF};
 inline const juce::Colour kIconFallback{0xFFFF9800};
 inline const juce::Colour kLeslieSlow{0xFF2B6E68};
 inline const juce::Colour kLeslieFast{0xFFB35300};
+inline const juce::Colour kFxTabAccents[4] = {
+    juce::Colour(0xFFFF9800), juce::Colour(0xFF26A69A),
+    juce::Colour(0xFF29B6F6), juce::Colour(0xFFAB47BC)};
+inline const juce::Colour kFxSliderAccents[4] = {
+    juce::Colour(0xFFFFB74D), juce::Colour(0xFF4DB6AC),
+    juce::Colour(0xFF4FC3F7), juce::Colour(0xFFBA68C8)};
 } // namespace Colours
 
 namespace Layout {

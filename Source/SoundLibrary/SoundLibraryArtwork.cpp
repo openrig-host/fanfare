@@ -1,5 +1,5 @@
 #include "SoundLibrary/SoundLibraryArtwork.h"
-#include "SoundLibrary/SoundLibraryPackThumbs.h"
+#include "FanfareThumbsBinaryData.h"
 
 #include <map>
 
@@ -180,41 +180,41 @@ bool paintPackThumbnail(juce::Graphics& g, const juce::String& instrumentId,
     if (bounds.isEmpty())
         return false;
 
-    const unsigned char* data = nullptr;
-    std::size_t size = 0;
+    const void* data = nullptr;
+    int size = 0;
     int slot = -1;
 
     if (instrumentId == "bank-dsoundfont-v4") {
-        data = SoundLibraryPackThumbs::kPackThumbDSoundFontV4;
-        size = SoundLibraryPackThumbs::kPackThumbDSoundFontV4Size;
+        data = FanfareThumbsData::pack_dsoundfont_v4_jpg;
+        size = FanfareThumbsData::pack_dsoundfont_v4_jpgSize;
         slot = 0;
     } else if (instrumentId == "bank-yamaha-tyros-4") {
-        data = SoundLibraryPackThumbs::kPackThumbYamahaTyros4;
-        size = SoundLibraryPackThumbs::kPackThumbYamahaTyros4Size;
+        data = FanfareThumbsData::pack_yamaha_tyros_4_jpg;
+        size = FanfareThumbsData::pack_yamaha_tyros_4_jpgSize;
         slot = 1;
     } else if (instrumentId == "sfcd-ii-synth02s") {
-        data = SoundLibraryPackThumbs::kPackThumbSfcdSynth2;
-        size = SoundLibraryPackThumbs::kPackThumbSfcdSynth2Size;
+        data = FanfareThumbsData::pack_sfcd_synth2_jpg;
+        size = FanfareThumbsData::pack_sfcd_synth2_jpgSize;
         slot = 2;
     } else if (instrumentId == "bank-essential-keys-v96") {
-        data = SoundLibraryPackThumbs::kPackThumbEssentialKeysV96;
-        size = SoundLibraryPackThumbs::kPackThumbEssentialKeysV96Size;
+        data = FanfareThumbsData::pack_essential_keys_v96_jpg;
+        size = FanfareThumbsData::pack_essential_keys_v96_jpgSize;
         slot = 3;
     } else if (instrumentId == "bank-fazioli-f308-v26" || instrumentId == "bank-2grands-plus-v40") {
-        data = SoundLibraryPackThumbs::kPackThumbFazioliF308;
-        size = SoundLibraryPackThumbs::kPackThumbFazioliF308Size;
+        data = FanfareThumbsData::pack_fazioli_f308_jpg;
+        size = FanfareThumbsData::pack_fazioli_f308_jpgSize;
         slot = 4;
     } else if (instrumentId == "bank-nice-instruments-v13") {
-        data = SoundLibraryPackThumbs::kPackThumbNiceInstrumentsHorns;
-        size = SoundLibraryPackThumbs::kPackThumbNiceInstrumentsHornsSize;
+        data = FanfareThumbsData::pack_nice_instruments_horns_jpg;
+        size = FanfareThumbsData::pack_nice_instruments_horns_jpgSize;
         slot = 5;
     } else if (instrumentId == "bank-sgm-sal-guit-bass-v13") {
-        data = SoundLibraryPackThumbs::kPackThumbSgmSalGuitBass;
-        size = SoundLibraryPackThumbs::kPackThumbSgmSalGuitBassSize;
+        data = FanfareThumbsData::pack_sgm_sal_guit_bass_jpg;
+        size = FanfareThumbsData::pack_sgm_sal_guit_bass_jpgSize;
         slot = 6;
     } else if (instrumentId == "bank-guitars-universal-v15") {
-        data = SoundLibraryPackThumbs::kPackThumbGuitarsUniversal;
-        size = SoundLibraryPackThumbs::kPackThumbGuitarsUniversalSize;
+        data = FanfareThumbsData::pack_guitars_universal_jpg;
+        size = FanfareThumbsData::pack_guitars_universal_jpgSize;
         slot = 7;
     } else {
         return false;
@@ -222,7 +222,7 @@ bool paintPackThumbnail(juce::Graphics& g, const juce::String& instrumentId,
 
     static juce::Image decoded[8];
     if (!decoded[slot].isValid() && data != nullptr && size > 0)
-        decoded[slot] = juce::ImageFileFormat::loadFrom(data, size);
+        decoded[slot] = juce::ImageFileFormat::loadFrom(data, static_cast<std::size_t>(size));
 
     const auto& img = decoded[slot];
     if (!img.isValid())

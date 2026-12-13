@@ -48,6 +48,7 @@
 #include "SoundLibrary/PkwareExplode.h"
 #include "SoundLibrary/RolandDiskExtractor.h"
 #include "Synth/SoundFont/ui/NowPlayingThumbResolver.h"
+#include "Synth/SoundFont/ui/NowPlayingCard.h"
 #include <atomic>
 #include <cmath>
 #include <limits>
@@ -2796,6 +2797,83 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   "Thumbs: keywords in a custom patch name beat the category fallback");
             check(resolveUserPatchId("phased_rhodes", "Anything", "bass") == "phased_rhodes",
                   "Thumbs: explicit thumbnailId wins");
+            check(Fanfare::packThumbnailIdFor("Tyros Brass", "C:/Lib/bank-yamaha-tyros-4/patch.sf2") ==
+                      "bank-yamaha-tyros-4",
+                  "Thumbs: packThumbnailIdFor prioritizes loaded file path over title tokens");
+            check(Fanfare::packThumbnailIdFor("Clean Guitar", "C:/Lib/bank-guitars-universal-v15/patch.sf2") ==
+                      "bank-guitars-universal-v15" &&
+                      Fanfare::packThumbnailIdFor("GM Bass", "C:/Lib/bank-sgm-sal-guit-bass-v13/patch.sf2") ==
+                          "bank-sgm-sal-guit-bass-v13",
+                  "Thumbs: packThumbnailIdFor recognizes SGM and Guitars Universal packs");
+        }
+
+        // Portable SF2 path resolution: generic "patch.sf2" never hijacks to the wrong installed pack
+        {
+            const auto portRoot = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                      .getChildFile("fanfare-portable-sf2-test");
+            portRoot.deleteRecursively();
+            const auto tyrosFile = portRoot.getChildFile("bank-yamaha-tyros-4").getChildFile("patch.sf2");
+            const auto grandsFile = portRoot.getChildFile("bank-2grands-plus-v40").getChildFile("patch.sf2");
+            tyrosFile.getParentDirectory().createDirectory();
+            grandsFile.getParentDirectory().createDirectory();
+            tyrosFile.replaceWithText("tyros");
+            grandsFile.replaceWithText("2grands");
+
+            std::vector<InstalledInstrument> fakeInstalled;
+            {
+                InstalledInstrument r;
+                r.id = "bank-yamaha-tyros-4";
+                r.name = "Yamaha Tyros 4";
+                r.primaryFile = tyrosFile.getFullPathName();
+                fakeInstalled.push_back(r);
+            }
+            {
+                InstalledInstrument r;
+                r.id = "bank-2grands-plus-v40";
+                r.name = "2Grands Plus Instruments v4.0";
+                r.primaryFile = grandsFile.getFullPathName();
+                fakeInstalled.push_back(r);
+            }
+
+            // Case 1: missing path ending in bank-2grands-plus-v40\patch.sf2 (no catalogId)
+            juce::String pathA = "Z:\\NonExistentLibrary\\Piano & Keys\\bank-2grands-plus-v40\\patch.sf2";
+            UserSoundPatchStore::resolvePortableSf2Path(portRoot, {}, "2Grands Plus Instruments v4.0", pathA,
+                                                        fakeInstalled);
+            check(juce::File(pathA) == grandsFile,
+                  "PortablePath: generic patch.sf2 resolves to bank-2grands-plus-v40, not first installed pack");
+
+            // Case 2: explicit catalogId wins even when bankName is empty and path is generic
+            juce::String pathB = "Z:\\Moved\\SomeFolder\\patch.sf2";
+            UserSoundPatchStore::resolvePortableSf2Path(portRoot, "bank-2grands-plus-v40", {}, pathB, fakeInstalled);
+            check(juce::File(pathB) == grandsFile,
+                  "PortablePath: explicit catalogId resolves directly to the matching pack");
+
+            // Case 3: legacy non-generic filename missing -> falls back to legacy bank-name catalogId
+            juce::String pathC = "D:\\Missing\\2Grands-Plus-Instruments-bs16i-v4.0.sf2";
+            UserSoundPatchStore::resolvePortableSf2Path(portRoot, {}, "2Grands-Plus-Instruments-bs16i-v4.0", pathC,
+                                                        fakeInstalled);
+            check(juce::File(pathC) == grandsFile,
+                  "PortablePath: legacy bundled bank name maps cleanly to bank-2grands-plus-v40");
+
+            // Case 4: catalogId persists through UserSoundPatch save/reload
+            UserSoundPatch catPatch;
+            catPatch.name = "CatalogId Roundtrip";
+            catPatch.sf2Path = grandsFile.getFullPathName();
+            catPatch.catalogId = "bank-2grands-plus-v40";
+            catPatch.partBEnabled = true;
+            catPatch.partBSf2Path = tyrosFile.getFullPathName();
+            catPatch.partBCatalogId = "bank-yamaha-tyros-4";
+            upStore.refresh(portRoot);
+            upStore.savePatch(catPatch);
+            upStore.refresh(portRoot);
+            bool catOk = false;
+            for (const auto& p : upStore.patches()) {
+                if (p.name == "CatalogId Roundtrip")
+                    catOk = (p.catalogId == "bank-2grands-plus-v40" && p.partBCatalogId == "bank-yamaha-tyros-4");
+            }
+            check(catOk, "UserSoundPatch: catalogId and partBCatalogId survive save/reload");
+
+            portRoot.deleteRecursively();
         }
 
         // MIDI Learn: CC assignments reset to defaults so they never bleed between patches

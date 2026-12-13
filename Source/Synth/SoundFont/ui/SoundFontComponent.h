@@ -20,6 +20,7 @@
 #include "NowPlayingCard.h"
 #include "QuadraLibraryDrawer.h"
 #include "QuadraUiConstants.h"
+#include "QuadraUserPatchIO.h"
 #include "../../../SoundLibrary/SoundLibraryBrowser.h"
 #include "../../../SoundLibrary/SoundLibraryCatalog.h"
 #include "../../../SoundLibrary/SoundLibraryDownloader.h"
@@ -659,7 +660,7 @@ public:
     for (const auto &def : Fanfare::SoundFontProcessor::ccParamTable()) {
       const int cc = proc.getCCForParam(def.id);
       if (cc >= 0 && cc <= 127 && cc != def.defaultCC)
-        slotRef.allowCC(cc);
+        allowCCForPatch(cc);
     }
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       lastLoadState[p] = proc.layer(p).loadState();
@@ -689,139 +690,16 @@ public:
         const juce::File sf2File(up.sf2Path);
         if (!sf2File.existsAsFile())
           return {};
-        auto *sfState = new juce::DynamicObject();
-        sfState->setProperty("partAEnabled", up.partAEnabled);
-        sfState->setProperty("path", sf2File.getFullPathName());
-        sfState->setProperty("bank", up.bank);
-        sfState->setProperty("preset", up.preset);
-        sfState->setProperty("attack", up.attack);
-        sfState->setProperty("decay", up.decay);
-        sfState->setProperty("sustain", up.sustain);
-        sfState->setProperty("release", up.release);
-        sfState->setProperty("cutoff", up.cutoff);
-        sfState->setProperty("resonance", up.resonance);
-        sfState->setProperty("coarseTune", up.coarseTune);
-        sfState->setProperty("fineTune", up.fineTune);
-        sfState->setProperty("partALevel", up.partALevel);
-        sfState->setProperty("partAPan", up.partAPan);
-        sfState->setProperty("partALowNote", up.partALowNote);
-        sfState->setProperty("partAHighNote", up.partAHighNote);
-        sfState->setProperty("partAVelocityCurve", up.partAVelocityCurve);
-        sfState->setProperty("partAVelocitySense", up.partAVelocitySense);
-        sfState->setProperty("partBalance", up.partBalance);
-        sfState->setProperty("ampType", up.ampType);
-        sfState->setProperty("ampDrive", up.ampDrive);
-        sfState->setProperty("ampTone", up.ampTone);
-        sfState->setProperty("ampMix", up.ampMix);
-        sfState->setProperty("ampLevel", up.ampLevel);
-        sfState->setProperty("modFxType", up.modFxType);
-        sfState->setProperty("modFxRate", up.modFxRate);
-        sfState->setProperty("modFxDepth", up.modFxDepth);
-        sfState->setProperty("leslieFast", up.leslieFast);
-        sfState->setProperty("leslieMix", up.leslieMix);
-        sfState->setProperty("chorusType", up.chorusType);
-        sfState->setProperty("chorusMix", up.chorusMix);
-        sfState->setProperty("chorusRate", up.chorusRate);
-        sfState->setProperty("chorusDepth", up.chorusDepth);
-        sfState->setProperty("chorusFeedback", up.chorusFeedback);
-        sfState->setProperty("delayType", up.delayType);
-        sfState->setProperty("delayMix", up.delayMix);
-        sfState->setProperty("delayTimeMs", up.delayTimeMs);
-        sfState->setProperty("delayFeedback", up.delayFeedback);
-        sfState->setProperty("delayTone", up.delayTone);
-        sfState->setProperty("reverbType", up.reverbType);
-        sfState->setProperty("reverbMix", up.reverbMix);
-        sfState->setProperty("reverbSize", up.reverbSize);
-        sfState->setProperty("reverbDamping", up.reverbDamping);
-        sfState->setProperty("eqLowFreq", up.eqLowFreq);
-        sfState->setProperty("eqLowGainDb", up.eqLowGainDb);
-        sfState->setProperty("eqMidFreq", up.eqMidFreq);
-        sfState->setProperty("eqMidGainDb", up.eqMidGainDb);
-        sfState->setProperty("eqHighFreq", up.eqHighFreq);
-        sfState->setProperty("eqHighGainDb", up.eqHighGainDb);
-        sfState->setProperty("tuning", up.tuning);
-        sfState->setProperty("gain", up.gain);
-        sfState->setProperty("partBEnabled", up.partBEnabled);
-        sfState->setProperty("partBPath", up.partBSf2Path);
-        sfState->setProperty("partBBank", up.partBBank);
-        sfState->setProperty("partBPreset", up.partBPreset);
-        sfState->setProperty("partBAttack", up.partBAttack);
-        sfState->setProperty("partBDecay", up.partBDecay);
-        sfState->setProperty("partBSustain", up.partBSustain);
-        sfState->setProperty("partBRelease", up.partBRelease);
-        sfState->setProperty("partBCutoff", up.partBCutoff);
-        sfState->setProperty("partBResonance", up.partBResonance);
-        sfState->setProperty("partBCoarseTune", up.partBCoarseTune);
-        sfState->setProperty("partBFineTune", up.partBFineTune);
-        sfState->setProperty("partBLevel", up.partBLevel);
-        sfState->setProperty("partBPan", up.partBPan);
-        sfState->setProperty("partBLowNote", up.partBLowNote);
-        sfState->setProperty("partBHighNote", up.partBHighNote);
-        sfState->setProperty("partBVelocityCurve", up.partBVelocityCurve);
-        sfState->setProperty("partBVelocitySense", up.partBVelocitySense);
-        auto writeAux = [sfState](const juce::String &prefix, const Fanfare::UserSoundPatch::AuxPart &ap) {
-          sfState->setProperty(prefix + "Enabled", ap.enabled);
-          sfState->setProperty(prefix + "Path", ap.sf2Path);
-          sfState->setProperty(prefix + "Bank", ap.bank);
-          sfState->setProperty(prefix + "Preset", ap.preset);
-          sfState->setProperty(prefix + "Attack", ap.attack);
-          sfState->setProperty(prefix + "Decay", ap.decay);
-          sfState->setProperty(prefix + "Sustain", ap.sustain);
-          sfState->setProperty(prefix + "Release", ap.release);
-          sfState->setProperty(prefix + "Cutoff", ap.cutoff);
-          sfState->setProperty(prefix + "Resonance", ap.resonance);
-          sfState->setProperty(prefix + "CoarseTune", ap.coarseTune);
-          sfState->setProperty(prefix + "FineTune", ap.fineTune);
-          sfState->setProperty(prefix + "Level", ap.level);
-          sfState->setProperty(prefix + "Pan", ap.pan);
-          sfState->setProperty(prefix + "LowNote", ap.lowNote);
-          sfState->setProperty(prefix + "HighNote", ap.highNote);
-          sfState->setProperty(prefix + "VelocityCurve", ap.velocityCurve);
-          sfState->setProperty(prefix + "VelocitySense", ap.velocitySense);
-        };
-        writeAux("partC", up.partC);
-        writeAux("partD", up.partD);
-        sfState->setProperty("partAReverbSend", up.partAReverbSend);
-        static constexpr const char *kAuxFxPrefixes[3] = {"partB", "partC", "partD"};
-        for (int idx = 0; idx < 3; ++idx) {
-          const auto &fx = up.auxPartFx[(size_t)idx];
-          const juce::String pf(kAuxFxPrefixes[idx]);
-          sfState->setProperty(pf + "_ampType", fx.ampType);
-          sfState->setProperty(pf + "_ampDrive", fx.ampDrive);
-          sfState->setProperty(pf + "_ampTone", fx.ampTone);
-          sfState->setProperty(pf + "_ampMix", fx.ampMix);
-          sfState->setProperty(pf + "_ampLevel", fx.ampLevel);
-          sfState->setProperty(pf + "_chorusType", fx.chorusType);
-          sfState->setProperty(pf + "_chorusMix", fx.chorusMix);
-          sfState->setProperty(pf + "_chorusRate", fx.chorusRate);
-          sfState->setProperty(pf + "_chorusDepth", fx.chorusDepth);
-          sfState->setProperty(pf + "_chorusFeedback", fx.chorusFeedback);
-          sfState->setProperty(pf + "_delayType", fx.delayType);
-          sfState->setProperty(pf + "_delayMix", fx.delayMix);
-          sfState->setProperty(pf + "_delayTimeMs", fx.delayTimeMs);
-          sfState->setProperty(pf + "_delayFeedback", fx.delayFeedback);
-          sfState->setProperty(pf + "_delayTone", fx.delayTone);
-          sfState->setProperty(pf + "_eqLowFreq", fx.eqLowFreq);
-          sfState->setProperty(pf + "_eqLowGainDb", fx.eqLowGainDb);
-          sfState->setProperty(pf + "_eqMidFreq", fx.eqMidFreq);
-          sfState->setProperty(pf + "_eqMidGainDb", fx.eqMidGainDb);
-          sfState->setProperty(pf + "_eqHighFreq", fx.eqHighFreq);
-          sfState->setProperty(pf + "_eqHighGainDb", fx.eqHighGainDb);
-          sfState->setProperty(pf + "_reverbSend", fx.reverbSend);
-        }
-        if (!up.ccMap.empty()) {
-          auto *ccObj = new juce::DynamicObject();
-          for (const auto &[paramId, cc] : up.ccMap) {
-            ccObj->setProperty(paramId, cc);
-            if (cc >= 0 && cc <= 127)
-              slotRef.allowCC(cc);
-          }
-          sfState->setProperty("ccMap", juce::var(ccObj));
+        const auto sfState = Fanfare::QuadraUserPatchIO::buildProcessorState(up, sf2File);
+        revokePatchAllowedCCs();
+        for (const auto &[paramId, cc] : up.ccMap) {
+          if (cc >= 0 && cc <= 127)
+            allowCCForPatch(cc);
         }
         for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p)
           parts[(size_t)p].filterBox.setText({}, false);
         proc.resetCCAssignmentsToDefaults();
-        proc.applyState(juce::var(sfState));
+        proc.applyState(sfState);
         clearStripAutoFx();
         refreshMixerButtons();
         syncControlsFromProc();
@@ -2959,8 +2837,13 @@ private:
 
   void promptSavePatch() {
     const auto loaded = proc.loadedFile();
-    if (!loaded.existsAsFile())
+    if (!loaded.existsAsFile()) {
+      juce::AlertWindow::showMessageBoxAsync(
+          juce::MessageBoxIconType::InfoIcon,
+          "Save User Patch",
+          "Load a sound into Deck A before saving a User Patch.");
       return;
+    }
 
     juce::String defaultName = activeUserPatchName;
     if (defaultName.isEmpty()) {
@@ -3032,146 +2915,17 @@ private:
           const auto catEnum = static_cast<Fanfare::SoundCategory>(
               juce::jlimit(0, static_cast<int>(Fanfare::SoundCategory::Count) - 1, catIdx));
 
-          Fanfare::UserSoundPatch up;
+          auto up = Fanfare::QuadraUserPatchIO::captureFromProcessor(
+              safe->proc,
+              {loaded, loadedB, loadedC, loadedD},
+              {friendlyBank, friendlyBankB, friendlyBankC, friendlyBankD});
           if (result == 2 && safe->activeUserPatchId.isNotEmpty()) {
             up.id = safe->activeUserPatchId;
             up.description = safe->activeUserPatchDescription;
             up.thumbnailId = safe->activeUserPatchThumbnailId;
           }
           up.name = patchName;
-          up.sf2Path = loaded.getFullPathName();
-          up.bankName = friendlyBank;
           up.categoryToken = Fanfare::soundCategoryToken(catEnum);
-          up.bank = safe->proc.bank.load();
-          up.preset = safe->proc.preset.load();
-          up.attack = safe->proc.attack.load();
-          up.decay = safe->proc.decay.load();
-          up.sustain = safe->proc.sustainLvl.load();
-          up.release = safe->proc.release.load();
-          up.cutoff = safe->proc.cutoff.load();
-          up.resonance = safe->proc.resonance.load();
-          up.coarseTune = safe->proc.coarseTune.load();
-          up.fineTune = safe->proc.fineTune.load();
-          up.partAEnabled = safe->proc.partA.active.load();
-          up.partALevel = safe->proc.partALevel.load();
-          up.partAPan = safe->proc.partAPan.load();
-          up.partALowNote = safe->proc.partALowNote.load();
-          up.partAHighNote = safe->proc.partAHighNote.load();
-          up.partAVelocityCurve = safe->proc.partAVelocityCurve.load();
-          up.partAVelocitySense = safe->proc.partAVelocitySense.load();
-          up.partBalance = safe->proc.partBalance.load();
-          up.ampType = safe->proc.ampType.load();
-          up.ampDrive = safe->proc.ampDrive.load();
-          up.ampTone = safe->proc.ampTone.load();
-          up.ampMix = safe->proc.ampMix.load();
-          up.ampLevel = safe->proc.ampLevel.load();
-          up.modFxType = safe->proc.modFxType.load();
-          up.modFxRate = safe->proc.modFxRate.load();
-          up.modFxDepth = safe->proc.modFxDepth.load();
-          up.leslieFast = safe->proc.leslieFast.load();
-          up.leslieMix = safe->proc.leslieMix.load();
-          up.chorusType = safe->proc.chorusType.load();
-          up.chorusMix = safe->proc.chorusMix.load();
-          up.chorusRate = safe->proc.chorusRate.load();
-          up.chorusDepth = safe->proc.chorusDepth.load();
-          up.chorusFeedback = safe->proc.chorusFeedback.load();
-          up.delayType = safe->proc.delayType.load();
-          up.delayMix = safe->proc.delayMix.load();
-          up.delayTimeMs = safe->proc.delayTimeMs.load();
-          up.delayFeedback = safe->proc.delayFeedback.load();
-          up.delayTone = safe->proc.delayTone.load();
-          up.reverbType = safe->proc.reverbType.load();
-          up.reverbMix = safe->proc.reverbMix.load();
-          up.reverbSize = safe->proc.reverbSize.load();
-          up.reverbDamping = safe->proc.reverbDamping.load();
-          up.eqLowFreq = safe->proc.eqLowFreq.load();
-          up.eqLowGainDb = safe->proc.eqLowGainDb.load();
-          up.eqMidFreq = safe->proc.eqMidFreq.load();
-          up.eqMidGainDb = safe->proc.eqMidGainDb.load();
-          up.eqHighFreq = safe->proc.eqHighFreq.load();
-          up.eqHighGainDb = safe->proc.eqHighGainDb.load();
-          up.tuning = safe->proc.tuning.load();
-          up.gain = safe->proc.gain.load();
-          up.partBEnabled = safe->proc.partB.active.load() && loadedB.existsAsFile();
-          if (up.partBEnabled) {
-            up.partBSf2Path = loadedB.getFullPathName();
-            up.partBBankName = friendlyBankB;
-            up.partBBank = safe->proc.partB.bank.load();
-            up.partBPreset = safe->proc.partB.preset.load();
-            up.partBAttack = safe->proc.partB.attack.load();
-            up.partBDecay = safe->proc.partB.decay.load();
-            up.partBSustain = safe->proc.partB.sustainLvl.load();
-            up.partBRelease = safe->proc.partB.release.load();
-            up.partBCutoff = safe->proc.partB.cutoff.load();
-            up.partBResonance = safe->proc.partB.resonance.load();
-            up.partBCoarseTune = safe->proc.partB.coarseTune.load();
-            up.partBFineTune = safe->proc.partB.fineTune.load();
-            up.partBLevel = safe->proc.partB.level.load();
-            up.partBPan = safe->proc.partB.pan.load();
-            up.partBLowNote = safe->proc.partB.lowNote.load();
-            up.partBHighNote = safe->proc.partB.highNote.load();
-            up.partBVelocityCurve = safe->proc.partB.velocityCurve.load();
-            up.partBVelocitySense = safe->proc.partB.velocitySense.load();
-          }
-          auto captureAux = [](const Fanfare::SoundFontLayer &layer, const juce::File &f,
-                               const juce::String &bName, Fanfare::UserSoundPatch::AuxPart &dst) {
-            dst.enabled = layer.active.load() && f.existsAsFile();
-            if (!dst.enabled)
-              return;
-            dst.sf2Path = f.getFullPathName();
-            dst.bankName = bName;
-            dst.bank = layer.bank.load();
-            dst.preset = layer.preset.load();
-            dst.attack = layer.attack.load();
-            dst.decay = layer.decay.load();
-            dst.sustain = layer.sustainLvl.load();
-            dst.release = layer.release.load();
-            dst.cutoff = layer.cutoff.load();
-            dst.resonance = layer.resonance.load();
-            dst.coarseTune = layer.coarseTune.load();
-            dst.fineTune = layer.fineTune.load();
-            dst.level = layer.level.load();
-            dst.pan = layer.pan.load();
-            dst.lowNote = layer.lowNote.load();
-            dst.highNote = layer.highNote.load();
-            dst.velocityCurve = layer.velocityCurve.load();
-            dst.velocitySense = layer.velocitySense.load();
-          };
-          captureAux(safe->proc.partC, loadedC, friendlyBankC, up.partC);
-          captureAux(safe->proc.partD, loadedD, friendlyBankD, up.partD);
-          up.partAReverbSend = safe->proc.partReverbSend[0].load();
-          for (int idx = 0; idx < 3; ++idx) {
-            auto src = safe->proc.partFx(idx + 1);
-            auto &dst = up.auxPartFx[(size_t)idx];
-            dst.ampType = src.ampType.load();
-            dst.ampDrive = src.ampDrive.load();
-            dst.ampTone = src.ampTone.load();
-            dst.ampMix = src.ampMix.load();
-            dst.ampLevel = src.ampLevel.load();
-            dst.chorusType = src.chorusType.load();
-            dst.chorusMix = src.chorusMix.load();
-            dst.chorusRate = src.chorusRate.load();
-            dst.chorusDepth = src.chorusDepth.load();
-            dst.chorusFeedback = src.chorusFeedback.load();
-            dst.delayType = src.delayType.load();
-            dst.delayMix = src.delayMix.load();
-            dst.delayTimeMs = src.delayTimeMs.load();
-            dst.delayFeedback = src.delayFeedback.load();
-            dst.delayTone = src.delayTone.load();
-            dst.eqLowFreq = src.eqLowFreq.load();
-            dst.eqLowGainDb = src.eqLowGainDb.load();
-            dst.eqMidFreq = src.eqMidFreq.load();
-            dst.eqMidGainDb = src.eqMidGainDb.load();
-            dst.eqHighFreq = src.eqHighFreq.load();
-            dst.eqHighGainDb = src.eqHighGainDb.load();
-            dst.reverbSend = src.reverbSend.load();
-          }
-          const auto &ccTable = Fanfare::SoundFontProcessor::ccParamTable();
-          for (const auto &def : ccTable) {
-            const int cc = safe->proc.getCCForParam(def.id);
-            if (cc != def.defaultCC)
-              up.ccMap[def.id] = cc;
-          }
           Fanfare::UserSoundPatchStore::getInstance().savePatch(up);
           safe->activeUserPatchId = up.id;
           safe->activeUserPatchName = up.name;
@@ -3437,6 +3191,8 @@ private:
 
   void initializeWholeSound() {
     keyLearnPart = -1;
+    revokePatchAllowedCCs();
+    proc.resetCCAssignmentsToDefaults();
     activeUserPatchId.clear();
     activeUserPatchName.clear();
     activeUserPatchCategory.clear();
@@ -3527,9 +3283,7 @@ private:
   }
 
   void refreshFxTabVisuals() {
-    static const juce::Colour kTabAccents[4] = {
-        juce::Colour(0xFFFF9800), juce::Colour(0xFF26A69A),
-        juce::Colour(0xFF29B6F6), juce::Colour(0xFFAB47BC)};
+    const auto &kTabAccents = Fanfare::QuadraUi::Colours::kFxTabAccents;
     auto pfx = proc.partFx(activePart);
     const bool activeFlags[4] = {
         pfx.ampType.load(std::memory_order_relaxed) > 0 && pfx.ampMix.load(std::memory_order_relaxed) > 0.005f,
@@ -3548,9 +3302,7 @@ private:
   }
 
   void refreshContextFxUi() {
-    static const juce::Colour kTabAccents[4] = {
-        juce::Colour(0xFFFFB74D), juce::Colour(0xFF4DB6AC),
-        juce::Colour(0xFF4FC3F7), juce::Colour(0xFFBA68C8)};
+    const auto &kTabAccents = Fanfare::QuadraUi::Colours::kFxSliderAccents;
     refreshFxTabVisuals();
     auto pfx = proc.partFx(activePart);
 
@@ -3670,6 +3422,22 @@ public:
   bool getIsPoppedOut() const noexcept { return isPoppedOut; }
 
 private:
+  void allowCCForPatch(int cc) {
+    if (cc < 0 || cc > 127)
+      return;
+    if (!slotRef.isPassAllCCsDirect() && !slotRef.isCCAllowed(cc))
+      patchAllowedCCs.insert(cc);
+    slotRef.allowCC(cc);
+  }
+
+  void revokePatchAllowedCCs() {
+    if (!slotRef.isPassAllCCsDirect()) {
+      for (int cc : patchAllowedCCs)
+        slotRef.blockCC(cc);
+    }
+    patchAllowedCCs.clear();
+  }
+
   void focusDrawerIfOpen() {
     if (drawerBackdrop.isVisible())
       drawerBackdrop.grabKeyboardFocus();
@@ -3694,13 +3462,14 @@ private:
     if (hasUserPatch && !activeUserPatchEdited)
       m.description = activeUserPatchDescription;
 
-    if (hasUserPatch)
+    if (hasUserPatch && !activeUserPatchEdited)
       m.photo = Fanfare::NowPlayingThumbs::forUserPatch(activeUserPatchThumbnailId, activeUserPatchName,
                                                         activeUserPatchCategory);
     else if (m.loaded)
       m.photo = Fanfare::NowPlayingThumbs::forPresetName(deckAName);
-    m.packThumbnailId = Fanfare::packThumbnailIdFor(hasUserPatch ? activeUserPatchName : deckAName,
-                                                    proc.loadedFile().getFullPathName());
+    m.packThumbnailId = Fanfare::packThumbnailIdFor(
+        (hasUserPatch && !activeUserPatchEdited) ? activeUserPatchName : deckAName,
+        proc.loadedFile().getFullPathName());
     m.fallbackIconId = activeUserPatchCategory.isNotEmpty() ? ("icon_" + activeUserPatchCategory)
                                                             : juce::String("icon_piano_keys");
 
@@ -3779,6 +3548,7 @@ private:
   juce::String activeUserPatchId, activeUserPatchName, activeUserPatchCategory, activeUserPatchDescription;
   juce::String activeUserPatchThumbnailId;
   bool activeUserPatchEdited = false;
+  std::set<int> patchAllowedCCs;
   int draggedEqBand = -1;
   int draggedAdsrPart = -1;
   int draggedAdsrPoint = -1;

@@ -40,25 +40,21 @@ void paintThumbnail(juce::Graphics& g, juce::Rectangle<float> box, const NowPlay
     g.drawRoundedRectangle(box.reduced(0.5f), Layout::kThumbCornerRadius, 1.0f);
 }
 
-juce::StringArray wordTokens(const juce::String& text) {
-    juce::StringArray tokens;
-    tokens.addTokens(text.toLowerCase().retainCharacters("abcdefghijklmnopqrstuvwxyz0123456789 "), " ", {});
-    tokens.removeEmptyStrings();
-    return tokens;
-}
-
 } // namespace
 
 juce::String packThumbnailIdFor(const juce::String& title, const juce::String& loadedFilePath) {
-    const auto tokens = wordTokens(title);
     const auto path = loadedFilePath.toLowerCase();
-    if (tokens.contains("horn") || tokens.contains("horns") || tokens.contains("brass") ||
-        path.contains("nice-instruments") || path.contains("nice instruments"))
+    if (path.contains("bank-sgm-sal-guit-bass") || path.contains("sal-guit-bass"))
+        return "bank-sgm-sal-guit-bass-v13";
+    if (path.contains("bank-guitars-universal") || path.contains("guitars-universal"))
+        return "bank-guitars-universal-v15";
+    if (path.contains("bank-2grands") || path.contains("2grands"))
+        return "bank-2grands-plus-v40";
+    if (path.contains("nice-instruments") || path.contains("nice instruments"))
         return "bank-nice-instruments-v13";
-    if (tokens.contains("rhodes") || tokens.contains("wurli") || tokens.contains("wurlitzer") ||
-        tokens.contains("ep") || path.contains("essential"))
+    if (path.contains("essential-keys") || path.contains("essential keys"))
         return "bank-essential-keys-v96";
-    if (path.contains("fazioli"))
+    if (path.contains("fazioli") || path.contains("f308"))
         return "bank-fazioli-f308-v26";
     if (path.contains("dsoundfont"))
         return "bank-dsoundfont-v4";
@@ -66,6 +62,13 @@ juce::String packThumbnailIdFor(const juce::String& title, const juce::String& l
         return "bank-yamaha-tyros-4";
     if (path.contains("synth02") || path.contains("sfcd"))
         return "sfcd-ii-synth02s";
+
+    const auto tokens = NowPlayingThumbs::wordTokens(title);
+    if (tokens.contains("horn") || tokens.contains("horns") || tokens.contains("brass"))
+        return "bank-nice-instruments-v13";
+    if (tokens.contains("rhodes") || tokens.contains("wurli") || tokens.contains("wurlitzer") ||
+        tokens.contains("ep"))
+        return "bank-essential-keys-v96";
     return kDefaultPackThumb;
 }
 
