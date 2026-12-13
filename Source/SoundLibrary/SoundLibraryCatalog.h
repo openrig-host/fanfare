@@ -106,6 +106,14 @@ inline juce::String packDescriptionFor(const SoundInstrument& inst) {
         return "Dore Mark's Fazioli F308 (299 MB) captures an Italian 10-foot concert grand with shimmering top-end "
                "clarity and rich, singing sustain. Ideal for solo piano, ballads, or layering with warm pads in Parts B-D. "
                "Fast direct CDN download from HuggingFace - just click Download.";
+    if (key.contains("sal-guit-bass") || key.contains("sgm-sal-guit-bass"))
+        return "Shan's beloved SGM v2.01 General MIDI workhorse upgraded by John Nebauer (518 MB) with Alexander Holm's "
+               "Salamander Grand plus punchy basses, guitars, drums, and rich choirs. Great all-in-one rhythm and ensemble "
+               "building blocks for Quadra. Direct CDN download from HuggingFace.";
+    if (key.contains("guitars-universal") || key.contains("guitars universal"))
+        return "A lean 150 MB Soundfonts4U collection dedicated entirely to guitars: steel-string acoustics, classical "
+               "nylon, warm hollowbody jazz, glassy cleans, and rock electrics ready to layer or run through Quadra's "
+               "onboard amp and chorus. Direct CDN download from HuggingFace.";
     if (key.contains("dsoundfont"))
         return "DSoundFont V4 is a 553 MB flagship General MIDI & GS workhorse built for real playing: "
                "punchy pop/rock pianos, warm layered strings, brass sections, and tight drum kits. "

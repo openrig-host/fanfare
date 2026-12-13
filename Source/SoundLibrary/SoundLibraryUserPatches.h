@@ -747,7 +747,16 @@ private:
                 continue;
             if ((fileName.isNotEmpty() && rf.getFileName().equalsIgnoreCase(fileName)) ||
                 (lowerBank.contains("2grands") && rf.getFullPathName().toLowerCase().contains("2grands")) ||
-                (lowerBank.contains("nice-instruments") && rf.getFullPathName().toLowerCase().contains("nice-instruments"))) {
+                (lowerBank.contains("nice-instruments") && rf.getFullPathName().toLowerCase().contains("nice-instruments")) ||
+                ((lowerBank.contains("fazioli") || lowerBank.contains("f308")) &&
+                 (rf.getFullPathName().toLowerCase().contains("fazioli") || rf.getFullPathName().toLowerCase().contains("f308"))) ||
+                (lowerBank.contains("essential") && rf.getFullPathName().toLowerCase().contains("essential")) ||
+                (lowerBank.contains("tyros") && rf.getFullPathName().toLowerCase().contains("tyros")) ||
+                (lowerBank.contains("dsoundfont") && rf.getFullPathName().toLowerCase().contains("dsoundfont")) ||
+                (lowerBank.contains("sgm") && rf.getFullPathName().toLowerCase().contains("sgm")) ||
+                (lowerBank.contains("guitars-universal") && rf.getFullPathName().toLowerCase().contains("guitars-universal")) ||
+                ((lowerBank.contains("synth02") || lowerBank.contains("sfcd")) &&
+                 (rf.getFullPathName().toLowerCase().contains("synth02") || rf.getFullPathName().toLowerCase().contains("sfcd")))) {
                 path = rf.getFullPathName();
                 return;
             }
@@ -811,6 +820,9 @@ private:
                 resolvePortableSf2Path(libraryRoot, p.partC.bankName, p.partC.sf2Path);
             if (p.partD.enabled)
                 resolvePortableSf2Path(libraryRoot, p.partD.bankName, p.partD.sf2Path);
+            const bool requiresInstalled = static_cast<bool>(entry.getProperty("requiresInstalledPack", false));
+            if (requiresInstalled && !juce::File(p.sf2Path).existsAsFile())
+                continue;
             items.push_back(std::move(p));
         }
     }

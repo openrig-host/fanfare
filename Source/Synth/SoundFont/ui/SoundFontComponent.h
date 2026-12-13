@@ -656,6 +656,11 @@ public:
     refreshMixerButtons();
     refreshPartTargetButtons();
     syncControlsFromProc();
+    for (const auto &def : Fanfare::SoundFontProcessor::ccParamTable()) {
+      const int cc = proc.getCCForParam(def.id);
+      if (cc >= 0 && cc <= 127 && cc != def.defaultCC)
+        slotRef.allowCC(cc);
+    }
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       lastLoadState[p] = proc.layer(p).loadState();
       lastLoadedFile[p] = proc.layer(p).loadedFile();
@@ -806,8 +811,11 @@ public:
         }
         if (!up.ccMap.empty()) {
           auto *ccObj = new juce::DynamicObject();
-          for (const auto &[paramId, cc] : up.ccMap)
+          for (const auto &[paramId, cc] : up.ccMap) {
             ccObj->setProperty(paramId, cc);
+            if (cc >= 0 && cc <= 127)
+              slotRef.allowCC(cc);
+          }
           sfState->setProperty("ccMap", juce::var(ccObj));
         }
         for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p)
@@ -2339,6 +2347,16 @@ private:
     const int voices = proc.activeVoiceCount();
     const bool enabledNow = proc.enabled.load();
     const int storeCountNow = Fanfare::SoundLibraryStore::getInstance().installedCount();
+
+    if (proc.modFxType.load(std::memory_order_relaxed) == Fanfare::SoundFontFxChain::ModLeslie) {
+      const bool fastNow = proc.leslieFast.load(std::memory_order_relaxed);
+      const float mixNow = proc.leslieMix.load(std::memory_order_relaxed);
+      if (fastNow != leslieSpeedBtn.getToggleState() ||
+          std::abs(mixNow - static_cast<float>(leslieMixSlider.getValue())) > 0.005f) {
+        leslieMixSlider.setValue(mixNow, juce::dontSendNotification);
+        refreshModFxUi();
+      }
+    }
 
     if (storeCountNow != lastStoreInstalledCount) {
       lastStoreInstalledCount = storeCountNow;

@@ -1761,8 +1761,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "attribution": {
         "source": "Soundfonts4U (John Nebauer)",
         "author": "John Nebauer / Soundfonts4U",
-        "license": "Freely distributable community soundfont",
-        "license_terms": "Curated dual-grand & stage instruments bank hosted on HuggingFace (projectlosangeles/soundfonts4u). Fanfare links rather than redistributes.",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Curated dual-grand & stage instruments bank hosted on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
         "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
         "media_title": "2Grands-Plus-Instruments-bs16i-v4.0.sf2"
       }
@@ -1781,8 +1781,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "attribution": {
         "source": "Soundfonts4U (John Nebauer)",
         "author": "John Nebauer / Soundfonts4U",
-        "license": "Freely distributable community soundfont",
-        "license_terms": "Curated band & orchestral companion bank hosted on HuggingFace (projectlosangeles/soundfonts4u). Fanfare links rather than redistributes.",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Curated band & orchestral companion bank hosted on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
         "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
         "media_title": "Nice-Instruments-Extended-V1.3.sf2"
       }
@@ -1801,8 +1801,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "attribution": {
         "source": "Soundfonts4U (John Nebauer)",
         "author": "John Nebauer / Soundfonts4U",
-        "license": "Freely distributable community soundfont",
-        "license_terms": "Curated stage-keys collection hosted on HuggingFace (projectlosangeles/soundfonts4u). Fanfare links rather than redistributes.",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Curated stage-keys collection hosted on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
         "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
         "media_title": "Essential Keys-sforzando-v9.6.sf2"
       }
@@ -1821,10 +1821,50 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "attribution": {
         "source": "Soundfonts4U (Dore Mark / John Nebauer)",
         "author": "Dore Mark, John Nebauer",
-        "license": "Freely distributable community soundfont",
-        "license_terms": "Italian concert grand piano hosted on HuggingFace (projectlosangeles/soundfonts4u). Fanfare links rather than redistributes.",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Italian concert grand piano hosted on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
         "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
         "media_title": "Dore Mark's Fazioli F308-v2.6.sf2"
+      }
+    },
+    {
+      "id": "bank-sgm-sal-guit-bass-v13",
+      "name": "SGM v2.01 + Salamander, Guitars & Bass",
+      "category": "bass",
+      "tags": ["gm", "bass", "drums", "choir", "guitar", "piano", "salamander", "sgm", "soundfonts4u"],
+      "artwork": "icon_bass",
+      "hardware": "Full GM + Rhythm",
+      "format": "sf2",
+      "url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u/resolve/main/SGM-v2.01-Sal-Guit-Bass-V1.3.sf2",
+      "bytes": 542932480,
+      "target_tone": { "bank_index": 0, "preset_index": 0 },
+      "attribution": {
+        "source": "Soundfonts4U (Shan / Alexander Holm / John Nebauer)",
+        "author": "Shan (SGM-V2.01), Alexander Holm (Salamander), John Nebauer (Soundfonts4U)",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Full GM bank upgraded with Salamander Grand, guitars, basses, drums, and choir on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
+        "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
+        "media_title": "SGM-v2.01-Sal-Guit-Bass-V1.3.sf2"
+      }
+    },
+    {
+      "id": "bank-guitars-universal-v15",
+      "name": "Guitars Universal v1.5",
+      "category": "strings_orchestral",
+      "tags": ["guitar", "acoustic", "nylon", "electric", "jazz", "steel", "clean", "overdrive", "soundfonts4u"],
+      "artwork": "icon_guitar",
+      "hardware": "Guitar Collection",
+      "format": "sf2",
+      "url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u/resolve/main/Guitars-Universal-V1.5.sf2",
+      "bytes": 157469318,
+      "target_tone": { "bank_index": 0, "preset_index": 0 },
+      "attribution": {
+        "source": "Soundfonts4U (John Nebauer)",
+        "author": "John Nebauer / Soundfonts4U",
+        "license": "CC BY-NC-SA 4.0 (Non-commercial, attribution)",
+        "license_terms": "Dedicated acoustic, nylon, jazz, and electric guitar collection hosted on HuggingFace (projectlosangeles/soundfonts4u) under CC BY-NC-SA 4.0. Fanfare links directly rather than redistributing. Full credit to the original authors.",
+        "source_url": "https://huggingface.co/datasets/projectlosangeles/soundfonts4u",
+        "media_title": "Guitars-Universal-V1.5.sf2"
       }
     },
     {

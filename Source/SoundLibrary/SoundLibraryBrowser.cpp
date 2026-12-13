@@ -39,19 +39,23 @@ bool isCuratedCloudPack(const SoundInstrument& inst) {
            inst.id == "bank-nice-instruments-v13" ||
            inst.id == "bank-essential-keys-v96" ||
            inst.id == "bank-fazioli-f308-v26" ||
+           inst.id == "bank-sgm-sal-guit-bass-v13" ||
+           inst.id == "bank-guitars-universal-v15" ||
            inst.id == "sfcd-ii-synth02s" ||
            inst.id == "bank-yamaha-tyros-4" ||
            inst.id == "bank-dsoundfont-v4";
 }
 
 int curatedPackSortRank(const juce::String& id) {
-    if (id == "bank-2grands-plus-v40")     return 0;
-    if (id == "bank-nice-instruments-v13") return 1;
-    if (id == "bank-essential-keys-v96")   return 2;
-    if (id == "bank-fazioli-f308-v26")     return 3;
-    if (id == "sfcd-ii-synth02s")          return 4;
-    if (id == "bank-yamaha-tyros-4")       return 5;
-    if (id == "bank-dsoundfont-v4")        return 6;
+    if (id == "bank-2grands-plus-v40")      return 0;
+    if (id == "bank-nice-instruments-v13")  return 1;
+    if (id == "bank-essential-keys-v96")    return 2;
+    if (id == "bank-fazioli-f308-v26")      return 3;
+    if (id == "bank-sgm-sal-guit-bass-v13") return 4;
+    if (id == "bank-guitars-universal-v15") return 5;
+    if (id == "sfcd-ii-synth02s")           return 6;
+    if (id == "bank-yamaha-tyros-4")        return 7;
+    if (id == "bank-dsoundfont-v4")         return 8;
     return 99;
 }
 constexpr int kFooterHeight = 34;
@@ -687,6 +691,11 @@ public:
             juce::String credit = inst.attribution.source;
             if (credit.isEmpty())
                 credit = inst.attribution.author;
+            if (owner.showingCloud() && inst.attribution.license.isNotEmpty()) {
+                const auto shortLic = inst.attribution.license.upToFirstOccurrenceOf(" (", false, false);
+                if (shortLic.isNotEmpty() && !shortLic.startsWithIgnoreCase("Freely distributable"))
+                    credit = credit.isNotEmpty() ? (credit + " " + dot() + " " + shortLic) : shortLic;
+            }
             g.setColour(faintCol);
             g.setFont(BoutiqueLookAndFeel::uiFont(10.5f));
             g.drawText(ellipsised(g, credit, (float)rects.attribution.getWidth()), rects.attribution,
@@ -1830,12 +1839,12 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
         } else if (embeddedCloudView) {
             if (kCuratedThreePackCloudOnly) {
                 const int installedPacks = cloudTotal - cloudRemaining;
-                summary = juce::String(cloudTotal) + " CURATED PACKS " + dot() + " " +
+                summary = juce::String(cloudTotal) + " COMMUNITY PACKS " + dot() + " " +
                           juce::String(installedPacks) + " INSTALLED " + dot() +
-                          " SAVED LOCALLY FOR OFFLINE USE";
+                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
             } else {
-                summary = juce::String(cloudRemaining) + " AVAILABLE IN CLOUD " + dot() +
-                          " SAVED LOCALLY FOR OFFLINE USE";
+                summary = juce::String(cloudRemaining) + " AVAILABLE TO DOWNLOAD " + dot() +
+                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
             }
         } else {
             summary = juce::String(cached) + " INSTALLED " + dot() + " " +

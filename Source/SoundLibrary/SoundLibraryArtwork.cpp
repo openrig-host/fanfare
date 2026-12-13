@@ -208,11 +208,19 @@ bool paintPackThumbnail(juce::Graphics& g, const juce::String& instrumentId,
         data = SoundLibraryPackThumbs::kPackThumbNiceInstrumentsHorns;
         size = SoundLibraryPackThumbs::kPackThumbNiceInstrumentsHornsSize;
         slot = 5;
+    } else if (instrumentId == "bank-sgm-sal-guit-bass-v13") {
+        data = SoundLibraryPackThumbs::kPackThumbSgmSalGuitBass;
+        size = SoundLibraryPackThumbs::kPackThumbSgmSalGuitBassSize;
+        slot = 6;
+    } else if (instrumentId == "bank-guitars-universal-v15") {
+        data = SoundLibraryPackThumbs::kPackThumbGuitarsUniversal;
+        size = SoundLibraryPackThumbs::kPackThumbGuitarsUniversalSize;
+        slot = 7;
     } else {
         return false;
     }
 
-    static juce::Image decoded[6];
+    static juce::Image decoded[8];
     if (!decoded[slot].isValid() && data != nullptr && size > 0)
         decoded[slot] = juce::ImageFileFormat::loadFrom(data, size);
 
