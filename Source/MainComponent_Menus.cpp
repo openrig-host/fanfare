@@ -913,6 +913,10 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     m.addItem(menuItem(miSettings, "All settings..."));
     break;
   case 3: // Tools
+#ifdef FANFARE_SPARKLE_DEMO
+    m.addItem(menuItem(miUpdate, "Check for Test Updates..."));
+    m.addSeparator();
+#endif
     m.addItem(menuItem(miNotepad, "Gig notepad", "Ctrl+N"));
     m.addItem(menuItem(miInspector, "Resource inspector"));
     m.addItem(menuItem(miSoundLibrary, "Sound library..."));
@@ -947,8 +951,10 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     if (Fanfare::StarterSetSeeder::hasStarterSet())
       m.addItem(menuItem(miClearStarterSet, "Clear starter set..."));
     m.addItem(menuItem(miQuickStart, "Quick start..."));
+#ifndef FANFARE_SPARKLE_DEMO
     if (latestReleaseUrl.isNotEmpty())
       m.addItem(menuItem(miUpdate, "Get the new release..."));
+#endif
     m.addSeparator();
     m.addItem(menuItem(miAbout, "About Fanfare"));
     break;

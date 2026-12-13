@@ -19,6 +19,26 @@ ctest --test-dir build-mac --output-on-failure
 
 This produces `build-mac/Fanfare_artefacts/Release/Fanfare.app`. If you have a code-signing certificate named `Fanfare Local Dev` in your Keychain (or pass `-DFANFARE_CODESIGN_IDENTITY="..."`), CMake automatically signs the bundle with `installer/macos/entitlements.plist`.
 
+## Local Sparkle updater demo (macOS)
+
+Use an extracted [Sparkle 2 distribution](https://sparkle-project.org/documentation/) and a dedicated test EdDSA key. Keep the private key outside the checkout. Configure the Fanfare build with these additional options:
+
+```bash
+-DFANFARE_MAC_UNIVERSAL=OFF -DFANFARE_CODESIGN_IDENTITY=- \
+-DFANFARE_SPARKLE_DEMO=ON -DFANFARE_SPARKLE_FRAMEWORK="$sparkle_root/Sparkle.framework" \
+-DFANFARE_SPARKLE_FEED=http://localhost:8765/appcast.xml \
+-DFANFARE_SPARKLE_PUBLIC_KEY="$sparkle_test_public_key"
+```
+
+After building Fanfare, prepare a disposable install and a signed update. Pass a fresh output path. Add `--song /path/to/song.json` to copy a song into the demo profile.
+
+```bash
+python3 tools/prepare_sparkle_demo.py /path/to/Fanfare.app \
+  "$sparkle_root" "$sparkle_test_private_key_file" /path/to/new-demo
+```
+
+Run **Start Sparkle Demo.command** in that directory and click **Test Update** in the header or choose **Tools → Check for Test Updates…**. The demo starts at build `1890001` and installs build `1890002`. Keep the launcher’s Terminal window open while checking for or installing the update. The appcast listens on loopback, and both builds use the same disposable profile.
+
 ## Windows Requirements
 
 1. **Visual Studio 2022 or 2026** (Community is fine) with the

@@ -25,7 +25,13 @@ class FanfareApplication : public juce::JUCEApplication {
 public:
   FanfareApplication() {}
 
-  const juce::String getApplicationName() override { return "Fanfare"; }
+  const juce::String getApplicationName() override {
+#ifdef FANFARE_SPARKLE_DEMO
+    return "Fanfare Sparkle Demo";
+#else
+    return "Fanfare";
+#endif
+  }
   const juce::String getApplicationVersion() override { return OPENRIG_VERSION_STRING; }
   bool moreThanOneInstanceAllowed() override {
     return Fanfare::OutOfProcessPluginScanner::isWorkerCommandLine(getCommandLineParameters());
