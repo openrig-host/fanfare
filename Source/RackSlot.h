@@ -10,6 +10,7 @@
 #pragma once
 
 #include "Logger.h"
+#include "MidiLearnBus.h"
 #include "SlotPatchRemain.h"
 #include "ChannelStripProcessor.h"
 #include "SimpleArpeggiator.h"
@@ -20,6 +21,7 @@
 #include "Synth/Fm/FmSynthProcessor.h"
 #include "Synth/B3/B3OrganProcessor.h"
 #include "Synth/EP/EpPianoProcessor.h"
+#include "Synth/SoundFont/SoundFontProcessor.h"
 #include "PedalboardProcessor.h"
 #include <atomic>
 #include <map>
@@ -54,6 +56,7 @@ public:
       chainFms[i].prepare(sampleRate, maxBlockSize);
       chainB3s[i].prepare(sampleRate, maxBlockSize);
       chainEps[i].prepare(sampleRate, maxBlockSize);
+      chainSoundFonts[i].prepare(sampleRate, maxBlockSize);
     }
     for (int i = 0; i < kMaxChainSlots; ++i)
       chainPedalboards[i].prepareToPlay(sampleRate, maxBlockSize);
@@ -102,6 +105,12 @@ public:
   }
   const EpPianoProcessor& getEpPiano(int chainIdx = 0) const {
     return chainEps[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
+  }
+  Fanfare::SoundFontProcessor& getSoundFont(int chainIdx = 0) {
+    return chainSoundFonts[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
+  }
+  const Fanfare::SoundFontProcessor& getSoundFont(int chainIdx = 0) const {
+    return chainSoundFonts[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
   }
   Fanfare::PedalboardProcessor& getPedalboard(int chainIdx = 0) {
     return chainPedalboards[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
@@ -171,6 +180,7 @@ public:
     clearChainSlotFm(i);
     clearChainSlotB3(i);
     clearChainSlotEp(i);
+    clearChainSlotSoundFont(i);
     invalidateCachedCCParams(i);
     chainIsInstrument[i].store(false);
     // Ensure no plugin occupies this slot (mutually exclusive), swapping out under pluginLock.
@@ -179,6 +189,7 @@ public:
       juce::SpinLock::ScopedLockType sl(pluginLock);
       if (i < (int)pluginChain.size())
         oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
     }
     if (oldPlugin) {
       if (onBeforePluginDestroyed)
@@ -215,7 +226,8 @@ public:
       if (chainIsSynth[i].load() || chainSynths[i].enabled.load() ||
           chainIsFm[i].load() || chainFms[i].enabled.load() ||
           chainIsB3[i].load() || chainB3s[i].enabled.load() ||
-          chainIsEp[i].load() || chainEps[i].enabled.load())
+          chainIsEp[i].load() || chainEps[i].enabled.load() ||
+          chainIsSoundFont[i].load() || chainSoundFonts[i].enabled.load())
         return true;
     return false;
   }
@@ -234,11 +246,13 @@ public:
       clearChainSlotSynth(i);
       clearChainSlotB3(i);
       clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
       {
         juce::SpinLock::ScopedLockType sl(pluginLock);
         if (i < (int)pluginChain.size())
           oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
       }
       if (oldPlugin) {
         if (onBeforePluginDestroyed)
@@ -264,7 +278,8 @@ public:
       chainFms[i].enabled.store(false);
       pendingChainFmReset[i].store(true, std::memory_order_release);
       if (getPluginInstance(i) == nullptr && !chainIsSynth[i].load() &&
-          !chainIsB3[i].load() && !chainIsEp[i].load())
+          !chainIsB3[i].load() && !chainIsEp[i].load() &&
+          !chainIsSoundFont[i].load())
         chainIsInstrument[i].store(false);
     }
   }
@@ -285,11 +300,13 @@ public:
       clearChainSlotSynth(i);
       clearChainSlotFm(i);
       clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
       {
         juce::SpinLock::ScopedLockType sl(pluginLock);
         if (i < (int)pluginChain.size())
           oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
       }
       if (oldPlugin) {
         if (onBeforePluginDestroyed)
@@ -320,7 +337,8 @@ public:
       chainB3s[i].enabled.store(false);
       pendingChainB3Reset[i].store(true, std::memory_order_release);
       if (getPluginInstance(i) == nullptr && !chainIsSynth[i].load() &&
-          !chainIsFm[i].load() && !chainIsEp[i].load())
+          !chainIsFm[i].load() && !chainIsEp[i].load() &&
+          !chainIsSoundFont[i].load())
         chainIsInstrument[i].store(false);
     }
   }
@@ -340,11 +358,13 @@ public:
       clearChainSlotSynth(i);
       clearChainSlotFm(i);
       clearChainSlotB3(i);
+      clearChainSlotSoundFont(i);
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
       {
         juce::SpinLock::ScopedLockType sl(pluginLock);
         if (i < (int)pluginChain.size())
           oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
       }
       if (oldPlugin) {
         if (onBeforePluginDestroyed)
@@ -372,11 +392,71 @@ public:
       chainEps[i].enabled.store(false);
       pendingChainEpReset[i].store(true, std::memory_order_release);
       if (getPluginInstance(i) == nullptr && !chainIsSynth[i].load() &&
-          !chainIsFm[i].load() && !chainIsB3[i].load())
+          !chainIsFm[i].load() && !chainIsB3[i].load() &&
+          !chainIsSoundFont[i].load())
         chainIsInstrument[i].store(false);
     }
   }
   void clearChainSlotEp(int i) { setChainSlotEp(i, false); }
+
+  // --- Chain-slot Built-in SoundFont 2 (tsf.h) configuration ---
+  bool isChainSlotSoundFont(int i) const {
+    return (i >= 0 && i < kMaxChainSlots) ? chainIsSoundFont[i].load() : false;
+  }
+
+  void setChainSlotSoundFont(int i, bool active, const juce::var &state = juce::var()) {
+    if (i < 0 || i >= kMaxChainSlots)
+      return;
+    invalidateCachedCCParams(i);
+    if (active) {
+      clearChainSlotMidiOut(i);
+      clearChainSlotSynth(i);
+      clearChainSlotFm(i);
+      clearChainSlotB3(i);
+      clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
+      clearChainSlotPedalboard(i);
+      std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
+      {
+        juce::SpinLock::ScopedLockType sl(pluginLock);
+        if (i < (int)pluginChain.size())
+          oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
+      }
+      if (oldPlugin) {
+        if (onBeforePluginDestroyed)
+          onBeforePluginDestroyed(oldPlugin.get());
+        FanfareLog::safeExecutePluginCall([&]() {
+          oldPlugin->releaseResources();
+          oldPlugin.reset();
+        }, "setChainSlotSoundFont releaseResources/reset");
+      }
+      if (state.isObject()) {
+        chainSoundFonts[i].applyState(state);
+        for (const auto &id : chainSoundFonts[i].ccMappableParams()) {
+          const int cc = chainSoundFonts[i].getCCForParam(id);
+          if (cc >= 0) allowCC(cc);
+        }
+      }
+      chainSoundFonts[i].invalidateLivePreset();
+      pendingChainSoundFontReset[i].store(false, std::memory_order_release);
+      chainSoundFonts[i].enabled.store(true);
+      chainIsSoundFont[i].store(true);
+      chainIsInstrument[i].store(true);
+      for (int cc : {1, 7, 64, 71, 72, 73, 74, 75, 78})
+        allowCC(cc);
+    } else {
+      chainIsSoundFont[i].store(false);
+      chainSoundFonts[i].enabled.store(false);
+      pendingChainSoundFontReset[i].store(true, std::memory_order_release);
+      if (chainSoundFonts[i].isLoaded() || chainSoundFonts[i].loadState() != Fanfare::SoundFontProcessor::LoadState::Idle)
+        chainSoundFonts[i].unload();
+      if (getPluginInstance(i) == nullptr && !chainIsSynth[i].load() &&
+          !chainIsFm[i].load() && !chainIsB3[i].load() && !chainIsEp[i].load())
+        chainIsInstrument[i].store(false);
+    }
+  }
+  void clearChainSlotSoundFont(int i) { setChainSlotSoundFont(i, false); }
 
   // --- Chain-slot Built-in 12-Pedal FX Board ---
   bool isChainSlotPedalboard(int i) const {
@@ -393,6 +473,7 @@ public:
       clearChainSlotFm(i);
       clearChainSlotB3(i);
       clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
       clearChainSlotPedalboard(i);
       chainPedalboards[i].clearAll();
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
@@ -400,6 +481,7 @@ public:
         juce::SpinLock::ScopedLockType sl(pluginLock);
         if (i < (int)pluginChain.size() && pluginChain[i])
           oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
       }
       if (oldPlugin) {
         if (onBeforePluginDestroyed)
@@ -440,11 +522,13 @@ public:
       clearChainSlotFm(i);
       clearChainSlotB3(i);
       clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
       {
         juce::SpinLock::ScopedLockType sl(pluginLock);
         if (i < (int)pluginChain.size())
           oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
       }
       if (oldPlugin) {
         if (onBeforePluginDestroyed)
@@ -470,7 +554,8 @@ public:
       chainSynths[i].enabled.store(false);
       pendingChainSynthReset[i].store(true, std::memory_order_release);
       if (getPluginInstance(i) == nullptr && !chainIsFm[i].load() &&
-          !chainIsB3[i].load() && !chainIsEp[i].load())
+          !chainIsB3[i].load() && !chainIsEp[i].load() &&
+          !chainIsSoundFont[i].load())
         chainIsInstrument[i].store(false);
     }
   }
@@ -496,6 +581,7 @@ public:
         chainFms[i].reset();
         chainB3s[i].reset();
         chainEps[i].reset();
+        chainSoundFonts[i].reset();
       }
     }
     for (int i = 0; i < kMaxChainSlots; ++i) {
@@ -511,6 +597,9 @@ public:
       if (pendingChainEpReset[i].exchange(false, std::memory_order_acq_rel) &&
           !chainIsEp[i].load())
         chainEps[i].reset();
+      if (pendingChainSoundFontReset[i].exchange(false, std::memory_order_acq_rel) &&
+          !chainIsSoundFont[i].load())
+        chainSoundFonts[i].reset();
     }
 
     if (bypassed.load() && !patchRemain.isDraining()) {
@@ -704,7 +793,8 @@ public:
                 }
               } else if (msg.isController()) {
                 int ccNum = msg.getControllerNumber();
-                if (isCCAllowed(ccNum) || ccNum == 120 || ccNum == 121 || ccNum == 123) {
+                if (isCCAllowed(ccNum) || Fanfare::MidiLearnBus::getInstance().isArmed() ||
+                    ccNum == 120 || ccNum == 121 || ccNum == 123) {
                   midiOutChain[i].addEvent(
                       juce::MidiMessage::controllerEvent(outCh, ccNum, msg.getControllerValue()),
                       metadata.samplePosition);
@@ -934,6 +1024,66 @@ public:
               chainEps[i].requestPanic();
 
             chainEps[i].processBlock(scratchBuffer, filteredMidiScratch);
+            scratchBuffer.applyGain(instGain);
+
+            if (i == drainSlot.load()) {
+              scratchBuffer.applyGain(drainGain.load());
+              float step = (float)numSamp /
+                           (float)(0.08 * juce::jmax(8000.0, lastSampleRate));
+              float g = drainGain.load() - step;
+              if (g <= 0.0f) {
+                drainGain.store(0.0f);
+                drainSlot.store(-1);
+              } else {
+                drainGain.store(g);
+              }
+            }
+
+            for (int ch = 0; ch < slotBuffer.getNumChannels(); ++ch) {
+              if (ch < scratchBuffer.getNumChannels())
+                slotBuffer.addFrom(ch, 0, scratchBuffer, ch, 0, numSamp);
+            }
+
+            auto plugElapsed =
+                juce::Time::getHighResolutionTicks() - plugStartTime;
+            double plugElapsedSecs =
+                (double)plugElapsed /
+                juce::Time::getHighResolutionTicksPerSecond();
+            float plugLoad = (totalBlockSecs > 0.0)
+                                 ? (float)(plugElapsedSecs / totalBlockSecs)
+                                 : 0.0f;
+            chainCpuUsage[i].store(0.92f * chainCpuUsage[i].load() +
+                                   0.08f * plugLoad);
+          } else {
+            chainCpuUsage[i].store(0.92f * chainCpuUsage[i].load());
+          }
+          continue;
+        }
+
+        if (i < kMaxChainSlots && chainIsSoundFont[i].load()) {
+          if (i == drainSlot.load() && !chainSoundFonts[i].enabled.load())
+            drainSlot.store(-1);
+          if (chainSoundFonts[i].enabled.load() &&
+              (chainSettings[i].enabled.load() || i == drainSlot.load())) {
+            auto plugStartTime = juce::Time::getHighResolutionTicks();
+            int numCh = juce::jmax(2, slotBuffer.getNumChannels());
+            int numSamp = slotBuffer.getNumSamples();
+            if (scratchBuffer.getNumChannels() != numCh ||
+                scratchBuffer.getNumSamples() != numSamp)
+              scratchBuffer.setSize(numCh, numSamp, false, false, true);
+            scratchBuffer.clear(0, numSamp);
+
+            filterMidiForLayer(i, midiMessages, filteredMidiScratch);
+            float instGain = chainSettings[i].level.load();
+
+            if (i == enablePanicSlot.load()) {
+              enablePanicSlot.store(-1);
+              chainSoundFonts[i].requestPanic();
+            }
+            if (i == drainSlot.load() && !drainPanicSent.exchange(true))
+              chainSoundFonts[i].requestPanic();
+
+            chainSoundFonts[i].processBlock(scratchBuffer, filteredMidiScratch);
             scratchBuffer.applyGain(instGain);
 
             if (i == drainSlot.load()) {
@@ -1230,7 +1380,9 @@ public:
                   juce::AudioBuffer<float> &iemBus,
                   juce::AudioBuffer<float> &aux1,
                   juce::AudioBuffer<float> &aux2,
-                  int activeSamples = -1) {
+                  int activeSamples = -1,
+                  juce::AudioBuffer<float> *aux3 = nullptr,
+                  juce::AudioBuffer<float> *aux4 = nullptr) {
     if (!isAudioActive())
       return;
 
@@ -1247,6 +1399,8 @@ public:
 
     float a1Level = aux1SendLevel.load();
     float a2Level = aux2SendLevel.load();
+    float a3Level = aux3SendLevel.load();
+    float a4Level = aux4SendLevel.load();
 
     for (int ch = 0; ch < channelsToSum; ++ch) {
       const float *ptr = slotBuffer.getReadPointer(ch);
@@ -1262,6 +1416,10 @@ public:
         aux1.addFrom(ch, 0, ptr, numSamples, fohBase * a1Level);
       if (ch < aux2.getNumChannels())
         aux2.addFrom(ch, 0, ptr, numSamples, fohBase * a2Level);
+      if (aux3 != nullptr && a3Level > 0.0f && ch < aux3->getNumChannels())
+        aux3->addFrom(ch, 0, ptr, numSamples, fohBase * a3Level);
+      if (aux4 != nullptr && a4Level > 0.0f && ch < aux4->getNumChannels())
+        aux4->addFrom(ch, 0, ptr, numSamples, fohBase * a4Level);
     }
 
     lastFohLevel = fohBase;
@@ -1272,7 +1430,9 @@ public:
                        juce::AudioBuffer<float> &fohBus,
                        juce::AudioBuffer<float> &aux1,
                        juce::AudioBuffer<float> &aux2,
-                       int activeSamples = -1) {
+                       int activeSamples = -1,
+                       juce::AudioBuffer<float> *aux3 = nullptr,
+                       juce::AudioBuffer<float> *aux4 = nullptr) {
     if (!isAudioActive())
       return;
 
@@ -1284,6 +1444,8 @@ public:
     float fohBase = fohLevel.load();
     float a1Level = aux1SendLevel.load();
     float a2Level = aux2SendLevel.load();
+    float a3Level = aux3SendLevel.load();
+    float a4Level = aux4SendLevel.load();
 
     for (int ch = 0; ch < channelsToSum; ++ch) {
       const float *ptr = slotBuffer.getReadPointer(ch);
@@ -1295,6 +1457,10 @@ public:
         aux1.addFrom(ch, 0, ptr, numSamples, fohBase * a1Level);
       if (ch < aux2.getNumChannels())
         aux2.addFrom(ch, 0, ptr, numSamples, fohBase * a2Level);
+      if (aux3 != nullptr && a3Level > 0.0f && ch < aux3->getNumChannels())
+        aux3->addFrom(ch, 0, ptr, numSamples, fohBase * a3Level);
+      if (aux4 != nullptr && a4Level > 0.0f && ch < aux4->getNumChannels())
+        aux4->addFrom(ch, 0, ptr, numSamples, fohBase * a4Level);
     }
 
     lastFohLevel = fohBase;
@@ -1328,7 +1494,9 @@ public:
                      juce::AudioBuffer<float> &destBuffer,
                      juce::AudioBuffer<float> &aux1,
                      juce::AudioBuffer<float> &aux2,
-                     int activeSamples = -1) {
+                     int activeSamples = -1,
+                     juce::AudioBuffer<float> *aux3 = nullptr,
+                     juce::AudioBuffer<float> *aux4 = nullptr) {
     if (!isAudioActive())
       return;
 
@@ -1341,6 +1509,8 @@ public:
     float fohBase = fohLevel.load();
     float a1Level = aux1SendLevel.load();
     float a2Level = aux2SendLevel.load();
+    float a3Level = aux3SendLevel.load();
+    float a4Level = aux4SendLevel.load();
 
     for (int ch = 0; ch < channelsToSum; ++ch) {
       const float *ptr = slotBuffer.getReadPointer(ch);
@@ -1351,6 +1521,10 @@ public:
         aux1.addFrom(ch, 0, ptr, numSamples, fohBase * a1Level);
       if (ch < aux2.getNumChannels())
         aux2.addFrom(ch, 0, ptr, numSamples, fohBase * a2Level);
+      if (aux3 != nullptr && a3Level > 0.0f && ch < aux3->getNumChannels())
+        aux3->addFrom(ch, 0, ptr, numSamples, fohBase * a3Level);
+      if (aux4 != nullptr && a4Level > 0.0f && ch < aux4->getNumChannels())
+        aux4->addFrom(ch, 0, ptr, numSamples, fohBase * a4Level);
     }
 
     lastFohLevel = fohBase;
@@ -1423,6 +1597,14 @@ public:
     aux2SendLevel.store(juce::jlimit(0.0f, 1.0f, level));
   }
   float getAux2Send() const { return aux2SendLevel.load(); }
+  void setAux3Send(float level) {
+    aux3SendLevel.store(juce::jlimit(0.0f, 1.0f, level));
+  }
+  float getAux3Send() const { return aux3SendLevel.load(); }
+  void setAux4Send(float level) {
+    aux4SendLevel.store(juce::jlimit(0.0f, 1.0f, level));
+  }
+  float getAux4Send() const { return aux4SendLevel.load(); }
 
   void setIemOffset(float offset) {
     iemOffset.store(juce::jlimit(0.0f, 2.0f, offset));
@@ -1608,6 +1790,7 @@ public:
       if (chainIsFm[chainIndex].load())    return "Poloshirt FM";
       if (chainIsB3[chainIndex].load())    return "Doo-B Organ";
       if (chainIsEp[chainIndex].load())    return "HotelBar EP";
+      if (chainIsSoundFont[chainIndex].load()) return "Quadra";
     }
     if (chainIndex >= 0 && chainIndex < kMaxChainSlots && chainIsPedalboard[chainIndex].load())
       return "Pedalboard";
@@ -1695,6 +1878,7 @@ public:
           pluginChain.push_back(nullptr);
         pluginChain.push_back(std::move(newPlugin));
       }
+      updateCachedPluginMetaLocked();
     }
 
     if (oldPlugin) {
@@ -1718,6 +1902,7 @@ public:
     {
       juce::SpinLock::ScopedLockType sl(pluginLock);
       oldPlugins.swap(pluginChain);
+      updateCachedPluginMetaLocked();
     }
     for (auto &p : oldPlugins) {
       if (p) {
@@ -1739,6 +1924,7 @@ public:
       clearChainSlotFm(i);
       clearChainSlotB3(i);
       clearChainSlotEp(i);
+      clearChainSlotSoundFont(i);
       clearChainSlotPedalboard(i);
       chainPedalboards[i].clearAll();
       chainSettings[i].midiChannel.store(0);
@@ -1762,6 +1948,7 @@ public:
           }
         }
       }
+      updateCachedPluginMetaLocked();
     }
     for (auto &p : oldPlugins) {
       if (p) {
@@ -1780,8 +1967,7 @@ public:
   }
 
   bool hasPlugins() const {
-    juce::SpinLock::ScopedLockType pcl(pluginLock);
-    return !pluginChain.empty();
+    return cachedHasAnyPlugin.load(std::memory_order_acquire);
   }
   bool hasActivePlugins() const {
     for (int i = 0; i < kMaxChainSlots; ++i) {
@@ -1789,20 +1975,14 @@ public:
           (chainIsFm[i].load() && chainFms[i].enabled.load()) ||
           (chainIsB3[i].load() && chainB3s[i].enabled.load()) ||
           (chainIsEp[i].load() && chainEps[i].enabled.load()) ||
+          (chainIsSoundFont[i].load() && chainSoundFonts[i].enabled.load()) ||
           chainMidiOut[i].isMidiOut.load())
         return true;
     }
     if (chainSynths[0].enabled.load() || chainFms[0].enabled.load() || chainB3s[0].enabled.load() ||
         chainEps[0].enabled.load() || sampler.enabled.load())
       return true;
-    juce::SpinLock::ScopedTryLockType pcl(pluginLock);
-    if (!pcl.isLocked())
-      return false;
-    for (const auto &p : pluginChain) {
-      if (p != nullptr)
-        return true;
-    }
-    return false;
+    return cachedHasAnyPlugin.load(std::memory_order_acquire);
   }
 
   juce::String getPluginName(int chainIndex) const {
@@ -1830,16 +2010,22 @@ public:
       return (ep.enabled.load() ? "HOTELBAR: " : "HOTELBAR (OFF): ") +
              (pName.isNotEmpty() ? pName : "INIT");
     }
+    if (chainIndex >= 0 && chainIndex < kMaxChainSlots && chainIsSoundFont[chainIndex].load()) {
+      const auto &sf = chainSoundFonts[chainIndex];
+      const juce::String fName = sf.loadedFile().getFileNameWithoutExtension();
+      return (sf.enabled.load() ? "QUADRA: " : "QUADRA (OFF): ") +
+             (fName.isNotEmpty() ? fName : "no bank");
+    }
     if (chainIndex >= 0 && chainIndex < kMaxChainSlots && chainIsPedalboard[chainIndex].load()) {
       const auto &pb = chainPedalboards[chainIndex];
       const int cnt = pb.getActivePedalCount();
       return (pb.enabled.load() ? "PEDALBOARD (" : "PEDALBOARD OFF (") +
              juce::String(cnt) + " FX)";
     }
-    juce::SpinLock::ScopedLockType pcl(pluginLock);
-    if (chainIndex >= 0 && chainIndex < (int)pluginChain.size()) {
-      if (const auto *p = pluginChain[chainIndex].get())
-        return p->getName();
+    {
+      const juce::ScopedLock sl(cachedPluginMetaLock);
+      if (chainIndex >= 0 && chainIndex < kMaxChainSlots)
+        return cachedPluginNames[chainIndex];
     }
     return "";
   }
@@ -1882,7 +2068,7 @@ public:
     for (int i = 0; i < kMaxChainSlots; ++i) {
       if (chainMidiOut[i].isMidiOut.load() || chainIsSynth[i].load() ||
           chainIsFm[i].load() || chainIsB3[i].load() ||
-          chainIsEp[i].load()) {
+          chainIsEp[i].load() || chainIsSoundFont[i].load()) {
         if (i >= sz) sz = i + 1;
       }
       if (chainIsPedalboard[i].load() && i >= sz)
@@ -2097,12 +2283,23 @@ public:
     return chainIsEp[chainIndex].load(std::memory_order_relaxed) ||
            chainIsB3[chainIndex].load(std::memory_order_relaxed) ||
            chainIsSynth[chainIndex].load(std::memory_order_relaxed) ||
-           chainIsFm[chainIndex].load(std::memory_order_relaxed);
+           chainIsFm[chainIndex].load(std::memory_order_relaxed) ||
+           chainIsSoundFont[chainIndex].load(std::memory_order_relaxed);
   }
 
   juce::StringArray getParameterNames(int chainIndex) const {
     juce::StringArray names;
     if (chainIndex >= 0 && chainIndex < kMaxChainSlots) {
+      if (chainIsSoundFont[chainIndex].load()) {
+        return {"Attack", "Decay", "Sustain", "Release",
+                "Filter Cutoff", "Resonance", "Tuning", "Gain",
+                "Part A Level", "Part B Level", "Part C Level", "Part D Level",
+                "Part A Pan", "Part B Pan", "Part C Pan", "Part D Pan",
+                "Part A Active", "Part B Active", "Part C Active", "Part D Active",
+                "Part A Cutoff", "Part B Cutoff", "Part C Cutoff", "Part D Cutoff",
+                "Chorus Mix", "Delay Mix", "Reverb Mix",
+                "Mod FX Rate", "Mod FX Depth", "Leslie Fast"};
+      }
       if (chainIsEp[chainIndex].load()) {
         return {"Volume", "Tone", "Bark", "Drive", "Decay", "Vel Curve",
                 "Width", "Trem Rate", "Trem Depth", "Phaser", "Chorus",
@@ -2159,6 +2356,43 @@ public:
     if (chainIndex < 0 || chainIndex >= kMaxChainSlots || paramIndex < 0)
       return;
     v = juce::jlimit(0.0f, 1.0f, v);
+    if (chainIsSoundFont[chainIndex].load(std::memory_order_relaxed)) {
+      auto &sf = chainSoundFonts[chainIndex];
+      switch (paramIndex) {
+      case 0:  sf.attack.store(v, std::memory_order_relaxed); break;
+      case 1:  sf.decay.store(v, std::memory_order_relaxed); break;
+      case 2:  sf.sustainLvl.store(v, std::memory_order_relaxed); break;
+      case 3:  sf.release.store(v, std::memory_order_relaxed); break;
+      case 4:  sf.cutoff.store(v, std::memory_order_relaxed); break;
+      case 5:  sf.resonance.store(v, std::memory_order_relaxed); break;
+      case 6:  sf.tuning.store(v, std::memory_order_relaxed); break;
+      case 7:  sf.gain.store(v, std::memory_order_relaxed); break;
+      case 8:  sf.partALevel.store(v, std::memory_order_relaxed); break;
+      case 9:  sf.partB.level.store(v, std::memory_order_relaxed); break;
+      case 10: sf.partC.level.store(v, std::memory_order_relaxed); break;
+      case 11: sf.partD.level.store(v, std::memory_order_relaxed); break;
+      case 12: sf.partAPan.store(v * 2.0f - 1.0f, std::memory_order_relaxed); break;
+      case 13: sf.partB.pan.store(v * 2.0f - 1.0f, std::memory_order_relaxed); break;
+      case 14: sf.partC.pan.store(v * 2.0f - 1.0f, std::memory_order_relaxed); break;
+      case 15: sf.partD.pan.store(v * 2.0f - 1.0f, std::memory_order_relaxed); break;
+      case 16: sf.partA.active.store(v >= 0.5f, std::memory_order_relaxed); break;
+      case 17: sf.partB.active.store(v >= 0.5f, std::memory_order_relaxed); break;
+      case 18: sf.partC.active.store(v >= 0.5f, std::memory_order_relaxed); break;
+      case 19: sf.partD.active.store(v >= 0.5f, std::memory_order_relaxed); break;
+      case 20: sf.cutoff.store(v, std::memory_order_relaxed); break;
+      case 21: sf.partB.cutoff.store(v, std::memory_order_relaxed); break;
+      case 22: sf.partC.cutoff.store(v, std::memory_order_relaxed); break;
+      case 23: sf.partD.cutoff.store(v, std::memory_order_relaxed); break;
+      case 24: sf.chorusMix.store(v, std::memory_order_relaxed); break;
+      case 25: sf.delayMix.store(v, std::memory_order_relaxed); break;
+      case 26: sf.reverbMix.store(v, std::memory_order_relaxed); break;
+      case 27: sf.modFxRate.store(v, std::memory_order_relaxed); break;
+      case 28: sf.modFxDepth.store(v, std::memory_order_relaxed); break;
+      case 29: sf.leslieFast.store(v >= 0.5f, std::memory_order_relaxed); break;
+      default: break;
+      }
+      return;
+    }
     if (chainIsEp[chainIndex].load(std::memory_order_relaxed)) {
       auto &ep = chainEps[chainIndex];
       switch (paramIndex) {
@@ -2300,7 +2534,8 @@ public:
   // applyCCPassthrough.
   void stripMixerCCs(juce::MidiBuffer &midiMessages,
                      const bool (&consumedParamCCs)[128]) {
-    if (passAllCCsDirect.load(std::memory_order_relaxed))
+    if (passAllCCsDirect.load(std::memory_order_relaxed) ||
+        Fanfare::MidiLearnBus::getInstance().isArmed())
       return;
 
     const int foh = fohCC.load();
@@ -2468,9 +2703,24 @@ public:
     }
   }
 
+  static float evalVelocityCurve(float x, float curve, float midX) noexcept {
+    x = juce::jlimit(0.0f, 1.0f, x);
+    if (x <= 0.0f)
+      return 0.0f;
+    if (x >= 1.0f)
+      return 1.0f;
+    const float mx = juce::jlimit(0.06f, 0.94f, midX);
+    const float my = juce::jlimit(0.06f, 0.94f, 0.5f + juce::jlimit(-1.0f, 1.0f, curve) * 0.44f);
+    if (std::abs(mx - 0.5f) < 0.001f && std::abs(my - 0.5f) < 0.001f)
+      return x;
+    const float p = juce::jlimit(0.12f, 8.0f, std::log(my) / std::log(mx));
+    return std::pow(x, p);
+  }
+
   // --- Midi Mapping ---
   void applyVelocityAndEventFilters(juce::MidiBuffer &midiMessages) {
     const float curve = velocityCurve.load(std::memory_order_relaxed);
+    const float midX = velocityCurveMidX.load(std::memory_order_relaxed);
     const int vMin = juce::jlimit(1, 127, velocityMin.load(std::memory_order_relaxed));
     const int vMax = juce::jlimit(vMin, 127, velocityMax.load(std::memory_order_relaxed));
     const bool aSus = allowSustain.load(std::memory_order_relaxed);
@@ -2479,11 +2729,10 @@ public:
     const bool aAt = allowAftertouch.load(std::memory_order_relaxed);
     const bool aPc = allowProgramChange.load(std::memory_order_relaxed);
 
-    if (std::abs(curve) < 0.001f && vMin == 1 && vMax == 127 &&
+    if (std::abs(curve) < 0.001f && std::abs(midX - 0.5f) < 0.001f && vMin == 1 && vMax == 127 &&
         aSus && aMod && aBend && aAt && aPc)
       return;
 
-    const float expVal = std::pow(2.5f, -juce::jlimit(-1.0f, 1.0f, curve));
     mixerCCScratch.clear();
     for (const auto &meta : midiMessages) {
       auto msg = meta.getMessage();
@@ -2499,7 +2748,7 @@ public:
         continue;
       } else if (msg.isNoteOn()) {
         float x = juce::jlimit(0.0f, 1.0f, (float)msg.getVelocity() / 127.0f);
-        float y = std::pow(x, expVal);
+        float y = evalVelocityCurve(x, curve, midX);
         int outV = juce::jlimit(1, 127, juce::roundToInt((float)vMin + y * (float)(vMax - vMin)));
         msg.setVelocity((float)outV / 127.0f);
       }
@@ -2510,6 +2759,8 @@ public:
 
   void setVelocityCurve(float c) { velocityCurve.store(juce::jlimit(-1.0f, 1.0f, c), std::memory_order_relaxed); }
   float getVelocityCurve() const { return velocityCurve.load(std::memory_order_relaxed); }
+  void setVelocityCurveMidX(float x) { velocityCurveMidX.store(juce::jlimit(0.06f, 0.94f, x), std::memory_order_relaxed); }
+  float getVelocityCurveMidX() const { return velocityCurveMidX.load(std::memory_order_relaxed); }
   void setVelocityMin(int v) { velocityMin.store(juce::jlimit(1, 127, v), std::memory_order_relaxed); }
   int getVelocityMin() const { return velocityMin.load(std::memory_order_relaxed); }
   void setVelocityMax(int v) { velocityMax.store(juce::jlimit(1, 127, v), std::memory_order_relaxed); }
@@ -2602,7 +2853,9 @@ public:
     return midiInputDeviceMask.load(std::memory_order_acquire);
   }
   void setMidiInputDeviceMask(uint32_t mask) {
-    midiInputDeviceMask.store(mask, std::memory_order_release);
+    const uint32_t prev = midiInputDeviceMask.exchange(mask, std::memory_order_acq_rel);
+    if (prev != mask)
+      unbypassPanicPending.store(true, std::memory_order_release);
   }
 
 private:
@@ -2642,6 +2895,7 @@ private:
   std::atomic<bool> pendingChainFmReset[kMaxChainSlots]{};
   std::atomic<bool> pendingChainB3Reset[kMaxChainSlots]{};
   std::atomic<bool> pendingChainEpReset[kMaxChainSlots]{};
+  std::atomic<bool> pendingChainSoundFontReset[kMaxChainSlots]{};
   std::atomic<bool> midiTraceLogged{false}; // one-shot MIDI flow trace
   std::atomic<bool> fadersLinked{true}; // Faders move together by default
 
@@ -2651,6 +2905,7 @@ private:
   std::atomic<bool> muteCCArmed{false}; // mute press-edge detector (transient)
 
   std::atomic<float> velocityCurve{0.0f};
+  std::atomic<float> velocityCurveMidX{0.5f};
   std::atomic<int> velocityMin{1};
   std::atomic<int> velocityMax{127};
   std::atomic<bool> allowSustain{true};
@@ -2752,16 +3007,36 @@ private:
   FmSynthProcessor chainFms[kMaxChainSlots];
   B3OrganProcessor chainB3s[kMaxChainSlots];
   EpPianoProcessor chainEps[kMaxChainSlots];
+  Fanfare::SoundFontProcessor chainSoundFonts[kMaxChainSlots];
   std::atomic<bool> chainIsFm[kMaxChainSlots]{};
   std::atomic<bool> chainIsB3[kMaxChainSlots]{};
   std::atomic<bool> chainIsEp[kMaxChainSlots]{};
+  std::atomic<bool> chainIsSoundFont[kMaxChainSlots]{};
   Fanfare::PedalboardProcessor chainPedalboards[kMaxChainSlots];
   std::atomic<bool> chainIsPedalboard[kMaxChainSlots]{};
   juce::MidiBuffer synthMidiScratch; // note-range-filtered MIDI for the synth
 
   FanfareDSP::ChannelStripProcessor strip;
 
+  void updateCachedPluginMetaLocked() {
+    bool any = false;
+    juce::String names[kMaxChainSlots];
+    for (int i = 0; i < kMaxChainSlots && i < (int)pluginChain.size(); ++i) {
+      if (const auto *p = pluginChain[i].get()) {
+        any = true;
+        names[i] = p->getName();
+      }
+    }
+    cachedHasAnyPlugin.store(any, std::memory_order_release);
+    const juce::ScopedLock sl(cachedPluginMetaLock);
+    for (int i = 0; i < kMaxChainSlots; ++i)
+      cachedPluginNames[i] = names[i];
+  }
+
   mutable juce::SpinLock pluginLock;
+  std::atomic<bool> cachedHasAnyPlugin{false};
+  mutable juce::CriticalSection cachedPluginMetaLock;
+  juce::String cachedPluginNames[kMaxChainSlots];
   juce::SpinLock injectedMidiLock;
   juce::MidiBuffer injectedMidi;
   juce::MidiBuffer harmonyScratch;
@@ -2774,6 +3049,8 @@ private:
 
   std::atomic<float> aux1SendLevel{0.0f};
   std::atomic<float> aux2SendLevel{0.0f};
+  std::atomic<float> aux3SendLevel{0.0f};
+  std::atomic<float> aux4SendLevel{0.0f};
   std::atomic<float> iemOffset{1.0f}; // IEM trim: 1.0 = unity vs IEM fader, >1.0 = louder
   std::atomic<size_t> estimatedRamBytes{0};
   std::atomic<int> outputTarget{-1};

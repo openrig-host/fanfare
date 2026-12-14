@@ -12,11 +12,13 @@
 #include "Synth/Fm/ui/FmSynthComponent.h"
 #include "Synth/B3/ui/B3OrganComponent.h"
 #include "Synth/EP/ui/EpPianoComponent.h"
+#include "Synth/SoundFont/ui/SoundFontComponent.h"
 #include "PedalboardComponent.h"
 #include "MasterWavRecorderModal.h"
 #include "ResourceInspectorModal.h"
 #include "RigDoctorModal.h"
 #include "GigNotepadWindow.h"
+#include "FloatingInstrumentWindow.h"
 #include "SetupMidiTriggers.h"
 #include "LoadingOverlay.h"
 #include "MissingPluginsToast.h"
@@ -50,7 +52,11 @@
 #include "OnboardingModal.h"
 #include "PluginManagerOverlay.h"
 #include "PluginPickerOverlay.h"
+#include "SoundLibrary/SoundLibraryBrowser.h"
+#include "SoundLibrary/SoundLibraryCloudWindow.h"
 #include "BackupKeyboardMap.h"
+#include "StageSetupManager.h"
+#include "StageSetupModal.h"
 #include "Web/OpenRigWebServer.h"
 #include "Web/WebHostInterface.h"
 #include "Web/StageHotspotController.h"
@@ -114,6 +120,11 @@ public:
   void showOnboardingModal();
   void showOnboardingTour();
   void showPluginManagerOverlay();
+  void showSoundLibraryOverlay();
+  void showSoundLibraryCloudWindow();
+  std::function<juce::String(const Fanfare::SoundInstrument &,
+                             const Fanfare::SoundLibraryPatch &)>
+  makeSoundLibraryLoadHandler();
   void onStartupSplashFinished();
   bool liveMode = false;
   void setLiveMode(bool on);
@@ -147,6 +158,8 @@ public:
   void showMidiFeedbackDialog();
   void showPrePerformanceChecklist(bool fromLiveMode = false);
   void showBackupKeyboardDialog();
+  void showStageSetupsDialog();
+  void applyStageSetup(const Fanfare::StageSetupProfile &setup);
   void showConfigOverlay();
   void setActiveMidiNoteLearner(juce::Component* learner) {
     activeMidiNoteLearner = learner;
@@ -246,6 +259,20 @@ private:
     void mouseDown(const juce::MouseEvent &e) override;
   } stripRulerBar;
 
+  struct AddStripColumn : public juce::Component, public juce::SettableTooltipClient {
+    MainComponent *owner = nullptr;
+    bool hovered = false;
+    void paint(juce::Graphics &g) override;
+    void mouseEnter(const juce::MouseEvent &) override { hovered = true; repaint(); }
+    void mouseExit(const juce::MouseEvent &) override { hovered = false; repaint(); }
+    void mouseUp(const juce::MouseEvent &e) override;
+  } addStripColumn;
+
+  static constexpr int kDefaultVisibleChannelStrips = 1;
+  static constexpr int kAddStripColumnWidth = 76;
+  int visibleChannelStrips = kDefaultVisibleChannelStrips;
+  void syncVisibleStripsToRig(bool shrinkUnused = false);
+
   juce::Component rackStripContainer;
   RackViewport rackViewport;
   juce::ScrollBar rackHScrollBar{false};
@@ -264,7 +291,50 @@ private:
   std::unique_ptr<FmSynthComponent> fmOverlay;
   std::unique_ptr<B3OrganComponent> b3Overlay;
   std::unique_ptr<EpPianoComponent> epOverlay;
+  std::unique_ptr<SoundFontComponent> soundFontOverlay;
   std::unique_ptr<Fanfare::PedalboardComponent> pedalboardOverlay;
+  juce::OwnedArray<Fanfare::FloatingInstrumentWindow> floatingInstrumentWindows;
+
+  void closeFloatingWindowFor(juce::Component* comp) {
+    if (comp == nullptr) return;
+    for (int i = floatingInstrumentWindows.size() - 1; i >= 0; --i) {
+      if (floatingInstrumentWindows[i]->getHostedComponent() == comp) {
+        floatingInstrumentWindows[i]->detachContent();
+        floatingInstrumentWindows.remove(i);
+      }
+    }
+  }
+
+  template <typename OverlayT>
+  void wirePopOutButton(const juce::String& title, std::unique_ptr<OverlayT>& overlayPtr) {
+    if (overlayPtr == nullptr) return;
+    auto* rawPtr = overlayPtr.get();
+    overlayPtr->onTogglePopOut = [this, title, &overlayPtr, rawPtr] {
+      if (overlayPtr == nullptr || overlayPtr.get() != rawPtr) return;
+      for (int i = floatingInstrumentWindows.size() - 1; i >= 0; --i) {
+        if (floatingInstrumentWindows[i]->getHostedComponent() == rawPtr) {
+          floatingInstrumentWindows[i]->detachContent();
+          floatingInstrumentWindows.remove(i);
+          rawPtr->setPoppedOut(false);
+          addAndMakeVisible(rawPtr);
+          rawPtr->setBounds(getLocalBounds().reduced(24));
+          rawPtr->toFront(true);
+          return;
+        }
+      }
+      auto screenRect = rawPtr->getScreenBounds();
+      if (screenRect.getWidth() < 760 || screenRect.getHeight() < 480)
+        screenRect = juce::Rectangle<int>(120, 80, 1280, 760);
+      rawPtr->setPoppedOut(true);
+      auto win = std::make_unique<Fanfare::FloatingInstrumentWindow>(
+          title, rawPtr, screenRect, [this, &overlayPtr, rawPtr] {
+            closeFloatingWindowFor(rawPtr);
+            if (overlayPtr.get() == rawPtr)
+              overlayPtr.reset();
+          });
+      floatingInstrumentWindows.add(win.release());
+    };
+  }
   std::unique_ptr<MasterWavRecorderModal> wavRecorderOverlay;
   std::unique_ptr<LoadingOverlay> loadingOverlay;
   std::unique_ptr<MissingPluginsToast> missingPluginsToast;
@@ -272,6 +342,11 @@ private:
   std::unique_ptr<EngineTuningModal> engineTuningModal;
   EngineTuningModal::Settings engineTuningSettings;
   bool hasExplicitPCoresSetting = false;
+
+  int lastAutoFitStripsWidth = -1;
+  bool autoFitResizeScheduled = false;
+  void scheduleAutoFitWindowWidth(int targetContentWidth);
+  bool hasDockedInstrumentOverlayOpen() const noexcept;
 
   void suppressGlitchDetectionForMs(int durationMs) noexcept;
   void showEngineTuningModal();
@@ -497,6 +572,8 @@ private:
   std::unique_ptr<Fanfare::OnboardingModal> onboardingOverlay;
   std::unique_ptr<Fanfare::CoachMarkOverlay> coachMarkOverlay;
   std::unique_ptr<Fanfare::PluginManagerOverlay> pluginManagerOverlay;
+  std::unique_ptr<Fanfare::SoundLibraryBrowser> soundLibraryOverlay;
+  std::unique_ptr<Fanfare::SoundLibraryCloudWindow> soundLibraryCloudWindow;
   std::unique_ptr<Fanfare::PluginPickerOverlay> pluginPickerOverlay;
   Fanfare::ToolRail toolRail;
   Fanfare::QueueTilesPanel queueTilesPanel;
@@ -590,6 +667,9 @@ private:
   // the message the instant it is set.
   juce::String heldSongStatus;
   juce::Time songStatusHoldUntil;
+  bool soundDlActive = false;
+  bool soundDlPrevActive = false;
+  float soundDlProgress = 0.0f;
   void showSongStatus(const juce::String &text) {
     heldSongStatus = text;
     songStatusHoldUntil = juce::Time::getCurrentTime() + juce::RelativeTime::seconds(5.0);
@@ -632,8 +712,15 @@ private:
       }
     }
 
+    const juce::String srcDevName = source ? source->getName() : juce::String();
+    bool didStageCondition = false;
+    const juce::MidiMessage conditionedMsg =
+        Fanfare::StageSetupManager::getInstance().conditionIncomingMidi(
+            srcDevName, incomingMsg, &didStageCondition);
     const juce::MidiMessage msg =
-        Fanfare::BackupKeyboardMap::getInstance().remapIncoming(incomingMsg);
+        didStageCondition
+            ? conditionedMsg
+            : Fanfare::BackupKeyboardMap::getInstance().remapIncoming(conditionedMsg);
 
     // Status-bar readout of the last playable event (see noteMidiStatus).
     noteMidiStatus(msg);

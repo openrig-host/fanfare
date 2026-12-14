@@ -116,6 +116,7 @@ juce::DynamicObject* writeMp3PlayerToObject(const Mp3PlayerSettings& mp3) {
 
 void readSlotMidiFilters(const juce::var& v, SongSlot& slot) {
     slot.velocityCurve = (float)(double)v.getProperty("velocityCurve", 0.0);
+    slot.velocityCurveMidX = (float)(double)v.getProperty("velocityCurveMidX", 0.5);
     slot.velocityMin = (int)v.getProperty("velocityMin", 1);
     slot.velocityMax = (int)v.getProperty("velocityMax", 127);
     slot.allowSustain = (bool)v.getProperty("allowSustain", true);
@@ -127,6 +128,7 @@ void readSlotMidiFilters(const juce::var& v, SongSlot& slot) {
 
 void writeSlotMidiFilters(juce::DynamicObject* st, const SongSlot& s) {
     st->setProperty("velocityCurve", (double)s.velocityCurve);
+    st->setProperty("velocityCurveMidX", (double)s.velocityCurveMidX);
     st->setProperty("velocityMin", s.velocityMin);
     st->setProperty("velocityMax", s.velocityMax);
     st->setProperty("allowSustain", s.allowSustain);
@@ -237,6 +239,8 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
             ps.b3State = v.getProperty("b3State", juce::var());
             ps.isEp = (bool)v.getProperty("isEp", false);
             ps.epState = v.getProperty("epState", juce::var());
+            ps.isSoundFont = (bool)v.getProperty("isSoundFont", false);
+            ps.soundFontState = v.getProperty("soundFontState", juce::var());
             ps.isPedalboard = (bool)v.getProperty("isPedalboard", false);
             ps.pedalboardState = v.getProperty("pedalboardState", juce::var());
         }
@@ -271,6 +275,8 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
             slot.inputStereo = (bool)cv.getProperty("inputStereo", i > 0);
             slot.aux1Send = (float)cv.getProperty("aux1", 0.0);
             slot.aux2Send = (float)cv.getProperty("aux2", 0.0);
+            slot.aux3Send = (float)cv.getProperty("aux3", 0.0);
+            slot.aux4Send = (float)cv.getProperty("aux4", 0.0);
             slot.iemOffset = (float)cv.getProperty("iemOffset", 1.0);
             slot.transposeOctaves = cv.getProperty("transposeOctaves", 0);
             slot.transposeSemitones = cv.getProperty("transposeSemitones", 0);
@@ -406,6 +412,8 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
                     st.fadersLinked = stv.getProperty("fadersLinked", true);
                     st.aux1Send = (float)stv.getProperty("aux1Send", 0.0);
                     st.aux2Send = (float)stv.getProperty("aux2Send", 0.0);
+                    st.aux3Send = (float)stv.getProperty("aux3Send", 0.0);
+                    st.aux4Send = (float)stv.getProperty("aux4Send", 0.0);
                     st.iemOffset = (float)stv.getProperty("iemOffset", 1.0);
                     st.transposeOctaves = stv.getProperty("transposeOctaves", 0);
                     st.transposeSemitones = stv.getProperty("transposeSemitones", 0);
@@ -511,6 +519,9 @@ juce::var RigSerializer::songToVar(const Song& song) {
         o->setProperty("isEp", ps.isEp);
         if (ps.epState.isObject())
             o->setProperty("epState", ps.epState);
+        o->setProperty("isSoundFont", ps.isSoundFont);
+        if (ps.soundFontState.isObject())
+            o->setProperty("soundFontState", ps.soundFontState);
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
@@ -550,6 +561,8 @@ juce::var RigSerializer::songToVar(const Song& song) {
         st->setProperty("inputStereo", s.inputStereo);
         st->setProperty("aux1", (double)s.aux1Send);
         st->setProperty("aux2", (double)s.aux2Send);
+        st->setProperty("aux3", (double)s.aux3Send);
+        st->setProperty("aux4", (double)s.aux4Send);
         st->setProperty("iemOffset", (double)s.iemOffset);
         st->setProperty("transposeOctaves", s.transposeOctaves);
         st->setProperty("transposeSemitones", s.transposeSemitones);
@@ -644,7 +657,7 @@ juce::var RigSerializer::songToVar(const Song& song) {
 
         juce::Array<juce::var> chainNodes;
         for (const auto& ps : s.chain) {
-            if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isPedalboard)
+            if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isPedalboard)
                 chainNodes.add(writePluginState(ps));
             else
                 chainNodes.add(juce::var());
@@ -675,6 +688,8 @@ juce::var RigSerializer::songToVar(const Song& song) {
             sso->setProperty("fadersLinked", ss.fadersLinked);
             sso->setProperty("aux1Send", (double)ss.aux1Send);
             sso->setProperty("aux2Send", (double)ss.aux2Send);
+            sso->setProperty("aux3Send", (double)ss.aux3Send);
+            sso->setProperty("aux4Send", (double)ss.aux4Send);
             sso->setProperty("iemOffset", (double)ss.iemOffset);
             sso->setProperty("transposeOctaves", ss.transposeOctaves);
             sso->setProperty("transposeSemitones", ss.transposeSemitones);
@@ -764,6 +779,9 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
         o->setProperty("isEp", ps.isEp);
         if (ps.epState.isObject())
             o->setProperty("epState", ps.epState);
+        o->setProperty("isSoundFont", ps.isSoundFont);
+        if (ps.soundFontState.isObject())
+            o->setProperty("soundFontState", ps.soundFontState);
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
@@ -784,6 +802,8 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
     st->setProperty("inputStereo", slot.inputStereo);
     st->setProperty("aux1", (double)slot.aux1Send);
     st->setProperty("aux2", (double)slot.aux2Send);
+    st->setProperty("aux3", (double)slot.aux3Send);
+    st->setProperty("aux4", (double)slot.aux4Send);
     st->setProperty("iemOffset", (double)slot.iemOffset);
     st->setProperty("transposeOctaves", slot.transposeOctaves);
     st->setProperty("transposeSemitones", slot.transposeSemitones);
@@ -877,7 +897,7 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
 
     juce::Array<juce::var> chainNodes;
     for (const auto& ps : slot.chain) {
-        if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isPedalboard)
+        if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isPedalboard)
             chainNodes.add(writePluginState(ps));
         else
             chainNodes.add(juce::var());
@@ -924,6 +944,8 @@ bool RigSerializer::parseStripVar(const juce::var& cv, SongSlot& outSlot) {
     outSlot.inputStereo = (bool)cv.getProperty("inputStereo", true);
     outSlot.aux1Send = (float)cv.getProperty("aux1", 0.0);
     outSlot.aux2Send = (float)cv.getProperty("aux2", 0.0);
+    outSlot.aux3Send = (float)cv.getProperty("aux3", 0.0);
+    outSlot.aux4Send = (float)cv.getProperty("aux4", 0.0);
     outSlot.iemOffset = (float)cv.getProperty("iemOffset", 1.0);
     outSlot.transposeOctaves = cv.getProperty("transposeOctaves", 0);
     outSlot.transposeSemitones = cv.getProperty("transposeSemitones", 0);
@@ -1051,6 +1073,8 @@ bool RigSerializer::parseStripVar(const juce::var& cv, SongSlot& outSlot) {
                 ps.b3State = pv.getProperty("b3State", juce::var());
                 ps.isEp = (bool)pv.getProperty("isEp", false);
                 ps.epState = pv.getProperty("epState", juce::var());
+                ps.isSoundFont = (bool)pv.getProperty("isSoundFont", false);
+                ps.soundFontState = pv.getProperty("soundFontState", juce::var());
                 ps.isPedalboard = (bool)pv.getProperty("isPedalboard", false);
                 ps.pedalboardState = pv.getProperty("pedalboardState", juce::var());
             }

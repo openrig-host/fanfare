@@ -3,18 +3,20 @@
 #include <JuceHeader.h>
 #include "SimpleArpeggiator.h"
 #include "OctaveHarmonizer.h"
+#include "ChordMapperComponent.h"
 #include "ButtonRoles.h"
 #include "HelpLauncher.h"
 #include "ThemeManager.h"
 #include "RackSlot.h"
+#include "FanfareThumbsBinaryData.h"
 
 class VelocityCurveGraph : public juce::Component,
                            public juce::SettableTooltipClient {
 public:
     explicit VelocityCurveGraph(RackSlot& s) : slot(s) {
         setRepaintsOnMouseActivity(true);
-        setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
-        setTooltip("Drag up/down to bow velocity curve. Drag left/right edges for Min/Max velocity. Double-click to reset.");
+        setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+        setTooltip("Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset.");
     }
 
     void paint(juce::Graphics& g) override {
@@ -39,16 +41,16 @@ public:
         g.drawLine(plot.getX(), plot.getBottom(), plot.getRight(), plot.getY(), 1.0f);
 
         const float curve = slot.getVelocityCurve();
+        const float midX = slot.getVelocityCurveMidX();
         const int vMin = slot.getVelocityMin();
         const int vMax = juce::jmax(vMin, slot.getVelocityMax());
-        const float expVal = std::pow(2.5f, -juce::jlimit(-1.0f, 1.0f, curve));
 
         juce::Path p;
         juce::Path fillP;
-        const int steps = 40;
+        const int steps = 48;
         for (int i = 0; i <= steps; ++i) {
             float x = (float)i / (float)steps;
-            float yNorm = std::pow(x, expVal);
+            float yNorm = RackSlot::evalVelocityCurve(x, curve, midX);
             float outNorm = ((float)vMin + yNorm * (float)(vMax - vMin)) / 127.0f;
             float px = plot.getX() + x * plot.getWidth();
             float py = plot.getBottom() - outNorm * plot.getHeight();
@@ -70,14 +72,15 @@ public:
         g.setColour(accent);
         g.strokePath(p, juce::PathStrokeType(2.2f));
 
-        // Center bow handle dot + Min/Max dots
-        float midOut = ((float)vMin + std::pow(0.5f, expVal) * (float)(vMax - vMin)) / 127.0f;
-        float mx = plot.getCentreX();
-        float my = plot.getBottom() - midOut * plot.getHeight();
+        // 2D movable knee handle dot + Min/Max dots
+        const float midYNorm = RackSlot::evalVelocityCurve(midX, curve, midX);
+        const float midOut = ((float)vMin + midYNorm * (float)(vMax - vMin)) / 127.0f;
+        const float mx = plot.getX() + midX * plot.getWidth();
+        const float my = plot.getBottom() - midOut * plot.getHeight();
         g.setColour(juce::Colours::white);
-        g.fillEllipse(mx - 4.0f, my - 4.0f, 8.0f, 8.0f);
+        g.fillEllipse(mx - 4.5f, my - 4.5f, 9.0f, 9.0f);
         g.setColour(accent);
-        g.drawEllipse(mx - 4.0f, my - 4.0f, 8.0f, 8.0f, 1.5f);
+        g.drawEllipse(mx - 4.5f, my - 4.5f, 9.0f, 9.0f, 1.6f);
 
         float minY = plot.getBottom() - ((float)vMin / 127.0f) * plot.getHeight();
         float maxY = plot.getBottom() - ((float)vMax / 127.0f) * plot.getHeight();
@@ -87,20 +90,33 @@ public:
 
         g.setColour(ThemeManager::get(Theme::Role::textDim));
         g.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 10.0f, juce::Font::plain));
-        juce::String label = (std::abs(curve) < 0.02f ? "LIN" : (curve > 0.0f ? ("+" + juce::String(curve, 2)) : juce::String(curve, 2)))
+        const bool isLin = std::abs(curve) < 0.02f && std::abs(midX - 0.5f) < 0.02f;
+        const int inKnee = juce::roundToInt(midX * 127.0f);
+        const int outKnee = juce::roundToInt(midOut * 127.0f);
+        juce::String label = (isLin ? juce::String("LIN")
+                                    : (juce::String(inKnee) + "->" + juce::String(outKnee)))
                            + "  [" + juce::String(vMin) + ".." + juce::String(vMax) + "]";
         g.drawText(label, plot.reduced(2.0f), juce::Justification::topLeft, false);
     }
 
+    void mouseMove(const juce::MouseEvent& e) override {
+        const float w = (float)getWidth();
+        if (e.x < w * 0.12f || e.x > w * 0.88f)
+            setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
+        else
+            setMouseCursor(juce::MouseCursor::DraggingHandCursor);
+    }
+
     void mouseDown(const juce::MouseEvent& e) override {
         float w = (float)getWidth();
-        if (e.x < w * 0.14f) dragMode = 1;
-        else if (e.x > w * 0.86f) dragMode = 2;
+        if (e.x < w * 0.12f) dragMode = 1;
+        else if (e.x > w * 0.88f) dragMode = 2;
         else dragMode = 0;
         dragStartY = (float)e.y;
-        dragStartCurve = slot.getVelocityCurve();
         dragStartMin = slot.getVelocityMin();
         dragStartMax = slot.getVelocityMax();
+        if (dragMode == 0)
+            updateMidPointFromMouse(e.position);
     }
 
     void mouseDrag(const juce::MouseEvent& e) override {
@@ -114,30 +130,45 @@ public:
             int nv = juce::jlimit(slot.getVelocityMin(), 127, dragStartMax + delta);
             slot.setVelocityMax(nv);
         } else {
-            float nc = juce::jlimit(-1.0f, 1.0f, dragStartCurve + ((dragStartY - (float)e.y) / (h * 0.45f)));
-            slot.setVelocityCurve(nc);
+            updateMidPointFromMouse(e.position);
         }
         repaint();
     }
 
     void mouseDoubleClick(const juce::MouseEvent&) override {
         slot.setVelocityCurve(0.0f);
+        slot.setVelocityCurveMidX(0.5f);
         slot.setVelocityMin(1);
         slot.setVelocityMax(127);
         repaint();
     }
 
 private:
+    void updateMidPointFromMouse(juce::Point<float> pos) {
+        auto plot = getLocalBounds().toFloat().reduced(8.0f);
+        if (plot.getWidth() < 10.0f || plot.getHeight() < 10.0f)
+            return;
+        const float nx = juce::jlimit(0.06f, 0.94f, (pos.x - plot.getX()) / plot.getWidth());
+        const float outNorm = juce::jlimit(0.0f, 1.0f, (plot.getBottom() - pos.y) / plot.getHeight());
+        const int vMin = slot.getVelocityMin();
+        const int vMax = juce::jmax(vMin + 1, slot.getVelocityMax());
+        const float yNorm = juce::jlimit(0.06f, 0.94f,
+            (outNorm * 127.0f - (float)vMin) / (float)(vMax - vMin));
+        const float nc = juce::jlimit(-1.0f, 1.0f, (yNorm - 0.5f) / 0.44f);
+        slot.setVelocityCurveMidX(nx);
+        slot.setVelocityCurve(nc);
+    }
+
     RackSlot& slot;
     int dragMode = 0;
     float dragStartY = 0.0f;
-    float dragStartCurve = 0.0f;
     int dragStartMin = 1;
     int dragStartMax = 127;
 };
 
 class MidiEffectsComponent : public juce::Component,
-                              public juce::Label::Listener {
+                              public juce::Label::Listener,
+                              private juce::Timer {
 public:
     MidiEffectsComponent(SimpleArpeggiator& arp, OctaveHarmonizer& harm,
                          const juce::StringArray& slotNames, int ownSlotIndex,
@@ -249,7 +280,12 @@ public:
         addAndMakeVisible(closeBtn);
         Fanfare::styleHelpButton(helpBtn, "#midi-effects", "Open the MIDI Effects & Harmonizer section of the User's Manual");
         addAndMakeVisible(helpBtn);
-        setSize(620, 410);
+        setSize(680, 480);
+        startTimerHz(15);
+    }
+
+    ~MidiEffectsComponent() override {
+        stopTimer();
     }
 
     void labelTextChanged(juce::Label* l) override {
@@ -338,7 +374,7 @@ private:
             lbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        octHeader.setText("OCTAVER & HARMONIZER", juce::dontSendNotification);
+        octHeader.setText("HARMONIZER & CHORD MAPPER", juce::dontSendNotification);
         octHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         octHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(octHeader);
@@ -357,6 +393,76 @@ private:
         };
         addAndMakeVisible(octEnableBtn);
 
+        // 3 clear mode tabs
+        const char* modeLabels[3] = { "OCTAVER", "SCALE HARMONY", "CHORD TRIGGER" };
+        const char* modeTips[3] = {
+            "Layer octave notes above or below what you play.",
+            "Automatically add 1 or 2 harmony notes in your song's key.",
+            "Press one key to play a custom chord (Ripchord-style)."
+        };
+        for (int i = 0; i < 3; ++i) {
+            auto* b = new juce::TextButton(modeLabels[i]);
+            b->setClickingTogglesState(true);
+            b->setRadioGroupId(42);
+            b->setTooltip(modeTips[i]);
+            int modeIdx = i;
+            b->onClick = [this, modeIdx] {
+                harmonizer.mode.store(modeIdx);
+                if (modeIdx != OctaveHarmonizer::ModeOctaver)
+                    harmonizer.africaMode.store(0);
+                harmonizer.needsFlush.store(true);
+                syncHarmModeUI();
+            };
+            harmModeBtns.add(b);
+            addAndMakeVisible(b);
+        }
+
+        // Quick Presets dropdown
+        harmPresetCombo.addItem("Quick Presets...", 1);
+        harmPresetCombo.addItem("Africa Part 1 (Parallel 4ths)", 2);
+        harmPresetCombo.addItem("Africa Part 2 (Exact Legacy Map)", 3);
+        harmPresetCombo.addItem("Africa: Play in C Split", 7);
+        harmPresetCombo.addItem("Octave + 5th Power Stack", 4);
+        harmPresetCombo.addItem("C Major Triads (1-Finger C3-C4)", 5);
+        harmPresetCombo.addItem("A Minor 7ths (1-Finger C3-C4)", 6);
+        harmPresetCombo.setSelectedId(1, juce::dontSendNotification);
+        harmPresetCombo.onChange = [this] {
+            const int id = harmPresetCombo.getSelectedId();
+            if (id <= 1) return;
+            harmonizer.enabled.store(true);
+            harmonizer.africaMode.store(0);
+            if (id == 2) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeScaleHarmony);
+                harmonizer.scaleRoot.store(9); // A
+                harmonizer.scaleType.store(OctaveHarmonizer::ScaleMajor);
+                harmonizer.voice1Spec.store(OctaveHarmonizer::fixedSemisSpec(-5));
+                harmonizer.voice2Spec.store(0);
+                harmonizer.muteOriginal.store(false);
+            } else if (id == 3) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateLegacyAfricaPart2(36, 96);
+            } else if (id == 7) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateLegacyPlayInCSplit(24, 96);
+            } else if (id == 4) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeScaleHarmony);
+                harmonizer.voice1Spec.store(OctaveHarmonizer::fixedSemisSpec(7));
+                harmonizer.voice2Spec.store(OctaveHarmonizer::fixedSemisSpec(12));
+                harmonizer.muteOriginal.store(false);
+            } else if (id == 5) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateScaleChords(0, OctaveHarmonizer::ScaleMajor, 48, 60, false);
+            } else if (id == 6) {
+                harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                harmonizer.populateScaleChords(9, OctaveHarmonizer::ScaleNaturalMinor, 48, 60, true);
+            }
+            harmonizer.needsFlush.store(true);
+            harmPresetCombo.setSelectedId(1, juce::dontSendNotification);
+            syncHarmModeUI();
+        };
+        addAndMakeVisible(harmPresetCombo);
+
+        // --- Mode 0: Octaver controls ---
         styleLabel(octUpLabel, "OCTAVES UP"); addAndMakeVisible(octUpLabel);
         octUpSlider.setRange(0, 3, 1);
         octUpSlider.setValue(harmonizer.octavesUp.load(), juce::dontSendNotification);
@@ -369,31 +475,125 @@ private:
         octDownSlider.onValueChange = [this] { harmonizer.octavesDown.store((int)octDownSlider.getValue()); harmonizer.needsFlush.store(true); };
         addAndMakeVisible(octDownSlider);
 
-        addAndMakeVisible(africaModeBtn);
-        int initialMode = harmonizer.africaMode.load();
-        auto getBtnText = [](int mode) -> juce::String {
-            if (mode == 1) return "AFRICA: PART 1";
-            if (mode == 2) return "AFRICA: PART 2";
-            if (mode == 3) return "PLAY IN C SPLIT";
-            return "AFRICA HARM: OFF";
+        // --- Mode 1: Scale Harmony controls ---
+        styleLabel(scaleKeyLabel, "SONG KEY & SCALE"); addAndMakeVisible(scaleKeyLabel);
+        for (int r = 0; r < 12; ++r)
+            scaleRootCombo.addItem(OctaveHarmonizer::rootName(r), r + 1);
+        scaleRootCombo.onChange = [this] {
+            harmonizer.scaleRoot.store(scaleRootCombo.getSelectedId() - 1);
+            harmonizer.needsFlush.store(true);
+            updateHarmPreview();
         };
-        africaModeBtn.setButtonText(getBtnText(initialMode));
-        africaModeBtn.setClickingTogglesState(false);
-        Fanfare::setButtonRole(africaModeBtn, initialMode > 0 ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
-        africaModeBtn.onClick = [this, getBtnText] {
-            int current = harmonizer.africaMode.load();
-            int next = (current + 1) % 4;
-            harmonizer.africaMode.store(next); harmonizer.needsFlush.store(true);
+        addAndMakeVisible(scaleRootCombo);
 
-            africaModeBtn.setButtonText(getBtnText(next));
-            Fanfare::setButtonRole(africaModeBtn, next > 0 ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
-            africaModeBtn.repaint();
+        for (int s = 0; s < OctaveHarmonizer::ScaleCount; ++s)
+            scaleTypeCombo.addItem(OctaveHarmonizer::scaleName(s), s + 1);
+        scaleTypeCombo.onChange = [this] {
+            harmonizer.scaleType.store(scaleTypeCombo.getSelectedId() - 1);
+            harmonizer.needsFlush.store(true);
+            updateHarmPreview();
         };
+        addAndMakeVisible(scaleTypeCombo);
 
-        octInfo.setText("Layers octave notes on top of what you play.\nReference-counted: no stuck notes if you\nplay the same note the software generates.", juce::dontSendNotification);
+        auto populateVoiceCombo = [](juce::ComboBox& cb) {
+            cb.addItem("Off", 1);
+            cb.addItem("3rd below (in key)", 2);
+            cb.addItem("4th below (in key)", 3);
+            cb.addItem("5th below (in key)", 4);
+            cb.addItem("6th below (in key)", 5);
+            cb.addItem("3rd above (in key)", 6);
+            cb.addItem("4th above (in key)", 7);
+            cb.addItem("5th above (in key)", 8);
+            cb.addItem("6th above (in key)", 9);
+            cb.addItem("Fixed -5 st (4th below)", 10);
+            cb.addItem("Fixed -7 st (5th below)", 11);
+            cb.addItem("Fixed -12 st (Octave down)", 12);
+            cb.addItem("Fixed +5 st (4th above)", 13);
+            cb.addItem("Fixed +7 st (5th above)", 14);
+            cb.addItem("Fixed +12 st (Octave up)", 15);
+        };
+        styleLabel(voice1Label, "VOICE 1"); addAndMakeVisible(voice1Label);
+        populateVoiceCombo(voice1Combo);
+        voice1Combo.onChange = [this] {
+            harmonizer.voice1Spec.store(voiceComboIdToSpec(voice1Combo.getSelectedId()));
+            harmonizer.needsFlush.store(true);
+            updateHarmPreview();
+        };
+        addAndMakeVisible(voice1Combo);
+
+        styleLabel(voice2Label, "VOICE 2"); addAndMakeVisible(voice2Label);
+        populateVoiceCombo(voice2Combo);
+        voice2Combo.onChange = [this] {
+            harmonizer.voice2Spec.store(voiceComboIdToSpec(voice2Combo.getSelectedId()));
+            harmonizer.needsFlush.store(true);
+            updateHarmPreview();
+        };
+        addAndMakeVisible(voice2Combo);
+
+        muteOrigBtn.setButtonText("MUTE ORIGINAL");
+        muteOrigBtn.setClickingTogglesState(true);
+        muteOrigBtn.setTooltip("Play only the generated harmony note(s), muting the note you press.");
+        muteOrigBtn.onClick = [this] {
+            bool m = muteOrigBtn.getToggleState();
+            harmonizer.muteOriginal.store(m);
+            harmonizer.needsFlush.store(true);
+            Fanfare::setButtonRole(muteOrigBtn, m ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+            muteOrigBtn.repaint();
+            updateHarmPreview();
+        };
+        addAndMakeVisible(muteOrigBtn);
+
+        copyToChordBtn.setButtonText("CUSTOMIZE PER KEY...");
+        copyToChordBtn.setTooltip("Copies this scale harmony into the Chord Trigger map so you can tweak individual keys.");
+        Fanfare::setButtonRole(copyToChordBtn, Fanfare::ButtonRole::Standard);
+        copyToChordBtn.onClick = [this] {
+            harmonizer.copyScaleHarmonyToChordMap(36, 84);
+            harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+            harmonizer.needsFlush.store(true);
+            syncHarmModeUI();
+            Fanfare::showChordMapperWindow(harmonizer, slotRef.getName(), [this] { syncHarmModeUI(); });
+        };
+        addAndMakeVisible(copyToChordBtn);
+
+        // --- Mode 2: Chord Trigger controls ---
+        openChordMapperBtn.setButtonText("OPEN CHORD MAPPER...");
+        openChordMapperBtn.setTooltip("Open the visual keyboard to record chords by playing them on your MIDI keyboard.");
+        Fanfare::setButtonRole(openChordMapperBtn, Fanfare::ButtonRole::Primary);
+        openChordMapperBtn.onClick = [this] {
+            Fanfare::showChordMapperWindow(harmonizer, slotRef.getName(), [this] { syncHarmModeUI(); });
+        };
+        addAndMakeVisible(openChordMapperBtn);
+
+        quickImportRpcBtn.setButtonText("IMPORT RIPCHORD (.rpc)");
+        quickImportRpcBtn.setTooltip("Import a standard Ripchord (.rpc) chord pack file.");
+        Fanfare::setButtonRole(quickImportRpcBtn, Fanfare::ButtonRole::Standard);
+        quickImportRpcBtn.onClick = [this] {
+            rpcChooser = std::make_unique<juce::FileChooser>(
+                "Import Ripchord Preset (.rpc)",
+                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory),
+                "*.rpc;*.xml");
+            rpcChooser->launchAsync(
+                juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                [this](const juce::FileChooser& fc) {
+                    const auto f = fc.getResult();
+                    if (!f.existsAsFile()) return;
+                    juce::String name;
+                    int count = 0;
+                    if (harmonizer.importRipchordXml(f.loadFileAsString(), name, count)) {
+                        harmonizer.enabled.store(true);
+                        harmonizer.mode.store(OctaveHarmonizer::ModeChordTrigger);
+                        harmonizer.needsFlush.store(true);
+                        syncHarmModeUI();
+                    }
+                });
+        };
+        addAndMakeVisible(quickImportRpcBtn);
+
         octInfo.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
         octInfo.setFont(juce::FontOptions(11.5f));
         addAndMakeVisible(octInfo);
+
+        syncHarmModeUI();
 
         velHeader.setText("VELOCITY CURVE & MIDI FILTERS", juce::dontSendNotification);
         velHeader.setFont(juce::FontOptions("Barlow Condensed", 12.5f, juce::Font::bold));
@@ -427,11 +627,157 @@ private:
                        [this](bool v) { slotRef.setAllowProgramChange(v); });
     }
 
+    static int voiceComboIdToSpec(int id) noexcept {
+        switch (id) {
+            case 2:  return -2;
+            case 3:  return -3;
+            case 4:  return -4;
+            case 5:  return -5;
+            case 6:  return +2;
+            case 7:  return +3;
+            case 8:  return +4;
+            case 9:  return +5;
+            case 10: return OctaveHarmonizer::fixedSemisSpec(-5);
+            case 11: return OctaveHarmonizer::fixedSemisSpec(-7);
+            case 12: return OctaveHarmonizer::fixedSemisSpec(-12);
+            case 13: return OctaveHarmonizer::fixedSemisSpec(+5);
+            case 14: return OctaveHarmonizer::fixedSemisSpec(+7);
+            case 15: return OctaveHarmonizer::fixedSemisSpec(+12);
+            default: return 0;
+        }
+    }
+
+    static int voiceSpecToComboId(int spec) noexcept {
+        if (spec == -2) return 2;
+        if (spec == -3) return 3;
+        if (spec == -4) return 4;
+        if (spec == -5) return 5;
+        if (spec == +2) return 6;
+        if (spec == +3) return 7;
+        if (spec == +4) return 8;
+        if (spec == +5) return 9;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(-5))  return 10;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(-7))  return 11;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(-12)) return 12;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(+5))  return 13;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(+7))  return 14;
+        if (spec == OctaveHarmonizer::fixedSemisSpec(+12)) return 15;
+        return 1;
+    }
+
+    void syncHarmModeUI() {
+        const bool on = harmonizer.enabled.load();
+        octEnableBtn.setToggleState(on, juce::dontSendNotification);
+        octEnableBtn.setButtonText(on ? "ON" : "OFF");
+        Fanfare::setButtonRole(octEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+        octEnableBtn.repaint();
+
+        const int m = harmonizer.mode.load();
+        for (int i = 0; i < harmModeBtns.size(); ++i) {
+            const bool active = (i == m);
+            harmModeBtns[i]->setToggleState(active, juce::dontSendNotification);
+            Fanfare::setButtonRole(*harmModeBtns[i], active ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+            harmModeBtns[i]->repaint();
+        }
+
+        const bool isOct   = (m == OctaveHarmonizer::ModeOctaver);
+        const bool isScale = (m == OctaveHarmonizer::ModeScaleHarmony);
+        const bool isChord = (m == OctaveHarmonizer::ModeChordTrigger);
+
+        octUpLabel.setVisible(isOct);
+        octUpSlider.setVisible(isOct);
+        octDownLabel.setVisible(isOct);
+        octDownSlider.setVisible(isOct);
+
+        scaleKeyLabel.setVisible(isScale);
+        scaleRootCombo.setVisible(isScale);
+        scaleTypeCombo.setVisible(isScale);
+        voice1Label.setVisible(isScale);
+        voice1Combo.setVisible(isScale);
+        voice2Label.setVisible(isScale);
+        voice2Combo.setVisible(isScale);
+        muteOrigBtn.setVisible(isScale);
+        copyToChordBtn.setVisible(isScale);
+
+        openChordMapperBtn.setVisible(isChord);
+        quickImportRpcBtn.setVisible(isChord);
+
+        scaleRootCombo.setSelectedId(juce::jlimit(0, 11, harmonizer.scaleRoot.load()) + 1, juce::dontSendNotification);
+        scaleTypeCombo.setSelectedId(juce::jlimit(0, (int)OctaveHarmonizer::ScaleCount - 1, harmonizer.scaleType.load()) + 1, juce::dontSendNotification);
+        voice1Combo.setSelectedId(voiceSpecToComboId(harmonizer.voice1Spec.load()), juce::dontSendNotification);
+        voice2Combo.setSelectedId(voiceSpecToComboId(harmonizer.voice2Spec.load()), juce::dontSendNotification);
+        const bool muted = harmonizer.muteOriginal.load();
+        muteOrigBtn.setToggleState(muted, juce::dontSendNotification);
+        Fanfare::setButtonRole(muteOrigBtn, muted ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+
+        updateHarmPreview();
+        resized();
+    }
+
+    void updateHarmPreview() {
+        const int m = harmonizer.mode.load();
+        if (m == OctaveHarmonizer::ModeOctaver) {
+            const int legacyAfrica = harmonizer.africaMode.load();
+            if (legacyAfrica > 0) {
+                octInfo.setText("Legacy Africa Mode " + juce::String(legacyAfrica)
+                                + " active from saved song. Switch to Scale Harmony for editable keys & intervals.",
+                                juce::dontSendNotification);
+            } else {
+                octInfo.setText("Layers octave notes above or below what you play.\nReference-counted so notes never stick.",
+                                juce::dontSendNotification);
+            }
+        } else if (m == OctaveHarmonizer::ModeScaleHarmony) {
+            const int lastN = harmonizer.getLastInputNote();
+            const int sampleNote = (lastN >= 0) ? lastN : (60 + harmonizer.scaleRoot.load());
+            const int h1 = OctaveHarmonizer::computeHarmonyNote(
+                sampleNote, harmonizer.scaleRoot.load(), harmonizer.scaleType.load(),
+                harmonizer.voice1Spec.load(), slotRef.getTransposeSemis());
+            const int h2 = OctaveHarmonizer::computeHarmonyNote(
+                sampleNote, harmonizer.scaleRoot.load(), harmonizer.scaleType.load(),
+                harmonizer.voice2Spec.load(), slotRef.getTransposeSemis());
+            juce::StringArray added;
+            if (h1 >= 0) added.add(OctaveHarmonizer::noteName(h1));
+            if (h2 >= 0 && h2 != h1) added.add(OctaveHarmonizer::noteName(h2));
+            if (added.isEmpty()) {
+                octInfo.setText("Pick Voice 1 or Voice 2 above to add automatic in-key harmony.",
+                                juce::dontSendNotification);
+            } else {
+                octInfo.setText(juce::String(lastN >= 0 ? "Live: " : "Example: ")
+                                + "Play " + OctaveHarmonizer::noteName(sampleNote)
+                                + (harmonizer.muteOriginal.load() ? " -> plays " : " -> adds ")
+                                + added.joinIntoString(" + "),
+                                juce::dontSendNotification);
+            }
+        } else {
+            const int cnt = harmonizer.getMappedTriggerCount();
+            if (cnt == 0) {
+                octInfo.setText("Press 1 key to play a full chord.\nClick 'Open Chord Mapper' to record chords by playing your keyboard.",
+                                juce::dontSendNotification);
+            } else {
+                octInfo.setText(juce::String(cnt) + " trigger key" + (cnt == 1 ? "" : "s")
+                                + " mapped. Open Chord Mapper to record, edit, or test keys.",
+                                juce::dontSendNotification);
+            }
+        }
+    }
+
+    void timerCallback() override {
+        if (harmonizer.mode.load() == OctaveHarmonizer::ModeScaleHarmony) {
+            const int n = harmonizer.getLastInputNote();
+            if (n != lastPreviewNote) {
+                lastPreviewNote = n;
+                updateHarmPreview();
+            }
+        }
+    }
+
 public:
     void paint(juce::Graphics& g) override {
+        const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+            FanfareThumbsData::header_midi_fx_jpg, FanfareThumbsData::header_midi_fx_jpgSize);
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44);
+            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
 
         // Divider between Transpose row and Arp/Octaver columns
         g.setColour(ThemeManager::get(Theme::Role::hairline));
@@ -493,27 +839,67 @@ public:
         for (int i = 0; i < arpPatternBtns.size(); ++i)
             arpPatternBtns[i]->setBounds(patRow.removeFromLeft(pw).reduced(2));
 
-        auto octRow = right.removeFromTop(28);
-        octHeader.setBounds(octRow.removeFromLeft(octRow.getWidth() - 60));
+        auto octRow = right.removeFromTop(26);
+        octHeader.setBounds(octRow.removeFromLeft(octRow.getWidth() - 56));
         octEnableBtn.setBounds(octRow.removeFromRight(50));
+        right.removeFromTop(5);
+
+        auto modeRow = right.removeFromTop(24);
+        int mw = modeRow.getWidth() / 3;
+        for (int i = 0; i < harmModeBtns.size(); ++i)
+            harmModeBtns[i]->setBounds((i < 2 ? modeRow.removeFromLeft(mw) : modeRow).reduced(1, 0));
+        right.removeFromTop(5);
+
+        harmPresetCombo.setBounds(right.removeFromTop(24).reduced(1, 0));
         right.removeFromTop(6);
-        auto octKnobRow = right.removeFromTop(80);
-        int okw = octKnobRow.getWidth() / 2;
-        auto ok1 = octKnobRow.removeFromLeft(okw).reduced(6);
-        octUpLabel.setBounds(ok1.removeFromTop(18)); octUpSlider.setBounds(ok1);
-        auto ok2 = octKnobRow.reduced(6);
-        octDownLabel.setBounds(ok2.removeFromTop(18)); octDownSlider.setBounds(ok2);
-        right.removeFromTop(4);
 
-        auto harmRow = right.removeFromTop(24);
-        africaModeBtn.setBounds(harmRow.reduced(10, 0));
-        right.removeFromTop(4);
+        // Reserve bottom of right column for Route Target + live info
+        auto targetArea = right.removeFromBottom(42);
+        harmonyTargetLabel.setBounds(targetArea.removeFromTop(16));
+        harmonyTargetCombo.setBounds(targetArea.removeFromTop(24).reduced(1, 0));
+        right.removeFromTop(2);
 
-        harmonyTargetLabel.setBounds(right.removeFromTop(16));
-        harmonyTargetCombo.setBounds(right.removeFromTop(24).reduced(2, 0));
-        right.removeFromTop(4);
+        const int curMode = harmonizer.mode.load();
+        if (curMode == OctaveHarmonizer::ModeOctaver) {
+            auto octKnobRow = right.removeFromTop(76);
+            int okw = octKnobRow.getWidth() / 2;
+            auto ok1 = octKnobRow.removeFromLeft(okw).reduced(4);
+            octUpLabel.setBounds(ok1.removeFromTop(16)); octUpSlider.setBounds(ok1);
+            auto ok2 = octKnobRow.reduced(4);
+            octDownLabel.setBounds(ok2.removeFromTop(16)); octDownSlider.setBounds(ok2);
+            octInfo.setBounds(right.reduced(2, 4));
+        } else if (curMode == OctaveHarmonizer::ModeScaleHarmony) {
+            scaleKeyLabel.setBounds(right.removeFromTop(15));
+            auto keyRow = right.removeFromTop(24);
+            scaleRootCombo.setBounds(keyRow.removeFromLeft(66));
+            keyRow.removeFromLeft(6);
+            scaleTypeCombo.setBounds(keyRow);
+            right.removeFromTop(5);
 
-        octInfo.setBounds(right);
+            auto v1Row = right.removeFromTop(24);
+            voice1Label.setBounds(v1Row.removeFromLeft(56));
+            voice1Combo.setBounds(v1Row);
+            right.removeFromTop(4);
+
+            auto v2Row = right.removeFromTop(24);
+            voice2Label.setBounds(v2Row.removeFromLeft(56));
+            voice2Combo.setBounds(v2Row);
+            right.removeFromTop(6);
+
+            auto btnRow = right.removeFromTop(24);
+            muteOrigBtn.setBounds(btnRow.removeFromLeft(btnRow.getWidth() / 2 - 3));
+            btnRow.removeFromLeft(6);
+            copyToChordBtn.setBounds(btnRow);
+            right.removeFromTop(4);
+
+            octInfo.setBounds(right.reduced(2, 0));
+        } else {
+            openChordMapperBtn.setBounds(right.removeFromTop(30).reduced(2, 0));
+            right.removeFromTop(6);
+            quickImportRpcBtn.setBounds(right.removeFromTop(26).reduced(2, 0));
+            right.removeFromTop(8);
+            octInfo.setBounds(right.reduced(2, 0));
+        }
 
         velHeader.setBounds(velSection.removeFromTop(20));
         velSection.removeFromTop(4);
@@ -554,8 +940,18 @@ private:
 
     juce::Label octHeader, octUpLabel, octDownLabel, octInfo;
     juce::TextButton octEnableBtn{"ON"};
+    juce::OwnedArray<juce::TextButton> harmModeBtns;
+    juce::ComboBox harmPresetCombo;
     juce::Slider octUpSlider, octDownSlider;
-    juce::TextButton africaModeBtn{"AFRICA HARM"};
+
+    juce::Label scaleKeyLabel, voice1Label, voice2Label;
+    juce::ComboBox scaleRootCombo, scaleTypeCombo, voice1Combo, voice2Combo;
+    juce::TextButton muteOrigBtn, copyToChordBtn;
+
+    juce::TextButton openChordMapperBtn, quickImportRpcBtn;
+    std::unique_ptr<juce::FileChooser> rpcChooser;
+    int lastPreviewNote = -1;
+
     juce::Label harmonyTargetLabel;
     juce::ComboBox harmonyTargetCombo;
 

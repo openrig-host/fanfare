@@ -20,8 +20,20 @@
 #include "MainComponent.h"
 #include "NoteRangeComponent.h"
 #include "RackSlotComponent.h"
+#include "SoundLibrary/SoundCategoryFxRecipe.h"
+#include "SoundLibrary/SoundLibraryUserPatches.h"
 #include "SaveHistory.h"
 #include "ThemeManager.h"
+
+namespace {
+constexpr const char *kAboutPhilosophyPrefix =
+    "Design decisions for this app are strictly guided by ";
+constexpr const char *kAboutPhilosophyLink =
+    "these UDL-adjacent design principles.";
+constexpr int kAboutWidth = 560;
+constexpr int kAboutHeight = 272;
+constexpr int kAboutInfoHeight = 136;
+} // namespace
 // Optional personal gig art. The file is deliberately gitignored - public
 // checkouts build without it and fall back to the committed OpenRig logo.
 #if defined(FANFARE_INCLUDE_LW_LOGO) && FANFARE_INCLUDE_LW_LOGO && __has_include("LastWaltzLogoData.h")
@@ -63,22 +75,24 @@ void MainComponent::showAboutDialog() {
     AboutCustomComponent() {
       infoLabel.setText(
           "Fanfare Live Performance Host  |  v" OPENRIG_VERSION_STRING "\n"
-          "The Sovereign Stage Engine for Keyboardists\n\n"
-          "Built for one job: getting you through a live set without a single "
-          "dropout, stuck note, or fumbled song switch.",
+          "A live keyboard rig for Windows. Free, and worth every penny.\n\n"
+          "A stage-ready live synth host and mixer for keyboardists: high-quality "
+          "built-in instruments, VST2/VST3/LV2/CLAP hosting, setlists, and fast "
+          "switching without the bloat.\n\n"
+          "Found a bug or have an idea for 2.0? Use the Help menu feedback box or "
+          "drop it in GitHub Discussions.",
           juce::dontSendNotification);
       infoLabel.setFont(juce::FontOptions(13.5f));
       infoLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(infoLabel);
 
       statementLabel.setText(
-          "Design decisions for this app are strictly guided by ",
-          juce::dontSendNotification);
+          kAboutPhilosophyPrefix, juce::dontSendNotification);
       statementLabel.setFont(juce::FontOptions(13.5f));
       statementLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(statementLabel);
 
-      linkButton.setButtonText("this philosophy.");
+      linkButton.setButtonText(kAboutPhilosophyLink);
       linkButton.setURL(
           juce::URL("https://youtu.be/WPc-VEqBPHI?si=H_G9lJGNPGONcPLP&t=108"));
       linkButton.setColour(juce::HyperlinkButton::textColourId,
@@ -87,9 +101,7 @@ void MainComponent::showAboutDialog() {
                          false, juce::Justification::topLeft);
       addAndMakeVisible(linkButton);
 
-      footerLabel.setText("No virtual patch cords. No node graphs. Just pure "
-                          "stage-tested horsepower.\n"
-                          "Poloshirt engine: msfa (Apache 2.0, (c) 2012 Google "
+      footerLabel.setText("Poloshirt engine: msfa (Apache 2.0, (c) 2012 Google "
                           "Inc.) as used in Dexed (GPL v3). See NOTICE.md.",
                           juce::dontSendNotification);
       footerLabel.setFont(juce::FontOptions(12.0f, juce::Font::italic));
@@ -106,17 +118,32 @@ void MainComponent::showAboutDialog() {
       feedbackBtn.onClick = [] { Fanfare::showFeatureRequestDialog(); };
       addAndMakeVisible(feedbackBtn);
 
-      setSize(470, 200);
+      contactLabel.setText("Bugs, suggestions, whatever: ",
+                           juce::dontSendNotification);
+      contactLabel.setFont(juce::FontOptions(12.5f));
+      contactLabel.setColour(juce::Label::textColourId,
+                             ThemeManager::get(Theme::Role::textDim));
+      contactLabel.setJustificationType(juce::Justification::centredLeft);
+      addAndMakeVisible(contactLabel);
+
+      emailButton.setButtonText("fanfare.vst@gmail.com");
+      emailButton.setURL(juce::URL("mailto:fanfare.vst@gmail.com"));
+      emailButton.setColour(juce::HyperlinkButton::textColourId,
+                            ThemeManager::get(Theme::Role::accent));
+      emailButton.setFont(juce::FontOptions(12.5f, juce::Font::underlined),
+                          false, juce::Justification::centredLeft);
+      addAndMakeVisible(emailButton);
+
+      setSize(kAboutWidth, kAboutHeight);
     }
 
     void resized() override {
       auto bounds = getLocalBounds();
-      infoLabel.setBounds(bounds.removeFromTop(75));
+      infoLabel.setBounds(bounds.removeFromTop(kAboutInfoHeight));
 
       auto lineBounds = bounds.removeFromTop(22);
       juce::Font font(juce::FontOptions(13.5f));
-      juce::String text =
-          "Design decisions for this app are strictly guided by ";
+      const juce::String text = kAboutPhilosophyPrefix;
 
       juce::GlyphArrangement ga1;
       ga1.addLineOfText(font, text, 0.0f, 0.0f);
@@ -126,7 +153,7 @@ void MainComponent::showAboutDialog() {
                                lineBounds.getHeight());
 
       juce::GlyphArrangement ga2;
-      ga2.addLineOfText(font, "this philosophy.", 0.0f, 0.0f);
+      ga2.addLineOfText(font, kAboutPhilosophyLink, 0.0f, 0.0f);
       int linkW =
           juce::roundToInt(ga2.getBoundingBox(0, -1, true).getWidth()) + 10;
       linkButton.setBounds(lineBounds.getX() + prefixW, lineBounds.getY() - 1,
@@ -136,6 +163,10 @@ void MainComponent::showAboutDialog() {
       footerLabel.setBounds(bounds.removeFromTop(34));
 
       bounds.removeFromTop(8);
+      auto contactRow = bounds.removeFromTop(22);
+      contactLabel.setBounds(contactRow.removeFromLeft(182));
+      emailButton.setBounds(contactRow);
+      bounds.removeFromTop(4);
       feedbackBtn.setBounds(bounds.removeFromTop(26));
     }
 
@@ -144,6 +175,8 @@ void MainComponent::showAboutDialog() {
     juce::Label statementLabel;
     juce::HyperlinkButton linkButton;
     juce::Label footerLabel;
+    juce::Label contactLabel;
+    juce::HyperlinkButton emailButton;
     juce::TextButton feedbackBtn;
   };
 
@@ -426,7 +459,7 @@ void MainComponent::showMissingPluginsWarning(
       int auxIdx = fe.key.fromFirstOccurrenceOf("A:", false, false)
                        .upToFirstOccurrenceOf(":", false, false)
                        .getIntValue();
-      info.location = (auxIdx == 0 ? "Aux 1 Return" : "Aux 2 Return");
+      info.location = "Aux " + juce::String(auxIdx + 1) + " Return";
     } else if (fe.key.startsWith("F:")) {
       info.location = "Master FOH";
     } else if (fe.key.startsWith("I:")) {
@@ -491,9 +524,9 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
       }
       if (midiEffectsOverlay) { midiEffectsOverlay.reset(); return true; }
       if (channelStripOverlay) { channelStripOverlay.reset(); return true; }
-      if (fmOverlay) { fmOverlay.reset(); return true; }
-      if (b3Overlay) { b3Overlay.reset(); return true; }
-      if (synthOverlay) { synthOverlay.reset(); return true; }
+      if (fmOverlay) { closeFloatingWindowFor(fmOverlay.get()); fmOverlay.reset(); return true; }
+      if (b3Overlay) { closeFloatingWindowFor(b3Overlay.get()); b3Overlay.reset(); return true; }
+      if (synthOverlay) { closeFloatingWindowFor(synthOverlay.get()); synthOverlay.reset(); return true; }
       return false;
     };
     if (closeTopOverlay()) {
@@ -686,11 +719,14 @@ enum MenuIds {
   miSettings,
   miNotepad = 300,
   miInspector,
+  miSoundLibrary,
   miRigDoctor,
   miRemote,
   miIemClick,
   miBackupKeyboard,
-  miPcIgnore,
+  miStageSetups,
+  miStageSetupSwitchBase = 600,
+  miPcIgnore = 700,
   miPcSwitch,
   miPcForward,
   miManual = 400,
@@ -850,6 +886,18 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     break;
   }
   case 2: // Rig
+    m.addItem(menuItem(miStageSetups, "Stage setups..."));
+    {
+      juce::PopupMenu setupsMenu;
+      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
+      const auto activeId = Fanfare::StageSetupManager::getInstance().getActiveSetupId();
+      for (int i = 0; i < (int)allSetups.size() && i < 64; ++i) {
+        setupsMenu.addItem(menuItem(miStageSetupSwitchBase + i, allSetups[(size_t)i].name, {},
+                                    allSetups[(size_t)i].id == activeId));
+      }
+      m.addSubMenu("Switch stage setup", setupsMenu);
+    }
+    m.addSeparator();
     m.addItem(menuItem(miAudio, "Audio & MIDI settings..."));
     m.addItem(menuItem(miBus, "Bus routing..."));
     m.addItem(menuItem(miControllerProfile, "Controller profile..."));
@@ -867,6 +915,7 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
   case 3: // Tools
     m.addItem(menuItem(miNotepad, "Gig notepad", "Ctrl+N"));
     m.addItem(menuItem(miInspector, "Resource inspector"));
+    m.addItem(menuItem(miSoundLibrary, "Sound library..."));
     m.addItem(menuItem(miRigDoctor, "Rig doctor (diagnose & repair)..."));
     m.addItem(menuItem(miRemote, "Tablet remote..."));
     m.addItem(menuItem(miIemClick, "IEM click / count-in...", {},
@@ -1057,6 +1106,9 @@ void MainComponent::menuItemSelected(int id, int) {
   case miInspector:
     showResourceInspectorModal();
     break;
+  case miSoundLibrary:
+    showSoundLibraryOverlay();
+    break;
   case miRigDoctor:
     showRigDoctorModal();
     break;
@@ -1068,6 +1120,9 @@ void MainComponent::menuItemSelected(int id, int) {
     break;
   case miBackupKeyboard:
     showBackupKeyboardDialog();
+    break;
+  case miStageSetups:
+    showStageSetupsDialog();
     break;
   case miChecklist:
     showPrePerformanceChecklist(false);
@@ -1120,6 +1175,14 @@ void MainComponent::menuItemSelected(int id, int) {
     showAboutDialog();
     break;
   default:
+    if (id >= miStageSetupSwitchBase && id < miStageSetupSwitchBase + 64) {
+      const int idx = id - miStageSetupSwitchBase;
+      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
+      if (idx >= 0 && idx < (int)allSetups.size()) {
+        Fanfare::StageSetupManager::getInstance().setActiveSetupById(allSetups[(size_t)idx].id);
+        applyStageSetup(allSetups[(size_t)idx]);
+      }
+    }
     break;
   }
 }
@@ -1195,19 +1258,20 @@ void MainComponent::showOnboardingModal() {
 void MainComponent::showOnboardingTour() {
   std::vector<Fanfare::CoachMarkOverlay::Tip> tips;
 
-  // Find the first visible strip inside the viewport so the yellow spotlight
-  // always lands on a real on-screen strip (never scrolled off-screen).
+  // Find the first visible non-Monitor instrument strip (skip index 0 = Monitor In
+  // and skip collapsed strips) so spotlights land on a real Strip 1.
   RackSlotComponent *visibleStrip = nullptr;
   const auto viewScreen = rackViewport.getScreenBounds();
-  for (auto *r : rackSlotComponents) {
-    if (r != nullptr && r->isVisible() &&
+  for (int idx = 1; idx < rackSlotComponents.size(); ++idx) {
+    auto *r = rackSlotComponents[idx];
+    if (r != nullptr && r->isVisible() && !r->getIsCollapsed() &&
         r->getScreenBounds().intersects(viewScreen)) {
       visibleStrip = r;
       break;
     }
   }
-  if (visibleStrip == nullptr && !rackSlotComponents.isEmpty())
-    visibleStrip = rackSlotComponents[0];
+  if (visibleStrip == nullptr && rackSlotComponents.size() > 1)
+    visibleStrip = rackSlotComponents[1];
 
   if (visibleStrip != nullptr) {
     auto ioRect = visibleStrip->getAudioIoBounds();
@@ -1227,8 +1291,18 @@ void MainComponent::showOnboardingTour() {
         {getLocalArea(visibleStrip, layersRect),
          "Choose or stack sounds here",
          "Click any + Add layer slot on a strip to load Fanfare's built-in "
-         "synths (Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray) or your "
-         "own VST3/AU plugins."});
+         "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray) "
+         "or your own VST3, VST2, CLAP, LV2 & AU plug-ins."});
+
+    auto quadraRect = visibleStrip->getQuadraButtonBounds();
+    if (!quadraRect.isEmpty()) {
+      tips.push_back(
+          {getLocalArea(visibleStrip, quadraRect),
+           "Quadra 4-Part Workstation",
+           "Click QUADRA to open Fanfare's built-in 4-part SoundFont/SFZ workstation "
+           "(pianos, horns, strings, splits & Studio FX). Right-click QUADRA anytime "
+           "to bypass or remove it from the strip."});
+    }
 
     auto dynRect = visibleStrip->getDynButtonBounds();
     if (dynRect.isEmpty())
@@ -1324,9 +1398,10 @@ void MainComponent::showPluginManagerOverlay() {
   pluginPickerOverlay.reset();
   pluginManagerOverlay = std::make_unique<Fanfare::PluginManagerOverlay>(
       engine,
-      [this] {
-        if (scanButton.onClick)
-          scanButton.onClick();
+      [this](bool quickScan) {
+        scanButton.setButtonText("SCANNING...");
+        scanButton.setEnabled(false);
+        engine.scanForPlugins(quickScan);
       },
       [this] {
         pluginManagerOverlay.reset();
@@ -1336,6 +1411,292 @@ void MainComponent::showPluginManagerOverlay() {
   addAndMakeVisible(pluginManagerOverlay.get());
   pluginManagerOverlay->setBounds(getLocalBounds());
   pluginManagerOverlay->toFront(true);
+}
+
+// Sound Library: the browser owns catalog, transfer and extraction; loading a
+// cached patch is the one thing it cannot do itself, so it hands the patch back
+// here and Fanfare parks it on the first free sampler pad of the rack.
+std::function<juce::String(const Fanfare::SoundInstrument &,
+                           const Fanfare::SoundLibraryPatch &)>
+MainComponent::makeSoundLibraryLoadHandler() {
+  return [this](const Fanfare::SoundInstrument &inst,
+                const Fanfare::SoundLibraryPatch &patch) -> juce::String {
+    // SoundFont banks (including compiled Roland S-Series SF2 patches) play
+    // through the built-in SoundFont chain slot (SoundFontEngine / tsf.h);
+    // the sampler pads remain as fallback for legacy WAV patches.
+    if (inst.isSoundFont() || patch.file.hasFileExtension(".sf2") || patch.file.hasFileExtension(".sfz")) {
+      int targetSlot = -1;
+      int targetChain = -1;
+      for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
+        auto *slot = engine.getSlot(s);
+        if (slot == nullptr)
+          continue;
+        // A strip already playing this exact bank AND preset is reused; a
+        // different preset of the same bank layers into a free chain slot.
+        for (int c = 0; c < RackSlot::kMaxChainSlots; ++c)
+          if (slot->isChainSlotSoundFont(c) &&
+              slot->getSoundFont(c).loadedFile() == patch.file &&
+              slot->getSoundFont(c).bank.load() == inst.bankIndex &&
+              slot->getSoundFont(c).preset.load() == inst.presetIndex) {
+            targetSlot = s;
+            targetChain = c;
+            break;
+          }
+      }
+      for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
+        auto *slot = engine.getSlot(s);
+        if (slot == nullptr)
+          continue;
+        for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+          if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
+              !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
+              !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
+              !slot->isChainSlotPedalboard(c)) {
+            targetSlot = s;
+            targetChain = c;
+            break;
+          }
+        }
+      }
+      if (targetChain < 0) {
+        // No free chain slot: replace a chain already holding this bank (a
+        // different preset) before stomping unrelated content.
+        for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
+          auto *slot = engine.getSlot(s);
+          if (slot == nullptr)
+            continue;
+          for (int c = 0; c < RackSlot::kMaxChainSlots; ++c)
+            if (slot->isChainSlotSoundFont(c) &&
+                slot->getSoundFont(c).loadedFile() == patch.file) {
+              targetSlot = s;
+              targetChain = c;
+              break;
+            }
+        }
+      }
+      if (targetChain < 0) {
+        targetSlot = 0;
+        targetChain = 0;
+      }
+      auto *slot = engine.getSlot(targetSlot);
+      if (slot == nullptr)
+        return {};
+
+      // Heap-allocated: juce::var takes ownership of DynamicObject pointers.
+      auto *sfState = new juce::DynamicObject();
+      sfState->setProperty("path", patch.file.getFullPathName());
+      sfState->setProperty("bank", inst.bankIndex);
+      sfState->setProperty("preset", inst.presetIndex);
+      slot->setChainSlotSoundFont(targetChain, true, juce::var(sfState));
+      slot->getSoundFont(targetChain).resetMacrosToDefault();
+      auto &strip = slot->getStrip();
+      strip.irEnabled.store(false, std::memory_order_relaxed);
+      strip.reverbEnabled.store(false, std::memory_order_relaxed);
+      strip.chorusEnabled.store(false, std::memory_order_relaxed);
+      slot->refreshAutoNameIfSoleInstrument();
+      return "Loaded " + patch.displayName + " into Slot " +
+             juce::String(targetSlot + 1) + " / CHAIN " +
+             juce::String(targetChain + 1);
+    }
+
+    int targetSlot = -1;
+    int targetPad = -1;
+    for (int s = 0; s < engine.getNumSlots() && targetPad < 0; ++s) {
+      auto *slot = engine.getSlot(s);
+      if (slot == nullptr)
+        continue;
+      for (int pad = 0; pad < 8; ++pad) {
+        if (slot->getSampler().getSlotConfig(pad).wavPath.isEmpty()) {
+          targetSlot = s;
+          targetPad = pad;
+          break;
+        }
+      }
+    }
+    if (targetPad < 0) {
+      // Every pad is taken: reuse the first one rather than failing.
+      targetSlot = 0;
+      targetPad = 0;
+    }
+
+    auto *slot = engine.getSlot(targetSlot);
+    if (slot == nullptr)
+      return {};
+
+    auto cfg = slot->getSampler().getSlotConfig(targetPad);
+    cfg.wavPath = patch.file.getFullPathName();
+    cfg.rootNote = juce::jlimit(0, 127, patch.rootNote);
+    cfg.keyLow = 0;
+    cfg.keyHigh = 127;
+    cfg.isLooping = patch.hasLoop;
+    cfg.startRatio = 0.0f;
+    cfg.endRatio = 1.0f;
+    cfg.volume = 1.0f;
+    slot->getSampler().setSlotConfig(targetPad, cfg);
+    slot->getSampler().enabled.store(true);
+    Fanfare::applyCategoryFxRecipe(*slot, inst.category);
+
+    return "Loaded " + patch.displayName + " into Slot " +
+           juce::String(targetSlot + 1) + " / Pad " + juce::String(targetPad + 1);
+  };
+}
+
+void MainComponent::showSoundLibraryCloudWindow() {
+  if (soundLibraryCloudWindow != nullptr) {
+    soundLibraryCloudWindow->refreshCatalog();
+    soundLibraryCloudWindow->toFront(true);
+    return;
+  }
+
+  Fanfare::SoundLibraryBrowser::Actions cloudActions;
+  cloudActions.onLoadPatch = makeSoundLibraryLoadHandler();
+  soundLibraryCloudWindow = std::make_unique<Fanfare::SoundLibraryCloudWindow>(
+      std::move(cloudActions), [this] {
+        soundLibraryCloudWindow.reset();
+        if (soundLibraryOverlay != nullptr)
+          soundLibraryOverlay->refreshLibrary();
+        if (soundFontOverlay != nullptr)
+          soundFontOverlay->refreshEmbeddedLibrary();
+      });
+}
+
+void MainComponent::showSoundLibraryOverlay() {
+  if (soundFontOverlay != nullptr) {
+    soundFontOverlay->refreshEmbeddedLibrary();
+    soundFontOverlay->toFront(true);
+    return;
+  }
+
+  // Prefer opening the unified Player + Full Library inside an existing
+  // SoundFont slot (or the first free chain slot) so library browsing and
+  // synth shaping live in one unified workspace.
+  RackSlot *targetSlotPtr = nullptr;
+  int targetChain = -1;
+  for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
+    if (auto *slot = engine.getSlot(s)) {
+      for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+        if (slot->isChainSlotSoundFont(c)) {
+          targetSlotPtr = slot;
+          targetChain = c;
+          break;
+        }
+      }
+    }
+  }
+  if (targetChain < 0) {
+    for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
+      if (auto *slot = engine.getSlot(s)) {
+        for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+          if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
+              !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
+              !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
+              !slot->isChainSlotPedalboard(c)) {
+            slot->setChainSlotSoundFont(c, true);
+            slot->refreshAutoNameIfSoleInstrument();
+            targetSlotPtr = slot;
+            targetChain = c;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  if (targetSlotPtr != nullptr && targetChain >= 0) {
+    closeFloatingWindowFor(soundFontOverlay.get());
+    soundFontOverlay.reset(new SoundFontComponent(
+        *targetSlotPtr,
+        [this] {
+          closeFloatingWindowFor(soundFontOverlay.get());
+          soundFontOverlay.reset();
+          resized();
+        },
+        targetChain));
+    addAndMakeVisible(soundFontOverlay.get());
+    wirePopOutButton("Quadra - " + targetSlotPtr->getName(), soundFontOverlay);
+    soundFontOverlay->setLibraryCallbacks(
+        [this] {
+          if (soundFontOverlay != nullptr)
+            soundFontOverlay->refreshEmbeddedLibrary();
+        },
+        [this] { showSoundLibraryCloudWindow(); });
+    soundFontOverlay->updateForHostBounds(getLocalBounds());
+    soundFontOverlay->toFront(true);
+    return;
+  }
+
+  if (!soundLibraryOverlay) {
+    Fanfare::SoundLibraryBrowser::Actions a;
+
+    a.onClose = [this] {
+      soundLibraryOverlay.reset();
+      resized();
+      repaint();
+    };
+
+    a.onOpenCloudCatalog = [this] { showSoundLibraryCloudWindow(); };
+    a.onLoadPatch = makeSoundLibraryLoadHandler();
+    a.onLoadUserPatch = [this](const Fanfare::UserSoundPatch &up) -> juce::String {
+      const juce::File sf2File(up.sf2Path);
+      if (!sf2File.existsAsFile())
+        return {};
+      int targetSlot = 0;
+      int targetChain = 0;
+      bool found = false;
+      for (int s = 0; s < engine.getNumSlots() && !found; ++s) {
+        if (auto *slot = engine.getSlot(s)) {
+          for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+            if (slot->isChainSlotSoundFont(c)) {
+              targetSlot = s;
+              targetChain = c;
+              found = true;
+              break;
+            }
+          }
+        }
+      }
+      auto *slot = engine.getSlot(targetSlot);
+      if (slot == nullptr)
+        return {};
+      auto *sfState = new juce::DynamicObject();
+      sfState->setProperty("path", sf2File.getFullPathName());
+      sfState->setProperty("bank", up.bank);
+      sfState->setProperty("preset", up.preset);
+      sfState->setProperty("attack", up.attack);
+      sfState->setProperty("decay", up.decay);
+      sfState->setProperty("sustain", up.sustain);
+      sfState->setProperty("release", up.release);
+      sfState->setProperty("cutoff", up.cutoff);
+      sfState->setProperty("resonance", up.resonance);
+      sfState->setProperty("chorusMix", up.chorusMix);
+      sfState->setProperty("reverbMix", up.reverbMix);
+      sfState->setProperty("reverbSize", up.reverbSize);
+      sfState->setProperty("tuning", up.tuning);
+      sfState->setProperty("gain", up.gain);
+      slot->setChainSlotSoundFont(targetChain, true, juce::var(sfState));
+      auto &strip = slot->getStrip();
+      strip.irEnabled.store(false, std::memory_order_relaxed);
+      strip.reverbEnabled.store(false, std::memory_order_relaxed);
+      strip.chorusEnabled.store(false, std::memory_order_relaxed);
+      slot->refreshAutoNameIfSoleInstrument();
+      return "Loaded " + up.name + " into Slot " +
+             juce::String(targetSlot + 1) + " / CHAIN " +
+             juce::String(targetChain + 1);
+    };
+
+    soundLibraryOverlay =
+        std::make_unique<Fanfare::SoundLibraryBrowser>(
+            std::move(a), Fanfare::SoundLibraryBrowser::Mode::LocalLibrary);
+    addAndMakeVisible(soundLibraryOverlay.get());
+  } else {
+    soundLibraryOverlay->refreshLibrary();
+  }
+
+  soundLibraryOverlay->setBounds(getLocalBounds());
+  soundLibraryOverlay->toFront(true);
+  soundLibraryOverlay->grabKeyboardFocus();
 }
 
 void MainComponent::showClickPopover() {
@@ -1965,4 +2326,99 @@ void MainComponent::showBackupKeyboardDialog() {
       std::unique_ptr<juce::Component>(comp),
       getScreenBounds().removeFromTop(36).withWidth(260),
       this);
+}
+
+void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
+  refreshSlotMidiDeviceRouting();
+
+  juce::String toast = "Stage Setup: " + setup.name;
+
+  if (setup.audio.includeAudio && setup.audio.outputDeviceName.isNotEmpty()) {
+    bool found = false;
+    for (auto *type : deviceManager.getAvailableDeviceTypes()) {
+      if (type->getTypeName() == setup.audio.deviceTypeName) {
+        type->scanForDevices();
+        const auto outs = type->getDeviceNames(false);
+        if (outs.contains(setup.audio.outputDeviceName))
+          found = true;
+        break;
+      }
+    }
+
+    if (found) {
+      if (setup.audio.deviceTypeName.isNotEmpty())
+        deviceManager.setCurrentAudioDeviceType(setup.audio.deviceTypeName, true);
+
+      auto as = deviceManager.getAudioDeviceSetup();
+      as.outputDeviceName = setup.audio.outputDeviceName;
+      as.inputDeviceName = setup.audio.inputDeviceName;
+      if (setup.audio.sampleRate > 0.0)
+        as.sampleRate = setup.audio.sampleRate;
+      if (setup.audio.bufferSize > 0)
+        as.bufferSize = setup.audio.bufferSize;
+      if (setup.audio.outputChannelsBitString.isNotEmpty()) {
+        as.outputChannels.parseString(setup.audio.outputChannelsBitString, 2);
+        as.useDefaultOutputChannels = false;
+      }
+      if (setup.audio.inputChannelsBitString.isNotEmpty()) {
+        as.inputChannels.parseString(setup.audio.inputChannelsBitString, 2);
+        as.useDefaultInputChannels = false;
+      }
+
+      const auto err = deviceManager.setAudioDeviceSetup(as, true);
+      if (err.isEmpty()) {
+        engine.setFohOutputOffset(setup.audio.fohOutputOffset);
+        engine.setIemOutputOffset(setup.audio.iemOutputOffset);
+        captureDesiredAudioSetup();
+        saveAudioSettings();
+        toast += " (Audio: " + setup.audio.outputDeviceName + ")";
+      } else {
+        toast += " (Audio switch error: " + err + ")";
+      }
+    } else {
+      toast += " (MIDI switched; audio '" + setup.audio.outputDeviceName + "' unplugged)";
+    }
+  }
+
+  showSongStatus(toast);
+}
+
+void MainComponent::showStageSetupsDialog() {
+  Fanfare::StageSetupModalComponent::Callbacks cbs;
+
+  cbs.captureCurrentAudio = [this]() -> Fanfare::AudioSetupSnapshot {
+    Fanfare::AudioSetupSnapshot snap;
+    snap.includeAudio = true;
+    snap.deviceTypeName = deviceManager.getCurrentAudioDeviceType();
+    const auto as = deviceManager.getAudioDeviceSetup();
+    snap.outputDeviceName = as.outputDeviceName;
+    snap.inputDeviceName = as.inputDeviceName;
+    snap.sampleRate = as.sampleRate > 0.0 ? as.sampleRate : 48000.0;
+    snap.bufferSize = as.bufferSize > 0 ? as.bufferSize : 128;
+    snap.inputChannelsBitString = as.inputChannels.toString(2);
+    snap.outputChannelsBitString = as.outputChannels.toString(2);
+    snap.fohOutputOffset = engine.getFohOutputOffset();
+    snap.iemOutputOffset = engine.getIemOutputOffset();
+    return snap;
+  };
+
+  cbs.isAudioDeviceAvailable = [this](const juce::String &devType,
+                                      const juce::String &outName) -> bool {
+    if (outName.isEmpty())
+      return false;
+    for (auto *type : deviceManager.getAvailableDeviceTypes()) {
+      if (devType.isEmpty() || type->getTypeName() == devType) {
+        type->scanForDevices();
+        if (type->getDeviceNames(false).contains(outName))
+          return true;
+      }
+    }
+    return false;
+  };
+
+  cbs.activateSetup = [this](const Fanfare::StageSetupProfile &setup) {
+    applyStageSetup(setup);
+  };
+
+  Fanfare::showStageSetupsWindow(std::move(cbs));
 }

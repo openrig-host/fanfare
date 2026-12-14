@@ -121,19 +121,36 @@ inline void applyArp(SimpleArpeggiator& arp, const ArpParams& a) {
 inline HarmParams captureHarm(const OctaveHarmonizer& harm) {
     HarmParams h;
     h.enabled = harm.enabled.load();
+    h.mode = harm.mode.load();
     h.octavesUp = harm.octavesUp.load();
     h.octavesDown = harm.octavesDown.load();
     h.africaMode = harm.africaMode.load();
     h.harmonyTargetSlot = harm.harmonyTargetSlot.load();
+    h.scaleRoot = harm.scaleRoot.load();
+    h.scaleType = harm.scaleType.load();
+    h.voice1Spec = harm.voice1Spec.load();
+    h.voice2Spec = harm.voice2Spec.load();
+    h.muteOriginal = harm.muteOriginal.load();
+    h.unmappedPassThrough = harm.unmappedPassThrough.load();
+    h.chordMap = harm.serializeChordMap();
     return h;
 }
 
 inline void applyHarm(OctaveHarmonizer& harm, const HarmParams& h) {
     harm.enabled.store(h.enabled);
+    harm.mode.store(h.mode);
     harm.octavesUp.store(h.octavesUp);
     harm.octavesDown.store(h.octavesDown);
     harm.africaMode.store(h.africaMode);
     harm.harmonyTargetSlot.store(h.harmonyTargetSlot);
+    harm.scaleRoot.store(h.scaleRoot);
+    harm.scaleType.store(h.scaleType);
+    harm.voice1Spec.store(h.voice1Spec);
+    harm.voice2Spec.store(h.voice2Spec);
+    harm.muteOriginal.store(h.muteOriginal);
+    harm.unmappedPassThrough.store(h.unmappedPassThrough);
+    harm.deserializeChordMap(h.chordMap);
+    harm.needsFlush.store(true);
 }
 
 } // namespace Fanfare

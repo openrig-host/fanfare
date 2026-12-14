@@ -47,6 +47,12 @@ struct PluginState {
     bool isEp = false;
     juce::var epState;
 
+    // Built-in SoundFont 2 (tsf.h) instance in this chain slot (0..2). The
+    // state var carries {path, bank, preset, attack, decay, sustain, release,
+    // cutoff, resonance, tuning, gain}.
+    bool isSoundFont = false;
+    juce::var soundFontState;
+
     // Built-in 12-slot Pedalboard FX chain
     bool isPedalboard = false;
     juce::var pedalboardState;
@@ -145,10 +151,13 @@ struct SongSlot {
     bool inputStereo = false;
     float aux1Send = 0.0f;
     float aux2Send = 0.0f;
+    float aux3Send = 0.0f;
+    float aux4Send = 0.0f;
     float iemOffset = 1.0f;
     int transposeOctaves = 0;
     int transposeSemitones = 0;
     float velocityCurve = 0.0f;
+    float velocityCurveMidX = 0.5f;
     int velocityMin = 1;
     int velocityMax = 127;
     bool allowSustain = true;

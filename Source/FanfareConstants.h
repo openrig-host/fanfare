@@ -65,7 +65,7 @@ constexpr int kDefaultIemOutputOffset = 2; // Channels 3+4
 constexpr int kDefaultWindowWidth = 1240;
 constexpr int kDefaultWindowHeight = 760;
 constexpr int kTimerIntervalMs = 50;
-constexpr int kMeterSegments = 16;
+constexpr int kMeterSegments = 48;
 
 // --- MIDI Configuration ---
 constexpr int kDefaultMidiChannel = 1;
@@ -312,6 +312,11 @@ inline juce::File getBackupsDirectory() {
 }
 inline juce::File getSettingsDirectory() {
     return getAppDirectory().getChildFile("settings");
+}
+// Permanent Sound Library archive cache: downloaded .sf2 / .zip payloads live
+// here, keyed by source URL (not per patch), until the user deletes them.
+inline juce::File getSoundLibraryCacheDirectory() {
+    return getAppDirectory().getChildFile("sound_library");
 }
 
 } // namespace FanfareConstants

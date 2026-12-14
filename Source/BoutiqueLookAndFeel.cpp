@@ -105,10 +105,12 @@ void BoutiqueLookAndFeel::drawSegmentedMeterBar(juce::Graphics& g,
   if (barArea.getWidth() <= 0.5f || barArea.getHeight() <= 2.0f || numSegments < 2)
     return;
 
-  const float gap = 1.5f;
+  const float gap = (barArea.getHeight() < (float)numSegments * 2.5f) ? 0.5f : 1.0f;
   const float segH = juce::jmax(1.0f, (barArea.getHeight() - (numSegments - 1) * gap) / (float)numSegments);
   const float clamped = juce::jlimit(0.0f, 1.0f, levelNormalized);
-  const int activeSegs = (int)std::round(clamped * (float)numSegments);
+  const float exactSegs = clamped * (float)numSegments;
+  const int fullSegs = (int)std::floor(exactSegs);
+  const float topFrac = exactSegs - (float)fullSegs;
   const auto unlitBase = ThemeManager::get(Theme::Role::bypassed).withAlpha(0.28f);
 
   for (int i = 0; i < numSegments; ++i) {
@@ -118,13 +120,18 @@ void BoutiqueLookAndFeel::drawSegmentedMeterBar(juce::Graphics& g,
     // Anchored to scale top: green 0..62%, gold 62..86%, red 86..100%
     float pos = (float)i / (float)(numSegments - 1);
     juce::Colour zoneCol = (pos < 0.62f) ? lowCol : ((pos < 0.86f) ? midCol : highCol);
+    const auto dimCol = unlitBase.interpolatedWith(zoneCol, 0.10f);
 
-    if (i < activeSegs) {
+    if (i < fullSegs) {
       g.setColour(zoneCol);
+      g.fillRoundedRectangle(segRect, 0.8f);
+    } else if (i == fullSegs && topFrac > 0.02f) {
+      g.setColour(dimCol.interpolatedWith(zoneCol, topFrac));
+      g.fillRoundedRectangle(segRect, 0.8f);
     } else {
-      g.setColour(unlitBase.interpolatedWith(zoneCol, 0.10f));
+      g.setColour(dimCol);
+      g.fillRoundedRectangle(segRect, 0.8f);
     }
-    g.fillRect(segRect);
   }
 }
 

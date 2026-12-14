@@ -11,6 +11,8 @@
 #include "StarterSetData.h"
 #include "RigLibrary.h"
 #include "SetlistManager.h"
+#include "SoundLibrary/SoundLibraryCatalog.h"
+#include "SoundLibrary/SoundLibraryDownloader.h"
 #include "ThemeManager.h"
 
 namespace Fanfare {
@@ -293,7 +295,7 @@ private:
 // Two-panel First-Run Onboarding Wizard:
 //   Left 1/3: Impressionistic stage artwork per step
 //   Right 2/3: Audio/MIDI/Keyboard setup, optional VST scan, 3-song starter set
-class OnboardingModal : public juce::Component {
+class OnboardingModal : public juce::Component, private juce::Timer {
 public:
   struct Actions {
     std::function<void()> onScanPlugins;
@@ -357,6 +359,11 @@ public:
     useBuiltInBtn.onClick = [this] { setStep(2); };
     addChildComponent(useBuiltInBtn);
 
+    quadraStarterBtn.setButtonText("Choose Folder & Download Quadra 2-Pack (~2 GB)...");
+    setButtonRole(quadraStarterBtn, ButtonRole::Primary);
+    quadraStarterBtn.onClick = [this] { promptQuadraStarterDownload(); };
+    addChildComponent(quadraStarterBtn);
+
     // Step 3 controls
     includeDemoSetToggle.setButtonText("Load this demo setlist (remove anytime via Help -> Clear starter set)");
     includeDemoSetToggle.setToggleState(true, juce::dontSendNotification);
@@ -404,6 +411,8 @@ public:
 
     setStep(0);
   }
+
+  ~OnboardingModal() override { stopTimer(); }
 
   void paint(juce::Graphics &g) override {
     const auto &t = ThemeManager::getInstance().active();
@@ -460,7 +469,7 @@ public:
     g.setFont(BoutiqueLookAndFeel::uiFont(21.0f, true));
     const char *titles[3] = {
         "Connect your audio & MIDI",
-        "Use built-in synths or scan VST3s",
+        "Use built-in synths or scan plug-ins",
         "Play right away with 3 starter songs"};
     g.drawText(titles[step], right.removeFromTop(28),
                juce::Justification::centredLeft);
@@ -472,15 +481,56 @@ public:
         "Pick your audio interface (ASIO/CoreAudio) and enable your MIDI "
         "controller below. Optionally select your keyboard so knobs and B3 "
         "drawbars map automatically.",
-        "You don't need third-party plugins to play - you can use Fanfare's "
-        "built-in instruments (Doo-B Organ, HotelBar EP, Poloshirt FM, "
-        "Hairspray) to get started, or scan your plug-in folder now.",
+        "You don't need third-party plugins to play - Fanfare includes built-in "
+        "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray), "
+#if JUCE_MAC
+        "or you can scan your VST3, VST2, CLAP, LV2 & AU plug-ins now.",
+#else
+        "or you can scan your VST3, VST2, CLAP & LV2 plug-ins now.",
+#endif
         "This is a simple setlist to show how it works using Fanfare's "
         "built-in instruments (optional):"};
     g.drawFittedText(subtitles[step], right.removeFromTop(54),
                      juce::Justification::topLeft, 3);
 
-    if (step == 2) {
+    if (step == 1) {
+      right.removeFromTop(10);
+      auto box = right.removeFromTop(148);
+      g.setColour(t.sunken);
+      g.fillRoundedRectangle(box.toFloat(), 8.0f);
+      g.setColour(t.accent.withAlpha(0.55f));
+      g.drawRoundedRectangle(box.toFloat(), 8.0f, 1.0f);
+      auto bi = box.reduced(14, 10);
+      g.setColour(t.accent);
+      g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
+      g.drawText("RECOMMENDED: TWO FREE COMMERCIAL-SAFE SOUND PACKS (~2 GB)",
+                 bi.removeFromTop(18), juce::Justification::centredLeft);
+      bi.removeFromTop(4);
+      g.setColour(t.textDim);
+      g.setFont(BoutiqueLookAndFeel::uiFont(12.2f));
+      g.drawFittedText(
+          "Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
+          "6-layer Salamander C5, No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. Do you have to? No. "
+          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight.",
+          bi.removeFromTop(52), juce::Justification::topLeft, 3);
+      if (quadraDownloading) {
+        bi.removeFromTop(4);
+        auto progRow = bi.removeFromTop(22);
+        auto barRect = progRow.removeFromTop(8).toFloat();
+        g.setColour(t.panel);
+        g.fillRoundedRectangle(barRect, 4.0f);
+        if (quadraTotalBytes > 0) {
+          const float frac = juce::jlimit(0.0f, 1.0f,
+              static_cast<float>(quadraDoneBytes) / static_cast<float>(quadraTotalBytes));
+          g.setColour(quadraAllDone ? t.ok : t.accent);
+          g.fillRoundedRectangle(barRect.withWidth(barRect.getWidth() * frac), 4.0f);
+        }
+        progRow.removeFromTop(2);
+        g.setColour(quadraAllDone ? t.ok : t.text);
+        g.setFont(BoutiqueLookAndFeel::monoFont(10.5f));
+        g.drawText(quadraProgressText, progRow, juce::Justification::centredLeft, true);
+      }
+    } else if (step == 2) {
       right.removeFromTop(8);
       struct DemoRow { const char *song; const char *inst; };
       static constexpr DemoRow kDemos[] = {
@@ -542,10 +592,15 @@ public:
       const int innerW = juce::jmax(300, right.getWidth() - 14);
       deviceSelector.setSize(innerW, juce::jmax(340, right.getHeight()));
     } else if (step == 1) {
-      auto area = right.withSizeKeepingCentre(300, 86);
-      scanBtn.setBounds(area.removeFromTop(36));
-      area.removeFromTop(14);
-      useBuiltInBtn.setBounds(area.removeFromTop(36));
+      right.removeFromTop(10);
+      auto cardBox = right.removeFromTop(148);
+      quadraStarterBtn.setBounds(cardBox.reduced(14, 10).removeFromBottom(32));
+      right.removeFromTop(16);
+      auto btnRow = right.removeFromTop(36);
+      const int half = (btnRow.getWidth() - 10) / 2;
+      scanBtn.setBounds(btnRow.removeFromLeft(half));
+      btnRow.removeFromLeft(10);
+      useBuiltInBtn.setBounds(btnRow);
     } else if (step == 2) {
       tourToggle.setBounds(right.removeFromBottom(26));
       right.removeFromBottom(4);
@@ -578,6 +633,7 @@ private:
     modelBox.setVisible(step == 0);
     scanBtn.setVisible(step == 1);
     useBuiltInBtn.setVisible(step == 1);
+    quadraStarterBtn.setVisible(step == 1);
     tourToggle.setVisible(step == 2);
     includeDemoSetToggle.setVisible(step == 2);
     backBtn.setEnabled(step > 0);
@@ -626,15 +682,95 @@ private:
     prof.save();
   }
 
+  void promptQuadraStarterDownload() {
+    auto initial = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory);
+    auto fcPtr = std::make_shared<juce::FileChooser>(
+        "Choose a Roomy Folder for Your Quadra Sound Library (~2 GB)", initial);
+    juce::Component::SafePointer<OnboardingModal> safe(this);
+    fcPtr->launchAsync(
+        juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
+        [safe, fcPtr](const juce::FileChooser &fc) {
+          if (safe == nullptr)
+            return;
+          const auto dir = fc.getResult();
+          if (!dir.isDirectory())
+            return;
+          AppSettings::getInstance().setString("soundLibraryRoot", dir.getFullPathName());
+          SoundLibraryStore::getInstance().refresh();
+          auto &catalog = SoundLibraryCatalog::getInstance();
+          catalog.load();
+          int queued = 0;
+          if (const auto *inst1 = catalog.findById("bank-fanfare-core-v1")) {
+            SoundLibraryDownloadManager::getInstance().enqueue(*inst1);
+            ++queued;
+          }
+          if (const auto *inst2 = catalog.findById("bank-fanfare-orchestra-guitars-v1")) {
+            SoundLibraryDownloadManager::getInstance().enqueue(*inst2);
+            ++queued;
+          }
+          if (queued > 0) {
+            safe->quadraDownloading = true;
+            safe->quadraAllDone = false;
+            safe->quadraProgressText = "Starting background download (0 MB / ~1,973 MB)...";
+            safe->quadraStarterBtn.setButtonText("Downloading in Background (you can click Next)...");
+            safe->quadraStarterBtn.setEnabled(false);
+            safe->startTimerHz(10);
+            safe->repaint();
+          }
+        });
+  }
+
+  void timerCallback() override {
+    if (!quadraDownloading) {
+      stopTimer();
+      return;
+    }
+    auto &mgr = SoundLibraryDownloadManager::getInstance();
+    const auto s1 = mgr.snapshot("bank-fanfare-core-v1");
+    const auto s2 = mgr.snapshot("bank-fanfare-orchestra-guitars-v1");
+    const juce::int64 t1 = s1.bytesTotal > 0 ? s1.bytesTotal : 1289779902LL;
+    const juce::int64 t2 = s2.bytesTotal > 0 ? s2.bytesTotal : 781633862LL;
+    const juce::int64 d1 = (s1.stage == SoundDownloadStage::Complete) ? t1 : s1.bytesDone;
+    const juce::int64 d2 = (s2.stage == SoundDownloadStage::Complete) ? t2 : s2.bytesDone;
+    quadraDoneBytes = d1 + d2;
+    quadraTotalBytes = t1 + t2;
+    const double doneMb = static_cast<double>(quadraDoneBytes) / (1024.0 * 1024.0);
+    const double totalMb = static_cast<double>(quadraTotalBytes) / (1024.0 * 1024.0);
+    const int pct = quadraTotalBytes > 0
+                        ? juce::roundToInt(100.0 * static_cast<double>(quadraDoneBytes) /
+                                           static_cast<double>(quadraTotalBytes))
+                        : 0;
+    const bool done1 = (s1.stage == SoundDownloadStage::Complete);
+    const bool done2 = (s2.stage == SoundDownloadStage::Complete);
+    quadraAllDone = done1 && done2;
+    if (quadraAllDone) {
+      quadraProgressText = "Both packs downloaded & ready (" + juce::String(totalMb, 0) + " MB)!";
+      quadraStarterBtn.setButtonText("Quadra 2-Pack Installed");
+      stopTimer();
+    } else if (s1.stage == SoundDownloadStage::Failed || s2.stage == SoundDownloadStage::Failed) {
+      quadraProgressText = "Download paused/failed - you can retry in Quadra Download Sounds.";
+      stopTimer();
+    } else {
+      quadraProgressText = juce::String(pct) + "%  (" + juce::String(doneMb, 0) + " / " +
+                           juce::String(totalMb, 0) + " MB) - you can click Next while this runs";
+    }
+    repaint();
+  }
+
   Actions actions;
   int step = 0;
+  bool quadraDownloading = false;
+  bool quadraAllDone = false;
+  juce::int64 quadraDoneBytes = 0;
+  juce::int64 quadraTotalBytes = 0;
+  juce::String quadraProgressText;
   std::array<juce::Image, 3> stepImages;
   std::vector<size_t> filteredIndices;
   juce::AudioDeviceSelectorComponent deviceSelector;
   juce::Viewport deviceViewport;
   juce::Label kbLabel;
   juce::ComboBox makerBox, modelBox;
-  juce::TextButton scanBtn, useBuiltInBtn;
+  juce::TextButton scanBtn, useBuiltInBtn, quadraStarterBtn;
   juce::ToggleButton includeDemoSetToggle, tourToggle;
   juce::TextButton skipBtn, backBtn, nextBtn;
 

@@ -77,12 +77,38 @@ inline juce::String themedLabel(const juce::String& s) {
 // Shared Front Panel chassis frame for modal overlays and inspector panels.
 namespace ModalFrame {
 
+inline void paintHeaderBanner(juce::Graphics& g,
+                              juce::Rectangle<float> headerRect,
+                              const juce::Image& banner,
+                              juce::Colour baseCol,
+                              float cornerRadius = 5.0f) {
+    if (!banner.isValid() || headerRect.isEmpty())
+        return;
+    juce::Graphics::ScopedSaveState ss(g);
+    juce::Path clip;
+    clip.addRoundedRectangle(headerRect.getX(), headerRect.getY(),
+                             headerRect.getWidth(), headerRect.getHeight(),
+                             cornerRadius, cornerRadius, true, true, false, false);
+    g.reduceClipRegion(clip);
+    g.setOpacity(0.58f);
+    g.drawImage(banner, headerRect, juce::RectanglePlacement::fillDestination);
+    g.setOpacity(1.0f);
+    // Smooth dark-left to translucent-right scrim so title text stays razor-sharp
+    juce::ColourGradient scrim(
+        baseCol.withAlpha(0.94f), headerRect.getX(), headerRect.getCentreY(),
+        baseCol.withAlpha(0.28f), headerRect.getRight(), headerRect.getCentreY(), false);
+    scrim.addColour(0.42, baseCol.withAlpha(0.76f));
+    g.setGradientFill(scrim);
+    g.fillRect(headerRect);
+}
+
 inline void paintOverlayScrimAndPanel(juce::Graphics& g,
                                       juce::Rectangle<int> fullBounds,
                                       juce::Rectangle<int> panelBounds,
                                       const juce::String& engravedTitle = {},
                                       int headerHeight = 38,
-                                      bool drawOuterBezel = true) {
+                                      bool drawOuterBezel = true,
+                                      const juce::Image& headerBanner = {}) {
     if (panelBounds != fullBounds) {
         g.setColour(ThemeManager::get(Theme::Role::scrim));
         g.fillRect(fullBounds);
@@ -101,6 +127,13 @@ inline void paintOverlayScrimAndPanel(juce::Graphics& g,
         g.setColour(ThemeManager::get(Theme::Role::panel));
         g.fillRoundedRectangle(pf, 6.0f);
         if (headerHeight > 0) {
+            if (headerBanner.isValid()) {
+                auto hdrRect = juce::Rectangle<float>(
+                    pf.getX() + 1.0f, pf.getY() + 1.0f,
+                    pf.getWidth() - 2.0f, (float)headerHeight - 2.0f);
+                paintHeaderBanner(g, hdrRect, headerBanner,
+                                  ThemeManager::get(Theme::Role::panel), 5.0f);
+            }
             g.setColour(ThemeManager::get(Theme::Role::border));
             g.fillRect(pf.getX() + 1.0f, (float)(panelBounds.getY() + headerHeight - 1),
                        pf.getWidth() - 2.0f, 1.0f);
@@ -136,6 +169,10 @@ inline void paintOverlayScrimAndPanel(juce::Graphics& g,
         headerRect.removeFromTop(drawOuterBezel ? 3.5f : 1.0f);
         g.setColour(ThemeManager::get(Theme::Role::sunken));
         g.fillRect(headerRect);
+        if (headerBanner.isValid()) {
+            paintHeaderBanner(g, headerRect, headerBanner,
+                              ThemeManager::get(Theme::Role::sunken), 2.0f);
+        }
 
         // Strong divider under header
         g.setColour(isDark ? juce::Colour(0xFF0A0A0A)

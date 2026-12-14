@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+  <g fill="none" stroke="#FF7700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="38" y="22" width="44" height="36" rx="4"/>
+    <path d="M48 16 L48 22 M60 16 L60 22 M72 16 L72 22 M48 58 L48 64 M60 58 L60 64 M72 58 L72 64" stroke-width="1.6" stroke="#FFAA33"/>
+    <polyline points="44,40 50,33 56,45 61,31 66,43 71,35 75,40" stroke-width="1.8" stroke="#FFAA33"/>
+  </g>
+</svg>

@@ -5,17 +5,17 @@
 -->
 <html lang="en">
 	<head>
-		<title>Fanfare: Live Windows &amp; macOS VST Host for Live Performance</title>
+		<title>Fanfare: Live Windows &amp; macOS VST3 / AU Host for Keyboard Players</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Fanfare v1.8 is a dedicated Windows &amp; macOS (Universal Apple Silicon + Intel) VST host for live performance. Includes the built-in HotelBar Electric Piano (Room 73 Rhodes &amp; Room 200A Wurlitzer with Tube Drive, Tremolo, Phaser, Chorus, Leslie 122, Delay &amp; Room), 24-bit FOH Main Output WAV Recorder &amp; Audition Player, Doo-B 91-Tonewheel B3 Organ + Dual Leslie 122, Hairspray 16-voice Analog + 20-Bank Wavetable synthesizer (96 presets), Poloshirt FM 6-op/4-op FM synthesizer (558 presets), Snapshots Rail, LushReverb, Rig Doctor, separate FOH &amp; IEM mixes, dual-deck DJ player, tablet HUD, and a panic button that works." />
+		<meta name="description" content="Fanfare v2.0 Pre is a dedicated Windows &amp; macOS (Universal Apple Silicon + Intel) live synth host and mixer for keyboard players who gig. Includes Quadra 4-part workstation with 2-pack commercial-safe Sound Library (35 bundled presets), Stage Setups hardware aliasing &amp; ASIO routing, Scale Harmony &amp; Chord Trigger (.rpc import), HotelBar EP, Doo-B B3 Organ, Hairspray, Poloshirt FM, Snapshots Rail, Console Scribble Tape, 4 Aux Returns, and a panic button that works." />
 		<link rel="canonical" href="https://openrig-host.github.io/fanfare/" />
 		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
 		<meta property="og:site_name" content="Fanfare" />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://openrig-host.github.io/fanfare/" />
-		<meta property="og:title" content="Fanfare: Live Windows &amp; macOS VST Host for Live Performance" />
-		<meta property="og:description" content="Your new musical partner on stage and in the studio. A versatile, open source Windows &amp; macOS VST host for live performance — with built-in Rhodes/Wurli EP, B3 Organ, Analog/FM Synths &amp; FOH WAV Recorder. Free forever, and worth every penny." />
+		<meta property="og:title" content="Fanfare: Live Windows &amp; macOS VST3 / AU Host for Keyboard Players" />
+		<meta property="og:description" content="Your new musical partner on stage and in the studio. A versatile, open source Windows &amp; macOS VST3 / AU host for keyboard players — with built-in Rhodes/Wurli EP, B3 Organ, Analog/FM Synths &amp; FOH WAV Recorder. Free forever, and worth every penny." />
 		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="preload" as="image" href="hero_bg.jpg" />
@@ -421,18 +421,18 @@
 							<div class="inner">
 								<h1>Fanfare</h1>
 								<p>Your new musical partner on stage and in the studio.<br />
-								A versatile, open source Windows &amp; macOS VST host for live performance.<br /><br />
-								Supports ASIO in Windows, Core Audio on Mac, and plays VST3 and VST2, AU, LV2 and CLAP instrument and effect plugins.<br /><br />
+								A versatile, open source Windows &amp; macOS VST3 / AU host for keyboard players.<br />
 								Free forever, and worth every penny.</p>
 								<div class="hero-audio-bar" aria-label="Built-in synth audio previews">
-									<span class="hero-audio-label">Hear the Built-in Synths, B3, Rhodes and Wurli &mdash; Zero External VSTs</span>
+									<span class="hero-audio-label">Hear Quadra, B3, Rhodes, Horns &amp; Strings - Zero External VSTs</span>
 									<div class="hero-audio-chips">
+										<button type="button" class="audio-chip" data-audio-src="audio/quadra-fanfare-grand.mp3" data-track-id="quadra-fanfare-grand"><span class="icon solid fa-play" aria-hidden="true"></span><span>Fanfare Grand</span></button>
+										<button type="button" class="audio-chip" data-audio-src="audio/quadra-big-band-horns.mp3" data-track-id="quadra-big-band-horns"><span class="icon solid fa-play" aria-hidden="true"></span><span>Big Band Horns</span></button>
+										<button type="button" class="audio-chip" data-audio-src="audio/quadra-string-orchestra-4pt.mp3" data-track-id="quadra-string-orchestra-4pt"><span class="icon solid fa-play" aria-hidden="true"></span><span>4-Pt Strings</span></button>
 										<button type="button" class="audio-chip" data-audio-src="audio/doo-b-b3.mp3" data-track-id="doo-b-b3"><span class="icon solid fa-play" aria-hidden="true"></span><span>Doo-B B3</span></button>
 										<button type="button" class="audio-chip" data-audio-src="audio/hotelbar-rhodes.mp3" data-track-id="hotelbar-rhodes"><span class="icon solid fa-play" aria-hidden="true"></span><span>HotelBar Rhodes</span></button>
-										<button type="button" class="audio-chip" data-audio-src="audio/poloshirt-fm-dx7-piano.mp3" data-track-id="poloshirt-fm-dx7-piano"><span class="icon solid fa-play" aria-hidden="true"></span><span>Poloshirt FM</span></button>
-										<button type="button" class="audio-chip" data-audio-src="audio/hairspray-jump.mp3" data-track-id="hairspray-jump"><span class="icon solid fa-play" aria-hidden="true"></span><span>Hairspray Jump</span></button>
 									</div>
-									<a href="#listen" class="audio-chip-more">Listen to all 7 studio demos &rarr;</a>
+									<a href="#listen" class="audio-chip-more">Listen to all 13 studio demos &rarr;</a>
 								</div>
 							</div>
 						</div>
@@ -446,6 +446,7 @@
 								<li><a href="#download">Download</a></li>
 								<li><a href="blog/">Blog</a></li>
 								<li><a href="manual.html">Manual</a></li>
+								<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a></li>
 								<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a></li>
 							</ul>
 						</nav>
@@ -458,10 +459,10 @@
 							<article id="intro">
 								<h2 class="major">Intro</h2>
 								<a href="https://github.com/openrig-host/fanfare/releases/latest" id="latest-release-badge" class="release-badge" target="_blank" rel="noopener">
-									<span id="badge-release-text">Latest Release (v1.89) &middot; Windows x64 &amp; macOS Universal</span>
+									<span id="badge-release-text">Latest Release (v2.0 Pre) &middot; Windows x64 &amp; macOS Universal</span>
 								</a>
 								<p><strong>Fanfare</strong> is a <strong>100% free, open-source Windows &amp; macOS</strong> app that makes your live keyboard rig easy to set up and then stays out of your way on stage. You play music. You don't run an IT desk.</p>
-								<p>Four built-in stage instruments (<strong>HotelBar Rhodes &amp; Wurlitzer</strong>, <strong>Doo-B B3 Organ</strong>, <strong>Hairspray Analog + Wavetable</strong>, and <strong>Poloshirt FM</strong>), a one-click <strong>24-bit FOH WAV Recorder</strong>, splits, sample triggers, arpeggiators, and atomic background song preloading &mdash; all in one lightweight app, <strong>free forever with no subscriptions, no accounts, and no paywalls</strong>.</p>
+								<p>Five built-in stage instruments (<strong>Quadra 4-Part Workstation</strong> with a free 2-pack commercial-safe Sound Library &amp; 35 starter patches, <strong>HotelBar Rhodes &amp; Wurlitzer</strong>, <strong>Doo-B B3 Organ</strong>, <strong>Hairspray Analog + Wavetable</strong>, and <strong>Poloshirt FM</strong>), <strong>Stage Setups</strong> hardware aliasing, <strong>Scale Harmony &amp; Chord Trigger</strong> (with Ripchord <code>.rpc</code> import), a one-click <strong>24-bit FOH WAV Recorder</strong>, splits, and atomic background song preloading - all in one lightweight app, <strong>free forever with no subscriptions, no accounts, and no paywalls</strong>.</p>
 								<ul class="actions intro-actions">
 									<li class="intro-primary"><a href="https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&amp;gl=CA" class="button primary icon solid fa-shopping-bag" target="_blank" rel="noopener">Get it Free on Microsoft Store (Signed)</a></li>
 									<li><a href="#listen" class="button icon solid fa-headphones">Hear the Synths, B3, Rhodes &amp; Wurli</a></li>
@@ -476,8 +477,71 @@
 
 						<!-- Listen -->
 							<article id="listen">
-								<h2 class="major">Hear the Built-in Synths, B3, Rhodes and Wurli</h2>
-								<p>Every clip below was captured straight from Fanfare's built-in <strong>24-bit FOH WAV Recorder</strong> using <strong>zero external VSTs</strong> &mdash; just the four onboard stage instruments.</p>
+								<h2 class="major">Hear the Built-in Instruments &amp; Quadra Library</h2>
+								<p>Every clip below was captured straight from Fanfare's built-in <strong>24-bit FOH WAV Recorder</strong> using <strong>zero external VSTs</strong> - just the five onboard stage instruments and the free commercial-safe Quadra sound packs.</p>
+
+								<div class="synth-group">
+									<div class="synth-group-head">
+										<h3>Quadra 4-Part Workstation (v2.0 Pre)</h3>
+										<span class="synth-group-sub">Free 2-Pack Commercial-Safe Sound Library (35 Bundled Presets)</span>
+									</div>
+									<div class="track-list">
+										<div class="track-row" data-track-id="quadra-fanfare-grand" data-audio-src="audio/quadra-fanfare-grand.mp3" data-duration="0:24">
+											<button type="button" class="track-play-btn" aria-label="Play Fanfare Grand"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">Fanfare Grand (Chateau Piano)</div>
+												<div class="track-desc">Warm, resonant concert grand voiced from Chateau Grand with gentle studio plate reverb.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:24</div>
+										</div>
+										<div class="track-row" data-track-id="quadra-big-band-horns" data-audio-src="audio/quadra-big-band-horns.mp3" data-duration="0:05">
+											<button type="button" class="track-play-btn" aria-label="Play Big Band Horn Section"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">Big Band Horn Section</div>
+												<div class="track-desc">Punchy 4-part NBO brass and saxophone stack built for tight stabs and horn punches.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:05</div>
+										</div>
+										<div class="track-row" data-track-id="quadra-string-orchestra-4pt" data-audio-src="audio/quadra-string-orchestra-4pt.mp3" data-duration="0:13">
+											<button type="button" class="track-play-btn" aria-label="Play String Orchestra 4-pt"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">String Orchestra - 4 pt</div>
+												<div class="track-desc">Wide 4-part stereo orchestral ensemble layering NBO violins, violas, cellos, and basses.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:13</div>
+										</div>
+										<div class="track-row" data-track-id="quadra-amped-rhodes" data-audio-src="audio/quadra-amped-rhodes.mp3" data-duration="0:16">
+											<button type="button" class="track-play-btn" aria-label="Play Amped Rhodes"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">Amped Rhodes</div>
+												<div class="track-desc">Sampled jRhodes3d tines driven through Quadra's built-in warm tube amp and stereo delay.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:16</div>
+										</div>
+										<div class="track-row" data-track-id="quadra-oktoberfest" data-audio-src="audio/quadra-oktoberfest.mp3" data-duration="0:09">
+											<button type="button" class="track-play-btn" aria-label="Play Oktoberfest Tuba and Accordions"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">Oktoberfest: Tuba and Accordions</div>
+												<div class="track-desc">Left-hand NBO tuba split paired with GeneralUser GS musette accordions on the right.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:09</div>
+										</div>
+										<div class="track-row" data-track-id="quadra-bladerunner" data-audio-src="audio/quadra-bladerunner.mp3" data-duration="0:20">
+											<button type="button" class="track-play-btn" aria-label="Play Blade Runner Analog Pad"><span class="icon solid fa-play" aria-hidden="true"></span></button>
+											<div class="track-meta">
+												<div class="track-title">Blade Runner Analog Pad</div>
+												<div class="track-desc">Lush detuned widescreen synth strings and brass swells drenched in stereo hall reverb.</div>
+												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
+											</div>
+											<div class="track-time">0:20</div>
+										</div>
+									</div>
+								</div>
 
 								<div class="synth-group">
 									<div class="synth-group-head">
@@ -488,7 +552,7 @@
 										<div class="track-row" data-track-id="doo-b-b3" data-audio-src="audio/doo-b-b3.mp3" data-duration="0:54">
 											<button type="button" class="track-play-btn" aria-label="Play Doo-B B3 with Just Enough Dirt"><span class="icon solid fa-play" aria-hidden="true"></span></button>
 											<div class="track-meta">
-												<div class="track-title">Doo-B B3 &mdash; With Just Enough Dirt</div>
+												<div class="track-title">Doo-B B3 - With Just Enough Dirt</div>
 												<div class="track-desc">AO-28 tube grit, drawbar bite, and Dual Leslie 122 slow-to-fast spin-up.</div>
 												<div class="track-progress" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-progress-fill"></div></div>
 											</div>
@@ -928,7 +992,7 @@
 						const data = await res.json();
 						const badgeText = document.getElementById('badge-release-text');
 						if (data.tag_name && badgeText) {
-							badgeText.textContent = `Latest: ${data.tag_name} · Windows & macOS VST Host`;
+							badgeText.textContent = `Latest: ${data.tag_name} · Windows & macOS VST3/AU Host`;
 						}
 					} catch (e) {}
 				}

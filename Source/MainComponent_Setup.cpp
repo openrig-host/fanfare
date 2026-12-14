@@ -52,6 +52,11 @@ void MainComponent::setupSlotComponents() {
 
   rackStripContainer.setOpaque(false);
   rackViewport.setViewedComponent(&rackStripContainer, false);
+  addStripColumn.owner = this;
+  addStripColumn.setMouseCursor(juce::MouseCursor::PointingHandCursor);
+  addStripColumn.setTooltip("Add another mixer strip (right-click to hide empty trailing strips)");
+  rackStripContainer.addAndMakeVisible(addStripColumn);
+  engine.setActiveSlotLimit(visibleChannelStrips + 1);
   rackViewport.setScrollBarsShown(false, false);
   rackViewport.onVisibleAreaChanged = [this](const juce::Rectangle<int> &vis) {
     rackHScrollBar.setCurrentRange((double)vis.getX(), (double)vis.getWidth(),
@@ -118,6 +123,8 @@ void MainComponent::setupSlotComponents() {
     bool isMonitorIn = (i == 0); // First slot is Monitor In
     bool isAccordion = (slot->getName() == "Accordion");
     comp->setSpecialModes(isMonitorIn, isAccordion, false);
+    if (isMonitorIn)
+      comp->setCollapsed(true);
 
     auto wireB3Ext = [this, i, slot](int chIdx) {
       if (b3Overlay == nullptr || slot == nullptr)
@@ -195,7 +202,9 @@ void MainComponent::setupSlotComponents() {
 
     // Safe clear-layer helper (shared by right-click "Remove / Clear layer" and Plugin Picker)
     comp->onClearLayer = [this, i, slot, comp](int chainIndex) {
+      closeFloatingWindowFor(synthOverlay.get());
       synthOverlay.reset();
+      closeFloatingWindowFor(fmOverlay.get());
       fmOverlay.reset();
       b3Overlay.reset();
       epOverlay.reset();
@@ -241,6 +250,7 @@ void MainComponent::setupSlotComponents() {
         else if (slot->isChainSlotFm(chainIndex)) currentName = "Poloshirt FM";
         else if (slot->isChainSlotB3(chainIndex)) currentName = "Doo-B Organ";
         else if (slot->isChainSlotEp(chainIndex)) currentName = "HotelBar Electric Piano";
+        else if (slot->isChainSlotSoundFont(chainIndex)) currentName = "Quadra";
         else if (slot->isChainSlotPedalboard(chainIndex)) currentName = "Pedalboard FX Chain";
         else if (slot->isChainSlotMidiOut(chainIndex)) currentName = "MIDI OUT";
         else currentName = slot->getPluginName(chainIndex);
@@ -252,10 +262,13 @@ void MainComponent::setupSlotComponents() {
         if (safeThis == nullptr || slot == nullptr)
           return;
         auto dismissBuiltinOverlays = [&]() {
+          safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
           safeThis->synthOverlay.reset();
+          safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
           safeThis->fmOverlay.reset();
           safeThis->b3Overlay.reset();
           safeThis->epOverlay.reset();
+          safeThis->soundFontOverlay.reset();
           safeThis->pedalboardOverlay.reset();
         };
         dismissBuiltinOverlays();
@@ -277,45 +290,54 @@ void MainComponent::setupSlotComponents() {
           slot->setChainSlotSynth(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
           safeThis->synthOverlay.reset(new FanfareSynthComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
                   safeThis->synthOverlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("Hairspray - " + slot->getName(), safeThis->synthOverlay);
           safeThis->addAndMakeVisible(safeThis->synthOverlay.get());
           safeThis->synthOverlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -5) {
           slot->setChainSlotFm(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
           safeThis->fmOverlay.reset(new FmSynthComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
                   safeThis->fmOverlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("Poloshirt FM - " + slot->getName(), safeThis->fmOverlay);
           safeThis->addAndMakeVisible(safeThis->fmOverlay.get());
           safeThis->fmOverlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -6) {
           slot->setChainSlotB3(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->b3Overlay.get());
           safeThis->b3Overlay.reset(new B3OrganComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->b3Overlay.get());
                   safeThis->b3Overlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("Fanfare B3 - " + slot->getName(), safeThis->b3Overlay);
           safeThis->b3Overlay->onOpenNoteRange = [safeThis, slot, i, chainIndex] {
             if (safeThis != nullptr)
               safeThis->openNoteRangeOverlay(slot, i, chainIndex);
@@ -335,17 +357,47 @@ void MainComponent::setupSlotComponents() {
           slot->setChainSlotEp(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
           ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->epOverlay.get());
           safeThis->epOverlay.reset(new EpPianoComponent(
               *slot,
               [safeThis] {
                 if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->epOverlay.get());
                   safeThis->epOverlay.reset();
                   safeThis->resized();
                 }
               },
               chainIndex));
+          safeThis->wirePopOutButton("HotelBar EP - " + slot->getName(), safeThis->epOverlay);
           safeThis->addAndMakeVisible(safeThis->epOverlay.get());
           safeThis->epOverlay->updateForHostBounds(safeThis->getLocalBounds());
+        } else if (result == -9) {
+          slot->setChainSlotSoundFont(chainIndex, true);
+          slot->refreshAutoNameIfSoleInstrument();
+          ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->soundFontOverlay.get());
+          safeThis->soundFontOverlay.reset(new SoundFontComponent(
+              *slot,
+              [safeThis] {
+                if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->soundFontOverlay.get());
+                  safeThis->soundFontOverlay.reset();
+                  safeThis->resized();
+                }
+              },
+              chainIndex));
+          safeThis->wirePopOutButton("Quadra - " + slot->getName(), safeThis->soundFontOverlay);
+          safeThis->addAndMakeVisible(safeThis->soundFontOverlay.get());
+          safeThis->soundFontOverlay->setLibraryCallbacks(
+              [safeThis] {
+                if (safeThis != nullptr)
+                  safeThis->showSoundLibraryOverlay();
+              },
+              [safeThis] {
+                if (safeThis != nullptr)
+                  safeThis->showSoundLibraryCloudWindow();
+              });
+          safeThis->soundFontOverlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -8) {
           slot->setChainSlotPedalboard(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
@@ -357,7 +409,9 @@ void MainComponent::setupSlotComponents() {
       cbs.onSelectPluginIndex = [safeThis, i, slot, safeComp, chainIndex](int pluginIdx) {
         if (safeThis == nullptr)
           return;
+        safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
         safeThis->synthOverlay.reset();
+        safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
         safeThis->fmOverlay.reset();
         safeThis->b3Overlay.reset();
         safeThis->epOverlay.reset();
@@ -399,7 +453,9 @@ void MainComponent::setupSlotComponents() {
 
       cbs.onMidiOut = [safeThis, i, chainIndex]() {
         if (safeThis == nullptr) return;
+        safeThis->closeFloatingWindowFor(safeThis->synthOverlay.get());
         safeThis->synthOverlay.reset();
+        safeThis->closeFloatingWindowFor(safeThis->fmOverlay.get());
         safeThis->fmOverlay.reset();
         safeThis->b3Overlay.reset();
         safeThis->epOverlay.reset();
@@ -435,37 +491,46 @@ void MainComponent::setupSlotComponents() {
     // Editor open callback
     comp->onOpenEditor = [this, i, slot, comp, wireB3Ext](int chainIndex) {
       if (slot != nullptr && slot->isChainSlotSynth(chainIndex)) {
+        closeFloatingWindowFor(synthOverlay.get());
         synthOverlay.reset(new FanfareSynthComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(synthOverlay.get());
               synthOverlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("Hairspray - " + slot->getName(), synthOverlay);
         addAndMakeVisible(synthOverlay.get());
         synthOverlay->updateForHostBounds(getLocalBounds());
         return;
       }
       if (slot != nullptr && slot->isChainSlotFm(chainIndex)) {
+        closeFloatingWindowFor(fmOverlay.get());
         fmOverlay.reset(new FmSynthComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(fmOverlay.get());
               fmOverlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("Poloshirt FM - " + slot->getName(), fmOverlay);
         addAndMakeVisible(fmOverlay.get());
         fmOverlay->updateForHostBounds(getLocalBounds());
         return;
       }
       if (slot != nullptr && slot->isChainSlotB3(chainIndex)) {
+        closeFloatingWindowFor(b3Overlay.get());
         b3Overlay.reset(new B3OrganComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(b3Overlay.get());
               b3Overlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("Fanfare B3 - " + slot->getName(), b3Overlay);
         b3Overlay->onOpenNoteRange = [this, slot, i, chainIndex] {
           openNoteRangeOverlay(slot, i, chainIndex);
         };
@@ -479,15 +544,36 @@ void MainComponent::setupSlotComponents() {
         return;
       }
       if (slot != nullptr && slot->isChainSlotEp(chainIndex)) {
+        closeFloatingWindowFor(epOverlay.get());
         epOverlay.reset(new EpPianoComponent(
             *slot,
             [this] {
+              closeFloatingWindowFor(epOverlay.get());
               epOverlay.reset();
               resized();
             },
             chainIndex));
+        wirePopOutButton("HotelBar EP - " + slot->getName(), epOverlay);
         addAndMakeVisible(epOverlay.get());
         epOverlay->updateForHostBounds(getLocalBounds());
+        return;
+      }
+      if (slot != nullptr && slot->isChainSlotSoundFont(chainIndex)) {
+        closeFloatingWindowFor(soundFontOverlay.get());
+        soundFontOverlay.reset(new SoundFontComponent(
+            *slot,
+            [this] {
+              closeFloatingWindowFor(soundFontOverlay.get());
+              soundFontOverlay.reset();
+              resized();
+            },
+            chainIndex));
+        wirePopOutButton("Quadra - " + slot->getName(), soundFontOverlay);
+        addAndMakeVisible(soundFontOverlay.get());
+        soundFontOverlay->setLibraryCallbacks(
+            [this] { showSoundLibraryOverlay(); },
+            [this] { showSoundLibraryCloudWindow(); });
+        soundFontOverlay->updateForHostBounds(getLocalBounds());
         return;
       }
       if (slot != nullptr && slot->isChainSlotPedalboard(chainIndex)) {
@@ -673,12 +759,17 @@ void MainComponent::setupSlotComponents() {
             comp->onShowEp();
             return;
           }
+          if (slot->isChainSlotSoundFont(c) && comp->onShowSoundFont) {
+            comp->onShowSoundFont();
+            return;
+          }
         }
         targetChain = 0;
         for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
           if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
               !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
               !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
               !slot->isChainSlotPedalboard(c)) {
             targetChain = c;
             break;
@@ -698,13 +789,16 @@ void MainComponent::setupSlotComponents() {
         slot->setChainSlotSynth(targetChain, true);
         comp->repaint();
       }
+      closeFloatingWindowFor(synthOverlay.get());
       synthOverlay.reset(new FanfareSynthComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(synthOverlay.get());
             synthOverlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("Hairspray - " + slot->getName(), synthOverlay);
 
       synthOverlay->onOpenNoteRange = [this, slot, i, targetChain] {
         openNoteRangeOverlay(slot, i, targetChain);
@@ -735,6 +829,7 @@ void MainComponent::setupSlotComponents() {
           if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
               !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
               !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
               !slot->isChainSlotPedalboard(c)) {
             targetChain = c;
             break;
@@ -749,13 +844,16 @@ void MainComponent::setupSlotComponents() {
         }
         comp->repaint();
       }
+      closeFloatingWindowFor(fmOverlay.get());
       fmOverlay.reset(new FmSynthComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(fmOverlay.get());
             fmOverlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("Poloshirt FM - " + slot->getName(), fmOverlay);
 
       fmOverlay->onOpenNoteRange = [this, slot, i, targetChain] {
         openNoteRangeOverlay(slot, i, targetChain);
@@ -786,6 +884,7 @@ void MainComponent::setupSlotComponents() {
           if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
               !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
               !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
               !slot->isChainSlotPedalboard(c)) {
             targetChain = c;
             break;
@@ -800,13 +899,16 @@ void MainComponent::setupSlotComponents() {
         }
         comp->repaint();
       }
+      closeFloatingWindowFor(b3Overlay.get());
       b3Overlay.reset(new B3OrganComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(b3Overlay.get());
             b3Overlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("Fanfare B3 - " + slot->getName(), b3Overlay);
 
       b3Overlay->onOpenNoteRange = [this, slot, i, targetChain] {
         openNoteRangeOverlay(slot, i, targetChain);
@@ -838,6 +940,7 @@ void MainComponent::setupSlotComponents() {
           if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
               !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
               !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
               !slot->isChainSlotPedalboard(c)) {
             targetChain = c;
             break;
@@ -852,15 +955,63 @@ void MainComponent::setupSlotComponents() {
         }
         comp->repaint();
       }
+      closeFloatingWindowFor(epOverlay.get());
       epOverlay.reset(new EpPianoComponent(
           *slot,
           [this] {
+            closeFloatingWindowFor(epOverlay.get());
             epOverlay.reset();
             resized();
           },
           targetChain));
+      wirePopOutButton("HotelBar EP - " + slot->getName(), epOverlay);
       addAndMakeVisible(epOverlay.get());
       epOverlay->updateForHostBounds(getLocalBounds());
+    };
+
+    comp->onShowSoundFont = [this, slot, comp] {
+      int targetChain = -1;
+      for (int c = 0; c < RackSlot::kMaxChainSlots; ++c)
+        if (slot->isChainSlotSoundFont(c)) {
+          targetChain = c;
+          break;
+        }
+      if (targetChain < 0) {
+        targetChain = 0;
+        for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
+          if (!slot->getPluginInstance(c) && !slot->isChainSlotMidiOut(c) &&
+              !slot->isChainSlotSynth(c) && !slot->isChainSlotFm(c) &&
+              !slot->isChainSlotB3(c) && !slot->isChainSlotEp(c) &&
+              !slot->isChainSlotSoundFont(c) &&
+              !slot->isChainSlotPedalboard(c)) {
+            targetChain = c;
+            break;
+          }
+        }
+        if (auto *oldInstance = slot->getPluginInstance(targetChain))
+          closePluginWindowForInstance(oldInstance);
+        slot->setChainSlotSoundFont(targetChain, true);
+        if (comp->getIsCollapsed()) {
+          comp->setCollapsed(false);
+          resized();
+        }
+        comp->repaint();
+      }
+      closeFloatingWindowFor(soundFontOverlay.get());
+      soundFontOverlay.reset(new SoundFontComponent(
+          *slot,
+          [this] {
+            closeFloatingWindowFor(soundFontOverlay.get());
+            soundFontOverlay.reset();
+            resized();
+          },
+          targetChain));
+      wirePopOutButton("Quadra - " + slot->getName(), soundFontOverlay);
+      addAndMakeVisible(soundFontOverlay.get());
+      soundFontOverlay->setLibraryCallbacks(
+          [this] { showSoundLibraryOverlay(); },
+          [this] { showSoundLibraryCloudWindow(); });
+      soundFontOverlay->updateForHostBounds(getLocalBounds());
     };
 
     // Note Range Dialog (draggable non-modal overlay synced with Stage Keyboard)
@@ -1360,7 +1511,17 @@ void MainComponent::setupSlotComponents() {
       openNoteRangeOverlay(slot, -1);
     };
 
-    comp->onCollapseChanged = [this](bool) { resized(); };
+    comp->onCollapseChanged = [this, comp](bool collapsed) {
+      int idx = auxReturnComponents.indexOf(comp);
+      if (idx >= 0) {
+        int partnerIdx = (idx < 2) ? (idx + 2) : (idx - 2);
+        if (partnerIdx >= 0 && partnerIdx < auxReturnComponents.size()) {
+          if (auxReturnComponents[partnerIdx]->getIsCollapsed() != collapsed)
+            auxReturnComponents[partnerIdx]->setCollapsed(collapsed);
+        }
+      }
+      resized();
+    };
     comp->onHorizontalScroll = [this](int deltaPx) { scrollRackBy(deltaPx); };
 
     comp->setCollapsed(true);

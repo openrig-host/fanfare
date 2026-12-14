@@ -45,6 +45,7 @@ public:
   std::function<void()> onShowFm;
   std::function<void()> onShowB3;
   std::function<void()> onShowEp;
+  std::function<void()> onShowSoundFont;
   std::function<void()> onSaveStrip;
   std::function<void()> onSaveMultiStrip;
   std::function<void()> onLoadStrip;
@@ -103,6 +104,7 @@ public:
   juce::Rectangle<int> getLayersStackBounds() const;
   juce::Rectangle<int> getDynButtonBounds() const;
   juce::Rectangle<int> getMp3ButtonBounds() const;
+  juce::Rectangle<int> getQuadraButtonBounds() const;
   juce::Rectangle<int> getSamplerButtonBounds() const;
   juce::Rectangle<int> getMidiModifierBounds() const;
   juce::Rectangle<int> getAudioIoBounds() const;
@@ -151,6 +153,8 @@ private:
   juce::TextButton arpButton;
   juce::TextButton samplerButton;
   juce::TextButton mp3Button;
+  juce::TextButton quadraButton;
+  bool prevQuadraActive = false;
   juce::TextButton synthButton;
   juce::TextButton saveStripBtn;
   juce::TextButton loadStripBtn;
@@ -269,6 +273,7 @@ private:
   juce::Rectangle<int> studioStripNumBounds;
   juce::Rectangle<int> studioSetupBtnBounds;
   juce::Rectangle<int> studioRangeBarBounds;
+  juce::Rectangle<int> studioTapeBounds;
   juce::Rectangle<int> studioStackBounds;
   juce::Rectangle<int> studioLayerRowBounds[RackSlot::kMaxChainSlots];
   juce::Rectangle<int> studioLayerEditBounds[RackSlot::kMaxChainSlots];

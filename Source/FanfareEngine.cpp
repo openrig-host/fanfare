@@ -71,19 +71,23 @@ FanfareEngine::FanfareEngine()
         slots.back()->setInputChannelIndex(FanfareConstants::kKeyboardInputChannel); // Hardware In 11
       } else {
         slots.push_back(
-            std::make_unique<RackSlot>("Slot " + juce::String(i + 1)));
+            std::make_unique<RackSlot>("Slot " + juce::String(i)));
       }
     }
 
     // Initialize Aux Returns
     auxReturns.push_back(std::make_unique<RackSlot>("Aux 1 Return"));
     auxReturns.push_back(std::make_unique<RackSlot>("Aux 2 Return"));
+    auxReturns.push_back(std::make_unique<RackSlot>("Aux 3 Return"));
+    auxReturns.push_back(std::make_unique<RackSlot>("Aux 4 Return"));
 
     // Special routing for Monitor In (slot 0): only to IEM, no aux sends
     slots[0]->setFohEnabled(false);
     slots[0]->setIemEnabled(true);
     slots[0]->setAux1Send(0.0f); // No feedback to aux buses
     slots[0]->setAux2Send(0.0f);
+    slots[0]->setAux3Send(0.0f);
+    slots[0]->setAux4Send(0.0f);
 
     // Attach harmony-routing callbacks: when a slot's harmonizer targets
     // another slot, generated voices are injected into that slot's MIDI input.
@@ -265,6 +269,8 @@ void FanfareEngine::loadScene(int index)
       slot->setFadersLinked(st.fadersLinked);
       slot->setAux1Send(st.aux1Send);
       slot->setAux2Send(st.aux2Send);
+      slot->setAux3Send(st.aux3Send);
+      slot->setAux4Send(st.aux4Send);
       slot->setIemOffset(st.iemOffset);
       slot->setTransposeOctaves(st.transposeOctaves);
       slot->setTransposeSemitones(st.transposeSemitones);
@@ -357,6 +363,8 @@ void FanfareEngine::saveCurrentStateToScene(int index)
       st.fadersLinked = slot->areFadersLinked();
       st.aux1Send = slot->getAux1Send();
       st.aux2Send = slot->getAux2Send();
+      st.aux3Send = slot->getAux3Send();
+      st.aux4Send = slot->getAux4Send();
       st.iemOffset = slot->getIemOffset();
       st.transposeOctaves = slot->getTransposeOctaves();
       st.transposeSemitones = slot->getTransposeSemitones();
@@ -423,6 +431,8 @@ void FanfareEngine::createNewScene(const juce::String &name)
       st.fadersLinked = slot->areFadersLinked();
       st.aux1Send = slot->getAux1Send();
       st.aux2Send = slot->getAux2Send();
+      st.aux3Send = slot->getAux3Send();
+      st.aux4Send = slot->getAux4Send();
       st.iemOffset = slot->getIemOffset();
       st.transposeOctaves = slot->getTransposeOctaves();
       st.transposeSemitones = slot->getTransposeSemitones();
@@ -554,6 +564,8 @@ void FanfareEngine::prepareToPlay(int samplesPerBlockExpected, double sampleRate
 
     aux1Bus.setSize(2, samplesPerBlockExpected);
     aux2Bus.setSize(2, samplesPerBlockExpected);
+    aux3Bus.setSize(2, samplesPerBlockExpected);
+    aux4Bus.setSize(2, samplesPerBlockExpected);
 
     // Pre-allocate per-block reusable buffers (avoid heap allocs on audio thread)
     dummyAux1.setSize(2, samplesPerBlockExpected);
@@ -672,7 +684,8 @@ void collectPluginsForFormat(
     std::vector<FanfareEngine::PluginInfo> &out,
     std::vector<std::pair<juce::String, juce::PluginDescription>> &outDescs,
     std::vector<ScanQuarantineEntry> &outQuarantined,
-    const std::shared_ptr<std::atomic<bool>> &alive) {
+    const std::shared_ptr<std::atomic<bool>> &alive,
+    const std::vector<FanfareEngine::PluginInfo> *knownPlugins = nullptr) {
   if (format == nullptr)
     return;
 
@@ -691,6 +704,21 @@ void collectPluginsForFormat(
       const juce::String leaf =
           juce::File(FanfareConstants::pluginFileFromIdentifier(identifier)).getFileName();
       if (leaf.containsIgnoreCase("vst3shell") || leaf.containsIgnoreCase("vsti3shell"))
+        continue;
+    }
+
+    if (knownPlugins != nullptr) {
+      const juce::String idFile = FanfareConstants::pluginFileFromIdentifier(identifier);
+      bool matchedKnown = false;
+      for (const auto &known : *knownPlugins) {
+        if (known.path == identifier ||
+            (!idFile.isEmpty() &&
+             FanfareConstants::pluginFileFromIdentifier(known.path).equalsIgnoreCase(idFile))) {
+          appendUniquePluginInfo(out, known);
+          matchedKnown = true;
+        }
+      }
+      if (matchedKnown)
         continue;
     }
 
@@ -770,7 +798,7 @@ void collectPluginsForFormat(
 }
 } // namespace
 
-void FanfareEngine::scanForPlugins() 
+void FanfareEngine::scanForPlugins(bool quickScan) 
 {
     const auto vstDirs = getAllPluginSearchDirectories();
     bool hasAnyVstDir = false;
@@ -793,7 +821,15 @@ void FanfareEngine::scanForPlugins()
 
     // Run in background to avoid UI freeze
     auto alive = engineAlive;
-    std::thread([this, alive, vstDirs]() {
+    std::vector<PluginInfo> knownSnapshot;
+    if (quickScan) {
+      juce::ScopedLock sl(lock);
+      knownSnapshot = availablePlugins;
+    }
+    std::thread([this, alive, vstDirs, quickScan,
+                 knownSnapshot = std::move(knownSnapshot)]() {
+      const std::vector<PluginInfo> *knownPtr =
+          quickScan ? &knownSnapshot : nullptr;
       ScanResults results;
       std::vector<PluginInfo> foundPlugins;
       std::vector<std::pair<juce::String, juce::PluginDescription>> scannedDescs;
@@ -865,7 +901,8 @@ void FanfareEngine::scanForPlugins()
         for (const auto &d : getCustomPluginDirectories())
           vst2Paths.addIfNotAlreadyThere(d);
         collectPluginsForFormat(findFormatByName(formatManager, "VST"), vst2Paths,
-                                "(VST2)", foundPlugins, scannedDescs, scanQuarantined, alive);
+                                "(VST2)", foundPlugins, scannedDescs, scanQuarantined, alive,
+                                knownPtr);
       }
 #endif
 
@@ -878,7 +915,8 @@ void FanfareEngine::scanForPlugins()
         for (const auto &d : getCustomPluginDirectories())
           clapPaths.addIfNotAlreadyThere(d);
         collectPluginsForFormat(findFormatByName(formatManager, "CLAP"), clapPaths,
-                                "(CLAP)", foundPlugins, scannedDescs, scanQuarantined, alive);
+                                "(CLAP)", foundPlugins, scannedDescs, scanQuarantined, alive,
+                                knownPtr);
       }
 #endif
 
@@ -1394,10 +1432,13 @@ void FanfareEngine::loadPluginList()
       st->setProperty("inputStereo", s->isInputStereo());
       st->setProperty("aux1", (double)s->getAux1Send());
       st->setProperty("aux2", (double)s->getAux2Send());
+      st->setProperty("aux3", (double)s->getAux3Send());
+      st->setProperty("aux4", (double)s->getAux4Send());
       st->setProperty("iemOffset", (double)s->getIemOffset());
       st->setProperty("transposeOctaves", s->getTransposeOctaves());
       st->setProperty("transposeSemitones", s->getTransposeSemitones());
       st->setProperty("velocityCurve", (double)s->getVelocityCurve());
+      st->setProperty("velocityCurveMidX", (double)s->getVelocityCurveMidX());
       st->setProperty("velocityMin", s->getVelocityMin());
       st->setProperty("velocityMax", s->getVelocityMax());
       st->setProperty("allowSustain", s->getAllowSustain());
@@ -1575,6 +1616,12 @@ void FanfareEngine::loadPluginList()
           pObj->setProperty("epState", s->getEpPiano(pIdx).getState());
           writeChainMeta(pObj, s->getChainSlotSettings(pIdx));
           chainNodes.add(juce::var(pObj));
+        } else if (pIdx < RackSlot::kMaxChainSlots && s->isChainSlotSoundFont(pIdx)) {
+          auto* pObj = new juce::DynamicObject();
+          pObj->setProperty("isSoundFont", true);
+          pObj->setProperty("soundFontState", s->getSoundFont(pIdx).getState());
+          writeChainMeta(pObj, s->getChainSlotSettings(pIdx));
+          chainNodes.add(juce::var(pObj));
         } else if (pIdx < RackSlot::kMaxChainSlots && s->isChainSlotPedalboard(pIdx)) {
           auto* pObj = new juce::DynamicObject();
           pObj->setProperty("isPedalboard", true);
@@ -1654,6 +1701,8 @@ void FanfareEngine::loadPluginList()
         stateObj->setProperty("fadersLinked", st.fadersLinked);
         stateObj->setProperty("aux1Send", (double)st.aux1Send);
         stateObj->setProperty("aux2Send", (double)st.aux2Send);
+        stateObj->setProperty("aux3Send", (double)st.aux3Send);
+        stateObj->setProperty("aux4Send", (double)st.aux4Send);
         stateObj->setProperty("iemOffset", (double)st.iemOffset);
         stateObj->setProperty("transposeOctaves", st.transposeOctaves);
         stateObj->setProperty("transposeSemitones", st.transposeSemitones);
@@ -1838,10 +1887,13 @@ void FanfareEngine::applyRig(const juce::var &rig)
         s->setInputStereo((bool)v.getProperty("inputStereo", i > 0));
         s->setAux1Send((float)v.getProperty("aux1", 0.0));
         s->setAux2Send((float)v.getProperty("aux2", 0.0));
+        s->setAux3Send((float)v.getProperty("aux3", 0.0));
+        s->setAux4Send((float)v.getProperty("aux4", 0.0));
         s->setIemOffset((float)v.getProperty("iemOffset", 1.0));
         s->setTransposeOctaves(v.getProperty("transposeOctaves", 0));
         s->setTransposeSemitones(v.getProperty("transposeSemitones", 0));
         s->setVelocityCurve((float)(double)v.getProperty("velocityCurve", 0.0));
+        s->setVelocityCurveMidX((float)(double)v.getProperty("velocityCurveMidX", 0.5));
         s->setVelocityMin((int)v.getProperty("velocityMin", 1));
         s->setVelocityMax((int)v.getProperty("velocityMax", 127));
         s->setAllowSustain((bool)v.getProperty("allowSustain", true));
@@ -2045,6 +2097,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
             s->clearChainSlotFm(c);
             s->clearChainSlotB3(c);
             s->clearChainSlotEp(c);
+            s->clearChainSlotSoundFont(c);
           }
         }
         bool anyChainSynthRestored = false;
@@ -2058,6 +2111,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
               bool isFm = pv.getProperty("isFm", false);
               bool isB3 = pv.getProperty("isB3", false);
               bool isEp = pv.getProperty("isEp", false);
+              bool isSf = pv.getProperty("isSoundFont", false);
               if (isSy && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotSynth(p, true, pv.getProperty("synthState", juce::var()));
                 anyChainSynthRestored = true;
@@ -2068,6 +2122,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
                 restoreB3ExtPluginsForSlot(s);
               } else if (isEp && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotEp(p, true, pv.getProperty("epState", juce::var()));
+              } else if (isSf && p < RackSlot::kMaxChainSlots) {
+                s->setChainSlotSoundFont(p, true, pv.getProperty("soundFontState", juce::var()));
               } else if ((bool)pv.getProperty("isPedalboard", false) && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotPedalboard(p, true);
                 applyPedalboardState(i, p, pv.getProperty("pedalboardState", juce::var()));
@@ -2100,6 +2156,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
               s->clearChainSlotFm(p);
               s->clearChainSlotB3(p);
               s->clearChainSlotEp(p);
+              s->clearChainSlotSoundFont(p);
               s->getChainSlotSettings(p).midiChannel.store(0);
               s->getChainSlotSettings(p).parallel.store(false);
             }
@@ -2120,7 +2177,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
           for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
             if (!s->getPluginInstance(c) && !s->isChainSlotMidiOut(c) &&
                 !s->isChainSlotSynth(c) && !s->isChainSlotFm(c) &&
-                !s->isChainSlotB3(c) && !s->isChainSlotEp(c) &&
+                !s->isChainSlotB3(c) && !s->isChainSlotEp(c) && !s->isChainSlotSoundFont(c) &&
                 !s->isChainSlotPedalboard(c)) {
               if (c != 0)
                 s->setChainSlotSynth(c, true, s->getSynth(0).getState());
@@ -2248,6 +2305,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
               st.fadersLinked = stv.getProperty("fadersLinked", true);
               st.aux1Send = (float)stv.getProperty("aux1Send", 0.0);
               st.aux2Send = (float)stv.getProperty("aux2Send", 0.0);
+              st.aux3Send = (float)stv.getProperty("aux3Send", 0.0);
+              st.aux4Send = (float)stv.getProperty("aux4Send", 0.0);
               st.iemOffset = (float)stv.getProperty("iemOffset", 1.0);
               st.transposeOctaves = stv.getProperty("transposeOctaves", 0);
               st.transposeSemitones = stv.getProperty("transposeSemitones", 0);
@@ -2470,10 +2529,13 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
     songSlot.inputStereo = s->isInputStereo();
     songSlot.aux1Send = s->getAux1Send();
     songSlot.aux2Send = s->getAux2Send();
+    songSlot.aux3Send = s->getAux3Send();
+    songSlot.aux4Send = s->getAux4Send();
     songSlot.iemOffset = s->getIemOffset();
     songSlot.transposeOctaves = s->getTransposeOctaves();
     songSlot.transposeSemitones = s->getTransposeSemitones();
     songSlot.velocityCurve = s->getVelocityCurve();
+    songSlot.velocityCurveMidX = s->getVelocityCurveMidX();
     songSlot.velocityMin = s->getVelocityMin();
     songSlot.velocityMax = s->getVelocityMax();
     songSlot.allowSustain = s->getAllowSustain();
@@ -2610,6 +2672,9 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
       ps.isEp = s->isChainSlotEp(pIdx);
       if (ps.isEp)
         ps.epState = s->getEpPiano(pIdx).getState();
+      ps.isSoundFont = s->isChainSlotSoundFont(pIdx);
+      if (ps.isSoundFont)
+        ps.soundFontState = s->getSoundFont(pIdx).getState();
       ps.isPedalboard = s->isChainSlotPedalboard(pIdx);
       if (ps.isPedalboard)
         ps.pedalboardState = s->getPedalboard(pIdx).getState();
@@ -2651,10 +2716,13 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
     s->setInputStereo(songSlot.inputStereo);
     s->setAux1Send(songSlot.aux1Send);
     s->setAux2Send(songSlot.aux2Send);
+    s->setAux3Send(songSlot.aux3Send);
+    s->setAux4Send(songSlot.aux4Send);
     s->setIemOffset(songSlot.iemOffset);
     s->setTransposeOctaves(songSlot.transposeOctaves);
     s->setTransposeSemitones(songSlot.transposeSemitones);
     s->setVelocityCurve(songSlot.velocityCurve);
+    s->setVelocityCurveMidX(songSlot.velocityCurveMidX);
     s->setVelocityMin(songSlot.velocityMin);
     s->setVelocityMax(songSlot.velocityMax);
     s->setAllowSustain(songSlot.allowSustain);
@@ -2774,6 +2842,7 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         s->clearChainSlotFm(c);
         s->clearChainSlotB3(c);
         s->clearChainSlotEp(c);
+        s->clearChainSlotSoundFont(c);
       }
     }
     bool anyChainSynthRestored = false;
@@ -2788,6 +2857,8 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         restoreB3ExtPluginsForSlot(s);
       } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isEp) {
         s->setChainSlotEp(p, true, songSlot.chain[p].epState);
+      } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isSoundFont) {
+        s->setChainSlotSoundFont(p, true, songSlot.chain[p].soundFontState);
       } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isPedalboard) {
         s->setChainSlotPedalboard(p, true);
         applyPedalboardState(slotIdx, p, songSlot.chain[p].pedalboardState);
@@ -2805,19 +2876,21 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         s->clearChainSlotFm(p);
         s->clearChainSlotB3(p);
         s->clearChainSlotEp(p);
+        s->clearChainSlotSoundFont(p);
       } else {
         s->clearChainSlotMidiOut(p);
         s->clearChainSlotSynth(p);
         s->clearChainSlotFm(p);
         s->clearChainSlotB3(p);
         s->clearChainSlotEp(p);
+        s->clearChainSlotSoundFont(p);
       }
     }
     if (!anyChainSynthRestored && songSlot.synth.enabled) {
       for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
         if (!s->getPluginInstance(c) && !s->isChainSlotMidiOut(c) &&
             !s->isChainSlotSynth(c) && !s->isChainSlotFm(c) &&
-            !s->isChainSlotB3(c) && !s->isChainSlotEp(c) &&
+            !s->isChainSlotB3(c) && !s->isChainSlotEp(c) && !s->isChainSlotSoundFont(c) &&
             !s->isChainSlotPedalboard(c)) {
           s->setChainSlotSynth(c, true, songSlot.synth.state);
           break;
@@ -2833,7 +2906,7 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {
           if (!s->getPluginInstance(c) && !s->isChainSlotMidiOut(c) &&
               !s->isChainSlotSynth(c) && !s->isChainSlotFm(c) &&
-              !s->isChainSlotB3(c) && !s->isChainSlotEp(c) &&
+              !s->isChainSlotB3(c) && !s->isChainSlotEp(c) && !s->isChainSlotSoundFont(c) &&
               !s->isChainSlotPedalboard(c)) {
             s->setChainSlotFm(c, true, songSlot.fm.state);
             break;

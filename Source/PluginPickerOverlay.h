@@ -23,7 +23,7 @@ namespace Fanfare {
 class PluginPickerOverlay : public juce::Component, private juce::ListBoxModel {
 public:
     struct Callbacks {
-        std::function<void(int)> onSelectBuiltin;     // -4 Hairspray, -5 Poloshirt FM, -6 Doo-B, -7 HotelBar, -8 Pedalboard
+        std::function<void(int)> onSelectBuiltin;     // -4 Hairspray, -5 Poloshirt FM, -6 Doo-B, -7 HotelBar, -8 Pedalboard, -9 SoundFont
         std::function<void(int)> onSelectPluginIndex; // index into engine.availablePlugins
         std::function<void()> onClearSlot;
         std::function<void()> onMidiOut;
@@ -340,6 +340,7 @@ private:
                 {-7, "HotelBar Electric Piano", "Room 73 Rhodes & Room 200A Wurli"},
                 {-4, "Hairspray Polysynth", "16-Voice Analog + Wavetable"},
                 {-5, "Poloshirt FM", "16-Voice DX7 / DX21 / TX81Z"},
+                {-9, "Quadra", "4-part SF2/SFZ workstation + Mod FX, delay & 3-band EQ"},
                 {-8, "Pedalboard FX Chain", "12-Slot NAM / Stompbox Deck"},
             };
             for (const auto& b : kBuiltins) {

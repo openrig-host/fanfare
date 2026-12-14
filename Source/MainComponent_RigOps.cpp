@@ -470,8 +470,10 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->refreshSnapshotRail();
                 safeThis->engine.fireSongOnLoadMidi();
                 if (safeThis->autoCollapseToggle.getToggleState()) {
+                  safeThis->syncVisibleStripsToRig(true);
                   safeThis->updateStripCollapseStates();
                 } else {
+                  safeThis->syncVisibleStripsToRig(true);
                   for (auto *comp : safeThis->rackSlotComponents)
                     comp->setCollapsed(false);
                   safeThis->resized();
@@ -786,6 +788,7 @@ void MainComponent::resetToNewSong() {
     refreshSceneButtons();
     refreshSnapshotRail();
     updatePreloadStatus();
+    syncVisibleStripsToRig(true);
     resized();
     repaint();
   };

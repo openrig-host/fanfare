@@ -74,44 +74,37 @@ public:
         g.reduceClipRegion(face.toNearestInt());
 
         float pivotX = face.getCentreX();
-        float pivotY = face.getBottom() + (face.getHeight() * 0.25f);
-        float radius = face.getHeight() * 0.95f;
+        float pivotY = face.getBottom() + (face.getHeight() * 0.16f);
+        float radius = face.getHeight() * 0.86f;
 
-        // 4. Peak Clip Indicator LED
-        float ledX = face.getRight() - 13.0f;
-        float ledY = face.getY() + 19.0f;
-        float ledR = 3.5f;
+        // 4. Subtle Peak Clip Indicator LED (top-right corner)
+        float ledX = face.getRight() - 8.5f;
+        float ledY = face.getY() + 8.5f;
+        float ledR = 2.8f;
 
         bool isPeaking = (currentLevelLinear > 0.99f || peakHoldCounter > 0);
-        g.setColour(isPeaking ? juce::Colour(0xffff2200) : juce::Colour(0xff551100));
+        g.setColour(isPeaking ? juce::Colour(0xFFFF2A00) : juce::Colour(0xFF4B2818).withAlpha(0.45f));
         g.fillEllipse(ledX - ledR, ledY - ledR, ledR * 2.0f, ledR * 2.0f);
-        g.setColour(juce::Colours::black.withAlpha(0.55f));
-        g.drawEllipse(ledX - ledR, ledY - ledR, ledR * 2.0f, ledR * 2.0f, 1.0f);
+        if (isPeaking) {
+            g.setColour(juce::Colour(0xFFFF6644).withAlpha(0.35f));
+            g.fillEllipse(ledX - ledR * 1.9f, ledY - ledR * 1.9f, ledR * 3.8f, ledR * 3.8f);
+        }
 
-        // 5. Dynamic Needle Pointer
+        // 5. Dynamic Needle Pointer (Quadra-style crisp dark needle + soft shadow)
         float currentAngle = dbToAngle(currentDb);
-        float needleLen = radius - 2.0f;
+        float needleLen = radius * 1.03f;
         float nx = pivotX + needleLen * std::sin(currentAngle);
         float ny = pivotY - needleLen * std::cos(currentAngle);
 
-        g.setColour(juce::Colours::black.withAlpha(0.16f));
-        g.drawLine(pivotX + 1.5f, pivotY + 1.0f, nx + 1.5f, ny + 1.0f, 1.4f);
+        g.setColour(juce::Colours::black.withAlpha(0.18f));
+        g.drawLine(pivotX + 1.2f, pivotY + 1.0f, nx + 1.2f, ny + 1.0f, 2.0f);
 
-        g.setColour(juce::Colour(0xff181715));
-        g.drawLine(pivotX, pivotY, nx, ny, 1.3f);
+        g.setColour(juce::Colour(0xFF1A140E));
+        g.drawLine(pivotX, pivotY, nx, ny, 1.8f);
 
-        // Bottom Pivot Housing Cap
-        float capR = face.getHeight() * 0.14f;
-        juce::Path capPath;
-        capPath.addCentredArc(pivotX, pivotY, capR, capR, 0.0f,
-                             juce::degreesToRadians(-90.0f), juce::degreesToRadians(90.0f), true);
-        capPath.lineTo(pivotX, pivotY);
-        capPath.closeSubPath();
-
-        g.setColour(juce::Colour(0xff222226));
-        g.fillPath(capPath);
-        g.setColour(juce::Colour(0xff44444a));
-        g.strokePath(capPath, juce::PathStrokeType(1.0f));
+        // Top glass sheen & crisp inner frame
+        g.setColour(juce::Colours::white.withAlpha(0.10f));
+        g.fillRoundedRectangle(face.withHeight(face.getHeight() * 0.28f), 2.5f);
     }
 
 private:
@@ -119,96 +112,62 @@ private:
                               juce::Rectangle<float> bounds, juce::Rectangle<float> face) const {
         // 1. Recessed Front Panel Metal Bezel
         g.setColour(t.sunken);
-        g.fillRoundedRectangle(bounds, 3.0f);
+        g.fillRoundedRectangle(bounds, 4.5f);
 
-        g.setColour(t.borderStrong);
-        g.drawRoundedRectangle(bounds.reduced(0.5f), 3.0f, 1.0f);
+        g.setColour(t.borderStrong.withAlpha(0.85f));
+        g.drawRoundedRectangle(bounds.reduced(0.5f), 4.5f, 1.0f);
 
-        // 2. Warm Cream Hardware VU Faceplate (routed via Theme::Role::vuFace)
-        juce::Colour vuBase = t.vuFace;
-        juce::ColourGradient faceGrad(vuBase.brighter(0.06f), face.getX(), face.getY(),
-                                      vuBase.darker(0.08f), face.getX(), face.getBottom(), false);
+        // 2. Quadra-style Warm Backlit Cream/Amber Hardware VU Faceplate
+        juce::ColourGradient faceGrad(juce::Colour(0xFFF6DFAB), face.getCentreX(), face.getY(),
+                                      juce::Colour(0xFFD5A65A), face.getCentreX(), face.getBottom(), true);
         g.setGradientFill(faceGrad);
-        g.fillRoundedRectangle(face, 2.0f);
+        g.fillRoundedRectangle(face, 3.5f);
 
-        g.setColour(juce::Colours::black.withAlpha(0.22f));
-        g.drawRoundedRectangle(face, 2.0f, 1.0f);
+        g.setColour(juce::Colours::black.withAlpha(0.45f));
+        g.drawRoundedRectangle(face.reduced(0.4f), 3.5f, 1.0f);
 
         juce::Graphics::ScopedSaveState faceClip(g);
         g.reduceClipRegion(face.toNearestInt());
 
         float pivotX = face.getCentreX();
-        float pivotY = face.getBottom() + (face.getHeight() * 0.25f);
-        float radius = face.getHeight() * 0.95f;
+        float pivotY = face.getBottom() + (face.getHeight() * 0.16f);
+        float radius = face.getHeight() * 0.86f;
 
-        // 3. Scale Arc & Ticks (-20dB to +3dB)
-        float startAngle = juce::degreesToRadians(-38.0f);
-        float endAngle   = juce::degreesToRadians(38.0f);
+        // 3. Clean Scale Arc & Overload Zone (-24 dB to +3 dB)
+        float startAngle = juce::degreesToRadians(-47.0f);
+        float endAngle   = juce::degreesToRadians(47.0f);
         float zeroAngle  = dbToAngle(0.0f);
 
-        juce::Path redArc;
-        redArc.addCentredArc(pivotX, pivotY, radius - 4.0f, radius - 4.0f, 0.0f, zeroAngle, endAngle, true);
-        g.setColour(juce::Colour(0xffcc3322).withAlpha(0.35f));
-        g.strokePath(redArc, juce::PathStrokeType(5.5f));
-
         juce::Path scaleArc;
-        scaleArc.addCentredArc(pivotX, pivotY, radius, radius, 0.0f, startAngle, endAngle, true);
-        g.setColour(juce::Colour(0xff2a2825));
-        g.strokePath(scaleArc, juce::PathStrokeType(1.1f));
+        scaleArc.addCentredArc(pivotX, pivotY, radius, radius, 0.0f, startAngle, zeroAngle, true);
+        g.setColour(juce::Colour(0xFF2B2114).withAlpha(0.85f));
+        g.strokePath(scaleArc, juce::PathStrokeType(1.3f));
 
-        struct DbMark { float db; const char* text; bool isRed; };
-        const DbMark marks[] = {
-            {-20.0f, "20", false},
-            {-10.0f, "10", false},
-            {-7.0f,  "7",  false},
-            {-5.0f,  "5",  false},
-            {-3.0f,  "3",  false},
-            { 0.0f,  "0",  true},
-            { 3.0f,  "3",  true}
-        };
+        juce::Path redArc;
+        redArc.addCentredArc(pivotX, pivotY, radius, radius, 0.0f, zeroAngle, endAngle, true);
+        g.setColour(juce::Colour(0xFFC62828).withAlpha(0.92f));
+        g.strokePath(redArc, juce::PathStrokeType(1.8f));
 
-        for (const auto& m : marks) {
-            float angle = dbToAngle(m.db);
-            float cosA = std::sin(angle);
-            float sinA = -std::cos(angle);
-
-            float innerR = radius - (m.isRed ? 7.5f : 5.5f);
-            float outerR = radius + 2.5f;
-
-            float x1 = pivotX + innerR * cosA;
-            float y1 = pivotY + sinA * innerR;
-            float x2 = pivotX + outerR * cosA;
-            float y2 = pivotY + sinA * outerR;
-
-            g.setColour(m.isRed ? juce::Colour(0xffcc2211) : juce::Colour(0xff22201d));
-            g.drawLine(x1, y1, x2, y2, m.isRed ? 1.6f : 1.1f);
-
-            float textR = radius - 14.5f;
-            float tx = pivotX + textR * cosA;
-            float ty = pivotY + sinA * textR;
-
-            g.setFont(BoutiqueLookAndFeel::condensedFont(face.getHeight() * 0.17f, 0.02f));
-            g.drawText(m.text, (int)tx - 12, (int)ty - 7, 24, 14, juce::Justification::centred, false);
+        // Calibrated Tick Marks (clean & uncluttered like Quadra)
+        for (int i = 0; i <= 8; ++i) {
+            float u = (float)i / 8.0f;
+            float angle = startAngle + u * (endAngle - startAngle);
+            float rIn = radius - ((i % 2 == 0) ? 5.5f : 3.2f);
+            float rOut = radius + 1.2f;
+            bool isRed = (angle >= zeroAngle - 0.01f);
+            g.setColour(isRed ? juce::Colour(0xFFC62828).withAlpha(0.92f)
+                              : juce::Colour(0xFF2B2114).withAlpha(0.80f));
+            g.drawLine(pivotX + std::sin(angle) * rIn, pivotY - std::cos(angle) * rIn,
+                       pivotX + std::sin(angle) * rOut, pivotY - std::cos(angle) * rOut,
+                       (i % 2 == 0) ? 1.25f : 0.95f);
         }
 
-        g.setFont(BoutiqueLookAndFeel::condensedFont(face.getHeight() * 0.19f, 0.0f));
-        g.setColour(juce::Colour(0xff22201d));
-        g.drawText("-", (int)face.getX() + 5, (int)face.getY() + 5, 12, 12, juce::Justification::centred);
-        g.setColour(juce::Colour(0xffcc2211));
-        g.drawText("+", (int)face.getRight() - 22, (int)face.getY() + 5, 12, 12, juce::Justification::centred);
-
-        // Engraved Bus VU Label
-        g.setColour(juce::Colour(0xff2a2825).withAlpha(0.80f));
-        g.setFont(BoutiqueLookAndFeel::condensedFont(face.getHeight() * 0.23f, 0.06f));
-        g.drawText(label, (int)face.getX(), (int)face.getBottom() - (int)(face.getHeight() * 0.38f),
-                   (int)face.getWidth(), 18, juce::Justification::centred, false);
-
-        // Static PEAK label next to dynamic LED
-        float ledX = face.getRight() - 13.0f;
-        float ledY = face.getY() + 19.0f;
-        g.setFont(BoutiqueLookAndFeel::condensedFont(face.getHeight() * 0.13f, 0.04f));
-        g.setColour(juce::Colour(0xff554433));
-        g.drawText("PEAK", (int)ledX - 16, (int)ledY + 4, 32, 10, juce::Justification::centred, false);
+        // Clean centered Bus Stamp ("FOH" / "IEM")
+        g.setColour(juce::Colour(0xFF3A2C1A).withAlpha(0.78f));
+        g.setFont(juce::Font(juce::FontOptions(juce::jlimit(9.0f, 13.0f, face.getHeight() * 0.21f),
+                                               juce::Font::bold)));
+        g.drawText(label, face.withTrimmedTop(face.getHeight() * 0.44f),
+                   juce::Justification::centred, false);
     }
 
     void timerCallback() override {
@@ -237,10 +196,10 @@ private:
     }
 
     float dbToAngle(float db) const {
-        float clamped = juce::jlimit(-20.0f, 3.0f, db);
-        float norm = (clamped + 20.0f) / 23.0f;
-        float startAngle = juce::degreesToRadians(-38.0f);
-        float endAngle   = juce::degreesToRadians(38.0f);
+        float clamped = juce::jlimit(-24.0f, 3.0f, db);
+        float norm = (clamped + 24.0f) / 27.0f;
+        float startAngle = juce::degreesToRadians(-47.0f);
+        float endAngle   = juce::degreesToRadians(47.0f);
         return startAngle + norm * (endAngle - startAngle);
     }
 
