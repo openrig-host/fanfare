@@ -1,0 +1,251 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Fanfare 2.0 Pre: The Out-of-the-Box Gig Rig - Fanfare Dev Blog</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Introducing Fanfare 2.0 Pre: Quadra 4-part workstation, free commercial-safe sound packs (including Chateau Grand), Sound Blaster SF2 &amp; Roland S-330 nostalgia, Stage Setups, and community ideas." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/blog/2026-12-13-fanfare-2-0-pre.html" />
+		<link rel="icon" type="image/png" href="../Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare Dev Blog" />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="Fanfare 2.0 Pre: The Out-of-the-Box Gig Rig" />
+		<meta property="og:description" content="Quadra 4-part workstation, free commercial-safe sound packs, Roland S-330 &amp; Sound Blaster SF2 roots, Stage Setups, and why this project has been so rewarding." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/quadra_perform_v2.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<style>
+			:root {
+				--bg: #1e1e1e;
+				--panel: #252525;
+				--raised: #2f2f2f;
+				--border: #3a3a3a;
+				--border-strong: #4b4b4b;
+				--text: #f2f2f2;
+				--body: #dedede;
+				--dim: #bfbfbf;
+				--faint: #8f8f8f;
+				--accent: #ffa02f;
+				--accent-hover: #ffb964;
+			}
+			* { box-sizing: border-box; margin: 0; padding: 0; }
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+				font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+				font-size: 16px;
+				line-height: 1.75;
+			}
+			.topbar {
+				display: flex; align-items: center; gap: 18px;
+				padding: 14px 22px;
+				background: var(--panel);
+				border-bottom: 1px solid var(--border);
+			}
+			.topbar .brand {
+				color: var(--text); font-weight: 700; font-size: 17px;
+				text-decoration: none;
+			}
+			.topbar .brand span { color: var(--accent); }
+			.topbar a.nav { color: var(--dim); text-decoration: none; font-size: 14px; }
+			.topbar a.nav:hover { color: var(--accent); }
+
+			article {
+				max-width: 760px;
+				margin: 0 auto;
+				padding: 48px 24px 72px;
+			}
+			.breadcrumb {
+				font-size: 13px;
+				color: var(--faint);
+				margin-bottom: 16px;
+			}
+			.breadcrumb a {
+				color: var(--faint);
+				text-decoration: none;
+			}
+			.breadcrumb a:hover {
+				color: var(--accent);
+			}
+			h1 {
+				color: var(--text);
+				font-size: 32px;
+				line-height: 1.25;
+				margin-bottom: 8px;
+			}
+			.post-meta {
+				color: var(--faint);
+				font-size: 14px;
+				margin-bottom: 36px;
+				border-bottom: 1px solid var(--border);
+				padding-bottom: 18px;
+			}
+			h2 {
+				color: var(--text);
+				font-size: 22px;
+				margin: 36px 0 12px;
+				line-height: 1.35;
+			}
+			p {
+				margin-bottom: 20px;
+			}
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			a:hover {
+				color: var(--accent-hover);
+				text-decoration: underline;
+			}
+			.audio-box {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				padding: 16px 20px;
+				margin: 24px 0;
+			}
+			.audio-box-title {
+				color: var(--text);
+				font-weight: 700;
+				font-size: 15px;
+				margin-bottom: 6px;
+			}
+			.audio-box-sub {
+				color: var(--dim);
+				font-size: 13px;
+				margin-bottom: 12px;
+			}
+			.audio-box audio {
+				width: 100%;
+			}
+			figure {
+				margin: 32px 0;
+				text-align: center;
+			}
+			figure img {
+				max-width: 100%;
+				height: auto;
+				border-radius: 6px;
+				border: 1px solid var(--border);
+				display: block;
+				margin: 0 auto;
+			}
+			figcaption {
+				color: var(--faint);
+				font-size: 13px;
+				margin-top: 10px;
+				font-style: italic;
+			}
+			footer {
+				text-align: center;
+				color: var(--faint);
+				font-size: 13px;
+				padding: 28px 0 36px;
+				border-top: 1px solid var(--border);
+			}
+			footer a {
+				color: var(--faint);
+				text-decoration: none;
+			}
+			footer a:hover {
+				color: var(--accent);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="topbar">
+			<a class="brand" href="../index.html">f&amp; <span>Fanfare</span></a>
+			<a class="nav" href="index.html">Blog</a>
+			<a class="nav" href="../manual.html">Manual</a>
+			<a class="nav" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a>
+			<a class="nav" href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a>
+		</div>
+
+		<article>
+			<div class="breadcrumb"><a href="index.html">&larr; All posts</a></div>
+			<h1>Fanfare 2.0 Pre: The Out-of-the-Box Gig Rig</h1>
+			<div class="post-meta">December 13, 2026 &middot; Fanfare 2.0 Pre</div>
+
+			<p>
+				The thinking behind Fanfare 2.0 started with a simple question: wouldn't it be awesome to have, right out of the box, all the sounds you'd actually need to get through a standard gig?
+			</p>
+			<p>
+				Not filler sounds. A genuinely great acoustic piano. The B3 coming from our built-in Doo-B organ. Real Rhodes and Wurli from HotelBar. Lush sampled strings. Punchy horns. Guitars, basses, accordions, pads. All free, all commercial-safe, and ready to play without hunting down a pile of third-party VSTs.
+			</p>
+
+			<h2>Meet Quadra (and the Piano That Slowed Down Development)</h2>
+			<p>
+				That question turned into <strong>Quadra</strong>, Fanfare's new built-in 4-part multi-timbral SF2 / SFZ workstation. During setup, Fanfare offers an optional 2-pack Sound Library download (~2 GB total, completely free and safe for commercial gigs) backed by 35 hand-voiced starter patches. You don't have to download it, of course, but for 2 GB it punches way above its weight.
+			</p>
+			<p>
+				Honestly, these samples are so good they've been slowing down software development because I keep getting sidetracked playing them. Especially <strong>Chateau Grand</strong> (our flagship <em>Fanfare Grand</em> patch). I have some Christmas gigs coming up in the next couple of weeks, and I'm swapping out my usual Kontakt Maverick piano sample that I dearly love for Chateau Grand. I genuinely don't think anyone in the room is going to notice the difference.
+			</p>
+
+			<div class="audio-box">
+				<div class="audio-box-title">Hear Fanfare Grand (Chateau Piano) - Zero External VSTs</div>
+				<div class="audio-box-sub">Captured straight from Fanfare's built-in 24-bit FOH WAV recorder.</div>
+				<audio controls preload="none" src="../audio/quadra-fanfare-grand.mp3"></audio>
+			</div>
+
+			<figure>
+				<img src="../quadra_perform_v2.jpg" alt="Quadra 4-Part Performance View with Fanfare Grand" />
+				<figcaption>Quadra Performance View loaded with Fanfare Grand (Chateau Piano) and the 35-preset Sound Library drawer.</figcaption>
+			</figure>
+
+			<h2>SoundFont Nostalgia, Sound Blasters &amp; the Internet Archive</h2>
+			<p>
+				Mentioning <code>.sf2</code> SoundFonts immediately conjures up the late '90s and Creative Labs Sound Blaster cards, back when the "small" banks were 2 megabytes and the giant flagship banks were 8 megabytes. Today we have gigabyte-scale open libraries like Chateau Grand, Salamander C5, and No Budget Orchestra living in that exact same format, completely free.
+			</p>
+			<p>
+				For anyone feeling nostalgic, Fanfare 2.0 Pre's Sound Library browser also includes a direct link to the classic Creative Labs sample CD hosted on the Internet Archive. Thirty years later, it still has some surprisingly fun synth brass, pads, and textures, and you can pull it straight into Quadra with one click.
+			</p>
+
+			<figure>
+				<img src="../quadra_downloads_v2.jpg" alt="Quadra Sound Library Download Browser" />
+				<figcaption>The built-in Sound Library downloader: commercial-safe core packs, community SoundFonts, and the 90s Creative Labs SoundFont CD II on Internet Archive.</figcaption>
+			</figure>
+
+			<h2>Roland S-330 Floppies, the JV-5080 &amp; Four-Part Layering</h2>
+			<p>
+				Back in my touring band days of the late '80s and early '90s, I had a <strong>Roland S-330</strong> sampler. Those S-330 sounds lived on a pile of floppy disks, and believe it or not, they've been archived for the last 25 years up on the public S-Group website. Those foundational Roland samples stayed familiar all the way through the legendary JV-5080.
+			</p>
+			<p>
+				That classic 4-part Roland architecture is what informed Quadra's four parts (Decks A through D). I've had an absolute blast over the last few days taking one already-great preset, layering it with a second or third, panning them across the stereo field, and splitting them across the board. And if you want to explore those vintage Roland S-Series floppies yourself, flip on <em>Show Vintage Roland S-Series Disks (Experimental)</em> in the library menu and Quadra is ready to take them.
+			</p>
+
+			<figure>
+				<img src="../quadra_edit_v2.jpg" alt="Quadra 2x2 Edit View" />
+				<figcaption>Quadra's 2x2 Edit View: ADSR envelopes, filter, tuning, per-part peak meters, shared FX, and 3-band EQ.</figcaption>
+			</figure>
+
+			<h2>Stage Setups &amp; Console Polish</h2>
+			<p>
+				Another big addition in 2.0 Pre is <strong>Stage Setups</strong>. This one came directly from a user request, and it was a great suggestion. I've certainly been in the situation where I'm playing with different bands using different rigs, sometimes a single CK88, sometimes a multi-keyboard setup, sometimes swapping between my onboard CK88 audio interface and a Behringer UMC1820 in a rack.
+			</p>
+			<p>
+				Stage Setups lets you bind your songs to logical roles (like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code>) and remap up to 31 MIDI keyboards and controllers plus your ASIO / FOH / IEM audio routing in one spot.
+			</p>
+
+			<figure>
+				<img src="../stage_setups_v2.jpg" alt="Stage Setups hardware aliasing and ASIO routing" />
+				<figcaption>Stage Setups: logical MIDI roles, Live MIDI Monitor, per-device conditioning, and ASIO/FOH/IEM routing profiles.</figcaption>
+			</figure>
+
+			<p>
+				We also cleaned up the main console (it no longer dumps all 24 strips on screen by default), added two more Aux Returns (4 total in a 2x2 grid), added vertical Console Scribble Tape beside each fader so you can double-click and label strips like real board tape, and expanded MIDI Effects with Scale Harmony and Chord Trigger (including Ripchord <code>.rpc</code> import).
+			</p>
+
+			<h2>"Free, and Worth Every Penny"</h2>
+			<p>
+				I know putting <em>"free, and worth every penny"</em> on the site is a total dad joke. Honestly though, this whole project has been genuinely rewarding. Getting feature suggestions, pull requests, and messages from other keyboard players who are digging into Fanfare, having fun with it, and seeing real value in it has made every late night worth it.
+			</p>
+			<p>
+				We're calling this release <strong>v2.0 Pre</strong> because it's ambitious and I'd love your help kicking the tires before we stamp final 2.0. Grab it from <a href="https://github.com/openrig-host/fanfare/releases/tag/v2.0-pre" target="_blank" rel="noopener">GitHub Releases</a>, use the <strong>Help &rarr; Send Feedback</strong> box right inside the app if you hit a bug, and please drop by <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">GitHub Discussions</a> (especially the <strong>Ideas</strong> board) to use it as a suggestion box.
+			</p>
+		</article>
+
+		<footer>
+			<p>&copy; Fanfare &middot; <a href="../index.html">Home</a> &middot; <a href="index.html">Blog</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a> &middot; <a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a></p>
+		</footer>
+	</body>
+</html>
