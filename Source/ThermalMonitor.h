@@ -224,7 +224,7 @@ private:
     bool wasLoggedThrottle = false;
     int highTempPollStreak = 0;
     int lastObservedOsCapMhz = -1;
-    int healthyOsLimitMhz = 0;
+    double healthyOsWorstRatio = 0.0;
     int cachedOsCapMhz = 0;
     int cachedOsThrottlePct = 100;
     int osCapPollCounter = 0;
@@ -251,12 +251,18 @@ private:
           (activeOsThrottlePct > 0 && activeOsThrottlePct < 100);
       if (activeOsCapMhz != lastObservedOsCapMhz) {
         lastObservedOsCapMhz = activeOsCapMhz;
-        healthyOsLimitMhz = 0;
+        healthyOsWorstRatio = 0.0;
       }
 
-      // 1. Kernel per-core MhzLimit vs MaxMhz (< 5 us)
+      // 1. Kernel per-core MhzLimit vs MaxMhz (< 5 us).
+      // Compare each core's MhzLimit against THAT core's own MaxMhz so hybrid
+      // CPUs (Intel P-cores + E-cores with different base clocks, e.g. 3400 vs
+      // 2900 MHz) never false-alarm on healthy E-cores.
       int sampleNominalMhz = 0;
+      int sampleWorstCoreMaxMhz = 0;
       int sampleMinLimitMhz = 0;
+      double worstCoreRatio = 1.0;
+      bool haveCoreRatio = false;
       const ULONG bufBytes =
           (ULONG)(pwrBuf.size() * sizeof(WinProcessorPowerInfo));
       if (::CallNtPowerInformation(ProcessorInformation, nullptr, 0,
@@ -266,15 +272,28 @@ private:
           const int lim = (int)pwrBuf[(size_t)i].MhzLimit;
           if (mx > sampleNominalMhz)
             sampleNominalMhz = mx;
-          if (lim > 0 && (sampleMinLimitMhz == 0 || lim < sampleMinLimitMhz))
-            sampleMinLimitMhz = lim;
+          if (mx > 0 && lim > 0) {
+            const double ratio = (double)lim / (double)mx;
+            if (!haveCoreRatio || ratio < worstCoreRatio) {
+              haveCoreRatio = true;
+              worstCoreRatio = ratio;
+              sampleWorstCoreMaxMhz = mx;
+              sampleMinLimitMhz = lim;
+            }
+          }
         }
+      }
+      if (!haveCoreRatio || worstCoreRatio >= 1.0) {
+        worstCoreRatio = 1.0;
+        sampleWorstCoreMaxMhz = sampleNominalMhz;
+        sampleMinLimitMhz = sampleNominalMhz;
       }
       nominalMhz.store(sampleNominalMhz, std::memory_order_relaxed);
       mhzLimit.store(sampleMinLimitMhz, std::memory_order_relaxed);
 
-      if (hasIntentionalOsCap && sampleMinLimitMhz > healthyOsLimitMhz) {
-        healthyOsLimitMhz = sampleMinLimitMhz;
+      if (hasIntentionalOsCap && haveCoreRatio &&
+          worstCoreRatio > healthyOsWorstRatio) {
+        healthyOsWorstRatio = worstCoreRatio;
       }
 
       // 2. ACPI Thermal Zone & CPU performance counters
@@ -341,18 +360,17 @@ private:
       }
 
       bool firmwareClamped = false;
-      if (sampleNominalMhz > 0 && sampleMinLimitMhz > 0) {
+      if (haveCoreRatio && sampleWorstCoreMaxMhz > 0 && sampleMinLimitMhz > 0) {
         if (!hasIntentionalOsCap) {
-          firmwareClamped = (sampleMinLimitMhz < (sampleNominalMhz * 95) / 100);
+          firmwareClamped = (worstCoreRatio < 0.95);
         } else {
           // OS turbo cap is active: only alert if BIOS/EC pushes MhzLimit down
           // below the OS cap (Event ID 37 thermal step-down) or into severe
           // PROCHOT limp mode (<= 38% of base).
           const bool droppedBelowOsCap =
-              (healthyOsLimitMhz > 0 &&
-               sampleMinLimitMhz < (healthyOsLimitMhz * 90) / 100);
-          const bool severeProchot =
-              (sampleMinLimitMhz <= (sampleNominalMhz * 38) / 100);
+              (healthyOsWorstRatio > 0.0 &&
+               worstCoreRatio < healthyOsWorstRatio * 0.90);
+          const bool severeProchot = (worstCoreRatio <= 0.38);
           firmwareClamped = droppedBelowOsCap || severeProchot;
         }
       }
@@ -378,7 +396,7 @@ private:
         if (firmwareClamped) {
           reasons.add("Firmware clock clamp (" +
                       juce::String(sampleMinLimitMhz) + "/" +
-                      juce::String(sampleNominalMhz) + " MHz)");
+                      juce::String(sampleWorstCoreMaxMhz) + " MHz)");
         }
         if (passiveClamped) {
           reasons.add("ACPI passive thermal limit (" +
