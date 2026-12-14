@@ -10,11 +10,11 @@
 
 A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI router for playing live. **Always free, and worth every penny.**
 
-[Download](#download) · [Audio Demos](#hear-the-built-in-synths-b3-rhodes-and-wurli) · [Getting Started](GETTING_STARTED.md) · [Features](#features) · [How It Works](#how-it-works) · [VST3 Plugins](#vst3-plugins) · [Make It Yours](#make-it-yours)
+[Download](#download) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Features](#features) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions) · [Make It Yours](#make-it-yours)
 
 <br/>
 
-![Fanfare Live Mixer Interface](docs/fanfare_v1_82_console.jpg)
+![Fanfare v2.0 Pre Live Mixer Interface](docs/fanfare_v2_console.jpg)
 
 </div>
 
@@ -28,23 +28,28 @@ A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI
 
 ---
 
-## Hear the Built-in Synths, B3, Rhodes and Wurli
+## Hear the Built-in Instruments & Quadra Library
 
-Although Fanfare is designed to drive your collection of VST instruments for live use, it comes with its own bread-and-butter synth modules that rival paid VSTs: Poloshirt - a DX7 sysex-compatible FM synth, Hairspray - a multi-oscillator intended to do Juno-ish stuff, Doo-B - a very usable B3 sim I'm quite proud of, and HotelBar, a rhodes+wurli electric piano sim. 
+Although Fanfare is designed to drive your collection of VST/CLAP/AU/LV2 instruments for live use, it comes with five onboard stage instruments that rival paid plugins: **Quadra** (a 4-part SF2/SFZ workstation with a free, commercial-safe 2-pack Sound Library and 35 bundled presets), **Poloshirt** (a DX7 sysex-compatible FM synth), **Hairspray** (an analog + wavetable polysynth), **Doo-B** (a 91-tonewheel B3 sim I'm quite proud of), and **HotelBar** (a Rhodes + Wurli physical-modeling electric piano).
 
-Have a listen! Zero external VSTs in these recordings. Every clip below was recorded straight out of Fanfare's built-in **24-bit FOH WAV Recorder** using only those four onboard stage instruments. This is me playing kind of sloppily, live to the recording, to show how they sound.
+Have a listen! Zero external VSTs in these recordings. Every clip below was recorded straight out of Fanfare's built-in **24-bit FOH WAV Recorder** using only the onboard instruments and the free Quadra sound packs.
 
 **[Open the interactive audio player →](https://openrig-host.github.io/fanfare/#listen)** *(GitHub README strips embedded `<audio>` tags, so click any clip below or open the interactive player above.)*
 
 | Instrument | Demo | Length |
 | :--- | :--- | ---: |
-| **Doo-B Organ** *(91-Tonewheel B3 + Dual Leslie 122)* | [Doo-B B3 — With Just Enough Dirt](https://openrig-host.github.io/fanfare/audio/doo-b-b3.mp3) | 0:54 |
+| **Quadra Workstation** *(Free Commercial-Safe Sound Library)* | [Fanfare Grand (Chateau Piano)](https://openrig-host.github.io/fanfare/audio/quadra-fanfare-grand.mp3) | 0:24 |
+| **Quadra Workstation** *(No Budget Orchestra 4-Part Stack)* | [Big Band Horn Section](https://openrig-host.github.io/fanfare/audio/quadra-big-band-horns.mp3) | 0:05 |
+| **Quadra Workstation** *(jRhodes3d + Tube Amp & Delay)* | [Amped Rhodes](https://openrig-host.github.io/fanfare/audio/quadra-amped-rhodes.mp3) | 0:16 |
+| **Quadra Workstation** *(NBO Tuba + GeneralUser Accordions)* | [Oktoberfest: Tuba and Accordions](https://openrig-host.github.io/fanfare/audio/quadra-oktoberfest.mp3) | 0:09 |
+| **Quadra Workstation** *(Widescreen Synth Strings & Brass)* | [Blade Runner Analog Pad](https://openrig-host.github.io/fanfare/audio/quadra-bladerunner.mp3) | 0:20 |
+| **Doo-B Organ** *(91-Tonewheel B3 + Dual Leslie 122)* | [Doo-B B3 - With Just Enough Dirt](https://openrig-host.github.io/fanfare/audio/doo-b-b3.mp3) | 0:54 |
 | **HotelBar Electric Piano** *(Room 73 Rhodes)* | [HotelBar Rhodes](https://openrig-host.github.io/fanfare/audio/hotelbar-rhodes.mp3) | 0:44 |
-| **HotelBar Electric Piano** *(Room 200A Wurlitzer)* | [HotelBar Wurli — Clean & Fast Leslie](https://openrig-host.github.io/fanfare/audio/hotelbar-wurli.mp3) | 0:45 |
-| **Poloshirt FM** *(16-Voice DX7 / DX21 / TX81Z)* | [Poloshirt FM — DX-7 Electric Piano](https://openrig-host.github.io/fanfare/audio/poloshirt-fm-dx7-piano.mp3) | 0:22 |
-| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray — 1984 Jump Brass](https://openrig-host.github.io/fanfare/audio/hairspray-jump.mp3) | 0:11 |
-| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray — Arpeggiated Polysynth](https://openrig-host.github.io/fanfare/audio/hairspray-polysynth.mp3) | 0:21 |
-| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray — Analog Pad](https://openrig-host.github.io/fanfare/audio/hairspray-analog-pad.mp3) | 0:26 |
+| **HotelBar Electric Piano** *(Room 200A Wurlitzer)* | [HotelBar Wurli - Clean & Fast Leslie](https://openrig-host.github.io/fanfare/audio/hotelbar-wurli.mp3) | 0:45 |
+| **Poloshirt FM** *(32-Voice DX7 / DX21 / TX81Z)* | [Poloshirt FM - DX-7 Electric Piano](https://openrig-host.github.io/fanfare/audio/poloshirt-fm-dx7-piano.mp3) | 0:22 |
+| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray - 1984 Jump Brass](https://openrig-host.github.io/fanfare/audio/hairspray-jump.mp3) | 0:11 |
+| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray - Arpeggiated Polysynth](https://openrig-host.github.io/fanfare/audio/hairspray-polysynth.mp3) | 0:21 |
+| **Hairspray Analog** *(16-Voice Analog + Wavetable)* | [Hairspray - Analog Pad](https://openrig-host.github.io/fanfare/audio/hairspray-analog-pad.mp3) | 0:26 |
 
 ---
 
@@ -71,7 +76,7 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 - **Atomic song changes & setlist preloading.** Songs build in the background and swap atomically; if anything goes wrong, the current song keeps playing, and setlists preload the next song while you play.
 - **No stuck notes.** Panic kills all MIDI within one audio block, and instrument swaps fade the old sound while releasing held notes cleanly.
 - **Tablet Stage HUD & Remote Control.** Built-in web server lets any phone or tablet on your Wi-Fi switch songs/scenes, ride touch faders and mutes, control break music, and even interact with plugin UIs remotely via Plugin Mirror.
-- **24-bit Mains WAV Recorder.** Lock-free, one-click recording straight off the FOH main bus so you can capture every gig, rehearsal, or soundcheck without a separate DAW.
+- **24-bit Mains WAV Recorder & Take Audition Player.** Lock-free, one-click recording straight off the FOH main bus to 24-bit stereo `.wav` (with built-in audition playback of `.wav`, `.aiff`, `.mp3`, and `.flac` takes) so you can capture every gig, rehearsal, or soundcheck without a separate DAW.
 - **One ~15 MB standalone executable.** All 4 onboard synths, strip DSP, 75+ controller templates, offline manual, and tablet HUD live inside a single portable ~15 MB `.exe` (or universal macOS `.app`) with zero external DLLs or bloat.
 - **Break music & IEM click built in.** Dual-deck MP3 player with Xfade play/pause, playlists, BPM sync, YouTube grab, and cue trimming, plus an IEM-only click/count-in with MIDI Learn.
 
@@ -91,6 +96,20 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 4. **Set key ranges and MIDI mappings.** Open the strip **`...`** menu for **Note range & transpose**, or click **`CC`** to open the CC Assignment Manager and apply your global **Controller Profile**.
 
 > The full walkthrough is in **[GETTING_STARTED.md](GETTING_STARTED.md)** and the **[Stage Survival Manual](https://openrig-host.github.io/fanfare/manual.html)**. See **[ROADMAP.md](ROADMAP.md)** for what is shipping next.
+
+---
+
+## What's New in v2.0 Pre: Quadra Workstation, Stage Setups & Scale Harmony / Chord Trigger
+
+![Quadra 4-Part Performance View with Fanfare Grand](docs/quadra_perform_v2.jpg)
+
+![Stage Setups Hardware Aliasing and ASIO Routing](docs/stage_setups_v2.jpg)
+
+- **Quadra 4-Part Multi-Timbral Workstation & Free Commercial-Safe Sound Library:** Layer, split, pan, and shape up to 4 SF2/SFZ parts simultaneously (inspired by classic Roland S-330/JV-5080 racks) with shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, draggable 3-band EQ, Edit-screen per-part peak meters, and a unified **All Core Sounds (Grouped by Type)** preset picker. Includes an optional 2-pack commercial-safe Sound Library download (~2 GB: Chateau Grand, 6-layer Salamander C5, jRhodes3d, No Budget Orchestra strings/brass/winds/timpani, GeneralUser GS accordions & synth strings, amp-ready guitars) plus **35 hand-voiced bundled presets** and an optional toggle for archived Vintage Roland S-Series disks.
+- **Stage Setups (`Rig → Stage Setups...`):** Map channel strips to logical hardware roles (up to **31 simultaneous MIDI keyboards & controllers**) with one-tap `Learn`, a live MIDI monitor bar, per-device Transpose (stuck-note-safe), channel remap, velocity curve, Sustain Pedal Polarity Inversion, and **ASIO + FOH/IEM routing capture** per setup.
+- **Scale Harmony & Chord Trigger (`MIDI → CHORD MAP...`):** Interactive 4-octave visual harmonizer with diatonic Scale Harmony, live keyboard chord recording, Quick-Fill triads/7ths, third-party **Ripchord `.rpc`** import, and exact stage presets (`AFRICA: PART 1`, `AFRICA: PART 2`, `PLAY IN C SPLIT`).
+- **Console Polish & 78 Controller Templates:** Vertical **Console Scribble Tape** beside every fader (auto-sized Sharpie lettering; double-click to rename), **4 Aux Returns** in a 2x2 grid, cleaner default strip view, refreshed dark-studio modal headers, and new templates for **M-VAVE SMK-25** and **M-VAVE SMC-Mixer**.
+- **2.0 Pre Feedback Welcome:** Help us squash bugs before final 2.0 via **Help → Send Feedback** inside Fanfare or drop ideas in **[GitHub Discussions](https://github.com/openrig-host/fanfare/discussions)**.
 
 ---
 
@@ -358,39 +377,47 @@ The `.exe` is self-contained. Icons are built in, so there are no extra files to
 
 ---
 
-## VST3 Plugins
+## Tested Third-Party Plugins (VST3, VST2, CLAP, LV2 & AU)
 
-Fanfare handles the quirks of the big plugin makers for you: Native Instruments and Roland plugins restore on the GUI thread, plugins that throw during load are caught and skipped, and plugins that hang are timed out. These are in the built-in plugin list and are used on stage:
+Fanfare handles the quirks of the big plugin makers for you: Native Instruments and Roland plugins restore on the GUI thread, out-of-process scanning quarantines bad plugins automatically, and plugins that throw or hang during load are caught and skipped. These third-party plugins are **not bundled with Fanfare**, but are confirmed working and routinely used on stage:
 
-| Plugin | Vendor | Type |
-|---|---|---|
-| **Hammond B-3X** | Hammond / SkyLabs | Tonewheel organ, with split and pedal note-range filters |
-| **Kontakt 8** | Native Instruments | Sampler |
-| **Super 8** | Native Instruments | Polysynth |
-| **Supercharger GT** | Native Instruments | Tube compressor |
-| **Omnisphere** | Spectrasonics | Synth |
-| **UVI Workstation** | UVI | Sampler |
-| **Syntronik 2** | IK Multimedia | Vintage synth collection |
-| **JUNO-106** | Roland Cloud | Polysynth |
-| **ZENOLOGY** | Roland Cloud | ZEN-Core synth |
-| **XV-5080** | Roland Cloud | PCM rompler |
-| **Jun-6 V** | Arturia | Polysynth |
-| **Replika XT** | Native Instruments | Delay |
-| **Chorus JUN-6** | Arturia | Chorus |
-| **Pre 1973** | Arturia | Preamp |
-| **Pre TridA** | Arturia | Preamp |
-| **Bus EXCITER-104** | Arturia | Exciter |
-| **Bus FORCE** | Arturia | Bus processor |
-| **Bus PEAK** | Arturia | Limiter |
-| **MixBox** | IK Multimedia | Channel strip and multi-FX |
-| **Blue3 Organ** | Cherry Audio | Tonewheel organ |
-| **PolyMax** | Universal Audio | Polysynth |
-| **bx_meter (VU)** | Brainworx | Metering |
-| **bx_console Focusrite SC** | Brainworx | Channel strip |
-| **TR5 Metering** | IK Multimedia | Metering |
-| **TR5 British Channel** | IK Multimedia | Channel strip |
-| **TR5 White Channel** | IK Multimedia | Channel strip |
-| **EZkeys 2** | Toontrack | Pianos |
+| Plugin | Vendor | Format | Type |
+|---|---|---|---|
+| **HALion 7** | Steinberg | VST3 | Flagship sampler & synth workstation |
+| **HALion Sonic** | Steinberg | VST3 | Multi-timbral workstation |
+| **Surge XT & Surge XT Effects** | Surge Synth Team | **CLAP** & VST3 | Open-source hybrid synthesizer & FX |
+| **Kontakt / Kontakt 7 / Kontakt 8** | Native Instruments | VST3 | Sampler |
+| **Komplete Kontrol** | Native Instruments | VST3 | Instrument host / wrapper |
+| **Massive & Massive X** | Native Instruments | VST3 | Wavetable synthesizers |
+| **Super 8** | Native Instruments | VST3 | Analog-style polysynth |
+| **Replika XT & Flair** | Native Instruments | VST3 | Delay & flanger FX |
+| **Supercharger GT & Vari Comp** | Native Instruments | VST3 | Tube & bus compressors |
+| **Enhanced EQ, Passive EQ & Solid EQ** | Native Instruments | VST3 | Studio equalizers |
+| **Omnisphere** | Spectrasonics | VST3 | Power synth |
+| **Hammond B-3X** | IK Multimedia | VST3 | Tonewheel organ, with split & pedal note-range filters |
+| **SampleTank 4** | IK Multimedia | VST3 | Sound & groove workstation |
+| **Syntronik 2** | IK Multimedia | VST3 | Vintage synth collection |
+| **MixBox** | IK Multimedia | VST3 | Channel strip and multi-FX |
+| **TR5 Metering, British & White Channel** | IK Multimedia | VST3 | Metering & console channel strips |
+| **JUNO-106** | Roland Cloud | VST3 | Polysynth |
+| **JUPITER-8** | Roland Cloud | VST3 | Polysynth |
+| **XV-5080** | Roland Cloud | VST3 | PCM rompler |
+| **ZENOLOGY** | Roland Cloud | VST3 | ZEN-Core synth |
+| **DX7 V** | Arturia | VST3 | FM synthesizer |
+| **Jun-6 V** | Arturia | VST3 | Polysynth |
+| **OP-Xa V** | Arturia | VST3 | Analog polysynth |
+| **Stage-73 V2** | Arturia | VST3 | Rhodes electric piano |
+| **Wurli V2** | Arturia | VST3 | Wurlitzer electric piano |
+| **Chorus JUN-6, Rev PLATE-140 & Rotary CLS-222** | Arturia | VST3 | Chorus, plate reverb & rotary FX |
+| **Pre 1973, Pre TridA, Bus EXCITER-104, FORCE & PEAK** | Arturia | VST3 | Preamps & bus processors |
+| **EZkeys 2** | Toontrack | VST3 | Pianos |
+| **UVI Workstation** | UVI | VST2 | Sampler |
+| **Vaults** | The Crow Hill Company | VST3 | Free orchestral & keys instruments |
+| **Waves (WaveShell1-VST3)** | Waves | VST3 | Mixing & mastering shell plugins |
+| **Blue3 Organ** | Cherry Audio | VST3 | Tonewheel organ |
+| **PolyMax** | Universal Audio | VST3 | Polysynth |
+| **bx_meter & bx_console Focusrite SC** | Brainworx | VST3 | Metering & channel strip |
+| **mvMeter2** | TBProAudio | VST2 | VU / loudness metering |
 
 ### Hardware
 
