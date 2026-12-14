@@ -2334,14 +2334,32 @@ void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
   juce::String toast = "Stage Setup: " + setup.name;
 
   if (setup.audio.includeAudio && setup.audio.outputDeviceName.isNotEmpty()) {
-    bool found = false;
+    juce::AudioIODeviceType *matchedType = nullptr;
     for (auto *type : deviceManager.getAvailableDeviceTypes()) {
-      if (type->getTypeName() == setup.audio.deviceTypeName) {
-        type->scanForDevices();
-        const auto outs = type->getDeviceNames(false);
-        if (outs.contains(setup.audio.outputDeviceName))
-          found = true;
+      if (setup.audio.deviceTypeName.isEmpty()
+              ? (type == deviceManager.getCurrentDeviceTypeObject())
+              : (type->getTypeName() == setup.audio.deviceTypeName)) {
+        matchedType = type;
         break;
+      }
+    }
+
+    bool found = false;
+    bool inputMissing = false;
+    juce::String targetInput = setup.audio.inputDeviceName;
+
+    if (matchedType != nullptr) {
+      matchedType->scanForDevices();
+      const auto outs = matchedType->getDeviceNames(false);
+      if (outs.contains(setup.audio.outputDeviceName)) {
+        found = true;
+        if (targetInput.isNotEmpty()) {
+          const auto ins = matchedType->getDeviceNames(true);
+          if (!ins.contains(targetInput)) {
+            inputMissing = true;
+            targetInput.clear();
+          }
+        }
       }
     }
 
@@ -2351,27 +2369,84 @@ void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
 
       auto as = deviceManager.getAudioDeviceSetup();
       as.outputDeviceName = setup.audio.outputDeviceName;
-      as.inputDeviceName = setup.audio.inputDeviceName;
+      as.inputDeviceName = targetInput;
       if (setup.audio.sampleRate > 0.0)
         as.sampleRate = setup.audio.sampleRate;
       if (setup.audio.bufferSize > 0)
         as.bufferSize = setup.audio.bufferSize;
+
       if (setup.audio.outputChannelsBitString.isNotEmpty()) {
-        as.outputChannels.parseString(setup.audio.outputChannelsBitString, 2);
-        as.useDefaultOutputChannels = false;
-      }
-      if (setup.audio.inputChannelsBitString.isNotEmpty()) {
-        as.inputChannels.parseString(setup.audio.inputChannelsBitString, 2);
-        as.useDefaultInputChannels = false;
+        juce::BigInteger outCh;
+        outCh.parseString(setup.audio.outputChannelsBitString, 2);
+        if (!outCh.isZero()) {
+          as.outputChannels = outCh;
+          as.useDefaultOutputChannels = false;
+        } else {
+          as.useDefaultOutputChannels = true;
+        }
+      } else {
+        as.useDefaultOutputChannels = true;
       }
 
-      const auto err = deviceManager.setAudioDeviceSetup(as, true);
+      if (targetInput.isEmpty()) {
+        as.inputChannels.clear();
+        as.useDefaultInputChannels = true;
+      } else if (setup.audio.inputChannelsBitString.isNotEmpty()) {
+        juce::BigInteger inCh;
+        inCh.parseString(setup.audio.inputChannelsBitString, 2);
+        if (!inCh.isZero()) {
+          as.inputChannels = inCh;
+          as.useDefaultInputChannels = false;
+        } else {
+          as.useDefaultInputChannels = true;
+        }
+      } else {
+        as.useDefaultInputChannels = true;
+      }
+
+      auto err = deviceManager.setAudioDeviceSetup(as, true);
+      bool usedFallbackRate = false;
+      bool droppedInputOnRetry = false;
+
+      // CoreAudio fallback 1: if exact sample rate / buffer size is rejected
+      // (e.g. device rate changed or combined input+output rate mismatch),
+      // let the driver negotiate a supported rate and buffer size.
+      if (err.isNotEmpty()) {
+        auto retry = as;
+        retry.sampleRate = 0.0;
+        retry.bufferSize = 0;
+        err = deviceManager.setAudioDeviceSetup(retry, true);
+        if (err.isEmpty())
+          usedFallbackRate = true;
+      }
+
+      // CoreAudio fallback 2: if a separate input device still blocks opening
+      // (e.g. incompatible sample rates or macOS Mic permission), open output-only.
+      if (err.isNotEmpty() && as.inputDeviceName.isNotEmpty()) {
+        auto outOnly = as;
+        outOnly.inputDeviceName.clear();
+        outOnly.inputChannels.clear();
+        outOnly.useDefaultInputChannels = true;
+        outOnly.sampleRate = 0.0;
+        outOnly.bufferSize = 0;
+        err = deviceManager.setAudioDeviceSetup(outOnly, true);
+        if (err.isEmpty())
+          droppedInputOnRetry = true;
+      }
+
       if (err.isEmpty()) {
         engine.setFohOutputOffset(setup.audio.fohOutputOffset);
         engine.setIemOutputOffset(setup.audio.iemOutputOffset);
         captureDesiredAudioSetup();
         saveAudioSettings();
-        toast += " (Audio: " + setup.audio.outputDeviceName + ")";
+        juce::String note = "Audio: " + setup.audio.outputDeviceName;
+        if (inputMissing)
+          note += "; input '" + setup.audio.inputDeviceName + "' unplugged";
+        else if (droppedInputOnRetry)
+          note += "; output-only (input failed)";
+        else if (usedFallbackRate)
+          note += "; auto rate/buf";
+        toast += " (" + note + ")";
       } else {
         toast += " (Audio switch error: " + err + ")";
       }
@@ -2391,12 +2466,29 @@ void MainComponent::showStageSetupsDialog() {
     snap.includeAudio = true;
     snap.deviceTypeName = deviceManager.getCurrentAudioDeviceType();
     const auto as = deviceManager.getAudioDeviceSetup();
+    auto *dev = deviceManager.getCurrentAudioDevice();
     snap.outputDeviceName = as.outputDeviceName;
     snap.inputDeviceName = as.inputDeviceName;
-    snap.sampleRate = as.sampleRate > 0.0 ? as.sampleRate : 48000.0;
-    snap.bufferSize = as.bufferSize > 0 ? as.bufferSize : 128;
-    snap.inputChannelsBitString = as.inputChannels.toString(2);
-    snap.outputChannelsBitString = as.outputChannels.toString(2);
+
+    const double sr = as.sampleRate > 0.0
+                          ? as.sampleRate
+                          : (dev != nullptr ? dev->getCurrentSampleRate() : 0.0);
+    const int bs = as.bufferSize > 0
+                       ? as.bufferSize
+                       : (dev != nullptr ? dev->getCurrentBufferSizeSamples() : 0);
+    snap.sampleRate = sr > 0.0 ? sr : 48000.0;
+    snap.bufferSize = bs > 0 ? bs : 128;
+
+    const auto outCh = (dev != nullptr && !dev->getActiveOutputChannels().isZero())
+                           ? dev->getActiveOutputChannels()
+                           : as.outputChannels;
+    const auto inCh = (dev != nullptr && !dev->getActiveInputChannels().isZero())
+                          ? dev->getActiveInputChannels()
+                          : as.inputChannels;
+    snap.outputChannelsBitString = outCh.isZero() ? juce::String() : outCh.toString(2);
+    snap.inputChannelsBitString =
+        (snap.inputDeviceName.isNotEmpty() && !inCh.isZero()) ? inCh.toString(2) : juce::String();
+
     snap.fohOutputOffset = engine.getFohOutputOffset();
     snap.iemOutputOffset = engine.getIemOutputOffset();
     return snap;

@@ -373,20 +373,33 @@ public:
         aliasViewport.setScrollBarsShown(true, false);
         addAndMakeVisible(aliasViewport);
 
-        // Audio / ASIO routing section
+        // Audio routing section (platform-aware copy for CoreAudio vs ASIO)
+#if JUCE_MAC
+        styleEngraved(audioHeader, "AUDIO INTERFACE & COREAUDIO ROUTING");
+#else
         styleEngraved(audioHeader, "AUDIO INTERFACE & ASIO ROUTING");
+#endif
         audioHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(audioHeader);
 
+#if JUCE_MAC
+        includeAudioToggle.setButtonText("Switch CoreAudio Interface & FOH/IEM outputs when activating this setup");
+#else
         includeAudioToggle.setButtonText("Switch Audio / ASIO Interface & FOH/IEM outputs when activating this setup");
+#endif
         includeAudioToggle.onClick = [this] {
             editingSetup.audio.includeAudio = includeAudioToggle.getToggleState();
             updateAudioSummary();
         };
         addAndMakeVisible(includeAudioToggle);
 
+#if JUCE_MAC
+        captureAudioBtn.setButtonText("CAPTURE CURRENT COREAUDIO");
+        captureAudioBtn.setTooltip("Saves your currently active CoreAudio output/input devices (including Aggregate Devices), sample rate, buffer size, and FOH/IEM output channels into this setup.");
+#else
         captureAudioBtn.setButtonText("CAPTURE CURRENT AUDIO / ASIO");
         captureAudioBtn.setTooltip("Saves your currently active ASIO/WASAPI interface, sample rate, buffer size, and FOH/IEM output channels into this setup.");
+#endif
         Fanfare::setButtonRole(captureAudioBtn, Fanfare::ButtonRole::Standard);
         captureAudioBtn.onClick = [this] {
             if (callbacks.captureCurrentAudio) {
@@ -624,8 +637,13 @@ private:
         const auto& a = editingSetup.audio;
         if (a.outputDeviceName.isEmpty()) {
             audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+#if JUCE_MAC
+            audioSummaryLbl.setText("No audio interface captured yet. Click 'Capture Current CoreAudio' while your interface is connected.",
+                                    juce::dontSendNotification);
+#else
             audioSummaryLbl.setText("No audio interface captured yet. Click 'Capture Current Audio / ASIO' while your interface is connected.",
                                     juce::dontSendNotification);
+#endif
             return;
         }
         bool avail = true;
@@ -644,7 +662,10 @@ private:
         audioSummaryLbl.setColour(juce::Label::textColourId,
                                   avail ? ThemeManager::get(Theme::Role::foh)
                                         : ThemeManager::get(Theme::Role::textDim));
-        juce::String txt = status + a.deviceTypeName + ": " + a.outputDeviceName
+        juce::String devDesc = a.outputDeviceName;
+        if (a.inputDeviceName.isNotEmpty() && a.inputDeviceName != a.outputDeviceName)
+            devDesc = "Out: " + a.outputDeviceName + " / In: " + a.inputDeviceName;
+        juce::String txt = status + a.deviceTypeName + ": " + devDesc
             + " @ " + juce::String((int)a.sampleRate) + " Hz / " + juce::String(a.bufferSize) + " buf"
             + "  |  FOH Out " + juce::String(a.fohOutputOffset + 1) + "-" + juce::String(a.fohOutputOffset + 2)
             + "  |  IEM Out " + juce::String(a.iemOutputOffset + 1) + "-" + juce::String(a.iemOutputOffset + 2);
@@ -858,6 +879,21 @@ private:
     }
 
     void showHowItWorksDialog() {
+#if JUCE_MAC
+        const juce::String guide =
+            "WHAT STAGE SETUPS DOES\n"
+            "Stage Setups separates your physical hardware (keyboards, fader controllers, pedals, and CoreAudio interface) from your saved songs.\n"
+            "Instead of tying a song to a raw MIDI port name, your strips target logical Roles like @Main Keys, @Upper Keys, or @Control Surface.\n\n"
+            "HOW TO USE IT (3 STEPS)\n"
+            "1. Assign Devices: On each Role row, pick your physical keyboard/controller from the dropdown - or click LEARN and tap any key or fader.\n"
+            "2. Bind Your Strips: In a strip's MIDI Input menu, choose a Stage Setup Role (e.g. @Main Keys) instead of a physical port.\n"
+            "3. Switch Setups Anytime: Create setups for each band or studio rig (with your own Name, Notes, Card Art, and optional CoreAudio routing). Switch from Rig > Switch Stage Setup with zero song edits.\n\n"
+            "REAL-WORLD USE CASES\n"
+            "- 1-Board vs. 2-Board Bands: In your 2-board setup, map @Main Keys = CK88 and @Upper Keys = KeyLab 61. For a 1-board gig, point BOTH @Main Keys and @Upper Keys to your CK88.\n"
+            "- Swapping CoreAudio Interfaces: Click 'Capture Current CoreAudio' to save your CK88 USB audio (FOH Out 1-2) in one setup and your multi-channel rack interface or macOS Aggregate Device (FOH Out 1-2, IEM Out 3-4) in another.\n"
+            "- Swapping Fader Controllers: Swap a nanoKONTROL2 for an M-VAVE SMC-Mixer or Bluetooth box on @Control Surface, and click TWEAK to remap CCs or invert sustain polarity if needed.\n"
+            "- Separate Input & Output Devices: If a setup's input device is unplugged at a gig, Fanfare still switches your output device cleanly instead of aborting the switch.";
+#else
         const juce::String guide =
             "WHAT STAGE SETUPS DOES\n"
             "Stage Setups separates your physical hardware (keyboards, fader controllers, pedals, and ASIO audio interface) from your saved songs.\n"
@@ -871,9 +907,10 @@ private:
             "- Swapping Audio Interfaces: Click 'Capture Current Audio / ASIO' to save your CK88 onboard audio (FOH Out 1-2) in one setup and your rack interface (e.g. Behringer UMC1820 ASIO, FOH Out 1-2, IEM Out 3-4) in another.\n"
             "- Swapping Fader Controllers: Swap a nanoKONTROL2 for an M-VAVE SMC-Mixer or Bluetooth box on @Control Surface, and click TWEAK to remap CCs or invert sustain polarity if needed.\n"
             "- Windows USB Port Renaming: If Windows renames a port to '2- MIDI Device' on another USB hub, click LEARN once here instead of editing every song in your setlist.";
+#endif
         juce::AlertWindow::showMessageBoxAsync(
             juce::MessageBoxIconType::InfoIcon,
-            "Stage Setups — Quick Guide",
+            "Stage Setups - Quick Guide",
             guide,
             "Got It");
     }
