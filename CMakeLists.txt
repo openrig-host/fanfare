@@ -82,6 +82,19 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(sfizz)
+# sfizz 1.2.3 bundles an older atomic_queue.h with redundant `Base::template`
+# before deduced calls (do_pop_any / do_push_any), which Clang 19+ / Apple
+# Clang 17+ rejects under -Wmissing-template-arg-list-after-template-kw.
+set(_sfizz_aq_hdr "${sfizz_SOURCE_DIR}/external/atomic_queue/include/atomic_queue/atomic_queue.h")
+if(EXISTS "${_sfizz_aq_hdr}")
+    file(READ "${_sfizz_aq_hdr}" _sfizz_aq_src)
+    string(REPLACE "Base::template do_pop_any(" "Base::do_pop_any(" _sfizz_aq_patched "${_sfizz_aq_src}")
+    string(REPLACE "Base::template do_push_any(" "Base::do_push_any(" _sfizz_aq_patched "${_sfizz_aq_patched}")
+    if(NOT _sfizz_aq_patched STREQUAL _sfizz_aq_src)
+        file(WRITE "${_sfizz_aq_hdr}" "${_sfizz_aq_patched}")
+        message(STATUS "Fanfare: patched sfizz atomic_queue.h for Clang 19+ / Apple Clang 17+")
+    endif()
+endif()
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
     function(_fanfare_fix_sfizz_crt dir)
