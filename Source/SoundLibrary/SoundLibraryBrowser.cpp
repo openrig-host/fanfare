@@ -29,12 +29,16 @@ constexpr int kViewToggleLocalWidth = 108;
 constexpr int kViewToggleCloudWidth = 146;
 constexpr int kViewToggleQueueWidth = 108;
 constexpr int kViewToggleHeight = 26;
-constexpr bool kShowRolandCloudCatalog = false;
+inline bool showRolandCloudCatalog() {
+    return AppSettings::getInstance().getBool("showRolandCloudCatalog", false);
+}
 constexpr bool kCuratedThreePackCloudOnly = true;
 
 bool isCuratedCloudPack(const SoundInstrument& inst) {
+    if (showRolandCloudCatalog() && inst.isRolandDisk())
+        return true;
     if (!kCuratedThreePackCloudOnly)
-        return kShowRolandCloudCatalog || inst.isSoundFont();
+        return showRolandCloudCatalog() || inst.isSoundFont();
     return inst.id == "bank-fanfare-core-v1" ||
            inst.id == "bank-fanfare-orchestra-guitars-v1" ||
            inst.id == "bank-nice-instruments-v13" ||
@@ -1395,7 +1399,7 @@ void SoundLibraryBrowser::rebuildVisibleList() {
                                    [this](const SoundInstrument* inst) {
                                        if (inst == nullptr)
                                            return true;
-                                       if (kShowRolandCloudCatalog) {
+                                       if (showRolandCloudCatalog()) {
                                            if (cloudSourceFilter == CloudSourceFilter::RolandSSeries)
                                                return !inst->isRolandDisk();
                                            if (cloudSourceFilter == CloudSourceFilter::LargeSoundFonts)
@@ -1898,9 +1902,9 @@ void SoundLibraryBrowser::paintToolbar(juce::Graphics& g) {
                                                               "LARGE .SF2 BANKS"};
     static const char* cloudNamesSf2[kCloudFilterCount] = {"ALL CLOUD", "FULL GM BANKS",
                                                            "PIANOS & CD BANKS"};
-    const char* const* cloudNames = kShowRolandCloudCatalog ? cloudNamesRoland : cloudNamesSf2;
+    const char* const* cloudNames = showRolandCloudCatalog() ? cloudNamesRoland : cloudNamesSf2;
     const bool isCloud = showingCloud();
-    const bool hideCloudSubFilter = isCloud && kCuratedThreePackCloudOnly;
+    const bool hideCloudSubFilter = isCloud && kCuratedThreePackCloudOnly && !showRolandCloudCatalog();
     const int segCount = hideCloudSubFilter ? 0 : (isCloud ? kCloudFilterCount : kLocalFilterCount);
     const int selectedIdx =
         isCloud ? static_cast<int>(cloudSourceFilter) : static_cast<int>(localFilter);
@@ -2220,7 +2224,7 @@ void SoundLibraryBrowser::resized() {
     auto row = toolbarBounds.reduced(sidePad, 0).withTrimmedTop(8 + chipsHeight + 6).withHeight(kChipHeight);
 
     const bool isCloud = showingCloud();
-    const bool hideCloudSubFilter = isCloud && kCuratedThreePackCloudOnly;
+    const bool hideCloudSubFilter = isCloud && kCuratedThreePackCloudOnly && !showRolandCloudCatalog();
     const int segCount = hideCloudSubFilter ? 0 : (isCloud ? kCloudFilterCount : kLocalFilterCount);
     const int* segWidths = isCloud ? kCloudFilterWidths : kLocalFilterWidths;
 
@@ -2428,6 +2432,8 @@ void SoundLibraryBrowser::mouseDown(const juce::MouseEvent& e) {
         juce::PopupMenu menu;
         menu.addItem(1, "Change Sound Library location...", true, false);
         menu.addItem(2, "Reveal current library folder", true, false);
+        menu.addSeparator();
+        menu.addItem(3, "Show Vintage Roland S-Series Disks (Experimental)", true, showRolandCloudCatalog());
         juce::Component::SafePointer<SoundLibraryBrowser> safe(this);
         menu.showMenuAsync(juce::PopupMenu::Options()
                                .withTargetComponent(this)
@@ -2435,6 +2441,15 @@ void SoundLibraryBrowser::mouseDown(const juce::MouseEvent& e) {
                            [safe](int result) {
                                if (safe == nullptr)
                                    return;
+                               if (result == 3) {
+                                   const bool next = !showRolandCloudCatalog();
+                                   AppSettings::getInstance().setBool("showRolandCloudCatalog", next);
+                                   safe->resized();
+                                   safe->rebuildVisibleList();
+                                   safe->showToast(next ? "Vintage Roland S-Series disks enabled"
+                                                        : "Vintage Roland S-Series disks hidden", false);
+                                   return;
+                               }
                                if (result == 2) {
                                    auto root = Fanfare::SoundLibraryStore::getInstance().libraryRoot();
                                    root.createDirectory();

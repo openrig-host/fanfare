@@ -7,6 +7,7 @@
 #include "ButtonRoles.h"
 #include "HelpLauncher.h"
 #include "ThemeManager.h"
+#include "FanfareThumbsBinaryData.h"
 
 class BigKnob : public juce::Slider {
 public:
@@ -939,9 +940,11 @@ public:
   }
 
   void paint(juce::Graphics &g) override {
+    const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+        FanfareThumbsData::header_dsp_strip_jpg, FanfareThumbsData::header_dsp_strip_jpgSize);
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, getLocalBounds(), getLocalBounds(),
-        "STRIP DSP // " + slot.getName().toUpperCase(), 48);
+        "STRIP DSP // " + slot.getName().toUpperCase(), 48, true, kHeaderBanner);
   }
 
   void resized() override {

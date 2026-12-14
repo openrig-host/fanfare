@@ -24,6 +24,16 @@
 #include "SoundLibrary/SoundLibraryUserPatches.h"
 #include "SaveHistory.h"
 #include "ThemeManager.h"
+
+namespace {
+constexpr const char *kAboutPhilosophyPrefix =
+    "Design decisions for this app are strictly guided by ";
+constexpr const char *kAboutPhilosophyLink =
+    "these UDL-adjacent design principles.";
+constexpr int kAboutWidth = 560;
+constexpr int kAboutHeight = 272;
+constexpr int kAboutInfoHeight = 136;
+} // namespace
 // Optional personal gig art. The file is deliberately gitignored - public
 // checkouts build without it and fall back to the committed OpenRig logo.
 #if defined(FANFARE_INCLUDE_LW_LOGO) && FANFARE_INCLUDE_LW_LOGO && __has_include("LastWaltzLogoData.h")
@@ -65,22 +75,24 @@ void MainComponent::showAboutDialog() {
     AboutCustomComponent() {
       infoLabel.setText(
           "Fanfare Live Performance Host  |  v" OPENRIG_VERSION_STRING "\n"
-          "The Sovereign Stage Engine for Keyboardists\n\n"
-          "Built for one job: getting you through a live set without a single "
-          "dropout, stuck note, or fumbled song switch.",
+          "A live keyboard rig for Windows. Free, and worth every penny.\n\n"
+          "A stage-ready live synth host and mixer for keyboardists: high-quality "
+          "built-in instruments, VST2/VST3/LV2/CLAP hosting, setlists, and fast "
+          "switching without the bloat.\n\n"
+          "Found a bug or have an idea for 2.0? Use the Help menu feedback box or "
+          "drop it in GitHub Discussions.",
           juce::dontSendNotification);
       infoLabel.setFont(juce::FontOptions(13.5f));
       infoLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(infoLabel);
 
       statementLabel.setText(
-          "Design decisions for this app are strictly guided by ",
-          juce::dontSendNotification);
+          kAboutPhilosophyPrefix, juce::dontSendNotification);
       statementLabel.setFont(juce::FontOptions(13.5f));
       statementLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(statementLabel);
 
-      linkButton.setButtonText("this philosophy.");
+      linkButton.setButtonText(kAboutPhilosophyLink);
       linkButton.setURL(
           juce::URL("https://youtu.be/WPc-VEqBPHI?si=H_G9lJGNPGONcPLP&t=108"));
       linkButton.setColour(juce::HyperlinkButton::textColourId,
@@ -89,9 +101,7 @@ void MainComponent::showAboutDialog() {
                          false, juce::Justification::topLeft);
       addAndMakeVisible(linkButton);
 
-      footerLabel.setText("No virtual patch cords. No node graphs. Just pure "
-                          "stage-tested horsepower.\n"
-                          "Poloshirt engine: msfa (Apache 2.0, (c) 2012 Google "
+      footerLabel.setText("Poloshirt engine: msfa (Apache 2.0, (c) 2012 Google "
                           "Inc.) as used in Dexed (GPL v3). See NOTICE.md.",
                           juce::dontSendNotification);
       footerLabel.setFont(juce::FontOptions(12.0f, juce::Font::italic));
@@ -124,17 +134,16 @@ void MainComponent::showAboutDialog() {
                           false, juce::Justification::centredLeft);
       addAndMakeVisible(emailButton);
 
-      setSize(470, 228);
+      setSize(kAboutWidth, kAboutHeight);
     }
 
     void resized() override {
       auto bounds = getLocalBounds();
-      infoLabel.setBounds(bounds.removeFromTop(75));
+      infoLabel.setBounds(bounds.removeFromTop(kAboutInfoHeight));
 
       auto lineBounds = bounds.removeFromTop(22);
       juce::Font font(juce::FontOptions(13.5f));
-      juce::String text =
-          "Design decisions for this app are strictly guided by ";
+      const juce::String text = kAboutPhilosophyPrefix;
 
       juce::GlyphArrangement ga1;
       ga1.addLineOfText(font, text, 0.0f, 0.0f);
@@ -144,7 +153,7 @@ void MainComponent::showAboutDialog() {
                                lineBounds.getHeight());
 
       juce::GlyphArrangement ga2;
-      ga2.addLineOfText(font, "this philosophy.", 0.0f, 0.0f);
+      ga2.addLineOfText(font, kAboutPhilosophyLink, 0.0f, 0.0f);
       int linkW =
           juce::roundToInt(ga2.getBoundingBox(0, -1, true).getWidth()) + 10;
       linkButton.setBounds(lineBounds.getX() + prefixW, lineBounds.getY() - 1,

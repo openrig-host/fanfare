@@ -510,7 +510,7 @@ public:
       g.setFont(BoutiqueLookAndFeel::uiFont(12.2f));
       g.drawFittedText(
           "Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
-          "6-layer Salamander C5, VSCO 2 CE orchestra, horns, EPs, organs, and guitars. Do you have to? No. "
+          "6-layer Salamander C5, No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. Do you have to? No. "
           "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight.",
           bi.removeFromTop(52), juce::Justification::topLeft, 3);
       if (quadraDownloading) {

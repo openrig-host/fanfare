@@ -1873,6 +1873,66 @@ void RackSlotComponent::paint(juce::Graphics &g) {
                    juce::Justification::centredLeft, false);
       }
     }
+
+    // 5. Vertical console scribble tape along the left of the fader (sized to fit label)
+    if (!studioTapeBounds.isEmpty()) {
+      const bool dimmed = slot.isBypassed();
+      juce::String tapeLabel = slot.getName().trim();
+      const bool isDefaultName = tapeLabel.isEmpty() ||
+          tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
+          tapeLabel.equalsIgnoreCase("Channel " + juce::String(slotIndex));
+      if (tapeLabel.isEmpty())
+        tapeLabel = "Strip " + juce::String(slotIndex);
+
+      static const juce::String kTapeFontName = []() -> juce::String {
+        auto names = juce::Font::findAllTypefaceNames();
+        for (const char *candidate : {"Segoe Print", "Ink Free", "Bradley Hand ITC", "Bahnschrift"}) {
+          if (names.contains(candidate))
+            return candidate;
+        }
+        return juce::Font::getDefaultSansSerifFontName();
+      }();
+
+      const float maxTapeH = (float)studioTapeBounds.getHeight();
+      const float tapeW = (float)studioTapeBounds.getWidth();
+      const float fontSize = juce::jlimit(13.5f, 16.5f, tapeW * 0.84f);
+      const juce::Font tapeFont(juce::FontOptions(kTapeFontName, fontSize, juce::Font::bold));
+
+      juce::GlyphArrangement ga;
+      ga.addLineOfText(tapeFont, tapeLabel, 0.0f, 0.0f);
+      const float measuredW = ga.getBoundingBox(0, -1, true).getWidth();
+      const float desiredH = juce::jlimit(juce::jmin(56.0f, maxTapeH), maxTapeH, measuredW + 26.0f);
+      const float tapeY = studioTapeBounds.getCentreY() - desiredH * 0.5f;
+      const juce::Rectangle<float> tf((float)studioTapeBounds.getX(), tapeY, tapeW, desiredH);
+
+      g.setColour(juce::Colours::black.withAlpha(0.35f));
+      g.fillRoundedRectangle(tf.translated(1.0f, 1.0f), 1.5f);
+      g.setColour(juce::Colour(0xFFDDD7C8).withAlpha(dimmed ? 0.45f : 0.90f));
+      g.fillRoundedRectangle(tf, 1.5f);
+      g.setColour(juce::Colour(0xFF9F9888).withAlpha(dimmed ? 0.35f : 0.65f));
+      g.drawRoundedRectangle(tf, 1.5f, 0.75f);
+      if (hasDistinctColor) {
+        g.setColour(categoryCol.withAlpha(dimmed ? 0.40f : 0.88f));
+        g.fillRect(tf.getX() + 1.0f, tf.getY() + 1.0f, tf.getWidth() - 2.0f, 3.0f);
+      }
+
+      g.saveState();
+      g.reduceClipRegion(tf.toNearestInt().reduced(1, 5));
+      g.addTransform(juce::AffineTransform::rotation(
+          -juce::MathConstants<float>::halfPi, tf.getCentreX(), tf.getCentreY()));
+
+      g.setFont(tapeFont);
+      g.setColour(juce::Colour(0xFF15171C).withAlpha(isDefaultName ? 0.62f : (dimmed ? 0.55f : 0.94f)));
+
+      const int textLen = juce::jmax(20, (int)desiredH - 14);
+      const int textH = juce::jmax(14, (int)tapeW);
+      g.drawFittedText(tapeLabel,
+                       (int)tf.getCentreX() - textLen / 2,
+                       (int)tf.getCentreY() - textH / 2,
+                       textLen, textH,
+                       juce::Justification::centred, 1, 0.78f);
+      g.restoreState();
+    }
   } else {
     // --- FRONT PANEL (ORIGINAL) NAMEPLATE ---
     auto nameplateRect = juce::Rectangle<float>(3.0f, 107.0f, bounds.getWidth() - 5.0f, 32.0f);
@@ -2029,7 +2089,7 @@ void RackSlotComponent::resized() {
     slotBtns[i].setVisible(!studio);
     editGuiBtns[i].setVisible(!studio);
   }
-  inputSelector.setVisible(!studio);
+  inputSelector.setVisible(!studio && !isReturn);
   outputSelector.setVisible(!studio && !isReturn);
   bypassButton.setVisible(true);
   soloButton.setVisible(true);
@@ -2087,18 +2147,18 @@ void RackSlotComponent::resized() {
     }
     inner.removeFromTop(2);
 
-    // 2. I/O Chips (20px)
-    auto ioRow = inner.removeFromTop(18);
+    // 2. I/O Chips (20px) - hidden on Aux Returns (they receive internal aux buses, not hardware inputs)
     if (!isReturn) {
+      auto ioRow = inner.removeFromTop(18);
       int half = (ioRow.getWidth() - 3) / 2;
       studioInChipBounds = ioRow.removeFromLeft(half);
       ioRow.removeFromLeft(3);
       studioOutChipBounds = ioRow;
+      inner.removeFromTop(4);
     } else {
-      studioInChipBounds = ioRow;
+      studioInChipBounds = {};
       studioOutChipBounds = {};
     }
-    inner.removeFromTop(4);
 
     // 3. Nameplate (52px for normal strips, 36px for return)
     studioPlateBounds = inner.removeFromTop(isReturn ? 36 : 52);
@@ -2240,11 +2300,28 @@ void RackSlotComponent::resized() {
     auto faderBox = faderArea.reduced(0, 4);
     int meterW = 10;
     int faderW = 26;
-    int pairW = faderW + 6 + meterW;
-    int pairX = faderBox.getCentreX() - pairW / 2;
-    channelSlider.setBounds(pairX, faderBox.getY(), faderW, faderBox.getHeight());
-    cachedMeterArea = juce::Rectangle<int>(pairX + faderW + 6, faderBox.getY() + 2,
-                                           meterW, juce::jmax(16, faderBox.getHeight() - 4));
+    const bool showTape = !isReturn && !isMonitorIn &&
+                          faderBox.getWidth() >= 62 && faderBox.getHeight() >= 76;
+    if (showTape) {
+      const int tapeW = (faderBox.getWidth() >= 96) ? 22 : 19;
+      const int gap1 = 3;
+      const int gap2 = 5;
+      const int totalW = tapeW + gap1 + faderW + gap2 + meterW;
+      const int startX = faderBox.getCentreX() - totalW / 2;
+      studioTapeBounds = juce::Rectangle<int>(
+          startX, faderBox.getY() + 6, tapeW, juce::jmax(44, faderBox.getHeight() - 12));
+      const int faderX = startX + tapeW + gap1;
+      channelSlider.setBounds(faderX, faderBox.getY(), faderW, faderBox.getHeight());
+      cachedMeterArea = juce::Rectangle<int>(faderX + faderW + gap2, faderBox.getY() + 2,
+                                             meterW, juce::jmax(16, faderBox.getHeight() - 4));
+    } else {
+      studioTapeBounds = {};
+      int pairW = faderW + 6 + meterW;
+      int pairX = faderBox.getCentreX() - pairW / 2;
+      channelSlider.setBounds(pairX, faderBox.getY(), faderW, faderBox.getHeight());
+      cachedMeterArea = juce::Rectangle<int>(pairX + faderW + 6, faderBox.getY() + 2,
+                                             meterW, juce::jmax(16, faderBox.getHeight() - 4));
+    }
     return;
   }
 
@@ -2409,7 +2486,8 @@ void RackSlotComponent::setSpecialModes(bool monitorIn, bool accordion, bool ret
   noteRangeLabel.setVisible(!isReturn);
   saveStripBtn.setVisible(!isReturn);
   loadStripBtn.setVisible(!isReturn);
-  outputSelector.setVisible(!isReturn);
+  inputSelector.setVisible(!isReturn && !ThemeManager::isStudio());
+  outputSelector.setVisible(!isReturn && !ThemeManager::isStudio());
 
   resized();
 }
@@ -2426,6 +2504,7 @@ juce::Rectangle<int> RackSlotComponent::getNoteRangeButtonBounds() {
 
 void RackSlotComponent::mouseDoubleClick(const juce::MouseEvent &e) {
   if (!isCollapsed && (studioPlateBounds.contains(e.getPosition()) ||
+                       studioTapeBounds.contains(e.getPosition()) ||
                        (!ThemeManager::isStudio() && e.y >= 105 && e.y <= 140))) {
     showRenameDialog();
     return;
@@ -2581,7 +2660,7 @@ void RackSlotComponent::mouseDown(const juce::MouseEvent &e) {
       showChannelSetupDrawer(this);
       return;
     }
-    if (studioInChipBounds.contains(pos)) {
+    if (!isReturn && studioInChipBounds.contains(pos)) {
       inputSelector.showPopup();
       return;
     }

@@ -310,6 +310,11 @@ juce_add_binary_data(FanfareThumbs
         Source/Resources/thumbs/setup_rack_interface.jpg
         Source/Resources/thumbs/setup_home_studio.jpg
         Source/Resources/thumbs/setup_synth_fortress.jpg
+        Source/Resources/thumbs/header_mp3_player.jpg
+        Source/Resources/thumbs/header_midi_fx.jpg
+        Source/Resources/thumbs/header_cc_manager.jpg
+        Source/Resources/thumbs/header_dsp_strip.jpg
+        Source/SoundLibrary/bundled_user_patches.json
 )
 
 target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)

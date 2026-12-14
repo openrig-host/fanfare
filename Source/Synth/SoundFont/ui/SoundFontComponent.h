@@ -32,6 +32,7 @@
 #define FANFARE_HAS_HERO_IMAGES 1
 #endif
 #include "../SoundFontProcessor.h"
+#include "../SoundFontPresetCatalog.h"
 
 class SoundFontComponent : public juce::Component,
                            private juce::Timer,
@@ -949,6 +950,29 @@ public:
                            : (on ? col.withAlpha(0.32f)
                                  : ThemeManager::get(Theme::Role::border).withAlpha(0.55f)));
       g.drawRoundedRectangle(cb.toFloat().reduced(0.5f), 5.0f, isTarget ? 1.4f : 1.0f);
+
+      const auto &mb = mixer[p].meterBounds;
+      if (!mb.isEmpty()) {
+        auto mrf = mb.toFloat();
+        g.setColour(juce::Colour(0xFF070A0E));
+        g.fillRoundedRectangle(mrf, 2.0f);
+        const float pk = mixer[p].smoothedMeterLevel;
+        const float db = pk > 1e-4f ? juce::Decibels::gainToDecibels(pk) : -48.0f;
+        const float norm = juce::jlimit(0.0f, 1.0f, (db + 48.0f) / 48.0f);
+        if (norm > 0.01f) {
+          const float fh = mrf.getHeight() * norm;
+          auto fillRect = mrf.withTop(mrf.getBottom() - fh);
+          juce::Colour meterCol = norm > 0.88f ? juce::Colour(0xFFFF4B4B)
+                                 : (norm > 0.68f ? juce::Colour(0xFFFFB033)
+                                                 : col.brighter(0.25f));
+          if (!on)
+            meterCol = meterCol.withAlpha(0.35f);
+          g.setColour(meterCol);
+          g.fillRoundedRectangle(fillRect, 2.0f);
+        }
+        g.setColour(juce::Colours::white.withAlpha(0.10f));
+        g.drawRoundedRectangle(mrf, 2.0f, 0.7f);
+      }
     }
 
     // All 4 part bays simultaneously in a 2x2 Quad Grid (A/B top, C/D bottom)
@@ -1275,7 +1299,9 @@ public:
       mixer[p].cardBounds = card;
       auto inner = card.reduced(5, 3);
       mixer[p].powerBtn.setBounds(inner.removeFromLeft(38));
-      inner.removeFromLeft(6);
+      inner.removeFromLeft(4);
+      mixer[p].meterBounds = inner.removeFromLeft(7).reduced(0, 2);
+      inner.removeFromLeft(5);
       const int rowH = (inner.getHeight() - 2) / 2;
       auto lvlArea = inner.removeFromTop(rowH);
       inner.removeFromTop(2);
@@ -2363,6 +2389,19 @@ private:
           repaint(fxSectionBoxes[1].bounds);
         }
       }
+      for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+        const float rawPk = proc.layer(p).getPeakLevel();
+        float &sm = mixer[p].smoothedMeterLevel;
+        const float prevSm = sm;
+        if (rawPk > sm)
+          sm = rawPk;
+        else
+          sm *= 0.78f;
+        if (sm < 0.0005f)
+          sm = 0.0f;
+        if ((sm > 0.0f || prevSm > 0.0f) && !mixer[p].meterBounds.isEmpty())
+          repaint(mixer[p].meterBounds);
+      }
     }
 
     if (!editMode && !rackChassisBounds.isEmpty()) {
@@ -2598,6 +2637,7 @@ private:
     auto &ui = parts[(size_t)p];
     ui.bankBox.clear(juce::dontSendNotification);
     ui.bankFiles.clear();
+    ui.corePackFiles.clear();
 
     auto &store = Fanfare::SoundLibraryStore::getInstance();
     store.refresh();
@@ -2615,8 +2655,27 @@ private:
       }
     }
 
+    juce::File coreFile, orchFile;
+    for (const auto &rec : records) {
+      if (rec.id == "bank-fanfare-core-v1")
+        coreFile = juce::File(rec.primaryFile);
+      else if (rec.id == "bank-fanfare-orchestra-guitars-v1")
+        orchFile = juce::File(rec.primaryFile);
+    }
+    const bool hasBothCorePacks = coreFile.existsAsFile() && orchFile.existsAsFile();
+    const bool currentIsCorePack = currentFile.existsAsFile() &&
+                                   (currentFile == coreFile || currentFile == orchFile);
+
+    if (hasBothCorePacks) {
+      ui.corePackFiles.push_back({coreFile, "Core"});
+      ui.corePackFiles.push_back({orchFile, "Orch"});
+      ui.bankFiles.push_back(juce::File()); // sentinel for "All Core Sounds (Grouped)"
+      ui.bankBox.addItem("All Core Sounds (Grouped by Type)", 1);
+    }
+
     std::set<juce::String> seenPaths;
-    int selectedId = 0;
+    int selectedId = (hasBothCorePacks && (currentIsCorePack || ui.unifiedCoreMode)) ? 1 : 0;
+    ui.unifiedCoreMode = (selectedId == 1);
 
     for (const auto &rec : records) {
       const juce::File f(rec.primaryFile);
@@ -2645,7 +2704,7 @@ private:
         label = rec.name + "  [" + cat + "]";
       }
       ui.bankBox.addItem(label, itemId);
-      if (currentFile.existsAsFile() && f == currentFile)
+      if (selectedId == 0 && currentFile.existsAsFile() && f == currentFile)
         selectedId = itemId;
     }
 
@@ -2656,6 +2715,7 @@ private:
       ui.bankBox.addItem(juce::URL::removeEscapeChars(currentFile.getFileNameWithoutExtension()) +
                              "  [External .SF2]", itemId);
       selectedId = itemId;
+      ui.unifiedCoreMode = false;
     }
 
     ui.bankBox.setTextWhenNothingSelected(
@@ -2670,19 +2730,83 @@ private:
     if (id <= 0 || id > (int)ui.bankFiles.size())
       return;
     const auto &chosen = ui.bankFiles[(size_t)(id - 1)];
+    if (chosen == juce::File() && !ui.corePackFiles.empty()) {
+      ui.unifiedCoreMode = true;
+      refreshPresetBox(p);
+      return;
+    }
+    ui.unifiedCoreMode = false;
     if (chosen.existsAsFile() && chosen != proc.layer(p).loadedFile())
       loadPatchIntoPart(p, chosen, 0, 0);
+    else
+      refreshPresetBox(p);
   }
 
   void refreshPresetBox(int p) {
     auto &ui = parts[(size_t)p];
     ui.presetBox.clear(juce::dontSendNotification);
+    ui.unifiedPresets.clear();
+
     const auto &layer = proc.layer(p);
+    const auto filter = ui.filterBox.getText().trim().toLowerCase();
+    const int activeBank = (p == 0 ? proc.bank.load() : proc.layer(p).bank.load());
+    const int activePreset = (p == 0 ? proc.preset.load() : proc.layer(p).preset.load());
+    const auto currentFile = layer.loadedFile();
+
+    // Unified Core Sounds mode: merge Core + Orchestra-Guitars and group by type!
+    if (ui.unifiedCoreMode && !ui.corePackFiles.empty()) {
+      std::map<int, std::vector<int>> byCategory;
+      int matchCount = 0;
+      for (const auto &src : ui.corePackFiles) {
+        const auto scanned = Fanfare::SoundFontPresetCatalog::readPresetsCached(src.first, src.second);
+        for (const auto &entry : scanned) {
+          if (filter.isNotEmpty() && !entry.name.toLowerCase().contains(filter))
+            continue;
+          const int uIdx = (int)ui.unifiedPresets.size();
+          ui.unifiedPresets.push_back(entry);
+          byCategory[(int)entry.category].push_back(uIdx);
+          ++matchCount;
+        }
+      }
+      ui.filterBox.setEnabled(!ui.unifiedPresets.empty() || filter.isNotEmpty());
+
+      int matchingId = 0;
+      int firstId = 0;
+      for (const auto &kv : byCategory) {
+        ui.presetBox.addSectionHeading(
+            Fanfare::SoundFontPresetCatalog::categoryTitle(
+                static_cast<Fanfare::SoundFontPresetCatalog::Category>(kv.first)));
+        for (int uIdx : kv.second) {
+          const auto &e = ui.unifiedPresets[(size_t)uIdx];
+          const int itemId = uIdx + 1;
+          const auto label = e.name + "  [" + e.sourceTag + " " +
+                             juce::String(e.bank) + ":" + juce::String(e.program) + "]";
+          ui.presetBox.addItem(label, itemId);
+          if (firstId == 0)
+            firstId = itemId;
+          if (e.sf2File == currentFile && e.bank == activeBank && e.program == activePreset)
+            matchingId = itemId;
+        }
+      }
+
+      if (matchCount == 0) {
+        ui.presetBox.setTextWhenNothingSelected(filter.isNotEmpty() ? "No matches" : "No presets");
+      } else if (matchingId > 0) {
+        ui.presetBox.setTextWhenNothingSelected("Select sound");
+        ui.presetBox.setSelectedId(matchingId, juce::dontSendNotification);
+      } else if (filter.isEmpty() && firstId > 0) {
+        ui.presetBox.setTextWhenNothingSelected("Select sound");
+        ui.presetBox.setSelectedId(firstId, juce::dontSendNotification);
+      } else {
+        ui.presetBox.setTextWhenNothingSelected(juce::String(matchCount) + " matches");
+      }
+      return;
+    }
+
     const int totalPresets = layer.presetCount();
     const int limit = juce::jmin(totalPresets, kMaxDisplayedPresets);
     ui.filterBox.setEnabled(totalPresets > 0);
 
-    const auto filter = ui.filterBox.getText().trim().toLowerCase();
     struct PresetItem {
       int presetIndex = 0;
       int bankNum = 0;
@@ -2705,8 +2829,6 @@ private:
     }
 
     const bool multipleBanks = byBank.size() > 1;
-    const int activeBank = (p == 0 ? proc.bank.load() : proc.layer(p).bank.load());
-    const int activePreset = (p == 0 ? proc.preset.load() : proc.layer(p).preset.load());
     int matchingId = 0;
     int firstId = 0;
 
@@ -2747,6 +2869,35 @@ private:
     const int idx = ui.presetBox.getSelectedId() - 1;
     if (idx < 0)
       return;
+
+    if (ui.unifiedCoreMode && idx < (int)ui.unifiedPresets.size()) {
+      const auto chosen = ui.unifiedPresets[(size_t)idx];
+      if (chosen.sf2File != proc.layer(p).loadedFile()) {
+        loadPatchIntoPart(p, chosen.sf2File, chosen.bank, chosen.program);
+        markUserPatchEdited();
+        return;
+      }
+      auto &layer = proc.layer(p);
+      if (p == 0) {
+        proc.bank.store(chosen.bank, std::memory_order_relaxed);
+        proc.preset.store(chosen.program, std::memory_order_relaxed);
+        proc.attack.store(0.5f, std::memory_order_relaxed);
+        proc.decay.store(0.5f, std::memory_order_relaxed);
+        proc.sustainLvl.store(1.0f, std::memory_order_relaxed);
+        proc.release.store(0.5f, std::memory_order_relaxed);
+        proc.cutoff.store(0.5f, std::memory_order_relaxed);
+        proc.resonance.store(0.5f, std::memory_order_relaxed);
+      } else {
+        layer.bank.store(chosen.bank, std::memory_order_relaxed);
+        layer.preset.store(chosen.program, std::memory_order_relaxed);
+        layer.resetMacrosToDefault(false);
+      }
+      markUserPatchEdited();
+      clearStripAutoFx();
+      syncControlsFromProc();
+      return;
+    }
+
     auto &layer = proc.layer(p);
     const int bankNum = layer.presetBankNumber(idx);
     const int progNum = layer.presetProgramNumber(idx);
@@ -3399,6 +3550,9 @@ private:
     juce::ComboBox bankBox, presetBox, velCurveBox;
     juce::Slider velSenseSlider;
     std::vector<juce::File> bankFiles;
+    std::vector<std::pair<juce::File, juce::String>> corePackFiles;
+    std::vector<Fanfare::SoundFontPresetCatalog::Entry> unifiedPresets;
+    bool unifiedCoreMode = false;
     juce::TextEditor filterBox;
     juce::Label statusLbl, velSenseLbl;
   };
@@ -3513,7 +3667,8 @@ private:
   bool isPoppedOut = false;
 
   struct PartMixerUi {
-    juce::Rectangle<int> cardBounds;
+    juce::Rectangle<int> cardBounds, meterBounds;
+    float smoothedMeterLevel = 0.0f;
     juce::TextButton powerBtn;
     juce::Label levelLbl, panLbl;
     juce::Slider levelSlider, panSlider;

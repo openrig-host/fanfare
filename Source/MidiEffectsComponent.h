@@ -8,6 +8,7 @@
 #include "HelpLauncher.h"
 #include "ThemeManager.h"
 #include "RackSlot.h"
+#include "FanfareThumbsBinaryData.h"
 
 class VelocityCurveGraph : public juce::Component,
                            public juce::SettableTooltipClient {
@@ -772,9 +773,11 @@ private:
 
 public:
     void paint(juce::Graphics& g) override {
+        const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+            FanfareThumbsData::header_midi_fx_jpg, FanfareThumbsData::header_midi_fx_jpgSize);
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44);
+            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
 
         // Divider between Transpose row and Arp/Octaver columns
         g.setColour(ThemeManager::get(Theme::Role::hairline));

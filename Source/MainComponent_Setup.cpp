@@ -1511,7 +1511,17 @@ void MainComponent::setupSlotComponents() {
       openNoteRangeOverlay(slot, -1);
     };
 
-    comp->onCollapseChanged = [this](bool) { resized(); };
+    comp->onCollapseChanged = [this, comp](bool collapsed) {
+      int idx = auxReturnComponents.indexOf(comp);
+      if (idx >= 0) {
+        int partnerIdx = (idx < 2) ? (idx + 2) : (idx - 2);
+        if (partnerIdx >= 0 && partnerIdx < auxReturnComponents.size()) {
+          if (auxReturnComponents[partnerIdx]->getIsCollapsed() != collapsed)
+            auxReturnComponents[partnerIdx]->setCollapsed(collapsed);
+        }
+      }
+      resized();
+    };
     comp->onHorizontalScroll = [this](int deltaPx) { scrollRackBy(deltaPx); };
 
     comp->setCollapsed(true);

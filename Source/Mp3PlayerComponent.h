@@ -9,6 +9,7 @@
 #include "YoutubeDownloadManager.h"
 #include "MidiLearnBus.h"
 #include "SetupMidiTriggers.h"
+#include "FanfareThumbsBinaryData.h"
 
 class Mp3ContextButton : public juce::TextButton {
 public:
@@ -1005,8 +1006,10 @@ public:
     }
 
     void paint(juce::Graphics& g) override {
+        const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+            FanfareThumbsData::header_mp3_player_jpg, FanfareThumbsData::header_mp3_player_jpgSize);
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-            g, getLocalBounds(), getLocalBounds(), "", 42);
+            g, getLocalBounds(), getLocalBounds(), "", 42, true, kHeaderBanner);
 
         if (!deckABounds.isEmpty() && processor.getPlayerMode() == Mp3PlayerProcessor::PlayerMode::DjBreak) {
             auto aRect = deckABounds.toFloat();

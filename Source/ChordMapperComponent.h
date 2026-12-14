@@ -8,6 +8,7 @@
 #include "ButtonRoles.h"
 #include "OctaveHarmonizer.h"
 #include "ThemeManager.h"
+#include "FanfareThumbsBinaryData.h"
 
 namespace Fanfare {
 
@@ -349,6 +350,13 @@ public:
         g.setColour(isRecording ? ThemeManager::get(Theme::Role::accent).withAlpha(0.18f)
                                 : ThemeManager::get(Theme::Role::sunken));
         g.fillRoundedRectangle(bannerBox, 6.0f);
+        if (!isRecording) {
+            const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+                FanfareThumbsData::header_midi_fx_jpg, FanfareThumbsData::header_midi_fx_jpgSize);
+            Fanfare::ModalFrame::paintHeaderBanner(
+                g, bannerBox.reduced(1.0f), kHeaderBanner,
+                ThemeManager::get(Theme::Role::sunken), 5.0f);
+        }
         g.setColour(isRecording ? ThemeManager::get(Theme::Role::accent)
                                 : ThemeManager::get(Theme::Role::border));
         g.drawRoundedRectangle(bannerBox, 6.0f, isRecording ? 1.5f : 1.0f);

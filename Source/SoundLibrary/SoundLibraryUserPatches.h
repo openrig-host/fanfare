@@ -893,7 +893,8 @@ private:
     }
 
     static juce::var bundledPatchEntries() {
-        const auto parsed = juce::JSON::parse(juce::String::fromUTF8(kBundledUserPatchesJson));
+        const auto parsed = juce::JSON::parse(
+            juce::String::fromUTF8(kBundledUserPatchesJson, kBundledUserPatchesJsonSize));
         if (auto* obj = parsed.getDynamicObject())
             return obj->getProperty("patches");
         return {};

@@ -7,6 +7,7 @@
 #include "MidiLearnBus.h"
 #include "RackSlot.h"
 #include "ThemeManager.h"
+#include "FanfareThumbsBinaryData.h"
 #include <JuceHeader.h>
 #include <cmath>
 #include <map>
@@ -1201,10 +1202,12 @@ public:
   void paint(juce::Graphics &g) override {
     const bool inCallOut =
         (findParentComponentOfClass<juce::CallOutBox>() != nullptr);
+    const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
+        FanfareThumbsData::header_cc_manager_jpg, FanfareThumbsData::header_cc_manager_jpgSize);
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, getLocalBounds(), getLocalBounds(),
         "CC ASSIGNMENT MANAGER // " + slot.getName().toUpperCase(), 40,
-        !inCallOut);
+        !inCallOut, kHeaderBanner);
   }
 
   void resized() override {

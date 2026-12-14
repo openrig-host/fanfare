@@ -71,7 +71,7 @@ FanfareEngine::FanfareEngine()
         slots.back()->setInputChannelIndex(FanfareConstants::kKeyboardInputChannel); // Hardware In 11
       } else {
         slots.push_back(
-            std::make_unique<RackSlot>("Slot " + juce::String(i + 1)));
+            std::make_unique<RackSlot>("Slot " + juce::String(i)));
       }
     }
 

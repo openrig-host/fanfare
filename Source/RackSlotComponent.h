@@ -273,6 +273,7 @@ private:
   juce::Rectangle<int> studioStripNumBounds;
   juce::Rectangle<int> studioSetupBtnBounds;
   juce::Rectangle<int> studioRangeBarBounds;
+  juce::Rectangle<int> studioTapeBounds;
   juce::Rectangle<int> studioStackBounds;
   juce::Rectangle<int> studioLayerRowBounds[RackSlot::kMaxChainSlots];
   juce::Rectangle<int> studioLayerEditBounds[RackSlot::kMaxChainSlots];
