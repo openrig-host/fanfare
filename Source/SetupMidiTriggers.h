@@ -11,8 +11,11 @@ struct SetupMidiTrigger {
     int channel = 0; // 0 = omni
     bool followCcValue = false; // Click binding only
     
+    bool isNoteOn = false;
+
     juce::String toString() const {
         if (number == -1) return "";
+        if (isNoteOn) return "Note " + juce::String(number);
         return (isProgramChange ? "PC " : "CC ") + juce::String(number);
     }
 };
@@ -22,6 +25,18 @@ public:
     static constexpr const char* kClickToggleKey = "__fanfare_click_toggle__";
     static constexpr const char* kPdfNextPageKey = "__fanfare_pdf_next_page__";
     static constexpr const char* kPdfPrevPageKey = "__fanfare_pdf_prev_page__";
+    static constexpr const char* kPracticeStartKey = "__fanfare_practice_start__";
+    static constexpr const char* kPracticeBackKey = "__fanfare_practice_back__";
+    static constexpr const char* kPracticeForwardKey = "__fanfare_practice_forward__";
+
+    static bool isPracticeSeek(const juce::String& key) {
+        return key == kPracticeStartKey || key == kPracticeBackKey || key == kPracticeForwardKey;
+    }
+
+    static bool isNotepadTrigger(const juce::String& key) {
+        return key == kPdfNextPageKey || key == kPdfPrevPageKey || isPracticeSeek(key);
+    }
+
     static constexpr int kCcPressValue = 64;
     static constexpr int kCcReleaseValue = 48;
     enum class CcEdge { none, press, release };
@@ -71,7 +86,8 @@ public:
                     if (triggerObj) {
                         SetupMidiTrigger t;
                         t.isProgramChange = (bool)triggerObj->getProperty("isProgramChange");
-                        t.number = (int)triggerObj->getProperty("number");
+                        t.isNoteOn = (bool)triggerObj->getProperty("isNoteOn");
+                    t.number = (int)triggerObj->getProperty("number");
                         t.channel = (int)triggerObj->getProperty("channel");
                         t.followCcValue = (bool)triggerObj->getProperty("followCcValue");
                         triggers.set(name, t);
@@ -91,6 +107,8 @@ public:
             for (auto it = triggers.begin(); it != triggers.end(); ++it) {
                 auto* triggerObj = new juce::DynamicObject();
                 triggerObj->setProperty("isProgramChange", it.getValue().isProgramChange);
+                if (it.getValue().isNoteOn)
+                    triggerObj->setProperty("isNoteOn", true);
                 triggerObj->setProperty("number", it.getValue().number);
                 triggerObj->setProperty("channel", it.getValue().channel);
                 if (it.getKey() == kClickToggleKey)
@@ -126,6 +144,7 @@ public:
                 juce::StringArray keysToRemove;
                 for (auto it = triggers.begin(); it != triggers.end(); ++it) {
                     if (it.getKey() != setupName &&
+                        it.getValue().isNoteOn == trigger.isNoteOn &&
                         it.getValue().isProgramChange == trigger.isProgramChange &&
                         it.getValue().number == trigger.number && 
                         (trigger.channel == 0 || it.getValue().channel == 0 || it.getValue().channel == trigger.channel)) {
@@ -165,10 +184,27 @@ public:
     juce::String findSetupForTrigger(bool isPC, int number, int channel) const {
         juce::SpinLock::ScopedLockType sl(triggerLock);
         for (auto it = triggers.begin(); it != triggers.end(); ++it) {
-            if (it.getValue().isProgramChange == isPC && 
+            if (!it.getValue().isNoteOn && it.getValue().isProgramChange == isPC &&
                 it.getValue().number == number && 
                 (it.getValue().channel == 0 || it.getValue().channel == channel)) {
                 return it.getKey();
+            }
+        }
+        return {};
+    }
+
+    // Store note and CC assignments separately so adding a pad keeps the existing CC.
+    static juce::String notepadNoteKey(const juce::String& key) { return key + kNoteSuffix; }
+
+    juce::String findNotepadNote(int number, int channel) const {
+        juce::SpinLock::ScopedLockType sl(triggerLock);
+        for (auto it = triggers.begin(); it != triggers.end(); ++it) {
+            const auto& binding = it.getValue();
+            if (binding.isNoteOn && binding.number == number && binding.channel == channel
+                && it.getKey().endsWith(kNoteSuffix)) {
+                const auto action = it.getKey().dropLastCharacters(juce::StringRef(kNoteSuffix).length());
+                if (isNotepadTrigger(action))
+                    return action;
             }
         }
         return {};
@@ -187,6 +223,7 @@ public:
     }
 
 private:
+    static constexpr const char* kNoteSuffix = "_note";
     static constexpr const char* kBackingPlayPausePrefix = "__fanfare_backing_play_pause__";
     static constexpr const char* kBackingFadeStopPrefix = "__fanfare_backing_fade_stop__";
 
