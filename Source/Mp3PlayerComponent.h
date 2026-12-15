@@ -1674,7 +1674,7 @@ public:
             fileChooser = std::make_unique<juce::FileChooser>(
                 "Select Backing Track for This Song",
                 juce::File::getSpecialLocation(juce::File::userMusicDirectory),
-                "*.mp3;*.wav;*.flac;*.ogg;*.aiff;*.m4a");
+                Mp3PlayerProcessor::backingTrackFileFilter);
             juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
             fileChooser->launchAsync(
                 juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
@@ -1682,8 +1682,9 @@ public:
                     if (!safeThis) return;
                     auto file = fc.getResult();
                     if (file.existsAsFile()) {
-                        safeThis->processor.setBoundTrackPath(file.getFullPathName());
-                        safeThis->processor.loadFileToDeck(0, file, false);
+                        if (!safeThis->processor.bindBackingTrack(file))
+                            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
+                                "Could not open backing track", "Choose a readable audio file.");
                         safeThis->updateBackingTrackTimerUI();
                         safeThis->repaint();
                     }

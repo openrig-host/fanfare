@@ -15,6 +15,11 @@ public:
         track.onChange = [this] { refresh(); };
         addAndMakeVisible(track);
 
+        setButtonRole(addTrack, ButtonRole::Primary);
+        addTrack.setTooltip("Bind a local audio file to a strip in this song");
+        addTrack.onClick = [this] { chooseBindingStrip(); };
+        addAndMakeVisible(addTrack);
+
         setButtonRole(play, ButtonRole::Primary);
         play.setTooltip("Play or pause the selected song backing track");
         play.onClick = [this] {
@@ -61,8 +66,7 @@ public:
     }
 
     std::function<void(int)> onOpenPlayer;
-    std::function<void()> onAvailabilityChanged;
-    bool hasPlayer() const { return !choices.empty(); }
+    void invalidateTrackPicker() { ++bindingContext; }
 
     void seek(const juce::String& action) {
         auto* player = selectedPlayer();
@@ -78,6 +82,10 @@ public:
 
     void resized() override {
         auto row = getLocalBounds();
+        if (choices.empty()) {
+            addTrack.setBounds(row.removeFromLeft(160).reduced(2, 1));
+            return;
+        }
         open.setBounds(row.removeFromRight(86).reduced(2, 1));
         fade.setBounds(row.removeFromRight(84).reduced(2, 1));
         forward.setBounds(row.removeFromRight(38).reduced(1, 1));
@@ -88,6 +96,77 @@ public:
     }
 
 private:
+    bool canBindToStrip(int index) const {
+        if (!juce::isPositiveAndBelow(index, engine.getActiveSlotLimit()) || index == 0)
+            return false;
+        const auto& player = engine.getSlot(index)->getMp3Player();
+        return !player.hasAnyTracks() && !player.isPlaying() && !player.isBackingTrackFadePending();
+    }
+
+    void chooseBindingStrip() {
+        const auto context = ++bindingContext;
+        juce::PopupMenu menu;
+        menu.addSectionHeader("Choose a strip for the backing track");
+        int count = 0;
+        int last = -1;
+        for (int index = 1; index < engine.getActiveSlotLimit(); ++index) {
+            if (!canBindToStrip(index))
+                continue;
+            menu.addItem(index, "Strip " + juce::String(index) + " / " + engine.getSlot(index)->getName());
+            last = index;
+            ++count;
+        }
+        if (count == 0) {
+            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
+                "No strip available", "Add a strip or choose one without existing MP3 or DJ audio.");
+            return;
+        }
+        if (count == 1) {
+            chooseTrackFile(last, context);
+            return;
+        }
+        juce::Component::SafePointer<GigBackingTransport> safeThis(this);
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&addTrack),
+            [safeThis, context](int strip) {
+                if (safeThis != nullptr && strip > 0)
+                    safeThis->chooseTrackFile(strip, context);
+            });
+    }
+
+    void chooseTrackFile(int strip, std::uint64_t context) {
+        if (bindingContext != context || !canBindToStrip(strip))
+            return;
+        chooser = std::make_unique<juce::FileChooser>("Select Backing Track for This Song",
+            juce::File::getSpecialLocation(juce::File::userMusicDirectory),
+            Mp3PlayerProcessor::backingTrackFileFilter, true, false, this);
+        juce::Component::SafePointer<GigBackingTransport> safeThis(this);
+        juce::Component::SafePointer<juce::TopLevelWindow> window(
+            dynamic_cast<juce::TopLevelWindow*>(getTopLevelComponent()));
+        chooser->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+            [safeThis, window, strip, context](const juce::FileChooser& picker) {
+                if (safeThis == nullptr || safeThis->bindingContext != context)
+                    return;
+                if (window != nullptr)
+                    juce::MessageManager::callAsync([safeThis, window, context] {
+                        if (safeThis != nullptr && window != nullptr && safeThis->bindingContext == context) {
+                            window->setVisible(true);
+                            window->toFront(true);
+                        }
+                    });
+                const auto file = picker.getResult();
+                if (!file.existsAsFile() || !safeThis->canBindToStrip(strip))
+                    return;
+                if (!safeThis->engine.getSlot(strip)->getMp3Player().bindBackingTrack(file)) {
+                    juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
+                        "Could not open backing track", "Choose a readable audio file.");
+                    return;
+                }
+                safeThis->refresh();
+                safeThis->track.setSelectedId(strip + 1, juce::dontSendNotification);
+                safeThis->refresh();
+            });
+    }
+
     void setupSeekButton(Mp3ContextButton& button, const char* text, const char* key,
                          const juce::String& description) {
         const auto tooltip = description + ". Right-click or Control-click to learn MIDI.";
@@ -126,23 +205,27 @@ private:
         for (int index = 0; index < engine.getNumSlots(); ++index) {
             auto* slot = engine.getSlot(index);
             auto& player = slot->getMp3Player();
-            if (player.getPlayerMode() != Mp3PlayerProcessor::PlayerMode::BackingTrack)
+            if (!player.hasBackingTrackForMidi())
                 continue;
             const auto name = juce::File(player.getBoundTrackPath()).getFileNameWithoutExtension();
             next.push_back({index + 1, slot->getName() + " / " + (name.isEmpty() ? "Choose a track" : name)});
         }
         if (next != choices) {
-            const bool wasAvailable = hasPlayer();
             const int previous = track.getSelectedId();
             choices = std::move(next);
             track.clear(juce::dontSendNotification);
             for (const auto& choice : choices)
                 track.addItem(choice.name, choice.id);
-            if (hasPlayer())
+            if (!choices.empty())
                 track.setSelectedId(track.indexOfItemId(previous) >= 0 ? previous : choices.front().id,
                                     juce::dontSendNotification);
-            if (wasAvailable != hasPlayer() && onAvailabilityChanged)
-                onAvailabilityChanged();
+        }
+        const bool hasTrack = !choices.empty();
+        if (addTrack.isVisible() == hasTrack) {
+            addTrack.setVisible(!hasTrack);
+            for (auto* control : std::array<juce::Component*, 7>{&track, &play, &start, &back, &forward, &fade, &open})
+                control->setVisible(hasTrack);
+            resized();
         }
         auto* player = selectedPlayer();
         const bool isFading = player != nullptr && player->isBackingTrackFadePending();
@@ -163,9 +246,11 @@ private:
 
     FanfareEngine& engine;
     juce::ComboBox track;
-    juce::TextButton play{"Play"}, fade{"Fade Stop"}, open{"Open Player"};
+    juce::TextButton addTrack{"Add backing track..."}, play{"Play"}, fade{"Fade Stop"}, open{"Open Player"};
     Mp3ContextButton start, back, forward;
     std::vector<Choice> choices;
+    std::unique_ptr<juce::FileChooser> chooser;
+    std::uint64_t bindingContext = 0;
 };
 
 } // namespace Fanfare

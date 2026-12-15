@@ -47,7 +47,7 @@ public:
     }
 
     void closeButtonPressed() override {
-        static_cast<GigNotepadComponent*>(getContentComponent())->cancelMidiLearn();
+        static_cast<GigNotepadComponent*>(getContentComponent())->cancelPendingControls();
         saveWindowPosition();
         if (isFullScreen())
             setFullScreen(false);

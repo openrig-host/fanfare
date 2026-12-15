@@ -359,12 +359,7 @@ public:
         : engine(eng), backingTransport(eng)
     {
         backingTransport.onOpenPlayer = std::move(openBackingPlayer);
-        backingTransport.onAvailabilityChanged = [this] {
-            backingTransport.setVisible(backingTransport.hasPlayer());
-            resized();
-        };
-        addChildComponent(backingTransport);
-        backingTransport.setVisible(backingTransport.hasPlayer());
+        addAndMakeVisible(backingTransport);
         setOpaque(true);
 
         tabBar.setTitle("Song tabs");
@@ -596,6 +591,11 @@ public:
         engine.removeNotesListener(this);
     }
 
+    void cancelPendingControls() {
+        backingTransport.invalidateTrackPicker();
+        cancelMidiLearn();
+    }
+
     void cancelMidiLearn() {
         backingTransport.cancelMidiLearn();
         auto& learn = Fanfare::MidiLearnBus::getInstance();
@@ -604,6 +604,7 @@ public:
     }
 
     void loadFromEngine() {
+        backingTransport.invalidateTrackPicker();
         tabs = engine.getNotes();
         if (tabs.empty()) {
             tabs.push_back({ "Chords", "" });
