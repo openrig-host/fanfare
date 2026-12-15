@@ -1,12 +1,13 @@
 # Fanfare
 
-> Fanfare is a free, open source (GPL-3.0) live-performance VST3 / VST2 / CLAP / AudioUnit / LV2 host for Windows and macOS, built like a mixing console rather than a patch bay. It is not a DAW: it hosts the plugins players already own plus four built-in instruments (a 91-tonewheel organ with dual Leslies, a modeled electric piano, a DX7-compatible FM synth, an analog and wavetable polysynth), preloads songs and setlists so changes are instant and atomic, gives every strip its own DSP and a 12-pedal neural amp modeling board, and ships separate FOH and in-ear mixes, a tablet web remote, a 24-bit FOH recorder and a dual-deck break music player. No account, no licence key, no telemetry.
+> Fanfare is a free, open-source (GPL-3.0) live-performance VST3 / VST2 / CLAP / AudioUnit / LV2 host for Windows (x64) and macOS (Universal, Apple Developer ID signed & notarized), designed like a mixing console rather than a patch bay. Built in C++17 / JUCE 8 and maintained by an open-source community of gigging musicians and developers, it hosts third-party plugins (with out-of-process scanning and crash quarantine) alongside five built-in stage instruments: Quadra (4-part multi-timbral SF2/SFZ workstation with an optional 2-pack commercial-safe Sound Library and 35 bundled presets), Doo-B (91-tonewheel B3 organ with Dual Leslie 122), HotelBar (physical-modeling Rhodes & Wurlitzer), Hairspray (16-voice analog & 20-bank wavetable polysynth), and Poloshirt FM (32-voice DX/TX FM synth). Features include Stage Setups (logical hardware aliasing for up to 31 MIDI devices plus ASIO/CoreAudio routing capture), Scale Harmony & Chord Trigger (with Ripchord `.rpc` import), atomic background song/setlist preloading, per-strip DSP + 12-slot NAM pedalboard, independent FOH and IEM buses with 4 Aux Returns, a Wi-Fi Tablet Stage HUD, a built-in FOH audio recorder (MP3/FLAC/WAV), and a dual-deck DJ & backing track player. No account, no license key, no telemetry.
 
 ## Docs
 
-- [README](https://github.com/openrig-host/fanfare#readme): features, philosophy, tested-with list
-- [Manual](https://openrig-host.github.io/fanfare/manual.html): every screen and setting
-- [Roadmap](https://github.com/openrig-host/fanfare/blob/trunk/ROADMAP.md): what comes next, honestly dated
+- [README](https://github.com/openrig-host/fanfare#readme): features, architecture, and stage-tested third-party plugins
+- [Manual](https://openrig-host.github.io/fanfare/manual.html): complete Stage Survival Manual
+- [Discussions & Ideas](https://github.com/openrig-host/fanfare/discussions): community support, feature ideas, and controller templates
+- [Roadmap](https://github.com/openrig-host/fanfare/blob/trunk/ROADMAP.md): development roadmap
 - [Privacy](https://openrig-host.github.io/fanfare/privacy.html): Fanfare collects nothing
 
 ## Compare
@@ -15,5 +16,5 @@
 
 ## Download
 
-- [GitHub Releases](https://github.com/openrig-host/fanfare/releases): Windows exe, MSI and zip, macOS Universal
-- [Microsoft Store](https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&gl=CA): signed Windows install
+- [GitHub Releases](https://github.com/openrig-host/fanfare/releases): Windows `.msi` / `.exe` / `.zip`, macOS Universal (Apple signed & notarized)
+- [Microsoft Store](https://apps.microsoft.com/detail/9mw95413hg69): signed Windows install

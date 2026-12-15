@@ -30,7 +30,7 @@ A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI
 
 ## Hear the Built-in Instruments & Quadra Library
 
-Although Fanfare is designed to drive your collection of VST/CLAP/AU/LV2 instruments for live use, it comes with five onboard stage instruments that rival paid plugins: **Quadra** (a 4-part SF2/SFZ workstation with a free, commercial-safe 2-pack Sound Library and 35 bundled presets), **Poloshirt** (a DX7 sysex-compatible FM synth), **Hairspray** (an analog + wavetable polysynth), **Doo-B** (a 91-tonewheel B3 sim I'm quite proud of), and **HotelBar** (a Rhodes + Wurli physical-modeling electric piano).
+Although Fanfare is designed to drive your collection of VST/CLAP/AU/LV2 instruments for live use, it comes with five onboard stage instruments that rival paid plugins: **Quadra** (a 4-part SF2/SFZ workstation with a free, commercial-safe 2-pack Sound Library and 35 bundled presets), **Poloshirt** (a 32-voice DX/TX-compatible FM synth), **Hairspray** (a 16-voice analog + wavetable polysynth), **Doo-B** (a 91-tonewheel B3 organ with Dual Leslie 122), and **HotelBar** (a physical-modeling Rhodes + Wurlitzer electric piano).
 
 Have a listen! Zero external VSTs in these recordings. Every clip below was recorded straight out of Fanfare's built-in **24-bit FOH WAV Recorder** using only the onboard instruments and the free Quadra sound packs.
 
