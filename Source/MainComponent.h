@@ -679,6 +679,14 @@ private:
 
   void changeListenerCallback(juce::ChangeBroadcaster *source) override;
 
+  void dispatchNotepadMidiAction(const juce::String& action) {
+    juce::Component::SafePointer<MainComponent> safeThis(this);
+    juce::MessageManager::callAsync([safeThis, action] {
+      if (safeThis != nullptr && safeThis->gigNotepadWindow != nullptr)
+        safeThis->gigNotepadWindow->handleMidiAction(action);
+    });
+  }
+
   void handleIncomingMidiMessage(juce::MidiInput *source,
                                  const juce::MidiMessage &incomingMsg) override {
     // Skip SysEx messages - they can cause issues and we don't need them
@@ -796,6 +804,18 @@ private:
       }
     }
 
+    if (msg.isNoteOn() || msg.isNoteOff()) {
+      const bool noteOn = msg.isNoteOn();
+      if (noteOn && Fanfare::MidiLearnBus::getInstance().handleMidiNoteOn(msg.getNoteNumber(), msg.getChannel()))
+        return;
+      const auto action = SetupMidiTriggers::getInstance().findNotepadNote(msg.getNoteNumber(), msg.getChannel());
+      if (action.isNotEmpty()) {
+        if (noteOn)
+          dispatchNotepadMidiAction(action);
+        return;
+      }
+    }
+
     // Program Change handling (Ignore All / Switch Songs & Scenes / Forward to Plugins)
     if (msg.isProgramChange()) {
       const int pcMode = engine.getProgramChangeMode();
@@ -816,16 +836,8 @@ private:
             if (safeThis != nullptr)
               safeThis->toggleIemClickTrack();
           });
-        } else if (setupFile == SetupMidiTriggers::kPdfNextPageKey) {
-          juce::MessageManager::callAsync([safeThis]() {
-            if (safeThis != nullptr && safeThis->gigNotepadWindow != nullptr)
-              safeThis->gigNotepadWindow->nextPdfPage();
-          });
-        } else if (setupFile == SetupMidiTriggers::kPdfPrevPageKey) {
-          juce::MessageManager::callAsync([safeThis]() {
-            if (safeThis != nullptr && safeThis->gigNotepadWindow != nullptr)
-              safeThis->gigNotepadWindow->prevPdfPage();
-          });
+        } else if (SetupMidiTriggers::isNotepadTrigger(setupFile)) {
+          dispatchNotepadMidiAction(setupFile);
         } else {
           juce::MessageManager::callAsync([safeThis, setupFile]() {
             if (safeThis != nullptr)
@@ -899,25 +911,21 @@ private:
           }
           return;
         }
+      } else if (SetupMidiTriggers::isPracticeSeek(setupFile)) {
+        if (ccEdge == SetupMidiTriggers::CcEdge::press)
+          dispatchNotepadMidiAction(setupFile);
+        return;
+      } else if (value >= SetupMidiTriggers::kCcPressValue &&
+                 SetupMidiTriggers::isNotepadTrigger(setupFile)) {
+        dispatchNotepadMidiAction(setupFile);
+        return;
       } else if (value > 64 && setupFile.isNotEmpty() &&
                  setupFile != SetupMidiTriggers::kClickToggleKey) {
         juce::Component::SafePointer<MainComponent> safeThis(this);
-        if (setupFile == SetupMidiTriggers::kPdfNextPageKey) {
-          juce::MessageManager::callAsync([safeThis]() {
-            if (safeThis != nullptr && safeThis->gigNotepadWindow != nullptr)
-              safeThis->gigNotepadWindow->nextPdfPage();
-          });
-        } else if (setupFile == SetupMidiTriggers::kPdfPrevPageKey) {
-          juce::MessageManager::callAsync([safeThis]() {
-            if (safeThis != nullptr && safeThis->gigNotepadWindow != nullptr)
-              safeThis->gigNotepadWindow->prevPdfPage();
-          });
-        } else {
-          juce::MessageManager::callAsync([safeThis, setupFile]() {
-            if (safeThis != nullptr)
-              safeThis->loadRigFromFile(Fanfare::RigLibrary::getSongsDirectory().getChildFile(setupFile));
-          });
-        }
+        juce::MessageManager::callAsync([safeThis, setupFile]() {
+          if (safeThis != nullptr)
+            safeThis->loadRigFromFile(Fanfare::RigLibrary::getSongsDirectory().getChildFile(setupFile));
+        });
         return;
       }
     }

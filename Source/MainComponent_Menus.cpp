@@ -365,12 +365,14 @@ void MainComponent::showRigDoctorModal(const juce::File &file) {
 }
 
 void MainComponent::showGigNotepadWindow() {
-  if (gigNotepadWindow != nullptr) {
-    gigNotepadWindow->toFront(true);
-    return;
-  }
-  gigNotepadWindow = std::make_unique<GigNotepadWindow>(
-      engine, [this] { gigNotepadWindow.reset(); });
+  if (gigNotepadWindow == nullptr)
+    gigNotepadWindow = std::make_unique<GigNotepadWindow>(engine, *this, [this](int index) {
+      if (auto* strip = rackSlotComponents[index]; strip != nullptr && strip->onShowMp3Player) {
+        strip->onShowMp3Player();
+        getTopLevelComponent()->toFront(true);
+      }
+    });
+  gigNotepadWindow->showWindow();
 }
 
 void MainComponent::hideLoadingOverlay() { loadingOverlay.reset(); }

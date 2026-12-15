@@ -1002,9 +1002,9 @@ public:
         }
 
         std::unique_ptr<juce::AudioFormatReader> reader(formatManager.createReaderFor(file));
-        if (reader != nullptr) {
-            info.durationSeconds = (double)reader->lengthInSamples / reader->sampleRate;
-        }
+        if (reader == nullptr || reader->lengthInSamples == 0 || reader->sampleRate <= 0.0)
+            return false;
+        info.durationSeconds = (double)reader->lengthInSamples / reader->sampleRate;
 
         bool loaded = loadTrackIntoDeck(deckId, file, info);
         if (loaded) {
@@ -2198,6 +2198,17 @@ private:
 
 public:
     // --- Backing Track Engine API ---
+    static constexpr const char* backingTrackFileFilter = "*.mp3;*.wav;*.flac;*.ogg;*.aiff;*.m4a";
+
+    bool bindBackingTrack(const juce::File& file) {
+        if (!loadFileToDeck(0, file, false))
+            return false;
+        setBoundTrackPath(file.getFullPathName());
+        if (getPlayerMode() != PlayerMode::BackingTrack)
+            setPlayerMode(PlayerMode::BackingTrack);
+        return true;
+    }
+
     void setPlayerMode(PlayerMode m) {
         playerMode.store(m, std::memory_order_relaxed);
         if (m == PlayerMode::BackingTrack) {

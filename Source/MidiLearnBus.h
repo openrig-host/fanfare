@@ -34,6 +34,7 @@ public:
         // When true, handleMidiCC captures the CC for learn UI without
         // swallowing it from downstream VSTs (enables pass-through learn).
         bool passThrough = false;
+        std::function<void(int note, int channel)> onBindNote;
     };
 
     struct Capture {
@@ -140,6 +141,23 @@ public:
                 legacyCopy(ccNum, channel);
             });
         }
+        return !shouldPassThrough;
+    }
+
+    bool handleMidiNoteOn(int note, int channel) {
+        if (!isArmedFlag.load())
+            return false;
+        juce::SpinLock::ScopedLockType lock(learnLock);
+        if (!isArmedFlag.load() || !currentTarget.onBindNote
+            || (currentTarget.channelFilter > 0 && channel != currentTarget.channelFilter))
+            return false;
+
+        auto bind = std::move(currentTarget.onBindNote);
+        const bool shouldPassThrough = currentTarget.passThrough;
+        disarmInternal();
+        juce::MessageManager::callAsync([bind = std::move(bind), note, channel] {
+            bind(note, channel);
+        });
         return !shouldPassThrough;
     }
 
