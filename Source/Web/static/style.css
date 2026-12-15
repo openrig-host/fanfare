@@ -1190,7 +1190,80 @@ html, body {
   border-color: var(--hairline-strong);
   box-shadow: inset 0 2px 0 var(--accent);
 }
-.notepad-controls { display: flex; align-items: center; gap: 5px; }
+.notepad-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.notepad-pdf-controls,
+.notepad-text-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.notepad-pdf-controls a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.notepad-pdf-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  background: var(--bg-sunken);
+}
+.notepad-pdf-stage {
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  transform-origin: top left;
+}
+.notepad-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #ffffff;
+  transition: filter 0.15s ease;
+}
+.notepad-pdf-container.pdf-night-mode {
+  background: #14181f;
+}
+.notepad-pdf-container.pdf-night-mode .notepad-pdf-frame {
+  filter: invert(0.91) hue-rotate(180deg) contrast(0.94) sepia(0.06);
+}
+.pdf-floating-bar {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  background: rgba(17, 21, 28, 0.88);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+body.chart-fullscreen header,
+body.chart-fullscreen nav,
+body.chart-fullscreen .top-bar,
+body.chart-fullscreen .tab-bar,
+body.chart-fullscreen .notepad-toolbar {
+  display: none !important;
+}
+body.chart-fullscreen #notepadView {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  padding: 0;
+  margin: 0;
+  background: var(--bg-sunken);
+}
+body.chart-fullscreen .notepad-body {
+  height: 100vh;
+  height: 100dvh;
+  border: none;
+  border-radius: 0;
+}
+@media (max-width: 768px) {
+  .notepad-body {
+    height: calc(100dvh - 40px - 34px - 20px - 96px);
+  }
+}
 .notepad-format-bar { display: flex; gap: 4px; align-items: center; }
 .btn-fmt {
   font-family: var(--font-family-display);

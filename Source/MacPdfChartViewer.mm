@@ -1,6 +1,7 @@
 #include "MacPdfChartViewer.h"
 
 #if JUCE_MAC
+#import <CoreImage/CoreImage.h>
 #import <PDFKit/PDFKit.h>
 
 #include "ThemeManager.h"
@@ -109,6 +110,20 @@ void PdfChartViewer::zoomBy(float factor) {
 
 void PdfChartViewer::fitPage() {
     ((PDFView*)nativeView.getView()).autoScales = YES;
+}
+
+void PdfChartViewer::setNightMode(bool enabled) {
+    if (nightMode == enabled)
+        return;
+    nightMode = enabled;
+    auto* view = (PDFView*)nativeView.getView();
+    view.wantsLayer = YES;
+    if (nightMode) {
+        if (auto* invert = [CIFilter filterWithName:@"CIColorInvert"])
+            view.contentFilters = @[ invert ];
+    } else {
+        view.contentFilters = @[];
+    }
 }
 
 void PdfChartViewer::paint(juce::Graphics& g) {

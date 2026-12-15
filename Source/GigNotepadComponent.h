@@ -22,6 +22,8 @@ public:
     void clear() {}
     void nextPage() {}
     void prevPage() {}
+    void setNightMode(bool) {}
+    bool isNightMode() const { return false; }
     int getCurrentPage() const { return 0; }
     int getPageCount() const { return 0; }
 
@@ -481,6 +483,18 @@ public:
         configurePageMidiButton(pdfMidiNextBtn, SetupMidiTriggers::kPdfNextPageKey, "PDF Next Page");
         addChildComponent(pdfMidiNextBtn);
 
+        pdfNightBtn.setButtonText("Night");
+        pdfNightBtn.setTooltip("Invert PDF chart colors for dark stages");
+        pdfNightBtn.setClickingTogglesState(true);
+        Fanfare::setButtonRole(pdfNightBtn, Fanfare::ButtonRole::Standard);
+        pdfNightBtn.onClick = [this] {
+            const bool night = pdfNightBtn.getToggleState();
+            pdfViewer.setNightMode(night);
+            Fanfare::setButtonRole(pdfNightBtn, night ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+            pdfNightBtn.repaint();
+        };
+        addChildComponent(pdfNightBtn);
+
         pdfDetachBtn.setButtonText("Detach PDF");
         pdfDetachBtn.setTooltip("Detach PDF and return to text notes for this tab");
         pdfDetachBtn.onClick = [this] {
@@ -734,7 +748,7 @@ public:
             button->setVisible(editing);
 
         pdfViewer.setVisible(showPdf);
-        for (auto* button : std::array<juce::Button*, 5>{ &pdfPrevBtn, &pdfNextBtn, &pdfMidiPrevBtn, &pdfMidiNextBtn, &pdfDetachBtn })
+        for (auto* button : std::array<juce::Button*, 6>{ &pdfPrevBtn, &pdfNextBtn, &pdfMidiPrevBtn, &pdfMidiNextBtn, &pdfNightBtn, &pdfDetachBtn })
             button->setVisible(showPdf);
         pdfPageLabel.setVisible(showPdf);
         liveViewport.setVisible(!showPdf && !editing);
@@ -1115,6 +1129,7 @@ public:
             pdfMidiPrevBtn.setBounds(pdfBar.removeFromLeft(66).reduced(1, 0));
             pdfMidiNextBtn.setBounds(pdfBar.removeFromLeft(66).reduced(1, 0));
             pdfDetachBtn.setBounds(pdfBar.removeFromRight(87).reduced(1, 0));
+            pdfNightBtn.setBounds(pdfBar.removeFromRight(58).reduced(1, 0));
             area.removeFromTop(4);
             pdfViewer.setBounds(area);
         }
@@ -1166,7 +1181,7 @@ private:
     juce::TextEditor textEditor;
 
     PdfChartViewer pdfViewer;
-    juce::TextButton pdfPrevBtn, pdfNextBtn, pdfDetachBtn;
+    juce::TextButton pdfPrevBtn, pdfNextBtn, pdfNightBtn, pdfDetachBtn;
     Mp3ContextButton pdfMidiPrevBtn, pdfMidiNextBtn;
     juce::Label pdfPageLabel;
 

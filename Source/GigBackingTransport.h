@@ -42,6 +42,26 @@ public:
         };
         addAndMakeVisible(fade);
 
+        setButtonRole(speedBtn, ButtonRole::Standard);
+        speedBtn.setTooltip("Practice speed with pitch-preserving Key-Lock (100% / 85% / 75%)");
+        speedBtn.onClick = [this] { cyclePracticeSpeed(); };
+        addAndMakeVisible(speedBtn);
+
+        setButtonRole(loopABtn, ButtonRole::Standard);
+        loopABtn.setTooltip("Set A-B practice loop start point (A)");
+        loopABtn.onClick = [this] { markLoopA(); };
+        addAndMakeVisible(loopABtn);
+
+        setButtonRole(loopBBtn, ButtonRole::Standard);
+        loopBBtn.setTooltip("Set A-B practice loop end point (B) and start looping");
+        loopBBtn.onClick = [this] { markLoopB(); };
+        addAndMakeVisible(loopBBtn);
+
+        setButtonRole(loopToggleBtn, ButtonRole::Standard);
+        loopToggleBtn.setTooltip("Toggle A-B practice loop (click when inactive with no points to clear)");
+        loopToggleBtn.onClick = [this] { toggleOrClearLoop(); };
+        addAndMakeVisible(loopToggleBtn);
+
         setButtonRole(open, ButtonRole::Standard);
         open.setTooltip("Open this strip's Backing Track player to choose a file, edit markers, or learn MIDI");
         open.onClick = [this] {
@@ -51,7 +71,7 @@ public:
         addAndMakeVisible(open);
 
         refresh();
-        startTimerHz(5);
+        startTimerHz(10);
     }
 
     ~GigBackingTransport() override {
@@ -86,12 +106,16 @@ public:
             addTrack.setBounds(row.removeFromLeft(160).reduced(2, 1));
             return;
         }
-        open.setBounds(row.removeFromRight(86).reduced(2, 1));
-        fade.setBounds(row.removeFromRight(84).reduced(2, 1));
-        forward.setBounds(row.removeFromRight(38).reduced(1, 1));
-        back.setBounds(row.removeFromRight(38).reduced(1, 1));
-        start.setBounds(row.removeFromRight(29).reduced(1, 1));
-        play.setBounds(row.removeFromRight(66).reduced(2, 1));
+        open.setBounds(row.removeFromRight(76).reduced(1, 1));
+        fade.setBounds(row.removeFromRight(68).reduced(1, 1));
+        loopToggleBtn.setBounds(row.removeFromRight(38).reduced(1, 1));
+        loopBBtn.setBounds(row.removeFromRight(24).reduced(1, 1));
+        loopABtn.setBounds(row.removeFromRight(24).reduced(1, 1));
+        speedBtn.setBounds(row.removeFromRight(46).reduced(1, 1));
+        forward.setBounds(row.removeFromRight(36).reduced(1, 1));
+        back.setBounds(row.removeFromRight(36).reduced(1, 1));
+        start.setBounds(row.removeFromRight(27).reduced(1, 1));
+        play.setBounds(row.removeFromRight(58).reduced(1, 1));
         track.setBounds(row.reduced(2, 1));
     }
 
@@ -200,6 +224,76 @@ private:
             ? &player : nullptr;
     }
 
+    void clearLoop() {
+        loopA = -1.0;
+        loopB = -1.0;
+        loopEnabled = false;
+        loopStripId = track.getSelectedId();
+    }
+
+    void markLoopA() {
+        auto* player = selectedPlayer();
+        if (player == nullptr || !canPlay(*player))
+            return;
+        loopStripId = track.getSelectedId();
+        loopA = juce::jlimit(0.0, player->getDeckLength(0), player->getDeckPosition(0));
+        if (loopB >= 0.0 && loopB <= loopA + 0.25) {
+            loopB = -1.0;
+            loopEnabled = false;
+        }
+        refresh();
+    }
+
+    void markLoopB() {
+        auto* player = selectedPlayer();
+        if (player == nullptr || !canPlay(*player))
+            return;
+        loopStripId = track.getSelectedId();
+        const double pos = juce::jlimit(0.0, player->getDeckLength(0), player->getDeckPosition(0));
+        if (loopA < 0.0)
+            loopA = 0.0;
+        if (pos > loopA + 0.25) {
+            loopB = pos;
+            loopEnabled = true;
+            player->setDeckPosition(0, loopA);
+        }
+        refresh();
+    }
+
+    void toggleOrClearLoop() {
+        if (loopA >= 0.0 && loopB > loopA + 0.25) {
+            if (loopEnabled) {
+                clearLoop();
+            } else {
+                loopEnabled = true;
+                if (auto* player = selectedPlayer(); player != nullptr && canPlay(*player))
+                    player->setDeckPosition(0, loopA);
+            }
+        } else {
+            clearLoop();
+        }
+        refresh();
+    }
+
+    void cyclePracticeSpeed() {
+        auto* player = selectedPlayer();
+        if (player == nullptr || !canPlay(*player))
+            return;
+        const float cur = player->getDeckTempoRatio(0);
+        float next = 1.0f;
+        if (cur > 0.92f)
+            next = 0.85f;
+        else if (cur > 0.80f)
+            next = 0.75f;
+        else
+            next = 1.0f;
+
+        if (std::abs(next - 1.0f) > 0.002f)
+            player->setSyncMode(Mp3PlayerProcessor::SyncMode::KeyLock);
+        player->setDeckTempoRatio(0, next);
+        refresh();
+    }
+
     void refresh() {
         std::vector<Choice> next;
         for (int index = 0; index < engine.getNumSlots(); ++index) {
@@ -220,10 +314,14 @@ private:
                 track.setSelectedId(track.indexOfItemId(previous) >= 0 ? previous : choices.front().id,
                                     juce::dontSendNotification);
         }
+        if (track.getSelectedId() != loopStripId)
+            clearLoop();
+
         const bool hasTrack = !choices.empty();
         if (addTrack.isVisible() == hasTrack) {
             addTrack.setVisible(!hasTrack);
-            for (auto* control : std::array<juce::Component*, 7>{&track, &play, &start, &back, &forward, &fade, &open})
+            for (auto* control : std::array<juce::Component*, 11>{
+                     &track, &play, &start, &back, &forward, &speedBtn, &loopABtn, &loopBBtn, &loopToggleBtn, &fade, &open})
                 control->setVisible(hasTrack);
             resized();
         }
@@ -233,10 +331,30 @@ private:
         play.setButtonText(isFading ? "Fading..." : isPlaying ? "Pause" : "Play");
         const bool ready = player != nullptr && canPlay(*player);
         play.setEnabled(ready);
-        for (auto* button : {&start, &back, &forward})
+        for (auto* button : std::array<juce::Button*, 7>{&start, &back, &forward, &speedBtn, &loopABtn, &loopBBtn, &loopToggleBtn})
             button->setEnabled(ready);
         fade.setEnabled(player != nullptr && isPlaying && canPlay(*player));
         open.setEnabled(player != nullptr && (bool)onOpenPlayer);
+
+        if (player != nullptr && ready) {
+            const float ratio = player->getDeckTempoRatio(0);
+            const int pct = juce::roundToInt(ratio * 100.0f);
+            speedBtn.setButtonText(juce::String(pct) + "%");
+            setButtonRole(speedBtn, pct < 99 ? ButtonRole::Foh : ButtonRole::Standard);
+
+            if (loopEnabled && isPlaying && loopA >= 0.0 && loopB > loopA + 0.25) {
+                const double pos = player->getDeckPosition(0);
+                if (pos >= loopB || pos < loopA - 0.5)
+                    player->setDeckPosition(0, loopA);
+            }
+        } else {
+            speedBtn.setButtonText("100%");
+            setButtonRole(speedBtn, ButtonRole::Standard);
+        }
+
+        setButtonRole(loopABtn, loopA >= 0.0 ? ButtonRole::Primary : ButtonRole::Standard);
+        setButtonRole(loopBBtn, loopB >= 0.0 ? ButtonRole::Primary : ButtonRole::Standard);
+        setButtonRole(loopToggleBtn, loopEnabled ? ButtonRole::Foh : ButtonRole::Standard);
     }
 
     void timerCallback() override {
@@ -247,10 +365,15 @@ private:
     FanfareEngine& engine;
     juce::ComboBox track;
     juce::TextButton addTrack{"Add backing track..."}, play{"Play"}, fade{"Fade Stop"}, open{"Open Player"};
+    juce::TextButton speedBtn{"100%"}, loopABtn{"A"}, loopBBtn{"B"}, loopToggleBtn{"A-B"};
     Mp3ContextButton start, back, forward;
     std::vector<Choice> choices;
     std::unique_ptr<juce::FileChooser> chooser;
     std::uint64_t bindingContext = 0;
+    double loopA = -1.0;
+    double loopB = -1.0;
+    int loopStripId = -1;
+    bool loopEnabled = false;
 };
 
 } // namespace Fanfare

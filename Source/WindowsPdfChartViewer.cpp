@@ -203,6 +203,13 @@ void PdfChartViewer::fitPage() {
     startTimer(100);
 }
 
+void PdfChartViewer::setNightMode(bool enabled) {
+    if (nightMode == enabled)
+        return;
+    nightMode = enabled;
+    applyImageDisplay();
+}
+
 void PdfChartViewer::paint(juce::Graphics& g) {
     g.fillAll(ThemeManager::get(Theme::Role::sunken));
     if (!viewport.isVisible() && statusText.isNotEmpty()) {
@@ -354,9 +361,34 @@ void PdfChartViewer::finishRender(std::uint64_t version, Page result, bool prefe
 void PdfChartViewer::displayPage(const Page& page) {
     visibleImage = page.image;
     displayedWidth = page.requestedWidth;
-    imageComponent.setImage(visibleImage, juce::RectanglePlacement::stretchToFit);
+    applyImageDisplay();
     viewport.setVisible(true);
     layoutPage();
+}
+
+void PdfChartViewer::applyImageDisplay() {
+    if (!visibleImage.isValid()) {
+        imageComponent.setImage({});
+        return;
+    }
+    if (!nightMode) {
+        imageComponent.setImage(visibleImage, juce::RectanglePlacement::stretchToFit);
+        return;
+    }
+
+    auto inverted = visibleImage.convertedToFormat(juce::Image::ARGB);
+    juce::Image::BitmapData bmp(inverted, juce::Image::BitmapData::readWrite);
+    for (int y = 0; y < bmp.height; ++y) {
+        auto* row = bmp.getLinePointer(y);
+        for (int x = 0; x < bmp.width; ++x) {
+            auto* px = reinterpret_cast<juce::PixelARGB*>(row + x * bmp.pixelStride);
+            const uint8_t invR = static_cast<uint8_t>(20 + ((255 - px->getRed()) * 216) / 255);
+            const uint8_t invG = static_cast<uint8_t>(22 + ((255 - px->getGreen()) * 212) / 255);
+            const uint8_t invB = static_cast<uint8_t>(28 + ((255 - px->getBlue()) * 200) / 255);
+            px->setARGB(px->getAlpha(), invR, invG, invB);
+        }
+    }
+    imageComponent.setImage(inverted, juce::RectanglePlacement::stretchToFit);
 }
 
 void PdfChartViewer::prefetchNextPage() {

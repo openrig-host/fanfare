@@ -178,23 +178,47 @@
           <div class="notepad-toolbar">
             <div class="notepad-tabs" id="notepadTabs"></div>
             <div class="notepad-controls">
-              <div id="notepadFormatBar" class="notepad-format-bar" style="display: none;">
-                <button class="btn-fmt btn-fmt-bold" data-tag="bold" title="Bold (**text**)"><b>B</b></button>
-                <button class="btn-fmt btn-fmt-blue" data-tag="blue" title="Blue Text">BLUE</button>
-                <button class="btn-fmt btn-fmt-green" data-tag="green" title="Green Text">GREEN</button>
-                <button class="btn-fmt btn-fmt-yellow" data-tag="yellow" title="Yellow / Amber Text">YELLOW</button>
-                <button class="btn-fmt btn-fmt-white" data-tag="white" title="White Text">WHITE</button>
-                <button class="btn-fmt btn-fmt-red" data-tag="red" title="Red Alert Text">RED</button>
-                <button class="btn-fmt btn-fmt-chord" data-tag="chord" title="Chord Badge ([C#m7])">[CHORD]</button>
+              <div id="notepadPdfControls" class="notepad-pdf-controls" style="display: none;">
+                <button id="pdfModeToggleBtn" class="btn btn-tool active" title="Switch between PDF Chart and Text Notes">CHART</button>
+                <button id="pdfZoomOutBtn" class="btn btn-tool" title="Zoom Out Chart">-</button>
+                <span id="pdfZoomDisplay" class="font-size-label">100%</span>
+                <button id="pdfZoomInBtn" class="btn btn-tool" title="Zoom In Chart">+</button>
+                <button id="pdfFitBtn" class="btn btn-tool" title="Fit Chart to Tablet Screen">FIT</button>
+                <button id="pdfNightBtn" class="btn btn-tool" title="Dark-Stage Night Mode">NIGHT</button>
+                <button id="pdfExpandBtn" class="btn btn-tool" title="Expand Chart Fullscreen">EXPAND</button>
+                <a id="pdfOpenNativeLink" class="btn btn-tool" href="#" target="_blank" rel="noopener" title="Open PDF in Browser Viewer">OPEN</a>
               </div>
-              <button id="fontDecBtn" class="btn btn-tool" title="Decrease Font Size">A-</button>
-              <span id="fontSizeDisplay" class="font-size-label">22px</span>
-              <button id="fontIncBtn" class="btn btn-tool" title="Increase Font Size">A+</button>
-              <button id="monoToggleBtn" class="btn btn-tool">MONO</button>
-              <button id="editLockBtn" class="btn btn-tool active">LIVE VIEW</button>
+              <div id="notepadTextControls" class="notepad-text-controls">
+                <div id="notepadFormatBar" class="notepad-format-bar" style="display: none;">
+                  <button class="btn-fmt btn-fmt-bold" data-tag="bold" title="Bold (**text**)"><b>B</b></button>
+                  <button class="btn-fmt btn-fmt-blue" data-tag="blue" title="Blue Text">BLUE</button>
+                  <button class="btn-fmt btn-fmt-green" data-tag="green" title="Green Text">GREEN</button>
+                  <button class="btn-fmt btn-fmt-yellow" data-tag="yellow" title="Yellow / Amber Text">YELLOW</button>
+                  <button class="btn-fmt btn-fmt-white" data-tag="white" title="White Text">WHITE</button>
+                  <button class="btn-fmt btn-fmt-red" data-tag="red" title="Red Alert Text">RED</button>
+                  <button class="btn-fmt btn-fmt-chord" data-tag="chord" title="Chord Badge ([C#m7])">[CHORD]</button>
+                </div>
+                <button id="fontDecBtn" class="btn btn-tool" title="Decrease Font Size">A-</button>
+                <span id="fontSizeDisplay" class="font-size-label">22px</span>
+                <button id="fontIncBtn" class="btn btn-tool" title="Increase Font Size">A+</button>
+                <button id="monoToggleBtn" class="btn btn-tool">MONO</button>
+                <button id="editLockBtn" class="btn btn-tool active">LIVE VIEW</button>
+              </div>
             </div>
           </div>
           <div class="notepad-body">
+            <div id="notepadPdfContainer" class="notepad-pdf-container" style="display: none;">
+              <div id="notepadPdfStage" class="notepad-pdf-stage">
+                <iframe id="notepadPdfFrame" class="notepad-pdf-frame" title="Song PDF Chart"></iframe>
+              </div>
+              <div id="pdfFloatingBar" class="pdf-floating-bar" style="display: none;">
+                <button id="pdfFloatOutBtn" class="btn btn-tool">-</button>
+                <button id="pdfFloatFitBtn" class="btn btn-tool">FIT</button>
+                <button id="pdfFloatInBtn" class="btn btn-tool">+</button>
+                <button id="pdfFloatNightBtn" class="btn btn-tool">NIGHT</button>
+                <button id="pdfFloatExitBtn" class="btn btn-tool active">EXIT FULL</button>
+              </div>
+            </div>
             <div id="notepadLiveViewer" class="notepad-live-viewer"></div>
             <textarea id="notepadTextarea" class="notepad-editor" style="display: none;" spellcheck="false"
               placeholder="Type chords, lyrics, or notes. Use tags like [blue]Verse 1[/blue], [green]Chorus[/green], [yellow]Bridge[/yellow], **Bold**, or [C#m7] for chords."></textarea>

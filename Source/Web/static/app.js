@@ -155,11 +155,38 @@
   const notepadTextarea = document.getElementById('notepadTextarea');
   const notepadLiveViewer = document.getElementById('notepadLiveViewer');
   const notepadFormatBar = document.getElementById('notepadFormatBar');
+  const notepadTextControls = document.getElementById('notepadTextControls');
+  const notepadPdfControls = document.getElementById('notepadPdfControls');
+  const notepadPdfContainer = document.getElementById('notepadPdfContainer');
+  const notepadPdfStage = document.getElementById('notepadPdfStage');
+  const notepadPdfFrame = document.getElementById('notepadPdfFrame');
+  const pdfModeToggleBtn = document.getElementById('pdfModeToggleBtn');
+  const pdfZoomOutBtn = document.getElementById('pdfZoomOutBtn');
+  const pdfZoomInBtn = document.getElementById('pdfZoomInBtn');
+  const pdfZoomDisplay = document.getElementById('pdfZoomDisplay');
+  const pdfFitBtn = document.getElementById('pdfFitBtn');
+  const pdfNightBtn = document.getElementById('pdfNightBtn');
+  const pdfExpandBtn = document.getElementById('pdfExpandBtn');
+  const pdfOpenNativeLink = document.getElementById('pdfOpenNativeLink');
+  const pdfFloatingBar = document.getElementById('pdfFloatingBar');
+  const pdfFloatOutBtn = document.getElementById('pdfFloatOutBtn');
+  const pdfFloatFitBtn = document.getElementById('pdfFloatFitBtn');
+  const pdfFloatInBtn = document.getElementById('pdfFloatInBtn');
+  const pdfFloatNightBtn = document.getElementById('pdfFloatNightBtn');
+  const pdfFloatExitBtn = document.getElementById('pdfFloatExitBtn');
   const fontDecBtn = document.getElementById('fontDecBtn');
   const fontIncBtn = document.getElementById('fontIncBtn');
   const fontSizeDisplay = document.getElementById('fontSizeDisplay');
   const monoToggleBtn = document.getElementById('monoToggleBtn');
   const editLockBtn = document.getElementById('editLockBtn');
+
+  const pdfUiState = {
+    preferChart: true,
+    zoom: 1.0,
+    nightMode: false,
+    fullscreen: false,
+    loadedKey: ''
+  };
 
   // Mixer
   const mixerStrips = document.getElementById('mixerStrips');
@@ -977,11 +1004,63 @@
     renderNotepadContent(false);
   }
 
+  function applyPdfZoomAndMode() {
+    const pct = Math.round(pdfUiState.zoom * 100);
+    if (pdfZoomDisplay) pdfZoomDisplay.innerText = `${pct}%`;
+    if (notepadPdfStage) {
+      notepadPdfStage.style.width = `${pct}%`;
+      notepadPdfStage.style.height = `${pct}%`;
+    }
+    if (notepadPdfContainer) {
+      notepadPdfContainer.classList.toggle('pdf-night-mode', pdfUiState.nightMode);
+    }
+    if (pdfNightBtn) pdfNightBtn.classList.toggle('active', pdfUiState.nightMode);
+    if (pdfFloatNightBtn) pdfFloatNightBtn.classList.toggle('active', pdfUiState.nightMode);
+    document.body.classList.toggle('chart-fullscreen', pdfUiState.fullscreen);
+    if (pdfExpandBtn) pdfExpandBtn.classList.toggle('active', pdfUiState.fullscreen);
+    if (pdfFloatingBar) pdfFloatingBar.style.display = pdfUiState.fullscreen ? 'flex' : 'none';
+  }
+
   function renderNotepadContent(forceSyncTextarea = false) {
     const tabs = notepadData.tabs || [];
     const activeTab = tabs[notepadData.activeTabIndex];
     const content = activeTab ? activeTab.content : '';
     const fontSize = notepadData.fontSize || 22;
+    const hasPdf = Boolean(activeTab && activeTab.hasPdf);
+    const showPdf = hasPdf && pdfUiState.preferChart;
+
+    if (notepadPdfControls) notepadPdfControls.style.display = hasPdf ? 'flex' : 'none';
+    if (notepadTextControls) notepadTextControls.style.display = showPdf ? 'none' : 'flex';
+    if (pdfModeToggleBtn) {
+      pdfModeToggleBtn.innerText = showPdf ? 'NOTES' : 'CHART';
+      pdfModeToggleBtn.classList.toggle('active', showPdf);
+    }
+
+    if (showPdf) {
+      if (notepadLiveViewer) notepadLiveViewer.style.display = 'none';
+      if (notepadTextarea) notepadTextarea.style.display = 'none';
+      if (notepadFormatBar) notepadFormatBar.style.display = 'none';
+      if (notepadPdfContainer) notepadPdfContainer.style.display = 'block';
+
+      const tabIdx = notepadData.activeTabIndex || 0;
+      const pdfKey = `${tabIdx}|${activeTab.pdfName || ''}|${activeTab.pdfVersion || ''}|${activeTab.pdfPage || 0}`;
+      if (pdfKey !== pdfUiState.loadedKey) {
+        pdfUiState.loadedKey = pdfKey;
+        const pageNum = Math.max(1, (activeTab.pdfPage || 0) + 1);
+        const tokenQ = authToken ? `&token=${encodeURIComponent(authToken)}` : '';
+        const baseUrl = `/api/notepad/pdf?tab=${tabIdx}&v=${encodeURIComponent(activeTab.pdfVersion || '1')}${tokenQ}`;
+        if (notepadPdfFrame) notepadPdfFrame.src = `${baseUrl}#page=${pageNum}&view=FitH&toolbar=0&navpanes=0`;
+        if (pdfOpenNativeLink) pdfOpenNativeLink.href = baseUrl;
+      }
+      applyPdfZoomAndMode();
+      return;
+    }
+
+    if (pdfUiState.fullscreen) {
+      pdfUiState.fullscreen = false;
+      applyPdfZoomAndMode();
+    }
+    if (notepadPdfContainer) notepadPdfContainer.style.display = 'none';
 
     if (fontSizeDisplay) fontSizeDisplay.innerText = `${fontSize}px`;
     if (monoToggleBtn) monoToggleBtn.innerText = notepadData.isMonospace ? 'MONO' : 'SANS';
@@ -1360,6 +1439,47 @@
     notepadData.isLiveLocked = !notepadData.isLiveLocked;
     renderNotepadContent(true);
   };
+
+  // Notepad PDF Chart Controls (Tablet Stage Mirror)
+  const adjustPdfZoom = (delta) => {
+    pdfUiState.zoom = Math.max(0.6, Math.min(2.6, Math.round((pdfUiState.zoom + delta) * 100) / 100));
+    applyPdfZoomAndMode();
+  };
+  const resetPdfFit = () => {
+    pdfUiState.zoom = 1.0;
+    applyPdfZoomAndMode();
+    if (notepadPdfContainer) {
+      notepadPdfContainer.scrollTop = 0;
+      notepadPdfContainer.scrollLeft = 0;
+    }
+  };
+  const togglePdfNight = () => {
+    pdfUiState.nightMode = !pdfUiState.nightMode;
+    applyPdfZoomAndMode();
+  };
+  const togglePdfFullscreen = () => {
+    pdfUiState.fullscreen = !pdfUiState.fullscreen;
+    applyPdfZoomAndMode();
+  };
+
+  if (pdfModeToggleBtn) pdfModeToggleBtn.onclick = () => {
+    pdfUiState.preferChart = !pdfUiState.preferChart;
+    renderNotepadContent(false);
+  };
+  if (pdfZoomOutBtn) pdfZoomOutBtn.onclick = () => adjustPdfZoom(-0.2);
+  if (pdfZoomInBtn) pdfZoomInBtn.onclick = () => adjustPdfZoom(0.2);
+  if (pdfFitBtn) pdfFitBtn.onclick = resetPdfFit;
+  if (pdfNightBtn) pdfNightBtn.onclick = togglePdfNight;
+  if (pdfExpandBtn) pdfExpandBtn.onclick = togglePdfFullscreen;
+  if (pdfFloatOutBtn) pdfFloatOutBtn.onclick = () => adjustPdfZoom(-0.2);
+  if (pdfFloatFitBtn) pdfFloatFitBtn.onclick = resetPdfFit;
+  if (pdfFloatInBtn) pdfFloatInBtn.onclick = () => adjustPdfZoom(0.2);
+  if (pdfFloatNightBtn) pdfFloatNightBtn.onclick = togglePdfNight;
+  if (pdfFloatExitBtn) pdfFloatExitBtn.onclick = togglePdfFullscreen;
+
+  window.addEventListener('orientationchange', () => {
+    if (pdfUiState.zoom <= 1.01) setTimeout(resetPdfFit, 150);
+  });
   if (notepadTextarea) notepadTextarea.oninput = () => {
     const tabs = notepadData.tabs || [];
     if (tabs[notepadData.activeTabIndex]) {

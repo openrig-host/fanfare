@@ -16,6 +16,8 @@ public:
     void prevPage();
     void zoomBy(float factor);
     void fitPage();
+    void setNightMode(bool enabled);
+    bool isNightMode() const { return nightMode; }
 
     int getCurrentPage() const { return currentPage; }
     int getPageCount() const { return pageCount; }
@@ -42,6 +44,7 @@ private:
     void startRender(int page, int width, bool prefetch);
     void finishRender(std::uint64_t version, Page result, bool prefetch);
     void displayPage(const Page&);
+    void applyImageDisplay();
     void prefetchNextPage();
     int desiredWidth() const;
 
@@ -59,6 +62,7 @@ private:
     int pageCount = 0;
     int displayedWidth = 0;
     float zoom = 1.0f;
+    bool nightMode = false;
     bool rendering = false;
     bool pending = false;
 };

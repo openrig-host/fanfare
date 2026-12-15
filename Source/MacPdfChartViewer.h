@@ -16,6 +16,8 @@ public:
     void prevPage();
     void zoomBy(float factor);
     void fitPage();
+    void setNightMode(bool enabled);
+    bool isNightMode() const { return nightMode; }
 
     int getCurrentPage() const;
     int getPageCount() const;
@@ -32,6 +34,7 @@ private:
     juce::File loadedFile;
     juce::Time loadedModifiedTime;
     juce::String statusText;
+    bool nightMode = false;
     bool loadingPage = false;
 };
 #endif

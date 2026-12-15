@@ -1863,6 +1863,48 @@ bool WebServer::handleHttpRequest(void* socketHandle,
         }
 
         if (method == "GET") {
+            if (path == "/api/notepad/pdf") {
+                const juce::String tabParam = extractQueryParam(query, "tab");
+                auto pdfFile = std::make_shared<juce::File>();
+                const bool ok = runOnMessageThreadSync([this, tabParam, pdfFile]() {
+                    const auto notes = engine.getNotes();
+                    if (notes.empty())
+                        return;
+                    int tabIdx = engine.getActiveNoteTabIndex();
+                    if (tabParam.isNotEmpty())
+                        tabIdx = tabParam.getIntValue();
+                    if (tabIdx >= 0 && tabIdx < (int)notes.size()) {
+                        const auto& p = notes[(size_t)tabIdx].pdfPath;
+                        if (p.isNotEmpty())
+                            *pdfFile = juce::File(p);
+                    }
+                });
+                if (!ok) {
+                    sendHttpResponse(socketHandle, 503, "application/json",
+                                     "{\"ok\":false,\"error\":\"Server shutting down or busy\"}");
+                    return false;
+                }
+                constexpr juce::int64 kMaxPdfBytes = 50LL * 1024LL * 1024LL;
+                if (!pdfFile->existsAsFile()
+                    || !pdfFile->getFileExtension().equalsIgnoreCase(".pdf")
+                    || pdfFile->getSize() <= 0
+                    || pdfFile->getSize() > kMaxPdfBytes) {
+                    sendHttpResponse(socketHandle, 404, "application/json",
+                                     "{\"ok\":false,\"error\":\"PDF chart not found\"}");
+                    return false;
+                }
+                juce::MemoryBlock pdfBytes;
+                if (!pdfFile->loadFileAsData(pdfBytes)) {
+                    sendHttpResponse(socketHandle, 503, "application/json",
+                                     "{\"ok\":false,\"error\":\"Failed to read PDF chart\"}");
+                    return false;
+                }
+                sendHttpDataResponse(socketHandle, 200, "application/pdf",
+                                     pdfBytes.getData(), pdfBytes.getSize(),
+                                     "Content-Disposition: inline\r\n");
+                return true;
+            }
+
             std::function<juce::var()> builder;
             if (path == "/api/status")       builder = [this]() { return buildStatusJson(); };
             else if (path == "/api/scenes")  builder = [this]() { return buildScenesJson(); };
@@ -2143,6 +2185,14 @@ juce::var WebServer::buildNotepadJson() {
         juce::DynamicObject::Ptr tabObj = new juce::DynamicObject();
         tabObj->setProperty("title", t.title);
         tabObj->setProperty("content", t.content);
+        const juce::File pdfFile = t.pdfPath.isNotEmpty() ? juce::File(t.pdfPath) : juce::File{};
+        const bool hasPdf = pdfFile.existsAsFile() && pdfFile.getFileExtension().equalsIgnoreCase(".pdf");
+        tabObj->setProperty("hasPdf", hasPdf);
+        if (hasPdf) {
+            tabObj->setProperty("pdfName", pdfFile.getFileName());
+            tabObj->setProperty("pdfPage", t.pdfPage);
+            tabObj->setProperty("pdfVersion", juce::String(pdfFile.getLastModificationTime().toMilliseconds()));
+        }
         tabsArr.add(juce::var(tabObj.get()));
     }
     obj->setProperty("tabs", tabsArr);

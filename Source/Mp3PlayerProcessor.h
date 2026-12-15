@@ -261,8 +261,9 @@ public:
         }
 
         void setTempoRatio(float ratio) {
-            tempoRatio.store(juce::jlimit(0.80f, 1.25f, ratio));
-            timeStretcher.setTempoRatio(ratio);
+            const float clamped = juce::jlimit(0.70f, 1.25f, ratio);
+            tempoRatio.store(clamped);
+            timeStretcher.setTempoRatio(clamped);
         }
 
         float getTempoRatio() const {
