@@ -30,7 +30,7 @@ Use an extracted [Sparkle 2 distribution](https://sparkle-project.org/documentat
 -DFANFARE_SPARKLE_PUBLIC_KEY="$sparkle_test_public_key"
 ```
 
-After building Fanfare, prepare a disposable install and a signed update. Pass a fresh output path. Add `--song /path/to/song.json` to copy a song into the demo profile.
+After building Fanfare, prepare a disposable install and a signed update. The demo app requires the disposable profile created by this script. Pass a fresh output path. Add `--song /path/to/song.json` to copy a song into the demo profile.
 
 ```bash
 python3 tools/prepare_sparkle_demo.py /path/to/Fanfare.app \

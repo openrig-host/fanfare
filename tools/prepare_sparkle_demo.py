@@ -47,6 +47,7 @@ def main():
     settings = profile / "Library/Fanfare"
     for folder in (install, update, feed, settings, profile / "Library/Caches/com.juce.locks"):
         folder.mkdir(parents=True)
+    (profile / ".fanfare-sparkle-demo-profile").touch()
     preferences = {"webRemoteBindScope": "off", "reopenLastSong": bool(args.song),
                    "showWelcomeOnStartup": False}
     if args.song:
