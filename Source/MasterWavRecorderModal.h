@@ -19,7 +19,7 @@ public:
       : recorder(rec), closeCallback(std::move(onClose)) {
     setWantsKeyboardFocus(true);
 
-    titleLbl.setText("MAIN WAV RECORDER", juce::dontSendNotification);
+    titleLbl.setText("MAIN AUDIO RECORDER", juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(18.0f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
     addAndMakeVisible(titleLbl);
@@ -57,7 +57,27 @@ public:
     timerLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
     addAndMakeVisible(timerLbl);
 
-    // ---- Save Folder Row ----
+    // ---- Save Folder + Format Row ----
+    formatChoiceLbl.setText("FORMAT:", juce::dontSendNotification);
+    formatChoiceLbl.setFont(BoutiqueLookAndFeel::monoFont(10.0f, true));
+    formatChoiceLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+    addAndMakeVisible(formatChoiceLbl);
+
+    formatBox.addItem("MP3 (320 kbps)", (int)MasterWavRecorder::RecordFormat::Mp3_320);
+    formatBox.addItem("MP3 (192 kbps)", (int)MasterWavRecorder::RecordFormat::Mp3_192);
+    formatBox.addItem("FLAC (16-bit)",  (int)MasterWavRecorder::RecordFormat::Flac_16);
+    formatBox.addItem("WAV (16-bit)",   (int)MasterWavRecorder::RecordFormat::Wav_16);
+    formatBox.addItem("WAV (24-bit)",   (int)MasterWavRecorder::RecordFormat::Wav_24);
+    formatBox.setSelectedId((int)recorder.getRecordFormat(), juce::dontSendNotification);
+    formatBox.onChange = [this] {
+      const int id = formatBox.getSelectedId();
+      if (id >= 1 && id <= 5) {
+        recorder.setRecordFormat(static_cast<MasterWavRecorder::RecordFormat>(id));
+        syncTransportUi();
+      }
+    };
+    addAndMakeVisible(formatBox);
+
     folderLbl.setFont(BoutiqueLookAndFeel::monoFont(10.0f, false));
     folderLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(folderLbl);
@@ -122,7 +142,7 @@ public:
     addAndMakeVisible(playTimeLbl);
 
     // ---- File Action Row ----
-    loadFileBtn.setButtonText("LOAD WAV...");
+    loadFileBtn.setButtonText("LOAD AUDIO...");
     loadFileBtn.onClick = [this] { promptLoadFile(); };
     addAndMakeVisible(loadFileBtn);
 
@@ -185,13 +205,16 @@ public:
     nameEditor.setBounds(recRow.reduced(0, 1));
 
     b.removeFromTop(6);
-    // Folder row
-    auto folderRow = b.removeFromTop(24);
-    revealBtn.setBounds(folderRow.removeFromRight(68).reduced(1));
-    folderRow.removeFromRight(4);
-    chooseFolderBtn.setBounds(folderRow.removeFromRight(78).reduced(1));
-    folderRow.removeFromRight(6);
-    folderLbl.setBounds(folderRow);
+    // Format + Folder row
+    auto formatRow = b.removeFromTop(24);
+    formatChoiceLbl.setBounds(formatRow.removeFromLeft(58));
+    formatBox.setBounds(formatRow.removeFromLeft(142).reduced(0, 1));
+    formatRow.removeFromLeft(8);
+    revealBtn.setBounds(formatRow.removeFromRight(66).reduced(1));
+    formatRow.removeFromRight(4);
+    chooseFolderBtn.setBounds(formatRow.removeFromRight(76).reduced(1));
+    formatRow.removeFromRight(6);
+    folderLbl.setBounds(formatRow);
 
     b.removeFromTop(8);
     // Bottom status + file actions + playback transport
@@ -386,20 +409,21 @@ private:
       statusLbl.setText("Select a recording to Save As.", juce::dontSendNotification);
       return;
     }
+    const juce::String srcExt = src.getFileExtension().isNotEmpty() ? src.getFileExtension() : ".mp3";
     chooser = std::make_unique<juce::FileChooser>(
         "Save Recording Copy As...",
         juce::File::getSpecialLocation(juce::File::userDesktopDirectory)
             .getChildFile(src.getFileName()),
-        "*.wav");
+        "*" + srcExt);
     chooser->launchAsync(
         juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles |
             juce::FileBrowserComponent::warnAboutOverwriting,
-        [this, src](const juce::FileChooser &fc) {
+        [this, src, srcExt](const juce::FileChooser &fc) {
           auto dst = fc.getResult();
           if (dst == juce::File())
             return;
-          if (!dst.hasFileExtension(".wav"))
-            dst = dst.withFileExtension(".wav");
+          if (!dst.hasFileExtension(srcExt))
+            dst = dst.withFileExtension(srcExt);
           if (src.copyFileTo(dst)) {
             statusLbl.setText("Saved copy: " + dst.getFullPathName(),
                               juce::dontSendNotification);
@@ -461,10 +485,12 @@ private:
 
   void syncTransportUi() {
     const double srK = recorder.getSampleRate() / 1000.0;
-    formatLbl.setText(juce::String(srK, 1) + " kHz  24-BIT STEREO",
+    formatLbl.setText(juce::String(srK, 1) + " kHz  " +
+                          MasterWavRecorder::formatShortLabel(recorder.getRecordFormat()),
                       juce::dontSendNotification);
 
     const bool rec = recorder.isRecording();
+    formatBox.setEnabled(!rec);
     recBtn.setButtonText(rec ? "STOP" : "REC");
     recBtn.setColour(juce::TextButton::buttonColourId,
                      rec ? juce::Colour(0xFFD92B2B) : juce::Colour(0xFF7A2222));
@@ -496,7 +522,8 @@ private:
   juce::Array<juce::File> files;
   std::unique_ptr<juce::FileChooser> chooser;
 
-  juce::Label titleLbl, formatLbl, nameLbl, timerLbl, folderLbl, loadedLbl, playTimeLbl, statusLbl;
+  juce::Label titleLbl, formatLbl, formatChoiceLbl, nameLbl, timerLbl, folderLbl, loadedLbl, playTimeLbl, statusLbl;
+  juce::ComboBox formatBox;
   juce::TextEditor nameEditor;
   juce::TextButton closeBtn, recBtn, chooseFolderBtn, revealBtn;
   juce::TextButton playBtn, stopPlayBtn, loadFileBtn, saveAsBtn, renameBtn, deleteBtn;

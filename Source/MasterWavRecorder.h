@@ -5,7 +5,9 @@
 #include <cmath>
 #include <memory>
 
+#include "AppSettings.h"
 #include "FanfareConstants.h"
+#include "Mp3AudioFormatWriter.h"
 
 // ============================================================================
 // MasterWavRecorder — Lock-free stereo 24-bit Main-output WAV recorder &
@@ -19,10 +21,71 @@
 // ============================================================================
 class MasterWavRecorder {
 public:
-  MasterWavRecorder() : writerThread("Fanfare WAV Writer") {
+  enum class RecordFormat : int {
+    Mp3_192 = 1,
+    Mp3_320 = 2,
+    Flac_16 = 3,
+    Wav_16  = 4,
+    Wav_24  = 5
+  };
+
+  static juce::String formatExtension(RecordFormat fmt) {
+    switch (fmt) {
+      case RecordFormat::Mp3_192:
+      case RecordFormat::Mp3_320: return ".mp3";
+      case RecordFormat::Flac_16: return ".flac";
+      case RecordFormat::Wav_16:
+      case RecordFormat::Wav_24:
+      default:                    return ".wav";
+    }
+  }
+
+  static juce::String formatShortLabel(RecordFormat fmt) {
+    switch (fmt) {
+      case RecordFormat::Mp3_192: return "MP3 192K STEREO";
+      case RecordFormat::Mp3_320: return "MP3 320K STEREO";
+      case RecordFormat::Flac_16: return "FLAC 16-BIT STEREO";
+      case RecordFormat::Wav_16:  return "WAV 16-BIT STEREO";
+      case RecordFormat::Wav_24:
+      default:                    return "WAV 24-BIT STEREO";
+    }
+  }
+
+  static juce::String formatToKey(RecordFormat fmt) {
+    switch (fmt) {
+      case RecordFormat::Mp3_192: return "mp3_192";
+      case RecordFormat::Mp3_320: return "mp3_320";
+      case RecordFormat::Flac_16: return "flac_16";
+      case RecordFormat::Wav_16:  return "wav_16";
+      case RecordFormat::Wav_24:
+      default:                    return "wav_24";
+    }
+  }
+
+  static RecordFormat formatFromKey(const juce::String &key) {
+    if (key.equalsIgnoreCase("mp3_192")) return RecordFormat::Mp3_192;
+    if (key.equalsIgnoreCase("mp3_320")) return RecordFormat::Mp3_320;
+    if (key.equalsIgnoreCase("flac_16")) return RecordFormat::Flac_16;
+    if (key.equalsIgnoreCase("wav_16"))  return RecordFormat::Wav_16;
+    if (key.equalsIgnoreCase("wav_24"))  return RecordFormat::Wav_24;
+    return RecordFormat::Mp3_320;
+  }
+
+  MasterWavRecorder() : writerThread("Fanfare Audio Writer") {
     formatManager.registerBasicFormats();
     recordingsDir = FanfareConstants::getAppDirectory().getChildFile("recordings");
+    const auto savedFmt = Fanfare::AppSettings::getInstance().getString("masterRecorderFormat", "mp3_320");
+    recordFormat.store((int)formatFromKey(savedFmt), std::memory_order_relaxed);
     writerThread.startThread(juce::Thread::Priority::normal);
+  }
+
+  RecordFormat getRecordFormat() const noexcept {
+    return static_cast<RecordFormat>(recordFormat.load(std::memory_order_relaxed));
+  }
+
+  void setRecordFormat(RecordFormat fmt) {
+    recordFormat.store((int)fmt, std::memory_order_relaxed);
+    Fanfare::AppSettings::getInstance().setString("masterRecorderFormat", formatToKey(fmt));
   }
 
   ~MasterWavRecorder() {
@@ -87,18 +150,25 @@ public:
       return false;
     }
 
+    const RecordFormat fmt = getRecordFormat();
+    const juce::String ext = formatExtension(fmt);
+
     juce::String base = juce::File::createLegalFileName(desiredBaseName.trim());
-    if (base.endsWithIgnoreCase(".wav"))
-      base = base.dropLastCharacters(4);
+    for (const char *knownExt : {".wav", ".mp3", ".flac", ".aiff"}) {
+      if (base.endsWithIgnoreCase(knownExt)) {
+        base = base.dropLastCharacters((int)std::strlen(knownExt));
+        break;
+      }
+    }
     if (base.isEmpty()) {
       auto now = juce::Time::getCurrentTime();
       base = "Fanfare_" + now.formatted("%Y-%m-%d_%H-%M-%S");
     }
 
-    juce::File target = dir.getChildFile(base + ".wav");
+    juce::File target = dir.getChildFile(base + ext);
     int suffix = 2;
     while (target.existsAsFile() && suffix < 1000) {
-      target = dir.getChildFile(base + "_" + juce::String(suffix++) + ".wav");
+      target = dir.getChildFile(base + "_" + juce::String(suffix++) + ext);
     }
 
     auto stream = std::unique_ptr<juce::FileOutputStream>(target.createOutputStream());
@@ -109,15 +179,33 @@ public:
     }
 
     const double sr = currentSampleRate.load(std::memory_order_relaxed);
-    juce::WavAudioFormat wav;
-    std::unique_ptr<juce::AudioFormatWriter> rawWriter(
-        wav.createWriterFor(stream.get(), sr, 2, 24, {}, 0));
+    std::unique_ptr<juce::AudioFormatWriter> rawWriter;
+    if (fmt == RecordFormat::Mp3_192 || fmt == RecordFormat::Mp3_320) {
+      const int kbps = (fmt == RecordFormat::Mp3_192) ? 192 : 320;
+      auto mp3Writer = std::make_unique<Fanfare::ShineMp3AudioFormatWriter>(
+          stream.get(), sr, 2, kbps);
+      if (mp3Writer->isReady()) {
+        stream.release(); // owned by mp3Writer
+        rawWriter = std::move(mp3Writer);
+      }
+    } else if (fmt == RecordFormat::Flac_16) {
+      juce::FlacAudioFormat flac;
+      rawWriter.reset(flac.createWriterFor(stream.get(), sr, 2, 16, {}, 5));
+      if (rawWriter)
+        stream.release();
+    } else {
+      const int bits = (fmt == RecordFormat::Wav_16) ? 16 : 24;
+      juce::WavAudioFormat wav;
+      rawWriter.reset(wav.createWriterFor(stream.get(), sr, 2, bits, {}, 0));
+      if (rawWriter)
+        stream.release();
+    }
+
     if (!rawWriter) {
       juce::SpinLock::ScopedLockType sl(metaLock);
-      lastError = "Could not initialize 24-bit WAV writer.";
+      lastError = "Could not initialize " + formatShortLabel(fmt) + " writer.";
       return false;
     }
-    stream.release(); // owned by rawWriter
 
     auto tw = std::make_unique<juce::AudioFormatWriter::ThreadedWriter>(
         rawWriter.release(), writerThread, 65536);
@@ -317,6 +405,7 @@ private:
   std::atomic<bool> recordingActive{false};
   std::atomic<int64_t> recordedSamples{0};
   std::atomic<double> currentSampleRate{44100.0};
+  std::atomic<int> recordFormat{(int)RecordFormat::Mp3_320};
 
   juce::SpinLock playLock;
   juce::AudioBuffer<float> playBuffer;

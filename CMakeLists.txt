@@ -65,6 +65,43 @@ if(FANFARE_ENABLE_CLAP)
     endif()
 endif()
 
+# Pure-C MP3 encoder (toots/shine, LGPL-2.0, compatible with GPL v3)
+FetchContent_Declare(
+    shine_src
+    GIT_REPOSITORY https://github.com/toots/shine.git
+    GIT_TAG        1fbbe00843feece1166cc06b6599b91c5401edfa
+    GIT_SHALLOW    TRUE
+)
+FetchContent_GetProperties(shine_src)
+if(NOT shine_src_POPULATED)
+    FetchContent_Populate(shine_src)
+endif()
+set(SHINE_LIB_SOURCES
+    "${shine_src_SOURCE_DIR}/src/lib/bitstream.c"
+    "${shine_src_SOURCE_DIR}/src/lib/huffman.c"
+    "${shine_src_SOURCE_DIR}/src/lib/info.c"
+    "${shine_src_SOURCE_DIR}/src/lib/kernels.c"
+    "${shine_src_SOURCE_DIR}/src/lib/kernels_arm.c"
+    "${shine_src_SOURCE_DIR}/src/lib/kernels_x86.c"
+    "${shine_src_SOURCE_DIR}/src/lib/l3bitstream.c"
+    "${shine_src_SOURCE_DIR}/src/lib/l3loop.c"
+    "${shine_src_SOURCE_DIR}/src/lib/l3mdct.c"
+    "${shine_src_SOURCE_DIR}/src/lib/l3subband.c"
+    "${shine_src_SOURCE_DIR}/src/lib/layer3.c"
+    "${shine_src_SOURCE_DIR}/src/lib/precomputed_tables.c"
+    "${shine_src_SOURCE_DIR}/src/lib/psy.c"
+    "${shine_src_SOURCE_DIR}/src/lib/resample.c"
+    "${shine_src_SOURCE_DIR}/src/lib/reservoir.c"
+    "${shine_src_SOURCE_DIR}/src/lib/tables.c"
+)
+add_library(shine_mp3 STATIC ${SHINE_LIB_SOURCES})
+target_include_directories(shine_mp3 PUBLIC "${shine_src_SOURCE_DIR}/src/lib")
+if(MSVC)
+    target_compile_options(shine_mp3 PRIVATE /W0)
+else()
+    target_compile_options(shine_mp3 PRIVATE -fsigned-char -Wno-everything)
+endif()
+
 # Native SFZ streaming engine (sfizz, BSD-2-Clause)
 set(SFIZZ_SHARED OFF CACHE BOOL "" FORCE)
 set(SFIZZ_JACK OFF CACHE BOOL "" FORCE)
@@ -330,8 +367,8 @@ juce_add_binary_data(FanfareThumbs
         Source/SoundLibrary/bundled_user_patches.json
 )
 
-target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)
-target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static)
+target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static shine_mp3)
+target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static shine_mp3)
 
 if(WIN32)
     set_property(TARGET Fanfare PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
