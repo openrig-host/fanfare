@@ -31,6 +31,10 @@
 
 #include "MainComponentInternal.h"
 
+#ifdef FANFARE_WITH_SPARKLE
+#include "SparkleUpdater.h"
+#endif
+
 void MainComponent::setupSlotComponents() {
   // Build input selector data: No Input (-1 -> id 1), Stereo pairs (1002 + hw), Mono (2 + hw)
   std::vector<std::pair<juce::String, int>> inputItems;
@@ -1729,12 +1733,19 @@ void MainComponent::setupHeaderButtons() {
                            "Open the Fanfare User's Manual");
   addAndMakeVisible(mainHelpBtn);
 
-  addChildComponent(updateBadgeBtn);
   Fanfare::setButtonRole(updateBadgeBtn, Fanfare::ButtonRole::Primary);
+#ifdef FANFARE_SPARKLE_DEMO
+  updateBadgeBtn.setButtonText("TEST UPDATE");
+  updateBadgeBtn.setTooltip("Check the local Sparkle demo feed");
+  updateBadgeBtn.onClick = [] { Fanfare::checkForSparkleUpdate(); };
+  addAndMakeVisible(updateBadgeBtn);
+#else
+  addChildComponent(updateBadgeBtn);
   updateBadgeBtn.onClick = [this] {
     if (latestReleaseUrl.isNotEmpty())
       juce::URL(latestReleaseUrl).launchInDefaultBrowser();
   };
+#endif
 
   // Prev / Next Setlist buttons
   addAndMakeVisible(prevSetlistBtn);

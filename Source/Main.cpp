@@ -25,13 +25,34 @@ class FanfareApplication : public juce::JUCEApplication {
 public:
   FanfareApplication() {}
 
-  const juce::String getApplicationName() override { return "Fanfare"; }
+  const juce::String getApplicationName() override {
+#ifdef FANFARE_SPARKLE_DEMO
+    return "Fanfare Sparkle Demo";
+#else
+    return "Fanfare";
+#endif
+  }
   const juce::String getApplicationVersion() override { return OPENRIG_VERSION_STRING; }
   bool moreThanOneInstanceAllowed() override {
     return Fanfare::OutOfProcessPluginScanner::isWorkerCommandLine(getCommandLineParameters());
   }
 
   void initialise(const juce::String &commandLine) override {
+#ifdef FANFARE_SPARKLE_DEMO
+    const auto demoHome = juce::SystemStats::getEnvironmentVariable("CFFIXED_USER_HOME", {});
+    const auto home = juce::File::getSpecialLocation(juce::File::userHomeDirectory);
+    if (demoHome.isEmpty() || home.getFullPathName() != demoHome
+        || !home.getChildFile(".fanfare-sparkle-demo-profile").existsAsFile()) {
+      setApplicationReturnValue(1);
+      if (Fanfare::OutOfProcessPluginScanner::isWorkerCommandLine(commandLine))
+        std::_Exit(1);
+      juce::AlertWindow::showAsync(juce::MessageBoxOptions()
+          .withTitle("Fanfare Sparkle Demo")
+          .withMessage("Launch the disposable copy created by prepare_sparkle_demo.py using Start Sparkle Demo.command.")
+          .withButton("Close"), [this](int) { quit(); });
+      return;
+    }
+#endif
     if (Fanfare::OutOfProcessPluginScanner::isWorkerCommandLine(commandLine)) {
       const int exitCode =
           Fanfare::OutOfProcessPluginScanner::runWorkerFromCommandLine(commandLine);

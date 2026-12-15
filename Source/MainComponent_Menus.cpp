@@ -18,6 +18,9 @@
 #include "FanfareLogoData.h"
 #include "HelpLauncher.h"
 #include "MainComponent.h"
+#ifdef FANFARE_WITH_SPARKLE
+#include "SparkleUpdater.h"
+#endif
 #include "NoteRangeComponent.h"
 #include "RackSlotComponent.h"
 #include "SoundLibrary/SoundCategoryFxRecipe.h"
@@ -735,6 +738,7 @@ enum MenuIds {
   miClearStarterSet,
   miQuickStart,
   miUpdate,
+  miUpdateNightlies,
   miAbout
 };
 constexpr int kStripWidthPresets[] = {96, 124, 160, 220};
@@ -913,6 +917,14 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     m.addItem(menuItem(miSettings, "All settings..."));
     break;
   case 3: // Tools
+#ifdef FANFARE_SPARKLE_DEMO
+    m.addItem(menuItem(miUpdate, "Check for Test Updates..."));
+    m.addSeparator();
+#elif defined(FANFARE_SPARKLE_RELEASE)
+    m.addItem(menuItem(miUpdate, "Check for Updates..."));
+    m.addItem(miUpdateNightlies, "Receive nightly builds", true, Fanfare::sparkleNightliesEnabled());
+    m.addSeparator();
+#endif
     m.addItem(menuItem(miNotepad, "Gig notepad", "Ctrl+N"));
     m.addItem(menuItem(miInspector, "Resource inspector"));
     m.addItem(menuItem(miSoundLibrary, "Sound library..."));
@@ -947,8 +959,10 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     if (Fanfare::StarterSetSeeder::hasStarterSet())
       m.addItem(menuItem(miClearStarterSet, "Clear starter set..."));
     m.addItem(menuItem(miQuickStart, "Quick start..."));
+#ifndef FANFARE_WITH_SPARKLE
     if (latestReleaseUrl.isNotEmpty())
       m.addItem(menuItem(miUpdate, "Get the new release..."));
+#endif
     m.addSeparator();
     m.addItem(menuItem(miAbout, "About Fanfare"));
     break;
@@ -1169,8 +1183,17 @@ void MainComponent::menuItemSelected(int id, int) {
     showQuickStartDialog(false);
     break;
   case miUpdate:
+#ifdef FANFARE_WITH_SPARKLE
+    Fanfare::checkForSparkleUpdate();
+#else
     click(updateBadgeBtn);
+#endif
     break;
+#ifdef FANFARE_SPARKLE_RELEASE
+  case miUpdateNightlies:
+    Fanfare::setSparkleNightliesEnabled(!Fanfare::sparkleNightliesEnabled());
+    break;
+#endif
   case miAbout:
     showAboutDialog();
     break;
