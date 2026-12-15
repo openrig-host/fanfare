@@ -174,32 +174,67 @@ add_subdirectory(${JUCE_ROOT} JUCE)
 
 # Standalone GUI application target.
 option(FANFARE_SPARKLE_DEMO "Enable the local macOS Sparkle updater demo" OFF)
+option(FANFARE_SPARKLE_RELEASE "Enable Sparkle in a direct-download macOS release" OFF)
 set(_fanfare_bundle_id "com.fanfare.app")
+set(_fanfare_build_version "${PROJECT_VERSION}")
 set(_fanfare_extra_plist "")
-if(APPLE AND FANFARE_SPARKLE_DEMO)
+if(FANFARE_SPARKLE_DEMO OR FANFARE_SPARKLE_RELEASE)
+    if(NOT APPLE OR (FANFARE_SPARKLE_DEMO AND FANFARE_SPARKLE_RELEASE))
+        message(FATAL_ERROR "Choose at most one Sparkle mode on macOS")
+    endif()
     enable_language(OBJCXX)
     set(FANFARE_SPARKLE_FRAMEWORK "" CACHE PATH "Path to Sparkle.framework")
-    set(FANFARE_SPARKLE_FEED "" CACHE STRING "Loopback URL of the test appcast")
-    set(FANFARE_SPARKLE_PUBLIC_KEY "" CACHE STRING "Public EdDSA key for the test feed")
+    set(FANFARE_SPARKLE_FEED "" CACHE STRING "HTTPS release appcast or localhost demo appcast")
+    set(FANFARE_SPARKLE_PUBLIC_KEY "" CACHE STRING "Sparkle public EdDSA key")
+    string(LENGTH "${FANFARE_SPARKLE_PUBLIC_KEY}" _sparkle_key_length)
     if(NOT EXISTS "${FANFARE_SPARKLE_FRAMEWORK}/Sparkle"
-       OR NOT FANFARE_SPARKLE_FEED MATCHES "^http://localhost:[0-9]+/appcast[.]xml$"
+       OR NOT _sparkle_key_length EQUAL 44
        OR NOT FANFARE_SPARKLE_PUBLIC_KEY MATCHES "^[A-Za-z0-9+/]+=$")
-        message(FATAL_ERROR "Sparkle demo requires the framework, a localhost appcast URL, and a test public key")
+        message(FATAL_ERROR "Sparkle requires its framework and a base64-encoded 32-byte public key")
     endif()
-    set(_fanfare_bundle_id "com.fanfare.app.sparkle-demo")
+    if(FANFARE_SPARKLE_DEMO)
+        if(NOT FANFARE_SPARKLE_FEED MATCHES "^http://localhost:[0-9]+/appcast[.]xml$")
+            message(FATAL_ERROR "The Sparkle demo requires a localhost appcast URL")
+        endif()
+        set(_fanfare_bundle_id "com.fanfare.app.sparkle-demo")
+        set(_fanfare_sparkle_mode_plist "<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>")
+    else()
+        set(FANFARE_SPARKLE_BUILD_NUMBER "" CACHE STRING "Increasing CFBundleVersion for stable and nightly releases")
+        if(NOT FANFARE_SPARKLE_FEED MATCHES "^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~-]+)*/appcast[.]xml$")
+            message(FATAL_ERROR "Sparkle releases require an HTTPS appcast URL")
+        endif()
+        if(NOT FANFARE_SPARKLE_BUILD_NUMBER MATCHES "^[1-9][0-9]*$")
+            message(FATAL_ERROR "Set FANFARE_SPARKLE_BUILD_NUMBER to the next positive integer")
+        endif()
+        set(_fanfare_build_version "${FANFARE_SPARKLE_BUILD_NUMBER}")
+        find_package(Git REQUIRED)
+        execute_process(COMMAND "${GIT_EXECUTABLE}" rev-parse --verify HEAD
+            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+            OUTPUT_VARIABLE _fanfare_source_revision
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            RESULT_VARIABLE _fanfare_git_result)
+        if(NOT _fanfare_git_result EQUAL 0)
+            message(FATAL_ERROR "Build Sparkle releases from a Git checkout")
+        endif()
+        string(CONCAT _fanfare_sparkle_mode_plist
+            "<key>SURequireSignedFeed</key><true/>"
+            "<key>LSMinimumSystemVersion</key><string>${CMAKE_OSX_DEPLOYMENT_TARGET}</string>"
+            "<key>FanfareSourceRevision</key><string>${_fanfare_source_revision}</string>")
+    endif()
     string(CONCAT _fanfare_extra_plist
         "<key>SUFeedURL</key><string>${FANFARE_SPARKLE_FEED}</string>"
         "<key>SUPublicEDKey</key><string>${FANFARE_SPARKLE_PUBLIC_KEY}</string>"
         "<key>SUEnableAutomaticChecks</key><false/>"
         "<key>SUAllowsAutomaticUpdates</key><false/>"
         "<key>SUVerifyUpdateBeforeExtraction</key><true/>"
-        "<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>"
+        "${_fanfare_sparkle_mode_plist}"
     )
 endif()
 juce_add_gui_app(Fanfare
     PRODUCT_NAME                      "Fanfare"
     COMPANY_NAME                      "Fanfare"
     BUNDLE_ID                         "${_fanfare_bundle_id}"
+    BUILD_VERSION                     "${_fanfare_build_version}"
     ICON_BIG                          "${CMAKE_CURRENT_SOURCE_DIR}/Source/Resources/Fanfare_Icon.png"
     ICON_SMALL                        "${CMAKE_CURRENT_SOURCE_DIR}/Source/Resources/Fanfare_Icon.png"
     MICROPHONE_PERMISSION_ENABLED     TRUE
@@ -424,13 +459,15 @@ if(APPLE)
         MACOSX_BUNDLE_GUI_IDENTIFIER "${_fanfare_bundle_id}"
         MACOSX_BUNDLE_BUNDLE_NAME "Fanfare"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
-        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${_fanfare_build_version}"
     )
 
-    if(FANFARE_SPARKLE_DEMO)
-        target_sources(Fanfare PRIVATE Source/SparkleDemo.mm)
-        target_compile_definitions(Fanfare PRIVATE FANFARE_SPARKLE_DEMO=1)
-        set_source_files_properties(Source/SparkleDemo.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    if(FANFARE_SPARKLE_DEMO OR FANFARE_SPARKLE_RELEASE)
+        target_sources(Fanfare PRIVATE Source/SparkleUpdater.mm)
+        target_compile_definitions(Fanfare PRIVATE FANFARE_WITH_SPARKLE=1
+            $<$<BOOL:${FANFARE_SPARKLE_DEMO}>:FANFARE_SPARKLE_DEMO=1>
+            $<$<BOOL:${FANFARE_SPARKLE_RELEASE}>:FANFARE_SPARKLE_RELEASE=1>)
+        set_source_files_properties(Source/SparkleUpdater.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
         target_link_libraries(Fanfare PRIVATE "${FANFARE_SPARKLE_FRAMEWORK}/Sparkle")
         set_target_properties(Fanfare PROPERTIES
             BUILD_WITH_INSTALL_RPATH TRUE
@@ -456,7 +493,7 @@ if(APPLE)
             set(_fanfare_sign_id "Fanfare Local Dev")
         endif()
     endif()
-    if(_fanfare_sign_id)
+    if(_fanfare_sign_id AND NOT FANFARE_SPARKLE_RELEASE)
         message(STATUS "Fanfare macOS codesign identity: ${_fanfare_sign_id}")
         add_custom_command(TARGET Fanfare POST_BUILD
             COMMAND codesign --force --deep --sign "${_fanfare_sign_id}"

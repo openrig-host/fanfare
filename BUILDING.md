@@ -19,6 +19,10 @@ ctest --test-dir build-mac --output-on-failure
 
 This produces `build-mac/Fanfare_artefacts/Release/Fanfare.app`. If you have a code-signing certificate named `Fanfare Local Dev` in your Keychain (or pass `-DFANFARE_CODESIGN_IDENTITY="..."`), CMake automatically signs the bundle with `installer/macos/entitlements.plist`.
 
+## Sparkle releases (macOS)
+
+The [release runbook](tools/SPARKLE_RELEASE.md) covers signing, publishing, and testing stable and nightly updates.
+
 ## Local Sparkle updater demo (macOS)
 
 Use an extracted [Sparkle 2 distribution](https://sparkle-project.org/documentation/) and a dedicated test EdDSA key. Keep the private key outside the checkout. Configure the Fanfare build with these additional options:

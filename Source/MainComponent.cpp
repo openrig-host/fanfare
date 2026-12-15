@@ -224,7 +224,7 @@ MainComponent::MainComponent() {
   // Setup MIDI inputs (wildcard listener + event-driven hotplug auto-enable)
   startUsbDeviceWatcher();
   thermalMonitor.startMonitoring();
-#ifndef FANFARE_SPARKLE_DEMO
+#ifndef FANFARE_WITH_SPARKLE
   {
     juce::Component::SafePointer<MainComponent> safeThis(this);
     updateChecker.checkOnceAsync(

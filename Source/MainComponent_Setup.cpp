@@ -31,10 +31,8 @@
 
 #include "MainComponentInternal.h"
 
-#ifdef FANFARE_SPARKLE_DEMO
-namespace Fanfare {
-void checkForSparkleDemoUpdate();
-}
+#ifdef FANFARE_WITH_SPARKLE
+#include "SparkleUpdater.h"
 #endif
 
 void MainComponent::setupSlotComponents() {
@@ -1739,7 +1737,7 @@ void MainComponent::setupHeaderButtons() {
 #ifdef FANFARE_SPARKLE_DEMO
   updateBadgeBtn.setButtonText("TEST UPDATE");
   updateBadgeBtn.setTooltip("Check the local Sparkle demo feed");
-  updateBadgeBtn.onClick = [] { Fanfare::checkForSparkleDemoUpdate(); };
+  updateBadgeBtn.onClick = [] { Fanfare::checkForSparkleUpdate(); };
   addAndMakeVisible(updateBadgeBtn);
 #else
   addChildComponent(updateBadgeBtn);
