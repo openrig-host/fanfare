@@ -1751,28 +1751,12 @@ void MainComponent::setupHeaderButtons() {
   addAndMakeVisible(prevSetlistBtn);
   Fanfare::setButtonRole(prevSetlistBtn, Fanfare::ButtonRole::Standard);
   prevSetlistBtn.setTooltip("Previous Song in Setlist");
-  prevSetlistBtn.onClick = [this] {
-    auto &sm = Fanfare::SetlistManager::getInstance();
-    if (sm.hasPrev()) {
-      auto setups = sm.getSetupsSnapshot();
-      int idx = sm.getActiveIndex() - 1;
-      if (idx >= 0 && idx < setups.size())
-        loadRigFromFile(setups[idx], idx);
-    }
-  };
+  prevSetlistBtn.onClick = [this] { stepSetlist(-1); };
 
   addAndMakeVisible(nextSetlistBtn);
   Fanfare::setButtonRole(nextSetlistBtn, Fanfare::ButtonRole::Standard);
-  nextSetlistBtn.setTooltip("Next Song in Setlist (Background Preloaded)");
-  nextSetlistBtn.onClick = [this] {
-    auto &sm = Fanfare::SetlistManager::getInstance();
-    if (sm.hasNext()) {
-      auto setups = sm.getSetupsSnapshot();
-      int idx = sm.getActiveIndex() + 1;
-      if (idx >= 0 && idx < setups.size())
-        loadRigFromFile(setups[idx], idx);
-    }
-  };
+  nextSetlistBtn.setTooltip("Next song in the setlist");
+  nextSetlistBtn.onClick = [this] { stepSetlist(1); };
 
   // CPU/RAM/Latency/XRUNS monitors (monospace hardware LCD telemetry)
   addAndMakeVisible(cpuLabel);
@@ -1974,8 +1958,6 @@ void MainComponent::setupSetupButtons() {
       if (slotIdx >= 0 && slotIdx < numSetupButtons) {
         setupFilePaths[slotIdx] = file.getFullPathName();
         saveButtonMappings();
-        auto &sm = Fanfare::SetlistManager::getInstance();
-        sm.setSlotSetup(slotIdx, file);
         updatePreloadStatus();
       }
     };
@@ -1986,8 +1968,6 @@ void MainComponent::setupSetupButtons() {
       if (slotIdx >= 0 && slotIdx < numSetupButtons) {
         setupFilePaths[slotIdx] = "";
         saveButtonMappings();
-        auto &sm = Fanfare::SetlistManager::getInstance();
-        sm.setSlotSetup(slotIdx, juce::File{});
         updatePreloadStatus();
       }
     };
@@ -2006,11 +1986,7 @@ void MainComponent::setupSetupButtons() {
   Fanfare::setButtonRole(renameSceneBtn, Fanfare::ButtonRole::Standard);
   Fanfare::setButtonRole(deleteSceneBtn, Fanfare::ButtonRole::Danger);
 
-  addSceneBtn.onClick = [this] {
-    sceneSetupFilePaths.add("");
-    saveButtonMappings();
-    refreshSceneButtons();
-  };
+  addSceneBtn.onClick = [this] { assignSongToSetlist(); };
 
   saveSceneBtn.onClick = [this] {
     engine.saveCurrentStateToScene(engine.getCurrentSceneIndex());
@@ -2187,16 +2163,16 @@ void MainComponent::setupStudioShell() {
   saveSetBtn.setButtonText("Save map");
   loadSetBtn.setButtonText("Load map");
   saveSetBtn.setTooltip(
-      "Save the queue tile assignments as a queue map (.orset)");
-  loadSetBtn.setTooltip("Load a saved queue map");
+      "Save the song shortcuts as a queue map (.orset)");
+  loadSetBtn.setTooltip("Load song shortcuts from a queue map");
   Fanfare::setButtonRole(saveSetBtn, Fanfare::ButtonRole::Subtle);
   Fanfare::setButtonRole(loadSetBtn, Fanfare::ButtonRole::Subtle);
   queueTilesPanel.setContent(tiles, {&loadSetBtn, &saveSetBtn});
   libraryPanel->setQueueContent(&queueTilesPanel);
 
-  addSceneBtn.setButtonText("+ Slot");
+  addSceneBtn.setButtonText("+ Song");
   addSceneBtn.setTooltip(
-      "Add another permanent song slot to the top Setlist bar");
+      "Add a song to the active setlist");
   Fanfare::setButtonRole(addSceneBtn, Fanfare::ButtonRole::Subtle);
   addAndMakeVisible(sceneMenuBtn);
   Fanfare::setButtonRole(sceneMenuBtn, Fanfare::ButtonRole::Subtle);
@@ -2212,30 +2188,22 @@ void MainComponent::setupStudioShell() {
   sceneOverflowBtn.onClick = [this] {
     juce::PopupMenu m;
     m.addSectionHeader("More Setlist Songs");
+    const auto entries = Fanfare::SetlistManager::getInstance().getEntries();
     for (int idx : hiddenSceneIndices) {
-      juce::File f(idx >= 0 && idx < sceneSetupFilePaths.size() ? sceneSetupFilePaths[idx]
-                                                                : juce::String());
-      juce::String name = f.existsAsFile()
-                              ? f.getFileNameWithoutExtension()
-                              : ("Slot " + juce::String(idx + 1) + " (Empty)");
-      m.addItem(idx + 1, juce::String(idx + 1) + "  " + name);
+      if (!juce::isPositiveAndBelow(idx, (int)entries.size()))
+        continue;
+      const auto& file = entries[(size_t)idx].file;
+      auto label = file.getFileNameWithoutExtension();
+      if (!file.existsAsFile())
+        label += " (Missing)";
+      m.addItem(idx + 1, juce::String(idx + 1) + "  " + label);
     }
     juce::Component::SafePointer<MainComponent> safeThis(this);
     m.showMenuAsync(
         juce::PopupMenu::Options().withTargetComponent(&sceneOverflowBtn),
-        [safeThis](int result) {
-          if (safeThis == nullptr || result <= 0)
-            return;
-          const int slotIdx = result - 1;
-          juce::File f(slotIdx < safeThis->sceneSetupFilePaths.size()
-                           ? safeThis->sceneSetupFilePaths[slotIdx]
-                           : juce::String());
-          if (f.existsAsFile()) {
-            safeThis->syncSetlistFromTopBar();
-            safeThis->loadRigAsync(f, -1, slotIdx);
-          } else {
-            safeThis->assignSongToTopBarSlot(slotIdx);
-          }
+        [safeThis, entries](int result) {
+          if (safeThis != nullptr && juce::isPositiveAndBelow(result - 1, (int)entries.size()))
+            safeThis->jumpToSetlistEntry(entries[(size_t)(result - 1)].id);
         });
   };
 

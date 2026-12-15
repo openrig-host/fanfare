@@ -15,7 +15,7 @@ bool isKnownSongKey(const juce::Identifier& id) {
         "currentSceneIndex", "notes",             "activeNoteTabIndex",
         "noteFontSize",    "noteIsMonospace",     "freshBuild",
         "onLoadMidi",
-        "clickBpm",        "clickBeatsPerBar",
+        "clickBpm",        "clickBeatsPerBar", "clickMode",
     };
     for (const auto& k : known)
         if (id == k)
@@ -175,9 +175,12 @@ SongClickSettings RigSerializer::readSongClickSettings(const juce::var& rig) {
     const auto signature = rig.getProperty("clickBeatsPerBar", {});
     if (isNumeric(signature)) {
         const double beats = signature;
-        if (beats == 2 || beats == 3 || beats == 4 || beats == 6)
+        if (beats == 1 || beats == 2 || beats == 3 || beats == 4 || beats == 6)
             click.beatsPerBar = static_cast<int>(beats);
     }
+    const auto mode = rig.getProperty("clickMode", {});
+    if ((mode.isInt() || mode.isInt64()) && (juce::int64)mode >= 0 && (juce::int64)mode <= 2)
+        click.mode = (int)mode;
     return click;
 }
 
@@ -187,6 +190,8 @@ void RigSerializer::writeSongClickSettings(juce::DynamicObject& rig,
         rig.setProperty("clickBpm", *click.bpm);
     if (click.beatsPerBar)
         rig.setProperty("clickBeatsPerBar", *click.beatsPerBar);
+    if (click.mode)
+        rig.setProperty("clickMode", *click.mode);
 }
 
 bool RigSerializer::varToSong(const juce::var& rig, Song& out) {

@@ -1170,13 +1170,9 @@ struct WebServer::Dispatch {
             if (!life || !life->alive.load(std::memory_order_acquire) || self->webHost == nullptr)
                 return;
             auto& sm = Fanfare::SetlistManager::getInstance();
-            const bool canStep = (delta < 0) ? sm.hasPrev() : sm.hasNext();
-            if (!canStep)
-                return;
-            const int targetIdx = sm.getActiveIndex() + delta;
-            const auto setups = sm.getSetupsSnapshot();
-            if (targetIdx >= 0 && targetIdx < setups.size())
-                self->webHost->loadRigFromFile(setups[targetIdx], targetIdx);
+            const int targetIdx = sm.getStepIndex(delta);
+            if (auto entry = sm.getEntry(targetIdx))
+                self->webHost->loadRigFromFile(entry->file, targetIdx);
         });
     }
 
@@ -1982,7 +1978,8 @@ juce::var WebServer::buildStatusJson() {
     obj->setProperty("hostVersion", OPENRIG_VERSION_STRING);
 
     auto& sm = Fanfare::SetlistManager::getInstance();
-    juce::String activeName = sm.getActiveFile().existsAsFile() ? sm.getActiveFile().getFileNameWithoutExtension() : "DEFAULT SONG";
+    const auto playing = sm.getPlayingFile();
+    juce::String activeName = playing != juce::File{} ? playing.getFileNameWithoutExtension() : "DEFAULT SONG";
     obj->setProperty("activePreset", activeName);
 
     int activeSceneIdx = 0;
@@ -2005,20 +2002,17 @@ juce::var WebServer::buildStatusJson() {
         setlistArr.add(f.getFileNameWithoutExtension());
     }
     obj->setProperty("setlist", setlistArr);
-    obj->setProperty("activeSetlistIndex", sm.getActiveIndex());
+    const int active = sm.getActiveIndex();
+    const auto activeEntry = sm.getEntry(active);
+    obj->setProperty("activeSetlistIndex", activeEntry && activeEntry->file == playing ? active : -1);
+    obj->setProperty("hasPreviousSetlistSong", sm.getStepIndex(-1) >= 0);
+    const auto next = sm.getNextPreloadTarget();
+    obj->setProperty("nextSetlistSongMissing", next != juce::File{} && !next.existsAsFile());
     obj->setProperty("isPreloaded", sm.isPreloaded());
     obj->setProperty("isPreloading", sm.isPreloading());
     obj->setProperty("preloadName", sm.getPreloadSetupName());
 
-    int preloadIdx = -1;
-    juce::File nextFile = sm.getNextPreloadTarget();
-    for (int i = 0; i < setupsSnap.size(); ++i) {
-        if (setupsSnap[i] == nextFile) {
-            preloadIdx = i;
-            break;
-        }
-    }
-    obj->setProperty("preloadIndex", preloadIdx);
+    obj->setProperty("preloadIndex", sm.getStepIndex(1));
 
     // Slots array for the active song/setup
     juce::Array<juce::var> slotsArr;
@@ -2169,7 +2163,10 @@ juce::var WebServer::buildSongsLibraryJson() {
 juce::var WebServer::buildSetlistJson() {
     juce::DynamicObject::Ptr obj = new juce::DynamicObject();
     auto& sm = Fanfare::SetlistManager::getInstance();
-    obj->setProperty("activeIndex", sm.getActiveIndex());
+    const int active = sm.getActiveIndex();
+    const auto activeEntry = sm.getEntry(active);
+    obj->setProperty("activeIndex", activeEntry && activeEntry->file == sm.getPlayingFile() ? active : -1);
+    obj->setProperty("nextIndex", sm.getStepIndex(1));
     juce::Array<juce::var> setups;
     for (const auto& f : sm.getSetupsSnapshot()) setups.add(f.getFileNameWithoutExtension());
     obj->setProperty("setups", setups);

@@ -37,7 +37,7 @@ public:
         g.setColour(ThemeManager::get(Theme::Role::textDim));
         g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
         const int rightTrim = actions.size() * 82 + 4;
-        g.drawText("Live queue",
+        g.drawText("Song shortcuts",
                    getLocalBounds().removeFromTop(24).withTrimmedRight(rightTrim),
                    juce::Justification::centredLeft, true);
     }

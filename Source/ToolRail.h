@@ -34,7 +34,7 @@ public:
             "Songs - your song library (click again to close the sidebar)",
             "Strips - saved channel strip presets",
             "Setlist - running order for tonight",
-            "Queue - the 10 one-touch song tiles and saved queue maps",
+            "Song Shortcuts - one-touch songs, independent of the active setlist",
             "MIDI monitor - live MIDI event log",
             "Gig notepad - chord charts and set notes (Ctrl+N)",
             "Resource inspector - per-plugin CPU and RAM",

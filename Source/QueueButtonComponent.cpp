@@ -6,8 +6,8 @@ namespace Fanfare {
 
 QueueButtonComponent::QueueButtonComponent(int index)
     : juce::Button("QueueButton_" + juce::String(index)), slotIndex(index) {
-    setTooltip(slotIndex == 0 ? "CORE SONG (Default stage song - click to load, right-click or drag to assign)"
-                              : "Stage Queue Slot " + juce::String(slotIndex) + " (Click to load, drag a .json song or right-click to assign)");
+    setTooltip(slotIndex == 0 ? "Core shortcut (click to load, right-click or drag to assign)"
+                              : "Song shortcut " + juce::String(slotIndex) + " (click to load, right-click or drag to assign)");
 }
 
 void QueueButtonComponent::setAssignedFile(const juce::File& file) {
@@ -57,7 +57,7 @@ void QueueButtonComponent::itemDropped(const SourceDetails& dragSourceDetails) {
 void QueueButtonComponent::mouseDown(const juce::MouseEvent& e) {
     if (e.mods.isPopupMenu()) {
         juce::PopupMenu menu;
-        menu.addSectionHeader(slotIndex == 0 ? "CORE SONG SLOT" : "QUEUE SLOT " + juce::String(slotIndex));
+        menu.addSectionHeader(slotIndex == 0 ?  "CORE SONG SHORTCUT" : "SONG SHORTCUT " + juce::String(slotIndex));
         menu.addItem(1, "Assign Song File...");
         if (assignedFile.existsAsFile()) {
             menu.addItem(2, "Clear Slot");

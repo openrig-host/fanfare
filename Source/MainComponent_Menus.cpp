@@ -548,13 +548,7 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
     return false;
 
   if (key == juce::KeyPress::spaceKey) {
-    auto &sm = Fanfare::SetlistManager::getInstance();
-    if (sm.hasNext()) {
-      auto setups = sm.getSetupsSnapshot();
-      int idx = sm.getActiveIndex() + 1;
-      if (idx >= 0 && idx < setups.size())
-        loadRigFromFile(setups[idx], idx);
-    }
+    stepSetlist(1);
     return true;
   } else if (key.getModifiers().isCommandDown() &&
              (key.getKeyCode() == 'N' || key.getKeyCode() == 'n')) {
@@ -760,66 +754,24 @@ juce::PopupMenu::Item menuItem(int id, const juce::String &text,
 } // namespace
 
 void MainComponent::showSceneMenu() {
-  juce::PopupMenu m;
-  m.addSectionHeader("Top Setlist Bar");
-  m.addItem(1, "Add Song Slot");
-  if (sceneSetupFilePaths.size() > 4)
-    m.addItem(2, "Trim Empty Trailing Slots");
-  m.addSeparator();
-  m.addItem(3, "Save Setlist File (.json)...");
-  m.addItem(4, "Load Setlist File (.json)...");
+  juce::PopupMenu menu;
+  menu.addSectionHeader("Setlist");
+  menu.addItem(1, "Add Song...");
+  menu.addItem(2, "Save Setlist...");
+  menu.addItem(3, "Open Setlist...");
   juce::Component::SafePointer<MainComponent> safeThis(this);
-  m.showMenuAsync(
+  menu.showMenuAsync(
       juce::PopupMenu::Options().withTargetComponent(&sceneMenuBtn),
-      [safeThis](int r) {
+      [safeThis](int result) {
         if (safeThis == nullptr)
           return;
-        if (r == 1) {
-          safeThis->sceneSetupFilePaths.add("");
-          safeThis->saveButtonMappings();
-          safeThis->refreshSceneButtons();
-        } else if (r == 2) {
-          while (safeThis->sceneSetupFilePaths.size() > 4 &&
-                 safeThis->sceneSetupFilePaths[safeThis->sceneSetupFilePaths.size() - 1].isEmpty()) {
-            safeThis->sceneSetupFilePaths.remove(safeThis->sceneSetupFilePaths.size() - 1);
-          }
-          safeThis->saveButtonMappings();
-          safeThis->syncSetlistFromTopBar();
-          safeThis->refreshSceneButtons();
-          safeThis->updatePreloadStatus();
-        } else if (r == 3) {
-          safeThis->fileChooser = std::make_unique<juce::FileChooser>(
-              "Save Top-Bar Setlist...", Fanfare::RigLibrary::getSetsDirectory(), "*.json");
-          safeThis->fileChooser->launchAsync(
-              juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
-              [safeThis](const juce::FileChooser &fc) {
-                if (safeThis == nullptr) return;
-                auto f = fc.getResult();
-                if (f != juce::File()) {
-                  if (f.getFileExtension() != ".json")
-                    f = f.withFileExtension(".json");
-                  safeThis->syncSetlistFromTopBar();
-                  Fanfare::SetlistManager::getInstance().saveSetlist(f);
-                }
-              });
-        } else if (r == 4) {
-          safeThis->fileChooser = std::make_unique<juce::FileChooser>(
-              "Load Setlist into Top Bar...", Fanfare::RigLibrary::getSetsDirectory(), "*.json");
-          safeThis->fileChooser->launchAsync(
-              juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-              [safeThis](const juce::FileChooser &fc) {
-                if (safeThis == nullptr) return;
-                auto f = fc.getResult();
-                if (f.existsAsFile() && Fanfare::SetlistManager::getInstance().loadSetlist(f)) {
-                  auto loaded = Fanfare::SetlistManager::getInstance().getSetupsSnapshot();
-                  safeThis->sceneSetupFilePaths.clear();
-                  for (const auto &sf : loaded)
-                    safeThis->sceneSetupFilePaths.add(sf.getFullPathName());
-                  safeThis->saveButtonMappings();
-                  safeThis->refreshSceneButtons();
-                  safeThis->updatePreloadStatus();
-                }
-              });
+        if (result == 1)
+          safeThis->assignSongToSetlist();
+        if (auto* panel = safeThis->libraryPanel->getSetlistPanel()) {
+          if (result == 2)
+            panel->chooseSave();
+          else if (result == 3)
+            panel->chooseLoad();
         }
       });
 }
@@ -1789,6 +1741,7 @@ void MainComponent::showClickPopover() {
       sigCombo.addItem("3/4", 3);
       sigCombo.addItem("6/8", 6);
       sigCombo.addItem("2/4", 2);
+      sigCombo.addItem("1/1 (no accent)", 1);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
       sigCombo.onChange = [this] { clk.setBeatsPerBar(sigCombo.getSelectedId()); };
       addAndMakeVisible(sigCombo);

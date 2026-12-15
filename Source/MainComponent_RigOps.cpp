@@ -33,135 +33,77 @@
 
 #include "MainComponentInternal.h"
 
-void MainComponent::syncSetlistFromTopBar() {
-  Fanfare::SetlistManager::getInstance().syncTopBarSlots(sceneSetupFilePaths,
-                                                         currentRigFile);
-}
-
-void MainComponent::assignSongToTopBarSlot(int slotIdx) {
-  if (slotIdx < 0)
-    return;
-  auto fileChooser = std::make_shared<juce::FileChooser>(
-      "Select Song File for Slot " + juce::String(slotIdx + 1) + "...",
+void MainComponent::assignSongToSetlist(std::optional<juce::Uuid> replaceEntry) {
+  auto chooser = std::make_shared<juce::FileChooser>(
+      replaceEntry ? "Replace Setlist Song" : "Add Song to Setlist",
       Fanfare::RigLibrary::getSongsDirectory(), "*.json");
   juce::Component::SafePointer<MainComponent> safeThis(this);
-  fileChooser->launchAsync(
-      juce::FileBrowserComponent::openMode |
-          juce::FileBrowserComponent::canSelectFiles,
-      [safeThis, slotIdx, fileChooser](const juce::FileChooser &fc) {
-        if (safeThis == nullptr)
+  chooser->launchAsync(juce::FileBrowserComponent::openMode |
+                           juce::FileBrowserComponent::canSelectFiles,
+      [safeThis, chooser, replaceEntry](const juce::FileChooser& fc) {
+        if (safeThis == nullptr || !fc.getResult().existsAsFile())
           return;
-        auto file = fc.getResult();
-        if (file.existsAsFile()) {
-          while (safeThis->sceneSetupFilePaths.size() <= slotIdx)
-            safeThis->sceneSetupFilePaths.add("");
-          safeThis->sceneSetupFilePaths.set(slotIdx, file.getFullPathName());
-          safeThis->saveButtonMappings();
-          safeThis->syncSetlistFromTopBar();
-          safeThis->refreshSceneButtons();
-          safeThis->updatePreloadStatus();
-        }
+        auto& list = Fanfare::SetlistManager::getInstance();
+        if (replaceEntry)
+          list.replaceEntry(*replaceEntry, fc.getResult());
+        else
+          list.addSetup(fc.getResult());
       });
 }
 
 void MainComponent::refreshSceneButtons() {
+  const auto entries = Fanfare::SetlistManager::getInstance().getEntries();
+  std::vector<juce::Uuid> ids;
+  for (const auto& entry : entries)
+    ids.push_back(entry.id);
+  if (ids == displayedSetlistIds)
+    return;
+  displayedSetlistIds = std::move(ids);
   sceneButtons.clear();
 
-  // Top bar is a permanent Setlist / Song Queue bar (decoupled from internal Snapshots).
-  while (sceneSetupFilePaths.size() < 4)
-    sceneSetupFilePaths.add("");
-
-  auto &sm = Fanfare::SetlistManager::getInstance();
-  const juce::File preloadTarget = sm.getNextPreloadTarget();
-  const int numSlots = sceneSetupFilePaths.size();
-
-  for (int i = 0; i < numSlots; ++i) {
-    juce::File assignedFile(sceneSetupFilePaths[i]);
-    juce::String fallbackLabel = "Slot " + juce::String(i + 1);
-    auto *btn = new Fanfare::SceneButtonComponent(i, fallbackLabel);
-
-    if (assignedFile.existsAsFile()) {
-      btn->setAssignedFile(assignedFile);
-      const bool isCur = (currentRigFile != juce::File{} && assignedFile == currentRigFile);
-      btn->setActive(isCur);
-      const bool isPre = sm.isPreloaded() && (preloadTarget == assignedFile);
-      const bool isLoading = sm.isPreloading() && (preloadTarget == assignedFile);
-      btn->setPreloadState(isPre, isLoading);
-    }
-
-    int slotIdx = i;
-    btn->onFileDropped = [this](int idx, const juce::File &file) {
-      while (sceneSetupFilePaths.size() <= idx)
-        sceneSetupFilePaths.add("");
-      sceneSetupFilePaths.set(idx, file.getFullPathName());
-      saveButtonMappings();
-      syncSetlistFromTopBar();
-      refreshSceneButtons();
-      updatePreloadStatus();
+  for (int index = 0; index < (int)entries.size(); ++index) {
+    const auto& entry = entries[(size_t)index];
+    auto* button = new Fanfare::SceneButtonComponent(index, "Song " + juce::String(index + 1));
+    button->setAssignedFile(entry.file);
+    button->onFileDropped = [id = entry.id](int, const juce::File& file) {
+      Fanfare::SetlistManager::getInstance().replaceEntry(id, file);
     };
-
-    btn->onClicked = [this, slotIdx](int) {
-      juce::File f(slotIdx < sceneSetupFilePaths.size() ? sceneSetupFilePaths[slotIdx] : "");
-      if (f.existsAsFile()) {
-        syncSetlistFromTopBar();
-        loadRigAsync(f, -1, slotIdx);
-      } else {
-        assignSongToTopBarSlot(slotIdx);
-      }
-    };
-
-    btn->onRightClicked = [this, slotIdx](int, const juce::MouseEvent &) {
+    button->onClicked = [this, id = entry.id](int) { jumpToSetlistEntry(id); };
+    button->onRightClicked = [this, id = entry.id, button](int, const juce::MouseEvent&) {
       juce::PopupMenu menu;
-      juce::File assigned(sceneSetupFilePaths.size() > slotIdx
-                              ? sceneSetupFilePaths[slotIdx]
-                              : "");
-
-      menu.addSectionHeader("SETLIST SLOT " + juce::String(slotIdx + 1));
-      menu.addItem(1, "Assign Song File...");
-      if (assigned.existsAsFile())
-        menu.addItem(2, "Clear Song Assignment");
-      menu.addSeparator();
-      menu.addItem(3, "Add Slot at End");
-      if (sceneSetupFilePaths.size() > 1)
-        menu.addItem(4, "Remove This Slot");
-
-      auto *b = sceneButtons[slotIdx];
+      menu.addItem(1, "Replace Song...");
+      menu.addItem(2, "Remove from Setlist");
       juce::Component::SafePointer<MainComponent> safeThis(this);
-      menu.showMenuAsync(
-          juce::PopupMenu::Options{}.withTargetComponent(b),
-          [safeThis, slotIdx](int result) {
+      menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(button),
+          [safeThis, id](int result) {
             if (safeThis == nullptr)
               return;
-            if (result == 1) {
-              safeThis->assignSongToTopBarSlot(slotIdx);
-            } else if (result == 2) {
-              if (slotIdx < safeThis->sceneSetupFilePaths.size())
-                safeThis->sceneSetupFilePaths.set(slotIdx, "");
-              safeThis->saveButtonMappings();
-              safeThis->syncSetlistFromTopBar();
-              safeThis->refreshSceneButtons();
-              safeThis->updatePreloadStatus();
-            } else if (result == 3) {
-              safeThis->sceneSetupFilePaths.add("");
-              safeThis->saveButtonMappings();
-              safeThis->refreshSceneButtons();
-            } else if (result == 4) {
-              if (safeThis->sceneSetupFilePaths.size() > 1 &&
-                  slotIdx < safeThis->sceneSetupFilePaths.size()) {
-                safeThis->sceneSetupFilePaths.remove(slotIdx);
-                safeThis->saveButtonMappings();
-                safeThis->syncSetlistFromTopBar();
-                safeThis->refreshSceneButtons();
-                safeThis->updatePreloadStatus();
-              }
+            if (result == 1)
+              safeThis->assignSongToSetlist(id);
+            else if (result == 2) {
+              auto& list = Fanfare::SetlistManager::getInstance();
+              list.removeSetup(list.getEntryIndex(id));
             }
           });
     };
-
-    addAndMakeVisible(btn);
-    sceneButtons.add(btn);
+    addAndMakeVisible(button);
+    sceneButtons.add(button);
   }
   resized();
+}
+
+void MainComponent::jumpToSetlistEntry(const juce::Uuid& id) {
+  auto& list = Fanfare::SetlistManager::getInstance();
+  const auto index = list.getEntryIndex(id);
+  if (const auto entry = list.getEntry(index))
+    loadRigFromFile(entry->file, index);
+}
+
+void MainComponent::stepSetlist(int direction) {
+  auto& list = Fanfare::SetlistManager::getInstance();
+  const int index = list.getStepIndex(direction);
+  if (auto entry = list.getEntry(index))
+    loadRigFromFile(entry->file, index);
 }
 
 void MainComponent::recallScene(int sceneIdx) {
@@ -322,95 +264,86 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
 
 void MainComponent::updatePreloadStatus() {
   auto &sm = Fanfare::SetlistManager::getInstance();
-  juce::File preloadTarget = sm.getNextPreloadTarget();
-  int activeIdx = sm.getActiveIndex();
+  const auto preloadTarget = sm.getNextPreloadTarget();
+  const int activeIdx = sm.getActiveIndex();
+  const int nextIdx = sm.getStepIndex(1);
+  prevSetlistBtn.setEnabled(sm.getStepIndex(-1) >= 0);
+  nextSetlistBtn.setEnabled(nextIdx >= 0);
 
   for (int i = 0; i < queueButtons.size(); ++i) {
-    if (i < numSetupButtons) {
-      juce::File slotFile(setupFilePaths[i]);
-      queueButtons[i]->setAssignedFile(slotFile);
-
-      bool isActive =
-          (i == activeIdx) ||
-          (activeIdx < 0 && i == currentSetupIndex && slotFile.existsAsFile());
-      bool isPreloaded = sm.isPreloaded() && (preloadTarget == slotFile) &&
-                         slotFile.existsAsFile();
-      bool isPreloading = sm.isPreloading() && (preloadTarget == slotFile) &&
-                          slotFile.existsAsFile();
-
-      queueButtons[i]->setSlotStates(isActive, isPreloaded, isPreloading);
-    }
+    const juce::File file(setupFilePaths[i]);
+    queueButtons[i]->setAssignedFile(file);
+    queueButtons[i]->setSlotStates(file != juce::File{} && file == currentRigFile,
+                                     preloadTarget != juce::File{} && preloadTarget == file && sm.isPreloaded(),
+                                     preloadTarget != juce::File{} && preloadTarget == file && sm.isPreloading());
   }
 
-  for (int i = 0; i < sceneButtons.size(); ++i) {
-    juce::File slotFile(i < sceneSetupFilePaths.size() ? sceneSetupFilePaths[i] : "");
-    sceneButtons[i]->setAssignedFile(slotFile);
-    const bool isActive = slotFile.existsAsFile() && (currentRigFile != juce::File{} && slotFile == currentRigFile);
-    const bool isPreloaded = sm.isPreloaded() && slotFile.existsAsFile() && (preloadTarget == slotFile);
-    const bool isPreloading = sm.isPreloading() && slotFile.existsAsFile() && (preloadTarget == slotFile);
-    sceneButtons[i]->setActive(isActive);
-    sceneButtons[i]->setPreloadState(isPreloaded, isPreloading);
+  const auto entries = sm.getEntries();
+  for (int i = 0; i < sceneButtons.size() && i < (int)entries.size(); ++i) {
+    const auto& file = entries[(size_t)i].file;
+    sceneButtons[i]->setAssignedFile(file);
+    sceneButtons[i]->setActive(i == activeIdx && file == currentRigFile);
+    sceneButtons[i]->setPreloadState(i == nextIdx && sm.isPreloaded(),
+                                     i == nextIdx && sm.isPreloading());
   }
 
-  // A recent song-load outcome owns the segment briefly (showSongStatus) so
-  // the automatic preload text can't wipe it the instant it is set.
-  if (songStatusHoldUntil > juce::Time::getCurrentTime()) {
-    preloadStatusLabel.setVisible(true);
-    preloadStatusLabel.setText(heldSongStatus, juce::dontSendNotification);
-    return;
-  }
-
-  if (preloadTarget.existsAsFile()) {
-    preloadStatusLabel.setVisible(true);
-    nextUpLabel.setVisible(true);
-    juce::String nextName = preloadTarget.getFileNameWithoutExtension();
-    juce::String capsuleText;
-    juce::Colour stateCol;
+  const bool missing = preloadTarget != juce::File{} && !preloadTarget.existsAsFile();
+  const bool atEnd = preloadTarget == juce::File{} && activeIdx >= 0;
+  juce::String capsule;
+  auto colour = ThemeManager::get(Theme::Role::textDim);
+  const auto name = preloadTarget.getFileNameWithoutExtension();
+  if (missing) {
+    capsule = "Missing: " + name;
+    colour = ThemeManager::get(Theme::Role::danger);
+  } else if (atEnd) {
+    capsule = "End of setlist";
+  } else if (nextIdx >= 0) {
     if (sm.isPreloading()) {
-      preloadStatusLabel.setText("Preloading next: " + nextName + "...",
-                                 juce::dontSendNotification);
-      capsuleText = "Next: " + nextName + " (loading...)";
-      stateCol = ThemeManager::get(Theme::Role::warn);
+      capsule = "Next: " + name + " (loading...)";
+      colour = ThemeManager::get(Theme::Role::warn);
     } else if (sm.isPreloaded()) {
-      preloadStatusLabel.setText("Next Ready: " + nextName,
-                                 juce::dontSendNotification);
-      capsuleText = "Next ready: " + nextName;
-      stateCol = ThemeManager::get(Theme::Role::ok);
+      capsule = "Next ready: " + name;
+      colour = ThemeManager::get(Theme::Role::ok);
     } else if (sm.isPreloadFailed()) {
-      preloadStatusLabel.setText("Preload Failed: " + nextName,
-                                 juce::dontSendNotification);
-      capsuleText = "Next failed: " + nextName;
-      stateCol = ThemeManager::get(Theme::Role::danger);
+      capsule = "Next: " + name + " (preload failed)";
+      colour = ThemeManager::get(Theme::Role::danger);
     } else {
-      preloadStatusLabel.setText("Next: " + nextName + " (Not Preloaded)",
-                                 juce::dontSendNotification);
-      capsuleText = "Next: " + nextName;
-      stateCol = ThemeManager::get(Theme::Role::textDim);
+      capsule = "Next: " + name;
     }
-    preloadStatusLabel.setColour(juce::Label::textColourId, stateCol);
-    nextUpLabel.setText(capsuleText, juce::dontSendNotification);
-    nextUpLabel.setColour(juce::Label::textColourId, stateCol);
+  }
+
+  const bool wasVisible = nextUpLabel.isVisible();
+  nextUpLabel.setText(capsule, juce::dontSendNotification);
+  nextUpLabel.setColour(juce::Label::textColourId, colour);
+  nextUpLabel.setVisible(capsule.isNotEmpty());
+  if (wasVisible != nextUpLabel.isVisible())
+    resized();
+
+  if (songStatusHoldUntil > juce::Time::getCurrentTime()) {
+    preloadStatusLabel.setText(heldSongStatus, juce::dontSendNotification);
+    preloadStatusLabel.setVisible(true);
   } else {
-    heldSongStatus = ""; // hold (if any) has expired
-    preloadStatusLabel.setText("", juce::dontSendNotification);
-    preloadStatusLabel.setVisible(false);
-    nextUpLabel.setText("", juce::dontSendNotification);
-    nextUpLabel.setVisible(false);
+    heldSongStatus.clear();
+    preloadStatusLabel.setText(capsule, juce::dontSendNotification);
+    preloadStatusLabel.setColour(juce::Label::textColourId, colour);
+    preloadStatusLabel.setVisible(capsule.isNotEmpty());
   }
 }
 
+
 void MainComponent::loadRigAsync(const juce::File &file,
                                  int buttonIndexForHighlight,
-                                 int targetSetlistIndex) {
+                                 std::optional<juce::Uuid> targetEntry) {
   if (missingPluginsToast)
     missingPluginsToast.reset();
-  if (!transitioner || transitioner->isBusy()) {
+  if (!transitioner || transitioner->isBusy() || songLoadScheduled) {
     juce::AlertWindow::showMessageBoxAsync(
         juce::MessageBoxIconType::InfoIcon, "Transition Busy",
         "A song transition is currently in progress. Please wait.");
     return;
   }
 
+  songLoadScheduled = true;
   closeAllPluginWindows();
   closeNoteRangeOverlay();
   Fanfare::SetlistManager::getInstance().prepareForRigLoad(file);
@@ -431,9 +364,10 @@ void MainComponent::loadRigAsync(const juce::File &file,
   // the LoadingOverlay before heavy VST builds block the event loop.
   juce::Component::SafePointer<MainComponent> safeThis(this);
   juce::Timer::callAfterDelay(50, [safeThis, file, highlight,
-                                   targetSetlistIndex]() {
+                                   targetEntry]() {
     if (safeThis == nullptr || !safeThis->transitioner)
       return;
+    safeThis->songLoadScheduled = false;
 
     safeThis->transitioner->transitionToFile(
         file,
@@ -442,7 +376,7 @@ void MainComponent::loadRigAsync(const juce::File &file,
               if (safeThis != nullptr)
                 safeThis->setLoadingMessage(progress);
             },
-            [safeThis, highlight, file, targetSetlistIndex,
+            [safeThis, highlight, file, targetEntry,
              fileName = file.getFileNameWithoutExtension()](
                 bool ok, juce::String message, int builtCount,
                 const std::vector<Fanfare::RigBuilder::FailedEntry> &failed) {
@@ -455,6 +389,7 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->suppressGlitchDetectionForMs(500);
                 safeThis->glitchTelemetry.resetUnderrunCounts();
                 safeThis->currentRigFile = file;
+                safeThis->rememberLastSong(file);
                 Fanfare::RecentSongs::record(file);
                 safeThis->setupNameLabel.setText(fileName,
                                                  juce::dontSendNotification);
@@ -478,34 +413,22 @@ void MainComponent::loadRigAsync(const juce::File &file,
                     comp->setCollapsed(false);
                   safeThis->resized();
                 }
-                // Active-queue highlighting is driven by updatePreloadStatus()
-                // via the SetlistManager change broadcaster (setActiveIndex).
-                // Song status belongs in the wide preload segment (with a
-                // hold so preload text can't instantly wipe it); the left
-                // segment stays reserved for live MIDI readout.
                 safeThis->showSongStatus("SONG: " + message);
 
                 if (!failed.empty()) {
                   safeThis->showMissingPluginsWarning(failed);
                 }
 
-                // Update active index in SetlistManager if this file belongs to
-                // the setlist
                 auto &sm = Fanfare::SetlistManager::getInstance();
-                if (targetSetlistIndex >= 0) {
-                  sm.setActiveIndex(targetSetlistIndex);
-                } else if (sm.getActiveFile() != file) {
-                  const auto setups = sm.getSetupsSnapshot();
-                  for (int i = 0; i < setups.size(); ++i) {
-                    if (setups[i] == file) {
-                      sm.setActiveIndex(i);
-                      break;
-                    }
-                  }
-                }
-                sm.triggerPreloadOfNext();
+                sm.setPlayingFile(file);
+                if (targetEntry)
+                  sm.setActiveEntry(*targetEntry);
+                sm.finishRigLoad();
+                safeThis->updatePreloadStatus();
+                safeThis->persistSetlistSession();
               } else {
-                // Rollback-by-construction: current rig is untouched.
+                // The current song and cursor survive a failed switch.
+                Fanfare::SetlistManager::getInstance().finishRigLoad();
                 if (message == "Cancelled") {
                   safeThis->showSongStatus(
                       "SONG: Switch cancelled (current song unchanged)");
@@ -554,8 +477,6 @@ void MainComponent::assignJsonToButton(int buttonIndex) {
         if (file.existsAsFile()) {
           safeThis->setupFilePaths[buttonIndex] = file.getFullPathName();
           safeThis->saveButtonMappings();
-          auto &sm = Fanfare::SetlistManager::getInstance();
-          sm.setSlotSetup(buttonIndex, file);
           safeThis->updatePreloadStatus();
         }
       });
@@ -572,53 +493,34 @@ void MainComponent::saveButtonMappings() {
   }
   root->setProperty("buttons", paths);
 
-  juce::Array<juce::var> scenePaths;
-  for (int i = 0; i < sceneSetupFilePaths.size(); ++i) {
-    scenePaths.add(sceneSetupFilePaths[i]);
-  }
-  root->setProperty("sceneButtons", scenePaths);
-
   mappingsFile.replaceWithText(juce::JSON::toString(juce::var(root)));
 }
 
 void MainComponent::loadButtonMappings() {
   auto mappingsFile = Fanfare::RigLibrary::buttonMappingsFile();
 
-  if (!mappingsFile.existsAsFile())
-    return;
-
   auto json = juce::JSON::parse(mappingsFile.loadFileAsString());
-  if (auto *arr = json.getProperty("buttons", juce::var()).getArray()) {
-    auto &sm = Fanfare::SetlistManager::getInstance();
-    for (int i = 0; i < std::min((int)arr->size(), numSetupButtons); ++i) {
+  juce::StringArray legacyShortcuts, legacySetlist;
+  if (const auto* arr = json.getProperty("buttons", {}).getArray()) {
+    for (int i = 0; i < juce::jmin(arr->size(), numSetupButtons); ++i) {
       setupFilePaths[i] = arr->getReference(i).toString();
-      if (!setupFilePaths[i].isEmpty()) {
-        sm.setSlotSetup(i, juce::File(setupFilePaths[i]));
-      }
+      if (setupFilePaths[i].isNotEmpty())
+        legacyShortcuts.add(setupFilePaths[i]);
     }
   }
-
-  if (auto *sceneArr =
-          json.getProperty("sceneButtons", juce::var()).getArray()) {
-    sceneSetupFilePaths.clear();
-    for (int i = 0; i < sceneArr->size(); ++i) {
-      sceneSetupFilePaths.add(sceneArr->getReference(i).toString());
-    }
+  if (const auto* arr = json.getProperty("sceneButtons", {}).getArray()) {
+    for (const auto& value : *arr)
+      if (value.toString().isNotEmpty())
+        legacySetlist.add(value.toString());
   }
 
-  bool hasAnyTopBar = false;
-  for (const auto &p : sceneSetupFilePaths) {
-    if (p.isNotEmpty() && juce::File(p).existsAsFile()) {
-      hasAnyTopBar = true;
-      break;
-    }
-  }
-  if (hasAnyTopBar)
-    syncSetlistFromTopBar();
-
+  auto& list = Fanfare::SetlistManager::getInstance();
+  if (!restoreSetlistSession())
+    list.importAssignments(legacySetlist.isEmpty() ? legacyShortcuts : legacySetlist);
   refreshSceneButtons();
   updatePreloadStatus();
 }
+
 
 void MainComponent::loadRigFile(int index) {
   if (index < 0 || index >= numSetupButtons)
@@ -635,13 +537,16 @@ void MainComponent::loadRigFile(int index) {
 
 void MainComponent::loadRigFromFile(const juce::File &file,
                                     int targetSetlistIndex) {
-  if (!file.existsAsFile())
+  if (!file.existsAsFile()) {
+    if (targetSetlistIndex >= 0)
+      showSongStatus("Missing setlist song: " + file.getFileNameWithoutExtension());
     return;
-  rememberLastSong(file);
-  loadRigAsync(file, -1, targetSetlistIndex);
-  setupNameLabel.setText(file.getFileNameWithoutExtension(),
-                         juce::dontSendNotification);
+  }
+  auto entry = Fanfare::SetlistManager::getInstance().getEntry(targetSetlistIndex);
+  loadRigAsync(file, -1, entry && entry->file == file ? std::optional(entry->id)
+                                                    : std::nullopt);
 }
+
 
 void MainComponent::rememberLastSong(const juce::File &file) {
   if (file == juce::File{} || !file.existsAsFile())
@@ -661,8 +566,23 @@ bool MainComponent::reopenLastSongOnStartup() {
   if (!file.existsAsFile())
     return false;
   LOG_INFO("Reopening last song: " + file.getFullPathName());
-  loadRigFromFile(file);
+  auto& list = Fanfare::SetlistManager::getInstance();
+  const int row = list.getActiveIndex();
+  const auto entry = list.getEntry(row);
+  loadRigFromFile(file, entry && entry->file == file ? row : -1);
   return true;
+}
+
+void MainComponent::persistSetlistSession() {
+  const auto state = Fanfare::SetlistManager::getInstance().sessionState();
+  if (state != storedSetlistSession
+      && Fanfare::AppSettings::getInstance().setString("setlistSession", state))
+    storedSetlistSession = state;
+}
+
+bool MainComponent::restoreSetlistSession() {
+  storedSetlistSession = Fanfare::AppSettings::getInstance().getString("setlistSession");
+  return Fanfare::SetlistManager::getInstance().restoreSession(storedSetlistSession);
 }
 
 void MainComponent::saveSetToFile() {
@@ -723,17 +643,8 @@ void MainComponent::applySetlistFromFile(const juce::File &file) {
   auto *obj = json.getDynamicObject();
   if (!obj)
     return;
-  auto &sm = Fanfare::SetlistManager::getInstance();
-  for (int i = 0; i < numSetupButtons; ++i) {
-    juce::String key = "setup_" + juce::String(i);
-    if (obj->hasProperty(key)) {
-      setupFilePaths[i] = obj->getProperty(key).toString();
-      sm.setSlotSetup(i, juce::File(setupFilePaths[i]));
-    } else {
-      setupFilePaths[i] = "";
-      sm.setSlotSetup(i, juce::File{});
-    }
-  }
+  for (int i = 0; i < numSetupButtons; ++i)
+    setupFilePaths[i] = obj->getProperty("setup_" + juce::String(i)).toString();
   saveButtonMappings();
   refreshSceneButtons();
   updatePreloadStatus();
@@ -769,6 +680,7 @@ void MainComponent::resetToNewSong() {
     engine.clearAllRacks();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};
+    Fanfare::SetlistManager::getInstance().setPlayingFile({});
     currentSetupIndex = -1;
     setupNameLabel.setText("Untitled song", juce::dontSendNotification);
     for (int i = 0; i < engine.getNumSlots(); ++i) {
@@ -824,6 +736,7 @@ bool MainComponent::saveRigToFile(const juce::File &targetFile) {
   SaveHistory::recordSave(file);
   if (Fanfare::RigSerializer::save(file, json)) {
     currentRigFile = file;
+    Fanfare::SetlistManager::getInstance().setPlayingFile(file);
     rememberLastSong(file);
     setupNameLabel.setText(file.getFileNameWithoutExtension(),
                            juce::dontSendNotification);

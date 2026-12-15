@@ -905,18 +905,13 @@
 						<!-- 14. STAGE QUEUE -->
 							<section id="stage-queue">
 								<div class="container">
-									<h3>16. Top Setlist Bar, Stage Queue &amp; Background Preloading (v1.73)</h3>
-									<p>Directly above the mixer rack sits the permanent <strong>Top Setlist Bar</strong> (with <strong><code>+ Slot</code></strong> and <strong><code>...</code></strong> Save/Load Setlist controls), complemented by the 10 instant <strong>Stage Queue</strong> tiles inside the left Vertical Ribbon's <strong><code>Queue</code></strong> tab:</p>
+									<h3>16. Setlist, Song Shortcuts &amp; Preloading</h3>
+									<p>The top song row and the <strong>Setlist</strong> sidebar show the same running order. Add songs with <code>+ Song</code>, drag songs into the sidebar, and reorder them there. Click a song in the top row to jump to that occurrence in the set.</p>
 									<ul>
-										<li><strong>Permanent Top Setlist Bar (v1.73):</strong> Drag and drop Song <code>.json</code> files onto any top-bar slot (or click an empty slot / right-click &rarr; <code>Assign Song File...</code>). Unlike earlier versions, the Top Setlist Bar is completely permanent - clicking any song never shifts, renames, or alters the bar, and the active highlight always tracks the loaded Song.</li>
-										<li><strong>Automatic Next-Song Preloading:</strong> Loading any song from the Top Setlist Bar, Setlist sidebar, or Stage Queue immediately syncs with <code>SetlistManager</code> and begins preloading the <em>next</em> song in the background on your Efficiency CPU cores. A <strong>pulsing amber LED dot</strong> means the next song is preloading; a <strong>solid green LED dot</strong> (mirrored by the clickable <code>Next Ready</code> capsule in the top bar) means it is warm in RAM and ready for an instant swap via click or <code>Spacebar</code>. <em>(Note: songs saved with <code>Clean Slate / freshBuild</code> intentionally skip background preloading so they can unload prior plugins cleanly before building.)</em></li>
-										<li><strong>Segmented <code>[X/N]</code> Progress Bar &amp; Cancelable Two-Phase Load:</strong> When switching cold into a multi-plugin Song, Fanfare runs a deadlock-free two-phase build (initializing UI/QML-bound STA instruments like Kontakt, Raum, Massive, Omnisphere, and EZkeys sequentially on the message thread first, then building standard VST3s in parallel on worker threads). The switching overlay divides its orange LED progress bar into <strong><code>N</code> discrete segments</strong> matching the exact plugin count (<code>[3/13]</code>) - solid orange for completed steps, pulsing for the plugin currently initializing, and dim for remaining steps - with a non-blocking <strong><code>Cancel</code></strong> button underneath if you pick the wrong song.</li>
+									    <li><strong>Next:</strong> The arrow, Spacebar, Next capsule, and tablet all use the same next entry. Green means the song is ready. A missing song stays visible so you can choose another entry. At the end, Next stops.</li>
+									    <li><strong>Song Shortcuts:</strong> The ten numbered tiles are direct-access songs for requests and regular repertoire. They keep their own assignments while the setlist tracks the running order. You can import an old queue map as a setlist from the Setlist open dialog.</li>
+									    <li><strong>Save and reopen:</strong> Save the setlist to reuse its order. Fanfare remembers the active setlist and your place separately when you restart.</li>
 									</ul>
-
-									<blockquote>
-										<span class="use-case-label">Real-World Stage Use Case</span><br />
-										<strong>Zero Awkward Stage Silence Between Songs:</strong> Kontakt sample libraries and heavy analog modeling synths can take 6 to 10 seconds to load from disk. On stage, 8 seconds of dead silence feels like an eternity. When you load Song 1 from your Setlist or Stage Queue, Fanfare immediately starts preloading Song 2 in the background while you're playing Song 1. By the time the drummer hits the final cymbal crash of Song 1, the status bar says <code>Next Ready: Song 2</code>. Hit the <code>Spacebar</code> and Song 2 snaps onto the console immediately.
-									</blockquote>
 								</div>
 							</section>
 
@@ -926,10 +921,10 @@
 									<h3>17. The Vertical Ribbon Sidebar (Songs, Strips, Setlist, Queue &amp; MIDI Monitor)</h3>
 									<p>Along the left edge of the console, the <strong>Vertical Ribbon</strong> switches the sidebar drawer between five focused stage tools (click the active icon again or click the bottom rail button to collapse the drawer):</p>
 									<ul>
-										<li><strong><code>Songs</code> (+ <code>Sets</code>):</strong> Browse, search, favorite (star), organize into folders, and double-click to load any <code>.json</code> Song or saved Setlist.</li>
+										<li><strong><code>Songs</code> (+ <code>Sets</code>):</strong> Browse, search, favorite, and organize songs. Double-click a song to open it without changing the setlist order.</li>
 										<li><strong><code>Strips</code>:</strong> Browse your <code>.orstrip</code> building blocks. Drag and drop any strip from this tab directly onto any of the 24 mixer strips to load it.</li>
 										<li><strong><code>Setlist</code>:</strong> Reorder tonight's show, add the current Song, remove songs, or step through the setlist with automatic background preloading.</li>
-										<li><strong><code>Queue</code>:</strong> Ten large quick-fire song tiles for audibles and core repertoire, plus quick Setlist save/load controls.</li>
+										<li><strong>Song Shortcuts:</strong> Ten direct-access song tiles, plus save and load for shortcut maps.</li>
 										<li><strong><code>MIDI Monitor</code>:</strong> Live scrolling MIDI input feed right beside the rack so you can verify exactly which channel, note, or CC number your controller or footswitch is transmitting without opening a modal.</li>
 									</ul>
 								</div>
