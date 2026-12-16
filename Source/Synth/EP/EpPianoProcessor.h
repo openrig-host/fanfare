@@ -194,6 +194,13 @@ public:
   bool isPresetDirty() const { return presetDirty.load(); }
   const std::vector<PresetEntry> &getPresetCatalog() const { return catalog; }
 
+  static std::vector<std::pair<juce::String, bool>> factoryPresetList() {
+    std::vector<std::pair<juce::String, bool>> out;
+    for (const auto &fp : kFactoryPresets)
+      out.emplace_back(fp.name, fp.mode == Wurli);
+    return out;
+  }
+
   static juce::File userPresetDir() {
     return FanfareConstants::getAppDirectory().getChildFile("ep-presets");
   }

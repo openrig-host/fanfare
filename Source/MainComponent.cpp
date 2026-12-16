@@ -1978,6 +1978,62 @@ void MainComponent::paint(juce::Graphics &g) {
   const auto &t = ThemeManager::getInstance().active();
   g.fillAll(t.canvas);
 
+  // Theme-aware ambient studio gradient + machined console rack rails in the strip bay
+  const auto bay = rackViewport.getBounds();
+  if (!bay.isEmpty()) {
+    juce::Graphics::ScopedSaveState ss(g);
+    g.reduceClipRegion(bay);
+    const auto bf = bay.toFloat();
+
+    juce::ColourGradient baseGrad(t.sunken, bf.getX(), bf.getY(),
+                                  t.canvas, bf.getX(), bf.getBottom(), false);
+    g.setGradientFill(baseGrad);
+    g.fillRect(bf);
+
+    const float glowCx = bf.getX() + bf.getWidth() * 0.62f;
+    const float glowCy = bf.getY() + bf.getHeight() * 0.36f;
+    const float glowR = juce::jmax(bf.getWidth(), bf.getHeight()) * 0.68f;
+    juce::ColourGradient accentGlow(t.accent.withAlpha(t.dark ? 0.12f : 0.08f),
+                                    glowCx, glowCy,
+                                    juce::Colours::transparentBlack,
+                                    glowCx + glowR, glowCy, true);
+    g.setGradientFill(accentGlow);
+    g.fillRect(bf);
+
+    juce::ColourGradient fohGlow(t.foh.withAlpha(t.dark ? 0.06f : 0.04f),
+                                 bf.getRight(), bf.getBottom(),
+                                 juce::Colours::transparentBlack,
+                                 bf.getX() + bf.getWidth() * 0.35f, bf.getY(), true);
+    g.setGradientFill(fohGlow);
+    g.fillRect(bf);
+
+    // Top & bottom anodized console rack rails with mounting screw sockets
+    const auto drawRackRail = [&](float y, float h, bool isTop) {
+      const juce::Rectangle<float> rail(bf.getX(), y, bf.getWidth(), h);
+      juce::ColourGradient railGrad(
+          t.panel.withAlpha(0.85f), rail.getX(), rail.getY(),
+          t.sunken.withAlpha(0.92f), rail.getX(), rail.getBottom(), false);
+      g.setGradientFill(railGrad);
+      g.fillRect(rail);
+      g.setColour(t.border.withAlpha(0.75f));
+      g.drawHorizontalLine(static_cast<int>(isTop ? rail.getBottom() : rail.getY()),
+                           rail.getX(), rail.getRight());
+      g.setColour(t.accent.withAlpha(0.14f));
+      g.drawHorizontalLine(static_cast<int>(isTop ? rail.getBottom() - 1.0f : rail.getY() + 1.0f),
+                           rail.getX(), rail.getRight());
+
+      const float cy = rail.getCentreY();
+      for (float sx = rail.getX() + 28.0f; sx < rail.getRight() - 16.0f; sx += 64.0f) {
+        g.setColour(t.sunken.withAlpha(0.95f));
+        g.fillEllipse(sx - 2.4f, cy - 2.4f, 4.8f, 4.8f);
+        g.setColour(t.borderStrong.withAlpha(0.55f));
+        g.drawEllipse(sx - 2.4f, cy - 2.4f, 4.8f, 4.8f, 0.8f);
+      }
+    };
+    drawRackRail(bf.getY(), 12.0f, true);
+    drawRackRail(bf.getBottom() - 12.0f, 12.0f, false);
+  }
+
   // Top bar
   if (!stageHeaderBounds.isEmpty()) {
     g.setColour(t.isStudio() ? t.panelAlt : t.panel);
@@ -2551,6 +2607,8 @@ void MainComponent::resized() {
     epOverlay->updateForHostBounds(getLocalBounds());
   if (soundFontOverlay && soundFontOverlay->getParentComponent() == this)
     soundFontOverlay->updateForHostBounds(getLocalBounds());
+  if (soundsOverlay && soundsOverlay->getParentComponent() == this)
+    soundsOverlay->updateForHostBounds(getLocalBounds());
   if (mp3Overlay)
     mp3Overlay->centreWithSize(juce::jmin(getWidth() - 28, 780),
                                juce::jmin(getHeight() - 28, 580));
@@ -3151,7 +3209,7 @@ bool MainComponent::hasDockedInstrumentOverlayOpen() const noexcept {
   auto isDocked = [this](const juce::Component *c) noexcept {
     return c != nullptr && c->isVisible() && c->getParentComponent() == this;
   };
-  return isDocked(soundFontOverlay.get()) || isDocked(b3Overlay.get()) ||
+  return isDocked(soundFontOverlay.get()) || isDocked(soundsOverlay.get()) || isDocked(b3Overlay.get()) ||
          isDocked(epOverlay.get()) || isDocked(synthOverlay.get()) ||
          isDocked(fmOverlay.get()) || isDocked(mp3Overlay.get()) ||
          isDocked(pedalboardOverlay.get());

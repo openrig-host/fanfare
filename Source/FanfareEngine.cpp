@@ -2678,6 +2678,7 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
       ps.isPedalboard = s->isChainSlotPedalboard(pIdx);
       if (ps.isPedalboard)
         ps.pedalboardState = s->getPedalboard(pIdx).getState();
+      ps.fromSounds = s->isChainSlotFromSounds(pIdx);
       songSlot.chain.push_back(ps);
     }
 
@@ -2885,6 +2886,8 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         s->clearChainSlotEp(p);
         s->clearChainSlotSoundFont(p);
       }
+      if (p < RackSlot::kMaxChainSlots)
+        s->setChainSlotFromSounds(p, songSlot.chain[p].fromSounds);
     }
     if (!anyChainSynthRestored && songSlot.synth.enabled) {
       for (int c = 0; c < RackSlot::kMaxChainSlots; ++c) {

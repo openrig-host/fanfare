@@ -700,7 +700,19 @@ public:
         for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p)
           parts[(size_t)p].filterBox.setText({}, false);
         proc.resetCCAssignmentsToDefaults();
-        proc.applyState(sfState);
+        juce::Component::SafePointer<SoundFontComponent> safeSf(this);
+        proc.applyStateSeamless(sfState, [safeSf](bool) {
+          if (safeSf == nullptr)
+            return;
+          safeSf->refreshMixerButtons();
+          safeSf->syncControlsFromProc();
+          safeSf->slotRef.refreshAutoNameIfSoleInstrument();
+          for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+            safeSf->refreshBankBox(p);
+            safeSf->refreshPresetBox(p);
+          }
+          safeSf->repaint();
+        });
         clearStripAutoFx();
         refreshMixerButtons();
         syncControlsFromProc();
@@ -1514,6 +1526,12 @@ private:
     if (focusPart >= 0 && focusPart < Fanfare::SoundFontProcessor::kNumParts)
       activePart = focusPart;
     applyModeVisibility();
+    if (editMode) {
+      for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+        refreshBankBox(p);
+        refreshPresetBox(p);
+      }
+    }
     syncControlsFromProc();
     refreshMixerButtons();
     refreshPartTargetButtons();
@@ -2086,6 +2104,8 @@ private:
         safe->clearStripAutoFx();
         safe->refreshMixerButtons();
         safe->syncControlsFromProc();
+        safe->refreshBankBox(p);
+        safe->refreshPresetBox(p);
         safe->repaint();
       } else {
         safe->loadPatchIntoPart(p, file, bankNum, progNum);

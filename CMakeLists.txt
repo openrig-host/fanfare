@@ -432,6 +432,10 @@ juce_add_binary_data(FanfareThumbs
         Source/Resources/thumbs/header_midi_fx.jpg
         Source/Resources/thumbs/header_cc_manager.jpg
         Source/Resources/thumbs/header_dsp_strip.jpg
+        Source/Resources/thumbs/cat_bells_mallets.jpg
+        Source/Resources/thumbs/cat_fx_atmospheres.jpg
+        Source/Resources/thumbs/sounds_stage_backdrop.jpg
+        Source/Resources/thumbs/quadra_crowd_backdrop.jpg
         Source/SoundLibrary/bundled_user_patches.json
 )
 

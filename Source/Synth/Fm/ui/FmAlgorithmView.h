@@ -182,12 +182,21 @@ class FmAlgorithmView : public juce::Component,
 public:
   FmAlgorithmView() {
     setMouseCursor(juce::MouseCursor::PointingHandCursor);
-    setTooltip("FM Algorithm routing (Carriers in gold, Modulators in cyan) - "
-               "Click to select from list, or scroll wheel to step");
+    setTooltip("FM routing: carriers in gold, modulators in cyan. Click an "
+               "operator to edit it, click empty space to pick an algorithm, "
+               "scroll to step through algorithms");
   }
 
   std::function<void(int)> onAlgorithmSelected;
   std::function<void(int)> onStepAlgorithm;
+  std::function<void(int)> onOperatorClicked;
+
+  void setSelectedOperator(int displayOp) {
+    if (selectedDisplayOp == displayOp)
+      return;
+    selectedDisplayOp = displayOp;
+    repaint();
+  }
 
   void setState(int algIdx, int maxAlgs, int nOps, uint8_t opEnableMask) {
     const int clampedN = (nOps == 4) ? 4 : 6;
@@ -242,6 +251,7 @@ public:
     const float boxH = juce::jlimit(13.0f, 20.0f, cellH - 6.0f);
 
     std::array<juce::Rectangle<float>, 6> opBoxes{};
+    opBoxes_.fill({});
     for (int op = 0; op < graph.numOps; ++op) {
       if (!graph.active[(size_t)op])
         continue;
@@ -252,6 +262,7 @@ public:
       const float cy = pad.getY() + (invRow / rowsSpan) * pad.getHeight();
       opBoxes[(size_t)op] =
           juce::Rectangle<float>(cx - boxW * 0.5f, cy - boxH * 0.5f, boxW, boxH);
+      opBoxes_[(size_t)op] = opBoxes[(size_t)op];
     }
 
     const juce::Colour wireCol =
@@ -344,7 +355,12 @@ public:
       g.setColour(enabled ? roleCol
                           : ThemeManager::get(Theme::Role::borderStrong)
                                 .withAlpha(0.45f));
-      g.drawRoundedRectangle(box, 2.5f, enabled ? 1.35f : 0.9f);
+      const bool isSelected = (graph.numOps - op) == selectedDisplayOp;
+      g.drawRoundedRectangle(box, 2.5f, isSelected ? 2.2f : (enabled ? 1.35f : 0.9f));
+      if (isSelected) {
+        g.setColour(ThemeManager::get(Theme::Role::accent));
+        g.drawRoundedRectangle(box.expanded(2.0f), 3.5f, 1.2f);
+      }
 
       g.setColour(enabled ? ThemeManager::get(Theme::Role::text)
                           : ThemeManager::get(Theme::Role::textFaint));
@@ -363,7 +379,16 @@ public:
     repaint();
   }
 
-  void mouseDown(const juce::MouseEvent &) override {
+  void mouseDown(const juce::MouseEvent &e) override {
+    if (onOperatorClicked) {
+      for (int op = 0; op < graph.numOps; ++op) {
+        if (graph.active[(size_t)op] &&
+            opBoxes_[(size_t)op].expanded(3.0f).contains(e.position)) {
+          onOperatorClicked(graph.numOps - op);
+          return;
+        }
+      }
+    }
     juce::PopupMenu m;
     m.addSectionHeader((numOps == 6 ? "6-Operator Algorithms (1-" : "4-Operator Algorithms (1-") +
                        juce::String(maxAlgCount) + ")");
@@ -397,6 +422,8 @@ private:
   int numOps = 6;
   uint8_t opMask = 63;
   FmAlgGraph graph;
+  std::array<juce::Rectangle<float>, 6> opBoxes_{};
+  int selectedDisplayOp = 1;
   bool graphValid = false;
   bool hovered = false;
 };

@@ -243,6 +243,7 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
             ps.soundFontState = v.getProperty("soundFontState", juce::var());
             ps.isPedalboard = (bool)v.getProperty("isPedalboard", false);
             ps.pedalboardState = v.getProperty("pedalboardState", juce::var());
+            ps.fromSounds = (bool)v.getProperty("fromSounds", false);
         }
         return ps;
     };
@@ -525,6 +526,8 @@ juce::var RigSerializer::songToVar(const Song& song) {
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
+        if (ps.fromSounds)
+            o->setProperty("fromSounds", true);
         return juce::var(o);
     };
 
@@ -785,6 +788,8 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
+        if (ps.fromSounds)
+            o->setProperty("fromSounds", true);
         return juce::var(o);
     };
 

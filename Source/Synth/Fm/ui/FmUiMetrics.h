@@ -20,8 +20,39 @@ inline constexpr int kOverlayMarginFromHost = 32;
 
 inline constexpr int kOuterPadding = 8;
 inline constexpr int kHeaderHeight = 40;
-inline constexpr int kModeBarHeight = 36;
+inline constexpr int kToolbarHeight = 28;
+inline constexpr int kPageSwitchWidth = 150;
+inline constexpr int kModeBoxWidth = 250;
 inline constexpr int kSectionGap = 5;
+
+inline constexpr int kStripHeight = 76;
+inline constexpr int kStripGap = 5;
+inline constexpr int kStripTitleHeight = 16;
+inline constexpr int kStripFreqHeight = 14;
+inline constexpr int kStripLevelBarHeight = 8;
+inline constexpr int kStripLedSize = 12;
+
+inline constexpr float kEditorLeftColumnRatio = 0.31f;
+inline constexpr float kEditorEnvelopeRatio = 0.50f;
+inline constexpr int kEditorPadding = 8;
+inline constexpr int kEditorFreqRowHeight = 24;
+inline constexpr int kEditorSwitchWidth = 36;
+inline constexpr int kEditorRowGap = 8;
+inline constexpr int kEditorColumnGap = 14;
+inline constexpr int kEditorFaderGap = 4;
+inline constexpr int kEditorKnobRowHeight = 68;
+inline constexpr int kEditorFaderGroupGap = 12;
+
+inline constexpr float kEnvelopeHandleRadius = 5.5f;
+inline constexpr float kEnvelopeHitRadius = 12.0f;
+
+inline constexpr int kPlayCategoryWidth = 178;
+inline constexpr int kPlayMacroWidth = 356;
+inline constexpr int kPlayRowHeight = 28;
+inline constexpr int kPlayTileHeight = 32;
+inline constexpr int kPlaySearchHeight = 28;
+inline constexpr int kPlayFilterHeight = 22;
+inline constexpr int kPlayMacroColumns = 4;
 inline constexpr int kSectionHeaderHeight = 19;
 inline constexpr int kKeyboardStripHeight = 100;
 inline constexpr int kWheelStripWidth = 34;

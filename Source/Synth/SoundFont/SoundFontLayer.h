@@ -26,11 +26,16 @@ public:
     static constexpr float kMaxFineCents = 100.0f;
     static constexpr float kCentsPerSemitone = 100.0f;
     static constexpr int kScopePoints = 64;
+    static constexpr double kSwapCrossfadeSec = 0.16;
+    static constexpr double kSwapFadeInSec = 0.015;
+    static constexpr double kDeactivateFadeSec = 0.16;
+    static constexpr double kActivateFadeSec = 0.015;
 
     SoundFontLayer() {
         activeNoteMap.fill(-1);
         for (auto& s : scopeRing)
             s.store(0.0f, std::memory_order_relaxed);
+        fadeScratch.setSize(2, SoundFontEngine::kDefaultMaxBlock, false, true, false);
         engine = makeEngine();
         sfzEngine = makeSfzEngine();
     }
@@ -75,6 +80,13 @@ public:
                  std::memory_order_release);
         blockCapacity.store(juce::jmax(1, maxBlockSize), std::memory_order_release);
         juce::SpinLock::ScopedLockType sl(engineLock);
+        fadeScratch.setSize(2, blockCapacity.load(), false, true, false);
+        fadeOutSamplesRemaining = 0;
+        fadeOutTotalSamples = 0;
+        fadeInSamplesRemaining = 0;
+        fadeInTotalSamples = 0;
+        activeLayerGain = active.load(std::memory_order_relaxed) ? 1.0f : 0.0f;
+        hasFadingTail.store(false, std::memory_order_release);
         engine->setSampleRate(sr.load());
         engine->prepare(blockCapacity.load());
         engine->allSoundOff();
@@ -82,6 +94,16 @@ public:
             sfzEngine->setSampleRate(sr.load());
             sfzEngine->prepare(blockCapacity.load());
             sfzEngine->allSoundOff();
+        }
+        if (fadingEngine != nullptr) {
+            fadingEngine->setSampleRate(sr.load());
+            fadingEngine->prepare(blockCapacity.load());
+            fadingEngine->allSoundOff();
+        }
+        if (fadingSfz != nullptr) {
+            fadingSfz->setSampleRate(sr.load());
+            fadingSfz->prepare(blockCapacity.load());
+            fadingSfz->allSoundOff();
         }
     }
 
@@ -105,6 +127,18 @@ public:
         engine->allSoundOff();
         if (sfzEngine != nullptr)
             sfzEngine->allSoundOff();
+        if (fadingEngine != nullptr)
+            fadingEngine->allSoundOff();
+        if (fadingSfz != nullptr)
+            fadingSfz->allSoundOff();
+        fadeOutSamplesRemaining = 0;
+        fadeInSamplesRemaining = 0;
+        hasFadingTail.store(false, std::memory_order_release);
+    }
+
+    bool needsFadeRender() const noexcept {
+        return hasFadingTail.load(std::memory_order_acquire) ||
+               lastVoiceCount.load(std::memory_order_relaxed) > 0;
     }
 
     LoadState loadState() const {
@@ -160,6 +194,143 @@ public:
     }
     int activeVoiceCount() const { return lastVoiceCount.load(std::memory_order_relaxed); }
 
+    struct PreloadedBank {
+        juce::File file;
+        bool isSfz = false;
+        bool ok = false;
+        int presetCount = 0;
+        std::unique_ptr<SoundFontEngine> sf2;
+        std::unique_ptr<SfzEngine> sfz;
+    };
+
+    double currentSampleRate() const noexcept { return sr.load(std::memory_order_acquire); }
+
+    static PreloadedBank preloadBankOffThread(const juce::File& file, double sampleRate) {
+        PreloadedBank out;
+        out.file = file;
+        out.isSfz = file.hasFileExtension(".sfz");
+        if (out.isSfz) {
+            out.sfz = std::make_unique<SfzEngine>();
+            out.sfz->setSampleRate(sampleRate);
+            out.ok = out.sfz->load(file);
+            out.presetCount = out.ok ? 1 : 0;
+        } else {
+            out.sf2 = std::make_unique<SoundFontEngine>();
+            out.ok = out.sf2->load(file);
+            if (out.ok) {
+                out.sf2->setSampleRate(sampleRate);
+                out.presetCount = out.sf2->presetCount();
+            }
+        }
+        return out;
+    }
+
+    void installPreloadedBank(PreloadedBank&& preloaded, int targetBank, int targetPreset) {
+        if (!preloaded.ok)
+            return;
+        {
+            std::lock_guard<std::mutex> lk(loadMu);
+            ++loadGeneration;
+            loadPending = false;
+        }
+        const double currentSr = sr.load(std::memory_order_acquire);
+        const int blockCap = blockCapacity.load(std::memory_order_acquire);
+        std::unique_ptr<SoundFontEngine> garbageSf2;
+        std::unique_ptr<SfzEngine> garbageSfz;
+
+        if (preloaded.isSfz && preloaded.sfz != nullptr) {
+            preloaded.sfz->setSampleRate(currentSr);
+            preloaded.sfz->prepare(blockCap);
+            auto spareSf2 = makeEngine();
+            {
+                juce::SpinLock::ScopedLockType sl(engineLock);
+                const bool outgoingAudible = usingSfz
+                                                 ? (sfzEngine != nullptr && sfzEngine->activeVoiceCount() > 0)
+                                                 : (engine != nullptr && engine->activeVoiceCount() > 0);
+                if (outgoingAudible) {
+                    garbageSf2 = std::move(fadingEngine);
+                    garbageSfz = std::move(fadingSfz);
+                    if (usingSfz) {
+                        fadingSfz = std::move(sfzEngine);
+                        fadingWasSfz = true;
+                        sfzEngine = std::move(preloaded.sfz);
+                    } else {
+                        fadingEngine = std::move(engine);
+                        fadingWasSfz = false;
+                        engine = std::move(spareSf2);
+                        garbageSfz = std::move(sfzEngine);
+                        sfzEngine = std::move(preloaded.sfz);
+                    }
+                    fadeOutTotalSamples = juce::jmax(1, static_cast<int>(currentSr * kSwapCrossfadeSec));
+                    fadeOutSamplesRemaining = fadeOutTotalSamples;
+                    fadeInTotalSamples = juce::jmax(1, static_cast<int>(currentSr * kSwapFadeInSec));
+                    fadeInSamplesRemaining = fadeInTotalSamples;
+                    activeNoteMap.fill(-1);
+                    hasFadingTail.store(true, std::memory_order_release);
+                } else {
+                    garbageSfz = std::move(sfzEngine);
+                    sfzEngine = std::move(preloaded.sfz);
+                }
+                usingSfz = true;
+                liveBank = 0;
+                livePreset = 0;
+            }
+            spareSf2.reset();
+        } else if (!preloaded.isSfz && preloaded.sf2 != nullptr) {
+            preloaded.sf2->setSampleRate(currentSr);
+            preloaded.sf2->prepare(blockCap);
+            preloaded.sf2->selectPreset(targetBank, targetPreset);
+            {
+                juce::SpinLock::ScopedLockType sl(engineLock);
+                const bool outgoingAudible = usingSfz
+                                                 ? (sfzEngine != nullptr && sfzEngine->activeVoiceCount() > 0)
+                                                 : (engine != nullptr && engine->activeVoiceCount() > 0);
+                if (outgoingAudible) {
+                    garbageSf2 = std::move(fadingEngine);
+                    garbageSfz = std::move(fadingSfz);
+                    if (usingSfz) {
+                        fadingSfz = std::move(sfzEngine);
+                        fadingWasSfz = true;
+                        garbageSf2 = std::move(engine);
+                        engine = std::move(preloaded.sf2);
+                    } else {
+                        fadingEngine = std::move(engine);
+                        fadingWasSfz = false;
+                        engine = std::move(preloaded.sf2);
+                    }
+                    fadeOutTotalSamples = juce::jmax(1, static_cast<int>(currentSr * kSwapCrossfadeSec));
+                    fadeOutSamplesRemaining = fadeOutTotalSamples;
+                    fadeInTotalSamples = juce::jmax(1, static_cast<int>(currentSr * kSwapFadeInSec));
+                    fadeInSamplesRemaining = fadeInTotalSamples;
+                    activeNoteMap.fill(-1);
+                    hasFadingTail.store(true, std::memory_order_release);
+                } else {
+                    garbageSf2 = std::move(engine);
+                    engine = std::move(preloaded.sf2);
+                }
+                usingSfz = false;
+                liveBank = targetBank;
+                livePreset = targetPreset;
+            }
+        }
+        garbageSf2.reset();
+        garbageSfz.reset();
+        preloaded.sf2.reset();
+        preloaded.sfz.reset();
+        bank.store(targetBank, std::memory_order_release);
+        preset.store(targetPreset, std::memory_order_release);
+        {
+            const juce::ScopedLock sl(statusLock);
+            pendingName = preloaded.file.getFileNameWithoutExtension();
+            requestedPath = preloaded.file.getFullPathName();
+            cachedLoadedFile = preloaded.file;
+            loadErrorText.clear();
+        }
+        cachedPresetCount.store(preloaded.presetCount, std::memory_order_release);
+        cachedLoaded.store(true, std::memory_order_release);
+        loadStateValue.store(static_cast<int>(LoadState::Ready), std::memory_order_release);
+    }
+
     void loadFileAsync(const juce::File& file) {
         {
             const juce::ScopedLock sl(statusLock);
@@ -203,16 +374,26 @@ public:
         }
         auto empty = makeEngine();
         auto emptySfz = makeSfzEngine();
+        std::unique_ptr<SoundFontEngine> oldFadingSf2;
+        std::unique_ptr<SfzEngine> oldFadingSfz;
         {
             juce::SpinLock::ScopedLockType sl(engineLock);
             std::swap(engine, empty);
             std::swap(sfzEngine, emptySfz);
+            oldFadingSf2 = std::move(fadingEngine);
+            oldFadingSfz = std::move(fadingSfz);
+            fadeOutSamplesRemaining = 0;
+            fadeInSamplesRemaining = 0;
+            activeLayerGain = 0.0f;
+            hasFadingTail.store(false, std::memory_order_release);
             usingSfz = false;
             liveBank = -1;
             livePreset = -1;
         }
         empty.reset();
         emptySfz.reset();
+        oldFadingSf2.reset();
+        oldFadingSfz.reset();
         {
             const juce::ScopedLock sl(statusLock);
             pendingName.clear();
@@ -228,8 +409,12 @@ public:
 
     void selectPresetNow() {
         juce::SpinLock::ScopedLockType sl(engineLock);
-        liveBank = bank.load(std::memory_order_relaxed);
-        livePreset = preset.load(std::memory_order_relaxed);
+        const int wantedBank = bank.load(std::memory_order_relaxed);
+        const int wantedPreset = preset.load(std::memory_order_relaxed);
+        if (wantedBank == liveBank && wantedPreset == livePreset)
+            return;
+        liveBank = wantedBank;
+        livePreset = wantedPreset;
         engine->selectPreset(liveBank, livePreset);
     }
 
@@ -249,13 +434,93 @@ public:
         if (!sl.isLocked())
             return;
 
+        const int numCh = dest.getNumChannels();
+        const int numSamples = dest.getNumSamples();
+        const double currentSr = sr.load(std::memory_order_relaxed);
         const bool loadedNow = usingSfz ? (sfzEngine != nullptr && sfzEngine->isLoaded()) : engine->isLoaded();
-        if (forceSilent || !active.load(std::memory_order_relaxed) || !loadedNow) {
-            if (usingSfz && sfzEngine != nullptr && sfzEngine->activeVoiceCount() > 0)
-                sfzEngine->allSoundOff();
-            else if (!usingSfz && engine->activeVoiceCount() > 0)
-                engine->allSoundOff();
-            lastVoiceCount.store(0, std::memory_order_relaxed);
+        const bool wantActive = !forceSilent && active.load(std::memory_order_relaxed) && loadedNow;
+
+        auto mixOutgoingTail = [&]() {
+            if (fadeOutSamplesRemaining <= 0 || numSamples <= 0 || numCh <= 0)
+                return;
+            const bool hasTailEngine = fadingWasSfz ? (fadingSfz != nullptr) : (fadingEngine != nullptr);
+            if (!hasTailEngine || fadeScratch.getNumChannels() < numCh || fadeScratch.getNumSamples() < numSamples) {
+                fadeOutSamplesRemaining = 0;
+                return;
+            }
+            juce::AudioBuffer<float> tailView(fadeScratch.getArrayOfWritePointers(), numCh, numSamples);
+            tailView.clear();
+            if (fadingWasSfz)
+                fadingSfz->render(tailView, emptyMidi);
+            else
+                fadingEngine->render(tailView, emptyMidi);
+
+            const int step = juce::jmin(numSamples, fadeOutSamplesRemaining);
+            const float startGain = fadeOutTotalSamples > 0
+                                        ? static_cast<float>(fadeOutSamplesRemaining) / static_cast<float>(fadeOutTotalSamples)
+                                        : 0.0f;
+            fadeOutSamplesRemaining -= step;
+            const float endGain = fadeOutTotalSamples > 0
+                                      ? static_cast<float>(fadeOutSamplesRemaining) / static_cast<float>(fadeOutTotalSamples)
+                                      : 0.0f;
+            for (int ch = 0; ch < numCh; ++ch) {
+                tailView.applyGainRamp(ch, 0, step, startGain, endGain);
+                dest.addFrom(ch, 0, tailView, ch, 0, step);
+            }
+            if (fadeOutSamplesRemaining <= 0) {
+                if (fadingWasSfz && fadingSfz != nullptr)
+                    fadingSfz->allSoundOff();
+                else if (!fadingWasSfz && fadingEngine != nullptr)
+                    fadingEngine->allSoundOff();
+            }
+        };
+
+        if (!wantActive) {
+            const bool hasLiveVoices = loadedNow &&
+                                       ((usingSfz && sfzEngine != nullptr && sfzEngine->activeVoiceCount() > 0) ||
+                                        (!usingSfz && engine->activeVoiceCount() > 0));
+            if (hasLiveVoices && activeLayerGain > 0.0005f && numSamples > 0 && numCh > 0) {
+                const float fadeSamples = static_cast<float>(juce::jmax(1.0, currentSr * kDeactivateFadeSec));
+                const float startGain = activeLayerGain;
+                const float endGain = juce::jmax(0.0f, startGain - static_cast<float>(numSamples) / fadeSamples);
+                activeLayerGain = endGain;
+
+                auto renderFadeOut = [&](juce::AudioBuffer<float>& outBuf) {
+                    if (usingSfz && sfzEngine != nullptr)
+                        sfzEngine->render(outBuf, emptyMidi);
+                    else
+                        engine->render(outBuf, emptyMidi);
+                    for (int ch = 0; ch < numCh; ++ch)
+                        outBuf.applyGainRamp(ch, 0, numSamples, startGain, endGain);
+                };
+                if (clearDestination) {
+                    renderFadeOut(dest);
+                } else {
+                    scratch.setSize(numCh, numSamples, false, false, true);
+                    renderFadeOut(scratch);
+                    for (int ch = 0; ch < numCh; ++ch)
+                        dest.addFrom(ch, 0, scratch, ch, 0, numSamples);
+                }
+                if (activeLayerGain <= 0.0005f) {
+                    activeLayerGain = 0.0f;
+                    activeNoteMap.fill(-1);
+                    if (usingSfz && sfzEngine != nullptr)
+                        sfzEngine->allSoundOff();
+                    else
+                        engine->allSoundOff();
+                }
+            } else {
+                activeLayerGain = 0.0f;
+                activeNoteMap.fill(-1);
+                if (usingSfz && sfzEngine != nullptr && sfzEngine->activeVoiceCount() > 0)
+                    sfzEngine->allSoundOff();
+                else if (!usingSfz && engine->activeVoiceCount() > 0)
+                    engine->allSoundOff();
+            }
+            mixOutgoingTail();
+            const bool stillFading = (activeLayerGain > 0.0005f) || (fadeOutSamplesRemaining > 0);
+            hasFadingTail.store(stillFading, std::memory_order_release);
+            lastVoiceCount.store(stillFading ? 1 : 0, std::memory_order_relaxed);
             peakLevel.store(peakLevel.load(std::memory_order_relaxed) * 0.7f, std::memory_order_relaxed);
             for (int i = 0; i < kScopePoints; ++i)
                 scopeRing[(size_t)i].store(0.0f, std::memory_order_relaxed);
@@ -323,13 +588,33 @@ public:
             renderMidi = &transposedMidi;
         }
 
-        const int numCh = dest.getNumChannels();
-        const int numSamples = dest.getNumSamples();
         auto renderTarget = [&](juce::AudioBuffer<float>& outBuf) {
             if (usingSfz && sfzEngine != nullptr)
                 sfzEngine->render(outBuf, *renderMidi);
             else
                 engine->render(outBuf, *renderMidi);
+        };
+        auto applyEntryEnvelopes = [&](juce::AudioBuffer<float>& outBuf) {
+            if (activeLayerGain < 0.9995f && numSamples > 0) {
+                const float fadeSamples = static_cast<float>(juce::jmax(1.0, currentSr * kActivateFadeSec));
+                const float startG = activeLayerGain;
+                const float endG = juce::jmin(1.0f, startG + static_cast<float>(numSamples) / fadeSamples);
+                activeLayerGain = endG;
+                for (int ch = 0; ch < numCh; ++ch)
+                    outBuf.applyGainRamp(ch, 0, numSamples, startG, endG);
+            } else {
+                activeLayerGain = 1.0f;
+            }
+            if (fadeInSamplesRemaining > 0 && fadeInTotalSamples > 0 && numSamples > 0) {
+                const int step = juce::jmin(numSamples, fadeInSamplesRemaining);
+                const float startG = static_cast<float>(fadeInTotalSamples - fadeInSamplesRemaining) /
+                                     static_cast<float>(fadeInTotalSamples);
+                fadeInSamplesRemaining -= step;
+                const float endG = static_cast<float>(fadeInTotalSamples - fadeInSamplesRemaining) /
+                                   static_cast<float>(fadeInTotalSamples);
+                for (int ch = 0; ch < numCh; ++ch)
+                    outBuf.applyGainRamp(ch, 0, step, startG, endG);
+            }
         };
         const float panVal = juce::jlimit(-1.0f, 1.0f, pan.load(std::memory_order_relaxed));
         const bool applyPan = (numCh >= 2 && std::abs(panVal) > 0.001f);
@@ -361,14 +646,17 @@ public:
 
         if (clearDestination) {
             renderTarget(dest);
+            applyEntryEnvelopes(dest);
             if (applyPan) {
                 dest.applyGain(0, 0, numSamples, panGainL);
                 dest.applyGain(1, 0, numSamples, panGainR);
             }
+            mixOutgoingTail();
             publishTelemetry(dest);
         } else {
             scratch.setSize(numCh, numSamples, false, false, true);
             renderTarget(scratch);
+            applyEntryEnvelopes(scratch);
             if (applyPan) {
                 scratch.applyGain(0, 0, numSamples, panGainL);
                 scratch.applyGain(1, 0, numSamples, panGainR);
@@ -376,7 +664,9 @@ public:
             publishTelemetry(scratch);
             for (int ch = 0; ch < numCh; ++ch)
                 dest.addFrom(ch, 0, scratch, ch, 0, numSamples);
+            mixOutgoingTail();
         }
+        hasFadingTail.store(fadeOutSamplesRemaining > 0, std::memory_order_release);
         const int voices = (usingSfz && sfzEngine != nullptr) ? sfzEngine->activeVoiceCount()
                                                               : engine->activeVoiceCount();
         lastVoiceCount.store(voices, std::memory_order_relaxed);
@@ -591,7 +881,18 @@ private:
 
     std::unique_ptr<SoundFontEngine> engine;
     std::unique_ptr<SfzEngine> sfzEngine;
+    std::unique_ptr<SoundFontEngine> fadingEngine;
+    std::unique_ptr<SfzEngine> fadingSfz;
     bool usingSfz = false;
+    bool fadingWasSfz = false;
+    int fadeOutSamplesRemaining = 0;
+    int fadeOutTotalSamples = 0;
+    int fadeInSamplesRemaining = 0;
+    int fadeInTotalSamples = 0;
+    float activeLayerGain = 1.0f;
+    std::atomic<bool> hasFadingTail{false};
+    juce::AudioBuffer<float> fadeScratch;
+    juce::MidiBuffer emptyMidi;
     mutable juce::SpinLock engineLock;
     std::array<int8_t, 128> activeNoteMap{};
     juce::MidiBuffer transposedMidi;

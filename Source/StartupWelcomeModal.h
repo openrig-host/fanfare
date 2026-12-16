@@ -500,16 +500,16 @@ private:
     void paintWhatsNew(juce::Graphics& g, juce::Rectangle<int> area, const Theme& t) const {
         struct Bullet { const char* title; const char* detail; };
         static constexpr Bullet kItems[] = {
+            {"Fanfare Sounds, Poloshirt FM Overhaul & Gig Notepad Practice (v2.0.1)",
+             "Unified Fanfare Sounds browser across all 5 built-in engines, Quadra seamless background staging + click-free crossfade (36 patches incl. Fantasia Quadra Pad), Poloshirt FM PLAY/EDIT redesign, live MP3 strip labels, Gig Notepad PDF Night Mode + A-B Loop + Key-Lock slow-down + Tablet HUD PDF mirror, 5-format FOH recorder, and Sparkle macOS updates (#15, thanks to scottanious!)."},
+            {"Quadra 4-Part Workstation, Stage Setups & Scale Harmony (v2.0 Pre)",
+             "Quadra 4-part SF2/SFZ workstation with ~2 GB commercial-safe Sound Library & 35 starter patches, Stage Setups (logical hardware aliases + sustain/transpose), Scale Harmony & Ripchord .rpc Chord Trigger, Studio Sapphire theme, scribble tape labels, signed & notarized macOS Universal build."},
             {"Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
-             "Per-strip multi-select MIDI input device routing (any subset of keyboards), right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars, saved per preset/strip/song, with live UI knob sync), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager & Instrument/FX Picker, smarter sole-instrument strip auto-naming, AUDIO IN/OUT/MIDI IN Channel Setup, instant-paint loading overlays, and Pass All CC auto-retaining moved CCs on close."},
+             "Per-strip multi-select MIDI input device routing, right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager, and Pass All CC auto-retain."},
             {"HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
-             "HALion 7 now loads & runs reliably (enable-all-outputs bus contract, persistent plugin_desc_cache.xml, Steinberg pinDll skip); B3 upgrades (big black Fast/Slow rocker, Leslie 122/147/760 + Open/Closed internal cabinet resonance, opt-in programmable inverted C1-B1 registration keys saved per preset, retuned vibe coda); slim collapsible VST window Pass All CC bar (CC 1 & 64 pass by default, auto-off on close); plus macOS Click MIDI Learn + Follow CC (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5) — thanks to scottanious!"},
-            {"Backing Track Engine, MIDI Clock/Feedback, PDF Charts & Onboarding (v1.85)",
-             "Stage-safe Backing Track Engine (Auto-Stop, split FOH/IEM routing, +/-6 st transpose, 1/2-bar count-in, section markers & looping), MIDI Clock In/Out + PlayHead sync, Bidirectional MIDI Controller Feedback, Gig Notepad PDF Chart Viewer with MIDI page turns, draggable Velocity Curve & MIDI Event Filters, Pre-Performance Checklist, movable built-in synth windows, First-Run Onboarding + Tour & optional 4-song Demo Setlist, Per-Strip Solo (S), 75+ keyboard CC templates (incl. CK88 Part B organ CCs), and .orstrip EP/Pedalboard save fix."},
-            {"Live-Gig Stability, Off-Lock NAM/IR & Sample-Accurate Synths (v1.84)",
-             "Fixed wedge-recovery & Web API timeout UAF, Plugin Mirror restart, off-lock NAM/Cab IR loading, sample-accurate Poly/FM timing, LushReverb NaN guard, save-history order, and security/docs updates."},
-            {"MIDI Learn Overhaul, Live Mode & Stage Polish (v1.83)",
-             "Modeless CC Assignment window, Learn Ch filter, LAST CC, lock-free fader/mute/swap CC, Live Mode (Ctrl+L), single-instance focus, Stage Companion WS push & Click FOH fallback (thanks to arinaitwedavi-art)."},
+             "HALion 7 reliable loading, B3 Leslie 122/147/760 + Open/Closed cabinet resonance, slim VST Pass All CC bar, plus macOS Click MIDI Learn (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5), thanks to scottanious!"},
+            {"Backing Track Engine, MIDI Clock/Feedback & PDF Charts (v1.85)",
+             "Stage-safe Backing Track Engine (Auto-Stop, split FOH/IEM routing, transpose, count-in, markers), MIDI Clock In/Out, Bidirectional MIDI Feedback, Gig Notepad PDF Chart Viewer (#16), Velocity Curve, and 75+ controller CC templates."},
         };
 
         int y = area.getY();

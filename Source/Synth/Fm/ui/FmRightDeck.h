@@ -26,11 +26,11 @@ public:
               if (msg.isNotEmpty())
                 sink.handleTelemetryEdited(msg);
             }),
-        fbFader("FB", "Feedback Level", 7, 0),
+        fbFader("FDBK", "Feedback Level", 7, 0),
         volFader("VOL", "Synth Output Volume", 100, 80),
         trspKnob("TRSP", "Transpose", 0.5f, true, 48),
-        pageTabs(juce::StringArray{"MOD / PITCH EG", "CHORUS / DLY / REV"},
-                 "Switch between LFO / Pitch Envelope and Stereo FX Rack"),
+        pageTabs(juce::StringArray{"LFO", "PITCH EG", "EFFECTS"},
+                 "LFO vibrato and tremolo, pitch envelope, or the stereo effects rack"),
         lfoWaveSwitch(juce::StringArray{"TRI", "SW-", "SW+", "SQR", "SIN", "S&H"},
                       "DX7 LFO Waveform"),
         oscSyncToggle("OSC SYNC", "OSC FREE", Theme::Role::accent,
@@ -48,6 +48,10 @@ public:
       commitCallback();
     };
     algView.onStepAlgorithm = [this](int delta) { stepAlgorithm(delta); };
+    algView.onOperatorClicked = [this](int op) {
+      if (onOperatorSelected)
+        onOperatorSelected(op);
+    };
 
     algDownBtn.setButtonText("<");
     algDownBtn.setTooltip("Previous FM Algorithm");
@@ -93,14 +97,16 @@ public:
 
     addAndMakeVisible(pageTabs);
     pageTabs.onSelectionChanged = [this](int idx) {
-      showingFx = (idx == 1);
-      modPage.setVisible(!showingFx);
-      fxPage.setVisible(showingFx);
+      activePage = idx;
+      modPage.setVisible(activePage == kLfoPage);
+      pegPage.setVisible(activePage == kPitchEgPage);
+      fxPage.setVisible(activePage == kFxPage);
       resized();
       repaint();
     };
 
     addAndMakeVisible(modPage);
+    addChildComponent(pegPage);
     addAndMakeVisible(fxPage);
     fxPage.setVisible(false);
 
@@ -115,6 +121,10 @@ public:
     if (lfoFaders[2]) learnHelper.bind(*lfoFaders[2], "lfoPmd",  "LFO Pitch Mod");
     if (lfoFaders[3]) learnHelper.bind(*lfoFaders[3], "lfoAmd",  "LFO Amp Mod");
   }
+
+  std::function<void(int)> onOperatorSelected;
+
+  void setSelectedOperator(int displayOp) { algView.setSelectedOperator(displayOp); }
 
   bool anyDragging() const noexcept {
     if (fbFader.isDraggingNow() || volFader.isDraggingNow() ||
@@ -219,9 +229,11 @@ public:
     auto botInner = bottomCardRect;
     pageTabs.setBounds(botInner.removeFromTop(21).reduced(3, 2));
     modPage.setBounds(botInner);
+    pegPage.setBounds(botInner);
     fxPage.setBounds(botInner);
 
     layoutModPage();
+    layoutPegPage();
     layoutFxPage();
   }
 
@@ -282,11 +294,11 @@ private:
   }
 
   void buildModPage() {
-    modPage.onPaint = [this](juce::Graphics &g) {
+    pegPage.onPaint = [this](juce::Graphics &g) {
       g.setColour(ThemeManager::get(Theme::Role::border));
       if (modDividerY > 0)
         g.drawHorizontalLine(modDividerY, 5.0f,
-                             static_cast<float>(modPage.getWidth()) - 5.0f);
+                             static_cast<float>(pegPage.getWidth()) - 5.0f);
       if (!pegHeaderRect.isEmpty()) {
         g.setColour(ThemeManager::get(Theme::Role::engrave));
         g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.05f));
@@ -313,11 +325,11 @@ private:
       commitCallback();
     };
 
-    static constexpr const char *kLfoShort[5] = {"RATE", "DLY", "PMD", "AMD",
-                                                 "PMS"};
+    static constexpr const char *kLfoShort[5] = {"RATE", "DELAY", "VIB", "TREM",
+                                                 "SENS"};
     static constexpr const char *kLfoFull[5] = {
-        "LFO Speed", "LFO Delay", "LFO Pitch Mod Depth", "LFO Amp Mod Depth",
-        "LFO Pitch Mod Sensitivity"};
+        "LFO Speed", "LFO Delay", "LFO Pitch Mod Depth (vibrato)",
+        "LFO Amp Mod Depth (tremolo)", "LFO Pitch Mod Sensitivity"};
     static constexpr const int kLfoMax[5] = {99, 99, 99, 99, 7};
     static constexpr const int kLfoDef[5] = {35, 0, 0, 0, 3};
 
@@ -336,8 +348,8 @@ private:
       modPage.addAndMakeVisible(*lfoFaders[(size_t)i]);
     }
 
-    static constexpr const char *kPegShort[8] = {"PR1", "PR2", "PR3", "PR4",
-                                                 "PL1", "PL2", "PL3", "PL4"};
+    static constexpr const char *kPegShort[8] = {"RATE 1", "RATE 2", "RATE 3", "RATE 4",
+                                                 "LVL 1", "LVL 2", "LVL 3", "LVL 4"};
     for (int i = 0; i < 8; ++i) {
       const bool isLevel = (i >= 4);
       pegFaders[(size_t)i] = std::make_unique<FmFader>(
@@ -350,7 +362,7 @@ private:
         proc.uiPatch().d[126 + i] = static_cast<uint8_t>(v);
         commitCallback();
       };
-      modPage.addAndMakeVisible(*pegFaders[(size_t)i]);
+      pegPage.addAndMakeVisible(*pegFaders[(size_t)i]);
     }
   }
 
@@ -369,16 +381,20 @@ private:
     lfoSyncToggle.setBounds(syncRow);
     r.removeFromTop(4);
 
-    const int availH = juce::jmax(80, r.getHeight() - 18);
-    const int lfoH = static_cast<int>(std::lround(availH * 0.47f));
-    auto lfoRow = r.removeFromTop(lfoH);
-    layoutArrayRow(lfoRow, lfoFaders.data(), 5, 3);
+    layoutArrayRow(r, lfoFaders.data(), 5, 3);
+  }
 
-    modDividerY = r.getY() + 2;
-    r.removeFromTop(5);
-    pegHeaderRect = r.removeFromTop(12);
-    r.removeFromTop(2);
-    layoutArrayRow(r, pegFaders.data(), 8, 2);
+  void layoutPegPage() {
+    auto r = pegPage.getLocalBounds().reduced(5, 4);
+    if (r.isEmpty())
+      return;
+    pegHeaderRect = r.removeFromTop(14);
+    r.removeFromTop(3);
+    const int rowH = (r.getHeight() - 6) / 2;
+    layoutArrayRow(r.removeFromTop(rowH), pegFaders.data(), 4, 3);
+    modDividerY = r.getY() + 3;
+    r.removeFromTop(6);
+    layoutArrayRow(r, pegFaders.data() + 4, 4, 3);
   }
 
   void buildFxPage() {
@@ -530,8 +546,11 @@ private:
   FmKnob trspKnob;
 
   FmSegmentedSwitch pageTabs;
-  CustomPaintContainer modPage, fxPage;
-  bool showingFx = false;
+  static constexpr int kLfoPage = 0;
+  static constexpr int kPitchEgPage = 1;
+  static constexpr int kFxPage = 2;
+  CustomPaintContainer modPage, pegPage, fxPage;
+  int activePage = kLfoPage;
 
   FmSegmentedSwitch lfoWaveSwitch;
   FmLedPillToggle oscSyncToggle, lfoSyncToggle;

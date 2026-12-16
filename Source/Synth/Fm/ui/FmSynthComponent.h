@@ -10,11 +10,13 @@
 #include "../../../RackSlot.h"
 #include "../../../ThemeManager.h"
 #include "../FmSynthProcessor.h"
-#include "../../SynthFaceplatesData.h"
 #include "FmControls.h"
 #include "FmHeaderBar.h"
-#include "FmModeBar.h"
+#include "FmOpAddress.h"
 #include "FmOperatorCard.h"
+#include "FmOperatorStrip.h"
+#include "FmPlayPage.h"
+#include "FmPresetCategories.h"
 #include "FmRightDeck.h"
 #include "FmUiMetrics.h"
 #include "../../../SynthMidiSetupDialog.h"
@@ -74,7 +76,12 @@ public:
                    int chainIdx = 0)
       : slotRef(slot), chainIndex(juce::jlimit(0, 2, chainIdx)),
         proc(slot.getFmSynth(chainIndex)), closeCallback(std::move(onClose)),
-        header(proc), rightDeck(proc, slot, *this, [this] { commitPatchFromUi(); }) {
+        header(proc), rightDeck(proc, slot, *this, [this] { commitPatchFromUi(); }),
+        playPage(
+            proc, *this, [this](int idx) { loadCatalogPreset(idx); },
+            [this] { commitPatchFromUi(true); }),
+        pageSwitch(juce::StringArray{"PLAY", "EDIT"},
+                   "PLAY: browse patches and use macros. EDIT: full operator control") {
     using namespace FanfareFm::Ui;
 
     header.setChainSlotIndex(chainIndex);
@@ -87,11 +94,7 @@ public:
     header.lcd.onOpenPresetMenu = [this] { showPresetBrowserMenu(); };
     header.prevBtn.onClick = [this] { stepPreset(-1); };
     header.nextBtn.onClick = [this] { stepPreset(1); };
-    header.syxBtn.onClick = [this] { showSysexMenu(); };
-    header.compareBtn.onClick = [this] { toggleCompareMode(); };
-    header.initBtn.onClick = [this] { loadInitVoice(); };
-    header.saveBtn.onClick = [this] { promptSavePreset(); };
-    header.delBtn.onClick = [this] { promptDeletePreset(); };
+    header.patchBtn.onClick = [this] { showPatchMenu(); };
     header.onOpenMidiDialog = [this] {
       showMidiRoutingDialog();
     };
@@ -121,8 +124,23 @@ public:
         closeCallback();
     };
 
-    addAndMakeVisible(modeBar);
-    modeBar.onModeSelected = [this](int modeIdx) {
+    addAndMakeVisible(pageSwitch);
+    pageSwitch.setSelectedIndexSilent(kPagePlay);
+    pageSwitch.onSelectionChanged = [this](int page) {
+      showEditPage = (page == kPageEdit);
+      layoutForPage();
+    };
+
+    const auto &specs = modeSpecs();
+    for (size_t i = 0; i < specs.size(); ++i)
+      modeBox.addItem(juce::String(specs[i].title) + "   (" + specs[i].archBadge +
+                          ", " + specs[i].specSummary + ")",
+                      static_cast<int>(i) + 1);
+    modeBox.setTooltip("Synth architecture: DX7, DX21/100, dual layers, or TX81Z");
+    modeBox.onChange = [this] {
+      const int modeIdx = modeBox.getSelectedId() - 1;
+      if (modeIdx < 0 || modeIdx == proc.getMode())
+        return;
       if (compareActive)
         exitCompareKeepCurrent();
       proc.setMode(modeIdx);
@@ -132,14 +150,29 @@ public:
       syncAllControlsFromProcessor();
       refreshLcdDisplay();
     };
+    addAndMakeVisible(modeBox);
 
     for (int d = 0; d < 6; ++d) {
+      operatorStrips[(size_t)d] = std::make_unique<FmOperatorStrip>(proc, d + 1);
+      operatorStrips[(size_t)d]->onSelected = [this](int op) { selectOperator(op); };
+      operatorStrips[(size_t)d]->onEnabledToggled = [this](int op, bool on) {
+        OpAddress::setEnabled(proc, op, on);
+        commitPatchFromUi();
+      };
+      operatorStrips[(size_t)d]->onLevelChanged = [this](int op, int lvl) {
+        handleTelemetryEdited("OP" + juce::String(op) + " Output Level: " + juce::String(lvl));
+        commitPatchFromUi();
+      };
+      addAndMakeVisible(*operatorStrips[(size_t)d]);
+
       operatorCards[(size_t)d] = std::make_unique<FmOperatorCard>(
           proc, d + 1, *this, [this] { commitPatchFromUi(); });
       addAndMakeVisible(*operatorCards[(size_t)d]);
     }
 
     addAndMakeVisible(rightDeck);
+    rightDeck.onOperatorSelected = [this](int op) { selectOperator(op); };
+    addAndMakeVisible(playPage);
 
     resizeLimits.setSizeLimits(Metrics::kMinOverlayWidth,
                                Metrics::kMinOverlayHeight,
@@ -154,6 +187,7 @@ public:
     syncAllControlsFromProcessor();
     updateBypassVisualState();
     refreshLcdDisplay();
+    layoutForPage();
 
     startTimerHz(Metrics::kTelemetryTimerHz);
   }
@@ -195,24 +229,9 @@ public:
 
   void paint(juce::Graphics &g) override {
     const auto bounds = getLocalBounds().toFloat();
-    g.saveState();
-    {
-      juce::Path clip;
-      clip.addRoundedRectangle(bounds, 6.0f);
-      g.reduceClipRegion(clip);
-      const auto fp = FanfareFaceplates::get(FanfareFaceplates::Id::Poloshirt);
-      if (fp.isValid()) {
-        g.drawImage(fp, bounds, juce::RectanglePlacement::stretchToFit);
-        g.setColour(juce::Colour(0x300C0907));
-        g.fillRect(bounds);
-      } else {
-        g.setColour(ThemeManager::get(Theme::Role::background));
-        g.fillRoundedRectangle(bounds, 6.0f);
-      }
-    }
-    g.restoreState();
-
-    g.setColour(juce::Colour(0x8858C8A8));
+    g.setColour(ThemeManager::get(Theme::Role::background));
+    g.fillRoundedRectangle(bounds, 6.0f);
+    g.setColour(ThemeManager::get(Theme::Role::borderStrong));
     g.drawRoundedRectangle(bounds.reduced(0.5f), 6.0f, 1.2f);
   }
 
@@ -226,22 +245,34 @@ public:
     header.setBounds(area.removeFromTop(kHeaderHeight));
     area.removeFromTop(kSectionGap);
 
-    modeBar.setBounds(area.removeFromTop(kModeBarHeight));
+    auto toolbar = area.removeFromTop(kToolbarHeight);
+    pageSwitch.setBounds(toolbar.removeFromLeft(kPageSwitchWidth));
+    toolbar.removeFromLeft(2 * kSectionGap);
+    modeBox.setBounds(toolbar.removeFromLeft(kModeBoxWidth));
     area.removeFromTop(kSectionGap);
 
-    const int rightW = juce::jlimit(
-        kRightDeckMinWidth, kRightDeckMaxWidth,
-        static_cast<int>(area.getWidth() * kRightDeckWidthRatio));
-    rightDeck.setBounds(area.removeFromRight(rightW));
-    area.removeFromRight(kSectionGap);
+    if (!showEditPage) {
+      playPage.setBounds(area);
+    } else {
+      const int rightW = juce::jlimit(
+          kRightDeckMinWidth, kRightDeckMaxWidth,
+          static_cast<int>(area.getWidth() * kRightDeckWidthRatio));
+      rightDeck.setBounds(area.removeFromRight(rightW));
+      area.removeFromRight(kSectionGap);
 
-    const int opGap = 4;
-    const int availOpW = juce::jmax(60, area.getWidth() - 5 * opGap);
-    int curX = area.getX();
-    for (int i = 0; i < 6; ++i) {
-      const int w = (i == 5) ? (area.getRight() - curX) : (availOpW / 6);
-      operatorCards[(size_t)i]->setBounds(curX, area.getY(), w, area.getHeight());
-      curX += w + opGap;
+      const int nOps = proc.uiNumOps();
+      auto stripRow = area.removeFromTop(kStripHeight);
+      const int stripW = (stripRow.getWidth() - (nOps - 1) * kStripGap) / nOps;
+      int curX = stripRow.getX();
+      for (int i = 0; i < nOps; ++i) {
+        const int w = (i == nOps - 1) ? (stripRow.getRight() - curX) : stripW;
+        operatorStrips[(size_t)i]->setBounds(curX, stripRow.getY(), w, stripRow.getHeight());
+        curX += w + kStripGap;
+      }
+      area.removeFromTop(kSectionGap);
+
+      for (auto &card : operatorCards)
+        card->setBounds(area);
     }
 
     if (resizer != nullptr)
@@ -249,7 +280,7 @@ public:
   }
 
 private:
-  void commitPatchFromUi() {
+  void commitPatchFromUi(bool fromMacro = false) {
     if (compareActive)
       exitCompareKeepCurrent();
     proc.commitUiPatch();
@@ -258,8 +289,37 @@ private:
     for (auto &op : operatorCards)
       if (op && !op->anyDragging())
         op->syncFromProcessor();
+    for (auto &strip : operatorStrips)
+      if (strip)
+        strip->repaint();
+    if (!fromMacro)
+      playPage.resetRelativeMacros();
+    playPage.syncFromProcessor();
     lastSyncedHash = computeEngineSnapshotHash();
     refreshLcdDisplay();
+  }
+
+  void selectOperator(int displayOp) {
+    selectedOp = displayOp;
+    layoutForPage();
+  }
+
+  void layoutForPage() {
+    const int nOps = proc.uiNumOps();
+    laidOutOps = nOps;
+    selectedOp = juce::jlimit(1, nOps, selectedOp);
+    playPage.setVisible(!showEditPage);
+    rightDeck.setVisible(showEditPage);
+    modeBox.setVisible(showEditPage);
+    for (int d = 0; d < 6; ++d) {
+      const bool inMode = (d + 1) <= nOps;
+      operatorStrips[(size_t)d]->setVisible(showEditPage && inMode);
+      operatorStrips[(size_t)d]->setSelected(d + 1 == selectedOp);
+      operatorCards[(size_t)d]->setVisible(showEditPage && d + 1 == selectedOp);
+    }
+    rightDeck.setSelectedOperator(selectedOp);
+    resized();
+    repaint();
   }
 
   void handleTelemetryHover(const juce::String &text) override {
@@ -322,19 +382,30 @@ private:
   }
 
   void syncAllControlsFromProcessor() {
-    modeBar.setSelectedMode(proc.getMode());
+    modeBox.setSelectedId(proc.getMode() + 1, juce::dontSendNotification);
     for (auto &op : operatorCards)
       if (op)
         op->syncFromProcessor();
+    for (auto &strip : operatorStrips)
+      if (strip)
+        strip->repaint();
     rightDeck.syncFromProcessor();
     header.syncEnableButton();
+    playPage.resetRelativeMacros();
+    playPage.syncFromProcessor();
+    if (proc.uiNumOps() != laidOutOps)
+      layoutForPage();
     lastSyncedHash = computeEngineSnapshotHash();
   }
 
   void updateBypassVisualState() {
     const float bodyAlpha = proc.enabled.load() ? 1.0f : 0.78f;
-    modeBar.setAlpha(bodyAlpha);
+    modeBox.setAlpha(bodyAlpha);
     rightDeck.setAlpha(bodyAlpha);
+    playPage.setAlpha(bodyAlpha);
+    for (auto &strip : operatorStrips)
+      if (strip)
+        strip->setAlpha(bodyAlpha);
     for (auto &op : operatorCards)
       if (op)
         op->setAlpha(bodyAlpha);
@@ -400,12 +471,12 @@ private:
   void captureCompareBaseline() {
     compareBaselineState = proc.getState();
     compareActive = false;
-    header.compareBtn.setToggleState(false, juce::dontSendNotification);
+    header.patchBtn.setToggleState(false, juce::dontSendNotification);
   }
 
   void exitCompareKeepCurrent() {
     compareActive = false;
-    header.compareBtn.setToggleState(false, juce::dontSendNotification);
+    header.patchBtn.setToggleState(false, juce::dontSendNotification);
   }
 
   void toggleCompareMode() {
@@ -415,12 +486,12 @@ private:
       preCompareState = proc.getState();
       proc.applyState(compareBaselineState, true);
       compareActive = true;
-      header.compareBtn.setToggleState(true, juce::dontSendNotification);
+      header.patchBtn.setToggleState(true, juce::dontSendNotification);
     } else {
       if (preCompareState.isObject())
         proc.applyState(preCompareState, true);
       compareActive = false;
-      header.compareBtn.setToggleState(false, juce::dontSendNotification);
+      header.patchBtn.setToggleState(false, juce::dontSendNotification);
     }
     syncAllControlsFromProcessor();
     refreshLcdDisplay();
@@ -463,35 +534,28 @@ private:
     refreshLcdDisplay();
   }
 
+  void loadCatalogPreset(int catalogIndex) {
+    const auto &catalog = proc.getPresetCatalog();
+    if (catalogIndex < 0 || catalogIndex >= static_cast<int>(catalog.size()))
+      return;
+    if (compareActive)
+      exitCompareKeepCurrent();
+    proc.loadPresetAtIndex(catalogIndex);
+    captureCompareBaseline();
+    focusedTelemetry.clear();
+    transientStatus.clear();
+    syncAllControlsFromProcessor();
+    refreshLcdDisplay();
+  }
+
   void showPresetBrowserMenu() {
     proc.refreshPresetCatalog();
     const auto &cat = proc.getPresetCatalog();
     const int activeIndex = proc.getCurrentPresetIndex();
     juce::PopupMenu menu;
 
-    std::vector<juce::String> categoryOrder;
-    for (const auto &e : cat) {
-      if (e.isUser) {
-        categoryOrder.push_back("User Presets");
-        break;
-      }
-    }
-
-    int canonicalCount = 0;
-    const char *const *canonicalCats =
-        FanfareFm::fmPresetCategoryOrder(canonicalCount);
-    for (int c = 0; c < canonicalCount; ++c)
-      categoryOrder.push_back(juce::String::fromUTF8(canonicalCats[c]));
-
-    for (const auto &e : cat) {
-      if (std::find(categoryOrder.begin(), categoryOrder.end(), e.category) ==
-          categoryOrder.end()) {
-        categoryOrder.push_back(e.category);
-      }
-    }
-
     bool addedUserSep = false;
-    for (const auto &catName : categoryOrder) {
+    for (const auto &catName : FanfareFm::Ui::orderedPresetCategories(cat)) {
       juce::PopupMenu sub;
       bool hasActive = false;
       int itemCount = 0;
@@ -520,7 +584,7 @@ private:
               : (catName + "  (" + juce::String(itemCount) + ")");
       menu.addSubMenu(menuLabel, sub, true, nullptr, hasActive);
 
-      if (catName == "User Presets" && !addedUserSep) {
+      if (catName == FanfareFm::Ui::kUserPresetCategory && !addedUserSep) {
         menu.addSeparator();
         addedUserSep = true;
       }
@@ -530,23 +594,10 @@ private:
     menu.showMenuAsync(
         juce::PopupMenu::Options().withTargetComponent(&header.lcd),
         [safeThis](int res) {
-          if (safeThis == nullptr || res <= 0)
-            return;
-          const auto &catalog = safeThis->proc.getPresetCatalog();
-          const int picked = res - 1;
-          if (picked >= 0 && picked < static_cast<int>(catalog.size())) {
-            if (safeThis->compareActive)
-              safeThis->exitCompareKeepCurrent();
-            safeThis->proc.loadPresetAtIndex(picked);
-            safeThis->captureCompareBaseline();
-            safeThis->focusedTelemetry.clear();
-            safeThis->transientStatus.clear();
-            safeThis->syncAllControlsFromProcessor();
-            safeThis->refreshLcdDisplay();
-          }
+          if (safeThis != nullptr && res > 0)
+            safeThis->loadCatalogPreset(res - 1);
         });
   }
-
   void promptSavePreset() {
     juce::Component::SafePointer<FmSynthComponent> safeThis(this);
     auto *w = new juce::AlertWindow("Save Poloshirt FM Preset", "Preset name:",
@@ -663,16 +714,31 @@ private:
     refreshLcdDisplay();
   }
 
-  void showSysexMenu() {
+  static constexpr int kMenuImportSyx = 1;
+  static constexpr int kMenuExportSyx = 2;
+  static constexpr int kMenuCompare = 10;
+  static constexpr int kMenuInit = 11;
+  static constexpr int kMenuSave = 12;
+  static constexpr int kMenuDelete = 13;
+  static constexpr int kMenuCustomBankBase = 1000;
+  static constexpr int kMenuImportedVoiceBase = 5000;
+
+  void showPatchMenu() {
     const auto customBanks = findExternalSysexBanks();
     juce::PopupMenu menu;
+
+    menu.addItem(kMenuCompare, "Compare with original patch", true, compareActive);
+    menu.addItem(kMenuInit, "Init voice");
+    menu.addItem(kMenuSave, "Save as user preset...");
+    menu.addItem(kMenuDelete, "Delete user preset");
+    menu.addSeparator();
 
     const auto &imported = proc.getImportedBank();
     if (!imported.empty()) {
       juce::PopupMenu activeSub;
       for (size_t i = 0; i < imported.size(); ++i) {
         activeSub.addItem(
-            5000 + static_cast<int>(i),
+            kMenuImportedVoiceBase + static_cast<int>(i),
             juce::String(static_cast<int>(i) + 1).paddedLeft('0', 2) + ". " +
                 imported[i].name,
             true,
@@ -681,59 +747,60 @@ private:
       }
       menu.addSubMenu(
           activeSysexBankTitle.isNotEmpty()
-              ? ("Imported Bank: " + activeSysexBankTitle)
-              : ("Imported SysEx Bank (" + juce::String(imported.size()) +
-                 " Voices)"),
+              ? ("Imported bank: " + activeSysexBankTitle)
+              : ("Imported SysEx bank (" + juce::String(imported.size()) + " voices)"),
           activeSub, true, nullptr, true);
-      menu.addSeparator();
     }
 
     if (!customBanks.empty()) {
       juce::PopupMenu customSub;
-      for (size_t i = 0; i < customBanks.size(); ++i) {
-        const juce::String lbl = customBanks[i].getFileName();
-        customSub.addItem(1000 + static_cast<int>(i), lbl, true,
+      for (size_t i = 0; i < customBanks.size(); ++i)
+        customSub.addItem(kMenuCustomBankBase + static_cast<int>(i),
+                          customBanks[i].getFileName(), true,
                           customBanks[i].getFileNameWithoutExtension() ==
                               activeSysexBankTitle);
-      }
-      menu.addSubMenu("Custom Banks in fm-sysex/", customSub);
-      menu.addSeparator();
+      menu.addSubMenu("Custom banks in fm-sysex/", customSub);
     }
 
-    menu.addItem(1, "Import External .syx Bank or Patch...");
-    menu.addItem(2, "Export Current Patch as .syx...");
+    menu.addItem(kMenuImportSyx, "Import .syx bank or patch...");
+    menu.addItem(kMenuExportSyx, "Export current patch as .syx...");
 
     juce::Component::SafePointer<FmSynthComponent> safeThis(this);
     menu.showMenuAsync(
-        juce::PopupMenu::Options().withTargetComponent(&header.syxBtn),
+        juce::PopupMenu::Options().withTargetComponent(&header.patchBtn),
         [safeThis, customBanks](int r) {
-          if (safeThis == nullptr || r == 0)
-            return;
-          if (r == 1) {
-            safeThis->importSysexFromDisk();
-          } else if (r == 2) {
-            safeThis->exportCurrentPatchSysex();
-          } else if (r >= 1000 &&
-                     static_cast<size_t>(r - 1000) < customBanks.size()) {
-            safeThis->loadSysexBankFile(
-                customBanks[static_cast<size_t>(r - 1000)]);
-          } else if (r >= 5000) {
-            const int voiceIdx = r - 5000;
-            if (voiceIdx >= 0 &&
-                voiceIdx <
-                    static_cast<int>(safeThis->proc.getImportedBank().size())) {
-              if (safeThis->compareActive)
-                safeThis->exitCompareKeepCurrent();
-              safeThis->proc.loadImportedPatch(voiceIdx);
-              safeThis->proc.setPresetDirty(false);
-              safeThis->captureCompareBaseline();
-              safeThis->syncAllControlsFromProcessor();
-              safeThis->refreshLcdDisplay();
-            }
-          }
+          if (safeThis != nullptr && r != 0)
+            safeThis->handlePatchMenuResult(r, customBanks);
         });
   }
 
+  void handlePatchMenuResult(int r, const std::vector<juce::File> &customBanks) {
+    switch (r) {
+    case kMenuCompare: toggleCompareMode(); return;
+    case kMenuInit: loadInitVoice(); return;
+    case kMenuSave: promptSavePreset(); return;
+    case kMenuDelete: promptDeletePreset(); return;
+    case kMenuImportSyx: importSysexFromDisk(); return;
+    case kMenuExportSyx: exportCurrentPatchSysex(); return;
+    default: break;
+    }
+
+    if (r >= kMenuImportedVoiceBase) {
+      const int voiceIdx = r - kMenuImportedVoiceBase;
+      if (voiceIdx >= 0 && voiceIdx < static_cast<int>(proc.getImportedBank().size())) {
+        if (compareActive)
+          exitCompareKeepCurrent();
+        proc.loadImportedPatch(voiceIdx);
+        proc.setPresetDirty(false);
+        captureCompareBaseline();
+        syncAllControlsFromProcessor();
+        refreshLcdDisplay();
+      }
+    } else if (r >= kMenuCustomBankBase &&
+               static_cast<size_t>(r - kMenuCustomBankBase) < customBanks.size()) {
+      loadSysexBankFile(customBanks[static_cast<size_t>(r - kMenuCustomBankBase)]);
+    }
+  }
   void importSysexFromDisk() {
     juce::Component::SafePointer<FmSynthComponent> safeThis(this);
     auto chooser = std::make_shared<juce::FileChooser>(
@@ -802,9 +869,18 @@ private:
   std::function<void()> closeCallback;
 
   FanfareFm::Ui::FmHeaderBar header;
-  FanfareFm::Ui::FmModeBar modeBar;
+  juce::ComboBox modeBox;
+  std::array<std::unique_ptr<FanfareFm::Ui::FmOperatorStrip>, 6> operatorStrips;
   std::array<std::unique_ptr<FanfareFm::Ui::FmOperatorCard>, 6> operatorCards;
   FanfareFm::Ui::FmRightDeck rightDeck;
+  FanfareFm::Ui::FmPlayPage playPage;
+  FanfareFm::Ui::FmSegmentedSwitch pageSwitch;
+
+  static constexpr int kPagePlay = 0;
+  static constexpr int kPageEdit = 1;
+  bool showEditPage = false;
+  int selectedOp = 1;
+  int laidOutOps = 0;
 
   juce::ComponentBoundsConstrainer resizeLimits;
   std::unique_ptr<juce::ResizableCornerComponent> resizer;

@@ -273,12 +273,10 @@ void MainComponent::setupSlotComponents() {
           safeThis->b3Overlay.reset();
           safeThis->epOverlay.reset();
           safeThis->soundFontOverlay.reset();
+          safeThis->soundsOverlay.reset();
           safeThis->pedalboardOverlay.reset();
         };
         dismissBuiltinOverlays();
-        if (auto *oldInstance = slot->getPluginInstance(chainIndex))
-          safeThis->closePluginWindowForInstance(oldInstance);
-        safeThis->engine.clearSlotChainMidiOut(i, chainIndex);
 
         auto ensureExpanded = [&]() {
           if (safeComp != nullptr) {
@@ -289,6 +287,35 @@ void MainComponent::setupSlotComponents() {
             safeComp->repaint();
           }
         };
+
+        if (result == -10) {
+          Fanfare::Sounds::Ui::SoundsBrowser::Callbacks scbs;
+          scbs.onSoundLoaded = [ensureExpanded] { ensureExpanded(); };
+          scbs.onEditActiveEngine = [safeComp, chainIndex] {
+            if (safeComp != nullptr && safeComp->onOpenEditor)
+              safeComp->onOpenEditor(chainIndex);
+          };
+          scbs.onOpenSoundLibrary = [safeThis] {
+            if (safeThis != nullptr)
+              safeThis->showSoundLibraryOverlay();
+          };
+          scbs.onClose = [safeThis] {
+            if (safeThis != nullptr) {
+              safeThis->soundsOverlay.reset();
+              safeThis->resized();
+            }
+          };
+          safeThis->soundsOverlay = std::make_unique<Fanfare::Sounds::Ui::SoundsBrowser>(
+              *slot, chainIndex, Fanfare::SoundLibraryStore::getInstance().libraryRoot(),
+              std::move(scbs));
+          safeThis->addAndMakeVisible(safeThis->soundsOverlay.get());
+          safeThis->soundsOverlay->updateForHostBounds(safeThis->getLocalBounds());
+          return;
+        }
+
+        if (auto *oldInstance = slot->getPluginInstance(chainIndex))
+          safeThis->closePluginWindowForInstance(oldInstance);
+        safeThis->engine.clearSlotChainMidiOut(i, chainIndex);
 
         if (result == -4) {
           slot->setChainSlotSynth(chainIndex, true);

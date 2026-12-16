@@ -1202,10 +1202,10 @@ void RackSlotComponent::timerCallback() {
       resized();
       repaint();
     }
-    if (mp3Playing != prevMp3Playing || mp3Count != prevMp3Count) {
+    const juce::String curTitle = mp3Loaded ? mp3.getCurrentOrFirstTrackTitle() : juce::String();
+    if (mp3Playing != prevMp3Playing || mp3Count != prevMp3Count || curTitle != prevMp3Title) {
       prevMp3Playing = mp3Playing;
       prevMp3Count = mp3Count;
-      const juce::String curTitle = mp3Loaded ? mp3.getCurrentOrFirstTrackTitle() : juce::String();
       prevMp3Title = curTitle;
       juce::String tip = "Open MP3 Playlist Player";
       if (mp3Loaded) {
@@ -1218,6 +1218,7 @@ void RackSlotComponent::timerCallback() {
       }
       mp3BadgeBtn.setTooltip(tip);
       mp3Button.setTooltip(tip);
+      repaint();
     }
 
     bool quadraActive = false;
@@ -1516,8 +1517,15 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       float cy = textArea.getCentreY();
       g.addTransform(juce::AffineTransform::rotation(juce::MathConstants<float>::halfPi, cx, cy));
 
-      juce::String nameText = slot.getName();
-      if (nameText.isEmpty()) nameText = "Slot " + juce::String(slotIndex + 1);
+      juce::String nameText = slot.getName().trim();
+      const bool nameIsDefault = nameText.isEmpty() ||
+          nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
+          nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
+          nameText.equalsIgnoreCase("Channel " + juce::String(slotIndex));
+      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && nameIsDefault)
+        nameText = prevMp3Title;
+      else if (nameText.isEmpty())
+        nameText = "Slot " + juce::String(slotIndex + 1);
       juce::String label = (isReturn || isMonitorIn)
                                ? nameText
                                : (juce::String(slotIndex) + ". " + nameText);
@@ -1681,8 +1689,15 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       }
 
       // Strip title
-      juce::String title = slot.getName();
-      if (title.isEmpty()) title = "Slot " + juce::String(slotIndex + 1);
+      juce::String title = slot.getName().trim();
+      const bool titleIsDefault = title.isEmpty() ||
+          title.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
+          title.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
+          title.equalsIgnoreCase("Channel " + juce::String(slotIndex));
+      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && titleIsDefault)
+        title = prevMp3Title;
+      else if (title.isEmpty())
+        title = "Slot " + juce::String(slotIndex + 1);
       int titleLeft = studioStripNumBounds.isEmpty() ? (int)plateF.getX() + 5 : studioStripNumBounds.getRight() + 3;
       int titleRight = studioSetupBtnBounds.isEmpty() ? (int)plateF.getRight() - 4 : studioSetupBtnBounds.getX() - 2;
       g.setColour(slot.isBypassed() ? t.textDim : (slot.isSoloCut() ? t.faderCapFoh : t.text));
@@ -1878,11 +1893,16 @@ void RackSlotComponent::paint(juce::Graphics &g) {
     if (!studioTapeBounds.isEmpty()) {
       const bool dimmed = slot.isBypassed();
       juce::String tapeLabel = slot.getName().trim();
-      const bool isDefaultName = tapeLabel.isEmpty() ||
+      bool isDefaultName = tapeLabel.isEmpty() ||
           tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
+          tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
           tapeLabel.equalsIgnoreCase("Channel " + juce::String(slotIndex));
-      if (tapeLabel.isEmpty())
+      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty()) {
+        tapeLabel = prevMp3Title;
+        isDefaultName = false;
+      } else if (tapeLabel.isEmpty()) {
         tapeLabel = "Strip " + juce::String(slotIndex);
+      }
 
       static const juce::String kTapeFontName = []() -> juce::String {
         auto names = juce::Font::findAllTypefaceNames();
@@ -1950,7 +1970,13 @@ void RackSlotComponent::paint(juce::Graphics &g) {
 
     g.setColour(slot.isBypassed() ? t.textDim : (slot.isSoloCut() ? t.faderCapFoh : t.text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.03f));
-    juce::String plateTitle = slot.getName();
+    juce::String plateTitle = slot.getName().trim();
+    const bool plateIsDefault = plateTitle.isEmpty() ||
+        plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
+        plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
+        plateTitle.equalsIgnoreCase("Channel " + juce::String(slotIndex));
+    if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && plateIsDefault)
+      plateTitle = prevMp3Title;
     if (!isReturn && !isMonitorIn)
       plateTitle = juce::String(slotIndex) + " " + plateTitle;
     g.drawFittedText(plateTitle.toUpperCase(),

@@ -42,10 +42,11 @@ Fixes-only releases use a third number, for example `1.8.41`. See the Releases s
 ## 1. Pre-flight
 
 1. Be on `trunk` with a clean tree: `git status`, `git pull`.
-2. Bump `project(Fanfare VERSION X.Y.Z ...)` in `CMakeLists.txt`.
-3. Update `ROADMAP.md`: move shipped items to Done.
-4. Do the doc edits from step 5 now, so the source zip contains them.
-5. Commit: `release: v1.88 (1.8.80) -- <short summary>`.
+2. Bump `project(Fanfare VERSION X.Y.Z ...)` in `CMakeLists.txt` and `OPENRIG_VERSION_*` in `Source/Version.h`.
+3. **Standing rule:** Update the in-app **What's New** list (`kItems` in `Source/StartupWelcomeModal.h`) to match the new version.
+4. Update `ROADMAP.md`: move shipped items to Done.
+5. Do the doc edits from step 5 now, so the source zip contains them.
+6. Commit: `release: v1.88 (1.8.80) -- <short summary>`.
 
 ## 2. Build `Fanfare.exe`
 

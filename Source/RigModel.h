@@ -59,6 +59,7 @@ struct PluginState {
 
     // Parallel FX blend (false = Series in-place, true = Parallel wet blend)
     bool parallel = false;
+    bool fromSounds = false;
 };
 
 struct CCMapping {

@@ -23,7 +23,10 @@ public:
             ccAssignments[(size_t)i].store(ccParamTable()[(size_t)i].defaultCC, std::memory_order_relaxed);
     }
 
-    ~SoundFontProcessor() = default;
+    ~SoundFontProcessor() {
+        if (stagingAlive)
+            stagingAlive->store(false, std::memory_order_release);
+    }
 
     std::atomic<bool> enabled{false};
 
@@ -347,6 +350,107 @@ public:
     }
 
     // ---- State (the slot's `soundFontState` JSON var) ----
+    // Preloads any new SF2/SFZ banks for Parts A-D on a background thread while
+    // keeping the currently playing patch completely untouched until ready.
+    bool applyStateSeamless(const juce::var& state, std::function<void(bool)> onReady = {}) {
+        if (!state.isObject()) {
+            if (onReady)
+                onReady(false);
+            return false;
+        }
+        auto* o = state.getDynamicObject();
+        if (o == nullptr) {
+            if (onReady)
+                onReady(false);
+            return false;
+        }
+
+        const auto& props = o->getProperties();
+        struct PartReq {
+            int partIndex = 0;
+            juce::File file;
+            int bankIdx = 0;
+            int presetIdx = 0;
+        };
+        std::vector<PartReq> needed;
+
+        const auto checkPart = [&](int pIdx, const juce::String& pathKey,
+                                   const juce::String& bankKey, const juce::String& presetKey,
+                                   const juce::String& enabledKey) {
+            const bool partEnabled = (pIdx == 0)
+                                         ? (bool)props.getWithDefault(enabledKey, true)
+                                         : (bool)props.getWithDefault(enabledKey, false);
+            if (!partEnabled)
+                return;
+            const juce::String path = props.getWithDefault(pathKey, juce::var()).toString();
+            if (path.isEmpty())
+                return;
+            auto& lyr = layer(pIdx);
+            if (path == lyr.currentRequestedPath() && lyr.isLoaded() && !lyr.lastLoadFailed())
+                return;
+            const int b = (int)props.getWithDefault(bankKey, 0);
+            const int pr = (int)props.getWithDefault(presetKey, 0);
+            needed.push_back({pIdx, juce::File(path), b, pr});
+        };
+
+        checkPart(0, "path", "bank", "preset", "partAEnabled");
+        checkPart(1, "partBPath", "partBBank", "partBPreset", "partBEnabled");
+        checkPart(2, "partCPath", "partCBank", "partCPreset", "partCEnabled");
+        checkPart(3, "partDPath", "partDBank", "partDPreset", "partDEnabled");
+
+        const uint64_t gen = stagingGen.fetch_add(1, std::memory_order_acq_rel) + 1;
+        if (needed.empty()) {
+            applyState(state);
+            if (onReady)
+                onReady(true);
+            return false; // completed synchronously
+        }
+
+        const double sampleRate = sr.load(std::memory_order_acquire);
+        auto alive = stagingAlive;
+        auto stateCopy = state.clone();
+        std::thread([this, alive, gen, needed = std::move(needed), sampleRate,
+                     stateCopy = std::move(stateCopy), onReady = std::move(onReady)]() mutable {
+            struct LoadedPart {
+                int partIndex = 0;
+                int bankIdx = 0;
+                int presetIdx = 0;
+                SoundFontLayer::PreloadedBank bankData;
+            };
+            auto loaded = std::make_shared<std::vector<LoadedPart>>();
+            bool allOk = true;
+            for (const auto& req : needed) {
+                if (!alive->load(std::memory_order_acquire) ||
+                    stagingGen.load(std::memory_order_acquire) != gen)
+                    return;
+                auto pre = SoundFontLayer::preloadBankOffThread(req.file, sampleRate);
+                if (!pre.ok)
+                    allOk = false;
+                loaded->push_back({req.partIndex, req.bankIdx, req.presetIdx, std::move(pre)});
+            }
+            if (!alive->load(std::memory_order_acquire) ||
+                stagingGen.load(std::memory_order_acquire) != gen)
+                return;
+
+            juce::MessageManager::callAsync([this, alive, gen, loaded, allOk,
+                                             stateCopy = std::move(stateCopy),
+                                             onReady = std::move(onReady)]() mutable {
+                if (!alive->load(std::memory_order_acquire) ||
+                    stagingGen.load(std::memory_order_acquire) != gen)
+                    return;
+                for (auto& lp : *loaded) {
+                    if (lp.bankData.ok)
+                        layer(lp.partIndex).installPreloadedBank(std::move(lp.bankData),
+                                                                 lp.bankIdx, lp.presetIdx);
+                }
+                applyState(stateCopy);
+                if (onReady)
+                    onReady(allOk);
+            });
+        }).detach();
+        return true; // staging asynchronously in background
+    }
+
     void applyState(const juce::var& state) {
         if (!state.isObject())
             return;
@@ -801,7 +905,8 @@ public:
             reverbSendScratch.clear(0, numSamples);
 
             auto renderAndProcessPart = [&](int p) {
-                if (p != 0 && (!layer(p).active.load(std::memory_order_relaxed) || !layer(p).isLoaded()))
+                if (p != 0 && (!layer(p).active.load(std::memory_order_relaxed) || !layer(p).isLoaded()) &&
+                    !layer(p).needsFadeRender())
                     return;
                 layer(p).renderInto(layerScratch, layerScratch, midi, true, globalTuning, globalGainDb, false);
                 auto fxRefs = partFx(p);
@@ -1046,6 +1151,8 @@ private:
     std::atomic<int> lastReceivedNote{-1};
     std::atomic<uint32_t> lastReceivedNoteSeq{0};
     std::array<std::atomic<float>, SoundFontLayer::kScopePoints> masterScope{};
+    std::shared_ptr<std::atomic<bool>> stagingAlive = std::make_shared<std::atomic<bool>>(true);
+    std::atomic<uint64_t> stagingGen{0};
 };
 
 } // namespace Fanfare

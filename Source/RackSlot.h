@@ -129,7 +129,17 @@ public:
     std::atomic<bool> enabled{true};
     std::atomic<int> midiChannel{0}; // 0 = Strip (inherit), 1..16 = specific MIDI channel
     std::atomic<bool> parallel{false}; // false = Series (in-place), true = Parallel blend
+    std::atomic<bool> fromSounds{false}; // true when loaded via Fanfare Sounds browser
   };
+
+  bool isChainSlotFromSounds(int i) const noexcept {
+    return (i >= 0 && i < kMaxChainSlots) ? chainSettings[i].fromSounds.load() : false;
+  }
+
+  void setChainSlotFromSounds(int i, bool v) noexcept {
+    if (i >= 0 && i < kMaxChainSlots)
+      chainSettings[i].fromSounds.store(v);
+  }
 
   int getVisibleChainSlots() const noexcept { return kMaxChainSlots; }
   void setVisibleChainSlots(int) noexcept {}
@@ -404,17 +414,20 @@ public:
     return (i >= 0 && i < kMaxChainSlots) ? chainIsSoundFont[i].load() : false;
   }
 
-  void setChainSlotSoundFont(int i, bool active, const juce::var &state = juce::var()) {
+  void setChainSlotSoundFont(int i, bool active, const juce::var &state = juce::var(),
+                             bool preservePreloaded = false) {
     if (i < 0 || i >= kMaxChainSlots)
       return;
     invalidateCachedCCParams(i);
     if (active) {
+      const bool alreadySoundFont = chainIsSoundFont[i].load();
       clearChainSlotMidiOut(i);
       clearChainSlotSynth(i);
       clearChainSlotFm(i);
       clearChainSlotB3(i);
       clearChainSlotEp(i);
-      clearChainSlotSoundFont(i);
+      if (!alreadySoundFont && !preservePreloaded)
+        clearChainSlotSoundFont(i);
       clearChainSlotPedalboard(i);
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
       {
@@ -1859,6 +1872,7 @@ public:
     clearChainSlotB3(chainIndex);
     clearChainSlotEp(chainIndex);
     clearChainSlotPedalboard(chainIndex);
+    setChainSlotFromSounds(chainIndex, false);
     midiTraceLogged.store(false); // re-arm the one-shot MIDI trace
     invalidateCachedCCParams(chainIndex);
 

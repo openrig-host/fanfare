@@ -180,6 +180,13 @@ public:
 
   const std::vector<PresetEntry> &getPresetCatalog() const { return catalog; }
 
+  static std::vector<juce::String> factoryPresetNames() {
+    std::vector<juce::String> out;
+    for (const char *n : kFactoryPresetNames)
+      out.emplace_back(n);
+    return out;
+  }
+
   void refreshPresetCatalog() {
     catalog.clear();
     auto dir = userPresetDir();

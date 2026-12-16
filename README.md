@@ -14,7 +14,7 @@ A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI
 
 <br/>
 
-![Fanfare v2.0 Pre Live Mixer Interface](docs/fanfare_v2_console.jpg)
+![Fanfare v2.0.1 Live Mixer Interface](docs/fanfare_v2_console.jpg)
 
 </div>
 
@@ -98,17 +98,21 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 
 ---
 
-## What's New in v2.0 Pre: Quadra Workstation, Stage Setups & Scale Harmony / Chord Trigger
+## What's New in v2.0.1: Fanfare Sounds, Quadra Crossfade, Poloshirt FM Overhaul & Gig Notepad Practice
 
-![Quadra 4-Part Performance View with Fanfare Grand](docs/quadra_perform_v2.jpg)
+![Fanfare Sounds Unified 5-Engine Browser](docs/fanfare_sounds_v2.jpg)
+
+![Quadra 4-Part Performance View](docs/quadra_perform_v2.jpg)
 
 ![Stage Setups Hardware Aliasing and ASIO Routing](docs/stage_setups_v2.jpg)
 
-- **Quadra 4-Part Multi-Timbral Workstation & Free Commercial-Safe Sound Library:** Layer, split, pan, and shape up to 4 SF2/SFZ parts simultaneously (inspired by classic Roland S-330/JV-5080 racks) with shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, draggable 3-band EQ, Edit-screen per-part peak meters, and a unified **All Core Sounds (Grouped by Type)** preset picker. Includes an optional 2-pack commercial-safe Sound Library download (~2 GB: Chateau Grand, 6-layer Salamander C5, jRhodes3d, No Budget Orchestra strings/brass/winds/timpani, GeneralUser GS accordions & synth strings, amp-ready guitars) plus **35 hand-voiced bundled presets** and an optional toggle for archived Vintage Roland S-Series disks.
-- **Stage Setups (`Rig → Stage Setups...`):** Map channel strips to logical hardware roles (up to **31 simultaneous MIDI keyboards & controllers**) with one-tap `Learn`, a live MIDI monitor bar, per-device Transpose (stuck-note-safe), channel remap, velocity curve, Sustain Pedal Polarity Inversion, and **ASIO + FOH/IEM routing capture** per setup.
-- **Scale Harmony & Chord Trigger (`MIDI → CHORD MAP...`):** Interactive 4-octave visual harmonizer with diatonic Scale Harmony, live keyboard chord recording, Quick-Fill triads/7ths, third-party **Ripchord `.rpc`** import, and exact stage presets (`AFRICA: PART 1`, `AFRICA: PART 2`, `PLAY IN C SPLIT`).
-- **Console Polish & 78 Controller Templates:** Vertical **Console Scribble Tape** beside every fader (auto-sized Sharpie lettering; double-click to rename), **4 Aux Returns** in a 2x2 grid, cleaner default strip view, refreshed dark-studio modal headers, and new templates for **M-VAVE SMK-25** and **M-VAVE SMC-Mixer**.
-- **2.0 Pre Feedback Welcome:** Help us squash bugs before final 2.0 via **Help → Send Feedback** inside Fanfare or drop ideas in **[GitHub Discussions](https://github.com/openrig-host/fanfare/discussions)**.
+- **Fanfare Sounds (Unified 5-Engine Browser):** Browse curated stage patches across **Quadra**, **Doo-B**, **HotelBar**, **Hairspray**, and **Poloshirt FM** plus your own user presets from a single categorized browser — with empty-slot safety so you never accidentally overwrite a VST strip.
+- **Quadra 4-Part Multi-Timbral Workstation & Seamless Crossfading:** Background bank staging with click-free 160 ms crossfading and dropped-layer fade-out so held notes keep ringing cleanly during patch changes. Includes an optional ~2 GB commercial-safe Sound Library download plus **36 bundled starter patches** (including the new 4-part **Fantasia Quadra Pad**).
+- **Poloshirt FM Redesign:** New **PLAY** mode with categories, search, origin filters (`DX7 / DX100 / TX81Z / USER / SYX`), and 8 live stage macros, plus a clean **EDIT** view with visual operator strips (draggable level bars), draggable envelopes, and a clickable algorithm diagram.
+- **Gig Notepad Practice & Tablet HUD PDF Charts:** Per-song PDF chart viewer with **Dark-Stage Night Mode**, MIDI pedal/pad page turns, **A-B Practice Loop**, **75%/85%/100% Key-Lock slow-down**, and responsive **Tablet Stage HUD PDF mirroring** over Wi-Fi (PR #16, thanks to `scottanious`!).
+- **5-Format FOH Recorder, Live MP3 Strip Labels & Sparkle macOS Updates:** Record straight off the FOH bus to **16/24-bit WAV, 16-bit FLAC, or 192/320 kbps MP3**; cued/playing MP3 track titles now appear directly on console strip scribble tape; and signed & notarized macOS Universal builds include **Sparkle** auto-updates (PR #15, thanks to `scottanious`!).
+- **Stage Setups (`Rig → Stage Setups...`) & Scale Harmony / Chord Trigger (`MIDI → CHORD MAP...`):** Logical hardware roles for up to 31 MIDI controllers, per-device transpose/sustain invert, ASIO + FOH/IEM routing capture, diatonic Scale Harmony, and Ripchord `.rpc` Chord Trigger import.
+- **Feedback & Community:** Report bugs or suggest stage features via **Help → Send Feedback** inside Fanfare or in **[GitHub Discussions](https://github.com/openrig-host/fanfare/discussions)**.
 
 ---
 

@@ -166,32 +166,12 @@ public:
     nextBtn.setTooltip("Next patch");
     addAndMakeVisible(nextBtn);
 
-    syxBtn.setButtonText("SYX");
-    syxBtn.setColour(juce::TextButton::buttonColourId,
-                     ThemeManager::get(Theme::Role::accentDim).darker(0.35f));
-    syxBtn.setTooltip("Import external .syx banks/voices or export current patch as .syx");
-    addAndMakeVisible(syxBtn);
-
-    compareBtn.setButtonText("CMP");
-    compareBtn.setClickingTogglesState(true);
-    compareBtn.setColour(juce::TextButton::buttonOnColourId,
-                         ThemeManager::get(Theme::Role::warn));
-    compareBtn.setTooltip("Temporarily audition the unedited preset before your tweaks");
-    addAndMakeVisible(compareBtn);
-
-    initBtn.setButtonText("INIT");
-    initBtn.setTooltip("Reset current voice to clean DX7 Init Voice");
-    addAndMakeVisible(initBtn);
-
-    saveBtn.setButtonText("SAVE");
-    saveBtn.setTooltip("Save current patch as a user preset");
-    addAndMakeVisible(saveBtn);
-
-    delBtn.setButtonText("DEL");
-    delBtn.setColour(juce::TextButton::buttonColourId,
-                     ThemeManager::get(Theme::Role::danger).darker(0.35f));
-    delBtn.setTooltip("Delete the active user preset");
-    addAndMakeVisible(delBtn);
+    patchBtn.setButtonText("PATCH");
+    patchBtn.setColour(juce::TextButton::buttonOnColourId,
+                       ThemeManager::get(Theme::Role::warn));
+    patchBtn.setTooltip("Patch menu: compare with the original, init, save, delete, "
+                        "and import or export .syx files");
+    addAndMakeVisible(patchBtn);
 
     midiBtn.setButtonText("MIDI");
     midiBtn.setColour(juce::TextButton::textColourOffId,
@@ -302,12 +282,7 @@ public:
     b.removeFromRight(3);
     midiBtn.setBounds(b.removeFromRight(46).reduced(1, 3));
     b.removeFromRight(3);
-    delBtn.setBounds(b.removeFromRight(36).reduced(1, 3));
-    saveBtn.setBounds(b.removeFromRight(44).reduced(1, 3));
-    initBtn.setBounds(b.removeFromRight(40).reduced(1, 3));
-    compareBtn.setBounds(b.removeFromRight(42).reduced(1, 3));
-    b.removeFromRight(3);
-    syxBtn.setBounds(b.removeFromRight(42).reduced(1, 3));
+    patchBtn.setBounds(b.removeFromRight(60).reduced(1, 3));
     b.removeFromRight(3);
     nextBtn.setBounds(b.removeFromRight(25).reduced(1, 3));
     prevBtn.setBounds(b.removeFromRight(25).reduced(1, 3));
@@ -318,8 +293,8 @@ public:
 
   juce::TextButton enableBtn;
   FmPatchLcd lcd;
-  juce::TextButton prevBtn, nextBtn, syxBtn, compareBtn, initBtn, saveBtn,
-      delBtn, midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
+  juce::TextButton prevBtn, nextBtn, patchBtn, midiBtn, opacityBtn, minBtn,
+      popOutBtn, closeBtn;
 
 private:
   FmSynthProcessor &proc;

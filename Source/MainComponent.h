@@ -53,6 +53,7 @@
 #include "PluginManagerOverlay.h"
 #include "PluginPickerOverlay.h"
 #include "SoundLibrary/SoundLibraryBrowser.h"
+#include "Sounds/ui/SoundsBrowser.h"
 #include "SoundLibrary/SoundLibraryCloudWindow.h"
 #include "BackupKeyboardMap.h"
 #include "StageSetupManager.h"
@@ -292,6 +293,7 @@ private:
   std::unique_ptr<B3OrganComponent> b3Overlay;
   std::unique_ptr<EpPianoComponent> epOverlay;
   std::unique_ptr<SoundFontComponent> soundFontOverlay;
+  std::unique_ptr<Fanfare::Sounds::Ui::SoundsBrowser> soundsOverlay;
   std::unique_ptr<Fanfare::PedalboardComponent> pedalboardOverlay;
   juce::OwnedArray<Fanfare::FloatingInstrumentWindow> floatingInstrumentWindows;
 

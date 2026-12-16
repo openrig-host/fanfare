@@ -5,6 +5,7 @@
 #include "SoundLibrary/SoundLibraryArtwork.h"
 #include "SoundLibrary/SoundLibraryDownloader.h"
 #include "SoundLibrary/SoundLibraryImport.h"
+#include "FanfareThumbsBinaryData.h"
 
 #include <algorithm>
 #include <cmath>
@@ -29,6 +30,15 @@ constexpr int kViewToggleLocalWidth = 108;
 constexpr int kViewToggleCloudWidth = 146;
 constexpr int kViewToggleQueueWidth = 108;
 constexpr int kViewToggleHeight = 26;
+
+const juce::Image& quadraCrowdBackdrop() {
+    static juce::Image cached;
+    if (!cached.isValid()) {
+        cached = juce::ImageFileFormat::loadFrom(FanfareThumbsData::quadra_crowd_backdrop_jpg,
+                                                 static_cast<size_t>(FanfareThumbsData::quadra_crowd_backdrop_jpgSize));
+    }
+    return cached;
+}
 inline bool showRolandCloudCatalog() {
     return AppSettings::getInstance().getBool("showRolandCloudCatalog", false);
 }
@@ -1686,6 +1696,32 @@ void SoundLibraryBrowser::paint(juce::Graphics& g) {
         paintEmbeddedTopBar(g);
     else
         paintHeader(g);
+
+    if (!showingQueueView && ThemeManager::getInstance().active().dark) {
+        const auto vpArea = viewport.getBounds();
+        const auto& crowd = quadraCrowdBackdrop();
+        if (!vpArea.isEmpty() && crowd.isValid()) {
+            juce::Graphics::ScopedSaveState ss(g);
+            g.reduceClipRegion(vpArea);
+            const auto vpF = vpArea.toFloat();
+            g.setOpacity(0.22f);
+            g.drawImage(crowd, vpF,
+                        juce::RectanglePlacement::fillDestination | juce::RectanglePlacement::yBottom);
+            g.setOpacity(1.0f);
+            const auto basePanel = ThemeManager::get(Theme::Role::panel);
+            juce::ColourGradient topFade(basePanel.withAlpha(0.95f), vpF.getCentreX(), vpF.getY(),
+                                         basePanel.withAlpha(0.28f), vpF.getCentreX(),
+                                         vpF.getY() + vpF.getHeight() * 0.56f, false);
+            g.setGradientFill(topFade);
+            g.fillRect(vpF);
+            juce::ColourGradient bottomVignette(juce::Colours::transparentBlack, vpF.getCentreX(),
+                                                vpF.getY() + vpF.getHeight() * 0.68f,
+                                                basePanel.withAlpha(0.84f), vpF.getCentreX(),
+                                                vpF.getBottom(), false);
+            g.setGradientFill(bottomVignette);
+            g.fillRect(vpF);
+        }
+    }
 
     if (mode == Mode::CloudCatalog && !cloudBannerBounds.isEmpty()) {
         const auto accent = ThemeManager::get(Theme::Role::accent);

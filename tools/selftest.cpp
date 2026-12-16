@@ -34,6 +34,9 @@
 #include "LushReverb.h"
 #include "PedalboardProcessor.h"
 #include "Synth/Fm/FmSynthProcessor.h"
+#include "Synth/Fm/FmMacros.h"
+#include "Sounds/EnginePresetSources.h"
+#include "Sounds/SoundLoader.h"
 #include "Synth/SoundFont/SoundFontEngine.h"
 #include "Synth/SoundFont/SoundFontProcessor.h"
 #include "YoutubeDownloadManager.h"
@@ -3624,6 +3627,123 @@ void runSoundFontSlotTests(CheckFn&& check) {
         check(c3.size() == 2 && c3[0] == 42 && c3[1] == 47 &&
               c2.size() == 2 && c2[0] == 66 && c2[1] == 71,
               "Africa Play in C Split exact preset matches legacy africaMode == 3");
+    }
+
+    {
+        using namespace FanfareFm;
+        constexpr int kOps = 6;
+        constexpr int kAlg = 0;
+        FmPatch base;
+        initPatch(base);
+        for (int e = 0; e < kOps; ++e) {
+            const int off = FmVoice::opOffset(e, kOps);
+            base.d[off + Macros::kOutputLevelByte] = 60;
+            base.d[off + Macros::kRate1Byte] = 50;
+            base.d[off + Macros::kRate4Byte] = 50;
+        }
+
+        FmPatch live = base;
+        live.d[135] = 5;
+        Macros::RelativeMacros m;
+        m.brightness = 1.0f;
+        m.attack = 0.0f;
+        Macros::applyRelative(base, live, kOps, kAlg, m);
+
+        bool modsBrightened = true, carriersUntouched = true, attackSlowed = true,
+             releaseUntouched = true;
+        for (int e = 0; e < kOps; ++e) {
+            const int off = FmVoice::opOffset(e, kOps);
+            const int level = live.d[off + Macros::kOutputLevelByte];
+            if (Macros::isCarrierOp(kOps, kAlg, e))
+                carriersUntouched = carriersUntouched && level == 60;
+            else
+                modsBrightened = modsBrightened && level == 60 + Macros::kBrightnessRange;
+            attackSlowed = attackSlowed &&
+                           live.d[off + Macros::kRate1Byte] == 50 - Macros::kAttackRange;
+            releaseUntouched = releaseUntouched && live.d[off + Macros::kRate4Byte] == 50;
+        }
+        check(modsBrightened && carriersUntouched,
+              "FM macros: Brightness raises modulator levels and leaves carriers alone");
+        check(attackSlowed && releaseUntouched,
+              "FM macros: Attack shifts every R1 and Release stays at centre");
+        check(live.d[135] == 5,
+              "FM macros: relative macros never overwrite unrelated patch bytes");
+
+        Macros::RelativeMacros centred;
+        FmPatch roundTrip = live;
+        Macros::applyRelative(base, roundTrip, kOps, kAlg, centred);
+        bool restored = true;
+        for (int e = 0; e < kOps; ++e) {
+            const int off = FmVoice::opOffset(e, kOps);
+            restored = restored && roundTrip.d[off + Macros::kOutputLevelByte] == 60 &&
+                       roundTrip.d[off + Macros::kRate1Byte] == 50;
+        }
+        check(restored, "FM macros: returning to centre restores the original patch values");
+    }
+
+    {
+        using namespace Fanfare::Sounds;
+        const auto libRoot = Fanfare::SoundLibraryStore::getInstance().libraryRoot();
+        const auto all = collectAllSounds(libRoot);
+        check(!all.empty(), "Fanfare Sounds: collectAllSounds populates built-in catalog");
+
+        int matchedCurated = 0;
+        for (const auto &e : all)
+            if (e.isCurated)
+                ++matchedCurated;
+        check(matchedCurated == static_cast<int>(curatedPicks().size()),
+              "Fanfare Sounds: every curated pick resolves to a real preset");
+
+        auto findSound = [&](EngineKind eng, const juce::String &name) -> const SoundEntry * {
+            for (const auto &e : all)
+                if (e.engine == eng && e.presetName.equalsIgnoreCase(name))
+                    return &e;
+            return nullptr;
+        };
+
+        const auto *harmosolo = findSound(EngineKind::Poloshirt, "Harmosolo");
+        const auto *vibeCoda = findSound(EngineKind::DooB, "vibe coda");
+        const auto *markOne = findSound(EngineKind::HotelBar, "Mark I Stage");
+        const auto *jumpBrass = findSound(EngineKind::Hairspray, "Jump 1984 Brass");
+        check(harmosolo != nullptr && harmosolo->isCurated &&
+                  vibeCoda != nullptr && markOne != nullptr && jumpBrass != nullptr,
+              "Fanfare Sounds: Harmosolo, vibe coda, Mark I Stage & Jump 1984 Brass are present");
+
+        auto testSlot = std::make_unique<RackSlot>("Test Strip");
+        juce::String msg;
+        check(canLoadIntoSlot(*testSlot, 0), "Fanfare Sounds: empty slot allows loading");
+
+        const auto r1 = loadSoundIntoSlot(*testSlot, 0, *harmosolo, libRoot, msg);
+        check(r1 == LoadResult::Loaded && testSlot->isChainSlotFm(0) &&
+                  testSlot->isChainSlotFromSounds(0) &&
+                  testSlot->getFmSynth(0).getCurrentPresetName().equalsIgnoreCase("Harmosolo"),
+              "Fanfare Sounds: loads Harmosolo into empty slot and marks fromSounds");
+
+        const auto r2 = loadSoundIntoSlot(*testSlot, 0, *vibeCoda, libRoot, msg);
+        check(r2 == LoadResult::Loaded && testSlot->isChainSlotB3(0) &&
+                  !testSlot->isChainSlotFm(0) && testSlot->isChainSlotFromSounds(0),
+              "Fanfare Sounds: swaps in place when slot came from Sounds");
+
+        // Manually configured slot (fromSounds = false) must be protected
+        testSlot->setChainSlotFromSounds(0, false);
+        const auto r3 = loadSoundIntoSlot(*testSlot, 0, *markOne, libRoot, msg);
+        check(r3 == LoadResult::BlockedOccupied && testSlot->isChainSlotB3(0) &&
+                  !testSlot->isChainSlotEp(0),
+              "Fanfare Sounds: refuses to overwrite a manually configured slot");
+
+        // Round-trip fromSounds through RigSerializer
+        Fanfare::Song song;
+        Fanfare::SongSlot ss;
+        Fanfare::PluginState ps;
+        ps.isFm = true;
+        ps.fromSounds = true;
+        ss.chain.push_back(ps);
+        song.slots.push_back(ss);
+        Fanfare::Song reparsed;
+        check(Fanfare::RigSerializer::varToSong(Fanfare::RigSerializer::songToVar(song), reparsed) &&
+                  !reparsed.slots.empty() && !reparsed.slots[0].chain.empty() &&
+                  reparsed.slots[0].chain[0].fromSounds,
+              "Fanfare Sounds: fromSounds tag round-trips through RigSerializer");
     }
 }
 
