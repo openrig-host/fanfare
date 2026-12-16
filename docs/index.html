@@ -938,7 +938,7 @@
 					<div class="hero-audition">
 						<div class="hero-audition-head">
 							<span><span class="dot-live"></span>&nbsp;&nbsp;ZERO EXTERNAL VSTS</span>
-							<span>24-BIT FOH RECORDER</span>
+							<span>WAV / FLAC / MP3 FOH RECORDER</span>
 						</div>
 						<div class="hero-chips">
 							<button type="button" class="chip-row" data-track="quadra-fanfare-grand" data-src="audio/quadra-fanfare-grand.mp3">
@@ -1045,7 +1045,7 @@
 					<div class="m-cell">
 						<div class="m-tag">03 · Ready Out of the Box</div>
 						<h3 class="h3">Five serious onboard instruments.</h3>
-						<p>Quadra 4-part workstation (+ optional 2 GB commercial-safe library &amp; 35 presets), Doo-B B3 Organ, HotelBar Rhodes &amp; Wurli, Hairspray Analog/Wavetable, and Poloshirt FM.</p>
+						<p>Unified <strong>Fanfare Sounds</strong> browser across all 5 engines: Quadra 4-part workstation (+ optional 2 GB library &amp; 36 presets), Doo-B B3 Organ, HotelBar Rhodes &amp; Wurli, Hairspray Analog/Wavetable, and Poloshirt FM.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag">04 · Hardware Freedom</div>
@@ -1082,8 +1082,8 @@
 				<div class="inst-shell">
 					<div class="inst-list" role="tablist" aria-label="Built-in instruments">
 						<button type="button" class="inst-btn active" data-inst="0">
-							<div class="inst-btn-title"><span>Quadra Workstation</span><span class="inst-btn-badge">NEW v2.0</span></div>
-							<div class="inst-btn-sub">4-Part SF2/SFZ Rack &middot; 35 Presets</div>
+							<div class="inst-btn-title"><span>Quadra Workstation</span><span class="inst-btn-badge">CROSSFADE</span></div>
+							<div class="inst-btn-sub">4-Part SF2/SFZ Rack &middot; 36 Presets</div>
 						</button>
 						<button type="button" class="inst-btn" data-inst="1">
 							<div class="inst-btn-title"><span>Doo-B Organ</span><span class="inst-btn-badge">B3 + 122</span></div>
@@ -1109,7 +1109,7 @@
 						</div>
 						<div class="inst-stage-meta">
 							<h3 id="inst-title">Quadra 4-Part Workstation</h3>
-							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 35 bundled presets.</p>
+							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.</p>
 							<div class="inst-audio-row" id="inst-audio-row"></div>
 						</div>
 					</div>
@@ -1356,7 +1356,8 @@
 					</p>
 
 					<div class="download-actions">
-						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">Download v2.0.1 (GitHub)</a>
+						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/tag/v2.0.1" target="_blank" rel="noopener">Download v2.0.1 (GitHub)</a>
+						<a class="btn btn-ghost btn-lg" href="downloads/Fanfare-2.0.1-x64.msi">Windows Installer (.msi)</a>
 						<a class="btn btn-ghost btn-lg" href="https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&amp;gl=CA" target="_blank" rel="noopener">Microsoft Store (Signed)</a>
 						<a class="btn btn-ghost btn-lg" href="manual.html">Stage Survival Manual</a>
 					</div>
@@ -1374,12 +1375,12 @@
 							<tr>
 								<td>Windows 10 / 11 (x64)</td>
 								<td>ASIO &amp; WASAPI &middot; VST3, VST2, CLAP, LV2</td>
-								<td><code>.msi</code> installer, portable <code>.exe</code> / <code>.zip</code>, Microsoft Store</td>
+								<td><a href="downloads/Fanfare-2.0.1-x64.msi" style="color:var(--accent); text-decoration:underline;"><code>Fanfare-2.0.1-x64.msi</code></a>, portable <code>.exe</code> / <code>.zip</code>, Microsoft Store</td>
 							</tr>
 							<tr>
 								<td>macOS Universal (Apple Silicon + Intel)</td>
 								<td>CoreAudio &middot; VST3, VST2, CLAP, LV2, AU</td>
-								<td>Universal <code>Fanfare.app</code> (<code>arm64</code> + <code>x86_64</code>, Signed &amp; Notarized)</td>
+								<td>Universal <code>Fanfare.app</code> (<code>arm64</code> + <code>x86_64</code>, Signed &amp; Notarized + Sparkle)</td>
 							</tr>
 							<tr>
 								<td>Quadra Sound Library (Optional)</td>
@@ -1536,7 +1537,7 @@
 			{
 				title: "Quadra 4-Part Workstation",
 				img: "quadra_perform_v2.jpg",
-				desc: "Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 35 bundled presets.",
+				desc: "Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.",
 				tracks: [
 					{ id: "quadra-fanfare-grand", src: "audio/quadra-fanfare-grand.mp3", label: "Fanfare Grand (0:24)" },
 					{ id: "quadra-big-band-horns", src: "audio/quadra-big-band-horns.mp3", label: "Big Band Horns (0:05)" },
@@ -1574,7 +1575,7 @@
 			{
 				title: "Poloshirt FM (32-Voice 6-Op / 4-Op FM Synthesizer)",
 				img: "coplandx_fm_synth.jpg",
-				desc: "Five hardware FM topologies (6-op DX7, 4-op DX21/DX100, 8-waveform TX81Z, plus Dual Layer modes) paired with 558 categorized presets, BBD Chorus, Stereo Delay, and LushReverb.",
+				desc: "Five hardware FM topologies (6-op DX7, 4-op DX21/DX100, 8-waveform TX81Z, plus Dual Layer modes) with redesigned PLAY mode (categories, search, 8 live stage macros) and EDIT view (visual operator strips, draggable envelopes, clickable algorithm diagram), 558+ categorized presets, BBD Chorus, Stereo Delay, and LushReverb.",
 				tracks: [
 					{ id: "poloshirt-fm-dx7-piano", src: "audio/poloshirt-fm-dx7-piano.mp3", label: "DX-7 Piano (0:22)" }
 				]
