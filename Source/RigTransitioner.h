@@ -138,13 +138,15 @@ public:
             logToFile("TRACE: RigTransitioner freshBuild=true detected. Unloading all current plugins before build.");
             postProgress(st, "Unloading previous rig (Clean Slate)...");
             eng.clearStagingCache();
-            eng.clearPreloadedCache();
+            eng.discardPreloadedCache();
 
             auto clearDone = std::make_shared<juce::WaitableEvent>();
             juce::MessageManager::getInstance()->callAsync([st, clearDone]() {
                 if (st->alive->load(std::memory_order_acquire) &&
-                    (!st->engineAlive || st->engineAlive->load(std::memory_order_acquire)))
+                    (!st->engineAlive || st->engineAlive->load(std::memory_order_acquire))) {
+                    st->engine->releaseDiscardedPreloadPlugins();
                     st->engine->clearAllRacks();
+                }
                 clearDone->signal();
             });
             bool cleared = false;

@@ -8,7 +8,7 @@ You finish the second song in a set, then open a request from the Library. The f
 
 ## Current behavior and migration starting point
 
-[Setlist navigation and preload](../current/song/setlist-and-preload.md) describes adjacent-row Next and the skip-and-wrap preload scan. First reproduce the difference among desktop Next, Tablet Next and Next Up. Choose the missing-row, end-of-list and direct-recall rules in D2 before changing what Next does.
+Desktop Next, Tablet Next, Next Up and preload currently share the next row. Verify how each reports a missing file and the end of the set. Rehearse direct recall before changing the navigation rules in D2. [Setlist navigation and preload](../current/song/setlist-and-preload.md)
 
 ## Proposed rules
 

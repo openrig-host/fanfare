@@ -33,8 +33,14 @@ void writeMidiInputDevicesProp(juce::DynamicObject& obj, const juce::StringArray
 }
 } // namespace
 
-FanfareEngine::FanfareEngine() 
+FanfareEngine::FanfareEngine()
+    : FanfareEngine(juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
+                        .getChildFile("Fanfare").getChildFile("plugin_desc_cache.xml")) {}
+
+FanfareEngine::FanfareEngine(const juce::File &descriptionCacheFile)
+    : pluginDescriptionCacheFile(descriptionCacheFile)
 {
+    auto &formatManager = getFormatManager();
 #ifdef _WIN32
     avrtModule = LoadLibraryA("avrt.dll");
     if (avrtModule != nullptr) {
@@ -221,13 +227,19 @@ void FanfareEngine::setDspWorkerAffinityMask(int workerIdx, uintptr_t mask) noex
 
   
 
-void FanfareEngine::applyBackgroundThreadTuning() const noexcept 
+void FanfareEngine::applyBackgroundThreadTuning() const noexcept
+{
+    applyBackgroundThreadTuning(backgroundAffinityMask.load(std::memory_order_acquire));
+  }
+
+void FanfareEngine::applyBackgroundThreadTuning(uintptr_t affinityMask) noexcept
 {
 #ifdef _WIN32
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
-    const DWORD_PTR bgMask = backgroundAffinityMask.load(std::memory_order_acquire);
-    if (bgMask != 0)
-      SetThreadAffinityMask(GetCurrentThread(), bgMask);
+    if (affinityMask != 0)
+      SetThreadAffinityMask(GetCurrentThread(), affinityMask);
+#else
+    juce::ignoreUnused(affinityMask);
 #endif
   }
 
@@ -846,9 +858,9 @@ void FanfareEngine::scanForPlugins(bool quickScan)
 #if JUCE_PLUGINHOST_AU
       if (alive->load()) {
         juce::AudioPluginFormat *auFormat = nullptr;
-        for (int i = 0; i < formatManager.getNumFormats(); ++i) {
-          if (formatManager.getFormat(i)->getName() == "AudioUnit") {
-            auFormat = formatManager.getFormat(i);
+        for (int i = 0; i < pluginFormats->manager.getNumFormats(); ++i) {
+          if (pluginFormats->manager.getFormat(i)->getName() == "AudioUnit") {
+            auFormat = pluginFormats->manager.getFormat(i);
             break;
           }
         }
@@ -869,9 +881,9 @@ void FanfareEngine::scanForPlugins(bool quickScan)
 #if JUCE_PLUGINHOST_LV2
       if (alive->load()) {
         juce::AudioPluginFormat *lv2Format = nullptr;
-        for (int i = 0; i < formatManager.getNumFormats(); ++i) {
-          if (formatManager.getFormat(i)->getName() == "LV2") {
-            lv2Format = formatManager.getFormat(i);
+        for (int i = 0; i < pluginFormats->manager.getNumFormats(); ++i) {
+          if (pluginFormats->manager.getFormat(i)->getName() == "LV2") {
+            lv2Format = pluginFormats->manager.getFormat(i);
             break;
           }
         }
@@ -900,7 +912,7 @@ void FanfareEngine::scanForPlugins(bool quickScan)
           vst2Paths.addIfNotAlreadyThere(d);
         for (const auto &d : getCustomPluginDirectories())
           vst2Paths.addIfNotAlreadyThere(d);
-        collectPluginsForFormat(findFormatByName(formatManager, "VST"), vst2Paths,
+        collectPluginsForFormat(findFormatByName(pluginFormats->manager, "VST"), vst2Paths,
                                 "(VST2)", foundPlugins, scannedDescs, scanQuarantined, alive,
                                 knownPtr);
       }
@@ -914,7 +926,7 @@ void FanfareEngine::scanForPlugins(bool quickScan)
           clapPaths.addIfNotAlreadyThere(d);
         for (const auto &d : getCustomPluginDirectories())
           clapPaths.addIfNotAlreadyThere(d);
-        collectPluginsForFormat(findFormatByName(formatManager, "CLAP"), clapPaths,
+        collectPluginsForFormat(findFormatByName(pluginFormats->manager, "CLAP"), clapPaths,
                                 "(CLAP)", foundPlugins, scannedDescs, scanQuarantined, alive,
                                 knownPtr);
       }
@@ -1337,8 +1349,8 @@ void FanfareEngine::loadPluginList()
           appendUniquePluginInfo(availablePlugins, p);
       }
 #if JUCE_PLUGINHOST_AU
-      for (int i = 0; i < formatManager.getNumFormats(); ++i) {
-        auto *fmt = formatManager.getFormat(i);
+      for (int i = 0; i < pluginFormats->manager.getNumFormats(); ++i) {
+        auto *fmt = pluginFormats->manager.getFormat(i);
         if (fmt != nullptr && fmt->getName() == "AudioUnit") {
           const juce::StringArray auIds = fmt->searchPathsForPlugins({}, true, false);
           for (const auto &id : auIds) {
@@ -3376,6 +3388,7 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
 
 juce::AudioPluginFormat *FanfareEngine::findVst3Format() 
 {
+    auto &formatManager = getFormatManager();
     for (int i = 0; i < formatManager.getNumFormats(); ++i) {
       if (formatManager.getFormat(i)->getName() == "VST3")
         return formatManager.getFormat(i);
@@ -3385,6 +3398,7 @@ juce::AudioPluginFormat *FanfareEngine::findVst3Format()
 
 juce::AudioPluginFormat *FanfareEngine::findFormatForPath(const juce::String &rawPath)
 {
+    auto &formatManager = getFormatManager();
     const juce::String identifier = rawPath.trim();
     // "<path>#<id>" identifiers address one plugin inside a multi-plugin binary;
     // the file half is what the formats match against.
@@ -3515,7 +3529,13 @@ juce::String FanfareEngine::resolvePluginPathForCurrentPlatform(const juce::Stri
 
   
 
-void FanfareEngine::configureStereoLayout(juce::AudioProcessor *processor) 
+void FanfareEngine::configureStereoLayout(juce::AudioProcessor *processor)
+{
+    configureStereoLayout(processor, currentSampleRate, currentBlockSize);
+  }
+
+void FanfareEngine::configureStereoLayout(juce::AudioProcessor *processor,
+                                          double sampleRate, int blockSize)
 {
     if (processor == nullptr)
       return;
@@ -3600,7 +3620,7 @@ void FanfareEngine::configureStereoLayout(juce::AudioProcessor *processor)
         plugin != nullptr && plugin->getPluginDescription().pluginFormatName == "AudioUnit") {
       // The negotiated layout may require side buses. setPlayConfigDetails
       // would try to disable them again.
-      processor->setRateAndBufferSizeDetails(currentSampleRate, currentBlockSize);
+      processor->setRateAndBufferSizeDetails(sampleRate, blockSize);
       return;
     }
 #endif
@@ -3608,7 +3628,7 @@ void FanfareEngine::configureStereoLayout(juce::AudioProcessor *processor)
     // Explicitly set processing details to match valid layout
     processor->setPlayConfigDetails(processor->getTotalNumInputChannels(),
                                     processor->getTotalNumOutputChannels(),
-                                    currentSampleRate, currentBlockSize);
+                                    sampleRate, blockSize);
   }
 
 
@@ -3959,9 +3979,7 @@ void FanfareEngine::loadPluginDescCacheFromDiskLocked() {
     return;
   pluginDescCacheLoaded = true;
 
-  auto file = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-                  .getChildFile("Fanfare")
-                  .getChildFile("plugin_desc_cache.xml");
+  const auto &file = pluginDescriptionCacheFile;
   if (!file.existsAsFile())
     return;
 
@@ -3980,9 +3998,7 @@ void FanfareEngine::loadPluginDescCacheFromDiskLocked() {
 }
 
 void FanfareEngine::savePluginDescCacheToDiskLocked() {
-  auto file = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-                  .getChildFile("Fanfare")
-                  .getChildFile("plugin_desc_cache.xml");
+  const auto &file = pluginDescriptionCacheFile;
   if (!file.getParentDirectory().exists())
     file.getParentDirectory().createDirectory();
 
@@ -4001,7 +4017,8 @@ void FanfareEngine::savePluginDescCacheToDiskLocked() {
 
 bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
                                                  juce::PluginDescription &outDesc,
-                                                 juce::String &outError) 
+                                                 juce::String &outError,
+                                                 const std::function<bool()> &cancelPreload)
 {
     const juce::String path = resolvePluginPathForCurrentPlatform(rawPath);
     {
@@ -4033,7 +4050,7 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
     juce::OwnedArray<juce::PluginDescription> descriptions;
     const auto oopScan = Fanfare::OutOfProcessPluginScanner::scanIdentifier(
         pluginFormat->getName(), path,
-        Fanfare::OutOfProcessPluginScanner::kDefaultTimeoutMs, engineAlive);
+        Fanfare::OutOfProcessPluginScanner::kDefaultTimeoutMs, engineAlive, {}, cancelPreload);
 
     if (oopScan.outcome == Fanfare::OutOfProcessPluginScanner::Outcome::Crashed ||
         oopScan.outcome == Fanfare::OutOfProcessPluginScanner::Outcome::TimedOut) {
@@ -4060,8 +4077,15 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
       for (const auto &d : oopScan.descriptions)
         descriptions.add(new juce::PluginDescription(d));
     } else {
+      // Leave an in-process probe to foreground load. Unlike the scanner
+      // process, it can get stuck in vendor code while preload is draining.
+      if (cancelPreload) {
+        outError = oopScan.errorMessage;
+        return false;
+      }
+
       // LaunchFailed fallback: probe in-process if child spawning is unavailable.
-      std::unique_lock<std::timed_mutex> fmLock(formatManagerMutex,
+      std::unique_lock<std::timed_mutex> fmLock(pluginFormats->mutex,
                                                 std::defer_lock);
       if (!fmLock.try_lock_for(std::chrono::seconds(45))) {
         outError = "Plugin format manager busy";
@@ -4160,7 +4184,7 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
         Fanfare::PluginQuarantine::ScopedLoadPedal loadPedal(
             ctx->desc.fileOrIdentifier, ctx->desc.name);
         std::unique_lock<std::timed_mutex> fmLock(
-            ctx->engine->formatManagerMutex, std::defer_lock);
+            ctx->engine->pluginFormats->mutex, std::defer_lock);
         if (fmLock.try_lock_for(std::chrono::seconds(35))) {
           if (isAlive()) {
             tmp = ctx->engine->getFormatManager().createPluginInstance(
@@ -4179,7 +4203,7 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
               tmpErr = "plugin prepareToPlay faulted/crashed";
               if (ctx->alive && ctx->alive->load(std::memory_order_acquire)) {
                 std::unique_lock<std::timed_mutex> fmLock2(
-                    ctx->engine->formatManagerMutex, std::defer_lock);
+                    ctx->engine->pluginFormats->mutex, std::defer_lock);
                 (void)fmLock2.try_lock_for(std::chrono::seconds(2));
                 tmp.reset();
               } else {
@@ -4196,7 +4220,7 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
         if (tmp) {
           if (ctx->alive && ctx->alive->load(std::memory_order_acquire)) {
             std::unique_lock<std::timed_mutex> fmLock(
-                ctx->engine->formatManagerMutex, std::defer_lock);
+                ctx->engine->pluginFormats->mutex, std::defer_lock);
             (void)fmLock.try_lock_for(std::chrono::seconds(2));
             tmp.reset();
           } else {
@@ -4291,13 +4315,13 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
       Fanfare::PluginQuarantine::ScopedLoadPedal loadPedal(pluginPath, outDesc.name);
       std::unique_ptr<juce::AudioPluginInstance> instance;
       {
-        std::unique_lock<std::timed_mutex> fmLock(formatManagerMutex,
+        std::unique_lock<std::timed_mutex> fmLock(pluginFormats->mutex,
                                                   std::defer_lock);
         if (!fmLock.try_lock_for(std::chrono::seconds(35))) {
           outError = "VST3 format manager busy";
           return nullptr;
         }
-        instance = formatManager.createPluginInstance(outDesc, safeSr, safeBs,
+        instance = pluginFormats->manager.createPluginInstance(outDesc, safeSr, safeBs,
                                                       outError);
       }
       if (!instance)
@@ -4309,7 +4333,7 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
       }, "prepareToPlay (Interactive " + outDesc.name + ")");
       if (!prepOk) {
         outError = "plugin prepareToPlay faulted/crashed";
-        std::unique_lock<std::timed_mutex> fmLock(formatManagerMutex,
+        std::unique_lock<std::timed_mutex> fmLock(pluginFormats->mutex,
                                                   std::defer_lock);
         (void)fmLock.try_lock_for(std::chrono::seconds(2));
         instance.reset();
@@ -4754,13 +4778,20 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
   // thread. Used off-thread by RigBuilder and on-thread as a fallback.
   bool FanfareEngine::buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
-                          juce::String &error) 
+                          juce::String &error)
+{
+    auto build = preparePluginBuild(vt, error);
+    return build && build(out, error, nullptr);
+  }
+
+FanfareEngine::PluginBuildTask FanfareEngine::preparePluginBuild(
+    const juce::var &vt, juce::String &error, const std::function<bool()> &cancelPreload)
 {
     juce::String path = resolvePluginPathForCurrentPlatform(vt.getProperty("path", "").toString());
     juce::String stateBase64 = vt.getProperty("state", "").toString();
     if (path.isEmpty()) {
       error = "empty plugin path";
-      return false;
+      return {};
     }
 
     logToFile("TRACE: buildPluginFromVar started for path: " + path);
@@ -4768,75 +4799,96 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
     if (Fanfare::isPathPoisoned(normalizePath(path)) || isPluginPathQuarantined(path)) {
       error = "Plugin quarantined after prior fault (re-enable in Plugin Manager to retry): " + path;
       logToFile("TRACE: buildPluginFromVar skipped quarantined plugin: " + path);
-      return false;
+      return {};
     }
 
     juce::PluginDescription desc;
-    if (!findPrimaryPluginDescription(path, desc, error)) {
+    if (!findPrimaryPluginDescription(path, desc, error, cancelPreload)) {
       logToFile("TRACE: buildPluginFromVar failed - " + error);
-      return false;
+      return {};
     }
 
-    const double safeSr = currentSampleRate > 0.0 ? currentSampleRate : 48000.0;
-    const int safeBs = currentBlockSize > 0 ? currentBlockSize : 512;
+    return [formats = pluginFormats, path, desc, stateBase64,
+            sampleRate = currentSampleRate, blockSize = currentBlockSize](
+               std::unique_ptr<juce::AudioPluginInstance> &out, juce::String &error,
+               const std::atomic<bool> *abandoned) {
+      const auto cancelled = [abandoned] {
+        return abandoned && abandoned->load(std::memory_order_acquire);
+      };
+      if (cancelled())
+        return false;
 
-    logToFile("TRACE: buildPluginFromVar creating instance for " + desc.name);
-    try {
-      Fanfare::PluginQuarantine::ScopedLoadPedal loadPedal(path, desc.name);
-      pinDllInMemory(path);
-      std::unique_ptr<juce::AudioPluginInstance> instance;
-      {
-        std::unique_lock<std::timed_mutex> fmLock(formatManagerMutex,
-                                                  std::defer_lock);
-        if (!fmLock.try_lock_for(std::chrono::seconds(45))) {
-          error = "VST3 format manager busy";
-          logToFile("TRACE: buildPluginFromVar timed out waiting for formatManagerMutex: " + path);
+      const double safeSr = sampleRate > 0.0 ? sampleRate : 48000.0;
+      const int safeBs = blockSize > 0 ? blockSize : 512;
+
+      logToFile("TRACE: buildPluginFromVar creating instance for " + desc.name);
+      try {
+        Fanfare::PluginQuarantine::ScopedLoadPedal loadPedal(path, desc.name);
+        pinDllInMemory(path);
+        std::unique_ptr<juce::AudioPluginInstance> instance;
+        {
+          std::unique_lock<std::timed_mutex> fmLock(formats->mutex,
+                                                    std::defer_lock);
+          if (!fmLock.try_lock_for(std::chrono::seconds(45))) {
+            error = "VST3 format manager busy";
+            logToFile("TRACE: buildPluginFromVar timed out waiting for format manager mutex: " + path);
+            return false;
+          }
+          if (cancelled())
+            return false;
+          instance = formats->manager.createPluginInstance(desc, safeSr, safeBs, error);
+        }
+        if (!instance) {
+          logToFile("TRACE: buildPluginFromVar failed to create instance: " + error);
           return false;
         }
-        instance = formatManager.createPluginInstance(desc, safeSr, safeBs, error);
-      }
-      if (!instance) {
-        logToFile("TRACE: buildPluginFromVar failed to create instance: " + error);
-        return false;
-      }
 
-      logToFile("TRACE: buildPluginFromVar configuring stereo layout for " + instance->getName());
-      configureStereoLayout(instance.get());
+        if (cancelled())
+          return false;
 
-      logToFile("TRACE: buildPluginFromVar calling prepareToPlay for " + instance->getName());
-      bool prepOk = FanfareLog::safeExecutePluginCall([&]() {
-        instance->prepareToPlay(safeSr, safeBs);
-      }, "prepareToPlay (" + instance->getName() + ")");
-      if (!prepOk) {
-        error = "plugin prepareToPlay faulted/crashed";
-        logToFile("TRACE: buildPluginFromVar prepareToPlay faulted for: " + instance->getName());
-        std::unique_lock<std::timed_mutex> fmLock(formatManagerMutex,
-                                                  std::defer_lock);
-        (void)fmLock.try_lock_for(std::chrono::seconds(5));
-        instance.reset();
-        return false;
-      }
+        logToFile("TRACE: buildPluginFromVar configuring stereo layout for " + instance->getName());
+        configureStereoLayout(instance.get(), sampleRate, blockSize);
+        if (cancelled())
+          return false;
 
-      juce::MemoryBlock blob;
-      blob.fromBase64Encoding(stateBase64);
-      if (blob.getSize() > 0) {
-        logToFile("TRACE: buildPluginFromVar setting state information (" + juce::String(blob.getSize()) + " bytes) for " + instance->getName());
-        bool stateOk = FanfareLog::safeExecutePluginCall([&]() {
-          instance->setStateInformation(blob.getData(), (int)blob.getSize());
-        }, "setStateInformation (" + instance->getName() + ")");
-        if (!stateOk) {
-          logToFile("WARN: setStateInformation faulted for plugin: " + instance->getName() + " - continuing with default state.");
+        logToFile("TRACE: buildPluginFromVar calling prepareToPlay for " + instance->getName());
+        bool prepOk = FanfareLog::safeExecutePluginCall([&]() {
+          instance->prepareToPlay(safeSr, safeBs);
+        }, "prepareToPlay (" + instance->getName() + ")");
+        if (!prepOk) {
+          error = "plugin prepareToPlay faulted/crashed";
+          logToFile("TRACE: buildPluginFromVar prepareToPlay faulted for: " + instance->getName());
+          std::unique_lock<std::timed_mutex> fmLock(formats->mutex,
+                                                    std::defer_lock);
+          (void)fmLock.try_lock_for(std::chrono::seconds(5));
+          instance.reset();
+          return false;
         }
-      }
 
-      logToFile("TRACE: buildPluginFromVar successfully built: " + instance->getName());
-      out = std::move(instance);
-      return true;
-    } catch (...) {
-      error = "plugin threw an exception during build";
-      logToFile("TRACE: buildPluginFromVar caught exception for: " + path);
-      return false;
-    }
+        if (cancelled())
+          return false;
+
+        juce::MemoryBlock blob;
+        blob.fromBase64Encoding(stateBase64);
+        if (blob.getSize() > 0) {
+          logToFile("TRACE: buildPluginFromVar setting state information (" + juce::String(blob.getSize()) + " bytes) for " + instance->getName());
+          bool stateOk = FanfareLog::safeExecutePluginCall([&]() {
+            instance->setStateInformation(blob.getData(), (int)blob.getSize());
+          }, "setStateInformation (" + instance->getName() + ")");
+          if (!stateOk) {
+            logToFile("WARN: setStateInformation faulted for plugin: " + instance->getName() + " - continuing with default state.");
+          }
+        }
+
+        logToFile("TRACE: buildPluginFromVar successfully built: " + instance->getName());
+        out = std::move(instance);
+        return true;
+      } catch (...) {
+        error = "plugin threw an exception during build";
+        logToFile("TRACE: buildPluginFromVar caught exception for: " + path);
+        return false;
+      }
+    };
   }
 
   
@@ -4887,6 +4939,32 @@ bool FanfareEngine::isPluginStateIdentical(const juce::String &key, const juce::
   }
 
   
+
+void FanfareEngine::discardPreloadedPlugin(std::unique_ptr<juce::AudioPluginInstance> inst)
+{
+    if (inst) {
+      juce::ScopedLock sl(stagingLock);
+      discardedPreloadPlugins.push_back(std::move(inst));
+    }
+  }
+
+void FanfareEngine::discardPreloadedCache()
+{
+    juce::ScopedLock sl(stagingLock);
+    for (auto &entry : preloadedPlugins)
+      if (entry.second)
+        discardedPreloadPlugins.push_back(std::move(entry.second));
+    preloadedPlugins.clear();
+  }
+
+void FanfareEngine::releaseDiscardedPreloadPlugins()
+{
+    std::vector<std::unique_ptr<juce::AudioPluginInstance>> discarded;
+    {
+      juce::ScopedLock sl(stagingLock);
+      discarded.swap(discardedPreloadPlugins);
+    }
+  }
 
 void FanfareEngine::promotePreloadedToStaged() 
 {

@@ -12,24 +12,22 @@
 
 namespace Fanfare {
 
-class SetlistPreloaderThread : public juce::Thread {
+class SetlistPreloaderThread : public juce::Thread, private juce::AsyncUpdater {
 public:
-    SetlistPreloaderThread(FanfareEngine* e)
+    explicit SetlistPreloaderThread(FanfareEngine& e)
         : juce::Thread("Setlist Preloader"), engine(e) {}
 
     ~SetlistPreloaderThread() override {
-        if (isThreadRunning()) {
-            signalThreadShouldExit();
-            requestSignal();
-            stopThread(5000);
-        }
+        signalThreadShouldExit();
+        requestSignal();
+        waitForThreadToExit(-1);
+        cancelPendingUpdate();
     }
 
     // (Re)target the preload. Safe to call any time, even while a build is in
     // flight: the in-flight build is invalidated and the latest target wins
     // once the current build finishes. Never restarts a running thread.
     void preloadSetup(const juce::File& file) {
-        if (engine == nullptr) return;
         {
             const juce::ScopedLock sl(targetLock);
             cancelFlag.store(true);          // any in-flight build result is now stale
@@ -41,7 +39,7 @@ public:
         requestSignal();
         if (!isThreadRunning())
             startThread(juce::Thread::Priority::normal);
-        triggerChangeCallback();
+        triggerAsyncUpdate();
     }
 
     // Cancel the current/queued preload. Does not kill the worker thread (the
@@ -57,12 +55,11 @@ public:
         isPreloaded = false;
         isPreloadFailed = false;
         requestSignal();
-        triggerChangeCallback();
+        triggerAsyncUpdate();
     }
 
     void run() override {
-        if (engine != nullptr)
-            engine->applyBackgroundThreadTuning();
+        engine.applyBackgroundThreadTuning();
         while (!threadShouldExit()) {
             juce::File target;
             {
@@ -80,12 +77,9 @@ public:
                 continue;
             }
 
-            if (engine == nullptr) break;
-
             isBuilding = true;
-            triggerChangeCallback();
-
-            engine->clearPreloadedCache();
+            engine.discardPreloadedCache();
+            triggerAsyncUpdate();
             if (threadShouldExit() || cancelFlag.load()) { isBuilding = false; continue; }
 
             auto loaded = RigSerializer::load(target);
@@ -93,7 +87,7 @@ public:
             if (!loaded.ok) {
                 isPreloadFailed = true;
                 isBuilding = false;
-                triggerChangeCallback();
+                triggerAsyncUpdate();
                 continue;
             }
 
@@ -102,21 +96,25 @@ public:
                 // Setups marked freshBuild require clean-slate isolation (unloading prior plugins
                 // before build), so do not preload in the background while the active song plays.
                 isBuilding = false;
-                triggerChangeCallback();
+                triggerAsyncUpdate();
                 continue;
             }
 
             // Build with isPreload = true so instances are stored in preloadedPlugins
-            auto buildResult = RigBuilder::build(*engine, loaded.rig, nullptr, true,
+            auto buildResult = RigBuilder::build(engine, loaded.rig, nullptr, true,
                 [this]() { return threadShouldExit() || cancelFlag.load(); });
-            if (threadShouldExit() || cancelFlag.load()) { isBuilding = false; continue; }
+            if (threadShouldExit() || cancelFlag.load()) {
+                isBuilding = false;
+                triggerAsyncUpdate();
+                continue;
+            }
 
             if (!buildResult.ok)
                 isPreloadFailed = true;
             else
                 isPreloaded = true;
             isBuilding = false;
-            triggerChangeCallback();
+            triggerAsyncUpdate();
         }
     }
 
@@ -137,17 +135,13 @@ public:
 
 private:
     void requestSignal() { targetChanged.signal(); }
-    void triggerChangeCallback() {
-        if (onStateChanged) {
-            juce::WeakReference<SetlistPreloaderThread> safe(this);
-            juce::MessageManager::getInstance()->callAsync([safe]() {
-                if (safe.get() != nullptr && safe->onStateChanged)
-                    safe->onStateChanged();
-            });
-        }
+    void handleAsyncUpdate() override {
+        if (onStateChanged)
+            onStateChanged();
+        engine.releaseDiscardedPreloadPlugins();
     }
 
-    FanfareEngine* engine;
+    FanfareEngine& engine;
     mutable juce::CriticalSection targetLock;
     juce::File pendingTarget;
     bool hasPendingTarget = false;
@@ -157,8 +151,6 @@ private:
     std::atomic<bool> isBuilding{false};
     std::atomic<bool> isPreloaded{false};
     std::atomic<bool> isPreloadFailed{false};
-
-    JUCE_DECLARE_WEAK_REFERENCEABLE(SetlistPreloaderThread)
 };
 
 class SetlistManager : public juce::ChangeBroadcaster {
@@ -168,11 +160,19 @@ public:
         return instance;
     }
 
+    // Called on the message thread before the attached engine is released.
     void setEngine(FanfareEngine* newEngine) {
-        if (preloaderThread)
-            preloaderThread->stopPreloading(); // cancel any in-flight build first
+        jassert(juce::MessageManager::getInstance()->isThisTheMessageThread());
+        preloaderThread.reset();
+        if (engine != nullptr)
+            engine->clearPreloadedCache();
+
         engine = newEngine;
-        preloaderThread = std::make_unique<SetlistPreloaderThread>(engine);
+        songLoadInProgress = false;
+        if (engine == nullptr)
+            return;
+
+        preloaderThread = std::make_unique<SetlistPreloaderThread>(*engine);
         preloaderThread->onStateChanged = [this]() {
             sendChangeMessage();
         };
@@ -546,16 +546,7 @@ private:
     }
 
 
-    SetlistManager() {
-        preloaderThread = std::make_unique<SetlistPreloaderThread>(nullptr);
-        preloaderThread->onStateChanged = [this]() {
-            sendChangeMessage();
-        };
-    }
-    ~SetlistManager() override {
-        if (preloaderThread)
-            preloaderThread->stopPreloading();
-    }
+    SetlistManager() = default;
 
     FanfareEngine* engine = nullptr;
     std::unique_ptr<SetlistPreloaderThread> preloaderThread;

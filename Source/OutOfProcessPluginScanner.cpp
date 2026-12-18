@@ -152,8 +152,18 @@ OutOfProcessPluginScanner::ScanResult OutOfProcessPluginScanner::scanIdentifier(
     const juce::String& identifier,
     int timeoutMs,
     const std::shared_ptr<std::atomic<bool>>& alive,
-    const juce::File& workerExecutable) {
+    const juce::File& workerExecutable,
+    const std::function<bool()>& shouldAbort) {
     ScanResult result;
+    const auto isCancelled = [&] {
+        return (alive && !alive->load(std::memory_order_acquire))
+            || (shouldAbort && shouldAbort());
+    };
+    if (isCancelled()) {
+        result.outcome = Outcome::Cancelled;
+        result.errorMessage = "Scan cancelled";
+        return result;
+    }
 
     const juce::File exe = (workerExecutable != juce::File())
                                ? workerExecutable
@@ -207,7 +217,7 @@ OutOfProcessPluginScanner::ScanResult OutOfProcessPluginScanner::scanIdentifier(
     const int safeTimeout = juce::jmax(500, timeoutMs);
     int elapsedMs = 0;
     while (child.isRunning()) {
-        if (alive && !alive->load(std::memory_order_acquire)) {
+        if (isCancelled()) {
             child.kill();
             cleanup();
             result.outcome = Outcome::Cancelled;

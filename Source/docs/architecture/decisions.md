@@ -22,7 +22,7 @@ You have just played the second song in a set. Someone requests an encore, so yo
 
 A separate **Play Next** action could let you insert one request and then return to the show order. Decide whether that is a workflow people need, whether the numbered shortcut bank still serves a purpose, and what the operator should see when the next file is missing or its row has been removed.
 
-The current Next button steps one row, while Next Up and preload can skip a missing file and wrap. Agree whether Next should stop at the missing row or skip it, and whether the show ends or wraps after the last entry. The existing Tablet HUD Queue Song action appends to the setlist. [Current setlist contract](../specs/current/song/setlist-and-preload.md)
+Next, Next Up and preload currently use the same next row. A missing file stays visible and the set ends after the last row. Discuss whether to change either rule alongside any change to direct song requests. The existing Tablet HUD Queue Song action appends to the setlist. [Current setlist contract](../specs/current/song/setlist-and-preload.md)
 
 **Try first.** Check what trunk does with a song that appears twice and an encore loaded from the Library. Compare that with the draft option in which a direct song load leaves your place intact. Check which song Next Up shows before and after the encore. [P1](../specs/song/p1-setlist-and-shortcut-identity.md) · [P2](../specs/song/p2-navigation-and-readiness.md)
 
