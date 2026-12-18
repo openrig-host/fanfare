@@ -73,9 +73,17 @@ TMP_ZIP="$TMP_DIR/Fanfare-notary-upload.zip"
 ditto -c -k --keepParent "$APP_PATH" "$TMP_ZIP"
 
 echo "[4/5] Submitting to Apple notarytool (usually 30-90 seconds)..."
-xcrun notarytool submit "$TMP_ZIP" \
-  --keychain-profile "$KEYCHAIN_PROFILE" \
-  --wait
+if [[ -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" && -n "${APPLE_APP_PASSWORD:-}" ]]; then
+  xcrun notarytool submit "$TMP_ZIP" \
+    --apple-id "$APPLE_ID" \
+    --team-id "$APPLE_TEAM_ID" \
+    --password "$APPLE_APP_PASSWORD" \
+    --wait
+else
+  xcrun notarytool submit "$TMP_ZIP" \
+    --keychain-profile "$KEYCHAIN_PROFILE" \
+    --wait
+fi
 
 echo "[5/5] Stapling notarization ticket & building final zip..."
 xcrun stapler staple "$APP_PATH"
