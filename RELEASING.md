@@ -13,8 +13,9 @@ Items marked **[CONFIRM]** were inferred from the repo, not verified against the
 | 3 | `Fanfare-<X.Y.Z>-x64.msix` | `tools/build_installers.ps1` | **No.** Microsoft Store only |
 | 4 | Manual and site updates (`docs/manual.html` → also uploaded as `Fanfare-v<X.Y>-Manual.html`) | Hand-edit `docs/` | **Yes** (Pages + Release) |
 | 5 | Portable zip `Fanfare-v<X.Y>-win64-full.zip` | `tools/build_installers.ps1` | Yes |
-| 6 | Release notes | Hand-written | Body of the GitHub Release |
-| 7 | `Fanfare-v<X.Y>-macOS-Universal.zip` | GitHub Actions (`.github/workflows/build.yml`) | Yes, copied in after CI finishes |
+| 6 | Checksums `SHA256SUMS.txt` | `Get-FileHash -Algorithm SHA256` | Yes |
+| 7 | Release notes | Hand-written | Body of the GitHub Release |
+| 8 | `Fanfare-v<X.Y>-macOS-Universal.zip` | Local notarized Mac build or CI | Yes, uploaded to Release |
 
 ## Version naming
 
@@ -134,12 +135,28 @@ git push origin trunk --tags
 
 Pushing to `trunk` triggers CI, which builds macOS and runs tests on both platforms. The Windows CI job produces no artifact on purpose: runners lack ASIO, so a CI exe would be misleading.
 
-Create the release (web UI at https://github.com/openrig-host/fanfare/releases/new, or `gh release create v1.88`). Attach:
+Create the release (web UI at https://github.com/openrig-host/fanfare/releases/new, or `gh release create v1.88`). Generate `SHA256SUMS.txt` for every uploaded binary first:
+
+```powershell
+$assets = @(
+    "Fanfare.exe",
+    "installer\output\Fanfare-1.88.0-x64.msi",
+    "installer\output\Fanfare-v1.88-win64-full.zip",
+    "build-mac\Fanfare-v1.88-macOS-Universal.zip"
+) | Where-Object { Test-Path $_ }
+$assets | ForEach-Object {
+    $h = (Get-FileHash -Path $_ -Algorithm SHA256).Hash.ToLower()
+    "$h  $(Split-Path $_ -Leaf)"
+} | Set-Content -Path "installer\output\SHA256SUMS.txt" -Encoding ascii
+```
+
+Attach:
 
 1. `Fanfare.exe`
 2. `installer\output\Fanfare-1.88.0-x64.msi`
 3. `installer\output\Fanfare-v1.88-win64-full.zip`
 4. `Fanfare-v1.88-Manual.html` (copy of `docs\manual.html`)
+5. `installer\output\SHA256SUMS.txt`
 
 Do **not** attach the `.msix`, `.msixupload`, `.appxsym` or `.pdb`.
 
@@ -153,7 +170,7 @@ Caveat: the CI mac build is signed ad hoc or unsigned. No Apple notarization ste
 
 ## 10. Post-release checklist
 
-- [ ] Release page shows 5 assets (exe, msi, portable zip, manual html, mac zip) and no msix.
+- [ ] Release page shows all expected assets (exe, msi, portable zip, manual html, mac zip, `SHA256SUMS.txt`) and no msix.
 - [ ] MSI download URL on GitHub Pages returns 200 with no redirect.
 - [ ] Fresh install of the MSI launches and shows the right version.
 - [ ] MSIX submitted in Partner Center.
