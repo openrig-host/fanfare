@@ -3842,6 +3842,48 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   reparsed.slots[0].chain[0].fromSounds,
               "Fanfare Sounds: fromSounds tag round-trips through RigSerializer");
     }
+
+    // ---- Bidirectional CC feedback for mapped parameters (Discussion #20) ---
+    {
+        check(RackSlot::ccValueFromParamValue(0.0f, 0.0f, 1.0f, false, false) == 0 &&
+                  RackSlot::ccValueFromParamValue(1.0f, 0.0f, 1.0f, false, false) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.5f, 0.0f, 1.0f, false, false) == 64,
+              "CC feedback: linear 0..1 param scales to 0/64/127");
+        check(RackSlot::ccValueFromParamValue(0.2f, 0.2f, 0.8f, false, false) == 0 &&
+                  RackSlot::ccValueFromParamValue(0.5f, 0.2f, 0.8f, false, false) == 64 &&
+                  RackSlot::ccValueFromParamValue(0.8f, 0.2f, 0.8f, false, false) == 127,
+              "CC feedback: sub-range [0.2, 0.8] inverse-scales cleanly");
+        check(RackSlot::ccValueFromParamValue(0.25f, 0.0f, 1.0f, true, false) == 95 &&
+                  RackSlot::ccValueFromParamValue(1.0f, 0.0f, 1.0f, true, false) == 0,
+              "CC feedback: inverted mapping flips outgoing CC value");
+        check(RackSlot::ccValueFromParamValue(0.9f, 0.0f, 1.0f, false, true) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.1f, 0.0f, 1.0f, false, true) == 0 &&
+                  RackSlot::ccValueFromParamValue(0.9f, 0.0f, 1.0f, true, true) == 0,
+              "CC feedback: toggle mode emits 0/127 respecting invert");
+        check(RackSlot::ccValueFromParamValue(0.5f, 0.5f, 0.5f, false, false) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.4f, 0.5f, 0.5f, false, false) == 0,
+              "CC feedback: degenerate min==max range avoids divide-by-zero");
+
+        auto fbSlot = std::make_unique<RackSlot>("Feedback Test");
+        fbSlot->setChainSlotEp(0, true);
+        fbSlot->applyBuiltinParameter(0, 1, 0.75f); // HotelBar EP Tone
+        float readBack = 0.0f;
+        check(fbSlot->tryReadBuiltinParameter(0, 1, readBack) &&
+                  std::abs(readBack - 0.75f) < 1.0e-3f,
+              "CC feedback: tryReadBuiltinParameter matches applyBuiltinParameter (EP Tone)");
+
+        fbSlot->mapCCToParameter(74, 0, "", 1, 0.0f, 1.0f, false, false);
+        std::vector<std::pair<int, int>> out;
+        fbSlot->collectMappedFeedbackCCs(out);
+        check(out.size() == 1 && out[0].first == 74 && out[0].second == 95,
+              "CC feedback: collectMappedFeedbackCCs emits CC 74=95 for EP Tone 0.75");
+
+        fbSlot->setCCInvert(74, true);
+        out.clear();
+        fbSlot->collectMappedFeedbackCCs(out);
+        check(out.size() == 1 && out[0].first == 74 && out[0].second == 32,
+              "CC feedback: inverted mapped parameter emits CC 74=32");
+    }
 }
 
 // Runs one real catalog transfer end to end (HTTP, SHA-256 gate, install).
