@@ -1,6 +1,6 @@
 # Song preparation, application and result
 
-[Current internal contracts](../README.md) · Observed on `ba11528`
+[Current internal contracts](../README.md) · Rechecked against upstream `1746c15` and the phase 1A changes
 
 How a song request gets from a file to the playing rack, and who publishes what happened.
 
@@ -10,9 +10,10 @@ How a song request gets from a file to the playing rack, and who publishes what 
 
 ## Observed contract
 
-- The worker loads and migrates the document, promotes or clears staged work as available, then asks the builder to prepare plug-ins. Build can report missing plug-ins and continue. Clean Slate can clear the live rack before preparing the replacement. [Transition worker](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RigTransitioner.h#L102) · [Build and partial failure](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RigTransitioner.h#L166)
-- The worker posts the apply call to the message thread. `applyRig` can return early when its quiet window is denied. The existing callback signals that it finished, and the worker uses this as its apply result. A timeout flag checked before apply cannot undo a call that already entered the engine. [Apply handoff](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RigTransitioner.h#L197) · [Apply guard](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/FanfareEngine.cpp#L1762)
-- After a reported success the desktop sets the current file, records a recent song, refreshes the rack, sends Song On Load MIDI and updates setlist state. The `loadRigFromFile` entry point separately writes `lastSongPath` before starting the transition and changes the song label without waiting for completion. On this baseline, the label, startup-reopen path, current file, setlist cursor and playing rack can disagree. [Success publication](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L454) · [Setlist publication](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L491) · [Entry-point side effects](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L636)
+- The worker promotes or clears staged work, loads and migrates the document, then asks the builder to prepare plug-ins. A missing plug-in can leave the song playable with a warning. Clean Slate first clears the previous instrument and effect rack. If the engine refuses that clear, the load stops before building the replacement. [Worker](../../../../RigTransitioner.h) · [Builder](../../../../RigBuilder.h)
+- The engine reports whether it applied the song or cleared the rack. The worker asks the message thread to run the mutation. Cancellation or timeout can stop it while it is queued. Once the engine starts, the worker waits for the actual result before clearing staged work and reporting completion. [Transition](../../../../RigTransitioner.h) · [Engine](../../../../FanfareEngine.cpp)
+- A committed recall updates the current file, remembered startup song, recent songs, rack display and setlist playing file. It sends Song On Load MIDI once and moves the cursor for a setlist-entry recall. An ordinary refused or cancelled recall keeps the playing song and cursor. A refused quiet window cannot publish the requested song. [Desktop completion](../../../../MainComponent_RigOps.cpp)
+- When Clean Slate succeeds in clearing the rack and the later recall fails or is cancelled, the desktop clears the playing-song indication. It keeps the cursor and remembered startup song as recovery references and explains how to restore the rack. If an exception interrupts mutation, the desktop reports that it cannot confirm the rack state. [Desktop recovery](../../../../MainComponent_RigOps.cpp)
 
 ## When changing this area
 
@@ -20,7 +21,9 @@ Use the existing foreground transition for desktop song requests. Keep parsed st
 
 ## Verification
 
-Exercise a normal load, parse failure, missing plug-in and denial of the quiet window. For handoff changes, hold the queued apply or the build at a known point. Check the rack, visible song, startup-reopen path, outgoing MIDI and setlist result through both direct and setlist requests.
+Run `selftest --song-recall`. It exercises the real transition worker with ordinary and Clean Slate fixtures. It checks a denied apply, a denied Clean Slate clear, cancellation before and after apply starts, cancellation after Clean Slate cleared the rack, a successful retry and a committed song with a missing plug-in.
+
+Rehearse through both direct and setlist requests in the desktop app. Observe the audible rack, visible song, startup-reopen path, cursor and outgoing MIDI. Use copied data and a representative audio setup. The headless case observes the engine and the callback returned to the desktop. [Regression cases](../../../../../tools/selftest.cpp)
 
 ## Related contracts
 

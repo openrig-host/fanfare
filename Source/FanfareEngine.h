@@ -1207,6 +1207,7 @@ void importRigFromJson(const juce::String &json) {
   // hardware silence and returns before touching engine buses/plugins) and waits
   // up to timeoutMs for any in-flight real-time audio block + DSP helpers.
   // Callers must check acquired() before mutating live plugins/buses.
+  // applyRig and clearAllRacks return false if the requested mutation cannot start.
   struct ScopedAudioQuietWindow {
     FanfareEngine &eng;
     bool owned = false;
@@ -1284,7 +1285,7 @@ void importRigFromJson(const juce::String &json) {
       }
     }
   }
-void applyRig(const juce::var &rig);
+bool applyRig(const juce::var &rig);
 void performLegacyMigration();
 Fanfare::Song getSongRepresentation(const juce::String& songName = "Current Rig");
 void importRigFromSong(const Fanfare::Song& song) {
@@ -1360,7 +1361,7 @@ void clearMasterChains();
 bool findPrimaryPluginDescription(const juce::String &path,
                                   juce::PluginDescription &outDesc,
                                   juce::String &outError);
-void clearAllRacks();
+bool clearAllRacks();
 void clearSlotChain(int slotIdx);
 bool isCurrentRigFreshBuild() const { return currentRigFreshBuild.load(); }
   
