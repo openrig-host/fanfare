@@ -2526,6 +2526,207 @@ public:
     }
   }
 
+  // Convert a normalized parameter value (0..1) back to a 7-bit MIDI CC byte (0..127)
+  // using the inverse of the mapping's range, invert, and toggle settings.
+  static int ccValueFromParamValue(float paramVal, float minVal, float maxVal,
+                                   bool invert, bool toggle) noexcept {
+    if (toggle) {
+      const float mid = 0.5f * (minVal + maxVal);
+      const bool isHigh = (maxVal >= minVal) ? (paramVal >= mid) : (paramVal <= mid);
+      const bool on = (isHigh != invert);
+      return on ? 127 : 0;
+    }
+    const float span = maxVal - minVal;
+    float norm = 0.0f;
+    if (std::abs(span) > 1.0e-6f) {
+      norm = (paramVal - minVal) / span;
+    } else {
+      norm = (paramVal >= maxVal) ? 1.0f : 0.0f;
+    }
+    norm = juce::jlimit(0.0f, 1.0f, norm);
+    if (invert)
+      norm = 1.0f - norm;
+    return juce::jlimit(0, 127, juce::roundToInt(norm * 127.0f));
+  }
+
+  // Symmetric read counterpart to applyBuiltinParameter (returns normalized 0..1).
+  bool tryReadBuiltinParameter(int chainIndex, int paramIndex, float &outVal) const noexcept {
+    if (chainIndex < 0 || chainIndex >= kMaxChainSlots || paramIndex < 0)
+      return false;
+    if (chainIsSoundFont[chainIndex].load(std::memory_order_relaxed)) {
+      const auto &sf = chainSoundFonts[chainIndex];
+      switch (paramIndex) {
+      case 0:  outVal = sf.attack.load(std::memory_order_relaxed); return true;
+      case 1:  outVal = sf.decay.load(std::memory_order_relaxed); return true;
+      case 2:  outVal = sf.sustainLvl.load(std::memory_order_relaxed); return true;
+      case 3:  outVal = sf.release.load(std::memory_order_relaxed); return true;
+      case 4:  outVal = sf.cutoff.load(std::memory_order_relaxed); return true;
+      case 5:  outVal = sf.resonance.load(std::memory_order_relaxed); return true;
+      case 6:  outVal = sf.tuning.load(std::memory_order_relaxed); return true;
+      case 7:  outVal = sf.gain.load(std::memory_order_relaxed); return true;
+      case 8:  outVal = sf.partALevel.load(std::memory_order_relaxed); return true;
+      case 9:  outVal = sf.partB.level.load(std::memory_order_relaxed); return true;
+      case 10: outVal = sf.partC.level.load(std::memory_order_relaxed); return true;
+      case 11: outVal = sf.partD.level.load(std::memory_order_relaxed); return true;
+      case 12: outVal = (sf.partAPan.load(std::memory_order_relaxed) + 1.0f) * 0.5f; return true;
+      case 13: outVal = (sf.partB.pan.load(std::memory_order_relaxed) + 1.0f) * 0.5f; return true;
+      case 14: outVal = (sf.partC.pan.load(std::memory_order_relaxed) + 1.0f) * 0.5f; return true;
+      case 15: outVal = (sf.partD.pan.load(std::memory_order_relaxed) + 1.0f) * 0.5f; return true;
+      case 16: outVal = sf.partA.active.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 17: outVal = sf.partB.active.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 18: outVal = sf.partC.active.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 19: outVal = sf.partD.active.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 20: outVal = sf.cutoff.load(std::memory_order_relaxed); return true;
+      case 21: outVal = sf.partB.cutoff.load(std::memory_order_relaxed); return true;
+      case 22: outVal = sf.partC.cutoff.load(std::memory_order_relaxed); return true;
+      case 23: outVal = sf.partD.cutoff.load(std::memory_order_relaxed); return true;
+      case 24: outVal = sf.chorusMix.load(std::memory_order_relaxed); return true;
+      case 25: outVal = sf.delayMix.load(std::memory_order_relaxed); return true;
+      case 26: outVal = sf.reverbMix.load(std::memory_order_relaxed); return true;
+      case 27: outVal = sf.modFxRate.load(std::memory_order_relaxed); return true;
+      case 28: outVal = sf.modFxDepth.load(std::memory_order_relaxed); return true;
+      case 29: outVal = sf.leslieFast.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      default: return false;
+      }
+    }
+    if (chainIsEp[chainIndex].load(std::memory_order_relaxed)) {
+      const auto &ep = chainEps[chainIndex];
+      switch (paramIndex) {
+      case 0:  outVal = ep.getVolume(); return true;
+      case 1:  outVal = ep.getTone(); return true;
+      case 2:  outVal = ep.getBark(); return true;
+      case 3:  outVal = ep.getAmpDrive(); return true;
+      case 4:  outVal = ep.getDecay(); return true;
+      case 5:  outVal = ep.getVelCurve(); return true;
+      case 6:  outVal = ep.getStereoWidth(); return true;
+      case 7:  outVal = ep.getTremRate(); return true;
+      case 8:  outVal = ep.getTremDepth(); return true;
+      case 9:  outVal = ep.getPhaserMix(); return true;
+      case 10: outVal = ep.getChorusMix(); return true;
+      case 11: outVal = ep.getLeslieAmt(); return true;
+      case 12: outVal = ep.getDelayMix(); return true;
+      case 13: outVal = ep.getRoomMix(); return true;
+      case 14: outVal = ep.getMode() != 0 ? 1.0f : 0.0f; return true;
+      default: return false;
+      }
+    }
+    if (chainIsB3[chainIndex].load(std::memory_order_relaxed)) {
+      const auto &b3 = chainB3s[chainIndex];
+      if (paramIndex >= 9 && paramIndex <= 17) {
+        outVal = juce::jlimit(0.0f, 1.0f, b3.getDrawbar(paramIndex - 9));
+        return true;
+      }
+      switch (paramIndex) {
+      case 0:  outVal = b3.volume.load(std::memory_order_relaxed); return true;
+      case 1:  outVal = b3.swell.load(std::memory_order_relaxed); return true;
+      case 2:  outVal = b3.leslieMode.load(std::memory_order_relaxed) * 0.5f; return true;
+      case 3:  outVal = b3.leslieMode.load(std::memory_order_relaxed) == 2 ? 1.0f : 0.0f; return true;
+      case 4:  outVal = b3.leslieBypass.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 5:  outVal = b3.drive.load(std::memory_order_relaxed) / 1.72f; return true;
+      case 6:  outVal = b3.tone.load(std::memory_order_relaxed); return true;
+      case 7:  outVal = b3.clickDepth.load(std::memory_order_relaxed); return true;
+      case 8:  outVal = b3.leakage.load(std::memory_order_relaxed) / 0.066f; return true;
+      case 18: outVal = b3.percOn.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 19: outVal = b3.percSoft.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 20: outVal = b3.percFast.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 21: outVal = b3.percThird.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      case 22: outVal = b3.scannerMode.load(std::memory_order_relaxed) / 6.0f; return true;
+      case 23: outVal = b3.scannerDepth.load(std::memory_order_relaxed); return true;
+      case 24: outVal = b3.leslieWarmth.load(std::memory_order_relaxed); return true;
+      case 25: outVal = b3.leslieChorus.load(std::memory_order_relaxed); return true;
+      case 26: outVal = b3.micSpread.load(std::memory_order_relaxed); return true;
+      case 27: outVal = b3.roomMix.load(std::memory_order_relaxed); return true;
+      case 28: outVal = (b3.eqLowDb.load(std::memory_order_relaxed) + 9.0f) / 18.0f; return true;
+      case 29: outVal = (b3.eqMidDb.load(std::memory_order_relaxed) + 9.0f) / 18.0f; return true;
+      case 30: outVal = (b3.eqHighDb.load(std::memory_order_relaxed) + 9.0f) / 18.0f; return true;
+      case 31: outVal = b3.compAmount.load(std::memory_order_relaxed); return true;
+      case 32: outVal = b3.reverbMix.load(std::memory_order_relaxed); return true;
+      case 33: outVal = b3.delayMix.load(std::memory_order_relaxed); return true;
+      case 34: outVal = b3.octaveUp.load(std::memory_order_relaxed) ? 1.0f : 0.0f; return true;
+      default: return false;
+      }
+    }
+    if (chainIsSynth[chainIndex].load(std::memory_order_relaxed)) {
+      const auto &defs = FanfareSynth::paramDefs();
+      int pid = -1;
+      if (paramIndex == 0) {
+        pid = (int)FanfareSynth::ParamId::volume;
+      } else {
+        int seen = 0;
+        for (int i = 0; i < (int)defs.size(); ++i) {
+          if (i == (int)FanfareSynth::ParamId::volume)
+            continue;
+          ++seen;
+          if (seen == paramIndex) {
+            pid = i;
+            break;
+          }
+        }
+      }
+      if (pid >= 0 && pid < (int)defs.size()) {
+        const auto &d = defs[(size_t)pid];
+        const float span = d.max - d.min;
+        if (std::abs(span) <= 1.0e-6f)
+          return false;
+        const float val = chainSynths[chainIndex].getParam(pid);
+        float shaped = juce::jlimit(0.0f, 1.0f, (val - d.min) / span);
+        outVal = (d.skew > 0.0f && std::abs(d.skew - 1.0f) > 1e-4f)
+                     ? std::pow(shaped, d.skew)
+                     : shaped;
+        return true;
+      }
+      return false;
+    }
+    if (chainIsFm[chainIndex].load(std::memory_order_relaxed)) {
+      const auto &fm = chainFms[chainIndex];
+      switch (paramIndex) {
+      case 0:  outVal = fm.getVolume(); return true;
+      case 1:  outVal = fm.getFx(FmSynthProcessor::fxChoMix); return true;
+      case 2:  outVal = (fm.getFx(FmSynthProcessor::fxChoRate) - 0.1f) / 4.9f; return true;
+      case 3:  outVal = fm.getFx(FmSynthProcessor::fxChoDepth); return true;
+      case 4:  outVal = fm.getFx(FmSynthProcessor::fxChoMode) / 4.0f; return true;
+      case 5:  outVal = fm.getFx(FmSynthProcessor::fxDlyMix); return true;
+      case 6:  outVal = (fm.getFx(FmSynthProcessor::fxDlyTime) - 0.05f) / 0.95f; return true;
+      case 7:  outVal = fm.getFx(FmSynthProcessor::fxDlyFb) / 0.85f; return true;
+      case 8:  outVal = fm.getFx(FmSynthProcessor::fxDlyDamp); return true;
+      case 9:  outVal = fm.getFx(FmSynthProcessor::fxRevMix); return true;
+      case 10: outVal = fm.getFx(FmSynthProcessor::fxRevSize); return true;
+      case 11: outVal = fm.getFx(FmSynthProcessor::fxRevDamp); return true;
+      case 12: outVal = fm.getFx(FmSynthProcessor::fxRevType) / 2.0f; return true;
+      default: return false;
+      }
+    }
+    return false;
+  }
+
+  // Collect (ccNum, 0..127 value) pairs for every mapped plugin or built-in
+  // parameter on this strip. Message-thread caller (for bidirectional MIDI
+  // controller LED ring / motorized fader feedback).
+  void collectMappedFeedbackCCs(std::vector<std::pair<int, int>> &out) const {
+    juce::SpinLock::ScopedTryLockType lock(ccMappingLock);
+    if (!lock.isLocked())
+      return;
+    for (const auto &it : ccParameterMappings) {
+      const int ccNum = it.first;
+      if (ccNum < 0 || ccNum > 127)
+        continue;
+      const auto &map = it.second;
+      float paramVal = 0.0f;
+      bool gotValue = false;
+      if (map.cachedParam != nullptr) {
+        paramVal = map.cachedParam->getValue();
+        gotValue = true;
+      } else if (isChainSlotBuiltin(map.chainIndex)) {
+        gotValue = tryReadBuiltinParameter(map.chainIndex, map.parameterIndex, paramVal);
+      }
+      if (!gotValue)
+        continue;
+      const int ccVal = ccValueFromParamValue(paramVal, map.minValue, map.maxValue,
+                                              map.invert, map.toggle);
+      out.emplace_back(ccNum, ccVal);
+    }
+  }
+
   // Apply CC passthrough remaps: rewrite CC numbers in the buffer so the
   // plugin receives the remapped CC. Must be called AFTER applyCCMappings
   // (parameter bindings use the original CC number) and BEFORE plugins consume

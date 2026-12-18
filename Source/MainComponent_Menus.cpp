@@ -2116,7 +2116,7 @@ void MainComponent::showMidiFeedbackDialog() {
   struct MidiFeedbackComp : public juce::Component {
     FanfareEngine &eng;
     juce::Label titleLbl{"", "BIDIRECTIONAL MIDI CONTROLLER FEEDBACK"};
-    juce::Label descLbl{"", "Sends FOH/IEM fader, Mute, and Solo CCs back to hardware LEDs & motorized faders on song/scene change and UI moves."};
+    juce::Label descLbl{"", "Sends FOH/IEM fader, Mute, Solo, and mapped plugin/synth parameter CCs back to hardware LEDs & motorized faders on song/scene change and UI moves."};
     juce::ToggleButton enableToggle{"Enable MIDI Controller Feedback"};
     juce::Label devLbl{"", "MIDI Out Device"};
     juce::ComboBox devCombo;

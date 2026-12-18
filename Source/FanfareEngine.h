@@ -1524,6 +1524,10 @@ int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
         emitCC(s->getMuteCC(), s->isBypassed() ? 127 : 0);
       if (s->getSwapCC() >= 0)
         emitCC(s->getSwapCC(), s->isSoloed() ? 127 : 0);
+      mappedFeedbackScratch.clear();
+      s->collectMappedFeedbackCCs(mappedFeedbackScratch);
+      for (const auto &kv : mappedFeedbackScratch)
+        emitCC(kv.first, kv.second);
     }
   }
 // Configure a chain slot to send MIDI OUT to a device (by identifier).
@@ -1784,6 +1788,7 @@ mutable juce::CriticalSection lock;
   juce::String midiFeedbackDeviceId;
   std::atomic<int> midiFeedbackChannel{1};
   std::array<int, 128> lastFeedbackCC{};
+  std::vector<std::pair<int, int>> mappedFeedbackScratch;
 #ifdef _WIN32
 HMODULE avrtModule = nullptr;
 typedef HANDLE(WINAPI * PAvSetMmThreadCharacteristicsW)(LPCWSTR, LPDWORD);
