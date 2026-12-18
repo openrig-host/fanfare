@@ -70,7 +70,6 @@ FetchContent_Declare(
     shine_src
     GIT_REPOSITORY https://github.com/toots/shine.git
     GIT_TAG        1fbbe00843feece1166cc06b6599b91c5401edfa
-    GIT_SHALLOW    TRUE
 )
 FetchContent_GetProperties(shine_src)
 if(NOT shine_src_POPULATED)
