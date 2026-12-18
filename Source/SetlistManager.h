@@ -1,7 +1,11 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <algorithm>
+#include <optional>
+#include <vector>
 #include "FanfareEngine.h"
+#include "AppSettings.h"
 #include "RigLibrary.h"
 #include "RigBuilder.h"
 #include "RigSerializer.h"
@@ -124,6 +128,11 @@ public:
         return setupFile;
     }
 
+    juce::File getRequestedFile() const {
+        const juce::ScopedLock sl(targetLock);
+        return hasPendingTarget ? pendingTarget : setupFile;
+    }
+
     std::function<void()> onStateChanged;
 
 private:
@@ -170,13 +179,16 @@ public:
     }
 
     bool isPreloading() const {
-        return preloaderThread ? preloaderThread->isPreloading() : false;
+        return preloaderThread && preloaderThread->getRequestedFile() == getNextPreloadTarget()
+            && preloaderThread->isPreloading();
     }
     bool isPreloaded() const {
-        return preloaderThread ? preloaderThread->getIsPreloaded() : false;
+        return preloaderThread && preloaderThread->getSetupFile() == getNextPreloadTarget()
+            && preloaderThread->getIsPreloaded();
     }
     bool isPreloadFailed() const {
-        return preloaderThread ? preloaderThread->getIsPreloadFailed() : false;
+        return preloaderThread && preloaderThread->getSetupFile() == getNextPreloadTarget()
+            && preloaderThread->getIsPreloadFailed();
     }
     juce::String getPreloadSetupName() const {
         return preloaderThread ? preloaderThread->getSetupFile().getFileNameWithoutExtension() : "";
@@ -186,6 +198,7 @@ public:
     // any cached preload if the user is loading a different file than what was
     // preloaded.
     void prepareForRigLoad(const juce::File& targetFile) {
+        songLoadInProgress = true;
         if (!preloaderThread)
             return;
         const bool exactMatchReady =
@@ -200,245 +213,192 @@ public:
         }
     }
 
-    const juce::Array<juce::File>& getSetups() const { return setups; }
+    void finishRigLoad() {
+        // Even a matching warm build is now consumed. A repeated song may
+        // be the very next entry, so invalidate the old readiness indication.
+        if (preloaderThread)
+            preloaderThread->stopPreloading();
+        songLoadInProgress = false;
+        listChanged();
+    }
+
+    struct Entry {
+        juce::File file;
+        juce::Uuid id;
+    };
+
+    std::vector<Entry> getEntries() const {
+        const juce::ScopedLock sl(setupsLock);
+        return entries;
+    }
+
     juce::Array<juce::File> getSetupsSnapshot() const {
         const juce::ScopedLock sl(setupsLock);
-        return setups;
+        juce::Array<juce::File> files;
+        for (const auto& entry : entries)
+            files.add(entry.file);
+        return files;
     }
+
     int getActiveIndex() const {
         const juce::ScopedLock sl(setupsLock);
-        return activeIndex;
+        return indexOfActive();
+    }
+
+    std::optional<Entry> getEntry(int index) const {
+        const juce::ScopedLock sl(setupsLock);
+        if (juce::isPositiveAndBelow(index, (int)entries.size()))
+            return entries[(size_t)index];
+        return std::nullopt;
+    }
+
+    int getEntryIndex(const juce::Uuid& id) const {
+        const juce::ScopedLock sl(setupsLock);
+        return findEntry(id);
     }
 
     void addSetup(const juce::File& file) {
-        if (file.existsAsFile()) {
-            {
-                const juce::ScopedLock sl(setupsLock);
-                setups.add(file);
-            }
-            sendChangeMessage();
-            triggerPreloadOfNext();
+        if (!file.existsAsFile())
+            return;
+        {
+            const juce::ScopedLock sl(setupsLock);
+            entries.push_back({file, {}});
         }
+        listChanged();
+    }
+
+    void replaceEntry(const juce::Uuid& id, const juce::File& file) {
+        if (!file.existsAsFile())
+            return;
+        {
+            const juce::ScopedLock sl(setupsLock);
+            const int index = findEntry(id);
+            if (index < 0)
+                return;
+            if (index == indexOfActive()) {
+                activeEntry.reset();
+                resumeIndex = index - 1;
+            }
+            entries[(size_t)index] = {file, {}};
+        }
+        listChanged();
     }
 
     void removeSetup(int index) {
-        bool changed = false;
         {
             const juce::ScopedLock sl(setupsLock);
-            if (index >= 0 && index < setups.size()) {
-                setups.remove(index);
-                if (index < activeIndex)
-                    --activeIndex;
-                if (activeIndex >= setups.size())
-                    activeIndex = setups.size() - 1;
-                changed = true;
+            if (!juce::isPositiveAndBelow(index, (int)entries.size()))
+                return;
+            // When the playing entry is removed, keep the cursor immediately
+            // before its old position so Next still reaches the following song.
+            if (index == indexOfActive()) {
+                activeEntry.reset();
+                resumeIndex = index - 1;
+            } else if (!activeEntry && index <= resumeIndex) {
+                --resumeIndex;
             }
+            entries.erase(entries.begin() + index);
         }
-        if (changed) {
-            sendChangeMessage();
-            triggerPreloadOfNext();
-        }
+        listChanged();
     }
 
-    void clearSetlist() {
+    void clearSetlist() { replaceList({}, {}); }
+
+    void moveSetupUp(int index) { moveSetup(index, index - 1); }
+    void moveSetupDown(int index) { moveSetup(index, index + 1); }
+
+    void setActiveEntry(const juce::Uuid& id) {
         {
             const juce::ScopedLock sl(setupsLock);
-            setups.clear();
-            activeIndex = -1;
-            currentSetlistFile = juce::File{};
+            if (findEntry(id) < 0)
+                return;
+            activeEntry = id;
+            resumeIndex = -1;
         }
-        if (engine != nullptr)
-            engine->clearPreloadedCache();
+        listChanged();
+    }
+
+    juce::File getPlayingFile() const {
+        const juce::ScopedLock sl(setupsLock);
+        return playingFile;
+    }
+
+    void setPlayingFile(const juce::File& file) {
+        {
+            const juce::ScopedLock sl(setupsLock);
+            playingFile = file;
+        }
         sendChangeMessage();
     }
 
-    void moveSetupUp(int index) {
+    void songMoved(const juce::File& oldFile, const juce::File& newFile) {
+        auto& settings = AppSettings::getInstance();
+        auto moves = juce::JSON::parse(settings.getString("setlistSongMoves"));
+        if (!moves.isObject())
+            moves = juce::var(new juce::DynamicObject());
+        moves.getDynamicObject()->setProperty(oldFile.getFullPathName(), newFile.getFullPathName());
+        settings.setString("setlistSongMoves", juce::JSON::toString(moves, true));
         bool changed = false;
         {
             const juce::ScopedLock sl(setupsLock);
-            if (index > 0 && index < setups.size()) {
-                setups.swap(index, index - 1);
-                if (activeIndex == index)
-                    activeIndex = index - 1;
-                else if (activeIndex == index - 1)
-                    activeIndex = index;
-                changed = true;
+            if (playingFile == oldFile)
+                playingFile = newFile;
+            for (auto& entry : entries) {
+                if (entry.file == oldFile) {
+                    entry.file = newFile;
+                    changed = true;
+                }
             }
         }
-        if (changed) {
-            sendChangeMessage();
-            triggerPreloadOfNext();
-        }
+        if (changed)
+            listChanged();
     }
 
-    void moveSetupDown(int index) {
-        bool changed = false;
-        {
-            const juce::ScopedLock sl(setupsLock);
-            if (index >= 0 && index < setups.size() - 1) {
-                setups.swap(index, index + 1);
-                if (activeIndex == index)
-                    activeIndex = index + 1;
-                else if (activeIndex == index + 1)
-                    activeIndex = index;
-                changed = true;
-            }
-        }
-        if (changed) {
-            sendChangeMessage();
-            triggerPreloadOfNext();
-        }
-    }
-
-    void setActiveIndex(int index) {
-        bool changed = false;
-        {
-            const juce::ScopedLock sl(setupsLock);
-            if (index >= 0 && index < setups.size()) {
-                activeIndex = index;
-                changed = true;
-            }
-        }
-        if (changed) {
-            sendChangeMessage();
-            triggerPreloadOfNext();
-        }
-    }
-
-    juce::File getActiveFile() const {
+    int getStepIndex(int delta) const {
         const juce::ScopedLock sl(setupsLock);
-        if (activeIndex >= 0 && activeIndex < setups.size())
-            return setups[activeIndex];
-        return {};
-    }
-
-    bool hasNext() const {
-        const juce::ScopedLock sl(setupsLock);
-        return activeIndex >= 0 && activeIndex < setups.size() - 1;
-    }
-
-    bool hasPrev() const {
-        const juce::ScopedLock sl(setupsLock);
-        return activeIndex > 0 && activeIndex < setups.size();
-    }
-
-    juce::File getNextFile() const {
-        return getNextPreloadTarget();
-    }
-
-    juce::File getPrevFile() const {
-        const juce::ScopedLock sl(setupsLock);
-        if (activeIndex > 0 && activeIndex < setups.size())
-            return setups[activeIndex - 1];
-        return {};
+        const int active = indexOfActive();
+        const int anchor = active >= 0 ? active : resumeIndex;
+        if (delta == 1 && anchor + 1 < (int)entries.size())
+            return anchor + 1;
+        if (delta == -1 && active > 0)
+            return active - 1;
+        return -1;
     }
 
     juce::File getNextPreloadTarget() const {
         const juce::ScopedLock sl(setupsLock);
-        const int n = setups.size();
-        if (n == 0)
-            return {};
-        if (activeIndex < 0) {
-            for (int i = 0; i < n; ++i) {
-                if (setups[i].existsAsFile())
-                    return setups[i];
-            }
-            return {};
-        }
-        // Scan forward (wrapping) for the next slot that has a real setup file,
-        // skipping empty slots. Wraps to CORE (slot 0) naturally if needed.
-        for (int offset = 1; offset < n; ++offset) {
-            const int idx = (activeIndex + offset) % n;
-            if (setups[idx].existsAsFile())
-                return setups[idx];
-        }
-        return {};
+        const int index = getStepIndex(1);
+        return index >= 0 ? entries[(size_t)index].file : juce::File{};
     }
 
-    void syncTopBarSlots(const juce::StringArray& paths, const juce::File& activeFile) {
-        juce::Array<juce::File> nextSetups;
-        nextSetups.ensureStorageAllocated(paths.size());
-        for (const auto& p : paths)
-            nextSetups.add(p.isNotEmpty() ? juce::File(p) : juce::File{});
-
-        bool listChanged = false;
-        {
-            const juce::ScopedLock sl(setupsLock);
-            if (setups.size() != nextSetups.size()) {
-                listChanged = true;
-            } else {
-                for (int i = 0; i < setups.size(); ++i) {
-                    if (setups[i] != nextSetups[i]) {
-                        listChanged = true;
-                        break;
-                    }
-                }
-            }
-            if (listChanged)
-                setups = std::move(nextSetups);
-
-            int resolvedActive = -1;
-            if (activeFile.existsAsFile()) {
-                for (int i = 0; i < setups.size(); ++i) {
-                    if (setups[i] == activeFile) {
-                        resolvedActive = i;
-                        break;
-                    }
-                }
-            }
-            if (resolvedActive != activeIndex) {
-                activeIndex = resolvedActive;
-                listChanged = true;
-            }
-        }
-        if (listChanged) {
-            sendChangeMessage();
-            triggerPreloadOfNext();
-        }
-    }
-
-    void setSlotSetup(int index, const juce::File& file) {
-        if (index < 0) return;
-        {
-            const juce::ScopedLock sl(setupsLock);
-            while (setups.size() <= index) {
-                setups.add(juce::File{});
-            }
-            setups.set(index, file);
-        }
-        sendChangeMessage();
-        triggerPreloadOfNext();
+    // Early versions kept top-bar assignments in settings and used empty
+    // positions for layout. Import only assigned positions as list entries.
+    void importAssignments(const juce::StringArray& paths) {
+        std::vector<Entry> loaded;
+        for (const auto& path : paths)
+            if (path.isNotEmpty())
+                loaded.push_back({resolveSongPath(path), {}});
+        replaceList(std::move(loaded), {});
     }
 
     bool saveSetlist(const juce::File& file) {
-        const auto setupsSnap = getSetupsSnapshot();
-        const int activeSnap = getActiveIndex();
-
         juce::DynamicObject::Ptr obj = new juce::DynamicObject();
-        juce::Array<juce::var> pathsArr;
-        auto songsDir = RigLibrary::getSongsDirectory();
-        for (const auto& f : setupsSnap) {
-            // Store paths relative to the songs directory so setlists are
-            // portable. For in-dir files this is a bare filename; for files
-            // elsewhere it is a ../ or absolute path, both resolvable on reload.
-            pathsArr.add(f.getRelativePathFrom(songsDir));
-        }
-        obj->setProperty("setups", pathsArr);
-        obj->setProperty("activeIndex", activeSnap);
+        juce::Array<juce::var> paths;
+        const auto songsDir = RigLibrary::getSongsDirectory();
+        for (const auto& entry : getEntries())
+            paths.add(entry.file.getRelativePathFrom(songsDir));
+        obj->setProperty("setups", paths);
 
-        file.getParentDirectory().createDirectory();
-        // Stage through a temp sibling and rename so a crash mid-save can't
-        // leave a truncated setlist (same pattern as RigSerializer::save;
-        // moveFileTo uses MOVEFILE_REPLACE_EXISTING on Windows).
-        juce::File temp = file.getSiblingFile(
-            file.getFileName() + "." + juce::Uuid().toString().substring(0, 8) + ".tmp");
-        if (!temp.replaceWithText(juce::JSON::toString(juce::var(obj.get()))))
+        // This file stores the show order. The current position belongs to
+        // the running session and is deliberately omitted when saving.
+        if (!RigSerializer::save(file, juce::JSON::toString(juce::var(obj.get()))))
             return false;
-        if (!temp.moveFileTo(file)) {
-            temp.deleteFile();
-            return false;
+
+        {
+            const juce::ScopedLock sl(setupsLock);
+            currentSetlistFile = file;
         }
-        currentSetlistFile = file;
+        sendChangeMessage();
         return true;
     }
 
@@ -447,50 +407,145 @@ public:
             return false;
 
         auto parsed = juce::JSON::parse(file);
-        if (auto* obj = parsed.getDynamicObject()) {
-            {
-                const juce::ScopedLock sl(setupsLock);
-                setups.clear();
-                if (auto* arr = obj->getProperty("setups").getArray()) {
-                    for (int i = 0; i < arr->size(); ++i) {
-                        juce::String name = arr->getReference(i).toString();
-                        juce::File setupFile = RigLibrary::getSongsDirectory().getChildFile(name);
-                        if (setupFile.existsAsFile()) {
-                            setups.add(setupFile);
-                        } else {
-                            setups.add(juce::File(name));
-                        }
-                    }
-                }
-                activeIndex = obj->getProperty("activeIndex");
-                if (activeIndex >= setups.size())
-                    activeIndex = setups.size() - 1;
-                currentSetlistFile = file;
-            }
-            sendChangeMessage();
-            triggerPreloadOfNext();
+        auto* object = parsed.getDynamicObject();
+        if (object == nullptr)
+            return false;
+
+        std::vector<Entry> loaded;
+        const auto addPath = [&](const juce::var& value) {
+            if (value.isString() && value.toString().isNotEmpty())
+                loaded.push_back({resolveSongPath(value.toString()), {}});
+        };
+        const auto paths = object->getProperty("setups");
+        if (const auto* array = paths.getArray()) {
+            for (const auto& path : *array)
+                addPath(path);
+            replaceList(std::move(loaded), file);
+            return true;
+        }
+        if (file.hasFileExtension("orset")) {
+            for (int i = 0; i < FanfareConstants::kNumSetupButtons; ++i)
+                addPath(object->getProperty("setup_" + juce::String(i)));
+            replaceList(std::move(loaded), {});
             return true;
         }
         return false;
     }
 
-    juce::File getCurrentSetlistFile() const { return currentSetlistFile; }
+    juce::File getCurrentSetlistFile() const {
+        const juce::ScopedLock sl(setupsLock);
+        return currentSetlistFile;
+    }
+
+    juce::String sessionState() const {
+        const juce::ScopedLock sl(setupsLock);
+        juce::DynamicObject::Ptr obj = new juce::DynamicObject();
+        juce::Array<juce::var> paths;
+        for (const auto& entry : entries)
+            paths.add(entry.file.getFullPathName());
+        obj->setProperty("entries", paths);
+        obj->setProperty("file", currentSetlistFile.getFullPathName());
+        obj->setProperty("active", indexOfActive());
+        obj->setProperty("resume", resumeIndex);
+        return juce::JSON::toString(juce::var(obj.get()), true);
+    }
+
+    bool restoreSession(const juce::String& state) {
+        const auto parsed = juce::JSON::parse(state);
+        const auto paths = parsed.getProperty("entries", {});
+        const auto* array = paths.getArray();
+        if (array == nullptr)
+            return false;
+
+        {
+            const juce::ScopedLock sl(setupsLock);
+            entries.clear();
+            for (const auto& path : *array)
+                if (path.isString() && path.toString().isNotEmpty())
+                    entries.push_back({resolveSongPath(path.toString()), {}});
+            currentSetlistFile = juce::File(parsed.getProperty("file", "").toString());
+            activeEntry.reset();
+            const int active = parsed.getProperty("active", -1);
+            if (juce::isPositiveAndBelow(active, (int)entries.size()))
+                activeEntry = entries[(size_t)active].id;
+            resumeIndex = juce::jlimit(-1, (int)entries.size() - 1,
+                                       (int)parsed.getProperty("resume", -1));
+        }
+        listChanged();
+        return true;
+    }
 
     void triggerPreloadOfNext() {
-        if (engine == nullptr || preloaderThread == nullptr)
+        if (songLoadInProgress || engine == nullptr || preloaderThread == nullptr)
             return;
 
-        juce::File nextFile = getNextPreloadTarget();
+        const auto nextFile = getNextPreloadTarget();
         if (nextFile.existsAsFile()) {
-            preloaderThread->preloadSetup(nextFile);
+            if (nextFile != preloaderThread->getRequestedFile())
+                preloaderThread->preloadSetup(nextFile);
         } else {
             preloaderThread->stopPreloading();
             engine->clearPreloadedCache();
-            sendChangeMessage();
         }
     }
 
 private:
+    int findEntry(const juce::Uuid& id) const {
+        const auto it = std::find_if(entries.begin(), entries.end(),
+                                    [&](const auto& entry) { return entry.id == id; });
+        return it == entries.end() ? -1 : (int)std::distance(entries.begin(), it);
+    }
+
+    int indexOfActive() const { return activeEntry ? findEntry(*activeEntry) : -1; }
+
+    void moveSetup(int source, int destination) {
+        {
+            const juce::ScopedLock sl(setupsLock);
+            if (!juce::isPositiveAndBelow(source, (int)entries.size())
+                || !juce::isPositiveAndBelow(destination, (int)entries.size()))
+                return;
+            std::swap(entries[(size_t)source], entries[(size_t)destination]);
+        }
+        listChanged();
+    }
+
+    void replaceList(std::vector<Entry> replacement, const juce::File& file) {
+        {
+            const juce::ScopedLock sl(setupsLock);
+            entries = std::move(replacement);
+            activeEntry.reset();
+            resumeIndex = -1;
+            currentSetlistFile = file;
+        }
+        listChanged();
+    }
+
+    void listChanged() {
+        triggerPreloadOfNext();
+        sendChangeMessage();
+    }
+
+    static juce::File resolveSongPath(const juce::String& path) {
+        const auto original = juce::File::isAbsolutePath(path) ? juce::File(path)
+                                    : RigLibrary::getSongsDirectory().getChildFile(path);
+        if (original.existsAsFile())
+            return original;
+        const auto moves = juce::JSON::parse(AppSettings::getInstance().getString("setlistSongMoves"));
+        juce::StringArray visited;
+        auto candidate = original;
+        while (!visited.contains(candidate.getFullPathName())) {
+            visited.add(candidate.getFullPathName());
+            const auto moved = moves.getProperty(candidate.getFullPathName(), "").toString();
+            if (!juce::File::isAbsolutePath(moved))
+                break;
+            candidate = juce::File(moved);
+            if (candidate.existsAsFile())
+                return candidate;
+        }
+        return original;
+    }
+
+
     SetlistManager() {
         preloaderThread = std::make_unique<SetlistPreloaderThread>(nullptr);
         preloaderThread->onStateChanged = [this]() {
@@ -505,9 +560,11 @@ private:
     FanfareEngine* engine = nullptr;
     std::unique_ptr<SetlistPreloaderThread> preloaderThread;
     mutable juce::CriticalSection setupsLock;
-    juce::Array<juce::File> setups;
-    int activeIndex = -1;
-    juce::File currentSetlistFile;
+    std::vector<Entry> entries;
+    std::optional<juce::Uuid> activeEntry;
+    int resumeIndex = -1;
+    juce::File currentSetlistFile, playingFile;
+    bool songLoadInProgress = false; // message thread
 
     JUCE_DECLARE_NON_COPYABLE(SetlistManager)
 };

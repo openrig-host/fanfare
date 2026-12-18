@@ -6,12 +6,19 @@ namespace Fanfare {
 
 SceneButtonComponent::SceneButtonComponent(int index, const juce::String& name)
     : juce::Button("SceneButton_" + juce::String(index)), sceneIndex(index), defaultName(name) {
-    setTooltip("Setlist Slot " + juce::String(index + 1) + " (Click to load, drop a Song .json, or right-click to assign/clear)");
+    onClick = [this] {
+        if (onClicked)
+            onClicked(sceneIndex);
+    };
 }
 
 void SceneButtonComponent::setAssignedFile(const juce::File& file) {
-    assignedFile = file;
-    repaint();
+    if (assignedFile != file) {
+        assignedFile = file;
+        setTitle(file == juce::File{} ? defaultName : file.getFileNameWithoutExtension());
+        setTooltip(getTitle() + " (click to load, right-click or drop a song to replace)");
+        repaint();
+    }
 }
 
 void SceneButtonComponent::setMidiTriggerInfo(int pc, int channel) {
@@ -76,13 +83,7 @@ void SceneButtonComponent::mouseDown(const juce::MouseEvent& e) {
         return;
     }
 
-    juce::Component::SafePointer<SceneButtonComponent> safeThis(this);
-    if (onClicked) {
-        onClicked(sceneIndex);
-    }
-
-    if (safeThis != nullptr)
-        juce::Button::mouseDown(e);
+    juce::Button::mouseDown(e);
 }
 
 void SceneButtonComponent::paintButton(juce::Graphics& g,
@@ -142,7 +143,8 @@ void SceneButtonComponent::paintButton(juce::Graphics& g,
     g.drawRoundedRectangle(bounds, radius, (isActive || isDragHover) ? 1.5f : 1.0f);
 
     // Scene index tag on left + title centered
-    juce::String title = hasSetupFile ? assignedFile.getFileNameWithoutExtension() : defaultName;
+    const auto title = assignedFile == juce::File{} ? defaultName
+        : assignedFile.getFileNameWithoutExtension() + (hasSetupFile ? "" : " (Missing)");
     auto textRect = bounds.reduced(8.0f, 2.0f);
 
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.06f));

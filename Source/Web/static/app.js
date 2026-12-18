@@ -71,7 +71,7 @@
   let currentStatus = {
     activePreset: "DEFAULT SONG",
     setlist: [],
-    activeSetlistIndex: 0,
+    activeSetlistIndex: -1,
     isPreloaded: false,
     isPreloading: false,
     preloadName: "",
@@ -118,6 +118,7 @@
   const upNextLabel = document.getElementById('upNextLabel');
   const nextSongName = document.getElementById('nextSongName');
   const preloadDot = document.getElementById('preloadDot');
+  const hudPrevBtn = document.getElementById('hudPrevBtn');
   const hudNextBtn = document.getElementById('hudNextBtn');
   const hudNextBtnText = document.getElementById('hudNextBtnText');
 
@@ -382,7 +383,9 @@
 
     if (songPosBadge) {
       if (setlist.length > 0) {
-        songPosBadge.innerText = `SONG ${activeIdx + 1} OF ${setlist.length}`;
+        songPosBadge.innerText = activeIdx >= 0
+          ? `SONG ${activeIdx + 1} OF ${setlist.length}`
+          : `SETLIST / ${setlist.length} SONGS`;
       } else {
         songPosBadge.innerText = `SINGLE SONG`;
       }
@@ -391,10 +394,12 @@
     // Up Next Tile & Next Button Highlighting
     if (nextSongName && upNextPill) {
       if (setlist.length > 0) {
-        const nextIdx = activeIdx + 1;
-        if (nextIdx < setlist.length) {
-          nextSongName.innerText = setlist[nextIdx];
-          if (isPreloaded) {
+        if (preloadIdx >= 0 && preloadIdx < setlist.length) {
+          nextSongName.innerText = setlist[preloadIdx];
+          if (currentStatus.nextSetlistSongMissing) {
+            upNextPill.className = "up-next-pill";
+            upNextLabel.innerText = "MISSING:";
+          } else if (isPreloaded) {
             upNextPill.className = "up-next-pill preloaded";
             upNextLabel.innerText = "READY NEXT:";
           } else if (isPreloading) {
@@ -429,8 +434,11 @@
       }
     }
 
+    if (hudPrevBtn) hudPrevBtn.disabled = !(currentStatus.hasPreviousSetlistSong ?? (activeIdx > 0));
+
     // Hero Next Button Glow
     if (hudNextBtn) {
+      hudNextBtn.disabled = preloadIdx < 0;
       hudNextBtn.classList.toggle('ready', isPreloaded);
       if (hudNextBtnText) {
         hudNextBtnText.innerText = isPreloaded ? "NEXT (READY)" : "NEXT";
@@ -744,7 +752,7 @@
         </div>
 
         <div class="bubble-action-pillar">
-          <button class="btn-bubble-action btn-bubble-queue" title="Add to Setlist Queue as Up Next">+ QUEUE</button>
+          <button class="btn-bubble-action btn-bubble-queue" title="Add to end of the active setlist">+ SET</button>
           <button class="btn-bubble-action btn-bubble-play ${isActive ? 'is-live' : ''}" title="Activate Immediately">${isActive ? 'LIVE' : 'SELECT'}</button>
         </div>
       `;
@@ -767,11 +775,11 @@
         queueBtn.onclick = (e) => {
           e.stopPropagation();
           sendWsMessage({ type: 'queue_song', path: song.path || song.fullPath || songName });
-          queueBtn.innerText = 'QUEUED';
+          queueBtn.innerText = 'ADDED';
           queueBtn.classList.add('queued');
           setTimeout(() => {
             if (queueBtn) {
-              queueBtn.innerText = '+ QUEUE';
+              queueBtn.innerText = '+ SET';
               queueBtn.classList.remove('queued');
             }
           }, 1500);
@@ -1347,7 +1355,6 @@
   }
 
   // Setlist Nav Buttons
-  const hudPrevBtn = document.getElementById('hudPrevBtn');
   if (hudPrevBtn) hudPrevBtn.onclick = () => sendWsMessage({ type: 'prev_setlist' });
   if (hudNextBtn) hudNextBtn.onclick = () => sendWsMessage({ type: 'next_setlist' });
 

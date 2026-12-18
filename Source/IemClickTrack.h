@@ -13,6 +13,8 @@ namespace Fanfare {
 class IemClickTrack {
 public:
   enum Mode : int { Continuous = 0, CountIn1Bar = 1, CountIn2Bars = 2 };
+  static constexpr double defaultBpm = 120.0;
+  static constexpr int defaultBeatsPerBar = 4;
 
   void prepare(double sampleRate) {
     sr = sampleRate > 8000.0 ? sampleRate : 44100.0;
@@ -65,22 +67,22 @@ public:
     if (numSamples <= 0 || iemBus.getNumChannels() <= 0)
       return;
 
+    const int barBeats = juce::jlimit(1, 12, beatsPerBar.load(std::memory_order_relaxed));
     if (restartPending.exchange(false, std::memory_order_acq_rel)) {
       resetPhase();
-      triggerTick(true);
+      triggerTick(barBeats > 1);
     }
 
     if (!enabled.load(std::memory_order_relaxed))
       return;
 
     const float curBpm = juce::jlimit(30.0f, 260.0f, bpm.load(std::memory_order_relaxed));
-    const int barBeats = juce::jlimit(1, 12, beatsPerBar.load(std::memory_order_relaxed));
     const int curMode = mode.load(std::memory_order_relaxed);
     const float gain = level.load(std::memory_order_relaxed) * 0.45f;
 
     const int samplesPerBeat = juce::jmax(64, (int)std::lround(sr * 60.0 / (double)curBpm));
     const float srF = (float)sr;
-    const float decay = std::exp(-1.0f / ((beatIndex == 0 ? 0.018f : 0.013f) * srF));
+    const float decay = std::exp(-1.0f / ((barBeats > 1 && beatIndex == 0 ? 0.018f : 0.013f) * srF));
 
     float *ch0 = iemBus.getWritePointer(0);
     float *ch1 = iemBus.getNumChannels() > 1 ? iemBus.getWritePointer(1) : nullptr;
@@ -104,7 +106,7 @@ public:
           }
         }
         beatIndex = (beatIndex + 1) % barBeats;
-        triggerTick(beatIndex == 0);
+        triggerTick(barBeats > 1 && beatIndex == 0);
       }
 
       if (env > 1.0e-5f) {
@@ -147,8 +149,8 @@ private:
   double sr = 44100.0;
   std::atomic<bool> enabled{false};
   std::atomic<bool> restartPending{false};
-  std::atomic<float> bpm{120.0f};
-  std::atomic<int> beatsPerBar{4};
+  std::atomic<float> bpm{(float)defaultBpm};
+  std::atomic<int> beatsPerBar{defaultBeatsPerBar};
   std::atomic<int> mode{Continuous};
   std::atomic<float> level{0.55f};
   std::atomic<int> currentBeat{0};

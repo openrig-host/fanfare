@@ -189,8 +189,17 @@ MainComponent::MainComponent() {
   };
   libraryPanel->onSetupMoved = [this](const juce::File &oldFile,
                                       const juce::File &newFile) {
-    if (currentRigFile == oldFile)
+    if (currentRigFile == oldFile) {
       currentRigFile = newFile;
+      rememberLastSong(newFile);
+    }
+    auto &list = Fanfare::SetlistManager::getInstance();
+    list.songMoved(oldFile, newFile);
+    for (auto &path : setupFilePaths)
+      if (path == oldFile.getFullPathName())
+        path = newFile.getFullPathName();
+    saveButtonMappings();
+    persistSetlistSession();
   };
   libraryPanel->onSetDoubleClicked = [this](const juce::File &file) {
     loadSetFile(file);
@@ -1840,7 +1849,9 @@ void MainComponent::changeListenerCallback(juce::ChangeBroadcaster *source) {
     for (auto *c : getChildren())
       c->repaint();
   } else if (source == &Fanfare::SetlistManager::getInstance()) {
+    refreshSceneButtons();
     updatePreloadStatus();
+    persistSetlistSession();
     if (webServer)
       webServer->notifySetlistChanged();
   } else if (source == &Fanfare::StageSetupManager::getInstance()) {
@@ -3103,10 +3114,8 @@ void MainComponent::mouseDown(const juce::MouseEvent &e) {
     logFile.startAsProcess();
     return;
   }
-  if (e.originalComponent == &nextUpLabel ||
-      e.originalComponent == &preloadStatusLabel) {
-    if (nextSetlistBtn.onClick)
-      nextSetlistBtn.onClick();
+  if (e.originalComponent == &nextUpLabel) {
+    stepSetlist(1);
     return;
   }
   if (e.originalComponent == &midiMonitorLabel) {

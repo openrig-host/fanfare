@@ -442,10 +442,15 @@ private:
   juce::TextButton renameSceneBtn{"RENAME"};
   juce::TextButton deleteSceneBtn{"DELETE"};
   juce::OwnedArray<Fanfare::SceneButtonComponent> sceneButtons;
-  juce::StringArray sceneSetupFilePaths;
+  std::vector<juce::Uuid> displayedSetlistIds;
+  juce::String storedSetlistSession;
+  bool songLoadScheduled = false;
   void refreshSceneButtons();
-  void syncSetlistFromTopBar();
-  void assignSongToTopBarSlot(int slotIdx);
+  void stepSetlist(int direction);
+  void jumpToSetlistEntry(const juce::Uuid& id);
+  void persistSetlistSession();
+  bool restoreSetlistSession();
+  void assignSongToSetlist(std::optional<juce::Uuid> replaceEntry = std::nullopt);
   void recallScene(int sceneIdx);
   void showSnapshotContextMenu(int idx, juce::Component* target);
   void promptRenameSnapshot(int idx);
@@ -483,7 +488,8 @@ private:
   void updateMissingPluginsToastBounds();
 
   // Begin an async (non-freezing) rig load from a file.
-  void loadRigAsync(const juce::File &file, int buttonIndexForHighlight = -1, int targetSetlistIndex = -1);
+  void loadRigAsync(const juce::File &file, int buttonIndexForHighlight = -1,
+                    std::optional<juce::Uuid> targetEntry = std::nullopt);
 
   // Plugin window management
   void openExternalPluginEditor(juce::AudioPluginInstance* plugin, const juce::String& title);

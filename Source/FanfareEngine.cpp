@@ -1392,7 +1392,7 @@ void FanfareEngine::loadPluginList()
     rig->setProperty("iemOutputOffset", (int)iemOutputOffset);
     rig->setProperty("defaultMidiChannel", defaultMidiChannel.load());
     Fanfare::RigSerializer::writeSongClickSettings(
-        *rig, {getSongClickBpm(), iemClick.getBeatsPerBar()});
+        *rig, {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()});
     rig->setProperty("freshBuild", currentRigFreshBuild.load());
 
     // Master FX
@@ -1802,10 +1802,16 @@ void FanfareEngine::applyRig(const juce::var &rig)
     defaultMidiChannel.store(
         (int)rig.getProperty("defaultMidiChannel", FanfareConstants::kDefaultMidiChannel));
     const auto click = Fanfare::RigSerializer::readSongClickSettings(rig);
-    if (click.bpm)
-        setSongClickBpm(*click.bpm);
-    if (click.beatsPerBar)
-        iemClick.setBeatsPerBar(*click.beatsPerBar);
+    // Arm the new song's click without carrying playback across the switch.
+    // External MIDI clock remains the live clock source when it is selected.
+    const auto bpm = click.bpm.value_or(Fanfare::IemClickTrack::defaultBpm);
+    iemClick.setEnabled(false);
+    if (isMidiClockInEnabled())
+        songClickBpm.store(bpm, std::memory_order_relaxed);
+    else
+        setSongClickBpm(bpm);
+    iemClick.setBeatsPerBar(click.beatsPerBar.value_or(Fanfare::IemClickTrack::defaultBeatsPerBar));
+    iemClick.setMode(click.mode.value_or(Fanfare::IemClickTrack::Continuous));
     bool fresh = (bool)rig.getProperty("freshBuild", false);
     currentRigFreshBuild.store(fresh);
     if (fresh && !hasStagedPlugins()) {
@@ -2448,7 +2454,7 @@ Fanfare::Song FanfareEngine::getSongRepresentation(const juce::String& songName 
     song.fohOutputOffset = fohOutputOffset;
     song.iemOutputOffset = iemOutputOffset;
     song.defaultMidiChannel = defaultMidiChannel.load();
-    song.click = {getSongClickBpm(), iemClick.getBeatsPerBar()};
+    song.click = {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()};
     song.freshBuild = currentRigFreshBuild.load();
 
     // FOH FX

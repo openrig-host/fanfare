@@ -24,6 +24,7 @@
 #include "SamplerDragPayloads.h"
 #include "StageKeyboardDock.h"
 #include "StageSetupManager.h"
+#include "SetlistManager.h"
 #include "OutOfProcessPluginScanner.h"
 #include "PluginQuarantine.h"
 #include "RigBuilder.h"
@@ -197,20 +198,82 @@ void runDefectRegressionTests(CheckFn&& check) {
     }
 
     {
+        auto& list = Fanfare::SetlistManager::getInstance();
+        auto temp = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                        .getNonexistentChildFile("fanfare-setlist", "");
+        temp.createDirectory();
+        const auto first = temp.getChildFile("First.json");
+        const auto second = temp.getChildFile("Second.json");
+        const auto missing = temp.getChildFile("Missing.json");
+        first.replaceWithText("{}");
+        second.replaceWithText("{}");
+        list.importAssignments({first.getFullPathName(), "", missing.getFullPathName(),
+                                first.getFullPathName(), second.getFullPathName()});
+        const auto entries = list.getEntries();
+        check(entries.size() == 4 && entries[0].id != entries[2].id
+                  && list.getStepIndex(1) == 0,
+              "Setlist imports assigned entries and distinguishes repeated songs");
+        list.setActiveEntry(entries[0].id);
+        check(list.getStepIndex(1) == 1 && list.getNextPreloadTarget() == missing,
+              "Next and preload resolve the same missing song without silently skipping it");
+        list.moveSetupUp(2);
+        list.setActiveEntry(entries[2].id);
+        check(list.getActiveIndex() == 1 && list.getNextPreloadTarget() == missing,
+              "Setlist keeps the selected occurrence through a reorder");
+        list.setActiveEntry(entries[3].id);
+        check(list.getStepIndex(1) == -1 && list.getNextPreloadTarget() == juce::File{},
+              "Next and preload stop at the end of the setlist");
+        list.removeSetup(3);
+        check(list.getActiveIndex() == -1 && list.getStepIndex(1) == -1,
+              "Removing the last playing entry does not jump back to the first");
+        list.setActiveEntry(entries[2].id);
+        const auto saved = temp.getChildFile("Set.orsetlist");
+        check(list.saveSetlist(saved), "Shared setlist saves successfully");
+        const auto session = list.sessionState();
+        list.clearSetlist();
+        check(list.loadSetlist(saved) && list.getActiveIndex() == -1
+                  && list.getSetupsSnapshot() == juce::Array<juce::File>{first, first, missing},
+              "Setlist saves order separately from live position");
+        check(list.restoreSession(session) && list.getActiveIndex() == 1
+                  && list.getCurrentSetlistFile() == saved,
+              "Reopening a live session restores the setlist and repeated occurrence");
+        const auto moved = temp.getChildFile("Moved.json");
+        check(first.moveFileTo(moved), "Setlist relocation fixture moves the original song");
+        list.songMoved(first, moved);
+        check(list.getSetupsSnapshot() == juce::Array<juce::File>{moved, moved, missing}
+                  && list.loadSetlist(saved)
+                  && list.getSetupsSnapshot() == juce::Array<juce::File>{moved, moved, missing},
+              "An in-app song move updates duplicate entries and previously saved setlists");
+        const auto map = temp.getChildFile("Old.orset");
+        auto* oldMap = new juce::DynamicObject();
+        oldMap->setProperty("setup_1", first.getFullPathName());
+        oldMap->setProperty("setup_3", second.getFullPathName());
+        map.replaceWithText(juce::JSON::toString(juce::var(oldMap)));
+        check(list.loadSetlist(map) && list.getCurrentSetlistFile() == juce::File{}
+                  && list.getSetupsSnapshot() == juce::Array<juce::File>{moved, second},
+              "Legacy queue maps can be imported as ordered, unsaved setlists");
+        list.clearSetlist();
+        temp.deleteRecursively();
+    }
+
+    {
         FanfareEngine eng;
         eng.setSongClickBpm(93.0);
         eng.getClickTrack().setBeatsPerBar(6);
+        eng.getClickTrack().setMode(Fanfare::IemClickTrack::CountIn2Bars);
         eng.setMasterBpm(145.0); // Simulate the live BPM received from MIDI clock.
         const auto saved = eng.exportRigToJson();
         const auto typed = eng.getSongRepresentation();
         const auto savedClick = Fanfare::RigSerializer::readSongClickSettings(juce::JSON::parse(saved));
         check(savedClick.bpm == 93.0 && savedClick.beatsPerBar == 6 &&
-                  typed.click.bpm == 93.0 && typed.click.beatsPerBar == 6,
+                  typed.click.bpm == 93.0 && typed.click.beatsPerBar == 6
+                  && savedClick.mode == Fanfare::IemClickTrack::CountIn2Bars,
               "Song click: saves the chosen BPM and signature instead of the live MIDI clock BPM");
 
         Fanfare::Song roundTripped;
         check(Fanfare::RigSerializer::varToSong(Fanfare::RigSerializer::songToVar(typed), roundTripped) &&
-                  roundTripped.click.bpm == 93.0 && roundTripped.click.beatsPerBar == 6,
+                  roundTripped.click.bpm == 93.0 && roundTripped.click.beatsPerBar == 6
+                  && roundTripped.click.mode == Fanfare::IemClickTrack::CountIn2Bars,
               "Song click: typed serialization round-trips tempo and signature");
 
         eng.setSongClickBpm(112.0);
@@ -219,12 +282,46 @@ void runDefectRegressionTests(CheckFn&& check) {
         eng.importRigFromJson(saved);
         check(eng.getSongClickBpm() == 93.0 && eng.getMasterBpm() == 93.0 &&
                   eng.getClickTrack().getBpm() == 93.0f && eng.getClickTrack().getBeatsPerBar() == 6 &&
-                  eng.getClickTrack().isEnabled(),
-              "Song click: restores saved tempo and signature while preserving the running state");
+                  eng.getClickTrack().getMode() == Fanfare::IemClickTrack::CountIn2Bars &&
+                  !eng.getClickTrack().isEnabled(),
+              "Song click: restores tempo, meter and count-in and starts stopped");
         eng.importRigFromJson(R"({"version":2,"channels":[]})");
         eng.importRigFromJson(R"({"version":2,"clickBpm":"bad","clickBeatsPerBar":0,"channels":[]})");
-        check(eng.getSongClickBpm() == 93.0 && eng.getClickTrack().getBeatsPerBar() == 6,
-              "Song click: missing or invalid fields preserve the current settings");
+        check(eng.getSongClickBpm() == 120.0 && eng.getClickTrack().getBeatsPerBar() == 4
+                  && eng.getClickTrack().getMode() == Fanfare::IemClickTrack::Continuous,
+              "Song click: older songs use stable defaults for missing or invalid settings");
+
+        eng.setMidiClockInEnabled(true);
+        eng.setMasterBpm(107.0);
+        eng.importRigFromJson(saved);
+        check(eng.getSongClickBpm() == 93.0 && eng.getMasterBpm() == 107.0
+                  && eng.getClickTrack().getBpm() == 107.0f,
+              "Song click: loading a song keeps external MIDI clock in charge of live tempo");
+    }
+
+    {
+        FanfareEngine eng;
+        eng.getClickTrack().setBeatsPerBar(1);
+        const auto click = Fanfare::RigSerializer::readSongClickSettings(
+            juce::JSON::parse(eng.exportRigToJson()));
+        check(click.beatsPerBar == 1, "Song click: 1/1 survives a song round trip");
+
+        Fanfare::IemClickTrack unaccented, accented;
+        unaccented.setBeatsPerBar(1);
+        for (auto* track : {&unaccented, &accented}) {
+            track->prepare(48000.0);
+            track->setBpm(120.0f);
+            track->setEnabled(true);
+        }
+        juce::AudioBuffer<float> plain(1, 25024), normal(1, 1024);
+        plain.clear();
+        normal.clear();
+        unaccented.processIntoIem(plain, plain.getNumSamples());
+        accented.processIntoIem(normal, normal.getNumSamples());
+        const auto* p = plain.getReadPointer(0);
+        const auto* n = normal.getReadPointer(0);
+        check(std::equal(p, p + 1024, p + 24000) && !std::equal(p, p + 1024, n),
+              "1/1 renders equal ticks with the unaccented click sound");
     }
 
     // Defect 1: compMakeupDb & compPreset persist through rig, scene, strip, and RigSerializer

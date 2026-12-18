@@ -211,6 +211,7 @@ struct NoteTab {
 struct SongClickSettings {
     std::optional<double> bpm;
     std::optional<int> beatsPerBar;
+    std::optional<int> mode;
 };
 
 struct Song {
