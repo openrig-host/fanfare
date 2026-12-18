@@ -1,0 +1,20 @@
+# Live sound and Fanfare terms
+
+[Software manual](../README.md) · [Open decisions](decisions.md)
+
+Use this page when an example mentions a control or a piece of the live setup you have never used. The current contracts explain the implementation. Numbered links point to draft behavior.
+
+| Term | What it means in a show or rehearsal |
+| --- | --- |
+| **Front of house (FOH)** | The mix sent toward the audience speakers. Turning up a channel's FOH level makes it louder in that mix. [C5](../specs/control/c5-mixer-semantics.md) |
+| **In-ear monitor mix (IEM)** | The separate mix a performer can hear through in-ear monitors or headphones. A singer can hear more keys here while the audience mix stays the same. [C5](../specs/control/c5-mixer-semantics.md) |
+| **Mixer strip, fader, and trim** | A strip is one channel in Fanfare's mixer, such as Keys or Vocals. A fader sets that channel's level. IEM trim applies an extra adjustment to the channel's monitor level. The IEM fader and trim have separate values. [C5](../specs/control/c5-mixer-semantics.md) |
+| **Layer and split** | One mixer strip can contain several instrument layers. A split gives different parts of a keyboard different sounds, such as bass on the left and piano on the right. Layers can share a key range so they sound together. [C1](../specs/control/c1-device-roles-and-layouts.md) |
+| **Stage Setup and device role** | A Stage Setup describes the equipment and audio connections used for a rig. A role gives a connected controller a job such as Main Keys. Another Stage Setup can assign the same job to a different keyboard. [C1](../specs/control/c1-device-roles-and-layouts.md) |
+| **MIDI Learn and binding** | MIDI Learn lets you move a hardware knob or press a pad to tell Fanfare what should control an action. The saved assignment is a binding. A keyboard can send musical notes and control messages such as CCs. Two devices can send the same CC number. [C3](../specs/control/c3-resolve-before-dispatch.md) |
+| **Recall, snapshot, and preload** | Recall means applying something saved. Recalling a song opens its arrangement. A snapshot, called a scene in parts of the code, applies a saved group of settings such as a Verse or Chorus mix while that song is open. Preloading prepares an upcoming song before you ask to switch. [S1](../specs/song/s1-song-transition.md) · [S4](../specs/song/s4-snapshot-recall.md) · [P2](../specs/song/p2-navigation-and-readiness.md) |
+| **Shared preset and processing** | A preset holds reusable settings, such as how a vocal channel shapes tone (EQ) and controls loudness changes (compression). Today several layers can share processing on one strip. Linked presets across songs are a proposal for keeping multiple songs attached to the same saved settings. [Current strip processing](../specs/current/audio/strip-processing.md) · [S5](../specs/song/s5-shared-processing-and-prepared-dependencies.md) |
+| **Setlist, entry, and shortcut** | A setlist is the order of songs for a show. A song can have two entries in the same setlist. A shortcut opens an assigned song directly, for example from a numbered controller pad. [P1](../specs/song/p1-setlist-and-shortcut-identity.md) |
+| **Chart, backing track, and break music** | A chart is the sheet music, chord chart, lyrics, or notes used by the performer. A backing track plays recorded parts during a song. Break music plays between parts of the show. [P3](../specs/song/p3-chart-and-backing-targets.md) |
+| **Click, count-in, and cue** | A click is a metronome. A count-in gives performers beats before they start. A monitoring cue can be a click or spoken instruction sent to performers. A cue-in point is a place marked in a recording where playback can begin. [P3](../specs/song/p3-chart-and-backing-targets.md) · [P4](../specs/song/p4-click-cue-count-in-and-timing.md) |
+| **Tempo and beat alignment** | Tempo is the rate of the beats, often in beats per minute (BPM). Two sounds can have the same BPM and still land at different moments. Aligning them means the ticks and the musical beats happen together. [P4](../specs/song/p4-click-cue-count-in-and-timing.md) |

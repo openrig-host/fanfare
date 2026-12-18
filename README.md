@@ -469,6 +469,8 @@ Output is at `build\Fanfare_artefacts\Release\Fanfare.exe`.
 
 For macOS builds, Visual Studio 2022 generator flags, and troubleshooting, see **[BUILDING.md](BUILDING.md)**.
 
+For architecture, internal contracts, and the engineering roadmap, see the [Fanfare software manual](Source/docs/README.md).
+
 ---
 
 ## Make It Yours

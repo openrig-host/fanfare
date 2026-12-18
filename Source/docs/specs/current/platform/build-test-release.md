@@ -1,0 +1,27 @@
+# Desktop builds, verification and release artifacts
+
+[Current internal contracts](../README.md) · Observed on `ba11528`
+
+What the automated targets exercise and what must be checked on a packaged app or real device.
+
+## Owners and callers
+
+The top-level CMake project builds the desktop app and `selftest` from shared production sources. The EP-B3 plug-in has a separate CMake project. The CI workflow verifies supported compilation lanes. The release runbooks define packaging and update checks for distributable artifacts.
+
+## Observed contract
+
+- The desktop app and `selftest` share a list of production source files. CTest runs unit and offline-render modes and adds the source-based audio scanner when Python is found. Those modes exercise selected engine and adapter paths. App startup, the audio device and the packaged UI have their own entry points. [Shared sources](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/CMakeLists.txt#L256) · [CTest registration](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/CMakeLists.txt#L526) · [Audio scanner scope](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/tools/scan_audio_path.py#L11) · [Desktop startup](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/Main.cpp#L27)
+- Windows CI builds and runs CTest without ASIO, and macOS CI builds a universal app, runs CTest and packages an artifact. The independent EP-B3 build registers its own rendering and VST3 loading tests. [Windows CI](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/.github/workflows/build.yml#L10) · [macOS CI](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/.github/workflows/build.yml#L54) · [EP-B3 tests](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/plugin/CMakeLists.txt#L126) · [EP-B3 VST3 load](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/plugin/CMakeLists.txt#L151)
+- The macOS Sparkle release path prepares a universal app with release options, signs and packages it, then publishes and verifies its feed. Its initial smoke test exercises install, channel visibility, update and relaunch. Test the shipped artifact to establish those results. [Sparkle preparation](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/tools/SPARKLE_RELEASE.md#L40) · [Publication and verification](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/tools/SPARKLE_RELEASE.md#L76) · [Update smoke test](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/tools/SPARKLE_RELEASE.md#L97)
+
+## When changing this area
+
+Use the narrowest existing real entry point to prove the contract. Extend the relevant CTest target when the fault can be controlled there. For shared instruments, check EP-B3 where applicable. For an app or release claim, identify the artifact, architecture, platform, profile and relevant hardware.
+
+## Verification
+
+Record which CTest modes and targets ran, then separately verify the shipped bundle or installer where the change affects it. Exercise fresh launch, reopen last song and orderly quit for a lifecycle change. Use a real audio device, MIDI controller, plug-in or update installation for claims that depend on them.
+
+## Related contracts
+
+[Application lifecycle](../host/application-lifecycle.md) · [Audio device session](../host/device-session.md) · [Render loop](../audio/render-loop.md) · [Generated assets](../platform/generated-assets.md)
