@@ -26,8 +26,9 @@ permissions:
 
 jobs:
   build-windows:
-    name: "Windows (x64 Release, verification only - no ASIO, no artifact)"
+    name: "Windows (x64 Release, with ASIO)"
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout Fanfare
         uses: actions/checkout@v4
@@ -45,6 +46,16 @@ jobs:
         run: |
           git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git C:/JUCE
 
+      - name: Verify bundled ASIO headers
+        shell: pwsh
+        run: |
+          $asioDir = "C:/JUCE/modules/juce_audio_devices/native/asio"
+          if (-not (Test-Path "$asioDir/asio.h")) {
+            Write-Error "Missing ASIO headers in $asioDir"
+            exit 1
+          }
+          Write-Host "ASIO headers found in $asioDir (JUCE_ASIO=1 enabled)"
+
       - name: Configure CMake
         shell: pwsh
         run: |
@@ -60,13 +71,12 @@ jobs:
         run: |
           ctest --test-dir build-win -C Release --output-on-failure
 
-      # Deliberately NO Windows artifact upload: GitHub runners cannot fetch
-      # the Steinberg ASIO SDK (license-gated download), so a CI Windows exe
-      # would be an ASIO-less build - useless on stage and confusing to anyone
-      # who grabs it. CI Windows exists purely to verify the code compiles and
-      # passes tests. Real Windows releases are built locally with the ASIO SDK
-      # (see BUILDING.md). If this ever changes, it needs a self-hosted runner
-      # with the SDK installed and pull_request triggers disabled.
+      - name: Upload Windows x64 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fanfare-Windows-x64
+          path: build-win/Fanfare_artefacts/Release/Fanfare.exe
+          if-no-files-found: error
 
   build-macos:
     name: macOS (Universal arm64 + x86_64)
