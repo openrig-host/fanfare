@@ -1759,10 +1759,10 @@ void FanfareEngine::loadPluginList()
 
   
 
-void FanfareEngine::applyRig(const juce::var &rig) 
+bool FanfareEngine::applyRig(const juce::var &rig)
 {
     if (!rig.isObject())
-      return;
+      return false;
 
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -1771,7 +1771,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
-      return;
+      return false;
     juce::ScopedLock sl(lock);
 
     // Note: ScopedAudioQuietWindow pauses audio processing cleanly without spinning or priority inversions.
@@ -2395,6 +2395,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
       fadeSamples = currentBlockSize;
     postLoadFadeTotal.store(fadeSamples);
     postLoadFadeRemaining.store(fadeSamples);
+    return true;
   }
 
   
@@ -3675,7 +3676,7 @@ void FanfareEngine::clearMasterChains()
 
   
 
-void FanfareEngine::clearAllRacks() 
+bool FanfareEngine::clearAllRacks()
 {
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -3684,7 +3685,7 @@ void FanfareEngine::clearAllRacks()
 
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
-      return;
+      return false;
 
     juce::ScopedLock sl(lock);
     for (auto &slot : slots) {
@@ -3701,6 +3702,7 @@ void FanfareEngine::clearAllRacks()
       lastAppliedPluginStates.clear();
     }
     logToFile("TRACE: clearAllRacks() completed - all slot and master plugins unloaded.");
+    return true;
   }
 
 void FanfareEngine::clearSlotChain(int slotIdx) {

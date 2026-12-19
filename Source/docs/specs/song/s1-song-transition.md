@@ -8,7 +8,7 @@ Song A is open and you press Next to load Song B. Until B is ready, the app shou
 
 ## Current behavior and migration starting point
 
-[Song transition](../current/song/transition.md) documents the quiet-window result gap and the label and startup-reopen writes that can happen before apply. Begin by making one normal recall report what the existing engine did, including the early Clean Slate path. Request identities and a consistent dependency revision are later parts of this proposal.
+[Song transition](../current/song/transition.md) records what phase 1A covers on its working branch. The engine's result drives publication, including failure before apply and recovery after an early Clean Slate clear. Setlist entry IDs already reach the desktop callback on the current trunk baseline. Broader song-instance and dependency rules below remain proposed.
 
 ## Proposed rules
 
@@ -20,7 +20,7 @@ A **song document** is the saved arrangement. A **prepared song** is a particula
 4. Only a committed transition changes the current song identity, published rack and song control context, last-song recovery state and playing entry. Fire Song On Load MIDI once for that commit. Where a setlist entry is the origin, keep the playing file and occurrence update consistent. Publish enough state for the desktop, remote and MIDI routing to agree on which song is active.
 5. Clean Slate is an existing early-teardown path for plug-ins requiring isolation. Before teardown the application MUST check that the request is still current. After teardown, a cancelled or failed result MUST describe the actual engine state and available recovery. The product can continue to support a marked Clean Slate path while normal recall preserves the prior graph before commit.
 
-Reference seams are the apply result in `FanfareEngine`, completion in `RigTransitioner`, and publication in `loadRigAsync`. Preserve staged plug-in reuse and engine control of the quiet window. [Apply](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/FanfareEngine.cpp#L1762), [transition](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RigTransitioner.h#L120), [desktop publication](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L402)
+Reuse the engine's quiet window and staged plug-in path. Find the current apply, worker and desktop publication entry points in the [current contract](../current/song/transition.md).
 
 | Commit result | Session effect | Observable result |
 | --- | --- | --- |

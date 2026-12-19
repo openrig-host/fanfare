@@ -28,6 +28,7 @@
 #include "OutOfProcessPluginScanner.h"
 #include "PluginQuarantine.h"
 #include "RigBuilder.h"
+#include "RigTransitioner.h"
 #include "FanfareConstants.h"
 #include "PluginBuildGate.h"
 #include "SetupMidiTriggers.h"
@@ -58,6 +59,7 @@
 #include <atomic>
 #include <cmath>
 #include <limits>
+#include <optional>
 #ifndef _WIN32
 #include <csignal>
 #endif
@@ -66,6 +68,136 @@
 #include <thread>
 
 namespace {
+
+template <typename CheckFn>
+void runSongRecallOutcomeTests(CheckFn&& check) {
+    using Transition = Fanfare::RigTransitioner;
+    constexpr float oldLevel = 0.25f;
+    constexpr float newLevel = 0.75f;
+    const juce::TemporaryFile song(".json");
+    const juce::TemporaryFile cleanSlateSong(".json");
+    const juce::TemporaryFile missingPluginSong(".json");
+    const auto missingPlugin = song.getFile().getSiblingFile(
+        song.getFile().getFileNameWithoutExtension() + "-missing.vst3");
+    const auto missingPluginPath = juce::JSON::toString(juce::var(missingPlugin.getFullPathName()));
+    const bool saved = song.getFile().replaceWithText(
+        R"({"version":2,"fohMasterLevel":0.75,"channels":[]})") &&
+        cleanSlateSong.getFile().replaceWithText(
+        R"({"version":2,"freshBuild":true,"fohMasterLevel":0.75,"channels":[]})") &&
+        missingPluginSong.getFile().replaceWithText(
+            R"({"version":2,"fohMasterLevel":0.25,"channels":[{"chain":[{"name":"Unavailable","path":)" +
+            missingPluginPath + "}]}]}");
+    check(saved, "Song recall: wrote ordinary, Clean Slate and missing plug-in fixtures");
+    if (!saved)
+        return;
+
+    FanfareEngine engine;
+    Transition transition(engine);
+    engine.setFohMasterLevel(oldLevel);
+    auto* keyboard = engine.getSlot(1);
+    keyboard->setChainSlotSynth(0, true);
+
+    struct Completion {
+        juce::WaitableEvent received;
+        std::optional<Transition::Result> result;
+    };
+    const auto start = [&](const juce::File& file, std::function<void(juce::String)> progress = {}) {
+        const auto completion = std::make_shared<Completion>();
+        const bool dispatched = juce::MessageManager::callSync([&] {
+            transition.transitionToFile(file, {std::move(progress),
+                [completion](const Transition::Result& result) {
+                    completion->result = result;
+                    completion->received.signal();
+                }});
+        });
+        return dispatched ? completion : nullptr;
+    };
+    const auto finish = [&](const std::shared_ptr<Completion>& completion)
+        -> std::optional<Transition::Result> {
+        if (completion && completion->received.wait(5000) && transition.waitForThreadToExit(5000))
+            return completion->result;
+        transition.stopTransition();
+        return std::nullopt;
+    };
+
+    {
+        // The worker owns the real engine quiet window, so the message thread
+        // cannot acquire it. Hold it until both recalls report their outcome.
+        const FanfareEngine::ScopedAudioQuietWindow quietWindow(engine);
+        check(quietWindow.acquired(), "Song recall: acquired fixture quiet window");
+
+        const auto refused = finish(start(song.getFile()));
+        check(refused && refused->outcome == Transition::Outcome::failed &&
+                  refused->previousRack == Transition::PreviousRack::retained &&
+                  engine.getFohMasterLevel() == oldLevel && keyboard->isChainSlotSynth(0),
+              "Song recall: denied apply reports failure and retains the old rack");
+
+        const auto refusedClear = finish(start(cleanSlateSong.getFile()));
+        check(refusedClear && refusedClear->outcome == Transition::Outcome::failed &&
+                  refusedClear->previousRack == Transition::PreviousRack::retained &&
+                  refusedClear->message.containsIgnoreCase("Clean Slate") &&
+                  engine.getFohMasterLevel() == oldLevel && keyboard->isChainSlotSynth(0),
+              "Song recall: denied Clean Slate clear keeps the old rack and stops the switch");
+    }
+
+    const auto cancelled = finish(start(song.getFile(), [&](const juce::String& progress) {
+        if (progress == "Applying...")
+            transition.requestCancel();
+    }));
+    check(cancelled && cancelled->outcome == Transition::Outcome::cancelled &&
+              cancelled->previousRack == Transition::PreviousRack::retained &&
+              engine.getFohMasterLevel() == oldLevel && keyboard->isChainSlotSynth(0),
+          "Song recall: cancellation before the queued apply retains the old rack");
+
+    const auto cleared = finish(start(cleanSlateSong.getFile(), [&](const juce::String& progress) {
+        if (progress == "Building plugins...")
+            transition.requestCancel();
+    }));
+    check(cleared && cleared->outcome == Transition::Outcome::cancelled &&
+              cleared->previousRack == Transition::PreviousRack::cleared &&
+              engine.getFohMasterLevel() == oldLevel && !keyboard->isChainSlotSynth(0),
+          "Song recall: cancellation after Clean Slate reports the cleared rack");
+
+    const auto retry = finish(start(song.getFile()));
+    check(retry && retry->outcome == Transition::Outcome::applied &&
+              retry->failedPlugins.empty() && engine.getFohMasterLevel() == newLevel,
+          "Song recall: an ordinary retry commits the requested song");
+
+    engine.setFohMasterLevel(oldLevel);
+    struct ApplyingGate {
+        juce::WaitableEvent progressReceived;
+        juce::WaitableEvent releaseProgress;
+    };
+    const auto gate = std::make_shared<ApplyingGate>();
+    const auto committing = start(song.getFile(), [gate](const juce::String& progress) {
+        if (progress == "Applying...") {
+            gate->progressReceived.signal();
+            gate->releaseProgress.wait(5000);
+        }
+    });
+    const bool sawProgress = gate->progressReceived.wait(5000);
+    bool applyStarted = false;
+    if (sawProgress) {
+        // Build has finished. Once the callback claims apply, it holds a
+        // quiet window and blocks on this lock before changing the rack.
+        const juce::ScopedLock lock(engine.getCallbackLock());
+        gate->releaseProgress.signal();
+        const auto deadline = juce::Time::getMillisecondCounterHiRes() + 3000.0;
+        while (!engine.isRigTransitioning() && juce::Time::getMillisecondCounterHiRes() < deadline)
+            juce::Thread::sleep(1);
+        applyStarted = engine.isRigTransitioning();
+        transition.requestCancel();
+    }
+    const auto committed = finish(committing);
+    check(applyStarted && committed && committed->outcome == Transition::Outcome::applied &&
+              engine.getFohMasterLevel() == newLevel,
+          "Song recall: cancellation after apply starts reports the actual commit");
+
+    const auto degraded = finish(start(missingPluginSong.getFile()));
+    check(degraded && degraded->outcome == Transition::Outcome::applied &&
+              degraded->failedPlugins.size() == 1 && engine.getFohMasterLevel() == oldLevel,
+          "Song recall: a missing plug-in is reported with the committed song");
+}
 
 template <typename CheckFn>
 void runDefectRegressionTests(CheckFn&& check) {
@@ -3919,6 +4051,11 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
             ++failures;
     };
 
+    if (juce::String(argv[1]) == "--song-recall") {
+        runSongRecallOutcomeTests(check);
+        return failures ? 1 : 0;
+    }
+
     // Core security, RT hygiene, and build-gate unit checks
     check(YoutubeDownloadManager::isValidDownloadUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),
           "M1: valid https URL accepted");
@@ -3969,6 +4106,7 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
                   triggers.trackCcEdge(104, 0, 3) == CcEdge::none &&
                   triggers.trackCcEdge(104, 127, 3) == CcEdge::press,
               "Click MIDI: only releasing the same CC on the same channel rearms it");
+        runSongRecallOutcomeTests(check);
         runDefectRegressionTests(check);
         runOfflineRenderTest(check);
         runPatchRemainTests(check);
@@ -4096,7 +4234,7 @@ int main(int argc, char** argv) {
     // Unbuffered so a crash never hides the checks that came before it.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
-        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render\n"
+        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall\n"
                     "       selftest --soundlib-fetch <instrument-id>\n"
                     "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;
