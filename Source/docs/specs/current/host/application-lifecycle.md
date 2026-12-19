@@ -20,7 +20,7 @@ Use the existing startup and shutdown owners for a new service. Record who stops
 
 ## Verification
 
-Launch the exact app with a disposable profile, reopen a saved song and quit. Run `ctest -R selftest_preload_shutdown --output-on-failure` from the build directory. It holds a plug-in creation request in flight, detaches the setlist manager on the message thread, destroys the engine and then completes the request. The test also checks that a fresh engine can preload again. [Regression check](../../../../../tools/selftest.cpp#L114)
+Launch the exact app with a disposable profile, reopen a saved song and quit. Run `ctest -R selftest_preload_shutdown --output-on-failure` from the build directory. It holds a plug-in creation request in flight, detaches the setlist manager on the message thread, destroys the engine and then completes the request. The test also checks that a fresh engine can preload again. [Regression check](../../../../../tools/selftest.cpp#L117)
 
 ## Related contracts
 
