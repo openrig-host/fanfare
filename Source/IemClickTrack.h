@@ -7,8 +7,8 @@
 namespace Fanfare {
 
 /**
- * Lock-free, allocation-free synthesized metronome / count-in mixed
- * strictly into the IEM bus (never FOH).
+ * Lock-free, allocation-free metronome and count-in for the monitor bus.
+ * The caller can also supply a main bus for fallback.
  */
 class IemClickTrack {
 public:
@@ -60,8 +60,7 @@ public:
     currentBeat.store(0, std::memory_order_relaxed);
   }
 
-  // Mixes click into iemBus (and optionally fallbackFohBus when the interface
-  // has no dedicated IEM output pair so the click is not silently dropped).
+  // Mixes click into iemBus and into fallbackFohBus when supplied.
   void processIntoIem(juce::AudioBuffer<float> &iemBus, int numSamples,
                       juce::AudioBuffer<float> *fallbackFohBus = nullptr) noexcept {
     if (numSamples <= 0 || iemBus.getNumChannels() <= 0)
