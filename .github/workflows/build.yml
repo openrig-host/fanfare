@@ -126,15 +126,17 @@ jobs:
       - name: Build Fanfare & selftest (arm64)
         if: matrix.arch == 'arm64'
         run: |
+          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
           ccache --zero-stats
-          cmake --build build-mac --parallel
+          cmake --build build-mac --parallel 2
           ccache --show-stats
 
       - name: Build Fanfare (x86_64)
         if: matrix.arch == 'x86_64'
         run: |
+          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
           ccache --zero-stats
-          cmake --build build-mac --target Fanfare --parallel
+          cmake --build build-mac --target Fanfare --parallel 2
           ccache --show-stats
 
       - name: Run CTest (arm64)
