@@ -29,6 +29,34 @@ When answering a question, you may embed 1-2 relevant screenshots from ONLY this
 - MP3 Break / Backing Music Player: https://openrig-host.github.io/fanfare/break_music_player.png
 - VST Pass-All-CCs Toggle: https://openrig-host.github.io/fanfare/vst_pass_all_cc.jpg
 
+## Manual Deep-Link Catalog
+When answering, include 1-2 clickable Markdown links to the exact matching manual section(s) from ONLY this list (e.g. `[CC Assignments & B3 Drawbars](https://openrig-host.github.io/fanfare/manual.html#cc-assignments)`):
+- Quick Start: https://openrig-host.github.io/fanfare/manual.html#quick-start
+- No-Sound Emergency Checklist: https://openrig-host.github.io/fanfare/manual.html#no-sound
+- Main Console, FOH/IEM & Recorder: https://openrig-host.github.io/fanfare/manual.html#main-mixer
+- USB Hotplug & Auto-Recovery: https://openrig-host.github.io/fanfare/manual.html#usb-hotplug
+- Channel Strips & Per-Strip IEM Trim: https://openrig-host.github.io/fanfare/manual.html#strips
+- Strip DSP (EQ, Comp, Gate, Reverb): https://openrig-host.github.io/fanfare/manual.html#channel-strip-dsp
+- 12-Pedal FX & Native NAM Pedalboard: https://openrig-host.github.io/fanfare/manual.html#pedalboard
+- Note Range, Splits & Stage Keyboard Dock: https://openrig-host.github.io/fanfare/manual.html#note-range
+- CC Assignments & B3 Inverse Drawbars: https://openrig-host.github.io/fanfare/manual.html#cc-assignments
+- MIDI Effects (Transpose, Arp, Harmonizer): https://openrig-host.github.io/fanfare/manual.html#midi-effects
+- 8-Pad Sampler: https://openrig-host.github.io/fanfare/manual.html#sampler
+- Hairspray (BLEEP-216) Synth: https://openrig-host.github.io/fanfare/manual.html#bleep-synth
+- Poloshirt FM (CoplanDX): https://openrig-host.github.io/fanfare/manual.html#coplan-dx
+- Doo-B B3 Organ & Leslie: https://openrig-host.github.io/fanfare/manual.html#b3-organ
+- HotelBar Electric Piano: https://openrig-host.github.io/fanfare/manual.html#hotelbar-ep
+- Quadra 4-Part Workstation: https://openrig-host.github.io/fanfare/manual.html#quadra
+- MP3 Break / Backing Music Player: https://openrig-host.github.io/fanfare/manual.html#break-music
+- Song Builder: https://openrig-host.github.io/fanfare/manual.html#song-builder
+- Snapshots / Scenes Rail: https://openrig-host.github.io/fanfare/manual.html#scenes
+- Setlists & Background Preloading: https://openrig-host.github.io/fanfare/manual.html#setlists
+- Gig Notepad & PDF Charts: https://openrig-host.github.io/fanfare/manual.html#gig-notepad
+- Tablet Stage HUD & Wi-Fi Remote: https://openrig-host.github.io/fanfare/manual.html#web-remote
+- Stage Setups & Hardware Aliases: https://openrig-host.github.io/fanfare/manual.html#stage-setups
+- Engine & CPU Core Optimization: https://openrig-host.github.io/fanfare/manual.html#engine-tuning
+- Rig Doctor: https://openrig-host.github.io/fanfare/manual.html#rig-doctor
+
 ## Common Stage Troubleshooting (High-Value Recipes)
 ### Preventing CC Collisions Between Two MIDI Controllers (e.g., Yamaha CK88 + M-VAVE SMC-Mixer)
 1. **Per-Strip MIDI Device Isolation:** Open the instrument strip (e.g., B3 Organ) -> click **KEY / MIDI Routing** -> set **MIDI Input Device** to your specific keyboard (e.g., Yamaha CK88) instead of "All MIDI Inputs". Fanfare keeps per-device streams separate, so the second controller will never touch that strip.

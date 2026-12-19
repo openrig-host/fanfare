@@ -86,6 +86,11 @@
 
     .msg-body p { margin-bottom: 10px; }
     .msg-body p:last-child { margin-bottom: 0; }
+    .msg-body h3, .msg-body h4 {
+      font-size: 15px; font-weight: 600; color: var(--fg); margin: 14px 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .msg-body h3:first-child, .msg-body h4:first-child { margin-top: 0; }
     .msg-body ol, .msg-body ul { margin: 8px 0 10px 20px; }
     .msg-body li { margin-bottom: 5px; }
     .msg-body code {
@@ -214,8 +219,9 @@
         });
         // Markdown links [label](https://...)
         text = text.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-        // Bold & inline code
+        // Bold, italic & inline code
         text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
         text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
         return text;
       };
@@ -223,9 +229,13 @@
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line) { closeList(); continue; }
+        const hMatch = line.match(/^#{1,4}\s+(.*)$/);
         const olMatch = line.match(/^\d+\.\s+(.*)$/);
         const ulMatch = line.match(/^[-*]\s+(.*)$/);
-        if (olMatch) {
+        if (hMatch) {
+          closeList();
+          out.push(`<h3>${formatInline(hMatch[1])}</h3>`);
+        } else if (olMatch) {
           if (inList !== "ol") { closeList(); out.push("<ol>"); inList = "ol"; }
           out.push(`<li>${formatInline(olMatch[1])}</li>`);
         } else if (ulMatch) {
