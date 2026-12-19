@@ -948,17 +948,24 @@ void processAudio(const float *const *inputData, int numInputs,
       }
     }
 
-    // IEM Click / Count-In: routes strictly to iemBus on 4+ output interfaces,
-    // and falls back to fohBus when the interface has no dedicated IEM output pair
-    // (without doubling instrument channels).
-    {
-      const int iemOffCheck = iemOutputOffset.load(std::memory_order_acquire);
-      const bool hasDedicatedIemOut =
-          iemOffCheck >= 0 && iemOffCheck < numOutputs &&
-          outputData[iemOffCheck] != nullptr;
-      iemClick.processIntoIem(iemBus, numSamples,
-                              hasDedicatedIemOut ? nullptr : &fohBus);
-    }
+    // Resolve the same callback outputs for the click decision and the bus copy.
+    // Each member can be unavailable independently.
+    struct StereoOutput {
+      float *left = nullptr;
+      float *right = nullptr;
+    };
+    const auto getOutputPair = [outputData, numOutputs](int offset) -> StereoOutput {
+      if (offset < 0 || offset >= numOutputs)
+        return {};
+      return {outputData[offset],
+              offset + 1 < numOutputs ? outputData[offset + 1] : nullptr};
+    };
+    const auto fohOutput = getOutputPair(fohOutputOffset.load(std::memory_order_acquire));
+    const auto iemOutput = getOutputPair(iemOutputOffset.load(std::memory_order_acquire));
+
+    // Fall back to the main mix only when the monitor has no usable output.
+    const bool hasIemOutput = iemOutput.left != nullptr || iemOutput.right != nullptr;
+    iemClick.processIntoIem(iemBus, numSamples, hasIemOutput ? nullptr : &fohBus);
 
     // Backing Track Engine: route any split-stereo Click/Cue or Count-In
     // strictly into iemBus (never FOH).
@@ -1117,30 +1124,16 @@ void processAudio(const float *const *inputData, int numInputs,
     }
 
     // --- Copy Buses to Hardware Outputs ---
-    // Snapshot the atomic offsets ONCE per block: the setters can write from the
-    // message thread, so reading them several times (bounds-check then index)
-    // would be a check-then-use race that could index outputData out of bounds.
-    const int fohOff = fohOutputOffset.load(std::memory_order_acquire);
-    const int iemOff = iemOutputOffset.load(std::memory_order_acquire);
-
     if (!isSwitching) {
-      // Route FOH to configured outputs (default: 1+2)
-      if (fohOff >= 0 && fohOff < numOutputs && outputData[fohOff] != nullptr) {
-        juce::FloatVectorOperations::copy(outputData[fohOff],
-                                          fohBus.getReadPointer(0), numSamples);
-        if (fohOff + 1 < numOutputs && outputData[fohOff + 1] != nullptr)
-          juce::FloatVectorOperations::copy(outputData[fohOff + 1],
-                                            fohBus.getReadPointer(1), numSamples);
-      }
-
-      // Route IEM to configured outputs (default: 3+4)
-      if (iemOff >= 0 && iemOff < numOutputs && outputData[iemOff] != nullptr) {
-        juce::FloatVectorOperations::copy(outputData[iemOff],
-                                          iemBus.getReadPointer(0), numSamples);
-        if (iemOff + 1 < numOutputs && outputData[iemOff + 1] != nullptr)
-          juce::FloatVectorOperations::copy(outputData[iemOff + 1],
-                                            iemBus.getReadPointer(1), numSamples);
-      }
+      const auto copyBus = [numSamples](const juce::AudioBuffer<float> &bus,
+                                       const StereoOutput &output) {
+        if (output.left != nullptr)
+          juce::FloatVectorOperations::copy(output.left, bus.getReadPointer(0), numSamples);
+        if (output.right != nullptr)
+          juce::FloatVectorOperations::copy(output.right, bus.getReadPointer(1), numSamples);
+      };
+      copyBus(fohBus, fohOutput);
+      copyBus(iemBus, iemOutput);
 
       // Route Direct Hardware Outputs from individual slots
       for (size_t i = 0; i < slots.size(); ++i) {

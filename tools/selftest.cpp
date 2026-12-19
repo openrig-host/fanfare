@@ -65,6 +65,7 @@
 #endif
 #include <cstdio>
 #include <functional>
+#include <initializer_list>
 #include <thread>
 #include <utility>
 
@@ -1245,6 +1246,84 @@ void runOfflineRenderTest(CheckFn&& check) {
                 bypassPeak, (int)bypassFinite);
     check(bypassFinite && bypassPeak < 1e-6f,
           "OfflineRender: bypassed slot renders silence");
+}
+
+// Exercise callback output layouts through the engine.
+template <typename CheckFn>
+void runHardwareOutputRoutingTests(CheckFn&& check) {
+    constexpr int kBlockSize = 512;
+    FanfareEngine engine;
+    engine.prepareToPlay(kBlockSize, 44100.0);
+    engine.setFohOutputOffset(0);
+    engine.setIemOutputOffset(2);
+
+    juce::AudioBuffer<float> outputs(4, kBlockSize);
+    auto renderClick = [&](std::initializer_list<int> enabledChannels, int numOutputs) {
+        outputs.clear();
+        float* outputPointers[4] = {};
+        for (const int channel : enabledChannels)
+            outputPointers[channel] = outputs.getWritePointer(channel);
+
+        auto& click = engine.getClickTrack();
+        click.setEnabled(false);
+        click.setEnabled(true);
+        juce::MidiBuffer midi;
+        engine.processAudio(nullptr, 0, outputPointers, numOutputs, kBlockSize, midi);
+    };
+    auto audible = [&](int channel) {
+        return outputs.getMagnitude(channel, 0, kBlockSize) > 1e-4f;
+    };
+
+    renderClick({0, 1, 2, 3}, 4);
+    check(!audible(0) && !audible(1) && audible(2) && audible(3),
+          "Hardware outputs: a complete monitor pair carries the click alone");
+
+    renderClick({0, 1, 3}, 4);
+    check(!audible(0) && !audible(1) && audible(3),
+          "Hardware outputs: a right-only monitor channel keeps click out of FOH");
+    check(engine.getFohPeakL() < 1e-6f && engine.getFohPeakR() < 1e-6f
+              && engine.getIemPeakR() > 1e-4f,
+          "Hardware outputs: bus meters show click only in the monitor mix");
+
+    renderClick({0, 1, 2}, 4);
+    check(!audible(0) && !audible(1) && audible(2),
+          "Hardware outputs: a left-only monitor channel carries the click");
+
+    renderClick({0, 1}, 4);
+    check(audible(0) && audible(1),
+          "Hardware outputs: an entirely disabled monitor pair falls back to FOH");
+
+    renderClick({0, 1}, 2);
+    check(audible(0) && audible(1),
+          "Hardware outputs: a two-output interface retains the FOH click fallback");
+
+    renderClick({1}, 2);
+    check(audible(1), "Hardware outputs: an enabled FOH right channel carries the fallback");
+
+    engine.getClickTrack().setEnabled(false);
+    engine.setFohOutputOffset(2);
+    engine.setIemOutputOffset(0);
+    engine.setIemMasterLevel(0.5f);
+    auto* strip = engine.getSlot(0);
+    strip->setInputChannelIndex(0);
+    strip->setInputStereo(true);
+    strip->setChannelLevel(1.0f);
+    strip->setFohEnabled(true);
+    strip->setIemEnabled(true);
+
+    juce::AudioBuffer<float> input(2, kBlockSize);
+    juce::FloatVectorOperations::fill(input.getWritePointer(0), 0.25f, kBlockSize);
+    juce::FloatVectorOperations::fill(input.getWritePointer(1), 0.125f, kBlockSize);
+    const float* inputPointers[] = {input.getReadPointer(0), input.getReadPointer(1)};
+    float* outputPointers[] = {nullptr, outputs.getWritePointer(1),
+                               nullptr, outputs.getWritePointer(3)};
+    juce::MidiBuffer midi;
+    for (int block = 0; block < 2; ++block)
+        engine.processAudio(inputPointers, 2, outputPointers, 4, kBlockSize, midi);
+
+    check(std::abs(outputs.getSample(1, kBlockSize - 1) - 0.0625f) < 1e-4f
+              && std::abs(outputs.getSample(3, kBlockSize - 1) - 0.125f) < 1e-4f,
+          "Hardware outputs: swapped bus pairs keep their own right-channel signals");
 }
 
 // Solo, driven through the real processAudio.
@@ -4260,6 +4339,7 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         runSongRecallOutcomeTests(check);
         runDefectRegressionTests(check);
         runOfflineRenderTest(check);
+        runHardwareOutputRoutingTests(check);
         runPatchRemainTests(check);
         runSoloRenderTest(check);
         runPhase2Tests(check);
@@ -4277,6 +4357,7 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
 
     if (juce::String(argv[1]) == "--offline-render") {
         runOfflineRenderTest(check);
+        runHardwareOutputRoutingTests(check);
         runPatchRemainTests(check);
         runSoloRenderTest(check);
         return failures ? 1 : 0;
