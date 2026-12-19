@@ -4206,6 +4206,91 @@ void runSoundFontSlotTests(CheckFn&& check) {
     }
 }
 
+template <typename CheckFn>
+void runSoundReplacementTests(CheckFn&& check) {
+    using namespace Fanfare::Sounds;
+    constexpr int blockSize = 512;
+    FanfareEngine engine;
+    engine.prepareToPlay(blockSize, 44100.0);
+    auto& slot = *engine.getSlot(1);
+    slot.setBypass(false);
+    slot.setFohEnabled(true);
+
+    SoundEntry playing;
+    playing.engine = EngineKind::Poloshirt;
+    playing.presetName = playing.displayName = "Harmosolo";
+    juce::String message;
+    const auto root = Fanfare::SoundLibraryStore::getInstance().libraryRoot();
+    const bool loaded = loadSoundIntoSlot(slot, 0, playing, root, message) == LoadResult::Loaded;
+    check(loaded, "Sound replacement: loaded the original Poloshirt sound");
+    if (!loaded)
+        return;
+
+    juce::AudioBuffer<float> outputs(2, blockSize);
+    const auto render = [&](juce::MidiBuffer& midi) {
+        float peak = 0.0f;
+        for (int block = 0; block < 4; ++block) {
+            engine.processAudio(nullptr, 0, outputs.getArrayOfWritePointers(), 2, blockSize, midi);
+            midi.clear();
+            peak = juce::jmax(peak, outputs.getMagnitude(0, 0, blockSize));
+        }
+        return peak;
+    };
+
+    juce::MidiBuffer midi;
+    midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)100), 0);
+    const auto before = render(midi);
+    check(before > 1e-4f, "Sound replacement: the original instrument plays a held note");
+    const auto originalPreset = juce::JSON::toString(slot.getFmSynth(0).getState());
+    const auto originalName = slot.getName();
+
+    const juce::TemporaryFile presetFile(".json");
+    SoundEntry replacement;
+    replacement.engine = EngineKind::Hairspray;
+    replacement.presetName = replacement.displayName = "Jump 1984 Brass";
+    replacement.isUser = true;
+    replacement.userFile = presetFile.getFile();
+    // Simulate an existing, truncated user preset that still has a browser entry.
+    const bool wroteFixture = replacement.userFile.replaceWithText(R"({"cutoff":)");
+    check(wroteFixture, "Sound replacement: wrote a truncated Hairspray user preset");
+    if (!wroteFixture)
+        return;
+
+    int completions = 0;
+    auto callbackResult = LoadResult::Loaded;
+    juce::String callbackMessage;
+    const auto result = loadSoundIntoSlotSeamless(slot, 0, replacement, root, message,
+        [&](LoadResult outcome, const juce::String &detail) {
+            ++completions;
+            callbackResult = outcome;
+            callbackMessage = detail;
+        });
+    check(result == LoadResult::Failed && completions == 1 && callbackResult == result
+              && callbackMessage == message && message.containsIgnoreCase("not found"),
+          "Sound replacement: the browser receives the failed user-preset result once");
+    check(slot.isChainSlotFm(0) && !slot.isChainSlotSynth(0) && slot.isChainSlotFromSounds(0)
+              && juce::JSON::toString(slot.getFmSynth(0).getState()) == originalPreset
+              && slot.getName() == originalName,
+          "Sound replacement: a bad Hairspray preset preserves the prior slot and patch");
+    check(render(midi) > 1e-4f,
+          "Sound replacement: the held note keeps rendering after the failure");
+
+    const bool repaired = replacement.userFile.replaceWithText(R"({"cutoff":1234})");
+    check(repaired &&
+              loadSoundIntoSlotSeamless(slot, 0, replacement, root, message) == LoadResult::Loaded
+              && slot.isChainSlotSynth(0) && !slot.isChainSlotFm(0) && slot.isChainSlotFromSounds(0)
+              && slot.getSynth(0).getCurrentPresetName() == replacement.displayName
+              && std::abs(slot.getSynth(0).getParam(FanfareSynth::ParamId::cutoff) - 1234.0f) < 0.01f,
+          "Sound replacement: retry loads the repaired legacy user preset");
+
+    const bool removed = replacement.userFile.deleteFile();
+    check(removed &&
+              loadSoundIntoSlotSeamless(slot, 0, replacement, root, message) == LoadResult::Loaded
+              && slot.getSynth(0).getCurrentPresetName() == replacement.presetName
+              && std::abs(slot.getSynth(0).getParam(FanfareSynth::ParamId::cutoff) - 1234.0f) > 1.0f,
+          "Sound replacement: a missing user file still allows a same-name factory preset");
+}
+
 // Runs one real catalog transfer end to end (HTTP, SHA-256 gate, install).
 // Exercises the live pipeline; not part of --unit.
 int runSoundLibraryFetch(const juce::String& instrumentId) {
@@ -4286,6 +4371,11 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         return failures ? 1 : 0;
     }
 
+    if (juce::String(argv[1]) == "--sound-replacement") {
+        runSoundReplacementTests(check);
+        return failures ? 1 : 0;
+    }
+
     // Core security, RT hygiene, and build-gate unit checks
     check(YoutubeDownloadManager::isValidDownloadUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),
           "M1: valid https URL accepted");
@@ -4346,6 +4436,7 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         runPhase3Tests(check);
         runEvaluationRegressionTests(check);
         runSoundLibraryTests(check);
+        runSoundReplacementTests(check);
         runSoundFontSlotTests(check);
         return failures ? 1 : 0;
     }
@@ -4472,7 +4563,7 @@ int main(int argc, char** argv) {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
         std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render\n"
-                    "       selftest --song-recall | --preload-shutdown\n"
+                    "       selftest --song-recall | --preload-shutdown | --sound-replacement\n"
                     "       selftest --soundlib-fetch <instrument-id>\n"
                     "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;
