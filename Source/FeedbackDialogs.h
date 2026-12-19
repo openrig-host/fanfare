@@ -19,7 +19,8 @@ public:
   std::function<void()> onClose;
 
   FeedbackSendDialog(const juce::String &type, const juce::String &title,
-                     const juce::String &hint, bool showGearFields)
+                     const juce::String &hint, bool showGearFields,
+                     const juce::String &initialNote = {})
       : dialogType(type), title(title), gearFields(showGearFields) {
     hintLabel.setText(hint, juce::dontSendNotification);
     hintLabel.setColour(juce::Label::textColourId,
@@ -49,6 +50,8 @@ public:
         gearFields ? "Anything unusual about the layout (optional)"
                    : "Tell me what it should do",
         ThemeManager::get(Theme::Role::textFaint));
+    if (initialNote.isNotEmpty())
+      noteEditor.setText(initialNote, false);
     addAndMakeVisible(noteEditor);
 
     statusLabel.setColour(juce::Label::textColourId,
@@ -186,9 +189,10 @@ private:
 inline void showFeedbackDialog(const juce::String &type,
                                const juce::String &title,
                                const juce::String &hint, bool showGearFields,
-                               std::function<void()> onClose = nullptr) {
+                               std::function<void()> onClose = nullptr,
+                               const juce::String &initialNote = {}) {
   juce::DialogWindow::LaunchOptions o;
-  auto *dlg = new FeedbackSendDialog(type, title, hint, showGearFields);
+  auto *dlg = new FeedbackSendDialog(type, title, hint, showGearFields, initialNote);
   dlg->onClose = std::move(onClose);
   dlg->setSize(520, showGearFields ? 490 : 420);
   o.content.setOwned(dlg);
@@ -214,6 +218,17 @@ inline void showFeatureRequestDialog(std::function<void()> onClose = nullptr) {
   showFeedbackDialog("feature_request", "Request a feature",
                      "What should Fanfare do for you on stage?", false,
                      std::move(onClose));
+}
+
+inline void showCrashReportDialog(std::function<void()> onClose = nullptr) {
+  juce::File logFile;
+  const juce::String excerpt = collectLatestCrashLogExcerpt(logFile);
+  showFeedbackDialog(
+      "crash_report", "Send Crash Log",
+      "Review the latest log excerpt below and add a quick note on what you "
+      "were doing right before the crash.",
+      false, std::move(onClose),
+      "What happened:\n\n--- Latest Log ---\n" + excerpt);
 }
 
 } // namespace Fanfare

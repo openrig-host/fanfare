@@ -121,6 +121,14 @@ void MainComponent::showAboutDialog() {
       feedbackBtn.onClick = [] { Fanfare::showFeatureRequestDialog(); };
       addAndMakeVisible(feedbackBtn);
 
+      crashLogBtn.setButtonText("Send Crash Log...");
+      crashLogBtn.setColour(juce::TextButton::buttonColourId,
+                            juce::Colours::transparentBlack);
+      crashLogBtn.setColour(juce::TextButton::textColourOffId,
+                            ThemeManager::get(Theme::Role::accent));
+      crashLogBtn.onClick = [] { Fanfare::showCrashReportDialog(); };
+      addAndMakeVisible(crashLogBtn);
+
       contactLabel.setText("Bugs, suggestions, whatever: ",
                            juce::dontSendNotification);
       contactLabel.setFont(juce::FontOptions(12.5f));
@@ -170,7 +178,10 @@ void MainComponent::showAboutDialog() {
       contactLabel.setBounds(contactRow.removeFromLeft(182));
       emailButton.setBounds(contactRow);
       bounds.removeFromTop(4);
-      feedbackBtn.setBounds(bounds.removeFromTop(26));
+      auto actionRow = bounds.removeFromTop(26);
+      feedbackBtn.setBounds(actionRow.removeFromLeft(actionRow.getWidth() / 2 - 4));
+      actionRow.removeFromLeft(8);
+      crashLogBtn.setBounds(actionRow);
     }
 
   private:
@@ -181,6 +192,7 @@ void MainComponent::showAboutDialog() {
     juce::Label contactLabel;
     juce::HyperlinkButton emailButton;
     juce::TextButton feedbackBtn;
+    juce::TextButton crashLogBtn;
   };
 
   w->addCustomComponent(new AboutCustomComponent());
@@ -729,6 +741,7 @@ enum MenuIds {
   miPcSwitch,
   miPcForward,
   miManual = 400,
+  miStageAssistant,
   miWelcome,
   miOnboarding,
   miClearStarterSet,
@@ -908,6 +921,7 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     break;
   case 4: // Help
     m.addItem(menuItem(miManual, "User manual", "F1"));
+    m.addItem(menuItem(miStageAssistant, "Stage Genie..."));
     m.addItem(menuItem(miWelcome, "Welcome screen..."));
     m.addItem(menuItem(miOnboarding, "First-run setup wizard..."));
     if (Fanfare::StarterSetSeeder::hasStarterSet())
@@ -1109,6 +1123,10 @@ void MainComponent::menuItemSelected(int id, int) {
     break;
   case miManual:
     Fanfare::openHelpManual("#main-mixer");
+    break;
+  case miStageAssistant:
+    juce::URL("https://openrig-host.github.io/fanfare/help.html")
+        .launchInDefaultBrowser();
     break;
   case miWelcome:
     showWelcomeModal();
