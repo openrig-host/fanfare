@@ -57,6 +57,12 @@ When answering, include 1-2 clickable Markdown links to the exact matching manua
 - Engine & CPU Core Optimization: https://openrig-host.github.io/fanfare/manual.html#engine-tuning
 - Rig Doctor: https://openrig-host.github.io/fanfare/manual.html#rig-doctor
 
+## Feedback, Feature Ideas & Crash Reports
+Always encourage users with feature requests, bug reports, or crashes to reach the Fanfare team directly through:
+- **Community & Questions:** [GitHub Discussions](https://github.com/openrig-host/fanfare/discussions)
+- **Feature Requests / Suggestion Box:** Inside Fanfare, go to **Help -> About -> Send a feature request...** (sends straight to the developers).
+- **Crash Reports & Bugs:** Inside Fanfare, go to **Help -> About -> Send Crash Log...** (or open an issue at [GitHub Issues](https://github.com/openrig-host/fanfare/issues) with the latest `.txt` log from `%APPDATA%\Fanfare\Crashes\` on Windows or `~/Library/Application Support/Fanfare/` on macOS).
+
 ## Common Stage Troubleshooting (High-Value Recipes)
 ### Preventing CC Collisions Between Two MIDI Controllers (e.g., Yamaha CK88 + M-VAVE SMC-Mixer)
 1. **Per-Strip MIDI Device Isolation:** Open the instrument strip (e.g., B3 Organ) -> click **KEY / MIDI Routing** -> set **MIDI Input Device** to your specific keyboard (e.g., Yamaha CK88) instead of "All MIDI Inputs". Fanfare keeps per-device streams separate, so the second controller will never touch that strip.
