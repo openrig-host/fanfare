@@ -147,6 +147,7 @@ private:
   juce::TextButton editGuiBtns[RackSlot::kMaxChainSlots];
   juce::TextButton bypassButton;
   juce::TextButton soloButton{"S"};
+  juce::TextButton pinButton{"P"};
   juce::TextButton ccButton;
   juce::TextButton noteRangeButton;
   juce::TextButton customizeButton;
@@ -233,6 +234,7 @@ private:
   juce::StringArray prevSlotNames;
   bool prevBypassed = false;
   bool prevSoloed = false;
+  bool prevPersistent = false;
   bool prevSoloCut = false;
   bool prevFohEnabled = false;
   bool prevIemEnabled = false;

@@ -1687,6 +1687,15 @@ public:
     return sharedSustain.load(std::memory_order_relaxed);
   }
 
+  // Persistent channel strips stay loaded and untouched across song switches
+  // so core instruments/vocal chains and their reverb/delay tails carry over.
+  void setPersistent(bool pinned) noexcept {
+    persistent.store(pinned, std::memory_order_relaxed);
+  }
+  bool isPersistent() const noexcept {
+    return persistent.load(std::memory_order_relaxed);
+  }
+
   // Note range filtering (0-127, inclusive)
   void setNoteRange(int low, int high) {
     int lo = juce::jlimit(0, 127, low);
@@ -2942,6 +2951,7 @@ private:
   std::atomic<uint32_t> midiInputDeviceMask{0xFFFFFFFFu}; // bitmask of device indices
 
   std::atomic<bool> sharedSustain{false};
+  std::atomic<bool> persistent{false};
   std::atomic<int> lowNote{0};    // Note range low (inclusive)
   std::atomic<int> highNote{127}; // Note range high (inclusive)
   std::atomic<int> transposeOctaves{0};

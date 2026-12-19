@@ -1360,8 +1360,13 @@ void clearMasterChains();
 bool findPrimaryPluginDescription(const juce::String &path,
                                   juce::PluginDescription &outDesc,
                                   juce::String &outError);
-void clearAllRacks();
+void clearAllRacks(bool includePersistent = false);
 void clearSlotChain(int slotIdx);
+bool isSlotPersistent(int slotIdx) const noexcept {
+  return (slotIdx >= 0 && slotIdx < (int)slots.size() && slots[(size_t)slotIdx])
+             ? slots[(size_t)slotIdx]->isPersistent()
+             : false;
+}
 bool isCurrentRigFreshBuild() const { return currentRigFreshBuild.load(); }
   
 void setCurrentRigFreshBuild(bool fresh) { currentRigFreshBuild.store(fresh); }

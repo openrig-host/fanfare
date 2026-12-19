@@ -838,6 +838,21 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   collapseBtn.setTooltip("Collapse Channel Strip");
   collapseBtn.onClick = [this] { setCollapsed(true); };
 
+  if (!isReturn) {
+    addAndMakeVisible(pinButton);
+    Fanfare::setButtonRole(pinButton, Fanfare::ButtonRole::Iem);
+    pinButton.setTooltip("Pin Strip (Persistent): keep this strip, its plugins, and active reverb/delay tails untouched across song switches.");
+    pinButton.setClickingTogglesState(true);
+    prevPersistent = slot.isPersistent();
+    pinButton.setToggleState(prevPersistent, juce::dontSendNotification);
+    pinButton.onClick = [this] {
+      const bool pinned = pinButton.getToggleState();
+      slot.setPersistent(pinned);
+      prevPersistent = pinned;
+      repaint();
+    };
+  }
+
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     addAndMakeVisible(slotBtns[i]);
     Fanfare::setButtonRole(slotBtns[i], Fanfare::ButtonRole::PluginSlot);
@@ -1363,6 +1378,11 @@ void RackSlotComponent::timerCallback() {
     prevSoloed = slot.isSoloed();
     soloButton.setToggleState(prevSoloed, juce::dontSendNotification);
     collapsedSoloBtn.setToggleState(prevSoloed, juce::dontSendNotification);
+    stateChanged = true;
+  }
+  if (!isReturn && slot.isPersistent() != prevPersistent) {
+    prevPersistent = slot.isPersistent();
+    pinButton.setToggleState(prevPersistent, juce::dontSendNotification);
     stateChanged = true;
   }
   // Another strip's solo silences this one: the panel is drawn like a muted strip.
@@ -2050,6 +2070,7 @@ void RackSlotComponent::resized() {
     iemOffsetKnob.setVisible(false);
     noteRangeLabel.setVisible(false);
     collapseBtn.setVisible(false);
+    pinButton.setVisible(false);
     layerTrimSlider.setVisible(false);
     layerChangeLinkBtn.setVisible(false);
     keyboardRangeBtn.setVisible(false);
@@ -2212,6 +2233,13 @@ void RackSlotComponent::resized() {
     auto muteRow = buttonArea.removeFromTop(btnHeight).reduced(3, 1);
     soloButton.setBounds(muteRow.removeFromLeft(22));
     muteRow.removeFromLeft(2);
+    if (!isReturn) {
+      pinButton.setVisible(true);
+      pinButton.setBounds(muteRow.removeFromLeft(22));
+      muteRow.removeFromLeft(2);
+    } else {
+      pinButton.setVisible(false);
+    }
     bypassButton.setBounds(muteRow);
     fohRoutingBtn.setBounds(buttonArea.removeFromTop(btnHeight).reduced(3, 1));
     iemRoutingBtn.setBounds(buttonArea.removeFromTop(btnHeight).reduced(3, 1));
@@ -2390,6 +2418,13 @@ void RackSlotComponent::resized() {
   auto muteRow = buttonArea.removeFromTop(btnHeight).reduced(3, 1);
   soloButton.setBounds(muteRow.removeFromLeft(22));
   muteRow.removeFromLeft(2);
+  if (!isReturn) {
+    pinButton.setVisible(true);
+    pinButton.setBounds(muteRow.removeFromLeft(22));
+    muteRow.removeFromLeft(2);
+  } else {
+    pinButton.setVisible(false);
+  }
   bypassButton.setBounds(muteRow);
   fohRoutingBtn.setBounds(buttonArea.removeFromTop(btnHeight).reduced(3, 1));
   iemRoutingBtn.setBounds(buttonArea.removeFromTop(btnHeight).reduced(3, 1));

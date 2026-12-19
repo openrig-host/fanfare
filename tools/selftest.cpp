@@ -3842,6 +3842,78 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   reparsed.slots[0].chain[0].fromSounds,
               "Fanfare Sounds: fromSounds tag round-trips through RigSerializer");
     }
+
+    // Persistent channel strips (exp/sears-wish-book)
+    {
+        FanfareEngine eng;
+        auto* s0 = eng.getSlot(0);
+        auto* s1 = eng.getSlot(1);
+        check(s0 != nullptr && s1 != nullptr && !s0->isPersistent() && !s1->isPersistent(),
+              "Persistent strips: slots default to unpinned");
+
+        s0->setName("Core Piano");
+        s0->setChannelLevel(0.91f);
+        s0->setMidiChannelOverride(2);
+        s0->setBypass(false);
+        s0->setPersistent(true);
+        s0->setChainSlotFm(0, true);
+        check(eng.isSlotPersistent(0) && !eng.isSlotPersistent(1),
+              "Persistent strips: engine reports pinned state accurately");
+
+        s1->setName("Song A Pad");
+        s1->setChannelLevel(0.45f);
+        s1->setPersistent(false);
+
+        // Save rig JSON and verify persistent flag is written only for pinned slot
+        const juce::var saved = juce::JSON::parse(eng.exportRigToJson());
+        auto* savedChans = saved.getProperty("channels", juce::var()).getArray();
+        check(savedChans != nullptr && savedChans->size() >= 2 &&
+                  (bool)savedChans->getReference(0).getProperty("persistent", false) &&
+                  !(bool)savedChans->getReference(1).getProperty("persistent", false),
+              "Persistent strips: exportRigToJson writes persistent=true only for pinned slots");
+
+        // Switch to a different rig with new data on both slots
+        auto makeChan = [](const juce::String& name, double level, int midiCh, bool pinned) {
+            auto* o = new juce::DynamicObject();
+            o->setProperty("name", name);
+            o->setProperty("level", level);
+            o->setProperty("midiChannel", midiCh);
+            o->setProperty("persistent", pinned);
+            return juce::var(o);
+        };
+        juce::Array<juce::var> nextChans;
+        nextChans.add(makeChan("Overwrite Attempt", 0.12, 7, false));
+        nextChans.add(makeChan("Song B Lead", 0.77, 3, true));
+        auto* nextRig = new juce::DynamicObject();
+        nextRig->setProperty("channels", nextChans);
+        eng.applyRig(juce::var(nextRig));
+
+        check(s0->getName() == "Core Piano" &&
+                  std::abs(s0->getFohLevel() - 0.91f) < 0.01f &&
+                  s0->getMidiChannelOverride() == 2 &&
+                  s0->isPersistent() &&
+                  s0->isChainSlotFm(0),
+              "Persistent strips: applyRig leaves pinned slot name/level/MIDI/chain untouched");
+        check(s1->getName() == "Song B Lead" &&
+                  std::abs(s1->getFohLevel() - 0.77f) < 0.01f &&
+                  s1->isPersistent(),
+              "Persistent strips: unpinned slot updates normally and adopts persistent=true from song");
+
+        // Empty channels list must still preserve pinned slots
+        auto* emptyRig = new juce::DynamicObject();
+        emptyRig->setProperty("channels", juce::Array<juce::var>());
+        eng.applyRig(juce::var(emptyRig));
+        check(s0->getName() == "Core Piano" && s0->isChainSlotFm(0),
+              "Persistent strips: empty rig preserves pinned slot");
+
+        // clearAllRacks() preserves pinned slots; clearAllRacks(true) clears them
+        eng.clearAllRacks();
+        check(s0->isChainSlotFm(0),
+              "Persistent strips: clearAllRacks() preserves pinned slot chain");
+        eng.clearAllRacks(true);
+        check(!s0->isChainSlotFm(0),
+              "Persistent strips: clearAllRacks(true) force-clears pinned slot chain");
+    }
 }
 
 // Runs one real catalog transfer end to end (HTTP, SHA-256 gate, install).

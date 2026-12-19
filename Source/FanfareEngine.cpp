@@ -1465,6 +1465,8 @@ void FanfareEngine::loadPluginList()
       writeMidiInputDevicesProp(*st, s->getMidiInputDevices());
       if (s->isSharedSustainEnabled())
         st->setProperty("sharedSustain", true);
+      if (s->isPersistent())
+        st->setProperty("persistent", true);
       st->setProperty("outputTarget", s->getOutputTarget());
 
       // Save Channel Strip Settings
@@ -1788,7 +1790,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
     // Reset Patch Remain state on full song switch so no stale held notes,
     // sustain latches, or active drains leak from the previous song.
     for (auto &slot : slots) {
-      if (slot) {
+      if (slot && !slot->isPersistent()) {
         slot->getPatchRemain().clearAll();
         slot->getPatchRemain().setReleaseRescue(false);
         slot->getPatchRemain().cancelDrain();
@@ -1867,6 +1869,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
       for (int i = 0; i < numToLoad; ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         auto v = chanArr->getReference(i);
 
         const juce::String loadedName = v.getProperty("name", "Slot").toString();
@@ -1927,6 +1931,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
         s->setMidiChannelOverride(v.getProperty("midiChannel", -1));
         s->setMidiInputDevices(readMidiInputDevicesProp(v));
         s->setSharedSustain((bool)v.getProperty("sharedSustain", false));
+        s->setPersistent((bool)v.getProperty("persistent", false));
         int tgt = v.getProperty("outputTarget", -1);
         if (tgt >= 0 && tgt < 100 && tgt <= i)
           tgt = -1; // Enforce DAG: subgroup targets must be downstream slots (tgt > i)
@@ -2203,6 +2208,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
       }
       for (int i = numToLoad; i < numSlots; ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         s->setName("Slot " + juce::String(i + 1));
         s->setNameAuto(true);
         s->setIconIndex(0);
@@ -2221,6 +2228,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
     } else {
       for (int i = 0; i < (int)slots.size(); ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         s->setName("Slot " + juce::String(i + 1));
         s->setNameAuto(true);
         s->setIconIndex(0);
@@ -3675,7 +3684,7 @@ void FanfareEngine::clearMasterChains()
 
   
 
-void FanfareEngine::clearAllRacks() 
+void FanfareEngine::clearAllRacks(bool includePersistent) 
 {
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -3688,7 +3697,7 @@ void FanfareEngine::clearAllRacks()
 
     juce::ScopedLock sl(lock);
     for (auto &slot : slots) {
-      if (slot)
+      if (slot && (includePersistent || !slot->isPersistent()))
         slot->clearChain(&pendingReapPlugins);
     }
     for (auto &slot : auxReturns) {
