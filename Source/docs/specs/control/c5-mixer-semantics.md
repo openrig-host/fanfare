@@ -8,7 +8,7 @@ The band asks for more keyboard in their headphones while the audience mix sound
 
 ## Current behavior and migration starting point
 
-[Mixer outputs](../current/audio/mix-and-outputs.md) records how desktop linking, strip Learn and the legacy tablet fields actually affect mix values. Compare them with a single strip before selecting a common operation. Keep old tablet trim and bus-enable behavior and consider file round trips separately in S3.
+[Mixer outputs](../current/audio/mix-and-outputs.md) records how desktop linking, strip Learn and the legacy tablet fields actually affect mix values. The first shared operation is the independent IEM base setter. The learned strip CC and the additive Tablet `iemBase` channel use it. The existing tablet trim and bus-enable commands retain their meanings. Consider file round trips separately in S3. [Tablet wire contract](../current/control/tablet-hud.md)
 
 ## Proposed rules
 

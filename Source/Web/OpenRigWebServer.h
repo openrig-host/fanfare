@@ -164,6 +164,7 @@ private:
     juce::var buildSetlistJson();
     juce::var buildSongsLibraryJson();
     juce::var buildNotepadJson();
+    juce::Array<juce::var> buildMixerSlots();
     juce::var buildMixerJson();
     juce::var buildMp3Json();
 
