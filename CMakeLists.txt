@@ -4,10 +4,12 @@ if(APPLE)
     if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR CMAKE_OSX_DEPLOYMENT_TARGET STREQUAL "")
         set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
     endif()
-    if(FANFARE_MAC_UNIVERSAL)
-        set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "macOS architectures" FORCE)
-    else()
-        set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "macOS architectures" FORCE)
+    if(NOT DEFINED CMAKE_OSX_ARCHITECTURES OR CMAKE_OSX_ARCHITECTURES STREQUAL "")
+        if(FANFARE_MAC_UNIVERSAL)
+            set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "macOS architectures")
+        else()
+            set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "macOS architectures")
+        endif()
     endif()
 endif()
 project(Fanfare VERSION 2.0.1 LANGUAGES C CXX)
@@ -117,7 +119,23 @@ FetchContent_Declare(
     GIT_TAG        1.2.3
     GIT_SHALLOW    TRUE
 )
-FetchContent_MakeAvailable(sfizz)
+FetchContent_GetProperties(sfizz)
+if(NOT sfizz_POPULATED)
+    FetchContent_Populate(sfizz)
+    set(_sfizz_cfg "${sfizz_SOURCE_DIR}/cmake/SfizzConfig.cmake")
+    if(APPLE AND EXISTS "${_sfizz_cfg}")
+        file(READ "${_sfizz_cfg}" _sfizz_cfg_src)
+        string(REPLACE
+            "elseif(PROJECT_SYSTEM_PROCESSOR MATCHES \"(arm.*)\")"
+            "elseif(PROJECT_SYSTEM_PROCESSOR MATCHES \"(arm.*)\" AND NOT APPLE)"
+            _sfizz_cfg_patched "${_sfizz_cfg_src}")
+        if(NOT _sfizz_cfg_patched STREQUAL _sfizz_cfg_src)
+            file(WRITE "${_sfizz_cfg}" "${_sfizz_cfg_patched}")
+            message(STATUS "Fanfare: disabled 32-bit ARM NEON flags in sfizz SfizzConfig.cmake on macOS")
+        endif()
+    endif()
+    add_subdirectory("${sfizz_SOURCE_DIR}" "${sfizz_BINARY_DIR}")
+endif()
 # sfizz 1.2.3 bundles an older atomic_queue.h with redundant `Base::template`
 # before deduced calls (do_pop_any / do_push_any), which Clang 19+ / Apple
 # Clang 17+ rejects under -Wmissing-template-arg-list-after-template-kw.
