@@ -1340,7 +1340,8 @@ struct WebServer::Dispatch {
                 return;
             if (auto* slot = self->engine.getSlot(slotIdx)) {
                 if (ch == "foh") slot->setFohLevel(val);
-                else if (ch == "iem") slot->setIemOffset(val * 2.0f);
+                else if (ch == "iemBase") slot->setIemLevel(val);
+                else if (ch == "iem") slot->setIemOffset(val * 2.0f); // Legacy IEM trim
             }
         });
     }
@@ -2015,25 +2016,7 @@ juce::var WebServer::buildStatusJson() {
     obj->setProperty("preloadIndex", sm.getStepIndex(1));
 
     // Slots array for the active song/setup
-    juce::Array<juce::var> slotsArr;
-    for (int i = 0; i < engine.getNumSlots(); ++i) {
-        auto* slot = engine.getSlot(i);
-        juce::DynamicObject::Ptr slObj = new juce::DynamicObject();
-        slObj->setProperty("index", i);
-        slObj->setProperty("name", slot->getName());
-        slObj->setProperty("fohLevel", slot->getFohLevel());
-        slObj->setProperty("iemLevel", juce::jlimit(0.0f, 1.0f, slot->getIemOffset() * 0.5f));
-        slObj->setProperty("iemOffset", slot->getIemOffset());
-        slObj->setProperty("fohEnabled", slot->isFohEnabled());
-        slObj->setProperty("iemEnabled", slot->isIemEnabled());
-        slObj->setProperty("bypassed", slot->isBypassed());
-        slObj->setProperty("soloed", slot->isSoloed());
-        slObj->setProperty("soloCut", slot->isSoloCut());
-        slObj->setProperty("lowNote", slot->getLowNote());
-        slObj->setProperty("highNote", slot->getHighNote());
-        slotsArr.add(juce::var(slObj.get()));
-    }
-    obj->setProperty("slots", slotsArr);
+    obj->setProperty("slots", buildMixerSlots());
 
     // Quick notes preview for active song
     auto notes = engine.getNotes();
@@ -2199,11 +2182,7 @@ juce::var WebServer::buildNotepadJson() {
     return juce::var(obj.get());
 }
 
-juce::var WebServer::buildMixerJson() {
-    juce::DynamicObject::Ptr obj = new juce::DynamicObject();
-    obj->setProperty("masterFoh", engine.getFohMasterLevel());
-    obj->setProperty("masterIem", engine.getIemMasterLevel());
-
+juce::Array<juce::var> WebServer::buildMixerSlots() {
     juce::Array<juce::var> slotsArr;
     for (int i = 0; i < engine.getNumSlots(); ++i) {
         auto* slot = engine.getSlot(i);
@@ -2211,8 +2190,10 @@ juce::var WebServer::buildMixerJson() {
         slObj->setProperty("index", i);
         slObj->setProperty("name", slot->getName());
         slObj->setProperty("fohLevel", slot->getFohLevel());
-        slObj->setProperty("iemLevel", juce::jlimit(0.0f, 1.0f, slot->getIemOffset() * 0.5f));
-        slObj->setProperty("iemOffset", slot->getIemOffset());
+        const float iemOffset = slot->getIemOffset();
+        slObj->setProperty("iemLevel", juce::jlimit(0.0f, 1.0f, iemOffset * 0.5f));
+        slObj->setProperty("iemOffset", iemOffset);
+        slObj->setProperty("iemBaseLevel", slot->getIemLevel());
         slObj->setProperty("fohEnabled", slot->isFohEnabled());
         slObj->setProperty("iemEnabled", slot->isIemEnabled());
         slObj->setProperty("bypassed", slot->isBypassed());
@@ -2222,7 +2203,15 @@ juce::var WebServer::buildMixerJson() {
         slObj->setProperty("highNote", slot->getHighNote());
         slotsArr.add(juce::var(slObj.get()));
     }
-    obj->setProperty("slots", slotsArr);
+    return slotsArr;
+}
+
+juce::var WebServer::buildMixerJson() {
+    juce::DynamicObject::Ptr obj = new juce::DynamicObject();
+    obj->setProperty("masterFoh", engine.getFohMasterLevel());
+    obj->setProperty("masterIem", engine.getIemMasterLevel());
+
+    obj->setProperty("slots", buildMixerSlots());
     return juce::var(obj.get());
 }
 

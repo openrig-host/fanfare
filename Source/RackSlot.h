@@ -2599,7 +2599,7 @@ public:
       // IEM Level Control: drives the IEM fader directly (the IEM trim
       // knob stays independent so learned CCs and trims don't fight)
       if (iemCC.load() >= 0 && ccNum == iemCC.load()) {
-        iemLevel.store(ccVal / 127.0f);
+        setIemLevel(ccVal / 127.0f);
       }
 
       // Mute toggle: press (value > 64, same convention as setup

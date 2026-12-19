@@ -56,10 +56,12 @@
 #include "SoundLibrary/RolandDiskExtractor.h"
 #include "Synth/SoundFont/ui/NowPlayingThumbResolver.h"
 #include "Synth/SoundFont/ui/NowPlayingCard.h"
+#include <array>
 #include <atomic>
 #include <cmath>
 #include <limits>
 #include <optional>
+#include <string>
 #ifndef _WIN32
 #include <csignal>
 #endif
@@ -1464,6 +1466,140 @@ void runSoloRenderTest(CheckFn&& check) {
 }
 
 template <typename CheckFn>
+void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, CheckFn&& check) {
+    constexpr int stripIndex = 1;
+    constexpr int blockSize = 512;
+    constexpr int midiCC = 73;
+    constexpr int midiValue = 51;
+    const auto near = [](float value, float expected) { return std::abs(value - expected) < 1e-4f; };
+
+    engine.prepareToPlay(blockSize, 44100.0);
+    engine.setFohMasterLevel(1.0f);
+    engine.setIemMasterLevel(1.0f);
+    auto& strip = *engine.getSlot(stripIndex);
+    strip.setChainSlotMidiOut(0, -1, 1, {}, {});
+    strip.setInputChannelIndex(1);
+    strip.setBypass(false);
+    strip.setFohEnabled(true);
+    strip.setIemEnabled(true);
+    strip.setFadersLinked(true);
+    strip.setFohLevel(0.6f);
+    strip.setIemOffset(0.8f);
+    strip.setIemCC(midiCC);
+    engine.getSlot(2)->setIemLevel(0.3f);
+
+    juce::AudioBuffer<float> input(1, blockSize);
+    juce::AudioBuffer<float> output(4, blockSize);
+    juce::FloatVectorOperations::fill(input.getWritePointer(0), 0.25f, blockSize);
+    const float* inputPointers[] = {nullptr, input.getReadPointer(0)};
+    juce::MidiBuffer midi;
+    const auto renderMix = [&] {
+        for (int block = 0; block < 2; ++block) {
+            engine.processAudio(inputPointers, 2, output.getArrayOfWritePointers(), 4, blockSize, midi);
+            midi.clear();
+        }
+        return std::array<float, 2>{output.getSample(0, blockSize - 1),
+                                    output.getSample(2, blockSize - 1)};
+    };
+
+    midi.addEvent(juce::MidiMessage::controllerEvent(1, midiCC, midiValue), 0);
+    const auto midiMix = renderMix();
+    const float midiBase = midiValue / 127.0f;
+    check(near(strip.getIemLevel(), midiBase) && near(strip.getIemOffset(), 0.8f)
+              && near(strip.getFohLevel(), 0.6f) && near(midiMix[0], 0.15f)
+              && near(midiMix[1], 0.25f * midiBase * 0.8f),
+          "IEM base: the learned CC moves only the base and renders the expected monitor signal");
+    strip.setIemLevel(0.2f);
+
+    // Use the normal authenticated loopback WebSocket to exercise the shipped dispatch.
+    const auto address = "127.0.0.1:" + juce::String(server.getPort());
+    juce::StreamingSocket client;
+    const auto upgrade = "GET / HTTP/1.1\r\nHost: " + address
+        + "\r\nOrigin: http://" + address + "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+        + "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n"
+        + "X-Fanfare-Token: " + server.getSessionToken() + "\r\n\r\n";
+    std::string response;
+    if (client.connect("127.0.0.1", server.getPort(), 2000)
+        && client.write(upgrade.toRawUTF8(), upgrade.getNumBytesAsUTF8()) == upgrade.getNumBytesAsUTF8()) {
+        const double deadline = juce::Time::getMillisecondCounterHiRes() + 2000.0;
+        while (response.size() < 1024 && response.find("\r\n\r\n") == std::string::npos) {
+            const int remaining = (int)(deadline - juce::Time::getMillisecondCounterHiRes());
+            if (remaining <= 0 || client.waitUntilReady(true, remaining) != 1)
+                break;
+            char chunk[256];
+            const int read = client.read(chunk, sizeof(chunk), false);
+            if (read <= 0)
+                break;
+            response.append(chunk, (size_t)read);
+        }
+    }
+    const bool upgraded = response.rfind("HTTP/1.1 101 ", 0) == 0
+        && response.find("\r\n\r\n") != std::string::npos;
+    check(upgraded, "IEM base: authenticated Tablet WebSocket connected");
+    if (!upgraded)
+        return;
+
+    juce::Random maskRandom;
+    const auto sendFader = [&](const char* channel, const juce::String& jsonValue) {
+        const auto json = "{\"type\":\"set_slot_fader\",\"slot\":" + juce::String(stripIndex)
+            + ",\"channel\":\"" + channel + "\",\"value\":" + jsonValue + "}";
+        constexpr int maxShortFrame = 125;
+        const int bytes = json.getNumBytesAsUTF8();
+        if (bytes > maxShortFrame)
+            return false;
+        std::array<std::uint8_t, 6 + maxShortFrame> frame{};
+        frame[0] = 0x81; // Final text frame.
+        frame[1] = (std::uint8_t)(0x80 | bytes); // Client frames are masked.
+        for (int i = 0; i < 4; ++i)
+            frame[2 + i] = (std::uint8_t)maskRandom.nextInt(256);
+        const char* payload = json.toRawUTF8();
+        for (int i = 0; i < bytes; ++i)
+            frame[6 + i] = (std::uint8_t)payload[i] ^ frame[2 + (i % 4)];
+        return client.write(frame.data(), 6 + bytes) == 6 + bytes;
+    };
+    const auto waitForChange = [](const auto& changed) {
+        for (int attempt = 0; attempt < 100; ++attempt) {
+            if (changed())
+                return true;
+            juce::Thread::sleep(20);
+        }
+        return false;
+    };
+
+    const bool baseApplied = sendFader("iemBase", juce::String(midiBase, 9))
+        && waitForChange([&] { return near(strip.getIemLevel(), midiBase); });
+    const auto tabletMix = renderMix();
+    check(baseApplied && near(tabletMix[0], midiMix[0]) && near(tabletMix[1], midiMix[1])
+              && near(strip.getFohLevel(), 0.6f) && near(strip.getIemOffset(), 0.8f)
+              && near(engine.getSlot(2)->getIemLevel(), 0.3f),
+          "IEM base: Tablet and MIDI render the same levels on the addressed strip");
+
+    // The valid trim write follows the invalid base request on the same connection.
+    const bool trimApplied = sendFader("iemBase", "\"invalid\"") && sendFader("iem", "0.25")
+        && waitForChange([&] { return near(strip.getIemOffset(), 0.5f); });
+    const auto trimmedMix = renderMix();
+    check(trimApplied && near(strip.getIemLevel(), midiBase) && near(trimmedMix[0], midiMix[0])
+              && near(trimmedMix[1], 0.25f * midiBase * 0.5f),
+          "IEM base: invalid base values are ignored and the legacy command still changes only trim");
+    client.close();
+
+    for (const char* endpoint : {"/api/status", "/api/mixer"}) {
+        const auto url = juce::URL("http://" + address + endpoint).withParameter("token", server.getSessionToken());
+        juce::var reply;
+        if (auto stream = url.createInputStream(juce::URL::InputStreamOptions(
+                juce::URL::ParameterHandling::inAddress).withConnectionTimeoutMs(2000)))
+            reply = juce::JSON::parse(stream->readEntireStreamAsString());
+        const auto slots = reply.getProperty("slots", {});
+        const auto* array = slots.getArray();
+        const auto entry = array != nullptr && array->size() > stripIndex ? (*array)[stripIndex] : juce::var();
+        check(entry.hasProperty("iemBaseLevel") && near((float)entry["iemBaseLevel"], midiBase)
+                  && entry.hasProperty("iemLevel") && near((float)entry["iemLevel"], 0.25f)
+                  && entry.hasProperty("iemOffset") && near((float)entry["iemOffset"], 0.5f),
+              (juce::String("IEM base: ") + endpoint + " publishes base alongside the legacy trim fields").toRawUTF8());
+    }
+}
+
+template <typename CheckFn>
 void runPhase2Tests(CheckFn&& check) {
     // Item 1: StripState canonical JSON codecs + legacy scene musette/channelMode handling
     {
@@ -1659,6 +1795,8 @@ void runPhase2Tests(CheckFn&& check) {
                                    .withStatusCode(&unauthStatus));
         check(unauthStatus == 401, "Item7: unauthenticated GET /api/status returns 401");
 
+        if (startedLoopback)
+            runIemBaseControlChecks(eng, server, check);
         server.stopServer();
         check(!server.isRunning(), "Item7: WebServer stopServer shuts down cleanly");
 
