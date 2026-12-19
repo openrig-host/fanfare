@@ -66,8 +66,159 @@
 #include <cstdio>
 #include <functional>
 #include <thread>
+#include <utility>
 
 namespace {
+
+// JUCE starts creation on the message thread. Retain the completion so the
+// test can explicitly finish the request after the setlist has detached.
+class PendingPreloadFormat : public juce::AudioPluginFormat {
+public:
+    struct Request {
+        juce::WaitableEvent started;
+        juce::WaitableEvent formatDestroyed;
+        PluginCreationCallback complete; // message thread
+    };
+
+    explicit PendingPreloadFormat(std::shared_ptr<Request> r) : request(std::move(r)) {}
+    ~PendingPreloadFormat() override { request->formatDestroyed.signal(); }
+
+    static constexpr auto formatName = "Fanfare Preload Test";
+    juce::String getName() const override { return formatName; }
+    void findAllTypesForFile(juce::OwnedArray<juce::PluginDescription>&, const juce::String&) override {}
+    bool fileMightContainThisPluginType(const juce::String& file) override {
+        return file.endsWith(".preload-test");
+    }
+    juce::String getNameOfPluginFromIdentifier(const juce::String& file) override { return file; }
+    bool pluginNeedsRescanning(const juce::PluginDescription&) override { return false; }
+    bool doesPluginStillExist(const juce::PluginDescription&) override { return true; }
+    bool canScanForPlugins() const override { return false; }
+    bool isTrivialToScan() const override { return true; }
+    juce::StringArray searchPathsForPlugins(const juce::FileSearchPath&, bool, bool) override {
+        return {};
+    }
+    juce::FileSearchPath getDefaultLocationsToSearch() override { return {}; }
+    bool requiresUnblockedMessageThreadDuringCreation(const juce::PluginDescription&) const override {
+        return true;
+    }
+
+private:
+    void createPluginInstance(const juce::PluginDescription&, double, int,
+                              PluginCreationCallback complete) override {
+        request->complete = std::move(complete);
+        request->started.signal();
+    }
+
+    std::shared_ptr<Request> request;
+};
+
+template <typename CheckFn>
+void runPreloadShutdownChecks(CheckFn&& check) {
+    const auto directory = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                               .getNonexistentChildFile("fanfare-preload", "");
+    const auto cache = directory.getChildFile("plugin_desc_cache.xml");
+    auto& quarantine = Fanfare::PluginQuarantine::getInstance();
+    quarantine.setStorageDirectoryForTesting(directory);
+
+    auto engine = std::make_unique<FanfareEngine>(cache);
+    const auto pluginFile = directory.getChildFile("Synth.preload-test");
+    const auto song = directory.getChildFile("In flight.json");
+    const auto emptySong = directory.getChildFile("Warm.json");
+    juce::PluginDescription description;
+    description.name = "Test Synth";
+    description.fileOrIdentifier = pluginFile.getFullPathName();
+    description.pluginFormatName = PendingPreloadFormat::formatName;
+    juce::XmlElement descriptions("PLUGIN_DESC_CACHE");
+    auto* entry = descriptions.createNewChildElement("ENTRY");
+    entry->setAttribute("key", engine->normalizePath(description.fileOrIdentifier));
+    entry->addChildElement(description.createXml().release());
+
+    auto* plugin = new juce::DynamicObject();
+    plugin->setProperty("path", description.fileOrIdentifier);
+    auto* channel = new juce::DynamicObject();
+    channel->setProperty("chain", juce::Array<juce::var>{juce::var(plugin)});
+    auto* rig = new juce::DynamicObject();
+    rig->setProperty("version", Fanfare::RigSerializer::kCurrentSchemaVersion);
+    rig->setProperty("channels", juce::Array<juce::var>{juce::var(channel)});
+    const auto songJson = juce::JSON::toString(juce::var(rig));
+    const bool fixturesReady = directory.createDirectory().wasOk()
+        && descriptions.writeTo(cache) && pluginFile.replaceWithText("test plug-in")
+        && song.replaceWithText(songJson)
+        && emptySong.replaceWithText("{}");
+    check(fixturesReady, "Preload shutdown: song and cached description fixtures are writable");
+
+    if (fixturesReady) {
+        auto request = std::make_shared<PendingPreloadFormat::Request>();
+        auto& list = Fanfare::SetlistManager::getInstance();
+        struct Listener : juce::ChangeListener {
+            void changeListenerCallback(juce::ChangeBroadcaster*) override { ++changes; }
+            int changes = 0; // message thread
+        } listener;
+
+        juce::MessageManager::callSync([&] {
+            engine->getFormatManager().addFormat(std::make_unique<PendingPreloadFormat>(request));
+            list.setEngine(engine.get());
+            list.importAssignments({song.getFullPathName()});
+        });
+        const bool inFlight = request->started.wait(5000);
+        check(inFlight, "Preload shutdown: the vendor creation request is in flight");
+
+        bool loadingBeforeDetach = false;
+        bool detached = false;
+        bool formatRetained = false;
+        juce::MessageManager::callSync([&] {
+            list.dispatchPendingMessages();
+            list.addChangeListener(&listener);
+            loadingBeforeDetach = list.isPreloading() && !list.isPreloaded();
+            list.setEngine(nullptr);
+            list.triggerPreloadOfNext();
+            detached = !list.isPreloading() && !list.isPreloaded()
+                && !list.isPreloadFailed() && list.getPreloadSetupName().isEmpty()
+                && !engine->hasPreloadedPlugins();
+            engine.reset();
+            formatRetained = !request->formatDestroyed.wait(0);
+            // Finish only after detach and engine destruction have returned.
+            if (auto complete = std::exchange(request->complete, {}); complete && formatRetained)
+                complete(nullptr, "Test creation finished after shutdown");
+        });
+        check(loadingBeforeDetach && detached,
+              "Preload shutdown: detaching an in-flight request drains the worker and clears readiness");
+        check(inFlight && formatRetained && request->formatDestroyed.wait(5000),
+              "Preload shutdown: late vendor completion holds only format resources");
+
+        const auto lateChanges = juce::MessageManager::callSync([&] {
+            list.dispatchPendingMessages();
+            list.removeChangeListener(&listener);
+            return listener.changes;
+        });
+        check(lateChanges && *lateChanges == 0,
+              "Preload shutdown: a departed worker delivers no late preload notifications");
+
+        juce::MessageManager::callSync([&] {
+            engine = std::make_unique<FanfareEngine>(cache);
+            list.setEngine(engine.get());
+            list.importAssignments({emptySong.getFullPathName()});
+        });
+        bool warmed = false;
+        for (int attempt = 0; attempt < 100 && !warmed; ++attempt) {
+            warmed = juce::MessageManager::callSync([&] {
+                return list.isPreloaded() && list.getPreloadSetupName() == "Warm";
+            }).value_or(false);
+            if (!warmed)
+                juce::Thread::sleep(20);
+        }
+        check(warmed, "Preload shutdown: a newly attached engine can still warm the next song");
+
+        juce::MessageManager::callSync([&] {
+            list.setEngine(nullptr);
+            engine.reset();
+            list.clearSetlist();
+        });
+    }
+
+    quarantine.clearTestingDirectory();
+    directory.deleteRecursively();
+}
 
 template <typename CheckFn>
 void runSongRecallOutcomeTests(CheckFn&& check) {
@@ -4119,6 +4270,11 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         return failures ? 1 : 0;
     }
 
+    if (juce::String(argv[1]) == "--preload-shutdown") {
+        runPreloadShutdownChecks(check);
+        return failures ? 1 : 0;
+    }
+
     if (juce::String(argv[1]) == "--offline-render") {
         runOfflineRenderTest(check);
         runPatchRemainTests(check);
@@ -4234,7 +4390,8 @@ int main(int argc, char** argv) {
     // Unbuffered so a crash never hides the checks that came before it.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
-        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall\n"
+        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render\n"
+                    "       selftest --song-recall | --preload-shutdown\n"
                     "       selftest --soundlib-fetch <instrument-id>\n"
                     "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;

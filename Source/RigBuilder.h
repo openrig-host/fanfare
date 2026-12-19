@@ -379,6 +379,58 @@ public:
     }
 
 private:
+    static FanfareEngine::PluginBuildTask makeBuildTask(
+        FanfareEngine &engine, const juce::var &pv, bool isPreload,
+        juce::String &error, const std::function<bool()> &shouldAbort) {
+        if (isPreload) {
+            return engine.preparePluginBuild(pv, error, [&shouldAbort] {
+                return shouldAbort && shouldAbort();
+            });
+        }
+
+        return [&engine, pv, alive = engine.getAliveToken()](
+                   std::unique_ptr<juce::AudioPluginInstance> &out, juce::String &error,
+                   const std::atomic<bool> *) {
+            return (!alive || alive->load(std::memory_order_acquire))
+                && engine.buildPluginFromVar(pv, out, error);
+        };
+    }
+
+    struct PluginBuildAttempt {
+        explicit PluginBuildAttempt(FanfareEngine::PluginBuildTask task) : build(std::move(task)) {}
+
+        void run() {
+            std::unique_ptr<juce::AudioPluginInstance> created;
+            juce::String errorMessage;
+            if (!abandoned.load(std::memory_order_acquire)
+                && !build(created, errorMessage, &abandoned))
+                created.reset();
+
+            std::lock_guard<std::mutex> lock(resultMutex);
+            if (!abandoned.load(std::memory_order_acquire)) {
+                instance = std::move(created);
+                error = std::move(errorMessage);
+            }
+            // A discarded local instance is destroyed outside resultMutex,
+            // on this attempt's thread, before the caller releases its gate.
+        }
+
+        std::unique_ptr<juce::AudioPluginInstance> abandon() {
+            std::lock_guard<std::mutex> lock(resultMutex);
+            abandoned.store(true, std::memory_order_release);
+            return std::move(instance);
+        }
+
+        // Read the result after the attempt signals completion.
+        std::unique_ptr<juce::AudioPluginInstance> instance;
+        juce::String error;
+
+    private:
+        FanfareEngine::PluginBuildTask build;
+        std::atomic<bool> abandoned{false};
+        std::mutex resultMutex;
+    };
+
     static bool buildOne(FanfareEngine &engine, const juce::var &pv,
                          const juce::String &key,
                          const std::vector<juce::StringArray> &slotPaths,
@@ -428,200 +480,8 @@ private:
             return false;
         }
 
-        const bool requiresMessageThread = Fanfare::pluginRequiresMessageThread(newPath);
-
-        std::unique_ptr<juce::AudioPluginInstance> inst;
-        juce::String err;
-        bool ok = false;
-
-        if (!requiresMessageThread) {
-            // Serialize per path: wait out any earlier build of this same
-            // plugin (possibly an abandoned one still restoring state).
-            if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
-                if (shouldAbort && shouldAbort())
-                    return false;
-                logToFile("WARNING: buildOne " + label + " skipped — previous build of " + newPath + " is still wedged.");
-                r.ok = false;
-                r.error = label + ": previous plugin build still wedged";
-                r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
-                return false;
-            }
-            logToFile("TRACE: buildOne " + label + " building off-thread...");
-            struct BuildThreadContext {
-                FanfareEngine* engine;
-                std::shared_ptr<std::atomic<bool>> engineAlive;
-                juce::var pluginVar;
-                std::unique_ptr<juce::AudioPluginInstance> inst;
-                juce::String err;
-                bool ok = false;
-                std::atomic<bool> done{false};
-                std::atomic<bool> abandoned{false};
-            };
-            auto bctx = std::make_shared<BuildThreadContext>();
-            bctx->engine = &engine;
-            bctx->engineAlive = engine.getAliveToken();
-            bctx->pluginVar = pv;
-            juce::String gatePath = newPath;
-
-            std::thread t([bctx, gatePath]() {
-                bctx->engine->applyBackgroundThreadTuning();
-#ifdef _WIN32
-                ::CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-#endif
-                std::unique_ptr<juce::AudioPluginInstance> tmpInst;
-                juce::String tmpErr;
-                bool tmpOk = false;
-                if (!bctx->abandoned.load(std::memory_order_acquire) &&
-                    (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr) && (bool)tmpInst;
-                }
-                if (!bctx->abandoned.load(std::memory_order_acquire) &&
-                    (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    bctx->inst = std::move(tmpInst);
-                    bctx->err = tmpErr;
-                    bctx->ok = tmpOk;
-                } else {
-                    tmpInst = nullptr; // Destroy instance on worker BEFORE releasing gate
-                }
-#ifdef _WIN32
-                ::CoUninitialize();
-#endif
-                // M13: ONLY the worker thread releases gatePath once it truly finishes.
-                Fanfare::releasePathBuildGate(gatePath);
-                bctx->done.store(true, std::memory_order_release);
-            });
-
-            int waitCount = 0;
-            while (!bctx->done.load(std::memory_order_acquire) && waitCount < 600 &&
-                   !(shouldAbort && shouldAbort())) {
-                juce::Thread::sleep(100);
-                waitCount++;
-            }
-
-            if (!bctx->done.load(std::memory_order_acquire)) {
-                bctx->abandoned.store(true, std::memory_order_release);
-                t.detach(); // Gate remains held until detached worker actually exits!
-                if (shouldAbort && shouldAbort()) {
-                    logToFile("TRACE: buildOne " + label + " aborted while building off-thread.");
-                    return false;
-                }
-                Fanfare::poisonPath(gatePath);
-                engine.markStagedBuildFailed(key);
-                logToFile("WARNING: buildOne " + label + " off-thread build stalled (60s) — poisoning path and skipping concurrent retry while worker is still inside plugin.");
-                r.ok = false;
-                r.error = label + ": off-thread build stalled (60s)";
-                r.failedEntries.push_back({key, pv, "off-thread build stalled (60s)"});
-                return false;
-            }
-
-            t.join();
-            inst = std::move(bctx->inst);
-            err = bctx->err;
-            ok = bctx->ok;
-
-            if (!ok) {
-                logToFile("TRACE: buildOne off-thread build failed for " + label + ". Error: " + err);
-            }
-        }
-
-        if (shouldAbort && shouldAbort())
-            return false;
-
-        if (!ok) {
-            if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
-                if (shouldAbort && shouldAbort())
-                    return false;
-                r.ok = false;
-                r.error = label + ": previous plugin build still wedged";
-                r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
-                return false;
-            }
-            logToFile("TRACE: buildOne " + label + " building/retrying on message thread...");
-            struct BuildContext {
-                FanfareEngine* engine;
-                std::shared_ptr<std::atomic<bool>> engineAlive;
-                juce::var pluginVar;
-                juce::String gatePath;
-                std::unique_ptr<juce::AudioPluginInstance> inst;
-                juce::String err;
-                bool ok = false;
-                juce::WaitableEvent done;
-                std::atomic<bool> timedOut{false};
-            };
-            auto ctx = std::make_shared<BuildContext>();
-            ctx->engine = &engine;
-            ctx->engineAlive = engine.getAliveToken();
-            ctx->pluginVar = pv;
-            ctx->gatePath = newPath;
-
-            juce::MessageManager::getInstance()->callAsync(
-                [ctx]() {
-                    std::unique_ptr<juce::AudioPluginInstance> tmpInst;
-                    juce::String tmpErr;
-                    bool tmpOk = false;
-                    if (!ctx->timedOut.load(std::memory_order_acquire) &&
-                        (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr) &&
-                                (bool)tmpInst;
-                    }
-                    if (!ctx->timedOut.load(std::memory_order_acquire)) {
-                        ctx->inst = std::move(tmpInst);
-                        ctx->err = tmpErr;
-                        ctx->ok = tmpOk;
-                    } else {
-                        tmpInst.reset();
-                    }
-                    Fanfare::releasePathBuildGate(ctx->gatePath);
-                    ctx->done.signal();
-                });
-
-            bool signaled = false;
-            for (int w = 0; w < 300; ++w) {
-                if (ctx->done.wait(200)) {
-                    signaled = true;
-                    break;
-                }
-                if (shouldAbort && shouldAbort())
-                    break;
-            }
-
-            if (!signaled) {
-                ctx->timedOut.store(true, std::memory_order_release);
-                if (shouldAbort && shouldAbort()) {
-                    logToFile("TRACE: buildOne aborted during message-thread wait: " + label);
-                    return false;
-                }
-                Fanfare::poisonPath(newPath);
-                engine.markStagedBuildFailed(key);
-                logToFile("TRACE: buildOne timed out (60s) on message-thread build/retry: " + label);
-                r.ok = false;
-                r.error = label + ": build timed out (60s)";
-                r.failedEntries.push_back({key, pv, "build timed out (60s)"});
-                return false;
-            }
-
-            if (!ctx->ok) {
-                engine.markStagedBuildFailed(key);
-                logToFile("TRACE: buildOne message-thread build/retry failed for " + label + ": " + ctx->err);
-                r.ok = false;
-                r.error = label + ": " + ctx->err;
-                const bool missingFile = !FanfareConstants::pluginExistsOnDisk(resolvedPath);
-                r.failedEntries.push_back({key, pv, missingFile ? juce::String("not installed") : ctx->err});
-                return false;
-            }
-            inst = std::move(ctx->inst);
-            ok = true;
-        }
-
-        logToFile("TRACE: buildOne staging " + label);
-        if (isPreload)
-            engine.pushPreloadedPlugin(key, std::move(inst));
-        else
-            engine.pushStagedPlugin(key, std::move(inst));
-        ++r.builtCount;
-        return true;
+        return buildNewPlugin(engine, pv, key, resolvedPath, newPath, label,
+                              r, isPreload, shouldAbort, "buildOne");
     }
 
     static bool buildMaster(FanfareEngine &engine, const juce::var &pv, bool isFoh,
@@ -663,60 +523,63 @@ private:
             return false;
         }
 
+        return buildNewPlugin(engine, pv, key, resolvedPath, newPath, label,
+                              r, isPreload, shouldAbort, "buildMaster");
+    }
+
+    static bool buildNewPlugin(FanfareEngine &engine, const juce::var &pv,
+                               const juce::String &key, const juce::String &resolvedPath,
+                               const juce::String &newPath, const juce::String &label,
+                               Result &r, bool isPreload, const std::function<bool()> &shouldAbort,
+                               const juce::String &operation) {
+        const auto trace = "TRACE: " + operation + " ";
+        const auto warning = "WARNING: " + operation + " ";
         const bool requiresMessageThread = Fanfare::pluginRequiresMessageThread(newPath);
 
         std::unique_ptr<juce::AudioPluginInstance> inst;
         juce::String err;
         bool ok = false;
+        FanfareEngine::PluginBuildTask build;
 
         if (!requiresMessageThread) {
+            // Serialize per path: wait out any earlier build of this same
+            // plugin (possibly an abandoned one still restoring state).
             if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
                 if (shouldAbort && shouldAbort())
                     return false;
-                logToFile("WARNING: buildMaster " + label + " skipped — previous build of " + newPath + " is still wedged.");
+                logToFile(warning + label + " skipped — previous build of " + newPath + " is still wedged.");
                 r.ok = false;
                 r.error = label + ": previous plugin build still wedged";
                 r.failedEntries.push_back({key, pv, "previous build still wedged"});
                 engine.markStagedBuildFailed(key);
                 return false;
             }
-            logToFile("TRACE: buildMaster " + label + " building off-thread...");
+            build = makeBuildTask(engine, pv, isPreload, err, shouldAbort);
+            if (!build || (shouldAbort && shouldAbort())) {
+                Fanfare::releasePathBuildGate(newPath);
+                if (!(shouldAbort && shouldAbort())) {
+                    r.ok = false;
+                    r.error = label + ": " + err;
+                    r.failedEntries.push_back({key, pv, err});
+                }
+                return false;
+            }
+            logToFile(trace + label + " building off-thread...");
             struct BuildThreadContext {
-                FanfareEngine* engine;
-                std::shared_ptr<std::atomic<bool>> engineAlive;
-                juce::var pluginVar;
-                std::unique_ptr<juce::AudioPluginInstance> inst;
-                juce::String err;
-                bool ok = false;
+                explicit BuildThreadContext(const FanfareEngine::PluginBuildTask &task)
+                    : attempt(task) {}
+                PluginBuildAttempt attempt;
                 std::atomic<bool> done{false};
-                std::atomic<bool> abandoned{false};
             };
-            auto bctx = std::make_shared<BuildThreadContext>();
-            bctx->engine = &engine;
-            bctx->engineAlive = engine.getAliveToken();
-            bctx->pluginVar = pv;
+            auto bctx = std::make_shared<BuildThreadContext>(build);
             juce::String gatePath = newPath;
 
-            std::thread t([bctx, gatePath]() {
-                bctx->engine->applyBackgroundThreadTuning();
+            std::thread t([bctx, gatePath, affinityMask = engine.getBackgroundAffinityMask()]() {
+                FanfareEngine::applyBackgroundThreadTuning(affinityMask);
 #ifdef _WIN32
                 ::CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 #endif
-                std::unique_ptr<juce::AudioPluginInstance> tmpInst;
-                juce::String tmpErr;
-                bool tmpOk = false;
-                if (!bctx->abandoned.load(std::memory_order_acquire) &&
-                    (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr) && (bool)tmpInst;
-                }
-                if (!bctx->abandoned.load(std::memory_order_acquire) &&
-                    (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    bctx->inst = std::move(tmpInst);
-                    bctx->err = tmpErr;
-                    bctx->ok = tmpOk;
-                } else {
-                    tmpInst = nullptr;
-                }
+                bctx->attempt.run();
 #ifdef _WIN32
                 ::CoUninitialize();
 #endif
@@ -733,15 +596,17 @@ private:
             }
 
             if (!bctx->done.load(std::memory_order_acquire)) {
-                bctx->abandoned.store(true, std::memory_order_release);
+                inst = bctx->attempt.abandon();
+                if (isPreload)
+                    engine.discardPreloadedPlugin(std::move(inst));
                 t.detach(); // Gate remains held until detached worker actually exits!
                 if (shouldAbort && shouldAbort()) {
-                    logToFile("TRACE: buildMaster " + label + " aborted while building off-thread.");
+                    logToFile(trace + label + " aborted while building off-thread.");
                     return false;
                 }
                 Fanfare::poisonPath(gatePath);
                 engine.markStagedBuildFailed(key);
-                logToFile("WARNING: buildMaster " + label + " off-thread build stalled (60s) — poisoning path and skipping concurrent retry while worker is still inside plugin.");
+                logToFile(warning + label + " off-thread build stalled (60s) — poisoning path and skipping concurrent retry while worker is still inside plugin.");
                 r.ok = false;
                 r.error = label + ": off-thread build stalled (60s)";
                 r.failedEntries.push_back({key, pv, "off-thread build stalled (60s)"});
@@ -749,17 +614,18 @@ private:
             }
 
             t.join();
-            inst = std::move(bctx->inst);
-            err = bctx->err;
-            ok = bctx->ok;
+            inst = std::move(bctx->attempt.instance);
+            ok = inst != nullptr;
 
-            if (!ok) {
-                logToFile("TRACE: buildMaster off-thread build failed for " + label + ". Error: " + err);
-            }
+            if (!ok)
+                logToFile(trace + "off-thread build failed for " + label + ". Error: " + bctx->attempt.error);
         }
 
-        if (shouldAbort && shouldAbort())
+        if (shouldAbort && shouldAbort()) {
+            if (isPreload)
+                engine.discardPreloadedPlugin(std::move(inst));
             return false;
+        }
 
         if (!ok) {
             if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
@@ -771,44 +637,39 @@ private:
                 engine.markStagedBuildFailed(key);
                 return false;
             }
-            logToFile("TRACE: buildMaster " + label + " building/retrying on message thread...");
+            if (!build)
+                build = makeBuildTask(engine, pv, isPreload, err, shouldAbort);
+            if (!build || (shouldAbort && shouldAbort())) {
+                Fanfare::releasePathBuildGate(newPath);
+                if (!(shouldAbort && shouldAbort())) {
+                    r.ok = false;
+                    r.error = label + ": " + err;
+                    r.failedEntries.push_back({key, pv, err});
+                }
+                return false;
+            }
+            logToFile(trace + label + " building/retrying on message thread...");
             struct BuildContext {
-                FanfareEngine* engine;
-                std::shared_ptr<std::atomic<bool>> engineAlive;
-                juce::var pluginVar;
-                juce::String gatePath;
-                std::unique_ptr<juce::AudioPluginInstance> inst;
-                juce::String err;
-                bool ok = false;
+                explicit BuildContext(FanfareEngine::PluginBuildTask task)
+                    : attempt(std::move(task)) {}
+                PluginBuildAttempt attempt;
                 juce::WaitableEvent done;
-                std::atomic<bool> timedOut{false};
             };
-            auto ctx = std::make_shared<BuildContext>();
-            ctx->engine = &engine;
-            ctx->engineAlive = engine.getAliveToken();
-            ctx->pluginVar = pv;
-            ctx->gatePath = newPath;
+            auto ctx = std::make_shared<BuildContext>(std::move(build));
 
-            juce::MessageManager::getInstance()->callAsync(
-                [ctx]() {
-                    std::unique_ptr<juce::AudioPluginInstance> tmpInst;
-                    juce::String tmpErr;
-                    bool tmpOk = false;
-                    if (!ctx->timedOut.load(std::memory_order_acquire) &&
-                        (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr) &&
-                                (bool)tmpInst;
-                    }
-                    if (!ctx->timedOut.load(std::memory_order_acquire)) {
-                        ctx->inst = std::move(tmpInst);
-                        ctx->err = tmpErr;
-                        ctx->ok = tmpOk;
-                    } else {
-                        tmpInst.reset();
-                    }
-                    Fanfare::releasePathBuildGate(ctx->gatePath);
+            const bool posted = juce::MessageManager::callAsync(
+                [ctx, newPath]() {
+                    ctx->attempt.run();
+                    Fanfare::releasePathBuildGate(newPath);
                     ctx->done.signal();
                 });
+            if (!posted) {
+                Fanfare::releasePathBuildGate(newPath);
+                r.ok = false;
+                r.error = label + ": could not queue plug-in creation";
+                r.failedEntries.push_back({key, pv, r.error});
+                return false;
+            }
 
             bool signaled = false;
             for (int w = 0; w < 300; ++w) {
@@ -821,34 +682,42 @@ private:
             }
 
             if (!signaled) {
-                ctx->timedOut.store(true, std::memory_order_release);
+                inst = ctx->attempt.abandon();
+                if (isPreload)
+                    engine.discardPreloadedPlugin(std::move(inst));
                 if (shouldAbort && shouldAbort()) {
-                    logToFile("TRACE: buildMaster aborted during message-thread wait: " + label);
+                    logToFile(trace + "aborted during message-thread wait: " + label);
                     return false;
                 }
                 Fanfare::poisonPath(newPath);
                 engine.markStagedBuildFailed(key);
-                logToFile("TRACE: buildMaster timed out (60s) on message-thread build/retry: " + label);
+                logToFile(trace + "timed out (60s) on message-thread build/retry: " + label);
                 r.ok = false;
                 r.error = label + ": build timed out (60s)";
                 r.failedEntries.push_back({key, pv, "build timed out (60s)"});
                 return false;
             }
 
-            if (!ctx->ok) {
+            if (!ctx->attempt.instance) {
                 engine.markStagedBuildFailed(key);
-                logToFile("TRACE: buildMaster message-thread build/retry failed for " + label + ": " + ctx->err);
+                logToFile(trace + "message-thread build/retry failed for " + label + ": " + ctx->attempt.error);
                 r.ok = false;
-                r.error = label + ": " + ctx->err;
+                r.error = label + ": " + ctx->attempt.error;
                 const bool missingFile = !FanfareConstants::pluginExistsOnDisk(resolvedPath);
-                r.failedEntries.push_back({key, pv, missingFile ? juce::String("not installed") : (ctx->err.isEmpty() ? juce::String("load failed") : ctx->err)});
+                const auto error = ctx->attempt.error.isEmpty() && operation == "buildMaster"
+                    ? r.error : ctx->attempt.error;
+                r.failedEntries.push_back({key, pv, missingFile ? juce::String("not installed") : error});
                 return false;
             }
-            inst = std::move(ctx->inst);
-            ok = true;
+            inst = std::move(ctx->attempt.instance);
         }
 
-        logToFile("TRACE: buildMaster staging " + label);
+        if (isPreload && shouldAbort && shouldAbort()) {
+            engine.discardPreloadedPlugin(std::move(inst));
+            return false;
+        }
+
+        logToFile(trace + "staging " + label);
         if (isPreload)
             engine.pushPreloadedPlugin(key, std::move(inst));
         else
@@ -856,6 +725,7 @@ private:
         ++r.builtCount;
         return true;
     }
+
 };
 
 } // namespace Fanfare

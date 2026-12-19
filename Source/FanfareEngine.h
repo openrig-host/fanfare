@@ -77,6 +77,7 @@ public:
     juce::String quarantineReason;
   };
 FanfareEngine();
+explicit FanfareEngine(const juce::File &descriptionCacheFile);
 ~FanfareEngine();
 // Call this BEFORE the engine is destroyed to release all VST3 plugins
   void releaseAllPlugins();
@@ -130,6 +131,7 @@ void setPreventPowerThrottling(bool prevent) noexcept {
   
 static void applyThreadHighQoS(bool disableEcoQoS) noexcept;
 void applyBackgroundThreadTuning() const noexcept;
+static void applyBackgroundThreadTuning(uintptr_t affinityMask) noexcept;
 int getNumSlots() const { return (int)slots.size(); }
 void setActiveSlotLimit(int limit) {
   activeSlotLimit.store(juce::jlimit(1, FanfareConstants::kNumSlots, limit),
@@ -1329,6 +1331,8 @@ static juce::String resolveWindowsVst3PathFromList(
     const std::vector<PluginInfo> &knownPlugins,
     const juce::Array<juce::File> &vst3SearchDirs = {});
 void configureStereoLayout(juce::AudioProcessor *processor);
+static void configureStereoLayout(juce::AudioProcessor *processor,
+                                  double sampleRate, int blockSize);
 public:
   std::vector<std::unique_ptr<RackSlot>>& getSlots() { return slots; }
   
@@ -1342,7 +1346,7 @@ std::vector<std::unique_ptr<juce::AudioPluginInstance>>& getFohPluginChain() { r
   
 std::vector<std::unique_ptr<juce::AudioPluginInstance>>& getIemPluginChain() { return iemPluginChain; }
   
-juce::AudioPluginFormatManager& getFormatManager() { return formatManager; }
+juce::AudioPluginFormatManager& getFormatManager() { return pluginFormats->manager; }
   
 double getCurrentSampleRate() const { return currentSampleRate; }
   
@@ -1360,7 +1364,8 @@ void clearMasterChain(bool isFoh);
 void clearMasterChains();
 bool findPrimaryPluginDescription(const juce::String &path,
                                   juce::PluginDescription &outDesc,
-                                  juce::String &outError);
+                                  juce::String &outError,
+                                  const std::function<bool()> &cancelPreload = {});
 bool clearAllRacks();
 void clearSlotChain(int slotIdx);
 bool isCurrentRigFreshBuild() const { return currentRigFreshBuild.load(); }
@@ -1640,7 +1645,11 @@ mutable juce::CriticalSection scenesLock;
 std::vector<Scene> scenes;
 std::vector<Fanfare::OnLoadMidiAction> songOnLoadMidi;
 int currentSceneIndex = 0;
-juce::AudioPluginFormatManager formatManager;
+struct PluginFormats {
+    juce::AudioPluginFormatManager manager;
+    std::timed_mutex mutex;
+};
+const std::shared_ptr<PluginFormats> pluginFormats = std::make_shared<PluginFormats>();
 juce::KnownPluginList knownPluginList;
 std::atomic<bool> panicTriggered{false};
 std::vector<Fanfare::PluginQuarantine::CrashedPluginRecord> startupQuarantinedPlugins;
@@ -1733,7 +1742,7 @@ std::atomic<int> programChangeMode{PcIgnoreAll};
 // Hardware channels 3+4
   std::atomic<bool> currentRigFreshBuild{false};
 mutable juce::CriticalSection lock;
-  mutable std::timed_mutex formatManagerMutex;
+  const juce::File pluginDescriptionCacheFile;
   mutable juce::CriticalSection pluginDescCacheLock;
   std::unordered_map<juce::String, juce::PluginDescription> pluginDescCache;
   bool pluginDescCacheLoaded = false;
@@ -1774,6 +1783,7 @@ public:
   juce::CriticalSection stagingLock;
 std::map<juce::String, std::unique_ptr<juce::AudioPluginInstance>> stagedPlugins;
 std::map<juce::String, std::unique_ptr<juce::AudioPluginInstance>> preloadedPlugins;
+  std::vector<std::unique_ptr<juce::AudioPluginInstance>> discardedPreloadPlugins;
 std::set<juce::String> stagedFailedKeys;
 std::map<juce::String, juce::String> lastAppliedPluginStates;
 public:
@@ -1895,6 +1905,13 @@ juce::String getAvailablePluginPath(int index) const {
   bool buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
                           juce::String &error);
+
+  using PluginBuildTask = std::function<bool(std::unique_ptr<juce::AudioPluginInstance>&,
+                                             juce::String&, const std::atomic<bool>*)>;
+  // Resolve the request while the engine is alive. The returned task owns
+  // everything it needs if vendor creation or state restoration outlasts it.
+  PluginBuildTask preparePluginBuild(const juce::var &vt, juce::String &error,
+                                     const std::function<bool()> &cancelPreload = {});
 // Silent processBlock validation. Returns false if processing throws.
   bool validatePluginInstance(juce::AudioPluginInstance &inst);
 // Staging cache: pre-built plugin instances keyed by rack location.
@@ -1938,12 +1955,20 @@ bool isPluginStateIdentical(const juce::String &key, const juce::String &stateBa
 void pushPreloadedPlugin(const juce::String &key,
                            std::unique_ptr<juce::AudioPluginInstance> inst) {
     juce::ScopedLock sl(stagingLock);
-    preloadedPlugins[key] = std::move(inst);
+    auto &entry = preloadedPlugins[key];
+    if (entry)
+      discardedPreloadPlugins.push_back(std::move(entry));
+    entry = std::move(inst);
   }
-  
+
+  // A plug-in destructor may synchronously call the message thread.
+  void discardPreloadedPlugin(std::unique_ptr<juce::AudioPluginInstance> inst);
+  void discardPreloadedCache();
+  void releaseDiscardedPreloadPlugins();
+
 void clearPreloadedCache() {
-    juce::ScopedLock sl(stagingLock);
-    preloadedPlugins.clear();
+    discardPreloadedCache();
+    releaseDiscardedPreloadPlugins();
   }
   
 bool hasPreloadedPlugin(const juce::String &key) {

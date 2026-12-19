@@ -136,9 +136,10 @@ public:
         if ((bool)loaded.rig.getProperty("freshBuild", false)) {
             postProgress(st, "Unloading previous rig (Clean Slate)...");
             eng.clearStagingCache();
-            eng.clearPreloadedCache();
+            eng.discardPreloadedCache();
 
             const auto clear = mutateOnMessageThread(st, 30000, [](FanfareEngine& e) {
+                e.releaseDiscardedPreloadPlugins();
                 return e.clearAllRacks();
             });
             if (clear != MutationResult::completed) {

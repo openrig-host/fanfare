@@ -2,6 +2,7 @@
 
 #include <JuceHeader.h>
 #include <atomic>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -45,7 +46,8 @@ public:
         const juce::String& identifier,
         int timeoutMs = kDefaultTimeoutMs,
         const std::shared_ptr<std::atomic<bool>>& alive = nullptr,
-        const juce::File& workerExecutable = juce::File());
+        const juce::File& workerExecutable = juce::File(),
+        const std::function<bool()>& shouldAbort = {});
 
     // Worker-side helpers (called from Main.cpp / selftest.cpp).
     static bool isWorkerCommandLine(const juce::String& commandLine);

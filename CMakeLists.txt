@@ -524,6 +524,8 @@ endif()
 
 enable_testing()
 add_test(NAME selftest_unit COMMAND $<TARGET_FILE:selftest> --unit)
+add_test(NAME selftest_preload_shutdown COMMAND $<TARGET_FILE:selftest> --preload-shutdown)
+set_tests_properties(selftest_preload_shutdown PROPERTIES TIMEOUT 25)
 add_test(NAME selftest_offline_render COMMAND $<TARGET_FILE:selftest> --offline-render)
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_FOUND)

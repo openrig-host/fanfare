@@ -355,6 +355,9 @@ MainComponent::~MainComponent() {
   flushGlitchLog(); // land any batched glitch entries before we vanish
   if (transitioner)
     transitioner->stopTransition();
+  auto &setlist = Fanfare::SetlistManager::getInstance();
+  setlist.removeChangeListener(this);
+  setlist.setEngine(nullptr);
   engine.onBeforePluginDestroyed = nullptr;
   for (auto *w : activePluginWindows) {
     if (auto *pw = dynamic_cast<PluginWindow *>(w))
@@ -362,7 +365,6 @@ MainComponent::~MainComponent() {
   }
   activePluginWindows.clear();
   deviceManager.removeChangeListener(this);
-  Fanfare::SetlistManager::getInstance().removeChangeListener(this);
   Fanfare::StageSetupManager::getInstance().removeChangeListener(this);
   ThemeManager::getInstance().removeChangeListener(this);
   saveAudioSettings();
