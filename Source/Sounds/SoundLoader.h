@@ -96,29 +96,31 @@ inline LoadResult loadSoundIntoSlot(RackSlot &slot, int chainIndex,
   }
 
   case EngineKind::Hairspray: {
-    slot.setChainSlotSynth(chainIndex, true);
-    auto &synth = slot.getSynth(chainIndex);
-    bool applied = false;
-    if (entry.isUser && entry.userFile.existsAsFile()) {
-      auto parsed = juce::JSON::parse(entry.userFile);
-      if (parsed.isObject()) {
-        synth.applyState(parsed, true);
-        synth.setPresetMetadata(entry.displayName, false);
-        applied = true;
-      }
+    const bool useUserFile = entry.isUser && entry.userFile.existsAsFile();
+    juce::var preset;
+    if (useUserFile) {
+      preset = juce::JSON::parse(entry.userFile);
     } else {
       for (const auto &v : FanfareSynth::SynthPresetBank::factoryPresets()) {
         if (v.isObject() &&
             v.getProperty("name", "").toString().equalsIgnoreCase(entry.presetName)) {
-          synth.applyPreset(v);
-          applied = true;
+          preset = v;
           break;
         }
       }
     }
-    if (!applied) {
+    if (!preset.isObject()) {
       outMessage = "Hairspray preset '" + entry.displayName + "' was not found.";
       return LoadResult::Failed;
+    }
+
+    slot.setChainSlotSynth(chainIndex, true);
+    auto &synth = slot.getSynth(chainIndex);
+    if (useUserFile) {
+      synth.applyState(preset, true);
+      synth.setPresetMetadata(entry.displayName, false);
+    } else {
+      synth.applyPreset(preset);
     }
     slot.setChainSlotFromSounds(chainIndex, true);
     slot.refreshAutoNameIfSoleInstrument();
