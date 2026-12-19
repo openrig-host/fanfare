@@ -2678,9 +2678,9 @@ void MainComponent::updateStripCollapseStates() {
     bool hasInput = (slot->getInputChannelIndex() >= 0);
     bool isBypassed = slot->isBypassed();
 
-    // Active if not muted/bypassed AND has plugins, hardware input, or is the
-    // dedicated monitor channel (slot 0)
-    bool isActive = !isBypassed && (hasPlugins || hasInput || i == 0);
+    // Active if pinned, or not muted/bypassed AND has plugins, hardware input,
+    // or is the dedicated monitor channel (slot 0)
+    bool isActive = slot->isPersistent() || (!isBypassed && (hasPlugins || hasInput || i == 0));
 
     comp->setCollapsed(!isActive);
   }

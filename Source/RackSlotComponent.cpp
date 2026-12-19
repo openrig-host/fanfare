@@ -840,8 +840,8 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   if (!isReturn) {
     addAndMakeVisible(pinButton);
-    Fanfare::setButtonRole(pinButton, Fanfare::ButtonRole::Iem);
-    pinButton.setTooltip("Pin Strip (Persistent): keep this strip, its plugins, and active reverb/delay tails untouched across song switches.");
+    Fanfare::setButtonRole(pinButton, Fanfare::ButtonRole::Primary);
+    pinButton.setTooltip("Pin Strip (Session Lock): keep this strip, its plugins, and active reverb/delay tails untouched across song switches. Not saved in song files.");
     pinButton.setClickingTogglesState(true);
     prevPersistent = slot.isPersistent();
     pinButton.setToggleState(prevPersistent, juce::dontSendNotification);
@@ -1080,6 +1080,8 @@ void RackSlotComponent::lookAndFeelChanged() {
 
 bool RackSlotComponent::isUnusedEmptyStrip() const {
   if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100)
+    return false;
+  if (slot.isPersistent())
     return false;
   if (slot.getInputChannelIndex() >= 0)
     return false;
@@ -1549,6 +1551,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       juce::String label = (isReturn || isMonitorIn)
                                ? nameText
                                : (juce::String(slotIndex) + ". " + nameText);
+      if (slot.isPersistent()) label += " [PIN]";
       if (slot.isBypassed() && !t.isStudio()) label += " [MUTED]";
       else if (slot.isSoloCut()) label += " [SOLO]";
 
@@ -1566,6 +1569,10 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       drawVerticalMeter(g, cachedMeterArea, curLeft, curRight,
                         t.meterLow, t.meterMid, t.meterPeak);
     }
+    if (slot.isPersistent()) {
+      g.setColour(t.accent.withAlpha(0.85f));
+      g.drawRoundedRectangle(bounds, 3.0f, 1.5f);
+    }
     return;
   }
 
@@ -1580,12 +1587,17 @@ void RackSlotComponent::paint(juce::Graphics &g) {
   g.fillRoundedRectangle(bounds, 3.0f);
 
   // Top stage-tape category stripe (3px flat in Studio, 4px + bevel in Front Panel)
-  juce::Colour tapeCol = hasDistinctColor ? categoryCol : t.borderStrong;
-  if (slot.isBypassed())
+  juce::Colour tapeCol = slot.isPersistent() ? t.accent
+                       : (hasDistinctColor ? categoryCol : t.borderStrong);
+  if (slot.isBypassed() && !slot.isPersistent())
     tapeCol = tapeCol.withAlpha(0.45f);
   g.setColour(tapeCol);
   g.fillRect(bounds.getX() + 1.0f, bounds.getY() + 1.0f,
              bounds.getWidth() - 2.0f, t.isStudio() ? 3.0f : 4.0f);
+  if (slot.isPersistent()) {
+    g.setColour(t.accent.withAlpha(0.85f));
+    g.drawRoundedRectangle(bounds, 3.0f, 1.5f);
+  }
 
   if (!t.isStudio()) {
     g.setColour(t.bevelHi);

@@ -251,6 +251,8 @@ void FanfareEngine::loadScene(int index)
     // the release may then arrive on a stream the strip no longer listens to.
     for (size_t i = 0; i < slots.size() && i < sceneCopy.slotStates.size(); ++i) {
       auto* slot = slots[i].get();
+      if (slot->isPersistent())
+        continue;
       const auto& st = sceneCopy.slotStates[i];
       if (st.hasMidiCcState &&
           slot->getMidiInputDevices() != st.midiInputDevices)
@@ -259,6 +261,8 @@ void FanfareEngine::loadScene(int index)
 
     for (size_t i = 0; i < slots.size() && i < sceneCopy.slotStates.size(); ++i) {
       auto* slot = slots[i].get();
+      if (slot->isPersistent())
+        continue;
       const auto& st = sceneCopy.slotStates[i];
       
       slot->setBypassSoft(st.bypassed);
@@ -1465,8 +1469,6 @@ void FanfareEngine::loadPluginList()
       writeMidiInputDevicesProp(*st, s->getMidiInputDevices());
       if (s->isSharedSustainEnabled())
         st->setProperty("sharedSustain", true);
-      if (s->isPersistent())
-        st->setProperty("persistent", true);
       st->setProperty("outputTarget", s->getOutputTarget());
 
       // Save Channel Strip Settings
@@ -1789,11 +1791,16 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     // Reset Patch Remain state on full song switch so no stale held notes,
     // sustain latches, or active drains leak from the previous song.
+    // Solo is always cleared on every strip (including pinned ones) so a
+    // forgotten solo from Song A can never silence Song B.
     for (auto &slot : slots) {
-      if (slot && !slot->isPersistent()) {
-        slot->getPatchRemain().clearAll();
-        slot->getPatchRemain().setReleaseRescue(false);
-        slot->getPatchRemain().cancelDrain();
+      if (slot) {
+        slot->setSoloed(false);
+        if (!slot->isPersistent()) {
+          slot->getPatchRemain().clearAll();
+          slot->getPatchRemain().setReleaseRescue(false);
+          slot->getPatchRemain().cancelDrain();
+        }
       }
     }
 
@@ -1931,7 +1938,6 @@ void FanfareEngine::applyRig(const juce::var &rig)
         s->setMidiChannelOverride(v.getProperty("midiChannel", -1));
         s->setMidiInputDevices(readMidiInputDevicesProp(v));
         s->setSharedSustain((bool)v.getProperty("sharedSustain", false));
-        s->setPersistent((bool)v.getProperty("persistent", false));
         int tgt = v.getProperty("outputTarget", -1);
         if (tgt >= 0 && tgt < 100 && tgt <= i)
           tgt = -1; // Enforce DAG: subgroup targets must be downstream slots (tgt > i)
@@ -2394,8 +2400,9 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     broadcastNotesChanged();
 
-    // Kill any stuck notes from the previous rig / state restoration
-    panicTriggered.store(true);
+    // Kill any stuck notes from the previous rig / state restoration on
+    // non-persistent strips (pinned strips stay live with tails intact).
+    songSwitchPanicTriggered.store(true);
 
     // Trigger a 2s mute + fade-in (1.5s hard mute, 0.5s linear fade) so
     // restored plugin state (Leslie tails, tonewheels) doesn't blast.

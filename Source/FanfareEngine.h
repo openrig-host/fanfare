@@ -349,15 +349,23 @@ void processAudio(const float *const *inputData, int numInputs,
       }
     }
 
-    // Panic Button Trigger
-    if (panicTriggered.exchange(false)) {
+    // Panic Button Trigger (fullPanic kills everything; songSwitchPanic skips persistent strips)
+    const bool fullPanic = panicTriggered.exchange(false);
+    const bool switchPanic = songSwitchPanicTriggered.exchange(false);
+    if (fullPanic || switchPanic) {
+      const bool skipPersistent = !fullPanic;
       for (int i = 0; i < FanfareConstants::kNumSlots; ++i) {
+        if (skipPersistent && i < (int)slots.size() && slots[(size_t)i] &&
+            slots[(size_t)i]->isPersistent())
+          continue;
         slotActiveNotesLo[i] = 0;
         slotActiveNotesHi[i] = 0;
         pendingRecoveryMidi[i].clear();
       }
       for (auto &slot : slots) {
         if (slot) {
+          if (skipPersistent && slot->isPersistent())
+            continue;
           // PANIC drops Patch Remain too: forget every held note and pedal, and
           // end any drain now rather than letting a tail ring on.
           slot->getPatchRemain().clearAll();
@@ -395,6 +403,8 @@ void processAudio(const float *const *inputData, int numInputs,
       }
       for (size_t i = 0; i < slots.size() && i < slotMidiBuffers.size(); ++i) {
         if (slots[i] && slots[i]->hasActivePlugins()) {
+          if (skipPersistent && slots[i]->isPersistent())
+            continue;
           auto &smb = slotMidiBuffers[i];
           for (int ch = 1; ch <= 16; ++ch) {
             smb.addEvent(juce::MidiMessage::allNotesOff(ch), 0);
@@ -696,6 +706,36 @@ void processAudio(const float *const *inputData, int numInputs,
     const int maxHelpers = 0;
 #endif
 
+    bool hasAnyPersistentSlot = false;
+    for (int i = 0; i < numActiveSlots; ++i) {
+      if (slots[i] && slots[i]->isPersistent()) {
+        hasAnyPersistentSlot = true;
+        break;
+      }
+    }
+    const int postLoadFadeRem = postLoadFadeRemaining.load();
+    const int postLoadFadeTot = juce::jmax(1, postLoadFadeTotal.load());
+    auto applyPostLoadFadeToBuffer = [&](juce::AudioBuffer<float> &buf) {
+      if (postLoadFadeRem <= 0)
+        return;
+      const int fadeStart = postLoadFadeTot / 4;
+      const int nCh = juce::jmin(2, buf.getNumChannels());
+      if (postLoadFadeRem > fadeStart) {
+        for (int ch = 0; ch < nCh; ++ch)
+          buf.clear(ch, 0, numSamples);
+      } else {
+        const float startGain = 1.0f - (float)postLoadFadeRem / (float)fadeStart;
+        const int samplesNow = juce::jmin(numSamples, postLoadFadeRem);
+        const float endGain =
+            1.0f - (float)(postLoadFadeRem - samplesNow) / (float)fadeStart;
+        for (int ch = 0; ch < nCh; ++ch) {
+          buf.applyGainRamp(ch, 0, samplesNow, startGain, endGain);
+          if (samplesNow < numSamples)
+            buf.applyGain(ch, samplesNow, numSamples - samplesNow, endGain);
+        }
+      }
+    };
+
     // Process sequentially inline directly on the audio thread if parallel is disabled,
     // no helper cores are assigned, or <= 1 non-target slot has active plugins.
     if (!parallelProcessingEnabled.load(std::memory_order_relaxed) ||
@@ -708,6 +748,8 @@ void processAudio(const float *const *inputData, int numInputs,
         executeSlotDsp(i, inputData, numInputs, false, numSamples);
         if (!audible[i])
           continue;
+        if (hasAnyPersistentSlot && postLoadFadeRem > 0 && !slots[i]->isPersistent())
+          applyPostLoadFadeToBuffer(scratchBuffers[i]);
 
         int target = slots[i]->getOutputTarget();
         if (slots[i]->isSubgroupTarget() && target < numActiveSlots && target > i) {
@@ -828,6 +870,8 @@ void processAudio(const float *const *inputData, int numInputs,
         for (int i = 0; i < numActiveSlots; ++i) {
           if (!audible[i])
             continue;
+          if (hasAnyPersistentSlot && postLoadFadeRem > 0 && !slots[i]->isPersistent() && !isSubgroupTgt[i])
+            applyPostLoadFadeToBuffer(scratchBuffers[i]);
           int target = slots[i]->getOutputTarget();
           if (slots[i]->isSubgroupTarget() && target < numActiveSlots && target > i) {
             slots[i]->sumToSubgroup(scratchBuffers[i], scratchBuffers[target], aux1Bus, aux2Bus, numSamples, &aux3Bus, &aux4Bus);
@@ -842,6 +886,8 @@ void processAudio(const float *const *inputData, int numInputs,
                 scratchBuffers[i].getArrayOfWritePointers(),
                 scratchBuffers[i].getNumChannels(), numSamples);
             slots[i]->processBlock(subView, slotMidiBuffers[i]);
+            if (hasAnyPersistentSlot && postLoadFadeRem > 0 && !slots[i]->isPersistent())
+              applyPostLoadFadeToBuffer(scratchBuffers[i]);
           }
         }
 
@@ -891,6 +937,8 @@ void processAudio(const float *const *inputData, int numInputs,
       juce::AudioBuffer<float> auxView(scratch.getArrayOfWritePointers(),
                                        scratch.getNumChannels(), numSamples);
       auxReturns[i]->processBlock(auxView, emptyMidiBuf);
+      if (hasAnyPersistentSlot && postLoadFadeRem > 0)
+        applyPostLoadFadeToBuffer(scratch);
 
       // Sum to main output buses only - NOT back to aux buses
       auxReturns[i]->sumToBuses(scratch, fohBus, iemBus, dummyAux1, dummyAux2, numSamples);
@@ -1048,41 +1096,12 @@ void processAudio(const float *const *inputData, int numInputs,
     // tonewheel state) for several seconds after state restoration. We hard-
     // mute for 1.5s to let those flush, then fade in over 0.5s.
     {
-      int fadeRem = postLoadFadeRemaining.load();
-      if (fadeRem > 0) {
-        int fadeTotal = juce::jmax(1, postLoadFadeTotal.load());
-        int fadeStart = fadeTotal / 4; // last 25% = fade-in phase
-
-        if (fadeRem > fadeStart) {
-          // Hard mute phase
-          for (int ch = 0; ch < 2; ++ch) {
-            if (ch < fohBus.getNumChannels())
-              fohBus.clear(ch, 0, numSamples);
-            if (ch < iemBus.getNumChannels())
-              iemBus.clear(ch, 0, numSamples);
-          }
-        } else {
-          // Linear fade-in phase (0 -> 1 over fadeStart samples)
-          float startGain = 1.0f - (float)fadeRem / (float)fadeStart;
-          int samplesNow = juce::jmin(numSamples, fadeRem);
-          float endGain =
-              1.0f - (float)(fadeRem - samplesNow) / (float)fadeStart;
-          for (int ch = 0; ch < 2; ++ch) {
-            if (ch < fohBus.getNumChannels())
-              fohBus.applyGainRamp(ch, 0, samplesNow, startGain, endGain);
-            if (ch < iemBus.getNumChannels())
-              iemBus.applyGainRamp(ch, 0, samplesNow, startGain, endGain);
-            if (samplesNow < numSamples) {
-              if (ch < fohBus.getNumChannels())
-                fohBus.applyGain(ch, samplesNow, numSamples - samplesNow,
-                                 endGain);
-              if (ch < iemBus.getNumChannels())
-                iemBus.applyGain(ch, samplesNow, numSamples - samplesNow,
-                                 endGain);
-            }
-          }
+      if (postLoadFadeRem > 0) {
+        if (!hasAnyPersistentSlot) {
+          applyPostLoadFadeToBuffer(fohBus);
+          applyPostLoadFadeToBuffer(iemBus);
         }
-        postLoadFadeRemaining.store(juce::jmax(0, fadeRem - numSamples));
+        postLoadFadeRemaining.store(juce::jmax(0, postLoadFadeRem - numSamples));
       }
     }
 
@@ -1647,6 +1666,7 @@ int currentSceneIndex = 0;
 juce::AudioPluginFormatManager formatManager;
 juce::KnownPluginList knownPluginList;
 std::atomic<bool> panicTriggered{false};
+std::atomic<bool> songSwitchPanicTriggered{false};
 std::vector<Fanfare::PluginQuarantine::CrashedPluginRecord> startupQuarantinedPlugins;
 bool hasSavedPluginList = false;
 double currentSampleRate = 44100.0;

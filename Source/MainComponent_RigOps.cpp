@@ -344,7 +344,15 @@ void MainComponent::loadRigAsync(const juce::File &file,
   }
 
   songLoadScheduled = true;
-  closeAllPluginWindows();
+  bool anyPinned = false;
+  for (int i = 0; i < engine.getNumSlots(); ++i) {
+    if (engine.isSlotPersistent(i)) {
+      anyPinned = true;
+      break;
+    }
+  }
+  if (!anyPinned)
+    closeAllPluginWindows();
   closeNoteRangeOverlay();
   Fanfare::SetlistManager::getInstance().prepareForRigLoad(file);
   SaveHistory::snapshotBeforeLoadAsync(file);
@@ -675,9 +683,9 @@ void MainComponent::resetToNewSong() {
       anyLoaded = true;
 
   auto performReset = [this] {
-    closeAllPluginWindows();
-  closeNoteRangeOverlay();
+    closeNoteRangeOverlay();
     engine.clearAllRacks();
+    closeOrphanedPluginWindows();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};
     Fanfare::SetlistManager::getInstance().setPlayingFile({});
@@ -685,6 +693,8 @@ void MainComponent::resetToNewSong() {
     setupNameLabel.setText("Untitled song", juce::dontSendNotification);
     for (int i = 0; i < engine.getNumSlots(); ++i) {
       if (auto *s = engine.getSlot(i)) {
+        if (s->isPersistent())
+          continue;
         if (i == 0)
           s->setName("Monitor In");
         else if (i == 1)
