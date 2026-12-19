@@ -647,14 +647,11 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
     float val = (float)channelSlider.getValue();
     if (faderTarget == FaderTarget::Iem) {
       slot.setIemLevel(val);
-    } else if (faderTarget == FaderTarget::Foh) {
-      slot.setFohLevel(val);
+    } else if (faderTarget == FaderTarget::Both && slot.areFadersLinked()) {
+      slot.setBothFaderLevels(val);
+      iemSlider.setValue(val, juce::dontSendNotification);
     } else {
       slot.setFohLevel(val);
-      if (slot.areFadersLinked()) {
-        slot.setIemLevel(val);
-        iemSlider.setValue(val, juce::dontSendNotification);
-      }
     }
   };
 
@@ -666,10 +663,11 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   iemSlider.setRange(0.0, 1.0);
   iemSlider.onValueChange = [this]() {
     float val = (float)iemSlider.getValue();
-    slot.setIemLevel(val);
     if (slot.areFadersLinked()) {
-      slot.setFohLevel(val);
+      slot.setBothFaderLevels(val);
       channelSlider.setValue(val, juce::dontSendNotification);
+    } else {
+      slot.setIemLevel(val);
     }
   };
 
@@ -1149,9 +1147,9 @@ void RackSlotComponent::timerCallback() {
   const float decay = 0.90f;
 
   float peakL = FanfareLog::amplitudeToLogScale(slot.getLeftPeak() *
-                                                slot.getChannelLevel());
+                                                slot.getFohLevel());
   float peakR = FanfareLog::amplitudeToLogScale(slot.getRightPeak() *
-                                                slot.getChannelLevel());
+                                                slot.getFohLevel());
 
   curLeft = (peakL > curLeft) ? (curLeft + (peakL - curLeft) * 0.65f) : (curLeft * decay);
   curRight = (peakR > curRight) ? (curRight + (peakR - curRight) * 0.65f) : (curRight * decay);

@@ -1435,7 +1435,7 @@ void FanfareEngine::loadPluginList()
       st->setProperty("nameIsAuto", s->isNameAuto());
       st->setProperty("iconIndex", s->getIconIndex());
       st->setProperty("channelColor", s->getChannelColor().toString());
-      st->setProperty("level", (double)s->getChannelLevel());
+      st->setProperty("level", (double)s->getFohLevel());
       st->setProperty("foh", s->isFohEnabled());
       st->setProperty("iem", s->isIemEnabled());
       st->setProperty("fadersLinked", s->areFadersLinked());
@@ -1662,7 +1662,7 @@ void FanfareEngine::loadPluginList()
     for (auto &aux : auxReturns) {
       auto *at = new juce::DynamicObject();
       at->setProperty("mute", aux->isBypassed());
-      at->setProperty("level", (double)aux->getChannelLevel());
+      at->setProperty("level", (double)aux->getFohLevel());
       at->setProperty("foh", aux->isFohEnabled());
       at->setProperty("iem", aux->isIemEnabled());
 
@@ -1895,7 +1895,7 @@ bool FanfareEngine::applyRig(const juce::var &rig)
         s->setIconIndex(v.getProperty("iconIndex", 0));
         s->setChannelColor(juce::Colour::fromString(
             v.getProperty("channelColor", "#2a2a2a").toString()));
-        s->setChannelLevel((float)v.getProperty("level", 0.8));
+        s->setBothFaderLevels((float)v.getProperty("level", 0.8));
         s->setFohEnabled(v.getProperty("foh", true));
         s->setIemEnabled(v.getProperty("iem", true));
         s->setFadersLinked(v.getProperty("fadersLinked", true));
@@ -2219,7 +2219,7 @@ bool FanfareEngine::applyRig(const juce::var &rig)
         s->setNameAuto(true);
         s->setIconIndex(0);
         s->setChannelColor(juce::Colour::fromString("#2a2a2a"));
-        s->setChannelLevel(0.0f);
+        s->setBothFaderLevels(0.0f);
         s->setFohEnabled(false);
         s->setIemEnabled(false);
         s->setFadersLinked(true);
@@ -2237,7 +2237,7 @@ bool FanfareEngine::applyRig(const juce::var &rig)
         s->setNameAuto(true);
         s->setIconIndex(0);
         s->setChannelColor(juce::Colour::fromString("#2a2a2a"));
-        s->setChannelLevel(0.0f);
+        s->setBothFaderLevels(0.0f);
         s->setFohEnabled(false);
         s->setIemEnabled(false);
         s->setFadersLinked(true);
@@ -2262,7 +2262,7 @@ bool FanfareEngine::applyRig(const juce::var &rig)
         if (!av.isObject())
           continue;
         aux->setBypass(av.getProperty("mute", false));
-        aux->setChannelLevel((float)av.getProperty("level", 0.8));
+        aux->setBothFaderLevels((float)av.getProperty("level", 0.8));
         aux->setFohEnabled(av.getProperty("foh", true));
         aux->setIemEnabled(av.getProperty("iem", true));
 
@@ -2539,7 +2539,7 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
     songSlot.iconIndex = s->getIconIndex();
     songSlot.channelColor = s->getChannelColor();
     songSlot.visibleChainSlots = s->getVisibleChainSlots();
-    songSlot.level = s->getChannelLevel();
+    songSlot.level = s->getFohLevel();
     songSlot.fohEnabled = s->isFohEnabled();
     songSlot.iemEnabled = s->isIemEnabled();
     songSlot.fadersLinked = s->areFadersLinked();
@@ -2724,7 +2724,7 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
     s->setName(songSlot.name);
     s->setIconIndex(songSlot.iconIndex);
     s->setChannelColor(songSlot.channelColor);
-    s->setChannelLevel(songSlot.level);
+    s->setBothFaderLevels(songSlot.level);
     s->setFohEnabled(songSlot.fohEnabled);
     s->setIemEnabled(songSlot.iemEnabled);
     s->setFadersLinked(songSlot.fadersLinked);

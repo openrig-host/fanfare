@@ -1566,13 +1566,11 @@ public:
   }
 
   // --- Mix Controls ---
-  void setChannelLevel(float newLevel) {
-    // Legacy: sets both FOH and IEM to same level
-    float clamped = juce::jlimit(0.0f, 1.0f, newLevel);
-    fohLevel.store(clamped);
-    iemLevel.store(clamped);
+  // Explicitly move both bases to one level. The caller chooses when to link.
+  void setBothFaderLevels(float level) {
+    setFohLevel(level);
+    setIemLevel(level);
   }
-  float getChannelLevel() const { return fohLevel.load(); }
 
   // Separate FOH/IEM level controls
   void setFohLevel(float level) {
@@ -2593,7 +2591,7 @@ public:
 
       // FOH Level Control
       if (fohCC.load() >= 0 && ccNum == fohCC.load()) {
-        fohLevel.store(ccVal / 127.0f);
+        setFohLevel(ccVal / 127.0f);
       }
 
       // IEM Level Control: drives the IEM fader directly (the IEM trim

@@ -18,6 +18,12 @@ The [migration plan](migration-plan.md#sequence-and-exit-checks) uses the same s
 | 3 | **Use an upcoming feature to prove a shared operation.** Start with one real action that needs a second caller. [Platform boundaries](platform-assessment.md#where-to-draw-boundaries-over-time) | A compatibility case and a parity test show the expected effect through both callers. |
 | 4 | **Extend the proven path and retire adapters.** Move more callers as their work requires it. [Migration and rollback](migration-plan.md#reading-writing-and-rolling-back) | Each retiring path has an inventory of consumers, a supported route for old files or clients, and a verified way to recover. |
 
+## Work on `architecture-refactor`
+
+Phase 1 changed [recall reporting](../specs/current/song/transition.md), [preload shutdown](../specs/current/host/application-lifecycle.md) and [device output routing](../specs/current/audio/mix-and-outputs.md). Phase 2 exercised a failed [Hairspray preset replacement](../specs/current/sounds/instrument-selection.md) against a playing rack. Phase 3 used [MIDI and Tablet](../specs/current/control/tablet-hud.md) to prove the same independent monitor fader action.
+
+Phase 4 begins with [strip fader ownership](../specs/current/audio/mix-and-outputs.md). The learned audience fader now uses the same setter as Tablet and desktop. Desktop and existing files share the explicit operation for setting both bases. The ambiguous internal channel-level methods have been removed. The [old file fields](../specs/current/song/documents.md) and [Tablet trim command](../specs/current/control/tablet-hud.md) are supported compatibility paths. Phase 4 continues in focused slices as new work reaches existing seams. Check the supported consumers and recovery path before retiring a compatibility adapter.
+
 ## What good looks like for a follow-up change
 
 Keep one clear place to tell what is playing and what happened to a request. A keyboard, desktop window and tablet can each present that answer in the way that suits them. Keep the audio engine in charge of rendering and the device and plug-in adapters in charge of their platform-specific constraints. Use an explicit result for saved or installed files so support can distinguish a failed operation from a partly successful one.

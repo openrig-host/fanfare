@@ -974,7 +974,7 @@ void runPatchRemainTests(CheckFn&& check) {
     s0->getChainSlotSettings(0).enabled.store(true);
     s0->setBypass(false);
     s0->setFohEnabled(true);
-    s0->setChannelLevel(0.8f);
+    s0->setBothFaderLevels(0.8f);
     s0->setMidiChannelOverride(0);
 
     juce::AudioBuffer<float> inBuf(2, kBlockSize);
@@ -1173,7 +1173,7 @@ void runOfflineRenderTest(CheckFn&& check) {
     s0->getChainSlotSettings(0).enabled.store(true);
     s0->setBypass(false);
     s0->setFohEnabled(true);
-    s0->setChannelLevel(0.8f);
+    s0->setBothFaderLevels(0.8f);
     s0->setMidiChannelOverride(0);
     s0->getStrip().compEnabled.store(true);
     s0->getStrip().compAmount.store(0.5f);
@@ -1309,7 +1309,7 @@ void runHardwareOutputRoutingTests(CheckFn&& check) {
     auto* strip = engine.getSlot(0);
     strip->setInputChannelIndex(0);
     strip->setInputStereo(true);
-    strip->setChannelLevel(1.0f);
+    strip->setBothFaderLevels(1.0f);
     strip->setFohEnabled(true);
     strip->setIemEnabled(true);
 
@@ -1356,7 +1356,7 @@ void runSoloRenderTest(CheckFn&& check) {
             s->setSoloed(false);
             s->setInputChannelIndex(inputChannel);
             s->setInputStereo(false);
-            s->setChannelLevel(1.0f);
+            s->setBothFaderLevels(1.0f);
             s->setFohEnabled(true);
             s->setIemEnabled(true);
             s->setOutputTarget(-1);
@@ -1466,11 +1466,13 @@ void runSoloRenderTest(CheckFn&& check) {
 }
 
 template <typename CheckFn>
-void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, CheckFn&& check) {
+void runMixerFaderControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, CheckFn&& check) {
     constexpr int stripIndex = 1;
     constexpr int blockSize = 512;
-    constexpr int midiCC = 73;
-    constexpr int midiValue = 51;
+    constexpr int iemCC = 73;
+    constexpr int fohCC = 74;
+    constexpr int iemValue = 51;
+    constexpr int fohValue = 38;
     const auto near = [](float value, float expected) { return std::abs(value - expected) < 1e-4f; };
 
     engine.prepareToPlay(blockSize, 44100.0);
@@ -1485,8 +1487,10 @@ void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, 
     strip.setFadersLinked(true);
     strip.setFohLevel(0.6f);
     strip.setIemOffset(0.8f);
-    strip.setIemCC(midiCC);
+    strip.setIemCC(iemCC);
+    strip.setFohCC(fohCC);
     engine.getSlot(2)->setIemLevel(0.3f);
+    engine.getSlot(2)->setFohLevel(0.7f);
 
     juce::AudioBuffer<float> input(1, blockSize);
     juce::AudioBuffer<float> output(4, blockSize);
@@ -1502,9 +1506,9 @@ void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, 
                                     output.getSample(2, blockSize - 1)};
     };
 
-    midi.addEvent(juce::MidiMessage::controllerEvent(1, midiCC, midiValue), 0);
+    midi.addEvent(juce::MidiMessage::controllerEvent(1, iemCC, iemValue), 0);
     const auto midiMix = renderMix();
-    const float midiBase = midiValue / 127.0f;
+    const float midiBase = iemValue / 127.0f;
     check(near(strip.getIemLevel(), midiBase) && near(strip.getIemOffset(), 0.8f)
               && near(strip.getFohLevel(), 0.6f) && near(midiMix[0], 0.15f)
               && near(midiMix[1], 0.25f * midiBase * 0.8f),
@@ -1535,7 +1539,7 @@ void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, 
     }
     const bool upgraded = response.rfind("HTTP/1.1 101 ", 0) == 0
         && response.find("\r\n\r\n") != std::string::npos;
-    check(upgraded, "IEM base: authenticated Tablet WebSocket connected");
+    check(upgraded, "Mixer faders: authenticated Tablet WebSocket connected");
     if (!upgraded)
         return;
 
@@ -1581,6 +1585,22 @@ void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, 
     check(trimApplied && near(strip.getIemLevel(), midiBase) && near(trimmedMix[0], midiMix[0])
               && near(trimmedMix[1], 0.25f * midiBase * 0.5f),
           "IEM base: invalid base values are ignored and the legacy command still changes only trim");
+
+    midi.addEvent(juce::MidiMessage::controllerEvent(1, fohCC, fohValue), 0);
+    const auto midiFohMix = renderMix();
+    const float midiFohBase = fohValue / 127.0f;
+    check(near(strip.getFohLevel(), midiFohBase) && near(midiFohMix[0], 0.25f * midiFohBase)
+              && near(strip.getIemLevel(), midiBase) && near(strip.getIemOffset(), 0.5f)
+              && near(midiFohMix[1], trimmedMix[1]),
+          "FOH base: the learned CC changes the audience signal while leaving IEM alone");
+    strip.setFohLevel(0.6f);
+    const bool fohApplied = sendFader("foh", juce::String(midiFohBase, 9))
+        && waitForChange([&] { return near(strip.getFohLevel(), midiFohBase); });
+    const auto tabletFohMix = renderMix();
+    check(fohApplied && near(tabletFohMix[0], midiFohMix[0]) && near(tabletFohMix[1], midiFohMix[1])
+              && near(strip.getIemLevel(), midiBase) && near(strip.getIemOffset(), 0.5f)
+              && near(engine.getSlot(2)->getFohLevel(), 0.7f),
+          "FOH base: the existing Tablet command renders the same mix as MIDI");
     client.close();
 
     for (const char* endpoint : {"/api/status", "/api/mixer"}) {
@@ -1596,7 +1616,15 @@ void runIemBaseControlChecks(FanfareEngine& engine, OpenRig::WebServer& server, 
                   && entry.hasProperty("iemLevel") && near((float)entry["iemLevel"], 0.25f)
                   && entry.hasProperty("iemOffset") && near((float)entry["iemOffset"], 0.5f),
               (juce::String("IEM base: ") + endpoint + " publishes base alongside the legacy trim fields").toRawUTF8());
+        check(entry.hasProperty("fohLevel") && near((float)entry["fohLevel"], midiFohBase),
+              (juce::String("FOH base: ") + endpoint + " publishes the independent audience level").toRawUTF8());
     }
+
+    strip.setBothFaderLevels(0.6f);
+    const auto linkedMix = renderMix();
+    check(near(strip.getFohLevel(), 0.6f) && near(strip.getIemLevel(), 0.6f)
+              && near(strip.getIemOffset(), 0.5f) && near(linkedMix[0], 0.15f) && near(linkedMix[1], 0.075f),
+          "Linked faders: a shared move sets both bases and preserves trim");
 }
 
 template <typename CheckFn>
@@ -1796,7 +1824,7 @@ void runPhase2Tests(CheckFn&& check) {
         check(unauthStatus == 401, "Item7: unauthenticated GET /api/status returns 401");
 
         if (startedLoopback)
-            runIemBaseControlChecks(eng, server, check);
+            runMixerFaderControlChecks(eng, server, check);
         server.stopServer();
         check(!server.isRunning(), "Item7: WebServer stopServer shuts down cleanly");
 
@@ -2192,7 +2220,7 @@ void runEvaluationRegressionTests(CheckFn&& check) {
         if (auto* s3 = eng.getSlot(3)) {
             s3->setName("DirtySlot");
             s3->setBypass(false);
-            s3->setChannelLevel(0.95f);
+            s3->setBothFaderLevels(0.95f);
         }
 
         // Short channels array (only 1 slot)
@@ -2200,6 +2228,9 @@ void runEvaluationRegressionTests(CheckFn&& check) {
         juce::Array<juce::var> chans;
         auto* c0 = new juce::DynamicObject();
         c0->setProperty("name", "Lead");
+        c0->setProperty("level", 0.5);
+        c0->setProperty("iemOffset", 0.75);
+        c0->setProperty("fadersLinked", false);
         chans.add(juce::var(c0));
         shortRig->setProperty("channels", chans);
         eng.applyRig(juce::var(shortRig));
@@ -2208,6 +2239,18 @@ void runEvaluationRegressionTests(CheckFn&& check) {
                                    eng.getSlot(3)->getName() == "Slot 4" &&
                                    eng.getSlot(3)->isBypassed();
         check(trailingReset, "Eval-D5: applyRig resets trailing slots when channels array is short");
+
+        auto* lead = eng.getSlot(0);
+        check(lead->getFohLevel() == 0.5f && lead->getIemLevel() == 0.5f
+                  && lead->getIemOffset() == 0.75f && !lead->areFadersLinked(),
+              "Legacy faders: one saved level initializes both bases even with desktop Link off");
+        lead->setIemLevel(0.25f);
+        const auto savedRig = juce::JSON::parse(eng.exportRigToJson());
+        const auto savedChannels = savedRig.getProperty("channels", juce::var());
+        const auto savedLead = savedChannels[0];
+        check(savedLead.hasProperty("level") && (double)savedLead["level"] == 0.5
+                  && (double)savedLead["iemOffset"] == 0.75 && !(bool)savedLead["fadersLinked"],
+              "Legacy faders: export still writes the FOH base, trim, and desktop Link state");
 
         // Absent channels key
         auto* emptyRig = new juce::DynamicObject();
