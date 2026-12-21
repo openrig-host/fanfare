@@ -1,0 +1,13 @@
+{
+  "chunk": "20-song-builder.html",
+  "id": "song-builder",
+  "lang": "pt",
+  "source_sha256": "75a9fcb307b2b6adca2e6187236c884fd778ea81a7ef997540aa44d676f9efe3",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:41:24Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}
