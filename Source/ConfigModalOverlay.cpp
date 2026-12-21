@@ -235,7 +235,7 @@ void ConfigModalOverlay::refreshInfo() {
 
 void ConfigModalOverlay::paint(juce::Graphics &g) {
   Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-      g, getLocalBounds(), getLocalBounds(), "CONFIGURATION", 38);
+      g, getLocalBounds(), getLocalBounds(), TR("CONFIGURATION"), 38);
 
   if (!infoLabel.getBounds().isEmpty()) {
     Fanfare::ModalFrame::paintRecessedWell(g, infoLabel.getBounds().toFloat().expanded(2.0f, 1.0f), 2.5f);

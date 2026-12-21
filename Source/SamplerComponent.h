@@ -639,7 +639,7 @@ public:
     void paint(juce::Graphics& g) override {
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "SAMPLE PLAYBACK (8 PADS // 1-SHOT & LOOP) // " + slotRef.getName().toUpperCase(), 48);
+            TR("SAMPLE PLAYBACK (8 PADS // 1-SHOT & LOOP)") + " // " + slotRef.getName().toUpperCase(), 48);
         if (!adsrBounds.isEmpty())
             Fanfare::ModalFrame::paintRecessedWell(g, adsrBounds.toFloat(), 4.0f);
     }

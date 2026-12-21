@@ -1004,7 +1004,7 @@ public:
         FanfareThumbsData::header_dsp_strip_jpg, FanfareThumbsData::header_dsp_strip_jpgSize);
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, getLocalBounds(), getLocalBounds(),
-        "STRIP DSP // " + slot.getName().toUpperCase(), 48, true, kHeaderBanner);
+        TR("STRIP DSP") + " // " + slot.getName().toUpperCase(), 48, true, kHeaderBanner);
   }
 
   void resized() override {

@@ -155,7 +155,7 @@ inline void drawBrushedBronzePanel(juce::Graphics &g, juce::Rectangle<float> are
   if (heading.isNotEmpty()) {
     g.setColour(juce::Colour(0xFFE5D1AA));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.08f));
-    g.drawText(heading, (int)area.getX() + 14, (int)area.getY() + 4,
+    g.drawText(TR(heading), (int)area.getX() + 14, (int)area.getY() + 4,
                (int)area.getWidth() - 28, 15, juce::Justification::centredLeft, false);
   }
 }

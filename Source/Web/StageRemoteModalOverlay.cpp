@@ -315,7 +315,7 @@ void StageRemoteModalOverlay::paint(juce::Graphics& g) {
                                                    std::min(530, bounds.getHeight() - 30));
 
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-        g, bounds, dialogArea, "STAGE REMOTE & WI-FI HOTSPOT", 40);
+        g, bounds, dialogArea, TR("STAGE REMOTE & WI-FI HOTSPOT"), 40);
 
     int midX = dialogArea.getX() + dialogArea.getWidth() / 2;
     g.setColour(t.hairlineStrong);

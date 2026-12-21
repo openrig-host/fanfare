@@ -664,7 +664,7 @@ void LibraryPanel::refreshAll() {
     case Context::Setlist: n = Fanfare::SetlistManager::getInstance().getSetupsSnapshot().size(); unit = "in set"; break;
     default: break;
   }
-  countLabel.setText(n >= 0 ? juce::String(n) + " " + unit : juce::String(), juce::dontSendNotification);
+  countLabel.setText(n >= 0 ? juce::String(n) + " " + TR(unit) : juce::String(), juce::dontSendNotification);
 }
 
 void LibraryPanel::visibilityChanged() {

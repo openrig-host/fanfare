@@ -655,7 +655,7 @@ public:
     void paint(juce::Graphics& g) override {
         ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "RIG DOCTOR - SETUP DIAGNOSTICS & SURGICAL REPAIR", 38);
+            TR("RIG DOCTOR - SETUP DIAGNOSTICS & SURGICAL REPAIR"), 38);
     }
 
     void resized() override {

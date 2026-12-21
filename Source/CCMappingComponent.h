@@ -329,8 +329,8 @@ public:
     addAndMakeVisible(ck88PresetBtn);
     {
       const auto profName = Fanfare::ControllerProfile::get().getName().trim();
-      ck88PresetBtn.setButtonText(profName.isNotEmpty() ? ("Apply " + profName)
-                                                        : "Apply keyboard");
+      ck88PresetBtn.setButtonText(profName.isNotEmpty() ? (TR("Apply") + " " + profName)
+                                                        : TR("Apply keyboard"));
     }
     Fanfare::setButtonRole(ck88PresetBtn, Fanfare::ButtonRole::Standard);
     ck88PresetBtn.setTooltip(
@@ -405,7 +405,7 @@ public:
     selMinEditor.onTextChange = [this] { applySelectedRange(); };
 
     addAndMakeVisible(selMaxLabel);
-    selMaxLabel.setText("Max:", juce::dontSendNotification);
+    selMaxLabel.setText(TR_ID("label:cdb76ff7", "Max:"), juce::dontSendNotification);
     addAndMakeVisible(selMaxEditor);
     selMaxEditor.setInputRestrictions(5, "0123456789.");
     selMaxEditor.onTextChange = [this] { applySelectedRange(); };
@@ -416,14 +416,14 @@ public:
     selLearnBtn.onClick = [this] { armSelectedRelearn(); };
 
     addAndMakeVisible(selInvBtn);
-    selInvBtn.setButtonText("INV");
+    selInvBtn.setButtonText(TR_ID("button:bdcc4b83", "INV"));
     Fanfare::setButtonRole(selInvBtn, Fanfare::ButtonRole::Foh);
     selInvBtn.setTooltip(TR_ID("tooltip:f7794e11", "Toggle invert on selected mapping"));
     selInvBtn.setClickingTogglesState(true);
     selInvBtn.onClick = [this] { toggleSelectedInvert(); };
 
     addAndMakeVisible(selTogBtn);
-    selTogBtn.setButtonText("TOG");
+    selTogBtn.setButtonText(TR_ID("button:8b7d6f68", "TOG"));
     Fanfare::setButtonRole(selTogBtn, Fanfare::ButtonRole::Foh);
     selTogBtn.setTooltip(TR("Toggle latch mode on selected mapping (press = on, "
                          "press again = off)"));
@@ -615,8 +615,8 @@ public:
       }
       box.setTextWhenNothingSelected(hint);
     };
-    fill(swapACombo, "Pick A");
-    fill(swapBCombo, "Pick B");
+    fill(swapACombo, TR("Pick A"));
+    fill(swapBCombo, TR("Pick B"));
     swapACombo.setSelectedId(slot.getSwapA() + 1, juce::dontSendNotification);
     swapBCombo.setSelectedId(slot.getSwapB() + 1, juce::dontSendNotification);
     swapCCEditor.setText(formatOptionalCC(slot.getSwapCC()),
@@ -1207,7 +1207,7 @@ public:
         FanfareThumbsData::header_cc_manager_jpg, FanfareThumbsData::header_cc_manager_jpgSize);
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, getLocalBounds(), getLocalBounds(),
-        "CC ASSIGNMENT MANAGER // " + slot.getName().toUpperCase(), 40,
+        TR("CC ASSIGNMENT MANAGER") + " // " + slot.getName().toUpperCase(), 40,
         !inCallOut, kHeaderBanner);
   }
 
@@ -1579,7 +1579,7 @@ inline void showCCMappingWindow(juce::Component * /*parent*/, RackSlot &slot,
   auto *cc = new CCMappingComponent(slot, autoArmLearn);
   cc->setSize(700, 590);
   auto *d = new CCMappingDialogWindow(
-      cc, stripName.isNotEmpty() ? ("CC Assignment - " + stripName)
+      cc, stripName.isNotEmpty() ? (TR("CC Assignment") + " - " + stripName)
                                  : juce::String("CC Assignment"));
   d->setVisible(true);
   d->toFront(true);

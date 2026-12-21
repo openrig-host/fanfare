@@ -778,7 +778,7 @@ public:
             FanfareThumbsData::header_midi_fx_jpg, FanfareThumbsData::header_midi_fx_jpgSize);
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
+            TR("MIDI EFFECTS") + " // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
 
         // Divider between Transpose row and Arp/Octaver columns
         g.setColour(ThemeManager::get(Theme::Role::hairline));

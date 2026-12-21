@@ -78,7 +78,7 @@ public:
 
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, bounds, box,
-        title.isEmpty() ? "ARMING STAGE SONG" : title,
+        title.isEmpty() ? TR("ARMING STAGE SONG") : TR(title),
         34);
 
     // Body message in recessed status plate

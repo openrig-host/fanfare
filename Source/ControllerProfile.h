@@ -419,7 +419,7 @@ public:
 
     void paint(juce::Graphics& g) override {
         ModalFrame::paintOverlayScrimAndPanel(g, getLocalBounds(), panelBounds(),
-                                              "Controller profile", 44);
+                                              TR("Controller profile"), 44);
     }
 
     void resized() override {

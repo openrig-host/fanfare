@@ -183,7 +183,7 @@ public:
 
     void paint(juce::Graphics& g) override {
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-            g, getLocalBounds(), getLocalBounds(), "SONG BUILDER", 38);
+            g, getLocalBounds(), getLocalBounds(), TR("SONG BUILDER"), 38);
 
         if (stripFiles.isEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textDim));

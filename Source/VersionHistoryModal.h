@@ -69,7 +69,7 @@ public:
         const bool inDialog = (findParentComponentOfClass<juce::DialogWindow>() != nullptr);
         ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), panelBounds(),
-            "Version history - " + item.getFileNameWithoutExtension(), 42, !inDialog);
+            TR("Version history") + " - " + item.getFileNameWithoutExtension(), 42, !inDialog);
 
         if (files.isEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textFaint));

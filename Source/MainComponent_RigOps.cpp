@@ -300,16 +300,16 @@ void MainComponent::updatePreloadStatus() {
     capsule = "End of setlist";
   } else if (nextIdx >= 0) {
     if (sm.isPreloading()) {
-      capsule = "Next: " + name + " (loading...)";
+      capsule = TR("Next:") + " " + name + " " + TR("(loading...)");
       colour = ThemeManager::get(Theme::Role::warn);
     } else if (sm.isPreloaded()) {
       capsule = "Next ready: " + name;
       colour = ThemeManager::get(Theme::Role::ok);
     } else if (sm.isPreloadFailed()) {
-      capsule = "Next: " + name + " (preload failed)";
+      capsule = TR("Next:") + " " + name + " " + TR("(preload failed)");
       colour = ThemeManager::get(Theme::Role::danger);
     } else {
-      capsule = "Next: " + name;
+      capsule = TR("Next:") + " " + name;
     }
   }
 

@@ -63,7 +63,7 @@ public:
 
     void paint(juce::Graphics& g) override {
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-            g, getLocalBounds(), getLocalBounds(), "ENGINE & CPU OPTIMIZATION", 38);
+            g, getLocalBounds(), getLocalBounds(), TR("ENGINE & CPU OPTIMIZATION"), 38);
     }
 
     void resized() override {

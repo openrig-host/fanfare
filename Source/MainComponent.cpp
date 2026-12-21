@@ -2779,7 +2779,7 @@ void MainComponent::syncClickButton() {
   const auto &click = engine.getClickTrack();
   const bool on = click.isEnabled();
   const auto bpm = juce::roundToInt(on ? click.getBpm() : engine.getSongClickBpm());
-  const auto text = "CLICK (" + juce::String(bpm) + ")";
+  const auto text = TR("CLICK") + " (" + juce::String(bpm) + ")";
   if (clickBtn.getButtonText() != text)
     clickBtn.setButtonText(text);
   if (clickBtn.getToggleState() != on) {
