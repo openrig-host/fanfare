@@ -1158,14 +1158,34 @@ void BoutiqueLookAndFeel::drawLinearSliderThumb(juce::Graphics &g, int x, int y,
                                    thumbW, thumbH);
 
   if (t.isStudio()) {
-    // Flat fader cap: light face, bus-coloured centre line
-    auto cap = thumbRect.withSizeKeepingCentre(thumbRect.getWidth(), juce::jmin(thumbH, 20.0f));
-    g.setColour(t.knobThumb);
-    g.fillRoundedRectangle(cap, 3.0f);
-    g.setColour(t.background);
-    g.drawRoundedRectangle(cap, 3.0f, 1.0f);
+    // Sculpted anodized studio fader cap with drop shadow, bevel, and glowing bus stripe
+    auto cap = thumbRect.withSizeKeepingCentre(thumbRect.getWidth(), juce::jmin(thumbH, 22.0f));
+    g.setColour(juce::Colours::black.withAlpha(0.45f));
+    g.fillRoundedRectangle(cap.translated(0.0f, 1.8f), 3.5f);
+
+    const auto capTop = t.dark ? t.raised.brighter(0.18f) : t.faceTop;
+    const auto capMid = t.dark ? t.panelAlt.darker(0.18f) : t.faceBot.darker(0.08f);
+    const auto capBot = t.dark ? t.raised.brighter(0.08f) : t.faceTop.darker(0.06f);
+    juce::ColourGradient capGrad(capTop, cap.getX(), cap.getY(),
+                                 capBot, cap.getX(), cap.getBottom(), false);
+    capGrad.addColour(0.45, capMid);
+    capGrad.addColour(0.55, capMid);
+    g.setGradientFill(capGrad);
+    g.fillRoundedRectangle(cap, 3.5f);
+
+    // Subtle top specular bevel
+    g.setColour(juce::Colours::white.withAlpha(t.dark ? 0.20f : 0.65f));
+    g.drawHorizontalLine((int)cap.getY() + 1, cap.getX() + 3.0f, cap.getRight() - 3.0f);
+
+    // Glowing bus-coloured LED centerline
+    juce::Rectangle<float> stripe(cap.getX() + 4.0f, cap.getCentreY() - 1.0f, cap.getWidth() - 8.0f, 2.0f);
+    g.setColour(lineCol.withAlpha(0.32f));
+    g.fillRoundedRectangle(stripe.expanded(1.0f, 1.5f), 2.0f);
     g.setColour(lineCol);
-    g.fillRect(cap.getX() + 3.0f, cap.getCentreY() - 1.0f, cap.getWidth() - 6.0f, 2.0f);
+    g.fillRoundedRectangle(stripe, 1.0f);
+
+    g.setColour(t.borderStrong);
+    g.drawRoundedRectangle(cap, 3.5f, 1.0f);
     return;
   }
 
@@ -1218,22 +1238,30 @@ void BoutiqueLookAndFeel::drawLinearSliderBackground(juce::Graphics &g, int x, i
 
   if (slider.isVertical()) {
     if (t.isStudio()) {
-      // Thin flat track, sparse hairline ticks, solid bus-coloured fill
-      const float trackW = 4.0f;
+      // Recessed studio slot, paired hairline ticks, glowing bus-coloured fill
+      const float trackW = 5.0f;
       const float endY = (float)(y + height);
       const float cx = (float)x + width * 0.5f;
-      g.setColour(t.hairline);
-      for (int i = 0; i <= 10; i += 2) {
-        float yPos = endY - ((float)i / 10.0f) * (float)height;
-        g.drawLine(cx - trackW - 6.0f, yPos, cx - trackW - 1.0f, yPos, 1.0f);
+      for (int i = 0; i <= 10; ++i) {
+        const float yPos = endY - ((float)i / 10.0f) * (float)height;
+        const bool major = (i % 2 == 0);
+        const float span = major ? 7.0f : 4.0f;
+        g.setColour(major ? t.hairlineStrong.withAlpha(0.55f) : t.hairline.withAlpha(0.35f));
+        g.drawLine(cx - trackW * 0.5f - span - 1.0f, yPos, cx - trackW * 0.5f - 1.5f, yPos, 1.0f);
+        g.drawLine(cx + trackW * 0.5f + 1.5f, yPos, cx + trackW * 0.5f + span + 1.0f, yPos, 1.0f);
       }
       juce::Rectangle<float> track(cx - trackW * 0.5f, (float)y, trackW, (float)height);
       g.setColour(t.sunken);
-      g.fillRoundedRectangle(track, 2.0f);
+      g.fillRoundedRectangle(track, 2.5f);
+      g.setColour(t.border.withAlpha(0.55f));
+      g.drawRoundedRectangle(track, 2.5f, 0.8f);
       float fillTop = juce::jlimit((float)y, endY, sliderPos);
       if (endY - fillTop > 1.0f) {
-        g.setColour(busCol.withAlpha(0.75f));
-        g.fillRoundedRectangle(track.withTop(fillTop), 2.0f);
+        auto fill = track.withTop(fillTop);
+        g.setColour(busCol.withAlpha(0.22f));
+        g.fillRoundedRectangle(fill.expanded(1.5f, 0.0f), 3.0f);
+        g.setColour(busCol.withAlpha(0.85f));
+        g.fillRoundedRectangle(fill, 2.5f);
       }
       return;
     }
