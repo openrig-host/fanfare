@@ -1540,7 +1540,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       float cy = textArea.getCentreY();
       g.addTransform(juce::AffineTransform::rotation(juce::MathConstants<float>::halfPi, cx, cy));
 
-      juce::String nameText = slot.getName().trim();
+      juce::String nameText = TR(slot.getName().trim());
       const bool nameIsDefault = nameText.isEmpty() ||
           nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
           nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
@@ -1631,7 +1631,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       }
       const int nLayers = activeNames.size();
       const juce::String summaryText = nLayers > 0 ? activeNames.joinIntoString(" + ")
-                                                   : (isReturn ? "Aux Return" : "Empty");
+                                                   : (isReturn ? TR("Aux Return") : TR("Empty"));
 
       auto countArea = badgeArea.removeFromRight(42);
       g.setColour(t.panelAlt);
@@ -1722,7 +1722,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       }
 
       // Strip title
-      juce::String title = slot.getName().trim();
+      juce::String title = TR(slot.getName().trim());
       const bool titleIsDefault = title.isEmpty() ||
           title.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
           title.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
@@ -1925,7 +1925,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
     // 5. Vertical console scribble tape along the left of the fader (sized to fit label)
     if (!studioTapeBounds.isEmpty()) {
       const bool dimmed = slot.isBypassed();
-      juce::String tapeLabel = slot.getName().trim();
+      juce::String tapeLabel = TR(slot.getName().trim());
       bool isDefaultName = tapeLabel.isEmpty() ||
           tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
           tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
@@ -2003,7 +2003,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
 
     g.setColour(slot.isBypassed() ? t.textDim : (slot.isSoloCut() ? t.faderCapFoh : t.text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.03f));
-    juce::String plateTitle = slot.getName().trim();
+    juce::String plateTitle = TR(slot.getName().trim());
     const bool plateIsDefault = plateTitle.isEmpty() ||
         plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
         plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
@@ -2022,7 +2022,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.06f));
       auto vacantArea = slotBtns[2].getBounds();
       if (!vacantArea.isEmpty())
-        g.drawFittedText("AUX RETURN", vacantArea, juce::Justification::centred, 1, 0.80f);
+        g.drawFittedText(TR("AUX RETURN"), vacantArea, juce::Justification::centred, 1, 0.80f);
     }
   }
 
