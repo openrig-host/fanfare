@@ -715,6 +715,9 @@ enum MenuIds {
   miLiveMode,
   miShowToolRail,
   miShowSceneBar,
+  miTopBarSetlist,
+  miTopBarSnapshots,
+  miTopBarHidden,
   miShowStatusBar,
   miShowStageKeyboard,
   miWidthBase = 130, // + preset index
@@ -838,7 +841,16 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
                        "Ctrl+L", liveMode));
     m.addItem(menuItem(miShowToolRail, TR_ID("menu:view_tool_rail", "Show tool rail"), {},
                        showToolRail && !liveMode));
-    m.addItem(menuItem(miShowSceneBar, TR_ID("menu:view_scene_bar", "Show scene bar"), {}, showSceneBar));
+    {
+      juce::PopupMenu topBarMenu;
+      topBarMenu.addItem(menuItem(miTopBarSetlist, TR("Setlist"), {},
+                                  topBarMode == TopBarMode::Setlist));
+      topBarMenu.addItem(menuItem(miTopBarSnapshots, TR("Snapshots"), {},
+                                  topBarMode == TopBarMode::Snapshots));
+      topBarMenu.addItem(menuItem(miTopBarHidden, TR("Hidden"), {},
+                                  topBarMode == TopBarMode::Hidden));
+      m.addSubMenu(TR("Top bar"), topBarMenu);
+    }
     m.addItem(menuItem(miShowStatusBar, TR_ID("menu:view_status_bar", "Show status bar"), {}, showStatusBar));
     m.addItem(menuItem(miShowStageKeyboard, TR_ID("menu:view_stage_kb", "Show stage keyboard"), {}, showStageKeyboard));
     m.addItem(menuItem(miCleanSlate, TR_ID("menu:view_clean_slate", "Clean slate for this song"), {},
@@ -961,7 +973,17 @@ void MainComponent::setLiveMode(bool on) {
 void MainComponent::loadPanelVisibility() {
   auto &s = Fanfare::AppSettings::getInstance();
   showToolRail = s.getBool("uiShowToolRail", true);
-  showSceneBar = s.getBool("uiShowSceneBar", true);
+  const auto modeStr = s.getString("uiTopBarMode", "");
+  if (modeStr == "snapshots")
+    topBarMode = TopBarMode::Snapshots;
+  else if (modeStr == "hidden")
+    topBarMode = TopBarMode::Hidden;
+  else if (modeStr == "setlist")
+    topBarMode = TopBarMode::Setlist;
+  else
+    topBarMode = s.getBool("uiShowSceneBar", true) ? TopBarMode::Setlist
+                                                   : TopBarMode::Hidden;
+  showSceneBar = (topBarMode != TopBarMode::Hidden);
   showStatusBar = s.getBool("uiShowStatusBar", true);
   showStageKeyboard = s.getBool("uiShowStageKeyboard", true);
 }
@@ -969,7 +991,12 @@ void MainComponent::loadPanelVisibility() {
 void MainComponent::savePanelVisibility() {
   auto &s = Fanfare::AppSettings::getInstance();
   s.setBool("uiShowToolRail", showToolRail);
+  showSceneBar = (topBarMode != TopBarMode::Hidden);
   s.setBool("uiShowSceneBar", showSceneBar);
+  s.setString("uiTopBarMode",
+              topBarMode == TopBarMode::Snapshots
+                  ? "snapshots"
+                  : (topBarMode == TopBarMode::Hidden ? "hidden" : "setlist"));
   s.setBool("uiShowStatusBar", showStatusBar);
   s.setBool("uiShowStageKeyboard", showStageKeyboard);
 }
@@ -1044,7 +1071,21 @@ void MainComponent::menuItemSelected(int id, int) {
     applyPanelVisibility();
     break;
   case miShowSceneBar:
-    showSceneBar = !showSceneBar;
+    topBarMode = (topBarMode == TopBarMode::Hidden) ? TopBarMode::Setlist
+                                                    : TopBarMode::Hidden;
+    applyPanelVisibility();
+    break;
+  case miTopBarSetlist:
+    topBarMode = TopBarMode::Setlist;
+    applyPanelVisibility();
+    break;
+  case miTopBarSnapshots:
+    topBarMode = TopBarMode::Snapshots;
+    refreshTopSnapshotButtons();
+    applyPanelVisibility();
+    break;
+  case miTopBarHidden:
+    topBarMode = TopBarMode::Hidden;
     applyPanelVisibility();
     break;
   case miShowStatusBar:

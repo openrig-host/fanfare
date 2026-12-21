@@ -131,8 +131,10 @@ public:
   void onStartupSplashFinished();
   bool liveMode = false;
   void setLiveMode(bool on);
+  enum class TopBarMode { Setlist = 0, Snapshots = 1, Hidden = 2 };
   bool showToolRail = true;
   bool showSceneBar = true;
+  TopBarMode topBarMode = TopBarMode::Setlist;
   bool showStatusBar = true;
   bool showStageKeyboard = true;
   void setStageKeyboardVisible(bool visible);
@@ -180,6 +182,7 @@ public:
   void refreshThemeDependentStyles();
   void recallSnapshot(int sceneIdx) override;
   void refreshSnapshotRail();
+  void refreshTopSnapshotButtons();
 
 private:
   //==============================================================================
@@ -624,6 +627,21 @@ private:
   std::unique_ptr<Fanfare::PluginPickerOverlay> pluginPickerOverlay;
   Fanfare::ToolRail toolRail;
   Fanfare::QueueTilesPanel queueTilesPanel;
+  class TopSnapshotButton : public juce::TextButton {
+  public:
+    using juce::TextButton::TextButton;
+    std::function<void()> onRightClick;
+    void mouseUp(const juce::MouseEvent &e) override {
+      if (e.mods.isPopupMenu() && onRightClick) {
+        onRightClick();
+        return;
+      }
+      juce::TextButton::mouseUp(e);
+    }
+  };
+  juce::OwnedArray<TopSnapshotButton> topSnapshotButtons;
+  juce::TextButton topSnapshotAddBtn{"+ Snap"};
+  juce::TextButton topSnapshotUpdateBtn{"Update"};
   Fanfare::SnapshotRailComponent snapshotRail;
   juce::TextButton sceneMenuBtn{"..."};
   juce::TextButton sceneOverflowBtn{">>"}; // lists scenes hidden by a narrow scene row

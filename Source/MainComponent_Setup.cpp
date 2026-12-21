@@ -2351,6 +2351,24 @@ void MainComponent::setupStudioShell() {
       "Setlist songs hidden by a narrow window - click to load one");
   sceneOverflowBtn.onClick = [this] {
     juce::PopupMenu m;
+    juce::Component::SafePointer<MainComponent> safeThis(this);
+    if (topBarMode == TopBarMode::Snapshots) {
+      m.addSectionHeader("More Snapshots");
+      const int cur = engine.getCurrentSceneIndex();
+      for (int idx : hiddenSceneIndices) {
+        if (!juce::isPositiveAndBelow(idx, engine.getNumScenes()))
+          continue;
+        m.addItem(idx + 1, juce::String(idx + 1) + "  " + engine.getSceneName(idx),
+                  true, idx == cur);
+      }
+      m.showMenuAsync(
+          juce::PopupMenu::Options().withTargetComponent(&sceneOverflowBtn),
+          [safeThis](int result) {
+            if (safeThis != nullptr && result > 0)
+              safeThis->recallSnapshot(result - 1);
+          });
+      return;
+    }
     m.addSectionHeader("More Setlist Songs");
     const auto entries = Fanfare::SetlistManager::getInstance().getEntries();
     for (int idx : hiddenSceneIndices) {
@@ -2362,13 +2380,28 @@ void MainComponent::setupStudioShell() {
         label += " (Missing)";
       m.addItem(idx + 1, juce::String(idx + 1) + "  " + label);
     }
-    juce::Component::SafePointer<MainComponent> safeThis(this);
     m.showMenuAsync(
         juce::PopupMenu::Options().withTargetComponent(&sceneOverflowBtn),
         [safeThis, entries](int result) {
           if (safeThis != nullptr && juce::isPositiveAndBelow(result - 1, (int)entries.size()))
             safeThis->jumpToSetlistEntry(entries[(size_t)(result - 1)].id);
         });
+  };
+
+  addChildComponent(topSnapshotAddBtn);
+  Fanfare::setButtonRole(topSnapshotAddBtn, Fanfare::ButtonRole::Subtle);
+  topSnapshotAddBtn.setTooltip("Capture current strip state as a new Snapshot");
+  topSnapshotAddBtn.onClick = [this] {
+    if (snapshotRail.onAdd)
+      snapshotRail.onAdd();
+  };
+
+  addChildComponent(topSnapshotUpdateBtn);
+  Fanfare::setButtonRole(topSnapshotUpdateBtn, Fanfare::ButtonRole::Subtle);
+  topSnapshotUpdateBtn.setTooltip("Overwrite active Snapshot with current strip state");
+  topSnapshotUpdateBtn.onClick = [this] {
+    if (snapshotRail.onUpdateActive)
+      snapshotRail.onUpdateActive();
   };
 
   // Far-right vertical Snapshots rail (instant strip mutes/levels/ranges/DSP, zero VST reload)
