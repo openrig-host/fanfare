@@ -45,8 +45,9 @@ public:
             { "nl", "Nederlands",        false },
             { "pl", "Polski",            false },
             { "pt", "Portugu\xC3\xAAs",  false },
+            { "tl", "Filipino",          false },
             { "tr", "T\xC3\xBCrk\xC3\xA7" "e", false },
-            { "zh", "\xE4\xB8\xAD\xE6\x96\x87", true },
+            { "zh", "\xE7\xAE\x80\xE4\xBD\x93\xE4\xB8\xAD\xE6\x96\x87", true },
         };
         return langs;
     }
@@ -91,6 +92,8 @@ public:
         if (sysLang.containsChar('_'))
             sysLang = sysLang.upToFirstOccurrenceOf("_", false, false);
 
+        if (sysLang == "fil")
+            sysLang = "tl";
         if (isSupportedCode(sysLang))
             setLanguage(sysLang, false);
         else

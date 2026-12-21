@@ -27,8 +27,9 @@ NATIVE_NAMES = {
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português",
+    "tl": "Filipino",
     "tr": "Türkçe",
-    "zh": "中文",
+    "zh": "简体中文",
 }
 
 

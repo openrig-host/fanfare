@@ -33,6 +33,7 @@ public:
 
     std::function<void(int bandIdx, float newDb)> onBandChanged;
     std::function<void(int bandIdx, float newQ)> onBandQChanged;
+    std::function<void(int bandIdx, float currentQ)> onBandSelected;
     std::function<bool()> isCurveLinkEnabled;
     std::function<bool()> isEqEnabled;
 
@@ -273,6 +274,8 @@ public:
         activeBand = findNearestBand(e.position, 32.0f);
         if (activeBand < 0)
             return;
+        if (onBandSelected)
+            onBandSelected(activeBand, bandQs[(size_t)activeBand]);
         dragStartBands = bands;
         updateBandFromY(activeBand, e.position.y, e.mods.isAltDown());
     }
@@ -297,6 +300,8 @@ public:
                 onBandChanged(hit, 0.0f);
             if (onBandQChanged)
                 onBandQChanged(hit, 1.414f);
+            if (onBandSelected)
+                onBandSelected(hit, 1.414f);
             repaint();
         }
     }
@@ -312,6 +317,8 @@ public:
             bandQs[(size_t)hit] = std::round(nextQ * 100.0f) / 100.0f;
             if (onBandQChanged)
                 onBandQChanged(hit, bandQs[(size_t)hit]);
+            if (onBandSelected)
+                onBandSelected(hit, bandQs[(size_t)hit]);
             repaint();
             return;
         }

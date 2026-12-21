@@ -202,6 +202,35 @@ public:
     };
     graphicEq.onBandQChanged = [this](int idx, float newQ) {
       slot.getStrip().eqBandQs[idx].store(newQ);
+      if (idx == selectedEqBand) {
+        eqQSlider.setValue(newQ, juce::dontSendNotification);
+        eqQLabel.setText("Q " + juce::String(newQ, 1), juce::dontSendNotification);
+      }
+    };
+    graphicEq.onBandSelected = [this](int idx, float currentQ) {
+      selectedEqBand = idx;
+      eqQSlider.setValue(currentQ, juce::dontSendNotification);
+      eqQLabel.setText("Q " + juce::String(currentQ, 1), juce::dontSendNotification);
+    };
+
+    addAndMakeVisible(eqQLabel);
+    eqQLabel.setText("Q 1.4", juce::dontSendNotification);
+    eqQLabel.setFont(BoutiqueLookAndFeel::monoFont(10.0f, true));
+    eqQLabel.setJustificationType(juce::Justification::centredRight);
+    eqQLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+
+    addAndMakeVisible(eqQSlider);
+    eqQSlider.setSliderStyle(juce::Slider::LinearHorizontal);
+    eqQSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+    eqQSlider.setRange(0.4, 8.0, 0.05);
+    eqQSlider.setValue(1.414, juce::dontSendNotification);
+    eqQSlider.setDoubleClickReturnValue(true, 1.414);
+    eqQSlider.setTooltip("Selected EQ band Q / bandwidth (0.4 wide - 8.0 narrow). Tip: Shift+Wheel on any node.");
+    eqQSlider.onValueChange = [this] {
+      const float q = (float)eqQSlider.getValue();
+      slot.getStrip().eqBandQs[selectedEqBand].store(q);
+      graphicEq.setBandQ(selectedEqBand, q);
+      eqQLabel.setText("Q " + juce::String(q, 1), juce::dontSendNotification);
     };
 
     // Vol Slider (Input Trim)
@@ -1005,7 +1034,9 @@ public:
     eqToggle.setBounds(eqX + 10, sectionY + 20, 75, 24);
     flatBtn.setBounds(eqX + 90, sectionY + 20, 55, 24);
     eqCurveModeBtn.setBounds(eqX + 150, sectionY + 20, 112, 24);
-    eqViewToggleBtn.setBounds(eqX + 268, sectionY + 20, 78, 24);
+    eqViewToggleBtn.setBounds(eqX + 268, sectionY + 20, 68, 24);
+    eqQLabel.setBounds(eqX + 340, sectionY + 20, 34, 24);
+    eqQSlider.setBounds(eqX + 375, sectionY + 22, 56, 20);
 
     int numSliders = 12;
     int sliderW = (eqW - 20) / numSliders;
@@ -1181,6 +1212,8 @@ private:
         ? "Switch to classic 10-band vertical EQ sliders"
         : "Switch to interactive EQ curve view");
     graphicEq.setVisible(showCurveEq);
+    eqQLabel.setVisible(showCurveEq);
+    eqQSlider.setVisible(showCurveEq);
     for (int i = 0; i < 10; ++i) {
       if (eqSliders[i]) eqSliders[i]->setVisible(!showCurveEq);
       if (eqLabels[i]) eqLabels[i]->setVisible(!showCurveEq);
@@ -1193,6 +1226,9 @@ private:
 
   juce::TextButton eqCurveModeBtn;
   juce::TextButton eqViewToggleBtn;
+  juce::Label eqQLabel;
+  juce::Slider eqQSlider;
+  int selectedEqBand = 5; // default 1 kHz
   Fanfare::GraphicEQComponent graphicEq;
   bool showCurveEq = true;
   bool isUpdatingEqCurve = false;
