@@ -71,20 +71,20 @@ void MainComponent::showEngineTuningModal() {
 }
 
 void MainComponent::showAboutDialog() {
-  auto *w = new juce::AlertWindow("About Fanfare", "",
+  auto *w = new juce::AlertWindow(TR("About Fanfare"), "",
                                   juce::MessageBoxIconType::InfoIcon);
 
   class AboutCustomComponent : public juce::Component {
   public:
     AboutCustomComponent() {
       infoLabel.setText(
-          "Fanfare Live Performance Host  |  v" OPENRIG_VERSION_STRING "\n"
-          "A live keyboard rig for Windows. Free, and worth every penny.\n\n"
-          "A stage-ready live synth host and mixer for keyboardists: high-quality "
-          "built-in instruments, VST2/VST3/LV2/CLAP hosting, setlists, and fast "
-          "switching without the bloat.\n\n"
-          "Found a bug or have an idea for 2.0? Use the Help menu feedback box or "
-          "drop it in GitHub Discussions.",
+          TR("Fanfare Live Performance Host") + "  |  v" OPENRIG_VERSION_STRING "\n" +
+              TR("A live keyboard rig for Windows. Free, and worth every penny.") + "\n\n" +
+              TR("A stage-ready live synth host and mixer for keyboardists: high-quality "
+                 "built-in instruments, VST2/VST3/LV2/CLAP hosting, setlists, and fast "
+                 "switching without the bloat.") + "\n\n" +
+              TR("Found a bug or have an idea for 2.0? Use the Help menu feedback box or "
+                 "drop it in GitHub Discussions."),
           juce::dontSendNotification);
       infoLabel.setFont(juce::FontOptions(13.5f));
       infoLabel.setJustificationType(juce::Justification::topLeft);

@@ -1643,6 +1643,11 @@ void MainComponent::showFirstRunLanguagePicker() {
 
 void MainComponent::refreshLocalizedUi() {
   refreshComponentTreeI18n(*this);
+  if (setupNameLabel.getText().isEmpty() ||
+      setupNameLabel.getProperties().contains("_i18nOrigText")) {
+    // Keep top-bar placeholder synchronized if no song is loaded
+    setupNameLabel.setText(TR("No song loaded"), juce::dontSendNotification);
+  }
   menuItemsChanged();
   langSwitchBtn.repaint();
   resized();

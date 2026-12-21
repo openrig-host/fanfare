@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "ThemeManager.h"
 
 // ToolRail - Nota-style vertical icon rail ("a vertical ribbon").
@@ -44,12 +45,31 @@ public:
         };
         for (int i = 0; i < NumTools; ++i) {
             buttons[i] = std::make_unique<RailButton>(i);
-            buttons[i]->setTooltip(tips[i]);
+            buttons[i]->setTooltip(TR(tips[i]));
             buttons[i]->onClick = [this](int t) {
                 if (onTool)
                     onTool(t);
             };
             addAndMakeVisible(*buttons[i]);
+        }
+    }
+
+    void refreshTooltips() {
+        static const char* const tips[NumTools] = {
+            "Songs - your song library (click again to close the sidebar)",
+            "Strips - saved channel strip presets",
+            "Setlist - running order for tonight",
+            "Song Shortcuts - one-touch songs, independent of the active setlist",
+            "MIDI monitor - live MIDI event log",
+            "Gig notepad - chord charts and set notes (Ctrl+N)",
+            "Resource inspector - per-plugin CPU and RAM",
+            "Tablet remote - Stage HUD and phone hotspot",
+            "Help - open the user manual (F1)",
+            "Settings - audio, MIDI, theme and engine",
+        };
+        for (int i = 0; i < NumTools; ++i) {
+            if (buttons[i])
+                buttons[i]->setTooltip(TR(tips[i]));
         }
     }
 
