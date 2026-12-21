@@ -313,6 +313,10 @@ void MainComponent::onStartupSplashFinished() {
             names +
             "\nYou can inspect or re-enable it in Setup > Plugin Manager.");
   }
+  if (!Fanfare::I18n::hasSavedLanguagePreference()) {
+    showFirstRunLanguagePicker();
+    return;
+  }
   if (!reopened &&
       !Fanfare::AppSettings::getInstance().getBool("onboardingCompleted",
                                                    false) &&
@@ -2342,6 +2346,10 @@ void MainComponent::resized() {
       stageKeyboardDock->setVisible(false);
       stageKeyboardDock->setBounds({});
     }
+  }
+  if (langPickerOverlay != nullptr) {
+    langPickerOverlay->setBounds(getLocalBounds());
+    langPickerOverlay->toFront(false);
   }
 
   r.removeFromTop(2);

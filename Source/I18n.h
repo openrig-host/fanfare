@@ -139,6 +139,7 @@ public:
 
         byId.clear();
         byEn.clear();
+        byEnLower.clear();
 
         if (auto* idObj = root->getProperty("byId").getDynamicObject()) {
             for (const auto& prop : idObj->getProperties()) {
@@ -150,8 +151,13 @@ public:
         if (auto* enObj = root->getProperty("byEn").getDynamicObject()) {
             for (const auto& prop : enObj->getProperties()) {
                 const auto val = prop.value.toString();
-                if (val.isNotEmpty())
-                    byEn[prop.name.toString().toStdString()] = val;
+                if (val.isNotEmpty()) {
+                    const auto key = prop.name.toString();
+                    byEn[key.toStdString()] = val;
+                    const auto low = key.trim().toLowerCase().toStdString();
+                    if (byEnLower.find(low) == byEnLower.end())
+                        byEnLower[low] = val;
+                }
             }
         }
         return !byId.empty() || !byEn.empty();
@@ -182,12 +188,8 @@ public:
     juce::String tr(const char* enUtf8) const {
         if (!enUtf8 || !*enUtf8)
             return {};
-        if (activeLang == "en" || byEn.empty())
-            return juce::String::fromUTF8(enUtf8);
-        auto it = byEn.find(enUtf8);
-        if (it != byEn.end() && it->second.isNotEmpty())
-            return it->second;
-        return juce::String::fromUTF8(enUtf8);
+        const auto en = juce::String::fromUTF8(enUtf8);
+        return tr(en);
     }
 
     juce::String tr(const juce::String& en) const {
@@ -196,7 +198,14 @@ public:
         auto it = byEn.find(en.toStdString());
         if (it != byEn.end() && it->second.isNotEmpty())
             return it->second;
+        auto lit = byEnLower.find(en.trim().toLowerCase().toStdString());
+        if (lit != byEnLower.end() && lit->second.isNotEmpty())
+            return lit->second;
         return en;
+    }
+
+    static bool hasSavedLanguagePreference() {
+        return AppSettings::getInstance().getString("uiLanguage", {}).trim().isNotEmpty();
     }
 
     juce::String trId(const char* id, const char* enFallbackUtf8) const {
@@ -254,6 +263,7 @@ private:
     juce::File searchDirOverride;
     std::unordered_map<std::string, juce::String> byId;
     std::unordered_map<std::string, juce::String> byEn;
+    std::unordered_map<std::string, juce::String> byEnLower;
 };
 
 inline juce::String TR(const char* enUtf8) {

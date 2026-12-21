@@ -1586,19 +1586,50 @@ void MainComponent::showLanguageMenu() {
                      });
 }
 
+namespace {
+void refreshComponentTreeI18n(juce::Component& comp) {
+  static const juce::Identifier kOrigTextProp("_i18nOrigText");
+  if (auto* btn = dynamic_cast<juce::TextButton*>(&comp)) {
+    if (!btn->getProperties().contains(kOrigTextProp))
+      btn->getProperties().set(kOrigTextProp, btn->getButtonText());
+    const auto orig = btn->getProperties()[kOrigTextProp].toString();
+    if (orig.isNotEmpty())
+      btn->setButtonText(TR(orig));
+  } else if (auto* lbl = dynamic_cast<juce::Label*>(&comp)) {
+    if (!lbl->isEditable()) {
+      if (!lbl->getProperties().contains(kOrigTextProp))
+        lbl->getProperties().set(kOrigTextProp, lbl->getText());
+      const auto orig = lbl->getProperties()[kOrigTextProp].toString();
+      if (orig.isNotEmpty())
+        lbl->setText(TR(orig), juce::dontSendNotification);
+    }
+  }
+  for (int i = 0; i < comp.getNumChildComponents(); ++i) {
+    if (auto* child = comp.getChildComponent(i))
+      refreshComponentTreeI18n(*child);
+  }
+}
+} // namespace
+
+void MainComponent::showFirstRunLanguagePicker() {
+  langPickerOverlay = std::make_unique<Fanfare::LanguagePickerDialog>(
+      [this](const juce::String&) {
+        langPickerOverlay.reset();
+        refreshLocalizedUi();
+        if (!Fanfare::AppSettings::getInstance().getBool("onboardingCompleted", false) &&
+            Fanfare::RigLibrary::getSongsDirectory()
+                .findChildFiles(juce::File::findFiles, true, "*.json")
+                .isEmpty()) {
+          showOnboardingModal();
+        }
+      });
+  addAndMakeVisible(*langPickerOverlay);
+  langPickerOverlay->setBounds(getLocalBounds());
+  langPickerOverlay->toFront(true);
+}
+
 void MainComponent::refreshLocalizedUi() {
-  scanButton.setButtonText(TR("SCAN FOR PLUGINS"));
-  audioSettingsBtn.setButtonText(TR("AUDIO SETTINGS"));
-  busRoutingBtn.setButtonText(TR("BUS ROUTING"));
-  saveBtn.setButtonText(TR("SAVE SONG"));
-  loadBtn.setButtonText(TR("LOAD SONG"));
-  gigNotepadBtn.setButtonText(TR("NOTEPAD"));
-  webRemoteBtn.setButtonText(TR("REMOTE"));
-  mainHelpBtn.setButtonText(TR("Help"));
-  updateBadgeBtn.setButtonText(TR("UPDATE"));
-  panicBtn.setButtonText(TR("PANIC"));
-  resetAudioBtn.setButtonText(TR("RESET AUDIO"));
-  exitBtn.setButtonText(TR("EXIT"));
+  refreshComponentTreeI18n(*this);
   menuItemsChanged();
   langSwitchBtn.repaint();
   resized();

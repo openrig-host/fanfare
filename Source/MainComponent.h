@@ -3,6 +3,7 @@
 #include "AssetLoader.h"
 #include "BoutiqueLookAndFeel.h"
 #include "I18n.h"
+#include "LanguagePickerDialog.h"
 #include "ChannelStripComponent.h"
 #include "ConfigModalOverlay.h"
 #include "EngineTuningModal.h"
@@ -230,6 +231,8 @@ private:
   void syncClickButton();
   void showLanguageMenu();
   void refreshLocalizedUi();
+  void showFirstRunLanguagePicker();
+  std::unique_ptr<Fanfare::LanguagePickerDialog> langPickerOverlay;
 
   struct LanguageSwitchButton : juce::Button {
     LanguageSwitchButton() : juce::Button("Language") {}
