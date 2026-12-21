@@ -573,7 +573,7 @@ private:
       juce::String dev = slot.getChainSlotMidiOutName(idx);
       return "MIDI Out: " + (dev.isNotEmpty() ? dev : ("Port " + juce::String(idx + 1)));
     }
-    return "(Empty Socket " + juce::String(idx + 1) + ")";
+    return "(" + TR("Empty Socket") + " " + juce::String(idx + 1) + ")";
   }
 
   static juce::String midiNoteToName(int note) {
@@ -589,7 +589,7 @@ private:
 
   void updateEnableButtonText(int i) {
     const bool on = enableBtns[i].getToggleState();
-    enableBtns[i].setButtonText(on ? "ON" : "MUTE");
+    enableBtns[i].setButtonText(on ? TR("ON") : TR("MUTE"));
     Fanfare::setButtonRole(enableBtns[i], on ? Fanfare::ButtonRole::Standard
                                             : Fanfare::ButtonRole::Mute);
   }
@@ -601,7 +601,7 @@ private:
         Fanfare::setButtonRole(learnBtns[i], Fanfare::ButtonRole::Primary);
         learnBtns[i].setTooltip(TR_ID("tooltip:655a19bf", "Socket ") + juce::String(i + 1) + " is armed for MIDI note learning. Play keys to set range.");
       } else {
-        learnBtns[i].setButtonText("LEARN");
+        learnBtns[i].setButtonText(TR("LEARN"));
         Fanfare::setButtonRole(learnBtns[i], Fanfare::ButtonRole::Standard);
         learnBtns[i].setTooltip(TR_ID("tooltip:85471181", "Arm Socket ") + juce::String(i + 1) + " for MIDI note learning");
       }
@@ -644,7 +644,7 @@ private:
 
     const juce::String loStr = midiNoteToName(lowNote[idx]) + " (" + juce::String(lowNote[idx]) + ")";
     const juce::String hiStr = midiNoteToName(highNote[idx]) + " (" + juce::String(highNote[idx]) + ")";
-    const juce::String readout = "LOW: " + loStr + "   HIGH: " + hiStr;
+    const juce::String readout = TR("LOW:") + " " + loStr + "   " + TR("HIGH:") + " " + hiStr;
 
     g.setColour(sockCol);
     g.setFont(BoutiqueLookAndFeel::monoFont(11.0f, true));

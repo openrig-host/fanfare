@@ -145,26 +145,38 @@
         <Component Id="CMP_Preset_82_hu_json" Guid="*" Win64="yes">
           <File Id="FIL_Preset_82_hu_json" Name="hu.json" Source="$(var.RepoRoot)\i18n\hu.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_83_it_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_83_it_json" Name="it.json" Source="$(var.RepoRoot)\i18n\it.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_83_id_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_83_id_json" Name="id.json" Source="$(var.RepoRoot)\i18n\id.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_84_ja_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_84_ja_json" Name="ja.json" Source="$(var.RepoRoot)\i18n\ja.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_84_it_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_84_it_json" Name="it.json" Source="$(var.RepoRoot)\i18n\it.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_85_ko_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_85_ko_json" Name="ko.json" Source="$(var.RepoRoot)\i18n\ko.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_85_ja_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_85_ja_json" Name="ja.json" Source="$(var.RepoRoot)\i18n\ja.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_86_nl_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_86_nl_json" Name="nl.json" Source="$(var.RepoRoot)\i18n\nl.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_86_ko_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_86_ko_json" Name="ko.json" Source="$(var.RepoRoot)\i18n\ko.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_87_pl_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_87_pl_json" Name="pl.json" Source="$(var.RepoRoot)\i18n\pl.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_87_ms_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_87_ms_json" Name="ms.json" Source="$(var.RepoRoot)\i18n\ms.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_88_pt_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_88_pt_json" Name="pt.json" Source="$(var.RepoRoot)\i18n\pt.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_88_nl_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_88_nl_json" Name="nl.json" Source="$(var.RepoRoot)\i18n\nl.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_89_zh_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_89_zh_json" Name="zh.json" Source="$(var.RepoRoot)\i18n\zh.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_89_pl_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_89_pl_json" Name="pl.json" Source="$(var.RepoRoot)\i18n\pl.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_90_pt_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_90_pt_json" Name="pt.json" Source="$(var.RepoRoot)\i18n\pt.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_91_tl_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_91_tl_json" Name="tl.json" Source="$(var.RepoRoot)\i18n\tl.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_92_tr_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_92_tr_json" Name="tr.json" Source="$(var.RepoRoot)\i18n\tr.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_93_zh_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_93_zh_json" Name="zh.json" Source="$(var.RepoRoot)\i18n\zh.json" KeyPath="yes" />
         </Component>
       </Directory>
       <Directory Id="DIR_strips" Name="strips">
@@ -339,13 +351,17 @@
       <ComponentRef Id="CMP_Preset_80_es_json" />
       <ComponentRef Id="CMP_Preset_81_fr_json" />
       <ComponentRef Id="CMP_Preset_82_hu_json" />
-      <ComponentRef Id="CMP_Preset_83_it_json" />
-      <ComponentRef Id="CMP_Preset_84_ja_json" />
-      <ComponentRef Id="CMP_Preset_85_ko_json" />
-      <ComponentRef Id="CMP_Preset_86_nl_json" />
-      <ComponentRef Id="CMP_Preset_87_pl_json" />
-      <ComponentRef Id="CMP_Preset_88_pt_json" />
-      <ComponentRef Id="CMP_Preset_89_zh_json" />
+      <ComponentRef Id="CMP_Preset_83_id_json" />
+      <ComponentRef Id="CMP_Preset_84_it_json" />
+      <ComponentRef Id="CMP_Preset_85_ja_json" />
+      <ComponentRef Id="CMP_Preset_86_ko_json" />
+      <ComponentRef Id="CMP_Preset_87_ms_json" />
+      <ComponentRef Id="CMP_Preset_88_nl_json" />
+      <ComponentRef Id="CMP_Preset_89_pl_json" />
+      <ComponentRef Id="CMP_Preset_90_pt_json" />
+      <ComponentRef Id="CMP_Preset_91_tl_json" />
+      <ComponentRef Id="CMP_Preset_92_tr_json" />
+      <ComponentRef Id="CMP_Preset_93_zh_json" />
       <ComponentRef Id="CMP_Preset_0__01_FM_Bell___Flute_Pad_orstrip" />
       <ComponentRef Id="CMP_Preset_1__02_FM_Marimba___Dream_Pad_orstrip" />
       <ComponentRef Id="CMP_Preset_2__03_Space_Vibe___Shimmer_Pad_orstrip" />

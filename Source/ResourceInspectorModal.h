@@ -18,7 +18,7 @@ public:
         setOpaque(false);
         titleLabel.setVisible(false);
 
-        closeBtn.setButtonText("CLOSE");
+        closeBtn.setButtonText(TR("CLOSE"));
         Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Subtle);
         closeBtn.onClick = [this] {
             if (closeCallback) closeCallback();
@@ -46,10 +46,10 @@ public:
         table.setOutlineThickness(1);
 
         auto& header = table.getHeader();
-        header.addColumn("Component / Slot", 1, 190, 120, 300);
-        header.addColumn("Loaded Plugin / Asset", 2, 230, 140, 400);
-        header.addColumn("DSP CPU %", 3, 110, 80, 160);
-        header.addColumn("Status", 4, 90, 60, 140);
+        header.addColumn(TR("Component / Slot"), 1, 190, 120, 300);
+        header.addColumn(TR("Loaded Plugin / Asset"), 2, 230, 140, 400);
+        header.addColumn(TR("DSP CPU %"), 3, 110, 80, 160);
+        header.addColumn(TR("Status"), 4, 90, 60, 140);
         addAndMakeVisible(table);
 
         updateData();
@@ -84,9 +84,9 @@ public:
         for (int i = 0; i < engine.getNumSlots(); ++i) {
             if (auto* slot = engine.getSlot(i)) {
                 RowData r;
-                r.componentName = "Slot " + juce::String(i + 1) + " (" + slot->getName() + ")";
+                r.componentName = TR("Slot") + " " + juce::String(i + 1) + " (" + slot->getName() + ")";
                 juce::String pName = slot->getPluginName(0);
-                if (pName.isEmpty()) pName = "(Empty / Passthrough)";
+                if (pName.isEmpty()) pName = TR("(Empty / Passthrough)");
                 r.pluginName = pName;
                 r.status = slot->isBypassed() ? "Muted" : "Active";
 
@@ -103,9 +103,9 @@ public:
         for (int i = 0; i < engine.getNumAuxReturns(); ++i) {
             if (auto* slot = engine.getAuxReturn(i)) {
                 RowData r;
-                r.componentName = "Aux Return " + juce::String(i + 1);
+                r.componentName = TR("Aux Return") + " " + juce::String(i + 1);
                 juce::String pName = slot->getPluginName(0);
-                if (pName.isEmpty()) pName = "(Empty / Passthrough)";
+                if (pName.isEmpty()) pName = TR("(Empty / Passthrough)");
                 r.pluginName = pName;
                 r.status = slot->isBypassed() ? "Muted" : "Active";
 
@@ -121,8 +121,8 @@ public:
         totalEngineDsp = totalSlotDsp;
 
         RowData coreRow;
-        coreRow.componentName = "Fanfare Process Core";
-        coreRow.pluginName = "JUCE Host Engine";
+        coreRow.componentName = TR("Fanfare Process Core");
+        coreRow.pluginName = TR("JUCE Host Engine");
         coreRow.cpuUsage = totalEngineDsp;
         coreRow.hasCpu = true;
         coreRow.status = "Active";
@@ -183,7 +183,7 @@ public:
             }
         } else if (columnId == 4) {
             g.setColour(r.status == "Active" ? t.ok : t.textDim);
-            g.drawText(r.status, 8, 0, width - 16, height, juce::Justification::centredLeft, true);
+            g.drawText(TR(r.status), 8, 0, width - 16, height, juce::Justification::centredLeft, true);
         }
     }
 
@@ -200,7 +200,7 @@ public:
     void paint(juce::Graphics& g) override {
         const auto& t = ThemeManager::getInstance().active();
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
-            g, getLocalBounds(), getLocalBounds(), "RESOURCE & DSP INSPECTOR", 38);
+            g, getLocalBounds(), getLocalBounds(), TR("RESOURCE & DSP INSPECTOR"), 38);
 
         auto bounds = getLocalBounds().reduced(15);
         bounds.removeFromTop(36);
@@ -210,24 +210,24 @@ public:
         const int gap = 8;
         const int cardW = (cardRow.getWidth() - (gap * (numCards - 1))) / numCards;
 
-        drawStatCard(g, cardRow.removeFromLeft(cardW), "PROCESS RAM (WS)",
-                     formatBytes(memStats.workingSetBytes), "Physical RAM in use", t.accent);
+        drawStatCard(g, cardRow.removeFromLeft(cardW), TR("PROCESS RAM (WS)"),
+                     formatBytes(memStats.workingSetBytes), TR("Physical RAM in use"), t.accent);
         cardRow.removeFromLeft(gap);
 
-        drawStatCard(g, cardRow.removeFromLeft(cardW), "COMMIT CHARGE",
-                     formatBytes(memStats.privateCommitBytes), "Virtual Memory Allocated", t.text);
+        drawStatCard(g, cardRow.removeFromLeft(cardW), TR("COMMIT CHARGE"),
+                     formatBytes(memStats.privateCommitBytes), TR("Virtual Memory Allocated"), t.text);
         cardRow.removeFromLeft(gap);
 
         float dspPct = totalEngineDsp * 100.0f;
         juce::String dspStr = (dspPct < 0.1f) ? "< 0.1%" : (juce::String(dspPct, 1) + "%");
         juce::Colour dspCol = (dspPct >= 40.0f) ? t.danger : ((dspPct >= 15.0f) ? t.warn : t.ok);
-        drawStatCard(g, cardRow.removeFromLeft(cardW), "TOTAL DSP LOAD",
-                     dspStr, "Real-Time Audio Thread", dspCol);
+        drawStatCard(g, cardRow.removeFromLeft(cardW), TR("TOTAL DSP LOAD"),
+                     dspStr, TR("Real-Time Audio Thread"), dspCol);
         cardRow.removeFromLeft(gap);
 
-        drawStatCard(g, cardRow, "FREE SYSTEM RAM",
+        drawStatCard(g, cardRow, TR("FREE SYSTEM RAM"),
                      formatBytes(memStats.freeSystemRamBytes),
-                     "Load: " + juce::String(memStats.systemRamLoadPercent) + "% of " + formatBytes(memStats.totalSystemRamBytes),
+                     TR("Load:") + " " + juce::String(memStats.systemRamLoadPercent) + "% " + TR("of") + " " + formatBytes(memStats.totalSystemRamBytes),
                      t.ok);
     }
 

@@ -7,8 +7,8 @@ namespace Fanfare {
 
 QueueButtonComponent::QueueButtonComponent(int index)
     : juce::Button("QueueButton_" + juce::String(index)), slotIndex(index) {
-    setTooltip(slotIndex == 0 ? "Core shortcut (click to load, right-click or drag to assign)"
-                              : "Song shortcut " + juce::String(slotIndex) + " (click to load, right-click or drag to assign)");
+    setTooltip(slotIndex == 0 ? TR("Core shortcut (click to load, right-click or drag to assign)")
+                              : TR("Song shortcut") + " " + juce::String(slotIndex) + " " + TR("(click to load, right-click or drag to assign)"));
 }
 
 void QueueButtonComponent::setAssignedFile(const juce::File& file) {
@@ -107,8 +107,8 @@ void QueueButtonComponent::paintRow(juce::Graphics& g, bool isOver, bool isDown)
     juce::String state;
     juce::Colour stateCol = t.textFaint;
     if (isActive)          { state = "live";    stateCol = t.accent; }
-    else if (isPreloaded)  { state = "ready";   stateCol = t.ok; }
-    else if (isPreloading) { state = "loading"; stateCol = t.warn; }
+    else if (isPreloaded)  { state = TR("ready");   stateCol = t.ok; }
+    else if (isPreloading) { state = TR("loading"); stateCol = t.warn; }
     if (state.isNotEmpty()) {
         g.setColour(stateCol);
         g.drawText(state, inner.removeFromRight(52.0f), juce::Justification::centredRight, false);
@@ -117,7 +117,7 @@ void QueueButtonComponent::paintRow(juce::Graphics& g, bool isOver, bool isDown)
     g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, isActive));
     g.setColour(hasSong ? t.text : t.textFaint);
     g.drawText(hasSong ? assignedFile.getFileNameWithoutExtension()
-                       : (isCore ? "Core song (drop a song here)" : "Empty - drop a song"),
+                       : (isCore ? TR("Core song (drop a song here)") : TR("Empty - drop a song")),
                inner, juce::Justification::centredLeft, true);
 }
 

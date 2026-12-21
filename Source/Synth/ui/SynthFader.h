@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include <cmath>
 #include "../../BoutiqueLookAndFeel.h"
+#include "../../I18n.h"
 #include "../../ThemeManager.h"
 #include "../FanfareSynthProcessorImpl.h"
 #include "../SynthConstants.h"
@@ -61,7 +62,7 @@ public:
     g.setColour(ThemeManager::get(hovered || dragging ? Theme::Role::text
                                                       : Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.05f));
-    g.drawFittedText(shortTitle, labelArea, juce::Justification::centred, 1,
+    g.drawFittedText(TR(shortTitle), labelArea, juce::Justification::centred, 1,
                      0.80f);
 
     if (trackBounds.getHeight() < 20)

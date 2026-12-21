@@ -175,7 +175,7 @@ public:
       g.setColour(ThemeManager::get(Theme::Role::accent));
       g.drawRoundedRectangle(fineBadge.toFloat(), 2.5f, 1.0f);
       g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-      g.drawText("FINE 10x", fineBadge, juce::Justification::centred, false);
+      g.drawText(TR_ID("drawtext:9070d156", "FINE 10x"), fineBadge, juce::Justification::centred, false);
       inner.removeFromRight(6);
     }
 
@@ -233,25 +233,25 @@ public:
     addAndMakeVisible(lcd);
 
     prevBtn.setButtonText("<");
-    prevBtn.setTooltip("Previous patch");
+    prevBtn.setTooltip(TR_ID("tooltip:956621d3", "Previous patch"));
     addAndMakeVisible(prevBtn);
 
     nextBtn.setButtonText(">");
-    nextBtn.setTooltip("Next patch");
+    nextBtn.setTooltip(TR_ID("tooltip:1dacec02", "Next patch"));
     addAndMakeVisible(nextBtn);
 
     compareBtn.setButtonText(TR_ID("button:bf1190e7", "COMPARE"));
     compareBtn.setClickingTogglesState(true);
     compareBtn.onTint = ThemeManager::get(Theme::Role::warn);
     compareBtn.setTooltip(
-        "Temporarily audition the unedited preset before your tweaks");
+        TR("Temporarily audition the unedited preset before your tweaks"));
     addAndMakeVisible(compareBtn);
 
-    initBtn.setButtonText("INIT");
+    initBtn.setButtonText(TR("INIT"));
     initBtn.setTooltip(TR_ID("tooltip:b068da44", "Reset all parameters to a clean Init Patch"));
     addAndMakeVisible(initBtn);
 
-    saveBtn.setButtonText("SAVE");
+    saveBtn.setButtonText(TR("SAVE"));
     saveBtn.setTooltip(TR_ID("tooltip:a5ef68bb", "Save current patch as a user preset"));
     addAndMakeVisible(saveBtn);
 
@@ -263,7 +263,7 @@ public:
     midiBtn.setButtonText("MIDI");
     midiBtn.textTint = ThemeManager::get(Theme::Role::accent);
     midiBtn.setTooltip(
-        "MIDI Routing & Splits: Note Range, CC Assignments, and MIDI Transformer");
+        TR_ID("tooltip:9f24d345", "MIDI Routing & Splits: Note Range, CC Assignments, and MIDI Transformer"));
     midiBtn.onClick = [this] {
       if (onOpenMidiDialog)
         onOpenMidiDialog();
@@ -271,14 +271,14 @@ public:
     addAndMakeVisible(midiBtn);
 
     opacityBtn.setButtonText("100%");
-    opacityBtn.setTooltip("Cycle window opacity (100% / 82% / 65%)");
+    opacityBtn.setTooltip(TR("Cycle window opacity (100% / 82% / 65%)"));
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
     minBtn.setTooltip(TR_ID("tooltip:f2b980a8", "Minimize / restore Hairspray editor"));
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setButtonText(TR("POPOUT"));
     popOutBtn.setTooltip(TR_ID("tooltip:49552464", "Pop synth out to a separate window (for a second monitor) or dock back"));
     addAndMakeVisible(popOutBtn);
 
@@ -300,7 +300,7 @@ public:
   void syncEnableButton() {
     const bool on = proc.enabled.load();
     enableBtn.setToggleState(on, juce::dontSendNotification);
-    enableBtn.setButtonText(on ? "SYNTH: ON" : "SYNTH: OFF");
+    enableBtn.setButtonText(on ? TR("SYNTH: ON") : TR("SYNTH: OFF"));
     repaint();
   }
 

@@ -214,20 +214,20 @@ public:
         deckBPosSlider.onDragEnd = [this] { isScrubbingB = false; };
         addAndMakeVisible(deckBPosSlider);
 
-        deckBSetInBtn.setButtonText("SET IN");
-        deckBSetInBtn.setTooltip("Set Cue-In point to current playhead (skips intro chatter/silence)");
+        deckBSetInBtn.setButtonText(TR_ID("button:84b4b950", "SET IN"));
+        deckBSetInBtn.setTooltip(TR("Set Cue-In point to current playhead (skips intro chatter/silence)"));
         Fanfare::setButtonRole(deckBSetInBtn, Fanfare::ButtonRole::Standard);
         deckBSetInBtn.onClick = [this] { processor.setDeckCueIn(1); updateTrackUI(); };
         addAndMakeVisible(deckBSetInBtn);
 
-        deckBSetOutBtn.setButtonText("SET OUT");
-        deckBSetOutBtn.setTooltip("Set Cue-Out point to current playhead (triggers Auto-DJ early crossfade)");
+        deckBSetOutBtn.setButtonText(TR("SET OUT"));
+        deckBSetOutBtn.setTooltip(TR_ID("tooltip:a23d5376", "Set Cue-Out point to current playhead (triggers Auto-DJ early crossfade)"));
         Fanfare::setButtonRole(deckBSetOutBtn, Fanfare::ButtonRole::Standard);
         deckBSetOutBtn.onClick = [this] { processor.setDeckCueOut(1); updateTrackUI(); };
         addAndMakeVisible(deckBSetOutBtn);
 
-        deckBClrCueBtn.setButtonText("CLR");
-        deckBClrCueBtn.setTooltip("Clear In/Out Cue points for this track");
+        deckBClrCueBtn.setButtonText(TR("CLR"));
+        deckBClrCueBtn.setTooltip(TR("Clear In/Out Cue points for this track"));
         deckBClrCueBtn.onClick = [this] { processor.clearDeckCues(1); updateTrackUI(); };
         addAndMakeVisible(deckBClrCueBtn);
 
@@ -295,26 +295,26 @@ public:
         addAndMakeVisible(syncModeBtn);
 
         // Beat-Sync Toggle
-        beatSyncBtn.setButtonText(processor.isBeatSyncEnabled() ? "BEAT-SYNC: ON" : "BEAT-SYNC: OFF");
+        beatSyncBtn.setButtonText(processor.isBeatSyncEnabled() ? TR("BEAT-SYNC: ON") : TR("BEAT-SYNC: OFF"));
         beatSyncBtn.setTooltip(TR_ID("tooltip:636539e4", "Automatically match tempo and quantize downbeats during crossfades"));
         Fanfare::setButtonRole(beatSyncBtn, processor.isBeatSyncEnabled() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         beatSyncBtn.onClick = [this] {
             bool bs = !processor.isBeatSyncEnabled();
             processor.setBeatSyncEnabled(bs);
-            beatSyncBtn.setButtonText(bs ? "BEAT-SYNC: ON" : "BEAT-SYNC: OFF");
+            beatSyncBtn.setButtonText(bs ? TR("BEAT-SYNC: ON") : TR("BEAT-SYNC: OFF"));
             Fanfare::setButtonRole(beatSyncBtn, bs ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             beatSyncBtn.repaint();
         };
         addAndMakeVisible(beatSyncBtn);
 
         // Auto-DJ Toggle
-        autoDjBtn.setButtonText(processor.isAutoDjEnabled() ? "AUTO-DJ: ON" : "AUTO-DJ: OFF");
+        autoDjBtn.setButtonText(processor.isAutoDjEnabled() ? TR("AUTO-DJ: ON") : TR("AUTO-DJ: OFF"));
         autoDjBtn.setTooltip(TR_ID("tooltip:59fb29ba", "Automatically crossfade to next song 5s before track ends with zero dead air"));
         Fanfare::setButtonRole(autoDjBtn, processor.isAutoDjEnabled() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         autoDjBtn.onClick = [this] {
             bool adj = !processor.isAutoDjEnabled();
             processor.setAutoDjEnabled(adj);
-            autoDjBtn.setButtonText(adj ? "AUTO-DJ: ON" : "AUTO-DJ: OFF");
+            autoDjBtn.setButtonText(adj ? TR("AUTO-DJ: ON") : TR("AUTO-DJ: OFF"));
             Fanfare::setButtonRole(autoDjBtn, adj ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             autoDjBtn.repaint();
         };

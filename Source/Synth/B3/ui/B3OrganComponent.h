@@ -1054,7 +1054,7 @@ public:
                                       ThemeManager::get(Theme::Role::sunken));
       addAndMakeVisible(ccReadouts[(size_t)i]);
 
-      learnBtns[(size_t)i].setButtonText("LEARN");
+      learnBtns[(size_t)i].setButtonText(TR("LEARN"));
       learnBtns[(size_t)i].onClick = [this, i] {
         autoAdvance = false;
         learnAllBtn.setToggleState(false, juce::dontSendNotification);
@@ -1184,7 +1184,7 @@ private:
           cc >= 0 ? ("CC " + juce::String(cc)) : "--",
           juce::dontSendNotification);
       const bool active = (listeningIdx == i);
-      learnBtns[(size_t)i].setButtonText(active ? "MOVE FADER..." : "LEARN");
+      learnBtns[(size_t)i].setButtonText(active ? TR("MOVE FADER...") : TR("LEARN"));
       learnBtns[(size_t)i].setColour(
           juce::TextButton::buttonColourId,
           active ? ThemeManager::get(Theme::Role::warn)
@@ -1378,7 +1378,7 @@ public:
     nextPresetBtn.onClick = [this] { stepPreset(1); };
     addAndMakeVisible(nextPresetBtn);
 
-    saveBtn.setButtonText("SAVE");
+    saveBtn.setButtonText(TR("SAVE"));
     Fanfare::setButtonRole(saveBtn, Fanfare::ButtonRole::Standard);
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
@@ -2195,7 +2195,7 @@ private:
 public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
-    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
+    popOutBtn.setButtonText(popped ? TR("DOCK") : TR("POPOUT"));
   }
 private:
   juce::TextButton prevPresetBtn, nextPresetBtn, saveBtn, initBtn, midiBtn, opacityBtn, minBtn, popOutBtn, closeBtn;

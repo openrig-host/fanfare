@@ -62,7 +62,7 @@ public:
     }
 
     // Performance / Full Edit mode toggle
-    editModeBtn.setButtonText("EDIT");
+    editModeBtn.setButtonText(TR("EDIT"));
     editModeBtn.setTooltip(TR_ID("tooltip:ac3cdb8f", "Switch between the Quadra 4-bay Hardware Rack view and the Full Sound Editor"));
     editModeBtn.onClick = [this] { setEditMode(!editMode); };
     addAndMakeVisible(editModeBtn);
@@ -90,7 +90,7 @@ public:
     };
     addChildComponent(drawerBackdrop);
 
-    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setButtonText(TR("POPOUT"));
     popOutBtn.setTooltip(TR_ID("tooltip:b024c91b", "Pop Quadra out into a separate window (drag to a second monitor) or dock back into Fanfare"));
     popOutBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF252D38));
     popOutBtn.onClick = [this] {
@@ -117,7 +117,7 @@ public:
       };
       addAndMakeVisible(pb.powerBtn);
 
-      pb.editBtn.setButtonText("EDIT");
+      pb.editBtn.setButtonText(TR("EDIT"));
       pb.editBtn.setTooltip(TR_ID("tooltip:ff3ea507", "Open full editor focused on Part ") + partLetter(p));
       pb.editBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF1E2630));
       pb.editBtn.onClick = [this, p] { setEditMode(true, p); };
@@ -338,12 +338,12 @@ public:
     voicePillLbl.setFont(BoutiqueLookAndFeel::monoFont(10.0f));
     addAndMakeVisible(voicePillLbl);
 
-    powerBtn.setButtonText(proc.enabled.load() ? "ON" : "OFF");
+    powerBtn.setButtonText(proc.enabled.load() ? TR("ON") : TR("OFF"));
     powerBtn.setToggleState(proc.enabled.load(), juce::dontSendNotification);
     powerBtn.setTooltip(TR_ID("tooltip:8cab1243", "Enable or bypass the Quadra slot"));
     powerBtn.onClick = [this] {
       proc.enabled.store(powerBtn.getToggleState());
-      powerBtn.setButtonText(powerBtn.getToggleState() ? "ON" : "OFF");
+      powerBtn.setButtonText(powerBtn.getToggleState() ? TR("ON") : TR("OFF"));
       powerBtn.setColour(juce::TextButton::buttonColourId,
                          powerBtn.getToggleState()
                              ? ThemeManager::get(Theme::Role::ok)
@@ -362,7 +362,7 @@ public:
     };
     addAndMakeVisible(closeBtn);
 
-    panicBtn.setButtonText("ALL OFF");
+    panicBtn.setButtonText(TR_ID("button:901a62e8", "ALL OFF"));
     panicBtn.setTooltip(TR_ID("tooltip:074263a2", "Silence all held notes"));
     panicBtn.setColour(juce::TextButton::buttonColourId,
                        ThemeManager::get(Theme::Role::danger).darker(0.35f));
@@ -429,7 +429,7 @@ public:
       ui.presetBox.onChange = [this, p] { applySelectedPreset(p); };
       addAndMakeVisible(ui.presetBox);
 
-      ui.filterBox.setTextToShowWhenEmpty("Filter...", ThemeManager::get(Theme::Role::textDim));
+      ui.filterBox.setTextToShowWhenEmpty(TR("Filter..."), ThemeManager::get(Theme::Role::textDim));
       ui.filterBox.setFont(BoutiqueLookAndFeel::monoFont(10.5f));
       ui.filterBox.setColour(juce::TextEditor::backgroundColourId, juce::Colour(0xFF151A22));
       ui.filterBox.setColour(juce::TextEditor::outlineColourId, ThemeManager::get(Theme::Role::border));
@@ -3590,7 +3590,7 @@ public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
     isPoppedOut = popped;
-    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
+    popOutBtn.setButtonText(popped ? TR("DOCK") : TR("POPOUT"));
     if (resizer != nullptr)
       resizer->setVisible(!popped);
   }

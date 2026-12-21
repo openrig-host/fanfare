@@ -1274,10 +1274,10 @@ void MainComponent::showOnboardingTour() {
     if (!ioRect.isEmpty()) {
       tips.push_back(
           {getLocalArea(visibleStrip, ioRect),
-           "Audio in/out routing",
-           "Click IN / OUT at the top of any strip to pick hardware audio "
-           "inputs (vocal mic, guitar) and route outputs to FOH, IEM, or "
-           "direct hardware outs."});
+           TR("Audio in/out routing"),
+           TR("Click IN / OUT at the top of any strip to pick hardware audio "
+              "inputs (vocal mic, guitar) and route outputs to FOH, IEM, or "
+              "direct hardware outs.")});
     }
 
     auto layersRect = visibleStrip->getLayersStackBounds();
@@ -1285,19 +1285,19 @@ void MainComponent::showOnboardingTour() {
       layersRect = visibleStrip->getLocalBounds().withHeight(140);
     tips.push_back(
         {getLocalArea(visibleStrip, layersRect),
-         "Choose or stack sounds here",
-         "Click any + Add layer slot on a strip to load Fanfare's built-in "
-         "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray) "
-         "or your own VST3, VST2, CLAP, LV2 & AU plug-ins."});
+         TR("Choose or stack sounds here"),
+         TR("Click any + Add layer slot on a strip to load Fanfare's built-in "
+            "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray) "
+            "or your own VST3, VST2, CLAP, LV2 & AU plug-ins.")});
 
     auto quadraRect = visibleStrip->getQuadraButtonBounds();
     if (!quadraRect.isEmpty()) {
       tips.push_back(
           {getLocalArea(visibleStrip, quadraRect),
-           "Quadra 4-Part Workstation",
-           "Click QUADRA to open Fanfare's built-in 4-part SoundFont/SFZ workstation "
-           "(pianos, horns, strings, splits & Studio FX). Right-click QUADRA anytime "
-           "to bypass or remove it from the strip."});
+           TR("Quadra 4-Part Workstation"),
+           TR("Click QUADRA to open Fanfare's built-in 4-part SoundFont/SFZ workstation "
+              "(pianos, horns, strings, splits & Studio FX). Right-click QUADRA anytime "
+              "to bypass or remove it from the strip.")});
     }
 
     auto dynRect = visibleStrip->getDynButtonBounds();
@@ -1306,53 +1306,53 @@ void MainComponent::showOnboardingTour() {
           juce::jmax(0, visibleStrip->getHeight() - 140));
     tips.push_back(
         {getLocalArea(visibleStrip, dynRect),
-         "Strip DSP & effects live here",
-         "Click DYN (or the strip ... menu) for the 10-band EQ, compressor, "
-         "delay, chorus, reverb, pedalboard, and per-strip CC assignments."});
+         TR("Strip DSP & effects live here"),
+         TR("Click DYN (or the strip ... menu) for the 10-band EQ, compressor, "
+            "delay, chorus, reverb, pedalboard, and per-strip CC assignments.")});
 
     auto midiRect = visibleStrip->getMidiModifierBounds();
     if (!midiRect.isEmpty()) {
       tips.push_back(
           {getLocalArea(visibleStrip, midiRect),
-           "MIDI modifiers & transpose",
-           "Click MIDI on any strip for transpose, velocity curves, "
-           "arpeggiator, and octave harmonizer."});
+           TR("MIDI modifiers & transpose"),
+           TR("Click MIDI on any strip for transpose, velocity curves, "
+              "arpeggiator, and octave harmonizer.")});
     }
 
     auto smpRect = visibleStrip->getSamplerButtonBounds();
     if (!smpRect.isEmpty()) {
       tips.push_back(
           {getLocalArea(visibleStrip, smpRect),
-           "One-shot sample player",
-           "Click SMP on any strip to trigger 8-pad WAV one-shots, backing "
-           "stems, or sound effects with sample-accurate trim."});
+           TR("One-shot sample player"),
+           TR("Click SMP on any strip to trigger 8-pad WAV one-shots, backing "
+              "stems, or sound effects with sample-accurate trim.")});
     }
 
     auto mp3Rect = visibleStrip->getMp3ButtonBounds();
     if (!mp3Rect.isEmpty()) {
       tips.push_back(
           {getLocalArea(visibleStrip, mp3Rect),
-           "Dual-deck MP3 break music player",
-           "Click MP3 on a strip to load playlists, cue trim, BPM-sync "
-           "crossfades, and control break music right from the console."});
+           TR("Dual-deck MP3 break music player"),
+           TR("Click MP3 on a strip to load playlists, cue trim, BPM-sync "
+              "crossfades, and control break music right from the console.")});
     }
   }
 
   if (libraryPanel != nullptr && libraryPanel->isVisible()) {
     tips.push_back(
         {getLocalArea(libraryPanel.get(), libraryPanel->getLocalBounds()),
-         "Here's where your song setups live",
-         "Double-click any song in your library to load it, organize folders, "
-         "or drag songs into a setlist."});
+         TR("Here's where your song setups live"),
+         TR("Double-click any song in your library to load it, organize folders, "
+            "or drag songs into a setlist.")});
   }
 
   const auto remoteRect = toolRail.getItemBounds(Fanfare::ToolRail::Remote);
   if (!remoteRect.isEmpty()) {
     tips.push_back(
         {getLocalArea(&toolRail, remoteRect),
-         "Tablet Stage HUD & Remote Control",
-         "Click the Wi-Fi icon to start Fanfare's web remote so any phone or "
-         "tablet can switch songs, ride faders, and control break music."});
+         TR("Tablet Stage HUD & Remote Control"),
+         TR("Click the Wi-Fi icon to start Fanfare's web remote so any phone or "
+            "tablet can switch songs, ride faders, and control break music.")});
   }
 
   const auto topChainBounds =
@@ -1365,19 +1365,19 @@ void MainComponent::showOnboardingTour() {
   if (!topChainBounds.isEmpty()) {
     tips.push_back(
         {topChainBounds,
-         "Your live setlist & scene chain",
-         "Step through your show in order here. Fanfare automatically "
-         "preloads the next setup in the background while you're playing the "
-         "current one."});
+         TR("Your live setlist & scene chain"),
+         TR("Step through your show in order here. Fanfare automatically "
+            "preloads the next setup in the background while you're playing the "
+            "current one.")});
   }
 
   if (tips.empty())
     return;
   tips.push_back(
       {{},
-       "Go do awesome stuff with Fanfare!",
-       "Always free, and worth every penny :)\n\nGot a suggestion? Hit "
-       "\"About\" in the Help menu and drop a line.",
+       TR("Go do awesome stuff with Fanfare!"),
+       TR("Always free, and worth every penny :)\n\nGot a suggestion? Hit "
+          "\"About\" in the Help menu and drop a line."),
        logoComponent.getImage()});
   coachMarkOverlay = std::make_unique<Fanfare::CoachMarkOverlay>(
       std::move(tips), [this] {

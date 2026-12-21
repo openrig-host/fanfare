@@ -209,7 +209,7 @@ public:
     }
     g.setColour(t.accent);
     g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
-    g.drawText(TR_ID("drawtext:76d8f3c3", "TIP ") + juce::String(step + 1) + " OF " +
+    g.drawText(TR_ID("drawtext:76d8f3c3", "TIP ") + juce::String(step + 1) + " / " +
                    juce::String((int)tips.size()),
                inner.removeFromTop(16), juce::Justification::centredLeft);
 

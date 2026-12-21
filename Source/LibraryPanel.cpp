@@ -575,11 +575,11 @@ LibraryPanel::~LibraryPanel() {
 
 juce::String LibraryPanel::contextTitle(Context c) {
   switch (c) {
-    case Context::Songs:   return "Songs";
-    case Context::Strips:  return "Strips";
-    case Context::Setlist: return "Setlist";
-    case Context::Queue:   return "Queue";
-    case Context::Midi:    return "MIDI monitor";
+    case Context::Songs:   return TR("Songs");
+    case Context::Strips:  return TR("Strips");
+    case Context::Setlist: return TR("Setlist");
+    case Context::Queue:   return TR("Queue");
+    case Context::Midi:    return TR("MIDI monitor");
     default:               return {};
   }
 }
@@ -636,7 +636,7 @@ void LibraryPanel::changeListenerCallback(juce::ChangeBroadcaster*) {
 
 void LibraryPanel::applyTheme() {
   const auto &t = ThemeManager::getInstance().active();
-  searchEditor.setTextToShowWhenEmpty(ThemeManager::isStudio() ? "Search" : "Filter library...", t.textFaint);
+  searchEditor.setTextToShowWhenEmpty(ThemeManager::isStudio() ? TR("Search") : TR("Filter library..."), t.textFaint);
   searchEditor.setColour(juce::TextEditor::backgroundColourId, t.dark ? t.sunken : t.raised);
   searchEditor.setColour(juce::TextEditor::outlineColourId, t.dark ? t.border : t.borderStrong);
   searchEditor.setColour(juce::TextEditor::focusedOutlineColourId, t.accent);

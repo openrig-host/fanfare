@@ -1073,7 +1073,7 @@ SoundLibraryBrowser::SoundLibraryBrowser(Actions actionsToUse, Mode modeToUse)
     setWantsKeyboardFocus(true);
     setOpaque(false);
 
-    search.setTextToShowWhenEmpty("Search instruments, authors, tags, hardware...",
+    search.setTextToShowWhenEmpty(TR("Search instruments, authors, tags, hardware..."),
                                   ThemeManager::get(Theme::Role::textFaint));
     search.setFont(BoutiqueLookAndFeel::uiFont(12.5f));
     search.setColour(juce::TextEditor::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
@@ -1444,12 +1444,12 @@ void SoundLibraryBrowser::rebuildVisibleList() {
 
 juce::String SoundLibraryBrowser::categoryChipLabel(int chipIndex) const {
     if (chipIndex == 0)
-        return "ALL (" + juce::String(totalCategoryCount) + ")";
+        return TR("ALL") + " (" + juce::String(totalCategoryCount) + ")";
     const int c = chipIndex - 1;
     if (c < 0 || c >= (int)SoundCategory::Count)
         return {};
     const int n = categoryCounts[(std::size_t)c];
-    auto base = soundCategoryLabel(static_cast<SoundCategory>(c));
+    auto base = TR(soundCategoryLabel(static_cast<SoundCategory>(c)));
     return n > 0 ? (base + " (" + juce::String(n) + ")") : base;
 }
 
@@ -1894,23 +1894,23 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
         juce::String summary;
         if (showingQueueView) {
             summary = activeTransfers > 0
-                          ? (juce::String(activeTransfers) + " TRANSFER" +
-                             (activeTransfers == 1 ? "" : "S") + " IN PROGRESS")
+                          ? (juce::String(activeTransfers) + " " +
+                             TR(activeTransfers == 1 ? "TRANSFER IN PROGRESS" : "TRANSFERS IN PROGRESS"))
                           : TR_ID("q:dl_queue", "DOWNLOAD QUEUE");
         } else if (embeddedCloudView) {
             if (kCuratedThreePackCloudOnly) {
                 const int installedPacks = cloudTotal - cloudRemaining;
-                summary = juce::String(cloudTotal) + " COMMUNITY PACKS " + dot() + " " +
-                          juce::String(installedPacks) + " INSTALLED " + dot() +
-                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
+                summary = juce::String(cloudTotal) + " " + TR("COMMUNITY PACKS") + " " + dot() + " " +
+                          juce::String(installedPacks) + " " + TR("INSTALLED") + " " + dot() +
+                          " " + TR("MIX & LAYER UP TO 4 PARTS IN QUADRA");
             } else {
-                summary = juce::String(cloudRemaining) + " AVAILABLE TO DOWNLOAD " + dot() +
-                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
+                summary = juce::String(cloudRemaining) + " " + TR("AVAILABLE TO DOWNLOAD") + " " + dot() +
+                          " " + TR("MIX & LAYER UP TO 4 PARTS IN QUADRA");
             }
         } else {
-            summary = juce::String(cached) + " INSTALLED " + dot() + " " +
-                      juce::String((int)userPatchInstruments.size()) + " USER PATCHES " + dot() +
-                      " " + juce::String(cloudRemaining) + " TO DOWNLOAD";
+            summary = juce::String(cached) + " " + TR("INSTALLED") + " " + dot() + " " +
+                      juce::String((int)userPatchInstruments.size()) + " " + TR("USER PATCHES") + " " + dot() +
+                      " " + juce::String(cloudRemaining) + " " + TR("TO DOWNLOAD");
         }
 
         g.setColour(faint);
@@ -1968,7 +1968,7 @@ void SoundLibraryBrowser::paintToolbar(juce::Graphics& g) {
             g.setColour(selected ? ThemeManager::get(Theme::Role::text) : faint);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.0f, 0.08f));
             const char* segLabel = isCloud ? cloudNames[i] : localNames[i];
-            g.drawText(segLabel, filterBounds[(size_t)i], juce::Justification::centred, false);
+            g.drawText(TR(segLabel), filterBounds[(size_t)i], juce::Justification::centred, false);
         }
     }
 
@@ -1991,8 +1991,8 @@ void SoundLibraryBrowser::paintToolbar(juce::Graphics& g) {
             g.setColour(textDim);
             g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
             const juce::String matchText =
-                juce::String((int)visibleInstruments.size()) +
-                (visibleInstruments.size() == 1 ? " MATCH" : " MATCHES");
+                juce::String((int)visibleInstruments.size()) + " " +
+                TR(visibleInstruments.size() == 1 ? "MATCH" : "MATCHES");
             g.drawText(ellipsised(g, matchText, (float)countArea.getWidth()), countArea,
                        juce::Justification::centredLeft, false);
         }
@@ -2008,7 +2008,7 @@ void SoundLibraryBrowser::paintFooter(juce::Graphics& g) {
     g.fillRect(footerBounds.getX() + 18, footerBounds.getY(), footerBounds.getWidth() - 36, 1);
 
     // Purge-cache ghost button (right edge) + library usage readout.
-    paintGhostButton(g, purgeBounds, "PURGE CACHE", hoverPurge, false);
+    paintGhostButton(g, purgeBounds, TR("PURGE CACHE"), hoverPurge, false);
 
     juce::int64 installedBytes = 0;
     int patchCount = 0;
@@ -2020,15 +2020,15 @@ void SoundLibraryBrowser::paintFooter(juce::Graphics& g) {
     auto left = area.removeFromLeft(area.getWidth() / 2);
     g.setColour(hoverLibraryLabel ? accent : faint);
     g.setFont(BoutiqueLookAndFeel::monoFont(9.0f));
-    juce::String leftText = "LIBRARY  " + SoundLibraryStore::getInstance().libraryRoot().getFullPathName();
+    juce::String leftText = TR("LIBRARY") + "  " + SoundLibraryStore::getInstance().libraryRoot().getFullPathName();
     if (patchCount > 0) {
-        leftText << "   " << dot() << "  " << patchCount << " PATCH"
-                 << (patchCount == 1 ? "" : "ES") << "  " << dot() << "  "
+        leftText << "   " << dot() << "  " << patchCount << " "
+                 << TR(patchCount == 1 ? "PATCH" : "PATCHES") << "  " << dot() << "  "
                  << formatBytes(installedBytes);
         if (cachedArchiveBytes > 0)
-            leftText << "  " << dot() << "  " << formatBytes(cachedArchiveBytes) << " CACHED";
+            leftText << "  " << dot() << "  " << formatBytes(cachedArchiveBytes) << " " << TR("CACHED");
     }
-    leftText << "   " << dot() << "  click to change location";
+    leftText << "   " << dot() << "  " << TR("click to change location");
     const auto renderedLeft = ellipsised(g, leftText, (float)left.getWidth());
     g.drawText(renderedLeft, left, juce::Justification::centredLeft, false);
     if (hoverLibraryLabel) {
@@ -2134,7 +2134,7 @@ void SoundLibraryBrowser::paintSortButton(juce::Graphics& g) const {
     auto chevronArea = inner.removeFromRight(10).withSizeKeepingCentre(8, 5).toFloat();
     g.setColour(hoverSort ? accent : textCol);
     g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.08f));
-    g.drawText(sortLabels[idx], inner, juce::Justification::centredLeft, false);
+    g.drawText(TR(sortLabels[idx]), inner, juce::Justification::centredLeft, false);
 
     g.strokePath(makeChevronDownPath(chevronArea), juce::PathStrokeType(1.3f));
 }

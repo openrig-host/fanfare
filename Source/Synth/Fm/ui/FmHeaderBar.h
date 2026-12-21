@@ -170,8 +170,8 @@ public:
     patchBtn.setButtonText(TR_ID("button:03d27d2f", "PATCH"));
     patchBtn.setColour(juce::TextButton::buttonOnColourId,
                        ThemeManager::get(Theme::Role::warn));
-    patchBtn.setTooltip("Patch menu: compare with the original, init, save, delete, "
-                        "and import or export .syx files");
+    patchBtn.setTooltip(TR("Patch menu: compare with the original, init, save, delete, "
+                        "and import or export .syx files"));
     addAndMakeVisible(patchBtn);
 
     midiBtn.setButtonText("MIDI");
@@ -185,14 +185,14 @@ public:
     addAndMakeVisible(midiBtn);
 
     opacityBtn.setButtonText("100%");
-    opacityBtn.setTooltip("Cycle window opacity (100% / 82% / 65%)");
+    opacityBtn.setTooltip(TR("Cycle window opacity (100% / 82% / 65%)"));
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
     minBtn.setTooltip(TR_ID("tooltip:3acab5fd", "Minimize / restore Poloshirt FM editor"));
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setButtonText(TR("POPOUT"));
     popOutBtn.setTooltip(TR_ID("tooltip:b0e8eb00", "Pop Poloshirt FM out to a separate window (for a second monitor) or dock back"));
     addAndMakeVisible(popOutBtn);
 
@@ -214,7 +214,7 @@ public:
   void syncEnableButton() {
     const bool on = proc.enabled.load();
     enableBtn.setToggleState(on, juce::dontSendNotification);
-    enableBtn.setButtonText(on ? "SYNTH: ON" : "SYNTH: OFF");
+    enableBtn.setButtonText(on ? TR("SYNTH: ON") : TR("SYNTH: OFF"));
     repaint();
   }
 

@@ -81,7 +81,7 @@ public:
         playPage(
             proc, *this, [this](int idx) { loadCatalogPreset(idx); },
             [this] { commitPatchFromUi(true); }),
-        pageSwitch(juce::StringArray{"PLAY", "EDIT"},
+        pageSwitch(juce::StringArray{TR("PLAY"), TR("EDIT")},
                    "PLAY: browse patches and use macros. EDIT: full operator control") {
     using namespace FanfareFm::Ui;
 

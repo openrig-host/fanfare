@@ -4,6 +4,7 @@
 #include <cmath>
 #include <vector>
 #include "../../BoutiqueLookAndFeel.h"
+#include "../../I18n.h"
 #include "../../ThemeManager.h"
 #include "../FanfareSynthProcessorImpl.h"
 #include "../SynthConstants.h"
@@ -145,7 +146,7 @@ public:
 
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.08f));
-    g.drawFittedText(spec.title, titleBox, juce::Justification::centredLeft, 1);
+    g.drawFittedText(TR(spec.title), titleBox, juce::Justification::centredLeft, 1);
 
     if (spec.section == SecAmpEnv || spec.section == SecFltEnv)
       drawEnvTrace(g, spec.section == SecFltEnv);

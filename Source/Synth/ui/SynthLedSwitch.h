@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include <cmath>
 #include "../../BoutiqueLookAndFeel.h"
+#include "../../I18n.h"
 #include "../../ThemeManager.h"
 #include "../FanfareSynthProcessorImpl.h"
 #include "../SynthConstants.h"
@@ -73,7 +74,7 @@ public:
     if (!titleArea.isEmpty()) {
       g.setColour(ThemeManager::get(Theme::Role::engrave));
       g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.04f));
-      g.drawFittedText(titleText, titleArea,
+      g.drawFittedText(TR(titleText), titleArea,
                        inlineLeft ? juce::Justification::centredLeft
                                   : juce::Justification::centred,
                        1, 0.80f);
@@ -137,7 +138,7 @@ public:
       g.setColour(ThemeManager::get(on ? Theme::Role::text
                                        : Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.03f));
-      g.drawFittedText(options[i], textRect, juce::Justification::centred, 1,
+      g.drawFittedText(TR(options[i]), textRect, juce::Justification::centred, 1,
                        0.75f);
     }
   }

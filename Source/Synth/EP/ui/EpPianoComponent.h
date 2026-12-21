@@ -40,7 +40,7 @@ public:
                                   (Fanfare::MidiLearnBus::getInstance().isArmed() &&
                                    learnHelper.getArmedParamId().isNotEmpty());
               learnBtn.setToggleState(active, juce::dontSendNotification);
-              learnBtn.setButtonText(active ? "MOVE CC..." : "LEARN");
+              learnBtn.setButtonText(active ? TR("MOVE CC...") : TR("LEARN"));
               if (msg.isNotEmpty())
                 learnBtn.setTooltip(msg);
             }) {
@@ -53,12 +53,12 @@ public:
     titleLbl.setColour(juce::Label::textColourId, juce::Colour(0xFFE8C882));
     addAndMakeVisible(titleLbl);
 
-    powerBtn.setButtonText(proc.enabled.load() ? "ON" : "OFF");
+    powerBtn.setButtonText(proc.enabled.load() ? TR("ON") : TR("OFF"));
     powerBtn.setToggleState(proc.enabled.load(), juce::dontSendNotification);
     powerBtn.setTooltip(TR_ID("tooltip:8c39dda9", "Enable or bypass HotelBar on this rack slot"));
     powerBtn.onClick = [this] {
       proc.enabled.store(powerBtn.getToggleState());
-      powerBtn.setButtonText(powerBtn.getToggleState() ? "ON" : "OFF");
+      powerBtn.setButtonText(powerBtn.getToggleState() ? TR("ON") : TR("OFF"));
       powerBtn.setColour(juce::TextButton::buttonColourId,
                          powerBtn.getToggleState()
                              ? ThemeManager::get(Theme::Role::ok)
@@ -87,7 +87,7 @@ public:
     };
     addAndMakeVisible(presetBox);
 
-    saveBtn.setButtonText("SAVE");
+    saveBtn.setButtonText(TR("SAVE"));
     saveBtn.setTooltip(TR_ID("tooltip:e4500cd2", "Save current settings as a user preset"));
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
@@ -100,7 +100,7 @@ public:
     addAndMakeVisible(panicBtn);
 
     opacityBtn.setButtonText("100%");
-    opacityBtn.setTooltip("Cycle window opacity (100% / 82% / 65%)");
+    opacityBtn.setTooltip(TR("Cycle window opacity (100% / 82% / 65%)"));
     opacityBtn.onClick = [this] {
       opacityStep = (opacityStep + 1) % 3;
       static constexpr float kAlphas[3] = {1.0f, 0.82f, 0.65f};
@@ -123,7 +123,7 @@ public:
     };
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POPOUT");
+    popOutBtn.setButtonText(TR("POPOUT"));
     popOutBtn.setTooltip(TR_ID("tooltip:d8ed7970", "Pop HotelBar EP out to a separate window (for a second screen) or dock back"));
     popOutBtn.onClick = [this] {
       if (onTogglePopOut)
@@ -189,7 +189,7 @@ public:
       addAndMakeVisible(sl);
       learnHelper.bind(sl, defs[(size_t)i].id, defs[(size_t)i].label);
       auto &lbl = knobLabels[(size_t)i];
-      lbl.setText(defs[(size_t)i].label, juce::dontSendNotification);
+      lbl.setText(TR(defs[(size_t)i].label), juce::dontSendNotification);
       lbl.setJustificationType(juce::Justification::centred);
       lbl.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
       lbl.setColour(juce::Label::textColourId, juce::Colour(0xFFD6C5A1));
@@ -197,7 +197,7 @@ public:
     }
     learnHelper.bind(roomKeyFob, "mode", "Mode (Room 73 / 200A)");
 
-    learnBtn.setButtonText("LEARN");
+    learnBtn.setButtonText(TR("LEARN"));
     learnBtn.setClickingTogglesState(true);
     learnBtn.setTooltip(TR_ID("tooltip:fd7eb43a", "MIDI Learn: click LEARN then click any knob (or right-click any knob)"));
     Fanfare::setButtonRole(learnBtn, Fanfare::ButtonRole::Standard);
@@ -602,7 +602,7 @@ private:
 public:
   std::function<void()> onTogglePopOut;
   void setPoppedOut(bool popped) {
-    popOutBtn.setButtonText(popped ? "DOCK" : "POPOUT");
+    popOutBtn.setButtonText(popped ? TR("DOCK") : TR("POPOUT"));
   }
 private:
   juce::TextButton prevBtn, nextBtn, saveBtn, panicBtn, learnBtn, opacityBtn, minBtn, popOutBtn, closeBtn;
