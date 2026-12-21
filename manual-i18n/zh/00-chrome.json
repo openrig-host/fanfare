@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre：舞台生存手册（Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）",
+  "meta_description": "Fanfare v2.0 Pre 用户手册与舞台生存指南，适用于 Windows & macOS。内置 Quadra 四部工作站，随附两套可商用音色库（35 个内置预设）、舞台配置的硬件别名与 ASIO 路由、音阶和声与和弦触发（.rpc 导入）、Fanfare B3 91 音轮风琴 + 双 Leslie、HotelBar 电钢琴、BLEEP-216、CoplanDX FM、Console Scribble Tape、4 路 Aux 返回，以及连贝斯手都搞不坏的 USB 热插拔。",
+  "og_title": "Fanfare v2.0 Pre：舞台生存手册（Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）",
+  "og_description": "Fanfare 用户手册与舞台生存指南（Windows 篇）：27 个章节，涵盖 Fanfare B3 风琴、BLEEP-216 模拟/波表合成器、CoplanDX FM、设备诊断与引擎调优。",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "Windows & macOS 舞台生存手册",
+  "nav_filter_placeholder": "筛选主题（如 Quadra、SF2、NAM、效果器板、HotelBar）...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. 积木式工作流"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. 快速上手：十分钟出声"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. 无声应急检查清单"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. 主控台与急停"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB 热插拔 (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. 通道条、FOH 与 IEM 微调"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. 通道条 DSP、LushReverb 与 IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12 块 FX 效果器板 (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. 手风琴 Musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. 音域与分区"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC 与 B3 拉杆"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. 移调、琶音与和弦/和声"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8 垫采样器"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216 模拟 + 波表"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM 与 1984 Rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 风琴 (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar 电钢琴 (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra 工作站 (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ 台（Break DJ 通道条）"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. 歌曲构建器"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. 场景（快照）"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. 舞台队列与预加载"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. 歌单与曲库"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. 演出记事本与和弦"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. 平板 HUD 与热点"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. 设置与路由"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. 舞台配置与硬件别名 (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. 引擎与 CPU 调优"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. 资源检查器"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. 设备诊断（配置修复）"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. 反馈与自定义扩展"
+    }
+  ],
+  "hero": {
+    "title": "舞台生存手册",
+    "intro_html": "Fanfare 的全部功能，以及具体用法 - 从插上电到最后一场返场。二十四个章节，零慌乱。如果此刻一点声音都没有，直接跳到<a href=\"#no-sound\">无声应急检查清单</a>。",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "从这里开始",
+        "desc_html": "积木式模块、十分钟首次出声，以及应急检查清单。"
+      },
+      {
+        "href": "main-mixer",
+        "title": "主控台",
+        "desc_html": "主推子、FOH &amp; IEM 总线、24-bit FOH WAV 录音器、急停按钮，以及 USB 热插拔自救。"
+      },
+      {
+        "href": "strips",
+        "title": "通道条与 DSP",
+        "desc_html": "通道条链路、Curve-Link EQ、延迟、IR、Musette 与音域分区。"
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI 与 CC",
+        "desc_html": "CC 映射、B3 拉杆、移调、琶音与八度器。"
+      },
+      {
+        "href": "sampler",
+        "title": "合成器、电钢琴、B3 与中场休息音乐",
+        "desc_html": "HotelBar Rhodes &amp; Wurlitzer 电钢琴、Fanfare B3 风琴 + Leslie 122、BLEEP-216 模拟 + 波表、CoplanDX FM、采样器与中场休息音乐 DJ。"
+      },
+      {
+        "href": "song-builder",
+        "title": "构建与演出",
+        "desc_html": "歌曲构建器、场景（<code>1&ndash;9</code> 热键）、下一首胶囊、歌单与记事本。"
+      },
+      {
+        "href": "web-remote",
+        "title": "遥控与设置",
+        "desc_html": "平板舞台 HUD、设置、路由与资源检查器。"
+      },
+      {
+        "href": "rig-doctor",
+        "title": "设备诊断与引擎",
+        "desc_html": "给生病的配置做诊断与修复、CPU 核心调优，以及自定义扩展。"
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Fanfare 首页</a></li><li><a href=\"blog/\">开发博客</a></li><li>设计：<a href=\"http://html5up.net\">HTML5 UP（仅供阅读）</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare v1.82 录音室现场主控台",
+    "[[IMG_2]]": "Fanfare v1.82 插件管理器 - 自定义 VST3 与 LV2 扫描文件夹、搜索与启用/停用开关",
+    "[[IMG_3]]": "Fanfare v1.82 主控台：清晰可读的窄通道条、E 按钮、VU 表与 FOH WAV 录音器",
+    "[[IMG_4]]": "双路 FOH 与 IEM 推子及 VU 表",
+    "[[IMG_5]]": "通道条 DSP 面板",
+    "[[IMG_6]]": "音域学习钢琴编辑器",
+    "[[IMG_7]]": "CC 映射管理器",
+    "[[IMG_8]]": "VST 窗口的全部 CC 直通栏，与 HALion 7 的学习 CC",
+    "[[IMG_9]]": "MIDI 效果面板",
+    "[[IMG_10]]": "8 垫采样器与波形剪切编辑器",
+    "[[IMG_11]]": "BLEEP-216 16 复音模拟与波表合成器，含 96 个预设",
+    "[[IMG_12]]": "CoplanDX 16 复音 FM 合成器，含 5 种硬件模式、558 个复古预设与算法路由",
+    "[[IMG_13]]": "HotelBar 电钢琴 - Room 73 Rhodes 与 Room 200A Wurlitzer",
+    "[[IMG_14]]": "中场休息音乐双盘 DJ 播放器",
+    "[[IMG_15]]": "最右侧的快照栏，紧邻主 FOH/IEM 表、IEM 节拍轨与急停按钮",
+    "[[IMG_16]]": "Fanfare 平板舞台 HUD，经舞台 Wi-Fi SoftAP 连接",
+    "[[IMG_17]]": "Fanfare 移动触控混音台，带双路 FOH 与 IEM 推子",
+    "[[IMG_18]]": "活动中的 VST3 插件与性能监控"
+  }
+}

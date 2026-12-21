@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Inspektor zasobów i DSP dla paska</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Kliknij odczyt <strong><code>CPU: %</code></strong> lub <strong><code>RAM: MB</code></strong> na górnym pasku telemetrii w dowolnym momencie, aby otworzyć <strong>Inspektor zasobów i DSP Fanfare</strong>. Pokazuje cztery karty podsumowania pamięci/CPU na żywo wzdłuż góry (<em>Zestaw roboczy RAM procesu</em>, <em>Wirtualne obciążenie commit</em>, <em>Całkowite obciążenie DSP w czasie rzeczywistym</em> i <em>Wolny RAM systemowy</em>) oraz tabelę na żywo dla pasków, pokazującą dokładnie, ile procent CPU DSP w czasie rzeczywistym zużywa każdy pasek i Powrót Aux.</p>
+									<p>Jedna osobliwość warta poznania, zanim cię zaniepokoi: <em>Całkowite obciążenie DSP w czasie rzeczywistym</em> to suma obciążenia każdego paska, a ponieważ paski są przetwarzane równolegle, może legalnie przekraczać 100%. Odczyt nagłówka <code>CPU</code> to liczba, która faktycznie przewiduje zaniki dźwięku.</p>
+
+									<blockquote>
+										<span class="use-case-label">Praktyczny przypadek sceniczny</span><br />
+										<strong>Znajdowanie winnej wtyczki przed pierwszym uderzeniem:</strong> Twój miernik CPU nagle skacze do 65%, a masz wczytanych osiem pasków. Zamiast zgadywać, która wtyczka zjada ci procesor na śniadanie, kliknij <code>CPU:</code> na górnym pasku. Od razu zobaczysz, że pasek 2 (Rhodes) używa 1.8% CPU, pasek 3 (B3) używa 3.2% CPU, a pasek 6 ma butikowy syntezator z włączonym „Ultra 16x Oversampling”, który sam zjada 48% CPU. Wycisz pasek 6 albo przełącz jego oversampling na 2x, a CPU od razu spadnie z powrotem do 10%.
+									</blockquote>
+								</div>

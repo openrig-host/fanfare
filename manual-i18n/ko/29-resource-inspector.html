@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. 스트립별 리소스 &amp; DSP 검사기</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>상단 텔레메트리 바의 <strong><code>CPU: %</code></strong> 또는 <strong><code>RAM: MB</code></strong> 표시를 아무 때나 클릭하면 <strong>Fanfare 리소스 &amp; DSP 검사기</strong>가 열립니다. 맨 위에 라이브 요약 카드 4장(<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, <em>Free System RAM</em>)과, 각 스트립과 Aux 리턴이 실시간 DSP CPU를 얼마나 먹고 있는지 정확히 보여주는 스트립별 라이브 표가 표시됩니다.</p>
+									<p>놀라기 전에 알아 둘 특이점: <em>Total Real-Time DSP Load</em>는 모든 스트립 개별 부하의 합인데, 스트립이 병렬로 처리되므로 100%를 넘는 것이 정상입니다. 실제로 드롭아웃을 예측하게 해 주는 숫자는 헤더의 <code>CPU</code> 표시입니다.</p>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>첫 박자 전에 범인 플러그인 찾기:</strong> CPU 메터가 갑자기 65%로 튀는데 스트립 8개를 띄워 놓았다고 해 보죠. 어떤 플러그인이 프로세서를 잡아먹는지 추리 대신 상단 바의 <code>CPU:</code>를 클릭하세요. 즉시 보입니다: Strip 2 (Rhodes)는 CPU 1.8%, Strip 3 (B3)은 3.2%, 그리고 Strip 6에는 “Ultra 16x Oversampling”을 켜 놓은 부티크 신스가 혼자 CPU의 48%를 먹고 있습니다. Strip 6을 뮤트하거나 오버샘플링을 2x로 바꾸면 CPU는 바로 10%로 내려갑니다.
+									</blockquote>
+								</div>

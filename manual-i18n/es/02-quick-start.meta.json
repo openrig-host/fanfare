@@ -1,0 +1,13 @@
+{
+  "chunk": "02-quick-start.html",
+  "id": "quick-start",
+  "lang": "es",
+  "source_sha256": "2b5c4c3a0bc0ecb9a45539b7f6945d5c6544f6c89f780b32f8739bfd1cd42b3e",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:07:18Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

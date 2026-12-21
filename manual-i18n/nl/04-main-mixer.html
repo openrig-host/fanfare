@@ -1,0 +1,59 @@
+								<div class="container">
+									<h3>4. Hoofdconsole, menubalk &amp; Studio-omslag</h3>
+									<span class="image fit">[[IMG_3]]</span>
+									<p>De Studio-werkomgeving van Fanfare omlijst je mixerconsole van 24 strips met bovenaan een smalle <strong>Menu- &amp; Songbalk</strong> (inclusief een <strong><code>Click</code></strong>-popover voor metronoom en tel-in, alleen voor je IEM), een permanente <strong>Setlistbalk bovenaan</strong> direct boven het rack die de volgende song automatisch voorlaadt, een inklapbare <strong>verticale ribbel</strong> links, een vast <strong>Snapshot-rail</strong> helemaal rechts, en een live <strong>telemetrie-voetbalk</strong> met onderaan een <strong><code>Audio resetten</code></strong>-knop met één klik:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Bediening</th>
+													<th>Wat het doet</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Menubalk bovenaan (<code>Bestand</code> &middot; <code>Beeld</code> &middot; <code>Rig</code> &middot; <code>Extra</code> &middot; <code>Help</code>)</strong></td>
+													<td>Geeft directe toegang tot song- &amp; wachtrijbeheer (<code>Bestand &rarr; Nummer bouwen uit strips...</code>, <code>Nummer diagnosticeren &amp; repareren (Rig Doctor)...</code>), <strong><code>Beeld &rarr; Thema</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), schakelaars voor stripbreedte &amp; stage compact, <strong><code>Rig &rarr; Audio- &amp; MIDI-instellingen...</code></strong> / <strong><code>Controllerprofiel...</code></strong> / <strong><code>Engine- &amp; CPU-afstemming...</code></strong>, <code>Extra</code> (<strong><code>Rig doctor...</code></strong>, Optreden-kladblok, Bronneninspector, Tablet Remote, MIDI-monitor en <code>Instellingen...</code>) en <code>Help</code> (<code>F1</code> handleiding, Welkomstscherm, Snelstart).</td>
+												</tr>
+												<tr>
+													<td><strong>Midden-<code>&lt; Song Name &gt;</code>-pil, <code>Next-Up</code>-capsule &amp; podiumklok</strong></td>
+													<td>Toont de actieve song vooraan in het midden, met pijltjes naar de vorige/volgende setliststap (<code>&lt;</code> / <code>&gt;</code>), een klikbare <strong><code>Next-Up</code></strong>-preloadcapsule die de bouwvoortgang van de volgende song op de achtergrond weergeeft en met één klik de volgende song start, plus een live podiumklok pal naast <code>Alles uit</code>, zodat je de sluitingstijd nooit misloopt. Als <code>Beeld &rarr; Schone lei voor dit nummer</code> is aangevinkt, worden bij het laden van deze song eerst alle eerdere plug-ins uitgeladen, in plaats van passende plug-in-instanties tussen nummers te hergebruiken.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Stripbreedte</code> (<code>Beeld</code>-menu)</strong></td>
+													<td><code>Stage compact</code> staat bij het laden standaard op <strong>OFF</strong>, zodat alle 24 strips zichtbaar blijven (terwijl <code>Aux 1 Return</code> en <code>Aux 2 Return</code> keurig ingeklapt beginnen als smalle kolommen van 28px rechts; klik bij een ingeklapte strip op <code>+</code> om uit te klappen). Zet je <code>Beeld &rarr; Stage compact</code> op <strong>AAN</strong>, dan vouwen gedempte strips in tot tabbladen van 28px en klappen alle ongebruikte lege strips samen tot één tegel <strong><code>+ Voeg toe</code></strong> pal naast je laatste actieve strip. Kies een <code>Beeld &rarr; Stripbreedte</code>-preset (of rol het muiswiel over striptitels / houd <code>Shift</code> + muiswiel vast om soepel door brede rigs te pannen).</td>
+												</tr>
+												<tr>
+													<td><strong>Linker Vertical Ribbon (Tool Rail)</strong></td>
+													<td>Een smalle icoonrail langs de linkerrand: de bovenste vijf iconen zetten de lade in de zijbalk om tussen <strong><code>Nummers</code></strong> (en <code>Sets</code>), <strong><code>Strips</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Wachtrij</code></strong> en <strong><code>MIDI-monitor</code></strong> (klik nogmaals op het actieve icoon om de lade te sluiten). Onder de scheidslijn staan directe starters voor <strong>Optreden-kladblok</strong>, <strong>Bronneninspector</strong> en <strong>Tablet Remote</strong>, met onderaan verankerd <strong>Snelstart (<code>?</code>)</strong> en <strong>Instellingen (tandwiel)</strong>.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Gaat door naar de volgende song in je setlist (genegeerd terwijl je in een tekstveld typt).</td>
+												</tr>
+												<tr>
+													<td><strong>Telemetrie-voetbalk onderaan (<code>AUDIO</code> &middot; <code>Audio resetten</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Een live interactieve statusbalk in vaste-breedte-lettertype langs de onderkant. Toont je actieve audiodriver, samplerate en buffergrootte (klik om de audio- &amp; MIDI-instellingen te openen), direct gevolgd door een <strong><code>Audio resetten</code></strong>-knop met één klik die de ASIO-driver keurig afsluit en heropent (~1s, met 80&nbsp;ms insteltijd voor het USB-endpunt) als een USB-interface halverwege een optreden stilletjes de audio-uitgang laat vallen terwijl MIDI gewoon doorloopt. <code>CPU</code> is het realtime-budget voor de audio-callbacks (kleurt amber boven 70% en rood boven 90%): hover over <code>CPU</code> voor de actuele en de piektemperatuur van je CPU-package dit optreden (in &deg;C), of klik op <code>CPU</code> / <code>RAM</code> om de Bronneninspector per strip te openen. <code>LAT</code> toont de round-trip audiolatency met drempelkleuren (of <code>RECONNECT...</code> als je USB-kabel is weggerukt). <code>XRUNS</code> leest <code>gap/stall</code>: klik op <code>XRUNS</code> wanneer je wilt om de teller op nul te zetten en het storingenlogboek met tijdstempels te openen.</td>
+												</tr>
+												<tr>
+													<td><strong>Badge thermiek- &amp; klokbewaking</strong></td>
+													<td>Blijft helemaal verborgen zolang je laptop gezond is. Zodra hete podiumverlichting, geblokkeerde roosters onderin of een USB-C-adapter met te weinig watt ervoor zorgt dat Windows of het moederbordfirmware de CPU-klokken onder de basisfrequentie terugzet (of thermische afknijping via PROCHOT activeert), verschijnt er een amber/rode waarschuwingbadge onderaan in de telemetrie naast <code>XRUNS</code> (en op de Tablet Stage HUD). Klik erop voor de actuele effectieve MHz, de temperatuur van je CPU-package, de exacte reden van de afknijping en een snelle checklist voor koeling op het podium.</td>
+												</tr>
+												<tr>
+													<td><strong>Mijlpaal-updatecontrole (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Draait één keer bij het opstarten op een achtergrondthread met de laagste prioriteit (na 2 seconden insteltijd, zodat de ASIO-initialisatie nul concurrentie heeft, met een strakke tijdslimiet van 3 seconden die stil faalt op een offline netwerk of op podium-Wi-Fi via een hotspot). Hij toont nooit pop-ups en negeert kleine puntupdates expres: pas wanneer er op GitHub een nieuwe hoofd- of mijlpaalrelease verschijnt, duikt er een rustige <code>UPDATE vX.Y</code>-pil naast de podiumklok bovenaan op (plus <code>Help &rarr; Get the new release...</code>).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Alles uit</code> (rode knop rechtsboven, of <code>P</code>-toets)</strong></td>
+													<td>De noodknop van het podium. Zendt MIDI-CC 123 (alle noten uit), CC 120 (alle geluid uit), CC 121 (alle controllers resetten) en CC 64 (sustainpedaal loslaten) over alle 16 MIDI-kanalen, inclusief externe MIDI-OUT-hardwaresynths, en spoelt elke audiobuffer leeg. Dat sustain loslaten verdient een vermelding: een pedaalkabel die half uit zijn jack is getrapt is de meestvoorkomende reden voor "waarom klinkt die noot NOG STEEDS" bij live toetsenwerk.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De vastzittende hoge C in de ballad:</strong> je speelt een ballad zo stil dat je een speld kunt horen vallen. Iemand struikelt over een sustainpedaalkabel, of een vintage synthmodule besluit dat MIDI Note-Off-berichten slechts een beleefde suggestie zijn. Draai los op de enorme rode <code>Alles uit</code>-knop (of tik <code>P</code> op je laptoptoetsenbord). Zelfs als je MIDI-controllers op die strip hebt weggefilterd: Fanfare omzeilt het CC-filter specifiek voor Alles-uit-berichten, zodat elke interne VST en externe hardwaremodule in het rack meteen zijn bek houdt.
+									</blockquote>
+								</div>

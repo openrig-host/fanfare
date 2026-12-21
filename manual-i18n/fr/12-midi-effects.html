@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Effets MIDI : transposition, arpégiateur &amp; harmoniseur</h3>
+									<span class="image fit">[[IMG_9]]</span>
+									<p>Clique sur <code>MIDI</code> sur n'importe quelle tranche pour ouvrir son processeur MIDI temps réel. Tout sur cet écran se passe <em>après</em> le filtre de split de plage de notes de la tranche et <em>avant</em> tes plugins VST (ou le synthé MIDI-OUT externe), ce qui ouvre un nombre absurde de raccourcis de scène :</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Ce qu'il fait &amp; comment ça marche</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transposition (<code>-48</code> à <code>+48 st</code>)</strong></td>
+													<td>Décale les notes entrantes en demi-tons pour <em>cette tranche seulement</em>. Comme il tourne après le split de plage de notes, tes points de split sur le clavier physique ne bougent jamais quand tu transposes un son de deux octaves vers le haut ou dans une autre tonalité.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpégiateur (<code>MARCHE / OFF</code>)</strong></td>
+													<td>Générateur de patterns synchronisé au tempo avec <code>BPM</code> exact (<code>1</code> à <code>999</code> avec flèches de nudge <code>+/-</code> à répétition maintenue), <code>OCT +</code> (<code>0..4</code>), <code>OCT -</code> (<code>0..4</code>), longueur de <code>GATE</code> staccato/legato (<code>0.01..1.0</code>), et quatre moteurs de pattern : <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down) et <code>RND</code> (aléatoire).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaveur (<code>OCTAVES HAUT / DOWN</code>)</strong></td>
+													<td>Empile jusqu'à 3 octaves au-dessus et 3 octaves en dessous de chaque note jouée. Utilise un suivi de notes à compteur de références pour que si ta main joue une note que l'octaveur tient déjà, relâcher une touche n'étouffe pas prématurément l'autre.</td>
+												</tr>
+												<tr>
+													<td><strong>Harmonie de gamme &amp; Chord Trigger (v2.0 Pre)</strong></td>
+													<td>Clique sur <strong><code>CHORD MAP...</code></strong> pour ouvrir l'éditeur visuel d'harmoniseur &amp; de déclenchement d'accords interactif à 4 octaves. Choisis <strong>Harmonie de gamme</strong> (tierces/quintes/sixtes/octaves diatoniques automatiques dans n'importe quelle tonalité &amp; mode), <strong>Chord Trigger personnalisé</strong> (mapper n'importe quelle touche à n'importe quel voicing multi-notes via <strong>Record from Keyboard</strong> live, Quick-Fill triades/7èmes, ou l'import de fichiers de presets <strong>Ripchord <code>.rpc</code></strong> tiers), ou les presets de scène intégrés <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> et <code>PLAY IN C SPLIT</code>. Le suivi de voix à compteur de références garantit zéro note coincée même sur des déclenchements qui se chevauchent.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTER L'HARMONIE VERS</code></strong></td>
+													<td>Envoie les notes d'harmonie/octave générées à travers la console vers une tranche <em>différente</em> tout en gardant ta note fondamentale jouée sur la tranche courante.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 1 &middot; Transposition</span><br />
+										<strong>Jouer tous les morceaux en do (« la tonalité du peuple ! ») :</strong> écoute, personne ne devient claviériste de concert parce qu'il adore lire cinq bémols en ré bémol majeur à 0 h 45, ou parce que le chanteur s'est réveillé avec la gorge irritée et veut descendre « Valerie » d'un demi-ton en mi bémol.<br /><br />
+										Avec la <strong>transposition</strong> par tranche, tu peux régler chaque morceau de ta setlist pour jouer en <strong>do majeur (la tonalité du peuple !)</strong> toute la nuit. Le morceau est en mi bémol ? Règle la transposition à <code>+3 st</code> et martèle les touches blanches. Le morceau est en si ? Règle-la à <code>-1 st</code>. Le public s'en fiche ! (Même si le bassiste qui regarde tes mains pour connaître le prochain accord va être complètement perdu.)<br /><br />
+										<strong>Bonus split-board :</strong> quand tu découpes un clavier 88 touches en quatre petites zones, ta section de cuivres en haut à droite finit par vivre dans le registre piccolo où les trompettes ressemblent à des moustiques en colère. Descends la transposition de cette tranche à <code>-24 st</code> (deux octaves en dessous), et jouer l'octave du haut de ton clavier déclenche des cuivres baryton et ténor riches qui font trembler la poitrine, droit dans leur zone idéale.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 2 &middot; Arpégiateur</span><br />
+										<strong>« Hungry Like the Wolf » &amp; bulles de synthé 80s à un doigt :</strong> essayer de jouer à la main la percolation incessante de doubles croches du Roland Jupiter-8 de Nick Rhodes sur « Hungry Like the Wolf » pendant quatre minutes d'affilée tout en plaçant les stabs de cuivres du refrain et les strings de synthé, c'est la recette du canal carpien.<br /><br />
+										À la place, isole une seule touche du bas de ton clavier (disons <code>C2</code>) comme zone de tranche à part, mets l'<strong>arpégiateur</strong> sur <code>MARCHE</code>, règle le <code>BPM</code> à <code>127.0</code>, mets Pattern sur <code>RND</code> (ou <code>U/D</code>) avec <code>OCT +: 2</code> et un <code>GATE</code> serré et rebondissant autour de <code>0.35</code>. Maintiens un doigt dans le coin du bas (ou tape une pédale de sustain) et la bulle de synthé Rio 1982 classique se verrouille toute la nuit pendant que tes deux mains restent libres pour le reste de l'arrangement. La même astuce marche pour « Baba O'Riley », « Save a Prayer », les nappes de synthé de Stranger Things, ou pour transformer un pad de strings statique en chop disco rythmique.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 3 &middot; Octaveur &amp; harmoniseur</span><br />
+										<strong>Cuivres monstrueux 3 octaves &amp; « Africa » à une main :</strong> besoin d'un stab de cuivres massif façon Earth, Wind &amp; Fire 1970s ou d'un hit d'octaves de piano cinématique sur 6 octaves, mais ta main gauche est occupée à jouer la basse de synthé ? Mets l'<strong>octaveur</strong> sur <code>MARCHE</code> avec <code>OCTAVES HAUT: 1</code> et <code>OCTAVES DOWN: 1</code>. Chaque ligne de cuivres à note unique que tu joues avec deux doigts part automatiquement sur trois octaves à la fois.<br /><br />
+										Pour « Africa » de Toto, active <code>AFRICA: PART 1</code> (ou <code>PLAY IN C SPLIT</code>), règle <strong>Router l'harmonie vers</strong> pour que les voix d'harmonie alimentent ta tranche Marimba/Cuivres sur la tranche 4 pendant que ton synthé principal joue la lead sur la tranche 3, et règle le canal MIDI de la tranche 4 (dans la fenêtre <code>CC</code>) sur <code>Aucun (Routés uniquement)</code>. Soudain, tu sonnes comme quatre musiciens de studio en 1982 avec une seule main droite.
+									</blockquote>
+								</div>

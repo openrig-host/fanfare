@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre: Manual de supervivencia en el escenario (host Windows & macOS VST3 / VST2 / CLAP / LV2 / AU)",
+  "meta_description": "Manual de usuario y guía de supervivencia en el escenario de Fanfare v2.0 Pre para Windows & macOS. Workstation Quadra de 4 partes integrada con Sound Library 2-pack apta para uso comercial (35 presets incluidos), Stage Setups con aliasing de hardware y enrutamiento ASIO, Scale Harmony & Chord Trigger (importación .rpc), órgano Fanfare B3 de 91 ruedas fónicas + doble Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 retornos Aux, y hotplug USB a prueba de bajistas.",
+  "og_title": "Fanfare v2.0 Pre: Manual de supervivencia en el escenario (host Windows & macOS VST3 / VST2 / CLAP / LV2 / AU)",
+  "og_description": "El manual de usuario y la guía de supervivencia en el escenario de Fanfare para Windows: 27 capítulos que cubren el órgano Fanfare B3, el sinte analógico/wavetable BLEEP-216, CoplanDX FM, el Rig Doctor y el ajuste del motor.",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "El manual de supervivencia en el escenario para Windows & macOS",
+  "nav_filter_placeholder": "Filtrar temas (p. ej. Quadra, SF2, NAM, Pedalera, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Workflow por bloques"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Inicio rápido: sonido en diez minutos"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. La lista de emergencia «sin sonido»"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Consola principal & Pánico"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. Hotplug USB (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Canales, trim FOH & IEM"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. DSP de canal, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Pedalera FX de 12 pedales (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Musette de acordeón"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Rangos de notas & splits"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC y tiradores B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpose, arp y acordes/armonía"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Sampler de 8 pads"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216 analógico + wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM & rig 1984"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Órgano Fanfare B3 (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Piano eléctrico HotelBar (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Workstation Quadra (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. Cabina DJ (canal Break DJ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. El Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Escenas (snapshots)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Cola de escenario & precarga"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlists & biblioteca"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Bloc de notas del bolo & acordes"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. HUD de tableta & hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Ajustes & enrutamiento"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups & alias de hardware (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Optimización de motor & CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Inspector de recursos"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (reparación de setup)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Feedback & roll-your-own"
+    }
+  ],
+  "hero": {
+    "title": "Manual de supervivencia en el escenario",
+    "intro_html": "Todo lo que Fanfare puede hacer, y cómo hacerlo - de enchufar al último bis. Veinticuatro capítulos, cero pánico. Si ahora mismo no sale sonido, ve directo a la <a href=\"#no-sound\">lista de emergencia «sin sonido»</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Empieza aquí",
+        "desc_html": "Bloques de construcción, primer sonido en diez minutos y la lista de emergencia."
+      },
+      {
+        "href": "main-mixer",
+        "title": "La consola",
+        "desc_html": "Faders principales, buses FOH &amp; IEM, grabador WAV FOH de 24 bits, Pánico y supervivencia al hotplug USB."
+      },
+      {
+        "href": "strips",
+        "title": "Canales & DSP",
+        "desc_html": "Cadenas de canal, EQ Curve-Link, delay, IR, musette y splits de notas."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "Asignaciones CC, tiradores B3, transpose, arp y octavador."
+      },
+      {
+        "href": "sampler",
+        "title": "Sintes, EP, B3 y breaks",
+        "desc_html": "EP Rhodes &amp; Wurlitzer HotelBar, órgano Fanfare B3 + Leslie 122, BLEEP-216 analógico + wavetable, CoplanDX FM, sampler &amp; break DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Construir & tocar",
+        "desc_html": "Song Builder, escenas (<code>1&ndash;9</code> atajos), cápsula Next-Up, setlists &amp; bloc de notas."
+      },
+      {
+        "href": "web-remote",
+        "title": "Remote & ajustes",
+        "desc_html": "HUD de escenario en tableta, ajustes, enrutamiento y el inspector de recursos."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & motor",
+        "desc_html": "Diagnosticar y reparar setups con problemas, ajuste de núcleos CPU y roll-your-own."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Inicio Fanfare</a></li><li><a href=\"blog/\">Blog de desarrollo</a></li><li>Diseño: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Consola en vivo Studio Fanfare v1.82",
+    "[[IMG_2]]": "Gestor de plugins Fanfare v1.82 - carpetas de escaneo VST3 y LV2 personalizadas, búsqueda y toggles de activar/desactivar",
+    "[[IMG_3]]": "Consola principal Fanfare v1.82 con canales estrechos legibles, botones E, vúmetros y grabador WAV FOH",
+    "[[IMG_4]]": "Faders FOH e IEM emparejados y vúmetros",
+    "[[IMG_5]]": "Panel DSP de canal",
+    "[[IMG_6]]": "Editor de piano para aprendizaje de rango de notas",
+    "[[IMG_7]]": "Gestor de asignaciones CC",
+    "[[IMG_8]]": "Barra Pass All CC de ventana VST con Learn CC de HALion 7",
+    "[[IMG_9]]": "Panel de efectos MIDI",
+    "[[IMG_10]]": "Sampler de 8 pads y editor de splice de forma de onda",
+    "[[IMG_11]]": "Sintetizador analógico y wavetable polifónico de 16 voces BLEEP-216 con 96 presets",
+    "[[IMG_12]]": "Sintetizador FM de 16 voces CoplanDX con 5 modos de hardware, 558 presets vintage y enrutamiento de algoritmos",
+    "[[IMG_13]]": "Piano eléctrico HotelBar - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Reproductor DJ de doble plato Break Music",
+    "[[IMG_15]]": "Riel de snapshots en el extremo derecho junto a los vúmetros Master FOH/IEM, el clic IEM y Pánico",
+    "[[IMG_16]]": "HUD de escenario en tableta Fanfare funcionando por Wi-Fi SoftAP de escenario",
+    "[[IMG_17]]": "Mezclador táctil móvil Fanfare con faders FOH e IEM emparejados",
+    "[[IMG_18]]": "Plugins VST3 activos y monitorización de rendimiento"
+  }
+}

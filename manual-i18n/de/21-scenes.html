@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Snapshot-Leiste (sofortiger Mix- &amp; Routing-Abruf ohne Latenz, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;">[[IMG_15]]</span>
+									<p>Am <strong>rechten Rand</strong> der Konsole sitzt die fest verankerte, einklappbare <strong>Snapshot-Leiste</strong> (<code>SNAPS</code>, 84&nbsp;px breit, per <code>&gt;</code> / <code>&lt;</code> auf einen 22&nbsp;px-Tab einklappbar). Vollständig entkoppelt von der festen Setlist-Leiste oben: Mit Snapshots lädst du alle deine VSTs einmal zu Set-Beginn und wechselst die Sounds mitten im Song augenblicklich - ohne je ein Plugin oder Sample neu zu laden:</p>
+									<ul>
+										<li>Mute-/Unmute-Zustände der Strips (und die Auto-Einklapp-Zustände, wenn <code>STAGE COMPACT</code> an ist)</li>
+										<li>FOH- &amp; IEM-Faderpegel der Strips, Bus-Routing, <code>IEM TRIM</code>-Offsets pro Strip und Aux-Sends</li>
+										<li>Notenbereich-Splits, Transpose-Einstellungen, CC-Zuweisungen pro Strip (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) und MIDI-Kanal-Overrides</li>
+										<li>Strip-DSP-Einstellungen (EQ, Gate, Kompressor, Stereo-/Ping-Pong-/Tape-Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator-, Harmonizer- und Sampler-Zustände</li>
+									</ul>
+									<p><strong>Sicheres Wechseln live (keine versehentlichen Überschreibungen, gehaltene Notes klingen aus):</strong> Klick unten an der Leiste auf <strong><code>+</code></strong>, um dein aktuelles Rack als neuen, farbbaren Snapshot einzufangen, und klick <strong><code>UPD</code></strong> (oder Rechtsklick auf eine Kachel &rarr; <em>Aktuellen Stand übernehmen</em>), nur wenn du einen Snapshot bewusst überschreiben willst - ein live reingezogener Fader macht deinen gespeicherten Snapshot nie kaputt, wenn du weiterschaltest. Beim Wechsel zwischen Snapshots, die nur Mutes, Pegel oder DSP ändern, überspringt Fanfare den globalen MIDI-Panic, damit gehaltene Akkorde und Sustain-Ausklänge sauber weiterklingen (MIDI-Panic feuert nur, wenn sich Tastenbereich, Transpose oder MIDI-Kanal eines Strips geändert haben). Rechtsklick auf eine Snapshot-Kachel zum <strong>Aktuellen Stand übernehmen</strong>, <strong>Umbenennen</strong> (kompakte Bühnen-Labels mit ~8 Zeichen), <strong>Farbe</strong> wählen (9 Bühnenfarben), <strong>MIDI-Trigger zuweisen (Learn)...</strong> oder <strong>Löschen</strong>. Die Laptop-Tasten <strong><code>1</code>&ndash;<code>9</code></strong> rufen direkt die Snapshots 1&ndash;9 auf.</p>
+
+									<blockquote>
+										<span class="use-case-label">Anwendungsfall von der Bühne</span><br />
+										<strong>Klavier in der Strophe &rarr; Synth-Blech im Refrain &rarr; Solo in der Bridge:</strong> Lade niemals zwei separate Songs für Strophe und Refrain desselben Stücks. Piano auf Strip 2, Synth-Brass auf Strip 3, Minimoog-Lead auf Strip 4 - in <em>einem</em> Song. In <strong>Szene 1 („VERSE“)</strong> unmute Strip 2 (Piano) und mute die Strips 3 &amp; 4. Klick auf <code>+ SCENE</code>, benenne sie <strong>„CHORUS“</strong> und unmute Strip 3 (Brass). Klick auf <code>+ SCENE</code>, benenne sie <strong>„SOLO“</strong> und unmute Strip 4 (Moog). Weil alle drei Plugins bereits im RAM desselben Songs liegen, dauert der Wechsel zwischen Strophe, Refrain und Solo <strong>0,0 Millisekunden</strong> - und schneidet je gehaltene Reverb-Ausklänge nie ab.
+									</blockquote>
+								</div>

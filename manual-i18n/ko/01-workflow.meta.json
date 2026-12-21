@@ -1,0 +1,13 @@
+{
+  "chunk": "01-workflow.html",
+  "id": "workflow",
+  "lang": "ko",
+  "source_sha256": "24c103498cf968855e4a3783550086a591573d76f6b7f0bd172be9c47efc53a7",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T15:17:14Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

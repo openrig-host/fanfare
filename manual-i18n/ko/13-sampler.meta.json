@@ -1,0 +1,13 @@
+{
+  "chunk": "13-sampler.html",
+  "id": "sampler",
+  "lang": "ko",
+  "source_sha256": "ec0e165e1910c4bdc64a505edd9be57595ba215f16819b01177c639d4a77ef38",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T15:30:29Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

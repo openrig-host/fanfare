@@ -1,0 +1,13 @@
+{
+  "chunk": "11-cc-assignments.html",
+  "id": "cc-assignments",
+  "lang": "de",
+  "source_sha256": "2ad4ee650cb44cf3ce048f15723c253745975947816b4f33eb93cf6a5daeca0a",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:38:35Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "chunk": "05-usb-hotplug.html",
+  "id": "usb-hotplug",
+  "lang": "pl",
+  "source_sha256": "edd2419cac858adfd4ad88df8657eb225f7b0146c75d247f65758df2e17db279",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:42:37Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

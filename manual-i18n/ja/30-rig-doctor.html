@@ -1,0 +1,24 @@
+								<div class="container">
+									<h3>23. リグドクター: 絶不調セットアップの診断 &amp; リハビリ</h3>
+									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフックしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
+									<ul>
+										<li><strong>開き方:</strong> 左の <strong><code>ソング</code></strong> サイドバーで対象ソングを右クリックして <strong><code>診断と修復 (Rig Doctor)...</code></strong>、または <strong><code>ツール &rarr; Rig doctor...</code></strong> (<code>ファイル &rarr; Diagnose &amp; repair song...</code> でもOK)。あるいは Missing / Timed-Out Plugins トーストや Song Load Failed ダイアログ上の <strong><code>診断ツール...</code></strong> ボタンを直接押しても構いません。</li>
+										<li><strong>自動の静的チェック、<code>.bak</code> 差分 &amp; ログフォレンジック:</strong> セットアップを開いた瞬間に、Rig Doctor は JSON スキーマ、Base64 のプラグイン状態ブロブ、ディスク上のインストール済み VST3 パス、外部の WAV/IR/MP3 メディアファイル、セッションロック中のパスを検証します。同階層に <code>&lt;song&gt;.json.bak</code> があれば、全スロットをバックアップと自動で突き合わせ (<code>+NEW vs .bak</code>、<code>REPLACED vs .bak</code>、<code>PATCH EDITED vs .bak</code> をハイライト)、そのソングに関わる最近のスタールやタイムアウトを <code>OpenRig_log.txt</code> から漁ります。テストを実行する前に、犯人にだいたいついてしまうのです。</li>
+										<li><strong>隔離されたドライラン型プラグインテスター (<code>全プラグインをテスト</code> / <code>選択項目をテスト</code>):</strong> 各 VST3 を1つずつ、ライブのソングローダーと完全に同一の STA メッセージスレッド vs MTA ワーカースレッド経路でインスタンス化し、保存済みの Base64 パッチ状態を適用し、無音の <code>prepareToPlay</code> + <code>processBlock</code> チェックを実行し、ロード時間をミリ秒で正確に報告 (<code>PASS (412 ms)</code>) か失敗を分類 (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>) します。RAM を食いまくる Kontakt や Omnisphere のリグを試すときは、先に <em>Unload active live rig before testing</em> をチェックしておきましょう。</li>
+										<li><strong>メスを入れるスロット単位の操作 (巻き添えゼロ):</strong> 各プラグイン行に、非破壊のアクションボタンが4つあります:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> プラグインも保存済みパッチも触らずそのままで。</li>
+												<li><strong><code>オフ</code>:</strong> プラグインとパッチはスロットに置いたまま、<code>enabled = false</code> に。後で手で復活できます。</li>
+												<li><strong><code>リセット</code>:</strong> プラグインはスロットに維持しつつ、破損した Base64 パッチブロブだけを消去。VST3 はファクトリーのイニシャルパッチでクリーンに起動し、スロットのフェーダー、スプリット、CC、シーンはそのまま残ります。</li>
+												<li><strong><code>削除</code>:</strong> チェーンからそのプラグイン項目だけを除去。ストリップ、ミキサーのルーティング、キーレンジ、CC バインディング、すべてのシーンは無傷です。</li>
+											</ul>
+										</li>
+										<li><strong>ワンクリックの復旧ツール:</strong> 重いソングで、古いインスタンスを終了してから組み立て直したいときは <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> をトグル、死んだメディア参照を掃除したいときは <strong><em>Clear missing WAV/IR/MP3 paths</em></strong>、セッション中に一度タイムアウトしたプラグインを再挑戦したいときは <strong><code>スキップ一覧を消去</code></strong>、そして過去スナップショットへのロールバックには <strong><code>.BAK を復元</code></strong> / <strong><code>履歴...</code></strong> を。準備ができたら <strong><code>コピーを保存...</code></strong>、<strong><code>修復して保存</code></strong> (<code>.bak</code> バックアップ書き出しとバージョン履歴スナップショット記録の後、アトミックに保存)、または <strong><code>修復して今すぐ読込</code></strong> を選んでください。</li>
+										<li><strong>コマンドラインの相棒 (<code>tools/rig_doctor.ps1</code>):</strong> Fanfare を開く前にターミナルからソングフォルダーを調査したい派は、<code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> でプラグイン一覧、<code>.bak</code> 差分、ログスキャンを全部出力できます。ファイルへの offline リハビリには <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> を渡します。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>13プラグイン構成のバンドセットアップを45秒で再起動:</strong> リハで <em>Last Waltz</em> をクリックしたら、読み込みが途中でフリーズ。サイドバーのソングを右クリック → <code>診断と修復 (Rig Doctor)...</code>。フォレンジックレポートは即座に <code>+NEW vs .bak &rarr; Strip 16: Raum</code> を指し示し (<code>全プラグインをテスト</code> が <code>Strip 7: PATCH FAULT</code> を弾く場合も)、その行だけ <code>リセット</code> (または <code>削除</code>) クリック → <strong><code>修復して今すぐ読込</code></strong> で、24本のストリップもスプリットもシーンも、再構築ゼロでそのままコンソールに載ります。
+									</blockquote>
+								</div>

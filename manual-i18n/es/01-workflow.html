@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									[[IMG_1]]
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Bienvenido a Fanfare. No entres en pánico.</h2>
+										<p>1. El workflow por bloques: Canales &rarr; Canciones &rarr; Escenas &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Por qué existe Fanfare</span><br />
+										Fanfare se creó originalmente para un público de una sola persona: su autor, construido directamente alrededor de sus bolos en grupos de folk-rock y versiones del este de Canadá. Su viejo y fiel host VST de Windows, <strong>Brainspawn Forte</strong>, se descatalogó hace casi una década, y era demasiado tacaño para comprarse un Mac solo para usar Apple MainStage. Así que construyó Fanfare para llenar el vacío.
+									</blockquote>
+									<p>Si has hecho clic en un botón <code>Ayuda</code> (o <code>Ayuda &rarr; User manual...</code>) durante el soundcheck porque no sale sonido y el batería ya está contando, respira hondo. El capítulo que realmente necesitas es <a href="#no-sound">La lista de emergencia «sin sonido»</a> (capítulo 3). Fanfare se construyó para un solo trabajo: llevar a los teclistas a superar un bolo en directo sin un solo corte, nota atascada o cambio de canción fallido. Sin cables de patch virtuales y sin grafos de nodos espagueti que exigen un título de ingeniería eléctrica a las 23:30 en un bar a oscuras.</p>
+									<p>La mayoría de los hosts de plugins te obligan a reconstruir todo tu universo desde cero para cada canción, o a meter 60 plugins en un solo archivo gigante hasta que tu portátil huela a tostadora. Fanfare usa una jerarquía estricta de cuatro niveles donde construyes tus instrumentos favoritos una sola vez y los encajas como piezas de LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Nivel 1: Tira (<code>.orstrip</code>)</h4>
+											<p><strong>El ladrillo.</strong> Una sola tira de canal con hasta 3 plugins VST3 apilados, EQ de 10 bandas, compresor, delay estéreo/ping-pong/cinta, trim IEM por tira, split de notas y mapeos MIDI CC (como los tiradores de tu B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Nivel 2: Canción (<code>.json</code>)</h4>
+											<p><strong>El arreglo.</strong> Un rack de mezclador completo de 24 tiras montado para una canción concreta, más efectos Master FOH/IEM y grids de acordes propios de la canción.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Nivel 3: Escena</h4>
+											<p><strong>El snapshot.</strong> Snapshots instantáneos de latencia cero <em>dentro</em> de una canción que conmutan muteos de tiras, niveles de faders, rangos de notas y arpegiadores entre Verso, Estribillo y Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Nivel 4: Setlist (<code>.orset</code>)</h4>
+											<p><strong>El show.</strong> Tu lista ordenada de canciones para el bolo de esta noche, con precarga automática en segundo plano de la siguiente canción mientras tocas la actual.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso práctico en el escenario</span><br />
+										<strong>¿Por qué construir primero los ladrillos?</strong> Supón que pasas el martes por la tarde ajustando la tira definitiva de Hammond B3 + Leslie, con los nueve tiradores mapeados a los sliders de tu controlador, pedal de expresión en CC 11 y un filtro paso-alto para no pisar las frecuencias del bajista. Guarda esa tira una vez como <code>Dirty B3.orstrip</code>.<br /><br />
+										Ahora, cuando tu grupo añade tres nuevos temas de classic rock el viernes por la tarde, no remapeas ni un solo potenciómetro. Abres <strong>BUILD SONG</strong>, marcas la casilla junto a <code>Dirty B3</code>, marcas <code>70s Rhodes</code>, marcas <code>Oberheim Brass</code>, escribes el título de la canción y pulsas <strong>CREAR Y CARGAR CANCIÓN</strong>. Estás listo para el bolo en doce segundos.
+									</blockquote>
+								</div>

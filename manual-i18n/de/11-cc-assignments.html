@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC-Zuweisungen &amp; B3-Inverse-Zugregister</h3>
+									<span class="image fit">[[IMG_7]]</span>
+									<p>Klick auf die <code>CC</code>-Taste an einem beliebigen Strip (oder halte dort die FOH-/IEM-/Mute-Buttons lange gedrückt), um den <strong>CC Assignment Manager</strong> zu öffnen. Fanfare filtert ungemappte MIDI-CCs mit Absicht raus (außer <strong>CC 1 Mod Wheel</strong> und <strong>CC 64 Sustain</strong>), damit nicht schon eine versehentliche Berührung eines Drehreglers dir mitten im Solo den Synth verstimmt. Rein dürfen nur CC 1, CC 64 und die CCs, die du selbst gemappt oder durchgeschleift hast.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Funktion</th>
+													<th>So funktioniert es</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controller-Profil (<code>Profile</code> / <code>Ändern...</code> oder <code>Rig &rarr; Controller-Profil...</code>)</strong></td>
+													<td>Definiere die CCs der Drehregler, Slider und Tasten deines Hardware-Keyboards <em>einmalig</em> (global gespeichert in <code>%APPDATA%\Fanfare\controller_profile.json</code>, vorbelegt mit Yamaha-CK88-Defaults). Klick auf <code>Ändern...</code>, um dein Hardware-Map anzupassen, oder klick im CC-Fenster eines Strips auf <code>Profile</code>, um die Standard-Passthrough-CCs deines Controllers mit einem Klick aufzuladen.</td>
+												</tr>
+												<tr>
+													<td><strong>Strip-Fader- &amp; Mute-CCs</strong></td>
+													<td>Binde Hardware-Slider oder -Tasten direkt an das <code>FOH CC</code>, <code>IEM CC</code> oder den <code>Mute</code>-Schalter dieses Strips, und überschreibe bei Bedarf das <code>MIDI Ch</code> des Strips (<code>Global</code>, <code>Omni</code>, <code>Keine (nur geroutet)</code> oder <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong><code>&gt; CC</code>-Leiste im VST-Fenster &amp; <code>ALLE CC DURCHL.</code> (v1.86)</strong></td>
+													<td>Jedes gehostete VST3-/AU-Plugin-Fenster hat oben eine schmale, einklappbare <code>&gt; CC</code>-Leiste (startet auf 16 px eingeklappt). Klappe sie auf und schalte dort <strong><code>ALLE CC DURCHL.</code></strong> ein, damit das Plugin vorübergehend alle eingehenden CCs (0&ndash;127) für sein internes MIDI Learn bekommt, oder klick auf <strong><code>CC-MAP</code></strong>, um direkt in den CC-Zuweisungsdialog dieses Strips zu springen. <code>ALLE CC DURCHL.</code> geht beim Schließen des Plugin-Fensters automatisch wieder aus und stellt deinen CC-Filter her.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>SCHNELL</code> Learn</strong></td>
+													<td>Der schnellste Weg, unterwegs irgendetwas zu mappen: klick auf <code>SCHNELL</code>, wackle an einem Regler in deinem VST-Plugin-Fenster und an einem Fader deines MIDI-Keyboards (Reihenfolge egal). Fanfare verbindet die beiden automatisch.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Richtung umkehren)</strong></td>
+													<td>Kehrt die CC-Polarität um: Ziehst du einen physischen Slider <em>zu dir herunter</em>, steigt der Parameter von <code>Min</code> auf <code>Max</code>; schiebst du ihn <em>von dir weg</em>, fällt er.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (selbsthaltender Toggle-Modus)</strong></td>
+													<td>Macht aus einem nicht einrastenden Fußschalter oder Drum-Pad einen einrastenden Schalter: einmal drücken setzt den Parameter auf <code>Max</code>, noch einmal drücken zurück auf <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Lässt einen CC direkt ins Plugin durch (und belegt ihn bei Bedarf mit einer neuen Nummer). Ein Klick auf <code>Profile</code> wendet alle Passthrough-CCs aus deinem globalen Controller-Profil auf einen Schlag an (etwa Mod Wheel, Expression, Sustain, Sostenuto und Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Legt fest, dass ein CC-Taster zwischen zwei geladenen Plugins des Strips umschaltet, welches die MIDI-Noten empfängt. Beide bleiben warm, damit gehaltene Noten ganz natürlich ausklingen und nicht abgewürgt werden.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI-Eingang pro Strip &amp; <code>Sustain (CC64) von jeder Tastatur annehmen</code></strong></td>
+													<td>Öffne die Schublade <strong>Channel Setup</strong> des Strips (<code>...</code> &rarr; <code>Channel Setup</code>) und wähle, ob der Strip auf <code>Alle MIDI-Eingänge</code> lauscht oder nur auf bestimmte Tastaturen. Standardmäßig folgt Sustain (CC 64) der zugewiesenen Tastatur bzw. den zugewiesenen Tastaturen des Strips, damit Pedal-Klavier im Untermanual nicht das Synth-Lead im Obermanual verschmiert. Hak <strong><code>Sustain (CC64) von jeder Tastatur annehmen</code></strong> bei einem Pad- oder Streicher-Strip im Obermanual an, wenn du nur ein Sustain-Pedal am Untermanual anschließt und es oben trotzdem Noten halten soll (Noten bleiben pro Tastatur strikt getrennt). Wenn mehrere Sustain-Pedals denselben Strip füttern, verknüpft Fanfare sie per ODER, damit kein Akkord abgeworfen wird, nur weil du einen Fuß vom Pedal nimmst.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Anwendungsfall von der Bühne</span><br />
+										<strong>Alle Register ziehen (wörtlich genommen):</strong> Warum gibt es den <strong><code>INV</code></strong>-Button (Invertieren)? Wegen der Hammond-B3-Zugregister.<br /><br />
+										Auf einem normalen MIDI-Controller sendet ein Slider, den du <em>von dir weg</em> schiebst, <code>127</code> (Maximum); ziehst du ihn <em>zu dir her</em>, sendet er <code>0</code> (Minimum). Bei einer echten Hammond-Orgel ist es exakt umgekehrt: reinschieben (von dir weg) heißt <code>0</code> (still), und <strong>herausziehen zu dir</strong> bringt die Orgel auf <code>8</code> (volle Lautstärke) zum Brüllen. Daher stammt der Ausdruck <em>„pulling out all the stops“</em>.<br /><br />
+										Wenn du deine 9 MIDI-Slider ohne <code>INV</code> auf ein B3-Plugin mappst, spielt dein Muskelgedächtnis die ganze Nacht rückwärts: Du ziehst im großen Gospel-Chorus die Slider zu dir, und die Orgel verschwindet sang- und klanglos. Setze <strong><code>INV</code></strong> bei deinen 9 Zugregister-Mappings: Wenn du dann die physischen Slider zu dir herunterziehst, fahren die virtuellen Zugregister heraus - genau so, wie Laurens Hammond es sich 1935 gedacht hat.<br /><br />
+										<strong>Bonus-Anwendungsfall (Leslie-Speed-Fußschalter):</strong> Hast du einen nicht einrastenden Fußschalter oder eine Controller-Taste, die nur <code>127</code> sendet, solange dein Fuß aktiv draufsteht? Schalte <strong><code>TOG</code></strong> bei deinem Leslie-Fast/Slow-Mapping ein, dann rastet ein Tipp auf den Schalter den Rotor auf Fast ein, und ein weiterer Tipp fällt ihn zurück auf Slow.
+									</blockquote>
+								</div>

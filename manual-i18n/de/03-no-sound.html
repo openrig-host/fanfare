@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. Notfall-Checkliste „Kein Ton“</h3>
+									<p>Es kommt nichts raus und der Drummer zählt den Einsatz. Arbeite diese Liste von oben durch - sie ist danach sortiert, wie oft ein Punkt tatsächlich der Übeltäter war, und Platz eins ist peinlich häufig.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Prüfen</th>
+													<th>Die Lösung</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Ist der Strip stummgeschaltet?</strong></td>
+													<td>Beim Laden eines Songs sind sicherheitshalber alle Strips stumm (damit nichts aus den Boxen ballert), und ein Szenenwechsel kann ihn seitdem wieder stumm gelegt haben. Mute aufheben und weiter.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Stehen die Fader oben?</strong></td>
+													<td>Goldener <code>FOH</code>-Fader für den Saal, türkiser <code>IEM</code>-Fader für deine Ohren. Lies auch das Routing-Dropdown unten am Strip: Wenn dort <code>Direct: Out 3+4</code> steht, deine Boxen aber an Ausgang 1+2 hängen, spielt dein Piano in ein leeres Zimmer.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI-Kanal stimmt nicht.</strong></td>
+													<td>Dein Keyboard sendet auf einem Kanal, der Strip lauscht auf einem anderen. Öffne das <code>CC</code>-Fenster des Strips und stell <code>MIDI Ch</code> testweise auf <code>Omni</code>. Kommt Sound? Dann war es der Kanal; stell ihn danach richtig ein.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Notenbereich geschrumpft.</strong></td>
+													<td>Klick auf den Range-Button am Strip. Wenn die markierte Zone nur ein schmaler Streifen der Tastatur ist, drück <code>RESET</code> für den vollen Bereich.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Falsches Audiogerät oder falsche Kanäle.</strong></td>
+													<td>Öffne <code>AUDIO SETTINGS</code> über das Zahnrad-Symbol: Der richtige ASIO-Treiber muss gewählt sein, und die Ausgangskanäle, an denen deine Boxen hängen, müssen tatsächlich aktiviert sein.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Das Plugin hat nicht geladen (oder ein Song hängt).</strong></td>
+													<td>Schau dir die Slots am Strip an: Ein leerer Slot heißt, das Plugin ist fehlgeschlagen oder fehlt. Starte <code>PLUGINS SCANNEN</code> und lade neu - oder klick <code>RIG DOCTOR...</code> auf dem Warnbanner (oder <code>Werkzeuge &rarr; Rig doctor...</code>, <a href="#rig-doctor">Kapitel 23</a>), um ein kaputtes Patch oder ein hängendes Plugin einzugrenzen und zu reparieren.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Trotzdem <code>PANIC</code> drücken.</strong></td>
+													<td>Hängende Noten, festgeklebtes Sustain, blockierte Controller: Ein Druck auf <code>PANIC</code> (oder <code>P</code>) fegt alle 16 Kanäle leer und gibt dir eine saubere Ausgangslage.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Die 23:30-Uhr-Version</span><br />
+										<strong>Mute. Fader. Kanal. Range. Gerät. Slot. Panic.</strong> Sieben Checks, dreißig Sekunden, und so gut wie immer ist es einer der ersten drei. Wenn alle sieben sauber durchgehen, schau nach, ob die PA-Boxen eingeschaltet sind. Das ist schon besseren Leuten passiert als dir.
+									</blockquote>
+								</div>

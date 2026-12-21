@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Inspecteur de ressources &amp; DSP par tranche</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Clique sur l'affichage <strong><code>CPU : %</code></strong> ou <strong><code>RAM: MB</code></strong> dans la barre de télémétrie du haut à tout moment pour ouvrir l'<strong>inspecteur de ressources &amp; DSP</strong> de Fanfare. Il affiche quatre cartes de synthèse mémoire/CPU live en haut (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> et <em>Free System RAM</em>) et un tableau live par tranche montrant exactement quel pourcentage de CPU DSP temps réel chaque tranche et retour Aux consomme.</p>
+									<p>Une particularité à connaître avant que ça ne t'alarme : <em>Total Real-Time DSP Load</em> est la somme des charges individuelles de chaque tranche, et comme les tranches sont traitées en parallèle, elle peut légitimement dépasser 100 %. L'affichage <code>CPU</code> de l'en-tête est le chiffre qui prédit vraiment les dropouts.</p>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Trouver le plugin coupable avant le downbeat :</strong> ton VU-mètre CPU saute soudain à 65 % et tu as huit tranches chargées. Au lieu de deviner quel plugin dévore ton processeur, clique sur <code>CPU :</code> dans la barre du haut. Tu verras aussitôt que la tranche 2 (Rhodes) utilise 1.8 % CPU, que la tranche 3 (B3) utilise 3.2 % CPU, et que la tranche 6 a un synthé boutique avec « Ultra 16x Oversampling » activé qui mange 48 % CPU à lui tout seul. Mute la tranche 6 ou passe son oversampling à 2x, et ton CPU redescend aussitôt à 10 %.
+									</blockquote>
+								</div>

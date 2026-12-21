@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC 매핑 &amp; B3 인버스 드로바</h3>
+									<span class="image fit">[[IMG_7]]</span>
+									<p>아무 스트립이든 <code>CC</code> 버튼을 클릭하면 (또는 그 스트립의 FOH/IEM/뮤트 컨트롤을 길게 누르면) <strong>CC 매핑 관리자</strong>가 열립니다. Fanfare는 매핑되지 않은 MIDI CC를 일부러 기본으로 걸러냅니다 (<strong>CC 1 모드 휠</strong>과 <strong>CC 64 서스테인</strong> 제외). 솔로 도중에 컨트롤러 노브를 살짝 스친 것만으로 신스 음정이 꼬이는 걸 막으려는 조치죠. 들어올 수 있는 건 CC 1, CC 64, 그리고 당신이 매핑하거나 패스스루로 지정한 CC뿐입니다.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>기능</th>
+													<th>동작 방식</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>컨트롤러 프로필 (<code>Profile</code> / <code>편집...</code> 또는 <code>리그 &rarr; 컨트롤러 프로필...</code>)</strong></td>
+													<td>물리 키보드의 노브, 슬라이더, 버튼이 보내는 CC를 <em>한 번만</em> 정의해두면 됩니다 (전역 저장 위치 <code>%APPDATA%\Fanfare\controller_profile.json</code>, Yamaha CK88 기본값이 미리 채워져 있어요). <code>편집...</code>를 눌러 하드웨어 맵을 직접 고치거나, 아무 스트립의 CC 창에서 <code>Profile</code>을 누르면 컨트롤러의 표준 패스스루 CC가 클릭 한 번으로 적용됩니다.</td>
+												</tr>
+												<tr>
+													<td><strong>스트립 페이더 &amp; 뮤트 CC</strong></td>
+													<td>하드웨어 슬라이더나 버튼을 이 스트립의 <code>FOH CC</code>, <code>IEM CC</code>, <code>뮤트</code> 토글에 직접 바인딩하고, 스트립의 <code>MIDI Ch</code>도 덮어쓸 수 있습니다 (<code>전역</code>, <code>옴니</code>, <code>없음 (라우팅된 것만)</code>, 또는 <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST 창 <code>&gt; CC</code> 바 &amp; <code>모든 CC 패스</code> (v1.86)</strong></td>
+													<td>호스팅되는 모든 VST3/AU 플러그인 창 상단에는 접었다 펼 수 있는 슬림한 <code>&gt; CC</code> 바가 달려 있습니다 (처음엔 16px로 접힌 상태). 펼친 뒤 <strong><code>모든 CC 패스</code></strong>를 켜면 플러그인이 자체 MIDI 학습을 위해 들어오는 CC 전체(0&ndash;127)를 임시로 받을 수 있고, <strong><code>CC 매핑</code></strong>을 누르면 이 스트립의 CC 매핑 대화상자로 바로 이동합니다. 플러그인 창을 닫으면 <code>모든 CC 패스</code>가 자동으로 꺼지고 CC 필터가 원상태로 복원됩니다.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>퀵 학습</code></strong></td>
+													<td>현장에서 무언가를 매핑하는 가장 빠른 길: <code>퀵 학습</code>을 누르고 VST 플러그인 창에서 노브를, MIDI 키보드에서 페이더를 이리저리 흔들어 보세요 (순서는 상관없습니다). Fanfare가 둘을 자동으로 이어붙여줍니다.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (방향 반전)</strong></td>
+													<td>CC 극성을 뒤집어줍니다. 물리 슬라이더를 <em>몸쪽으로 아래로 당기면</em> 파라미터가 <code>Min</code>에서 <code>최대화</code>까지 올라가고, <em>멀리 위로 밀면</em> 내려갑니다.</td>
+												</tr>
+												<tr>
+													<td><strong><code>토글</code> (래칭 토글 모드)</strong></td>
+													<td>순간 접점 방식의 풋스위치나 드럼 패드를 래칭 스위치로 바꿔줍니다: 한 번 누르면 파라미터가 <code>최대화</code>로 넘어가고, 다시 누르면 <code>Min</code>으로 되돌아옵니다.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>CC를 플러그인 안으로 곧장 통과시키고, 원하면 번호도 재매핑할 수 있습니다. <code>Profile</code>을 누르면 전역 컨트롤러 프로필에 정의된 패스스루 CC 모음 (모드 휠, 익스프레션, 서스테인, 소스테네토, 소프트 페달 등)이 클릭 한 번으로 적용됩니다.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>CC 버튼 하나로, 스트립에 얹힌 두 플러그인 중 MIDI 노트를 받을 쪽을 번갈아 고르게 합니다. 두 플러그인 모두 언로드 없이 살아 있는 상태로 유지되므로, 누르고 있던 음이 뚝 끊기지 않고 자연스럽게 감쇠됩니다.</td>
+												</tr>
+												<tr>
+													<td><strong>스트립별 MIDI 입력 &amp; <code>모든 키보드 CC64 서스테인 허용</code></strong></td>
+													<td>스트립의 <strong>Channel Setup</strong> 드로어 (<code>...</code> &rarr; <code>Channel Setup</code>)를 열면 이 스트립이 <code>전체 MIDI 입력</code>을 듣을지 특정 키보드만 듣을지 고를 수 있습니다. 기본값에서 서스테인(CC 64)은 스트립에 배정된 키보드만 따릅니다. 아랫건반 피아노에 밟은 페달이 윗건반 신스 리드를 번지게 하지 않으려는 거죠. 아랫건반에 서스테인 페달 하나만 꽂았는데 윗건반 음까지 홀드하고 싶다면, 윗건반용 패드나 스트링 스트립에서 <strong><code>모든 키보드 CC64 서스테인 허용</code></strong>을 체크하세요 (노트는 여전히 키보드별로 철저히 격리됩니다). 여러 서스테인 페달이 같은 스트립으로 들어오면 Fanfare가 OR로 합쳐주므로, 한 페달을 떼어내도 다른 페달로 받친 코드가 꺼지는 일은 없습니다.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>스톱을 전부 뽑아보기 (말 그대로):</strong> 왜 <strong><code>INV</code> (반전)</strong> 버튼이 존재할까요? Hammond B3 드로바 때문입니다.<br /><br />
+										일반 MIDI 컨트롤러에서는 슬라이더를 <em>멀리 밀면</em> <code>127</code> (최대), <em>몸쪽으로 당기면</em> <code>0</code> (최소)이 나갑니다. 진짜 Hammond 오르간에서는 드로바가 정반대로 작동해요: 밀어 넣으면(멀리) <code>0</code> (무음)이고, <strong>몸쪽으로 뽑아내야</strong> 오르간이 <code>8</code> (최대 음량)로 포효하죠. 그래서 <em>"pulling out all the stops."</em>이라는 말이 생겼습니다.<br /><br />
+										9개의 MIDI 슬라이더를 B3 플러그인에 매핑하면서 <code>INV</code>를 빼먹으면, 하룻밤 내내 근육 기억이 완전히 거꾸로 싸웁니다: 대형 가스펠 코러스를 위해 슬라이더를 몸쪽으로 당기면 오르간은 연기처럼 사라지거든요. 9개 드로바 매핑에서 <strong><code>INV</code></strong>를 켜두면, 물리 슬라이더를 아래로 당길 때 가상 드로바도 밖으로 뽑혀나갑니다. 1935년 Laurens Hammond가 의도한 그대로요.<br /><br />
+										<strong>보너스 사례 (Leslie 속도 풋스위치):</strong> 발로 밟고 있는 동안에만 <code>127</code>을 보내는 순간 접점 방식의 풋스위치나 컨트롤 버튼이 있나요? Leslie 고속/저속 매핑에 <strong><code>토글</code></strong>을 켜보세요. 스위치를 한 번 탭할 때 로터가 고속에 래칭되고, 다시 탭하면 저속으로 돌아갑니다.
+									</blockquote>
+								</div>

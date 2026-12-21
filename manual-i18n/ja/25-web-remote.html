@@ -1,0 +1,25 @@
+								<div class="container">
+									<h3>19. タブレットステージHUD &amp; Wi-Fi SoftAP ホットスポット</h3>
+									<span class="image fit">[[IMG_16]]</span>
+									<p><strong><code>ツール &rarr; タブレットリモート...</code></strong> を開く (または左のバーティカルリボンにある <strong>Wi-Fi アイコン</strong>をクリック) と、<strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong> が起動します。Fanfare はポート <code>8080</code> に高速な HTTP + WebSocket サーバーを内蔵しており、iPad でも Android タブレットでもスマホでも、インストール不要でタッチ式のステージコンパニオンに早変わりします:</p>
+									<ul>
+										<li><strong>左カラム (ステージ Wi-Fi SoftAP):</strong> 観客200人がスポーツ中継をストリーミングしている会場 Wi-Fi («Free_Bar_WiFi» とか) を信用してはいけません。<code>ステージホットスポットを開始</code> をクリックすると、ノートPCの Wi-Fi カードから直接、専用プライベート Wi-Fi ネットワークが立ち上がります。タブレットのカメラで上の QR コードをスキャンすれば接続完了です。</li>
+										<li><strong>右カラム (タブレット・ステージコンパニオン):</strong> 下の QR コードをスキャン (または表示されている <code>http://...</code> URL を開く) すると、タブレットのブラウザに5タブ構成のステージHUDが表示されます:
+											<ol>
+												<li><strong>STAGE HUD:</strong> 巨大な 前へ/次へ ボタン、緑のプリロードインジケーター付きセットリストストリップ、稼働中のインストゥルメント一覧、<strong>88鍵ビジュアルゾーンマップ</strong>、コードチャートのクイックプレビュー、ライブ表示のセグメント式ステレオLED FOH/IEM VUメーター。</li>
+												<li><strong>SONGS:</strong> ソングライブラリ全体を色分け表示したタッチグリッド。タグ絞り込みも即時 (<code>PIANO</code>、<code>B3 ORGAN</code>、<code>SYNTH / PAD</code>、<code>BRASS / HORNS</code>、<code>お気に入り</code>)。</li>
+												<li><strong>GIG NOTEPAD:</strong> 全画面のライブ・コードチャート &amp; 歌詞ビューワー/エディター。デスクトップのノートパッドと WebSocket で双方向リアルタイム同期。</li>
+												<li><strong>TOUCH MIXER:</strong> マルチタッチのFOHフェーダー、ストリップごとのIEMトリムフェーダー (FOH 基準で <code>0.00x</code>〜<code>2.00x</code>、<code>1.00x</code> はユニティ)、ミュートボタン、マスターフェーダー。</li>
+												<li><strong>BREAK / DJ:</strong> ブレイクDJストリップのデュアルデッキプレイヤーの遠隔操作。YouTube MP3 グラバーまで使えます。</li>
+											</ol>
+										</li>
+										<li><strong>本番仕様のかたいコントロール:</strong> HUD ヘッダーには、日差しの強い屋外フェスステージ用にワンタップの <strong><code>BRIGHT</code> / <code>DARK</code></strong> スキン切替、リンクが健全かどうか常に分かるライブの <strong><code>WS: ms</code></strong> WebSocket レイテンシー表示、そしてバラードの途中で親指が滑っただけでサステインコードが消えないよう、わざとらしい0.7秒の長押しが必要なガード付き <strong><code>PANIC &middot; HOLD</code></strong> ボタンが備わっています。</li>
+										<li><strong>USB テザリングのコツ:</strong> Wi-Fi なしで、有線ならではの干渉に強い信頼性が欲しい? タブレットとPCをUSBケーブルで繋ぎ、タブレット側で<em>USBテザリング</em>を有効にするだけです。</li>
+									</ul>
+									<span class="image fit" style="max-width: 340px; margin: 1.5em auto;">[[IMG_17]]</span>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ステージでノートPCのフタを閉じる:</strong> ファンクの本番のど真ん中で、スタンドの上の光り輝くスプレッドシートを覗き込んでいる姿は、誰にもカッコよく見えません。ノートPCは横のラックバッグに安全にしまっておいて、10インチタブレットを最上段キーボードの譜面台にベルクロで貼り付け、その夜すべて (ソング切替、コードチャート、フェーダーライド、ブレイクミュージック) をタッチスクリーンのHUDで操りましょう。
+									</blockquote>
+								</div>

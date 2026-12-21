@@ -1,0 +1,40 @@
+									<div class="image main" data-position="center">
+										[[IMG_1]]
+									</div>
+									<div class="container">
+										<header class="major">
+											<h2>Selamat Datang di Fanfare. Jangan Panik.</h2>
+											<p>1. Aliran Kerja Blok Binaan: Strip &rarr; Lagu &rarr; Scene &rarr; Setlist</p>
+										</header>
+										<blockquote>
+											<span class="use-case-label">Kenapa Fanfare Wujud</span><br />
+											Fanfare pada asalnya dibina untuk penonton seramai seorang: pengarangnya sendiri, dibina terus daripada pengalaman gig-nya bermain dalam band folk-rock dan cover Kanada bahagian timur. Host VST Windows andalan lamanya, <strong>Brainspawn Forte</strong>, berhenti dibangunkan hampir satu dekad lalu, dan dia terlalu kedekut untuk membeli Mac semata-mata untuk menjalankan Apple MainStage. Jadi, dia bina Fanfare untuk mengisi kekosongan itu.
+										</blockquote>
+										<p>Kalau anda klik butang <code>Help</code> (atau <code>Help &rarr; User manual...</code>) semasa soundcheck kerana tiada satu pun yang berbunyi dan drummer sudah mula mengira, tarik nafas dulu. Bab yang sebenarnya anda cari ialah <a href="#no-sound">Senarai Semak Darurat Tanpa Bunyi</a> (Bab 3). Fanfare dibina untuk satu pekerjaan: memastikan pemain keyboard selamat melalui satu gig live tanpa satu kali pun dropout, nota tersangkut, atau salah tukar lagu. Tanpa kabel patch maya, dan tanpa rajah node spaghetti yang menuntut ijazah kejuruteraan elektrik pukul 11:30 malam di bar yang gelap.</p>
+										<p>Kebanyakan host plugin memaksa anda membina semula seluruh alam semesta dari sifar untuk setiap lagu, atau menyumbat 60 plugin ke dalam satu fail gergasi sehingga laptop anda rasa macam toaster. Fanfare memakai hierarki empat tahap yang ketat: anda membina instrumen kegemaran sekali sahaja, kemudian menyusunnya macam bata LEGO:</p>
+
+										<div class="row">
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 1: Strip (<code>.orstrip</code>)</h4>
+												<p><strong>Blok binaannya.</strong> Satu channel strip dengan maksimum 3 plugin VST3 bertindan, EQ 10 band, compressor, delay stereo/ping-pong/tape, trim IEM setiap strip, split nota, dan pemetaan MIDI CC (seperti drawbar B3 anda).</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 2: Lagu (<code>.json</code>)</h4>
+												<p><strong>Susunannya.</strong> Rak mixer 24 strip lengkap yang dirakit untuk satu lagu tertentu, plus kesan Master FOH/IEM dan chord chart khusus untuk lagu itu.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 3: Scene</h4>
+												<p><strong>Snapshotnya.</strong> Snapshot seketika tanpa latensi <em>di dalam</em> sebuah Lagu yang membalikkan mute strip, level fader, rentang nota, dan arpeggiator antara Verse, Chorus, dan Solo.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 4: Setlist (<code>.orset</code>)</h4>
+												<p><strong>Pentasnya.</strong> Senarai Lagu anda yang sudah tersusun untuk gig malam ini, dengan pramuat automatik di latar belakang untuk Lagu seterusnya sambil anda memainkan Lagu semasa.</p>
+											</div>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Kenapa Bina Bloknya Dulu?</strong> Katakanlah anda menghabiskan petang Selasa untuk menala strip Hammond B3 + Leslie paling padu, lengkap dengan kesemua sembilan drawbar yang dipetakan ke slider controller, pedal ekspresi pada CC 11, dan high-pass filter supaya anda tidak melanggar frekuensi pemain bass. Simpan strip itu sekali sahaja sebagai <code>Dirty B3.orstrip</code>.<br /><br />
+											Kemudian, bila-bila masa band anda menambah tiga lagu classic rock baharu pada petang Jumaat, anda tidak memetakan semula satu knob pun. Anda buka <strong>BUILD SONG</strong>, tandakan kotak di sebelah <code>Dirty B3</code>, tandakan <code>70s Rhodes</code>, tandakan <code>Oberheim Brass</code>, taip tajuk lagunya, dan tekan <strong>BUILD &amp; LOAD SONG</strong>. Dua belas saat kemudian, anda sudah sedia untuk gig.
+										</blockquote>
+									</div>

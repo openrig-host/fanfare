@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Barra degli snapshot (recall di mix e routing istantaneo a latenza zero, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;">[[IMG_15]]</span>
+									<p>Ancorata lungo il <strong>bordo estremo destro</strong> della console c'è la <strong>barra degli snapshot</strong> fissa e pieghevole (<code>SNAP</code>, larga 84&nbsp;px o pieghevole in una tab da 22&nbsp;px tramite <code>&gt;</code> / <code>&lt;</code>). Completamente disaccoppiata dalla barra Setlist superiore permanente, gli snapshot ti lasciano caricare tutti i tuoi VST una volta all'inizio del set e cambiare suoni istantaneamente a metà brano senza mai ricaricare un plugin o un sample:</p>
+									<ul>
+										<li>Stati di mute/unmute delle strip (e stati di auto-compressione quando <code>STAGE COMPACT</code> è attivo)</li>
+										<li>Livelli dei fader FOH e IEM delle strip, routing dei bus, offset <code>IEM TRIM</code> per strip e invii Aux</li>
+										<li>Split dell'estensione note, impostazioni Transpose, assegnazioni CC per strip (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) e override del canale MIDI</li>
+										<li>Impostazioni DSP delle strip (EQ, Gate, compressore, delay stereo/Ping-Pong/tape, Reverb, Chorus, Musette)</li>
+										<li>Stati di Arpeggiatore, Harmonizer e Sampler</li>
+									</ul>
+									<p><strong>Cambio live sicuro (nessuna sovrascrittura accidentale, le note tenute risuonano):</strong> Clicca <strong><code>+</code></strong> in fondo alla barra per catturare il tuo rack attuale come un nuovo snapshot etichettabile per colore, e clicca <strong><code>AGG</code></strong> (o clic destro su una tessera &rarr; <em>Aggiorna da attuale</em>) solo quando vuoi sovrascrivere intencionalmente uno snapshot - spostare un fader live non corrompe mai il tuo snapshot salvato quando cambi. Passando tra snapshot che cambiano solo mute, livelli o DSP, Fanfare salta il panic MIDI globale così gli accordi tenuti e le code di sustain risuonano fluidamente (il panic MIDI scatta solo se cambiano range di tasti, trasposizione o canale MIDI di una strip). Clic destro su qualsiasi tessera snapshot per <strong>Aggiorna da attuale</strong>, <strong>Rinomina</strong> (etichette da palco compatte da ~8 caratteri), scegli un <strong>Colore</strong> (9 colori da palco), <strong>Assegna trigger MIDI (Learn)...</strong> oppure <strong>Elimina</strong>. I tasti del portatile <strong><code>1</code>&ndash;<code>9</code></strong> richiamano direttamente gli snapshot 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Caso pratico sul palco</span><br />
+										<strong>Piano della strofa &rarr; ottoni synth del chorus &rarr; solo del bridge:</strong> Non caricare mai due brani separati per strofa e chorus della stessa canzone. Metti il tuo piano sulla strip 2, i tuoi ottoni synth sulla strip 3 e il tuo lead Minimoog sulla strip 4 dentro <em>un</em> unico brano. In <strong>Scena 1 ("VERSE")</strong>, smuta la strip 2 (piano) e muta le strip 3 e 4. Clicca <code>+ SCENE</code>, rinominala <strong>"CHORUS"</strong> e smuta la strip 3 (ottoni). Clicca <code>+ SCENE</code>, rinominala <strong>"SOLO"</strong> e smuta la strip 4 (Moog). Poiché tutti e tre i plugin sono già seduti in RAM dentro lo stesso brano, passare tra strofa, chorus e solo richiede <strong>0.0 millisecondi</strong> e non taglia mai le code di riverbero tenute.
+									</blockquote>
+								</div>

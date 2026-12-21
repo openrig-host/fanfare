@@ -1,0 +1,59 @@
+								<div class="container">
+									<h3>4. Console principale, barra dei menu &amp; shell Studio</h3>
+									<span class="image fit">[[IMG_3]]</span>
+									<p>Lo spazio di lavoro Studio di Fanfare incornicia la tua console mixer a 24 strip con una sottile <strong>barra Menu &amp; Brano</strong> in alto (incluso un popover metronomo/count-in <strong><code>Click</code></strong> solo IEM), una <strong>barra Setlist superiore</strong> con auto-preload permanente appena sopra il rack, una <strong>barra verticale</strong> pieghevole a sinistra, una <strong>barra degli snapshot</strong> fissa all'estrema destra e un <strong>footer di telemetria</strong> live con un pulsante <strong><code>Reset audio</code></strong> con un clic lungo il fondo:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Controllo</th>
+													<th>Cosa fa</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Barra dei menu superiore (<code>File</code> &middot; <code>Visualizza</code> &middot; <code>Rig</code> &middot; <code>Strumenti</code> &middot; <code>Aiuto</code>)</strong></td>
+													<td>Accesso immediato alla gestione di Brani &amp; Coda (<code>File &rarr; Crea brano dalle strip...</code>, <code>Diagnostica e ripara brano (Rig Doctor)...</code>), <strong><code>Visualizza &rarr; Tema</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), toggle Larghezza strip &amp; Stage Compact, <strong><code>Rig &rarr; Impostazioni audio e MIDI...</code></strong> / <strong><code>Profilo controller...</code></strong> / <strong><code>Ottimizzazione motore e CPU...</code></strong>, <code>Strumenti</code> (<strong><code>Rig doctor...</code></strong>, Blocco note live, Ispettore risorse, Tablet Remote, Monitor MIDI e <code>Impostazioni...</code>), e <code>Aiuto</code> (<code>F1</code> Manuale utente, Schermata di benvenuto, Avvio rapido).</td>
+												</tr>
+												<tr>
+													<td><strong>Pillola <code>&lt; Nome brano &gt;</code> centrata, capsula <code>Next-Up</code> &amp; orologio del palco</strong></td>
+													<td>Mostra il brano attivo al centro con frecce di passo precedente/successivo della setlist (<code>&lt;</code> / <code>&gt;</code>), affiancato da una capsula di preload <strong><code>Next-Up</code></strong> cliccabile che rispecchia l'avanzamento della costruzione della setlist in background e avvia il brano successivo con un clic, più un orologio del palco live proprio accanto a <code>Panic</code> così non superi mai il coprifuoco. Quando <code>Visualizza &rarr; Ripristina questo brano</code> è spuntato, il caricamento di questo brano scarica prima tutti i plugin precedenti invece di riutilizzare le istanze di plugin corrispondenti tra brani.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Larghezza strip</code> (menu <code>Visualizza</code>)</strong></td>
+													<td><code>Stage compact</code> è <strong>OFF</strong> di default al caricamento così tutte le 24 strip restano visibili (mentre <code>Ritorno Aux 1</code> e <code>Ritorno Aux 2</code> partono ordinatamente compresse come sottili colonne da 28 px a destra; clicca <code>+</code> su qualsiasi strip compressa per espanderla). Quando porti <code>Visualizza &rarr; Stage compact</code> a <strong>ON</strong>, le strip mutate si piegano in schede da 28 px e tutte le strip vuote inutilizzate si raggruppano in un'unica tessera <strong><code>+ AGGIUNGI</code></strong> proprio accanto alla tua ultima strip attiva. Scegli un preset <code>Visualizza &rarr; Larghezza strip</code> (o fai scorrere la rotellina del mouse sulle intestazioni delle strip / tieni premuto <code>Shift</code> + rotellina ovunque per una panoramica fluida su rig larghi).</td>
+												</tr>
+												<tr>
+													<td><strong>Barra verticale sinistra (barra degli strumenti)</strong></td>
+													<td>Una sottile barra di icone lungo il bordo sinistro: le prime cinque icone commutano il cassetto della barra laterale tra <strong><code>Brani</code></strong> (e <code>Sets</code>), <strong><code>Canali</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Coda</code></strong> e <strong><code>Monitor MIDI</code></strong> (clicca di nuovo l'icona attiva per comprimere il cassetto). Sotto il divisore ci sono lanciatori con un clic per <strong>Blocco note live</strong>, <strong>Ispettore risorse</strong> e <strong>Tablet Remote</strong>, con <strong>Avvio rapido (<code>?</code>)</strong> e <strong>Impostazioni (ingranaggio)</strong> ancorati in fondo.</td>
+												</tr>
+<tr>
+													<td><strong>Barra spaziatrice</strong></td>
+													<td>Passa al brano successivo della tua Setlist (ignorato mentre scrivi in una casella di testo).</td>
+												</tr>
+												<tr>
+													<td><strong>Footer di telemetria inferiore (<code>AUDIO</code> &middot; <code>Reset audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Barra di stato monospace interattiva live lungo il bordo inferiore. Mostra il driver audio attivo, la frequenza di campionamento e la dimensione del buffer (clicca per aprire Impostazioni audio e MIDI), seguiti direttamente da un pulsante <strong><code>Reset audio</code></strong> con un clic che chiude e riapre pulitamente il driver ASIO (~1 s, con un assestamento di 80&nbsp;ms dell'endpoint USB) se un'interfaccia USB lascia cadere silenziosamente l'uscita audio a metà concerto mentre il MIDI continua a fluire. <code>CPU</code> è il budget in tempo reale della callback audio (diventa ambra sopra il 70% e rosso sopra il 90%): passa il mouse su <code>CPU</code> per vedere la temperatura del package CPU live e il picco di sessione (in &deg;C), oppure clicca <code>CPU</code> / <code>RAM</code> per aprire l'Ispettore risorse per strip. <code>LAT</code> mostra la latenza audio round-trip con soglie di colore (o <code>RECONNECT...</code> se il tuo cavo USB è stato strappato). <code>XRUNS</code> legge <code>gap/stall</code>: clicca <code>XRUNS</code> quando vuoi per azzerare il contatore e aprire il log dei glitch con timestamp.</td>
+												</tr>
+												<tr>
+													<td><strong>Badge di protezione termica &amp; throttle</strong></td>
+													<td>Resta completamente nascosto quando il tuo portatile è sano. Se luci calde del palco, prese d'aria inferiori bloccate o un alimentatore USB-C a bassa potenza fanno sì che Windows o il firmware della scheda madre limitino le frequenze CPU sotto la frequenza base (o attivino il thermal throttling PROCHOT), un badge di avviso ambra/rosso appare nel footer di telemetria inferiore accanto a <code>XRUNS</code> (e nell'HUD del palco del tablet). Cliccalo per vedere i MHz effettivi live, la temperatura del package, il motivo esatto del throttle e una checklist rapida di raffreddamento del palco.</td>
+												</tr>
+												<tr>
+													<td><strong>Controllo versione milestone (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Viene eseguito una volta all'avvio su un thread in background a priorità minima (dopo un assestamento di 2 secondi così l'init ASIO non ha concorrenza, con un timeout rigoroso di 3 secondi che fallisce in silenzio quando sei offline o sull'hotspot Wi-Fi del palco). Non mostra mai popup e ignora intenzionalmente le patch di punto minori, facendo comparire una discreta pillola <code>UPDATE vX.Y</code> accanto all'orologio del palco superiore (più <code>Aiuto &rarr; Get the new release...</code>) solo quando viene pubblicata su GitHub una nuova release milestone maggiore o minore.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Panic</code> (pulsante rosso in alto a destra, o tasto <code>P</code>)</strong></td>
+													<td>Il pulsante di emergenza del palco. Invia MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers) e CC 64 (rilascio del pedale di sustain) su tutti i 16 canali MIDI, inclusi i synth hardware MIDI-OUT esterni, e svuota ogni buffer audio. Il rilascio del sustain merita una menzione: un cavo del pedale mezzo sfilato dal jack è la causa più comune del «perché quella nota STA ANCORA suonando» nel lavoro da tastierista live.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso pratico sul palco</span><br />
+										<strong>Il Do acuto bloccato nella ballata:</strong> Stai suonando una ballata in cui si sente una mosca. Qualcuno inciampa in un cavo del pedale di sustain, oppure un modulo synth vintage decide che i messaggi MIDI Note-Off sono solo un gentile suggerimento. Premi il gigantesco pulsante rosso <code>PANIC</code> (o tocca <code>P</code> sulla tastiera del portatile). Anche se hai filtrato i controller MIDI su quella strip, Fanfare aggira il filtro CC specificamente per i messaggi Panic così ogni VST interno e ogni modulo rack hardware esterno sta zitto subito.
+									</blockquote>
+								</div>

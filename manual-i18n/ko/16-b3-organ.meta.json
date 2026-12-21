@@ -1,0 +1,13 @@
+{
+  "chunk": "16-b3-organ.html",
+  "id": "b3-organ",
+  "lang": "ko",
+  "source_sha256": "8380f4edd18e6721a4be0c3ef1dfaf758925615cbddf98fb3828634c8c711d98",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T15:39:49Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

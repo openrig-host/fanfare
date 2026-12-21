@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. 무대 견적 USB 핫플러그 &amp; 자동 복구 (v1.3)</h3>
+<p>대부분의 Windows DAW에서는 USB MIDI 컨트롤러나 USB ASIO 오디오 인터페이스 연결이 반초만 끊겨도 돌아오는 '보상'이 화끈합니다: 얼어붙은 화면, 앱을 재시작할 때까지 재연결을 거부하는 죽은 MIDI 포트, 아니면 전폭 백색 소음이 터지는 아찔한 폭발음.</p>
+									<p>Fanfare v1.3는 USB MIDI 포트와 ASIO/WASAPI 오디오 스트림을 계속 감시합니다:</p>
+									<ul>
+										<li><strong>자동 USB MIDI 재바인딩:</strong> Fanfare는 1초마다 새로 연결되거나 전원이 껐다 켜진 USB MIDI 건반을 확인합니다. 건반이 갑자기 끊기면 매달린 노트를 막으려고 자동으로 <code>패닉</code>을 발동하고, 다시 꽂는 순간 낡은 Windows 핸들을 닫아 포트를 라이브로 재오픈합니다.</li>
+										<li><strong>자동 ASIO 오디오 복구:</strong> 오디오 인터페이스가 사라지거나 하드웨어 콜백이 1.5초 이상 멈추면 Fanfare는 복구 모드로 들어갑니다(상단 바에 <code>LAT: RECONNECT...</code> 표시). 그리고 USB 버스가 안정되는 즉시 쓰던 ASIO 드라이버, 샘플레이트, 버퍼 크기, 채널 라우팅을 그대로 자동 재초기화합니다.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>베이시스트 사고:</strong> 노래 도중 베이시스트가 실수로 컴퓨터의 USB 케이블을 확 뽑아버려도 마우스에 손대지 마세요. Fanfare를 재시작하지도 마세요. 오디오 설정을 열 필요조차 없습니다. 케이블을 다시 꽂고, 셋까지 세고, 연주를 다시 시작해 베이시스트에게 미소를 지어주세요. Fanfare 역사상 가장 중요한 업데이트일지도 모릅니다.
+									</blockquote>
+								</div>

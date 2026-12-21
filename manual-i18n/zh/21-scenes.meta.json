@@ -1,0 +1,13 @@
+{
+  "chunk": "21-scenes.html",
+  "id": "scenes",
+  "lang": "zh",
+  "source_sha256": "afc3a25b042a5001e32159b20e196145fbd821cc6b204a7c73f851a1c2c9a71a",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:59:27Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

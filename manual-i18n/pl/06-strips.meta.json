@@ -1,0 +1,13 @@
+{
+  "chunk": "06-strips.html",
+  "id": "strips",
+  "lang": "pl",
+  "source_sha256": "4f1c9d1fee94eeee2999d886e9f6f55a07589d4404b3cce1e962470e3cfc8858",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:47:39Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

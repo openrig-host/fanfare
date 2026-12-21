@@ -1,0 +1,13 @@
+{
+  "chunk": "18-quadra.html",
+  "id": "quadra",
+  "lang": "es",
+  "source_sha256": "4bdad7269cfda6d7d42f9f7f07e8ce9394146eaf7961e1912f40393d3ca91f91",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:12:34Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

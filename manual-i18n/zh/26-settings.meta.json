@@ -1,0 +1,13 @@
+{
+  "chunk": "26-settings.html",
+  "id": "settings",
+  "lang": "zh",
+  "source_sha256": "daf39538e3482a68b68f7ca412e883a4cbc443563db40b8211d6562cc715f67c",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:53:44Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

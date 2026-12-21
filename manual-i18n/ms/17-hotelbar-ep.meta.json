@@ -1,0 +1,13 @@
+{
+  "chunk": "17-hotelbar-ep.html",
+  "id": "hotelbar-ep",
+  "lang": "ms",
+  "source_sha256": "5441f662e151cdff4bdeea90e44f09dca5e2878d25345813aeee36806da608e0",
+  "model": "GLM-5.3-Flash (ZCode in-session, id->ms port)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:23:48Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

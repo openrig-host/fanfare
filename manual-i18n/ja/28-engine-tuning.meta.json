@@ -1,0 +1,13 @@
+{
+  "chunk": "28-engine-tuning.html",
+  "id": "engine-tuning",
+  "lang": "ja",
+  "source_sha256": "83f2a6621822f624d4f064eef4635e32f7b29373feee6f0e53022bd2ae0e3f0a",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:26:34Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

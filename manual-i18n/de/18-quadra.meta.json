@@ -1,0 +1,13 @@
+{
+  "chunk": "18-quadra.html",
+  "id": "quadra",
+  "lang": "de",
+  "source_sha256": "4bdad7269cfda6d7d42f9f7f07e8ce9394146eaf7961e1912f40393d3ca91f91",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:39:10Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

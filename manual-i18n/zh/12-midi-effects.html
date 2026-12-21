@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. 移调、琶音与和弦/和声</h3>
+									<span class="image fit">[[IMG_9]]</span>
+									<p>在任意通道条上点击 <code>MIDI</code>，即可打开它的实时 MIDI 处理器。这一页上发生的一切，都排在通道条的音域分区滤波<em>之后</em>、你的 VST 插件（或外部 MIDI 输出合成器）<em>之前</em>，由此解锁的舞台捷径多到离谱：</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>模块</th>
+													<th>功能 &amp; 运作方式</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>移调（<code>-48</code> 至 <code>+48 st</code>）</strong></td>
+													<td>只针对<em>这条通道条</em>，按半音平移进来的音符。因为它跑在音域分区之后，所以哪怕你把某个音色整体升两个八度或换到别的调，实体键盘上的分区点也纹丝不动。</td>
+												</tr>
+												<tr>
+													<td><strong>琶音器（<code>开 / 关</code>）</strong></td>
+													<td>与速度同步的音型发生器：<code>BPM</code> 可精确设定（<code>1</code> 至 <code>999</code>，长按 <code>+/-</code> 微调箭头可连续步进），<code>升八度</code>（<code>0..4</code>）、<code>低八度</code>（<code>0..4</code>），控制断奏/连奏时值的 <code>门控</code> 长度（<code>0.01..1.0</code>），外加四种音型引擎：<code>上移</code>、<code>DOWN</code>、<code>U/D</code>（上下往复）和 <code>RND</code>（随机）。</td>
+												</tr>
+												<tr>
+													<td><strong>八度器（<code>OCTAVES UP / DOWN</code>）</strong></td>
+													<td>给你弹出的每个音符最多再叠上、下各 3 个八度。它用引用计数追踪音符，所以当你又弹到八度器已经按着的那个音时，松开其中一个键不会把另一个提前掐死。</td>
+												</tr>
+												<tr>
+													<td><strong>音阶和声 &amp; 和弦触发 (v2.0 Pre)</strong></td>
+													<td>点击 <strong><code>CHORD MAP...</code></strong>，打开可交互的 4 八度可视化和声 &amp; 和弦触发编辑器。可选 <strong>音阶和声</strong>（在任何调、任何调式内自动铺顺阶的三度/五度/六度/八度）、<strong>自定义和弦触发</strong>（用 <strong>Record from Keyboard</strong> 实时录制、快速填充三和弦/七和弦，或导入第三方 <strong>Ripchord <code>.rpc</code></strong> 预设文件，把任意单键映射到任意多音排列），或直接用内置的舞台预设 <code>AFRICA: PART 1</code>、<code>AFRICA: PART 2</code> 和 <code>PLAY IN C SPLIT</code>。引用计数的声部追踪保证即使触发重叠也绝不出卡键。</td>
+												</tr>
+												<tr>
+													<td><strong><code>和声路由至</code></strong></td>
+													<td>把生成的和声/八度音符从主控台送到<em>另一条</em>通道条上去，而你弹的根音留在当前通道条。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">舞台案例 1 &middot; 移调</span><br />
+										<strong>整晚所有歌都用 C 调弹（“人民的调”！）：</strong>说真的，没人是因为热爱在凌晨 00:45 数降D大调的五个降号，才当上跑场键盘手的；也没人是因为歌手一早醒来嗓子发炎，非要把 “Valerie” 降半音挪到降E大调，才入这行的。<br /><br />
+										有了逐通道条的<strong>移调</strong>，你可以把歌单里每一首歌都设好，整晚只管在 <strong>C 大调（“人民的调”！）</strong>里撒欢。歌在降E？移调设成 <code>+3 st</code>，闭眼砸白键就完事。歌在 B？设成 <code>-1 半音</code>。观众根本无所谓！（可一直盯着你的手猜下个和弦的贝斯手，这下就被你彻底绕晕了。）<br /><br />
+										<strong>分区键盘的额外福利：</strong>把 88 键键盘切成四个小分区后，你右上那片铜管区多半栖身在短笛音区，小号听着像一群发怒的蚊子。把那条通道条的移调降到 <code>-24 st</code>（下移两个八度），再弹键盘最高八度，出来的就是浑厚震膛的次中音与中音铜管，稳稳落在它们的最佳音区。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">舞台案例 2 &middot; 琶音器</span><br />
+										<strong>“Hungry Like the Wolf” &amp; 一根手指的 80 年代合成泡泡：</strong>要在整整四分钟里徒手复刻 Nick Rhodes 在 “Hungry Like the Wolf” 里那段不知疲倦的 Roland Jupiter-8 十六分音符“冒泡”，还得同时砸下副歌的铜管重音和合成弦乐，这基本等于给腱鞘炎下订单。<br /><br />
+										不如这样：把键盘最底下的一颗键（比如 <code>C2</code>）单独划成一条通道条分区，把<strong>琶音器</strong>设为 <code>开</code>，<code>BPM</code> 拧到 <code>127.0</code>，音型选 <code>RND</code>（随机）或 <code>U/D</code>，<code>升八度: 2</code>，再把 <code>门控</code> 收在 <code>0.35</code> 上下，短促而弹跳。留一根手指压在左下角（或踩下延音踏板），1982 年 Rio 时代那颗经典合成泡泡便整晚锁定，两只手全都腾出来招呼剩下的编曲。同一招在 “Baba O'Riley”、“Save a Prayer”、Stranger Things 式合成铺底上同样好使，还能把一层纹丝不动的弦乐垫变成带节奏的迪斯科碎音。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">舞台案例 3 &middot; 八度器 &amp; 和声</span><br />
+										<strong>三八度怪物铜管 &amp; 单手 “Africa”：</strong>想要一口 70 年代 Earth, Wind &amp; Fire 式的巨无霸铜管重音，或者六个八度的电影感钢琴八度轰鸣，可左手正忙着弹合成贝斯？把<strong>八度器</strong>设为 <code>开</code>，配 <code>向上八度: 1</code> 和 <code>OCTAVES DOWN: 1</code>。你用两根手指弹的每一条单音铜管线，都会自动在三个八度上同时开火。<br /><br />
+										弹 Toto 的 “Africa” 时，开启 <code>AFRICA: PART 1</code>（或 <code>PLAY IN C SPLIT</code>），设好<strong>和声路由至</strong>，让和声声部喂给 4 号通道条上的马林巴/铜管，而你的主机合成器在 3 号通道条上弹主旋律；再把 4 号通道条的 MIDI 通道（在 <code>CC</code> 窗口里）设成 <code>无（仅已路由）</code>。一转眼，你一只右手就顶得上 1982 年的四位录音室乐手。
+									</blockquote>
+								</div>

@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									[[IMG_1]]
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare へようこそ。パニックはまだ早い。</h2>
+										<p>1. 積み木式ワークフロー: ストリップ &rarr; ソング &rarr; シーン &rarr; セットリスト</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Fanfare が生まれた理由</span><br />
+										もともと Fanfare は、観客たった1人のために作られました。作者本人が、カナダ東部のフォークロックやカバーバンドでプレイするライブに直結する形で。長年連れ添ったお気に入りの Windows VST ホスト <strong>Brainspawn Forte</strong> は約10年前に開発終了し、Apple MainStage を動かすためだけに Mac を買うには、彼はあまりにケチでした。だから Fanfare を自分で作ったのです。
+									</blockquote>
+									<p>サウンドチェック中に <code>Help</code> ボタン (または <code>Help &rarr; ユーザーマニュアル...</code>) をクリックしてしまった、という人是非ありませんね。音は出ない、ドラマーはもうカウントを始めている。深呼吸しましょう。本当に読むべきは <a href="#no-sound">音が出ないときの緊急チェックリスト</a> (第3章) です。Fanfare はただひとつの仕事のために作られました: 音切れも、鳴りっぱなしのノートも、曲スイッチのもたつきもなく、キーボーディストをライブギグで生き延びさせること。仮想的なパッチケーブルも、深夜11時半の暗い酒吧で電気工学の学位が必要になるスパゲッティ状ノードグラフも、ありません。</p>
+									<p>多くのプラグインホストは、曲ごとにあなたの Universe を丸ごと作り直させるか、60個のプラグインを1つの巨大ファイルに詰め込んで、ノートPCがトースターみたいになりたがるまで放置します。Fanfare は厳格な4階層構造: 好きな楽器を一度作っておけば、LEGO ブロックのようにカチッと組み替えられるんです。</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル1: ストリップ (<code>.orstrip</code>)</h4>
+											<p><strong>積み木。</strong>1本のチャンネルストリップに、積み上げた VST3 プラグイン最大3個、10バンドEQ、コンプレッサー、ステレオ/ピンポン/テープディレイ、ストリップごとの IEM トリム、ノートスプリット、MIDI CC 割り当て (B3 のドローバーのような) までまとめて収録。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル2: ソング (<code>.json</code>)</h4>
+											<p><strong>アレンジ。</strong>特定の曲向けに組み上げた24ストリップ分のミキサーラック一式に、マスター FOH/IEM エフェクトと曲専用のコードチャートをプラス。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル3: シーン</h4>
+											<p><strong>スナップショット。</strong>ソングの<em>中</em>で、ストリップのミュート、フェーダー値、ノートレンジ、アルペジオを A メロ/サビ/ソロに切り替える、即時・レイテンシーゼロのスナップショット。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル4: セットリスト (<code>.orset</code>)</h4>
+											<p><strong>本番。</strong>今夜のギグ用ソングの順序付きリスト。今の曲を弾いている間に、次の曲を裏で自動プリロードします。</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>なぜまず積み木を作るのか?</strong> 火曜の午後、究極の Hammond B3 + Leslie ストリップ作りにつっこむとしましょう。9本のドローバー全部をコントローラーのスライダーに割り当て、エクスプレッションペダルは CC 11、ベースの帯域を踏まないようハイパスフィルターも掛けた、あれです。そのストリップを <code>Dirty B3.orstrip</code> として1回保存すれば OK。<br /><br />
+										金曜の午後にバンドが定番ロックを3曲追加しても、ノブを1つ再マップする必要はありません。<strong>ソング作成</strong>を開き、<code>Dirty B3</code> にチェック、<code>70s Rhodes</code> にチェック、<code>Oberheim Brass</code> にチェック、曲名を打って <strong>曲を作成して読込</strong> を押す。12秒後には本番準備完了です。
+									</blockquote>
+								</div>

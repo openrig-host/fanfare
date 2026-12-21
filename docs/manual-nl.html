@@ -1,0 +1,1199 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="nl">
+	<head>
+		<title>Fanfare v2.0 Pre: Podium-Overlevingshandboek (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Fanfare v2.0 Pre Handleiding &amp; Podium-Overlevingsgids voor Windows &amp; macOS. Ingebouwde Quadra 4-Parts Workstation met commerciële veilige Sound Library in 2-pack (35 meegeleverde presets), Podiumsetups met hardware-aliasing &amp; ASIO-routers, Schaalharmonie &amp; Akkoordtrigger (.rpc-import), Fanfare B3 91-toonwielorgel + Dubbele Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux-returns en bassist-proof USB-hotplug." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare v2.0 Pre: Podium-Overlevingshandboek (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)" />
+		<meta property="og:description" content="De Fanfare-handleiding en podium-overlevingsgids voor Windows: 27 hoofdstukken over Fanfare B3 Orgel, BLEEP-216 Analog/Wavetable-synth, CoplanDX FM, Rig Doctor en engine-tuning." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			   Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			   brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			   base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p { color: var(--dim); }
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul li { border-top-color: var(--border); }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 4px 4px 0;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit { background: var(--panel); border: solid 1px var(--border); }
+			.image.right img { border: solid 1px var(--border); }
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		
+			#lang-switcher {
+				display: block;
+				width: 100%;
+				margin-top: 0.55em;
+				padding: 0.4em 0.6em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				color: var(--text);
+				font-size: 0.85em;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none;
+				border-color: var(--accent);
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+					<h1 id="logo"><a href="#workflow">Fanfare v2.0 Pre</a></h1>
+					<p>Het Windows &amp; macOS Podium-Overlevingshandboek</p>
+					<input type="text" id="nav-filter" placeholder="Onderwerpen filteren (bijv. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+					<select id="lang-switcher" aria-label="Language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html" selected>Nederlands</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-tl.html">Filipino</option><option value="manual-zh.html">简体中文</option></select>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Bouwsteenworkflow</a></li>
+						<li><a href="#quick-start">2. Snelstart: in tien minuten geluid</a></li>
+						<li><a href="#no-sound">3. Noodchecklist: geen geluid</a></li>
+						<li><a href="#main-mixer">4. Hoofdconsole &amp; Alles uit</a></li>
+						<li><a href="#usb-hotplug">5. USB-hotplug (v1.3+)</a></li>
+						<li><a href="#strips">6. Strips, FOH- &amp; IEM-trim</a></li>
+						<li><a href="#channel-strip-dsp">7. Strip-DSP, LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. 12-pedaals FX Pedalboard (v1.81)</a></li>
+						<li><a href="#musette">8. Accordeon-Musette</a></li>
+						<li><a href="#note-range">9. Notengebied &amp; Splits</a></li>
+						<li><a href="#cc-assignments">10. CC&#x27;s &amp; B3-trekregisters</a></li>
+						<li><a href="#midi-effects">11. Transpositie, Arp &amp; Akkoord/Harmonie</a></li>
+						<li><a href="#sampler">12. 8-Pad Sampler</a></li>
+						<li><a href="#bleep-synth">12b. BLEEP-216 Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. CoplanDX FM &amp; 1984-rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 Orgel (v1.7)</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar Elektrische Piano (v1.8)</a></li>
+						<li><a href="#quadra">12f. Quadra Workstation (v2.0)</a></li>
+						<li><a href="#break-music">13. DJ-booth (Break DJ-strip)</a></li>
+						<li><a href="#song-builder">14. De Song Builder</a></li>
+						<li><a href="#scenes">15. Scènes (Snapshots)</a></li>
+						<li><a href="#stage-queue">16. Wachtrij &amp; Preloaden</a></li>
+						<li><a href="#setlists">17. Setlists &amp; Bibliotheek</a></li>
+						<li><a href="#gig-notepad">18. Optreden-kladblok &amp; Akkoorden</a></li>
+						<li><a href="#web-remote">19. Tablet-HUD &amp; Hotspot</a></li>
+						<li><a href="#settings">20. Instellingen &amp; Routing</a></li>
+						<li><a href="#stage-setups">20b. Podiumsetups &amp; Hardwarealiassen (v2.0)</a></li>
+						<li><a href="#engine-tuning">21. Engine- &amp; CPU-tuning</a></li>
+						<li><a href="#resource-inspector">22. Bronneninspector</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (Setupherstel)</a></li>
+						<li><a href="#community">24. Feedback &amp; Zelf Bouwen</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Podium-Overlevingshandboek</h1>
+							<p>Alles wat Fanfare kan, en hoe je het doet - van inpluggen tot de laatste encore. Vierentwintig hoofdstukken, nul paniek. Als er nu geen geluid uit komt, spring direct naar de <a href="#no-sound">Noodchecklist: geen geluid</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Begin hier <span class="arrow">&rarr;</span></h3><p>Bouwstenen, eerste geluid in tien minuten en de noodchecklist.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>De Console <span class="arrow">&rarr;</span></h3><p>Hoofd-faders, FOH- &amp; IEM-bussen, 24-bit FOH WAV-recorder, Alles uit en overleven met USB-hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Strips &amp; DSP <span class="arrow">&rarr;</span></h3><p>Stripketens, Curve-Link EQ, delay, IR's, musette noot splits.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC&#x27;s <span class="arrow">&rarr;</span></h3><p>CC-toewijzingen, B3-trekregisters, transpositie, arp en octaver.</p></a>
+								<a class="manual-card" href="#sampler"><h3>Synths, EP, B3 &amp; Breaks <span class="arrow">&rarr;</span></h3><p>HotelBar Rhodes &amp; Wurlitzer EP, Fanfare B3 Orgel + Leslie 122, BLEEP-216 Analog + Wavetable, CoplanDX FM, sampler &amp; break-DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Bouwen &amp; Optreden <span class="arrow">&rarr;</span></h3><p>Song Builder, Scènes (<code>1&ndash;9</code> sneltoetsen), Volgende-song-capsule, Setlists &amp; Kladblok.</p></a>
+								<a class="manual-card" href="#web-remote"><h3>Afstandsbediening &amp; Instellingen <span class="arrow">&rarr;</span></h3><p>Tablet Podium-HUD, instellingen, routers en de Bronneninspector.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Engine <span class="arrow">&rarr;</span></h3><p>Zieke setups diagnosticeren &amp; repareren, CPU-kern-tuning en zelf bouwen.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<img src="fanfare_v1_82_console.jpg" alt="Fanfare v1.82 Studio Live Console" />
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Welkom bij Fanfare. Geen paniek.</h2>
+										<p>1. De bouwstenen-workflow: Strips &rarr; Songs &rarr; Scènes &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Waarom Fanfare bestaat</span><br />
+										Fanfare is oorspronkelijk gemaakt voor publiek van precies één: de auteur zelf, direct gebouwd rond zijn optredens in folkrock- en coverbands in Oost-Canada. Zijn trouwe oude favoriete Windows VST-host, <strong>Brainspawn Forte</strong>, is bijna tien jaar geleden stopgezet, en hij was véél te gierig om een Mac te kopen alleen maar om Apple MainStage te draaien. Dus bouwde hij Fanfare om het gat te vullen.
+									</blockquote>
+									<p>Als je tijdens de soundcheck op een <code>Help</code>-knop hebt geklikt (of <code>Help &rarr; Handleiding...</code>) omdat er geen geluid uit komt en de drummer al aftelt: adem. Het hoofdstuk dat je écht wilt is de <a href="#no-sound">Noodchecklist: geen geluid</a> (hoofdstuk 3). Fanfare is gebouwd voor één ding: toetsenisten door een live gig loodsen zonder één uitvaller, plakkende noot of gefoezels bij het songwissel. Geen virtuele patchkabels, en geen spaghetti-nodegrafen waar je om 23.30 in een donkere bar een diploma elektrische techniek voor nodig hebt.</p>
+									<p>De meeste pluginhosts dwingen je om voor elk nummer je hele universum opnieuw op te bouwen, of 60 plugins in één gigantisch bestand te proppen totdat je laptop naar een broodrooster begint te ruiken. Fanfare gebruikt een strikte hiërarchie van vier niveaus: je bouwt je favoriete instrumenten één keer en klikt ze aan elkaar als LEGO-blokjes:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 1: Strip (<code>.orstrip</code>)</h4>
+											<p><strong>De bouwsteen.</strong> Één channelstrip met tot 3 gestapelde VST3-plugins, 10-bands EQ, compressor, stereo-/ping-pong-/tape-delay, strip-eigen IEM-trim, nootsplit en MIDI-CC-toewijzingen (zoals je B3-trekregisters).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 2: Song (<code>.json</code>)</h4>
+											<p><strong>De arrangementen.</strong> Een compleet 24-strip mixerrek, samengesteld voor een specifiek nummer, plus master FOH/IEM-effecten en nummerspecifieke akkoorddiagrammen.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 3: Scène</h4>
+											<p><strong>De snapshot.</strong> Directe snapshots zonder vertraging <em>binnen</em> een song die strip-mutes, faderstanden, notengebieden en arpeggio's omklappen tussen couplet, refrein en solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 4: Setlist (<code>.orset</code>)</h4>
+											<p><strong>De show.</strong> Je geordende lijst songs voor vanavond, met automatisch preloaden van de volgende song op de achtergrond terwijl jij de huidige speelt.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Waarom eerst bouwstenen maken?</strong> Stel, je brengt dinsdagmiddag door met het afstellen van het ultieme Hammond B3 + Leslie-strip, compleet met alle negen trekregisters gemapt naar je controllerschuifjes, expressiepedaal op CC 11, en een hoogpassfilter zodat je de bassist niet in de wielen rijdt. Sla die strip één keer op als <code>Dirty B3.orstrip</code>.<br /><br />
+										Wanneer je band vrijdagmiddag drie nieuwe klassiekers toevoegt, hoef je geen enkele knop opnieuw te mappen. Je opent <strong>SONG BOUWEN</strong>, vinkt <code>Dirty B3</code> aan, vinkt <code>70s Rhodes</code> aan, vinkt <code>Oberheim Brass</code> aan, typt de songtitel en drukt op <strong>SONG MAKEN &amp; LADEN</strong>. Over twaalf seconden ben je gigklaar.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Snelstart: van download naar geluid in tien minuten</h3>
+									<p>De rest van dit handboek gaat ervan uit dat je rig werkt. Zo zet je er eentje in elkaar, in ongeveer de tijd die een kan koffie nodig heeft. Doe dit aan de keukentafel, niet tijdens de soundcheck.</p>
+									<ol>
+										<li><strong>Sluit de stroomadapter aan.</strong> Ja, als eerste. Een laptop op de accu doet onnoembare dingen met audioklokken en USB-hubs, wat het instellingenscherm ook beweert (zie de Gouden Podiumregel in hoofdstuk 21). Op macOS (v1.8+) houdt Fanfare zolang het openstaat ook een systeemtoewijzing vast die App Nap en beeldschermslaap onderdrukt.</li>
+										<li><strong>Start Fanfare en stel Audio &amp; MIDI in.</strong> Bij het opstarten toont het <strong>Welkomstscherm</strong> je actuele audio-/MIDI-driverstatus, je recente nummers en acties om met één klik alles op te zetten (open het op elk moment opnieuw via <code>Help &rarr; Welkomstscherm...</code>, of vink <em>Show on startup</em> uit zodra je rig is ingeregeld). <strong>Let op voor macOS:</strong> bij de eerste start kan macOS vragen om <strong>microfoortoegang</strong> (door CoreAudio vereist voor de ingangen van je audio-interface / <code>Monitor In</code>): klik op <strong>Allow</strong>, of zet <strong>Fanfare</strong> aan onder <em>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</em> en start opnieuw. Blokkeert Gatekeeper een unsigned GitHub-build? Doe dan <strong>rechtermuisklik op <code>Fanfare.app</code> &rarr; Openen</strong> (of gebruik <em>Privacy &amp; Security &rarr; Open Anyway</em>). Open daarna <code>Rig &rarr; Audio- &amp; MIDI-instellingen...</code> (of klik op het tandwiel-icoon linksonder in de rail), kies op Windows je <strong>ASIO</strong>-driver (verkies hem boven WASAPI) of op macOS je <strong>CoreAudio</strong>-interface, schakel de uitgangskanalen in waar je speakers of IEM-rig daadwerkelijk op zijn aangesloten, zet de samplerate op hetzelfde tempo als de rest van je spullen (44,1 of 48 kHz) en begin bij een buffer van 256 samples. Verlaag hem later, thuis, met één oog op <code>XRUNS</code>. Voor het eerst achter 64 samples aan jagen tijdens de soundcheck: zo leer je het nieuwe pedalboard van de gitarist kennen.</li>
+										<li><strong>Zet je MIDI-toetsenbord aan</strong> in hetzelfde venster en vink alleen de invoerkanalen aan die je daadwerkelijk gebruikt. Sommige controllers geven extra invoerkanalen weer die rommeldata terugsturen, en rommeldata is precies hoe spook-sustainpedalen ontstaan.</li>
+										<li><strong>Beheer &amp; scan je plug-ins (VST3, VST2, CLAP, LV2 &amp; AU)</strong> via <code>Rig &rarr; Plug-inbeheer...</code> of <code>Rig &rarr; Plugins scannen</code>. In het <strong>Plug-inbeheer</strong> voeg je naast de standaardmappen eigen scanmappen toe, zoek je op naam/maker/pad, schakel je losse plug-ins uit zodat rommel buiten je livekiezer blijft, en start je op elk moment een verse scan op de achtergrond. Fanfare draait <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> en <strong>LV2</strong>-plug-ins op Windows &amp; macOS (plus <strong>AudioUnit / AU</strong> op macOS) en herschrijft Windowspaden van VST3-pluginbestanden automatisch naar hun geïnstalleerde macOS-tegenhangers als je nummers tussen machines verplaatst. Vanaf <strong>v1.89</strong> draait het scannen <strong>buiten het hoofdproces</strong> met een watchdog-tijdslimiet, en elke plug-in die crasht tijdens het laden gaat automatisch <strong>in quarantaine</strong> en wordt bij de volgende start uitgeschakeld, zodat je rig altijd veilig opstart.</li>
+										<li><strong>Bouw je eerste strip.</strong> Klik op <code>+</code> bij een ingeklapte strip om hem uit te klappen, klik daarna op een van de 4 laagslots om de <strong>zoekbare plug-inkieler</strong> te openen - typ meteen om te filteren, wissel tussen <code>Alles</code>, <code>Ingebouwd</code> (<strong>Doo-B Organ</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>) en <code>VST3 / LV2</code>, filter op <strong>Manufacturer</strong>, klik op <code>Browse .vst3...</code> om direct een plug-inbestand te laden, of klik op <strong>Slot leegmaken</strong> (of rechtsklik op een laag &rarr; <em>Remove / Clear layer</em>) om hem schoon uit te laden. Alle 4 ingebouwde synths hebben in de kop ook een <code>_</code>-knop <strong>Minimize</strong> (maakt een compacte balk onderaan) en een <code>100% / 82% / 65%</code>-schakelaar <strong>Opacity</strong>, zodat je de mixer in de gaten kunt houden.</li>
+										<li><strong>Klik op de <code>...</code>-knop naast <code>CC</code> en <code>DYN</code> onder in de strip</strong> (of rechtsklik op de strip) en kies <strong><code>Strip-preset opslaan...</code></strong> om hem op te slaan als <code>My Piano.orstrip</code>. Hij belandt in je strip-presetmap (<code>%APPDATA%\Fanfare\strips</code> op Windows, <code>~/Library/Fanfare/strips</code> op macOS), en vanaf dat moment is hij een LEGO-blokje dat de Song Builder in elk nummer kan klikken, voor altijd.</li>
+										<li><strong>Herhaal dit tot je een piano, een orgel en een pad hebt die je bevallen.</strong> Open daarna <code>Bestand &rarr; Nummer bouwen uit strips...</code> (of klik op <code>Build Song</code> in de <code>Wachtrij</code>-zijbalk), vink de vakjes aan, typ een nummernaam en druk op <code>SONG MAKEN &amp; LADEN</code>. Gefeliciteerd: vanaf nu ben je een toetsenist met twee toetsenborden, op één toetsenbord.</li>
+									</ol>
+									<span class="image fit"><img src="plugin_manager_v1_82.png" alt="Fanfare v1.82 Pluginbeheer - eigen VST3- en LV2-scanmappen, zoeken en in/uitschakelaars" /></span>
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De Keukentafelregel:</strong> elke minuut die je thuis kwijt bent aan strips bouwen en opslaan, is een minuut die je níét voor een drummer hoeft te doen. Tien minuten keukentafelwerk op dinsdag levert bij de soundcheck op vrijdag een songbouw van twaalf seconden op, en daarmee de goede stoel.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. Noodchecklist: geen geluid</h3>
+									<p>Er komt niets uit de boxen en de drummer zit af te tellen. Loop deze lijst van boven naar beneden door; de volgorde is bepaald door hoe vaak iets de boosdoener blijkt te zijn, en plek één is belachelijk vaak het geval.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Controleren</th>
+													<th>De oplossing</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Staat de strip op mute?</strong></td>
+													<td>Een song opent met elke strip veilig gedempt, zodat er bij het laden niets uit de boxen blast, en een scènewissel kan hem intussen opnieuw hebben gedempt. Haal de demping eraf en door.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Zijn de faders hoog gezet?</strong></td>
+													<td>De gouden <code>FOH</code>-fader gaat naar de zaal, de cyaan <code>IEM</code>-fader naar je oren. Lees ook het keuzemenu onderaan de strip: staat daar <code>Direct: Out 3+4</code> maar hangen je boxen op uitgang 1+2, dan speelt je piano in een lege zaal.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Het MIDI-kanaal klopt niet.</strong></td>
+													<td>Je keyboard zendt op het ene kanaal, de strip luistert op het andere. Open het <code>CC</code>-venster van de strip en zet <code>MIDI Ch</code> proefsgewijs op <code>Omni</code>. Komt er geluid? Dan was het het kanaal; stel het daarna netjes in.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Het notengebied is gekrompen.</strong></td>
+													<td>Klik op de rangeknop van de strip. Beslaat de gemarkeerde zone maar een piepklein reepje toetsen, druk dan op <code>RESETTEN</code> voor het volledige gebied.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Verkeerd geluidsapparaat of verkeerde kanalen.</strong></td>
+													<td>Open <code>AUDIO SETTINGS</code> via het tandwiel-icoon: juist ASIO-driver geselecteerd, en de uitgangskanalen waarop je boxen hangen daadwerkelijk ingeschakeld.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Het plugin laadde niet (of een song liep vast).</strong></td>
+													<td>Kijk naar de slots van de strip: een leeg slot betekent dat het plugin faalde of ontbreekt. Draai <code>PLUGINS SCANNEN</code> en herlaad - of klik op <code>RIG DOCTOR...</code> op de waarschuwingsbanner (of <code>Extra &rarr; Rig doctor...</code>, <a href="#rig-doctor">hoofdstuk 23</a>) om een kapot patch of een vastgelopen plugin te lokaliseren en te repareren.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Druk toch op <code>Alles uit</code>.</strong></td>
+													<td>Plakkende noten, plakpende sustain, geblokkeerde controllers: één druk op <code>Alles uit</code> (of <code>P</code>) vaagt alle 16 kanalen schoon en geeft je een schone lei.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">De 23.30-versie</span><br />
+										<strong>Mute. Faders. Kanaal. Gebied. Apparaat. Slot. Alles uit.</strong> Zeven controlepunten, dertig seconden, en het is vrijwel altijd een van de eerste drie. Als alle zeven schoon zijn, kijk dan of de PA-boxen wel aanstaan. Dat is al betere muzikanten overkomen dan jou.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Hoofdconsole, menubalk &amp; Studio-omslag</h3>
+									<span class="image fit"><img src="fanfare_v1_82_console.jpg" alt="Fanfare v1.82 Hoofdconsole met leesbare smalle strips, E-knoppen, VU-meters en FOH WAV-recorder" /></span>
+									<p>De Studio-werkomgeving van Fanfare omlijst je mixerconsole van 24 strips met bovenaan een smalle <strong>Menu- &amp; Songbalk</strong> (inclusief een <strong><code>Click</code></strong>-popover voor metronoom en tel-in, alleen voor je IEM), een permanente <strong>Setlistbalk bovenaan</strong> direct boven het rack die de volgende song automatisch voorlaadt, een inklapbare <strong>verticale ribbel</strong> links, een vast <strong>Snapshot-rail</strong> helemaal rechts, en een live <strong>telemetrie-voetbalk</strong> met onderaan een <strong><code>Audio resetten</code></strong>-knop met één klik:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Bediening</th>
+													<th>Wat het doet</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Menubalk bovenaan (<code>Bestand</code> &middot; <code>Beeld</code> &middot; <code>Rig</code> &middot; <code>Extra</code> &middot; <code>Help</code>)</strong></td>
+													<td>Geeft directe toegang tot song- &amp; wachtrijbeheer (<code>Bestand &rarr; Nummer bouwen uit strips...</code>, <code>Nummer diagnosticeren &amp; repareren (Rig Doctor)...</code>), <strong><code>Beeld &rarr; Thema</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), schakelaars voor stripbreedte &amp; stage compact, <strong><code>Rig &rarr; Audio- &amp; MIDI-instellingen...</code></strong> / <strong><code>Controllerprofiel...</code></strong> / <strong><code>Engine- &amp; CPU-afstemming...</code></strong>, <code>Extra</code> (<strong><code>Rig doctor...</code></strong>, Optreden-kladblok, Bronneninspector, Tablet Remote, MIDI-monitor en <code>Instellingen...</code>) en <code>Help</code> (<code>F1</code> handleiding, Welkomstscherm, Snelstart).</td>
+												</tr>
+												<tr>
+													<td><strong>Midden-<code>&lt; Song Name &gt;</code>-pil, <code>Next-Up</code>-capsule &amp; podiumklok</strong></td>
+													<td>Toont de actieve song vooraan in het midden, met pijltjes naar de vorige/volgende setliststap (<code>&lt;</code> / <code>&gt;</code>), een klikbare <strong><code>Next-Up</code></strong>-preloadcapsule die de bouwvoortgang van de volgende song op de achtergrond weergeeft en met één klik de volgende song start, plus een live podiumklok pal naast <code>Alles uit</code>, zodat je de sluitingstijd nooit misloopt. Als <code>Beeld &rarr; Schone lei voor dit nummer</code> is aangevinkt, worden bij het laden van deze song eerst alle eerdere plug-ins uitgeladen, in plaats van passende plug-in-instanties tussen nummers te hergebruiken.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Stripbreedte</code> (<code>Beeld</code>-menu)</strong></td>
+													<td><code>Stage compact</code> staat bij het laden standaard op <strong>OFF</strong>, zodat alle 24 strips zichtbaar blijven (terwijl <code>Aux 1 Return</code> en <code>Aux 2 Return</code> keurig ingeklapt beginnen als smalle kolommen van 28px rechts; klik bij een ingeklapte strip op <code>+</code> om uit te klappen). Zet je <code>Beeld &rarr; Stage compact</code> op <strong>AAN</strong>, dan vouwen gedempte strips in tot tabbladen van 28px en klappen alle ongebruikte lege strips samen tot één tegel <strong><code>+ Voeg toe</code></strong> pal naast je laatste actieve strip. Kies een <code>Beeld &rarr; Stripbreedte</code>-preset (of rol het muiswiel over striptitels / houd <code>Shift</code> + muiswiel vast om soepel door brede rigs te pannen).</td>
+												</tr>
+												<tr>
+													<td><strong>Linker Vertical Ribbon (Tool Rail)</strong></td>
+													<td>Een smalle icoonrail langs de linkerrand: de bovenste vijf iconen zetten de lade in de zijbalk om tussen <strong><code>Nummers</code></strong> (en <code>Sets</code>), <strong><code>Strips</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Wachtrij</code></strong> en <strong><code>MIDI-monitor</code></strong> (klik nogmaals op het actieve icoon om de lade te sluiten). Onder de scheidslijn staan directe starters voor <strong>Optreden-kladblok</strong>, <strong>Bronneninspector</strong> en <strong>Tablet Remote</strong>, met onderaan verankerd <strong>Snelstart (<code>?</code>)</strong> en <strong>Instellingen (tandwiel)</strong>.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Gaat door naar de volgende song in je setlist (genegeerd terwijl je in een tekstveld typt).</td>
+												</tr>
+												<tr>
+													<td><strong>Telemetrie-voetbalk onderaan (<code>AUDIO</code> &middot; <code>Audio resetten</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Een live interactieve statusbalk in vaste-breedte-lettertype langs de onderkant. Toont je actieve audiodriver, samplerate en buffergrootte (klik om de audio- &amp; MIDI-instellingen te openen), direct gevolgd door een <strong><code>Audio resetten</code></strong>-knop met één klik die de ASIO-driver keurig afsluit en heropent (~1s, met 80&nbsp;ms insteltijd voor het USB-endpunt) als een USB-interface halverwege een optreden stilletjes de audio-uitgang laat vallen terwijl MIDI gewoon doorloopt. <code>CPU</code> is het realtime-budget voor de audio-callbacks (kleurt amber boven 70% en rood boven 90%): hover over <code>CPU</code> voor de actuele en de piektemperatuur van je CPU-package dit optreden (in &deg;C), of klik op <code>CPU</code> / <code>RAM</code> om de Bronneninspector per strip te openen. <code>LAT</code> toont de round-trip audiolatency met drempelkleuren (of <code>RECONNECT...</code> als je USB-kabel is weggerukt). <code>XRUNS</code> leest <code>gap/stall</code>: klik op <code>XRUNS</code> wanneer je wilt om de teller op nul te zetten en het storingenlogboek met tijdstempels te openen.</td>
+												</tr>
+												<tr>
+													<td><strong>Badge thermiek- &amp; klokbewaking</strong></td>
+													<td>Blijft helemaal verborgen zolang je laptop gezond is. Zodra hete podiumverlichting, geblokkeerde roosters onderin of een USB-C-adapter met te weinig watt ervoor zorgt dat Windows of het moederbordfirmware de CPU-klokken onder de basisfrequentie terugzet (of thermische afknijping via PROCHOT activeert), verschijnt er een amber/rode waarschuwingbadge onderaan in de telemetrie naast <code>XRUNS</code> (en op de Tablet Stage HUD). Klik erop voor de actuele effectieve MHz, de temperatuur van je CPU-package, de exacte reden van de afknijping en een snelle checklist voor koeling op het podium.</td>
+												</tr>
+												<tr>
+													<td><strong>Mijlpaal-updatecontrole (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Draait één keer bij het opstarten op een achtergrondthread met de laagste prioriteit (na 2 seconden insteltijd, zodat de ASIO-initialisatie nul concurrentie heeft, met een strakke tijdslimiet van 3 seconden die stil faalt op een offline netwerk of op podium-Wi-Fi via een hotspot). Hij toont nooit pop-ups en negeert kleine puntupdates expres: pas wanneer er op GitHub een nieuwe hoofd- of mijlpaalrelease verschijnt, duikt er een rustige <code>UPDATE vX.Y</code>-pil naast de podiumklok bovenaan op (plus <code>Help &rarr; Get the new release...</code>).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Alles uit</code> (rode knop rechtsboven, of <code>P</code>-toets)</strong></td>
+													<td>De noodknop van het podium. Zendt MIDI-CC 123 (alle noten uit), CC 120 (alle geluid uit), CC 121 (alle controllers resetten) en CC 64 (sustainpedaal loslaten) over alle 16 MIDI-kanalen, inclusief externe MIDI-OUT-hardwaresynths, en spoelt elke audiobuffer leeg. Dat sustain loslaten verdient een vermelding: een pedaalkabel die half uit zijn jack is getrapt is de meestvoorkomende reden voor "waarom klinkt die noot NOG STEEDS" bij live toetsenwerk.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De vastzittende hoge C in de ballad:</strong> je speelt een ballad zo stil dat je een speld kunt horen vallen. Iemand struikelt over een sustainpedaalkabel, of een vintage synthmodule besluit dat MIDI Note-Off-berichten slechts een beleefde suggestie zijn. Draai los op de enorme rode <code>Alles uit</code>-knop (of tik <code>P</code> op je laptoptoetsenbord). Zelfs als je MIDI-controllers op die strip hebt weggefilterd: Fanfare omzeilt het CC-filter specifiek voor Alles-uit-berichten, zodat elke interne VST en externe hardwaremodule in het rack meteen zijn bek houdt.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Podiumproof USB-hetplug &amp; auto-herstel (v1.3)</h3>
+<p>In de meeste Windows-DAW's verliest een USB-MIDI-controller of USB-ASIO-audio-interface een halve seconde het contact, en de beloning is een bevroren scherm, een dode MIDI-poort die zich pas na een herstart van de app weer wil melden, of een angstaanjagende salvo witte ruis op volle sterkte.</p>
+									<p>Fanfare v1.3 houdt zowel je USB-MIDI-poorten als je ASIO/WASAPI-audiostream continu in de gaten:</p>
+									<ul>
+										<li><strong>Automatische USB-MIDI-re-binding:</strong> Elke seconde checkt Fanfare op net aangesloten of herstarte USB-MIDI-keyboards. Valt er een weg, dan vuurt Fanfare automatisch een <code>Alles uit</code> af, zodat geen enkele noot blijft plakken; op het moment dat je hem weer insteekt, sluit Fanfare het verouderde Windows-handle en opent de poort meteen opnieuw.</li>
+										<li><strong>Automatisch ASIO-audioherstel:</strong> Verdwijnt je audio-interface, of blijven zijn hardware-callbacks langer dan 1,5 seconde hangen, dan schakelt Fanfare naar herstelmodus (in de balk bovenaan verschijnt dan <code>LAT: RECONNECT...</code>) en initialiseert exact jouw ASIO-driver, samplerate, buffergrootte en kanaalroutering, zodra de USB-bus is bekomen.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Het voorval met de bassist:</strong> Je bassist rukt halverwege een song per ongeluk je USB-kabel uit de computer. Raak de muis niet aan. Start Fanfare niet opnieuw op. Open niet eens Audio Settings. Steek de USB-kabel gewoon terug, tel tot drie, speel verder en glimlach naar je bassist. Wellicht dé belangrijkste vernieuwing uit de hele geschiedenis van Fanfare.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. Channelstrips, FOH/IEM-bussen &amp; strip-eigen IEM-trim</h3>
+									<p><span class="image right"><img src="vu_meters_detail.png" alt="Dubbele FOH- en IEM-faders en VU-meters" /></span>Fanfare begint kaal en schaalt met je song mee via <strong>dynamisch oplopende strips</strong> (tot 24 hoofdstrips, plus 2 Aux Return-strips vastgezet naast de mastersectie):</p>
+									<ul>
+										<li><strong>Strip 1 (Monitor In):</strong> speciale monitorstrip voor je live audio-ingangen, vastgezet aan de rechterkant van de hoofdstrips (staat als <code>M</code> bij de stripnummers). Werkt met <strong>stereokoppels</strong> (zoals <code>In 1+2 (Stereo)</code>) én <strong>mono</strong>-ingangen, elk met eigen <code>FOH</code>- en <code>IEM</code>-busknoppen onderaan.</li>
+										<li><strong>Dynamische instrumentstrips (<code>+</code> &amp; <code>QUADRA</code>):</strong> klik <code>+</code> in de stripwerkbalk om telkens een nieuwe strip toe te voegen naarmate je arrangement groeit, of druk op de speciale <strong><code>QUADRA</code></strong>-stripknop om in één klik een voorgeconfigureerde Quadra SF2/SFZ-workstationstrip neer te zetten. Elke strip herbergt <strong>een verticale keten van 4 plugin-slots</strong>, waarin elk slot in <strong>serie</strong> draait of als <strong>Parallelle FX-blend (PAR)</strong> (rechtermuisklik op het slot &rarr; <code>Parallelle FX-blend</code>, herkenbaar aan een <code>P</code>-badge), of juist gefilterde en getransponeerde MIDI doorstuurt naar een externe hardware-synth.</li>
+										<li><strong>DJ-boothstrip (<code>MP3</code>):</strong> speciale speler met twee decks voor breakmuziek en backing tracks.</li>
+									</ul>
+									<p>Iedere strip voedt Fanfares podiumarchitectuur met dubbele bus, zodat je zaalgeluid en persoonlijke monitor apart houdt:</p>
+									<ul>
+										<li><strong>Strip-hoofdfader &amp; micro-LED-meters van 48 segmenten (v2.0):</strong> regelt het live-niveau van de strip en verdeelt het evenredig over beide bussen, terwijl hij vlak naast de faderbaan een vloeiende <strong>48-segmenten stereometer met afgeronde micro-LEDs</strong> toont (<code>40 Hz</code> verversing, geleidelijk tussen de deelsegmenten).</li>
+										<li><strong><code>FOH</code>-knop (goud) &amp; <code>IEM</code>-knop (cyaan) per bus:</strong> zet elke strip los in of uit de zaalmix en in of uit je persoonlijke In-Ear-monitor-mix (laat een clicktrack of zangreferentie bijvoorbeeld alleen in je <code>IEM</code> horen, of stuur breakmuziek uitsluitend naar <code>FOH</code>).</li>
+										<li><strong>Strip-eigen <code>IEM TRIM</code> (in <code>DYN</code>):</strong> Moet een bepaalde strip in je oren net wat luider of stiller dan in de zaal? Open <code>DYN</code> op die strip en draai de cyaan <strong><code>IEM TRIM</code></strong>-knop van <code>OFF</code> (<code>-inf</code>) naar <code>+6.0 dB</code>, naar verhouding van de IEM-fader van die strip (dubbelklik om terug te veren op <code>0.0 dB</code>). Zodra er een trim-offset actief is, vertoont de cyaan knop van de strip live een badge op het console (zoals <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> of <code>IEM OFF</code>).</li>
+										<li><strong>Master-<code>FOH</code>- &amp; master-<code>IEM</code>-faders (rechterdok, vernieuwd in v2.0):</strong> masterfaders met volle slag, gekoppeld aan <strong>warme analoge VU-meters met achtergrondverlichting in Quadra-stijl</strong>, <strong>passende 48-segmenten micro-LED-meters</strong>, en losse 4-slot-masterketens (VST/AU) voor de zaal én je oren.</li>
+										<li><strong>Ingebouwde WAV-recorder voor de FOH-hoofdoutput (<code>REC</code> &amp; <code>WAV</code>, v1.8):</strong> vastgezet onderaan de mastersectie. Klik op <strong><code>REC</code></strong> en je live <strong>Master FOH</strong>-signaal gaat, los van de audiothread, rechtstreeks naar een lockfree <strong>24-bit stereowaopname</strong> in WAV (de knop gloeit rood met een live verstreken tijd). Klik op <strong><code>WAV</code></strong> voor de ingebouwde <strong>Take Manager &amp; Audition Player</strong>: geef takes alvast een naam vóór je opneemt, kies je opnamedesmap (standaard <code>~/Library/Fanfare/recordings</code> op macOS of <code>%APPDATA%\Fanfare\recordings</code> op Windows), beluister elke opname of externe WAV rechtstreeks via FOH &amp; IEM met Play/Pause/Stop/Scrub, of kies Rename, Save As, Delete en Reveal in Finder/Explorer.</li>
+										<li><strong>Keuzeschakelaar voor uitgangsroutering:</strong> stuur elke strip naar <code>Hoofd-FOH/IEM</code>, rechtstreeks naar hardwareparen (<code>Direct: Out 1+2</code> tot <code>7+8</code>, of mono <code>Out 1..8</code>), of via <strong>Subgroup to Strip</strong> naar een strip met een hoger nummer, zodat die als submixbus gaat werken.</li>
+										<li><strong>Actierij <code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> per strip (of rechtermuisklik op de strip):</strong> één klik en je hebt directe toegang tot CC-toewijzingen, strip-DSP en het splits- en notengebiedscherm; het <code>...</code>-pop-upmenu groepeert de rest: performance-tools (<code>Quadra Workstation...</code>, <code>MIDI-effecten (Arp / Harmoniseerder)...</code>, <code>8-pad sampler...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) en stripfuncties (<code>Strip-preset opslaan...</code>, <code>Strip-preset laden...</code>, <code>Strip hernoemen...</code>, <code>Stripkleur...</code>). Niets verstopt zich stilletjes: de <code>KEY</code>-knop licht amber op zodra de strip een notenlimiet of transpositie heeft, en <code>...</code> licht amber op zodra een van die tools op de strip actief is.</li>
+										<li><strong><code>BEIDE</code> / <code>FOH</code> / <code>IEM</code>-schakelaar per fader (v1.7.1):</strong> een compacte knop met drie standen direct boven elke stripfader bepaalt of de grote fader <code>BEIDE</code> (FOH én IEM samen) verplaatst, alleen <code>FOH</code>, of alleen <code>IEM</code> - zo heb je op elke strip meteen aparte FOH- en IEM-niveauregeling, zonder tweede fader.</li>
+										<li><strong>Studio-striplayout, inline <code>LAYERS &middot; 1&ndash;4</code> &amp; focusuitvergroting (v1.81):</strong> elke Studio-strip toont 4 uitgelijnde layer-slots (zodat élke stripfader en elke <code>0 dB</code>-markering op precies dezelfde hoogte zitten, over het hele console), een samenvattingsbadge bovenop, aanklikbare <code>IN</code>- en <code>OUT</code>-routingchipjes (met stereopaar- en mono-hardware-ingangsopties), een naamplaatje met een klikbaar stripnummer als focusbadge, een tandwiel- (<code>&#9881;</code>) <strong>Channel Setup</strong>-lade (bron, uitgangsbestemming, niveau per layer, aan/uit en <code>Strip</code>- of <code>1&ndash;16</code>-MIDI-kanaal) en een live 0&ndash;127-notengebiedbalk die knippert bij binnenkomende MIDI-noten. Klik op een stripnummer of layer en de strip wordt breder, met inline <code>TRIM</code>, versleepbare grepen voor de onderste en bovenste toets, het <code>Keyboard...</code>-popupscherm voor splits en learn, <code>Change...</code> / <code>Laden...</code> en <code>Edit L&lt;N&gt; GUI</code>.</li>
+										<li><strong>Striplineaal &amp; toetsenbordnavigatie (v1.7.1):</strong> een genummerde balk langs de onderkant van het rack laat zien welke strips in beeld zijn en welke strip de focus heeft (klik op een nummer om te focussen en te scrollen). Met <code>&larr;</code>/<code>&rarr;</code> wissel je van stripfocus, met <code>&uarr;</code>/<code>&darr;</code> kies je layers <code>1&ndash;4</code>, met <code>E</code> open je de editor van de geselecteerde laag, met <code>M</code> schakel je de focusstrip stil en terug, met <code>S</code> zet je die op solo, en <code>Escape</code> geeft de focus weer vrij.</li>
+										<li><strong>Solo per strip:</strong> klik op <code>S</code> naast <code>STIL</code> op een strip (op een ingeklapte strip, boven <code>M</code>) om alle andere strips te dempen terwijl je naar die ene luistert; klik nogmaals om los te laten. Meerdere strips kunnen tegelijk solo staan. Solo je een strip waar andere naar zijn gebroup, dan gaat de hele groep door; solo je één lid, dan blijft zijn groep hoorbaar. Elke strip blijft tijdens solo gewoon doordraaien, dus loslaten is direct en géén enkele noot blijft hangen. Solo geldt <strong>voor FOH én IEM samen, inclusief de WAV-hoofdopname</strong>; directe hardware-uitgangen merken er niets van. Solo is een luisterhulpmiddel: het wordt nooit met de song opgeslagen en is gewist zodra er een song laadt.</li>
+									</ul>
+									<p>In het <code>DYN</code>-paneel van elke strip geeft de module <strong>IEM &amp; AUX SENDS</strong> je ook <code>AUX 1</code>- en <code>AUX 2</code>-sendknoppen naar de twee <strong>Aux Return</strong>-strips rechts in het rack. Die starten ingeklapt om horizontale ruimte te besparen (klik op <code>+</code> om ze uit te klappen) en zijn op zich volwaardige channelstrips: laad één weelderige zaalreverb in <code>AUX 1 RETURN</code>, stuur er een snufje van elk toetseninstrument heen, en je hele rig deelt één samenhangende ruimte zonder dat twintig losse reverb-plugins je CPU opvreten.</p>
+									<p>Nog een striptruc: elk van de vier keten-slots kun je van plugin-host omschakelen naar een <strong>MIDI OUT</strong>-bestemming voor de MIDI-poort van een hardware-synth, of naar een compleet <strong>12-pedaals FX-pedalboard</strong>, zonder dat de strip hoger wordt. Het notengebied, de transposities en de arpeggiator van de strip gelden allemaal nog voordat de noten het pand verlaten, dus je splitpunten en één-vinger-synthbubbels werken op software- én hardwareklanken precies hetzelfde.</p>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>“Meer van mij”, zonder ontslag:</strong> Midden in de tweede set zet de gitarist zijn versterker op elf en hoor je je eigen Rhodes-comping niet meer, terwijl je brede stereosynthpad al je in-ears opslorpt. Draai je op een gewoon keyboard de hoofdvolumeknop hoger, dan trekt de Front-of-House-ingenieur aan de mengtafel je fader meteen terug - en laat hem daar de rest van de avond staan. In Fanfare klik je <code>DYN</code> open op je Rhodes-strip, duw je <strong><code>IEM TRIM</code></strong> naar <code>+4.0 dB</code> en trek je de <code>IEM TRIM</code> van je synthpad terug naar <code>-5.0 dB</code>. Je podiummix staat meteen scherp, de stripknoppen tonen in één oogopslag <code>IEM +4.0dB</code> en <code>IEM -5.0dB</code>, en de mix naar de zaal week geen tiende decibel.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. Strip-DSP (Gate, Curve-Link EQ, Compressor, Delay, Space &amp; ingebouwde IR's)</h3>
+									<span class="image fit"><img src="channel_strip_dsp.png" alt="Channelstrip DSP-venster" /></span>
+									<p>Klik op de knop <strong><code>DYN</code></strong> onder aan een willekeurige strip (of klik met rechts op een strip-header en kies <strong>Open Channel Strip (EQ/Comp)...</strong>) om de ingebouwde, vertragingsloze DSP-console voor die strip te openen. Alles wat hier draait is lock-free, vooraf gealloceerd en denormal-beschermd, komt ná je 4 VST-slots, en blijft volledig intact over songs (<code>.json</code>), scènes en strip-presets (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Invoer-kanaalmodusknop (helemaal rechtsboven):</strong> Schakelt in een cyclus door <code>STEREO</code>, <code>MONO (L+R)</code>, <code>MONO (LINKS)</code> en <code>MONO (RECHTS)</code>.</li>
+										<li><strong>Noise Gate:</strong> Maakt ruiserige analoge ingangen en het hiss van vintage amp-sims stil zodra je niet speelt.</li>
+										<li><strong>10-bands grafische EQ (modi <code>ONAFHANKELIJK</code> &amp; <code>CURVE LINK</code>, v1.41):</strong> Klassieke octaafbanden van <code>31.25 Hz</code> tot <code>16 kHz</code> (&plusmn;12 dB per band), invoer-<code>VOL</code>-trim, uitvoer-<code>GAIN</code>-trim, en met één klik de knop <code>VLAK</code> om alles te resetten (dubbelklik op een schuif en hij klapt terug naar <code>0.0 dB</code>). Klik op de moduschakelaar naast <code>VLAK</code> om te wisselen tussen <strong><code>ONAFHANKELIJK</code></strong> (elke band beweegt strikt op eigen houtje, voor chirurgisch precieze notches tegen ruimteresonanties) en <strong><code>CURVE LINK</code></strong> (aan één schuif sleuren trekt de aangrenzende banden in de goede verhouding mee, tot een vloeiende, muzikale contour van analoge allures; houd <code>Alt</code> ingedrukt tijdens het sleuren om één band los te verzetten zonder Curve Link te verlaten).</li>
+										<li><strong>Compressor + Gain-Reduction-meter:</strong> Met 5 op het podium afgestemde presets: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code> en <code>Brickwall Limiter</code>, plus een live dalende Gain-Reduction-meting (tot 24 dB) en Makeup Gain.</li>
+										<li><strong>Space / Mod (LushReverb &amp; Chorus, v1.60):</strong> Ingebouwde stereo-chorus plus de nieuwe <strong>LushReverb</strong>: een gemoduleerde figuur-8-tankhall naar Dattorro / Griesinger (afstammeling van de <code>Lexicon-224</code>) - met HPF/LPF-invoerbewerking, 4-traps Schroeder-ingangsdiffusion, 4 door quadratuur-LFO gemoduleerde tank-allpass-diffusers, vertraginglijnen in priemgetalverhoudingen met 1-pols HF-demping, en 14 gedecorreleerde stereo-uitgangstaps voor weelderige uitklanken zonder metaal, en dat alles zonder een externe reverb-VST te laden.</li>
+										<li><strong>Delay / Echo (v1.4):</strong> Volledige stereotijddelay-module met vier helder verschillende podiumklanken: <strong><code>STEREO</code></strong> (echte L/R-repeats), <strong><code>PING-PONG</code></strong> (breed afwisselend links-rechts stuiterend), <strong><code>MONO</code></strong> (centrale slapback/echo) en <strong><code>TAPE WARM</code></strong> (warme analoog gefilterde repeats met zachte bandsaturatie). Inclusief een live meelevende <strong><code>TAP TEMPO</code></strong>-knop, vloeiende klikvrije <code>TIME</code>-overgang (<code>10 ms</code> tot <code>2.00 s</code>), runaway-veilig <code>FEEDBACK</code> (<code>0%</code> tot <code>92%</code>, met low-cut en zachte limiting), <code>TONE (LPF)</code> als hoogdemping (<code>600 Hz</code> tot <code>16 kHz</code>) en een unity-dry <code>MIX</code>-kromme, zodat een echo die je midden in een solo bijschakelt je droge lead-volume nooit omlaag trekt.</li>
+										<li><strong>IEM &amp; aux-sends:</strong> <code>IEM TRIM</code> per strip (<code>OFF</code> tot <code>+6.0 dB</code> ten opzichte van FOH) naast de sendknoppen naar de bussen <code>AUX 1</code> en <code>AUX 2</code>.</li>
+										<li><strong>Impulse Response (Cab / Room) + 6 ingebouwde akoestische ruimtes (v1.41):</strong> Kies uit <strong>6 ingebouwde, fysica-gesynthetiseerde stereo-impulsresponsen</strong>, die puur in de code worden gegenereerd op precies jouw audio-samplerate, zonder één extern bestand: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> en <code>2x12 Warm Tube Cab</code>. Of klik op <code>LAAD WAV</code> om een eigen <code>.wav</code> van een gitaarcab, rotary-hoorn of akoestische klankbody van schijf te laden, met vloeiende droog/nat-<code>MIX</code>-regeling.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De "alleen links"-DI, piezo-quack &amp; een 80s-lead-echo in één beweging:</strong> Steek je een akoestisch instrument of een mono-synth in ingang 1 van een stereo-interface, dan komt alles uit de linker PA-speaker; klik de modusknop rechtsboven en wissel van <code>STEREO</code> naar <code>MONO (LINKS)</code> voor meteen een beeld keurig in het midden. Een blikken stage-piano warmer toveren zonder stekende EQ-pieken op één band? Zet de EQ op <code>CURVE LINK</code> en tilt <code>250 Hz</code> met +2,5 dB voor meteen brede, warme kleur. Een keurdroge orgel- of gitaarpatch? Kies <code>Room: Studio Wood Room (0.55s)</code> of <code>Cab: 2x12 Warm Tube Cab</code> zo uit het ingebouwde IR-presetmenu (of gooi je favoriete akoestische body-<code>.wav</code> er met <code>LAAD WAV</code> in). En je Minimoog-patch die in de bridge open moet bloeien tot arenasolo? Zet <strong>Delay / Echo</strong> aan in <code>PING-PONG</code> of <code>TAPE WARM</code>, tik kwartnoten op <code>TAP TEMPO</code>, draai <code>TONE</code> terug tot <code>3.5 kHz</code> en sla het zo op in je Solo-scène.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. Ingebouwd 12-pedaals FX Pedalboard, native NAM &amp; TONE3000 (v1.811)</h3>
+									<p>Toe aan een diepe gitaar-, synth- of vocaleffectenketen zonder je mixer te vervuilen of strip-faders uit lood te duwen? Laad <strong><code>Pedalboard FX Chain (Built-in)</code></strong> in een van de 4 stripslots (of dubbelklik op het stripslot, of klik op <code>Bewerk</code>, om het boutique-pedalboard in Pedaltrain-stijl te openen).</p>
+									<ul>
+										<li><strong>12 posities in serie (<code>SER</code>) of parallel (<code>PAR</code>) + native NAM-versterkeropnames:</strong> combineer geïnstalleerde <strong>VST3 / AU</strong>-effecten met <strong>12 ingebouwde Native &amp; DYN DSP-pedalen zonder latentie</strong>: <code>NAM: Neural Amp Capture</code> (native <code>.nam</code>-versterker-/pedaalmodellen aangedreven door NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> en <code>DYN: Tube Cab / Space IR</code> (6 ingebouwde ruimtes/cabs + eigen <code>.wav</code>-IR's).</li>
+										<li><strong>TONE3000-browser (<code>TONE3000</code>):</strong> zoek, download en laad <code>.nam</code>-versterkeropnames en <code>.wav</code>-cab-IR's rechtstreeks vanuit TONE3000 (of beheer je lokale <code>captures/</code>-bibliotheek), gewoon midden in het Pedalboard.</li>
+										<li><strong>Bediening via MIDI-floorboard, klikloze bypass, trails &amp; 4 naadloze scènes (<code>A</code>&ndash;<code>D</code>):</strong> rechtsklik op een willekeurige stompbox om via MIDI-learn zijn <strong>voetschakelaar (<code>AAN</code>/<code>BYP</code>)</strong> of <strong>expressiepedaal (<code>MIX</code>/Drive met Soft Takeover)</strong> te leren, en <strong>Trails / Spillover</strong> op Delay &amp; Reverb om te zetten. Alle pedalen gebruiken een klikloze bypass-crossfade van 8 ms. Bewaar en herhaal 4 directe scènes (<code>A</code>&ndash;<code>D</code>) via klik, MIDI-CC of Program Change <code>0&ndash;3</code>.</li>
+										<li><strong>Ingebouwde chromatische gitaartuner, gesegmenteerde stereo-LED-meters &amp; flexibele lay-out:</strong> klik op <strong><code>TUNER</code></strong> voor een realtime strobe-/naaldtoonhoogtebalk met <strong><code>STIL</code></strong> voor podiumstilte (plus toewijsbare tuner-CC). Houd je niveaus in de gaten op de 14-segments stereo-<strong><code>IN</code> / <code>OUT</code></strong>-LED-trappen, klap uit naar het hele venster met <strong><code>Max</code></strong>, en orden je opstellingen in mappen via <strong><code>PRESETS...</code></strong>.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Accordeon-Musette-detuner (“Wide Musette”)</h3>
+									<p>Midden onder in het venster Strip DSP zit de <strong>Accordeon-Musette-detuner</strong>: twee toonhoogteverschuivende delaylijnen, aangestuurd door LFO's in quadratuur, die van een droge één-riet-accordeon, orgel of synthpatch een glinsterend Europees musettregister maken:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> klassieke natte twee-riet-verstemming (één droog riet + één scherp verstemd riet).</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> volle Franse/Italiaanse drie-riet-koorklank (droge riet in het midden + symmetrisch scherp en plat verstemde rieten).</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> zet de verstemming vast op 42 cent, voor de maximale ensemblezwaving en wiebeling van een terrascafé op straat.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Van Newfoundlandse visdeuntjes naar baguettes:</strong> de maker van deze app schafte een accordeon aan om wat nummers mee aan te kleden. Ondanks dat hij de slechtste accordeonist van zijn stad is, vond iedereen het lekker klinken. Zijn accordeon had twee rieten, licht verstemd, wat een koel “Frans café”-gevoel gaf. Daarna kocht hij een betere, maar die had slechts één riet. Gaaf voor Newfoundlandse visdeuntjes, maar baguettes roept-ie niet op.<br /><br />
+										En dan nu: <strong>Wide Musette Mode!</strong> Die geeft het geluid van een één-riet-accordeon precies genoeg wiebel om snuivend tegen je bassist op te merken: <em>“zó spreek je PEUGEOT dus niet uit...”</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. Notengebied, keyboardsplits &amp; onderste podiumkeyboard-dock (v1.89)</h3>
+									<span class="image fit"><img src="note_range_learn.png" alt="Piano-editor voor notengebied aanleren" /></span>
+									<p>Klik op <code>KEY</code> (of op de notengebied-uitlezing, bijvoorbeeld <code>C-1 - G9 (Full)</code>) op een willekeurige strip om het niet-modale, 128-toetsen brede <strong>Piano Range Callout</strong> te openen, met echte pianotoetsen in akoestische verhoudingen over al <strong>4 ketenlagen (Sockets 1&ndash;4)</strong>. Op het moment dat het callout opengaat, wordt <strong>MIDI Learn automatisch scherpgezet</strong>:</p>
+									<ul>
+										<li><strong>Speel twee toetsen op je controller:</strong> De eerste aanslag zet Low en High op die ene toets; de tweede rekkt de zone open tot de spanning tussen je laagste en hoogste gespeelde toets.</li>
+										<li><strong>Of sleep met de muis:</strong> Klik en sleep over het klavier van elke laag (of gebruik de onderste podiumkeyboard-dock) om de split visueel te zetten.</li>
+										<li><strong>Minimizeerbare onderste podiumkeyboard-dock (v1.89):</strong> Meert onder aan de console een complete 128-toetsen (<code>C-1&ndash;G9</code>) MIDI-monitor en auditoklavier vast, compleet met een modulatiekom links (meelevende meldingen voor <code>PB</code> pitchbend, <code>MW</code> modulatiewiel en <code>SUS</code> sustain), interactieve <code>L1&ndash;L4</code>-bereiklinten met sleepgrepen en knoppen <code>LEER</code>/<code>VOL</code> die in beide richtingen met het notengebied-callout gesynchroniseerd blijven, en omgekeerde <code>C1&ndash;B1</code> <strong>P-KEYS</strong> zodra op een Doo-B-orgelstrip presettoetsen actief zijn.</li>
+										<li>Klik op <strong><code>OK</code></strong> om het te vergrendelen, of op <strong><code>RESETTEN</code></strong> om het volledige gebied van <code>C-1</code> tot <code>G9</code> terug te zetten (MIDI-noten 0 tot 127).</li>
+										<li><strong>Transponeerbalk:</strong> Onder de vier sockets draagt hetzelfde callout een stripbrede <code>TRANSPOSITIE</code>-schuif (-48 tot +48 halve tonen) met snelknoppen <code>-12 / -1 / 0 / +1 / +12</code> en directe uitlezing. Dit is dezelfde instelling als de transponeerknop in de <code>MIDI effects</code>-dialoog, dus beide houden elkaar synchroon.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De 4-zone-88-toetsen-Frankenstein-split:</strong> Je hebt één 88-toetsenbord op het podium, en het arrangement vraagt om synthbas in het onderste octaaf, Rhodes-akkoorden in het midden, brass-stabs in het bovenmidden en één hoge C#7 die een gongsample activeert. In plaats van in je hoofd te blijven rekenen of midden-C nu MIDI-noot 60 of 48 is: klik op elke strip op de notengebiedknop, tik op je echte toetsenbord de laagste en de hoogste toets van die zone aan en druk op <code>OK</code>.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. CC-toewijzingen &amp; B3-inverse-trekbuizen</h3>
+									<span class="image fit"><img src="cc_assignment_manager.png" alt="CC-toewijzingsbeheer" /></span>
+									<p>Klik op de knop <code>CC</code> op een strip (of houd de FOH-, IEM- of STIL-regelaars ervan even ingedrukt) om het <strong>CC-toewijzingsbeheer</strong> te openen. Standaard filtert Fanfare bewust alle niet-toegewezen CC's weg (behalve <strong>CC 1 Mod Wheel</strong> en <strong>CC 64 Sustain</strong>), zodat een toevallige aanraking van een controllerknop je synth niet halverwege je solo ontstemt. Alleen CC 1, CC 64 en de CC's die jij doorlaat of zelf toewijst, komen er nog in.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Functie</th>
+													<th>Hoe het werkt</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controllerprofiel (<code>Profile</code> / <code>Bewerk...</code> of <code>Rig &rarr; Controllerprofiel...</code>)</strong></td>
+													<td>Definieer <em>één keer</em> de CC's van de draaiknoppen, schuiven en knoppen van je fysieke keyboard (wordt globaal opgeslagen in <code>%APPDATA%\Fanfare\controller_profile.json</code>, vooraf gevuld met de standaardwaarden van de Yamaha CK88). Klik op <code>Bewerk...</code> om je hardware-map aan te passen, of klik op <code>Profile</code> in het CC-venster van een strip om de standaard doorlaat-CC's van je controller in één klik door te geven.</td>
+												</tr>
+												<tr>
+													<td><strong>Stripfader- &amp; STIL-CC's</strong></td>
+													<td>Bind hardware-schuiven of -knoppen rechtstreeks aan de <code>FOH CC</code>-, <code>IEM CC</code>- of <code>STIL</code>-schakelaar van deze strip, en stel desgewenst het kanaal van de strip (<code>MIDI Ch</code>) anders in: <code>Globaal</code>, <code>Omni</code>, <code>Geen (alleen geroute)</code> of <code>Ch 1..16</code>.</td>
+												</tr>
+												<tr>
+													<td><strong>VST-vensterbalk <code>&gt; CC</code> &amp; <code>Alle CC doorlaten</code> (v1.86)</strong></td>
+													<td>Elk venster van een geladen VST3-/AU-plugin heeft bovenaan een smalle, inklapbare balk <code>&gt; CC</code> (start ingeklapt op 16 px). Klik hem uit om <strong><code>Alle CC doorlaten</code></strong> te schakelen, zodat de plugin tijdelijk alle binnenkomende CC's (0&ndash;127) krijgt voor zijn eigen interne MIDI Learn, of klik op <strong><code>CC-map</code></strong> om meteen in het CC-toewijzingsdialoog van deze strip te springen. <code>Alle CC doorlaten</code> gaat vanzelf weer uit en herstelt je CC-filter zodra je het pluginvenster sluit.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="VST-venster Alles-CC-doorlaatbalk met HALion 7 CC leren" /></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>SNEL</code> LEER</strong></td>
+													<td>De snelste manier om ter plekke iets toe te wijzen: klik op <code>SNEL</code>, beweeg daarna een draaiknop in je VST-pluginvenster en een fader op je MIDI-keyboard (mag in beide volgorde). Fanfare koppelt ze automatisch.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (omgekeerde richting)</strong></td>
+													<td>Keert de CC-polariteit om, zodat een fysieke schuif <em>naar je toe</em> bewegen de parameter van <code>Min</code> naar <code>Max</code> optrekt en <em>van je af duwen</em> hem juist verlaagt.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (vergrendelde schakelmodus)</strong></td>
+													<td>Maakt van een momentary voetswitch of drum-pad een vergrendelde schakelaar: één keer indrukken gooit de parameter op <code>Max</code>, nog een keer indrukken zet hem terug op <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Laat een CC rechtstreeks de plugin binnen (en wijzig desgewenst het nummer). Klik op <code>Profile</code> om alle doorlaat-CC's die in je globale controllerprofiel staan in één klik toe te passen (zoals Mod Wheel, Expression, Sustain, Sostenuto en Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Laat één CC-knop beurtelings de ene of de andere van twee geladen plugins op de strip MIDI-noten ontvangen, terwijl beide warm blijven zodat aangehouden noten op hun natuurlijke manier uitdoven in plaats van afgekapt te worden.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI-ingang per strip &amp; <code>Accepteer sustain (CC64) van elk keyboard</code></strong></td>
+													<td>Open de lade <strong>Channel Setup</strong> van een strip (<code>...</code> &rarr; <code>Channel Setup</code>) en kies of de strip naar <code>Alle MIDI-ingangen</code> luistert of alleen naar bepaalde keyboards. Standaard volgt sustain (CC 64) het (of de) keyboard(s) dat aan de strip is toegewezen, zodat pedaalgebruik op een piano in het onderklavier geen synth-lead op het bovenklavier laat doorsudderen. Vink <strong><code>Accepteer sustain (CC64) van elk keyboard</code></strong> aan op een pad- of strijkersstrip in het bovenklavier als je maar één sustain-pedaal op je onderklavier hebt aangesloten en damit ook de noten van het bovenklavier wilt vasthouden (noten blijven per keyboard strikt gescheiden). Voeden meerdere sustain-pedalen dezelfde strip, dan voegt Fanfare ze met een OR samen, zodat het optillen van één pedaal nooit een akkoord laat vallen dat met een ander pedaal wordt vastgehouden.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Alle registers uittrekken (letterlijk):</strong> Waarom bestaat de knop <strong><code>INV</code> (Omkeren)</strong>? Vanwege de trekbuizen van de Hammond B3.<br /><br />
+										Op een standaard MIDI-controller stuurt een schuif <em>van je af</em> duwen <code>127</code> (maximum), en <em>naar je toe</em> bewegen geeft <code>0</code> (minimum). Op een echte Hammond werken de trekbuizen precies andersom: insteken (van je af) is <code>0</code> (stil), en <strong>naar je toe uittrekken</strong> laat het orgel brullen op stand <code>8</code> (vol volume). Vandaar de uitdrukking <em>"alle registers uittrekken."</em><br /><br />
+										Als je je 9 MIDI-schuiven zonder <code>INV</code> aan een B3-plugin koppelt, staat je spiergeheugen de hele nacht op zijn kop: je trekt voor het grote gospelrefrein alles naar je toe, en het orgel verdampt in het luchtledige. Klik <strong><code>INV</code></strong> op je 9 trekbuizen-toewijzingen, en je fysieke schuiven naar je toe bewegen trekt de virtuele trekbuizen uit - precies zoals Laurens Hammond het in 1935 bedoelde.<br /><br />
+										<strong>Bonuscasus (Leslie-snelheid-voetswitch):</strong> Heb je een momentary voetswitch of controllerknop die alleen <code>127</code> stuurt zolang je erop blijft staan? Zet <strong><code>TOG</code></strong> aan op je Leslie Fast/Slow-toewijzing, zodat één tik de rotor op Fast vergrendelt en de tweede tik hem weer terugzet op Slow.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI-effecten: transpositie, arpeggiator &amp; harmonizer</h3>
+									<span class="image fit"><img src="midi_effects_panel.png" alt="MIDI-effectenpaneel" /></span>
+									<p>Klik op <code>MIDI</code> op een strip opent zijn realtime MIDI-bewerker. Alles op dit scherm gebeurt <em>na</em> het notengebied-splitfilter van de strip en <em>vóór</em> je VST-plugins (of je externe MIDI-OUT-synth), wat een belachelijk aantal podiumtrucs mogelijk maakt:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Wat het doet &amp; hoe het werkt</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpositie (<code>-48</code> tot <code>+48 st</code>)</strong></td>
+													<td>Verschuift binnenkomende noten per halve toon, <em>alleen voor deze strip</em>. Omdat dit ná het notengebied-split draait, verplaatsen je splitpunten op het fysieke keyboard nooit mee als je een geluid twee octaven omhoog of naar een andere toonsoort transposeert.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Tempovaste patronengenerator met exacte <code>BPM</code> (<code>1</code> tot <code>999</code>, met ingedruktgehouden herhaling op de <code>+/-</code>-pijltjes), <code>OCT OMHOOG</code> (<code>0..4</code>), <code>OCT -</code> (<code>0..4</code>), staccato/legato <code>GATE</code>-duur (<code>0.01..1.0</code>) en vier patroonmotoren: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (omhoog/omlaag) en <code>RND</code> (willekeurig).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Stapelt tot 3 octaven boven én 3 octaven onder elke noot die je speelt. Notetracking met referentietellers zorgt dat als jouw hand een noot speelt die de Octaver al vasthoudt, het loslaten van één toets de andere niet voortijdig dooft.</td>
+												</tr>
+												<tr>
+													<td><strong>Toonladderharmonie &amp; akkoordtrigger (v2.0 Pre)</strong></td>
+													<td>Klik op <strong><code>CHORD MAP...</code></strong> voor de interactieve visuele harmonizer- &amp; akkoordtrigger-editor over 4 octaven. Kies <strong>Toonladderharmonie</strong> (automatische diatonische tertsen, quinten, seksten en octaven in elke toonsoort &amp; modus), <strong>Custom Chord Trigger</strong> (wijs één willekeurige toets live een willekeurige akkoordbezetting toe via <strong>Record from Keyboard</strong>, Quick-Fill-drieklanken en -septiemen, of import van <strong>Ripchord <code>.rpc</code></strong>-presets van derden), of de ingebouwde podiumpresets <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> en <code>PLAY IN C SPLIT</code>. De stemtracking met referentietellers garandeert nul blokkerende noten, zelfs bij overlappende triggers.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMONIE ROUTEREN NAAR</code></strong></td>
+													<td>Stuurt de gegenereerde harmonie- en octaafnoten dwars door de console naar een <em>andere</em> strip, terwijl de gespeelde grondnoot op de huidige strip blijft.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 1 &middot; Transpositie</span><br />
+										<strong>Elke song in C spelen ("De volkstonsoort!"):</strong> Kijk, niemand is toetsenist geworden omdat hij houdt van vijf mollen in Des-groot om 00.45 uur, of omdat de zanger met een schorkeel uit bed komt en "Valerie" een halve toon lager, in Es, wil doen.<br /><br />
+										Met <strong>Transpositie</strong> per strip stel je élke song in je setlist zo in dat je de hele avond in <strong>C-groot (De volkstonsoort!)</strong> speelt. Song in Es? Zet Transpositie op <code>+3 st</code> en ram rustig op de witte toetsen. Song in B? Zet hem op <code>-1 st</code>. Het publiek merkt er niets van! (De bassist die op je handen let om het volgende akkoord te voorspellen, snapt er dan geen bal van.)<br /><br />
+										<strong>Bonus voor split-boards:</strong> Snijd je een 88-toetsenboard in vier kleine zones, dan belandt je blazerssectie rechtsboven in het piccolo-register waar trompetten klinken als boze muggen. Zet de transpositie van die strip op <code>-24 st</code> (twee octaven omlaag), en dan speelt het bovenste octaaf van je keyboard volle, borst ratterende bariton- en tenorblazers precies waar ze thuishoren.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" &amp; synthgeborrel uit de jaren 80 met één vinger:</strong> Nick Rhodes' meedogenloze zestiendenoten-percolatie van de Roland Jupiter-8 vier minuten lang met de hand zien te napelen, terwijl je ook nog de blazerstabs en synthstrijkers van het refrein moet raken, is een recept voor slopende polsen.<br /><br />
+										Doe het slimmer: maak van één lage toets op je keyboard (zeg <code>C2</code>) een eigen stripzone, zet de <strong>Arpeggiator</strong> op <code>AAN</code>, draai de <code>BPM</code> naar <code>127.0</code>, zet het patroon op <code>RND</code> (of <code>U/D</code>) met <code>OCT UP: 2</code> en een strak stuiterende <code>GATE</code> rond <code>0.35</code>. Houd één vinger in de hoek linksonder (of tik op een sustain-pedaal) en het klassieke synthgeborrel uit 1982 (Rio) ligt de hele avond vast, terwijl beide handen vrijblijven voor de rest van het arrangement. Zelfde truc voor "Baba O'Riley," "Save a Prayer," synthkussens in Stranger Things-stijl, of om van een statisch strijkerspad een ritmische disco-puls te maken.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 3 &middot; Octaver &amp; Harmonizer</span><br />
+										<strong>Monsterblazers over 3 octaven &amp; "Africa" met één hand:</strong> Nodig voor een vette blazerstab uit de jaren 70 à la Earth, Wind &amp; Fire of een filmische piano-octaalklap over 6 octaven, maar je linkerhand is al bezig met de synthbas? Zet de <strong>Octaver</strong> op <code>AAN</code> met <code>OCTAVES UP: 1</code> en <code>OCTAVES DOWN: 1</code>. Elke eentoetsige blazerslijn die je met twee vingers speelt, gaat zo automatisch over drie octaven tegelijk.<br /><br />
+										Voor "Africa" van Toto: zet <code>AFRICA: PART 1</code> (of <code>PLAY IN C SPLIT</code>) aan, stel <strong>HARMONIE ROUTEREN NAAR</strong> in zodat de harmoniestemmen je Marimba-/blazersstrip op Strip 4 voeden terwijl je hoofdsynth op Strip 3 de lead speelt, en zet het MIDI-kanaal van Strip 4 (in het <code>CC</code>-venster) op <code>Geen (alleen geroute)</code>. Opeens klink je als vier sessiemuzikanten uit 1982 - met één rechterhand.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8-Pad one-shot &amp; loop sampler (v1.89)</h3>
+									<span class="image fit"><img src="sampler_splice_editor.png" alt="8-Pad Sampler en Golfvorm-Splice-editor" /></span>
+									<p>Elke strip heeft een ingebouwde <strong>8-Pad Sample Player</strong> (klik op <code>SMP</code> aan de strip). Je hoeft niet eerst een Kontakt-instantie van 900 MB te laden puur voor een geluidseffect of een drum-break:</p>
+									<ul>
+										<li><strong>Audio per drag &amp; drop op de pads of rechtstreeks op het podiumtoetsenbord (v1.89):</strong> Sleep <code>.wav</code>-, <code>.aif</code>-, <code>.aiff</code>-, <code>.flac</code>-, <code>.ogg</code>- of <code>.mp3</code>-bestanden op de pads 1&ndash;8, of sleep een pad-badge (<code>P1&ndash;P8</code>) - of meteen een extern audiobestand vanuit Explorer/Finder - naar beneden op een willekeurige toets van de onderste <strong>Podiumkeyboard-dock</strong>, en je wijst ter plekke de trigger-toets en grondtoon toe (houd <strong><code>Shift</code></strong> ingedrukt tijdens het neerzetten om het toetsenbereik van het pad te verlengen).</li>
+										<li><strong>Sleepbare padgrepen op de toetsen (v1.89):</strong> Elk gemappt samplerpad tekent een <code>P1&ndash;P8</code>-indicator rechtstreeks op het podiumtoetsenbord, met zichtbare <strong>grepen links/rechts</strong> om zijn toetsenbereik te rekken of smaller te maken, en een <strong>greep in het midden</strong> om het pad naar een andere toets te schuiven zonder het toetsenbordbeeld te verlaten. Actieve samplerpads omzeilen op hun toegewezen toetsen automatisch de nootdeuren van de splitlagen.</li>
+										<li><strong>Keurige keymap-bediening (v1.89):</strong> Elk pad heeft een eigen <code>Volume</code>-knop, een MIDI-CC-binding voor de padvolume, een modeschakelaar <code>1-SHOT / LOOP</code>, <code>PITCH</code>-verschuiving (&plusmn;24 halve tonen), <code>GRONDTOON</code>, bewerkbare <code>LOW</code> &ndash; <code>HIGH</code>-notenvakjes en een <code>VOL</code>-knop die met één klik het hele bereik terugzet (live gesynchroniseerd met de Podiumkeyboard-dock).</li>
+										<li><strong>MIDI Learn met één klik (<code>L</code>):</strong> Klik op een pad op <code>L</code> en speel een toets op je controller aan om die sample aan één enkele toets toe te wijzen (of speel twee toetsen om hem over een bereik op toonhoogte uit te rekken).</li>
+										<li><strong>Golfvorm-Splice-editor (helemaal onder):</strong> Klik op een padrij om zijn golfvorm te bekijken, en sleep de start-/eindgrepen om dode lucht vóór of achter de sample weg te snijden.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Midnight Oils "Beds Are Burning":</strong> Je speelt in een coverband, en jullie doen Midnight Oils "Beds Are Burning". De band vertrouwt jou en je eigenzinnige gevoel voor ritme toe om de enorme percussiebreaks naar refrein 1 en refrein 2 te spelen.<br /><br />
+										Sample de plaat, gooi de WAV in de pads, gebruik de grepen van de Golfvorm-Splice-editor onderaan om elke individuele drum-hit precies op de transient los te snijden, klik op <code>L</code> om ze op aangrenzende toetsen van je toetsenbord te mappen, en je bent net een god.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. BLEEP-216: ingebouwde 16-stemmige analoge &amp; wavetable synthesizer (v1.7)</h3>
+									<span class="image fit"><img src="bleep_216_synth.jpg" alt="BLEEP-216 16-stemmige polyfone analoge en wavetable synthesizer met 96 presets" /></span>
+									<p>Elke kanaalstrip in Fanfare bevat al een ingebouwde 16-stemmige analoge + wavetable synthesizer zonder enige afhankelijkheid: <strong>BLEEP-216</strong>. Klik op de knop <strong><code>SYN</code></strong> op een strip (of open het stripmenu <strong><code>...</code></strong> &rarr; <strong><code>BLEEP-216 synth...</code></strong>) voor het volledige synthconsole. Omdat BLEEP-216 native in de realtime-audio-engine draait zonder DLL's van derden, is hij in een oogwenk geladen, struikelt hij op geen enkel podium over een licentiecontrole en bewaart hij zijn volledige patchstatus in je Song- (<code>.json</code>), Scène- en Stripbestanden (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Dubbele PolyBLEP DCO's + wavetable-motor met 20 banken van 64 frames (v1.7):</strong> Zowel <code>OSC 1</code> als <code>OSC 2</code> biedt klassieke bandbegrensde analoge golfvormen (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) naast <strong>20 mipmappede wavetable-banken van 64 frames</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>Orgel</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) met 7 Nyquist-veilige mipniveaus. Kies je een wavetable, dan veegt de <code>PWM / SHAPE</code>-schuif soepel door alle 64 morphende frames, gestuurd via <code>MAN</code>, <code>LFO</code>, <code>TEMPO</code> of <code>ENV</code> (omslag van filter/versterker), gecombineerd met halve-toonverschuiving van OSC 2 (<code>&plusmn;24 st</code>), fijnstemming (<code>&plusmn;50 ct</code>), suboscillator (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) en ruis.</li>
+										<li><strong>Hoogdoorlaatfilter in Juno-stijl &amp; 12/24 dB Cytomic-SVF-filter:</strong> <code>HPF</code>-schuif vóór het filter om modder uit pads te snijden of de punch van de bas te versterken, die uitmondt in een resonant laagdoorlaatfilter (<code>VCF</code>) met terugkoppeling zonder vertraging, schakelbaar tussen een warme helling van <code>12 dB</code> en een steile van <code>24 dB</code>, normale of omgekeerde omslagpolariteit (<code>+</code> / <code>-</code>), een losse filter-ADSR (<code>FENV</code>) of een gedeelde amp-ADSR (<code>AENV</code>), toetsenvolging (<code>KYBD</code>) en aanslaggevoeligheid (<code>VEL</code>).</li>
+										<li><strong>Stemverdeling, portamento, unisonostapel &amp; analoge drift:</strong> Wissel tussen 16-stemmig <code>POLY</code>, hertriggerend <code>MONO</code> of single-trigger <code>LEG</code> (legato); schakel <code>PORTAMENTO</code> in (<code>OFF</code>, <code>I</code> constante snelheid, <code>II</code> alleen legato) en tot <strong>6-stemmige stereounisonostapel</strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) met instelbare <code>DETUNE</code> en stereobreedte (<code>WIDTH</code>), plus analoge componentendrift per stem (<code>DRIFT</code>).</li>
+										<li><strong>BBD-CHORUS, stereodelay &amp; LushReverb-tank:</strong> Klassieke bucketbrigade-<strong>CHORUS</strong> (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code> en aanpasbaar <code>CUST</code>), tempovriendelijke stereo-<strong>Delay</strong> (<code>TIME</code>, <code>FDBK</code>, <code>DEMP.</code>, <code>MIX</code>) en een 3-standers <strong>LushReverb</strong>-figuur-8-tank (<code>KAMER</code>, <code>Zaal</code>, <code>Plate</code>).</li>
+										<li><strong>96 ingebouwde podiumpresets + gebruikersbank (<code>synth-presets/</code>):</strong> Wordt geleverd met <strong>96 speelklare podiumpresets</strong> verdeeld over 8 categorieën - waaronder <strong>Wavetable &amp; Hybrid</strong> (<em>PPG Ice Sweeper</em>, <em>West-Coast Rubber Bass</em>, <em>Hard Sync Solo</em>, <em>Clavinet Funk</em>, <em>Gamelan Pluck</em>, <em>FM Prog Bell Lead</em>, <em>Resonant Acid Formant</em>, <em>Hollow Clarinet Lead</em>, <em>Drawbar &amp; Strings</em>, <em>Super-Saw Anthem</em>, <em>Sub Grit Mono</em>), <strong>80s Icons</strong>, <strong>90s Classics</strong>, <strong>Juno Heritage</strong>, <strong>Pads &amp; Strings</strong>, <strong>Leads &amp; Solos</strong>, <strong>Basses</strong> en <strong>Arp, Keys &amp; Plucks</strong>. Klik op <strong><code>VERGELIJK</code></strong> om je knopwerk A/B-vergelijkend naast de opgeslagen patch te zetten, <strong><code>OPSL.</code></strong> om je eigen <code>.json</code>-presets naar <code>synth-presets/</code> te schrijven, of <strong><code>Keys</code></strong> om het ingebouwde 2-octaafse toetsenbord op je scherm plus de pitch-/mod-strip open te klappen.</li>
+										<li><strong>MIDI Learn via rechtermuisklik &amp; exacte waarden:</strong> Houd <code>Shift</code> ingedrukt terwijl je een schuif of draaiknop beweegt voor <strong><code>FIJN 10x</code></strong>-precisie, of klik met de rechtermuisknop op een parameter om er een exacte waarde in te typen of meteen een fysieke MIDI-CC-regelaar aan te wijzen.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Meteen een jaren80-coverset, zonder wachttijd voor plugins:</strong> Iedereen roept <em>Jump</em>, <em>The Final Countdown</em> of <em>Take On Me</em> als extra nummer aan het eind van set 3. In plaats van te wachten tot een samplebank van 4 GB van schijf is geladen, klik je op <code>SYN</code> van een lege strip, pikt uit de LCD-patchbrowser <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> of <strong><code>004 Final Countdown</code></strong>, en speelt meteen - zonder je RAM vol te proppen en met een reactietijd ver onder de milliseconde.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. CoplanDX: ingebouwde 6-Op / 4-Op FM-synthesizer &amp; de Keyboard Rig van 1984 (v1.60)</h3>
+									<span class="image fit"><img src="coplandx_fm_synth.jpg" alt="CoplanDX 16-stemmige FM-synthesizer met 5 hardwaremodi, 558 vintage presets en algoritmerouters" /></span>
+									<p>Naast <strong>BLEEP-216</strong> zit op elke kanaalstrip in Fanfare v1.60 ook <strong>CoplanDX</strong> ingebakken (klik op <strong><code>DX</code></strong> op de strip, of kies <strong><code>CoplanDX (Built-in)</code></strong> vanuit een van de drie ketenplaatsen <code>1</code>, <code>2</code> of <code>3</code>). Samen vormen <strong>BLEEP-216</strong> en <strong>CoplanDX</strong> een supersterke, native, VST-loze <strong>Keyboard Rig van 1984</strong> (Juno-106 + DX7/TX81Z/DX100), gewoon in de executable zelf:</p>
+									<ul>
+										<li><strong>Vijf schakelbare Yamaha-FM-hardwaretopologieën:</strong> Schakel vliegensvlug tussen <strong><code>DX7 (6 OP)</code></strong> (klassieke fasemodulatie met 6 operatoren en 32 algoritmen, aangedreven door de <code>msfa</code>-kernel van Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4 operatoren, 8 algoritmen), <strong><code>TX81Z (4 OP)</code></strong> (13 algoritmen + 8 multigolfvormen <code>W1</code>&ndash;<code>W8</code> per operator), en de gelaagde modi <strong><code>DUAL 2x4 OP</code></strong> en <strong><code>DUAL 2x6 OP</code></strong>.</li>
+										<li><strong>558 gesorteerde fabriekspresets met herkomstlabeltjes:</strong> Wordt geleverd met <strong>558 authentieke stemmen uit de oorspronkelijke ROM-banken</strong> van de <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> en <strong>TX81Z</strong>, ingedeeld in 11 muzikale categorieën (<em>Piano &amp; Keys</em>, <em>Organs</em>, <em>Bells &amp; Mallets</em>, <em>Strings &amp; Pads</em>, <em>Brass &amp; Winds</em>, <em>Synth Leads</em>, <em>Bass</em>, <em>Guitars &amp; Plucks</em>, <em>Voices &amp; Choir</em>, <em>Drums &amp; Percussion</em> en <em>SFX &amp; Atmospheres</em>). Elke preset toont zijn herkomstkenteken (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) en krijgt per categorie een passende instelling van BBD-chorus, stereodelay en LushReverb.</li>
+										<li><strong>Volledige operatorkaarten, algoritmediagram, globale LFO/PEG &amp; SysEx-import:</strong> Bewerk de omslagrates (<code>R1</code>&ndash;<code>R4</code>) en -niveaus (<code>L1</code>&ndash;<code>L4</code>) van <code>OP1</code>&ndash;<code>OP6</code>, het uitgangsniveau (<code>OL</code>), grove, fijne en detuned stemming, vaste frequentie via <code>Fix</code> en de TX81Z-golfvormen (<code>W1</code>&ndash;<code>W8</code>); stap door de algoritmen <code>1</code>&ndash;<code>32</code> met een live-routediagram van drager en modulator; draai bij aan de globale feedback (<code>FB</code>), de LFO en het Pitch Envelope (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); klik op <strong><code>Syx</code></strong> om eender welke cartridgedump met 32 stemmen uit een oude <code>.syx</code>-bank te importeren, of klik op <strong><code>OPSL.</code></strong> om eigen <code>.json</code>-patchbestanden op te slaan in <code>fm-presets/</code>.</li>
+										<li><strong>Synthketens van 4 instrumenten stapelen &amp; 11 hybride &ldquo;1984 Rig&rdquo;-strips (<code>strips/</code>):</strong> Elke kanaalstrip heeft 4 instrumentplaatsen (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) met elk een eigen toetsengebied, niveau en mute. Zet <strong>CoplanDX</strong> op plaats 1 en <strong>BLEEP-216</strong> op plaats 2 van dezelfde strip - of open de linker <strong>Strips</strong>-zijbalk om een van de <strong>11 meegeleverde dubbelmotorige <code>.orstrip</code>-combinaties</strong> te laden (<em>01 FM Bell &amp; Flute Pad</em>, <em>02 FM Marimba &amp; Dream Pad</em>, <em>03 Space Vibe &amp; Shimmer Pad</em>, <em>04 Glocken &amp; Enya Chime</em>, <em>05 Brite Celeste &amp; Juno Warmth</em>, <em>06 Tubular Bells &amp; Cathedral</em>, <em>07 Metalimba &amp; PWM Air</em>, <em>08 Great Vibes &amp; Twin Peaks</em>, <em>09 Xylophone &amp; Hollow Pad</em>, <em>10 Space Chime &amp; Nostalgia Flute</em> en <em>flute+fmxylo</em>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De klassieke laag van 1984 (FM-malletaanslag + warme analoge padstaart):</strong> In 1984 koppelde elke studiomuzikant die op tour ging een Yamaha DX7 via MIDI in serie achter een Roland Juno-106 of Jupiter-8, omdat FM-synthese glasheldere, percussieve malletklanken en marimatransiënten neerzet, terwijl analoge DCO's met BBD-chorus juist de warme, ademende sustain dragen.<br /><br />
+										Laad <strong><code>01 FM Bell &amp; Flute Pad</code></strong> of <strong><code>04 Glocken &amp; Enya Chime</code></strong> vanuit de <strong>Strips</strong>-zijbalk op één kanaalstrip: elke noot geeft een heldere DX7/TX81Z-malletaanslag die naadloos wegzakt in een weelderige BLEEP-216-fluit of PWM-pad, bestuurd door één fader, één muteknop en nul externe VST's.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Orgel: ingebouwd 91-toonwielorgel &amp; dubbele Leslie 122 / 147 / 760 (v1.86)</h3>
+									<p>Elke ketenplaats op een kanaalstrip kan <strong>Fanfare B3 Orgel</strong> laden (kies <strong><code>Fanfare B3 Organ (Built-in)</code></strong> vanuit een willekeurige strip, of open het via het <strong><code>...</code></strong>-menu van die strip). Het zit verpakt in een fotorealistische <strong>console van notenhoutnerf &amp; geborsteld brons</strong> en bootst de volledige signaalketen van toonwiel tot ruimte na, zonder plug-ins van buitenaf:</p>
+									<ul>
+										<li><strong>Generator met 91 toonwielen &amp; harmonische percussie:</strong> Echte synchrone tandwielverhoudingen met magnetische reluctantiegolfvormen per pool, microflutter van de as door 12 schakelposities, vertraging in de palladium-contacten als toetaanslag over 9 bars, overspraak uit de generatorruimte (<code>LEAK</code>) en de klassieke single-trigger Harmonic Percussion ná de scanner (<code>Perc ON</code>, <code>Zacht</code>, <code>Snelle decay</code>, <code>3e harm</code>, met automatische <code>1'</code>-cancel).</li>
+										<li><strong>LC-scannervibrato / -chorus:</strong> Dispersieve allpassladder van 8 traps met inductorkernsaturatie (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>), aan te vinken of te draaien aan de scannerknop, plus een diepteschuif <strong><code>V/C TRILLING</code></strong> (op de fabrieks-<strong><code>vibe coda</code></strong>-preset <code>888046666</code> staan <strong><code>C1</code></strong> en <code>0.22</code> als standaard).</li>
+										<li><strong>AO-28-buizenvoorversterker &amp; swell-expressie:</strong> 4voudig ge-oversampte asymmetrische triode + 6550 push-pull + transformator-kernsaturatie, met 120 Hz rimpel op de B+ die met het signaal meeschakelt, en gekalibreerde standaardwaarden op 12 uur voor <code>DRIVE</code>, <code>TONE</code>, <code>Click</code>, <code>LEAK</code>, <code>Volume</code> en <code>SWELL</code> (CC 11).</li>
+										<li><strong>Dubbele asynchrone Leslie 122 / 147 / 760 &amp; open-/gesloten kast (v1.86):</strong> Te bedienen via de grote zwarte tuimelschakelaar <strong><code>SLOW / FAST</code></strong> plus een aparte hendel <strong><code>Rem</code></strong> (ook aangestuurd door het modulatiewiel op CC 1 en optioneel een <code>CC64</code>-sustainpedaal). Kies uit drie ronddraaiende kastmodellen - <strong><code>122</code></strong> (warme 6550-buizenglans &amp; zacht berkethout), <strong><code>147</code></strong> (stuwende blaasklank voor rock en gospel, standaard) en <strong><code>760</code></strong> (solid-state podiumprojectie met snelle opbouw) - en schakel tussen <strong><code>GESLOTEN</code></strong> (resonantie van de houten kastholte in twee modi &amp; lamellenreflecties) en <strong><code>OPENEN</code></strong> (geventileerde achterkamer, achtergolf-kamfilter, bredere spreiding &amp; hout-ruimtekoppeling), naast <strong><code>SPREAD</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong> en <strong><code>KAMER</code></strong>.</li>
+										<li><strong>Optionele omgekeerde registratietoetsen (<code>P-KEYS</code> + <code>ZET</code>, v1.86):</strong> Standaard uit, zodat spelers van 73/88 toetsen er nooit per ongeluk aanzitten. Zet <strong><code>P-KEYS</code></strong> aan in de koptekst van de B3 om het onderste octaaf (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) om te toveren in de klassieke Hammond-vergrendelbare registratietoetsen met omgekeerde kleur (<code>C1</code> = cancel, <code>C#1&ndash;A#1</code> = 10 programmeerbare trekbuizenregistraties, <code>B1</code> = live-trekbuizen terug). Programmeer een toets door op <strong><code>ZET</code></strong> te klikken en een registratietoets op je MIDI-toetsenbord in te drukken, of door een omgekeerde toets op het schermtetoetsenbord met de <strong>rechtermuisknop / Shift+klik</strong> aan te klikken. Alle 12 registratieplaatsen worden rechtstreeks in elke B3-preset opgeslagen.</li>
+										<li><strong>Studio-effecten aan boord, herziene stemcurve &amp; externe VST3-insteekplekken:</strong> Ingebouwde stemcurve met 10 banden, <code>Studio Wood Room</code> convolutie-IR, 6 effectknoppen (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>GALM</code> en een 301 ms pingpong-<code>DELAY</code>), plus optionele insteekplekken voor <code>SAT VST</code> (vóór de Leslie) en <code>LESLIE VST</code> (vervangt de ingebouwde Leslie, met automatische doorrouting van het modulatiewiel).</li>
+										<li><strong>CC leren voor hardware-trekbuizen &amp; octaaf <code>+12</code> omhoog:</strong> Klik op het keuzemenu voor het <code>CC</code>-profiel en kies <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> of <strong><code>+ Learn / Drawbar-map bewerken...</code></strong> om trekbuiskaarten voor je hardware onder een naam op te slaan, desgewenst met <code>INV CC</code>-omkering. Inclusief een <code>+12</code>-schakelaar voor een octaaf omhoog en een aan-/uit-te zetten watervaltoetsenbord van 61 toetsen (<code>KEYS</code>, standaard OFF).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Elektrische Piano: Room 73 Rhodes &amp; Room 200A Wurlitzer (v1.8)</h3>
+									<span class="image fit"><img src="hotelbar_ep.jpg" alt="HotelBar Elektrische Piano - Room 73 Rhodes &amp; Room 200A Wurlitzer" /></span>
+									<p>Elke ketenslot van een channelstrip kan <strong>HotelBar Electric Piano</strong> laden (kies <strong><code>HotelBar E-Piano (Built-in)</code></strong> bij een stripslot, of open hem via het <strong><code>...</code></strong>-menu van de strip). In v1.8 volledig op de schop gehaald: HotelBar levert twee fysisch gemodelleerde vintage elektrische piano's en een volledige pedalboard-/amp-FX-suite, zonder één externe plug-in:</p>
+									<ul>
+										<li><strong>Room 73 (fysisch model van de Fender Rhodes):</strong> Modelleert een fase-uitgelijnde clamped-free tang en een gekoppelde toonstaaf die een <strong>2x overbemonsterde 3D magnetische dipool Faraday-pick-up</strong> aansturen. Zacht spel geeft een warme, bellheldere grondtoon; graaf je dieper, dan schiet de tang langs de pool van de pick-up voor authentieke boventoon-bark, gepaard met natuurlijke uitklinking van de geslagen tang, houten toetsenborddompeling, glaszuivere ping in het bovenregister en een zachte neopreen hameraanslag.</li>
+										<li><strong>Room 200A (fysisch model van de Wurlitzer 200A):</strong> Modelleert de oneven-boventoon elektrostatische riet- &amp; kam-pick-up met snelheidsgestuurde rietbark, door rietstijfheid zoet klinkende registers boven G4, een strak loslatende demper, en de klank van de twee ingebouwde 4&quot;&times;8&quot;-speakers.</li>
+										<li><strong>14 verzonken consoleknoppen &amp; ingebouwde vintage FX:</strong>
+											<ul>
+												<li><em>Rij 1 (Klank &amp; gevoel):</em> <strong><code>VOLUME</code></strong>, <strong><code>TONE</code></strong>, <strong><code>BARK</code></strong> (pick-upafstand / rietbeet), <strong><code>DRIVE</code></strong> (asymmetrische, 2x overbemonsterde buis- en amp-verstoring die zachte noten schoon houdt en brult bij harde aanslagen en akkoorden), <strong><code>DECAY</code></strong>, <strong><code>VEL CURVE</code></strong> en <strong><code>WIDTH</code></strong> (stereopan van het toetsenbord + live Mid/Side-podiumbreedte van mono tot breed stereo).</li>
+												<li><em>Rij 2 (Vintage FX):</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (optische stereo-autopan-tremolo op zowel Rhodes &amp; Wurli), <strong><code>PHASER</code></strong> (analoge 6-traps quadrature faser in stereo), <strong><code>CHORUS</code></strong> (vloeiende, doorlopende BBD-chorus in Juno-stijl), <strong><code>LESLIE</code></strong> (complete Leslie 122 met dubbele rotor: <code>0%</code> uit, <code>1&ndash;49%</code> langzame chorale, <code>50&ndash;100%</code> snel), <strong><code>DELAY</code></strong> (warme, band-gedempte stereo ping-pong delay) en <strong><code>KAMER</code></strong> (LushReverb-studioruimte).</li>
+											</ul>
+										</li>
+										<li><strong>12 podiumklare fabrieks- en gebruikerspresets:</strong> wordt meegeleverd met <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em> en <em>Wurli Tremolo</em>, plus direct opslaan van je eigen presets.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4-parts multi-timbrale SF2 / SFZ-workstation (v2.0)</h3>
+									<p><strong>Quadra</strong> is Fanfares ingebouwde 4-parts multi-timbrale SF2 / SFZ-workstation in hardware-stijl, geïnspireerd op klassieke podiumopstellingen zoals de Roland JV/XV en Yamaha MOTIF. Klik op de aparte <strong><code>QUADRA</code></strong>-stripknop (of open <code>Quadra Workstation...</code> via het <code>...</code>-menu van een strip) om stacks van 4 lagen, toetsenbordsplits en aanslaggeschakelde blaas-/strijk-/pianocombinaties te bouwen, zonder één VST van derden te laden.</p>
+									<ul>
+										<li><strong>Twee interfacestanden (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> Toont een strakke kast met vier vakken (Delen A&ndash;D), elk met een meebewegende golfvormscope, een warme analooge VU-meter met verlichte plaat, een klikbare presetbalk, een <code>VOL</code>-schuif per deel (helemaal naar beneden geeft <code>VOL UIT</code> en dempt netjes), een <code>TUNE</code>-schuif met in te typen waarde, plus een master-LED-meter met scope. Klik op <code>INIT SOUND</code> in de koptekst om alle vier de delen op schone lei te zetten.</li>
+												<li><strong>Edit View (2&times;2-vierkant raster):</strong> Toont alle vier de delen tegelijk in een raster van 2&times;2, met versleepbare grafieken voor <code>ATTACK / DECAY / SUSTAIN / RELEASE</code>, filter-<code>CUTOFF</code> / <code>RESO</code>, langere in te typen <code>SEMI</code>-, <code>FINE</code>- en <code>OCT</code>-schuiven (klik op de cijferweergave onder een schuif voor een exacte waarde), een <code>INIT</code>-knop per deel, en verticale piekmeters naast elke aan/uit-knop van Delen A&ndash;D, zodat je de niveaus in balans houdt zonder nog terug te hoeven wisselen.</li>
+											</ul>
+										</li>
+										<li><strong>Niet-modaal leerbaar toetsengebied &amp; aanslag per deel:</strong> Klik op <code>L:</code> of <code>H:</code> bij een deel en bespeel een toets op je MIDI-controller of het onderste <strong>Stage Keyboard Dock</strong>, dan staan de splitpunten meteen, zonder modale vensters. Elk deel heeft daarnaast een eigen <strong>Velocity Curve</strong> (<code>LIN</code>, <code>Zacht</code>, <code>HARD</code>, <code>FIX</code>) en <strong>Velocity Sensitivity</strong> (<code>0&ndash;100%</code>).</li>
+										<li><strong>Commercieel veilige Sound Library in 2 packs &amp; één gegroepeerde klankkiezer:</strong> Bij de eerste start wijst de onboarding-assistent van Fanfare je een map voor de Sound Library en downloadt hij op de achtergrond twee gratis, commercieel veilige klankpakketten (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, samen ~2&nbsp;GB) mét een <strong>live voortgangsbalk</strong> in de statusbalk zelf. Gevuld met Chateau Grand, 6-laags Salamander C5, jRhodes3d, B3- en pipe-orgels, de strijkers, blazers, houtblazers en timpani van No Budget Orchestra, de accordeons &amp; synthstrijkers van GeneralUser GS, en gitaren/bassen die klaarstaan voor een versterker. Zijn beide pakketten geïnstalleerd, dan voegt het presetmenu van Quadra ze automatisch samen in <strong><code>Alle kernsounds (per type)</code></strong>, zodat je uit beide bibliotheken kiest zonder van bank te wisselen. Benieuwd naar oud spul? Zet via het mapmenu van de bibliotheek <strong><code>Vintage Roland S-Series-disks tonen (experimenteel)</code></strong> aan om gearchiveerde floppy-bibliotheken van de Roland S-330/S-550 te doorbladeren.</li>
+										<li><strong>Gedeelde studio-effecten &amp; interactieve EQ met 3 doorstemsbare banden:</strong> Vorm alle vier de delen via <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), weelderige <strong>Juno Chorus</strong>, <strong>Stereo Delay</strong>, vloeiende <strong>GALM</strong> en een <strong>3-bands sweepbare EQ</strong> met versleepbare knooppunten.</li>
+										<li><strong>35 meegeleverde gebruikerspatches &amp; volledige CC-recall:</strong> Open de <strong>GEBRUIKERSPATCHES</strong>-lade met 2 kolommen om een preset te laden of je eigen op te slaan met <code>Update Existing</code> of <code>Save as New</code>, in elke categorie. Fanfare 2.0 Pre komt met <strong>35 handgeprogrammeerde startpatches</strong>, klaar uit de doos (van <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> en <em>Don't Stop Believing - 2 Pianos + Chorus</em> tot <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em> en <em>Blade Runner Analog Pad</em>). Alle 62 parameters van Quadra zijn via MIDI te leren (wie Learn activeert, omzeilt het CC-filter automatisch), 30 regelaars staan in het CC-toewijzingsbeheer met live-tracking van de schuiven, en elke instelling keert terug via gebruikerspatches, strippresets, nummers en setups.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ-booth (de Break DJ-strip): dubbel-deck breakmuziek, autoleveler &amp; auto-DJ</h3>
+									<span class="image fit"><img src="break_music_player.png" alt="Break Music Dubbel-Deck DJ-speler" /></span>
+									<p>Je break-strip is rechtstreeks bedraad met Fanfares <strong>DJ Booth</strong> (dubbel-deck-speler voor breakmuziek &amp; backtracks). Klik op <code>MP3</code> op de strip (of zet het tabblad <code>BREAK / DJ</code> aan op je Tablet-HUD) om hem te openen. Elk nummer (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) wordt bij het laden volledig in het RAM gedecodeerd, zodat afspelen op het podium schijf en codec nooit meer raakt:</p>
+									<ul>
+										<li><strong>Omroepleveler (<code>Niveau: AAN</code>) + live gain-reductiemeter &amp; <code>GAIN</code>-schuif:</strong> De master-kolom rechts bevat een eigen stereo-omroepleveler voor tracks (<code>Niveau: AAN</code> / <code>LEVEL: OFF</code>), met direct daaronder een live amber/rode gain-reductiemeter en een master-uitgangsschuif <code>GAIN</code> (<code>0.00</code> tot <code>1.50</code>). Stille vinyltransfers uit de jaren 70 worden zacht opgetrokken en tot de uiterste muur opgeblazen moderne popmixen automatisch getemd, zodat het niveau van de breaks de hele avond stabiel blijft zonder dat je de mixer aanraakt.</li>
+										<li><strong>Zes vooringestelde speellijstbanken (<code>1: HITS</code> tot <code>6: BREAK</code>):</strong> Zes directe knoppen bovenaan (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Klik links op een bank om meteen te laden en af te spelen; rechtsklik om een muziekmap op schijf toe te wijzen of de bank een nieuwe naam te geven.</li>
+										<li><strong>Twee decks (<code>DECK A</code> &amp; <code>DECK B</code>), cue-bewerking &amp; tempolvergrendeling:</strong> Onafhankelijke <code>LAAD A...</code> / <code>LAAD B...</code>-knoppen, scrubbare koppen met verstreken-, totale en afteltimers (bijv. <code>00:46 / 03:15 (-02:28)</code>), automatische analyse van BPM &amp; downbeat op de achtergrond, niet-destruktieve cue-markeringen <code>ZET STARTPUNT</code> / <code>ZET EINDPUNT</code> / <code>WIS</code> (sla lang voorpraat over of start de overgang vroeger), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (spelen, pauze, stop) en handmatige tempolvergrendeling <code>SYNC NAAR B</code> / <code>SYNC NAAR A</code>.</li>
+										<li><strong>Equal-power-crossfader, <code>XFADE</code>-curves, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> Sleep de crossfader zelf of klik op <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> voor soepele automatische overgangen, en klik op <code>XFADE</code> om door de overgangstijden te wisselen (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Zet <code>AUTO-DJ: ON</code> aan voor automatisch crossfaden zonder dode lucht zodra een nummer zijn Cue-Out raakt, zet <code>BEAT-SYNC: ON</code> aan om tempos te matchen en downbeats te kwantiseren tijdens overgangen, en schakel tussen <code>MODE: VINYL (CLEAN)</code> (resampling in studiekwaliteit, zonder artefacten) en <code>MODE: KEY-LOCK</code> (tijdsrekkend met behoud van toonhoogte via WSOLA).</li>
+										<li><strong><code>SLIM ORDENEN</code>:</strong> Schikt je speellijst automatisch op volgorde naar <em>Smooth BPM Ramp (Low &rarr; High or High &rarr; Low)</em>, <em>Minimal Tempo Step (Smooth Flow)</em> of <em>Energy Wave (Build &amp; Peak)</em>, of kort de lijst in tot een setpauze van precies <em>30, 45 of 60 minuten</em>.</li>
+										<li><strong>YouTube-grabber voor 192k-mp3 (<code>YOUTUBE OPHALEN</code>):</strong> Vraagt iemand uit het bruiloftsselschap vijf minuten voor de intocht om een nummer waarvan je nog nooit gehoord hebt? Klik op <code>YOUTUBE OPHALEN</code>, plak de YouTube-URL, en Fanfare downloadt en zet het om naar een mp3 van 192 kbps, direct in je doelmap én speellijst.</li>
+										<li><strong>Speellijst-werkbalk &amp; SQLite-bibliotheek <code>EXPORT</code>:</strong> Sleep bestanden/mappen rechtstreeks naar de lijst (of klik op <code>Bestanden...</code> / <code>Map toevoegen...</code>), zet opnieuw in volgorde met <code>^ UP</code> / <code>v DN</code> (of <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Delete</code> om te verwijderen), stuur de geselecteerde rij <code>NAAR DECK A</code> of <code>NAAR DECK B</code>, <code>Opslaan...</code> / <code>Laden...</code> van speellijsten, en klik op <code>EXPORT</code> om je persistente SQLite-database van nummers/BPM/cues te backuppen of exporteren naar <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (met cue-punten)</strong> of een <strong>SQLite-<code>.db</code>-snapshot</strong> (plus import van metadata uit CSV).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Een pauze van 20 minuten overleven zonder telefoonmeldingen of volumesprongen:</strong> Sluit je telefoon op de mixer aan voor breakmuziek, dan gegarandeerd vier dingen: een sms-ping beukt met 110 dB door de PA, een reclame op YouTube voor grasmaaiers start precies ná een ballade, een ingetogen Fleetwood Mac-nummer verdwijnt onder het gezoem van barpraatjes vlak voordat een moderne EDM-remix ieders wenkbrauwen van verbazing optrekt, of je loopt naar de bar en je Bluetooth verbreekt. Met de Break DJ-strip draait je speellijst binnen Fanfare vanuit RAM, houdt <code>Niveau: AAN</code> elk nummer op een gelijk niveau om bij te eten of bij te dansen, gaat alles netjes naar FOH (en staat het in je IEM's op mute als je rust wilt), terwijl je aan de andere kant van de zaal vanaf je tablet doorklikt of het niveau bijstuurt.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. De Song Builder</h3>
+									<p>Klik op <strong><code>Build Song</code></strong> in de balk bovenaan (of kies <code>Bestand &rarr; Nummer bouwen uit strips...</code>, of klik op <em>Nummer bouwen uit strips</em> op het scherm Startup Welcome) om de overlay <strong>Song Builder</strong> te openen. Die scant je map met bewaarde <code>.orstrip</code>-presets en zet die keurig als checklist op je scherm:</p>
+									<ol>
+										<li>Vink de vakjes aan naast de strips die mee moeten in je nieuwe song (tot 24 stuks).</li>
+										<li>Zet het standaardvolume-<code>CC:</code>-nummer voor elke aangevinkte strip (dat staat van huis uit op CC 7).</li>
+										<li>Typ een <strong>SONGNAAM</strong> (bijvoorbeeld <code>Superstition</code> of <code>Rosanna</code>).</li>
+										<li>Vink eventueel <strong>Vooraf opeenvolgende MIDI-kanalen toewijzen</strong> aan (elke strip krijgt dan Ch 1, Ch 2, Ch 3... achter elkaar) en/of <strong>Clean Slate Load</strong>.</li>
+										<li>Klik op <strong><code>SONG MAKEN &amp; LADEN</code></strong>. Fanfare schrijft het nieuwe <code>.json</code>-songbestand weg naar je songbibliotheek en laadt het meteen in de mixer; álle strips worden veilig gemute gestart, zodat er niets onverwacht uit je speakers barst.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De audible op de soundcheck, in 30 seconden:</strong> De bandleader roept een audible tijdens de soundcheck: “Die Stevie Wonder-klassieker doen we vanavond.” In plaats van plugin na plugin te verslepen klik je <code>BUILD SONG</code>, vink je <code>Clavinet Wah</code>, <code>Moog Bass</code> en <code>Rhodes Mk1</code> aan, noemt het geheel <code>Stevie Clav</code> en druk je op <code>SONG MAKEN &amp; LADEN</code>. Zelf klinken als Stevie wordt nog niet ondersteund, maar staat wél gepland voor een toekomstige update.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Snapshot-rail (mix- en routering-recall zonder vertraging, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;"><img src="snapshots_rail.png" width="406" height="514" alt="Helemaal rechts Snapshot-rail naast master FOH/IEM-meters, IEM-clicktrack en Alles uit" /></span>
+									<p>Langs de <strong>rechterrand</strong> van de console, degelijk verankerd, zit de altijd op zijn plek blijvende, inklapbare <strong>Snapshot-rail</strong> (<code>SNAPS</code>, 84&nbsp;px breed, of in te klappen tot een tab van 22&nbsp;px via <code>&gt;</code> / <code>&lt;</code>). Volledig ontkoppeld van de permanente setlistbalk bovenaan: zo laad je al je VST's één keer aan het begin van de set en wissel je flitsend van klank midden in een song, zonder dat er ooit een plugin of sample opnieuw geladen hoeft te worden:</p>
+									<ul>
+										<li>Of een strip gedempt of openstaat (plus de inklapstatus wanneer <code>STAGE COMPACT</code> aanstaat)</li>
+										<li>De FOH- &amp; IEM-faderstanden per strip, de busroutering, <code>IEM TRIM</code>-offsets per strip en aux-sends</li>
+										<li>Notengebied-splits, transponeerinstellingen, de cc-toewijzingen per strip (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) en overschrijvingen van het MIDI-kanaal</li>
+										<li>De strip-DSP-instellingen (EQ, gate, compressor, stereo-/ping-pong-/tape-delay, reverb, chorus, musette)</li>
+										<li>De status van arpeggiator, harmonizer en sampler</li>
+									</ul>
+									<p><strong>Veilig schakelen op het podium (per ongeluk overschrijven bestaat niet, aangehouden noten klinken gewoon uit):</strong> Klik onderaan de rail op <strong><code>+</code></strong> om je huidige rack als een nieuwe, met kleur te taggen Snapshot vast te leggen, en klik op <strong><code>UPD</code></strong> (of rechtsklik op een tegel &rarr; <em>Bijwerken vanaf huidige</em>) alleen als je een Snapshot bewust wilt overschrijven - een fader die je live nog bijtrekt maakt je opgeslagen Snapshot nooit stuk zodra je doorschakelt. Wissel je tussen Snapshots die alleen mutes, niveaus of DSP wijzigen, dan slaat Fanfare de globale MIDI-panic over, zodat aangehouden akkoorden en sustain-staarten soepel blijven doorklinken (MIDI-panic gaat alleen af als het toetsenbereik, de transponering of het MIDI-kanaal van een strip veranderd is). Rechtsklik op een Snapshot-tegel voor <strong>Bijwerken vanaf huidige</strong>, <strong>HERNOEMEN</strong> (kompakte podiumlabels van ~8 tekens), om een <strong>Kleur</strong> te kiezen (9 podiumkleuren), om <strong>MIDI-trigger toewijzen (Learn)...</strong>, of om te <strong>WISSEN</strong>. Met de toetsen <strong><code>1</code>&ndash;<code>9</code></strong> op je laptop roep je de Snapshots 1&ndash;9 rechtstreeks op.</p>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Couplet-piano &rarr; refrein-synthbrass &rarr; bridgesolo:</strong> Laad nooit twee losse songs voor alleen het couplet en het refrein van hetzelfde nummer. Zet je piano op strip 2, je synthbrass op strip 3 en je Minimoog-lead op strip 4, in <em>één</em> song. Zet in <strong>scène 1 ("VERSE")</strong> strip 2 (piano) uit de mute en demp strips 3 &amp; 4. Klik op <code>+ SCENE</code>, noem hem <strong>"CHORUS"</strong> en haal strip 3 (brass) uit de mute. Klik op <code>+ SCENE</code>, noem hem <strong>"SOLO"</strong> en haal strip 4 (Moog) uit de mute. Omdat alle drie je plugins al in RAM in dezelfde song liggen, duurt het schakelen tussen couplet, refrein en solo <strong>0,0 milliseconde</strong> en wordt een aangehouden reverb-staart nooit afgekapt.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Setlist, song-snelkoppelingen &amp; preloaden</h3>
+									<p>De songrij bovenaan en de <strong>Setlist</strong>-sidebar tonen dezelfde speelvolgorde. Voeg songs toe met <code>+ Song</code>, sleep songs naar de sidebar en zet ze daar in de juiste volgorde. Klik op een song in de bovenste rij om naar die plek in de set te springen.</p>
+									<ul>
+									    <li><strong>Volgende:</strong> De pijl, Spacebar, de Volgende-capsule en de tablet gebruiken allemaal dezelfde volgende ingang. Groen betekent dat de song klaar is. Een ontbrekende song blijft zichtbaar, zodat je zelf een andere ingang kunt kiezen. Aan het einde stopt Volgende.</li>
+									    <li><strong>Song-snelkoppelingen:</strong> De tien genummerde tegels zijn songs met directe toegang, handig voor verzoeknummers en je vaste repertoire. Ze houden hun eigen toewijzing, terwijl de setlist de speelvolgorde bijhoudt. Via het dialoogvenster ‘Setlist openen...’ importeer je een oude wachtrijkaart als setlist.</li>
+									    <li><strong>Opslaan en heropenen:</strong> Sla de setlist op om de volgorde een volgende avond opnieuw te gebruiken. Fanfare onthoudt na een herstart apart welke setlist actief was en waar je was gebleven.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. De Vertical Ribbon-zijbalk (Nummers, Strips, Setlist, Wachtrij &amp; MIDI-monitor)</h3>
+									<p>Langs de linkerrand van de console wisselt het <strong>Vertical Ribbon</strong> de lade in de zijbalk tussen vijf gerichte podiumhulpmiddelen (klik nogmaals op het actieve icoon, of op de knop helemaal onderaan, om de lade te sluiten):</p>
+									<ul>
+										<li><strong><code>Nummers</code> (+ <code>Sets</code>):</strong> Doorblader, doorzoek, beoordeel als favoriet en orden je repertoire. Dubbelklik op een nummer om het te openen zonder de setlistvolgorde te veranderen.</li>
+										<li><strong><code>Strips</code>:</strong> Doorzoek je <code>.orstrip</code>-bouwstenen. Sleep vanaf dit tabblad elke strip rechtstreeks naar een van de 24 mixerstrips om hem te laden.</li>
+										<li><strong><code>Setlist</code>:</strong> Schik de show van vanavond opnieuw, voeg de huidige song toe, haal nummers eruit of loop door de setlist met automatisch voorladen op de achtergrond.</li>
+										<li><strong>Song-snelkoppelingen:</strong> Tien tegels voor directe toegang tot je repertoire, met opslaan en laden van hele snelkoppelingenkaarten.</li>
+										<li><strong><code>MIDI-monitor</code>:</strong> Een doorlopend meebewegend beeld van binnenkomende MIDI, pal naast het rek, zodat je precies ziet wel kanaal, welke noot of wel CC-nummer je controller of voetschakelaar uitzendt, zonder dat er een modaal venster opent.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Optreden-kladblok &amp; akkoord-badges op het podium</h3>
+									<p>Klik in de balk bovenaan op <strong><code>NOTEPAD</code></strong> (of druk op <code>Ctrl+N</code>) om het <strong>Optreden-kladblok</strong> te openen. Je notities worden rechtstreeks in de <code>.json</code> van de huidige Song bewaard en live via WebSockets gesynchroniseerd naar je Tablet Stage HUD:</p>
+									<ul>
+										<li><strong>Meerdere tabbladen per song:</strong> maak tabbladen voor <code>Akkoorden</code>, <code>Tekst</code> of <code>Patch Cues</code> met de knoppen <code>+ Tab</code> en <code>TABS</code>.</li>
+										<li><strong><code>LIVE LOCKED</code> versus bewerkmodus:</strong> zolang <code>LIVE LOCKED</code> actief is, toont het kladblok je partituur in een hoogcontrast-podiumweergave en ben je beveiligd tegen per ongeluk typen. Klik op <code>LIVE LOCKED</code> om de editor en de opmaakwerkbalk te ontgrendelen.</li>
+										<li><strong>Automatische akkoord-badges &amp; kleurentags:</strong> zet welk akkoord dan ook tussen haken, bijvoorbeeld <code>[C#m7]</code>, <code>[F#7alt]</code> of <code>[G/B]</code>, en Fanfare geeft het weer als gloeiend blauwe pil, je <strong>Akkoord-badge</strong>. Gebruik de kleurknoppen of tags zoals <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code> of <code>**Bold**</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De brugmodulatie onthouden die je maar twee keer per jaar speelt:</strong> 95% van de song zit uit je hoofd, behalve die rare brug van 5 maten vóór de gitaarsolo die een mineurterts omhoog moduleert, en het feit dat de zanger op elk huwelijk steevast couplet 3 overslaat. Zet <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> en <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> in je Optreden-kladblok. Telkens als die Song wordt geladen, verschijnt je partituur automatisch op zowel je laptop als je iPad/Android-tablet op je muziekstandaard.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Tablet Podium-HUD &amp; Wi-Fi SoftAP-hotspot</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Fanfare Tablet Podium-HUD via podium-Wi-Fi SoftAP" /></span>
+									<p>Open <strong><code>Extra &rarr; Tablet-afstandsbediening...</code></strong> (of klik op het <strong>Wi-Fi-icoon</strong> op het linkere verticale lint) om de <strong>Podium-afstandsbediening &amp; Wi-Fi-hotspotcontroller</strong> te starten. Fanfare heeft een snelle HTTP- + WebSocket-server aan boord op poort <code>8080</code>, waarmee elke iPad, Android-tablet of telefoon een touchscreens podiumgezel wordt - zonder installatie:</p>
+									<ul>
+										<li><strong>Linker kolom (podium-Wi-Fi-SoftAP):</strong> Vertrouw de "Free_Bar_WiFi"-router van de zaal niet, waar 200 gasten sport op zitten te streamen. Klik op <code>START WI-FI-HOTSPOT</code> om via de wifi-kaart van je laptop direct een eigen, privé Wi-Fi-netwerk uit te zenden, en scan de bovenste QR-code met je tabletcamera om erop aan te sluiten.</li>
+										<li><strong>Rechter kolom (Tablet Podium-gezel):</strong> Scan de onderste QR-code (of open de getoonde <code>http://...</code>-URL) om het 5-tab HUD in je tabletbrowser te openen:
+											<ol>
+												<li><strong>STAGE HUD:</strong> Reuzegrote Prev/Next-knoppen voor songwissels, een setlist-strip met groene preload-indicatoren, actieve instrumentenlijst, <strong>88-toetsen visuele zonekaart</strong>, snelle akkoorddiagrampreview en live gesegmenteerde stereo-LED FOH/IEM-VU-meters.</li>
+												<li><strong>SONGS:</strong> Kleurgecodeerd aanraakraster van je hele songbibliotheek met directe tagfilters (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORIETEN</code>).</li>
+												<li><strong>GIG NOTEPAD:</strong> Live akkoorddiagram- en tekstviewer/-editor op volledig scherm, met directe tweerichtings-WebSocket-sync terug naar het kladblok op je desktop.</li>
+												<li><strong>TOUCH MIXER:</strong> Multitouch FOH-faders, strip-eigen IEM-trim-faders (<code>0.00x</code> tot <code>2.00x</code> ten opzichte van FOH, <code>1.00x</code> is unity), mute-knoppen en master-faders.</li>
+												<li><strong>BREAK / DJ:</strong> Afstandsbediening voor de dubbel-deck speler van de Break DJ-strip, inclusief de YouTube MP3-grabber.</li>
+											</ol>
+										</li>
+										<li><strong>Voor het podium versterkte bediening:</strong> De HUD-koptekst bevat een één-tik <strong><code>BRIGHT</code> / <code>DARK</code></strong> skin-schakelaar voor zonnige openluchtpodia, een live <strong><code>WS: ms</code></strong> WebSocket-vertragingmeter zodat je altijd weet dat je verbinding gezond is, en een verzekerde <strong><code>PANIC &middot; HOLD</code></strong>-knop die expres 0,7 seconden ingehouden moet worden - zodat een losse duimveeg nooit een aangehouden akkoord tijdens een ballade dempt.</li>
+										<li><strong>USB-tethering-tip:</strong> Bedrade, storingsvrije betrouwbaarheid zonder wifi? Steek een USB-kabel van je tablet naar je laptop en zet <em>USB-tethering</em> aan op de tablet.</li>
+									</ul>
+									<span class="image fit" style="max-width: 340px; margin: 1.5em auto;"><img src="tablet_touch_mixer.png" alt="Fanfare mobiele Touch Mixer met dubbele FOH- en IEM-faders" /></span>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Het laptopscherm op het podium sluiten:</strong> Niemand oogt cool als hij midden in een funk-gig op een laptophouder naar een gloeiend spreadsheet staart. Parkeer je laptop veilig opzij in je racktas, kleister een 10-inch tablet met klittenband op de lessenaar van je bovenste keyboard en speel de hele avond (songwissels, akkoorddiagrammen, faderbewegingen en breakmuziek) vanaf het touchscreen-HUD.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. Configuratie, thema's, versiegeschiedenis &amp; stresstest</h3>
+									<p>Open <strong><code>Extra &rarr; Instellingen...</code></strong> (of <code>Beeld</code> / <code>Rig</code> in de menubalk, of klik op het <strong>tandwiel-icoon</strong> onderaan het linkere lint) om Fanfare in te stellen:</p>
+									<ul>
+										<li><strong><code>UI-SCHAAL</code>, <code>TEKSTGROOTTE</code> &amp; <code>TEKSTKLEUR</code> (v1.81):</strong> Ontworpen voor grote 32&Prime;/4K-schermen en contrastrijk podiumlicht. Schaalt de hele interface van <code>100%</code> naar <code>150%</code>, verbetert de leesbaarheid met <strong>Tekstgrootte</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) en kiest uit hoge-contrast <strong>Tekstkleur</strong>-presets of een eigen kleur via de <code>...</code>-kleurkiezer.</li>
+										<li><strong><code>THEMA</code> (<code>Beeld &rarr; Thema</code>):</strong> Schakel direct tussen zeven op het podium afgestemde paletten: vijf vlakke Studio-werkomgevingen - <strong><code>Studio</code> (Standaard)</strong> (rustig charcoal + warm amber), <strong><code>Studio Scarlett</code></strong> (obsidiaan + karmeerrood uit de synth-editor), <strong><code>Studio Sapphire</code></strong> (middernacht-leigrijs + ijsblauw), <strong><code>Studio Jade</code></strong> (donkerbos-graphite + phosphor-mint) en <strong><code>Studio Daylight</code></strong> (vlak licht studio-papier) - plus klassiek hardware-<strong><code>Front Panel Dark</code></strong> en buitenzon-<strong><code>Front Panel Bright</code></strong>.</li>
+										<li><strong><code>VERSIEGESCHIEDENIS</code> (rechtermuisklik op een song, set of strip in de bibliotheek):</strong> Elke keer dat je opslaat bewaart Fanfare roterende snapshots met tijdstempel in <code>%APPDATA%\Fanfare\history\</code> (plus <code>.bak</code>-backups). Rechtermuisklik op een item in de bibliotheek-zijbalk en kies <strong><code>Versiegeschiedenis...</code></strong> om tijdstempels en groottes te bekijken en elke eerdere versie in één klik te herstellen.</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> Kies je ASIO-driver, actieve in-/uitgangskanalen, samplerate (44,1 / 48 kHz) en buffergrootte, en schakel MIDI-invoerapparaten in of uit.</li>
+										<li><strong><code>Engine- &amp; CPU-afstemming</code>:</strong> Opent de hybride CPU-affiniteit- en hardware-interrupt-afscherming (zie hoofdstuk 21).</li>
+										<li><strong><code>PLUG-INBEHEER</code> (<code>Rig &rarr; Plug-inbeheer...</code>):</strong> Eigen VST3- en LV2-scanmappen toevoegen/verwijderen, gevonden plugins in- of uitschakelen zodat ongewenste plugins uit de kiezer blijven, filteren op <code>Alles / Aan / Uit</code>, en een achtergrondscan <code>Nu herscannen</code> starten.</li>
+										<li><strong><code>PLUGINS SCANNEN</code>:</strong> Doorzoekt je standaard- en eigen VST3- / LV2-(en macOS AU)-mappen op nieuw geïnstalleerde plugins.</li>
+										<li><strong><code>Busroutering</code>:</strong> Bepaal welke fysieke stereo-uitgangen van je audio-interface de <strong>FOH-masterbus</strong> dragen (uitgangen <code>1+2</code>, <code>3+4</code>, <code>5+6</code> of <code>7+8</code>), welke de <strong>IEM-masterbus</strong> dragen, en stel je globale standaard MIDI-kanaal in (<code>Omni</code> of <code>Ch 1..16</code>).</li>
+										<li><strong><code>IEM CLICK TRACK</code> (<code>Click</code>-knop in de bovenbalk, v1.89):</strong> Lockvrije, niet-allocerende gesyntheste metronoom en 1-/2-maat telvoorslag, uitsluitend op de <strong>IEM-bus</strong> gemengd (nooit naar FOH gestuurd), met instelbare BPM (30&ndash;260), tellen per maat, level en modus (<code>Doorlopend</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>). Sinds v1.89 worden click-tempo en maatsoort per song opgeslagen en direct op het hoofdscherm getoond.</li>
+										<li><strong><code>Laatste nummer heropenen bij opstarten</code> (v1.89):</strong> Schakelaar in de configuratie (standaard AAN) die bepaalt of Fanfare bij het opstarten je vorige song automatisch herlaadt of met een leeg rig opstart.</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code> (v1.89):</strong> Zero-latency stereo-gekoppelde veiligheidslimiter op zowel FOH (<code>-0.3 dBFS</code>) als IEM (<code>-0.5 dBFS</code>), met 64-samples NaN/Inf-mute-hold, die je oren en PA-speakers beschermen tegen zich misdragende plugins.</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code> (v1.89):</strong> Als een scène een strip mutet of transponeert, klinken vastgehouden noten en sustain-staarten gewoon door - geen abrupte cuts. Met <strong>Shared Sustain (CC64)</strong> per strip houdt één sustain-pedaal de noten over meerdere keyboards heen vast.</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>Rig &rarr; Backup Keyboard Map...</code>, v1.73):</strong> Globale MIDI-invoer-remap die vóór alles - songs, splits, CC-learn - op binnenkomende MIDI wordt toegepast. Zet op het podium een gehuurd of reservekeyboard neer en forceer het MIDI-kanaal, globale transpose in halve tonen (&plusmn;24), sustain-pedaalpolariteit of één CC-remap (bijv. CC&nbsp;4 &rarr; CC&nbsp;11) af, zonder één opgeslagen <code>.json</code>-songbestand aan te raken.</li>
+										<li><strong><code>Audio resetten</code> (onderstatusbalk &amp; instellingen, v1.73):</strong> Sluit de ASIO/WASAPI-driver netjes en heropent hem (met 80&nbsp;ms wachttijd voor de USB-endpoint) en ververst de USB-MIDI-poorten in ~1 seconde, zonder kabels los te trekken.</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code> (v2.0):</strong> Stel je eigen SF2/SFZ Sound Library-map in, download het samengestelde 2-pack starterbundle op de achtergrond met live voortgangsbalk, of importeer lokale SoundFont-banken voor Quadra.</li>
+										<li><strong><code>STRESSTEST STARTEN</code>:</strong> Martelt je rig met snelle scène-wissels en zware synthetische DSP-last, zodat je je buffergrootte thuis verifieert - in plaats van er tijdens de gitaarsolo op zaterdagavond achter te komen.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. Podiumsetups &amp; hardwarealiassen (v2.0 Pre)</h3>
+									<p>Open <strong><code>Rig &rarr; Podiumsetups...</code></strong> om je songs en channelstrips los te koppelen van specifieke fysieke USB-poorten en audio-interfaces. In plaats van een song hard te draad aan een ruwe OS-poort als <code>2- Yamaha CK88-1</code>, wijs je je strips toe aan logische <strong>hardware-rollen</strong> (zoals <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> of <code>Foot Pedal</code>) en map je die rollen naar wat er vanavond daadwerkelijk is ingeplugd.</p>
+									<ul>
+										<li><strong>Multi-apparaat-ondersteuning (tot 31 MIDI-ingangen):</strong> Combineer tegelijk meerdere keyboards, USB-/Bluetooth-bedieningspanelen (met ingebouwde templates voor <strong>M-VAVE SMK-25</strong> en <strong>M-VAVE SMC-Mixer</strong>, naast 76 andere controllers) en expressiepedalen.</li>
+										<li><strong>Eén-klik <code>LEER</code> &amp; live MIDI-monitor:</strong> Open de podiumsetups tijdens de soundcheck, klik op <code>LEER</code> bij een rol en tik één toets of knop op de hardware aan. De live MIDI-monitorbalk bevestigt binnenkomende events en licht de bijbehorende rolrij realtime op.</li>
+										<li><strong>Invoer-conditionering per apparaat:</strong> Los hardware-afwijkingen globaal op zonder één song aan te raken: pas per apparaat <strong>TRANSPOSITIE</strong> toe ( met noten-vast-loop-veilige NoteOff-tracking), <strong>MIDI-kanaalfilter / -remap</strong>, <strong>velocity-curve</strong> en <strong>sustain-pedaalpolariteit omkeren</strong> (een redder in nood als een gehuurd sustain-pedaal andersom werkt).</li>
+										<li><strong>Audio-interface &amp; FOH/IEM-routing vastleggen:</strong> Elke podiumsetup kan je <strong>ASIO-driver</strong>, samplerate, buffergrootte en <strong>FOH-/IEM-uitgangskanaalparen</strong> als snapshot onthouden, zodat je in één klik wisselt tussen je desktop-interface thuis (zoals een ingebouwde CK88) en een rack-interface (zoals een Behringer UMC1820).</li>
+										<li><strong>Notities, beschrijvingen &amp; vangnet:</strong> Voeg setup-notities toe (kabels, DI-kanalen, podiumopstellingen) en kies uit vijf visuele rig-kaarten. Als een gemapte rol op een gig niet is toegewezen, valt Fanfare veilig terug op het accepteren van álle MIDI-ingangen en krijgt de strip een badge - zo sta je nooit stil op het podium.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. Engine- &amp; CPU-kernoptimalisatie</h3>
+									<p>Moderne Windows-laptops (vooral Intel 12e-14e generatie &amp; Core Ultra) hebben de gewoonte live-audio te saboteren, zelfs als je CPU-meter 12% zegt. Het <strong>Engine- &amp; CPU-optimalisatie</strong>-scherm van Fanfare geeft je vier schakelaars in gewone mensentaal die de Windows-kernel temmen:</p>
+									<ol>
+										<li><strong>CPU-kern-toewijzing (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> Op hybride CPU's (met zowel P- als E-cores) zet realtime-audio- en DSP-workerthreads uitsluitend op de snelle Performance-cores (P-cores), terwijl UI-graphics, disk-streaming en song-preloaden op de achtergrond naar de Efficiency-cores (E-cores) gaan - zodat een song op de achtergrond nooit een audioklik veroorzaakt. <strong>Automatische tuning voor niet-hybride &amp; kleine laptops (v1.7.1):</strong> Op niet-hybride CPU's (geen E-cores) of kleine laptops met <code>&le; 4</code> cores (zoals 11e-generatie quad-core i5/i7-dunne-lichtgewichten) kiest Fanfare automatisch <code>Use All Cores</code> (tenzij je expliciet een voorkeur in Engine Tuning opslaat), zodat Windows audio-threads vrij om drukke achtergrondtaken heen kan plannen in plaats van op vastgezette kernen te laten vastzitten.</li>
+										<li><strong>CPU 0 beschermen (hardware-interrupt-afscherming):</strong> Windows stuurt vrijwel alle moederbord-hardware-interrupts (USB-controllers, Wi-Fi-adapters, batterij-ACPI-sensoren) naar CPU-kern 0. Zet je <em>CPU 0 beschermen</em> aan, dan haalt Fanfare zijn realtime-audio-threads van kern 0 af (en sinds v1.7.1 sluit het ook de hyperthread-broeder van kern 0 uit voor vastgezette DSP-workertijdslots), zodat een piek in Wi-Fi- of batterijpolling nooit je audiobuffer verstoort.</li>
+										<li><strong>Windows 11 power-throttling voorkomen (EcoQoS):</strong> Voorkomt dat Windows 11 stiekem je audio-threads in de "Efficiency Mode" zet en tussen de songs door je CPU-klok halveert.</li>
+										<li><strong>DSP-verwerkingspijplijn (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> In de parallelle modus verdeelt Fanfare actieve strips via lockvrije werkverdeling gelijktijdig over meerdere fysieke P-cores; in de sequentiële modus verwerkt het de strips één voor één op één thread.</li>
+										<li><strong>Podium-thermische &amp; firmware-throttle-monitor (v1.60, afgestelde hysterese):</strong> Bewaakt continu de CPU-pakkettemperatuur en de klokinperking van het moederbord. Afgesteld op moderne Intel/AMD-laptops met turbo-boost, zodat korte turbo-uitschieters bij één meting worden genegeerd: de warmte-waarschuwingsbanner klapt pas aan na <strong>2 opeenvolgende metingen &ge; <code>96&deg;C</code></strong> (of een directe piek &ge; <code>99&deg;C</code>) en valt automatisch weg bij &le; <code>89&deg;C</code>.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">De gouden podiumregel</span><br />
+										<strong>Steek altijd je netsnoer erin:</strong> Draait een Windows-laptop op de batterij, dan knijpt de embedded controller van het moederbord de CPU-kloksnelheid genadeloos af en legt de USB-hubs slapen - ongeacht welke softwareinstellingen je aanzet. Fanfare waarschuwt je als het bij het opstarten batterijgebruik detecteert. Op het podium: altijd netstroom!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. Strip-eigen bronnen- &amp; DSP-inspector</h3>
+									<span class="image fit"><img src="active_vst_windows.png" alt="Actieve VST3-plugins en prestatiebewaking" /></span>
+									<p>Klik wanneer je wilt op de <strong><code>CPU: %</code></strong>- of <strong><code>RAM: MB</code></strong>-weergave in de telemetrie-balk bovenin om de <strong>Fanfare Bronnen- &amp; DSP-inspector</strong> te openen. Bovenaan verschijnen vier live geheugen/CPU-overzichtkaarten (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> en <em>Free System RAM</em>) plus een live tabel per strip die exact laat zien hoeveel realtime DSP-CPU elke strip en elke Aux-return verbruikt.</p>
+									<p>Een eigenaardigheid die je beter van tevoren kent, voordat je schrikt: <em>Total Real-Time DSP Load</em> is de som van de afzonderlijke lasten van alle strips, en doordat strips parallel verlopen mag die gerust boven 100% uitkomen. De <code>CPU</code>-weergave in de kopbalk is het getal dat uitval écht voorspelt.</p>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De schuldige plugin vinden vóór de eerste tel:</strong> Je CPU-meter springt ineens naar 65% en je hebt acht strips geladen. In plaats van te raden welke plugin je processor levend opvreet, klik je bovenin op <code>CPU:</code>. Meteen zie je dat strip 2 (Rhodes) 1,8% CPU gebruikt, strip 3 (B3) 3,2%, en op strip 6 een boutique-synthesizer met "Ultra 16x Oversampling", die alleen al 48% CPU opeist. Mute strip 6 of zet de oversampling op 2x, en je CPU zakt direct terug naar 10%.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor: zieke setups diagnosticeren &amp; revalideren</h3>
+									<p>Het overkomt iedereen op Windows uiteindelijk: een derde-vendor van VST3 levert een update die zich verslikt in een oudere opgeslagen patch-blob, een sample-schijf krijgt een andere letter, of een pas toegevoegde plugin hangt vast in zijn COM/QML-initializer - en een song-setup (<code>.json</code>) die vorige maand nog werkte, weigert plots te laden. In plaats van 24 strips aan faders, keysplits, CC-mapping en scènes te verliezen, open je <strong>Rig Doctor</strong>:</p>
+									<ul>
+										<li><strong>Rig Doctor openen:</strong> Rechtermuisklik op een song in de linkere <strong><code>Nummers</code></strong>-zijbalk en kies <strong><code>Diagnose &amp; herstel (Rig Doctor)...</code></strong>, ga naar <strong><code>Extra &rarr; Rig Doctor...</code></strong> (of <code>Bestand &rarr; Diagnose &amp; herstel...</code>), of klik <strong><code>RIG DOCTOR...</code></strong> direct op de ontbrekende / getimede-out-plugins-toast of het Song Load Failed-dialoog.</li>
+										<li><strong>Automatische statische check, <code>.bak</code>-diff &amp; logforensics:</strong> Op het moment dat je een setup opent, valideert Rig Doctor het JSON-schema, de Base64-pluginstateblobs, de geïnstalleerde VST3-paden op schijf, externe WAV/IR/MP3-mediabestanden en session-locked paden. Als er een <code>&lt;song&gt;.json.bak</code> naast staat, diff-t Rig Doctor automatisch elke slot tegen de backup (met <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> of <code>PATCH EDITED vs .bak</code> gemarkeerd) en scant het <code>OpenRig_log.txt</code> op recente vastlopers of timeouts bij die song - doorgaans is de boosdoener al genoemd vóórdat je ook maar iets test.</li>
+										<li><strong>Geïsoleerde droogloop-plugin-tester (<code>TEST ALLE PLUGINS</code> / <code>TEST SELECTIE</code>):</strong> Instantiateert elke VST3 één voor één via precies hetzelfde STA-berichtthread- vs MTA-workerthread-pad als de live songloader, past de opgeslagen Base64-patchstate toe, draait een stille <code>prepareToPlay</code> + <code>processBlock</code>-check en meldt de exacte laadtijd in milliseconden (<code>PASS (412 ms)</code>), of classificeert de fout (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). Vink eerst <em>Unload active live rig before testing</em> aan bij RAM-vretende Kontakt- of Omnisphere-setups.</li>
+										<li><strong>Chirurgische acties per slot (nul nevenschade):</strong> Elke pluginrij heeft vier niet-destructieve actieknoppen:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> Laat de plugin en zijn opgeslagen patch onaangeroerd.</li>
+												<li><strong><code>OFF</code>:</strong> Behoud plugin en patch in de slot, maar zet <code>enabled = false</code> zodat je hem later handmatig weer aanzet.</li>
+												<li><strong><code>RESETTEN</code>:</strong> Behoud de plugin in de slot, maar wis zijn beschadigde Base64-patchblob zodat de VST3 brandschoon opstart met zijn factory-init-patch - faders, splits, CC's en scènes van de slot blijven staan.</li>
+												<li><strong><code>VERWIJDEREN</code>:</strong> Verwijdert uitsluitend dat plugin-item uit de keten, terwijl de strip, mixer-routing, toetsenbereik, CC-bindingen en élke scène intact blijven.</li>
+											</ul>
+										</li>
+										<li><strong>Herstel met één klik:</strong> Zet <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> aan voor zware songs die eerst oude instanties willen lossen, vink <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> aan om dode mediaverwijzingen te strippen, klik <strong><code>BLOKKERINGEN WISSEN</code></strong> om een plugin die eerder deze sessie uit tijd liep opnieuw te proberen, of rol met <strong><code>HERSTEL .BAK</code></strong> / <strong><code>HISTORIE...</code></strong> terug naar een eerdere snapshot. Kies daarna <strong><code>KOPIE OPSLAAN...</code></strong>, <strong><code>REPAREER &amp; OPSL.</code></strong> (schrijft atomair ná een <code>.bak</code>-backup en een versiegeschiedenis-snapshot) of <strong><code>REPAREER &amp; LAAD NU</code></strong>.</li>
+										<li><strong>Commandline-gezel (<code>tools/rig_doctor.ps1</code>):</strong> Liever een map vol songs vanuit de terminal bekijken voordat je Fanfare opent? Draai <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> voor een volledige plugin-inventaris, <code>.bak</code>-diff en logscan, of geef <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> mee om bestanden offline te revalideren.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Op 45 seconden een 13-plugins bandsetup revalideren:</strong> Bij de repeatie klik je <em>Last Waltz</em> aan en de load blijft halverwege hangen. Rechtermuisklik op de song in de zijbalk &rarr; <code>Diagnose &amp; herstel (Rig Doctor)...</code>. Het forensisch rapport wijst onmiddellijk <code>+NEW vs .bak &rarr; Strip 16: Raum</code> aan (of <code>TEST ALLE PLUGINS</code> markeert <code>Strip 7: PATCH FAULT</code>). Klik op precies die rij <code>RESETTEN</code> (of <code>VERWIJDEREN</code>), druk op <strong><code>REPAREER &amp; LAAD NU</code></strong>, en alle 24 strips, splits en scènes staan weer klaar op het console - zonder één ding opnieuw op te bouwen.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. Reacties, ideeën &amp; zelf bouwen</h3>
+									<p>Heb je oorlogsverhalen van achter het podium, een bugmelding, of een idee voor een functie die je zaterdagavond weleens het leven redt? Duik onze <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a>-pagina binnen en laat horen wat je speelt en wat je nodig hebt.</p>
+									<blockquote>
+										<span class="use-case-label">De zelfbouwaanpak</span><br />
+										<strong>Hack het om naar je eigen rig met Google Antigravity:</strong> omdat Fanfare voor 100% open-source C++ en JUCE is, hoef je niet thuis te zitten hopen dat een of ander commercieel softwarebedrijf ooit een knop toevoegt voor precies jouw keyboard of je bandopstelling.<br /><br />
+										Kloon de repository, gooi de broncode en de benodigde dependencies in <strong>Google Antigravity</strong> en vertel de agent wat er anders moet. Of je nu een eigen harmonizerschaal voor één covernummer uit de eighties nodig hebt, een specifieke handshake voor je MIDI-controller of een eigen podiumscherm: in één middag zet je zelf jouw gepersonaliseerde fork in elkaar.
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Doe mee op GitHub Discussions</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Bekijk de broncode</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare v2.0 Pre</li><li><a href="index.html">Fanfare Thuis</a></li><li><a href="blog/">Dev-Blog</a></li><li>Ontwerp: <a href="http://html5up.net">HTML5 UP (Alleen Lezen)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

@@ -1,0 +1,16 @@
+								<div class="container">
+									<h3>14. 歌曲构建器</h3>
+									<p>点顶栏里的 <strong><code>Build Song</code></strong>（或选 <code>文件 &rarr; 从音轨条构建乐曲...</code>，或在启动欢迎页上点 <em>Build Song from Strips</em>），打开<strong>曲目构建器</strong>浮层。它会扫描你存放 <code>.orstrip</code> 预设的文件夹，把通道条列成一张勾选清单：</p>
+									<ol>
+										<li>在新歌里想要的通道条前打勾（最多 24 条）。</li>
+										<li>给每条勾选的通道条设定默认音量 <code>CC:</code> 号（默认 CC 7）。</li>
+										<li>输入<strong>歌曲名称</strong>（比如 <code>Superstition</code> 或 <code>Rosanna</code>）。</li>
+										<li>顺手可勾<strong>预先分配连续 MIDI 通道</strong>（依次给每条通道条分 Ch 1、Ch 2、Ch 3...），和/或 <strong>Clean Slate Load</strong>。</li>
+										<li>按下 <strong><code>构建并载入歌曲</code></strong>。Fanfare 会把新的 <code>.json</code> 歌曲文件写进你的歌曲库并立刻载入混音台，所有通道条一律以静音状态初始化，不会有哪条突然炸场。</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>30 秒改出新歌的试音救场：</strong>试音现场，乐队长喊停改方案：“今晚来一首 Stevie Wonder。” 不用一个个拖插件：点 <code>BUILD SONG</code>，勾上 <code>Clavinet Wah</code>、<code>Moog Bass</code> 和 <code>Rhodes Mk1</code>，取名 <code>Stevie Clav</code>，按下 <code>构建并载入歌曲</code>。至于真弹得像 Stevie 本人，目前暂不支持，但已排进未来版本。
+									</blockquote>
+								</div>

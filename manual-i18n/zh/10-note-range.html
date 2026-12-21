@@ -1,0 +1,17 @@
+								<div class="container">
+									<h3>9. 音域、键盘分区与底部舞台键盘坞 (v1.89)</h3>
+									<span class="image fit">[[IMG_6]]</span>
+									<p>点击任意通道条上的 <code>KEY</code> 按钮（或音域读数，例如 <code>C-1 - G9 (Full)</code>），打开非模态的 128 键 <strong>钢琴音域弹窗</strong>：它覆盖 <strong>4 条链路层（1&ndash;4 号插槽）</strong>，琴键按真实原声钢琴的比例绘制。弹窗打开的瞬间，<strong>MIDI 学习自动进入待命</strong>：</p>
+									<ul>
+										<li><strong>在控制器上弹两个键：</strong>你敲下的第一个音，会把下限和上限一起定在这一个键上；再敲第二个音，音域就自动张开，罩住你弹过的最低键到最高键。</li>
+										<li><strong>或者用鼠标拖：</strong>在任意一层的钢琴键盘上按住拖动（或用底部的舞台键盘坞），直接把分区画出来。</li>
+										<li><strong>可最小化的底部舞台键盘坞 (v1.89)：</strong>在控制台底部停着一条完整的 128 键（<code>C-1&ndash;G9</code>）实时 MIDI 监听兼试听键盘：左边带调制区（实时的 <code>弯音</code>、<code>调制轮</code> 和 <code>延音</code> 指示灯），中间是可交互的 <code>L1&ndash;L4</code> 分层音域色带，带拖拽手柄，其 <code>学习</code> / <code>全音域</code> 按钮与音域弹窗双向同步；当 Doo-B Organ 通道条激活了预设键时，还会反向显示 <code>C1&ndash;B1</code> 的 <strong>预设键</strong>。</li>
+										<li>点击 <strong><code>完成</code></strong> 锁定设置，或点 <strong><code>重置</code></strong> 恢复 <code>C-1</code> 到 <code>G9</code> 的全范围（MIDI 音符 0 到 127）。</li>
+										<li><strong>移调条：</strong>在四个插槽下方，同一个弹窗里还有一条作用于整条通道条的 <code>移调</code> 滑块（-48 到 +48 半音），带 <code>-12 / -1 / 0 / +1 / +12</code> 快捷按钮和实时读数。它与 <code>MIDI effects</code> 对话框里的移调控件是同一个设置，两边永远保持同步。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>88 键琴上的四分区缝合怪：</strong>台上就这么一台 88 键，可编曲要最低八度的合成器贝斯、中间层弹 Rhodes 和弦、中高音区来几记铜管短击，还要留一枚高音 C#7 去触发锣的采样。别再心算中央 C 到底是 MIDI 音符 60 还是 48 了：在每条通道条上点一下音域按钮，在该分区最低和最高的键上各拍一下，然后按 <code>完成</code>。
+									</blockquote>
+								</div>

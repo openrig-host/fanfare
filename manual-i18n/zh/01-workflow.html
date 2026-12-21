@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									[[IMG_1]]
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>欢迎来到 Fanfare。别慌。</h2>
+										<p>1. 积木式工作流：通道条 &rarr; 歌曲 &rarr; 场景 &rarr; 歌单</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">为什么会有 Fanfare</span><br />
+										Fanfare 最初只为一位观众而做：作者本人，完全围绕他在加拿大东部民谣摇滚乐队和翻唱乐队的演出量身打造。他最信赖的老牌 Windows VST 宿主 <strong>Brainspawn Forte</strong> 停更快十年了，而他又抠门得不肯为了跑 Apple MainStage 专门买台 Mac。于是他自己造了 Fanfare，把坑填上。
+									</blockquote>
+									<p>如果你在试音时点过 <code>帮助</code> 按钮（或 <code>帮助 &rarr; 用户手册...</code>），因为完全没声音、鼓手已经在倒数进拍：先深呼吸。你真正需要的章节是 <a href="#no-sound">无声应急检查清单</a>（第 3 章）。Fanfare 生来只干一件事：让键盘手撑完整场现场演出，一次断音都不出、一个音符都不卡、一次切歌都不手忙脚乱。没有虚拟跳线，也没有那种要你在 23:30 的昏暗酒吧里掏出电子工程学位才能看懂的蜘蛛网节点图。</p>
+									<p>大多数插件宿主逼你每首歌都把整个宇宙从零重建，或者把 60 个插件塞进一个巨型文件，直到你的笔记本闻起来像个烤面包机。Fanfare 用的是严格的四层体系：你心爱的乐器只需要搭一次，之后像乐高积木一样咔哒拼上：</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>第 1 层：通道条（<code>.orstrip</code>）</h4>
+											<p><strong>这块积木。</strong> 单条通道条，最多叠 3 个 VST3 插件，自带 10 段 EQ、压缩器、立体声/乒乓/磁带延迟、每条独立的 IEM 微调、音域分区，以及 MIDI CC 映射（比如你的 B3 拉杆）。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>第 2 层：歌曲（<code>.json</code>）</h4>
+											<p><strong>这份编曲。</strong> 为某首歌量身搭好的完整 24 通道条混音机架，外加主 FOH/IEM 效果和这首歌专属的和弦谱。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>第 3 层：场景</h4>
+											<p><strong>这个快照。</strong> 歌曲<em>内部</em>的即时零延迟快照，在主歌、副歌和独奏之间瞬间切换通道条静音、推子位置、音域范围和琶音器。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>第 4 层：歌单（<code>.orset</code>）</h4>
+											<p><strong>这场演出。</strong> 今晚演出的歌曲顺序表：弹着当前歌曲时，下一首已在后台自动预加载。</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>为什么要先搭积木？</strong> 想象你花了一个周二下午，调出终极 Hammond B3 + Leslie 通道条：九根拉杆全映射到控制器推子，表情踏板绑在 CC 11，再挂一个高通滤波，免得跟贝斯手抢频率。把这条通道条存成一个 <code>Dirty B3.orstrip</code>。<br /><br />
+										之后每逢周五下午乐队临时加三首经典摇滚，你一个旋钮都不用重绑。打开 <strong>构建歌曲</strong>，勾上 <code>Dirty B3</code>，勾上 <code>70s Rhodes</code>，勾上 <code>Oberheim Brass</code>，输入歌名，按下 <strong>构建并载入歌曲</strong>。十二秒，演出就绪。
+									</blockquote>
+								</div>

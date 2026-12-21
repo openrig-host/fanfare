@@ -1,0 +1,13 @@
+{
+  "chunk": "07-channel-strip-dsp.html",
+  "id": "channel-strip-dsp",
+  "lang": "de",
+  "source_sha256": "e91d54d1a249de322d6f4d4372c71a47de306d2f3682e3c14923809dd574ce9c",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:38:07Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

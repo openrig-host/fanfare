@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. 逐通道条资源与 DSP 检查器</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>随时点击顶部遥测条里的 <strong><code>CPU: %</code></strong> 或 <strong><code>RAM: MB</code></strong> 读数，打开 <strong>Fanfare 资源与 DSP 检查器</strong>。顶部并排四张实时概览卡（<em>Process RAM Working Set</em>、<em>Virtual Commit Charge</em>、<em>Total Real-Time DSP Load</em>、<em>Free System RAM</em>），下面是一张实时逐通道条表格，精确列出每条通道条和每条 Aux 返回吃掉的实时 DSP CPU 百分比。</p>
+									<p>有个先知道就不会慌的小怪癖：<em>Total Real-Time DSP Load</em> 是各通道条单独负载的总和，而通道条是并行处理的，所以它合理地可能超过 100%。真正能预测爆音的数字，是顶栏那个 <code>CPU</code> 读数。</p>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>在第一拍落下之前揪出元凶插件：</strong> 你的 CPU 表突然跳到 65%，而机器上挂着八条通道条。与其猜哪个插件在生吃你的处理器，不如点顶部栏的 <code>CPU:</code>。你马上会看到：Strip 2（Rhodes）占 1.8% CPU，Strip 3（B3）占 3.2%，而 Strip 6 上那台开了“Ultra 16x Oversampling”的小众合成器，自己一个就吞了 48% CPU。把 Strip 6 静音，或将过采样切回 2x，CPU 立刻掉回 10%。
+									</blockquote>
+								</div>

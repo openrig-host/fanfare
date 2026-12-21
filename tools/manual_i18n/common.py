@@ -27,13 +27,16 @@ DEFAULT_LANGUAGES: Dict[str, str] = {
     "es": "Español",
     "fr": "Français",
     "hu": "Magyar",
+    "id": "Bahasa Indonesia",
     "it": "Italiano",
     "ja": "日本語",
     "ko": "한국어",
+    "ms": "Bahasa Melayu",
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português",
     "tl": "Filipino",
+    "tr": "Türkçe",
     "zh": "简体中文",
 }
 

@@ -1,0 +1,13 @@
+{
+  "chunk": "19-break-music.html",
+  "id": "break-music",
+  "lang": "de",
+  "source_sha256": "40f05cd0660c30b30c6024d153c041e4fc7cc73b534b4fbf20f1fd75aebcba60",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T14:39:10Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

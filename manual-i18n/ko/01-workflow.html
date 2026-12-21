@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									[[IMG_1]]
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare에 오신 걸 환영합니다. 당황하지 마세요.</h2>
+										<p>1. 블록 조립 워크플로: 스트립 &rarr; 곡 &rarr; 장면 &rarr; 세트리스트</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">왜 Fanfare가 존재하는가</span><br />
+										Fanfare는 처음부터 단 한 명의 관객을 위해 만들어졌습니다. 바로 저자 자신이고, 캐나다 동부에서 포크록과 커버 밴드로 뛰던 자기 공연에 그대로 맞춰 지었죠. 믿고 쓰던 오래된 Windows VST 호스트 <strong>Brainspawn Forte</strong>가 거의 10년 전에 단종됐는데, Apple MainStage 하나 돌린다고 Mac을 살 정도로는 아주아주 인색한 사람이라, 직접 Fanfare를 만들어 그 자리를 채웠습니다.
+									</blockquote>
+									<p>만약 사운드체크 중에 <code>도움말</code> 버튼을 (또는 <code>도움말 &rarr; 사용자 매뉴얼...</code>) 누르고 있다면 - 소리는 안 나오고 드러머는 이미 카운트인을 세고 있으니까 - 일단 심호흡부터 하세요. 정작 펼쳐야 할 챕터는 <a href="#no-sound">무음 비상 점검 목록</a>(3장)입니다. Fanfare는 딱 하나의 일만을 위해 만들어졌습니다: 드롭아웃도, 음 걸림도, 허둥지둥 곡 넘기기도 없이 키보디스트가 라이브 공연을 끝까지 마치게 하는 것. 가상 패치 코드도 없고, 어두운 바에서 밤 11시 30분에 전기공학 학위나 필요한 스파게티 노드 그래프도 없습니다.</p>
+									<p>대부분의 플러그인 호스트는 곡 하나 바뀔 때마다 세상 전부를 처음부터 다시 쌓게 하거나, 노트북이 토스터 냄새를 풍길 때까지 플러그인 60개를 거대한 파일 하나에 우겨넣습니다. Fanfare는 엄격한 4계층 구조를 씁니다: 좋아하는 악기는 한 번만 조립해두면, 레고 브릭처럼 찰칵하고 맞물립니다.</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>1계층: 스트립 (<code>.orstrip</code>)</h4>
+											<p><strong>브릭 한 알.</strong> 단일 채널 스트립 안에 최대 3개까지 쌓는 VST3 플러그인, 10단 EQ, 컴프레서, 스테레오/핑퐁/테이프 딜레이, 스트립별 IEM 트림, 음역 스플릿, MIDI CC 매핑(예를 들어 B3 드로바)까지.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>2계층: 곡 (<code>.json</code>)</h4>
+											<p><strong>한 곡의 편성.</strong> 특정 곡을 위해 통째로 조립한 24스트립 믹서 랙, 여기에 마스터 FOH/IEM 이펙트와 그 곡 전용 코드 차트까지.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>3계층: 장면</h4>
+											<p><strong>스냅샷 한 장.</strong> 곡 <em>안에서</em> 즉시, 무레이턴시로 동작하는 스냅샷. 스트립 뮤트, 페이더 레벨, 음역, 아르페지오를 벌스, 코러스, 솔로 사이에서 확 바꿔줍니다.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>4계층: 세트리스트 (<code>.orset</code>)</h4>
+											<p><strong>한 편의 공연.</strong> 오늘 밤 공연을 위한 곡 순서 목록 - 지금 곡을 연주하는 동안 다음 곡은 백그라운드에서 자동으로 프리로드됩니다.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>왜 브릭부터 먼저 조립하나요?</strong> 화요일 오후를 쏟아 궁극의 Hammond B3 + Leslie 스트립을 튜닝했다고 칩시다. 9개 드로바 전부 컨트롤러 슬라이더에 매핑하고, 익스프레션 페달은 CC 11, 베이시스트 주파수 영역을 침범하지 않도록 하이패스 필터까지 거는 거죠. 그 스트립을 <code>Dirty B3.orstrip</code>으로 딱 한 번 저장해두면,<br /><br />
+										금요일 오후에 밴드가 클래식 록 넘버 3개를 급히 추가해도 노브는 하나도 다시 매핑할 게 없습니다. <strong>곡 빌드</strong>를 열고 <code>Dirty B3</code> 옆 체크박스를 켜고, <code>70s Rhodes</code> 켜고, <code>Oberheim Brass</code> 켜고, 곡 제목을 입력한 뒤 <strong>곡 빌드 및 로드</strong>를 누르세요. 12초면 무대 준비 완료입니다.
+									</blockquote>
+								</div>

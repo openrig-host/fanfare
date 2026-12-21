@@ -1,0 +1,30 @@
+								<div class="container">
+									<h3>6. 通道条、FOH 与 IEM 微调</h3>
+									<p><span class="image right">[[IMG_4]]</span>Fanfare 起步干净，却能跟着你的歌一起长大，靠的是<strong>动态顺序通道条</strong>（最多 24 条主通道条，另有 2 条 Aux 返回通道条紧挨着主控区停靠）：</p>
+									<ul>
+										<li><strong>1 号通道条（Monitor In）：</strong>专用的现场输入监听条，停靠在主通道条区最右端（尺标上标着 <code>M</code>）。既支持<strong>立体声对</strong>（如 <code>In 1+2 (Stereo)</code>），也支持<strong>单声道</strong>输入，底部各有独立的 <code>FOH</code> 和 <code>IEM</code> 总线按钮。</li>
+										<li><strong>动态乐器通道条（<code>+</code> &amp; <code>QUADRA</code>）：</strong>编曲越写越大时，点通道条工具栏里的 <code>+</code> 就能按顺序追加通道条；或点专属的 <strong><code>QUADRA</code></strong> 按钮，一键插入预先配好的 Quadra SF2/SFZ 工作站通道条。每条通道条挂着一组<strong>4 槽纵向插件链</strong>，任意槽可走<strong>串联</strong>，或<strong>并行效果混合（PAR）</strong>（右键插槽 &rarr; <code>并行效果混合（PAR）</code>，带 <code>P</code> 角标），也可以把滤波、移调后的 MIDI 转发给外接硬件合成器。</li>
+										<li><strong>DJ 打碟通道条（<code>MP3</code>）：</strong>专用的双盘碎拍与垫乐播放器。</li>
+									</ul>
+									<p>每条通道条都接入 Fanfare 的双总线舞台架构，主扩和个人监听各管各的：</p>
+									<ul>
+										<li><strong>通道条主推子与 48 段微型 LED 电平表 (v2.0)：</strong>控制这条通道条的现场电平，按比例同时送往两条总线，并在推子轨道旁显示顺滑的<strong>48 段圆角微型 LED</strong> 立体声电平表（<code>40 Hz</code> 刷新，带子段平滑）。</li>
+										<li><strong><code>FOH</code>（金色）与 <code>IEM</code>（青色）总线按钮：</strong>独立决定任意通道条进不进 FOH 主扩混音、进不进你自己的入耳监听混音（比如把节拍轨或人声参考只留在 <code>IEM</code> 里，或把碎拍垫乐只送到 <code>FOH</code>）。</li>
+										<li><strong>每条独立的 <code>IEM TRIM</code>（在 <code>动态</code> 里）：</strong>想让某条通道条在你耳机里比观众席更响或更轻？打开那条的 <code>动态</code>，把青色 <strong><code>IEM TRIM</code></strong> 旋钮从 <code>关</code>（<code>-inf</code>）拧到最高 <code>+6.0 dB</code>（相对该条的 IEM 推子；双击复位到 <code>0.0 dB</code>）。只要微调偏移在生效，该条的青色按钮就在混音台上直接挂出实时徽标（如 <code>IEM +3.5dB</code>、<code>IEM -6.0dB</code> 或 <code>IEM 关</code>）。</li>
+										<li><strong>主 <code>FOH</code> &amp; 主 <code>IEM</code> 推子（右侧停靠区，v2.0 更新）：</strong>全行程主推子，配上<strong>Quadra 风格的暖光背光模拟 VU 表</strong>、与之匹配的<strong>48 段圆角微型 LED 电平表</strong>，以及各自独立的 4 槽主控 VST/AU 插件链：一路给观众，一路给你耳朵。</li>
+										<li><strong>内置 FOH 主输出 WAV 录音器（<code>录音</code> &amp; <code>WAV</code>，v1.8）：</strong>就停在主控区最下方。点 <strong><code>录音</code></strong> 开始把现场<strong>主 FOH</strong> 输出直接录成无锁的 <strong>24-bit 立体声 WAV</strong> 文件（不占用音频线程，按钮变红并实时计时）。点 <strong><code>WAV</code></strong> 打开内置的<strong>录音管理与试听播放器</strong>：开录前先给每条录音命名，自选录音文件夹（macOS 默认 <code>~/Library/Fanfare/recordings</code>，Windows 默认 <code>%APPDATA%\Fanfare\recordings</code>），直接走 FOH &amp; IEM 用 Play/Pause/Stop/Scrub 试听任意录音或外部 WAV，还能 Rename、Save As、Delete 和 Reveal in Finder/Explorer。</li>
+										<li><strong>输出路由选择器：</strong>任意通道条可路由到 <code>主 FOH/IEM</code>、直接出到硬件成对接口（<code>Direct: Out 1+2</code> 到 <code>7+8</code>，或单声道 <code>Out 1..8</code>），或 <strong>Subgroup to Strip</strong>（把音频送进任意更高编号的通道条，让那条通道条兼任子混音总线）。</li>
+										<li><strong><code>CC</code> &middot; <code>动态</code> &middot; <code>KEY</code> &middot; <code>...</code> 通道条操作行（或直接右键通道条）：</strong>CC 映射、通道条 DSP、键盘分区/音域弹层，一键直达；剩下的都收在 <code>...</code> 弹出菜单里：性能工具（<code>Quadra Workstation...</code>、<code>MIDI 效果（琶音器 / 和声器）...</code>、<code>8 垫采样器...</code>、<code>BLEEP-216 synth...</code>、<code>CoplanDX synth...</code>、<code>DJ Booth...</code>）和通道条工具（<code>保存通道条预设...</code>、<code>加载通道条预设...</code>、<code>重命名通道条...</code>、<code>通道条颜色...</code>）。什么都不藏着：通道条被限域或移调时 <code>KEY</code> 亮琥珀色；<code>...</code> 里任何工具在生效时，它同样亮琥珀色。</li>
+										<li><strong><code>双路</code> / <code>FOH</code> / <code>IEM</code> 推子目标切换 (v1.7.1)：</strong>每条推子正上方有个紧凑的三态按钮，决定大推子动的是 <code>双路</code>（FOH 和 IEM 一起动）、只动 <code>FOH</code>，还是只动 <code>IEM</code> - 不用第二条推子，任何通道条都能立刻独立摆平 FOH 与 IEM 的电平。</li>
+										<li><strong>Studio 通道条布局、内联 <code>LAYERS &middot; 1&ndash;4</code> 与聚焦展开 (v1.81)：</strong>每条 Studio 通道条有 4 个对齐的层槽（整张混音台的推子和 <code>0 dB</code> 齐平标记都保持水平），顶部有概要徽标，可点击的 <code>IN</code> / <code>OUT</code> 路由芯片（含立体声对与单声道硬件输入选项），有带可点击聚焦徽标的通道条编号铭牌，有齿轮（<code>&#9881;</code>）<strong>Channel Setup</strong> 抽屉（音源、输出目标、每层电平、启用开关，以及 <code>通道条</code> 或 <code>1&ndash;16</code> MIDI 通道），还有一条随进来 MIDI 音符闪烁的 0&ndash;127 实时键区条。点通道条编号或层，该条即加宽展开，露出内联 <code>增益</code>、可拖动的低/高键区把手、<code>Keyboard...</code> 分区/学习弹层、<code>Change...</code> / <code>加载...</code>，以及 <code>Edit L&lt;N&gt; GUI</code>。</li>
+										<li><strong>通道条尺标与键盘导航 (v1.7.1)：</strong>机架底部有一条数字尺标，高亮当前可见的通道条和聚焦通道条（点任意数字即可聚焦并滚动到位）。用 <code>&larr;</code>/<code>&rarr;</code> 轮换通道条焦点，<code>&uarr;</code>/<code>&darr;</code> 选择 <code>1&ndash;4</code> 层，<code>E</code> 打开所选层编辑器，<code>M</code> 静音/取消静音聚焦通道条，<code>S</code> 独奏/取消独奏，<code>Escape</code> 清除聚焦。</li>
+										<li><strong>每条独立独奏：</strong>点任意通道条上 <code>静音</code> 旁边的 <code>S</code>（通道条折叠时它堆在 <code>M</code> 上方），其余通道条全部消音，只留这一条；再点一下释放。可以同时独奏多条。独奏某条担任子混目标的通道条时，整组照常出声；独奏组里的一员，整组也听得见。独奏期间所有通道条一直在跑，释放时瞬时恢复，不会吊住任何音符。独奏对<strong>FOH 和 IEM 同时生效，主 WAV 录音也算在内</strong>；直出硬件接口不受影响。独奏只是监听工具：从不随歌曲保存，每次载入歌曲必被清掉。</li>
+									</ul>
+									<p>每条通道条的 <code>动态</code> 面板里还有一个 <strong>IEM &amp; AUX SENDS</strong> 模块：<code>AUX 1</code> 和 <code>AUX 2</code> 两个发送旋钮，喂给机架右侧那两条 <strong>Aux 返回</strong>通道条。这两条返回默认折叠以节省横向空间（点 <code>+</code> 展开），展开后就是货真价实的完整通道条：往 <code>Aux 1 返回</code> 里挂一铺华丽的厅堂混响，每台键盘都送一点过去，整套设备共享同一个房间，而不必为二十个混响插件各烧一份 CPU。</p>
+									<p>再藏一手：四个链槽里的任何一个，都能从挂插件改成 <strong>MIDI OUT</strong> 出口，把 MIDI 直接送给硬件合成器的接口；或者整槽换成一块<strong>12 踏板效果器板</strong>，且不撑高通道条。音符出楼之前，该条的音域、移调、琶音器照样全部生效，所以你的分频点和一指和声在软件音色与硬件音色上表现完全一致。</p>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>把自己拧大点，又不至于被开除：</strong>第二半场过半，吉他手把音箱怼到十一，你的 Rhodes 伴奏彻底被盖没，宽立体声合成 pad 又把你自己的监听糊成一锅粥。换普通键盘，你敢拧大总音量？FOH 调音师当场把你的推子拉下来，一晚上不再抬。在 Fanfare 里，只需点开 Rhodes 通道条的 <code>动态</code>，把 <strong><code>IEM TRIM</code></strong> 抬到 <code>+4.0 dB</code>，再把合成 pad 的 <code>IEM TRIM</code> 拉回 <code>-5.0 dB</code>。你的监听混音瞬间回到焦点，通道条按钮上一眼读出 <code>IEM +4.0dB</code> 和 <code>IEM -5.0dB</code>，而 FOH 主扩岿然不动，连十分之一分贝都没舍得变。
+									</blockquote>
+								</div>

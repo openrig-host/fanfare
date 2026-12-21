@@ -1,0 +1,13 @@
+{
+  "chunk": "23-setlists.html",
+  "id": "setlists",
+  "lang": "pl",
+  "source_sha256": "a02d85e91ddfbdfe4ed53816c712139064d3660bed340afe5d25e7eb1f65bae8",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:44:19Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

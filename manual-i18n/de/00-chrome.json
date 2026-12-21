@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre: Bühnen-Überlebenshandbuch (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": "Fanfare v2.0 Pre Benutzerhandbuch & Bühnen-Überlebensratgeber für Windows & macOS. Integrierte Quadra 4-Part-Workstation mit kommerziell nutzbarer Sound-Library im 2er-Pack (35 mitgelieferte Presets), Bühnen-Setups mit Hardware-Aliasing & ASIO-Routing, Skalenharmonie & Akkord-Trigger (.rpc-Import), Fanfare B3 91-Tonrad-Orgel + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux-Returns und bassistensicheres USB-Hotplugging.",
+  "og_title": "Fanfare v2.0 Pre: Bühnen-Überlebenshandbuch (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "og_description": "Das Fanfare-Benutzerhandbuch und der Bühnen-Überlebensratgeber für Windows: 27 Kapitel zu Fanfare B3 Orgel, BLEEP-216 Analog-/Wavetable-Synth, CoplanDX FM, Rig Doctor und Engine-Tuning.",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "Das Bühnen-Überlebenshandbuch für Windows & macOS",
+  "nav_filter_placeholder": "Themen filtern (z. B. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Baustein-Workflow"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Schnellstart: In zehn Minuten ist Ton da"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Notfall-Checkliste „Kein Ton“"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Hauptkonsole & Panic"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB-Hotplug (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Strips, FOH- & IEM-Trim"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. Strip-DSP, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12-Pedal-FX-Pedalboard (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Akkordeon-Musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Notenbereich & Splits"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CCs & B3-Zugregister"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpose, Arp & Akkord/Harmonie"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8-Pad-Sampler"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216 Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM & 1984-Rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 Orgel (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar E-Piano (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra Workstation (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ-Booth (Break-DJ-Strip)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Der Song-Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Szenen (Snapshots)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Stage-Queue & Vorladen"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlists & Bibliothek"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Gig-Notizblock & Akkorde"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Tablet-HUD & Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Einstellungen & Routing"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Bühnen-Setups & Hardware-Aliase (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Engine- & CPU-Tuning"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Ressourcen-Inspektor"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Setup-Reparatur)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Feedback & Eigenbau"
+    }
+  ],
+  "hero": {
+    "title": "Bühnen-Überlebenshandbuch",
+    "intro_html": "Alles, was Fanfare kann, und wie du es machst - vom Einstecken bis zur letzten Zugabe. Vierundzwanzig Kapitel, null Panik. Wenn gerade nichts klingt, spring direkt zur <a href=\"#no-sound\">Notfall-Checkliste „Kein Ton“</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Hier anfangen",
+        "desc_html": "Bausteine, der erste Ton in zehn Minuten und die Notfall-Checkliste."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Die Konsole",
+        "desc_html": "Haupt-Fader, FOH &amp; IEM-Busse, 24-Bit-FOH-WAV-Recorder, Panic und USB-Hotplug-Überleben."
+      },
+      {
+        "href": "strips",
+        "title": "Strips & DSP",
+        "desc_html": "Strip-Ketten, Curve-Link-EQ, Delay, IRs, Musette und Noten-Splits."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CCs",
+        "desc_html": "CC-Zuweisungen, B3-Zugregister, Transpose, Arp und Oktaver."
+      },
+      {
+        "href": "sampler",
+        "title": "Synths, EP, B3 & Breaks",
+        "desc_html": "HotelBar Rhodes &amp; Wurlitzer EP, Fanfare B3 Orgel + Leslie 122, BLEEP-216 Analog + Wavetable, CoplanDX FM, Sampler &amp; Break-DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Bauen & Auftreten",
+        "desc_html": "Song-Builder, Szenen (<code>1&ndash;9</code>-Hotkeys), Next-Up-Kapsel, Setlists &amp; Notizblock."
+      },
+      {
+        "href": "web-remote",
+        "title": "Remote & Einstellungen",
+        "desc_html": "Tablet-Bühnen-HUD, Einstellungen, Routing und der Ressourcen-Inspektor."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Engine",
+        "desc_html": "Kranke Setups diagnostizieren &amp; reparieren, CPU-Kern-Tuning und Eigenbau."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Fanfare-Startseite</a></li><li><a href=\"blog/\">Dev-Blog</a></li><li>Design: <a href=\"http://html5up.net\">HTML5 UP (Nur Lesen)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare v1.82 Studio-Live-Konsole",
+    "[[IMG_2]]": "Fanfare v1.82 Plugin-Manager - eigene VST3- und LV2-Scan-Ordner, Suche und Ein-/Aus-Schalter",
+    "[[IMG_3]]": "Fanfare v1.82 Hauptkonsole mit gut lesbaren schmalen Strips, E-Tasten, VU-Metern und FOH-WAV-Recorder",
+    "[[IMG_4]]": "Doppelte FOH- und IEM-Fader und VU-Meter",
+    "[[IMG_5]]": "Strip-DSP-Panel",
+    "[[IMG_6]]": "Klavier-Editor zum Einlernen des Notenbereichs",
+    "[[IMG_7]]": "CC-Zuweisungsmanager",
+    "[[IMG_8]]": "VST-Fenster-Leiste „Alle CC durchlassen“ mit HALion 7 Learn CC",
+    "[[IMG_9]]": "MIDI-Effekt-Panel",
+    "[[IMG_10]]": "8-Pad-Sampler und Wellenform-Splice-Editor",
+    "[[IMG_11]]": "BLEEP-216 16-stimmiger polyphoner Analog- und Wavetable-Synthesizer mit 96 Presets",
+    "[[IMG_12]]": "CoplanDX 16-stimmiger FM-Synthesizer mit 5 Hardware-Modi, 558 Vintage-Presets und Algorithmus-Routing",
+    "[[IMG_13]]": "HotelBar E-Piano - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break-Music-Dual-Deck-DJ-Player",
+    "[[IMG_15]]": "Ganz rechte Snapshot-Leiste neben Master-FOH/IEM-Metern, IEM-Click-Track und Panic",
+    "[[IMG_16]]": "Fanfare Tablet-Bühnen-HUD über Bühnen-WLAN-SoftAP",
+    "[[IMG_17]]": "Fanfare mobiler Touch-Mixer mit doppelten FOH- und IEM-Fadern",
+    "[[IMG_18]]": "Aktive VST3-Plugins und Performance-Überwachung"
+  }
+}

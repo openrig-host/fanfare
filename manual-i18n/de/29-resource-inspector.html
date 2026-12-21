@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Ressourcen- &amp; DSP-Inspektor pro Strip</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Klick jederzeit auf die <code>CPU: %</code>- oder <code>RAM: MB</code>-Anzeige in der oberen Telemetrie-Leiste, um den <strong>Fanfare Ressourcen- &amp; DSP-Inspektor</strong> zu öffnen. Oben zeigt er vier Live-Karten zu Speicher/CPU (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> und <em>Free System RAM</em>), darunter eine Live-Tabelle pro Strip, die genau zeigt, wie viel Echtzeit-DSP-CPU jedes Strip und jeder Aux Return frisst.</p>
+									<p>Eine Eigenheit, die du kennen solltest, bevor du dich erschreckst: <em>Total Real-Time DSP Load</em> ist die Summe der Last aller einzelnen Strips, und weil die Strips parallel laufen, darf er legitimerweise über 100% liegen. Die <code>CPU</code>-Anzeige im Kopf ist die Zahl, die Aussetzer wirklich vorhersagt.</p>
+
+									<blockquote>
+										<span class="use-case-label">Anwendungsfall von der Bühne</span><br />
+										<strong>Den Übeltäter-Plugin finden, bevor der Downbeat fällt:</strong> Deine CPU-Anzeige springt plötzlich auf 65%, und du hast acht Strips geladen. Statt zu raten, welches Plugin deinen Prozessor auffrisst, klick oben in der Leiste auf <code>CPU:</code>. Sofort siehst du: Strip 2 (Rhodes) braucht 1,8% CPU, Strip 3 (B3) 3,2%, und Strip 6 hat einen Boutique-Synthesizer mit aktiviertem „Ultra 16x Oversampling“, der allein 48% CPU frisst. Mute Strip 6 oder stell sein Oversampling auf 2x - und die CPU fällt prompt wieder auf 10%.
+									</blockquote>
+								</div>

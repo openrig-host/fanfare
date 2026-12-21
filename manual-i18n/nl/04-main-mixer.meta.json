@@ -1,0 +1,13 @@
+{
+  "chunk": "04-main-mixer.html",
+  "id": "main-mixer",
+  "lang": "nl",
+  "source_sha256": "9b051c8922c62dff03f802e18f87ac388d8534903d216cd5c0e072374532ebb0",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:09:18Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

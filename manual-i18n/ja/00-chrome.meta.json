@@ -1,0 +1,13 @@
+{
+  "chunk": "00-chrome.json",
+  "id": "chrome",
+  "lang": "ja",
+  "source_sha256": "a0ecd01f55d24d35bcf413383592ca7e91b12098cb4f5b59f95074579f0a6cca",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:20:30Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

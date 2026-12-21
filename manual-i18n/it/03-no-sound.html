@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. La checklist di emergenza «nessun suono»</h3>
+									<p>Non esce nulla e il batterista sta contando. Scorri questa lista dall'alto; è ordinata in base a quanto spesso ogni elemento si rivela il colpevole, e il numero uno è vergognosamente comune.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Controllo</th>
+													<th>La soluzione</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>La strip è mutata?</strong></td>
+													<td>I brani si caricano con ogni strip correttamente mutata (così nulla esplode al caricamento), e un cambio di Scena potrebbe averla mutata da allora. Togli il mute e vai avanti.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>I fader sono alzati?</strong></td>
+													<td>Fader <code>FOH</code> dorato per la sala, fader <code>IEM</code> ciano per le tue orecchie. Leggi anche il menu di routing in fondo alla strip: se dice <code>Direct: Out 3+4</code> ma i tuoi altoparlanti sono sulle uscite 1+2, il tuo piano sta suonando per una stanza vuota.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Canale MIDI non corrispondente.</strong></td>
+													<td>La tua tastiera trasmette su un canale; la strip ascolta su un altro. Apri la finestra <code>CC</code> della strip e imposta <code>MIDI Ch</code> su <code>Omni</code> come prova. Compare il suono? Era il canale; impostalo correttamente dopo.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Estensione note compressa.</strong></td>
+													<td>Clicca il pulsante dell'estensione sulla strip. Se la zona evidenziata è una minuscola fetta della tastiera, premi <code>RESET</code> per recuperare tutta l'estensione.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Dispositivo audio o canali sbagliati.</strong></td>
+													<td>Apri <code>IMPOSTAZIONI AUDIO</code> dall'icona a ingranaggio: driver ASIO corretto selezionato e canali di uscita dei tuoi altoparlanti effettivamente abilitati.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Il plugin non è stato caricato (o un brano si è bloccato).</strong></td>
+													<td>Guarda gli slot della strip: uno slot vuoto significa che il plugin è fallito o manca. Esegui <code>CERCA PLUG-IN</code> e ricarica - oppure clicca <code>RIG DOCTOR...</code> nel banner di avviso (o <code>Strumenti &rarr; Rig doctor...</code>, <a href="#rig-doctor">capitolo 23</a>) per isolare e riparare una patch rotta o un plugin bloccato.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Premi <code>PANIC</code> in ogni caso.</strong></td>
+													<td>Note bloccate, sustain bloccato, controller inceppati: una pressione di <code>PANIC</code> (o <code>P</code>) spazza tutti i 16 canali e ti azzera tutto.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">La versione delle 23:30</span><br />
+										<strong>Mute. Fader. Canale. Estensione. Dispositivo. Slot. Panic.</strong> Sette controlli, trenta secondi, e quasi sempre è uno dei primi tre. Se tutti e sette risultano puliti, controlla se gli altoparlanti PA sono accesi. È successo a musicisti migliori di te.
+									</blockquote>
+								</div>

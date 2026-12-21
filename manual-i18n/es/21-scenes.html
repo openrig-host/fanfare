@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Riel de snapshots (recall instantáneo de mezcla &amp; enrutamiento de latencia cero, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;">[[IMG_15]]</span>
+									<p>Anclado a lo largo del <strong>borde extremo derecho</strong> de la consola está el <strong>riel de snapshots</strong> estacionario y plegable (<code>SNAPS</code>, 84&nbsp;px de ancho o plegable a una pestaña de 22&nbsp;px vía <code>&gt;</code> / <code>&lt;</code>). Completamente desacoplado de la barra de setlist superior permanente, los snapshots te dejan cargar todos tus VSTs una vez al inicio del set y cambiar de sonido instantáneamente a mitad de canción sin recargar nunca un plugin o sample:</p>
+									<ul>
+										<li>Estados de mute / desmute de tira (y estados de auto-plegado cuando <code>STAGE COMPACT</code> está activo)</li>
+										<li>Niveles de faders FOH &amp; IEM de tira, enrutamiento de bus, offsets <code>IEM TRIM</code> por tira, y envíos Aux</li>
+										<li>Divisiones de rango de notas, ajustes de transposición, asignaciones CC por tira (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), y anulaciones de canal MIDI</li>
+										<li>Ajustes DSP de tira (EQ, Gate, Compresor, Delay estéreo/Ping-Pong/Cinta, Reverb, Chorus, Musette)</li>
+										<li>Estados de arpegiador, armonizador y sampler</li>
+									</ul>
+									<p><strong>Cambio en vivo seguro (sin sobrescrituras accidentales, las notas sostenidas suenan hasta el final):</strong> Haz clic en <strong><code>+</code></strong> abajo del riel para capturar tu rack actual como un nuevo snapshot etiquetable por color, y haz clic en <strong><code>ACT</code></strong> (o clic derecho en una baldosa &rarr; <em>Actualizar con estado actual</em>) solo cuando quieras sobrescribir un snapshot intencionalmente - mover un fader en vivo nunca corrompe tu snapshot guardado al cambiar de uno. Al cambiar entre snapshots que solo cambian mutes, niveles o DSP, Fanfare se salta el pánico MIDI global para que los acordes sostenidos y las colas de sustain suenen suavemente (el pánico MIDI solo se dispara si cambia el rango de teclas, la transposición o el canal MIDI de una tira). Clic derecho en cualquier baldosa de snapshot para <strong>Actualizar con estado actual</strong>, <strong>Renombrar</strong> (etiquetas de escenario compactas de ~8 caracteres), elegir un <strong>Color</strong> (9 colores de escenario), <strong>Asignar disparador MIDI (Aprender)...</strong>, o <strong>Eliminar</strong>. Las teclas <strong><code>1</code>&ndash;<code>9</code></strong> del portátil recuperan los snapshots 1&ndash;9 directamente.</p>
+
+									<blockquote>
+										<span class="use-case-label">Caso práctico en el escenario</span><br />
+										<strong>Piano del verso &rarr; metales de sinte del chorus &rarr; solo del puente:</strong> Nunca cargues dos canciones separadas para el verso y el chorus de la misma canción. Pon tu piano en la tira 2, tus metales de sinte en la tira 3, y tu lead Minimoog en la tira 4 dentro de <em>una</em> sola canción. En <strong>Escena 1 («VERSO»)</strong>, desmutea la tira 2 (piano) y mutea las tiras 3 &amp; 4. Haz clic en <code>+ SCENE</code>, renómbrala <strong>«CHORUS»</strong>, y desmutea la tira 3 (metales). Haz clic en <code>+ SCENE</code>, renómbrala <strong>«SOLO»</strong>, y desmutea la tira 4 (Moog). Como los tres plugins ya están sentados en RAM dentro de la misma canción, cambiar entre verso, chorus y solo toma <strong>0.0 milisegundos</strong> y nunca corta las colas de reverb sostenidas.
+									</blockquote>
+								</div>

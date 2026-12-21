@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC アサインメント &amp; B3 反転ドローバー</h3>
+									<span class="image fit">[[IMG_7]]</span>
+									<p>任意のストリップの <code>CC</code> ボタンをクリック (そのストリップの FOH/IEM/ミュート操作を長押しでもOK) すると、<strong>CC アサインメントマネージャー</strong> が開きます。既定で、Fanfare はわざと未割り当ての MIDI CC をフィルタアウトしています (<strong>CC 1 モジュレーションホイール</strong> と <strong>CC 64 サステイン</strong> を除く)。ソロの最中にコントローラーのノブをうっかり触っただけでシンセのチューニングがズレる、なんて事故を防ぐためです。通るのは CC 1、CC 64、自分で割り当てた CC とパススルー設定した CC だけです。</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>機能</th>
+													<th>仕組み</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>コントローラープロフィール (<code>Profile</code> / <code>編集...</code> または <code>リグ &rarr; コントローラープロファイル...</code>)</strong></td>
+													<td>実機キーボードのノブ、スライダー、ボタンの CC を <em>一度だけ</em> 定義しておきます (グローバル設定は <code>%APPDATA%\Fanfare\controller_profile.json</code> に保存、Yamaha CK88 既定値入りでプレシード済み)。ハードウェアマップのカスタマイズは <code>編集...</code> をクリック。任意のストリップの CC ウィンドウで <code>Profile</code> を押せば、そのコントローラーの標準パススルー CC がワンクリックで流し込めます。</td>
+												</tr>
+												<tr>
+													<td><strong>ストリップフェーダー &amp; ミュート CC</strong></td>
+													<td>ハードウェアのスライダーやボタンを、このストリップの <code>FOH CC</code>、<code>IEM CC</code>、<code>ミュート</code> トグルに直接バインドできます。さらにストリップの <code>MIDI Ch</code> の上書きも可能 (<code>グローバル</code>、<code>オムニ</code>、<code>なし (ルーティング済のみ)</code>、または <code>Ch 1..16</code>)。</td>
+												</tr>
+												<tr>
+													<td><strong>VST ウィンドウの <code>&gt; CC</code> バー &amp; <code>全 CC を通過</code> (v1.86)</strong></td>
+													<td>読み込んだ VST3/AU プラグインのウィンドウには、必ず細身の折りたたみ式 <code>&gt; CC</code> バーが上部に着いています (初期状態は 16 px に畳んだ状態)。展開して <strong><code>全 CC を通過</code></strong> をオンにすれば、プラグイン内部の MIDI 学習用に受信 CC を全部 (0&ndash;127) 一時受け取れるようになり、<strong><code>CC マップ</code></strong> をクリックすればこのストリップの CC アサインメントダイアログへ一直線。<code>全 CC を通過</code> は、プラグインウィンドウを閉じると自動でオフに戻り、CC フィルタも元どおりになります。<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>クイック</code> 学習</strong></td>
+													<td>その場で何でもマップする最速ルート: <code>クイック</code> をクリックし、VST プラグインウィンドウ内のノブを動かし、MIDI キーボードのフェーダーを動かす (順番はどちらが先でもOK)。Fanfare が自動で紐づけてくれます。</td>
+												</tr>
+												<tr>
+													<td><strong><code>反転</code> (方向反転)</strong></td>
+													<td>CC の極性を反転し、実機のスライダーを <em>手前に下げる</em> とパラメータが <code>Min</code> から <code>Max</code> に上がり、<em>奥へ押し上げる</em> と下がるようにします。</td>
+												</tr>
+												<tr>
+													<td><strong><code>トグル</code> (ラッチトグルモード)</strong></td>
+													<td>モーメンタリーのフットスイッチやドラムパッドを、ラッチ式スイッチに変身させます: 1回押すとパラメータが <code>Max</code> に切り替わり、もう1回押すと <code>Min</code> に戻ります。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>CC をプラグインへ直接通過させられます (番号のリマップも任意で可)。グローバルのコントローラープロフィールで定義したパススルー CC (モジュレーションホイール、エクスプレッション、サステイン、ソステヌート、ソフトペダルなど) 全部を一度に適用するのが <code>Profile</code> のワンクリックです。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>CC ボタン1本で、ストリップに読み込んだ2プラグインのうちどちらに MIDI ノートを届けるか交互に切替できます。両プラグインを生かしっぱなし (ウェットなまま) にするので、押弦中のノートは切られず自然に減衰します。</td>
+												</tr>
+												<tr>
+													<td><strong>ストリップ単位の MIDI 入力 &amp; <code>全キーボードのサステイン (CC64) を受付</code></strong></td>
+													<td>ストリップの<strong>チャンネルセットアップ</strong>ドロワー (<code>...</code> &rarr; <code>Channel Setup</code>) を開くと、そのストリップを <code>全 MIDI 入力</code> に聞かせるか、特定のキーボードだけに聞かせるかを選べます。既定ではサステイン (CC 64) はそのストリップに割り当てられたキーボードだけを追うので、下段鍵盤でピアノのペダルを踏んでも上段のシンセリードが曇ることはありません。サステインペダルを下段に1本しか繋いでいなくても上段のノートをホールドしたいなら、上段のパッドやストリングス系ストリップで <strong><code>全キーボードのサステイン (CC64) を受付</code></strong> にチェックを付けてください (ノート自体はキーボードごとに厳密に分離されたままです)。複数のサステインペダルが同じストリップに入力している場合、Fanfare はそれらを OR でマージするので、片方のペダルを離してももう片方で押さえているコードは消えません。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ドローバーを全部引き出す (比喩ではなく):</strong> なぜ <strong><code>反転</code></strong> ボタンが存在するのか? Hammond B3 のドローバーのためです。<br /><br />
+										標準的な MIDI コントローラーでは、スライダーを <em>奥へ押すと</em> <code>127</code> (最大)、<em>手前に引くと</em> <code>0</code> (最小) が送信されます。実物の Hammond オルガンではドローバーの動きがまさに逆で、奥へ押し込む (自分から離す) のが <code>0</code> (無音)、<strong>手前に引き出す</strong>とオルガンが <code>8</code> (全音量) で吠えます。だから <em>"pulling out all the stops."</em> (要は「全部引き出す」) という言い回しが生まれたわけです。<br /><br />
+										9本の MIDI スライダーを B3 プラグインに割り当てる際 <code>反転</code> を使わないと、一晩中筋肉記憶が真逆になります。ゴスペル風の大きなサビでスライダーを手前に引いても、オルガンは空中に消えてしまう。<strong><code>反転</code></strong> を9本のドローバー割り当て全部でクリックすれば、実機スライダーを手前に下げるほど仮想ドローバーが引き出され、1935年に Laurens Hammond が設計したとおりの挙動です。<br /><br />
+										<strong>おまけの実戦例 (Leslie スピードのフットスイッチ):</strong> 踏んでいる間だけ <code>127</code> を送るモーメンタリーのフットスイッチやコントローラーボタンはありますか? Leslie の Fast/Slow 割り当てに <strong><code>トグル</code></strong> をオンにすれば、スイッチを1回タップでローターが Fast にラッチし、もう1回タップで Slow に戻ります。
+									</blockquote>
+								</div>

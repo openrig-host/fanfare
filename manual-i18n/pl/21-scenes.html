@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Szyna Snapshots (natychmiastowe przywoływanie miksu i routingu o zerowej latencji, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;">[[IMG_15]]</span>
+									<p>Przy <strong>skrajnej prawej krawędzi</strong> konsoli znajduje się nieruchoma, rozwijana <strong>szyna Snapshots</strong> (<code>MIGAWKI</code>, szerokości 84&nbsp;px lub rozwijana do zakładki 22&nbsp;px przez <code>&gt;</code> / <code>&lt;</code>). Całkowicie niezależna od stałego górnego paska Setlisty, Snapshots pozwalają wczytać wszystkie VST raz na początku setu i przełączać brzmienia natychmiast w połowie utworu bez ponownego ładowania wtyczki lub sampla:</p>
+									<ul>
+										<li>Stany wyciszenia/wyłączenia wyciszenia pasków (i stany automatycznego zwijania, gdy <code>STAGE COMPACT</code> jest włączone)</li>
+										<li>Poziomy suwaków FOH i IEM pasków, routing szyn, przesunięcia <code>IEM TRIM</code> dla paska i wysyłki Aux</li>
+										<li>Podziały Note Range, ustawienia Transpose, przypisania CC dla paska (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) i nadpisania kanału MIDI</li>
+										<li>Ustawienia DSP paska (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, pogłos, Chorus, Musette)</li>
+										<li>Stany Arpeggiatora, Harmonizera i Samplera</li>
+									</ul>
+									<p><strong>Bezpieczne przełączanie na żywo (bez przypadkowych nadpisań, trzymane nuty wybrzmiewają):</strong> Kliknij <strong><code>+</code></strong> na dole szyny, aby przechwycić bieżący rack jako nowy Snapshot z tagami kolorów, i klikaj <strong><code>AKT.</code></strong> (albo kliknij kafelek prawym przyciskiem &rarr; <em>Aktualizuj z bieżącego</em>) tylko wtedy, gdy celowo chcesz nadpisać Snapshot - poruszenie suwakiem na żywo nigdy nie psuje zapisanego Snapshotu, gdy odchodzisz. Przy przełączaniu między Snapshotami, które zmieniają tylko wyciszenia, poziomy lub DSP, Fanfare pomija globalny panic MIDI, więc trzymane akordy i ogony sustain wybrzmiewają płynnie (panic MIDI uruchamia się tylko wtedy, gdy zmienił się zakres klawiszy, transpozycja lub kanał MIDI paska). Kliknij dowolny kafelek Snapshot prawym przyciskiem, aby wybrać <strong>Aktualizuj z bieżącego</strong>, <strong>ZMIEŃ NAZWĘ</strong> (kompaktowe etykiety sceniczne ~8 znaków), wybrać <strong>Kolor</strong> (9 kolorów scenicznych), <strong>Przypisz trigger MIDI (Nauka)...</strong> albo <strong>USUŃ</strong>. Klawisze laptopa <strong><code>1</code>&ndash;<code>9</code></strong> przywołują bezpośrednio Snapshots 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Praktyczny przypadek sceniczny</span><br />
+										<strong>Piano zwrotki &rarr; Synth Brass refrenu &rarr; solo bridge:</strong> Nigdy nie ładuj dwóch osobnych utworów dla zwrotki i refrenu tego samego kawałka. Umieść Piano na pasku 2, Synth Brass na pasku 3 i Minimoog Lead na pasku 4 wewnątrz <em>jednego</em> utworu. W <strong>Scenie 1 ("VERSE")</strong> wyłącz wyciszenie paska 2 (Piano) i wycisz paski 3 i 4. Kliknij <code>+ SCENA</code>, zmień nazwę na <strong>"CHORUS"</strong> i wyłącz wyciszenie paska 3 (Brass). Kliknij <code>+ SCENA</code>, zmień nazwę na <strong>"SOLO"</strong> i wyłącz wyciszenie paska 4 (Moog). Ponieważ wszystkie trzy wtyczki już siedzą w RAM wewnątrz tego samego utworu, przełączanie między Verse, Chorus i Solo trwa <strong>0.0 milisekundy</strong> i nigdy nie odcina trzymanych ogonów pogłosu.
+									</blockquote>
+								</div>

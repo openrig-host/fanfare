@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>2. 快速上手：十分钟出声</h3>
+									<p>本手册后面的一切，都默认你已经有一套能出声的设备配置。下面这套流程，大约一杯咖啡的时间就能帮你搭好。请在自家厨房餐桌上完成这些，别留到试音现场。</p>
+									<ol>
+										<li><strong>先接上电源适配器。</strong> 没错，这就是第一步。笔记本靠电池跑时，会对音频时钟和 USB 集线器做出不可描述的事情，不管设置界面说得多好听（见第 21 章的黄金舞台法则）。macOS (v1.8+) 上，Fanfare 还会持有系统电源断言，防止窗口打开期间被 App Nap 和熄屏拖下水。</li>
+										<li><strong>启动 Fanfare，配置音频与 MIDI。</strong> 开机后，<strong>欢迎界面</strong>会实时显示你的音频/MIDI 驱动状态、最近歌曲和一键设置入口（随时可通过 <code>帮助 &rarr; 欢迎界面...</code> 重新打开；设备配置调校到位后，也可以取消勾选<em>启动时显示</em>）。<strong>macOS 提示：</strong>首次启动时，macOS 可能会请求<strong>麦克风授权</strong>（CoreAudio 读取声卡输入 / <code>监听输入</code> 时需要），点<strong>允许</strong>即可，或启用 <strong>Fanfare</strong>（位置在 <em>系统设置 &rarr; 隐私与安全性 &rarr; 麦克风</em> 中）再重启。若 Gatekeeper 拦下未签名的 GitHub 构建版，请<strong>右键 <code>Fanfare.app</code> &rarr; 打开</strong>（或用 <em>隐私与安全性 &rarr; 仍要打开</em>）。接着打开 <code>设备配置 &rarr; 音频与 MIDI 设置...</code>（或点工具栏左下角的齿轮图标）：Windows 上选 <strong>ASIO</strong> 驱动（优先于 WASAPI），macOS 上选 <strong>CoreAudio</strong> 声卡；勾选音箱或 IEM 设备实际接上的输出通道；采样率与整套设备保持一致（44.1 或 48 kHz）；缓冲区先从 256 采样起步。想再往下压，回家慢慢试，同时留一只眼盯着 <code>XRUNS</code>。第一次为了 64 采样硬上试音现场，等着你的就是吉他手和他的新效果器板。</li>
+										<li><strong>在同一窗口启用你的 MIDI 键盘</strong>，然后只勾选你真正用得上的输入通道。有些控制器会暴露出多余的输入通道，返回的全是垃圾数据，而幽灵延音踏板就是这么来的。</li>
+										<li><strong>管理与扫描你的插件（VST3、VST2、CLAP、LV2 &amp; AU）</strong>，入口是 <code>设备配置 &rarr; 插件管理器...</code> 或 <code>设备配置 &rarr; 扫描插件</code>。在<strong>插件管理器</strong>里，你可以在系统默认目录之外添加自定义扫描文件夹，按名称/厂商/路径搜索，单独启用或停用某个插件，让杂七杂八的东西进不了现场选择器，还能随时触发一次后台重新扫描。Fanfare 在 Windows &amp; macOS 上托管 <strong>VST3</strong>、<strong>VST2</strong>、<strong>CLAP</strong> 和 <strong>LV2</strong> 插件（macOS 上还额外支持 <strong>AudioUnit / AU</strong>），并且在机器之间挪歌曲时，自动把 Windows 的 VST3 路径重映射到 macOS 上对应的安装位置。从 <strong>v1.89</strong> 起，插件扫描改在<strong>独立进程</strong>里运行并配有看门狗超时，任何加载时崩溃的插件都会被标记为<strong>已隔离</strong>，并在下次启动时自动停用，保证你的设备配置永远安全开机。</li>
+										<li><strong>搭建第一条通道条。</strong> 点任意收起通道条上的 <code>+</code> 把它展开，再点 4 个层槽位中的任意一个，打开<strong>可搜索插件选择器</strong>：直接输入关键字即时过滤，在 <code>全部</code>、<code>内置</code>（<strong>Doo-B 风琴</strong>、<strong>HotelBar EP</strong>、<strong>Hairspray</strong>、<strong>Poloshirt FM</strong>、<strong>效果器板</strong>）和 <code>VST3 / LV2</code> 之间切换，按<strong>制造商</strong>过滤，点 <code>Browse .vst3...</code> 直接加载插件文件，或点 <strong>移除 / 清空插槽</strong>（或右键任意层 &rarr; <em>Remove / Clear layer</em>）干净卸载。这 4 台内置合成器的头部都带一个 <code>_</code> <strong>最小化</strong>按钮（收起成底部紧凑条）和一个 <code>100% / 82% / 65%</code> <strong>不透明度</strong>切换，方便你随时瞄到混音台。</li>
+										<li><strong>点击通道条底部 <code>CC</code> 和 <code>动态</code> 旁边的 <code>...</code> 按钮</strong>（或右键该通道条），选择 <strong><code>保存通道条预设...</code></strong>，把它存成 <code>My Piano.orstrip</code>。文件会落进通道条预设文件夹（Windows 在 <code>%APPDATA%\Fanfare\strips</code>，macOS 在 <code>~/Library/Fanfare/strips</code>），从那一刻起，它就是一块乐高积木，歌曲构建器永远能把它咔哒一声按进任何一首歌。</li>
+										<li><strong>重复上一步，直到你有一架钢琴、一台风琴和一层喜欢的铺底。</strong> 然后打开 <code>文件 &rarr; 从音轨条构建乐曲...</code>（或点 <code>队列</code> 侧栏里的 <code>Build Song</code>），勾上它们的复选框，输入歌名，按下 <code>构建并载入歌曲</code>。恭喜，你现在是一位只有一台键盘的双键盘手。</li>
+									</ol>
+									<span class="image fit">[[IMG_2]]</span>
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>厨房餐桌法则：</strong>在家每花一分钟搭建并保存通道条，就少一分钟当着鼓手的面手忙脚乱。周二在厨房餐桌前花十分钟搭好设备配置，换来的是周五试音时十二秒建完一首歌，而十二秒换来的，是那把好椅子。
+									</blockquote>
+								</div>
