@@ -263,7 +263,7 @@ private:
 
   void syncButtons() {
     const bool last = (step + 1 >= (int)tips.size());
-    nextBtn.setButtonText(last ? "Got it" : "Next tip");
+    nextBtn.setButtonText(last ? TR("Got it") : TR("Next tip"));
     resized();
     repaint();
   }
@@ -392,7 +392,7 @@ public:
     };
     addAndMakeVisible(backBtn);
 
-    nextBtn.setButtonText("Next");
+    nextBtn.setButtonText(TR("Next"));
     setButtonRole(nextBtn, ButtonRole::Primary);
     nextBtn.onClick = [this] {
       if (step < 2) {
@@ -462,7 +462,7 @@ public:
     auto right = card.withLeft(leftPane.getRight()).reduced(26, 22);
     g.setColour(t.accent);
     g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
-    g.drawText(TR_ID("drawtext:90cf30f5", "STEP ") + juce::String(step + 1) + " OF 3",
+    g.drawText(TR_ID("drawtext:90cf30f5", "STEP ") + juce::String(step + 1) + TR(" OF ") + "3",
                right.removeFromTop(16), juce::Justification::centredLeft);
 
     right.removeFromTop(4);
@@ -472,7 +472,7 @@ public:
         "Connect your audio & MIDI",
         "Use built-in synths or scan plug-ins",
         "Play right away with 3 starter songs"};
-    g.drawText(titles[step], right.removeFromTop(28),
+    g.drawText(TR(titles[step]), right.removeFromTop(28),
                juce::Justification::centredLeft);
 
     right.removeFromTop(6);
@@ -491,7 +491,7 @@ public:
 #endif
         "This is a simple setlist to show how it works using Fanfare's "
         "built-in instruments (optional):"};
-    g.drawFittedText(subtitles[step], right.removeFromTop(54),
+    g.drawFittedText(TR(subtitles[step]), right.removeFromTop(54),
                      juce::Justification::topLeft, 3);
 
     if (step == 1) {
@@ -510,9 +510,9 @@ public:
       g.setColour(t.textDim);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.2f));
       g.drawFittedText(
-          "Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
+          TR("Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
           "6-layer Salamander C5, No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. Do you have to? No. "
-          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight.",
+          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight."),
           bi.removeFromTop(52), juce::Justification::topLeft, 3);
       if (quadraDownloading) {
         bi.removeFromTop(4);
@@ -638,7 +638,7 @@ private:
     tourToggle.setVisible(step == 2);
     includeDemoSetToggle.setVisible(step == 2);
     backBtn.setEnabled(step > 0);
-    nextBtn.setButtonText(step == 2 ? "Start Playing" : "Next");
+    nextBtn.setButtonText(step == 2 ? TR("Start Playing") : TR("Next"));
     resized();
     repaint();
   }

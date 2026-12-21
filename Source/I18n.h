@@ -125,6 +125,9 @@ public:
         if (persist)
             AppSettings::getInstance().setString("uiLanguage", activeLang);
 
+        if (activeLang == "en")
+            juce::LocalisedStrings::setCurrentMappings(nullptr);
+
         sendChangeMessage();
         return loaded;
     }
@@ -143,14 +146,14 @@ public:
 
         if (auto* idObj = root->getProperty("byId").getDynamicObject()) {
             for (const auto& prop : idObj->getProperties()) {
-                const auto val = prop.value.toString();
+                const auto val = unescapeCatalogText(prop.value.toString());
                 if (val.isNotEmpty())
                     byId[prop.name.toString().toStdString()] = val;
             }
         }
         if (auto* enObj = root->getProperty("byEn").getDynamicObject()) {
             for (const auto& prop : enObj->getProperties()) {
-                const auto val = prop.value.toString();
+                const auto val = unescapeCatalogText(prop.value.toString());
                 if (val.isNotEmpty()) {
                     const auto key = prop.name.toString();
                     byEn[key.toStdString()] = val;
@@ -160,6 +163,7 @@ public:
                 }
             }
         }
+        applyJuceLocalisedStrings();
         return !byId.empty() || !byEn.empty();
     }
 
@@ -226,6 +230,41 @@ public:
 
 private:
     I18n() = default;
+
+    static juce::String unescapeCatalogText(juce::String s) {
+        if (s.containsChar('\\')) {
+            s = s.replace("\\n", "\n").replace("\\\"", "\"");
+        }
+        return s;
+    }
+
+    void applyJuceLocalisedStrings() const {
+        if (activeLang == "en" || byEn.empty()) {
+            juce::LocalisedStrings::setCurrentMappings(nullptr);
+            return;
+        }
+        static const char* kJuceKeys[] = {
+            "Audio device type:",
+            "Output:",
+            "Input:",
+            "Test",
+            "Active MIDI inputs:",
+            "MIDI Output:",
+            "<< none >>",
+            "Sample rate:",
+            "Audio buffer size:",
+            "Control Panel",
+        };
+        juce::String fileText = "language: " + activeLang + "\n";
+        for (const char* k : kJuceKeys) {
+            auto it = byEn.find(k);
+            if (it != byEn.end() && it->second.isNotEmpty()) {
+                fileText << "\"" << juce::String(k).replace("\"", "\\\"")
+                         << "\" = \"" << it->second.replace("\"", "\\\"") << "\"\n";
+            }
+        }
+        juce::LocalisedStrings::setCurrentMappings(new juce::LocalisedStrings(fileText, true));
+    }
 
     bool loadCatalogForLanguage(const juce::String& lang) {
         const juce::String fileName = lang + ".json";

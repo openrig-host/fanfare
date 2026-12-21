@@ -1589,6 +1589,7 @@ void MainComponent::showLanguageMenu() {
 namespace {
 void refreshComponentTreeI18n(juce::Component& comp) {
   static const juce::Identifier kOrigTextProp("_i18nOrigText");
+  static const juce::Identifier kOrigTipProp("_i18nOrigTip");
   if (auto* btn = dynamic_cast<juce::TextButton*>(&comp)) {
     if (!btn->getProperties().contains(kOrigTextProp))
       btn->getProperties().set(kOrigTextProp, btn->getButtonText());
@@ -1602,6 +1603,18 @@ void refreshComponentTreeI18n(juce::Component& comp) {
       const auto orig = lbl->getProperties()[kOrigTextProp].toString();
       if (orig.isNotEmpty())
         lbl->setText(TR(orig), juce::dontSendNotification);
+    }
+  }
+  if (auto* ttc = dynamic_cast<juce::SettableTooltipClient*>(&comp)) {
+    if (!comp.getProperties().contains(kOrigTipProp)) {
+      const auto cur = ttc->getTooltip();
+      if (cur.isNotEmpty())
+        comp.getProperties().set(kOrigTipProp, cur);
+    }
+    if (comp.getProperties().contains(kOrigTipProp)) {
+      const auto origTip = comp.getProperties()[kOrigTipProp].toString();
+      if (origTip.isNotEmpty())
+        ttc->setTooltip(TR(origTip));
     }
   }
   for (int i = 0; i < comp.getNumChildComponents(); ++i) {
