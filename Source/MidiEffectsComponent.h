@@ -233,7 +233,7 @@ public:
         addAndMakeVisible(transposeDownBtn);
         addAndMakeVisible(transposeUpBtn);
 
-        arpHeader.setText("ARPEGGIATOR", juce::dontSendNotification);
+        arpHeader.setText(TR_ID("mfx:arp", "ARPEGGIATOR"), juce::dontSendNotification);
         arpHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         arpHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(arpHeader);

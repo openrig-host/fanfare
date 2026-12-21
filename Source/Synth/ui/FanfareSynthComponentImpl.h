@@ -613,7 +613,7 @@ private:
       emptyUserMenu.addItem(99999, TR_ID("menu:c517a123", "No user presets saved yet (click SAVE)"),
                             false, false);
       mainMenu.addSeparator();
-      mainMenu.addSubMenu("User Presets", emptyUserMenu);
+      mainMenu.addSubMenu(TR_ID("fm:user_presets", "User Presets"), emptyUserMenu);
     }
 
     juce::Component::SafePointer<FanfareSynthComponent> safeThis(this);

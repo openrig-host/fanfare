@@ -31,7 +31,7 @@ public:
         categoryModel(*this), gridModel(*this) {
     setWantsKeyboardFocus(true);
 
-    searchBox.setTextToShowWhenEmpty("Search sounds across all 5 built-in engines...",
+    searchBox.setTextToShowWhenEmpty(TR_ID("snd:search", "Search sounds across all 5 built-in engines..."),
                                      ThemeManager::get(Theme::Role::textDim));
     searchBox.setColour(juce::TextEditor::backgroundColourId,
                         ThemeManager::get(Theme::Role::sunken));
@@ -58,7 +58,7 @@ public:
     };
     addAndMakeVisible(showAllBtn);
 
-    closeBtn.setButtonText("Close");
+    closeBtn.setButtonText(TR_ID("chrome:close", "Close"));
     setButtonRole(closeBtn, ButtonRole::Subtle);
     closeBtn.onClick = [this] { dismiss(); };
     addAndMakeVisible(closeBtn);

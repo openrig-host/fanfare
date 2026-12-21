@@ -420,12 +420,12 @@ public:
       addAndMakeVisible(ui.targetBtn);
 
       ui.bankBox.setTooltip(TR_ID("tooltip:f67b0d62", "Select local SoundFont bank for Part ") + partLetter(p));
-      ui.bankBox.setTextWhenNothingSelected("Select SF2 bank...");
+      ui.bankBox.setTextWhenNothingSelected(TR_ID("q:select_sf2", "Select SF2 bank..."));
       ui.bankBox.onChange = [this, p] { applySelectedBank(p); };
       addAndMakeVisible(ui.bankBox);
 
       ui.presetBox.setTooltip(TR_ID("tooltip:cc4b8767", "Select preset for Part ") + partLetter(p));
-      ui.presetBox.setTextWhenNothingSelected("No presets");
+      ui.presetBox.setTextWhenNothingSelected(TR_ID("q:no_presets", "No presets"));
       ui.presetBox.onChange = [this, p] { applySelectedPreset(p); };
       addAndMakeVisible(ui.presetBox);
 
@@ -1541,7 +1541,7 @@ private:
   }
 
   void applyModeVisibility() {
-    editModeBtn.setButtonText(editMode ? "To Perform Mode" : "EDIT");
+    editModeBtn.setButtonText(editMode ? TR_ID("q:to_perform", "To Perform Mode") : "EDIT");
     editModeBtn.setColour(juce::TextButton::buttonColourId,
                           editMode ? juce::Colour(0xFFD96B00) : juce::Colour(0xFF28557A));
     editModeBtn.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
@@ -2811,7 +2811,7 @@ private:
       }
 
       if (matchCount == 0) {
-        ui.presetBox.setTextWhenNothingSelected(filter.isNotEmpty() ? "No matches" : "No presets");
+        ui.presetBox.setTextWhenNothingSelected(filter.isNotEmpty() ? "No matches" : TR_ID("q:no_presets", "No presets"));
       } else if (matchingId > 0) {
         ui.presetBox.setTextWhenNothingSelected("Select sound");
         ui.presetBox.setSelectedId(matchingId, juce::dontSendNotification);
@@ -2871,7 +2871,7 @@ private:
     }
 
     if (totalPresets == 0) {
-      ui.presetBox.setTextWhenNothingSelected("No presets");
+      ui.presetBox.setTextWhenNothingSelected(TR_ID("q:no_presets", "No presets"));
     } else if (matchCount == 0) {
       ui.presetBox.setTextWhenNothingSelected("No matches");
     } else if (matchingId > 0) {

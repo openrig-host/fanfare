@@ -814,16 +814,16 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
   switch (topLevelMenuIndex) {
   case 0: // File
     m.addItem(menuItem(miNewSong, "New song"));
-    m.addItem(menuItem(miLoadSong, "Load song...", "Ctrl+O"));
-    m.addItem(menuItem(miSaveSong, "Save song", "Ctrl+S"));
-    m.addItem(menuItem(miSaveSongAs, "Save song as...", "Ctrl+Shift+S"));
-    m.addItem(menuItem(miBuildSong, "Build song from strips..."));
-    m.addItem(menuItem(miRigDoctor, "Diagnose & repair song (Rig Doctor)..."));
+    m.addItem(menuItem(miLoadSong, TR_ID("menu:file_load_song", "Load song..."), "Ctrl+O"));
+    m.addItem(menuItem(miSaveSong, TR_ID("menu:file_save_song", "Save song"), "Ctrl+S"));
+    m.addItem(menuItem(miSaveSongAs, TR_ID("menu:file_save_song_as", "Save song as..."), "Ctrl+Shift+S"));
+    m.addItem(menuItem(miBuildSong, TR_ID("menu:file_build_song", "Build song from strips...")));
+    m.addItem(menuItem(miRigDoctor, TR_ID("menu:file_rig_doctor", "Diagnose & repair song (Rig Doctor)...")));
     m.addSeparator();
-    m.addItem(menuItem(miLoadMap, "Load queue map..."));
-    m.addItem(menuItem(miSaveMap, "Save queue map..."));
+    m.addItem(menuItem(miLoadMap, TR_ID("menu:file_load_qmap", "Load queue map...")));
+    m.addItem(menuItem(miSaveMap, TR_ID("menu:file_save_qmap", "Save queue map...")));
     m.addSeparator();
-    m.addItem(menuItem(miQuit, "Quit Fanfare..."));
+    m.addItem(menuItem(miQuit, TR_ID("menu:file_quit", "Quit Fanfare...")));
     break;
   case 1: { // View
     for (int i = 0; i < Fanfare::ToolRail::kNumContexts; ++i)
@@ -831,34 +831,34 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
                          LibraryPanel::contextTitle((LibraryPanel::Context)i),
                          {}, sidebarContext == i));
     m.addSeparator();
-    m.addItem(menuItem(miCompact, "Stage compact (collapse muted strips)", {},
+    m.addItem(menuItem(miCompact, TR_ID("menu:view_compact", "Stage compact (collapse muted strips)"), {},
                        autoCollapseToggle.getToggleState()));
     m.addItem(menuItem(miLiveMode, "Live mode (hide tool rail + sidebar)",
                        "Ctrl+L", liveMode));
-    m.addItem(menuItem(miShowToolRail, "Show tool rail", {},
+    m.addItem(menuItem(miShowToolRail, TR_ID("menu:view_tool_rail", "Show tool rail"), {},
                        showToolRail && !liveMode));
-    m.addItem(menuItem(miShowSceneBar, "Show scene bar", {}, showSceneBar));
-    m.addItem(menuItem(miShowStatusBar, "Show status bar", {}, showStatusBar));
-    m.addItem(menuItem(miShowStageKeyboard, "Show stage keyboard", {}, showStageKeyboard));
-    m.addItem(menuItem(miCleanSlate, "Clean slate for this song", {},
+    m.addItem(menuItem(miShowSceneBar, TR_ID("menu:view_scene_bar", "Show scene bar"), {}, showSceneBar));
+    m.addItem(menuItem(miShowStatusBar, TR_ID("menu:view_status_bar", "Show status bar"), {}, showStatusBar));
+    m.addItem(menuItem(miShowStageKeyboard, TR_ID("menu:view_stage_kb", "Show stage keyboard"), {}, showStageKeyboard));
+    m.addItem(menuItem(miCleanSlate, TR_ID("menu:view_clean_slate", "Clean slate for this song"), {},
                        freshBuildToggle.getToggleState()));
     juce::PopupMenu widths;
     for (int i = 0; i < 4; ++i)
       widths.addItem(menuItem(
           miWidthBase + i, kStripWidthNames[i], {},
           std::abs(preferredExpandedWidth - kStripWidthPresets[i]) < 8));
-    m.addSubMenu("Strip width", widths);
+    m.addSubMenu(TR_ID("menu:view_strip_width", "Strip width"), widths);
     juce::PopupMenu themes;
     auto names = ThemeManager::getInstance().getThemeNames();
     for (int i = 0; i < names.size(); ++i)
       themes.addItem(
           menuItem(miThemeBase + i, names[i], {},
                    ThemeManager::getInstance().getCurrentIndex() == i));
-    m.addSubMenu("Theme", themes);
+    m.addSubMenu(TR_ID("menu:view_theme", "Theme"), themes);
     break;
   }
   case 2: // Rig
-    m.addItem(menuItem(miStageSetups, "Stage setups..."));
+    m.addItem(menuItem(miStageSetups, TR_ID("menu:rig_stage_setups", "Stage setups...")));
     {
       juce::PopupMenu setupsMenu;
       const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
@@ -867,22 +867,22 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
         setupsMenu.addItem(menuItem(miStageSetupSwitchBase + i, allSetups[(size_t)i].name, {},
                                     allSetups[(size_t)i].id == activeId));
       }
-      m.addSubMenu("Switch stage setup", setupsMenu);
+      m.addSubMenu(TR_ID("menu:rig_switch_setup", "Switch stage setup"), setupsMenu);
     }
     m.addSeparator();
-    m.addItem(menuItem(miAudio, "Audio & MIDI settings..."));
-    m.addItem(menuItem(miBus, "Bus routing..."));
-    m.addItem(menuItem(miControllerProfile, "Controller profile..."));
-    m.addItem(menuItem(miMidiFeedback, "MIDI controller feedback...", {},
+    m.addItem(menuItem(miAudio, TR_ID("menu:rig_audio_midi", "Audio & MIDI settings...")));
+    m.addItem(menuItem(miBus, TR_ID("menu:rig_bus_routing", "Bus routing...")));
+    m.addItem(menuItem(miControllerProfile, TR_ID("menu:rig_ctrl_profile", "Controller profile...")));
+    m.addItem(menuItem(miMidiFeedback, TR_ID("menu:rig_midi_fb", "MIDI controller feedback..."), {},
                        engine.isMidiFeedbackEnabled()));
-    m.addItem(menuItem(miOnLoadMidiOut, "On-Load MIDI out (song)..."));
-    m.addItem(menuItem(miEngine, "Engine & CPU tuning..."));
+    m.addItem(menuItem(miOnLoadMidiOut, TR_ID("menu:rig_onload_midi", "On-Load MIDI out (song)...")));
+    m.addItem(menuItem(miEngine, TR_ID("menu:rig_engine_cpu", "Engine & CPU tuning...")));
     m.addSeparator();
     m.addItem(menuItem(miPluginManager, "Plugin manager..."));
-    m.addItem(menuItem(miScan, "Scan for plugins"));
-    m.addItem(menuItem(miResetAudio, "Reset audio driver"));
+    m.addItem(menuItem(miScan, TR_ID("cfg:scan", "Scan for plugins")));
+    m.addItem(menuItem(miResetAudio, TR_ID("menu:rig_reset_audio", "Reset audio driver")));
     m.addSeparator();
-    m.addItem(menuItem(miSettings, "All settings..."));
+    m.addItem(menuItem(miSettings, TR_ID("menu:rig_all_settings", "All settings...")));
     break;
   case 3: // Tools
 #ifdef FANFARE_SPARKLE_DEMO
@@ -893,16 +893,16 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     m.addItem(miUpdateNightlies, "Receive nightly builds", true, Fanfare::sparkleNightliesEnabled());
     m.addSeparator();
 #endif
-    m.addItem(menuItem(miNotepad, "Gig notepad", "Ctrl+N"));
-    m.addItem(menuItem(miInspector, "Resource inspector"));
-    m.addItem(menuItem(miSoundLibrary, "Sound library..."));
-    m.addItem(menuItem(miRigDoctor, "Rig doctor (diagnose & repair)..."));
-    m.addItem(menuItem(miRemote, "Tablet remote..."));
-    m.addItem(menuItem(miIemClick, "IEM click / count-in...", {},
+    m.addItem(menuItem(miNotepad, TR_ID("menu:gig_notepad", "Gig notepad"), "Ctrl+N"));
+    m.addItem(menuItem(miInspector, TR_ID("menu:resource_insp", "Resource inspector")));
+    m.addItem(menuItem(miSoundLibrary, TR_ID("menu:sound_lib", "Sound library...")));
+    m.addItem(menuItem(miRigDoctor, TR_ID("menu:rig_doctor", "Rig doctor (diagnose & repair)...")));
+    m.addItem(menuItem(miRemote, TR_ID("menu:tablet_remote", "Tablet remote...")));
+    m.addItem(menuItem(miIemClick, TR_ID("menu:iem_click", "IEM click / count-in..."), {},
                        engine.getClickTrack().isEnabled()));
-    m.addItem(menuItem(miBackupKeyboard, "Backup keyboard remap...", {},
+    m.addItem(menuItem(miBackupKeyboard, TR_ID("menu:backup_kb", "Backup keyboard remap..."), {},
                        Fanfare::BackupKeyboardMap::getInstance().isEnabled()));
-    m.addItem(menuItem(miChecklist, "Pre-performance checklist..."));
+    m.addItem(menuItem(miChecklist, TR_ID("menu:preperf_check", "Pre-performance checklist...")));
     {
       juce::PopupMenu pcMenu;
       const int pcMode = engine.getProgramChangeMode();
@@ -912,28 +912,28 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
                               pcMode == FanfareEngine::PcSwitchRig));
       pcMenu.addItem(menuItem(miPcForward, "Forward to Plugins (Patch Change)", {},
                               pcMode == FanfareEngine::PcForwardToPlugins));
-      m.addSubMenu("Program change filter", pcMenu);
+      m.addSubMenu(TR_ID("menu:pc_filter", "Program change filter"), pcMenu);
     }
     m.addItem(menuItem(miViewContextBase + Fanfare::ToolRail::Midi,
                        "MIDI monitor", {},
                        sidebarContext == Fanfare::ToolRail::Midi));
     m.addSeparator();
-    m.addItem(menuItem(miSettings, "Settings..."));
+    m.addItem(menuItem(miSettings, TR_ID("menu:settings", "Settings...")));
     break;
   case 4: // Help
-    m.addItem(menuItem(miManual, "User manual", "F1"));
-    m.addItem(menuItem(miStageAssistant, "Stage Genie..."));
-    m.addItem(menuItem(miWelcome, "Welcome screen..."));
-    m.addItem(menuItem(miOnboarding, "First-run setup wizard..."));
+    m.addItem(menuItem(miManual, TR_ID("menu:help_manual", "User manual"), "F1"));
+    m.addItem(menuItem(miStageAssistant, TR_ID("menu:help_genie", "Stage Genie...")));
+    m.addItem(menuItem(miWelcome, TR_ID("menu:help_welcome", "Welcome screen...")));
+    m.addItem(menuItem(miOnboarding, TR_ID("menu:help_wizard", "First-run setup wizard...")));
     if (Fanfare::StarterSetSeeder::hasStarterSet())
-      m.addItem(menuItem(miClearStarterSet, "Clear starter set..."));
-    m.addItem(menuItem(miQuickStart, "Quick start..."));
+      m.addItem(menuItem(miClearStarterSet, TR_ID("menu:help_clear_starter", "Clear starter set...")));
+    m.addItem(menuItem(miQuickStart, TR_ID("menu:help_quick_start", "Quick start...")));
 #ifndef FANFARE_WITH_SPARKLE
     if (latestReleaseUrl.isNotEmpty())
       m.addItem(menuItem(miUpdate, "Get the new release..."));
 #endif
     m.addSeparator();
-    m.addItem(menuItem(miAbout, "About Fanfare"));
+    m.addItem(menuItem(miAbout, TR_ID("menu:help_about", "About Fanfare")));
     break;
   default:
     break;

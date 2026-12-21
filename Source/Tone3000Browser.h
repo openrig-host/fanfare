@@ -99,7 +99,7 @@ public:
     addAndMakeVisible(tabOnlineBtn);
     addAndMakeVisible(tabLocalBtn);
 
-    apiKeyBtn.setButtonText(loadApiKey().isNotEmpty() ? "API Key ✓" : "Set API Key...");
+    apiKeyBtn.setButtonText(loadApiKey().isNotEmpty() ? "API Key ✓" : TR_ID("t3k:api_key", "Set API Key..."));
     Fanfare::setButtonRole(apiKeyBtn, loadApiKey().isNotEmpty() ? Fanfare::ButtonRole::Foh
                                                                 : Fanfare::ButtonRole::Primary);
     apiKeyBtn.setTooltip(TR_ID("tooltip:75a69cfb", "Set your free TONE3000 API key from tone3000.com/settings"));
@@ -114,7 +114,7 @@ public:
     };
     addAndMakeVisible(closeBtn);
 
-    searchEdit.setTextToShowWhenEmpty("Search amps, pedals, or cab IRs (e.g. JCM800, Deluxe, V30)...",
+    searchEdit.setTextToShowWhenEmpty(TR_ID("t3k:search_ph", "Search amps, pedals, or cab IRs (e.g. JCM800, Deluxe, V30)..."),
                                       ThemeManager::get(Theme::Role::textDim));
     searchEdit.onReturnKey = [this] { runOnlineSearch(); };
     addAndMakeVisible(searchEdit);
@@ -160,7 +160,7 @@ public:
     importBtn.onClick = [this] { promptImportLocalFile(); };
     addAndMakeVisible(importBtn);
 
-    deleteLocalBtn.setButtonText("Delete");
+    deleteLocalBtn.setButtonText(TR_ID("chrome:delete", "Delete"));
     Fanfare::setButtonRole(deleteLocalBtn, Fanfare::ButtonRole::Danger);
     deleteLocalBtn.onClick = [this] { deleteSelectedLocal(); };
     addAndMakeVisible(deleteLocalBtn);
@@ -291,7 +291,7 @@ private:
     variantList.setVisible(showingOnline);
     importBtn.setVisible(!showingOnline);
     deleteLocalBtn.setVisible(!showingOnline);
-    downloadBtn.setButtonText(showingOnline ? "Download & Load" : "Load Selected");
+    downloadBtn.setButtonText(showingOnline ? TR_ID("t3k:dl_load", "Download & Load") : "Load Selected");
     if (showingOnline) {
       const int vr = variantList.getSelectedRow();
       downloadBtn.setEnabled(vr >= 0 && vr < (int)variants.size());
@@ -334,7 +334,7 @@ private:
       if (res == 1) {
         const auto key = w->getTextEditorContents("key").trim();
         saveApiKey(key);
-        safe->apiKeyBtn.setButtonText(key.isNotEmpty() ? "API Key ✓" : "Set API Key...");
+        safe->apiKeyBtn.setButtonText(key.isNotEmpty() ? "API Key ✓" : TR_ID("t3k:api_key", "Set API Key..."));
         Fanfare::setButtonRole(safe->apiKeyBtn,
                                key.isNotEmpty() ? Fanfare::ButtonRole::Foh
                                                 : Fanfare::ButtonRole::Primary);

@@ -349,7 +349,7 @@ public:
         addAndMakeVisible(levelerBtn);
         addAndMakeVisible(levelerMeter);
 
-        volLabel.setText("GAIN", juce::dontSendNotification);
+        volLabel.setText(TR_ID("dj:gain", "GAIN"), juce::dontSendNotification);
         volLabel.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
         volLabel.setJustificationType(juce::Justification::centred);
         volLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
@@ -1285,7 +1285,7 @@ public:
                 deckAPosSlider.setValue(posA / lenA, juce::dontSendNotification);
             }
         } else {
-            deckATrackLabel.setText("No file loaded in Deck A", juce::dontSendNotification);
+            deckATrackLabel.setText(TR_ID("dj:no_file_a", "No file loaded in Deck A"), juce::dontSendNotification);
             deckATimeLabel.setText("00:00 / 00:00", juce::dontSendNotification);
             deckAPosSlider.setValue(0.0, juce::dontSendNotification);
         }
@@ -1336,7 +1336,7 @@ public:
                 deckBPosSlider.setValue(posB / lenB, juce::dontSendNotification);
             }
         } else {
-            deckBTrackLabel.setText("No file loaded in Deck B", juce::dontSendNotification);
+            deckBTrackLabel.setText(TR_ID("dj:no_file_b", "No file loaded in Deck B"), juce::dontSendNotification);
             deckBTimeLabel.setText("00:00 / 00:00", juce::dontSendNotification);
             deckBPosSlider.setValue(0.0, juce::dontSendNotification);
         }

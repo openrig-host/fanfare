@@ -589,7 +589,7 @@ public:
 
     void updateLiveEditModeState() {
         bool isLive = liveModeBtn.getToggleState();
-        liveModeBtn.setButtonText(isLive ? "Edit" : "Done");
+        liveModeBtn.setButtonText(isLive ? TR_ID("chrome:edit", "Edit") : "Done");
         Fanfare::setButtonRole(liveModeBtn, isLive ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Foh);
         liveModeBtn.repaint();
 
@@ -734,7 +734,7 @@ public:
         zoomInBtn.setButtonText(showPdf ? "+" : "A+");
         zoomOutBtn.setTooltip(showPdf ? "Zoom out of the PDF chart" : "Decrease text size");
         zoomInBtn.setTooltip(showPdf ? "Zoom in on the PDF chart" : "Increase text size");
-        fontTypeBtn.setButtonText(showPdf ? "Fit page" : engine.getNoteIsMonospace() ? "Mono" : "Sans");
+        fontTypeBtn.setButtonText(showPdf ? "Fit page" : engine.getNoteIsMonospace() ? TR_ID("note:mono", "Mono") : "Sans");
         fontTypeBtn.setTooltip(showPdf ? "Fit the PDF page to the window" : "Toggle monospace text");
 #else
         zoomOutBtn.setVisible(!showPdf);

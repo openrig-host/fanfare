@@ -508,7 +508,7 @@ private:
             ccEd.setText(c.cc >= 0 ? juce::String(c.cc) : juce::String(), juce::dontSendNotification);
             const bool armed = owner.learningIndex == index;
             learnBtn.setToggleState(armed, juce::dontSendNotification);
-            learnBtn.setButtonText(armed ? "Move it..." : "Learn");
+            learnBtn.setButtonText(armed ? "Move it..." : TR_ID("chrome:learn", "Learn"));
         }
         void resized() override {
             auto b = getLocalBounds().reduced(2, 3);

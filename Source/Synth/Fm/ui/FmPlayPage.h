@@ -32,7 +32,7 @@ public:
                       "Lush Reverb Algorithm"),
         trspKnob("TRSP", "Patch Transpose", 0.5f, true, 48),
         dlyMixKnob("DELAY", "Delay Wet Mix", 0.0f) {
-    searchBox.setTextToShowWhenEmpty("Search patches...",
+    searchBox.setTextToShowWhenEmpty(TR_ID("fm:search", "Search patches..."),
                                      ThemeManager::get(Theme::Role::textDim));
     searchBox.setColour(juce::TextEditor::backgroundColourId,
                         ThemeManager::get(Theme::Role::sunken));

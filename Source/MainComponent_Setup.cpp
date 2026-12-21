@@ -1758,22 +1758,22 @@ void MainComponent::setupHeaderButtons() {
   Fanfare::setButtonRole(busRoutingBtn, Fanfare::ButtonRole::Standard);
   busRoutingBtn.onClick = [this] {
     juce::PopupMenu menu;
-    menu.addSectionHeader("FOH Output Channels");
+    menu.addSectionHeader(TR_ID("bus:foh_out", "FOH Output Channels"));
     menu.addItem(1, "Outputs 1+2", true, engine.getFohOutputOffset() == 0);
     menu.addItem(2, "Outputs 3+4", true, engine.getFohOutputOffset() == 2);
     menu.addItem(3, "Outputs 5+6", true, engine.getFohOutputOffset() == 4);
     menu.addItem(4, "Outputs 7+8", true, engine.getFohOutputOffset() == 6);
     menu.addSeparator();
-    menu.addSectionHeader("IEM Output Channels");
+    menu.addSectionHeader(TR_ID("bus:iem_out", "IEM Output Channels"));
     menu.addItem(11, "Outputs 1+2", true, engine.getIemOutputOffset() == 0);
     menu.addItem(12, "Outputs 3+4", true, engine.getIemOutputOffset() == 2);
     menu.addItem(13, "Outputs 5+6", true, engine.getIemOutputOffset() == 4);
     menu.addItem(14, "Outputs 7+8", true, engine.getIemOutputOffset() == 6);
 
     menu.addSeparator();
-    menu.addSectionHeader("MIDI Channel (Global Default)");
+    menu.addSectionHeader(TR_ID("bus:midi_global", "MIDI Channel (Global Default)"));
     int curCh = engine.getDefaultMidiChannel();
-    menu.addItem(100, "Omni (all channels)", true, curCh == 0);
+    menu.addItem(100, TR_ID("bus:omni", "Omni (all channels)"), true, curCh == 0);
     for (int ch = 1; ch <= 16; ++ch)
       menu.addItem(100 + ch, "Channel " + juce::String(ch), true, curCh == ch);
 

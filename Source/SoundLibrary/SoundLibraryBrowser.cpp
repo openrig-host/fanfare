@@ -1785,7 +1785,7 @@ void SoundLibraryBrowser::paintHeader(juce::Graphics& g) {
     g.setColour(text);
     g.setFont(BoutiqueLookAndFeel::condensedFont(19.0f, 0.14f));
     auto line = titleArea.removeFromTop(titleArea.getHeight() / 2 + 2);
-    g.drawText(mode == Mode::LocalLibrary ? "MY SOUND LIBRARY" : "DOWNLOAD SOUNDS", line,
+    g.drawText(mode == Mode::LocalLibrary ? "MY SOUND LIBRARY" : TR_ID("q:dl_sounds", "DOWNLOAD SOUNDS"), line,
                juce::Justification::bottomLeft, false);
 
     auto& store = SoundLibraryStore::getInstance();

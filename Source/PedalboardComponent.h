@@ -111,7 +111,7 @@ public:
     };
     addAndMakeVisible(presetCombo);
 
-    saveBtn.setButtonText("Save...");
+    saveBtn.setButtonText(TR_ID("pb:save", "Save..."));
     Fanfare::setButtonRole(saveBtn, Fanfare::ButtonRole::Primary);
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
@@ -644,7 +644,7 @@ private:
       mixSlider.setVisible(loaded);
       footswitchBtn.setVisible(loaded);
 
-      pickBtn.setButtonText(loaded ? nm : "+ Add Pedal");
+      pickBtn.setButtonText(loaded ? nm : TR_ID("pb:add_pedal", "+ Add Pedal"));
       Fanfare::setButtonRole(pickBtn, loaded ? Fanfare::ButtonRole::Standard
                                              : Fanfare::ButtonRole::Subtle);
       if (nt == PedalboardProcessor::NativeFxType::NamAmp) {

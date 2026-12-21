@@ -697,7 +697,7 @@ void MainComponent::resetToNewSong() {
         if (s->isPersistent())
           continue;
         if (i == 0)
-          s->setName("Monitor In");
+          s->setName(TR_ID("chrome:monitor_in", "Monitor In"));
         else if (i == 1)
           s->setName("Keyboard");
         else

@@ -43,7 +43,7 @@ public:
         };
         addAndMakeVisible(revealBtn);
 
-        closeBtn.setButtonText("Close");
+        closeBtn.setButtonText(TR_ID("chrome:close", "Close"));
         setButtonRole(closeBtn, ButtonRole::Standard);
         closeBtn.onClick = [this] { close(); };
         addAndMakeVisible(closeBtn);

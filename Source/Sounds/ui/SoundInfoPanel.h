@@ -114,7 +114,7 @@ public:
     if (!hasEntry) {
       g.setColour(t.textDim);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
-      g.drawFittedText("Pick any sound on the left to load and audition it immediately.",
+      g.drawFittedText(TR_ID("snd:pick_hint", "Pick any sound on the left to load and audition it immediately."),
                        area.removeFromTop(64), juce::Justification::topLeft, 3);
     } else {
       g.setColour(t.text);
