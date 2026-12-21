@@ -35,8 +35,11 @@ DEFAULT_LANGUAGES: Dict[str, str] = {
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português",
+    "ru": "Русский",
     "tl": "Filipino",
     "tr": "Türkçe",
+    "uk": "Українська",
+    "vi": "Tiếng Việt",
     "zh": "简体中文",
 }
 
