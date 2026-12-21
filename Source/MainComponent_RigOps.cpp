@@ -115,6 +115,7 @@ void MainComponent::recallSnapshot(int sceneIdx) {
     return;
   engine.loadScene(sceneIdx);
   snapshotRail.setActiveIndex(sceneIdx);
+  refreshTopSnapshotButtons();
   for (auto *comp : rackSlotComponents)
     comp->repaint();
   if (webServer)
@@ -138,6 +139,27 @@ void MainComponent::refreshSnapshotRail() {
     items.push_back(std::move(d));
   }
   snapshotRail.setSnapshots(items);
+  refreshTopSnapshotButtons();
+}
+
+void MainComponent::refreshTopSnapshotButtons() {
+  topSnapshotButtons.clear();
+  const int n = engine.getNumScenes();
+  const int cur = engine.getCurrentSceneIndex();
+  for (int i = 0; i < n; ++i) {
+    auto *btn = new TopSnapshotButton(juce::String(i + 1) + "  " + engine.getSceneName(i));
+    Fanfare::setButtonRole(
+        *btn, i == cur ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+    btn->setTooltip("Click to recall Snapshot " + juce::String(i + 1) +
+                    " (right-click to update, rename, MIDI learn, or delete)");
+    btn->onClick = [this, i] { recallSnapshot(i); };
+    btn->onRightClick = [this, i, btn] { showSnapshotContextMenu(i, btn); };
+    addChildComponent(btn);
+    topSnapshotButtons.add(btn);
+  }
+  topSnapshotUpdateBtn.setEnabled(cur >= 0 && cur < n);
+  if (topBarMode == TopBarMode::Snapshots)
+    resized();
 }
 
 void MainComponent::promptRenameSnapshot(int idx) {

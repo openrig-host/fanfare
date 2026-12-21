@@ -2211,7 +2211,8 @@ void MainComponent::resized() {
     nextUpLabel.setBounds({});
   }
 
-  // Row 2: scene bar (optional - View > Show scene bar)
+  // Row 2: top bar (View > Top bar: Setlist / Snapshots / Hidden)
+  showSceneBar = (topBarMode != TopBarMode::Hidden);
   auto sceneRow = showSceneBar ? r.removeFromTop(32)
                                : juce::Rectangle<int>{};
   sceneRowBounds = sceneRow;
@@ -2220,7 +2221,16 @@ void MainComponent::resized() {
   midiWellBounds = {};
   telemetryWellBounds = {};
   headerBounds = stageHeaderBounds.getUnion(sceneRowBounds);
-  if (showSceneBar) {
+  hiddenSceneIndices.clear();
+  if (topBarMode == TopBarMode::Setlist) {
+    for (auto *b : topSnapshotButtons) {
+      if (b != nullptr) { b->setVisible(false); b->setBounds({}); }
+    }
+    topSnapshotAddBtn.setVisible(false);
+    topSnapshotUpdateBtn.setVisible(false);
+    topSnapshotAddBtn.setBounds({});
+    topSnapshotUpdateBtn.setBounds({});
+
     auto sr = sceneRow.reduced(6, 4);
     sceneMenuBtn.setVisible(true);
     addSceneBtn.setVisible(true);
@@ -2228,7 +2238,6 @@ void MainComponent::resized() {
     sr.removeFromRight(4);
     addSceneBtn.setBounds(sr.removeFromRight(74));
     sr.removeFromRight(8);
-    hiddenSceneIndices.clear();
     if (!sceneButtons.isEmpty()) {
       const int n = sceneButtons.size();
       const int minW = 56;
@@ -2247,7 +2256,47 @@ void MainComponent::resized() {
         sceneButtons[i]->setBounds(sr.removeFromLeft(w).reduced(2, 0));
       }
     }
-    // Scenes that did not fit go into the overflow button instead of vanishing
+    if (hiddenSceneIndices.size() > 0 && sr.getWidth() >= 34) {
+      sceneOverflowBtn.setVisible(true);
+      sceneOverflowBtn.setBounds(sr.removeFromLeft(30).reduced(2, 0));
+    } else {
+      sceneOverflowBtn.setVisible(false);
+      sceneOverflowBtn.setBounds({});
+    }
+  } else if (topBarMode == TopBarMode::Snapshots) {
+    for (auto *b : sceneButtons) {
+      if (b != nullptr) { b->setVisible(false); b->setBounds({}); }
+    }
+    addSceneBtn.setVisible(false);
+    sceneMenuBtn.setVisible(false);
+    addSceneBtn.setBounds({});
+    sceneMenuBtn.setBounds({});
+
+    auto sr = sceneRow.reduced(6, 4);
+    topSnapshotUpdateBtn.setVisible(true);
+    topSnapshotAddBtn.setVisible(true);
+    topSnapshotUpdateBtn.setBounds(sr.removeFromRight(62));
+    sr.removeFromRight(4);
+    topSnapshotAddBtn.setBounds(sr.removeFromRight(62));
+    sr.removeFromRight(8);
+    if (!topSnapshotButtons.isEmpty()) {
+      const int n = topSnapshotButtons.size();
+      const int minW = 64;
+      const int maxW = 180;
+      for (int i = 0; i < n; ++i) {
+        if (sr.getWidth() < minW) {
+          topSnapshotButtons[i]->setVisible(false);
+          topSnapshotButtons[i]->setBounds({});
+          hiddenSceneIndices.add(i);
+          continue;
+        }
+        topSnapshotButtons[i]->setVisible(true);
+        const int fitCount =
+            juce::jmax(1, juce::jmin(n - i, sr.getWidth() / minW));
+        const int w = juce::jlimit(minW, maxW, sr.getWidth() / fitCount);
+        topSnapshotButtons[i]->setBounds(sr.removeFromLeft(w).reduced(2, 0));
+      }
+    }
     if (hiddenSceneIndices.size() > 0 && sr.getWidth() >= 34) {
       sceneOverflowBtn.setVisible(true);
       sceneOverflowBtn.setBounds(sr.removeFromLeft(30).reduced(2, 0));
@@ -2262,12 +2311,22 @@ void MainComponent::resized() {
         b->setBounds({});
       }
     }
+    for (auto *b : topSnapshotButtons) {
+      if (b != nullptr) {
+        b->setVisible(false);
+        b->setBounds({});
+      }
+    }
     addSceneBtn.setVisible(false);
     sceneMenuBtn.setVisible(false);
     sceneOverflowBtn.setVisible(false);
+    topSnapshotAddBtn.setVisible(false);
+    topSnapshotUpdateBtn.setVisible(false);
     addSceneBtn.setBounds({});
     sceneMenuBtn.setBounds({});
     sceneOverflowBtn.setBounds({});
+    topSnapshotAddBtn.setBounds({});
+    topSnapshotUpdateBtn.setBounds({});
   }
 
   // Bottom status bar (optional - View > Show status bar)
