@@ -1,0 +1,11 @@
+									<div class="container">
+										<h3>22. Bộ giám sát Tài nguyên &amp; DSP theo từng Kênh</h3>
+										<span class="image fit">[[IMG_18]]</span>
+										<p>Nhấp vào số liệu <strong><code>CPU: %</code></strong> hoặc <strong><code>RAM: MB</code></strong> trên thanh telemetry phía trên bất cứ lúc nào để mở <strong>Bộ giám sát Tài nguyên &amp; DSP của Fanfare</strong>. Nó hiển thị bốn thẻ tóm tắt bộ nhớ/CPU trực tiếp ở hàng trên (<em>RAM tiến trình đang dùng</em>, <em>Bộ nhớ ảo đã cấp</em>, <em>Tổng tải DSP thời gian thực</em>, và <em>RAM hệ thống còn trống</em>) cùng một bảng chạy liên tục theo từng Kênh, cho thấy chính xác từng Kênh và từng mục Trả về Aux đang ngốn bao nhiêu phần trăm CPU DSP thời gian thực.</p>
+										<p>Một đặc thù đáng biết trước khi nó làm bạn giật mình: <em>Tổng tải DSP thời gian thực</em> là tổng tải riêng của mọi Kênh, và vì các Kênh được xử lý song song nên nó hoàn toàn có thể vượt 100% một cách chính đáng. Số liệu <code>CPU</code> trên thanh đầu mới là con số thực sự báo trước các cú rớt tiếng.</p>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Tìm ra plugin thủ phạm trước nhịp vào:</strong> Đồng hồ CPU của bạn đột ngột nhảy lên 65% trong khi bạn đang mở tám Kênh. Thay vì đoán xem plugin nào đang ăn sống bộ xử lý, nhấp <code>CPU:</code> trên thanh trên cùng. Bạn sẽ thấy ngay Kênh 2 (Rhodes) đang dùng 1.8% CPU, Kênh 3 (B3) dùng 3.2% CPU, còn Kênh 6 mang một cây synth hàng hiếm đang bật "Ultra 16x Oversampling" và một mình nó ngốn 48% CPU. Tắt tiếng Kênh 6 hoặc hạ oversampling của nó về 2x, và CPU của bạn tụt ngay về 10%.
+										</blockquote>
+									</div>

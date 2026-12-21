@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Snapshots Rail (Nhớ lại mix &amp; định tuyến tức thì, độ trễ bằng 0, v1.73)</h3>
+									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;">[[IMG_15]]</span>
+									<p>Neo dọc theo <strong>rìa phải cùng</strong> của bàn phối là <strong>Snapshots Rail</strong> đứng yên một chỗ, thu gọn được (<code>SNAP</code>, rộng 84&nbsp;px hoặc thu về tab 22&nbsp;px qua <code>&gt;</code> / <code>&lt;</code>). Hoàn toàn tách rời khỏi Thanh Danh sách bài trên cùng cố định, Snapshot cho bạn mở toàn bộ VST một lần đầu set rồi đổi âm thanh tức thì giữa bài mà không bao giờ phải tải lại plugin hay sample nào:</p>
+									<ul>
+										<li>Trạng thái tắt tiếng / mở tiếng của kênh (và trạng thái tự thu gọn khi <code>STAGE COMPACT</code> đang bật)</li>
+										<li>Mức cần gạt FOH &amp; IEM của kênh, định tuyến bus, độ lệch <code>IEM TRIM</code> riêng từng kênh, và các send Aux</li>
+										<li>Chia vùng nốt, thiết lập Chuyển tông, gán CC riêng từng kênh (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), và ghi đè kênh MIDI</li>
+										<li>Thiết lập DSP kênh (EQ, Cổng ồn, Nén tiếng, Trễ âm Stereo/Ping-Pong/Tape, Vang, Hợp xướng, Musette)</li>
+										<li>Trạng thái Arpeggiator, Harmonizer và Sampler</li>
+									</ul>
+									<p><strong>Chuyển cảnh diễn an toàn (không ghi đè vô tình, nốt giữ vẫn vang hết):</strong> Nhấp <strong><code>+</code></strong> ở đáy thanh để bắt nguyên trạng thái rack hiện tại thành một Snapshot mới có thể gắn màu, và chỉ nhấp <strong><code>UPD</code></strong> (hoặc nhấp phải vào ô &rarr; <em>Cập nhật từ hiện tại</em>) khi bạn thật sự muốn ghi đè một Snapshot - đẩy cần gạt lúc diễn không bao giờ làm hỏng Snapshot đã lưu của bạn khi chuyển đi. Khi chuyển giữa các Snapshot chỉ thay đổi tắt tiếng, mức hoặc DSP, Fanfare bỏ qua MIDI panic toàn cục để hợp âm giữ và đuôi sustain vang mượt (MIDI panic chỉ kích khi vùng nốt, chuyển tông hoặc kênh MIDI của một kênh thay đổi). Nhấp phải vào ô Snapshot bất kỳ để <strong>Cập nhật từ hiện tại</strong>, <strong>Đổi tên</strong> (nhãn sân khấu gọn ~8 ký tự), chọn <strong>Màu</strong> (9 màu sân khấu), <strong>Gán MIDI Trigger (Học)...</strong>, hoặc <strong>Xóa</strong>. Các phím <strong><code>1</code>&ndash;<code>9</code></strong> trên laptop gọi thẳng Snapshot 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Piano đoạn verse &rarr; đồng khí synth đoạn chorus &rarr; Solo đoạn bridge:</strong> Đừng bao giờ mở hai Bài hát riêng cho đoạn verse và đoạn chorus của cùng một bản nhạc. Đặt Piano ở Kênh 2, Synth Brass ở Kênh 3, và Minimoog Lead ở Kênh 4 trong <em>một</em> Bài hát. Ở <strong>Cảnh 1 ("VERSE")</strong>, mở tiếng Kênh 2 (Piano) và tắt tiếng Kênh 3 &amp; 4. Nhấp <code>+ SCENE</code>, đổi tên thành <strong>"CHORUS"</strong>, và mở tiếng Kênh 3 (Brass). Nhấp <code>+ SCENE</code>, đổi tên thành <strong>"SOLO"</strong>, và mở tiếng Kênh 4 (Moog). Vì cả ba plugin đã nằm sẵn trong RAM của cùng một Bài hát, việc chuyển giữa Verse, Chorus và Solo mất đúng <strong>0.0 mili giây</strong> và không bao giờ cắt mất đuôi vang đang ngân.
+									</blockquote>
+								</div>

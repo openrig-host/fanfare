@@ -1,0 +1,13 @@
+{
+  "chunk": "12-midi-effects.html",
+  "id": "midi-effects",
+  "lang": "vi",
+  "source_sha256": "0c9fdd9c9ce9d38b799c9f9a35a18db1f4e87c690a34e1fe250f3316dca0d4a4",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T23:28:04Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

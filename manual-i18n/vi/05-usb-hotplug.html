@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. Cắm nóng USB chịu sân khấu &amp; Tự phục hồi (v1.3)</h3>
+<p>Trong hầu hết DAW Windows, nếu một bộ điều khiển MIDI USB hoặc card âm thanh ASIO USB đánh mất kết nối chỉ nửa giây, phần thưởng của bạn là một màn hình đóng băng, một cổng MIDI chết lì không chịu kết nối lại cho đến khi bạn khởi động lại ứng dụng, hoặc một tràng ồn trắng toàn dải đáng sợ.</p>
+									<p>Fanfare v1.3 giám sát liên tục cả các cổng MIDI USB lẫn luồng âm thanh ASIO/WASAPI của bạn:</p>
+									<ul>
+										<li><strong>Tự gắn lại MIDI USB:</strong> Mỗi giây, Fanfare rà tìm các đàn MIDI USB vừa cắm vào hoặc vừa reset nguồn. Nếu một cây đàn rơi ra, Fanfare bắn một <code>PANIC</code> tự động để chặn nốt bị treo; khoảnh khắc bạn cắm nó lại, Fanfare đóng handle Windows cũ kỹ và mở lại cổng ngay lúc đó.</li>
+										<li><strong>Tự phục hồi âm thanh ASIO:</strong> Nếu card âm thanh của bạn biến mất hoặc callback phần cứng của nó đứng yên quá 1.5 giây, Fanfare bước vào chế độ phục hồi (hiển thị <code>LAT: RECONNECT...</code> trên thanh trên cùng) và tự khởi tạo lại đúng driver ASIO, tần số mẫu, cỡ buffer, và định tuyến kênh của bạn ngay khi bus USB ổn định.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Sự cố Tay Bass:</strong> Khi tay bass vô tình giật sập cáp USB của bạn khỏi máy tính giữa bài, đừng đụng vào con chuột. Đừng khởi động lại Fanfare. Đừng thèm mở Cài đặt Âm thanh. Chỉ cần cắm cáp USB lại vào, đếm đến ba, quay lại chơi đàn, và mỉm cười với tay bass. Có lẽ đây là bản cập nhật quan trọng số một trong lịch sử Fanfare.
+									</blockquote>
+								</div>

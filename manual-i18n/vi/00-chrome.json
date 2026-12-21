@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre: Sổ tay Sinh tồn Sân khấu (Host VST3 / VST2 / CLAP / LV2 / AU cho Windows & macOS)",
+  "meta_description": "Sổ tay sử dụng & Cẩm nang Sinh tồn Sân khấu Fanfare v2.0 Pre cho Windows & macOS. Workstation Quadra 4 phần tích hợp với Thư viện Âm thanh 2 pack an toàn thương mại (35 mẫu âm kèm sẵn), Stage Setups ánh xạ phần cứng & định tuyến ASIO, Scale Harmony & Chord Trigger (nhập .rpc), Organ Fanfare B3 91-Tonewheel + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, và cắm nóng USB mà tay bass cũng không làm hỏng được.",
+  "og_title": "Fanfare v2.0 Pre: Sổ tay Sinh tồn Sân khấu (Host VST3 / VST2 / CLAP / LV2 / AU cho Windows & macOS)",
+  "og_description": "Sổ tay sử dụng & cẩm nang sinh tồn sân khấu của Fanfare cho Windows: 27 chương bao gồm Organ Fanfare B3, Synth BLEEP-216 Analog/Wavetable, CoplanDX FM, Rig Doctor, và tinh chỉnh engine.",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "Sổ tay Sinh tồn Sân khấu cho Windows & macOS",
+  "nav_filter_placeholder": "Lọc chủ đề (vd. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Quy trình dựng theo khối"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Bắt đầu nhanh: Có tiếng trong mười phút"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Danh sách kiểm tra khẩn cấp khi mất tiếng"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Bàn trộn chính & PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. Cắm nóng USB (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Kênh, FOH & Tinh chỉnh IEM"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. DSP Kênh, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Pedalboard 12 pedal FX (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Musette Accordion"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Vùng nốt & Chia tách"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC & Drawbar B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Chuyển tông, Arp & Hợp âm/Hòa âm"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Sampler 8 Pad"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216 Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM & Rig 1984"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Organ Fanfare B3 (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Piano điện HotelBar (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Workstation Quadra (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. Bàn DJ (Kênh Break DJ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Cảnh (Ảnh chụp)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Stage Queue & Tải trước"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Danh sách bài & Thư viện"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Sổ tay gig & Hợp âm"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Tablet HUD & Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Cài đặt & Định tuyến"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups & Bí danh phần cứng (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Tối ưu Engine & CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Trình kiểm tra tài nguyên"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Sửa setup)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Góp ý & Tự tay xây dựng"
+    }
+  ],
+  "hero": {
+    "title": "Sổ tay Sinh tồn Sân khấu",
+    "intro_html": "Mọi thứ Fanfare làm được và cách làm - từ lúc cắm điện đến tiếng vỗ tay cuối cùng của encore. Hai mươi bốn chương, không một chút hoảng loạn. Nếu ngay lúc này không có gì phát ra tiếng, hãy nhảy thẳng tới <a href=\"#no-sound\">Danh sách kiểm tra khẩn cấp khi mất tiếng</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Bắt đầu tại đây",
+        "desc_html": "Các khối lắp ráp, tiếng phát ra đầu tiên trong mười phút, và danh sách kiểm tra khẩn cấp."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Bàn trộn",
+        "desc_html": "Cần gạt chính, bus FOH &amp; IEM, FOH WAV Recorder 24-bit, PANIC, và cách sống sót qua cắm nóng USB."
+      },
+      {
+        "href": "strips",
+        "title": "Kênh & DSP",
+        "desc_html": "Chuỗi hiệu ứng kênh, Curve-Link EQ, trễ âm, IR, musette và chia tách vùng nốt."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "Gán CC, drawbar B3, chuyển tông, arp và octaver."
+      },
+      {
+        "href": "sampler",
+        "title": "Synth, EP, B3 & Break",
+        "desc_html": "Piano điện HotelBar Rhodes &amp; Wurlitzer, Organ Fanfare B3 + Leslie 122, BLEEP-216 Analog + Wavetable, CoplanDX FM, sampler &amp; DJ break."
+      },
+      {
+        "href": "song-builder",
+        "title": "Dựng & Biểu diễn",
+        "desc_html": "Song Builder, Cảnh (phím tắt <code>1&ndash;9</code>), viên nang Next-Up, Danh sách bài &amp; Sổ tay."
+      },
+      {
+        "href": "web-remote",
+        "title": "Điều khiển từ xa & Cài đặt",
+        "desc_html": "Tablet Stage HUD, cài đặt, định tuyến và Trình kiểm tra tài nguyên."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Engine",
+        "desc_html": "Chẩn đoán &amp; sửa các setup bị bệnh, tinh chỉnh nhân CPU, và tự tay xây dựng."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Trang chủ Fanfare</a></li><li><a href=\"blog/\">Blog phát triển</a></li><li>Thiết kế: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Bàn trộn trực tiếp Fanfare v1.82 Studio",
+    "[[IMG_2]]": "Quản lý Plugin Fanfare v1.82 - thư mục quét VST3 và LV2 tùy chỉnh, tìm kiếm, và công tắc bật/tắt",
+    "[[IMG_3]]": "Bàn trộn chính Fanfare v1.82 với các kênh hẹp dễ đọc, nút E, đồng hồ VU, và FOH WAV Recorder",
+    "[[IMG_4]]": "Cần gạt và đồng hồ VU kép FOH và IEM",
+    "[[IMG_5]]": "Bảng DSP kênh (channel strip)",
+    "[[IMG_6]]": "Trình soạn piano học vùng phím",
+    "[[IMG_7]]": "Trình quản lý gán CC",
+    "[[IMG_8]]": "Thanh VST Window Pass All CC với Learn CC của HALion 7",
+    "[[IMG_9]]": "Bảng MIDI Effects",
+    "[[IMG_10]]": "Sampler 8 Pad và Trình soạn cắt waveform",
+    "[[IMG_11]]": "Synth BLEEP-216 analog và wavetable 16 voice với 96 mẫu âm",
+    "[[IMG_12]]": "Synth FM CoplanDX 16 voice với 5 chế độ phần cứng, 558 mẫu âm vintage, và định tuyến algorithm",
+    "[[IMG_13]]": "Piano điện HotelBar - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Trình phát DJ hai deck Break Music",
+    "[[IMG_15]]": "Rail Ảnh chụp ở tận cùng bên phải cạnh đồng hồ Master FOH/IEM, Click Track IEM, và PANIC",
+    "[[IMG_16]]": "Tablet Stage HUD của Fanfare chạy qua Stage Wi-Fi SoftAP",
+    "[[IMG_17]]": "Touch Mixer di động Fanfare với cần gạt kép FOH và IEM",
+    "[[IMG_18]]": "Plugin VST3 đang hoạt động và giám sát hiệu năng"
+  }
+}

@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Hiệu ứng <code>MIDI</code>: Chuyển tông, <code>Arpeggiator</code> &amp; <code>Harmonizer</code></h3>
+									<span class="image fit">[[IMG_9]]</span>
+									<p>Nhấp <code>MIDI</code> trên kênh bất kỳ để mở bộ xử lý <code>MIDI</code> thời gian thực của kênh đó. Mọi thứ trên màn hình này chạy <em>sau</em> phần chia dải <code>Note Range</code> của kênh và <em>trước</em> các plugin VST của bạn (hoặc synth ngoài qua <code>MIDI-OUT</code>), mở ra một kho mẹo sân khấu khó tin:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Khối</th>
+													<th>Chức Năng &amp; Cách Hoạt Động</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Chuyển tông (<code>-48</code> đến <code>+48 st</code>)</strong></td>
+													<td>Dịch các nốt vào theo nửa cung, <em>chỉ trên kênh này</em>. Vì nó chạy sau phần chia dải <code>Note Range</code>, các điểm chia trên bàn phím thật của bạn không bao giờ xê dịch khi bạn chuyển một âm lên hai quãng tám hay sang tông khác.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Arpeggiator</code> (<code>ON / OFF</code>)</strong></td>
+													<td>Bộ sinh mẫu đồng bộ nhịp với <code>BPM</code> chính xác (<code>1</code> đến <code>999</code>, giữ để nhấn lặp các mũi tên <code>+/-</code>), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), độ dài <code>GATE</code> giòn rụm kiểu staccato hay nối dài legato (<code>0.01..1.0</code>), và bốn máy sinh mẫu: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Lên/Xuống), và <code>RND</code> (Ngẫu nhiên).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Octaver</code> (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Xếp tối đa 3 quãng tám phía trên và 3 quãng tám phía dưới mỗi nốt bạn chơi. Cơ chế đếm tham chiếu theo dõi từng nốt, nên nếu tay bạn chơi một nốt mà <code>Octaver</code> đang giữ, việc nhả một phím sẽ không làm nghẹt sớm nốt còn lại.</td>
+												</tr>
+												<tr>
+													<td><strong>Hòa Âm Theo Gam &amp; <code>Chord Trigger</code> (v2.0 Pre)</strong></td>
+													<td>Nhấp <strong><code>CHORD MAP...</code></strong> để mở trình soạn hòa âm &amp; kích hoạt hợp âm trực quan trải 4 quãng tám. Chọn <strong><code>Scale Harmony</code></strong> (tự động thêm quãng 3/5/6/quãng tám đúng gam ở mọi tông &amp; chế độ), <strong><code>Chord Trigger</code> tùy chỉnh</strong> (gán một phím đơn cho một cụm đa nốt bất kỳ qua <strong><code>Record from Keyboard</code></strong> trực tiếp, <code>Quick-Fill</code> hợp âm tam/7, hoặc nhập tệp mẫu âm <strong><code>Ripchord</code> <code>.rpc</code></strong> của bên thứ ba), hoặc dùng ngay các mẫu âm sân khấu tích hợp <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, và <code>PLAY IN C SPLIT</code>. Cơ chế đếm tham chiếu bảo đảm không một nốt kẹt, kể cả khi các lần kích chồng lên nhau.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Gửi các nốt hòa âm/quãng tám vừa sinh sang một kênh <em>khác</em> trên bàn phối, trong khi nốt gốc bạn chơi vẫn nằm trên kênh hiện tại.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 1 &middot; Chuyển Tông</span><br />
+										<strong>Chơi Mọi Bài Hát ở Tông C ("Tông Của Dân!"):</strong> Nói thật, không ai trở thành keyboardist đi diễn vì mê đọc năm dấu giáng ở Rê giáng trưởng lúc 12:45 đêm, cũng chẳng phải vì ca sĩ thức dậy với cổ họng khàn đặc rồi đòi hạ "Valerie" xuống nửa cung sang Mi giáng.<br /><br />
+										Với <strong>Chuyển tông</strong> theo từng kênh, bạn có thể dựng sẵn từng bài trong Danh sách bài để cả đêm chỉ chơi <strong>C trưởng (Tông Của Dân!)</strong>. Bài hát ở Mi giáng? Đặt Chuyển tông <code>+3 st</code> rồi phê các phím trắng. Bài ở tông B? Đặt <code>-1 st</code>. Khán giả chẳng bận tâm! (Dù anh bass đang nhìn tay bạn để biết hợp âm kế tiếp sẽ bị quay như cái chong chóng.)<br /><br />
+										<strong>Tiện Lợi Thêm Cho Bàn Phím Chia:</strong> Khi bạn cắt một bàn 88 phím thành bốn vùng nhỏ, khu kèn ở góc trên phải sẽ sống ở quãng cao piccolo, nơi trumpet kêu như lũ muỗi đang giận. Hạ Chuyển tông của kênh đó xuống <code>-24 st</code> (hai quãng tám xuống), và quãng tám cao nhất trên bàn phím sẽ kích dàn kèn baritone và tenor dày, rung lồng ngực, ngay đúng vùng ngọt của chúng.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 2 &middot; <code>Arpeggiator</code></span><br />
+										<strong>"Hungry Like the Wolf" &amp; Bong Bóng Synth Thập Niên 80 Một Ngón:</strong> Cố tay chơi trọn bốn phút liền phần nốt 16 không nghỉ của Roland Jupiter-8 trong "Hungry Like the Wolf" của Nick Rhodes, trong khi còn phải đấm các cú kèn ở đoạn điệp khúc và dây synth, là công thức bảo đảm hội chứng ống cổ tay.<br /><br />
+										Thay vào đó, tách một phím thấp duy nhất trên bàn phím của bạn (chẳng hạn <code>C2</code>) thành một vùng kênh riêng, bật <strong><code>Arpeggiator</code></strong> <code>ON</code>, vặn <code>BPM</code> tới <code>127.0</code>, đặt kiểu chạy thành <code>RND</code> (hoặc <code>U/D</code>) với <code>OCT UP: 2</code> và một <code>GATE</code> ngắn gọn, nảy quanh <code>0.35</code>. Giữ một ngón tay ở góc dưới (hoặc đạp nhẹ bàn đạp giữ nốt) và bong bóng synth Rio 1982 kinh điển sẽ khóa chặt suốt đêm, trong khi cả hai tay bạn rảnh ro cho phần bố cục còn lại. Mẹo tương tự áp dụng được cho "Baba O'Riley", "Save a Prayer", các nền synth của Stranger Things, hoặc biến một pad dây tĩnh thành khúc disco cắt nhịp.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 3 &middot; <code>Octaver</code> &amp; <code>Harmonizer</code></span><br />
+										<strong>Dàn Kèn 3 Quãng Tám Khổng Lồ &amp; "Africa" Một Tay:</strong> Cần một cú kèn kiểu Earth, Wind &amp; Fire thập niên 70 khổng lồ, hay một cú quãng tám piano điện ảnh trải dài 6 quãng tám, nhưng tay trái đang bận gánh bass synth? Bật <strong><code>Octaver</code></strong> <code>ON</code> với <code>OCTAVES UP: 1</code> và <code>OCTAVES DOWN: 1</code>. Mỗi tuyến kèn đơn nốt bạn chơi bằng hai ngón sẽ tự động phóng rộng trên ba quãng tám cùng lúc.<br /><br />
+										Cho "Africa" của Toto, bật <code>AFRICA: PART 1</code> (hoặc <code>PLAY IN C SPLIT</code>), đặt <strong><code>Route Harmony To</code></strong> để các nốt hòa âm đổ vào kênh Marimba/Kèn của bạn ở Kênh 4, trong khi máy chính chơi lead trên Kênh 3, rồi đặt <code>MIDI Channel</code> của Kênh 4 (trong cửa sổ <code>CC</code>) thành <code>None (Routed Only)</code>. Bỗng bạn nghe như bốn nhạc công dọc năm 1982 với một bàn tay phải duy nhất.
+									</blockquote>
+								</div>
