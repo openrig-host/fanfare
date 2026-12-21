@@ -144,7 +144,8 @@ public:
                        juce::Justification::centred, false);
         }
 
-        const auto curveCol = enabled ? t.accent : t.textDim.withAlpha(0.55f);
+        const auto curveCol = enabled ? t.foh : t.textDim.withAlpha(0.55f);
+        const auto nodeCol  = enabled ? t.iem : t.textDim.withAlpha(0.65f);
 
         // 5. -3 dB bandwidth shading for active/hovered band (Cubase/FabFilter style)
         const int showBand = (activeBand >= 0) ? activeBand : hoveredBand;
@@ -207,11 +208,11 @@ public:
             const float r = isHot ? 5.5f : (nonZero ? 4.2f : 3.2f);
 
             if (isHot && enabled) {
-                g.setColour(curveCol.withAlpha(0.28f));
+                g.setColour(nodeCol.withAlpha(0.32f));
                 g.fillEllipse(x - r * 1.85f, y - r * 1.85f, r * 3.7f, r * 3.7f);
             }
 
-            g.setColour(isHot ? t.text : (nonZero ? curveCol : t.textDim.withAlpha(0.65f)));
+            g.setColour(isHot ? t.text : (nonZero ? nodeCol : nodeCol.withAlpha(0.80f)));
             g.fillEllipse(x - r, y - r, r * 2.0f, r * 2.0f);
             g.setColour(t.sunken);
             g.drawEllipse(x - r, y - r, r * 2.0f, r * 2.0f, 1.0f);

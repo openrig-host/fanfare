@@ -450,6 +450,20 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
   g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.8f,
                 knobRadius * 2.0f, knobRadius * 2.0f);
 
+  // Machined radial knurled rim ticks (when knob is large enough)
+  if (knobRadius >= 14.0f) {
+    constexpr int kTicks = 24;
+    const float rOuter = knobRadius + 0.5f;
+    const float rInner = knobRadius - 2.4f;
+    g.setColour(t.borderStrong.withAlpha(t.dark ? 0.65f : 0.40f));
+    for (int i = 0; i < kTicks; ++i) {
+      const float a = (float)i * (juce::MathConstants<float>::twoPi / (float)kTicks);
+      const float ca = std::cos(a), sa = std::sin(a);
+      g.drawLine(center.x + ca * rInner, center.y + sa * rInner,
+                 center.x + ca * rOuter, center.y + sa * rOuter, 0.9f);
+    }
+  }
+
   // Machined metallic / studio cap with subtle top bevel
   juce::ColourGradient knobGrad(
       t.isStudio() ? t.raised.brighter(0.10f) : t.faceTop.brighter(0.12f),
