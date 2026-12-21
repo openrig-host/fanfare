@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. The No-Sound Emergency Checklist</h3>
+									<p>Nothing is coming out and the drummer is counting. Work down this list from the top; it is ordered by how often each item turns out to be the culprit, and number one is embarrassingly common.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Check</th>
+													<th>The Fix</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Is the strip muted?</strong></td>
+													<td>Songs load with every strip safely muted (so nothing blasts at load time), and a Scene change may have muted it since. Unmute and move on.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Are the faders up?</strong></td>
+													<td>Gold <code>FOH</code> fader for the house, cyan <code>IEM</code> fader for your ears. Also read the strip's bottom routing dropdown: if it says <code>Direct: Out 3+4</code> but your speakers are on outputs 1+2, your piano is playing to an empty room.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI channel mismatch.</strong></td>
+													<td>Your keyboard transmits on one channel; the strip is listening on another. Open the strip's <code>CC</code> window and set <code>MIDI Ch</code> to <code>Omni</code> as a test. Sound appears? It was the channel; set it properly afterwards.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Note Range collapsed.</strong></td>
+													<td>Click the range button on the strip. If the highlighted zone is a tiny sliver of the keyboard, hit <code>RESET</code> for the full range.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Wrong audio device or channels.</strong></td>
+													<td>Open <code>AUDIO SETTINGS</code> from the Gear Icon: correct ASIO driver selected, and the output channels your speakers are on actually enabled.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>The plugin didn't load (or a Song stalled).</strong></td>
+													<td>Look at the strip's slots: an empty slot means the plugin failed or is missing. Run <code>SCAN FOR PLUGINS</code> and reload - or click <code>RIG DOCTOR...</code> on the warning banner (or <code>Tools &rarr; Rig doctor...</code>, <a href="#rig-doctor">Chapter 23</a>) to isolate and repair a broken patch or stalled plugin.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Hit <code>PANIC</code> anyway.</strong></td>
+													<td>Stuck notes, stuck sustain, wedged controllers: one press of <code>PANIC</code> (or <code>P</code>) sweeps all 16 channels and gives you a clean slate.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">The 11:30 PM Version</span><br />
+										<strong>Mute. Faders. Channel. Range. Device. Slot. Panic.</strong> Seven checks, thirty seconds, and it is virtually always one of the first three. If all seven come up clean, check whether the PA speakers are turned on. It has happened to better players than you.
+									</blockquote>
+								</div>
