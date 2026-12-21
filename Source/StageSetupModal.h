@@ -974,7 +974,7 @@ private:
 class StageSetupDialogWindow final : public juce::DialogWindow {
 public:
     StageSetupDialogWindow(StageSetupModalComponent* content)
-        : juce::DialogWindow("Stage Setups — Keyboards, Controllers & Audio Routing",
+        : juce::DialogWindow("Stage Setups - Keyboards, Controllers & Audio Routing",
                              ThemeManager::get(Theme::Role::panel), true, true) {
         setContentOwned(content, true);
         setUsingNativeTitleBar(true);

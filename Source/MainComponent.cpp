@@ -2184,7 +2184,7 @@ void MainComponent::resized() {
   }
   if (menuBar) {
     menuBar->setBounds(
-        sh.removeFromLeft(juce::jmin(250, sh.getWidth() / 4)).reduced(0, 7));
+        sh.removeFromLeft(juce::jmin(330, sh.getWidth() / 3)).reduced(0, 7));
     sh.removeFromLeft(8);
   }
 
@@ -2194,8 +2194,6 @@ void MainComponent::resized() {
   clockLabel.setBounds(sh.removeFromRight(92).reduced(0, 7));
   sh.removeFromRight(6);
   clickBtn.setBounds(sh.removeFromRight(84).reduced(0, 7));
-  sh.removeFromRight(6);
-  langSwitchBtn.setBounds(sh.removeFromRight(54).reduced(0, 7));
   if (updateBadgeBtn.isVisible()) {
     sh.removeFromRight(6);
     updateBadgeBtn.setBounds(sh.removeFromRight(104).reduced(0, 7));
@@ -2294,6 +2292,8 @@ void MainComponent::resized() {
     thermalLabel.setBounds(showThermal ? takeRight(110).reduced(0, 2)
                                        : juce::Rectangle<int>{});
 
+    langSwitchBtn.setVisible(true);
+    langSwitchBtn.setBounds(takeRight(54).reduced(0, 2));
     xrunsLabel.setBounds(totalW >= 760 ? takeRight(118)
                                        : juce::Rectangle<int>{});
     latencyLabel.setBounds(totalW >= 620 ? takeRight(104)
