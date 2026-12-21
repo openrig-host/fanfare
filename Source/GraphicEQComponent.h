@@ -19,7 +19,8 @@ namespace Fanfare {
       mouse wheel fine-tunes by +/-0.5 dB.
     - 100% compatible with legacy SimpleEQ eqBands[10] and .orstrip files.
 */
-class GraphicEQComponent : public juce::Component {
+class GraphicEQComponent : public juce::Component,
+                           public juce::SettableTooltipClient {
 public:
     static constexpr int kNumBands = 10;
     static constexpr float kMinDb = -12.0f;
@@ -312,7 +313,7 @@ private:
             const float gainDb = bands[(size_t)i];
             if (std::abs(gainDb) < 0.05f)
                 continue;
-            const float w0 = 2.0f * kPi * SimpleEQ::kBandFreqs[i] / sr;
+            const float w0 = 2.0f * kPi * FanfareDSP::SimpleEQ::kBandFreqs[i] / sr;
             const float cs = std::cos(w0);
             const float sn = std::sin(w0);
             const float A = std::pow(10.0f, gainDb / 40.0f);
