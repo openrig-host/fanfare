@@ -419,10 +419,10 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
 
   auto radius = juce::jmin(bounds.getWidth(), bounds.getHeight()) * 0.5f;
   auto center = bounds.getCentre();
-  float knobRadius = juce::jmax(6.0f, radius * 0.78f);
+  float knobRadius = juce::jmax(6.0f, radius * 0.68f);
 
   // Value arc track around rim (with soft glow + rounded caps)
-  float arcRadius = knobRadius + 3.2f;
+  float arcRadius = knobRadius + 3.0f;
   if (arcRadius < radius) {
     juce::Path bgArc;
     bgArc.addCentredArc(center.x, center.y, arcRadius, arcRadius, 0.0f,
