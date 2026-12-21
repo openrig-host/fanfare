@@ -445,6 +445,23 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
     }
   }
 
+  // Outer calibrated scale ticks (11 marks along rotary sweep, outside the arc)
+  if (arcRadius + 4.5f <= radius) {
+    constexpr int kScaleTicks = 11;
+    for (int i = 0; i < kScaleTicks; ++i) {
+      const float frac = (float)i / (float)(kScaleTicks - 1);
+      const float a = rotaryStartAngle + frac * (rotaryEndAngle - rotaryStartAngle)
+                    - juce::MathConstants<float>::halfPi;
+      const bool major = (i == 0 || i == kScaleTicks / 2 || i == kScaleTicks - 1);
+      const float r0 = arcRadius + 1.4f;
+      const float r1 = r0 + (major ? 4.2f : 2.6f);
+      const float ca = std::cos(a), sa = std::sin(a);
+      g.setColour(major ? t.textDim.withAlpha(0.80f) : t.textFaint.withAlpha(0.50f));
+      g.drawLine(center.x + ca * r0, center.y + sa * r0,
+                 center.x + ca * r1, center.y + sa * r1, major ? 1.25f : 0.9f);
+    }
+  }
+
   // Soft elevation shadow
   g.setColour(juce::Colours::black.withAlpha(t.dark ? 0.44f : 0.20f));
   g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.8f,
@@ -492,6 +509,13 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
   p.applyTransform(juce::AffineTransform::rotation(angle).translated(center.x, center.y));
   g.setColour(t.isStudio() ? t.text : t.accent);
   g.fillPath(p);
+
+  // Subtle metallic center pivot cap (matches hardware mockup)
+  if (knobRadius >= 12.0f) {
+    const float dotR = juce::jlimit(2.0f, 3.4f, knobRadius * 0.13f);
+    g.setColour(t.foh.withAlpha(0.92f));
+    g.fillEllipse(center.x - dotR, center.y - dotR, dotR * 2.0f, dotR * 2.0f);
+  }
 }
 
 // ============================================================================
