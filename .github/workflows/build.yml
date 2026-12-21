@@ -78,16 +78,28 @@ jobs:
           path: build-win/Fanfare_artefacts/Release/Fanfare.exe
           if-no-files-found: error
 
-  build-macos:
-    name: macOS (Universal arm64 + x86_64)
+  build-macos-arch:
+    name: "macOS (${{ matrix.arch }})"
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
     steps:
       - name: Checkout Fanfare
         uses: actions/checkout@v4
 
-      - name: Install Ninja
-        run: brew install ninja
+      - name: Install Ninja & ccache
+        run: brew install ninja ccache
+
+      - name: Cache ccache (${{ matrix.arch }})
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/ccache
+          key: ccache-macos-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: |
+            ccache-macos-${{ matrix.arch }}-
 
       - name: Cache JUCE 8.0.12
         id: cache-juce
@@ -101,17 +113,83 @@ jobs:
         run: |
           git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git ~/JUCE
 
-      - name: Configure CMake (Universal)
+      - name: Configure CMake (${{ matrix.arch }})
         run: |
-          cmake -B build-mac -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_ROOT="$HOME/JUCE"
+          cmake -B build-mac -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJUCE_ROOT="$HOME/JUCE" \
+            -DFANFARE_MAC_UNIVERSAL=OFF \
+            -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
-      - name: Build Fanfare & selftest
+      - name: Build Fanfare & selftest (arm64)
+        if: matrix.arch == 'arm64'
         run: |
+          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
+          ccache --zero-stats
           cmake --build build-mac --parallel 2
+          ccache --show-stats
 
-      - name: Run CTest
+      - name: Build Fanfare (x86_64)
+        if: matrix.arch == 'x86_64'
+        run: |
+          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
+          ccache --zero-stats
+          cmake --build build-mac --target Fanfare --parallel 2
+          ccache --show-stats
+
+      - name: Run CTest (arm64)
+        if: matrix.arch == 'arm64'
         run: |
           ctest --test-dir build-mac --output-on-failure
+
+      - name: Archive Fanfare.app (${{ matrix.arch }})
+        run: |
+          tar -cf "fanfare-${{ matrix.arch }}.tar" -C build-mac/Fanfare_artefacts/Release Fanfare.app
+
+      - name: Upload ${{ matrix.arch }} app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: fanfare-app-${{ matrix.arch }}
+          path: fanfare-${{ matrix.arch }}.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  package-macos-universal:
+    name: "macOS (Merge Universal, Sign & Package)"
+    needs: build-macos-arch
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Fanfare
+        uses: actions/checkout@v4
+
+      - name: Download arm64 app bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: fanfare-app-arm64
+          path: pkg/downloads
+
+      - name: Download x86_64 app bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: fanfare-app-x86_64
+          path: pkg/downloads
+
+      - name: Merge Universal Fanfare.app with lipo
+        run: |
+          mkdir -p pkg/arm64 pkg/x86_64 pkg/universal
+          tar -xf pkg/downloads/fanfare-arm64.tar -C pkg/arm64
+          tar -xf pkg/downloads/fanfare-x86_64.tar -C pkg/x86_64
+          ditto pkg/arm64/Fanfare.app pkg/universal/Fanfare.app
+          lipo -create \
+            -output pkg/universal/Fanfare.app/Contents/MacOS/Fanfare \
+            pkg/arm64/Fanfare.app/Contents/MacOS/Fanfare \
+            pkg/x86_64/Fanfare.app/Contents/MacOS/Fanfare
+          lipo -info pkg/universal/Fanfare.app/Contents/MacOS/Fanfare
+          lipo -archs pkg/universal/Fanfare.app/Contents/MacOS/Fanfare | grep -qw arm64
+          lipo -archs pkg/universal/Fanfare.app/Contents/MacOS/Fanfare | grep -qw x86_64
 
       - name: Resolve version label & signing eligibility
         id: meta
@@ -174,7 +252,7 @@ jobs:
         run: |
           chmod +x tools/sign_and_notarize_mac.sh
           ./tools/sign_and_notarize_mac.sh \
-            build-mac/Fanfare_artefacts/Release/Fanfare.app \
+            pkg/universal/Fanfare.app \
             "${{ steps.meta.outputs.version }}" \
             "${{ steps.meta.outputs.out_zip }}"
 
@@ -186,7 +264,7 @@ jobs:
       - name: Package unsigned Fanfare.app.zip (PR / non-release verification)
         if: steps.meta.outputs.should_sign != 'true'
         run: |
-          ditto -c -k --sequesterRsrc --keepParent build-mac/Fanfare_artefacts/Release/Fanfare.app "${{ steps.meta.outputs.out_zip }}"
+          ditto -c -k --sequesterRsrc --keepParent pkg/universal/Fanfare.app "${{ steps.meta.outputs.out_zip }}"
 
       - name: Upload macOS Artifact
         uses: actions/upload-artifact@v4
