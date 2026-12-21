@@ -1,6 +1,8 @@
 #pragma once
 
+#include "AppSettings.h"
 #include "ChannelStripProcessor.h"
+#include "GraphicEQComponent.h"
 #include "I18n.h"
 #include "RackSlot.h"
 #include <JuceHeader.h>
@@ -144,6 +146,7 @@ public:
     eqToggle.setToggleState(slot.getStrip().eqEnabled, juce::dontSendNotification);
     eqToggle.onClick = [this] {
       slot.getStrip().eqEnabled = eqToggle.getToggleState();
+      graphicEq.repaint();
     };
 
     addAndMakeVisible(flatBtn);
@@ -157,6 +160,7 @@ public:
         lastEqBandValues[i] = 0.0;
         dragAnchorBands[i] = 0.0;
         if (eqSliders[i]) eqSliders[i]->setValue(0.0, juce::dontSendNotification);
+        graphicEq.setBandGain(i, 0.0f);
       }
     };
 
@@ -173,6 +177,28 @@ public:
       }
       updateEqCurveModeButton();
     };
+
+    // Interactive Curve / Sliders EQ view toggle (persisted, Curve default)
+    showCurveEq = Fanfare::AppSettings::getInstance().getBool("uiEqCurveView", true);
+    addAndMakeVisible(eqViewToggleBtn);
+    eqViewToggleBtn.onClick = [this] {
+      showCurveEq = !showCurveEq;
+      Fanfare::AppSettings::getInstance().setBool("uiEqCurveView", showCurveEq);
+      updateEqViewMode();
+    };
+
+    addAndMakeVisible(graphicEq);
+    graphicEq.isCurveLinkEnabled = [this] { return slot.getStrip().eqCurveMode.load(); };
+    graphicEq.isEqEnabled = [this] { return (bool)slot.getStrip().eqEnabled; };
+    graphicEq.onBandChanged = [this](int idx, float newDb) {
+      slot.getStrip().eqBands[idx].store(newDb);
+      lastEqBandValues[idx] = newDb;
+      dragAnchorBands[idx] = newDb;
+      if (eqSliders[idx])
+        eqSliders[idx]->setValue(newDb, juce::dontSendNotification);
+    };
+    for (int i = 0; i < 10; ++i)
+      graphicEq.setBandGain(i, slot.getStrip().eqBands[i].load());
 
     // Vol Slider (Input Trim)
     addAndMakeVisible(eqVolSlider);
@@ -975,6 +1001,7 @@ public:
     eqToggle.setBounds(eqX + 10, sectionY + 20, 75, 24);
     flatBtn.setBounds(eqX + 90, sectionY + 20, 55, 24);
     eqCurveModeBtn.setBounds(eqX + 150, sectionY + 20, 112, 24);
+    eqViewToggleBtn.setBounds(eqX + 268, sectionY + 20, 78, 24);
 
     int numSliders = 12;
     int sliderW = (eqW - 20) / numSliders;
@@ -990,6 +1017,9 @@ public:
       if (eqLabels[i]) eqLabels[i]->setBounds(sx, labelY, sliderW, 20);
       if (eqSliders[i]) eqSliders[i]->setBounds(sx, sliderY, sliderW, sliderH);
     }
+
+    graphicEq.setBounds(eqX + 10 + sliderW, labelY, 10 * sliderW, sliderH + 22);
+    updateEqViewMode();
 
     int masterX = eqX + 10 + 11 * sliderW;
     eqGainLabel.setBounds(masterX, labelY, sliderW, 20);
@@ -1140,7 +1170,27 @@ private:
   juce::GroupComponent eqGroup;
   juce::TextButton eqToggle;
   juce::TextButton flatBtn;
+  void updateEqViewMode() {
+    eqViewToggleBtn.setButtonText(showCurveEq ? "SLIDERS" : "CURVE");
+    Fanfare::setButtonRole(eqViewToggleBtn, Fanfare::ButtonRole::Standard);
+    eqViewToggleBtn.setTooltip(showCurveEq
+        ? "Switch to classic 10-band vertical EQ sliders"
+        : "Switch to interactive EQ curve view");
+    graphicEq.setVisible(showCurveEq);
+    for (int i = 0; i < 10; ++i) {
+      if (eqSliders[i]) eqSliders[i]->setVisible(!showCurveEq);
+      if (eqLabels[i]) eqLabels[i]->setVisible(!showCurveEq);
+    }
+    if (showCurveEq) {
+      for (int i = 0; i < 10; ++i)
+        graphicEq.setBandGain(i, slot.getStrip().eqBands[i].load());
+    }
+  }
+
   juce::TextButton eqCurveModeBtn;
+  juce::TextButton eqViewToggleBtn;
+  Fanfare::GraphicEQComponent graphicEq;
+  bool showCurveEq = true;
   bool isUpdatingEqCurve = false;
   int activeDragBand = -1;
   double dragAnchorBands[10] = {};
