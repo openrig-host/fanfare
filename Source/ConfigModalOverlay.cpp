@@ -141,25 +141,25 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
 
   lookAndFeelChanged();
 
-  addSettingButton(audioSettingsBtn, "AUDIO & MIDI SETTINGS");
+  addSettingButton(audioSettingsBtn, TR("Audio & MIDI settings"));
   Fanfare::setButtonRole(audioSettingsBtn, Fanfare::ButtonRole::Primary);
   audioSettingsBtn.setTooltip(TR_ID("tooltip:4abd0da3", "Low-latency audio driver configuration, buffer size & sample rates."));
   audioSettingsBtn.onClick = [this] { clicked(actions.onAudioSettings); };
 
-  addSettingButton(engineTuningBtn, "ENGINE & CPU TUNING");
+  addSettingButton(engineTuningBtn, TR("Engine & CPU tuning"));
   engineTuningBtn.setTooltip(TR_ID("tooltip:de94d3b3", "CPU core affinity, CPU 0 sheltering, Windows power throttling & parallel DSP processing."));
   engineTuningBtn.onClick = [this] { clicked(actions.onEngineTuning); };
 
-  addSettingButton(scanPluginsBtn, "SCAN FOR PLUGINS");
+  addSettingButton(scanPluginsBtn, TR("Scan for plugins"));
   Fanfare::setButtonRole(scanPluginsBtn, Fanfare::ButtonRole::Primary);
   scanPluginsBtn.setTooltip(TR_ID("tooltip:6ed7b9c4", "Scans system VST3 directories to register installed instruments & effects."));
   scanPluginsBtn.onClick = [this] { clicked(actions.onScanPlugins); };
 
-  addSettingButton(busRoutingBtn, "BUS ROUTING");
+  addSettingButton(busRoutingBtn, TR("Bus routing"));
   busRoutingBtn.setTooltip(TR_ID("tooltip:a6f0b936", "Configure FOH (Front of House) and IEM (In-Ear Monitor) output channel offsets."));
   busRoutingBtn.onClick = [this] { clicked(actions.onBusRouting); };
 
-  addSettingButton(resetAudioBtn, "RESET AUDIO DRIVER");
+  addSettingButton(resetAudioBtn, TR("Reset audio driver"));
   Fanfare::setButtonRole(resetAudioBtn, Fanfare::ButtonRole::Danger);
   resetAudioBtn.setTooltip(TR_ID("tooltip:2aee345a", "Re-initializes audio driver threads and clears sample-rate locks mid-gig."));
   resetAudioBtn.onClick = [this] { clicked(actions.onResetAudio); };
