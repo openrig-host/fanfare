@@ -37,12 +37,15 @@ public:
             { "es", "Espa\xC3\xB1ol",    false },
             { "fr", "Fran\xC3\xA7" "ais", false },
             { "hu", "Magyar",            false },
+            { "id", "Bahasa Indonesia",  false },
             { "it", "Italiano",          false },
             { "ja", "\xE6\x97\xA5\xE6\x9C\xAC\xE8\xAA\x9E", true },
             { "ko", "\xED\x95\x9C\xEA\xB5\xAD\xEC\x96\xB4", true },
+            { "ms", "Bahasa Melayu",     false },
             { "nl", "Nederlands",        false },
             { "pl", "Polski",            false },
             { "pt", "Portugu\xC3\xAAs",  false },
+            { "tr", "T\xC3\xBCrk\xC3\xA7" "e", false },
             { "zh", "\xE4\xB8\xAD\xE6\x96\x87", true },
         };
         return langs;

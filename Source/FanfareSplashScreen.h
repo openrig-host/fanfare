@@ -142,7 +142,7 @@ public:
         // Version string in JetBrains Mono
         g.setColour(juce::Colour(0xFF8A8E96));
         g.setFont(BoutiqueLookAndFeel::monoFont(12.5f, false));
-        g.drawText(TR_ID("drawtext:580dcadc", "Version ") OPENRIG_VERSION_STRING, 34, 211, 168, 18,
+        g.drawText(TR_ID("drawtext:580dcadc", "Version ") + OPENRIG_VERSION_STRING, 34, 211, 168, 18,
                    juce::Justification::centredLeft, false);
 
         // Sleek #FFA02F pill progress bar

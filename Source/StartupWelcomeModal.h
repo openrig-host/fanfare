@@ -301,7 +301,7 @@ public:
         g.setColour(t.textDim);
         g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, false));
         if (showingWhatsNew) {
-            g.drawText(TR_ID("drawtext:601853f4", "What's New in Fanfare ") OPENRIG_VERSION_STRING,
+            g.drawText(TR_ID("drawtext:601853f4", "What's New in Fanfare ") + OPENRIG_VERSION_STRING,
                        well.getX(), well.getY() - 22, 320, 18,
                        juce::Justification::centredLeft, false);
         } else {
