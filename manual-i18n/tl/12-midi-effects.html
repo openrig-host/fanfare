@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Mga MIDI Effect: Transpose, Arpeggiator at Harmonizer</h3>
+									<span class="image fit">[[IMG_9]]</span>
+									<p>Pindutin ang <code>MIDI</code> sa kahit anong strip para buksan ang real-time MIDI processor nito. Lahat ng nangyayari sa screen na ito ay nangyayari <em>pagkatapos</em> ng <code>Note Range</code> split filter ng strip at <em>bago</em> ang mga VST plugin mo (o panlabas na MIDI-OUT synth), kaya ang daming stage shortcut ang mabubuksan para sa iyo:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Ano ang Ginagawa Nito at Paano Ito Gumagana</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> hanggang <code>+48 st</code>)</strong></td>
+													<td>Nagli-shift ng mga papasok na note sa mga semitono, para <em>sa strip na ito lang</em>. Dahil tumatakbo ito pagkatapos ng <code>Note Range</code> split, hindi gumagalaw ang mga split point mo sa pisikal na keyboard kahit i-transpose mo ang isang tunog nang dalawang Octave pataas o sa ibang key.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Tempo-synced na pattern generator na may eksaktong <code>BPM</code> (<code>1</code> hanggang <code>999</code>, hawakan lang ang <code>+/-</code> na arrow para bumilis ang pagbabago), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), haba ng <code>GATE</code> na staccato/legato (<code>0.01..1.0</code>), at apat na pattern engine: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down), at <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Nagdadampong hanggang 3 Octave sa itaas at 3 Octave sa ibaba ng bawat note na tugtugin mo. May reference counting sa pagsubaybay sa mga note, kaya kapag tinugtog ng kamay mo ang note na hawak na ng Octaver, hindi agad mapuputol ang isa kapag bumitaw ka sa isang key.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Scale Harmony</code> &amp; <code>Chord Trigger</code> (v2.0 Pre)</strong></td>
+													<td>Pindutin ang <strong><code>CHORD MAP...</code></strong> para buksan ang interactive na 4-Octave visual harmonizer at chord-trigger editor. Pumili ng <strong><code>Scale Harmony</code></strong> (awtomatikong diatonic na 3rds/5ths/6ths/octaves sa kahit anong key at mode), <strong><code>Custom Chord Trigger</code></strong> (i-map ang kahit anong isang key sa kahit anong voicing na maraming note, sa pamamagitan ng live na <strong><code>Record from Keyboard</code></strong>, mga <strong><code>Quick-Fill</code></strong> na triad/7ths, o pag-import ng <strong>Ripchord <code>.rpc</code></strong> preset file mula sa ibang app), o mga built-in na stage preset na <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, at <code>PLAY IN C SPLIT</code>. May reference counting sa bawat voice, kaya garantisadong walang maiiipit na note kahit mag-overlap ang mga trigger.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Ipinapadala ang mga nabuong harmony/octave note sa buong console papunta sa <em>ibang</em> strip, habang ang tinugtog mong root note ay nananatili sa kasalukuyang strip.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 1 &middot; Transpose</span><br />
+										<strong>Tugtugin ang Bawat Kanta sa C ("Ang Key ng Bayan!"):</strong> Tignan mo, walang naging gigging keyboard player dahil mahilig silang bumasa ng 5 flat sa D-flat major sa 12:45 AM, o dahil gumising ang singer na garalgal ang throat at gusto niyang ibaba ang "Valerie" nang kalahating tono papuntang E-flat.<br /><br />
+										Sa per-strip na <strong>Transpose</strong>, kaya mong i-setup ang bawat kanta sa setlist mo para sa buong gabi, sa <strong>C Major (Ang Key ng Bayan!)</strong> ka tumutugtog. Nasa E-flat ang kanta? Takda ang Transpose sa <code>+3 st</code> at bumatok ka lang sa mga puting key. Nasa B ang kanta? Takda sa <code>-1 st</code>. Walang pakialam ang audience! (Pero yung bass player na nanonood sa mga kamay mo para malaman ang susunod na chord, tuliro na sa gulat iyon.)<br /><br />
+										<strong>Bonus sa Split-Board:</strong> Kapag hinati mo ang 88-key na board sa apat na maliit na zone, ang horn section mo sa kanan sa itaas ay matitira sa rehiyon ng piccolo kung saan ang mga trumpet ay parang galit na lamok. Ibaba ang Transpose ng strip na iyon sa <code>-24 st</code> (dalawang Octave pababa), at ang pinakamataas na Octave ng keyboard mo ay magti-trigger ng mayaman at kumakalandong sa dibdib na baritone at tenor brass sa eksaktong sweet spot nila.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" at Isang-Daliring 80s Synth Bubble:</strong> Ang subukang tugtugin nang mano-mano ang walang-humpay na 16th-note Roland Jupiter-8 percolation sa "Hungry Like the Wolf" nang apat na minutong sunod-sunod, habang binubugtungan mo pa ang mga chorus brass stab at synth strings - reseta iyan para sa carpal tunnel.<br /><br />
+										Sa halip, ihiwalay ang isang pinakababang key sa keyboard mo (kunwari, <code>C2</code>) bilang sariling zone ng strip, i-<code>ON</code> ang <strong>Arpeggiator</strong>, itakda ang <code>BPM</code> sa <code>127.0</code>, takda ang Pattern sa <code>RND</code> (o <code>U/D</code>) na may <code>OCT UP: 2</code> at masiksik, maliksi na <code>GATE</code> na mga <code>0.35</code>. Pindutin nang tuloy-tuloy ang isang daliri sa pinakasulok sa ibaba (o tapikin ang sustain pedal), at kumabit na ang klasikong 1982 Rio synth bubble buong gabi habang malaya ang dalawang kamay mo para sa iba pang bahagi ng arrangement. Parehong trick ang gumagana sa "Baba O'Riley," "Save a Prayer," mga synth bed ng Stranger Things, o sa paggawa ng rhythmic na disco chop mula sa nakatigil na string pad.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 3 &middot; Octaver at Harmonizer</span><br />
+										<strong>Halimaw na 3-Octave Brass at "Africa" na Isang Kamay Lang:</strong> Kailangan mo ba ng malakas na horn stab ng 1970s Earth, Wind &amp; Fire o isang 6-Octave na cinematic piano octave hit na pang-pelikula, pero abala ang kaliwang kamay mo sa synth bass? I-<code>ON</code> ang <strong>Octaver</strong> na may <code>OCTAVES UP: 1</code> at <code>OCTAVES DOWN: 1</code>. Bawat brass line na isang-note lang ang tugtugin mo gamit ang dalawang daliri, awtomatikong sisiklab sa tatlong Octave nang sabay-sabay.<br /><br />
+										Para sa "Africa" ng Toto, buksan ang <code>AFRICA: PART 1</code> (o <code>PLAY IN C SPLIT</code>), takda ang <strong><code>Route Harmony To</code></strong> para ang mga harmony voice ay papunta sa Marimba/Brass strip mo sa Strip 4 habang ang pangunahing synth mo ang tumutugtog ng lead sa Strip 3, at itakda ang MIDI Channel ng Strip 4 (sa <code>CC</code> window) sa <code>None (Routed Only)</code>. Bigla kang magiging apat na session player noong 1982 na gumagamit lang ng isang kanang kamay.
+									</blockquote>
+								</div>

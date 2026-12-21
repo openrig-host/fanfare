@@ -1,0 +1,11 @@
+									<div class="container">
+										<h3>22. Inspector ng Resource &amp; DSP ng Bawat <code>Strip</code></h3>
+										<span class="image fit">[[IMG_18]]</span>
+										<p>I-click ang <strong><code>CPU: %</code></strong> o <strong><code>RAM: MB</code></strong> na <code>readout</code> sa <code>telemetry bar</code> sa taas kahit anong oras para buksan ang <strong><code>Fanfare Resource &amp; DSP Inspector</code></strong>. Ipinapakita rito ang apat na live na memory/CPU <code>summary card</code> sa itaas (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, at <em>Free System RAM</em>) at isang live na table kada <code>strip</code> na eksaktong nagpapakita kung magkano porsyento ng real-time DSP CPU ang kinokonsumo ng bawat <code>strip</code> at <code>Aux Return</code>.</p>
+										<p>Isang kakaibang detalye na dapat mong malaman bago ka nito mabahala: ang <em>Total Real-Time DSP Load</em> ay kabuuan ng indibidwal na load ng bawat <code>strip</code>, at dahil sabay-sabay na pinoproseso ang mga <code>strip</code>, normal lang na lumagpas ito sa 100%. Ang <code>CPU</code> readout sa <code>header</code> ang tunay na tagapagbabala kung kailan darating ang mga dropout.</p>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Hanapin ang Salaring <code>Plugin</code> Bago Pa Ang Unang Beat:</strong> Biglang tumalon sa 65% ang <code>CPU</code> meter mo at walong <code>strip</code> ang naka-load. Sa halip na hulaan kung aling <code>plugin</code> ang kumakain ng processor mo nang buhay, i-click ang <code>CPU:</code> sa bar sa itaas. Makikita mo agad na ang <code>Strip</code> 2 (Rhodes) ay kumokonsumo ng 1.8% CPU, ang <code>Strip</code> 3 (B3) ay kumokonsumo ng 3.2% CPU, at ang <code>Strip</code> 6 ay may isang boutique synth na naka-on ang "Ultra 16x Oversampling" na 48% CPU ang kain mag-isa. I-mute ang <code>Strip</code> 6 o ilipat ang oversampling nito sa 2x, at babalik agad sa 10% ang <code>CPU</code> mo.
+										</blockquote>
+									</div>

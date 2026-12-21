@@ -1,0 +1,13 @@
+{
+  "chunk": "15-coplan-dx.html",
+  "id": "coplan-dx",
+  "lang": "tl",
+  "source_sha256": "57ae0e58aa4b874f40fd0e468460614f37dc87928c0adae8df370cd5071bc7a1",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T15:56:14Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

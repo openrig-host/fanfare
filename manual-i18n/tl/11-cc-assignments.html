@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. Mga CC Assignment at Baliktad na B3 Drawbar</h3>
+									<span class="image fit">[[IMG_7]]</span>
+									<p>Pindutin ang <code>CC</code> button sa kahit anong strip (o pindutin nang matagal ang mga <code>FOH</code>/<code>IEM</code>/<code>Mute</code> control nito) para buksan ang <strong>CC Assignment Manager</strong>. Sa default, sadyang sinasala ng Fanfare ang mga MIDI CC na walang mapping (maliban sa <strong>CC 1 Mod Wheel</strong> at <strong>CC 64 Sustain</strong>) para hindi magalaw ang tuning ng synth mo sa gitna ng solo dahil lang sa aksidenteng galaw ng isang knob ng controller. Ang <strong>CC 1</strong>, <strong>CC 64</strong>, at ang mga CC na i-map o pinapapasada mo lang ang pinapapasok.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Feature</th>
+													<th>Paano Ito Gumagana</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong><code>Controller Profile</code> (<code>Profile</code> / <code>Edit...</code> o <code>Rig &rarr; Controller profile...</code>)</strong></td>
+													<td>Itakda nang <em>isang beses</em> lang ang mga CC ng mga knob, slider, at button ng pisikal mong keyboard (nakaimbak nang global sa <code>%APPDATA%\Fanfare\controller_profile.json</code>, may paunang Yamaha CK88 defaults). Pindutin ang <code>Edit...</code> para i-customize ang hardware map mo, o pindutin ang <code>Profile</code> sa loob ng CC window ng kahit anong strip para mapindot nang isang beses ang mga standard passthrough CC ng controller mo.</td>
+												</tr>
+												<tr>
+													<td><strong>Mga CC ng <code>Strip Fader</code> at <code>Mute</code></strong></td>
+													<td>Ikabit nang diretso ang mga hardware slider o button sa <code>FOH CC</code>, <code>IEM CC</code>, o <code>Mute</code> toggle ng strip na ito, kasama ang pag-override sa <code>MIDI Ch</code> nito (<code>Global</code>, <code>Omni</code>, <code>None (Routed Only)</code>, o <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Bar ng <code>&gt; CC</code> sa <code>VST Window</code> at <code>Pass All CC</code> (v1.86)</strong></td>
+													<td>Bawat naka-host na VST3/AU plugin window ay may manipis na <code>&gt; CC</code> bar sa taas na kayang i-collapse (naka-collapse muna sa <code>16 px</code>). I-expand ito para i-toggle ang <strong><code>Pass All CC</code></strong> para pansamantalang matanggap ng plugin ang lahat ng papasok na CC (<code>0&ndash;127</code>) para sa sarili nitong internal MIDI Learn, o pindutin ang <strong><code>CC Map</code></strong> para tumalon nang diretso sa CC Assignment dialog ng strip na ito. Awtomatikong babalik ang <code>Pass All CC</code> sa OFF at maibabalik ang CC filter mo kapag sinara mo ang plugin window.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>QUICK</code> Learn</strong></td>
+													<td>Ang pinakamabilis na paraan para mag-map ng kahit ano on the fly: pindutin ang <code>QUICK</code>, galawin ang isang knob sa loob ng VST plugin window mo, at galawin ang isang fader sa MIDI keyboard mo (kahit alin ang mauna sa dalawa). Awtomatikong magsasama ang Fanfare ng dalawa.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Baliktad na Direksyon)</strong></td>
+													<td>Binabaliktad ang polarity ng CC para kapag hinila mo nang pababa (<em>palapit sa iyo</em>) ang pisikal na slider, tataas ang parameter mula <code>Min</code> papuntang <code>Max</code>, at kapag itinulak nang pataas (<em>palayo sa iyo</em>), bababa naman ito.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Naka-Latch na Toggle Mode)</strong></td>
+													<td>Ginagawang naka-latch na switch ang momentary na footswitch o drum pad: pindutin nang isang beses para ilipat ang parameter sa <code>Max</code>, pindutin ulit para ibalik sa <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Pinapayagang pumasok nang diretso ang CC sa plugin (at pwede pang palitan ang numero nito). Ang pagpindot sa <code>Profile</code> ay naglalapat agad ng lahat ng passthrough CC na nakasaad sa global <code>Controller Profile</code> mo (tulad ng <code>Mod Wheel</code>, <code>Expression</code>, <code>Sustain</code>, <code>Sostenuto</code>, at <code>Soft Pedal</code>) sa iisang pindot lang.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Nagtatalaga ng isang CC button para pagsalitan kung alin sa dalawang naka-load na plugin sa strip ang tumatanggap ng MIDI notes, habang iniwan mong mainit-init ang dalawa para ang mga hawak na notes ay mag-decay nang natural at hindi biglang mapuputol.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI Input kada <code>Strip</code> at <code>Accept sustain (CC64) from any keyboard</code></strong></td>
+													<td>Buksan ang <code>Channel Setup</code> drawer ng strip (<code>...</code> &rarr; <code>Channel Setup</code>) para piliin kung pakikinggan ng strip ang <code>All MIDI Inputs</code> o mga partikular na keyboard lang. Sa default, ang sustain (CC 64) ay sumusunod sa mga keyboard na nakatalaga sa strip, kaya ang pag-pedal ng piano sa ibabang board ay hindi mababahiran ang lead ng synth sa itaas na board. I-tick ang <strong><code>Accept sustain (CC64) from any keyboard</code></strong> sa pad o strings strip ng itaas na board kung isang sustain pedal lang ang naka-tsab sa ibabang board mo pero gusto mo ring panghawakan nito ang mga notes sa itaas na board (hiwalay na hiwalay ang mga notes kada keyboard). Kapag maraming sustain pedal ang sabay nagpapakain sa iisang strip, OR-merges ito ng Fanfare para kahit bitawan mo ang isang pedal, hindi mawawala ang chord na hawak ng iba.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>"Pulling Out All The Stops" (Literally!):</strong> Bakit may <strong><code>INV</code></strong> (Baliktad) na button? Dahil sa mga drawbar ng Hammond B3.<br /><br />
+										Sa karaniwang MIDI controller, kapag itinulak mo ang slider <em>palayo</em> sa iyo, <code>127</code> (pinakamataas) ang ipinapadala nito, at kapag hinila mo ito <em>palapit</em> sa iyo, <code>0</code> (pinakamababa). Sa tunay na Hammond organ, kabaligtaran nang tuluyan ang mga drawbar: kapag itinulak mo sila papaloob (palayo sa iyo), <code>0</code> (katahimikan), at kapag <strong>hinila mo sila palabas palapit sa iyo</strong>, sisigaw ang organ sa <code>8</code> (puno ang lakas). Kaya nga may kasabihang <em>"pulling out all the stops."</em><br /><br />
+										Kung i-map mo ang 9 MIDI slider mo sa isang B3 plugin nang walang <code>INV</code>, baliktad nang tuluyan ang muscle memory mo buong gabi: hihilahin mo papalapit sa iyo ang mga slider para sa malaking gospel chorus, at bigla na lang mawawala sa hangin ang organ. Pindutin ang <strong><code>INV</code></strong> sa 9 drawbar mapping mo, at kapag hinila mo nang pababa papalapit sa iyo ang mga pisikal na slider, sabay na lalabas ang mga virtual na drawbar, eksakto gaya ng ninais ni Laurens Hammond noong 1935.<br /><br />
+										<strong>Bonus (Leslie Speed Footswitch):</strong> May momentary footswitch o button ka ba sa controller na nagpapadala lang ng <code>127</code> habang nakadiin ang paa mo? I-enable ang <strong><code>TOG</code></strong> sa Leslie Fast/Slow mapping mo para sa isang tapik lang, naka-latch agad ang rotor sa Fast, at sa sunod na tapik, balik ulit sa Slow.
+									</blockquote>
+								</div>
