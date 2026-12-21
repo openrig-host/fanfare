@@ -190,7 +190,7 @@ public:
         };
 
         // TRANSPOSE strip (full width, above ARP/OCTAVER columns)
-        styleEngraved(transposeHeader, "TRANSPOSE", 13.5f);
+        styleEngraved(transposeHeader, TR("TRANSPOSE"), 13.5f);
         transposeHeader.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(transposeHeader);
 
@@ -254,7 +254,7 @@ public:
         setupOctControls();
 
         // Harmony routing target (links generated voices to another strip)
-        styleEngraved(harmonyTargetLabel, "ROUTE HARMONY TO", 12.5f);
+        styleEngraved(harmonyTargetLabel, TR("ROUTE HARMONY TO"), 12.5f);
         harmonyTargetLabel.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(harmonyTargetLabel);
 
@@ -275,7 +275,7 @@ public:
         };
         addAndMakeVisible(harmonyTargetCombo);
 
-        closeBtn.setButtonText("CLOSE");
+        closeBtn.setButtonText(TR("Close"));
         Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
         closeBtn.onClick = [this] { if (closeCallback) closeCallback(); };
         addAndMakeVisible(closeBtn);
@@ -330,25 +330,25 @@ private:
         addAndMakeVisible(arpBpmDownBtn);
         addAndMakeVisible(arpBpmUpBtn);
 
-        styleLabel(arpOctUpLabel, "OCT UP"); addAndMakeVisible(arpOctUpLabel);
+        styleLabel(arpOctUpLabel, TR_ID("label:7249a042", "OCT UP")); addAndMakeVisible(arpOctUpLabel);
         arpOctUpSlider.setRange(0, 4, 1);
         arpOctUpSlider.setValue(arpeggiator.octavesUp.load(), juce::dontSendNotification);
         arpOctUpSlider.onValueChange = [this] { arpeggiator.octavesUp.store((int)arpOctUpSlider.getValue()); };
         addAndMakeVisible(arpOctUpSlider);
 
-        styleLabel(arpOctDownLabel, "OCT DN"); addAndMakeVisible(arpOctDownLabel);
+        styleLabel(arpOctDownLabel, TR("OCT DN")); addAndMakeVisible(arpOctDownLabel);
         arpOctDownSlider.setRange(0, 4, 1);
         arpOctDownSlider.setValue(arpeggiator.octavesDown.load(), juce::dontSendNotification);
         arpOctDownSlider.onValueChange = [this] { arpeggiator.octavesDown.store((int)arpOctDownSlider.getValue()); };
         addAndMakeVisible(arpOctDownSlider);
 
-        styleLabel(arpGateLabel, "GATE"); addAndMakeVisible(arpGateLabel);
+        styleLabel(arpGateLabel, TR_ID("label:341497bf", "GATE")); addAndMakeVisible(arpGateLabel);
         arpGateSlider.setRange(0.01, 1.0, 0.01);
         arpGateSlider.setValue(arpeggiator.gate.load(), juce::dontSendNotification);
         arpGateSlider.onValueChange = [this] { arpeggiator.gate.store((float)arpGateSlider.getValue()); };
         addAndMakeVisible(arpGateSlider);
 
-        styleLabel(arpPatternLabel, "PATTERN"); addAndMakeVisible(arpPatternLabel);
+        styleLabel(arpPatternLabel, TR_ID("label:3c22500a", "PATTERN")); addAndMakeVisible(arpPatternLabel);
         const char* names[] = {"UP", "DOWN", "U/D", "RND"};
         for (int i = 0; i < 4; ++i) {
             auto* btn = new juce::TextButton(names[i]);
@@ -395,7 +395,7 @@ private:
         addAndMakeVisible(octEnableBtn);
 
         // 3 clear mode tabs
-        const char* modeLabels[3] = { "OCTAVER", "SCALE HARMONY", "CHORD TRIGGER" };
+        juce::String modeLabels[3] = { TR("Octaver"), TR("Scale harmony"), TR("Chord trigger") };
         const char* modeTips[3] = {
             "Layer octave notes above or below what you play.",
             "Automatically add 1 or 2 harmony notes in your song's key.",
@@ -464,13 +464,13 @@ private:
         addAndMakeVisible(harmPresetCombo);
 
         // --- Mode 0: Octaver controls ---
-        styleLabel(octUpLabel, "OCTAVES UP"); addAndMakeVisible(octUpLabel);
+        styleLabel(octUpLabel, TR("OCTAVES UP")); addAndMakeVisible(octUpLabel);
         octUpSlider.setRange(0, 3, 1);
         octUpSlider.setValue(harmonizer.octavesUp.load(), juce::dontSendNotification);
         octUpSlider.onValueChange = [this] { harmonizer.octavesUp.store((int)octUpSlider.getValue()); harmonizer.needsFlush.store(true); };
         addAndMakeVisible(octUpSlider);
 
-        styleLabel(octDownLabel, "OCTAVES DOWN"); addAndMakeVisible(octDownLabel);
+        styleLabel(octDownLabel, TR("OCTAVES DOWN")); addAndMakeVisible(octDownLabel);
         octDownSlider.setRange(0, 3, 1);
         octDownSlider.setValue(harmonizer.octavesDown.load(), juce::dontSendNotification);
         octDownSlider.onValueChange = [this] { harmonizer.octavesDown.store((int)octDownSlider.getValue()); harmonizer.needsFlush.store(true); };
@@ -616,15 +616,15 @@ private:
             };
             addAndMakeVisible(b);
         };
-        setupFilterBtn(fltSustainBtn, "SUSTAIN", slotRef.getAllowSustain(),
+        setupFilterBtn(fltSustainBtn, TR("Sustain"), slotRef.getAllowSustain(),
                        [this](bool v) { slotRef.setAllowSustain(v); });
-        setupFilterBtn(fltModBtn, "MOD WHEEL", slotRef.getAllowModWheel(),
+        setupFilterBtn(fltModBtn, TR("Mod wheel"), slotRef.getAllowModWheel(),
                        [this](bool v) { slotRef.setAllowModWheel(v); });
-        setupFilterBtn(fltBendBtn, "PITCH BEND", slotRef.getAllowPitchBend(),
+        setupFilterBtn(fltBendBtn, TR("Pitch bend"), slotRef.getAllowPitchBend(),
                        [this](bool v) { slotRef.setAllowPitchBend(v); });
-        setupFilterBtn(fltAtBtn, "AFTERTOUCH", slotRef.getAllowAftertouch(),
+        setupFilterBtn(fltAtBtn, TR("Aftertouch"), slotRef.getAllowAftertouch(),
                        [this](bool v) { slotRef.setAllowAftertouch(v); });
-        setupFilterBtn(fltPcBtn, "PGM CHG", slotRef.getAllowProgramChange(),
+        setupFilterBtn(fltPcBtn, TR("Pgm chg"), slotRef.getAllowProgramChange(),
                        [this](bool v) { slotRef.setAllowProgramChange(v); });
     }
 
@@ -923,7 +923,7 @@ private:
     RackSlot& slotRef;
     std::function<void()> closeCallback;
 
-    juce::TextButton closeBtn{"CLOSE"};
+    juce::TextButton closeBtn{TR("Close")};
     juce::TextButton helpBtn{"Help"};
 
     juce::Label transposeHeader, transposeValue;
