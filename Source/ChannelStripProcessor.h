@@ -132,6 +132,16 @@ public:
     }
   }
 
+  void setBandQ(int index, float q) {
+    if (index >= 0 && index < 10) {
+      const float clamped = juce::jlimit(0.4f, 8.0f, q);
+      if (std::abs(bandQs[index] - clamped) > 0.01f) {
+        bandQs[index] = clamped;
+        updateBand(index, bandGains[index]);
+      }
+    }
+  }
+
   void setVolGain(float db) { volGainLinear = std::pow(10.0f, db / 20.0f); }
 
   void setMasterGain(float db) {
@@ -159,6 +169,8 @@ private:
   double sr = 44100.0;
   bool isActive = false;
   float bandGains[10]{0.0f};
+  float bandQs[10]{1.414f, 1.414f, 1.414f, 1.414f, 1.414f,
+                   1.414f, 1.414f, 1.414f, 1.414f, 1.414f};
   float volGainLinear = 1.0f;
   float masterGainLinear = 1.0f;
   Biquad bands[10];
@@ -174,7 +186,8 @@ private:
     float cs = std::cos(w0);
     float sn = std::sin(w0);
     float A = std::pow(10.0f, gainDb / 40.0f);
-    float alpha = sn / (2.0f * 1.414f);
+    float q = juce::jlimit(0.4f, 8.0f, bandQs[idx]);
+    float alpha = sn / (2.0f * q);
 
     float b0 = 1.0f + alpha * A;
     float b1 = -2.0f * cs;
@@ -1260,6 +1273,18 @@ public:
   std::atomic<float> eqVolGain{0.0f};
   std::atomic<float> eqMasterGain{0.0f};
   std::atomic<float> eqBands[10]{};
+  std::atomic<float> eqBandQs[10]{};
+  static constexpr int kRtaFftOrder = 10;
+  static constexpr int kRtaSize = 1 << kRtaFftOrder;
+  std::atomic<bool> rtaActive{false};
+  std::atomic<bool> rtaPreEq{false};
+  std::atomic<double> rtaSampleRate{44100.0};
+
+  void copyRtaSamples(float *dest) const {
+    const int wp = rtaWritePos.load(std::memory_order_acquire) & (kRtaSize - 1);
+    for (int i = 0; i < kRtaSize; ++i)
+      dest[i] = rtaRing[(wp + i) & (kRtaSize - 1)];
+  }
 
   std::atomic<bool> compEnabled{false};
   std::atomic<float> compAmount{0.0f};
@@ -1308,6 +1333,10 @@ public:
   float cachedMasterGain = -999.0f;
   float cachedEqBands[10] = {-999.0f, -999.0f, -999.0f, -999.0f, -999.0f,
                              -999.0f, -999.0f, -999.0f, -999.0f, -999.0f};
+  float cachedEqBandQs[10] = {1.414f, 1.414f, 1.414f, 1.414f, 1.414f,
+                              1.414f, 1.414f, 1.414f, 1.414f, 1.414f};
+  float rtaRing[kRtaSize]{};
+  std::atomic<int> rtaWritePos{0};
   bool cachedCompEnabled = false;
   float cachedCompAmt = -999.0f;
   float cachedCompMakeup = -999.0f;
@@ -1320,6 +1349,7 @@ public:
   const ConvolutionReverb &getIRReverb() const { return irReverb; }
 
   void prepare(double sampleRate, int maxBlockSize = 8192) {
+    rtaSampleRate.store(sampleRate > 0.0 ? sampleRate : 44100.0, std::memory_order_relaxed);
     gateL.prepare(sampleRate);
     gateR.prepare(sampleRate);
     eqL.prepare(sampleRate);
@@ -1391,6 +1421,13 @@ public:
         eqL.setBandGain(b, bg);
         eqR.setBandGain(b, bg);
       }
+      float bq = eqBandQs[b].load(std::memory_order_relaxed);
+      if (bq <= 0.0f) bq = 1.414f;
+      if (std::abs(bq - cachedEqBandQs[b]) > 0.005f) {
+        cachedEqBandQs[b] = bq;
+        eqL.setBandQ(b, bq);
+        eqR.setBandQ(b, bq);
+      }
     }
 
     if (cEnabled != cachedCompEnabled || cAmt != cachedCompAmt ||
@@ -1443,14 +1480,28 @@ public:
       }
     }
 
+    const bool tapRta = rtaActive.load(std::memory_order_relaxed);
+    const bool tapPre = tapRta && rtaPreEq.load(std::memory_order_relaxed);
+    int rtaPos = tapRta ? rtaWritePos.load(std::memory_order_relaxed) : 0;
+
     for (int i = 0; i < numSamples; ++i) {
       L[i] = gateL.process(L[i]);
       if (R)
         R[i] = gateR.process(R[i]);
 
+      if (tapPre) {
+        rtaRing[rtaPos & (kRtaSize - 1)] = R ? 0.5f * (L[i] + R[i]) : L[i];
+        ++rtaPos;
+      }
+
       L[i] = eqL.process(L[i]);
       if (R)
         R[i] = eqR.process(R[i]);
+
+      if (tapRta && !tapPre) {
+        rtaRing[rtaPos & (kRtaSize - 1)] = R ? 0.5f * (L[i] + R[i]) : L[i];
+        ++rtaPos;
+      }
 
       L[i] = compL.process(L[i]);
       if (R)
@@ -1474,6 +1525,8 @@ public:
           delay.processMono(L[i]);
       }
     }
+    if (tapRta)
+      rtaWritePos.store(rtaPos, std::memory_order_release);
 
     {
       const bool revOn = reverbEnabled.load(std::memory_order_relaxed);

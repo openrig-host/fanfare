@@ -421,14 +421,14 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
   auto center = bounds.getCentre();
   float knobRadius = juce::jmax(6.0f, radius * 0.78f);
 
-  // Value arc track around rim
-  float arcRadius = knobRadius + 3.0f;
+  // Value arc track around rim (with soft glow + rounded caps)
+  float arcRadius = knobRadius + 3.2f;
   if (arcRadius < radius) {
     juce::Path bgArc;
     bgArc.addCentredArc(center.x, center.y, arcRadius, arcRadius, 0.0f,
                         rotaryStartAngle, rotaryEndAngle, true);
     g.setColour(t.sunken);
-    g.strokePath(bgArc, juce::PathStrokeType(2.2f));
+    g.strokePath(bgArc, juce::PathStrokeType(2.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     if (sliderPos > 0.005f) {
       juce::Path valArc;
@@ -438,49 +438,45 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
       auto cid = slider.getComponentID();
       if (cid.containsIgnoreCase("foh")) arcCol = t.foh;
       else if (cid.containsIgnoreCase("iem")) arcCol = t.iem;
+      g.setColour(arcCol.withAlpha(0.24f));
+      g.strokePath(valArc, juce::PathStrokeType(5.2f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
       g.setColour(arcCol);
-      g.strokePath(valArc, juce::PathStrokeType(2.2f));
+      g.strokePath(valArc, juce::PathStrokeType(2.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
   }
 
-  // Drop shadow
-  if (t.isStudio()) {
-    // Flat knob: solid face, 1px rim, accent pointer
-    g.setColour(t.raised);
-    g.fillEllipse(center.x - knobRadius, center.y - knobRadius,
-                  knobRadius * 2.0f, knobRadius * 2.0f);
-    g.setColour(t.borderStrong);
-    g.drawEllipse(center.x - knobRadius, center.y - knobRadius,
-                  knobRadius * 2.0f, knobRadius * 2.0f, 1.0f);
-    juce::Path sp;
-    sp.addRoundedRectangle(-1.1f, -knobRadius + 2.5f, 2.2f, knobRadius * 0.62f, 1.0f);
-    sp.applyTransform(juce::AffineTransform::rotation(angle).translated(center.x, center.y));
-    g.setColour(t.text);
-    g.fillPath(sp);
-    return;
-  }
-  g.setColour(juce::Colours::black.withAlpha(0.42f));
-  g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.5f,
+  // Soft elevation shadow
+  g.setColour(juce::Colours::black.withAlpha(t.dark ? 0.44f : 0.20f));
+  g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.8f,
                 knobRadius * 2.0f, knobRadius * 2.0f);
 
-  // Machined aluminum/charcoal cap
-  juce::ColourGradient knobGrad(t.faceTop.brighter(0.08f), center.x, center.y - knobRadius,
-                                t.faceBot.darker(0.15f), center.x, center.y + knobRadius, false);
+  // Machined metallic / studio cap with subtle top bevel
+  juce::ColourGradient knobGrad(
+      t.isStudio() ? t.raised.brighter(0.10f) : t.faceTop.brighter(0.12f),
+      center.x - knobRadius * 0.25f, center.y - knobRadius,
+      t.isStudio() ? t.panelAlt.darker(0.12f) : t.faceBot.darker(0.18f),
+      center.x + knobRadius * 0.25f, center.y + knobRadius, false);
   g.setGradientFill(knobGrad);
   g.fillEllipse(center.x - knobRadius, center.y - knobRadius,
                 knobRadius * 2.0f, knobRadius * 2.0f);
 
-  // Knurled rim border
+  // Outer rim + chamfered inner ring
   g.setColour(t.borderStrong);
   g.drawEllipse(center.x - knobRadius, center.y - knobRadius,
                 knobRadius * 2.0f, knobRadius * 2.0f, 1.0f);
+  if (knobRadius >= 12.0f) {
+    const float innerR = knobRadius * 0.78f;
+    g.setColour(t.bevelHi.withAlpha(t.dark ? 0.16f : 0.55f));
+    g.drawEllipse(center.x - innerR, center.y - innerR,
+                  innerR * 2.0f, innerR * 2.0f, 0.9f);
+  }
 
-  // Crisp pointer notch
+  // Crisp glowing indicator notch
   juce::Path p;
-  float pointerLength = knobRadius * 0.72f;
-  p.addRoundedRectangle(-1.2f, -knobRadius + 2.0f, 2.4f, pointerLength, 1.0f);
+  float pointerLength = knobRadius * 0.56f;
+  p.addRoundedRectangle(-1.25f, -knobRadius + 2.5f, 2.5f, pointerLength, 1.1f);
   p.applyTransform(juce::AffineTransform::rotation(angle).translated(center.x, center.y));
-  g.setColour(t.accent);
+  g.setColour(t.isStudio() ? t.text : t.accent);
   g.fillPath(p);
 }
 

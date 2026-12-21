@@ -157,10 +157,12 @@ public:
       activeDragBand = -1;
       for (int i = 0; i < 10; ++i) {
         slot.getStrip().eqBands[i].store(0.0f);
+        slot.getStrip().eqBandQs[i].store(1.414f);
         lastEqBandValues[i] = 0.0;
         dragAnchorBands[i] = 0.0;
         if (eqSliders[i]) eqSliders[i]->setValue(0.0, juce::dontSendNotification);
         graphicEq.setBandGain(i, 0.0f);
+        graphicEq.setBandQ(i, 1.414f);
       }
     };
 
@@ -188,6 +190,7 @@ public:
     };
 
     addAndMakeVisible(graphicEq);
+    graphicEq.attachProcessor(&slot.getStrip());
     graphicEq.isCurveLinkEnabled = [this] { return slot.getStrip().eqCurveMode.load(); };
     graphicEq.isEqEnabled = [this] { return (bool)slot.getStrip().eqEnabled; };
     graphicEq.onBandChanged = [this](int idx, float newDb) {
@@ -197,8 +200,9 @@ public:
       if (eqSliders[idx])
         eqSliders[idx]->setValue(newDb, juce::dontSendNotification);
     };
-    for (int i = 0; i < 10; ++i)
-      graphicEq.setBandGain(i, slot.getStrip().eqBands[i].load());
+    graphicEq.onBandQChanged = [this](int idx, float newQ) {
+      slot.getStrip().eqBandQs[idx].store(newQ);
+    };
 
     // Vol Slider (Input Trim)
     addAndMakeVisible(eqVolSlider);
