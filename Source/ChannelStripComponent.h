@@ -96,7 +96,7 @@ public:
     addAndMakeVisible(closeBtn);
     Fanfare::styleHelpButton(helpBtn, "#channel-strip-dsp", "Open the Strip DSP section of the User's Manual");
     addAndMakeVisible(helpBtn);
-    closeBtn.setButtonText("CLOSE");
+    closeBtn.setButtonText(TR("Close"));
     Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
     closeBtn.onClick = [this] {
       if (onCloseRequest)
@@ -115,7 +115,7 @@ public:
 
     // --- GATE ---
     addAndMakeVisible(gateGroup);
-    styleGroup(gateGroup, "NOISE GATE");
+    styleGroup(gateGroup, TR("NOISE GATE"));
 
     addAndMakeVisible(gateToggle);
     gateToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
@@ -136,10 +136,10 @@ public:
 
     // --- 10-BAND GRAPHIC EQ ---
     addAndMakeVisible(eqGroup);
-    styleGroup(eqGroup, "10-BAND GRAPHIC EQ");
+    styleGroup(eqGroup, TR("10-BAND GRAPHIC EQ"));
 
     addAndMakeVisible(eqToggle);
-    eqToggle.setButtonText("ENABLE");
+    eqToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     eqToggle.setClickingTogglesState(true);
     eqToggle.getProperties().set("useToggleSwitch", true);
     eqToggle.getProperties().set("isOrangeToggle", false);
@@ -351,10 +351,10 @@ public:
 
     // --- COMP ---
     addAndMakeVisible(compGroup);
-    styleGroup(compGroup, "COMPRESSOR");
+    styleGroup(compGroup, TR("COMPRESSOR"));
 
     addAndMakeVisible(compToggle);
-    compToggle.setButtonText("ENABLE");
+    compToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     compToggle.setClickingTogglesState(true);
     compToggle.getProperties().set("useToggleSwitch", true);
     compToggle.getProperties().set("isOrangeToggle", false);
@@ -395,7 +395,7 @@ public:
 
     // --- REVERB & CHORUS ---
     addAndMakeVisible(revChoGroup);
-    styleGroup(revChoGroup, "SPACE / MOD");
+    styleGroup(revChoGroup, TR("SPACE / MOD"));
 
     // Reverb
     addAndMakeVisible(reverbToggle);
@@ -425,10 +425,10 @@ public:
 
     // IR / convolution reverb
     addAndMakeVisible(irGroup);
-    styleGroup(irGroup, "IMPULSE RESPONSE (CAB / ROOM)");
+    styleGroup(irGroup, TR("IMPULSE RESPONSE (CAB / ROOM)"));
 
     addAndMakeVisible(irToggle);
-    irToggle.setButtonText("ENABLE");
+    irToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     irToggle.setClickingTogglesState(true);
     irToggle.getProperties().set("useToggleSwitch", true);
     irToggle.getProperties().set("isOrangeToggle", false);
@@ -580,7 +580,7 @@ public:
 
     // --- IEM MONITOR TRIM & AUX SENDS ---
     addAndMakeVisible(auxGroup);
-    styleGroup(auxGroup, "IEM & AUX SENDS");
+    styleGroup(auxGroup, TR("IEM & AUX SENDS"));
 
     auto styleMiniHeader = [](juce::Label &lbl, const juce::String &txt, juce::Colour col) {
       lbl.setText(txt, juce::dontSendNotification);
@@ -699,10 +699,10 @@ public:
 
     // --- MUSETTE DETUNER ---
     addAndMakeVisible(musetteGroup);
-    styleGroup(musetteGroup, "MUSETTE DETUNER");
+    styleGroup(musetteGroup, TR("MUSETTE DETUNER"));
 
     addAndMakeVisible(musetteToggle);
-    musetteToggle.setButtonText("ENABLE");
+    musetteToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     musetteToggle.setClickingTogglesState(true);
     musetteToggle.getProperties().set("useToggleSwitch", true);
     musetteToggle.getProperties().set("isOrangeToggle", false);
@@ -741,10 +741,10 @@ public:
 
     // --- DELAY / ECHO (STEREO, PING-PONG, MONO, TAPE WARM) ---
     addAndMakeVisible(delayGroup);
-    styleGroup(delayGroup, "DELAY / ECHO");
+    styleGroup(delayGroup, TR("DELAY / ECHO"));
 
     addAndMakeVisible(delayToggle);
-    delayToggle.setButtonText("ENABLE");
+    delayToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     delayToggle.setClickingTogglesState(true);
     delayToggle.getProperties().set("useToggleSwitch", true);
     delayToggle.getProperties().set("isOrangeToggle", false);
@@ -769,7 +769,7 @@ public:
     delayTapBtn.onClick = [this] { handleDelayTapTempo(); };
 
     addAndMakeVisible(delayTimeLabel);
-    styleMiniHeader(delayTimeLabel, "TIME", ThemeManager::get(Theme::Role::engrave));
+    styleMiniHeader(delayTimeLabel, TR("TIME"), ThemeManager::get(Theme::Role::engrave));
 
     addAndMakeVisible(delayTimeKnob);
     delayTimeKnob.setRange(10.0, 2000.0, 1.0);
@@ -795,7 +795,7 @@ public:
     };
 
     addAndMakeVisible(delayFbLabel);
-    styleMiniHeader(delayFbLabel, "FEEDBACK", ThemeManager::get(Theme::Role::engrave));
+    styleMiniHeader(delayFbLabel, TR("FEEDBACK"), ThemeManager::get(Theme::Role::engrave));
 
     addAndMakeVisible(delayFbKnob);
     delayFbKnob.setRange(0.0, 0.92, 0.01);
@@ -814,7 +814,7 @@ public:
     };
 
     addAndMakeVisible(delayToneLabel);
-    styleMiniHeader(delayToneLabel, "TONE (LPF)", ThemeManager::get(Theme::Role::engrave));
+    styleMiniHeader(delayToneLabel, TR("TONE (LPF)"), ThemeManager::get(Theme::Role::engrave));
 
     addAndMakeVisible(delayToneKnob);
     delayToneKnob.setRange(600.0, 16000.0, 10.0);
@@ -840,7 +840,7 @@ public:
     };
 
     addAndMakeVisible(delayMixLabel);
-    styleMiniHeader(delayMixLabel, "MIX", ThemeManager::get(Theme::Role::engrave));
+    styleMiniHeader(delayMixLabel, TR_ID("label:ec9662d4", "MIX"), ThemeManager::get(Theme::Role::engrave));
 
     addAndMakeVisible(delayMixKnob);
     delayMixKnob.setRange(0.0, 1.0, 0.01);
@@ -948,7 +948,7 @@ public:
         Fanfare::setButtonRole(stereoMonoBtn, Fanfare::ButtonRole::Primary);
         break;
       default:
-        stereoMonoBtn.setButtonText("STEREO");
+        stereoMonoBtn.setButtonText(TR_ID("button:cf639aa5", "STEREO"));
         Fanfare::setButtonRole(stereoMonoBtn, Fanfare::ButtonRole::Standard);
         break;
     }
@@ -1206,7 +1206,7 @@ private:
   juce::TextButton eqToggle;
   juce::TextButton flatBtn;
   void updateEqViewMode() {
-    eqViewToggleBtn.setButtonText(showCurveEq ? "SLIDERS" : "CURVE");
+    eqViewToggleBtn.setButtonText(showCurveEq ? TR("SLIDERS") : TR("CURVE"));
     Fanfare::setButtonRole(eqViewToggleBtn, Fanfare::ButtonRole::Standard);
     eqViewToggleBtn.setTooltip(showCurveEq
         ? "Switch to classic 10-band vertical EQ sliders"
@@ -1265,7 +1265,7 @@ private:
   juce::ComboBox irPresetCombo;
   juce::Label irMixLabel;
   BigKnob irMixKnob{""};
-  juce::Label irNameLabel{"irNameLabel", "(no IR loaded)"};
+  juce::Label irNameLabel{"irNameLabel", TR("(no IR loaded)")};
   std::unique_ptr<juce::FileChooser> irChooser;
 
   // Delay / Echo UI
