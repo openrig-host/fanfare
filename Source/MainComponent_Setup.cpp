@@ -1599,8 +1599,7 @@ void MainComponent::refreshLocalizedUi() {
   panicBtn.setButtonText(TR("PANIC"));
   resetAudioBtn.setButtonText(TR("RESET AUDIO"));
   exitBtn.setButtonText(TR("EXIT"));
-  if (menuBar)
-    menuBar->menuItemsChanged();
+  menuItemsChanged();
   langSwitchBtn.repaint();
   resized();
   repaint();
