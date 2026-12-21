@@ -1868,11 +1868,11 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
 
     const int activeTransfers = SoundLibraryDownloadManager::getInstance().activeCount();
     const juce::String queueLabel =
-        activeTransfers > 0 ? ("QUEUE (" + juce::String(activeTransfers) + ")") : "QUEUE";
+        activeTransfers > 0 ? (TR("Queue") + " (" + juce::String(activeTransfers) + ")") : TR("Queue");
 
-    paintTab(viewToggleLocalBounds, "MY LIBRARY", !showingQueueView && !embeddedCloudView,
+    paintTab(viewToggleLocalBounds, TR_ID("q:my_lib", "MY LIBRARY"), !showingQueueView && !embeddedCloudView,
              hoverViewToggle == 0);
-    paintTab(viewToggleCloudBounds, "DOWNLOAD SOUNDS", !showingQueueView && embeddedCloudView,
+    paintTab(viewToggleCloudBounds, TR_ID("q:dl_sounds", "DOWNLOAD SOUNDS"), !showingQueueView && embeddedCloudView,
              hoverViewToggle == 1);
     paintTab(viewToggleQueueBounds, queueLabel, showingQueueView, hoverViewToggle == 2);
 
@@ -1896,7 +1896,7 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
             summary = activeTransfers > 0
                           ? (juce::String(activeTransfers) + " TRANSFER" +
                              (activeTransfers == 1 ? "" : "S") + " IN PROGRESS")
-                          : juce::String("DOWNLOAD QUEUE");
+                          : TR_ID("q:dl_queue", "DOWNLOAD QUEUE");
         } else if (embeddedCloudView) {
             if (kCuratedThreePackCloudOnly) {
                 const int installedPacks = cloudTotal - cloudRemaining;

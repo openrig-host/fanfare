@@ -1615,7 +1615,7 @@ private:
     if (layer.isLoadInProgress())
       return "LOADING " + layer.loadTargetName() + "...";
     if (!layer.isLoaded())
-      return "EMPTY - PICK A SOUND";
+      return TR_ID("q:empty_pick", "EMPTY - PICK A SOUND");
     const int b = (p == 0) ? proc.bank.load() : layer.bank.load();
     const int pr = (p == 0) ? proc.preset.load() : layer.preset.load();
     const int count = layer.presetCount();
@@ -3633,7 +3633,7 @@ private:
     const bool hasUserPatch = activeUserPatchName.isNotEmpty();
     const auto deckAName = currentPresetDisplayForPart(0);
     m.title = hasUserPatch ? (activeUserPatchEdited ? activeUserPatchName + " (edited)" : activeUserPatchName)
-                           : (m.loaded ? deckAName : juce::String("No Preset Loaded"));
+                           : (m.loaded ? deckAName : TR_ID("q:no_preset_loaded", "No Preset Loaded"));
     if (hasUserPatch && !activeUserPatchEdited)
       m.description = activeUserPatchDescription;
 
