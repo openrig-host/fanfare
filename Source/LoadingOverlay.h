@@ -1,5 +1,6 @@
 #pragma once
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
@@ -11,13 +12,13 @@ class LoadingOverlay : public juce::Component, public juce::Timer {
 public:
   LoadingOverlay() {
     setAlwaysOnTop(true);
-    cancelBtn.setButtonText("CANCEL");
+    cancelBtn.setButtonText(TR_ID("button:973bcdd5", "CANCEL"));
     Fanfare::setButtonRole(cancelBtn, Fanfare::ButtonRole::Subtle);
     cancelBtn.setVisible(false);
     cancelBtn.onClick = [this] {
       if (onCancel) {
         cancelBtn.setEnabled(false);
-        cancelBtn.setButtonText("CANCELLING...");
+        cancelBtn.setButtonText(TR_ID("button:b4b3a3f7", "CANCELLING..."));
         onCancel();
       }
     };

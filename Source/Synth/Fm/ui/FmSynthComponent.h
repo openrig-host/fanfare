@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -136,7 +137,7 @@ public:
       modeBox.addItem(juce::String(specs[i].title) + "   (" + specs[i].archBadge +
                           ", " + specs[i].specSummary + ")",
                       static_cast<int>(i) + 1);
-    modeBox.setTooltip("Synth architecture: DX7, DX21/100, dual layers, or TX81Z");
+    modeBox.setTooltip(TR_ID("tooltip:c6513c45", "Synth architecture: DX7, DX21/100, dual layers, or TX81Z"));
     modeBox.onChange = [this] {
       const int modeIdx = modeBox.getSelectedId() - 1;
       if (modeIdx < 0 || modeIdx == proc.getMode())

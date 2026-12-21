@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
@@ -71,8 +72,8 @@ void MainComponent::refreshSceneButtons() {
     button->onClicked = [this, id = entry.id](int) { jumpToSetlistEntry(id); };
     button->onRightClicked = [this, id = entry.id, button](int, const juce::MouseEvent&) {
       juce::PopupMenu menu;
-      menu.addItem(1, "Replace Song...");
-      menu.addItem(2, "Remove from Setlist");
+      menu.addItem(1, TR_ID("menu:94d3eef0", "Replace Song..."));
+      menu.addItem(2, TR_ID("menu:55dec100", "Remove from Setlist"));
       juce::Component::SafePointer<MainComponent> safeThis(this);
       menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(button),
           [safeThis, id](int result) {
@@ -195,8 +196,8 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
     return;
   juce::PopupMenu menu;
   menu.addSectionHeader("SNAPSHOT " + juce::String(idx + 1) + ": " + engine.getSceneName(idx));
-  menu.addItem(1, "Update from Current");
-  menu.addItem(2, "Rename...");
+  menu.addItem(1, TR_ID("menu:32d3235c", "Update from Current"));
+  menu.addItem(2, TR_ID("menu:513bdd77", "Rename..."));
 
   juce::PopupMenu colorMenu;
   int palCount = 0;
@@ -216,7 +217,7 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
       info += " / Ch " + juce::String(currentCh);
     menu.addItem(-1, info, false, false);
   }
-  menu.addItem(3, "Assign MIDI Trigger (Learn)...");
+  menu.addItem(3, TR_ID("menu:b7113832", "Assign MIDI Trigger (Learn)..."));
   if (currentPC >= 0)
     menu.addItem(4, "Clear MIDI Trigger");
   const auto onLoadActions = engine.getSceneOnLoadMidi(idx);
@@ -226,7 +227,7 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
 
   if (engine.getNumScenes() > 1) {
     menu.addSeparator();
-    menu.addItem(5, "Delete Snapshot");
+    menu.addItem(5, TR_ID("menu:6c69f0d9", "Delete Snapshot"));
   }
 
   juce::Component::SafePointer<MainComponent> safeThis(this);
@@ -690,7 +691,7 @@ void MainComponent::resetToNewSong() {
     currentRigFile = juce::File{};
     Fanfare::SetlistManager::getInstance().setPlayingFile({});
     currentSetupIndex = -1;
-    setupNameLabel.setText("Untitled song", juce::dontSendNotification);
+    setupNameLabel.setText(TR_ID("label:5404d7a3", "Untitled song"), juce::dontSendNotification);
     for (int i = 0; i < engine.getNumSlots(); ++i) {
       if (auto *s = engine.getSlot(i)) {
         if (s->isPersistent())

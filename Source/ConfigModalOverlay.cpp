@@ -1,4 +1,5 @@
 #include "ConfigModalOverlay.h"
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "HelpLauncher.h"
@@ -32,13 +33,13 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   uiScaleLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   uiScaleLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(uiScaleLabel);
-  uiScaleCombo.addItem("100% (Default)", 100);
-  uiScaleCombo.addItem("115%", 115);
-  uiScaleCombo.addItem("125% (32\" QHD/4K)", 125);
-  uiScaleCombo.addItem("140%", 140);
-  uiScaleCombo.addItem("150%", 150);
-  uiScaleCombo.addItem("165%", 165);
-  uiScaleCombo.addItem("175% (Max)", 175);
+  uiScaleCombo.addItem(TR_ID("menu:0eb5d2e3", "100% (Default)"), 100);
+  uiScaleCombo.addItem(TR_ID("menu:b583cb40", "115%"), 115);
+  uiScaleCombo.addItem(TR_ID("menu:f3084ad1", "125% (32\" QHD/4K)"), 125);
+  uiScaleCombo.addItem(TR_ID("menu:500992ed", "140%"), 140);
+  uiScaleCombo.addItem(TR_ID("menu:0a884185", "150%"), 150);
+  uiScaleCombo.addItem(TR_ID("menu:d8a042cf", "165%"), 165);
+  uiScaleCombo.addItem(TR_ID("menu:8be47aac", "175% (Max)"), 175);
   uiScaleCombo.setSelectedId(juce::roundToInt(ThemeManager::getInstance().getUiScale() * 100.0f),
                              juce::dontSendNotification);
   if (uiScaleCombo.getSelectedId() == 0)
@@ -53,12 +54,12 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   fontSizeLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   fontSizeLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(fontSizeLabel);
-  fontSizeCombo.addItem("Normal (100%)", 100);
-  fontSizeCombo.addItem("Large (+12%)", 112);
-  fontSizeCombo.addItem("XL (+22%)", 122);
-  fontSizeCombo.addItem("XXL (+35%)", 135);
-  fontSizeCombo.addItem("Huge (+50%)", 150);
-  fontSizeCombo.addItem("Max (+60%)", 160);
+  fontSizeCombo.addItem(TR_ID("menu:53d69bcf", "Normal (100%)"), 100);
+  fontSizeCombo.addItem(TR_ID("menu:e3438185", "Large (+12%)"), 112);
+  fontSizeCombo.addItem(TR_ID("menu:0a224ab1", "XL (+22%)"), 122);
+  fontSizeCombo.addItem(TR_ID("menu:6905d18c", "XXL (+35%)"), 135);
+  fontSizeCombo.addItem(TR_ID("menu:b4a23938", "Huge (+50%)"), 150);
+  fontSizeCombo.addItem(TR_ID("menu:8c8a20fe", "Max (+60%)"), 160);
   fontSizeCombo.setSelectedId(juce::roundToInt(ThemeManager::getInstance().getFontScale() * 100.0f),
                               juce::dontSendNotification);
   if (fontSizeCombo.getSelectedId() == 0)
@@ -73,13 +74,13 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   textColorLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   textColorLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(textColorLabel);
-  textColorCombo.addItem("Theme Default", 1);
-  textColorCombo.addItem("Crisp White", 2);
-  textColorCombo.addItem("Warm Cream", 3);
-  textColorCombo.addItem("Stage Amber", 4);
-  textColorCombo.addItem("Mint Green", 5);
-  textColorCombo.addItem("Ice Blue", 6);
-  textColorCombo.addItem("Custom Color...", 7);
+  textColorCombo.addItem(TR_ID("menu:ee680f1e", "Theme Default"), 1);
+  textColorCombo.addItem(TR_ID("menu:9033f369", "Crisp White"), 2);
+  textColorCombo.addItem(TR_ID("menu:c31ceb6e", "Warm Cream"), 3);
+  textColorCombo.addItem(TR_ID("menu:09c1a3a8", "Stage Amber"), 4);
+  textColorCombo.addItem(TR_ID("menu:39bf42fe", "Mint Green"), 5);
+  textColorCombo.addItem(TR_ID("menu:746666d2", "Ice Blue"), 6);
+  textColorCombo.addItem(TR_ID("menu:2d09e23a", "Custom Color..."), 7);
   {
     const auto cur = ThemeManager::getInstance().getTextColorOverride();
     int sel = 1;
@@ -134,7 +135,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(textColorCombo);
   Fanfare::setButtonRole(textColorCustomBtn, Fanfare::ButtonRole::Standard);
-  textColorCustomBtn.setTooltip("Pick a custom UI text color");
+  textColorCustomBtn.setTooltip(TR_ID("tooltip:85756ab3", "Pick a custom UI text color"));
   textColorCustomBtn.onClick = pickCustomTextColor;
   addAndMakeVisible(textColorCustomBtn);
 
@@ -142,36 +143,36 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
 
   addSettingButton(audioSettingsBtn, "AUDIO & MIDI SETTINGS");
   Fanfare::setButtonRole(audioSettingsBtn, Fanfare::ButtonRole::Primary);
-  audioSettingsBtn.setTooltip("Low-latency audio driver configuration, buffer size & sample rates.");
+  audioSettingsBtn.setTooltip(TR_ID("tooltip:4abd0da3", "Low-latency audio driver configuration, buffer size & sample rates."));
   audioSettingsBtn.onClick = [this] { clicked(actions.onAudioSettings); };
 
   addSettingButton(engineTuningBtn, "ENGINE & CPU TUNING");
-  engineTuningBtn.setTooltip("CPU core affinity, CPU 0 sheltering, Windows power throttling & parallel DSP processing.");
+  engineTuningBtn.setTooltip(TR_ID("tooltip:de94d3b3", "CPU core affinity, CPU 0 sheltering, Windows power throttling & parallel DSP processing."));
   engineTuningBtn.onClick = [this] { clicked(actions.onEngineTuning); };
 
   addSettingButton(scanPluginsBtn, "SCAN FOR PLUGINS");
   Fanfare::setButtonRole(scanPluginsBtn, Fanfare::ButtonRole::Primary);
-  scanPluginsBtn.setTooltip("Scans system VST3 directories to register installed instruments & effects.");
+  scanPluginsBtn.setTooltip(TR_ID("tooltip:6ed7b9c4", "Scans system VST3 directories to register installed instruments & effects."));
   scanPluginsBtn.onClick = [this] { clicked(actions.onScanPlugins); };
 
   addSettingButton(busRoutingBtn, "BUS ROUTING");
-  busRoutingBtn.setTooltip("Configure FOH (Front of House) and IEM (In-Ear Monitor) output channel offsets.");
+  busRoutingBtn.setTooltip(TR_ID("tooltip:a6f0b936", "Configure FOH (Front of House) and IEM (In-Ear Monitor) output channel offsets."));
   busRoutingBtn.onClick = [this] { clicked(actions.onBusRouting); };
 
   addSettingButton(resetAudioBtn, "RESET AUDIO DRIVER");
   Fanfare::setButtonRole(resetAudioBtn, Fanfare::ButtonRole::Danger);
-  resetAudioBtn.setTooltip("Re-initializes audio driver threads and clears sample-rate locks mid-gig.");
+  resetAudioBtn.setTooltip(TR_ID("tooltip:2aee345a", "Re-initializes audio driver threads and clears sample-rate locks mid-gig."));
   resetAudioBtn.onClick = [this] { clicked(actions.onResetAudio); };
 
   addSettingButton(stressTestBtn, "RUN STRESS TEST");
-  stressTestBtn.setTooltip("Simulates rapid scene switching and max CPU load to guarantee your rig won't crash mid-solo.");
+  stressTestBtn.setTooltip(TR_ID("tooltip:53877afb", "Simulates rapid scene switching and max CPU load to guarantee your rig won't crash mid-solo."));
   stressTestBtn.onClick = [this] {
     clicked(actions.onStressTestToggle);
     updateStressTestButtonState();
   };
 
   addSettingButton(aboutBtn, "ABOUT FANFARE (v" OPENRIG_VERSION_STRING ")");
-  aboutBtn.setTooltip("Fanfare Stage Engine philosophy, version & stage credits.");
+  aboutBtn.setTooltip(TR_ID("tooltip:0c0a9e1a", "Fanfare Stage Engine philosophy, version & stage credits."));
   aboutBtn.onClick = [this] { clicked(actions.onAbout); };
 
   confirmOverwriteToggle.setTooltip(
@@ -219,10 +220,10 @@ void ConfigModalOverlay::updateStressTestButtonState() {
   const bool running = (actions.isStressTestActive && actions.isStressTestActive());
   stressTestBtn.setToggleState(running, juce::dontSendNotification);
   if (running) {
-    stressTestBtn.setButtonText("STOP STRESS TEST");
+    stressTestBtn.setButtonText(TR_ID("button:91004595", "STOP STRESS TEST"));
     Fanfare::setButtonRole(stressTestBtn, Fanfare::ButtonRole::Mute);
   } else {
-    stressTestBtn.setButtonText("RUN STRESS TEST");
+    stressTestBtn.setButtonText(TR_ID("button:f5b868bf", "RUN STRESS TEST"));
     Fanfare::setButtonRole(stressTestBtn, Fanfare::ButtonRole::Standard);
   }
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "AppSettings.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -181,13 +182,13 @@ public:
         closeBtn.onClick = [this] { dismiss(); };
 
         // Primary action row
-        newSongBtn.setButtonText("New song");
-        openSongBtn.setButtonText("Open song...");
-        buildSongBtn.setButtonText("Build from strips...");
+        newSongBtn.setButtonText(TR_ID("button:a5843c32", "New song"));
+        openSongBtn.setButtonText(TR_ID("button:6fbfb6f6", "Open song..."));
+        buildSongBtn.setButtonText(TR_ID("button:1143bf12", "Build from strips..."));
 #if JUCE_MAC
-        scanPluginsBtn.setButtonText("Scan VST3 / AU plug-ins...");
+        scanPluginsBtn.setButtonText(TR_ID("button:5ef86aeb", "Scan VST3 / AU plug-ins..."));
 #else
-        scanPluginsBtn.setButtonText("Scan plug-ins...");
+        scanPluginsBtn.setButtonText(TR_ID("button:e6db579d", "Scan plug-ins..."));
 #endif
 
         for (auto* b : {&newSongBtn, &openSongBtn, &buildSongBtn}) {
@@ -200,7 +201,7 @@ public:
         scanPluginsBtn.setVisible(numPlugins <= 0);
         addChildComponent(scanPluginsBtn);
 
-        controllerMapsBtn.setButtonText("Keyboard CC maps...");
+        controllerMapsBtn.setButtonText(TR_ID("button:0b18da6f", "Keyboard CC maps..."));
         controllerMapsBtn.setTooltip(
             "Pick from 75+ built-in keyboard & controller CC templates (also configures B3 drawbars)");
         setButtonRole(controllerMapsBtn, ButtonRole::Standard);
@@ -300,7 +301,7 @@ public:
         g.setColour(t.textDim);
         g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, false));
         if (showingWhatsNew) {
-            g.drawText("What's New in Fanfare " OPENRIG_VERSION_STRING,
+            g.drawText(TR_ID("drawtext:601853f4", "What's New in Fanfare ") OPENRIG_VERSION_STRING,
                        well.getX(), well.getY() - 22, 320, 18,
                        juce::Justification::centredLeft, false);
         } else {
@@ -327,7 +328,7 @@ public:
         } else if (recentEntries.empty()) {
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, false));
-            g.drawText("No recent songs", well, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:596f054c", "No recent songs"), well, juce::Justification::centred, false);
         }
     }
 
@@ -431,7 +432,7 @@ private:
 
             g.setColour(hover ? t.text : t.text.withAlpha(0.88f));
             g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
-            g.drawText("Show on startup", 33, 0, getWidth() - 33, getHeight(),
+            g.drawText(TR_ID("drawtext:2220c075", "Show on startup"), 33, 0, getWidth() - 33, getHeight(),
                        juce::Justification::centredLeft, false);
         }
 
@@ -590,14 +591,14 @@ private:
         const auto file = recentEntries[(size_t)row].file;
         if (e.mods.isPopupMenu()) {
             juce::PopupMenu m;
-            m.addItem(1, "Load song");
+            m.addItem(1, TR_ID("menu:ebcc4a4f", "Load song"));
 #if JUCE_MAC
-            m.addItem(2, "Reveal in Finder");
+            m.addItem(2, TR_ID("menu:93530d55", "Reveal in Finder"));
 #else
             m.addItem(2, "Reveal in Explorer");
 #endif
             m.addSeparator();
-            m.addItem(3, "Remove from recent list");
+            m.addItem(3, TR_ID("menu:2530af37", "Remove from recent list"));
             juce::Component::SafePointer<StartupWelcomeModal> safeThis(this);
             m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, file](int r) {
                 if (safeThis == nullptr)

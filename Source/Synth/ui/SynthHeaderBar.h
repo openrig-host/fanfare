@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../I18n.h"
 #include <functional>
 #include "../../BoutiqueLookAndFeel.h"
 #include "../../MidiLearnBus.h"
@@ -144,7 +145,7 @@ public:
       g.fillRoundedRectangle(usrBadge.toFloat(), 2.0f);
       g.setColour(ThemeManager::get(Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.04f));
-      g.drawText("USER", usrBadge, juce::Justification::centred, false);
+      g.drawText(TR_ID("drawtext:a006ef6f", "USER"), usrBadge, juce::Justification::centred, false);
       patchSide.removeFromRight(4);
     }
 
@@ -219,7 +220,7 @@ public:
     enableBtn.setClickingTogglesState(true);
     enableBtn.showLed = true;
     enableBtn.onTint = ThemeManager::get(Theme::Role::ok);
-    enableBtn.setTooltip("Enable or bypass the native synth on this rack slot");
+    enableBtn.setTooltip(TR_ID("tooltip:d432b101", "Enable or bypass the native synth on this rack slot"));
     enableBtn.onClick = [this] {
       const bool on = enableBtn.getToggleState();
       proc.enabled.store(on);
@@ -239,7 +240,7 @@ public:
     nextBtn.setTooltip("Next patch");
     addAndMakeVisible(nextBtn);
 
-    compareBtn.setButtonText("COMPARE");
+    compareBtn.setButtonText(TR_ID("button:bf1190e7", "COMPARE"));
     compareBtn.setClickingTogglesState(true);
     compareBtn.onTint = ThemeManager::get(Theme::Role::warn);
     compareBtn.setTooltip(
@@ -247,16 +248,16 @@ public:
     addAndMakeVisible(compareBtn);
 
     initBtn.setButtonText("INIT");
-    initBtn.setTooltip("Reset all parameters to a clean Init Patch");
+    initBtn.setTooltip(TR_ID("tooltip:b068da44", "Reset all parameters to a clean Init Patch"));
     addAndMakeVisible(initBtn);
 
     saveBtn.setButtonText("SAVE");
-    saveBtn.setTooltip("Save current patch as a user preset");
+    saveBtn.setTooltip(TR_ID("tooltip:a5ef68bb", "Save current patch as a user preset"));
     addAndMakeVisible(saveBtn);
 
-    delBtn.setButtonText("DEL");
+    delBtn.setButtonText(TR_ID("button:b58f347a", "DEL"));
     delBtn.textTint = ThemeManager::get(Theme::Role::danger);
-    delBtn.setTooltip("Delete the selected user preset");
+    delBtn.setTooltip(TR_ID("tooltip:da5fae8b", "Delete the selected user preset"));
     addAndMakeVisible(delBtn);
 
     midiBtn.setButtonText("MIDI");
@@ -274,15 +275,15 @@ public:
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
-    minBtn.setTooltip("Minimize / restore Hairspray editor");
+    minBtn.setTooltip(TR_ID("tooltip:f2b980a8", "Minimize / restore Hairspray editor"));
     addAndMakeVisible(minBtn);
 
     popOutBtn.setButtonText("POPOUT");
-    popOutBtn.setTooltip("Pop synth out to a separate window (for a second monitor) or dock back");
+    popOutBtn.setTooltip(TR_ID("tooltip:49552464", "Pop synth out to a separate window (for a second monitor) or dock back"));
     addAndMakeVisible(popOutBtn);
 
     closeBtn.setButtonText("X");
-    closeBtn.setTooltip("Close synth editor");
+    closeBtn.setTooltip(TR_ID("tooltip:f2e43b7f", "Close synth editor"));
     addAndMakeVisible(closeBtn);
 
     syncEnableButton();

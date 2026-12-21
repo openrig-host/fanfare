@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <array>
 #include <cmath>
 #include <functional>
@@ -156,9 +157,9 @@ public:
     g.setColour(ThemeManager::get(Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.05f));
     if (!choLabelRect.isEmpty())
-      g.drawText("CHO", choLabelRect, juce::Justification::centredLeft, false);
+      g.drawText(TR_ID("drawtext:15bb557e", "CHO"), choLabelRect, juce::Justification::centredLeft, false);
     if (!revLabelRect.isEmpty())
-      g.drawText("REV", revLabelRect, juce::Justification::centredLeft, false);
+      g.drawText(TR_ID("drawtext:02356f5a", "REV"), revLabelRect, juce::Justification::centredLeft, false);
   }
 
 private:

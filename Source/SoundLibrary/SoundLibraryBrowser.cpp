@@ -1,4 +1,5 @@
 #include "SoundLibrary/SoundLibraryBrowser.h"
+#include "../I18n.h"
 #include "../AppSettings.h"
 
 #include "SoundLibrary/RolandDiskExtractor.h"
@@ -395,9 +396,9 @@ public:
                 const auto hdr = compactRects({hx, kGridPadding, colW, kCompactHeaderH});
                 g.setColour(ThemeManager::get(Theme::Role::textFaint));
                 g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.12f));
-                g.drawText("NAME", hdr.name, juce::Justification::centredLeft, false);
-                g.drawText("TYPE", hdr.type, juce::Justification::centredLeft, false);
-                g.drawText("PARENT SF2 / SFZ(S)", hdr.parents, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:13471084", "NAME"), hdr.name, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:070330c5", "TYPE"), hdr.type, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:53a3480a", "PARENT SF2 / SFZ(S)"), hdr.parents, juce::Justification::centredLeft, false);
                 g.setColour(ThemeManager::get(Theme::Role::hairline));
                 g.fillRect(hx, kGridPadding + kCompactHeaderH - 2, colW, 1);
             }
@@ -484,7 +485,7 @@ public:
             g.setColour(rmHovered ? ThemeManager::get(Theme::Role::danger)
                                   : ThemeManager::get(Theme::Role::textFaint));
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.08f));
-            g.drawText("DEL", r.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:3be187f8", "DEL"), r.remove, juce::Justification::centred, false);
         }
 
         {
@@ -697,7 +698,7 @@ public:
             g.drawRoundedRectangle(abortRect.reduced(0.5f), 3.0f, 1.0f);
             g.setColour(abortHovered ? danger : faintCol);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.10f));
-            g.drawText("ABORT", rects.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:67baaa50", "ABORT"), rects.remove, juce::Justification::centred, false);
         } else if (state.installed) {
             const auto removeRect = rects.remove.toFloat();
             const bool removeHovered = hovered && hoverRemove;
@@ -708,7 +709,7 @@ public:
             g.drawRoundedRectangle(removeRect.reduced(0.5f), 3.0f, 1.0f);
             g.setColour(removeHovered ? danger : faintCol);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.10f));
-            g.drawText("DELETE", rects.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:df152aae", "DELETE"), rects.remove, juce::Justification::centred, false);
         }
 
         // --- divider --------------------------------------------------------
@@ -997,7 +998,7 @@ public:
         if (inst.subToneName.isNotEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textFaint));
             g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
-            g.drawText("TONE   " + inst.subToneName, area.removeFromTop(kToneRowHeight),
+            g.drawText(TR_ID("drawtext:9c60b3c9", "TONE   ") + inst.subToneName, area.removeFromTop(kToneRowHeight),
                        juce::Justification::centredLeft, false);
         }
 
@@ -1815,7 +1816,7 @@ void SoundLibraryBrowser::paintHeader(juce::Graphics& g) {
         g.fillRoundedRectangle(rect, 4.0f);
         g.setColour(ThemeManager::get(Theme::Role::textOnAccent));
         g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.10f));
-        g.drawText("DOWNLOAD SOUNDS...", getMoreBounds, juce::Justification::centred, false);
+        g.drawText(TR_ID("drawtext:936d9207", "DOWNLOAD SOUNDS..."), getMoreBounds, juce::Justification::centred, false);
     }
     if (!importBounds.isEmpty())
         paintGhostButton(g, importBounds, "IMPORT .SF2 / DISK", hoverImport, false);
@@ -2466,10 +2467,10 @@ void SoundLibraryBrowser::mouseDown(const juce::MouseEvent& e) {
 
     if (libraryLabelBounds.contains(p)) {
         juce::PopupMenu menu;
-        menu.addItem(1, "Change Sound Library location...", true, false);
-        menu.addItem(2, "Reveal current library folder", true, false);
+        menu.addItem(1, TR_ID("menu:e63d45b3", "Change Sound Library location..."), true, false);
+        menu.addItem(2, TR_ID("menu:b2db1168", "Reveal current library folder"), true, false);
         menu.addSeparator();
-        menu.addItem(3, "Show Vintage Roland S-Series Disks (Experimental)", true, showRolandCloudCatalog());
+        menu.addItem(3, TR_ID("menu:8d78df37", "Show Vintage Roland S-Series Disks (Experimental)"), true, showRolandCloudCatalog());
         juce::Component::SafePointer<SoundLibraryBrowser> safe(this);
         menu.showMenuAsync(juce::PopupMenu::Options()
                                .withTargetComponent(this)

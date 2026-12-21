@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <atomic>
 #include <map>
 #include <memory>
@@ -114,12 +115,12 @@ public:
         };
         addAndMakeVisible(closeBtn);
 
-        browseBtn.setButtonText("BROWSE SONG...");
+        browseBtn.setButtonText(TR_ID("button:6d12933b", "BROWSE SONG..."));
         setButtonRole(browseBtn, ButtonRole::Standard);
         browseBtn.onClick = [this] { browseForSongFile(); };
         addAndMakeVisible(browseBtn);
 
-        rescanBtn.setButtonText("RESCAN");
+        rescanBtn.setButtonText(TR_ID("button:e95dff4f", "RESCAN"));
         setButtonRole(rescanBtn, ButtonRole::Subtle);
         rescanBtn.onClick = [this] {
             if (currentFile.existsAsFile())
@@ -131,30 +132,30 @@ public:
         fileInfoLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(fileInfoLabel);
 
-        testAllBtn.setButtonText("TEST ALL PLUGINS");
+        testAllBtn.setButtonText(TR_ID("button:a81e2270", "TEST ALL PLUGINS"));
         setButtonRole(testAllBtn, ButtonRole::Standard);
         testAllBtn.onClick = [this] { startProbe(false); };
         addAndMakeVisible(testAllBtn);
 
-        testSelectedBtn.setButtonText("TEST SELECTED");
+        testSelectedBtn.setButtonText(TR_ID("button:c5593010", "TEST SELECTED"));
         setButtonRole(testSelectedBtn, ButtonRole::Subtle);
         testSelectedBtn.onClick = [this] { startProbe(true); };
         addAndMakeVisible(testSelectedBtn);
 
-        stopTestBtn.setButtonText("STOP TEST");
+        stopTestBtn.setButtonText(TR_ID("button:0821a414", "STOP TEST"));
         setButtonRole(stopTestBtn, ButtonRole::Danger);
         stopTestBtn.onClick = [this] { stopProbe(); };
         stopTestBtn.setEnabled(false);
         addAndMakeVisible(stopTestBtn);
 
-        unloadLiveToggle.setButtonText("Unload live mixer before test");
-        unloadLiveToggle.setTooltip("Recommended when testing single-instance VSTs (e.g. Roland Cloud) so live mixer instances cannot contend with the dry-run.");
+        unloadLiveToggle.setButtonText(TR_ID("button:b0483745", "Unload live mixer before test"));
+        unloadLiveToggle.setTooltip(TR_ID("tooltip:4e2b414b", "Recommended when testing single-instance VSTs (e.g. Roland Cloud) so live mixer instances cannot contend with the dry-run."));
         unloadLiveToggle.setToggleState(false, juce::dontSendNotification);
         addAndMakeVisible(unloadLiveToggle);
 
-        clearLocksBtn.setButtonText("CLEAR SESSION LOCKS");
+        clearLocksBtn.setButtonText(TR_ID("button:4e5d03e9", "CLEAR SESSION LOCKS"));
         setButtonRole(clearLocksBtn, ButtonRole::Subtle);
-        clearLocksBtn.setTooltip("Clears the session skip-list for plugins that timed out earlier in this Fanfare session.");
+        clearLocksBtn.setTooltip(TR_ID("tooltip:bac78509", "Clears the session skip-list for plugins that timed out earlier in this Fanfare session."));
         clearLocksBtn.onClick = [this] {
             clearPoisonedPaths();
             appendReportLine("[ACTION] Cleared session plugin lock list.");
@@ -187,27 +188,27 @@ public:
         reportBox.setColour(juce::TextEditor::outlineColourId, ThemeManager::get(Theme::Role::border));
         addAndMakeVisible(reportBox);
 
-        freshBuildToggle.setButtonText("Clean Slate (freshBuild)");
-        freshBuildToggle.setTooltip("When enabled, Fanfare unloads the previous song's plugins before building this song.");
+        freshBuildToggle.setButtonText(TR_ID("button:e5915320", "Clean Slate (freshBuild)"));
+        freshBuildToggle.setTooltip(TR_ID("tooltip:8a2e4ccf", "When enabled, Fanfare unloads the previous song's plugins before building this song."));
         freshBuildToggle.onClick = [this] { updateFooterButtonStates(); };
         addAndMakeVisible(freshBuildToggle);
 
-        clearMissingMediaToggle.setButtonText("Clear missing WAV/MP3 paths");
-        clearMissingMediaToggle.setTooltip("Clears references to missing Sampler WAVs, IR WAVs, or MP3 files when saving.");
+        clearMissingMediaToggle.setButtonText(TR_ID("button:cad94522", "Clear missing WAV/MP3 paths"));
+        clearMissingMediaToggle.setTooltip(TR_ID("tooltip:63d99410", "Clears references to missing Sampler WAVs, IR WAVs, or MP3 files when saving."));
         clearMissingMediaToggle.onClick = [this] { updateFooterButtonStates(); };
         addAndMakeVisible(clearMissingMediaToggle);
 
-        historyBtn.setButtonText("HISTORY...");
+        historyBtn.setButtonText(TR_ID("button:de44c1c7", "HISTORY..."));
         setButtonRole(historyBtn, ButtonRole::Subtle);
         historyBtn.onClick = [this] { openVersionHistory(); };
         addAndMakeVisible(historyBtn);
 
-        restoreBakBtn.setButtonText("RESTORE .BAK");
+        restoreBakBtn.setButtonText(TR_ID("button:e6edc4f5", "RESTORE .BAK"));
         setButtonRole(restoreBakBtn, ButtonRole::Subtle);
         restoreBakBtn.onClick = [this] { confirmRestoreBak(); };
         addAndMakeVisible(restoreBakBtn);
 
-        resetEditsBtn.setButtonText("RESET EDITS");
+        resetEditsBtn.setButtonText(TR_ID("button:f386cfcd", "RESET EDITS"));
         setButtonRole(resetEditsBtn, ButtonRole::Subtle);
         resetEditsBtn.onClick = [this] {
             for (auto& r : rows)
@@ -220,17 +221,17 @@ public:
         };
         addAndMakeVisible(resetEditsBtn);
 
-        saveCopyBtn.setButtonText("SAVE COPY...");
+        saveCopyBtn.setButtonText(TR_ID("button:01f78122", "SAVE COPY..."));
         setButtonRole(saveCopyBtn, ButtonRole::Standard);
         saveCopyBtn.onClick = [this] { saveRepairedCopyAs(); };
         addAndMakeVisible(saveCopyBtn);
 
-        repairSaveBtn.setButtonText("REPAIR & SAVE");
+        repairSaveBtn.setButtonText(TR_ID("button:acf4adcf", "REPAIR & SAVE"));
         setButtonRole(repairSaveBtn, ButtonRole::Standard);
         repairSaveBtn.onClick = [this] { saveInPlace(false); };
         addAndMakeVisible(repairSaveBtn);
 
-        repairLoadBtn.setButtonText("REPAIR & LOAD NOW");
+        repairLoadBtn.setButtonText(TR_ID("button:a70a20d8", "REPAIR & LOAD NOW"));
         setButtonRole(repairLoadBtn, ButtonRole::Primary);
         repairLoadBtn.onClick = [this] { saveInPlace(true); };
         addAndMakeVisible(repairLoadBtn);
@@ -240,9 +241,9 @@ public:
         if (initialFile.existsAsFile()) {
             inspectFile(initialFile);
         } else {
-            fileInfoLabel.setText("No song file selected - click BROWSE SONG... to inspect any .json setup.",
+            fileInfoLabel.setText(TR_ID("label:60a55f96", "No song file selected - click BROWSE SONG... to inspect any .json setup."),
                                   juce::dontSendNotification);
-            reportBox.setText("Select a .json song file (or right-click any song in the Songs sidebar -> Diagnose & repair...) to inspect its plugin chains, compare against .bak, check logs, run isolated plugin load tests, or surgically rehabilitate broken slots.");
+            reportBox.setText(TR_ID("label:8b1bfdce", "Select a .json song file (or right-click any song in the Songs sidebar -> Diagnose & repair...) to inspect its plugin chains, compare against .bak, check logs, run isolated plugin load tests, or surgically rehabilitate broken slots."));
             updateFooterButtonStates();
         }
     }
@@ -262,8 +263,8 @@ public:
         hasValidJson = false;
 
         if (!file.existsAsFile()) {
-            fileInfoLabel.setText("File not found: " + file.getFullPathName(), juce::dontSendNotification);
-            reportBox.setText("ERROR: Selected file does not exist on disk:\n" + file.getFullPathName());
+            fileInfoLabel.setText(TR_ID("label:07bfb349", "File not found: ") + file.getFullPathName(), juce::dontSendNotification);
+            reportBox.setText(TR_ID("label:bf4b5738", "ERROR: Selected file does not exist on disk:\n") + file.getFullPathName());
             table.updateContent();
             updateFooterButtonStates();
             return;
@@ -728,10 +729,10 @@ private:
             setupBtn(disableBtn, "OFF", RepairAction::Disable);
             setupBtn(resetBtn, "RESET", RepairAction::ResetPatch);
             setupBtn(removeBtn, "REMOVE", RepairAction::Remove);
-            keepBtn.setTooltip("Keep plugin and its saved patch unchanged.");
-            disableBtn.setTooltip("Keep plugin in slot, but set enabled = false.");
-            resetBtn.setTooltip("Keep plugin in slot, but clear its saved patch blob to default.");
-            removeBtn.setTooltip("Remove this plugin from the slot (preserves slot routing, faders, scenes & CC maps).");
+            keepBtn.setTooltip(TR_ID("tooltip:9c1ab6bc", "Keep plugin and its saved patch unchanged."));
+            disableBtn.setTooltip(TR_ID("tooltip:8ea41299", "Keep plugin in slot, but set enabled = false."));
+            resetBtn.setTooltip(TR_ID("tooltip:d2583fa7", "Keep plugin in slot, but clear its saved patch blob to default."));
+            removeBtn.setTooltip(TR_ID("tooltip:898f3b79", "Remove this plugin from the slot (preserves slot routing, faders, scenes & CC maps)."));
         }
 
         void setRow(int r, RepairAction current) {

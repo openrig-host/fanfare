@@ -1,7 +1,9 @@
 #include "AppSettings.h"
 #include "FanfareSplashScreen.h"
+#include "I18n.h"
 #include "MainComponent.h"
 #include "OutOfProcessPluginScanner.h"
+#include "RigLibrary.h"
 #include "Version.h"
 #include <JuceHeader.h>
 #include <chrono>
@@ -83,6 +85,8 @@ public:
 #endif
 
     ThemeManager::getInstance().loadFromSettings();
+    Fanfare::seedEmbeddedAssets(FanfareConstants::getAppDirectory());
+    Fanfare::I18n::getInstance().initialise(commandLine);
     splashScreen = std::make_unique<Fanfare::FanfareSplashScreen>();
     splashScreen->setStage(0.16f, "Initializing stage engine...");
 

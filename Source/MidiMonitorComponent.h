@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "ControllerProfile.h"
@@ -93,14 +94,14 @@ public:
     if (armedLabelNow.isNotEmpty()) {
       g.setColour(t.midiArm);
       g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.06f));
-      g.drawText("LEARNING: " + armedLabelNow.toUpperCase(), 12, topOffset, getWidth() - 24, rowH,
+      g.drawText(TR_ID("drawtext:757f809c", "LEARNING: ") + armedLabelNow.toUpperCase(), 12, topOffset, getWidth() - 24, rowH,
                  juce::Justification::centredLeft, false);
       topOffset += rowH;
     } else if (lastCap.ccNum >= 0 &&
                juce::Time::getCurrentTime().toMilliseconds() - lastCap.timestamp < 2500) {
       g.setColour(t.foh);
       g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.06f));
-      g.drawText("BOUND: " + lastCap.label + " -> CC" + juce::String(lastCap.ccNum),
+      g.drawText(TR_ID("drawtext:9654a6b4", "BOUND: ") + lastCap.label + " -> CC" + juce::String(lastCap.ccNum),
                  12, topOffset, getWidth() - 24, rowH, juce::Justification::centredLeft, false);
       topOffset += rowH;
     }
@@ -112,7 +113,7 @@ public:
     if (displayEvents.empty() && armedLabelNow.isEmpty()) {
       g.setColour(t.textFaint);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
-      g.drawText("Waiting for MIDI input...", getLocalBounds().reduced(12),
+      g.drawText(TR_ID("drawtext:000f92ee", "Waiting for MIDI input..."), getLocalBounds().reduced(12),
                  juce::Justification::centred, false);
       return;
     }

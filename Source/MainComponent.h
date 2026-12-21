@@ -2,6 +2,7 @@
 
 #include "AssetLoader.h"
 #include "BoutiqueLookAndFeel.h"
+#include "I18n.h"
 #include "ChannelStripComponent.h"
 #include "ConfigModalOverlay.h"
 #include "EngineTuningModal.h"
@@ -227,6 +228,41 @@ private:
     bool settingsPress = false;
   } clickBtn;
   void syncClickButton();
+  void showLanguageMenu();
+  void refreshLocalizedUi();
+
+  struct LanguageSwitchButton : juce::Button {
+    LanguageSwitchButton() : juce::Button("Language") {}
+    void paintButton(juce::Graphics& g, bool highlighted, bool down) override {
+      auto b = getLocalBounds().toFloat().reduced(0.5f);
+      auto bg = ThemeManager::get(Theme::Role::raised);
+      if (down) bg = bg.brighter(0.14f);
+      else if (highlighted) bg = bg.brighter(0.08f);
+      g.setColour(bg);
+      g.fillRoundedRectangle(b, 4.0f);
+      g.setColour(ThemeManager::get(Theme::Role::border));
+      g.drawRoundedRectangle(b, 4.0f, 1.0f);
+
+      auto fg = highlighted ? ThemeManager::get(Theme::Role::text)
+                            : ThemeManager::get(Theme::Role::textDim);
+      g.setColour(fg);
+
+      // Crisp 12x12 vector globe on left
+      const float r = 5.5f;
+      const float cx = b.getX() + 12.0f;
+      const float cy = b.getCentreY();
+      g.drawEllipse(cx - r, cy - r, r * 2.0f, r * 2.0f, 1.1f);
+      g.drawEllipse(cx - r * 0.45f, cy - r, r * 0.9f, r * 2.0f, 0.9f);
+      g.drawHorizontalLine((int)std::round(cy), cx - r, cx + r);
+
+      // 2-letter ISO code on right
+      auto textArea = getLocalBounds().withTrimmedLeft(21).withTrimmedRight(3);
+      g.setFont(BoutiqueLookAndFeel::monoFont(11.0f, true));
+      g.drawFittedText(Fanfare::I18n::getInstance().getIsoBadge(), textArea,
+                       juce::Justification::centred, 1, 0.85f);
+    }
+  };
+  LanguageSwitchButton langSwitchBtn;
   juce::String latestReleaseUrl;
   juce::TextButton prevSetlistBtn{"<<"};
   juce::TextButton nextSetlistBtn{">>"};

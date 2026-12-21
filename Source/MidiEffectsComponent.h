@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "SimpleArpeggiator.h"
 #include "OctaveHarmonizer.h"
 #include "ChordMapperComponent.h"
@@ -16,7 +17,7 @@ public:
     explicit VelocityCurveGraph(RackSlot& s) : slot(s) {
         setRepaintsOnMouseActivity(true);
         setMouseCursor(juce::MouseCursor::DraggingHandCursor);
-        setTooltip("Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset.");
+        setTooltip(TR_ID("tooltip:de13e3a5", "Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset."));
     }
 
     void paint(juce::Graphics& g) override {
@@ -257,7 +258,7 @@ public:
         harmonyTargetLabel.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(harmonyTargetLabel);
 
-        harmonyTargetCombo.addItem("None (Local)", 1); // id 1 == target -1
+        harmonyTargetCombo.addItem(TR_ID("menu:da059b07", "None (Local)"), 1); // id 1 == target -1
         for (int s = 0; s < slotNames.size(); ++s) {
             if (s == ownSlotIndex)
                 continue; // never route a slot to itself
@@ -374,7 +375,7 @@ private:
             lbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        octHeader.setText("HARMONIZER & CHORD MAPPER", juce::dontSendNotification);
+        octHeader.setText(TR_ID("label:bb1e0d90", "HARMONIZER & CHORD MAPPER"), juce::dontSendNotification);
         octHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         octHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(octHeader);
@@ -418,13 +419,13 @@ private:
         }
 
         // Quick Presets dropdown
-        harmPresetCombo.addItem("Quick Presets...", 1);
-        harmPresetCombo.addItem("Africa Part 1 (Parallel 4ths)", 2);
-        harmPresetCombo.addItem("Africa Part 2 (Exact Legacy Map)", 3);
-        harmPresetCombo.addItem("Africa: Play in C Split", 7);
-        harmPresetCombo.addItem("Octave + 5th Power Stack", 4);
-        harmPresetCombo.addItem("C Major Triads (1-Finger C3-C4)", 5);
-        harmPresetCombo.addItem("A Minor 7ths (1-Finger C3-C4)", 6);
+        harmPresetCombo.addItem(TR_ID("menu:bdf9e3bd", "Quick Presets..."), 1);
+        harmPresetCombo.addItem(TR_ID("menu:db3efa8a", "Africa Part 1 (Parallel 4ths)"), 2);
+        harmPresetCombo.addItem(TR_ID("menu:39464517", "Africa Part 2 (Exact Legacy Map)"), 3);
+        harmPresetCombo.addItem(TR_ID("menu:91c00a03", "Africa: Play in C Split"), 7);
+        harmPresetCombo.addItem(TR_ID("menu:d0561788", "Octave + 5th Power Stack"), 4);
+        harmPresetCombo.addItem(TR_ID("menu:e845136c", "C Major Triads (1-Finger C3-C4)"), 5);
+        harmPresetCombo.addItem(TR_ID("menu:b2b1cf3c", "A Minor 7ths (1-Finger C3-C4)"), 6);
         harmPresetCombo.setSelectedId(1, juce::dontSendNotification);
         harmPresetCombo.onChange = [this] {
             const int id = harmPresetCombo.getSelectedId();
@@ -497,20 +498,20 @@ private:
 
         auto populateVoiceCombo = [](juce::ComboBox& cb) {
             cb.addItem("Off", 1);
-            cb.addItem("3rd below (in key)", 2);
-            cb.addItem("4th below (in key)", 3);
-            cb.addItem("5th below (in key)", 4);
-            cb.addItem("6th below (in key)", 5);
-            cb.addItem("3rd above (in key)", 6);
-            cb.addItem("4th above (in key)", 7);
-            cb.addItem("5th above (in key)", 8);
-            cb.addItem("6th above (in key)", 9);
-            cb.addItem("Fixed -5 st (4th below)", 10);
-            cb.addItem("Fixed -7 st (5th below)", 11);
-            cb.addItem("Fixed -12 st (Octave down)", 12);
-            cb.addItem("Fixed +5 st (4th above)", 13);
-            cb.addItem("Fixed +7 st (5th above)", 14);
-            cb.addItem("Fixed +12 st (Octave up)", 15);
+            cb.addItem(TR_ID("menu:f353dbf5", "3rd below (in key)"), 2);
+            cb.addItem(TR_ID("menu:1d2fae60", "4th below (in key)"), 3);
+            cb.addItem(TR_ID("menu:b64f22b8", "5th below (in key)"), 4);
+            cb.addItem(TR_ID("menu:523a72f9", "6th below (in key)"), 5);
+            cb.addItem(TR_ID("menu:ec798b16", "3rd above (in key)"), 6);
+            cb.addItem(TR_ID("menu:81b24a4d", "4th above (in key)"), 7);
+            cb.addItem(TR_ID("menu:a3ee923d", "5th above (in key)"), 8);
+            cb.addItem(TR_ID("menu:07b4afcb", "6th above (in key)"), 9);
+            cb.addItem(TR_ID("menu:374fcfc0", "Fixed -5 st (4th below)"), 10);
+            cb.addItem(TR_ID("menu:3794202a", "Fixed -7 st (5th below)"), 11);
+            cb.addItem(TR_ID("menu:6542d825", "Fixed -12 st (Octave down)"), 12);
+            cb.addItem(TR_ID("menu:07d362ba", "Fixed +5 st (4th above)"), 13);
+            cb.addItem(TR_ID("menu:dcb9a86c", "Fixed +7 st (5th above)"), 14);
+            cb.addItem(TR_ID("menu:374b371e", "Fixed +12 st (Octave up)"), 15);
         };
         styleLabel(voice1Label, "VOICE 1"); addAndMakeVisible(voice1Label);
         populateVoiceCombo(voice1Combo);
@@ -530,9 +531,9 @@ private:
         };
         addAndMakeVisible(voice2Combo);
 
-        muteOrigBtn.setButtonText("MUTE ORIGINAL");
+        muteOrigBtn.setButtonText(TR_ID("button:928c9a23", "MUTE ORIGINAL"));
         muteOrigBtn.setClickingTogglesState(true);
-        muteOrigBtn.setTooltip("Play only the generated harmony note(s), muting the note you press.");
+        muteOrigBtn.setTooltip(TR_ID("tooltip:c9fe3fc1", "Play only the generated harmony note(s), muting the note you press."));
         muteOrigBtn.onClick = [this] {
             bool m = muteOrigBtn.getToggleState();
             harmonizer.muteOriginal.store(m);
@@ -543,8 +544,8 @@ private:
         };
         addAndMakeVisible(muteOrigBtn);
 
-        copyToChordBtn.setButtonText("CUSTOMIZE PER KEY...");
-        copyToChordBtn.setTooltip("Copies this scale harmony into the Chord Trigger map so you can tweak individual keys.");
+        copyToChordBtn.setButtonText(TR_ID("button:8e1ddf1b", "CUSTOMIZE PER KEY..."));
+        copyToChordBtn.setTooltip(TR_ID("tooltip:aa4d44c6", "Copies this scale harmony into the Chord Trigger map so you can tweak individual keys."));
         Fanfare::setButtonRole(copyToChordBtn, Fanfare::ButtonRole::Standard);
         copyToChordBtn.onClick = [this] {
             harmonizer.copyScaleHarmonyToChordMap(36, 84);
@@ -556,8 +557,8 @@ private:
         addAndMakeVisible(copyToChordBtn);
 
         // --- Mode 2: Chord Trigger controls ---
-        openChordMapperBtn.setButtonText("OPEN CHORD MAPPER...");
-        openChordMapperBtn.setTooltip("Open the visual keyboard to record chords by playing them on your MIDI keyboard.");
+        openChordMapperBtn.setButtonText(TR_ID("button:99b03e26", "OPEN CHORD MAPPER..."));
+        openChordMapperBtn.setTooltip(TR_ID("tooltip:40e57348", "Open the visual keyboard to record chords by playing them on your MIDI keyboard."));
         Fanfare::setButtonRole(openChordMapperBtn, Fanfare::ButtonRole::Primary);
         openChordMapperBtn.onClick = [this] {
             Fanfare::showChordMapperWindow(harmonizer, slotRef.getName(), [this] { syncHarmModeUI(); });
@@ -565,7 +566,7 @@ private:
         addAndMakeVisible(openChordMapperBtn);
 
         quickImportRpcBtn.setButtonText("IMPORT RIPCHORD (.rpc)");
-        quickImportRpcBtn.setTooltip("Import a standard Ripchord (.rpc) chord pack file.");
+        quickImportRpcBtn.setTooltip(TR_ID("tooltip:5f318013", "Import a standard Ripchord (.rpc) chord pack file."));
         Fanfare::setButtonRole(quickImportRpcBtn, Fanfare::ButtonRole::Standard);
         quickImportRpcBtn.onClick = [this] {
             rpcChooser = std::make_unique<juce::FileChooser>(
@@ -595,7 +596,7 @@ private:
 
         syncHarmModeUI();
 
-        velHeader.setText("VELOCITY CURVE & MIDI FILTERS", juce::dontSendNotification);
+        velHeader.setText(TR_ID("label:a1fe423f", "VELOCITY CURVE & MIDI FILTERS"), juce::dontSendNotification);
         velHeader.setFont(juce::FontOptions("Barlow Condensed", 12.5f, juce::Font::bold));
         velHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         addAndMakeVisible(velHeader);
@@ -719,11 +720,11 @@ private:
         if (m == OctaveHarmonizer::ModeOctaver) {
             const int legacyAfrica = harmonizer.africaMode.load();
             if (legacyAfrica > 0) {
-                octInfo.setText("Legacy Africa Mode " + juce::String(legacyAfrica)
+                octInfo.setText(TR_ID("label:6a94cdf9", "Legacy Africa Mode ") + juce::String(legacyAfrica)
                                 + " active from saved song. Switch to Scale Harmony for editable keys & intervals.",
                                 juce::dontSendNotification);
             } else {
-                octInfo.setText("Layers octave notes above or below what you play.\nReference-counted so notes never stick.",
+                octInfo.setText(TR_ID("label:befa0a75", "Layers octave notes above or below what you play.\nReference-counted so notes never stick."),
                                 juce::dontSendNotification);
             }
         } else if (m == OctaveHarmonizer::ModeScaleHarmony) {
@@ -739,7 +740,7 @@ private:
             if (h1 >= 0) added.add(OctaveHarmonizer::noteName(h1));
             if (h2 >= 0 && h2 != h1) added.add(OctaveHarmonizer::noteName(h2));
             if (added.isEmpty()) {
-                octInfo.setText("Pick Voice 1 or Voice 2 above to add automatic in-key harmony.",
+                octInfo.setText(TR_ID("label:6213084b", "Pick Voice 1 or Voice 2 above to add automatic in-key harmony."),
                                 juce::dontSendNotification);
             } else {
                 octInfo.setText(juce::String(lastN >= 0 ? "Live: " : "Example: ")
@@ -751,7 +752,7 @@ private:
         } else {
             const int cnt = harmonizer.getMappedTriggerCount();
             if (cnt == 0) {
-                octInfo.setText("Press 1 key to play a full chord.\nClick 'Open Chord Mapper' to record chords by playing your keyboard.",
+                octInfo.setText(TR_ID("label:104bdce8", "Press 1 key to play a full chord.\nClick 'Open Chord Mapper' to record chords by playing your keyboard."),
                                 juce::dontSendNotification);
             } else {
                 octInfo.setText(juce::String(cnt) + " trigger key" + (cnt == 1 ? "" : "s")

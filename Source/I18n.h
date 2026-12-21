@@ -1,0 +1,272 @@
+#pragma once
+
+#include <JuceHeader.h>
+#include "AppSettings.h"
+#include "FanfareConstants.h"
+#include <unordered_map>
+#include <vector>
+
+namespace Fanfare {
+
+struct LanguageInfo {
+    const char* code;
+    const char* nativeName;
+    bool isCjk;
+};
+
+/**
+    Message-thread localization service for Fanfare.
+    - Loads UTF-8 JSON catalogs from `<appDir>/i18n/<lang>.json` (seeded from
+      BundledAssetsData.h; users can edit or drop overrides there live).
+    - Lookup by stable ID (`trId`) or English source (`tr`), silently falling
+      back to English if missing or empty.
+    - Never allocate or call from the audio thread.
+*/
+class I18n : public juce::ChangeBroadcaster {
+public:
+    static I18n& getInstance() {
+        static I18n instance;
+        return instance;
+    }
+
+    static const std::vector<LanguageInfo>& supportedLanguages() {
+        static const std::vector<LanguageInfo> langs = {
+            { "en", "English",           false },
+            { "de", "Deutsch",           false },
+            { "el", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC", false },
+            { "es", "Espa\xC3\xB1ol",    false },
+            { "fr", "Fran\xC3\xA7" "ais", false },
+            { "hu", "Magyar",            false },
+            { "it", "Italiano",          false },
+            { "ja", "\xE6\x97\xA5\xE6\x9C\xAC\xE8\xAA\x9E", true },
+            { "ko", "\xED\x95\x9C\xEA\xB5\xAD\xEC\x96\xB4", true },
+            { "nl", "Nederlands",        false },
+            { "pl", "Polski",            false },
+            { "pt", "Portugu\xC3\xAAs",  false },
+            { "zh", "\xE4\xB8\xAD\xE6\x96\x87", true },
+        };
+        return langs;
+    }
+
+    static bool isSupportedCode(const juce::String& code) {
+        const auto c = code.trim().toLowerCase();
+        for (const auto& l : supportedLanguages())
+            if (c == l.code)
+                return true;
+        return false;
+    }
+
+    static juce::String parseCliLangOverride(const juce::String& commandLine) {
+        auto tokens = juce::StringArray::fromTokens(commandLine, true);
+        for (int i = 0; i < tokens.size(); ++i) {
+            auto t = tokens[i].unquoted();
+            if (t.startsWithIgnoreCase("--lang="))
+                return t.fromFirstOccurrenceOf("=", false, false).trim().toLowerCase();
+            if (t.equalsIgnoreCase("--lang") && i + 1 < tokens.size())
+                return tokens[i + 1].unquoted().trim().toLowerCase();
+        }
+        return {};
+    }
+
+    void initialise(const juce::String& commandLine = {}) {
+        const auto cli = parseCliLangOverride(commandLine);
+        if (cli.isNotEmpty() && isSupportedCode(cli)) {
+            setLanguage(cli, false);
+            return;
+        }
+
+        const auto saved = AppSettings::getInstance().getString("uiLanguage", {}).trim().toLowerCase();
+        if (saved.isNotEmpty() && isSupportedCode(saved)) {
+            setLanguage(saved, false);
+            return;
+        }
+
+        // First-launch OS locale detection
+        auto sysLang = juce::SystemStats::getUserLanguage().trim().toLowerCase();
+        if (sysLang.containsChar('-'))
+            sysLang = sysLang.upToFirstOccurrenceOf("-", false, false);
+        if (sysLang.containsChar('_'))
+            sysLang = sysLang.upToFirstOccurrenceOf("_", false, false);
+
+        if (isSupportedCode(sysLang))
+            setLanguage(sysLang, false);
+        else
+            setLanguage("en", false);
+    }
+
+    bool setLanguage(const juce::String& code, bool persist = true) {
+        const auto norm = code.trim().toLowerCase();
+        const auto target = isSupportedCode(norm) ? norm : juce::String("en");
+
+        byId.clear();
+        byEn.clear();
+        activeLang = target;
+        cjkActive = false;
+
+        for (const auto& l : supportedLanguages()) {
+            if (target == l.code) {
+                cjkActive = l.isCjk;
+                break;
+            }
+        }
+
+        bool loaded = true;
+        if (target != "en") {
+            loaded = loadCatalogForLanguage(target);
+            if (!loaded) {
+                activeLang = "en";
+                cjkActive = false;
+            }
+        }
+
+        if (persist)
+            AppSettings::getInstance().setString("uiLanguage", activeLang);
+
+        sendChangeMessage();
+        return loaded;
+    }
+
+    bool loadCatalogFromJsonText(const juce::String& jsonText) {
+        auto parsed = juce::JSON::parse(jsonText);
+        if (!parsed.isObject())
+            return false;
+        auto* root = parsed.getDynamicObject();
+        if (!root)
+            return false;
+
+        byId.clear();
+        byEn.clear();
+
+        if (auto* idObj = root->getProperty("byId").getDynamicObject()) {
+            for (const auto& prop : idObj->getProperties()) {
+                const auto val = prop.value.toString();
+                if (val.isNotEmpty())
+                    byId[prop.name.toString().toStdString()] = val;
+            }
+        }
+        if (auto* enObj = root->getProperty("byEn").getDynamicObject()) {
+            for (const auto& prop : enObj->getProperties()) {
+                const auto val = prop.value.toString();
+                if (val.isNotEmpty())
+                    byEn[prop.name.toString().toStdString()] = val;
+            }
+        }
+        return !byId.empty() || !byEn.empty();
+    }
+
+    juce::String getLanguage() const { return activeLang; }
+    juce::String getIsoBadge() const { return activeLang.toUpperCase(); }
+    bool isCjkActive() const { return cjkActive; }
+    size_t getLoadedIdCount() const { return byId.size(); }
+
+    juce::String getPreferredCjkFontName() const {
+#if JUCE_MAC
+        if (activeLang == "ja") return "Hiragino Sans";
+        if (activeLang == "ko") return "Apple SD Gothic Neo";
+        if (activeLang == "zh") return "PingFang SC";
+#elif JUCE_WINDOWS
+        if (activeLang == "ja") return "Yu Gothic UI";
+        if (activeLang == "ko") return "Malgun Gothic";
+        if (activeLang == "zh") return "Microsoft YaHei UI";
+#else
+        if (activeLang == "ja") return "Noto Sans CJK JP";
+        if (activeLang == "ko") return "Noto Sans CJK KR";
+        if (activeLang == "zh") return "Noto Sans CJK SC";
+#endif
+        return {};
+    }
+
+    juce::String tr(const char* enUtf8) const {
+        if (!enUtf8 || !*enUtf8)
+            return {};
+        if (activeLang == "en" || byEn.empty())
+            return juce::String::fromUTF8(enUtf8);
+        auto it = byEn.find(enUtf8);
+        if (it != byEn.end() && it->second.isNotEmpty())
+            return it->second;
+        return juce::String::fromUTF8(enUtf8);
+    }
+
+    juce::String tr(const juce::String& en) const {
+        if (en.isEmpty() || activeLang == "en" || byEn.empty())
+            return en;
+        auto it = byEn.find(en.toStdString());
+        if (it != byEn.end() && it->second.isNotEmpty())
+            return it->second;
+        return en;
+    }
+
+    juce::String trId(const char* id, const char* enFallbackUtf8) const {
+        if (activeLang == "en")
+            return enFallbackUtf8 ? juce::String::fromUTF8(enFallbackUtf8) : juce::String();
+        if (id && *id && !byId.empty()) {
+            auto it = byId.find(id);
+            if (it != byId.end() && it->second.isNotEmpty())
+                return it->second;
+        }
+        return tr(enFallbackUtf8);
+    }
+
+    // Optional external override directory for tests or custom installations
+    void setSearchDirectoryOverride(const juce::File& dir) {
+        searchDirOverride = dir;
+    }
+
+private:
+    I18n() = default;
+
+    bool loadCatalogForLanguage(const juce::String& lang) {
+        const juce::String fileName = lang + ".json";
+        std::vector<juce::File> candidates;
+        if (searchDirOverride.isDirectory())
+            candidates.push_back(searchDirOverride.getChildFile(fileName));
+
+        // 1. User AppData override / seeded location
+        candidates.push_back(FanfareConstants::getAppDirectory().getChildFile("i18n").getChildFile(fileName));
+
+        // 2. Next to executable (portable / dev builds)
+        auto exeDir = juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory();
+        candidates.push_back(exeDir.getChildFile("i18n").getChildFile(fileName));
+        candidates.push_back(exeDir.getParentDirectory().getChildFile("Resources").getChildFile("i18n").getChildFile(fileName));
+
+        // 3. Current working directory (CI / repo root)
+        candidates.push_back(juce::File::getCurrentWorkingDirectory().getChildFile("i18n").getChildFile(fileName));
+
+        for (const auto& f : candidates) {
+            if (f.existsAsFile()) {
+                juce::MemoryBlock mb;
+                if (f.loadFileAsData(mb) && mb.getSize() > 0) {
+                    const auto text = juce::String::fromUTF8(static_cast<const char*>(mb.getData()),
+                                                             static_cast<int>(mb.getSize()));
+                    if (loadCatalogFromJsonText(text))
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    juce::String activeLang { "en" };
+    bool cjkActive = false;
+    juce::File searchDirOverride;
+    std::unordered_map<std::string, juce::String> byId;
+    std::unordered_map<std::string, juce::String> byEn;
+};
+
+inline juce::String TR(const char* enUtf8) {
+    return I18n::getInstance().tr(enUtf8);
+}
+
+inline juce::String TR(const juce::String& en) {
+    return I18n::getInstance().tr(en);
+}
+
+inline juce::String TR_ID(const char* id, const char* enUtf8) {
+    return I18n::getInstance().trId(id, enUtf8);
+}
+
+} // namespace Fanfare
+
+// Short global helpers for UI call sites
+using Fanfare::TR;
+using Fanfare::TR_ID;

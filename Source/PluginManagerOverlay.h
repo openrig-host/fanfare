@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
@@ -31,18 +32,18 @@ public:
         setWantsKeyboardFocus(true);
 
         // Header actions
-        quickScanBtn.setButtonText("Quick Scan");
+        quickScanBtn.setButtonText(TR_ID("button:0c4748bb", "Quick Scan"));
         setButtonRole(quickScanBtn, ButtonRole::Primary);
-        quickScanBtn.setTooltip("Scan only newly added plugins, skipping already-registered ones.");
+        quickScanBtn.setTooltip(TR_ID("tooltip:23af7c88", "Scan only newly added plugins, skipping already-registered ones."));
         quickScanBtn.onClick = [this] {
             if (onScan)
                 onScan(true);
         };
         addAndMakeVisible(quickScanBtn);
 
-        rescanBtn.setButtonText("Rescan Now");
+        rescanBtn.setButtonText(TR_ID("button:8a0987c6", "Rescan Now"));
         setButtonRole(rescanBtn, ButtonRole::Standard);
-        rescanBtn.setTooltip("Full rescan of all plugin folders.");
+        rescanBtn.setTooltip(TR_ID("tooltip:b20190a1", "Full rescan of all plugin folders."));
         rescanBtn.onClick = [this] {
             if (onScan)
                 onScan(false);
@@ -55,7 +56,7 @@ public:
         addAndMakeVisible(closeBtn);
 
         // Folder controls
-        addFolderBtn.setButtonText("+ Add Folder...");
+        addFolderBtn.setButtonText(TR_ID("button:0fcf1154", "+ Add Folder..."));
         setButtonRole(addFolderBtn, ButtonRole::Standard);
         addFolderBtn.onClick = [this] { browseAndAddFolder(); };
         addAndMakeVisible(addFolderBtn);
@@ -77,9 +78,9 @@ public:
         searchBox.onTextChange = [this] { rebuildPluginRows(); };
         addAndMakeVisible(searchBox);
 
-        filterAllBtn.setButtonText("All");
-        filterEnabledBtn.setButtonText("Enabled");
-        filterDisabledBtn.setButtonText("Disabled");
+        filterAllBtn.setButtonText(TR_ID("button:6578b8eb", "All"));
+        filterEnabledBtn.setButtonText(TR_ID("button:6c765ceb", "Enabled"));
+        filterDisabledBtn.setButtonText(TR_ID("button:005b28b7", "Disabled"));
         for (auto* b : {&filterAllBtn, &filterEnabledBtn, &filterDisabledBtn}) {
             setButtonRole(*b, ButtonRole::Subtle);
             addAndMakeVisible(b);
@@ -88,8 +89,8 @@ public:
         filterEnabledBtn.onClick = [this] { setFilterMode(FilterMode::Enabled); };
         filterDisabledBtn.onClick = [this] { setFilterMode(FilterMode::Disabled); };
 
-        enableAllBtn.setButtonText("Enable All");
-        disableAllBtn.setButtonText("Disable All");
+        enableAllBtn.setButtonText(TR_ID("button:b9898b92", "Enable All"));
+        disableAllBtn.setButtonText(TR_ID("button:98eae383", "Disable All"));
         setButtonRole(enableAllBtn, ButtonRole::Standard);
         setButtonRole(disableAllBtn, ButtonRole::Subtle);
         enableAllBtn.onClick = [this] {
@@ -152,7 +153,7 @@ public:
 
         g.setColour(t.text);
         g.setFont(BoutiqueLookAndFeel::condensedFont(16.0f, 0.08f));
-        g.drawText("PLUGIN MANAGER", padX, topY, 220, 22, juce::Justification::centredLeft, false);
+        g.drawText(TR_ID("drawtext:8408a456", "PLUGIN MANAGER"), padX, topY, 220, 22, juce::Justification::centredLeft, false);
 
         // Enabled / Total summary badge
         const int total = engine.getNumAvailablePlugins();
@@ -174,7 +175,7 @@ public:
         // Section labels & recessed wells
         g.setColour(t.textDim);
         g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.08f));
-        g.drawText("SCAN FOLDERS (VST3 / VST2 / CLAP / LV2)", folderWellBounds.getX(), folderWellBounds.getY() - 18,
+        g.drawText(TR_ID("drawtext:3e73af01", "SCAN FOLDERS (VST3 / VST2 / CLAP / LV2)"), folderWellBounds.getX(), folderWellBounds.getY() - 18,
                    260, 16, juce::Justification::centredLeft, false);
 
         g.setColour(t.sunken);
@@ -382,7 +383,7 @@ private:
                 g.setColour(t.danger);
                 g.drawRoundedRectangle(qRect.toFloat().reduced(0.5f), 3.0f, 1.0f);
                 g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, true));
-                g.drawText("QUARANTINED", qRect, juce::Justification::centred, false);
+                g.drawText(TR_ID("drawtext:a3da23cd", "QUARANTINED"), qRect, juce::Justification::centred, false);
                 rightEdge = qRect.getX();
             } else {
                 // Manufacturer column (compact in 2-col layout)

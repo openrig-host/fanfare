@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../I18n.h"
 #include <array>
 #include <cmath>
 #include <functional>
@@ -375,14 +376,14 @@ private:
                           formatParamValue(d, synth.getParam(paramIdx), true) +
                           ")");
     if (d.kind == KindContinuous)
-      menu.addItem(1, "Enter Exact Value...");
+      menu.addItem(1, TR_ID("menu:c408999b", "Enter Exact Value..."));
     menu.addItem(2, "Reset to Default (" + formatParamValue(d, d.def, true) +
                         ")");
     menu.addSeparator();
     menu.addItem(3, armedHere ? "Cancel MIDI Learn" : "MIDI Learn CC...", true,
                  armedHere);
     if (currentCC >= 0)
-      menu.addItem(4, "Clear CC Mapping (CC " + juce::String(currentCC) + ")");
+      menu.addItem(4, TR_ID("menu:93dc4fbe", "Clear CC Mapping (CC ") + juce::String(currentCC) + ")");
     if (defaultCC >= 0 && currentCC != defaultCC)
       menu.addItem(5, "Restore Default CC (CC " + juce::String(defaultCC) + ")");
 
@@ -609,7 +610,7 @@ private:
 
     if (!anyUserPresets) {
       juce::PopupMenu emptyUserMenu;
-      emptyUserMenu.addItem(99999, "No user presets saved yet (click SAVE)",
+      emptyUserMenu.addItem(99999, TR_ID("menu:c517a123", "No user presets saved yet (click SAVE)"),
                             false, false);
       mainMenu.addSeparator();
       mainMenu.addSubMenu("User Presets", emptyUserMenu);

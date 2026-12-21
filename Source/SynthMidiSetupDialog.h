@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "RackSlot.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -31,7 +32,7 @@ public:
         onClose(std::move(closeCb)) {
 
     // --- Card 1: Note Range & Splits ---
-    openNoteRangeBtn.setButtonText("OPEN NOTE RANGE DIALOG...");
+    openNoteRangeBtn.setButtonText(TR_ID("button:f4668873", "OPEN NOTE RANGE DIALOG..."));
     Fanfare::setButtonRole(openNoteRangeBtn, Fanfare::ButtonRole::Primary);
     openNoteRangeBtn.onClick = [this] {
       auto cb = onOpenNoteRange;
@@ -42,7 +43,7 @@ public:
     addAndMakeVisible(openNoteRangeBtn);
 
     // --- Card 2: CC Assignments ---
-    openCCBtn.setButtonText("OPEN CC ASSIGNMENTS...");
+    openCCBtn.setButtonText(TR_ID("button:48d5cbeb", "OPEN CC ASSIGNMENTS..."));
     Fanfare::setButtonRole(openCCBtn, Fanfare::ButtonRole::Standard);
     openCCBtn.onClick = [this] {
       auto cb = onOpenCCDialog;
@@ -53,7 +54,7 @@ public:
     addAndMakeVisible(openCCBtn);
 
     // --- Card 3: MIDI Transformer / Arpeggiator ---
-    openMidiFxBtn.setButtonText("OPEN MIDI TRANSFORMER...");
+    openMidiFxBtn.setButtonText(TR_ID("button:ac31172c", "OPEN MIDI TRANSFORMER..."));
     Fanfare::setButtonRole(openMidiFxBtn, Fanfare::ButtonRole::Standard);
     openMidiFxBtn.onClick = [this] {
       auto cb = onOpenMidiEffects;
@@ -115,7 +116,7 @@ public:
     // Title
     g.setColour(ThemeManager::get(Theme::Role::accent));
     g.setFont(BoutiqueLookAndFeel::condensedFont(15.0f, 0.05f));
-    g.drawText("MIDI ROUTING & CONTROLS", 14, 2, 240, 18, juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:1731ebbf", "MIDI ROUTING & CONTROLS"), 14, 2, 240, 18, juce::Justification::centredLeft);
 
     // Subtitle
     const juce::String synthName =
@@ -189,12 +190,12 @@ private:
     // Title
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(13.5f, 0.05f));
-    g.drawText("KEYBOARD NOTE RANGES & SPLITS", textR.removeFromTop(18.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:0fdefc29", "KEYBOARD NOTE RANGES & SPLITS"), textR.removeFromTop(18.0f), juce::Justification::centredLeft);
 
     // Description
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
-    g.drawText("Independent key ranges & splits for all 4 rack sockets.", textR.removeFromTop(16.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:afe87a7f", "Independent key ranges & splits for all 4 rack sockets."), textR.removeFromTop(16.0f), juce::Justification::centredLeft);
 
     // Live Readout per socket
     textR.removeFromTop(2.0f);
@@ -237,12 +238,12 @@ private:
     // Title
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(13.5f, 0.05f));
-    g.drawText("MIDI CC ASSIGNMENTS & LEARN", textR.removeFromTop(18.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:47b0cade", "MIDI CC ASSIGNMENTS & LEARN"), textR.removeFromTop(18.0f), juce::Justification::centredLeft);
 
     // Description
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
-    g.drawText("Map hardware faders & knobs with Learn & filtering.", textR.removeFromTop(16.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:6d7f9c82", "Map hardware faders & knobs with Learn & filtering."), textR.removeFromTop(16.0f), juce::Justification::centredLeft);
 
     // Readout
     textR.removeFromTop(4.0f);
@@ -258,8 +259,8 @@ private:
     juce::String iemStr = iem >= 0 ? ("CC " + juce::String(iem)) : "Unmapped";
     juce::String muteStr = mute >= 0 ? ("CC " + juce::String(mute)) : "Unmapped";
 
-    g.drawText("FOH Vol: " + fohStr + "  |  IEM Vol: " + iemStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
-    g.drawText("Mute: " + muteStr + "  |  Params: " + juce::String((int)mappings.size()) + " mapped",
+    g.drawText(TR_ID("drawtext:9d8032d7", "FOH Vol: ") + fohStr + "  |  IEM Vol: " + iemStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:ff38721b", "Mute: ") + muteStr + "  |  Params: " + juce::String((int)mappings.size()) + " mapped",
                textR.removeFromTop(14.0f), juce::Justification::centredLeft);
   }
 
@@ -279,12 +280,12 @@ private:
     // Title
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(13.5f, 0.05f));
-    g.drawText("MIDI TRANSFORMER & ARPEGGIATOR", textR.removeFromTop(18.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:dca307c7", "MIDI TRANSFORMER & ARPEGGIATOR"), textR.removeFromTop(18.0f), juce::Justification::centredLeft);
 
     // Description
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
-    g.drawText("Pattern arpeggiator, chord harmonizer & transposition.", textR.removeFromTop(16.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:c50a2769", "Pattern arpeggiator, chord harmonizer & transposition."), textR.removeFromTop(16.0f), juce::Justification::centredLeft);
 
     // Readout
     textR.removeFromTop(4.0f);
@@ -299,8 +300,8 @@ private:
     const juce::String trspStr = transpose != 0 ? (juce::String(transpose) + " semis") : "0 (No Trsp)";
     const juce::String harmStr = harmOn ? "ACTIVE" : "Bypassed";
 
-    g.drawText("Arp: " + arpStr + "  |  Harmonizer: " + harmStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
-    g.drawText("Transpose: " + trspStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:dbf6e678", "Arp: ") + arpStr + "  |  Harmonizer: " + harmStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:4e8ab335", "Transpose: ") + trspStr, textR.removeFromTop(14.0f), juce::Justification::centredLeft);
   }
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SynthMidiSetupDialog)

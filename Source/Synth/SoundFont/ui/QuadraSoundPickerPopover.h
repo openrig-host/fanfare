@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <algorithm>
 #include <cstdint>
 #include <functional>
@@ -145,7 +146,7 @@ public:
         };
         addAndMakeVisible(searchBox);
 
-        diskBtn.setButtonText("Load .SF2 / .SFZ...");
+        diskBtn.setButtonText(TR_ID("button:18f7daa3", "Load .SF2 / .SFZ..."));
         diskBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF1F2732));
         diskBtn.onClick = [this] {
             if (callbacks.onLoadFromDisk)
@@ -155,7 +156,7 @@ public:
         };
         addAndMakeVisible(diskBtn);
 
-        downloadBtn.setButtonText("Download Packs...");
+        downloadBtn.setButtonText(TR_ID("button:0bf8905d", "Download Packs..."));
         downloadBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFFB35300));
         downloadBtn.onClick = [this] {
             if (callbacks.onDownloadPacks)
@@ -211,7 +212,7 @@ public:
 
         g.setColour(ThemeManager::get(Theme::Role::textDim));
         g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
-        g.drawText("Click any preset to audition live  |  X removes unused packs",
+        g.drawText(TR_ID("drawtext:7a7bf359", "Click any preset to audition live  |  X removes unused packs"),
                    hdr, juce::Justification::centredRight, false);
 
         // Column divider
@@ -795,7 +796,7 @@ private:
                         if (!installed) {
                             g.setColour(ThemeManager::get(Theme::Role::textDim).withAlpha(0.65f));
                             g.setFont(BoutiqueLookAndFeel::monoFont(8.0f));
-                            g.drawText("GET PACK", inner.removeFromRight(48),
+                            g.drawText(TR_ID("drawtext:596e5dc3", "GET PACK"), inner.removeFromRight(48),
                                        juce::Justification::centredRight, false);
                         }
 
@@ -809,7 +810,7 @@ private:
                 if (!any) {
                     g.setColour(ThemeManager::get(Theme::Role::textDim));
                     g.setFont(BoutiqueLookAndFeel::uiFont(12.0f));
-                    g.drawText("No curated presets match.", getLocalBounds().reduced(12),
+                    g.drawText(TR_ID("drawtext:3b156d01", "No curated presets match."), getLocalBounds().reduced(12),
                                juce::Justification::centred, false);
                 }
                 return;
@@ -819,7 +820,7 @@ private:
             if (n == 0) {
                 g.setColour(ThemeManager::get(Theme::Role::textDim));
                 g.setFont(BoutiqueLookAndFeel::uiFont(12.0f));
-                g.drawText("No presets match.", getLocalBounds().reduced(12),
+                g.drawText(TR_ID("drawtext:28e7b73f", "No presets match."), getLocalBounds().reduced(12),
                            juce::Justification::centred, false);
                 return;
             }

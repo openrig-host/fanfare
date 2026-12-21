@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "HelpLauncher.h"
@@ -46,7 +47,7 @@ public:
         setupControls();
         refreshUIFromSettings();
 
-        applyBtn.setButtonText("APPLY & SAVE SETTINGS");
+        applyBtn.setButtonText(TR_ID("button:551cb94a", "APPLY & SAVE SETTINGS"));
         Fanfare::setButtonRole(applyBtn, Fanfare::ButtonRole::Primary);
         applyBtn.onClick = [this] {
             readSettingsFromUI();
@@ -106,7 +107,7 @@ private:
 
         // Section 0: AC Power Supply Advisory
         contentComp.addAndMakeVisible(acWarningTitleLabel);
-        acWarningTitleLabel.setText("STAGE ADVISORY: ALWAYS RUN ON AC POWER SUPPLY", juce::dontSendNotification);
+        acWarningTitleLabel.setText(TR_ID("label:3b176629", "STAGE ADVISORY: ALWAYS RUN ON AC POWER SUPPLY"), juce::dontSendNotification);
         acWarningTitleLabel.setFont(BoutiqueLookAndFeel::condensedFont(13.5f, 0.06f));
         acWarningTitleLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
 
@@ -118,16 +119,16 @@ private:
 
         // Section 1: CPU Core Assignment
         contentComp.addAndMakeVisible(coreSectionLabel);
-        coreSectionLabel.setText("1. CPU CORE ASSIGNMENT (HYBRID INTEL / AMD LAPTOPS)", juce::dontSendNotification);
+        coreSectionLabel.setText(TR_ID("label:ad7a3289", "1. CPU CORE ASSIGNMENT (HYBRID INTEL / AMD LAPTOPS)"), juce::dontSendNotification);
         coreSectionLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.06f));
         coreSectionLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
 
         setupRadioGroup(pCoresOnlyBtn, 101);
-        pCoresOnlyBtn.setButtonText("Auto: Fast Performance Cores Only (Recommended)");
+        pCoresOnlyBtn.setButtonText(TR_ID("button:60121785", "Auto: Fast Performance Cores Only (Recommended)"));
         contentComp.addAndMakeVisible(pCoresOnlyBtn);
 
         setupRadioGroup(allCoresBtn, 101);
-        allCoresBtn.setButtonText("Use All Cores (Desktop Workstations / Uniform CPUs)");
+        allCoresBtn.setButtonText(TR_ID("button:cfb8813d", "Use All Cores (Desktop Workstations / Uniform CPUs)"));
         contentComp.addAndMakeVisible(allCoresBtn);
 
         coreHelpLabel.setText(
@@ -142,11 +143,11 @@ private:
 
         // Section 2: Shelter CPU 0
         contentComp.addAndMakeVisible(shelterSectionLabel);
-        shelterSectionLabel.setText("2. SHELTER CPU 0 (HARDWARE INTERRUPT SHIELD)", juce::dontSendNotification);
+        shelterSectionLabel.setText(TR_ID("label:b3f57ee2", "2. SHELTER CPU 0 (HARDWARE INTERRUPT SHIELD)"), juce::dontSendNotification);
         shelterSectionLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.06f));
         shelterSectionLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
 
-        shelterToggle.setButtonText("Shelter CPU 0 (Shield audio from Wi-Fi & USB driver spikes - Recommended)");
+        shelterToggle.setButtonText(TR_ID("button:5f1a2c77", "Shelter CPU 0 (Shield audio from Wi-Fi & USB driver spikes - Recommended)"));
         shelterToggle.setColour(juce::ToggleButton::textColourId, ThemeManager::get(Theme::Role::text));
         shelterToggle.setColour(juce::ToggleButton::tickColourId, ThemeManager::get(Theme::Role::accent));
         contentComp.addAndMakeVisible(shelterToggle);
@@ -161,11 +162,11 @@ private:
 
         // Section 3: Windows Power Throttling
         contentComp.addAndMakeVisible(powerSectionLabel);
-        powerSectionLabel.setText("3. WINDOWS 11 POWER THROTTLING (EcoQoS)", juce::dontSendNotification);
+        powerSectionLabel.setText(TR_ID("label:3dc575c0", "3. WINDOWS 11 POWER THROTTLING (EcoQoS)"), juce::dontSendNotification);
         powerSectionLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.06f));
         powerSectionLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
 
-        powerThrottlingToggle.setButtonText("Prevent Windows 11 Power Throttling (HighQoS Unlocked - Recommended)");
+        powerThrottlingToggle.setButtonText(TR_ID("button:9f0444e6", "Prevent Windows 11 Power Throttling (HighQoS Unlocked - Recommended)"));
         powerThrottlingToggle.setColour(juce::ToggleButton::textColourId, ThemeManager::get(Theme::Role::text));
         powerThrottlingToggle.setColour(juce::ToggleButton::tickColourId, ThemeManager::get(Theme::Role::accent));
         contentComp.addAndMakeVisible(powerThrottlingToggle);
@@ -182,16 +183,16 @@ private:
 
         // Section 4: Processing Pipeline
         contentComp.addAndMakeVisible(pipeSectionLabel);
-        pipeSectionLabel.setText("4. DSP PROCESSING PIPELINE (PARALLEL VS SEQUENTIAL)", juce::dontSendNotification);
+        pipeSectionLabel.setText(TR_ID("label:41e510ba", "4. DSP PROCESSING PIPELINE (PARALLEL VS SEQUENTIAL)"), juce::dontSendNotification);
         pipeSectionLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.06f));
         pipeSectionLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
 
         setupRadioGroup(parallelBtn, 102);
-        parallelBtn.setButtonText("Parallel Multi-Threading (Recommended - Distributes VSTs across cores)");
+        parallelBtn.setButtonText(TR_ID("button:4048b03f", "Parallel Multi-Threading (Recommended - Distributes VSTs across cores)"));
         contentComp.addAndMakeVisible(parallelBtn);
 
         setupRadioGroup(sequentialBtn, 102);
-        sequentialBtn.setButtonText("Sequential Inline (Single-core, zero thread-scheduling overhead)");
+        sequentialBtn.setButtonText(TR_ID("button:7a98fc9f", "Sequential Inline (Single-core, zero thread-scheduling overhead)"));
         contentComp.addAndMakeVisible(sequentialBtn);
 
         pipeHelpLabel.setText(

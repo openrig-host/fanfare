@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 
@@ -535,7 +536,7 @@ void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
   g.fillRoundedRectangle(cx - 2.0f, cy - arm, 4.0f, arm * 2.0f, 2.0f);
 
   g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.10f));
-  g.drawText("ADD STRIP", bounds.withY(cy + 24.0f).withHeight(18.0f),
+  g.drawText(TR_ID("drawtext:3274e8b8", "ADD STRIP"), bounds.withY(cy + 24.0f).withHeight(18.0f),
              juce::Justification::centred, false);
 
   const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
@@ -551,8 +552,8 @@ void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
     return;
   if (e.mods.isPopupMenu()) {
     juce::PopupMenu menu;
-    menu.addItem(1, "Add Next Strip");
-    menu.addItem(2, "Hide Empty Trailing Strips");
+    menu.addItem(1, TR_ID("menu:f694ce06", "Add Next Strip"));
+    menu.addItem(2, TR_ID("menu:350bca83", "Hide Empty Trailing Strips"));
     juce::Component::SafePointer<MainComponent> safe(owner);
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),
                        [safe](int res) {
@@ -2189,6 +2190,8 @@ void MainComponent::resized() {
   clockLabel.setBounds(sh.removeFromRight(92).reduced(0, 7));
   sh.removeFromRight(6);
   clickBtn.setBounds(sh.removeFromRight(84).reduced(0, 7));
+  sh.removeFromRight(6);
+  langSwitchBtn.setBounds(sh.removeFromRight(54).reduced(0, 7));
   if (updateBadgeBtn.isVisible()) {
     sh.removeFromRight(6);
     updateBadgeBtn.setBounds(sh.removeFromRight(104).reduced(0, 7));
@@ -2900,7 +2903,7 @@ void MainComponent::timerCallback() {
 
   double cpu = deviceManager.getCpuUsage() * 100.0;
   thermalMonitor.setAudioCpuLoadPercent(cpu);
-  cpuLabel.setText("CPU: " + juce::String(cpu, 1) + "%",
+  cpuLabel.setText(TR_ID("label:88a6605d", "CPU: ") + juce::String(cpu, 1) + "%",
                    juce::dontSendNotification);
   // Threshold colours (nov8mistral.md 1.6): amber > 70%, red > 90%
   cpuLabel.setColour(juce::Label::textColourId,
@@ -2929,7 +2932,7 @@ void MainComponent::timerCallback() {
     auto memStats = FanfareLog::getMemoryStats();
     juce::String appRamStr =
         ResourceInspectorModal::formatBytes(memStats.workingSetBytes);
-    ramLabel.setText("RAM: " + appRamStr + " (" +
+    ramLabel.setText(TR_ID("label:b8f831dc", "RAM: ") + appRamStr + " (" +
                          juce::String(memStats.systemRamLoadPercent) + "%)",
                      juce::dontSendNotification);
 
@@ -2986,7 +2989,7 @@ void MainComponent::timerCallback() {
   } else {
     latencyLabel.setText(inAudioRecoveryMode ? "LAT: RECONNECT..." : "LAT: --",
                          juce::dontSendNotification);
-    audioDeviceLabel.setText("audio: no device", juce::dontSendNotification);
+    audioDeviceLabel.setText(TR_ID("label:b2ff9027", "audio: no device"), juce::dontSendNotification);
     audioDeviceLabel.setColour(juce::Label::textColourId,
                                ThemeManager::get(Theme::Role::danger));
   }
@@ -3006,7 +3009,7 @@ void MainComponent::timerCallback() {
     xrunsLabel.setColour(juce::Label::textColourId,
                          ThemeManager::get(Theme::Role::warn));
   } else {
-    xrunsLabel.setText("XRUNS: 0", juce::dontSendNotification);
+    xrunsLabel.setText(TR_ID("label:a04f0f17", "XRUNS: 0"), juce::dontSendNotification);
     xrunsLabel.setColour(juce::Label::textColourId,
                          ThemeManager::get(Theme::Role::ok));
   }
@@ -3067,7 +3070,7 @@ void MainComponent::timerCallback() {
                                  juce::String(sec % 60).paddedLeft('0', 2));
       masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFFD92B2B));
     } else {
-      masterRecBtn.setButtonText("REC");
+      masterRecBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
       masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF6E2020));
     }
   }

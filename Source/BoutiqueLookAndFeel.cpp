@@ -2,6 +2,7 @@
 #include "AssetLoader.h"
 #include "EmbeddedFonts.h"
 #include "EmbeddedMonoFonts.h"
+#include "I18n.h"
 
 namespace {
 
@@ -46,6 +47,11 @@ juce::Typeface::Ptr BoutiqueLookAndFeel::getUiBoldTypeface() {
 
 juce::Font BoutiqueLookAndFeel::condensedFont(float height, float kerning) {
   const float scaledH = height * ThemeManager::getInstance().getFontScale();
+  if (Fanfare::I18n::getInstance().isCjkActive()) {
+    const auto cjk = Fanfare::I18n::getInstance().getPreferredCjkFontName();
+    if (cjk.isNotEmpty())
+      return juce::Font(juce::FontOptions(cjk, scaledH * 0.92f, juce::Font::bold));
+  }
   // Studio drops the engraved condensed caps: labels use the UI sans
   // (slightly smaller, since Source Sans is wider than Barlow Condensed).
   if (ThemeManager::isStudio()) {
@@ -63,6 +69,11 @@ juce::Font BoutiqueLookAndFeel::uiFont(float height, bool bold) {
   const float scaledH = height * ThemeManager::getInstance().getFontScale();
   const bool forceMediumOnBright = !ThemeManager::getInstance().active().dark && height <= 14.5f;
   const bool useBoldFace = bold || forceMediumOnBright;
+  if (Fanfare::I18n::getInstance().isCjkActive()) {
+    const auto cjk = Fanfare::I18n::getInstance().getPreferredCjkFontName();
+    if (cjk.isNotEmpty())
+      return juce::Font(juce::FontOptions(cjk, scaledH * 0.92f, useBoldFace ? juce::Font::bold : juce::Font::plain));
+  }
   if (auto tf = useBoldFace ? getUiBoldTypeface() : getUiRegularTypeface()) {
     return juce::Font(juce::FontOptions(tf).withHeight(scaledH));
   }

@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
@@ -113,7 +114,7 @@ void MainComponent::showAboutDialog() {
       footerLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(footerLabel);
 
-      feedbackBtn.setButtonText("Send a feature request...");
+      feedbackBtn.setButtonText(TR_ID("button:d34592af", "Send a feature request..."));
       feedbackBtn.setColour(juce::TextButton::buttonColourId,
                             juce::Colours::transparentBlack);
       feedbackBtn.setColour(juce::TextButton::textColourOffId,
@@ -121,7 +122,7 @@ void MainComponent::showAboutDialog() {
       feedbackBtn.onClick = [] { Fanfare::showFeatureRequestDialog(); };
       addAndMakeVisible(feedbackBtn);
 
-      crashLogBtn.setButtonText("Send Crash Log...");
+      crashLogBtn.setButtonText(TR_ID("button:1479ff0d", "Send Crash Log..."));
       crashLogBtn.setColour(juce::TextButton::buttonColourId,
                             juce::Colours::transparentBlack);
       crashLogBtn.setColour(juce::TextButton::textColourOffId,
@@ -129,7 +130,7 @@ void MainComponent::showAboutDialog() {
       crashLogBtn.onClick = [] { Fanfare::showCrashReportDialog(); };
       addAndMakeVisible(crashLogBtn);
 
-      contactLabel.setText("Bugs, suggestions, whatever: ",
+      contactLabel.setText(TR_ID("label:fb25a2a6", "Bugs, suggestions, whatever: "),
                            juce::dontSendNotification);
       contactLabel.setFont(juce::FontOptions(12.5f));
       contactLabel.setColour(juce::Label::textColourId,
@@ -137,7 +138,7 @@ void MainComponent::showAboutDialog() {
       contactLabel.setJustificationType(juce::Justification::centredLeft);
       addAndMakeVisible(contactLabel);
 
-      emailButton.setButtonText("fanfare.vst@gmail.com");
+      emailButton.setButtonText(TR_ID("button:f0c9fa86", "fanfare.vst@gmail.com"));
       emailButton.setURL(juce::URL("mailto:fanfare.vst@gmail.com"));
       emailButton.setColour(juce::HyperlinkButton::textColourId,
                             ThemeManager::get(Theme::Role::accent));
@@ -757,7 +758,7 @@ const char *const kStripWidthNames[] = {"Narrow", "Normal", "Wide",
 juce::PopupMenu::Item menuItem(int id, const juce::String &text,
                                const juce::String &shortcut = {},
                                bool ticked = false, bool enabled = true) {
-  juce::PopupMenu::Item it(text);
+  juce::PopupMenu::Item it(TR(text));
   it.setID(id);
   it.setTicked(ticked);
   it.setEnabled(enabled);
@@ -769,9 +770,9 @@ juce::PopupMenu::Item menuItem(int id, const juce::String &text,
 void MainComponent::showSceneMenu() {
   juce::PopupMenu menu;
   menu.addSectionHeader("Setlist");
-  menu.addItem(1, "Add Song...");
-  menu.addItem(2, "Save Setlist...");
-  menu.addItem(3, "Open Setlist...");
+  menu.addItem(1, TR_ID("menu:30586687", "Add Song..."));
+  menu.addItem(2, TR_ID("menu:78d4bae3", "Save Setlist..."));
+  menu.addItem(3, TR_ID("menu:474e9b6d", "Open Setlist..."));
   juce::Component::SafePointer<MainComponent> safeThis(this);
   menu.showMenuAsync(
       juce::PopupMenu::Options().withTargetComponent(&sceneMenuBtn),
@@ -804,7 +805,7 @@ void MainComponent::confirmAndQuit() {
 }
 
 juce::StringArray MainComponent::getMenuBarNames() {
-  return {"File", "View", "Rig", "Tools", "Help"};
+  return {TR("File"), TR("View"), TR("Rig"), TR("Tools"), TR("Help")};
 }
 
 juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
@@ -1394,7 +1395,7 @@ void MainComponent::showPluginManagerOverlay() {
   pluginManagerOverlay = std::make_unique<Fanfare::PluginManagerOverlay>(
       engine,
       [this](bool quickScan) {
-        scanButton.setButtonText("SCANNING...");
+        scanButton.setButtonText(TR_ID("button:858d30cc", "SCANNING..."));
         scanButton.setEnabled(false);
         engine.scanForPlugins(quickScan);
       },
@@ -1731,7 +1732,7 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(bpmLbl);
       bpmSlider.setRange(30.0, 260.0, 1.0);
       bpmSlider.setValue(eng.getSongClickBpm(), juce::dontSendNotification);
-      bpmSlider.setTooltip("Song tempo. External MIDI clock can override the live tempo.");
+      bpmSlider.setTooltip(TR_ID("tooltip:5ed59814", "Song tempo. External MIDI clock can override the live tempo."));
       bpmSlider.setSliderStyle(juce::Slider::LinearHorizontal);
       bpmSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 48, 22);
       bpmSlider.onValueChange = [this] {
@@ -1755,20 +1756,20 @@ void MainComponent::showClickPopover() {
 
       sigLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(sigLbl);
-      sigCombo.addItem("4/4", 4);
-      sigCombo.addItem("3/4", 3);
-      sigCombo.addItem("6/8", 6);
-      sigCombo.addItem("2/4", 2);
-      sigCombo.addItem("1/1 (no accent)", 1);
+      sigCombo.addItem(TR_ID("menu:b0d389cd", "4/4"), 4);
+      sigCombo.addItem(TR_ID("menu:26b0925e", "3/4"), 3);
+      sigCombo.addItem(TR_ID("menu:8886291b", "6/8"), 6);
+      sigCombo.addItem(TR_ID("menu:9c16e686", "2/4"), 2);
+      sigCombo.addItem(TR_ID("menu:28ef90fc", "1/1 (no accent)"), 1);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
       sigCombo.onChange = [this] { clk.setBeatsPerBar(sigCombo.getSelectedId()); };
       addAndMakeVisible(sigCombo);
 
       modeLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(modeLbl);
-      modeCombo.addItem("Continuous", 1);
-      modeCombo.addItem("1-Bar Count-In", 2);
-      modeCombo.addItem("2-Bar Count-In", 3);
+      modeCombo.addItem(TR_ID("menu:234d8124", "Continuous"), 1);
+      modeCombo.addItem(TR_ID("menu:22180141", "1-Bar Count-In"), 2);
+      modeCombo.addItem(TR_ID("menu:1993cf53", "2-Bar Count-In"), 3);
       modeCombo.setSelectedId(clk.getMode() + 1, juce::dontSendNotification);
       modeCombo.onChange = [this] { clk.setMode(modeCombo.getSelectedId() - 1); };
       addAndMakeVisible(modeCombo);
@@ -1792,8 +1793,8 @@ void MainComponent::showClickPopover() {
       auto &triggers = SetupMidiTriggers::getInstance();
       midiModeLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(midiModeLbl);
-      midiModeCombo.addItem("Toggle on press", 1);
-      midiModeCombo.addItem("Follow CC (on/off)", 2);
+      midiModeCombo.addItem(TR_ID("menu:47b811db", "Toggle on press"), 1);
+      midiModeCombo.addItem(TR_ID("menu:21cc635f", "Follow CC (on/off)"), 2);
       midiModeCombo.setSelectedId(
           triggers.getTrigger(SetupMidiTriggers::kClickToggleKey).followCcValue ? 2 : 1,
           juce::dontSendNotification);
@@ -1821,7 +1822,7 @@ void MainComponent::showClickPopover() {
         }
         learningMidi = true;
         const auto attempt = ++midiLearnAttempt;
-        midiLearnBtn.setButtonText("Press/raise");
+        midiLearnBtn.setButtonText(TR_ID("button:9a92ece6", "Press/raise"));
         Fanfare::setButtonRole(midiLearnBtn, Fanfare::ButtonRole::Primary);
         juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
         Fanfare::MidiLearnBus::Target target;
@@ -1876,7 +1877,7 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(clockOutToggle);
 
-      clockOutDevCombo.addItem("(Select MIDI Out for Clock)", 1);
+      clockOutDevCombo.addItem(TR_ID("menu:cfdd032f", "(Select MIDI Out for Clock)"), 1);
       auto outs = eng.getAvailableMidiOutputs();
       int selId = 1;
       for (int i = 0; i < outs.size(); ++i) {
@@ -1921,7 +1922,7 @@ void MainComponent::showClickPopover() {
                             juce::dontSendNotification);
       midiClearBtn.setEnabled(bound);
       if (!learningMidi) {
-        midiLearnBtn.setButtonText("Learn");
+        midiLearnBtn.setButtonText(TR_ID("button:adff62e2", "Learn"));
         Fanfare::setButtonRole(midiLearnBtn, Fanfare::ButtonRole::Standard);
       }
     }
@@ -2042,10 +2043,10 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
             checklistFile().replaceWithText(lines.joinIntoString("\n"));
             rebuildChecks(lines);
           }
-          editBtn.setButtonText("Edit List");
+          editBtn.setButtonText(TR_ID("button:731378ea", "Edit List"));
         } else {
           editBox.setText(loadItems().joinIntoString("\n"), juce::dontSendNotification);
-          editBtn.setButtonText("Save List");
+          editBtn.setButtonText(TR_ID("button:a18224ac", "Save List"));
         }
         editBox.setVisible(editing);
         for (auto* c : checks) c->setVisible(!editing);
@@ -2139,7 +2140,7 @@ void MainComponent::showMidiFeedbackDialog() {
 
       devLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(devLbl);
-      devCombo.addItem("(None)", 1);
+      devCombo.addItem(TR_ID("menu:c2ddd8ad", "(None)"), 1);
       auto outs = eng.getAvailableMidiOutputs();
       int selId = 1;
       for (int i = 0; i < outs.size(); ++i) {
@@ -2157,7 +2158,7 @@ void MainComponent::showMidiFeedbackDialog() {
       chLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(chLbl);
       for (int c = 1; c <= 16; ++c)
-        chCombo.addItem("Channel " + juce::String(c), c);
+        chCombo.addItem(TR_ID("menu:9ce7cf73", "Channel ") + juce::String(c), c);
       chCombo.setSelectedId(eng.getMidiFeedbackChannel(), juce::dontSendNotification);
       chCombo.onChange = [this] {
         eng.setMidiFeedbackChannel(chCombo.getSelectedId());
@@ -2233,9 +2234,9 @@ void MainComponent::showBackupKeyboardDialog() {
 
       chLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(chLbl);
-      chCombo.addItem("Pass-through (keep incoming)", 1);
+      chCombo.addItem(TR_ID("menu:efeb4269", "Pass-through (keep incoming)"), 1);
       for (int c = 1; c <= 16; ++c)
-        chCombo.addItem("Force All -> Ch " + juce::String(c), c + 1);
+        chCombo.addItem(TR_ID("menu:24280656", "Force All -> Ch ") + juce::String(c), c + 1);
       chCombo.setSelectedId(bkm.getForceChannel() + 1, juce::dontSendNotification);
       chCombo.onChange = [this] { bkm.setForceChannel(chCombo.getSelectedId() - 1); };
       addAndMakeVisible(chCombo);
@@ -2265,9 +2266,9 @@ void MainComponent::showBackupKeyboardDialog() {
 
       ccLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(ccLbl);
-      srcCcCombo.addItem("Off", 1);
+      srcCcCombo.addItem(TR_ID("menu:86a9c67f", "Off"), 1);
       for (int cc = 0; cc < 128; ++cc)
-        srcCcCombo.addItem("CC " + juce::String(cc), cc + 2);
+        srcCcCombo.addItem(TR_ID("menu:6b077075", "CC ") + juce::String(cc), cc + 2);
       srcCcCombo.setSelectedId(bkm.getRemapSrcCC() < 0 ? 1 : (bkm.getRemapSrcCC() + 2),
                                juce::dontSendNotification);
       srcCcCombo.onChange = [this] {

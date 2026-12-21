@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <array>
 #include <cctype>
 #include <cmath>
@@ -390,9 +391,9 @@ public:
 
       g.setFont(condensedFont(11.5f, 0.05f));
       g.setColour(on ? juce::Colour(0xFF8A8176) : juce::Colour(0xFFF6D08A));
-      g.drawText("SLOW", leftHalf, juce::Justification::centred, false);
+      g.drawText(TR_ID("drawtext:d30e0dec", "SLOW"), leftHalf, juce::Justification::centred, false);
       g.setColour(on ? juce::Colour(0xFFF6D08A) : juce::Colour(0xFF8A8176));
-      g.drawText("FAST", rightHalf, juce::Justification::centred, false);
+      g.drawText(TR_ID("drawtext:4c2bf52c", "FAST"), rightHalf, juce::Justification::centred, false);
       return;
     }
 
@@ -672,7 +673,7 @@ public:
         g.fillRoundedRectangle(botArea, 2.5f);
         g.setColour(juce::Colour(0xFFE0974A));
         g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, true));
-        g.drawText("PERC", botArea, juce::Justification::centred, false);
+        g.drawText(TR_ID("drawtext:7cdc15f5", "PERC"), botArea, juce::Justification::centred, false);
       } else if (q > 0) {
         g.setColour(juce::Colour(0x992C190D));
         g.fillRoundedRectangle(botArea, 2.5f);
@@ -1013,21 +1014,21 @@ public:
     static constexpr const char *kNames[9] = {
         "16'", "5 1/3'", "8'", "4'", "2 2/3'", "2'", "1 3/5'", "1 1/3'", "1'"};
 
-    titleLbl.setText("HARDWARE DRAWBAR CC MAP", juce::dontSendNotification);
+    titleLbl.setText(TR_ID("label:caa3bbf4", "HARDWARE DRAWBAR CC MAP"), juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.06f));
     titleLbl.setColour(juce::Label::textColourId, juce::Colour(0xFFE9C37A));
     addAndMakeVisible(titleLbl);
 
-    nameLbl.setText("Map Name:", juce::dontSendNotification);
+    nameLbl.setText(TR_ID("label:cbca136b", "Map Name:"), juce::dontSendNotification);
     nameLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.03f));
     addAndMakeVisible(nameLbl);
 
     nameEditor.setTextToShowWhenEmpty("e.g. Keylab 88", juce::Colours::grey);
     addAndMakeVisible(nameEditor);
 
-    learnAllBtn.setButtonText("LEARN ALL (16' -> 1')");
+    learnAllBtn.setButtonText(TR_ID("button:2bcf8408", "LEARN ALL (16' -> 1')"));
     learnAllBtn.setClickingTogglesState(true);
-    learnAllBtn.setTooltip("Move your 9 hardware faders in order from 16' to 1'");
+    learnAllBtn.setTooltip(TR_ID("tooltip:31ae21c6", "Move your 9 hardware faders in order from 16' to 1'"));
     learnAllBtn.onClick = [this] {
       if (learnAllBtn.getToggleState()) {
         autoAdvance = true;
@@ -1038,8 +1039,8 @@ public:
     };
     addAndMakeVisible(learnAllBtn);
 
-    invertToggle.setButtonText("INV (Pull = 8)");
-    invertToggle.setTooltip("Invert faders for this controller (saved inside map)");
+    invertToggle.setButtonText(TR_ID("button:b35ea419", "INV (Pull = 8)"));
+    invertToggle.setTooltip(TR_ID("tooltip:99b644ef", "Invert faders for this controller (saved inside map)"));
     addAndMakeVisible(invertToggle);
 
     for (int i = 0; i < 9; ++i) {
@@ -1072,7 +1073,7 @@ public:
       addAndMakeVisible(clrBtns[(size_t)i]);
     }
 
-    saveBtn.setButtonText("SAVE & USE");
+    saveBtn.setButtonText(TR_ID("button:8761b533", "SAVE & USE"));
     Fanfare::setButtonRole(saveBtn, Fanfare::ButtonRole::Primary);
     saveBtn.onClick = [this] {
       working.name = nameEditor.getText().trim();
@@ -1348,7 +1349,7 @@ public:
     setWantsKeyboardFocus(true);
 
     // ---- Header row ----
-    title.setText("DOO-B ORGAN", juce::dontSendNotification);
+    title.setText(TR_ID("label:b963d341", "DOO-B ORGAN"), juce::dontSendNotification);
     title.setFont(BoutiqueLookAndFeel::condensedFont(16.0f, 0.08f));
     title.setColour(juce::Label::textColourId, juce::Colour(0xFFE9C37A));
     addAndMakeVisible(title);
@@ -1382,7 +1383,7 @@ public:
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
 
-    initBtn.setButtonText("Init");
+    initBtn.setButtonText(TR_ID("button:2df76999", "Init"));
     Fanfare::setButtonRole(initBtn, Fanfare::ButtonRole::Standard);
     initBtn.onClick = [this] {
       proc.loadPresetByName("vibe coda");
@@ -1390,7 +1391,7 @@ public:
     };
     addAndMakeVisible(initBtn);
 
-    ccProfileBox.setTooltip("Hardware drawbar MIDI CC bank mapping (select or learn custom controller map)");
+    ccProfileBox.setTooltip(TR_ID("tooltip:07449cf1", "Hardware drawbar MIDI CC bank mapping (select or learn custom controller map)"));
     ccProfileBox.onChange = [this] {
       const int id = ccProfileBox.getSelectedId();
       if (id == 999) {
@@ -1411,22 +1412,22 @@ public:
     rebuildCcProfileBox();
     addAndMakeVisible(ccProfileBox);
 
-    invertToggle.setButtonText("INV CC");
-    invertToggle.setTooltip("Invert incoming hardware drawbar CCs (pull down = 8)");
+    invertToggle.setButtonText(TR_ID("button:f79e61bb", "INV CC"));
+    invertToggle.setTooltip(TR_ID("tooltip:3342aefb", "Invert incoming hardware drawbar CCs (pull down = 8)"));
     invertToggle.onClick = [this] {
       proc.setInvertDrawbars(invertToggle.getToggleState());
     };
     addAndMakeVisible(invertToggle);
 
-    octaveUpToggle.setButtonText("+12");
-    octaveUpToggle.setTooltip("Transpose incoming MIDI & keyboard +1 octave (+12 semitones)");
+    octaveUpToggle.setButtonText(TR_ID("button:291a8593", "+12"));
+    octaveUpToggle.setTooltip(TR_ID("tooltip:53d3f992", "Transpose incoming MIDI & keyboard +1 octave (+12 semitones)"));
     octaveUpToggle.onClick = [this] {
       proc.setOctaveUp(octaveUpToggle.getToggleState());
     };
     addAndMakeVisible(octaveUpToggle);
 
-    presetKeysToggle.setButtonText("P-KEYS");
-    presetKeysToggle.setTooltip("Enable classic B3 inverted-color registration keys on C1-B1 (MIDI 24-35) on your MIDI controller or the bottom Stage Keyboard. Off by default.");
+    presetKeysToggle.setButtonText(TR_ID("button:bcc3387a", "P-KEYS"));
+    presetKeysToggle.setTooltip(TR_ID("tooltip:9d125c93", "Enable classic B3 inverted-color registration keys on C1-B1 (MIDI 24-35) on your MIDI controller or the bottom Stage Keyboard. Off by default."));
     presetKeysToggle.onClick = [this] {
       const bool on = presetKeysToggle.getToggleState();
       proc.setPresetKeysEnabled(on);
@@ -1436,10 +1437,10 @@ public:
     };
     addAndMakeVisible(presetKeysToggle);
 
-    storePresetKeyBtn.setButtonText("SET");
+    storePresetKeyBtn.setButtonText(TR_ID("button:02913178", "SET"));
     storePresetKeyBtn.setClickingTogglesState(true);
     storePresetKeyBtn.setEnabled(false);
-    storePresetKeyBtn.setTooltip("Arm store mode: press any registration key (C#1-A#1) on your MIDI controller or the bottom Stage Keyboard to save the current drawbars to it (saved with the preset)");
+    storePresetKeyBtn.setTooltip(TR_ID("tooltip:46558c14", "Arm store mode: press any registration key (C#1-A#1) on your MIDI controller or the bottom Stage Keyboard to save the current drawbars to it (saved with the preset)"));
     storePresetKeyBtn.onClick = [this] {
       proc.setPresetKeyStoreArmed(storePresetKeyBtn.getToggleState());
     };
@@ -1447,12 +1448,12 @@ public:
 
     midiBtn.setButtonText("MIDI");
     Fanfare::setButtonRole(midiBtn, Fanfare::ButtonRole::Standard);
-    midiBtn.setTooltip("Note ranges, MIDI CC learn & MIDI Transformer");
+    midiBtn.setTooltip(TR_ID("tooltip:69331e14", "Note ranges, MIDI CC learn & MIDI Transformer"));
     midiBtn.onClick = [this] { showMidiRoutingDialog(); };
     addAndMakeVisible(midiBtn);
 
     opacityBtn.setButtonText("100%");
-    opacityBtn.setTooltip("Cycle window opacity (100% / 82% / 65%)");
+    opacityBtn.setTooltip(TR_ID("tooltip:7928f31e", "Cycle window opacity (100% / 82% / 65%)"));
     Fanfare::setButtonRole(opacityBtn, Fanfare::ButtonRole::Subtle);
     opacityBtn.onClick = [this] {
       opacityStep = (opacityStep + 1) % 3;
@@ -1464,7 +1465,7 @@ public:
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
-    minBtn.setTooltip("Minimize / restore Doo-B editor");
+    minBtn.setTooltip(TR_ID("tooltip:9c504222", "Minimize / restore Doo-B editor"));
     Fanfare::setButtonRole(minBtn, Fanfare::ButtonRole::Subtle);
     minBtn.onClick = [this] {
       minimized = !minimized;
@@ -1478,8 +1479,8 @@ public:
     };
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POPOUT");
-    popOutBtn.setTooltip("Pop B3 Organ out to a separate window (for a second screen) or dock back");
+    popOutBtn.setButtonText(TR_ID("button:cfc4b48b", "POPOUT"));
+    popOutBtn.setTooltip(TR_ID("tooltip:8e722c9a", "Pop B3 Organ out to a separate window (for a second screen) or dock back"));
     Fanfare::setButtonRole(popOutBtn, Fanfare::ButtonRole::Standard);
     popOutBtn.onClick = [this] {
       if (onTogglePopOut)
@@ -1514,10 +1515,10 @@ public:
                           ? "Cancel MIDI Learn"
                           : (curCc >= 0 ? ("Re-learn MIDI CC (CC " + juce::String(curCc) + ")...")
                                         : ("MIDI Learn: " + lbl + "...")));
-      menu.addItem(2, "Clear MIDI CC" + (curCc >= 0 ? (" (CC " + juce::String(curCc) + ")") : ""),
+      menu.addItem(2, TR_ID("menu:5044018b", "Clear MIDI CC") + (curCc >= 0 ? (" (CC " + juce::String(curCc) + ")") : ""),
                    curCc >= 0);
       menu.addSeparator();
-      menu.addItem(99, "Saved with synth preset, strip & song", false);
+      menu.addItem(99, TR_ID("menu:bb346485", "Saved with synth preset, strip & song"), false);
 
       juce::Component::SafePointer<B3OrganComponent> safeThis(this);
       menu.showMenuAsync(
@@ -1538,26 +1539,26 @@ public:
     addAndMakeVisible(drawbarStrip);
 
     // ---- Percussion & Scanner ----
-    percOnToggle.setButtonText("Perc  ON");
+    percOnToggle.setButtonText(TR_ID("button:0aa94f98", "Perc  ON"));
     percOnToggle.setComponentID("rocker");
     percOnToggle.onClick = [this] { proc.setPercOn(percOnToggle.getToggleState()); drawbarStrip.repaint(); };
     addAndMakeVisible(percOnToggle);
 
-    percSoftToggle.setButtonText("Soft");
+    percSoftToggle.setButtonText(TR_ID("button:aa7217a7", "Soft"));
     percSoftToggle.setComponentID("rocker");
-    percSoftToggle.setTooltip("Soft vs Normal percussion volume level");
+    percSoftToggle.setTooltip(TR_ID("tooltip:9bdd2c88", "Soft vs Normal percussion volume level"));
     percSoftToggle.onClick = [this] { proc.setPercSoft(percSoftToggle.getToggleState()); };
     addAndMakeVisible(percSoftToggle);
 
-    percFastToggle.setButtonText("Fast decay");
+    percFastToggle.setButtonText(TR_ID("button:aa121a2a", "Fast decay"));
     percFastToggle.setComponentID("rocker");
-    percFastToggle.setTooltip("Fast (~200 ms) vs Slow (~550 ms) percussion decay");
+    percFastToggle.setTooltip(TR_ID("tooltip:13089b15", "Fast (~200 ms) vs Slow (~550 ms) percussion decay"));
     percFastToggle.onClick = [this] { proc.setPercFast(percFastToggle.getToggleState()); };
     addAndMakeVisible(percFastToggle);
 
-    percThirdToggle.setButtonText("3RD harm");
+    percThirdToggle.setButtonText(TR_ID("button:f58e71ae", "3RD harm"));
     percThirdToggle.setComponentID("bat");
-    percThirdToggle.setTooltip("3rd harmonic (2-2/3') vs 2nd harmonic (4')");
+    percThirdToggle.setTooltip(TR_ID("tooltip:4a6563bc", "3rd harmonic (2-2/3') vs 2nd harmonic (4')"));
     percThirdToggle.onClick = [this] { proc.setPercThird(percThirdToggle.getToggleState()); };
     addAndMakeVisible(percThirdToggle);
 
@@ -1581,7 +1582,7 @@ public:
     };
     addAndMakeVisible(scannerDial);
 
-    scannerDepthLabel.setText("V/C WARBLE", juce::dontSendNotification);
+    scannerDepthLabel.setText(TR_ID("label:f4dcfa21", "V/C WARBLE"), juce::dontSendNotification);
     scannerDepthLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
     scannerDepthLabel.setColour(juce::Label::textColourId, juce::Colour(0xFFD5C4A8));
     addAndMakeVisible(scannerDepthLabel);
@@ -1591,7 +1592,7 @@ public:
     scannerDepthSlider.setRange(0.0, 1.0, 0.01);
     scannerDepthSlider.setDoubleClickReturnValue(true, 0.28);
     scannerDepthSlider.setPopupDisplayEnabled(true, true, this);
-    scannerDepthSlider.setTooltip("Scanner Vibrato/Chorus modulation depth (0 = static phase richness, 1 = full sweep)");
+    scannerDepthSlider.setTooltip(TR_ID("tooltip:4ff40538", "Scanner Vibrato/Chorus modulation depth (0 = static phase richness, 1 = full sweep)"));
     scannerDepthSlider.onValueChange = [this] {
       proc.setScannerDepth((float)scannerDepthSlider.getValue());
     };
@@ -1643,7 +1644,7 @@ public:
       proc.setVolume((float)centeredToValue(volKnob.getValue(), kVolC, 1.0));
     };
 
-    swellLabel.setText("SWELL", juce::dontSendNotification);
+    swellLabel.setText(TR_ID("label:87548e0b", "SWELL"), juce::dontSendNotification);
     swellLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
     swellLabel.setColour(juce::Label::textColourId, juce::Colour(0xFFD8C9AE));
     addAndMakeVisible(swellLabel);
@@ -1666,9 +1667,9 @@ public:
     };
     addAndMakeVisible(leslieDisplay);
 
-    leslieSpeedRocker.setButtonText("FAST");
+    leslieSpeedRocker.setButtonText(TR_ID("button:facda626", "FAST"));
     leslieSpeedRocker.setComponentID("black_rocker");
-    leslieSpeedRocker.setTooltip("Leslie rotary speed rocker: SLOW / FAST");
+    leslieSpeedRocker.setTooltip(TR_ID("tooltip:69ad0498", "Leslie rotary speed rocker: SLOW / FAST"));
     leslieSpeedRocker.onClick = [this] {
       proc.setLeslieMode(leslieSpeedRocker.getToggleState() ? 2 : 0);
       syncLeslieButtons();
@@ -1678,9 +1679,9 @@ public:
     };
     addAndMakeVisible(leslieSpeedRocker);
 
-    leslieBrakeBtn.setButtonText("Brake");
+    leslieBrakeBtn.setButtonText(TR_ID("button:2c32b540", "Brake"));
     leslieBrakeBtn.setComponentID("bat");
-    leslieBrakeBtn.setTooltip("Stop Leslie rotors (Brake)");
+    leslieBrakeBtn.setTooltip(TR_ID("tooltip:b98e3be7", "Stop Leslie rotors (Brake)"));
     leslieBrakeBtn.onClick = [this] {
       if (leslieBrakeBtn.getToggleState())
         proc.setLeslieMode(1);
@@ -1693,10 +1694,10 @@ public:
     };
     addAndMakeVisible(leslieBrakeBtn);
 
-    leslieModelBox.addItem("122", 1);
-    leslieModelBox.addItem("147", 2);
-    leslieModelBox.addItem("760", 3);
-    leslieModelBox.setTooltip("Leslie cabinet model: 122 (warm tube), 147 (punchy rock/gospel), 760 (solid-state stage)");
+    leslieModelBox.addItem(TR_ID("menu:29bf080a", "122"), 1);
+    leslieModelBox.addItem(TR_ID("menu:24ed8682", "147"), 2);
+    leslieModelBox.addItem(TR_ID("menu:204946ff", "760"), 3);
+    leslieModelBox.setTooltip(TR_ID("tooltip:d58f76dc", "Leslie cabinet model: 122 (warm tube), 147 (punchy rock/gospel), 760 (solid-state stage)"));
     leslieModelBox.onChange = [this] {
       const int id = leslieModelBox.getSelectedId();
       if (id >= 1 && id <= 3) {
@@ -1706,9 +1707,9 @@ public:
     };
     addAndMakeVisible(leslieModelBox);
 
-    leslieOpenToggle.setButtonText("CLOSED");
+    leslieOpenToggle.setButtonText(TR_ID("button:376c2e6f", "CLOSED"));
     leslieOpenToggle.setComponentID("rocker");
-    leslieOpenToggle.setTooltip("Cabinet back panel: CLOSED (internal wood standing-wave resonance) vs OPEN (vented back-wave & room air)");
+    leslieOpenToggle.setTooltip(TR_ID("tooltip:d6147fce", "Cabinet back panel: CLOSED (internal wood standing-wave resonance) vs OPEN (vented back-wave & room air)"));
     leslieOpenToggle.onClick = [this] {
       const bool open = leslieOpenToggle.getToggleState();
       leslieOpenToggle.setButtonText(open ? "OPEN" : "CLOSED");
@@ -1717,21 +1718,21 @@ public:
     };
     addAndMakeVisible(leslieOpenToggle);
 
-    leslieBypassToggle.setButtonText("Byp");
-    leslieBypassToggle.setTooltip("Bypass Dual Leslie rotary cabinets");
+    leslieBypassToggle.setButtonText(TR_ID("button:8ad8fb52", "Byp"));
+    leslieBypassToggle.setTooltip(TR_ID("tooltip:c97fcd06", "Bypass Dual Leslie rotary cabinets"));
     leslieBypassToggle.onClick = [this] {
       proc.setLeslieBypass(leslieBypassToggle.getToggleState());
     };
     addAndMakeVisible(leslieBypassToggle);
 
-    cc64LeslieToggle.setButtonText("CC64");
-    cc64LeslieToggle.setTooltip("When ON, Sustain Pedal (CC64) switches Leslie Slow/Fast instead of sustaining notes");
+    cc64LeslieToggle.setButtonText(TR_ID("button:5ebdec58", "CC64"));
+    cc64LeslieToggle.setTooltip(TR_ID("tooltip:ac1feb28", "When ON, Sustain Pedal (CC64) switches Leslie Slow/Fast instead of sustaining notes"));
     cc64LeslieToggle.onClick = [this] {
       proc.setSustainControlsLeslie(cc64LeslieToggle.getToggleState());
     };
     addAndMakeVisible(cc64LeslieToggle);
 
-    roomMixLabel.setText("ROOM", juce::dontSendNotification);
+    roomMixLabel.setText(TR_ID("label:7d3ff2bf", "ROOM"), juce::dontSendNotification);
     roomMixLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
     roomMixLabel.setColour(juce::Label::textColourId, juce::Colour(0xFFD8C9AE));
     addAndMakeVisible(roomMixLabel);
@@ -1741,13 +1742,13 @@ public:
     roomMixSlider.setRange(0.0, 1.0, 0.01);
     roomMixSlider.setDoubleClickReturnValue(true, 0.32);
     roomMixSlider.setPopupDisplayEnabled(true, true, this);
-    roomMixSlider.setTooltip("Tight wood room reflections vs close Leslie cabinet mics");
+    roomMixSlider.setTooltip(TR_ID("tooltip:b9c34fec", "Tight wood room reflections vs close Leslie cabinet mics"));
     roomMixSlider.onValueChange = [this] {
       proc.setRoomMix((float)roomMixSlider.getValue());
     };
     addAndMakeVisible(roomMixSlider);
 
-    micSpreadLabel.setText("SPREAD", juce::dontSendNotification);
+    micSpreadLabel.setText(TR_ID("label:519302af", "SPREAD"), juce::dontSendNotification);
     micSpreadLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
     micSpreadLabel.setColour(juce::Label::textColourId, juce::Colour(0xFFD8C9AE));
     addAndMakeVisible(micSpreadLabel);
@@ -1833,7 +1834,7 @@ public:
     initFxKnob(delayKnob,  delayLabel,  "DELAY",    0.0, 1.0,  0.50, 0.005,
                [this](float v) { proc.setDelayMix((float)centeredToValue(v, kDelayC, kDelayMax)); });
     setCenteredControl(delayKnob, kDelayC, kDelayMax);
-    delayKnob.setTooltip("Ping-Pong Delay (301 ms, 26% feedback, 600 Hz LPF) — 12 o'clock = 22%");
+    delayKnob.setTooltip(TR_ID("tooltip:8a2df038", "Ping-Pong Delay (301 ms, 26% feedback, 600 Hz LPF) — 12 o'clock = 22%"));
 
     // ---- Right-click MIDI Learn on all B3 knobs & performance switches ----
     learnHelper.bind(driveKnob,          "drive",        "Preamp Drive");
@@ -1875,14 +1876,14 @@ public:
       };
       addAndMakeVisible(extPickBtn[e]);
 
-      extEditBtn[e].setButtonText("EDIT");
+      extEditBtn[e].setButtonText(TR_ID("button:c663ff22", "EDIT"));
       extEditBtn[e].onClick = [this, e] {
         if (onOpenExtEditor)
           onOpenExtEditor(e);
       };
       addAndMakeVisible(extEditBtn[e]);
 
-      extBypBtn[e].setButtonText("BYP");
+      extBypBtn[e].setButtonText(TR_ID("button:3b73ac64", "BYP"));
       extBypBtn[e].onClick = [this, e] {
         proc.setExtPluginBypassed(e, extBypBtn[e].getToggleState());
       };
@@ -2340,18 +2341,18 @@ private:
                   " drawbar row";
     }
     ccProfileBox.addItem(autoLabel, B3OrganProcessor::CcAuto + 1);
-    ccProfileBox.addItem("CC: CK88 (77-86)", B3OrganProcessor::CcCk88 + 1);
-    ccProfileBox.addItem("CC: Faders (21-29)", B3OrganProcessor::CcFaders + 1);
-    ccProfileBox.addItem("CC: Sound (70-78)", B3OrganProcessor::CcSound + 1);
-    ccProfileBox.addItem("CC: Classic (12-20)", B3OrganProcessor::CcClassic + 1);
+    ccProfileBox.addItem(TR_ID("menu:5a43a6c0", "CC: CK88 (77-86)"), B3OrganProcessor::CcCk88 + 1);
+    ccProfileBox.addItem(TR_ID("menu:759dff8c", "CC: Faders (21-29)"), B3OrganProcessor::CcFaders + 1);
+    ccProfileBox.addItem(TR_ID("menu:087dcf50", "CC: Sound (70-78)"), B3OrganProcessor::CcSound + 1);
+    ccProfileBox.addItem(TR_ID("menu:e8384810", "CC: Classic (12-20)"), B3OrganProcessor::CcClassic + 1);
     const auto &maps = proc.getCustomCcMaps();
     if (!maps.empty()) {
       ccProfileBox.addSeparator();
       for (int i = 0; i < (int)maps.size(); ++i)
-        ccProfileBox.addItem("CC: " + maps[(size_t)i].name, 100 + i);
+        ccProfileBox.addItem(TR_ID("menu:89cce850", "CC: ") + maps[(size_t)i].name, 100 + i);
     }
     ccProfileBox.addSeparator();
-    ccProfileBox.addItem("+ Learn / Edit Drawbar Map...", 999);
+    ccProfileBox.addItem(TR_ID("menu:850462e3", "+ Learn / Edit Drawbar Map..."), 999);
     syncCcProfileBoxSelection();
   }
 

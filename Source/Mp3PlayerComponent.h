@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "Mp3PlayerProcessor.h"
 #include "ThemeManager.h"
 #include "BoutiqueLookAndFeel.h"
@@ -37,7 +38,7 @@ public:
         setWantsKeyboardFocus(true);
 
         // Header Title & Close
-        titleLabel.setText("MIXTAPE  -  DUAL-DECK DJ & BACKING PLAYER", juce::dontSendNotification);
+        titleLabel.setText(TR_ID("label:30399c18", "MIXTAPE  -  DUAL-DECK DJ & BACKING PLAYER"), juce::dontSendNotification);
         titleLabel.setFont(juce::FontOptions("Barlow Condensed", 15.5f, juce::Font::bold));
         titleLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(titleLabel);
@@ -51,16 +52,16 @@ public:
         Fanfare::styleHelpButton(helpBtn, "#break-music", "Open the Break Music & Dual-Deck DJ section of the User's Manual");
         addAndMakeVisible(helpBtn);
 
-        modeDjBtn.setButtonText("DJ BREAK");
-        modeDjBtn.setTooltip("Dual-Deck DJ & Break Music mode (crossfader, Auto-DJ, playlist banks)");
+        modeDjBtn.setButtonText(TR_ID("button:4056f662", "DJ BREAK"));
+        modeDjBtn.setTooltip(TR_ID("tooltip:e628420b", "Dual-Deck DJ & Break Music mode (crossfader, Auto-DJ, playlist banks)"));
         modeDjBtn.onClick = [this] {
             processor.setPlayerMode(Mp3PlayerProcessor::PlayerMode::DjBreak);
             updateModeVisibility();
         };
         addAndMakeVisible(modeDjBtn);
 
-        modeBackingBtn.setButtonText("BACKING TRACK");
-        modeBackingBtn.setTooltip("Stage-safe Backing Track Engine (Auto-Stop, Split FOH/IEM, Transpose, Section Markers, Count-In)");
+        modeBackingBtn.setButtonText(TR_ID("button:2cb7e6d8", "BACKING TRACK"));
+        modeBackingBtn.setTooltip(TR_ID("tooltip:df875ac7", "Stage-safe Backing Track Engine (Auto-Stop, Split FOH/IEM, Transpose, Section Markers, Count-In)"));
         modeBackingBtn.onClick = [this] {
             processor.setPlayerMode(Mp3PlayerProcessor::PlayerMode::BackingTrack);
             updateModeVisibility();
@@ -72,7 +73,7 @@ public:
             auto btn = std::make_unique<Mp3ContextButton>();
             int bankIdx = i;
             btn->setButtonText(getBankButtonLabel(bankIdx));
-            btn->setTooltip("Left-Click: Load & Play Bank " + juce::String(bankIdx + 1) + "\nRight-Click: Assign Music Folder / Rename");
+            btn->setTooltip(TR_ID("tooltip:97a7c79c", "Left-Click: Load & Play Bank ") + juce::String(bankIdx + 1) + "\nRight-Click: Assign Music Folder / Rename");
             btn->onClick = [this, bankIdx] {
                 processor.loadBank(bankIdx, true);
                 updateBankButtonsState();
@@ -87,29 +88,29 @@ public:
         }
 
         // 2. DECK A Controls
-        deckALabel.setText("DECK A // IDLE", juce::dontSendNotification);
+        deckALabel.setText(TR_ID("label:2577fcc0", "DECK A // IDLE"), juce::dontSendNotification);
         deckALabel.setFont(juce::FontOptions("Barlow Condensed", 13.5f, juce::Font::bold));
         deckALabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(deckALabel);
 
-        deckABpmLabel.setText("-- BPM", juce::dontSendNotification);
+        deckABpmLabel.setText(TR_ID("label:acd1c175", "-- BPM"), juce::dontSendNotification);
         deckABpmLabel.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 11.5f, juce::Font::bold));
         deckABpmLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         deckABpmLabel.setJustificationType(juce::Justification::centredRight);
         addAndMakeVisible(deckABpmLabel);
 
-        deckALoadBtn.setButtonText("LOAD A...");
+        deckALoadBtn.setButtonText(TR_ID("button:407ff947", "LOAD A..."));
         Fanfare::setButtonRole(deckALoadBtn, Fanfare::ButtonRole::Standard);
-        deckALoadBtn.setTooltip("Select audio file to load into Deck A");
+        deckALoadBtn.setTooltip(TR_ID("tooltip:c0807efa", "Select audio file to load into Deck A"));
         deckALoadBtn.onClick = [this] { chooseFileForDeck(0); };
         addAndMakeVisible(deckALoadBtn);
 
-        deckATrackLabel.setText("No file loaded in Deck A", juce::dontSendNotification);
+        deckATrackLabel.setText(TR_ID("label:0f4c8306", "No file loaded in Deck A"), juce::dontSendNotification);
         deckATrackLabel.setFont(juce::FontOptions(13.0f, juce::Font::bold));
         deckATrackLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(deckATrackLabel);
 
-        deckATimeLabel.setText("00:00 / 00:00", juce::dontSendNotification);
+        deckATimeLabel.setText(TR_ID("label:75d2d605", "00:00 / 00:00"), juce::dontSendNotification);
         deckATimeLabel.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 11.0f, juce::Font::plain));
         deckATimeLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
         addAndMakeVisible(deckATimeLabel);
@@ -126,20 +127,20 @@ public:
         deckAPosSlider.onDragEnd = [this] { isScrubbingA = false; };
         addAndMakeVisible(deckAPosSlider);
 
-        deckASetInBtn.setButtonText("SET IN");
-        deckASetInBtn.setTooltip("Set Cue-In point to current playhead (skips intro chatter/silence)");
+        deckASetInBtn.setButtonText(TR_ID("button:84b4b950", "SET IN"));
+        deckASetInBtn.setTooltip(TR_ID("tooltip:6f51a981", "Set Cue-In point to current playhead (skips intro chatter/silence)"));
         Fanfare::setButtonRole(deckASetInBtn, Fanfare::ButtonRole::Standard);
         deckASetInBtn.onClick = [this] { processor.setDeckCueIn(0); updateTrackUI(); };
         addAndMakeVisible(deckASetInBtn);
 
-        deckASetOutBtn.setButtonText("SET OUT");
-        deckASetOutBtn.setTooltip("Set Cue-Out point to current playhead (triggers Auto-DJ early crossfade)");
+        deckASetOutBtn.setButtonText(TR_ID("button:c720379c", "SET OUT"));
+        deckASetOutBtn.setTooltip(TR_ID("tooltip:a23d5376", "Set Cue-Out point to current playhead (triggers Auto-DJ early crossfade)"));
         Fanfare::setButtonRole(deckASetOutBtn, Fanfare::ButtonRole::Standard);
         deckASetOutBtn.onClick = [this] { processor.setDeckCueOut(0); updateTrackUI(); };
         addAndMakeVisible(deckASetOutBtn);
 
-        deckAClrCueBtn.setButtonText("CLR");
-        deckAClrCueBtn.setTooltip("Clear In/Out Cue points for this track");
+        deckAClrCueBtn.setButtonText(TR_ID("button:e93bf9ee", "CLR"));
+        deckAClrCueBtn.setTooltip(TR_ID("tooltip:7af8a905", "Clear In/Out Cue points for this track"));
         deckAClrCueBtn.onClick = [this] { processor.clearDeckCues(0); updateTrackUI(); };
         addAndMakeVisible(deckAClrCueBtn);
 
@@ -149,23 +150,23 @@ public:
         // mangle raw \u literals to "?" in narrow strings under the default
         // codepage).
         deckAPlayBtn.setButtonText(juce::String::fromUTF8("\xE2\x96\xBA")); // ►
-        deckAPlayBtn.setTooltip("Play Deck A");
+        deckAPlayBtn.setTooltip(TR_ID("tooltip:6830c8b0", "Play Deck A"));
         Fanfare::setButtonRole(deckAPlayBtn, Fanfare::ButtonRole::Primary);
         deckAPlayBtn.onClick = [this] { processor.playDeck(0); updateTrackUI(); };
         addAndMakeVisible(deckAPlayBtn);
 
         deckAPauseBtn.setButtonText(juce::String::fromUTF8("\xE2\x9D\x9A\xE2\x9D\x9A")); // ❚❚
-        deckAPauseBtn.setTooltip("Pause Deck A");
+        deckAPauseBtn.setTooltip(TR_ID("tooltip:a70366cd", "Pause Deck A"));
         deckAPauseBtn.onClick = [this] { processor.pauseDeck(0); updateTrackUI(); };
         addAndMakeVisible(deckAPauseBtn);
 
         deckAStopBtn.setButtonText(juce::String::fromUTF8("\xE2\x96\xA0")); // ■
-        deckAStopBtn.setTooltip("Stop Deck A");
+        deckAStopBtn.setTooltip(TR_ID("tooltip:3c32447b", "Stop Deck A"));
         deckAStopBtn.onClick = [this] { processor.stopDeck(0); updateTrackUI(); };
         addAndMakeVisible(deckAStopBtn);
 
-        deckASyncBtn.setButtonText("SYNC TO B");
-        deckASyncBtn.setTooltip("Lock Deck A tempo to Deck B");
+        deckASyncBtn.setButtonText(TR_ID("button:d6f7f230", "SYNC TO B"));
+        deckASyncBtn.setTooltip(TR_ID("tooltip:8d596260", "Lock Deck A tempo to Deck B"));
         Fanfare::setButtonRole(deckASyncBtn, Fanfare::ButtonRole::Standard);
         deckASyncBtn.onClick = [this] {
             processor.syncDeckToOther(0);
@@ -174,7 +175,7 @@ public:
         addAndMakeVisible(deckASyncBtn);
 
         // 3. DECK B Controls
-        deckBLabel.setText("DECK B // IDLE", juce::dontSendNotification);
+        deckBLabel.setText(TR_ID("label:48b7602c", "DECK B // IDLE"), juce::dontSendNotification);
         deckBLabel.setFont(juce::FontOptions("Barlow Condensed", 13.5f, juce::Font::bold));
         deckBLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(deckBLabel);
@@ -185,13 +186,13 @@ public:
         deckBBpmLabel.setJustificationType(juce::Justification::centredRight);
         addAndMakeVisible(deckBBpmLabel);
 
-        deckBLoadBtn.setButtonText("LOAD B...");
+        deckBLoadBtn.setButtonText(TR_ID("button:4d4bdb23", "LOAD B..."));
         Fanfare::setButtonRole(deckBLoadBtn, Fanfare::ButtonRole::Standard);
-        deckBLoadBtn.setTooltip("Select audio file to load into Deck B");
+        deckBLoadBtn.setTooltip(TR_ID("tooltip:6a1f2752", "Select audio file to load into Deck B"));
         deckBLoadBtn.onClick = [this] { chooseFileForDeck(1); };
         addAndMakeVisible(deckBLoadBtn);
 
-        deckBTrackLabel.setText("No file loaded in Deck B", juce::dontSendNotification);
+        deckBTrackLabel.setText(TR_ID("label:6187993c", "No file loaded in Deck B"), juce::dontSendNotification);
         deckBTrackLabel.setFont(juce::FontOptions(13.0f, juce::Font::bold));
         deckBTrackLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(deckBTrackLabel);
@@ -231,23 +232,23 @@ public:
         addAndMakeVisible(deckBClrCueBtn);
 
         deckBPlayBtn.setButtonText(juce::String::fromUTF8("\xE2\x96\xBA")); // ►
-        deckBPlayBtn.setTooltip("Play Deck B");
+        deckBPlayBtn.setTooltip(TR_ID("tooltip:f0fd61dd", "Play Deck B"));
         Fanfare::setButtonRole(deckBPlayBtn, Fanfare::ButtonRole::Primary);
         deckBPlayBtn.onClick = [this] { processor.playDeck(1); updateTrackUI(); };
         addAndMakeVisible(deckBPlayBtn);
 
         deckBPauseBtn.setButtonText(juce::String::fromUTF8("\xE2\x9D\x9A\xE2\x9D\x9A")); // ❚❚
-        deckBPauseBtn.setTooltip("Pause Deck B");
+        deckBPauseBtn.setTooltip(TR_ID("tooltip:009d7187", "Pause Deck B"));
         deckBPauseBtn.onClick = [this] { processor.pauseDeck(1); updateTrackUI(); };
         addAndMakeVisible(deckBPauseBtn);
 
         deckBStopBtn.setButtonText(juce::String::fromUTF8("\xE2\x96\xA0")); // ■
-        deckBStopBtn.setTooltip("Stop Deck B");
+        deckBStopBtn.setTooltip(TR_ID("tooltip:b4a7b3f8", "Stop Deck B"));
         deckBStopBtn.onClick = [this] { processor.stopDeck(1); updateTrackUI(); };
         addAndMakeVisible(deckBStopBtn);
 
-        deckBSyncBtn.setButtonText("SYNC TO A");
-        deckBSyncBtn.setTooltip("Lock Deck B tempo to Deck A");
+        deckBSyncBtn.setButtonText(TR_ID("button:4f4c0fd6", "SYNC TO A"));
+        deckBSyncBtn.setTooltip(TR_ID("tooltip:aa3b0bd0", "Lock Deck B tempo to Deck A"));
         Fanfare::setButtonRole(deckBSyncBtn, Fanfare::ButtonRole::Standard);
         deckBSyncBtn.onClick = [this] {
             processor.syncDeckToOther(1);
@@ -256,8 +257,8 @@ public:
         addAndMakeVisible(deckBSyncBtn);
 
         // 4. Center Crossfader Section
-        fadeToABtn.setButtonText("<< FADE A");
-        fadeToABtn.setTooltip("Trigger smooth crossfade to Deck A");
+        fadeToABtn.setButtonText(TR_ID("button:3ce29b19", "<< FADE A"));
+        fadeToABtn.setTooltip(TR_ID("tooltip:e89cd823", "Trigger smooth crossfade to Deck A"));
         fadeToABtn.onClick = [this] { processor.triggerCrossfadeToDeck(0); };
         addAndMakeVisible(fadeToABtn);
 
@@ -265,7 +266,7 @@ public:
         crossfaderSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
         crossfaderSlider.setRange(0.0, 1.0, 0.001);
         crossfaderSlider.setValue(0.0, juce::dontSendNotification);
-        crossfaderSlider.setTooltip("DJ Equal-Power Crossfader (Left = Deck A, Right = Deck B)");
+        crossfaderSlider.setTooltip(TR_ID("tooltip:a3900e33", "DJ Equal-Power Crossfader (Left = Deck A, Right = Deck B)"));
         crossfaderSlider.onValueChange = [this] {
             if (isManualCrossfading) {
                 processor.setManualCrossfadePos((float)crossfaderSlider.getValue());
@@ -275,14 +276,14 @@ public:
         crossfaderSlider.onDragEnd = [this] { isManualCrossfading = false; };
         addAndMakeVisible(crossfaderSlider);
 
-        fadeToBBtn.setButtonText("FADE B >>");
-        fadeToBBtn.setTooltip("Trigger smooth crossfade to Deck B");
+        fadeToBBtn.setButtonText(TR_ID("button:dcaca437", "FADE B >>"));
+        fadeToBBtn.setTooltip(TR_ID("tooltip:256d8998", "Trigger smooth crossfade to Deck B"));
         fadeToBBtn.onClick = [this] { processor.triggerCrossfadeToDeck(1); };
         addAndMakeVisible(fadeToBBtn);
 
         // Sync Mode Toggle (Clean Vinyl Resampler vs Key-Lock Time-Stretcher)
         updateSyncModeBtnState();
-        syncModeBtn.setTooltip("Left-Click to switch DJ Sync Mode:\n- VINYL (CLEAN): High-fidelity continuous resampling (0 artifacts, punchy kick drums, 100% studio clean)\n- KEY-LOCK: WSOLA time-stretching with pitch preservation");
+        syncModeBtn.setTooltip(TR_ID("tooltip:4cb7cb09", "Left-Click to switch DJ Sync Mode:\n- VINYL (CLEAN): High-fidelity continuous resampling (0 artifacts, punchy kick drums, 100% studio clean)\n- KEY-LOCK: WSOLA time-stretching with pitch preservation"));
         syncModeBtn.onClick = [this] {
             auto cur = processor.getSyncMode();
             auto next = (cur == Mp3PlayerProcessor::SyncMode::CleanVinyl) 
@@ -295,7 +296,7 @@ public:
 
         // Beat-Sync Toggle
         beatSyncBtn.setButtonText(processor.isBeatSyncEnabled() ? "BEAT-SYNC: ON" : "BEAT-SYNC: OFF");
-        beatSyncBtn.setTooltip("Automatically match tempo and quantize downbeats during crossfades");
+        beatSyncBtn.setTooltip(TR_ID("tooltip:636539e4", "Automatically match tempo and quantize downbeats during crossfades"));
         Fanfare::setButtonRole(beatSyncBtn, processor.isBeatSyncEnabled() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         beatSyncBtn.onClick = [this] {
             bool bs = !processor.isBeatSyncEnabled();
@@ -308,7 +309,7 @@ public:
 
         // Auto-DJ Toggle
         autoDjBtn.setButtonText(processor.isAutoDjEnabled() ? "AUTO-DJ: ON" : "AUTO-DJ: OFF");
-        autoDjBtn.setTooltip("Automatically crossfade to next song 5s before track ends with zero dead air");
+        autoDjBtn.setTooltip(TR_ID("tooltip:59fb29ba", "Automatically crossfade to next song 5s before track ends with zero dead air"));
         Fanfare::setButtonRole(autoDjBtn, processor.isAutoDjEnabled() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         autoDjBtn.onClick = [this] {
             bool adj = !processor.isAutoDjEnabled();
@@ -321,7 +322,7 @@ public:
 
         // Crossfade Duration Selector
         updateCrossfadeBtnText();
-        crossfadeBtn.setTooltip("Click to cycle Crossfade Duration (Cut, 2s, 4s, 6s, 8s)");
+        crossfadeBtn.setTooltip(TR_ID("tooltip:5e8d4ff9", "Click to cycle Crossfade Duration (Cut, 2s, 4s, 6s, 8s)"));
         crossfadeBtn.onClick = [this] {
             float dur = processor.getCrossfadeDuration();
             if (dur <= 0.1f) dur = 2.0f;
@@ -336,7 +337,7 @@ public:
 
         // 5. Right Master Volume & Auto-Leveler Column
         levelerBtn.setButtonText(processor.isLevelerEnabled() ? "LEVEL: ON" : "LEVEL: OFF");
-        levelerBtn.setTooltip("Auto-normalize track volumes across your playlist");
+        levelerBtn.setTooltip(TR_ID("tooltip:7205c2b4", "Auto-normalize track volumes across your playlist"));
         Fanfare::setButtonRole(levelerBtn, processor.isLevelerEnabled() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         levelerBtn.onClick = [this] {
             bool lev = !processor.isLevelerEnabled();
@@ -358,7 +359,7 @@ public:
         volSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 48, 16);
         volSlider.setRange(0.0, 1.5, 0.01);
         volSlider.setValue(processor.getGain(), juce::dontSendNotification);
-        volSlider.setTooltip("Master MP3 Output Gain");
+        volSlider.setTooltip(TR_ID("tooltip:8119ce09", "Master MP3 Output Gain"));
         volSlider.onValueChange = [this] { processor.setGain((float)volSlider.getValue()); };
         addAndMakeVisible(volSlider);
 
@@ -371,37 +372,37 @@ public:
         addAndMakeVisible(listBox);
 
         // 7. Bottom Action Toolbar
-        addFilesBtn.setButtonText("Add Files...");
+        addFilesBtn.setButtonText(TR_ID("button:b5a0d3d8", "Add Files..."));
         addFilesBtn.onClick = [this] { chooseFiles(); };
         addAndMakeVisible(addFilesBtn);
 
-        addFolderBtn.setButtonText("Add Folder...");
+        addFolderBtn.setButtonText(TR_ID("button:bab89987", "Add Folder..."));
         addFolderBtn.onClick = [this] { chooseFolder(); };
         addAndMakeVisible(addFolderBtn);
 
-        moveUpBtn.setButtonText("^ Up");
-        moveUpBtn.setTooltip("Move selected song UP (Shortcut: Alt+Up)");
+        moveUpBtn.setButtonText(TR_ID("button:3b28e548", "^ Up"));
+        moveUpBtn.setTooltip(TR_ID("tooltip:9a9d6de2", "Move selected song UP (Shortcut: Alt+Up)"));
         moveUpBtn.onClick = [this] { moveSelectedUp(); };
         addAndMakeVisible(moveUpBtn);
 
-        moveDownBtn.setButtonText("v Dn");
-        moveDownBtn.setTooltip("Move selected song DOWN (Shortcut: Alt+Down)");
+        moveDownBtn.setButtonText(TR_ID("button:9dd7cf08", "v Dn"));
+        moveDownBtn.setTooltip(TR_ID("tooltip:f9d5075b", "Move selected song DOWN (Shortcut: Alt+Down)"));
         moveDownBtn.onClick = [this] { moveSelectedDown(); };
         addAndMakeVisible(moveDownBtn);
 
-        smartArrangeBtn.setButtonText("SMART ARRANGE");
-        smartArrangeBtn.setTooltip("Intelligently arrange playlist sequence by BPM (Smooth Ramp, Minimal Jump, Energy Wave, Fit Duration)");
+        smartArrangeBtn.setButtonText(TR_ID("button:e2d9c240", "SMART ARRANGE"));
+        smartArrangeBtn.setTooltip(TR_ID("tooltip:2560685b", "Intelligently arrange playlist sequence by BPM (Smooth Ramp, Minimal Jump, Energy Wave, Fit Duration)"));
         Fanfare::setButtonRole(smartArrangeBtn, Fanfare::ButtonRole::Primary);
         smartArrangeBtn.onClick = [this] { showSmartArrangeMenu(); };
         addAndMakeVisible(smartArrangeBtn);
 
-        grabYoutubeBtn.setButtonText("GRAB YOUTUBE");
-        grabYoutubeBtn.setTooltip("Paste YouTube link, pick destination folder, and convert directly to MP3 192k");
+        grabYoutubeBtn.setButtonText(TR_ID("button:e01041e0", "GRAB YOUTUBE"));
+        grabYoutubeBtn.setTooltip(TR_ID("tooltip:0210ff80", "Paste YouTube link, pick destination folder, and convert directly to MP3 192k"));
         Fanfare::setButtonRole(grabYoutubeBtn, Fanfare::ButtonRole::Standard);
         grabYoutubeBtn.onClick = [this] { promptYoutubeDownload(); };
         addAndMakeVisible(grabYoutubeBtn);
 
-        loadToDeckABtn.setButtonText("TO DECK A");
+        loadToDeckABtn.setButtonText(TR_ID("button:7c35181e", "TO DECK A"));
         Fanfare::setButtonRole(loadToDeckABtn, Fanfare::ButtonRole::Standard);
         loadToDeckABtn.onClick = [this] {
             int sel = listBox.getSelectedRow();
@@ -412,7 +413,7 @@ public:
         };
         addAndMakeVisible(loadToDeckABtn);
 
-        loadToDeckBBtn.setButtonText("TO DECK B");
+        loadToDeckBBtn.setButtonText(TR_ID("button:b52d0891", "TO DECK B"));
         Fanfare::setButtonRole(loadToDeckBBtn, Fanfare::ButtonRole::Standard);
         loadToDeckBBtn.onClick = [this] {
             int sel = listBox.getSelectedRow();
@@ -423,7 +424,7 @@ public:
         };
         addAndMakeVisible(loadToDeckBBtn);
 
-        removeBtn.setButtonText("REMOVE");
+        removeBtn.setButtonText(TR_ID("button:0b7d462f", "REMOVE"));
         Fanfare::setButtonRole(removeBtn, Fanfare::ButtonRole::Danger);
         removeBtn.onClick = [this] {
             int selected = listBox.getSelectedRow();
@@ -435,7 +436,7 @@ public:
         };
         addAndMakeVisible(removeBtn);
 
-        clearBtn.setButtonText("CLEAR");
+        clearBtn.setButtonText(TR_ID("button:ac62667b", "CLEAR"));
         Fanfare::setButtonRole(clearBtn, Fanfare::ButtonRole::Danger);
         clearBtn.onClick = [this] {
             processor.clearPlaylist();
@@ -444,16 +445,16 @@ public:
         };
         addAndMakeVisible(clearBtn);
 
-        savePlaylistBtn.setButtonText("Save...");
+        savePlaylistBtn.setButtonText(TR_ID("button:6aefcbeb", "Save..."));
         savePlaylistBtn.onClick = [this] { savePlaylist(); };
         addAndMakeVisible(savePlaylistBtn);
 
-        loadPlaylistBtn.setButtonText("Load...");
+        loadPlaylistBtn.setButtonText(TR_ID("button:822ac057", "Load..."));
         loadPlaylistBtn.onClick = [this] { loadPlaylist(); };
         addAndMakeVisible(loadPlaylistBtn);
 
-        exportBtn.setButtonText("EXPORT");
-        exportBtn.setTooltip("Export library metadata (CSV, JSON, Extended M3U, SQLite DB Backup)");
+        exportBtn.setButtonText(TR_ID("button:839a3b2b", "EXPORT"));
+        exportBtn.setTooltip(TR_ID("tooltip:e96e8cb0", "Export library metadata (CSV, JSON, Extended M3U, SQLite DB Backup)"));
         Fanfare::setButtonRole(exportBtn, Fanfare::ButtonRole::Standard);
         exportBtn.onClick = [this] { showExportMenu(); };
         addAndMakeVisible(exportBtn);
@@ -542,14 +543,14 @@ public:
 
     void showSmartArrangeMenu() {
         juce::PopupMenu m;
-        m.addItem(1, "Smooth BPM Ramp (Low -> High)");
-        m.addItem(2, "Smooth BPM Ramp (High -> Low)");
-        m.addItem(3, "Minimal Tempo Step (Smooth Flow)");
-        m.addItem(4, "Energy Wave (Build & Peak)");
+        m.addItem(1, TR_ID("menu:83d0d483", "Smooth BPM Ramp (Low -> High)"));
+        m.addItem(2, TR_ID("menu:f9a539f7", "Smooth BPM Ramp (High -> Low)"));
+        m.addItem(3, TR_ID("menu:5159ec62", "Minimal Tempo Step (Smooth Flow)"));
+        m.addItem(4, TR_ID("menu:8e78dee2", "Energy Wave (Build & Peak)"));
         m.addSeparator();
-        m.addItem(5, "Fit Playlist to 30 Minutes");
-        m.addItem(6, "Fit Playlist to 45 Minutes");
-        m.addItem(7, "Fit Playlist to 60 Minutes");
+        m.addItem(5, TR_ID("menu:e36e235e", "Fit Playlist to 30 Minutes"));
+        m.addItem(6, TR_ID("menu:f8eaf815", "Fit Playlist to 45 Minutes"));
+        m.addItem(7, TR_ID("menu:5c62effb", "Fit Playlist to 60 Minutes"));
 
         juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
         m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&smartArrangeBtn), [safeThis](int result) {
@@ -577,13 +578,13 @@ public:
     void showExportMenu() {
         juce::PopupMenu menu;
         menu.addSectionHeader("EXPORT LIBRARY & BACKUP");
-        menu.addItem(1, "Export to CSV (Excel / Spreadsheet)");
-        menu.addItem(2, "Export to JSON (Portable Backup)");
-        menu.addItem(3, "Export Extended M3U Playlist (With Cue Points)");
-        menu.addItem(4, "Backup SQLite Database (.db Snapshot)");
+        menu.addItem(1, TR_ID("menu:fc0551b2", "Export to CSV (Excel / Spreadsheet)"));
+        menu.addItem(2, TR_ID("menu:1a3d527a", "Export to JSON (Portable Backup)"));
+        menu.addItem(3, TR_ID("menu:ab6c92c0", "Export Extended M3U Playlist (With Cue Points)"));
+        menu.addItem(4, TR_ID("menu:757dee3a", "Backup SQLite Database (.db Snapshot)"));
         menu.addSeparator();
         menu.addSectionHeader("IMPORT DATA");
-        menu.addItem(5, "Import Library Metadata from CSV...");
+        menu.addItem(5, TR_ID("menu:7ed502ef", "Import Library Metadata from CSV..."));
 
         juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
         menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&exportBtn), [safeThis](int result) {
@@ -790,26 +791,26 @@ public:
         const auto& track = processor.getPlaylist()[trackIdx];
 
         juce::PopupMenu m;
-        m.addItem(1, "Load into Deck A");
-        m.addItem(2, "Load into Deck B");
+        m.addItem(1, TR_ID("menu:4b86a11a", "Load into Deck A"));
+        m.addItem(2, TR_ID("menu:6cec382c", "Load into Deck B"));
         m.addSeparator();
-        m.addItem(3, "Play Now (Crossfade)");
+        m.addItem(3, TR_ID("menu:910ec62e", "Play Now (Crossfade)"));
         m.addSeparator();
-        m.addItem(4, "Move Up (Alt+Up)");
-        m.addItem(5, "Move Down (Alt+Down)");
-        m.addItem(6, "Move to Top");
-        m.addItem(7, "Move to Bottom");
+        m.addItem(4, TR_ID("menu:f6717b51", "Move Up (Alt+Up)"));
+        m.addItem(5, TR_ID("menu:136b3672", "Move Down (Alt+Down)"));
+        m.addItem(6, TR_ID("menu:07253cb6", "Move to Top"));
+        m.addItem(7, TR_ID("menu:52d5eef5", "Move to Bottom"));
         m.addSeparator();
-        m.addItem(8, "Set / Edit Track BPM (" + (track.bpm > 0 ? juce::String((int)std::round(track.bpm)) : "None") + ")...");
+        m.addItem(8, TR_ID("menu:8cef7741", "Set / Edit Track BPM (") + (track.bpm > 0 ? juce::String((int)std::round(track.bpm)) : "None") + ")...");
         m.addSeparator();
-        m.addItem(11, "Set Cue-In from Deck A (" + formatTime(processor.getDeckPosition(0)) + ")");
-        m.addItem(12, "Set Cue-Out from Deck A (" + formatTime(processor.getDeckPosition(0)) + ")");
-        m.addItem(13, "Set Cue-In from Deck B (" + formatTime(processor.getDeckPosition(1)) + ")");
-        m.addItem(14, "Set Cue-Out from Deck B (" + formatTime(processor.getDeckPosition(1)) + ")");
-        m.addItem(15, "Clear Cue Points");
+        m.addItem(11, TR_ID("menu:d4ae7ddc", "Set Cue-In from Deck A (") + formatTime(processor.getDeckPosition(0)) + ")");
+        m.addItem(12, TR_ID("menu:dce9279e", "Set Cue-Out from Deck A (") + formatTime(processor.getDeckPosition(0)) + ")");
+        m.addItem(13, TR_ID("menu:0c07a2e9", "Set Cue-In from Deck B (") + formatTime(processor.getDeckPosition(1)) + ")");
+        m.addItem(14, TR_ID("menu:a8860c3e", "Set Cue-Out from Deck B (") + formatTime(processor.getDeckPosition(1)) + ")");
+        m.addItem(15, TR_ID("menu:58674fcd", "Clear Cue Points"));
         m.addSeparator();
-        m.addItem(9, "Reveal File in Windows Explorer");
-        m.addItem(10, "Remove from Playlist");
+        m.addItem(9, TR_ID("menu:bbe64de0", "Reveal File in Windows Explorer"));
+        m.addItem(10, TR_ID("menu:3c6afb23", "Remove from Playlist"));
 
         juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
         m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, trackIdx, track](int result) {
@@ -906,9 +907,9 @@ public:
         if (bankIdx < 0 || bankIdx >= (int)processor.getBanks().size()) return;
 
         juce::PopupMenu m;
-        m.addItem(1, "Assign Music Folder to Preset " + juce::String(bankIdx + 1) + "...");
-        m.addItem(2, "Rename Preset Button (" + processor.getBanks()[bankIdx].name + ")...");
-        m.addItem(3, "Open Preset Folder in Windows Explorer");
+        m.addItem(1, TR_ID("menu:e7b81286", "Assign Music Folder to Preset ") + juce::String(bankIdx + 1) + "...");
+        m.addItem(2, TR_ID("menu:c9957fd0", "Rename Preset Button (") + processor.getBanks()[bankIdx].name + ")...");
+        m.addItem(3, TR_ID("menu:35627826", "Open Preset Folder in Windows Explorer"));
         juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
         m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, bankIdx](int result) {
             if (safeThis == nullptr) return;
@@ -1001,8 +1002,8 @@ public:
 
     void updateCrossfadeBtnText() {
         float dur = processor.getCrossfadeDuration();
-        if (dur <= 0.1f) crossfadeBtn.setButtonText("XFADE: CUT");
-        else crossfadeBtn.setButtonText("XFADE: " + juce::String((int)dur) + "s");
+        if (dur <= 0.1f) crossfadeBtn.setButtonText(TR_ID("button:c0826829", "XFADE: CUT"));
+        else crossfadeBtn.setButtonText(TR_ID("button:875bb297", "XFADE: ") + juce::String((int)dur) + "s");
     }
 
     void paint(juce::Graphics& g) override {
@@ -1231,12 +1232,12 @@ public:
         }
         const bool isBacking = (processor.getPlayerMode() == Mp3PlayerProcessor::PlayerMode::BackingTrack);
         if (isBacking) {
-            titleLabel.setText("FANFARE BACKING TRACK ENGINE  //  STAGE MODE (AUTO-STOP)", juce::dontSendNotification);
+            titleLabel.setText(TR_ID("label:32d5ae38", "FANFARE BACKING TRACK ENGINE  //  STAGE MODE (AUTO-STOP)"), juce::dontSendNotification);
             updateBackingTrackTimerUI();
             return;
         }
         // Update Title with total effective time
-        titleLabel.setText("FANFARE DUAL-DECK DJ & BREAK MUSIC  //  " + juce::String((int)processor.getPlaylist().size()) + " Tracks (" + formatTime(processor.getTotalPlaylistEffectiveDuration()) + ")", juce::dontSendNotification);
+        titleLabel.setText(TR_ID("label:09955a4f", "FANFARE DUAL-DECK DJ & BREAK MUSIC  //  ") + juce::String((int)processor.getPlaylist().size()) + " Tracks (" + formatTime(processor.getTotalPlaylistEffectiveDuration()) + ")", juce::dontSendNotification);
 
         // 1. Deck A Updates
         bool isDeckAPlaying = processor.isDeckPlaying(0);
@@ -1246,13 +1247,13 @@ public:
         float ratioA = processor.getDeckTempoRatio(0);
 
         if (isDeckAPlaying) {
-            deckALabel.setText("DECK A // LIVE " + juce::String((int)(gainA * 100)) + "%", juce::dontSendNotification);
+            deckALabel.setText(TR_ID("label:7487f8f5", "DECK A // LIVE ") + juce::String((int)(gainA * 100)) + "%", juce::dontSendNotification);
             deckALabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         } else if (isDeckALoaded) {
-            deckALabel.setText("DECK A // PAUSED", juce::dontSendNotification);
+            deckALabel.setText(TR_ID("label:5a29f6d6", "DECK A // PAUSED"), juce::dontSendNotification);
             deckALabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         } else {
-            deckALabel.setText("DECK A // EMPTY", juce::dontSendNotification);
+            deckALabel.setText(TR_ID("label:fb98c609", "DECK A // EMPTY"), juce::dontSendNotification);
             deckALabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         }
 
@@ -1297,13 +1298,13 @@ public:
         float ratioB = processor.getDeckTempoRatio(1);
 
         if (isDeckBPlaying) {
-            deckBLabel.setText("DECK B // LIVE " + juce::String((int)(gainB * 100)) + "%", juce::dontSendNotification);
+            deckBLabel.setText(TR_ID("label:12ad4b66", "DECK B // LIVE ") + juce::String((int)(gainB * 100)) + "%", juce::dontSendNotification);
             deckBLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         } else if (isDeckBLoaded) {
-            deckBLabel.setText("DECK B // PAUSED", juce::dontSendNotification);
+            deckBLabel.setText(TR_ID("label:33b202d6", "DECK B // PAUSED"), juce::dontSendNotification);
             deckBLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         } else {
-            deckBLabel.setText("DECK B // EMPTY", juce::dontSendNotification);
+            deckBLabel.setText(TR_ID("label:0f79a754", "DECK B // EMPTY"), juce::dontSendNotification);
             deckBLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         }
 
@@ -1428,7 +1429,7 @@ public:
             if (result == 1 || result == 2) {
                 bool playNow = (result == 2);
                 if (url.isNotEmpty()) {
-                    safeThis->deckATrackLabel.setText("Looking up song details: " + url + "...", juce::dontSendNotification);
+                    safeThis->deckATrackLabel.setText(TR_ID("label:c9453cfb", "Looking up song details: ") + url + "...", juce::dontSendNotification);
                     
                     YoutubeDownloadManager::fetchVideoInfoAsync(url, [safeThis, url, playNow](const YoutubeDownloadManager::VideoInfo& info) {
                         if (safeThis == nullptr) return;
@@ -1490,7 +1491,7 @@ public:
             if (safeThis == nullptr) return;
             if (result == 1 || result == 2) {
                 bool playNow = (result == 2);
-                safeThis->deckATrackLabel.setText("Downloading: " + url + "...", juce::dontSendNotification);
+                safeThis->deckATrackLabel.setText(TR_ID("label:33b0e1f2", "Downloading: ") + url + "...", juce::dontSendNotification);
                 YoutubeDownloadManager::getInstance().queueDownload(url, playNow, {},
                     [safeThis, playNow](bool success, const juce::File& file, const juce::String& /*title*/, const juce::String& err) {
                         if (safeThis == nullptr) return;
@@ -1613,7 +1614,7 @@ public:
         if (binding.number >= 0)
             menu.addSectionHeader(binding.toString() + " / Ch " + juce::String(binding.channel));
         menu.addItem(1, armed ? "Cancel MIDI Learn" : "Learn " + actionName + " MIDI CC");
-        menu.addItem(2, "Clear MIDI binding", binding.number >= 0);
+        menu.addItem(2, TR_ID("menu:ee6692a3", "Clear MIDI binding"), binding.number >= 0);
 
         juce::Component::SafePointer<Mp3PlayerComponent> safeThis(this);
         menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&anchor),
@@ -1652,12 +1653,12 @@ public:
     }
 
     void initBackingTrackControls() {
-        btTrackLabel.setText("No backing track bound to this song", juce::dontSendNotification);
+        btTrackLabel.setText(TR_ID("label:bb30b9c0", "No backing track bound to this song"), juce::dontSendNotification);
         btTrackLabel.setFont(juce::FontOptions("Barlow Condensed", 18.0f, juce::Font::bold));
         btTrackLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addChildComponent(btTrackLabel);
 
-        btRemainingLabel.setText("-00:00", juce::dontSendNotification);
+        btRemainingLabel.setText(TR_ID("label:5fc3c7b2", "-00:00"), juce::dontSendNotification);
         btRemainingLabel.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 26.0f, juce::Font::bold));
         btRemainingLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
         btRemainingLabel.setJustificationType(juce::Justification::centredRight);
@@ -1668,7 +1669,7 @@ public:
         btBpmLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addChildComponent(btBpmLabel);
 
-        btLoadBtn.setButtonText("BIND TRACK...");
+        btLoadBtn.setButtonText(TR_ID("button:59a3b85f", "BIND TRACK..."));
         Fanfare::setButtonRole(btLoadBtn, Fanfare::ButtonRole::Primary);
         btLoadBtn.onClick = [this] {
             fileChooser = std::make_unique<juce::FileChooser>(
@@ -1693,21 +1694,21 @@ public:
         addChildComponent(btLoadBtn);
 
         btPlayBtn.setButtonText("PLAY");
-        btPlayBtn.setTooltip("Play the backing track. Right-click to learn the Play/Pause MIDI CC.");
+        btPlayBtn.setTooltip(TR_ID("tooltip:a3330b83", "Play the backing track. Right-click to learn the Play/Pause MIDI CC."));
         btPlayBtn.onRightClick = [this] { showBackingMidiMenu(BackingAction::playPause, btPlayBtn); };
         Fanfare::setButtonRole(btPlayBtn, Fanfare::ButtonRole::Primary);
         btPlayBtn.onClick = [this] { processor.play(); updateBackingTrackTimerUI(); };
         addChildComponent(btPlayBtn);
 
-        btPauseBtn.setButtonText("PAUSE");
-        btPauseBtn.setTooltip("Pause the backing track. Right-click to learn the Play/Pause MIDI CC.");
+        btPauseBtn.setButtonText(TR_ID("button:cedffeee", "PAUSE"));
+        btPauseBtn.setTooltip(TR_ID("tooltip:6932eaa7", "Pause the backing track. Right-click to learn the Play/Pause MIDI CC."));
         btPauseBtn.onRightClick = [this] { showBackingMidiMenu(BackingAction::playPause, btPauseBtn); };
         Fanfare::setButtonRole(btPauseBtn, Fanfare::ButtonRole::Standard);
         btPauseBtn.onClick = [this] { processor.pause(); updateBackingTrackTimerUI(); };
         addChildComponent(btPauseBtn);
 
-        btFadeStopBtn.setButtonText("FADE STOP");
-        btFadeStopBtn.setTooltip("Fade out and rewind. Right-click to learn the Fade Stop MIDI CC.");
+        btFadeStopBtn.setButtonText(TR_ID("button:3764a6bf", "FADE STOP"));
+        btFadeStopBtn.setTooltip(TR_ID("tooltip:af91ebd8", "Fade out and rewind. Right-click to learn the Fade Stop MIDI CC."));
         btFadeStopBtn.onRightClick = [this] { showBackingMidiMenu(BackingAction::fadeStop, btFadeStopBtn); };
         Fanfare::setButtonRole(btFadeStopBtn, Fanfare::ButtonRole::Standard);
         btFadeStopBtn.onClick = [this] { processor.stopWithFadeOut(); updateBackingTrackTimerUI(); };
@@ -1718,7 +1719,7 @@ public:
         btStopBtn.onClick = [this] { processor.stopAndRewind(); updateBackingTrackTimerUI(); };
         addChildComponent(btStopBtn);
 
-        btPitchDownBtn.setButtonText("-1 st");
+        btPitchDownBtn.setButtonText(TR_ID("button:3228adf8", "-1 st"));
         Fanfare::setButtonRole(btPitchDownBtn, Fanfare::ButtonRole::Standard);
         btPitchDownBtn.onClick = [this] {
             processor.setPitchSemitones(processor.getPitchSemitones() - 1);
@@ -1726,12 +1727,12 @@ public:
         };
         addChildComponent(btPitchDownBtn);
 
-        btPitchLabel.setText("KEY: 0 st", juce::dontSendNotification);
+        btPitchLabel.setText(TR_ID("label:aaba9f33", "KEY: 0 st"), juce::dontSendNotification);
         btPitchLabel.setJustificationType(juce::Justification::centred);
         btPitchLabel.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 12.0f, juce::Font::bold));
         addChildComponent(btPitchLabel);
 
-        btPitchUpBtn.setButtonText("+1 st");
+        btPitchUpBtn.setButtonText(TR_ID("button:337b4d26", "+1 st"));
         Fanfare::setButtonRole(btPitchUpBtn, Fanfare::ButtonRole::Standard);
         btPitchUpBtn.onClick = [this] {
             processor.setPitchSemitones(processor.getPitchSemitones() + 1);
@@ -1739,7 +1740,7 @@ public:
         };
         addChildComponent(btPitchUpBtn);
 
-        btCountInBtn.setButtonText("COUNT-IN: OFF");
+        btCountInBtn.setButtonText(TR_ID("button:90f5eb98", "COUNT-IN: OFF"));
         btCountInBtn.onClick = [this] {
             int next = (processor.getCountInBars() + 1) % 3;
             processor.setCountInBars(next);
@@ -1747,7 +1748,7 @@ public:
         };
         addChildComponent(btCountInBtn);
 
-        btSplitBtn.setButtonText("ROUTING: STEREO");
+        btSplitBtn.setButtonText(TR_ID("button:11be99c2", "ROUTING: STEREO"));
         btSplitBtn.onClick = [this] {
             int next = ((int)processor.getSplitRouting() + 1) % 3;
             processor.setSplitRouting((Mp3PlayerProcessor::SplitRouting)next);
@@ -1755,14 +1756,14 @@ public:
         };
         addChildComponent(btSplitBtn);
 
-        btQuantizeBtn.setButtonText("QUANTIZE: BAR");
+        btQuantizeBtn.setButtonText(TR_ID("button:51f4947e", "QUANTIZE: BAR"));
         btQuantizeBtn.onClick = [this] {
             processor.setQuantizeMarkers(!processor.isQuantizeMarkers());
             updateBackingTrackTimerUI();
         };
         addChildComponent(btQuantizeBtn);
 
-        btAddMarkerBtn.setButtonText("+ MARKER");
+        btAddMarkerBtn.setButtonText(TR_ID("button:f2ca187d", "+ MARKER"));
         Fanfare::setButtonRole(btAddMarkerBtn, Fanfare::ButtonRole::Primary);
         btAddMarkerBtn.onClick = [this] {
             static const char* defaultNames[] = { "Intro", "Verse 1", "Chorus 1", "Verse 2", "Bridge", "Solo", "Vamp", "Outro" };
@@ -1774,7 +1775,7 @@ public:
         };
         addChildComponent(btAddMarkerBtn);
 
-        btClearMarkersBtn.setButtonText("CLR MARKERS");
+        btClearMarkersBtn.setButtonText(TR_ID("button:f6143b1b", "CLR MARKERS"));
         btClearMarkersBtn.onClick = [this] {
             processor.setSectionMarkers({});
             updateBackingTrackTimerUI();
@@ -1782,7 +1783,7 @@ public:
         };
         addChildComponent(btClearMarkersBtn);
 
-        btLoopSectionBtn.setButtonText("LOOP SEC: OFF");
+        btLoopSectionBtn.setButtonText(TR_ID("button:9cfcc846", "LOOP SEC: OFF"));
         btLoopSectionBtn.onClick = [this] {
             if (processor.getLoopSectionIndex() >= 0) {
                 processor.setLoopSection(-1);
@@ -1934,7 +1935,7 @@ public:
                            juce::dontSendNotification);
 
         int st = processor.getPitchSemitones();
-        btPitchLabel.setText("KEY: " + (st > 0 ? ("+" + juce::String(st)) : juce::String(st)) + " st", juce::dontSendNotification);
+        btPitchLabel.setText(TR_ID("label:a14d6609", "KEY: ") + (st > 0 ? ("+" + juce::String(st)) : juce::String(st)) + " st", juce::dontSendNotification);
 
         int ci = processor.getCountInBars();
         btCountInBtn.setButtonText(ci == 0 ? "COUNT-IN: OFF" : ("COUNT-IN: " + juce::String(ci) + " BAR" + (ci > 1 ? "S" : "")));
@@ -1961,7 +1962,7 @@ public:
                 Fanfare::setButtonRole(*btMarkerButtons[i], active ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             } else {
                 btMarkerButtons[i]->setEnabled(false);
-                btMarkerButtons[i]->setButtonText("--");
+                btMarkerButtons[i]->setButtonText(TR_ID("button:6cb6684d", "--"));
                 Fanfare::setButtonRole(*btMarkerButtons[i], Fanfare::ButtonRole::Standard);
             }
         }

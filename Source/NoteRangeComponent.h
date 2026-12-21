@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "RackSlot.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -99,9 +100,9 @@ public:
 
       // Reset button
       resetBtns[i].setWantsKeyboardFocus(false);
-      resetBtns[i].setButtonText("RESET");
+      resetBtns[i].setButtonText(TR_ID("button:e631ea64", "RESET"));
       Fanfare::setButtonRole(resetBtns[i], Fanfare::ButtonRole::Danger);
-      resetBtns[i].setTooltip("Reset Socket " + juce::String(i + 1) + " to full range (C-1 - G9)");
+      resetBtns[i].setTooltip(TR_ID("tooltip:4a4961b6", "Reset Socket ") + juce::String(i + 1) + " to full range (C-1 - G9)");
       resetBtns[i].onClick = [this, i] {
         lowNote[i] = 0;
         highNote[i] = 127;
@@ -132,21 +133,21 @@ public:
     };
 
     // Global Done & top-right X buttons
-    doneButton.setButtonText("DONE");
+    doneButton.setButtonText(TR_ID("button:edea6532", "DONE"));
     Fanfare::setButtonRole(doneButton, Fanfare::ButtonRole::Primary);
     doneButton.onClick = closeSelf;
     addAndMakeVisible(doneButton);
 
     closeButton.setWantsKeyboardFocus(false);
     Fanfare::setButtonRole(closeButton, Fanfare::ButtonRole::Subtle);
-    closeButton.setTooltip("Close Note Ranges dialog");
+    closeButton.setTooltip(TR_ID("tooltip:7035a625", "Close Note Ranges dialog"));
     closeButton.onClick = closeSelf;
     addAndMakeVisible(closeButton);
 
     // Global Reset All button
-    resetAllButton.setButtonText("RESET ALL");
+    resetAllButton.setButtonText(TR_ID("button:ee52f522", "RESET ALL"));
     Fanfare::setButtonRole(resetAllButton, Fanfare::ButtonRole::Danger);
-    resetAllButton.setTooltip("Reset all 4 sockets to full keyboard range (C-1 - G9)");
+    resetAllButton.setTooltip(TR_ID("tooltip:68b0a090", "Reset all 4 sockets to full keyboard range (C-1 - G9)"));
     resetAllButton.onClick = [this] {
       learnedLow = -1;
       learnedHigh = -1;
@@ -315,17 +316,17 @@ public:
     // Dialog Title
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(14.5f, 0.05f));
-    g.drawText("NOTE RANGES, SPLITS & TRANSPOSE", 14, 5, 230, 20, juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:a3b4a199", "NOTE RANGES, SPLITS & TRANSPOSE"), 14, 5, 230, 20, juce::Justification::centredLeft);
 
     // Strip name pill
     g.setColour(ThemeManager::get(Theme::Role::accent));
     g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, true));
-    g.drawText("[STRIP: " + slot.getName() + "]", 244, 6, 200, 18, juce::Justification::centredLeft);
+    g.drawText(TR_ID("drawtext:6b8f1086", "[STRIP: ") + slot.getName() + "]", 244, 6, 200, 18, juce::Justification::centredLeft);
 
     // Subtitle instruction
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
-    g.drawText("Click/drag handles, play MIDI, or click Stage Keyboard below",
+    g.drawText(TR_ID("drawtext:8bb6f3ce", "Click/drag handles, play MIDI, or click Stage Keyboard below"),
                getWidth() - 376, 5, 336, 20, juce::Justification::centredRight);
 
     // Frame border
@@ -343,7 +344,7 @@ public:
       Fanfare::ModalFrame::paintRecessedWell(g, tr, 2.0f);
       g.setColour(ThemeManager::get(Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.05f));
-      g.drawText("TRANSPOSE", tr.getX() + 12, tr.getY(), 92, tr.getHeight(),
+      g.drawText(TR_ID("drawtext:344d89c6", "TRANSPOSE"), tr.getX() + 12, tr.getY(), 92, tr.getHeight(),
                  juce::Justification::centredLeft);
       const int semis = slot.getTransposeSemis();
       const juce::String readout =
@@ -596,13 +597,13 @@ private:
   void updateLearnButtons() {
     for (int i = 0; i < kNumSockets; ++i) {
       if (activeSocket == i && learning) {
-        learnBtns[i].setButtonText("ARMED");
+        learnBtns[i].setButtonText(TR_ID("button:e62a5aac", "ARMED"));
         Fanfare::setButtonRole(learnBtns[i], Fanfare::ButtonRole::Primary);
-        learnBtns[i].setTooltip("Socket " + juce::String(i + 1) + " is armed for MIDI note learning. Play keys to set range.");
+        learnBtns[i].setTooltip(TR_ID("tooltip:655a19bf", "Socket ") + juce::String(i + 1) + " is armed for MIDI note learning. Play keys to set range.");
       } else {
         learnBtns[i].setButtonText("LEARN");
         Fanfare::setButtonRole(learnBtns[i], Fanfare::ButtonRole::Standard);
-        learnBtns[i].setTooltip("Arm Socket " + juce::String(i + 1) + " for MIDI note learning");
+        learnBtns[i].setTooltip(TR_ID("tooltip:85471181", "Arm Socket ") + juce::String(i + 1) + " for MIDI note learning");
       }
     }
   }
@@ -656,7 +657,7 @@ private:
       if (hintW > 40) {
         g.setColour(ThemeManager::get(Theme::Role::accent));
         g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.04f));
-        g.drawText("PLAY KEYS TO SET", hintX, headR.getY(), hintW, headR.getHeight(),
+        g.drawText(TR_ID("drawtext:933abf6a", "PLAY KEYS TO SET"), hintX, headR.getY(), hintW, headR.getHeight(),
                    juce::Justification::centredRight, false);
       }
     }

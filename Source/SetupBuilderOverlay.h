@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "RigLibrary.h"
 #include "RigSerializer.h"
 #include "SaveHistory.h"
@@ -115,12 +116,12 @@ public:
         listBox.setColour(juce::ListBox::outlineColourId, ThemeManager::get(Theme::Role::border));
         addAndMakeVisible(listBox);
 
-        nameLabel.setText("SONG NAME", juce::dontSendNotification);
+        nameLabel.setText(TR_ID("label:7f65baac", "SONG NAME"), juce::dontSendNotification);
         nameLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.08f));
         nameLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         addAndMakeVisible(nameLabel);
 
-        nameEditor.setText("My Custom Song");
+        nameEditor.setText(TR_ID("label:7c75920a", "My Custom Song"));
         nameEditor.setInputRestrictions(30);
         nameEditor.setFont(BoutiqueLookAndFeel::uiFont(13.5f, false));
         nameEditor.setColour(juce::TextEditor::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
@@ -128,15 +129,15 @@ public:
         nameEditor.setColour(juce::TextEditor::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(nameEditor);
 
-        assignMidiChannelsBtn.setButtonText("Pre-assign Consecutive MIDI Channels");
+        assignMidiChannelsBtn.setButtonText(TR_ID("button:1cbe0bab", "Pre-assign Consecutive MIDI Channels"));
         assignMidiChannelsBtn.setToggleState(true, juce::dontSendNotification);
         addAndMakeVisible(assignMidiChannelsBtn);
 
-        freshBuildBtn.setButtonText("Clean Slate Load (Unload all plugins first)");
+        freshBuildBtn.setButtonText(TR_ID("button:a5dc84e1", "Clean Slate Load (Unload all plugins first)"));
         freshBuildBtn.setToggleState(false, juce::dontSendNotification);
         addAndMakeVisible(freshBuildBtn);
 
-        buildBtn.setButtonText("BUILD & LOAD SONG");
+        buildBtn.setButtonText(TR_ID("button:94a35d2f", "BUILD & LOAD SONG"));
         Fanfare::setButtonRole(buildBtn, Fanfare::ButtonRole::Primary);
         buildBtn.onClick = [this] { buildSetup(); };
         addAndMakeVisible(buildBtn);
@@ -187,7 +188,7 @@ public:
         if (stripFiles.isEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textDim));
             g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, false));
-            g.drawText("No saved strips found in:\n" + stripsDir.getFullPathName(),
+            g.drawText(TR_ID("drawtext:ead270e8", "No saved strips found in:\n") + stripsDir.getFullPathName(),
                        listBox.getBounds().reduced(12), juce::Justification::centred, true);
         }
     }

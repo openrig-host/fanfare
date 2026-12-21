@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ButtonRoles.h"
+#include "I18n.h"
 #include "FanfareEngine.h"
 #include "GigNotepadMidiLearn.h"
 #include "Mp3PlayerComponent.h"
@@ -11,17 +12,17 @@ class GigBackingTransport final : public juce::Component, private juce::Timer {
 public:
     explicit GigBackingTransport(FanfareEngine& e) : engine(e) {
         track.setTextWhenNothingSelected("No backing track");
-        track.setTooltip("Choose which song strip to control");
+        track.setTooltip(TR_ID("tooltip:daea8b40", "Choose which song strip to control"));
         track.onChange = [this] { refresh(); };
         addAndMakeVisible(track);
 
         setButtonRole(addTrack, ButtonRole::Primary);
-        addTrack.setTooltip("Bind a local audio file to a strip in this song");
+        addTrack.setTooltip(TR_ID("tooltip:667e89cf", "Bind a local audio file to a strip in this song"));
         addTrack.onClick = [this] { chooseBindingStrip(); };
         addAndMakeVisible(addTrack);
 
         setButtonRole(play, ButtonRole::Primary);
-        play.setTooltip("Play or pause the selected song backing track");
+        play.setTooltip(TR_ID("tooltip:1664c4b2", "Play or pause the selected song backing track"));
         play.onClick = [this] {
             if (auto* player = selectedPlayer(); player != nullptr && canPlay(*player))
                 player->togglePlayPause();
@@ -33,7 +34,7 @@ public:
         setupSeekButton(forward, "+10s", SetupMidiTriggers::kPracticeForwardKey, "Forward 10 seconds");
 
         setButtonRole(fade, ButtonRole::Standard);
-        fade.setTooltip("Fade out and stop the selected song backing track");
+        fade.setTooltip(TR_ID("tooltip:a818cfb6", "Fade out and stop the selected song backing track"));
         fade.onClick = [this] {
             if (auto* player = selectedPlayer(); player != nullptr
                 && canPlay(*player) && player->isPlaying())
@@ -43,27 +44,27 @@ public:
         addAndMakeVisible(fade);
 
         setButtonRole(speedBtn, ButtonRole::Standard);
-        speedBtn.setTooltip("Practice speed with pitch-preserving Key-Lock (100% / 85% / 75%)");
+        speedBtn.setTooltip(TR_ID("tooltip:bf76bc36", "Practice speed with pitch-preserving Key-Lock (100% / 85% / 75%)"));
         speedBtn.onClick = [this] { cyclePracticeSpeed(); };
         addAndMakeVisible(speedBtn);
 
         setButtonRole(loopABtn, ButtonRole::Standard);
-        loopABtn.setTooltip("Set A-B practice loop start point (A)");
+        loopABtn.setTooltip(TR_ID("tooltip:ef33477c", "Set A-B practice loop start point (A)"));
         loopABtn.onClick = [this] { markLoopA(); };
         addAndMakeVisible(loopABtn);
 
         setButtonRole(loopBBtn, ButtonRole::Standard);
-        loopBBtn.setTooltip("Set A-B practice loop end point (B) and start looping");
+        loopBBtn.setTooltip(TR_ID("tooltip:fc455217", "Set A-B practice loop end point (B) and start looping"));
         loopBBtn.onClick = [this] { markLoopB(); };
         addAndMakeVisible(loopBBtn);
 
         setButtonRole(loopToggleBtn, ButtonRole::Standard);
-        loopToggleBtn.setTooltip("Toggle A-B practice loop (click when inactive with no points to clear)");
+        loopToggleBtn.setTooltip(TR_ID("tooltip:bff3b31d", "Toggle A-B practice loop (click when inactive with no points to clear)"));
         loopToggleBtn.onClick = [this] { toggleOrClearLoop(); };
         addAndMakeVisible(loopToggleBtn);
 
         setButtonRole(open, ButtonRole::Standard);
-        open.setTooltip("Open this strip's Backing Track player to choose a file, edit markers, or learn MIDI");
+        open.setTooltip(TR_ID("tooltip:88a70f89", "Open this strip's Backing Track player to choose a file, edit markers, or learn MIDI"));
         open.onClick = [this] {
             if (selectedPlayer() != nullptr && onOpenPlayer)
                 onOpenPlayer(track.getSelectedId() - 1);
@@ -348,7 +349,7 @@ private:
                     player->setDeckPosition(0, loopA);
             }
         } else {
-            speedBtn.setButtonText("100%");
+            speedBtn.setButtonText(TR_ID("button:8fd8ec65", "100%"));
             setButtonRole(speedBtn, ButtonRole::Standard);
         }
 

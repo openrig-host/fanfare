@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <cmath>
 #include "RealisticLogoData.h"
 
@@ -498,7 +499,7 @@ inline void paintMiniAnalogVu(juce::Graphics& g, juce::Rectangle<float> box,
     // "VU" tiny stamp
     g.setColour(juce::Colour(0xFF3A2C1A).withAlpha(active ? 0.75f : 0.35f));
     g.setFont(juce::Font(juce::FontOptions(8.5f, juce::Font::bold)));
-    g.drawText("VU", box.withTrimmedTop(box.getHeight() * 0.46f), juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:5cb95083", "VU"), box.withTrimmedTop(box.getHeight() * 0.46f), juce::Justification::centred, false);
 
     // Needle angle from dB (-38 dB .. 0 dB) so 50% headroom still drives lively VU deflection
     const float db = peakLinear > 1e-4f ? juce::Decibels::gainToDecibels(peakLinear) : -48.0f;
@@ -568,7 +569,7 @@ inline void paintRealisticBadge(juce::Graphics& g, juce::Rectangle<float> box) {
     }
     g.setColour(juce::Colour(0xFFE6ECF2));
     g.setFont(juce::Font(juce::FontOptions(12.5f, juce::Font::bold)).withExtraKerningFactor(0.22f));
-    g.drawText("REALISTIC", box, juce::Justification::centredLeft, false);
+    g.drawText(TR_ID("drawtext:a40c3e40", "REALISTIC"), box, juce::Justification::centredLeft, false);
 }
 
 /** Smoked-glass vintage cassette deck tape well with spinning toothed reels + live center oscilloscope. */
@@ -599,7 +600,7 @@ inline void paintCassetteDeckWell(juce::Graphics& g, juce::Rectangle<float> box,
         }
         g.setColour(juce::Colours::white.withAlpha(0.28f));
         g.setFont(juce::Font(juce::FontOptions(8.5f, juce::Font::bold)).withExtraKerningFactor(0.10f));
-        g.drawText("EMPTY DECK  -  CLICK TO LOAD", box.withTrimmedTop(box.getHeight() * 0.56f),
+        g.drawText(TR_ID("drawtext:6129b16e", "EMPTY DECK  -  CLICK TO LOAD"), box.withTrimmedTop(box.getHeight() * 0.56f),
                    juce::Justification::centred, false);
     } else {
         // Miniature cassette cartridge inside the well

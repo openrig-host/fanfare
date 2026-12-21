@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BoutiqueLookAndFeel.h"
+#include "I18n.h"
 #include "ButtonRoles.h"
 #include "ControllerProfile.h"
 #include "HelpLauncher.h"
@@ -94,9 +95,9 @@ public:
                              "Open the CC Assignments & Inverse Drawbar "
                              "section of the User's Manual");
     addAndMakeVisible(helpBtn);
-    closeBtn.setButtonText("CLOSE");
+    closeBtn.setButtonText(TR_ID("button:0e1fd637", "CLOSE"));
     Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
-    closeBtn.setTooltip("Close CC Assignment Manager");
+    closeBtn.setTooltip(TR_ID("tooltip:bcbb783b", "Close CC Assignment Manager"));
     closeBtn.onClick = [this] {
       disarmQuickLearn();
       LearnBus::getInstance().disarm();
@@ -111,7 +112,7 @@ public:
       }
     };
     addAndMakeVisible(closeBtn);
-    fohLabel.setText("FOH CC:", juce::dontSendNotification);
+    fohLabel.setText(TR_ID("label:0a9773b8", "FOH CC:"), juce::dontSendNotification);
     addAndMakeVisible(fohCCEditor);
     fohCCEditor.setText(formatOptionalCC(slot.getFohCC()),
                         juce::dontSendNotification);
@@ -123,11 +124,11 @@ public:
     fohLearnBtn.setButtonText("L");
     fohLearnBtn.setClickingTogglesState(false);
     Fanfare::setButtonRole(fohLearnBtn, Fanfare::ButtonRole::Primary);
-    fohLearnBtn.setTooltip("Learn FOH fader CC");
+    fohLearnBtn.setTooltip(TR_ID("tooltip:7c2fb8fd", "Learn FOH fader CC"));
     fohLearnBtn.onClick = [this] { armFaderLearn(true); };
 
     addAndMakeVisible(iemLabel);
-    iemLabel.setText("IEM CC:", juce::dontSendNotification);
+    iemLabel.setText(TR_ID("label:7afd4746", "IEM CC:"), juce::dontSendNotification);
     addAndMakeVisible(iemCCEditor);
     iemCCEditor.setText(formatOptionalCC(slot.getIemCC()),
                         juce::dontSendNotification);
@@ -139,12 +140,12 @@ public:
     iemLearnBtn.setButtonText("L");
     iemLearnBtn.setClickingTogglesState(false);
     Fanfare::setButtonRole(iemLearnBtn, Fanfare::ButtonRole::Primary);
-    iemLearnBtn.setTooltip("Learn IEM fader CC");
+    iemLearnBtn.setTooltip(TR_ID("tooltip:6f7ff021", "Learn IEM fader CC"));
     iemLearnBtn.onClick = [this] { armFaderLearn(false); };
 
     addAndMakeVisible(muteLabel);
-    muteLabel.setText("Mute:", juce::dontSendNotification);
-    muteLabel.setTooltip("Mute toggle CC: press = mute, press again = unmute");
+    muteLabel.setText(TR_ID("label:1fe9ad53", "Mute:"), juce::dontSendNotification);
+    muteLabel.setTooltip(TR_ID("tooltip:055f8e53", "Mute toggle CC: press = mute, press again = unmute"));
     addAndMakeVisible(muteCCEditor);
     muteCCEditor.setText(formatOptionalCC(slot.getMuteCC()),
                          juce::dontSendNotification);
@@ -161,13 +162,13 @@ public:
 
     // --- Instrument swap row ---
     addAndMakeVisible(swapLabel);
-    swapLabel.setText("Swap:", juce::dontSendNotification);
+    swapLabel.setText(TR_ID("label:f9f2515e", "Swap:"), juce::dontSendNotification);
     swapLabel.setTooltip("Instrument swap: one CC alternates which of the two "
                          "plugins plays (both stay loaded)");
     addAndMakeVisible(swapACombo);
-    swapACombo.setTooltip("First plugin of the swap pair");
+    swapACombo.setTooltip(TR_ID("tooltip:3875a5f5", "First plugin of the swap pair"));
     addAndMakeVisible(swapBCombo);
-    swapBCombo.setTooltip("Second plugin of the swap pair");
+    swapBCombo.setTooltip(TR_ID("tooltip:918db722", "Second plugin of the swap pair"));
     addAndMakeVisible(swapCCEditor);
     swapCCEditor.setInputRestrictions(3, "0123456789");
     swapCCEditor.setTooltip(
@@ -185,13 +186,13 @@ public:
 
     // --- MIDI channel override ---
     addAndMakeVisible(chLabel);
-    chLabel.setText("MIDI Ch:", juce::dontSendNotification);
+    chLabel.setText(TR_ID("label:71d1c0d8", "MIDI Ch:"), juce::dontSendNotification);
     addAndMakeVisible(chSelector);
-    chSelector.addItem("Global", 1);
-    chSelector.addItem("Omni", 2);
-    chSelector.addItem("None (Routed Only)", 3);
+    chSelector.addItem(TR_ID("menu:f3e839c4", "Global"), 1);
+    chSelector.addItem(TR_ID("menu:ef6e49d6", "Omni"), 2);
+    chSelector.addItem(TR_ID("menu:4cc5ed9d", "None (Routed Only)"), 3);
     for (int ch = 1; ch <= 16; ++ch)
-      chSelector.addItem("Ch " + juce::String(ch), 3 + ch);
+      chSelector.addItem(TR_ID("menu:5ee2c1f9", "Ch ") + juce::String(ch), 3 + ch);
     {
       int ov = slot.getMidiChannelOverride();
       int id = (ov == -1) ? 1 : (ov == 0 ? 2 : (ov == -2 ? 3 : 3 + ov));
@@ -205,10 +206,10 @@ public:
 
     // --- Learn channel filter ---
     addAndMakeVisible(learnChLabel);
-    learnChLabel.setText("Learn Ch:", juce::dontSendNotification);
-    learnChLabel.setTooltip("Only capture learn CCs from this MIDI channel.");
+    learnChLabel.setText(TR_ID("label:a4fb12c2", "Learn Ch:"), juce::dontSendNotification);
+    learnChLabel.setTooltip(TR_ID("tooltip:03e9e5cc", "Only capture learn CCs from this MIDI channel."));
     addAndMakeVisible(learnChSelector);
-    learnChSelector.addItem("Any", 1);
+    learnChSelector.addItem(TR_ID("menu:a042e5c7", "Any"), 1);
     for (int ch = 1; ch <= 16; ++ch)
       learnChSelector.addItem("Ch " + juce::String(ch), 1 + ch);
     {
@@ -229,33 +230,33 @@ public:
 
     // --- New mapping controls ---
     addAndMakeVisible(pluginSelector);
-    pluginSelector.addItem("Select Plugin...", 0);
+    pluginSelector.addItem(TR_ID("menu:6e347e92", "Select Plugin..."), 0);
     pluginSelector.addListener(this);
     refreshPluginList();
 
     addAndMakeVisible(paramSelector);
-    paramSelector.addItem("Select Parameter...", 0);
+    paramSelector.addItem(TR_ID("menu:636a21ae", "Select Parameter..."), 0);
     paramSelector.setEnabled(false);
 
     addAndMakeVisible(minLabel);
-    minLabel.setText("Min:", juce::dontSendNotification);
+    minLabel.setText(TR_ID("label:38d56c0e", "Min:"), juce::dontSendNotification);
     addAndMakeVisible(minEditor);
-    minEditor.setText("0.00");
+    minEditor.setText(TR_ID("label:8b466543", "0.00"));
     minEditor.setInputRestrictions(5, "0123456789.");
 
     addAndMakeVisible(maxLabel);
-    maxLabel.setText("Max:", juce::dontSendNotification);
+    maxLabel.setText(TR_ID("label:cdb76ff7", "Max:"), juce::dontSendNotification);
     addAndMakeVisible(maxEditor);
-    maxEditor.setText("1.00");
+    maxEditor.setText(TR_ID("label:5e32ac2c", "1.00"));
     maxEditor.setInputRestrictions(5, "0123456789.");
 
     addAndMakeVisible(ccLabel);
-    ccLabel.setText("CC#:", juce::dontSendNotification);
+    ccLabel.setText(TR_ID("label:d9340993", "CC#:"), juce::dontSendNotification);
     addAndMakeVisible(ccEditor);
     ccEditor.setInputRestrictions(3, "0123456789");
 
     addAndMakeVisible(lastCCBtn);
-    lastCCBtn.setButtonText("LAST CC");
+    lastCCBtn.setButtonText(TR_ID("button:e631dfd4", "LAST CC"));
     Fanfare::setButtonRole(lastCCBtn, Fanfare::ButtonRole::Standard);
     lastCCBtn.setTooltip(
         "Fill in the last CC that was received. Move a knob/fader/pad first, "
@@ -269,7 +270,7 @@ public:
         return;
       }
       ccEditor.setText(juce::String(cap.ccNum), true);
-      statusLabel.setText("Using last CC" + juce::String(cap.ccNum) + "  (" +
+      statusLabel.setText(TR_ID("label:6639492e", "Using last CC") + juce::String(cap.ccNum) + "  (" +
                               (cap.label.isNotEmpty() ? cap.label
                                                       : juce::String("live")) +
                               ")",
@@ -277,18 +278,18 @@ public:
     };
 
     addAndMakeVisible(learnBtn);
-    learnBtn.setButtonText("LEARN");
+    learnBtn.setButtonText(TR_ID("button:20203eed", "LEARN"));
     Fanfare::setButtonRole(learnBtn, Fanfare::ButtonRole::Primary);
-    learnBtn.setTooltip("Arm learn: wiggle a knob to bind the selected param");
+    learnBtn.setTooltip(TR_ID("tooltip:e7c9b1e8", "Arm learn: wiggle a knob to bind the selected param"));
     learnBtn.addListener(this);
 
     addAndMakeVisible(mapBtn);
-    mapBtn.setButtonText("MAP");
+    mapBtn.setButtonText(TR_ID("button:aaefcc35", "MAP"));
     Fanfare::setButtonRole(mapBtn, Fanfare::ButtonRole::Standard);
     mapBtn.addListener(this);
 
     addAndMakeVisible(invBtn);
-    invBtn.setButtonText("INV");
+    invBtn.setButtonText(TR_ID("button:bdcc4b83", "INV"));
     Fanfare::setButtonRole(invBtn, Fanfare::ButtonRole::Foh);
     invBtn.setTooltip(
         "Invert CC direction (pull-down increases value, for B3 drawbars)");
@@ -296,7 +297,7 @@ public:
     invBtn.addListener(this);
 
     addAndMakeVisible(togBtn);
-    togBtn.setButtonText("TOG");
+    togBtn.setButtonText(TR_ID("button:8b7d6f68", "TOG"));
     Fanfare::setButtonRole(togBtn, Fanfare::ButtonRole::Foh);
     togBtn.setTooltip("Toggle mode: each press flips the parameter between Min "
                       "and Max (press = on, press again = off)");
@@ -305,21 +306,21 @@ public:
 
     // --- CC Passthrough controls ---
     addAndMakeVisible(passFromLabel);
-    passFromLabel.setText("Pass:", juce::dontSendNotification);
+    passFromLabel.setText(TR_ID("label:3269acf2", "Pass:"), juce::dontSendNotification);
     passFromLabel.setTooltip("CC Passthrough: remap incoming CC to a different "
                              "CC for plugin internal learn");
     addAndMakeVisible(passFromEditor);
     passFromEditor.setInputRestrictions(3, "0123456789");
-    passFromEditor.setTooltip("Incoming CC number");
+    passFromEditor.setTooltip(TR_ID("tooltip:4f5dfa4c", "Incoming CC number"));
 
     addAndMakeVisible(passToLabel);
     passToLabel.setText(">", juce::dontSendNotification);
     addAndMakeVisible(passToEditor);
     passToEditor.setInputRestrictions(3, "0123456789");
-    passToEditor.setTooltip("Outgoing CC number (what the plugin receives)");
+    passToEditor.setTooltip(TR_ID("tooltip:de3d0d55", "Outgoing CC number (what the plugin receives)"));
 
     addAndMakeVisible(passBtn);
-    passBtn.setButtonText("PASS");
+    passBtn.setButtonText(TR_ID("button:a29281cd", "PASS"));
     Fanfare::setButtonRole(passBtn, Fanfare::ButtonRole::Standard);
     passBtn.setTooltip(
         "Add CC passthrough remap (for plugins with internal MIDI learn)");
@@ -339,7 +340,7 @@ public:
     ck88PresetBtn.addMouseListener(this, false);
 
     addAndMakeVisible(editProfileBtn);
-    editProfileBtn.setButtonText("Edit...");
+    editProfileBtn.setButtonText(TR_ID("button:aec957ab", "Edit..."));
     Fanfare::setButtonRole(editProfileBtn, Fanfare::ButtonRole::Subtle);
     editProfileBtn.setTooltip(
         "Open the two-pane Manufacturer/Keyboard picker and verify or Learn "
@@ -348,7 +349,7 @@ public:
 
     // --- Manufacturer & Keyboard pulldowns + Make a request ---
     addAndMakeVisible(keyboardRowLabel);
-    keyboardRowLabel.setText("Keyboard:", juce::dontSendNotification);
+    keyboardRowLabel.setText(TR_ID("label:eb0661bb", "Keyboard:"), juce::dontSendNotification);
 
     addAndMakeVisible(makerSelector);
     makerSelector.setTextWhenNothingSelected("Manufacturer...");
@@ -364,7 +365,7 @@ public:
     keyboardSelector.onChange = [this] { applySelectedKeyboardTemplate(); };
 
     addAndMakeVisible(requestTemplateBtn);
-    requestTemplateBtn.setButtonText("Make a request...");
+    requestTemplateBtn.setButtonText(TR_ID("button:b59aff80", "Make a request..."));
     Fanfare::setButtonRole(requestTemplateBtn, Fanfare::ButtonRole::Subtle);
     requestTemplateBtn.setTooltip(
         "Keyboard missing or needs verification? Send a controller request to "
@@ -384,7 +385,7 @@ public:
 
     // --- Quick Learn ---
     addAndMakeVisible(quickLearnBtn);
-    quickLearnBtn.setButtonText("QUICK");
+    quickLearnBtn.setButtonText(TR_ID("button:1aee11d1", "QUICK"));
     Fanfare::setButtonRole(quickLearnBtn, Fanfare::ButtonRole::Foh);
     quickLearnBtn.setClickingTogglesState(true);
     quickLearnBtn.setTooltip("Quick Learn: wiggle a CC then wiggle a plugin "
@@ -398,7 +399,7 @@ public:
 
     // --- Selected-mapping editor row ---
     addAndMakeVisible(selMinLabel);
-    selMinLabel.setText("Sel Min:", juce::dontSendNotification);
+    selMinLabel.setText(TR_ID("label:a3e5357f", "Sel Min:"), juce::dontSendNotification);
     addAndMakeVisible(selMinEditor);
     selMinEditor.setInputRestrictions(5, "0123456789.");
     selMinEditor.onTextChange = [this] { applySelectedRange(); };
@@ -410,14 +411,14 @@ public:
     selMaxEditor.onTextChange = [this] { applySelectedRange(); };
 
     addAndMakeVisible(selLearnBtn);
-    selLearnBtn.setButtonText("RE-LEARN");
+    selLearnBtn.setButtonText(TR_ID("button:d7e209c9", "RE-LEARN"));
     Fanfare::setButtonRole(selLearnBtn, Fanfare::ButtonRole::Primary);
     selLearnBtn.onClick = [this] { armSelectedRelearn(); };
 
     addAndMakeVisible(selInvBtn);
     selInvBtn.setButtonText("INV");
     Fanfare::setButtonRole(selInvBtn, Fanfare::ButtonRole::Foh);
-    selInvBtn.setTooltip("Toggle invert on selected mapping");
+    selInvBtn.setTooltip(TR_ID("tooltip:f7794e11", "Toggle invert on selected mapping"));
     selInvBtn.setClickingTogglesState(true);
     selInvBtn.onClick = [this] { toggleSelectedInvert(); };
 
@@ -430,7 +431,7 @@ public:
     selTogBtn.onClick = [this] { toggleSelectedToggleMode(); };
 
     addAndMakeVisible(delBtn);
-    delBtn.setButtonText("DELETE");
+    delBtn.setButtonText(TR_ID("button:a80ccdcb", "DELETE"));
     Fanfare::setButtonRole(delBtn, Fanfare::ButtonRole::Danger);
     delBtn.onClick = [this] { deleteSelected(); };
 
@@ -489,10 +490,10 @@ public:
       }
     }
     if (!hasPlugins) {
-      pluginSelector.setText("No Plugins Loaded");
+      pluginSelector.setText(TR_ID("label:e005b673", "No Plugins Loaded"));
       pluginSelector.setEnabled(false);
     } else {
-      pluginSelector.setText("Select Plugin...");
+      pluginSelector.setText(TR_ID("label:dd87ffbd", "Select Plugin..."));
       pluginSelector.setEnabled(true);
     }
   }
@@ -501,14 +502,14 @@ public:
     paramSelector.clear();
     auto params = slot.getParameterNames(chainIndex);
     if (params.isEmpty()) {
-      paramSelector.setText("No Params");
+      paramSelector.setText(TR_ID("label:48a7712a", "No Params"));
       paramSelector.setEnabled(false);
       return;
     }
     int id = 1;
     for (const auto &p : params)
       paramSelector.addItem(p, id++);
-    paramSelector.setText("Select Parameter...");
+    paramSelector.setText(TR_ID("label:3f05d7d1", "Select Parameter..."));
     paramSelector.setEnabled(true);
   }
 
@@ -578,7 +579,7 @@ public:
       });
     };
     LearnBus::getInstance().arm(t, cb);
-    statusLabel.setText("LEARNING: " + (isFoh ? juce::String("FOH fader")
+    statusLabel.setText(TR_ID("label:f43af8df", "LEARNING: ") + (isFoh ? juce::String("FOH fader")
                                               : juce::String("IEM fader")),
                         juce::dontSendNotification);
   }
@@ -599,7 +600,7 @@ public:
       });
     };
     LearnBus::getInstance().arm(t, cb);
-    statusLabel.setText("LEARNING: mute toggle (press = mute, again = unmute)",
+    statusLabel.setText(TR_ID("label:b7ecfd1c", "LEARNING: mute toggle (press = mute, again = unmute)"),
                         juce::dontSendNotification);
   }
 
@@ -630,7 +631,7 @@ public:
       return;
     }
     if (a == b) {
-      statusLabel.setText("Swap: pick two different plugins.",
+      statusLabel.setText(TR_ID("label:ee2a31e5", "Swap: pick two different plugins."),
                           juce::dontSendNotification);
       return;
     }
@@ -640,7 +641,7 @@ public:
       return;
     }
     slot.setSwapPair(cc, a, b);
-    statusLabel.setText("Swap bound: CC" + juce::String(cc) + " toggles " +
+    statusLabel.setText(TR_ID("label:c00a4315", "Swap bound: CC") + juce::String(cc) + " toggles " +
                             slot.getPluginName(a) + " / " +
                             slot.getPluginName(b),
                         juce::dontSendNotification);
@@ -650,7 +651,7 @@ public:
     int a = swapACombo.getSelectedId() - 1;
     int b = swapBCombo.getSelectedId() - 1;
     if (a < 0 || b < 0 || a == b) {
-      statusLabel.setText("Pick two different plugins for the swap first.",
+      statusLabel.setText(TR_ID("label:aa3c15a0", "Pick two different plugins for the swap first."),
                           juce::dontSendNotification);
       return;
     }
@@ -668,7 +669,7 @@ public:
       });
     };
     LearnBus::getInstance().arm(t, cb);
-    statusLabel.setText("LEARNING: instrument swap",
+    statusLabel.setText(TR_ID("label:e9a1cd4e", "LEARNING: instrument swap"),
                         juce::dontSendNotification);
   }
 
@@ -676,7 +677,7 @@ public:
     int chainIdx = pluginSelector.getSelectedId() - 1;
     int paramIdx = paramSelector.getSelectedId() - 1;
     if (chainIdx < 0 || paramIdx < 0) {
-      statusLabel.setText("Select a plugin and parameter first.",
+      statusLabel.setText(TR_ID("label:dc8203c9", "Select a plugin and parameter first."),
                           juce::dontSendNotification);
       return;
     }
@@ -690,7 +691,7 @@ public:
                      bool inv = false, bool tog = false) {
     auto names = slot.getParameterNames(chainIdx);
     if (paramIdx < 0 || paramIdx >= names.size()) {
-      statusLabel.setText("Selected parameter is no longer available.",
+      statusLabel.setText(TR_ID("label:b27b210a", "Selected parameter is no longer available."),
                           juce::dontSendNotification);
       return;
     }
@@ -934,7 +935,7 @@ public:
     const juce::String boundParamName =
         (paramIdx >= 0 && paramIdx < paramNames.size()) ? paramNames[paramIdx]
                                                         : "Unknown";
-    statusLabel.setText("QUICK LEARN bound: CC" + juce::String(cc) + " -> " +
+    statusLabel.setText(TR_ID("label:1c70ba9a", "QUICK LEARN bound: CC") + juce::String(cc) + " -> " +
                             slot.getPluginName(chainIdx) + " :" +
                             boundParamName + (inv ? " [INV]" : "") +
                             (tog ? " [TOG]" : "") + conflict,
@@ -952,7 +953,7 @@ public:
     slot.setCCInvert(m.cc, newState);
     m.mapping.invert = newState;
     mappingList.repaintRow(row);
-    statusLabel.setText("CC" + juce::String(m.cc) +
+    statusLabel.setText(TR_ID("label:956bafa2", "CC") + juce::String(m.cc) +
                             (newState ? " inverted." : " normal."),
                         juce::dontSendNotification);
   }
@@ -1034,7 +1035,7 @@ public:
         selLearnBtn.setEnabled(false);
         selInvBtn.setEnabled(false);
         selTogBtn.setEnabled(false);
-        selMinEditor.setText("--", juce::dontSendNotification);
+        selMinEditor.setText(TR_ID("label:1ae8e3d3", "--"), juce::dontSendNotification);
         selMaxEditor.setText("--", juce::dontSendNotification);
         selInvBtn.setToggleState(false, juce::dontSendNotification);
         selTogBtn.setToggleState(false, juce::dontSendNotification);
@@ -1058,7 +1059,7 @@ public:
                                   : juce::StringArray{};
     if (cc < 0 || cc > 127 || chainIdx < 0 || paramIdx < 0 ||
         paramIdx >= params.size()) {
-      statusLabel.setText("Select plugin, parameter, and a valid CC (0-127).",
+      statusLabel.setText(TR_ID("label:e307b135", "Select plugin, parameter, and a valid CC (0-127)."),
                           juce::dontSendNotification);
       return;
     }
@@ -1074,7 +1075,7 @@ public:
     ccEditor.setText("");
     invBtn.setToggleState(false, juce::dontSendNotification);
     togBtn.setToggleState(false, juce::dontSendNotification);
-    statusLabel.setText("Mapped CC" + juce::String(cc) + (inv ? " [INV]" : "") +
+    statusLabel.setText(TR_ID("label:1e54f78f", "Mapped CC") + juce::String(cc) + (inv ? " [INV]" : "") +
                             (tog ? " [TOG]" : "") + "." + conflict,
                         juce::dontSendNotification);
   }
@@ -1085,7 +1086,7 @@ public:
     int inCC = inTxt.isEmpty() ? -1 : inTxt.getIntValue();
     int outCC = outTxt.isEmpty() ? -1 : outTxt.getIntValue();
     if (inCC < 0 || inCC > 127 || outCC < 0 || outCC > 127) {
-      statusLabel.setText("Enter valid CC numbers (0-127) for passthrough.",
+      statusLabel.setText(TR_ID("label:715a1d6a", "Enter valid CC numbers (0-127) for passthrough."),
                           juce::dontSendNotification);
       return;
     }
@@ -1094,7 +1095,7 @@ public:
     mappingList.updateContent();
     passFromEditor.setText("");
     passToEditor.setText("");
-    statusLabel.setText("Passthrough: CC" + juce::String(inCC) + " > CC" +
+    statusLabel.setText(TR_ID("label:3806b4ed", "Passthrough: CC") + juce::String(inCC) + " > CC" +
                             juce::String(outCC) + ".",
                         juce::dontSendNotification);
   }
@@ -1129,7 +1130,7 @@ public:
       slot.unmapCC(cc);
     updateMappingList();
     mappingList.updateContent();
-    statusLabel.setText("Removed CC" + juce::String(cc),
+    statusLabel.setText(TR_ID("label:9da730cb", "Removed CC") + juce::String(cc),
                         juce::dontSendNotification);
   }
 

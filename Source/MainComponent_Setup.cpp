@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
@@ -58,7 +59,7 @@ void MainComponent::setupSlotComponents() {
   rackViewport.setViewedComponent(&rackStripContainer, false);
   addStripColumn.owner = this;
   addStripColumn.setMouseCursor(juce::MouseCursor::PointingHandCursor);
-  addStripColumn.setTooltip("Add another mixer strip (right-click to hide empty trailing strips)");
+  addStripColumn.setTooltip(TR_ID("tooltip:ccf321de", "Add another mixer strip (right-click to hide empty trailing strips)"));
   rackStripContainer.addAndMakeVisible(addStripColumn);
   engine.setActiveSlotLimit(visibleChannelStrips + 1);
   rackViewport.setScrollBarsShown(false, false);
@@ -1089,7 +1090,7 @@ void MainComponent::setupSlotComponents() {
         MultiStripPickerComp(FanfareEngine &eng, int defaultIdx,
                              std::function<void(std::vector<int>)> cb)
             : onConfirm(std::move(cb)) {
-          titleLbl.setText("Select strips to bundle into a Multi-Strip preset:",
+          titleLbl.setText(TR_ID("label:6425c3c7", "Select strips to bundle into a Multi-Strip preset:"),
                            juce::dontSendNotification);
           titleLbl.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
           titleLbl.setColour(juce::Label::textColourId,
@@ -1332,7 +1333,7 @@ void MainComponent::setupSlotComponents() {
         }
       }
       m.addSeparator();
-      m.addItem(1000, "Expand All Unused Strips (Disable Stage Compact)");
+      m.addItem(1000, TR_ID("menu:56c11bb1", "Expand All Unused Strips (Disable Stage Compact)"));
       juce::Component::SafePointer<MainComponent> safeThis(this);
       juce::Component::SafePointer<RackSlotComponent> safeComp(comp);
       m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, safeComp](int res) {
@@ -1561,7 +1562,55 @@ void MainComponent::setupSlotComponents() {
   }
 }
 
+void MainComponent::showLanguageMenu() {
+  juce::PopupMenu menu;
+  const auto current = Fanfare::I18n::getInstance().getLanguage();
+  const auto& langs = Fanfare::I18n::supportedLanguages();
+  for (size_t i = 0; i < langs.size(); ++i) {
+    const auto code = juce::String(langs[i].code);
+    const auto label = juce::String::fromUTF8(langs[i].nativeName) + "  (" + code.toUpperCase() + ")";
+    menu.addItem((int)(i + 1), label, true, code == current);
+    if (i == 0)
+      menu.addSeparator(); // Pin English at top
+  }
+  menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&langSwitchBtn),
+                     [this](int result) {
+                       if (result <= 0)
+                         return;
+                       const auto& ls = Fanfare::I18n::supportedLanguages();
+                       const size_t idx = (size_t)(result - 1);
+                       if (idx < ls.size()) {
+                         Fanfare::I18n::getInstance().setLanguage(ls[idx].code, true);
+                         refreshLocalizedUi();
+                       }
+                     });
+}
+
+void MainComponent::refreshLocalizedUi() {
+  scanButton.setButtonText(TR("SCAN FOR PLUGINS"));
+  audioSettingsBtn.setButtonText(TR("AUDIO SETTINGS"));
+  busRoutingBtn.setButtonText(TR("BUS ROUTING"));
+  saveBtn.setButtonText(TR("SAVE SONG"));
+  loadBtn.setButtonText(TR("LOAD SONG"));
+  gigNotepadBtn.setButtonText(TR("NOTEPAD"));
+  webRemoteBtn.setButtonText(TR("REMOTE"));
+  mainHelpBtn.setButtonText(TR("Help"));
+  updateBadgeBtn.setButtonText(TR("UPDATE"));
+  panicBtn.setButtonText(TR("PANIC"));
+  resetAudioBtn.setButtonText(TR("RESET AUDIO"));
+  exitBtn.setButtonText(TR("EXIT"));
+  if (menuBar)
+    menuBar->menuItemsChanged();
+  langSwitchBtn.repaint();
+  resized();
+  repaint();
+}
+
 void MainComponent::setupHeaderButtons() {
+  addAndMakeVisible(langSwitchBtn);
+  langSwitchBtn.setTooltip("Language");
+  langSwitchBtn.onClick = [this] { showLanguageMenu(); };
+
   // Scan button
   addAndMakeVisible(scanButton);
   Fanfare::setButtonRole(scanButton, Fanfare::ButtonRole::Primary);

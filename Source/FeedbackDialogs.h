@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -28,8 +29,8 @@ public:
     hintLabel.setFont(BoutiqueLookAndFeel::uiFont(12.5f));
     addAndMakeVisible(hintLabel);
 
-    makerLabel.setText("Maker:", juce::dontSendNotification);
-    modelLabel.setText("Model:", juce::dontSendNotification);
+    makerLabel.setText(TR_ID("label:b198c4e1", "Maker:"), juce::dontSendNotification);
+    modelLabel.setText(TR_ID("label:020af911", "Model:"), juce::dontSendNotification);
     makerEditor.setTextToShowWhenEmpty("e.g. Roland",
                                        ThemeManager::get(Theme::Role::textFaint));
     modelEditor.setTextToShowWhenEmpty("e.g. RD-88",
@@ -67,7 +68,7 @@ public:
                            ThemeManager::get(Theme::Role::textFaint));
     addAndMakeVisible(privacyLabel);
 
-    sendBtn.setButtonText("Send");
+    sendBtn.setButtonText(TR_ID("button:895de6e6", "Send"));
     Fanfare::setButtonRole(sendBtn, Fanfare::ButtonRole::Primary);
     sendBtn.onClick = [this] { send(); };
     addAndMakeVisible(sendBtn);
@@ -132,18 +133,18 @@ private:
     const juce::String model = modelEditor.getText().trim();
     const juce::String note = noteEditor.getText().trim();
     if (gearFields && maker.isEmpty() && model.isEmpty()) {
-      statusLabel.setText("Add at least a maker or a model.",
+      statusLabel.setText(TR_ID("label:2bdf9efe", "Add at least a maker or a model."),
                           juce::dontSendNotification);
       return;
     }
     if (!gearFields && note.isEmpty()) {
-      statusLabel.setText("Tell us what you'd like to see.",
+      statusLabel.setText(TR_ID("label:44358ccb", "Tell us what you'd like to see."),
                           juce::dontSendNotification);
       return;
     }
     sending = true;
     sendBtn.setEnabled(false);
-    sendBtn.setButtonText("Sending...");
+    sendBtn.setButtonText(TR_ID("button:55aca706", "Sending..."));
     statusLabel.setText("", juce::dontSendNotification);
     juce::Component::SafePointer<FeedbackSendDialog> safeThis(this);
     FeedbackClient::submit(
@@ -153,7 +154,7 @@ private:
             return;
           safeThis->statusLabel.setText(msg, juce::dontSendNotification);
           if (sent) {
-            safeThis->sendBtn.setButtonText("Sent");
+            safeThis->sendBtn.setButtonText(TR_ID("button:20022304", "Sent"));
             juce::Timer::callAfterDelay(900, [safeThis] {
               if (safeThis != nullptr)
                 safeThis->close();
@@ -161,8 +162,8 @@ private:
           } else {
             // Submission is already spooled locally; keep Send disabled so
             // clicking again doesn't queue duplicate entries.
-            safeThis->sendBtn.setButtonText("Saved");
-            safeThis->cancelBtn.setButtonText("Close");
+            safeThis->sendBtn.setButtonText(TR_ID("button:e2634028", "Saved"));
+            safeThis->cancelBtn.setButtonText(TR_ID("button:f39baf22", "Close"));
           }
         });
   }

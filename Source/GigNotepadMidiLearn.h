@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MidiLearnBus.h"
+#include "I18n.h"
 #include "SetupMidiTriggers.h"
 
 namespace Fanfare {
@@ -45,9 +46,9 @@ inline void showNotepadMidiMenu(juce::Button& button, const char* key,
                                const juce::String& label, const juce::String& tooltip) {
     auto& bindings = SetupMidiTriggers::getInstance();
     juce::PopupMenu menu;
-    menu.addItem(1, "Learn MIDI");
-    menu.addItem(2, "Clear CC binding", bindings.getTrigger(key).number >= 0);
-    menu.addItem(3, "Clear note binding", bindings.getTrigger(SetupMidiTriggers::notepadNoteKey(key)).number >= 0);
+    menu.addItem(1, TR_ID("menu:5e48a0a8", "Learn MIDI"));
+    menu.addItem(2, TR_ID("menu:6862204b", "Clear CC binding"), bindings.getTrigger(key).number >= 0);
+    menu.addItem(3, TR_ID("menu:90ec8caa", "Clear note binding"), bindings.getTrigger(SetupMidiTriggers::notepadNoteKey(key)).number >= 0);
     juce::Component::SafePointer<juce::Button> safeButton(&button);
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&button),
         [safeButton, key, label, tooltip](int choice) {

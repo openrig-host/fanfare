@@ -1,4 +1,5 @@
 #include "StageRemoteModalOverlay.h"
+#include "../I18n.h"
 #include "../BoutiqueLookAndFeel.h"
 #include "../ButtonRoles.h"
 #include "../HelpLauncher.h"
@@ -36,9 +37,9 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
 
     // Wi-Fi Section
 #if JUCE_MAC
-    wifiTitleLabel.setText("STAGE WI-FI & MAC SHARING", juce::dontSendNotification);
+    wifiTitleLabel.setText(TR_ID("label:4311cc07", "STAGE WI-FI & MAC SHARING"), juce::dontSendNotification);
 #else
-    wifiTitleLabel.setText("STAGE WI-FI SOFTAP (DIRECT LINK)", juce::dontSendNotification);
+    wifiTitleLabel.setText(TR_ID("label:e42a08a1", "STAGE WI-FI SOFTAP (DIRECT LINK)"), juce::dontSendNotification);
 #endif
     wifiTitleLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.5f, 0.06f));
     wifiTitleLabel.setColour(juce::Label::textColourId, t.iem);
@@ -77,7 +78,7 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
     passEditor.setVisible(false);
     wifiQrComponent.setVisible(false);
     wifiQrCaption.setVisible(false);
-    hotspotToggleBtn.setButtonText("OPEN MAC SHARING SETTINGS...");
+    hotspotToggleBtn.setButtonText(TR_ID("button:490e7517", "OPEN MAC SHARING SETTINGS..."));
     hotspotToggleBtn.onClick = []() {
         juce::URL("x-apple.systempreferences:com.apple.Sharing-Settings.extension").launchInDefaultBrowser();
     };
@@ -105,14 +106,14 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
     hotspotStatusLabel.setColour(juce::Label::textColourId, t.textDim);
 
     addAndMakeVisible(wifiQrComponent);
-    wifiQrCaption.setText("Scan with camera to Join Wi-Fi", juce::dontSendNotification);
+    wifiQrCaption.setText(TR_ID("label:601705b1", "Scan with camera to Join Wi-Fi"), juce::dontSendNotification);
     wifiQrCaption.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
     wifiQrCaption.setJustificationType(juce::Justification::centred);
     wifiQrCaption.setColour(juce::Label::textColourId, t.textDim);
     addAndMakeVisible(wifiQrCaption);
 
     // Web Remote Section
-    webTitleLabel.setText("TABLET STAGE COMPANION (WEB HUD)", juce::dontSendNotification);
+    webTitleLabel.setText(TR_ID("label:29073311", "TABLET STAGE COMPANION (WEB HUD)"), juce::dontSendNotification);
     webTitleLabel.setFont(BoutiqueLookAndFeel::condensedFont(14.5f, 0.06f));
     webTitleLabel.setColour(juce::Label::textColourId, t.accent);
     addAndMakeVisible(webTitleLabel);
@@ -122,8 +123,8 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
     addAndMakeVisible(bindScopeLabel);
 
     bindScopeCombo.addItem("Off", 1);
-    bindScopeCombo.addItem("Localhost Only (127.0.0.1)", 2);
-    bindScopeCombo.addItem("LAN / Stage Wi-Fi", 3);
+    bindScopeCombo.addItem(TR_ID("menu:1a621f51", "Localhost Only (127.0.0.1)"), 2);
+    bindScopeCombo.addItem(TR_ID("menu:3c02e884", "LAN / Stage Wi-Fi"), 3);
     bindScopeCombo.setSelectedId((int)bindScope + 1, juce::dontSendNotification);
     bindScopeCombo.onChange = [this]() {
         const int sel = bindScopeCombo.getSelectedId() - 1;
@@ -150,7 +151,7 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
     addAndMakeVisible(copyUrlBtn);
     copyUrlBtn.onClick = [this]() {
         juce::SystemClipboard::copyTextToClipboard(primaryUrlLabel.getText());
-        copyUrlBtn.setButtonText("COPIED");
+        copyUrlBtn.setButtonText(TR_ID("button:2de4f53f", "COPIED"));
         startTimer(1500);
     };
 
@@ -165,13 +166,13 @@ StageRemoteModalOverlay::StageRemoteModalOverlay(
     addAndMakeVisible(otherIpsLabel);
 
     addAndMakeVisible(webQrComponent);
-    webQrCaption.setText("Scan to Open Stage HUD in Browser", juce::dontSendNotification);
+    webQrCaption.setText(TR_ID("label:c98bbd57", "Scan to Open Stage HUD in Browser"), juce::dontSendNotification);
     webQrCaption.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
     webQrCaption.setJustificationType(juce::Justification::centred);
     webQrCaption.setColour(juce::Label::textColourId, t.textDim);
     addAndMakeVisible(webQrCaption);
 
-    usbInfoLabel.setText("USB Stage Link: Plug USB cable from laptop to tablet & enable USB Tethering for 0ms latency.", juce::dontSendNotification);
+    usbInfoLabel.setText(TR_ID("label:d034cd4d", "USB Stage Link: Plug USB cable from laptop to tablet & enable USB Tethering for 0ms latency."), juce::dontSendNotification);
     usbInfoLabel.setFont(BoutiqueLookAndFeel::uiFont(12.0f, false));
     usbInfoLabel.setColour(juce::Label::textColourId, t.ok);
     addAndMakeVisible(usbInfoLabel);
@@ -190,7 +191,7 @@ StageRemoteModalOverlay::~StageRemoteModalOverlay() {
 
 void StageRemoteModalOverlay::timerCallback() {
     stopTimer();
-    copyUrlBtn.setButtonText("COPY URL");
+    copyUrlBtn.setButtonText(TR_ID("button:ad94fe7a", "COPY URL"));
 }
 
 void StageRemoteModalOverlay::updateWebStatus(WebServer::BindScope scope, bool running, const juce::String& err) {
@@ -204,16 +205,16 @@ void StageRemoteModalOverlay::updateWebStatus(WebServer::BindScope scope, bool r
     openBrowserBtn.setEnabled(canConnect);
 
     if (err.isNotEmpty()) {
-        webStatusLabel.setText("Error: " + err, juce::dontSendNotification);
+        webStatusLabel.setText(TR_ID("label:d96be751", "Error: ") + err, juce::dontSendNotification);
         webStatusLabel.setColour(juce::Label::textColourId, t.danger);
     } else if (scope == WebServer::BindScope::Off) {
-        webStatusLabel.setText("Web Remote: OFF", juce::dontSendNotification);
+        webStatusLabel.setText(TR_ID("label:b7350770", "Web Remote: OFF"), juce::dontSendNotification);
         webStatusLabel.setColour(juce::Label::textColourId, t.textDim);
     } else if (scope == WebServer::BindScope::Loopback) {
-        webStatusLabel.setText("Web Remote: LOCALHOST (127.0.0.1:" + juce::String(port) + ")", juce::dontSendNotification);
+        webStatusLabel.setText(TR_ID("label:ca817f46", "Web Remote: LOCALHOST (127.0.0.1:") + juce::String(port) + ")", juce::dontSendNotification);
         webStatusLabel.setColour(juce::Label::textColourId, t.ok);
     } else {
-        webStatusLabel.setText("Web Remote: LAN / STAGE WI-FI (port " + juce::String(port) + ")", juce::dontSendNotification);
+        webStatusLabel.setText(TR_ID("label:e059fede", "Web Remote: LAN / STAGE WI-FI (port ") + juce::String(port) + ")", juce::dontSendNotification);
         webStatusLabel.setColour(juce::Label::textColourId, t.ok);
     }
     updateQrCodes();
@@ -228,9 +229,9 @@ void StageRemoteModalOverlay::updateQrCodes() {
     wifiQrComponent.setPayload(QrCodeGenerator::makeWifiPayload(ssid, pass));
 
     if (bindScope == WebServer::BindScope::Off) {
-        primaryUrlLabel.setText("Web Remote is OFF", juce::dontSendNotification);
+        primaryUrlLabel.setText(TR_ID("label:11b2586b", "Web Remote is OFF"), juce::dontSendNotification);
         webQrComponent.setPayload("http://127.0.0.1");
-        otherIpsLabel.setText("Select Localhost or LAN above to enable HUD.", juce::dontSendNotification);
+        otherIpsLabel.setText(TR_ID("label:0d07dd5e", "Select Localhost or LAN above to enable HUD."), juce::dontSendNotification);
         return;
     }
 
@@ -240,7 +241,7 @@ void StageRemoteModalOverlay::updateQrCodes() {
             url += "/?token=" + juce::URL::addEscapeChars(sessionToken, true);
         primaryUrlLabel.setText(url, juce::dontSendNotification);
         webQrComponent.setPayload(url);
-        otherIpsLabel.setText("Bound to loopback only (127.0.0.1)", juce::dontSendNotification);
+        otherIpsLabel.setText(TR_ID("label:26c08712", "Bound to loopback only (127.0.0.1)"), juce::dontSendNotification);
         return;
     }
 
@@ -278,21 +279,21 @@ void StageRemoteModalOverlay::updateStatusDisplay(StageHotspotController::State 
     return;
 #endif
     if (state == StageHotspotController::State::Active) {
-        hotspotToggleBtn.setButtonText("STOP STAGE HOTSPOT");
+        hotspotToggleBtn.setButtonText(TR_ID("button:f719db61", "STOP STAGE HOTSPOT"));
         hotspotToggleBtn.setToggleState(true, juce::dontSendNotification);
         Fanfare::setButtonRole(hotspotToggleBtn, Fanfare::ButtonRole::Mute);
-        hotspotStatusLabel.setText("Status: ACTIVE (Broadcasting " + ssidEditor.getText() + ")", juce::dontSendNotification);
+        hotspotStatusLabel.setText(TR_ID("label:781a389a", "Status: ACTIVE (Broadcasting ") + ssidEditor.getText() + ")", juce::dontSendNotification);
         hotspotStatusLabel.setColour(juce::Label::textColourId, t.ok);
     } else if (state == StageHotspotController::State::Starting) {
-        hotspotToggleBtn.setButtonText("STARTING...");
-        hotspotStatusLabel.setText("Status: Starting Windows Hotspot...", juce::dontSendNotification);
+        hotspotToggleBtn.setButtonText(TR_ID("button:c422011a", "STARTING..."));
+        hotspotStatusLabel.setText(TR_ID("label:de07b8cb", "Status: Starting Windows Hotspot..."), juce::dontSendNotification);
         hotspotStatusLabel.setColour(juce::Label::textColourId, t.warn);
     } else if (state == StageHotspotController::State::Stopping) {
-        hotspotToggleBtn.setButtonText("STOPPING...");
-        hotspotStatusLabel.setText("Status: Stopping...", juce::dontSendNotification);
+        hotspotToggleBtn.setButtonText(TR_ID("button:50f4187d", "STOPPING..."));
+        hotspotStatusLabel.setText(TR_ID("label:07a3f2ea", "Status: Stopping..."), juce::dontSendNotification);
         hotspotStatusLabel.setColour(juce::Label::textColourId, t.warn);
     } else if (state == StageHotspotController::State::Error) {
-        hotspotToggleBtn.setButtonText("START STAGE HOTSPOT");
+        hotspotToggleBtn.setButtonText(TR_ID("button:6b91608c", "START STAGE HOTSPOT"));
         hotspotToggleBtn.setToggleState(false, juce::dontSendNotification);
         Fanfare::setButtonRole(hotspotToggleBtn, Fanfare::ButtonRole::Primary);
         hotspotStatusLabel.setText("Error: " + msg, juce::dontSendNotification);
@@ -301,7 +302,7 @@ void StageRemoteModalOverlay::updateStatusDisplay(StageHotspotController::State 
         hotspotToggleBtn.setButtonText("START STAGE HOTSPOT");
         hotspotToggleBtn.setToggleState(false, juce::dontSendNotification);
         Fanfare::setButtonRole(hotspotToggleBtn, Fanfare::ButtonRole::Primary);
-        hotspotStatusLabel.setText("Status: Stopped (Offline)", juce::dontSendNotification);
+        hotspotStatusLabel.setText(TR_ID("label:376e0ca3", "Status: Stopped (Offline)"), juce::dontSendNotification);
         hotspotStatusLabel.setColour(juce::Label::textColourId, t.textDim);
     }
     updateQrCodes();

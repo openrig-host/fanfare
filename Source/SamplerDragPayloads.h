@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BoutiqueLookAndFeel.h"
+#include "I18n.h"
 #include "ThemeManager.h"
 #include <JuceHeader.h>
 
@@ -68,7 +69,7 @@ struct SamplerPadDragPayload {
     g.fillRoundedRectangle(tag, 3.0f);
     g.setColour(ThemeManager::get(Theme::Role::text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.04f));
-    g.drawText("PAD " + juce::String(padIdx + 1), tag, juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:8900897c", "PAD ") + juce::String(padIdx + 1), tag, juce::Justification::centred, false);
 
     inner.removeFromLeft(6.0f);
     const juce::String label = name.isNotEmpty() ? name : "Empty Pad";

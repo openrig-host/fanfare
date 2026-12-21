@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ChannelStripProcessor.h"
+#include "I18n.h"
 #include "RackSlot.h"
 #include <JuceHeader.h>
 #include "BoutiqueLookAndFeel.h"
@@ -103,7 +104,7 @@ public:
     // Stereo / Mono Mode Button (cycles STEREO -> MONO (L+R) -> MONO (Left) -> MONO (Right))
     addAndMakeVisible(stereoMonoBtn);
     updateStereoMonoButton();
-    stereoMonoBtn.setTooltip("Input Channel Mode: Click to cycle STEREO -> MONO (L+R) -> MONO (Left) -> MONO (Right)");
+    stereoMonoBtn.setTooltip(TR_ID("tooltip:d49132c3", "Input Channel Mode: Click to cycle STEREO -> MONO (L+R) -> MONO (Left) -> MONO (Right)"));
     stereoMonoBtn.onClick = [this] {
       int next = (slot.getStrip().channelMode.load() + 1) % 4;
       slot.getStrip().channelMode.store(next);
@@ -115,7 +116,7 @@ public:
     styleGroup(gateGroup, "NOISE GATE");
 
     addAndMakeVisible(gateToggle);
-    gateToggle.setButtonText("ENABLE");
+    gateToggle.setButtonText(TR_ID("button:64c704df", "ENABLE"));
     gateToggle.setClickingTogglesState(true);
     gateToggle.getProperties().set("useToggleSwitch", true);
     gateToggle.getProperties().set("isOrangeToggle", false);
@@ -146,8 +147,8 @@ public:
     };
 
     addAndMakeVisible(flatBtn);
-    flatBtn.setButtonText("FLAT");
-    flatBtn.setTooltip("Reset all 10 EQ bands to 0 dB");
+    flatBtn.setButtonText(TR_ID("button:0e4a55cf", "FLAT"));
+    flatBtn.setTooltip(TR_ID("tooltip:bf5d7a93", "Reset all 10 EQ bands to 0 dB"));
     Fanfare::setButtonRole(flatBtn, Fanfare::ButtonRole::Standard);
     flatBtn.onClick = [this] {
       activeDragBand = -1;
@@ -180,13 +181,13 @@ public:
     eqVolSlider.setRange(-12.0, 12.0, 0.1);
     eqVolSlider.setValue(slot.getStrip().eqVolGain.load(), juce::dontSendNotification);
     eqVolSlider.setDoubleClickReturnValue(true, 0.0);
-    eqVolSlider.setTooltip("Input Trim Gain (-12 dB to +12 dB)");
+    eqVolSlider.setTooltip(TR_ID("tooltip:86a97e6d", "Input Trim Gain (-12 dB to +12 dB)"));
     eqVolSlider.onValueChange = [this] {
       slot.getStrip().eqVolGain.store((float)eqVolSlider.getValue());
     };
 
     addAndMakeVisible(eqVolLabel);
-    eqVolLabel.setText("VOL", juce::dontSendNotification);
+    eqVolLabel.setText(TR_ID("label:49e8af18", "VOL"), juce::dontSendNotification);
     eqVolLabel.setFont(juce::FontOptions("Barlow Condensed", 11.5f, juce::Font::bold));
     eqVolLabel.setJustificationType(juce::Justification::centred);
     eqVolLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
@@ -278,13 +279,13 @@ public:
     eqGainSlider.setRange(-12.0, 12.0, 0.1);
     eqGainSlider.setValue(slot.getStrip().eqMasterGain.load(), juce::dontSendNotification);
     eqGainSlider.setDoubleClickReturnValue(true, 0.0);
-    eqGainSlider.setTooltip("Master EQ Output Gain (-12 dB to +12 dB)");
+    eqGainSlider.setTooltip(TR_ID("tooltip:a7c412c1", "Master EQ Output Gain (-12 dB to +12 dB)"));
     eqGainSlider.onValueChange = [this] {
       slot.getStrip().eqMasterGain.store((float)eqGainSlider.getValue());
     };
 
     addAndMakeVisible(eqGainLabel);
-    eqGainLabel.setText("GAIN", juce::dontSendNotification);
+    eqGainLabel.setText(TR_ID("label:ebb428c2", "GAIN"), juce::dontSendNotification);
     eqGainLabel.setFont(juce::FontOptions("Barlow Condensed", 11.5f, juce::Font::bold));
     eqGainLabel.setJustificationType(juce::Justification::centred);
     eqGainLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
@@ -304,11 +305,11 @@ public:
     };
 
     addAndMakeVisible(compPresetCombo);
-    compPresetCombo.addItem("Preset: Manual", 1);
-    compPresetCombo.addItem("Preset: MP3 / Track Leveler", 2);
-    compPresetCombo.addItem("Preset: Vocal / Lead Focus", 3);
-    compPresetCombo.addItem("Preset: Punchy Drums", 4);
-    compPresetCombo.addItem("Preset: Brickwall Limiter", 5);
+    compPresetCombo.addItem(TR_ID("menu:7a5d334e", "Preset: Manual"), 1);
+    compPresetCombo.addItem(TR_ID("menu:ff9cd714", "Preset: MP3 / Track Leveler"), 2);
+    compPresetCombo.addItem(TR_ID("menu:20a78eb1", "Preset: Vocal / Lead Focus"), 3);
+    compPresetCombo.addItem(TR_ID("menu:6a7078f1", "Preset: Punchy Drums"), 4);
+    compPresetCombo.addItem(TR_ID("menu:84e00b46", "Preset: Brickwall Limiter"), 5);
     compPresetCombo.setSelectedId(slot.getStrip().compPreset.load() + 1, juce::dontSendNotification);
     compPresetCombo.onChange = [this] {
       int id = compPresetCombo.getSelectedId() - 1;
@@ -318,7 +319,7 @@ public:
     addAndMakeVisible(compAmtKnob);
     compAmtKnob.setRange(0.0, 1.0, 0.01);
     compAmtKnob.setValue(slot.getStrip().compAmount, juce::dontSendNotification);
-    compAmtKnob.setTooltip("Amount / Threshold");
+    compAmtKnob.setTooltip(TR_ID("tooltip:4391adbc", "Amount / Threshold"));
     compAmtKnob.onValueChange = [this] {
       slot.getStrip().compAmount = (float)compAmtKnob.getValue();
     };
@@ -326,7 +327,7 @@ public:
     addAndMakeVisible(compMakeupKnob);
     compMakeupKnob.setRange(-12.0, 18.0, 0.5);
     compMakeupKnob.setValue(slot.getStrip().compMakeupDb.load(), juce::dontSendNotification);
-    compMakeupKnob.setTooltip("Makeup Gain (dB)");
+    compMakeupKnob.setTooltip(TR_ID("tooltip:71eb513b", "Makeup Gain (dB)"));
     compMakeupKnob.onValueChange = [this] {
       slot.getStrip().compMakeupDb.store((float)compMakeupKnob.getValue());
     };
@@ -339,7 +340,7 @@ public:
 
     // Reverb
     addAndMakeVisible(reverbToggle);
-    reverbToggle.setButtonText("REVERB");
+    reverbToggle.setButtonText(TR_ID("button:ecc51956", "REVERB"));
     reverbToggle.setClickingTogglesState(true);
     reverbToggle.getProperties().set("useToggleSwitch", true);
     reverbToggle.setToggleState(slot.getStrip().reverbEnabled, juce::dontSendNotification);
@@ -350,7 +351,7 @@ public:
     addAndMakeVisible(reverbSizeKnob);
     reverbSizeKnob.setRange(0.0, 1.0, 0.01);
     reverbSizeKnob.setValue(slot.getStrip().reverbSize, juce::dontSendNotification);
-    reverbSizeKnob.setTooltip("Room Size");
+    reverbSizeKnob.setTooltip(TR_ID("tooltip:7dc2ed79", "Room Size"));
     reverbSizeKnob.onValueChange = [this] {
       slot.getStrip().reverbSize = (float)reverbSizeKnob.getValue();
     };
@@ -358,7 +359,7 @@ public:
     addAndMakeVisible(reverbMixKnob);
     reverbMixKnob.setRange(0.0, 1.0, 0.01);
     reverbMixKnob.setValue(slot.getStrip().reverbMix, juce::dontSendNotification);
-    reverbMixKnob.setTooltip("Reverb Mix");
+    reverbMixKnob.setTooltip(TR_ID("tooltip:e04cddd8", "Reverb Mix"));
     reverbMixKnob.onValueChange = [this] {
       slot.getStrip().reverbMix = (float)reverbMixKnob.getValue();
     };
@@ -378,9 +379,9 @@ public:
     };
 
     addAndMakeVisible(irLoadBtn);
-    irLoadBtn.setButtonText("LOAD WAV");
+    irLoadBtn.setButtonText(TR_ID("button:59e7eab2", "LOAD WAV"));
     Fanfare::setButtonRole(irLoadBtn, Fanfare::ButtonRole::Standard);
-    irLoadBtn.setTooltip("Load a custom impulse response (.wav) file from disk");
+    irLoadBtn.setTooltip(TR_ID("tooltip:e0c5571a", "Load a custom impulse response (.wav) file from disk"));
     irLoadBtn.onClick = [this] {
       irChooser = std::make_unique<juce::FileChooser>(
           "Load Impulse Response (.wav)",
@@ -410,7 +411,7 @@ public:
     };
 
     addAndMakeVisible(irPresetCombo);
-    irPresetCombo.addItem("Preset: Custom / WAV...", 1);
+    irPresetCombo.addItem(TR_ID("menu:a92b43f5", "Preset: Custom / WAV..."), 1);
     {
       const auto *presets = FanfareDSP::ConvolutionReverb::getBuiltinPresets();
       for (int i = 0; i < FanfareDSP::ConvolutionReverb::kNumBuiltinPresets; ++i)
@@ -439,7 +440,7 @@ public:
     };
 
     addAndMakeVisible(irMixLabel);
-    irMixLabel.setText("MIX", juce::dontSendNotification);
+    irMixLabel.setText(TR_ID("label:ec9662d4", "MIX"), juce::dontSendNotification);
     irMixLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.05f));
     irMixLabel.setJustificationType(juce::Justification::centred);
     irMixLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
@@ -455,7 +456,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     irMixKnob.setValue(slot.getStrip().irMix.load(), juce::dontSendNotification);
-    irMixKnob.setTooltip("IR Wet Mix");
+    irMixKnob.setTooltip(TR_ID("tooltip:d2306324", "IR Wet Mix"));
     irMixKnob.onValueChange = [this] {
       slot.getStrip().irMix.store((float)irMixKnob.getValue());
     };
@@ -469,7 +470,7 @@ public:
 
     // Chorus
     addAndMakeVisible(chorusToggle);
-    chorusToggle.setButtonText("CHORUS");
+    chorusToggle.setButtonText(TR_ID("button:33387da3", "CHORUS"));
     chorusToggle.setClickingTogglesState(true);
     chorusToggle.getProperties().set("useToggleSwitch", true);
     chorusToggle.setToggleState(slot.getStrip().chorusEnabled, juce::dontSendNotification);
@@ -480,7 +481,7 @@ public:
     addAndMakeVisible(chorusRateKnob);
     chorusRateKnob.setRange(0.1, 5.0, 0.05);
     chorusRateKnob.setValue(slot.getStrip().chorusRate, juce::dontSendNotification);
-    chorusRateKnob.setTooltip("Chorus Rate");
+    chorusRateKnob.setTooltip(TR_ID("tooltip:3397b101", "Chorus Rate"));
     chorusRateKnob.onValueChange = [this] {
       slot.getStrip().chorusRate = (float)chorusRateKnob.getValue();
     };
@@ -488,14 +489,14 @@ public:
     addAndMakeVisible(chorusMixKnob);
     chorusMixKnob.setRange(0.0, 1.0, 0.01);
     chorusMixKnob.setValue(slot.getStrip().chorusMix, juce::dontSendNotification);
-    chorusMixKnob.setTooltip("Chorus Mix");
+    chorusMixKnob.setTooltip(TR_ID("tooltip:6bbfea91", "Chorus Mix"));
     chorusMixKnob.onValueChange = [this] {
       slot.getStrip().chorusMix = (float)chorusMixKnob.getValue();
     };
 
     // --- CUSTOMIZE ---
     addAndMakeVisible(nameLabel);
-    nameLabel.setText("STRIP NAME", juce::dontSendNotification);
+    nameLabel.setText(TR_ID("label:e432ad24", "STRIP NAME"), juce::dontSendNotification);
     nameLabel.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
     nameLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
     addAndMakeVisible(nameEditor);
@@ -507,14 +508,14 @@ public:
 
     // Color picker
     addAndMakeVisible(colorLabel);
-    colorLabel.setText("STRIP COLOR", juce::dontSendNotification);
+    colorLabel.setText(TR_ID("label:51100527", "STRIP COLOR"), juce::dontSendNotification);
     colorLabel.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
     colorLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
     addAndMakeVisible(colorPreview);
     colorPreview.setColour(juce::Label::backgroundColourId, slot.getChannelColor());
     colorPreview.setColour(juce::Label::outlineColourId, ThemeManager::get(Theme::Role::borderStrong));
     addAndMakeVisible(colorButton);
-    colorButton.setButtonText("CHANGE COLOR");
+    colorButton.setButtonText(TR_ID("button:9cd59cfb", "CHANGE COLOR"));
     Fanfare::setButtonRole(colorButton, Fanfare::ButtonRole::Standard);
     colorButton.onClick = [this] { showColorPicker(); };
 
@@ -575,7 +576,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     aux1Knob.setValue(slot.getAux1Send(), juce::dontSendNotification);
-    aux1Knob.setTooltip("Post-fader send level to Aux 1 return");
+    aux1Knob.setTooltip(TR_ID("tooltip:b3c1ce74", "Post-fader send level to Aux 1 return"));
     aux1Knob.onValueChange = [this] {
       slot.setAux1Send((float)aux1Knob.getValue());
     };
@@ -594,7 +595,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     aux2Knob.setValue(slot.getAux2Send(), juce::dontSendNotification);
-    aux2Knob.setTooltip("Post-fader send level to Aux 2 return");
+    aux2Knob.setTooltip(TR_ID("tooltip:b28dc2ef", "Post-fader send level to Aux 2 return"));
     aux2Knob.onValueChange = [this] {
       slot.setAux2Send((float)aux2Knob.getValue());
     };
@@ -613,7 +614,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     aux3Knob.setValue(slot.getAux3Send(), juce::dontSendNotification);
-    aux3Knob.setTooltip("Post-fader send level to Aux 3 return");
+    aux3Knob.setTooltip(TR_ID("tooltip:ad2c5519", "Post-fader send level to Aux 3 return"));
     aux3Knob.onValueChange = [this] {
       slot.setAux3Send((float)aux3Knob.getValue());
     };
@@ -632,7 +633,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     aux4Knob.setValue(slot.getAux4Send(), juce::dontSendNotification);
-    aux4Knob.setTooltip("Post-fader send level to Aux 4 return");
+    aux4Knob.setTooltip(TR_ID("tooltip:bff260ad", "Post-fader send level to Aux 4 return"));
     aux4Knob.onValueChange = [this] {
       slot.setAux4Send((float)aux4Knob.getValue());
     };
@@ -647,7 +648,7 @@ public:
     musetteToggle.getProperties().set("useToggleSwitch", true);
     musetteToggle.getProperties().set("isOrangeToggle", false);
     musetteToggle.setToggleState(slot.getStrip().musetteEnabled.load(), juce::dontSendNotification);
-    musetteToggle.setTooltip("Enable authentic MM/MMM wet musette detuning with bit-accurate dry path");
+    musetteToggle.setTooltip(TR_ID("tooltip:c84187f0", "Enable authentic MM/MMM wet musette detuning with bit-accurate dry path"));
     musetteToggle.onClick = [this] {
       slot.getStrip().musetteEnabled.store(musetteToggle.getToggleState());
     };
@@ -665,7 +666,7 @@ public:
     musetteCentsKnob.setRange(3.0, 12.0, 0.5);
     musetteCentsKnob.setValue(slot.getStrip().musetteCents.load(), juce::dontSendNotification);
     musetteCentsKnob.setDoubleClickReturnValue(true, 6.0);
-    musetteCentsKnob.setTooltip("Detune offset: Default +6 cents (range +3 to +12 cents)");
+    musetteCentsKnob.setTooltip(TR_ID("tooltip:aeea0e49", "Detune offset: Default +6 cents (range +3 to +12 cents)"));
     musetteCentsKnob.onValueChange = [this] {
       slot.getStrip().musetteCents.store((float)musetteCentsKnob.getValue());
     };
@@ -674,7 +675,7 @@ public:
     musetteMixKnob.setRange(0.0, 1.0, 0.01);
     musetteMixKnob.setValue(slot.getStrip().musetteMix.load(), juce::dontSendNotification);
     musetteMixKnob.setDoubleClickReturnValue(true, 0.25);
-    musetteMixKnob.setTooltip("Wet Mix Blend (Baseline: 25% Wet / 75% Dry)");
+    musetteMixKnob.setTooltip(TR_ID("tooltip:bf045a84", "Wet Mix Blend (Baseline: 25% Wet / 75% Dry)"));
     musetteMixKnob.onValueChange = [this] {
       slot.getStrip().musetteMix.store((float)musetteMixKnob.getValue());
     };
@@ -689,7 +690,7 @@ public:
     delayToggle.getProperties().set("useToggleSwitch", true);
     delayToggle.getProperties().set("isOrangeToggle", false);
     delayToggle.setToggleState(slot.getStrip().delayEnabled.load(), juce::dontSendNotification);
-    delayToggle.setTooltip("Enable per-strip Delay / Echo");
+    delayToggle.setTooltip(TR_ID("tooltip:7a7f5464", "Enable per-strip Delay / Echo"));
     delayToggle.onClick = [this] {
       slot.getStrip().delayEnabled.store(delayToggle.getToggleState());
     };
@@ -703,9 +704,9 @@ public:
     };
 
     addAndMakeVisible(delayTapBtn);
-    delayTapBtn.setButtonText("TAP TEMPO");
+    delayTapBtn.setButtonText(TR_ID("button:8d618add", "TAP TEMPO"));
     Fanfare::setButtonRole(delayTapBtn, Fanfare::ButtonRole::Standard);
-    delayTapBtn.setTooltip("Click rhythmically (2-4 taps) to set Delay Time to tempo");
+    delayTapBtn.setTooltip(TR_ID("tooltip:b2e34fb6", "Click rhythmically (2-4 taps) to set Delay Time to tempo"));
     delayTapBtn.onClick = [this] { handleDelayTapTempo(); };
 
     addAndMakeVisible(delayTimeLabel);
@@ -729,7 +730,7 @@ public:
       return juce::jlimit(10.0, 2000.0, v);
     };
     delayTimeKnob.setValue(slot.getStrip().delayTimeMs.load(), juce::dontSendNotification);
-    delayTimeKnob.setTooltip("Delay Time (10 ms to 2.00 s; double-click for 375 ms)");
+    delayTimeKnob.setTooltip(TR_ID("tooltip:724691f9", "Delay Time (10 ms to 2.00 s; double-click for 375 ms)"));
     delayTimeKnob.onValueChange = [this] {
       slot.getStrip().delayTimeMs.store((float)delayTimeKnob.getValue());
     };
@@ -748,7 +749,7 @@ public:
       return juce::jlimit(0.0, 0.92, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     delayFbKnob.setValue(slot.getStrip().delayFeedback.load(), juce::dontSendNotification);
-    delayFbKnob.setTooltip("Delay Feedback / Repeats (0% to 92%; soft-saturated so repeats stay controlled)");
+    delayFbKnob.setTooltip(TR_ID("tooltip:393d5b42", "Delay Feedback / Repeats (0% to 92%; soft-saturated so repeats stay controlled)"));
     delayFbKnob.onValueChange = [this] {
       slot.getStrip().delayFeedback.store((float)delayFbKnob.getValue());
     };
@@ -774,7 +775,7 @@ public:
       return juce::jlimit(600.0, 16000.0, v);
     };
     delayToneKnob.setValue(slot.getStrip().delayTone.load(), juce::dontSendNotification);
-    delayToneKnob.setTooltip("Repeat High-Cut Damping Filter (lower = darker warm echoes, higher = crisp repeats)");
+    delayToneKnob.setTooltip(TR_ID("tooltip:c5049749", "Repeat High-Cut Damping Filter (lower = darker warm echoes, higher = crisp repeats)"));
     delayToneKnob.onValueChange = [this] {
       slot.getStrip().delayTone.store((float)delayToneKnob.getValue());
     };
@@ -793,7 +794,7 @@ public:
       return juce::jlimit(0.0, 1.0, txt.retainCharacters("0123456789.").getDoubleValue() * 0.01);
     };
     delayMixKnob.setValue(slot.getStrip().delayMix.load(), juce::dontSendNotification);
-    delayMixKnob.setTooltip("Delay Wet Mix (maintains full dry level up to 50%)");
+    delayMixKnob.setTooltip(TR_ID("tooltip:30c8f7cd", "Delay Wet Mix (maintains full dry level up to 50%)"));
     delayMixKnob.onValueChange = [this] {
       slot.getStrip().delayMix.store((float)delayMixKnob.getValue());
     };
@@ -805,24 +806,24 @@ public:
     int mode = slot.getStrip().delayMode.load();
     switch (mode) {
       case 1:
-        delayModeBtn.setButtonText("PING-PONG");
+        delayModeBtn.setButtonText(TR_ID("button:79892727", "PING-PONG"));
         Fanfare::setButtonRole(delayModeBtn, Fanfare::ButtonRole::Primary);
-        delayModeBtn.setTooltip("Delay Mode: Stereo Ping-Pong (bounces Left -> Right -> Left -> Right)");
+        delayModeBtn.setTooltip(TR_ID("tooltip:b9eb3759", "Delay Mode: Stereo Ping-Pong (bounces Left -> Right -> Left -> Right)"));
         break;
       case 2:
-        delayModeBtn.setButtonText("MONO");
+        delayModeBtn.setButtonText(TR_ID("button:5626afc6", "MONO"));
         Fanfare::setButtonRole(delayModeBtn, Fanfare::ButtonRole::Standard);
-        delayModeBtn.setTooltip("Delay Mode: Centered Mono Delay");
+        delayModeBtn.setTooltip(TR_ID("tooltip:f06386cb", "Delay Mode: Centered Mono Delay"));
         break;
       case 3:
-        delayModeBtn.setButtonText("TAPE WARM");
+        delayModeBtn.setButtonText(TR_ID("button:1ed83719", "TAPE WARM"));
         Fanfare::setButtonRole(delayModeBtn, Fanfare::ButtonRole::Foh);
-        delayModeBtn.setTooltip("Delay Mode: Modulated Warm Tape Echo with gentle wow/flutter & soft saturation");
+        delayModeBtn.setTooltip(TR_ID("tooltip:1fcb1be9", "Delay Mode: Modulated Warm Tape Echo with gentle wow/flutter & soft saturation"));
         break;
       default:
-        delayModeBtn.setButtonText("STEREO");
+        delayModeBtn.setButtonText(TR_ID("button:cf639aa5", "STEREO"));
         Fanfare::setButtonRole(delayModeBtn, Fanfare::ButtonRole::Primary);
-        delayModeBtn.setTooltip("Delay Mode: True Stereo Delay (click to cycle Stereo -> Ping-Pong -> Mono -> Tape Warm)");
+        delayModeBtn.setTooltip(TR_ID("tooltip:0385d7d1", "Delay Mode: True Stereo Delay (click to cycle Stereo -> Ping-Pong -> Mono -> Tape Warm)"));
         break;
     }
     delayModeBtn.repaint();
@@ -854,19 +855,19 @@ public:
     int mode = slot.getStrip().musetteMode.load();
     switch (mode) {
       case 1:
-        musetteModeToggle.setButtonText("3-REED MMM");
+        musetteModeToggle.setButtonText(TR_ID("button:1dd2a74d", "3-REED MMM"));
         Fanfare::setButtonRole(musetteModeToggle, Fanfare::ButtonRole::Primary);
-        musetteModeToggle.setTooltip("Musette Mode: 3-Reed MMM (+cents sharp & -4ct flat terzetti)");
+        musetteModeToggle.setTooltip(TR_ID("tooltip:3e75a137", "Musette Mode: 3-Reed MMM (+cents sharp & -4ct flat terzetti)"));
         break;
       case 2:
-        musetteModeToggle.setButtonText("WIDE MUSETTE");
+        musetteModeToggle.setButtonText(TR_ID("button:66ac25c9", "WIDE MUSETTE"));
         Fanfare::setButtonRole(musetteModeToggle, Fanfare::ButtonRole::Help);
-        musetteModeToggle.setTooltip("Musette Mode: Wide Musette (extreme 42ct multi-reed theatre/folk detune)");
+        musetteModeToggle.setTooltip(TR_ID("tooltip:cfd2721a", "Musette Mode: Wide Musette (extreme 42ct multi-reed theatre/folk detune)"));
         break;
       default:
-        musetteModeToggle.setButtonText("2-REED MM");
+        musetteModeToggle.setButtonText(TR_ID("button:9e2478cd", "2-REED MM"));
         Fanfare::setButtonRole(musetteModeToggle, Fanfare::ButtonRole::Standard);
-        musetteModeToggle.setTooltip("Musette Mode: 2-Reed MM (+cents sharp only)");
+        musetteModeToggle.setTooltip(TR_ID("tooltip:e328dc04", "Musette Mode: 2-Reed MM (+cents sharp only)"));
         break;
     }
     musetteModeToggle.repaint();
@@ -876,15 +877,15 @@ public:
     int mode = slot.getStrip().channelMode.load();
     switch (mode) {
       case 1:
-        stereoMonoBtn.setButtonText("MONO (L+R)");
+        stereoMonoBtn.setButtonText(TR_ID("button:5c2cb387", "MONO (L+R)"));
         Fanfare::setButtonRole(stereoMonoBtn, Fanfare::ButtonRole::Primary);
         break;
       case 2:
-        stereoMonoBtn.setButtonText("MONO (LEFT)");
+        stereoMonoBtn.setButtonText(TR_ID("button:cefa4e3f", "MONO (LEFT)"));
         Fanfare::setButtonRole(stereoMonoBtn, Fanfare::ButtonRole::Primary);
         break;
       case 3:
-        stereoMonoBtn.setButtonText("MONO (RIGHT)");
+        stereoMonoBtn.setButtonText(TR_ID("button:ee8662ac", "MONO (RIGHT)"));
         Fanfare::setButtonRole(stereoMonoBtn, Fanfare::ButtonRole::Primary);
         break;
       default:
@@ -898,12 +899,12 @@ public:
   void updateEqCurveModeButton() {
     const bool curve = slot.getStrip().eqCurveMode.load();
     if (curve) {
-      eqCurveModeBtn.setButtonText("CURVE LINK");
+      eqCurveModeBtn.setButtonText(TR_ID("button:a6fc407e", "CURVE LINK"));
       Fanfare::setButtonRole(eqCurveModeBtn, Fanfare::ButtonRole::Primary);
       eqCurveModeBtn.setTooltip(
           "EQ Slider Mode: Proportional Curve (moving a band smoothly pulls nearby bands in a bell curve; hold Alt for single-band tweak). Click for Independent mode.");
     } else {
-      eqCurveModeBtn.setButtonText("INDEPENDENT");
+      eqCurveModeBtn.setButtonText(TR_ID("button:ecf826e0", "INDEPENDENT"));
       Fanfare::setButtonRole(eqCurveModeBtn, Fanfare::ButtonRole::Standard);
       eqCurveModeBtn.setTooltip(
           "EQ Slider Mode: Independent (each band moves on its own). Click to enable Proportional Curve mode.");

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <array>
 #include <cctype>
 #include <cmath>
@@ -46,7 +47,7 @@ public:
     setWantsKeyboardFocus(true);
 
     // ---- Header ----
-    titleLbl.setText("HOTELBAR  [S" + juce::String(chainIndex + 1) + "]",
+    titleLbl.setText(TR_ID("label:92bbb188", "HOTELBAR  [S") + juce::String(chainIndex + 1) + "]",
                      juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(18.0f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, juce::Colour(0xFFE8C882));
@@ -54,7 +55,7 @@ public:
 
     powerBtn.setButtonText(proc.enabled.load() ? "ON" : "OFF");
     powerBtn.setToggleState(proc.enabled.load(), juce::dontSendNotification);
-    powerBtn.setTooltip("Enable or bypass HotelBar on this rack slot");
+    powerBtn.setTooltip(TR_ID("tooltip:8c39dda9", "Enable or bypass HotelBar on this rack slot"));
     powerBtn.onClick = [this] {
       proc.enabled.store(powerBtn.getToggleState());
       powerBtn.setButtonText(powerBtn.getToggleState() ? "ON" : "OFF");
@@ -69,11 +70,11 @@ public:
     addAndMakeVisible(powerBtn);
 
     prevBtn.setButtonText("<");
-    prevBtn.setTooltip("Previous preset");
+    prevBtn.setTooltip(TR_ID("tooltip:4db66099", "Previous preset"));
     prevBtn.onClick = [this] { stepPreset(-1); };
     addAndMakeVisible(prevBtn);
     nextBtn.setButtonText(">");
-    nextBtn.setTooltip("Next preset");
+    nextBtn.setTooltip(TR_ID("tooltip:d6e3ea42", "Next preset"));
     nextBtn.onClick = [this] { stepPreset(1); };
     addAndMakeVisible(nextBtn);
 
@@ -87,12 +88,12 @@ public:
     addAndMakeVisible(presetBox);
 
     saveBtn.setButtonText("SAVE");
-    saveBtn.setTooltip("Save current settings as a user preset");
+    saveBtn.setTooltip(TR_ID("tooltip:e4500cd2", "Save current settings as a user preset"));
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
 
-    panicBtn.setButtonText("ALL OFF");
-    panicBtn.setTooltip("Silence all held HotelBar notes");
+    panicBtn.setButtonText(TR_ID("button:901a62e8", "ALL OFF"));
+    panicBtn.setTooltip(TR_ID("tooltip:f6c8fabd", "Silence all held HotelBar notes"));
     panicBtn.setColour(juce::TextButton::buttonColourId,
                        ThemeManager::get(Theme::Role::danger).darker(0.35f));
     panicBtn.onClick = [this] { proc.requestPanic(); };
@@ -110,7 +111,7 @@ public:
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
-    minBtn.setTooltip("Minimize / restore HotelBar editor");
+    minBtn.setTooltip(TR_ID("tooltip:e93be52c", "Minimize / restore HotelBar editor"));
     minBtn.onClick = [this] {
       minimized = !minimized;
       minBtn.setButtonText(minimized ? "+" : "_");
@@ -123,7 +124,7 @@ public:
     addAndMakeVisible(minBtn);
 
     popOutBtn.setButtonText("POPOUT");
-    popOutBtn.setTooltip("Pop HotelBar EP out to a separate window (for a second screen) or dock back");
+    popOutBtn.setTooltip(TR_ID("tooltip:d8ed7970", "Pop HotelBar EP out to a separate window (for a second screen) or dock back"));
     popOutBtn.onClick = [this] {
       if (onTogglePopOut)
         onTogglePopOut();
@@ -131,7 +132,7 @@ public:
     addAndMakeVisible(popOutBtn);
 
     closeBtn.setButtonText("X");
-    closeBtn.setTooltip("Close HotelBar editor");
+    closeBtn.setTooltip(TR_ID("tooltip:6ab1e128", "Close HotelBar editor"));
     closeBtn.onClick = [this] {
       if (closeCallback)
         closeCallback();
@@ -198,7 +199,7 @@ public:
 
     learnBtn.setButtonText("LEARN");
     learnBtn.setClickingTogglesState(true);
-    learnBtn.setTooltip("MIDI Learn: click LEARN then click any knob (or right-click any knob)");
+    learnBtn.setTooltip(TR_ID("tooltip:fd7eb43a", "MIDI Learn: click LEARN then click any knob (or right-click any knob)"));
     Fanfare::setButtonRole(learnBtn, Fanfare::ButtonRole::Standard);
     learnBtn.onClick = [this] {
       learnHelper.setLearnMode(learnBtn.getToggleState());
@@ -283,7 +284,7 @@ public:
                plaqueArea.removeFromTop(18.0f), juce::Justification::centredLeft);
     g.setColour(juce::Colour(0xFF9C8D73));
     g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, false));
-    g.drawText("STEREO OPTICAL TREMOLO",
+    g.drawText(TR_ID("drawtext:5bd5add3", "STEREO OPTICAL TREMOLO"),
                plaqueArea.removeFromTop(16.0f), juce::Justification::centredLeft);
 
     // Glowing vintage jewel lamp on right side of the mode strip
@@ -429,7 +430,7 @@ private:
   public:
     explicit RoomKeyFob(EpPianoProcessor &p) : proc(p) {
       setMouseCursor(juce::MouseCursor::PointingHandCursor);
-      setTooltip("Click to flip between Room 73 (Rhodes Tine) and Room 200A (Wurli Reed)");
+      setTooltip(TR_ID("tooltip:681d9dcd", "Click to flip between Room 73 (Rhodes Tine) and Room 200A (Wurli Reed)"));
     }
     std::function<void()> onToggle;
 

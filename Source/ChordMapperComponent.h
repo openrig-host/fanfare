@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <algorithm>
 #include <vector>
 
@@ -201,7 +202,7 @@ public:
         chordReadout.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(chordReadout);
 
-        legendLabel.setText("Amber = Trigger Key    Teal = Chord Notes Played    Blue Dot = Key Has a Chord",
+        legendLabel.setText(TR_ID("label:1f5d4ff5", "Amber = Trigger Key    Teal = Chord Notes Played    Blue Dot = Key Has a Chord"),
                             juce::dontSendNotification);
         legendLabel.setFont(juce::FontOptions(11.0f));
         legendLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
@@ -221,9 +222,9 @@ public:
         addAndMakeVisible(keyboard);
 
         // Primary Step 2 action: Record chord from physical keyboard
-        recordChordBtn.setButtonText("RECORD CHORD FROM KEYBOARD");
+        recordChordBtn.setButtonText(TR_ID("button:e8cacf87", "RECORD CHORD FROM KEYBOARD"));
         recordChordBtn.setClickingTogglesState(true);
-        recordChordBtn.setTooltip("Press this, then play the chord you want on your MIDI keyboard and lift your hands.");
+        recordChordBtn.setTooltip(TR_ID("tooltip:2d9a9c21", "Press this, then play the chord you want on your MIDI keyboard and lift your hands."));
         Fanfare::setButtonRole(recordChordBtn, Fanfare::ButtonRole::Primary);
         recordChordBtn.onClick = [this] {
             if (recordChordBtn.getToggleState()) {
@@ -235,9 +236,9 @@ public:
         addAndMakeVisible(recordChordBtn);
 
         // Toggle between clicking keys to pick Trigger vs clicking keys to toggle Chord notes
-        clickModeBtn.setButtonText("CLICK KEYS: PICK TRIGGER");
+        clickModeBtn.setButtonText(TR_ID("button:c3f1a016", "CLICK KEYS: PICK TRIGGER"));
         clickModeBtn.setClickingTogglesState(true);
-        clickModeBtn.setTooltip("Switch between clicking keys to pick which key triggers a chord, or clicking keys to add/remove notes in the chord.");
+        clickModeBtn.setTooltip(TR_ID("tooltip:5a891e10", "Switch between clicking keys to pick which key triggers a chord, or clicking keys to add/remove notes in the chord."));
         Fanfare::setButtonRole(clickModeBtn, Fanfare::ButtonRole::Standard);
         clickModeBtn.onClick = [this] {
             const bool editNotes = clickModeBtn.getToggleState();
@@ -251,7 +252,7 @@ public:
         };
         addAndMakeVisible(clickModeBtn);
 
-        clearKeyBtn.setButtonText("CLEAR THIS KEY");
+        clearKeyBtn.setButtonText(TR_ID("button:bb048ad7", "CLEAR THIS KEY"));
         Fanfare::setButtonRole(clearKeyBtn, Fanfare::ButtonRole::Standard);
         clearKeyBtn.onClick = [this] {
             harmonizer.clearChordForTrigger(selectedTrigger);
@@ -261,7 +262,7 @@ public:
         };
         addAndMakeVisible(clearKeyBtn);
 
-        clearAllBtn.setButtonText("CLEAR ALL");
+        clearAllBtn.setButtonText(TR_ID("button:9313118d", "CLEAR ALL"));
         Fanfare::setButtonRole(clearAllBtn, Fanfare::ButtonRole::Danger);
         clearAllBtn.onClick = [this] {
             harmonizer.clearAllChords();
@@ -271,7 +272,7 @@ public:
         addAndMakeVisible(clearAllBtn);
 
         // Quick-Fill from Scale helper
-        quickFillLabel.setText("QUICK-FILL 1 OCTAVE:", juce::dontSendNotification);
+        quickFillLabel.setText(TR_ID("label:996367e1", "QUICK-FILL 1 OCTAVE:"), juce::dontSendNotification);
         quickFillLabel.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
         quickFillLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         addAndMakeVisible(quickFillLabel);
@@ -281,15 +282,15 @@ public:
         quickRootCombo.setSelectedId(1, juce::dontSendNotification); // C
         addAndMakeVisible(quickRootCombo);
 
-        quickScaleCombo.addItem("Major Triads (C3-C4)", 1);
-        quickScaleCombo.addItem("Minor Triads (C3-C4)", 2);
-        quickScaleCombo.addItem("Major 7ths (C3-C4)", 3);
-        quickScaleCombo.addItem("Minor 7ths (C3-C4)", 4);
+        quickScaleCombo.addItem(TR_ID("menu:905dffc6", "Major Triads (C3-C4)"), 1);
+        quickScaleCombo.addItem(TR_ID("menu:e8359f36", "Minor Triads (C3-C4)"), 2);
+        quickScaleCombo.addItem(TR_ID("menu:b7fb03c8", "Major 7ths (C3-C4)"), 3);
+        quickScaleCombo.addItem(TR_ID("menu:fd76ed5b", "Minor 7ths (C3-C4)"), 4);
         quickScaleCombo.setSelectedId(1, juce::dontSendNotification);
         addAndMakeVisible(quickScaleCombo);
 
-        quickFillBtn.setButtonText("FILL KEYS");
-        quickFillBtn.setTooltip("Automatically maps diatonic chords across one octave so you only have to tweak exceptions.");
+        quickFillBtn.setButtonText(TR_ID("button:9afe9c23", "FILL KEYS"));
+        quickFillBtn.setTooltip(TR_ID("tooltip:39aa363b", "Automatically maps diatonic chords across one octave so you only have to tweak exceptions."));
         Fanfare::setButtonRole(quickFillBtn, Fanfare::ButtonRole::Standard);
         quickFillBtn.onClick = [this] {
             const int root = quickRootCombo.getSelectedId() - 1;
@@ -309,8 +310,8 @@ public:
         addAndMakeVisible(quickFillBtn);
 
         // Import Ripchord (.rpc)
-        importRpcBtn.setButtonText("IMPORT RIPCHORD (.rpc)");
-        importRpcBtn.setTooltip("Load any standard Ripchord (.rpc) chord pack file.");
+        importRpcBtn.setButtonText(TR_ID("button:c6296af1", "IMPORT RIPCHORD (.rpc)"));
+        importRpcBtn.setTooltip(TR_ID("tooltip:931d13d4", "Load any standard Ripchord (.rpc) chord pack file."));
         Fanfare::setButtonRole(importRpcBtn, Fanfare::ButtonRole::Standard);
         importRpcBtn.onClick = [this] { launchRpcImport(); };
         addAndMakeVisible(importRpcBtn);
@@ -320,7 +321,7 @@ public:
         const bool pass = harmonizer.unmappedPassThrough.load();
         unmappedBtn.setToggleState(pass, juce::dontSendNotification);
         unmappedBtn.setButtonText(pass ? "UNMAPPED KEYS: PLAY NORMALLY" : "UNMAPPED KEYS: SILENT");
-        unmappedBtn.setTooltip("Choose whether keys without a mapped chord play normally or stay silent.");
+        unmappedBtn.setTooltip(TR_ID("tooltip:259aa7a6", "Choose whether keys without a mapped chord play normally or stay silent."));
         Fanfare::setButtonRole(unmappedBtn, pass ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         unmappedBtn.onClick = [this] {
             const bool p = unmappedBtn.getToggleState();
@@ -410,7 +411,7 @@ private:
         isRecording = true;
         recordedNotes.clear();
         hadNotesDuringRecord = false;
-        recordChordBtn.setButtonText("LISTENING... PLAY CHORD & RELEASE");
+        recordChordBtn.setButtonText(TR_ID("button:f01e06a9", "LISTENING... PLAY CHORD & RELEASE"));
         Fanfare::setButtonRole(recordChordBtn, Fanfare::ButtonRole::Danger);
         recordChordBtn.repaint();
         updateGuideText();
@@ -526,30 +527,30 @@ private:
     void updateGuideText() {
         const auto trigName = OctaveHarmonizer::noteName(selectedTrigger);
         if (isRecording) {
-            guideBanner.setText("RECORDING FOR " + trigName
+            guideBanner.setText(TR_ID("label:50158ed0", "RECORDING FOR ") + trigName
                                 + ": Play the chord on your MIDI keyboard now, then lift your hands to save.",
                                 juce::dontSendNotification);
             if (recordedNotes.empty()) {
-                chordReadout.setText("Waiting for notes...", juce::dontSendNotification);
+                chordReadout.setText(TR_ID("label:388e4781", "Waiting for notes..."), juce::dontSendNotification);
             } else {
                 juce::StringArray ns;
                 for (int n : recordedNotes) ns.add(OctaveHarmonizer::noteName(n));
-                chordReadout.setText("Captured: " + ns.joinIntoString(" + "), juce::dontSendNotification);
+                chordReadout.setText(TR_ID("label:415e731d", "Captured: ") + ns.joinIntoString(" + "), juce::dontSendNotification);
             }
             return;
         }
 
         const auto notes = harmonizer.getChordForTrigger(selectedTrigger);
         if (clickModeBtn.getToggleState()) {
-            guideBanner.setText("EDITING CHORD FOR " + trigName
+            guideBanner.setText(TR_ID("label:3d34d3be", "EDITING CHORD FOR ") + trigName
                                 + ": Click piano keys below to add or remove notes in this chord.",
                                 juce::dontSendNotification);
         } else if (notes.empty()) {
-            guideBanner.setText("STEP 1: Trigger key " + trigName
+            guideBanner.setText(TR_ID("label:e5f59e82", "STEP 1: Trigger key ") + trigName
                                 + " selected.  STEP 2: Click 'Record Chord' and play a chord on your keyboard.",
                                 juce::dontSendNotification);
         } else {
-            guideBanner.setText("Trigger key " + trigName
+            guideBanner.setText(TR_ID("label:8abb545b", "Trigger key ") + trigName
                                 + " is mapped. Click another key to map more, or press " + trigName + " to hear it.",
                                 juce::dontSendNotification);
         }

@@ -1,4 +1,5 @@
 #include "QueueButtonComponent.h"
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "RigLibrary.h"
 
@@ -58,9 +59,9 @@ void QueueButtonComponent::mouseDown(const juce::MouseEvent& e) {
     if (e.mods.isPopupMenu()) {
         juce::PopupMenu menu;
         menu.addSectionHeader(slotIndex == 0 ?  "CORE SONG SHORTCUT" : "SONG SHORTCUT " + juce::String(slotIndex));
-        menu.addItem(1, "Assign Song File...");
+        menu.addItem(1, TR_ID("menu:f0e87adb", "Assign Song File..."));
         if (assignedFile.existsAsFile()) {
-            menu.addItem(2, "Clear Slot");
+            menu.addItem(2, TR_ID("menu:8ac6ad82", "Clear Slot"));
         }
         juce::Component::SafePointer<QueueButtonComponent> safeThis(this);
         const int idx = slotIndex;
@@ -195,13 +196,13 @@ void QueueButtonComponent::paintButton(juce::Graphics& g,
 
     if (isActive) {
         g.setColour(t.accent);
-        g.drawText("LIVE", tagArea, juce::Justification::centredRight, false);
+        g.drawText(TR_ID("drawtext:690b24c6", "LIVE"), tagArea, juce::Justification::centredRight, false);
     } else if (isPreloaded) {
         g.setColour(t.ok);
-        g.drawText("READY", tagArea, juce::Justification::centredRight, false);
+        g.drawText(TR_ID("drawtext:398777ce", "READY"), tagArea, juce::Justification::centredRight, false);
     } else if (isPreloading) {
         g.setColour(t.warn);
-        g.drawText("LOAD", tagArea, juce::Justification::centredRight, false);
+        g.drawText(TR_ID("drawtext:7fb56306", "LOAD"), tagArea, juce::Justification::centredRight, false);
     }
 
     // Main Song Title

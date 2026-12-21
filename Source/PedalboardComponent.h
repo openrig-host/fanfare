@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <array>
 #include <functional>
 #include "BoutiqueLookAndFeel.h"
@@ -30,7 +31,7 @@ public:
         board(slot.getPedalboard(chainIndex)), callbacks(std::move(cbs)) {
     setWantsKeyboardFocus(true);
 
-    titleLbl.setText("PEDALBOARD  [S" + juce::String(chainIndex + 1) + "]",
+    titleLbl.setText(TR_ID("label:4391b87f", "PEDALBOARD  [S") + juce::String(chainIndex + 1) + "]",
                      juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(15.0f, 0.08f));
     addAndMakeVisible(titleLbl);
@@ -60,9 +61,9 @@ public:
       addAndMakeVisible(sb);
     }
 
-    tunerBtn.setButtonText("TUNER");
+    tunerBtn.setButtonText(TR_ID("button:0cdcacad", "TUNER"));
     tunerBtn.setClickingTogglesState(true);
-    tunerBtn.setTooltip("Built-in Chromatic Guitar Tuner (Mute + Strobe Bar)");
+    tunerBtn.setTooltip(TR_ID("tooltip:e942d071", "Built-in Chromatic Guitar Tuner (Mute + Strobe Bar)"));
     tunerBtn.onClick = [this] {
       board.setTunerActive(tunerBtn.getToggleState());
       resized();
@@ -70,31 +71,31 @@ public:
     };
     addAndMakeVisible(tunerBtn);
 
-    tunerMuteBtn.setButtonText("MUTE");
+    tunerMuteBtn.setButtonText(TR_ID("button:2ca15f07", "MUTE"));
     tunerMuteBtn.setClickingTogglesState(true);
     tunerMuteBtn.setToggleState(board.isTunerMute(), juce::dontSendNotification);
-    tunerMuteBtn.setTooltip("Mute signal while tuning");
+    tunerMuteBtn.setTooltip(TR_ID("tooltip:71f58a74", "Mute signal while tuning"));
     tunerMuteBtn.onClick = [this] {
       board.setTunerMute(tunerMuteBtn.getToggleState());
       refreshAll();
     };
     addChildComponent(tunerMuteBtn);
 
-    tone3000Btn.setButtonText("TONE3000");
+    tone3000Btn.setButtonText(TR_ID("button:8d6bb307", "TONE3000"));
     Fanfare::setButtonRole(tone3000Btn, Fanfare::ButtonRole::Iem);
-    tone3000Btn.setTooltip("Browse TONE3000 NAM Amps & Cab IRs");
+    tone3000Btn.setTooltip(TR_ID("tooltip:47322267", "Browse TONE3000 NAM Amps & Cab IRs"));
     tone3000Btn.onClick = [this] {
       openTone3000Overlay(Tone3000Browser::FilterMode::All, -1);
     };
     addAndMakeVisible(tone3000Btn);
 
-    midiBtn.setButtonText("MIDI");
+    midiBtn.setButtonText(TR_ID("button:3ce35ab7", "MIDI"));
     Fanfare::setButtonRole(midiBtn, Fanfare::ButtonRole::Standard);
-    midiBtn.setTooltip("MIDI Learn (Tuner, Presets, Soft Takeover, Clear CCs)");
+    midiBtn.setTooltip(TR_ID("tooltip:d01ddcc7", "MIDI Learn (Tuner, Presets, Soft Takeover, Clear CCs)"));
     midiBtn.onClick = [this] { showMidiMenu(); };
     addAndMakeVisible(midiBtn);
 
-    presetCombo.setTooltip("Load saved Pedalboard preset");
+    presetCombo.setTooltip(TR_ID("tooltip:f834c6f7", "Load saved Pedalboard preset"));
     presetCombo.onChange = [this] {
       const int idx = presetCombo.getSelectedItemIndex();
       if (idx >= 0 && idx < (int)presetFiles.size()) {
@@ -115,12 +116,12 @@ public:
     saveBtn.onClick = [this] { promptSavePreset(); };
     addAndMakeVisible(saveBtn);
 
-    libraryBtn.setButtonText("Library...");
+    libraryBtn.setButtonText(TR_ID("button:1aa81176", "Library..."));
     Fanfare::setButtonRole(libraryBtn, Fanfare::ButtonRole::Standard);
     libraryBtn.onClick = [this] { openLibraryOverlay(); };
     addAndMakeVisible(libraryBtn);
 
-    clearBtn.setButtonText("Clear");
+    clearBtn.setButtonText(TR_ID("button:acd7dfe4", "Clear"));
     Fanfare::setButtonRole(clearBtn, Fanfare::ButtonRole::Danger);
     clearBtn.onClick = [this] {
       for (int i = 0; i < PedalboardProcessor::kMaxPedals; ++i) {
@@ -135,9 +136,9 @@ public:
     };
     addAndMakeVisible(clearBtn);
 
-    maxBtn.setButtonText("Max");
+    maxBtn.setButtonText(TR_ID("button:b0068051", "Max"));
     Fanfare::setButtonRole(maxBtn, Fanfare::ButtonRole::Subtle);
-    maxBtn.setTooltip("Expand / Restore Pedalboard window size");
+    maxBtn.setTooltip(TR_ID("tooltip:c061bb14", "Expand / Restore Pedalboard window size"));
     maxBtn.onClick = [this] {
       maximized = !maximized;
       maxBtn.setButtonText(maximized ? "Restore" : "Max");
@@ -267,7 +268,7 @@ public:
       g.drawRoundedRectangle(learnBannerBounds.toFloat(), 4.0f, 1.0f);
       g.setFont(BoutiqueLookAndFeel::monoFont(11.0f, true));
       g.setColour(juce::Colours::white);
-      g.drawText("MIDI LEARN ACTIVE: Press a floorboard footswitch or sweep an expression pedal (Click MIDI -> Cancel Learn)",
+      g.drawText(TR_ID("drawtext:82362b0e", "MIDI LEARN ACTIVE: Press a floorboard footswitch or sweep an expression pedal (Click MIDI -> Cancel Learn)"),
                  learnBannerBounds.reduced(8, 0), juce::Justification::centred, true);
     }
 
@@ -531,7 +532,7 @@ private:
 
       addAndMakeVisible(leftBtn);
       leftBtn.setButtonText("<");
-      leftBtn.setTooltip("Move pedal earlier in chain");
+      leftBtn.setTooltip(TR_ID("tooltip:32a7420d", "Move pedal earlier in chain"));
       leftBtn.onClick = [this] {
         if (idx > 0) {
           comp.board.swapPedals(idx, idx - 1);
@@ -541,7 +542,7 @@ private:
 
       addAndMakeVisible(rightBtn);
       rightBtn.setButtonText(">");
-      rightBtn.setTooltip("Move pedal later in chain");
+      rightBtn.setTooltip(TR_ID("tooltip:1f6fc55b", "Move pedal later in chain"));
       rightBtn.onClick = [this] {
         if (idx + 1 < PedalboardProcessor::kMaxPedals) {
           comp.board.swapPedals(idx, idx + 1);
@@ -551,7 +552,7 @@ private:
 
       addAndMakeVisible(clearBtn);
       clearBtn.setButtonText("x");
-      clearBtn.setTooltip("Remove pedal");
+      clearBtn.setTooltip(TR_ID("tooltip:d1c331b6", "Remove pedal"));
       clearBtn.onClick = [this] {
         if (auto *p = comp.board.getPedalPlugin(idx)) {
           if (comp.callbacks.onBeforeDestroyPlugin)
@@ -579,7 +580,7 @@ private:
       };
 
       addAndMakeVisible(editBtn);
-      editBtn.setButtonText("Edit GUI");
+      editBtn.setButtonText(TR_ID("button:9222f959", "Edit GUI"));
       Fanfare::setButtonRole(editBtn, Fanfare::ButtonRole::Standard);
       editBtn.onClick = [this] {
         const auto nt = comp.board.getPedalNativeType(idx);
@@ -600,7 +601,7 @@ private:
       mixSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 42, 18);
       mixSlider.setRange(0.0, 100.0, 1.0);
       mixSlider.setTextValueSuffix("%");
-      mixSlider.setTooltip("Wet Mix / Drive / Native FX Amount (Right-click card for MIDI Learn)");
+      mixSlider.setTooltip(TR_ID("tooltip:29cd8adf", "Wet Mix / Drive / Native FX Amount (Right-click card for MIDI Learn)"));
       mixSlider.onValueChange = [this] {
         comp.board.setPedalMix(idx, (float)(mixSlider.getValue() / 100.0));
       };
@@ -650,7 +651,7 @@ private:
         editBtn.setButtonText(comp.board.getPedalNamPath(idx).isEmpty() ? "Load NAM..." : "Change NAM...");
         editBtn.setEnabled(true);
       } else if (nt == PedalboardProcessor::NativeFxType::DynCabIr) {
-        editBtn.setButtonText("Load IR...");
+        editBtn.setButtonText(TR_ID("button:0a197bdc", "Load IR..."));
         editBtn.setEnabled(true);
       } else {
         editBtn.setButtonText("Edit GUI");
@@ -842,16 +843,16 @@ private:
       m.addSectionHeader("Pedal #" + juce::String(idx + 1) + " MIDI & Options");
       m.addItem(1, bCc >= 0 ? ("MIDI Learn Footswitch (CC " + juce::String(bCc) + ")...")
                             : "MIDI Learn Footswitch (ON/BYP)...");
-      if (bCc >= 0) m.addItem(2, "Clear Footswitch CC");
+      if (bCc >= 0) m.addItem(2, TR_ID("menu:dc1ee4e6", "Clear Footswitch CC"));
       m.addItem(3, mCc >= 0 ? ("MIDI Learn Mix / Exp (CC " + juce::String(mCc) + ")...")
                             : "MIDI Learn Mix / Exp Pedal...");
-      if (mCc >= 0) m.addItem(4, "Clear Mix CC");
+      if (mCc >= 0) m.addItem(4, TR_ID("menu:791470f3", "Clear Mix CC"));
 
       const auto nt = comp.board.getPedalNativeType(idx);
       if (nt == PedalboardProcessor::NativeFxType::PingPongDelay ||
           nt == PedalboardProcessor::NativeFxType::LushReverb) {
         m.addSeparator();
-        m.addItem(5, "Trails / Spillover on Bypass", true, comp.board.getPedalTrails(idx));
+        m.addItem(5, TR_ID("menu:cc2604fa", "Trails / Spillover on Bypass"), true, comp.board.getPedalTrails(idx));
       }
 
       juce::Component::SafePointer<PedalboardComponent> safeComp(&comp);
@@ -875,8 +876,8 @@ private:
 
     void showNamMenu() {
       juce::PopupMenu m;
-      m.addItem(1, "Browse TONE3000 Amps...");
-      m.addItem(2, "Browse Local .nam File...");
+      m.addItem(1, TR_ID("menu:47d94beb", "Browse TONE3000 Amps..."));
+      m.addItem(2, TR_ID("menu:9580333e", "Browse Local .nam File..."));
       const auto locals = Tone3000Browser::listLocalNams();
       if (!locals.empty()) {
         m.addSeparator();
@@ -919,8 +920,8 @@ private:
 
     void showIrMenu() {
       juce::PopupMenu m;
-      m.addItem(1, "Browse TONE3000 Cab IRs...");
-      m.addItem(2, "Browse Local .wav IR...");
+      m.addItem(1, TR_ID("menu:7c5b5394", "Browse TONE3000 Cab IRs..."));
+      m.addItem(2, TR_ID("menu:a353781f", "Browse Local .wav IR..."));
       m.addSeparator();
       m.addSectionHeader("Built-In Spaces & Cabs");
       const auto *builtins = FanfareDSP::ConvolutionReverb::getBuiltinPresets();
@@ -1010,7 +1011,7 @@ private:
     LibraryOverlay(PedalboardComponent &ownerComp) : comp(ownerComp) {
       setWantsKeyboardFocus(true);
 
-      titleLbl.setText("PEDALBOARD LIBRARY", juce::dontSendNotification);
+      titleLbl.setText(TR_ID("label:30889224", "PEDALBOARD LIBRARY"), juce::dontSendNotification);
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.08f));
       addAndMakeVisible(titleLbl);
 
@@ -1024,17 +1025,17 @@ private:
       newFolderBtn.onClick = [this] { promptNewFolder(); };
       addAndMakeVisible(newFolderBtn);
 
-      delFolderBtn.setButtonText("Del Folder");
+      delFolderBtn.setButtonText(TR_ID("button:62507b47", "Del Folder"));
       Fanfare::setButtonRole(delFolderBtn, Fanfare::ButtonRole::Danger);
       delFolderBtn.onClick = [this] { promptDeleteFolder(); };
       addAndMakeVisible(delFolderBtn);
 
-      loadBtn.setButtonText("Load");
+      loadBtn.setButtonText(TR_ID("button:3eccca7a", "Load"));
       Fanfare::setButtonRole(loadBtn, Fanfare::ButtonRole::Primary);
       loadBtn.onClick = [this] { loadSelectedPreset(); };
       addAndMakeVisible(loadBtn);
 
-      saveHereBtn.setButtonText("Save Here...");
+      saveHereBtn.setButtonText(TR_ID("button:1f3365d7", "Save Here..."));
       Fanfare::setButtonRole(saveHereBtn, Fanfare::ButtonRole::Foh);
       saveHereBtn.onClick = [this] {
         const auto folder = currentSaveFolder();
@@ -1042,12 +1043,12 @@ private:
       };
       addAndMakeVisible(saveHereBtn);
 
-      renameBtn.setButtonText("Rename...");
+      renameBtn.setButtonText(TR_ID("button:1b0a9117", "Rename..."));
       Fanfare::setButtonRole(renameBtn, Fanfare::ButtonRole::Standard);
       renameBtn.onClick = [this] { promptRenameSelected(); };
       addAndMakeVisible(renameBtn);
 
-      deleteBtn.setButtonText("Delete");
+      deleteBtn.setButtonText(TR_ID("button:19a0f221", "Delete"));
       Fanfare::setButtonRole(deleteBtn, Fanfare::ButtonRole::Danger);
       deleteBtn.onClick = [this] { promptDeleteSelected(); };
       addAndMakeVisible(deleteBtn);
@@ -1523,14 +1524,14 @@ private:
     static constexpr const char *kLetters[4] = {"A", "B", "C", "D"};
     juce::PopupMenu m;
     m.addSectionHeader("Scene " + juce::String(kLetters[s]));
-    m.addItem(1, "Save Current Pedals to Scene " + juce::String(kLetters[s]));
+    m.addItem(1, TR_ID("menu:3794fd78", "Save Current Pedals to Scene ") + juce::String(kLetters[s]));
     if (board.isScenePopulated(s))
-      m.addItem(2, "Recall Scene " + juce::String(kLetters[s]));
+      m.addItem(2, TR_ID("menu:b6b4ba2e", "Recall Scene ") + juce::String(kLetters[s]));
     m.addSeparator();
     const int cc = board.getSceneCc(s);
     m.addItem(3, cc >= 0 ? ("MIDI Learn Scene CC (CC " + juce::String(cc) + ")...")
                          : "MIDI Learn Scene CC...");
-    if (cc >= 0) m.addItem(4, "Clear Scene CC");
+    if (cc >= 0) m.addItem(4, TR_ID("menu:c5ef72eb", "Clear Scene CC"));
 
     juce::Component::SafePointer<PedalboardComponent> safe(this);
     m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&sceneBtns[(size_t)s]),
@@ -1548,7 +1549,7 @@ private:
     juce::PopupMenu m;
     const bool learning = (board.getLearnKind() != PedalboardProcessor::LearnNone);
     if (learning) {
-      m.addItem(10, "Cancel Active MIDI Learn");
+      m.addItem(10, TR_ID("menu:14303c57", "Cancel Active MIDI Learn"));
       m.addSeparator();
     }
     const int tCc = board.getTunerCc();
@@ -1561,9 +1562,9 @@ private:
     m.addItem(3, nCc >= 0 ? ("Learn Next Preset CC (CC " + juce::String(nCc) + ")...")
                           : "Learn Next Preset CC...");
     m.addSeparator();
-    m.addItem(4, "Soft Takeover (Expression Pedals)", true, board.isSoftTakeover());
+    m.addItem(4, TR_ID("menu:78ba776c", "Soft Takeover (Expression Pedals)"), true, board.isSoftTakeover());
     m.addSeparator();
-    m.addItem(5, "Clear All Pedalboard MIDI CCs");
+    m.addItem(5, TR_ID("menu:de146f67", "Clear All Pedalboard MIDI CCs"));
 
     juce::Component::SafePointer<PedalboardComponent> safe(this);
     m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&midiBtn),

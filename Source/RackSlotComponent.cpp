@@ -1,4 +1,5 @@
 #include "RackSlotComponent.h"
+#include "I18n.h"
 #include "StageSetupManager.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
@@ -70,7 +71,7 @@ public:
     };
     addAndMakeVisible(levelSlider);
 
-    levelLabel.setText("LAYER LEVEL", juce::dontSendNotification);
+    levelLabel.setText(TR_ID("label:7c97d009", "LAYER LEVEL"), juce::dontSendNotification);
     levelLabel.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.06f));
     levelLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
     levelLabel.setJustificationType(juce::Justification::centred);
@@ -135,13 +136,13 @@ public:
     auto titleArea = keyboardArea.withHeight(16).translated(0, -2);
     g.setColour(ThemeManager::get(Theme::Role::foh));
     g.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.06f));
-    g.drawText("PLAY NOTES TO SET RANGE", titleArea, juce::Justification::centred);
+    g.drawText(TR_ID("drawtext:b86b7eee", "PLAY NOTES TO SET RANGE"), titleArea, juce::Justification::centred);
 
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::monoFont(11.0f, true));
-    g.drawText("LOW: " + midiNoteName(lowNote), keyboardArea.getX(), keyboardArea.getY() - 2,
+    g.drawText(TR_ID("drawtext:62571a03", "LOW: ") + midiNoteName(lowNote), keyboardArea.getX(), keyboardArea.getY() - 2,
                88, 16, juce::Justification::left);
-    g.drawText("HIGH: " + midiNoteName(highNote), keyboardArea.getRight() - 88, keyboardArea.getY() - 2,
+    g.drawText(TR_ID("drawtext:d528ff5b", "HIGH: ") + midiNoteName(highNote), keyboardArea.getRight() - 88, keyboardArea.getY() - 2,
                88, 16, juce::Justification::right);
 
     auto kbArea = keyboardArea.toFloat().withTrimmedTop(16.0f);
@@ -286,14 +287,14 @@ public:
         openDynCb(std::move(onOpenDyn)), changedCb(std::move(onChanged)) {
     const auto &t = ThemeManager::getInstance().active();
 
-    titleLbl.setText("CHANNEL SETUP - STRIP " +
+    titleLbl.setText(TR_ID("label:3819a4b1", "CHANNEL SETUP - STRIP ") +
                          (slotIdx == 0 ? juce::String("M") : juce::String(slotIdx)),
                      juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, t.textDim);
     addAndMakeVisible(titleLbl);
 
-    sourceLbl.setText("AUDIO IN", juce::dontSendNotification);
+    sourceLbl.setText(TR_ID("label:ce2867a1", "AUDIO IN"), juce::dontSendNotification);
     sourceLbl.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.08f));
     sourceLbl.setColour(juce::Label::textColourId, t.textFaint);
     addAndMakeVisible(sourceLbl);
@@ -307,7 +308,7 @@ public:
     };
     addAndMakeVisible(sourceCombo);
 
-    midiInLbl.setText("MIDI IN", juce::dontSendNotification);
+    midiInLbl.setText(TR_ID("label:27d7840b", "MIDI IN"), juce::dontSendNotification);
     midiInLbl.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.08f));
     midiInLbl.setColour(juce::Label::textColourId, t.textFaint);
     addAndMakeVisible(midiInLbl);
@@ -317,7 +318,7 @@ public:
     addAndMakeVisible(midiInBtn);
     refreshMidiInButtonText();
 
-    sharedSustainToggle.setButtonText("Accept sustain (CC64) from any keyboard");
+    sharedSustainToggle.setButtonText(TR_ID("button:f837aebb", "Accept sustain (CC64) from any keyboard"));
     sharedSustainToggle.setToggleState(slot.isSharedSustainEnabled(),
                                        juce::dontSendNotification);
     sharedSustainToggle.setTooltip(
@@ -337,7 +338,7 @@ public:
     addAndMakeVisible(sharedSustainToggle);
 
     if (!isReturn) {
-      outputLbl.setText("AUDIO OUT", juce::dontSendNotification);
+      outputLbl.setText(TR_ID("label:1f648b02", "AUDIO OUT"), juce::dontSendNotification);
       outputLbl.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.08f));
       outputLbl.setColour(juce::Label::textColourId, t.textFaint);
       addAndMakeVisible(outputLbl);
@@ -391,12 +392,12 @@ public:
       };
       addAndMakeVisible(r.lvlSlider);
 
-      r.chCombo.addItem("Strip", 1);
+      r.chCombo.addItem(TR_ID("menu:3192fdbb", "Strip"), 1);
       for (int ch = 1; ch <= 16; ++ch)
         r.chCombo.addItem(juce::String(ch), ch + 1);
       int curCh = juce::jlimit(0, 16, cs.midiChannel.load());
       r.chCombo.setSelectedId(curCh + 1, juce::dontSendNotification);
-      r.chCombo.setTooltip("MIDI channel: Strip or 1-16");
+      r.chCombo.setTooltip(TR_ID("tooltip:5ea123fb", "MIDI channel: Strip or 1-16"));
       r.chCombo.onChange = [this, i] {
         int sel = rows[i].chCombo.getSelectedId() - 1;
         slot.getChainSlotSettings(i).midiChannel.store(juce::jlimit(0, 16, sel));
@@ -421,7 +422,7 @@ public:
     }
 
     if (!isReturn) {
-      dynBtn.setButtonText("Open DYN");
+      dynBtn.setButtonText(TR_ID("button:ccf60de1", "Open DYN"));
       Fanfare::setButtonRole(dynBtn, Fanfare::ButtonRole::Standard);
       dynBtn.onClick = [this] {
         auto cb = openDynCb;
@@ -534,8 +535,8 @@ private:
       }
     }
     if (devs.isEmpty()) {
-      midiInBtn.setButtonText("All MIDI Inputs");
-      midiInBtn.setTooltip("All connected MIDI devices route to this strip. Click to select specific devices.");
+      midiInBtn.setButtonText(TR_ID("button:6ad79c05", "All MIDI Inputs"));
+      midiInBtn.setTooltip(TR_ID("tooltip:b593437b", "All connected MIDI devices route to this strip. Click to select specific devices."));
     } else if (devs.size() == 1) {
       midiInBtn.setButtonText(anyUnresolved ? (devs[0] + " (UNASSIGNED -> All)") : devs[0]);
       midiInBtn.setTooltip(anyUnresolved
@@ -543,7 +544,7 @@ private:
           : ("MIDI Input: " + devs[0]));
     } else if (devs.size() == 2) {
       midiInBtn.setButtonText(devs[0] + ", " + devs[1] + (anyUnresolved ? " (!)" : ""));
-      midiInBtn.setTooltip("MIDI Inputs: " + devs.joinIntoString(", ") +
+      midiInBtn.setTooltip(TR_ID("tooltip:68fa18cf", "MIDI Inputs: ") + devs.joinIntoString(", ") +
                            (anyUnresolved ? " (one or more roles unassigned)" : ""));
     } else {
       midiInBtn.setButtonText(juce::String(devs.size()) + " MIDI devices" + (anyUnresolved ? " (!)" : ""));
@@ -555,7 +556,7 @@ private:
   void showMidiInputMenu() {
     juce::PopupMenu menu;
     const auto selected = slot.getMidiInputDevices();
-    menu.addItem(1, "All MIDI Inputs", true, selected.isEmpty());
+    menu.addItem(1, TR_ID("menu:9ca31486", "All MIDI Inputs"), true, selected.isEmpty());
     menu.addSeparator();
 
     juce::StringArray menuDeviceNames;
@@ -675,11 +676,11 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   addAndMakeVisible(linkButton);
   linkButton.setVisible(false);
-  linkButton.setButtonText("LINK");
+  linkButton.setButtonText(TR_ID("button:3d67ca5b", "LINK"));
   Fanfare::setButtonRole(linkButton, Fanfare::ButtonRole::Subtle);
   linkButton.setClickingTogglesState(true);
   linkButton.setToggleState(true, juce::dontSendNotification);
-  linkButton.setTooltip("Link FOH/IEM faders");
+  linkButton.setTooltip(TR_ID("tooltip:8c540c84", "Link FOH/IEM faders"));
   linkButton.onClick = [this]() {
     bool linked = linkButton.getToggleState();
     slot.setFadersLinked(linked);
@@ -691,14 +692,14 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   iemOffsetKnob.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   iemOffsetKnob.setRange(0.0, 2.0);
   iemOffsetKnob.setValue(1.0);
-  iemOffsetKnob.setTooltip("IEM Trim (relative to the IEM fader)");
+  iemOffsetKnob.setTooltip(TR_ID("tooltip:aca7f3a8", "IEM Trim (relative to the IEM fader)"));
   iemOffsetKnob.onValueChange = [this] {
     slot.setIemOffset((float)iemOffsetKnob.getValue());
   };
 
   addAndMakeVisible(inputSelector);
-  inputSelector.setTooltip("Select hardware input channel");
-  inputSelector.addItem("---", 1);
+  inputSelector.setTooltip(TR_ID("tooltip:ede9854d", "Select hardware input channel"));
+  inputSelector.addItem(TR_ID("menu:9a1d45eb", "---"), 1);
   inputSelector.setSelectedId(1, juce::dontSendNotification);
   inputSelector.onChange = [this]() {
     int id = inputSelector.getSelectedId();
@@ -716,7 +717,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   };
 
   addAndMakeVisible(outputSelector);
-  outputSelector.setTooltip("Select output target (Main FOH/IEM, Direct Hardware Out, or Subgroup)");
+  outputSelector.setTooltip(TR_ID("tooltip:bba34772", "Select output target (Main FOH/IEM, Direct Hardware Out, or Subgroup)"));
   outputSelector.onChange = [this]() {
     int selId = outputSelector.getSelectedId();
     int target = selId - 2;
@@ -728,10 +729,10 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   addAndMakeVisible(fohRoutingBtn);
   fohRoutingBtn.setClickingTogglesState(true);
-  fohRoutingBtn.setButtonText("FOH");
+  fohRoutingBtn.setButtonText(TR_ID("button:f9a001e4", "FOH"));
   Fanfare::setButtonRole(fohRoutingBtn, Fanfare::ButtonRole::Foh);
   fohRoutingBtn.getProperties().set("isSendToggle", true);
-  fohRoutingBtn.setTooltip("FOH Send: Routes this channel's signal to the Front of House mix. Hold to learn a FOH fader CC.");
+  fohRoutingBtn.setTooltip(TR_ID("tooltip:44d01b26", "FOH Send: Routes this channel's signal to the Front of House mix. Hold to learn a FOH fader CC."));
   fohRoutingBtn.setToggleState(slot.isFohEnabled(), juce::dontSendNotification);
   fohRoutingBtn.onClick = [this]() {
     if (suppressLongPressClick) {
@@ -749,10 +750,10 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   addAndMakeVisible(iemRoutingBtn);
   iemRoutingBtn.setClickingTogglesState(true);
-  iemRoutingBtn.setButtonText("IEM");
+  iemRoutingBtn.setButtonText(TR_ID("button:6b79c474", "IEM"));
   Fanfare::setButtonRole(iemRoutingBtn, Fanfare::ButtonRole::Iem);
   iemRoutingBtn.getProperties().set("isSendToggle", true);
-  iemRoutingBtn.setTooltip("IEM Send: Routes this channel's signal to your In-Ear Monitors mix. Hold to learn an IEM fader CC.");
+  iemRoutingBtn.setTooltip(TR_ID("tooltip:9fae3e02", "IEM Send: Routes this channel's signal to your In-Ear Monitors mix. Hold to learn an IEM fader CC."));
   iemRoutingBtn.setToggleState(slot.isIemEnabled(), juce::dontSendNotification);
   iemRoutingBtn.onClick = [this]() {
     if (suppressLongPressClick) {
@@ -772,7 +773,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   addAndMakeVisible(bypassButton);
   bypassButton.setButtonText("MUTE");
   Fanfare::setButtonRole(bypassButton, Fanfare::ButtonRole::Mute);
-  bypassButton.setTooltip("Mute Strip: Instantly cuts all audio output for this strip. Hold to learn a mute CC.");
+  bypassButton.setTooltip(TR_ID("tooltip:5933838c", "Mute Strip: Instantly cuts all audio output for this strip. Hold to learn a mute CC."));
   bypassButton.setClickingTogglesState(true);
   bypassButton.onClick = [this] {
     if (suppressLongPressClick) {
@@ -800,13 +801,13 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   addChildComponent(expandBtn);
   expandBtn.setButtonText("+");
   Fanfare::setButtonRole(expandBtn, Fanfare::ButtonRole::Subtle);
-  expandBtn.setTooltip("Click to Expand Channel Strip");
+  expandBtn.setTooltip(TR_ID("tooltip:7f09334a", "Click to Expand Channel Strip"));
   expandBtn.onClick = [this] { setCollapsed(false); };
 
   addChildComponent(collapsedMuteBtn);
   collapsedMuteBtn.setButtonText("M");
   Fanfare::setButtonRole(collapsedMuteBtn, Fanfare::ButtonRole::Mute);
-  collapsedMuteBtn.setTooltip("Muted: Click to Unmute and Expand. Hold to learn a mute CC.");
+  collapsedMuteBtn.setTooltip(TR_ID("tooltip:bdaf712b", "Muted: Click to Unmute and Expand. Hold to learn a mute CC."));
   collapsedMuteBtn.setClickingTogglesState(true);
   collapsedMuteBtn.onClick = [this] {
     if (suppressLongPressClick) {
@@ -835,13 +836,13 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   addAndMakeVisible(collapseBtn);
   collapseBtn.setButtonText("-");
   Fanfare::setButtonRole(collapseBtn, Fanfare::ButtonRole::Subtle);
-  collapseBtn.setTooltip("Collapse Channel Strip");
+  collapseBtn.setTooltip(TR_ID("tooltip:262f90a0", "Collapse Channel Strip"));
   collapseBtn.onClick = [this] { setCollapsed(true); };
 
   if (!isReturn) {
     addAndMakeVisible(pinButton);
     Fanfare::setButtonRole(pinButton, Fanfare::ButtonRole::Primary);
-    pinButton.setTooltip("Pin Strip (Session Lock): keep this strip, its plugins, and active reverb/delay tails untouched across song switches. Not saved in song files.");
+    pinButton.setTooltip(TR_ID("tooltip:a386b74c", "Pin Strip (Session Lock): keep this strip, its plugins, and active reverb/delay tails untouched across song switches. Not saved in song files."));
     pinButton.setClickingTogglesState(true);
     prevPersistent = slot.isPersistent();
     pinButton.setToggleState(prevPersistent, juce::dontSendNotification);
@@ -868,7 +869,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
     addAndMakeVisible(editGuiBtns[i]);
     editGuiBtns[i].setButtonText("E");
     Fanfare::setButtonRole(editGuiBtns[i], Fanfare::ButtonRole::Subtle);
-    editGuiBtns[i].setTooltip("Open Plugin Editor Window");
+    editGuiBtns[i].setTooltip(TR_ID("tooltip:ee494d14", "Open Plugin Editor Window"));
     editGuiBtns[i].onClick = [this, i] {
       if (slot.isChainSlotMidiOut(i)) {
         if (onEditMidiOut)
@@ -880,27 +881,27 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   }
 
   addAndMakeVisible(ccButton);
-  ccButton.setButtonText("CC");
+  ccButton.setButtonText(TR_ID("button:18a5d470", "CC"));
   Fanfare::setButtonRole(ccButton, Fanfare::ButtonRole::Standard);
-  ccButton.setTooltip("CC Mapping: Opens the assignment manager for mapping MIDI continuous controllers.");
+  ccButton.setTooltip(TR_ID("tooltip:f04a5da6", "CC Mapping: Opens the assignment manager for mapping MIDI continuous controllers."));
   ccButton.onClick = [this] {
     if (onShowCCDialog)
       onShowCCDialog(0);
   };
 
   addAndMakeVisible(noteRangeButton);
-  noteRangeButton.setButtonText("RANGE");
+  noteRangeButton.setButtonText(TR_ID("button:e761ad33", "RANGE"));
   Fanfare::setButtonRole(noteRangeButton, Fanfare::ButtonRole::Standard);
-  noteRangeButton.setTooltip("RANGE: Per-socket note ranges/splits and strip transpose. Lights amber when this strip is range-limited or transposed.");
+  noteRangeButton.setTooltip(TR_ID("tooltip:307e47da", "RANGE: Per-socket note ranges/splits and strip transpose. Lights amber when this strip is range-limited or transposed."));
   noteRangeButton.onClick = [this] {
     if (onShowNoteRangeDialog)
       onShowNoteRangeDialog();
   };
 
   addAndMakeVisible(customizeButton);
-  customizeButton.setButtonText("DYN");
+  customizeButton.setButtonText(TR_ID("button:d76ebb8d", "DYN"));
   Fanfare::setButtonRole(customizeButton, Fanfare::ButtonRole::Standard);
-  customizeButton.setTooltip("Dynamics (DYN): Opens the channel strip processor (Gate, EQ, Compressor).");
+  customizeButton.setTooltip(TR_ID("tooltip:e7a955fc", "Dynamics (DYN): Opens the channel strip processor (Gate, EQ, Compressor)."));
   customizeButton.onClick = [this] {
     if (onShowChannelStrip)
       onShowChannelStrip();
@@ -909,61 +910,61 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   addAndMakeVisible(arpButton);
   arpButton.setButtonText("MIDI");
   Fanfare::setButtonRole(arpButton, Fanfare::ButtonRole::Standard);
-  arpButton.setTooltip("MIDI FX: Opens the built-in arpeggiator and harmonizer controls.");
+  arpButton.setTooltip(TR_ID("tooltip:f86fd961", "MIDI FX: Opens the built-in arpeggiator and harmonizer controls."));
   arpButton.onClick = [this] {
     if (onShowArpeggiator)
       onShowArpeggiator();
   };
 
   addAndMakeVisible(samplerButton);
-  samplerButton.setButtonText("SMP");
+  samplerButton.setButtonText(TR_ID("button:bfa36d1b", "SMP"));
   Fanfare::setButtonRole(samplerButton, Fanfare::ButtonRole::Standard);
-  samplerButton.setTooltip("Open Sampler");
+  samplerButton.setTooltip(TR_ID("tooltip:86dd9a0b", "Open Sampler"));
   samplerButton.onClick = [this] {
     if (onShowSampler)
       onShowSampler();
   };
 
   addAndMakeVisible(mp3Button);
-  mp3Button.setButtonText("MP3");
+  mp3Button.setButtonText(TR_ID("button:e7161e17", "MP3"));
   Fanfare::setButtonRole(mp3Button, Fanfare::ButtonRole::Standard);
-  mp3Button.setTooltip("Open MP3 Playlist Player");
+  mp3Button.setTooltip(TR_ID("tooltip:60a6f3e0", "Open MP3 Playlist Player"));
   mp3Button.onClick = [this] {
     if (onShowMp3Player)
       onShowMp3Player();
   };
 
   addAndMakeVisible(quadraButton);
-  quadraButton.setButtonText("QUADRA");
+  quadraButton.setButtonText(TR_ID("button:454825ea", "QUADRA"));
   Fanfare::setButtonRole(quadraButton, Fanfare::ButtonRole::Standard);
-  quadraButton.setTooltip("Open Quadra 4-Part SoundFont/SFZ Workstation (Right-click to Bypass or Remove)");
+  quadraButton.setTooltip(TR_ID("tooltip:8e0e57ce", "Open Quadra 4-Part SoundFont/SFZ Workstation (Right-click to Bypass or Remove)"));
   quadraButton.onClick = [this] {
     if (onShowSoundFont)
       onShowSoundFont();
   };
 
   addAndMakeVisible(synthButton);
-  synthButton.setButtonText("SYN");
+  synthButton.setButtonText(TR_ID("button:e109cf3f", "SYN"));
   Fanfare::setButtonRole(synthButton, Fanfare::ButtonRole::Standard);
-  synthButton.setTooltip("Open the built-in Hairspray Polysynth (pads / leads / basses)");
+  synthButton.setTooltip(TR_ID("tooltip:4590bacc", "Open the built-in Hairspray Polysynth (pads / leads / basses)"));
   synthButton.onClick = [this] {
     if (onShowSynth)
       onShowSynth();
   };
 
   addAndMakeVisible(saveStripBtn);
-  saveStripBtn.setButtonText("SAVE");
+  saveStripBtn.setButtonText(TR_ID("button:27478eed", "SAVE"));
   Fanfare::setButtonRole(saveStripBtn, Fanfare::ButtonRole::Standard);
-  saveStripBtn.setTooltip("Save this strip to file");
+  saveStripBtn.setTooltip(TR_ID("tooltip:16168ca4", "Save this strip to file"));
   saveStripBtn.onClick = [this] {
     if (onSaveStrip)
       onSaveStrip();
   };
 
   addAndMakeVisible(loadStripBtn);
-  loadStripBtn.setButtonText("LOAD");
+  loadStripBtn.setButtonText(TR_ID("button:4a2b04ad", "LOAD"));
   Fanfare::setButtonRole(loadStripBtn, Fanfare::ButtonRole::Standard);
-  loadStripBtn.setTooltip("Load a strip from file");
+  loadStripBtn.setTooltip(TR_ID("tooltip:ad6e68c4", "Load a strip from file"));
   loadStripBtn.onClick = [this] {
     if (onLoadStripFile || onLoadStrip)
       showLoadStripMenu();
@@ -971,12 +972,12 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   addChildComponent(stripMenuBtn);
   Fanfare::setButtonRole(stripMenuBtn, Fanfare::ButtonRole::Subtle);
-  stripMenuBtn.setTooltip("Strip actions: MIDI FX, Sampler, Synths, MP3 deck, Presets, Rename, Colour. Lights amber when any of these is active.");
+  stripMenuBtn.setTooltip(TR_ID("tooltip:a777c1aa", "Strip actions: MIDI FX, Sampler, Synths, MP3 deck, Presets, Rename, Colour. Lights amber when any of these is active."));
   stripMenuBtn.onClick = [this] { showStripActionsMenu(); };
 
   addAndMakeVisible(midiLed);
   addChildComponent(mp3BadgeBtn);
-  mp3BadgeBtn.setTooltip("Click: Play / Pause (with Xfade) | Right-click: Open MP3 Player");
+  mp3BadgeBtn.setTooltip(TR_ID("tooltip:e6adc51b", "Click: Play / Pause (with Xfade) | Right-click: Open MP3 Player"));
   mp3BadgeBtn.onClick = [this] {
     auto &mp3 = slot.getMp3Player();
     if (mp3.isPlaying() && !mp3.isFadingOutToPause())
@@ -994,7 +995,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   noteRangeLabel.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
   noteRangeLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
   noteRangeLabel.setMouseCursor(juce::MouseCursor::PointingHandCursor);
-  noteRangeLabel.setTooltip("Click to edit note range & keyboard split");
+  noteRangeLabel.setTooltip(TR_ID("tooltip:3fc8d83d", "Click to edit note range & keyboard split"));
   noteRangeLabelListener.owner = this;
   noteRangeLabel.addMouseListener(&noteRangeLabelListener, false);
 
@@ -1008,7 +1009,7 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
   layerTrimSlider.setSliderStyle(juce::Slider::LinearHorizontal);
   layerTrimSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
   layerTrimSlider.setRange(0.0, 1.5, 0.01);
-  layerTrimSlider.setTooltip("Layer trim (pre-fader)");
+  layerTrimSlider.setTooltip(TR_ID("tooltip:16c334ec", "Layer trim (pre-fader)"));
   layerTrimSlider.onValueChange = [this] {
     slot.getChainSlotSettings(selectedLayer).level.store((float)layerTrimSlider.getValue());
   };
@@ -1031,14 +1032,14 @@ RackSlotComponent::RackSlotComponent(RackSlot &s, int index, juce::LookAndFeel &
 
   addChildComponent(faderTargetBtn);
   Fanfare::setButtonRole(faderTargetBtn, Fanfare::ButtonRole::Subtle);
-  faderTargetBtn.setTooltip("Fader target: click to cycle BOTH -> FOH -> IEM");
+  faderTargetBtn.setTooltip(TR_ID("tooltip:a64d4e4a", "Fader target: click to cycle BOTH -> FOH -> IEM"));
   faderTargetBtn.onClick = [this] {
     faderTarget = (faderTarget == FaderTarget::Both) ? FaderTarget::Foh
                 : (faderTarget == FaderTarget::Foh)  ? FaderTarget::Iem
                                                      : FaderTarget::Both;
     if (faderTarget == FaderTarget::Both) {
       slot.setFadersLinked(true);
-      faderTargetBtn.setButtonText("BOTH");
+      faderTargetBtn.setButtonText(TR_ID("button:016ee060", "BOTH"));
       Fanfare::setButtonRole(faderTargetBtn, Fanfare::ButtonRole::Subtle);
       channelSlider.setComponentID("foh");
       channelSlider.setValue(slot.getFohLevel(), juce::dontSendNotification);
@@ -1410,14 +1411,14 @@ void RackSlotComponent::timerCallback() {
       iemRoutingBtn.setTooltip(
           "IEM Send: Routes this channel's signal to your In-Ear Monitors mix (0.0 dB trim; adjust IEM Trim in DYN). Hold to learn an IEM fader CC.");
     } else if (curIemOffset <= 0.005f) {
-      iemRoutingBtn.setButtonText("IEM OFF");
+      iemRoutingBtn.setButtonText(TR_ID("button:84c3cd3c", "IEM OFF"));
       iemRoutingBtn.setTooltip(
           "IEM Send: Strip IEM Trim is set to OFF (-inf dB) in DYN. Open DYN to raise IEM Trim.");
     } else {
       const float db = juce::Decibels::gainToDecibels(curIemOffset, -60.0f);
       const juce::String dbStr =
           (db >= 0.0f ? "+" : "") + juce::String(db, 1) + "dB";
-      iemRoutingBtn.setButtonText("IEM " + dbStr);
+      iemRoutingBtn.setButtonText(TR_ID("button:d1deb0d1", "IEM ") + dbStr);
       iemRoutingBtn.setTooltip(
           "IEM Send: Strip IEM Trim is " + dbStr +
           " relative to the IEM fader (adjust in DYN). Hold to learn an IEM fader CC.");
@@ -1916,7 +1917,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
 
         g.setColour(t.textFaint);
         g.setFont(BoutiqueLookAndFeel::condensedFont(8.0f, 0.06f));
-        g.drawText("TRIM", (int)sb.getX() + 5, studioSelRangeBounds.getBottom() + 4, 28, 14,
+        g.drawText(TR_ID("drawtext:7de16d6e", "TRIM"), (int)sb.getX() + 5, studioSelRangeBounds.getBottom() + 4, 28, 14,
                    juce::Justification::centredLeft, false);
       }
     }
@@ -2616,7 +2617,7 @@ void RackSlotComponent::mouseMove(const juce::MouseEvent &e) {
                      midiNoteName(cs.lowNote.load()) + " - " +
                      midiNoteName(cs.highNote.load()) + ")");
         } else {
-          setTooltip("Layer " + juce::String(i + 1) + ": Click to load an instrument or FX");
+          setTooltip(TR_ID("tooltip:7c885976", "Layer ") + juce::String(i + 1) + ": Click to load an instrument or FX");
         }
         setMouseCursor(juce::MouseCursor::PointingHandCursor);
         return;
@@ -2676,12 +2677,12 @@ void RackSlotComponent::mouseDown(const juce::MouseEvent &e) {
         }
       }
       juce::PopupMenu m;
-      m.addItem(1, "Open Quadra Workstation");
+      m.addItem(1, TR_ID("menu:747366a9", "Open Quadra Workstation"));
       if (sfChain >= 0) {
         const bool isOn = slot.getSoundFont(sfChain).enabled.load(std::memory_order_relaxed);
         m.addItem(2, isOn ? "Turn Off / Bypass Quadra" : "Turn On Quadra");
         m.addSeparator();
-        m.addItem(3, "Remove Quadra from Strip");
+        m.addItem(3, TR_ID("menu:a22432f1", "Remove Quadra from Strip"));
       }
       juce::Component::SafePointer<RackSlotComponent> safe(this);
       m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&quadraButton),
@@ -2755,13 +2756,13 @@ void RackSlotComponent::mouseDown(const juce::MouseEvent &e) {
       const bool empty = getLayerDisplayName(i).isEmpty();
       if (e.mods.isPopupMenu()) {
         juce::PopupMenu lm;
-        lm.addItem(1, "Select / Load plugin...");
+        lm.addItem(1, TR_ID("menu:41012b22", "Select / Load plugin..."));
         if (!empty) {
-          lm.addItem(2, "Edit plugin GUI...");
-          lm.addItem(3, "Parallel FX blend (PAR)", true, slot.getChainSlotSettings(i).parallel.load());
-          lm.addItem(4, "Layer range / level config...");
+          lm.addItem(2, TR_ID("menu:af0912f8", "Edit plugin GUI..."));
+          lm.addItem(3, TR_ID("menu:502b4417", "Parallel FX blend (PAR)"), true, slot.getChainSlotSettings(i).parallel.load());
+          lm.addItem(4, TR_ID("menu:12a3b504", "Layer range / level config..."));
           lm.addSeparator();
-          lm.addItem(5, "Remove / Clear layer");
+          lm.addItem(5, TR_ID("menu:9d06e471", "Remove / Clear layer"));
         }
         juce::Component::SafePointer<RackSlotComponent> safe(this);
         lm.showMenuAsync(juce::PopupMenu::Options(), [safe, i](int r) {
@@ -2873,7 +2874,7 @@ void RackSlotComponent::showButtonHelpPopup(juce::Component *src) {
     return;
 
   juce::PopupMenu menu;
-  menu.addItem(1, "What is this?");
+  menu.addItem(1, TR_ID("menu:84449454", "What is this?"));
   menu.showMenuAsync(
       juce::PopupMenu::Options().withTargetComponent(src),
       [title, description](int result) {
@@ -2960,27 +2961,27 @@ void RackSlotComponent::showStripActionsMenu() {
   // control row, so the menu carries the buried tools only, grouped:
   if (!isMonitorIn) {
     menu.addSectionHeader("Performance");
-    menu.addItem(3, "MIDI effects (Arp / Harmonizer)...");
-    menu.addItem(4, "8-pad sampler...");
-    menu.addItem(5, "Hairspray Polysynth...");
-    menu.addItem(12, "Poloshirt FM...");
-    menu.addItem(13, "Doo-B organ...");
-    menu.addItem(14, "HotelBar e-piano...");
-    menu.addItem(17, "Quadra (SF2/SFZ)...");
+    menu.addItem(3, TR_ID("menu:0f44e5d2", "MIDI effects (Arp / Harmonizer)..."));
+    menu.addItem(4, TR_ID("menu:3b3b6cc8", "8-pad sampler..."));
+    menu.addItem(5, TR_ID("menu:491b4e97", "Hairspray Polysynth..."));
+    menu.addItem(12, TR_ID("menu:56d63d1d", "Poloshirt FM..."));
+    menu.addItem(13, TR_ID("menu:3c249be4", "Doo-B organ..."));
+    menu.addItem(14, TR_ID("menu:54f9dac2", "HotelBar e-piano..."));
+    menu.addItem(17, TR_ID("menu:7c64e2e6", "Quadra (SF2/SFZ)..."));
     if (kMp3DecksEnabled)
-      menu.addItem(6, "MP3 playlist deck...");
+      menu.addItem(6, TR_ID("menu:d9f6603e", "MP3 playlist deck..."));
     menu.addSeparator();
   }
   menu.addSectionHeader("Strip");
-  menu.addItem(8, "Save strip preset...");
-  menu.addItem(15, "Save multi-strip preset...");
-  menu.addItem(9, "Load strip preset...");
+  menu.addItem(8, TR_ID("menu:f7be107c", "Save strip preset..."));
+  menu.addItem(15, TR_ID("menu:347f27e6", "Save multi-strip preset..."));
+  menu.addItem(9, TR_ID("menu:b7f90992", "Load strip preset..."));
   menu.addSeparator();
-  menu.addItem(10, "Rename strip...");
-  menu.addItem(11, "Strip colour...");
+  menu.addItem(10, TR_ID("menu:29ff48a6", "Rename strip..."));
+  menu.addItem(11, TR_ID("menu:33a8b852", "Strip colour..."));
   menu.addSeparator();
   if (onClearStrip)
-    menu.addItem(16, "Clear strip (unload plugins + CCs)...");
+    menu.addItem(16, TR_ID("menu:364c65b9", "Clear strip (unload plugins + CCs)..."));
 
   juce::Component::SafePointer<RackSlotComponent> safe(this);
   menu.showMenuAsync(
@@ -3030,7 +3031,7 @@ void RackSlotComponent::showLoadStripMenu() {
   for (const auto &f : stripFiles)
     menu.addItem(id++, f.getFileNameWithoutExtension());
   menu.addSeparator();
-  menu.addItem(999, "Browse for file...");
+  menu.addItem(999, TR_ID("menu:4f3a07d4", "Browse for file..."));
 
   auto filesCopy = stripFiles;
   juce::Component::SafePointer<RackSlotComponent> safe(this);
@@ -3220,23 +3221,23 @@ juce::String RackSlotComponent::getActiveNoteRangeString() const {
 
 void RackSlotComponent::updateOutputSelector() {
   outputSelector.clear(juce::dontSendNotification);
-  outputSelector.addItem("Main FOH/IEM", 1);
+  outputSelector.addItem(TR_ID("menu:4c5f6b44", "Main FOH/IEM"), 1);
 
   outputSelector.addSeparator();
   if (auto *rootMenu = outputSelector.getRootMenu())
     rootMenu->addSectionHeader("Direct Hardware Outs");
-  outputSelector.addItem("Direct: Out 1+2 (Stereo)", 200 + 2);
-  outputSelector.addItem("Direct: Out 3+4 (Stereo)", 202 + 2);
-  outputSelector.addItem("Direct: Out 5 (Mono)", 104 + 2);
-  outputSelector.addItem("Direct: Out 6 (Mono)", 105 + 2);
-  outputSelector.addItem("Direct: Out 7 (Mono)", 106 + 2);
-  outputSelector.addItem("Direct: Out 8 (Mono)", 107 + 2);
-  outputSelector.addItem("Direct: Out 1 (Mono)", 100 + 2);
-  outputSelector.addItem("Direct: Out 2 (Mono)", 101 + 2);
-  outputSelector.addItem("Direct: Out 3 (Mono)", 102 + 2);
-  outputSelector.addItem("Direct: Out 4 (Mono)", 103 + 2);
-  outputSelector.addItem("Direct: Out 5+6 (Stereo)", 204 + 2);
-  outputSelector.addItem("Direct: Out 7+8 (Stereo)", 206 + 2);
+  outputSelector.addItem(TR_ID("menu:82e24b62", "Direct: Out 1+2 (Stereo)"), 200 + 2);
+  outputSelector.addItem(TR_ID("menu:e268afb6", "Direct: Out 3+4 (Stereo)"), 202 + 2);
+  outputSelector.addItem(TR_ID("menu:f31d6757", "Direct: Out 5 (Mono)"), 104 + 2);
+  outputSelector.addItem(TR_ID("menu:77892ff5", "Direct: Out 6 (Mono)"), 105 + 2);
+  outputSelector.addItem(TR_ID("menu:c9f85001", "Direct: Out 7 (Mono)"), 106 + 2);
+  outputSelector.addItem(TR_ID("menu:475ba103", "Direct: Out 8 (Mono)"), 107 + 2);
+  outputSelector.addItem(TR_ID("menu:2df686c4", "Direct: Out 1 (Mono)"), 100 + 2);
+  outputSelector.addItem(TR_ID("menu:32d52f34", "Direct: Out 2 (Mono)"), 101 + 2);
+  outputSelector.addItem(TR_ID("menu:3700147a", "Direct: Out 3 (Mono)"), 102 + 2);
+  outputSelector.addItem(TR_ID("menu:080866a4", "Direct: Out 4 (Mono)"), 103 + 2);
+  outputSelector.addItem(TR_ID("menu:644eb28f", "Direct: Out 5+6 (Stereo)"), 204 + 2);
+  outputSelector.addItem(TR_ID("menu:04a1d564", "Direct: Out 7+8 (Stereo)"), 206 + 2);
 
   int numSlots = FanfareConstants::kNumSlots;
   if (slotIndex >= 0 && slotIndex < numSlots) {
@@ -3285,7 +3286,7 @@ void RackSlotComponent::syncFocusedLayerControls() {
   const bool empty = getLayerDisplayName(selectedLayer).isEmpty();
   layerChangeLinkBtn.setButtonText(empty ? "LOAD" : "CHANGE");
   changeInstBtn.setButtonText(empty ? "Load..." : "Change...");
-  editLayerGuiBtn.setButtonText("Edit L" + juce::String(selectedLayer + 1) + " GUI");
+  editLayerGuiBtn.setButtonText(TR_ID("button:f3375129", "Edit L") + juce::String(selectedLayer + 1) + " GUI");
   editLayerGuiBtn.setEnabled(!empty);
 }
 

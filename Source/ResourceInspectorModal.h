@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareEngine.h"
@@ -27,14 +28,14 @@ public:
         Fanfare::styleHelpButton(helpBtn, "#resource-inspector", "Open the Resource & DSP Inspector section of the User's Manual");
         addAndMakeVisible(helpBtn);
 
-        refreshBtn.setButtonText("REFRESH STATS");
+        refreshBtn.setButtonText(TR_ID("button:9ff106e0", "REFRESH STATS"));
         Fanfare::setButtonRole(refreshBtn, Fanfare::ButtonRole::Standard);
         refreshBtn.onClick = [this] {
             updateData();
         };
         addAndMakeVisible(refreshBtn);
 
-        infoLabel.setText("Note: In-process VST/VST3 memory is pooled into Host Process RAM. DSP CPU % is measured per-slot in real-time.", juce::dontSendNotification);
+        infoLabel.setText(TR_ID("label:96626868", "Note: In-process VST/VST3 memory is pooled into Host Process RAM. DSP CPU % is measured per-slot in real-time."), juce::dontSendNotification);
         infoLabel.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
         infoLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
         addAndMakeVisible(infoLabel);
@@ -178,7 +179,7 @@ public:
                 g.drawText(cpuText, 8, 0, width - 16, height, juce::Justification::centredLeft, true);
             } else {
                 g.setColour(t.textFaint);
-                g.drawText("--", 8, 0, width - 16, height, juce::Justification::centredLeft, true);
+                g.drawText(TR_ID("drawtext:6a0fe34c", "--"), 8, 0, width - 16, height, juce::Justification::centredLeft, true);
             }
         } else if (columnId == 4) {
             g.setColour(r.status == "Active" ? t.ok : t.textDim);

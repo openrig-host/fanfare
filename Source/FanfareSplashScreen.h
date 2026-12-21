@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "FanfareSplashArtData.h"
 #include "Version.h"
@@ -136,12 +137,12 @@ public:
         // Product name
         g.setColour(juce::Colour(0xFFF3F4F6));
         g.setFont(BoutiqueLookAndFeel::uiFont(29.0f, true));
-        g.drawText("Fanfare", 34, 174, 168, 34, juce::Justification::centredLeft, false);
+        g.drawText(TR_ID("drawtext:2e55624d", "Fanfare"), 34, 174, 168, 34, juce::Justification::centredLeft, false);
 
         // Version string in JetBrains Mono
         g.setColour(juce::Colour(0xFF8A8E96));
         g.setFont(BoutiqueLookAndFeel::monoFont(12.5f, false));
-        g.drawText("Version " OPENRIG_VERSION_STRING, 34, 211, 168, 18,
+        g.drawText(TR_ID("drawtext:580dcadc", "Version ") OPENRIG_VERSION_STRING, 34, 211, 168, 18,
                    juce::Justification::centredLeft, false);
 
         // Sleek #FFA02F pill progress bar

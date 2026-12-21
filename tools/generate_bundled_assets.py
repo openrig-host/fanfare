@@ -6,7 +6,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_HEADER = os.path.join(REPO_ROOT, "Source", "BundledAssetsData.h")
 OUTPUT_WXS = os.path.join(REPO_ROOT, "installer", "BundledPresets.wxs")
 
-FOLDERS = ["strips", "synth-presets", "fm-presets", "fm-sysex"]
+FOLDERS = ["strips", "synth-presets", "fm-presets", "fm-sysex", "i18n"]
 
 def sanitize_id(name):
     clean = re.sub(r'[^a-zA-Z0-9_]', '_', name)
