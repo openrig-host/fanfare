@@ -161,6 +161,10 @@ def load_ui_catalog(lang: str) -> Dict[str, str]:
     by_en = data.get("byEn")
     if isinstance(by_en, dict):
         return {str(k): str(v) for k, v in by_en.items()}
+    # Merged catalogs from the kit's verify_catalog.py store a flat map under "strings".
+    strings = data.get("strings")
+    if isinstance(strings, dict):
+        return {str(k): str(v) for k, v in strings.items()}
     return {}
 
 
