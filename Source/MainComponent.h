@@ -579,7 +579,7 @@ private:
   void logAudioNanSpike(int channel, int sampleIndex, float badVal);
   void flushGlitchLog();
 
-  juce::Label setupNameLabel{"setupNameLabel", "No song loaded"};
+  juce::Label setupNameLabel{"setupNameLabel", TR("No song loaded")};
   juce::File currentRigFile;
   bool confirmOverwriteOnSave = true;
   juce::ToggleButton freshBuildToggle{"CLEAN SLATE"};
