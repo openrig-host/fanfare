@@ -1,11 +1,11 @@
 {
   "meta_title": "Fanfare v2.0 Pre: Buku Panduan Bertahan di Pentas (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows & macOS)",
-  "meta_description": "Panduan pengguna & panduan bertahan di pentas Fanfare v2.0 Pre untuk Windows & macOS. Workstation 4-bahagian Quadra bawaan dengan Sound Library 2-pack selamat untuk komersial (35 preset bawaan), Stage Setups dengan hardware aliasing & routing ASIO, Scale Harmony & Chord Trigger (import .rpc), Fanfare B3 91-Tonewheel Organ + Leslie berganda, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, dan USB hotplug yang kebal disenggol pemain bass.",
+  "meta_description": "Panduan pengguna & panduan bertahan di pentas Fanfare v2.0 Pre untuk Windows & macOS. Workstation 4-bahagian Quadra bawaan dengan Sound Library 2-pack selamat untuk komersial (35 preset bawaan), Stage Setups dengan hardware aliasing & routing ASIO, Scale Harmony & Chord Trigger (import .rpc), Fanfare B3 91-Tonewheel Organ + Leslie berganda, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, dan USB hotplug yang kebal dilanggar pemain bass.",
   "og_title": "Fanfare v2.0 Pre: Buku Panduan Bertahan di Pentas (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows & macOS)",
   "og_description": "Panduan pengguna Fanfare dan panduan bertahan di pentas untuk Windows: 27 bab yang merangkumi Fanfare B3 Organ, synthesizer Analog/Wavetable BLEEP-216, CoplanDX FM, Rig Doctor, dan penalaan engine.",
   "header_title": "Fanfare v2.0 Pre",
   "header_subtitle": "Buku Panduan Bertahan di Pentas untuk Windows & macOS",
-  "nav_filter_placeholder": "Filter topik (cth. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_filter_placeholder": "Tapis topik (cth. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
   "nav_items": [
     {
       "id": "workflow",
@@ -165,7 +165,7 @@
   ],
   "hero": {
     "title": "Buku Panduan Bertahan di Pentas",
-    "intro_html": "Semua yang boleh dilakukan Fanfare, dan cara melakukannya - daripada memalamkan kabel sehingga encore terakhir. Dua puluh empat bab, sifar panic. Kalau masa ini tiada satu pun yang berbunyi, lompat terus ke <a href=\"#no-sound\">Senarai Semak Darurat Tanpa Bunyi</a>.",
+    "intro_html": "Semua yang boleh dilakukan Fanfare, dan cara melakukannya - daripada memasang kabel sehingga encore terakhir. Dua puluh empat bab, sifar panic. Kalau masa ini tiada satu pun yang berbunyi, lompat terus ke <a href=\"#no-sound\">Senarai Semak Darurat Tanpa Bunyi</a>.",
     "cards": [
       {
         "href": "workflow",
@@ -212,7 +212,7 @@
   "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Laman Utama Fanfare</a></li><li><a href=\"blog/\">Blog Dev</a></li><li>Reka Bentuk: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
   "img_alts": {
     "[[IMG_1]]": "Konsol Studio Live Fanfare v1.82",
-    "[[IMG_2]]": "Plugin Manager Fanfare v1.82 - folder scan VST3 dan LV2 kustom, carian, serta toggle aktif/nyahaktif",
+    "[[IMG_2]]": "Plugin Manager Fanfare v1.82 - folder scan VST3 dan LV2 tersuai, carian, serta toggle aktif/nyahaktif",
     "[[IMG_3]]": "Konsol Utama Fanfare v1.82 dengan strip sempit yang mudah dibaca, butang E, VU meter, dan WAV Recorder FOH",
     "[[IMG_4]]": "Fader dan VU meter berganda FOH dan IEM",
     "[[IMG_5]]": "Panel DSP channel strip",

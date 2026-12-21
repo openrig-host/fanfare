@@ -45,8 +45,11 @@ public:
             { "nl", "Nederlands",        false },
             { "pl", "Polski",            false },
             { "pt", "Portugu\xC3\xAAs",  false },
+            { "ru", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", true },
             { "tl", "Filipino",          false },
             { "tr", "T\xC3\xBCrk\xC3\xA7" "e", false },
+            { "uk", "\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD1\x81\xD1\x8C\xD0\xBA\xD0\xB0", true },
+            { "vi", "Ti\xE1\xBA\xBFng Vi\xE1\xBB\x87t", false },
             { "zh", "\xE7\xAE\x80\xE4\xBD\x93\xE4\xB8\xAD\xE6\x96\x87", true },
         };
         return langs;
