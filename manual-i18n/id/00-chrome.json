@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre: Buku Panduan Bertahan di Panggung (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows & macOS)",
+  "meta_description": "Panduan pengguna & panduan bertahan di panggung Fanfare v2.0 Pre untuk Windows & macOS. Workstation 4-bagian Quadra bawaan dengan Sound Library 2-pack aman untuk komersial (35 preset bawaan), Stage Setups dengan hardware aliasing & routing ASIO, Scale Harmony & Chord Trigger (impor .rpc), Fanfare B3 91-Tonewheel Organ + Leslie ganda, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, dan USB hotplug yang kebal disenggol pemain bass.",
+  "og_title": "Fanfare v2.0 Pre: Buku Panduan Bertahan di Panggung (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows & macOS)",
+  "og_description": "Panduan pengguna Fanfare dan panduan bertahan di panggung untuk Windows: 27 bab yang mencakup Fanfare B3 Organ, synthesizer Analog/Wavetable BLEEP-216, CoplanDX FM, Rig Doctor, dan penyetelan engine.",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "Buku Panduan Bertahan di Panggung untuk Windows & macOS",
+  "nav_filter_placeholder": "Filter topik (mis. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Alur Kerja Balok Bangunan"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Mulai Cepat: Bunyi dalam Sepuluh Menit"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Checklist Darurat Tanpa Suara"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Konsol Utama & Panic"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB Hotplug (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Strip, FOH & Trim IEM"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. Strip DSP, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Pedalboard FX 12 Pedal (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Musette Akordeon"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Rentang Nada & Split"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC & Drawbar B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpose, Arp & Chord/Harmoni"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Sampler 8 Pad"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216 Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM & 1984 Rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 Organ (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Piano Elektrik HotelBar (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra Workstation (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ Booth (Strip Break DJ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Scene (Snapshot)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Stage Queue & Preload"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlist & Library"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Notepad Gig & Chord"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. HUD Tablet & Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Pengaturan & Routing"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups & Alias Hardware (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Penyetelan Engine & CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Resource Inspector"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Perbaikan Setup)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Feedback & Bikin Sendiri"
+    }
+  ],
+  "hero": {
+    "title": "Buku Panduan Bertahan di Panggung",
+    "intro_html": "Semua yang bisa dilakukan Fanfare, dan cara melakukannya - dari mencolokkan kabel sampai encore terakhir. Dua puluh empat bab, nol panic. Kalau saat ini tidak ada satu pun yang berbunyi, lompat langsung ke <a href=\"#no-sound\">Checklist Darurat Tanpa Suara</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Mulai di Sini",
+        "desc_html": "Balok bangunan, bunyi pertama dalam sepuluh menit, dan checklist daruratnya."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Konsol Utama",
+        "desc_html": "Fader utama, bus FOH &amp; IEM, WAV Recorder FOH 24-bit, Panic, dan cara selamat dari USB hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Strip & DSP",
+        "desc_html": "Rantai strip, Curve-Link EQ, delay, IR, musette, dan split nada."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "Penugasan CC, drawbar B3, transpose, arp, dan octaver."
+      },
+      {
+        "href": "sampler",
+        "title": "Synth, EP, B3 & Break",
+        "desc_html": "HotelBar Rhodes &amp; Wurlitzer EP, Fanfare B3 Organ + Leslie 122, BLEEP-216 Analog + Wavetable, CoplanDX FM, sampler &amp; DJ break."
+      },
+      {
+        "href": "song-builder",
+        "title": "Bangun & Tampil",
+        "desc_html": "Song Builder, Scene (hotkey <code>1&ndash;9</code>), kapsul Next-Up, Setlist &amp; Notepad."
+      },
+      {
+        "href": "web-remote",
+        "title": "Remote & Pengaturan",
+        "desc_html": "Stage HUD tablet, pengaturan, routing, dan Resource Inspector."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Engine",
+        "desc_html": "Mendiagnosis &amp; memperbaiki setup yang sakit, penyetelan core CPU, dan bikin sendiri."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Beranda Fanfare</a></li><li><a href=\"blog/\">Blog Dev</a></li><li>Desain: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Konsol Studio Live Fanfare v1.82",
+    "[[IMG_2]]": "Plugin Manager Fanfare v1.82 - folder scan VST3 dan LV2 kustom, pencarian, serta toggle aktif/nonaktif",
+    "[[IMG_3]]": "Konsol Utama Fanfare v1.82 dengan strip sempit yang mudah dibaca, tombol E, VU meter, dan WAV Recorder FOH",
+    "[[IMG_4]]": "Fader dan VU meter ganda FOH dan IEM",
+    "[[IMG_5]]": "Panel DSP channel strip",
+    "[[IMG_6]]": "Editor piano learn rentang nada",
+    "[[IMG_7]]": "Pengelola Penugasan CC",
+    "[[IMG_8]]": "Bar Pass All CC di VST Window dengan Learn CC HALion 7",
+    "[[IMG_9]]": "Panel Efek MIDI",
+    "[[IMG_10]]": "Sampler 8 Pad dan Editor Splice Waveform",
+    "[[IMG_11]]": "Synthesizer polifonik 16 voice analog dan wavetable BLEEP-216 dengan 96 preset",
+    "[[IMG_12]]": "Synthesizer FM 16 voice CoplanDX dengan 5 mode hardware, 558 preset vintage, dan routing algoritma",
+    "[[IMG_13]]": "Piano Elektrik HotelBar - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Pemutar DJ Dual-Deck Break Music",
+    "[[IMG_15]]": "Snapshots Rail di ujung kanan, di samping meter Master FOH/IEM, Click Track IEM, dan Panic",
+    "[[IMG_16]]": "Stage HUD tablet Fanfare berjalan lewat Stage Wi-Fi SoftAP",
+    "[[IMG_17]]": "Touch Mixer mobile Fanfare dengan fader ganda FOH dan IEM",
+    "[[IMG_18]]": "Plugin VST3 aktif dan pemantauan performa"
+  }
+}

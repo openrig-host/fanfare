@@ -1,0 +1,13 @@
+{
+  "chunk": "14-bleep-synth.html",
+  "id": "bleep-synth",
+  "lang": "id",
+  "source_sha256": "7e76e96751aa0c2bf10bd497262a9466ec4da2a7e2b753ea2b68fbbdba79d8b8",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T15:47:33Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}
