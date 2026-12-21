@@ -225,7 +225,7 @@ public:
     eqQSlider.setRange(0.4, 8.0, 0.05);
     eqQSlider.setValue(1.414, juce::dontSendNotification);
     eqQSlider.setDoubleClickReturnValue(true, 1.414);
-    eqQSlider.setTooltip("Selected EQ band Q / bandwidth (0.4 wide - 8.0 narrow). Tip: Shift+Wheel on any node.");
+    eqQSlider.setTooltip(TR("Selected EQ band Q / bandwidth (0.4 wide - 8.0 narrow). Tip: Shift+Wheel on any node."));
     eqQSlider.onValueChange = [this] {
       const float q = (float)eqQSlider.getValue();
       slot.getStrip().eqBandQs[selectedEqBand].store(q);
@@ -264,7 +264,7 @@ public:
       lastEqBandValues[i] = initialBandDb;
       dragAnchorBands[i] = initialBandDb;
       eqSliders[i]->setDoubleClickReturnValue(true, 0.0);
-      eqSliders[i]->setTooltip(juce::String(bandNames[i]) + " Hz Band (-12 dB to +12 dB; hold Alt to bypass Curve Link)");
+      eqSliders[i]->setTooltip(juce::String(bandNames[i]) + " " + TR("Hz Band (-12 dB to +12 dB; hold Alt to bypass Curve Link)"));
       int bandIdx = i;
       eqSliders[i]->onDragStart = [this, bandIdx] {
         activeDragBand = bandIdx;

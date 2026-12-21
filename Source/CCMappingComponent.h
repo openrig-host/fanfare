@@ -163,8 +163,8 @@ public:
     // --- Instrument swap row ---
     addAndMakeVisible(swapLabel);
     swapLabel.setText(TR_ID("label:f9f2515e", "Swap:"), juce::dontSendNotification);
-    swapLabel.setTooltip("Instrument swap: one CC alternates which of the two "
-                         "plugins plays (both stay loaded)");
+    swapLabel.setTooltip(TR("Instrument swap: one CC alternates which of the two "
+                         "plugins plays (both stay loaded)"));
     addAndMakeVisible(swapACombo);
     swapACombo.setTooltip(TR_ID("tooltip:3875a5f5", "First plugin of the swap pair"));
     addAndMakeVisible(swapBCombo);
@@ -172,12 +172,12 @@ public:
     addAndMakeVisible(swapCCEditor);
     swapCCEditor.setInputRestrictions(3, "0123456789");
     swapCCEditor.setTooltip(
-        "CC that toggles the swap (press = B plays, press again = A plays)");
+        TR("CC that toggles the swap (press = B plays, press again = A plays)"));
     addAndMakeVisible(swapLearnBtn);
     swapLearnBtn.setButtonText("L");
     Fanfare::setButtonRole(swapLearnBtn, Fanfare::ButtonRole::Primary);
     swapLearnBtn.setTooltip(
-        "Learn instrument swap CC (press = B plays, press again = A plays)");
+        TR("Learn instrument swap CC (press = B plays, press again = A plays)"));
     swapLearnBtn.onClick = [this] { armSwapLearn(); };
     refreshSwapCombos();
     swapACombo.onChange = [this] { applySwapBinding(); };
@@ -259,8 +259,8 @@ public:
     lastCCBtn.setButtonText(TR_ID("button:e631dfd4", "LAST CC"));
     Fanfare::setButtonRole(lastCCBtn, Fanfare::ButtonRole::Standard);
     lastCCBtn.setTooltip(
-        "Fill in the last CC that was received. Move a knob/fader/pad first, "
-        "then press this and MAP.");
+        TR("Fill in the last CC that was received. Move a knob/fader/pad first, "
+        "then press this and MAP."));
     lastCCBtn.onClick = [this] {
       const auto cap = LearnBus::getInstance().lastCapture();
       if (cap.ccNum < 0) {
@@ -292,23 +292,23 @@ public:
     invBtn.setButtonText(TR_ID("button:bdcc4b83", "INV"));
     Fanfare::setButtonRole(invBtn, Fanfare::ButtonRole::Foh);
     invBtn.setTooltip(
-        "Invert CC direction (pull-down increases value, for B3 drawbars)");
+        TR("Invert CC direction (pull-down increases value, for B3 drawbars)"));
     invBtn.setClickingTogglesState(true);
     invBtn.addListener(this);
 
     addAndMakeVisible(togBtn);
     togBtn.setButtonText(TR_ID("button:8b7d6f68", "TOG"));
     Fanfare::setButtonRole(togBtn, Fanfare::ButtonRole::Foh);
-    togBtn.setTooltip("Toggle mode: each press flips the parameter between Min "
-                      "and Max (press = on, press again = off)");
+    togBtn.setTooltip(TR("Toggle mode: each press flips the parameter between Min "
+                      "and Max (press = on, press again = off)"));
     togBtn.setClickingTogglesState(true);
     togBtn.addListener(this);
 
     // --- CC Passthrough controls ---
     addAndMakeVisible(passFromLabel);
     passFromLabel.setText(TR_ID("label:3269acf2", "Pass:"), juce::dontSendNotification);
-    passFromLabel.setTooltip("CC Passthrough: remap incoming CC to a different "
-                             "CC for plugin internal learn");
+    passFromLabel.setTooltip(TR("CC Passthrough: remap incoming CC to a different "
+                             "CC for plugin internal learn"));
     addAndMakeVisible(passFromEditor);
     passFromEditor.setInputRestrictions(3, "0123456789");
     passFromEditor.setTooltip(TR_ID("tooltip:4f5dfa4c", "Incoming CC number"));
@@ -323,7 +323,7 @@ public:
     passBtn.setButtonText(TR_ID("button:a29281cd", "PASS"));
     Fanfare::setButtonRole(passBtn, Fanfare::ButtonRole::Standard);
     passBtn.setTooltip(
-        "Add CC passthrough remap (for plugins with internal MIDI learn)");
+        TR("Add CC passthrough remap (for plugins with internal MIDI learn)"));
     passBtn.addListener(this);
 
     addAndMakeVisible(ck88PresetBtn);
@@ -334,8 +334,8 @@ public:
     }
     Fanfare::setButtonRole(ck88PresetBtn, Fanfare::ButtonRole::Standard);
     ck88PresetBtn.setTooltip(
-        "Allow every control in your active keyboard profile on this strip "
-        "(click). Click 'Pick keyboard...' to choose from 65+ built-in templates.");
+        TR("Allow every control in your active keyboard profile on this strip "
+        "(click). Click 'Pick keyboard...' to choose from 65+ built-in templates."));
     ck88PresetBtn.addListener(this);
     ck88PresetBtn.addMouseListener(this, false);
 
@@ -343,8 +343,8 @@ public:
     editProfileBtn.setButtonText(TR_ID("button:aec957ab", "Edit..."));
     Fanfare::setButtonRole(editProfileBtn, Fanfare::ButtonRole::Subtle);
     editProfileBtn.setTooltip(
-        "Open the two-pane Manufacturer/Keyboard picker and verify or Learn "
-        "individual CCs");
+        TR("Open the two-pane Manufacturer/Keyboard picker and verify or Learn "
+        "individual CCs"));
     editProfileBtn.onClick = [] { Fanfare::showControllerProfileEditor(); };
 
     // --- Manufacturer & Keyboard pulldowns + Make a request ---
@@ -352,7 +352,7 @@ public:
     keyboardRowLabel.setText(TR_ID("label:eb0661bb", "Keyboard:"), juce::dontSendNotification);
 
     addAndMakeVisible(makerSelector);
-    makerSelector.setTextWhenNothingSelected("Manufacturer...");
+    makerSelector.setTextWhenNothingSelected(TR("Manufacturer..."));
     {
       const auto makers = Fanfare::ControllerTemplateLibrary::makers();
       for (size_t i = 0; i < makers.size(); ++i)
@@ -361,15 +361,15 @@ public:
     makerSelector.onChange = [this] { refreshKeyboardSelectorForMaker(); };
 
     addAndMakeVisible(keyboardSelector);
-    keyboardSelector.setTextWhenNothingSelected("Select keyboard...");
+    keyboardSelector.setTextWhenNothingSelected(TR("Select keyboard..."));
     keyboardSelector.onChange = [this] { applySelectedKeyboardTemplate(); };
 
     addAndMakeVisible(requestTemplateBtn);
     requestTemplateBtn.setButtonText(TR_ID("button:b59aff80", "Make a request..."));
     Fanfare::setButtonRole(requestTemplateBtn, Fanfare::ButtonRole::Subtle);
     requestTemplateBtn.setTooltip(
-        "Keyboard missing or needs verification? Send a controller request to "
-        "the developer.");
+        TR("Keyboard missing or needs verification? Send a controller request to "
+        "the developer."));
     requestTemplateBtn.onClick = [] {
       if (!Fanfare::FeedbackClient::enabled()) {
         juce::AlertWindow::showMessageBoxAsync(
@@ -388,8 +388,8 @@ public:
     quickLearnBtn.setButtonText(TR_ID("button:1aee11d1", "QUICK"));
     Fanfare::setButtonRole(quickLearnBtn, Fanfare::ButtonRole::Foh);
     quickLearnBtn.setClickingTogglesState(true);
-    quickLearnBtn.setTooltip("Quick Learn: wiggle a CC then wiggle a plugin "
-                             "parameter (either order). Binds instantly.");
+    quickLearnBtn.setTooltip(TR("Quick Learn: wiggle a CC then wiggle a plugin "
+                             "parameter (either order). Binds instantly."));
     quickLearnBtn.onClick = [this] {
       if (quickLearnBtn.getToggleState())
         armQuickLearn();
@@ -425,8 +425,8 @@ public:
     addAndMakeVisible(selTogBtn);
     selTogBtn.setButtonText("TOG");
     Fanfare::setButtonRole(selTogBtn, Fanfare::ButtonRole::Foh);
-    selTogBtn.setTooltip("Toggle latch mode on selected mapping (press = on, "
-                         "press again = off)");
+    selTogBtn.setTooltip(TR("Toggle latch mode on selected mapping (press = on, "
+                         "press again = off)"));
     selTogBtn.setClickingTogglesState(true);
     selTogBtn.onClick = [this] { toggleSelectedToggleMode(); };
 
@@ -1479,7 +1479,7 @@ private:
     if (selectRow >= 0 && selectRow < (int)filteredTemplateIndices.size())
       keyboardSelector.setSelectedId(200 + selectRow, juce::dontSendNotification);
     else
-      keyboardSelector.setTextWhenNothingSelected("Select keyboard...");
+      keyboardSelector.setTextWhenNothingSelected(TR("Select keyboard..."));
   }
 
   void refreshKeyboardSelectorForMaker() {
