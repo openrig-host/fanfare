@@ -1,0 +1,233 @@
+{
+  "meta_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": "Руководство пользователя и гайд по выживанию на сцене для Fanfare v2.0 Pre (Windows и macOS). Встроенная рабочая станция Quadra 4-Part, звуковая библиотека из 2 паков, безопасная для коммерческого использования (35 пресетов в комплекте), Stage Setups с алиасами железа и маршрутизацией ASIO, Scale Harmony и Chord Trigger (импорт .rpc), орган Fanfare B3 с 91 тональным колесом и двойным Leslie, электропиано HotelBar, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 возврата Aux и горячее подключение USB, которое переживёт даже басиста.",
+  "og_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "og_description": "Руководство пользователя Fanfare и гайд по выживанию на сцене для Windows: 27 глав об органе Fanfare B3, аналого-волновом синте BLEEP-216, CoplanDX FM, Rig Doctor и оптимизации движка.",
+  "header_title": "Fanfare v2.0 Pre",
+  "header_subtitle": "Руководство по выживанию на сцене для Windows и macOS",
+  "nav_filter_placeholder": "Фильтр по темам (например: Quadra, SF2, NAM, педалборд, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Блочный рабочий процесс"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Быстрый старт: звук за десять минут"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Аварийный чек-лист «Нет звука»"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Главная консоль и PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. Горячее подключение USB (v1.3+)"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Каналы, FOH и IEM-трим"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. DSP канала, LushReverb и IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Педалборд: 12 FX-педалей (v1.81)"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Мюзетт аккордеона"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Диапазон нот и сплиты"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC и дравбары B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Транспозиция, арпеджиатор и аккорды/гармония"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Сэмплер на 8 пэдов"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. BLEEP-216: аналог + волновой синтез"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. CoplanDX FM и сетап 1984 года"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Орган Fanfare B3 (v1.7)"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Электропиано HotelBar (v1.8)"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Рабочая станция Quadra (v2.0)"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ-будка (канал Break DJ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Сцены (снимки)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Stage Queue и предзагрузка"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Сет-листы и библиотека"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Гиг-блокнот и аккорды"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Планшетный HUD и хотспот"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Настройки и маршрутизация"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups и алиасы железа (v2.0)"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Оптимизация движка и CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Инспектор ресурсов"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (ремонт сетапа)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Обратная связь и сделай сам"
+    }
+  ],
+  "hero": {
+    "title": "Руководство по выживанию на сцене",
+    "intro_html": "Всё, что умеет Fanfare, и как этим пользоваться - от подключения кабелей до последнего биса. Двадцать четыре главы, ноль паники. Если прямо сейчас ничего не звучит, сразу прыгайте к <a href=\"#no-sound\">аварийному чек-листу «Нет звука»</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Начните здесь",
+        "desc_html": "Блоки конструктора, первый звук за десять минут и аварийный чек-лист."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Консоль",
+        "desc_html": "Мастер-фейдеры, шины FOH и IEM, 24-битный WAV-рекордер FOH, PANIC и выживание при горячем подключении USB."
+      },
+      {
+        "href": "strips",
+        "title": "Каналы и DSP",
+        "desc_html": "Цепочки каналов, Curve-Link EQ, дилей, IR, мюзетт и сплиты нот."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI и CC",
+        "desc_html": "Назначения CC, дравбары B3, транспозиция, арпеджиатор и октавер."
+      },
+      {
+        "href": "sampler",
+        "title": "Синты, электропиано, B3 и брейки",
+        "desc_html": "Электропиано HotelBar Rhodes и Wurlitzer, орган Fanfare B3 + Leslie 122, BLEEP-216 (аналог + волновой), CoplanDX FM, сэмплер и брейк-диджей."
+      },
+      {
+        "href": "song-builder",
+        "title": "Сборка и выступление",
+        "desc_html": "Song Builder, сцены (горячие клавиши <code>1&ndash;9</code>), капсула Next-Up, сет-листы и блокнот."
+      },
+      {
+        "href": "web-remote",
+        "title": "Пульт и настройки",
+        "desc_html": "Сценический HUD на планшете, настройки, маршрутизация и инспектор ресурсов."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor и движок",
+        "desc_html": "Диагностика и лечение больных сетапов, настройка ядер CPU и сборка своего."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Главная Fanfare</a></li><li><a href=\"blog/\">Блог разработки</a></li><li>Дизайн: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Живая консоль Fanfare v1.82 Studio",
+    "[[IMG_2]]": "Менеджер плагинов Fanfare v1.82 - свои папки сканирования VST3 и LV2, поиск и переключатели вкл/выкл",
+    "[[IMG_3]]": "Главная консоль Fanfare v1.82 с читаемыми узкими каналами, кнопками E, VU-метрами и WAV-рекордером FOH",
+    "[[IMG_4]]": "Двойные фейдеры FOH и IEM и VU-метры",
+    "[[IMG_5]]": "Панель DSP канала",
+    "[[IMG_6]]": "Редактор диапазона нот с обучением на пианино",
+    "[[IMG_7]]": "Менеджер назначений CC",
+    "[[IMG_8]]": "Панель Pass All CC в окне VST с обучением CC в HALion 7",
+    "[[IMG_9]]": "Панель MIDI-эффектов",
+    "[[IMG_10]]": "Сэмплер на 8 пэдов и редактор склеек волны",
+    "[[IMG_11]]": "16-голосый полифонический аналого-волновой синтезатор BLEEP-216 с 96 пресетами",
+    "[[IMG_12]]": "16-голосый FM-синтезатор CoplanDX с 5 аппаратными режимами, 558 винтажными пресетами и маршрутизацией алгоритмов",
+    "[[IMG_13]]": "Электропиано HotelBar - Room 73 Rhodes и Room 200A Wurlitzer",
+    "[[IMG_14]]": "Двухдечный DJ-плеер брейк-музыки",
+    "[[IMG_15]]": "Крайняя правая панель снимков рядом с мастер-метрами FOH/IEM, IEM-кликом и PANIC",
+    "[[IMG_16]]": "Сценический HUD Fanfare на планшете поверх Stage Wi-Fi SoftAP",
+    "[[IMG_17]]": "Мобильный тач-микшер Fanfare с двойными фейдерами FOH и IEM",
+    "[[IMG_18]]": "Активные плагины VST3 и мониторинг производительности"
+  }
+}
