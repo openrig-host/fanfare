@@ -1073,7 +1073,7 @@
 				<div class="app-frame">
 					<div class="app-frame-bar">
 						<div class="frame-dots"><span></span><span></span><span></span></div>
-						<span>FANFARE v2.0.2 &middot; LIVE CONSOLE &middot; DUAL FOH / IEM BUSES &middot; 4 AUX RETURNS</span>
+						<span data-i18n="frames.console">FANFARE v2.0.2 &middot; LIVE CONSOLE &middot; DUAL FOH / IEM BUSES &middot; 4 AUX RETURNS</span>
 						<span class="frame-tag">ASIO / COREAUDIO</span>
 					</div>
 					<img src="fanfare_v2_console.jpg" data-base-img="fanfare_v2_console.jpg" alt="Fanfare v2.0.2 live mixer console with channel strips, 4 Aux Returns, dual FOH and IEM VU meters, and Snapshots Rail" data-lightbox="fanfare_v2_console.jpg" />
@@ -1311,8 +1311,8 @@
 					<div class="app-frame">
 						<div class="app-frame-bar">
 							<div class="frame-dots"><span></span><span></span><span></span></div>
-							<span>FANFARE SOUNDS &middot; UNIFIED 5-ENGINE BROWSER</span>
-							<span class="frame-tag">NEW v2.0.2</span>
+							<span data-i18n="frames.sounds">FANFARE SOUNDS &middot; UNIFIED 5-ENGINE BROWSER</span>
+							<span class="frame-tag" data-i18n="hero.badge">NEW v2.0.2</span>
 						</div>
 						<img src="fanfare_sounds_v2.jpg" data-base-img="fanfare_sounds_v2.jpg" alt="Fanfare Sounds unified 5-engine browser with curated categories and concert hall backdrop" data-lightbox="fanfare_sounds_v2.jpg" />
 					</div>
@@ -1332,7 +1332,7 @@
 					<div class="app-frame">
 						<div class="app-frame-bar">
 							<div class="frame-dots"><span></span><span></span><span></span></div>
-							<span>STAGE SETUPS &middot; HARDWARE ALIASES &amp; AUDIO ROUTING</span>
+							<span data-i18n="frames.stageSetups">STAGE SETUPS &middot; HARDWARE ALIASES &amp; AUDIO ROUTING</span>
 							<span class="frame-tag">31 ROLES</span>
 						</div>
 						<img src="stage_setups_v2.jpg" alt="Stage Setups modal with logical MIDI keyboard roles, Live MIDI Monitor, and ASIO routing capture" data-lightbox="stage_setups_v2.jpg" />
@@ -1343,7 +1343,7 @@
 					<div class="app-frame">
 						<div class="app-frame-bar">
 							<div class="frame-dots"><span></span><span></span><span></span></div>
-							<span>MIDI EFFECTS &middot; SCALE HARMONY &amp; CHORD TRIGGER</span>
+							<span data-i18n="frames.midiFx">MIDI EFFECTS &middot; SCALE HARMONY &amp; CHORD TRIGGER</span>
 							<span class="frame-tag">.RPC IMPORT</span>
 						</div>
 						<img src="midi_effects_panel.png" data-base-img="midi_effects_panel.png" alt="MIDI Effects panel with Transpose, Arpeggiator, Octaver, Scale Harmony, Chord Trigger, and 2D Velocity Curve" data-lightbox="midi_effects_panel.png" />
@@ -1387,8 +1387,8 @@
 					</div>
 					<div class="plugin-rack" aria-label="Confirmed stage-tested third-party plugins">
 						<div class="app-frame-bar">
-							<span>CONFIRMED ON STAGE (THIRD-PARTY, NOT BUNDLED)</span>
-							<span class="frame-tag">VERIFIED</span>
+							<span data-i18n="frames.plugins">CONFIRMED ON STAGE (THIRD-PARTY, NOT BUNDLED)</span>
+							<span class="frame-tag" data-i18n="frames.verified">VERIFIED</span>
 						</div>
 						<div class="plugin-row"><span class="plugin-idx">01</span><span class="plugin-name">Kontakt 7 / 8 &amp; Massive X</span><span class="plugin-vendor">Native Instruments</span><span class="plugin-fmt">VST3</span></div>
 						<div class="plugin-row"><span class="plugin-idx">02</span><span class="plugin-name">HALion 7 &amp; HALion Sonic</span><span class="plugin-vendor">Steinberg</span><span class="plugin-fmt">VST3</span></div>
@@ -1773,7 +1773,7 @@
 				const li = langPack && langPack.gallery && langPack.gallery.items && langPack.gallery.items[idx];
 				b.textContent = (li && li.tab) ? li.tab : galleryItems[idx].tab;
 			});
-			document.getElementById("gallery-bar-title").textContent = g.title;
+			document.getElementById("gallery-bar-title").textContent = (locG && locG.tab) ? ("FANFARE · " + locG.tab.toUpperCase()) : g.title;
 			const img = document.getElementById("gallery-img");
 			setImgWithFallback(img, g.img, currentLang);
 			img.alt = (locG && locG.tab) ? locG.tab : g.tab;

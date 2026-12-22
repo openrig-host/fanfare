@@ -266,6 +266,14 @@
       "colLearn": "Lernen",
       "colCommunity": "Community",
       "noCloud": "Keine Cloud · Kein Konto · Keine Telemetrie"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · LIVE-KONSOLE · FOH / IEM-BUSSE · 4 AUX-RETURNS",
+      "sounds": "FANFARE SOUNDS · ZENTRALER 5-ENGINE-BROWSER",
+      "stageSetups": "STAGE SETUPS · HARDWARE-ALIASE & AUDIO-ROUTING",
+      "midiFx": "MIDI-EFFEKTE · SKALEN-HARMONIE & AKKORD-TRIGGER",
+      "plugins": "AUF DER BÜHNE GETESTET (DRITTANBIETER, NICHT ENTHALTEN)",
+      "verified": "GEPRÜFT"
     }
   },
   "es": {
@@ -535,6 +543,14 @@
       "colLearn": "Aprender",
       "colCommunity": "Comunidad",
       "noCloud": "Sin nube · Sin cuenta · Sin telemetría"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · CONSOLA EN VIVO · BUSES FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · NAVEGADOR UNIFICADO DE 5 MOTORES",
+      "stageSetups": "STAGE SETUPS · ALIAS DE HARDWARE Y RUTEO DE AUDIO",
+      "midiFx": "EFECTOS MIDI · SCALE HARMONY Y CHORD TRIGGER",
+      "plugins": "PROBADO EN ESCENARIO (TERCEROS, NO INCLUIDOS)",
+      "verified": "VERIFICADO"
     }
   },
   "fr": {
@@ -804,6 +820,14 @@
       "colLearn": "Apprendre",
       "colCommunity": "Communauté",
       "noCloud": "Sans cloud · Sans compte · Sans télémétrie"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · CONSOLE LIVE · BUS FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · NAVIGATEUR UNIFIÉ 5 MOTEURS",
+      "stageSetups": "STAGE SETUPS · ALIAS MATÉRIELS & ROUTAGE AUDIO",
+      "midiFx": "EFFETS MIDI · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "TESTÉ SUR SCÈNE (TIERS, NON INCLUS)",
+      "verified": "VÉRIFIÉ"
     }
   },
   "it": {
@@ -1073,6 +1097,14 @@
       "colLearn": "Impara",
       "colCommunity": "Community",
       "noCloud": "No cloud · No account · No telemetria"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · CONSOLE LIVE · BUS FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · BROWSER UNIFICATO 5 MOTORI",
+      "stageSetups": "STAGE SETUPS · ALIAS HARDWARE E ROUTING AUDIO",
+      "midiFx": "EFFETTI MIDI · SCALE HARMONY E CHORD TRIGGER",
+      "plugins": "CONFERMATO SUL PALCO (TERZE PARTI, NON INCLUSI)",
+      "verified": "VERIFICATO"
     }
   },
   "pt": {
@@ -1342,6 +1374,14 @@
       "colLearn": "Aprender",
       "colCommunity": "Comunidade",
       "noCloud": "Sem nuvem · Sem conta · Sem telemetria"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · CONSOLE AO VIVO · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · NAVEGADOR UNIFICADO DE 5 MOTORES",
+      "stageSetups": "STAGE SETUPS · APELIDOS DE HARDWARE E ROTEAMENTO",
+      "midiFx": "EFEITOS MIDI · SCALE HARMONY E CHORD TRIGGER",
+      "plugins": "CONFIRMADO NO PALCO (TERCEIROS, NÃO INCLUSOS)",
+      "verified": "VERIFICADO"
     }
   },
   "nl": {
@@ -1611,6 +1651,14 @@
       "colLearn": "Leren",
       "colCommunity": "Community",
       "noCloud": "Geen cloud · Geen account · Geen telemetrie"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · LIVE-CONSOLE · FOH / IEM-BUSSEN · 4 AUX",
+      "sounds": "FANFARE SOUNDS · CENTRALE 5-ENGINE-BROWSER",
+      "stageSetups": "STAGE SETUPS · HARDWARE-ALIASSEN & AUDIO-ROUTING",
+      "midiFx": "MIDI-EFFECTEN · SCALE HARMONY & AKKOORD-TRIGGER",
+      "plugins": "GETEST OP HET PODIUM (DERDEN, NIET MEEGELEVERD)",
+      "verified": "GEVERIFIEERD"
     }
   },
   "pl": {
@@ -1880,6 +1928,14 @@
       "colLearn": "Nauka",
       "colCommunity": "Społeczność",
       "noCloud": "Bez chmury · Bez konta · Bez telemetrii"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · KONSOLA LIVE · SZYNY FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · PRZEGLĄDARKA 5 SILNIKÓW",
+      "stageSetups": "STAGE SETUPS · ALIASY SPRZĘTU I ROUTING AUDIO",
+      "midiFx": "EFEKTY MIDI · SCALE HARMONY I CHORD TRIGGER",
+      "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, BEZ LICENCJI)",
+      "verified": "ZWERYFIKOWANO"
     }
   },
   "hu": {
@@ -2149,6 +2205,14 @@
       "colLearn": "Tanulás",
       "colCommunity": "Közösség",
       "noCloud": "Nincs felhő · Nincs fiók · Nincs telemetria"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ÉLŐ KONZOL · FOH / IEM BUSZOK · 4 AUX",
+      "sounds": "FANFARE SOUNDS · EGYSÉGES 5-MOTOROS BÖNGÉSZŐ",
+      "stageSetups": "STAGE SETUPS · HARDVER-ALIASOK ÉS AUDIO-ROUTING",
+      "midiFx": "MIDI EFFEKTEK · SCALE HARMONY ÉS CHORD TRIGGER",
+      "plugins": "SZÍNPADON TESZTELVE (KÜLSŐ, NEM TARTOZÉK)",
+      "verified": "ELLENŐRIZVE"
     }
   },
   "tr": {
@@ -2418,6 +2482,14 @@
       "colLearn": "Öğren",
       "colCommunity": "Topluluk",
       "noCloud": "Bulut yok · Hesap yok · Telemetri yok"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · CANLI KONSOL · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · 5 MOTORLU ORTAK TARAYICI",
+      "stageSetups": "STAGE SETUPS · DONANIM ROLLERİ VE SES YÖNLENDİRME",
+      "midiFx": "MIDI EFEKTLERİ · SCALE HARMONY VE CHORD TRIGGER",
+      "plugins": "SAHNEDE DOĞRULANDI (ÜÇÜNCÜ PARTİ, DAHİL DEĞİL)",
+      "verified": "DOĞRULANDI"
     }
   },
   "el": {
@@ -2687,6 +2759,14 @@
       "colLearn": "Μάθηση",
       "colCommunity": "Κοινότητα",
       "noCloud": "Χωρίς cloud · Χωρίς λογαριασμό · Χωρίς τηλεμετρία"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ΚΟΝΣΟΛΑ LIVE · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · ΕΝΟΠΟΙΗΜΕΝΟΣ ΠΕΡΙΗΓΗΤΗΣ 5 ΜΗΧΑΝΩΝ",
+      "stageSetups": "STAGE SETUPS · ΡΟΛΟΙ ΥΛΙΚΟΥ & ΔΡΟΜΟΛΟΓΗΣΗ ΗΧΟΥ",
+      "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "ΔΟΚΙΜΑΣΜΕΝΑ ΣΕ ΣΚΗΝΗ (ΤΡΙΤΩΝ, ΔΕΝ ΠΕΡΙΛΑΜΒΑΝΟΝΤΑΙ)",
+      "verified": "ΕΠΑΛΗΘΕΥΜΕΝΑ"
     }
   },
   "ru": {
@@ -2956,6 +3036,14 @@
       "colLearn": "Обучение",
       "colCommunity": "Сообщество",
       "noCloud": "Без облака · Без аккаунта · Без телеметрии"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ЖИВАЯ КОНСОЛЬ · ШИНЫ FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · ЕДИНЫЙ БРАУЗЕР 5 ДВИЖКОВ",
+      "stageSetups": "STAGE SETUPS · РОЛИ ОБОРУДОВАНИЯ И МАРШРУТИЗАЦИЯ",
+      "midiFx": "MIDI-ЭФФЕКТЫ · SCALE HARMONY И CHORD TRIGGER",
+      "plugins": "ПРОВЕРЕНО НА СЦЕНЕ (СТОРОННИЕ, НЕ В КОМПЛЕКТЕ)",
+      "verified": "ПРОВЕРЕНО"
     }
   },
   "uk": {
@@ -3225,6 +3313,14 @@
       "colLearn": "Навчання",
       "colCommunity": "Спільнота",
       "noCloud": "Без хмари · Без акаунту · Без телеметрії"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ЖИВА КОНСОЛЬ · ШИНИ FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · ЄДИНИЙ БРАУЗЕР 5 РУШІЇВ",
+      "stageSetups": "STAGE SETUPS · РОЛІ ОБЛАДНАННЯ ТА МАРШРУТИЗАЦІЯ",
+      "midiFx": "MIDI-ЕФЕКТИ · SCALE HARMONY ТА CHORD TRIGGER",
+      "plugins": "ПЕРЕВІРЕНО НА СЦЕНІ (СТОРОННІ, НЕ В КОМПЛЕКТІ)",
+      "verified": "ПЕРЕВІРЕНО"
     }
   },
   "ja": {
@@ -3494,6 +3590,14 @@
       "colLearn": "学ぶ",
       "colCommunity": "コミュニティ",
       "noCloud": "クラウドなし · 登録なし · 計測なし"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ライブコンソール · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · 5 音源統合ブラウザ",
+      "stageSetups": "STAGE SETUPS · ハードウェア割り当て & オーディオ配線",
+      "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "ステージ動作確認済み（サードパーティ製・別売）",
+      "verified": "検証済み"
     }
   },
   "ko": {
@@ -3763,6 +3867,14 @@
       "colLearn": "학습",
       "colCommunity": "커뮤니티",
       "noCloud": "클라우드 없음 · 계정 없음 · 텔레메트리 없음"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · 라이브 콘솔 · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · 5개 엔진 통합 브라우저",
+      "stageSetups": "STAGE SETUPS · 하드웨어 역할 및 오디오 라우팅",
+      "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "무대 검증 완료 (서드파티, 미포함)",
+      "verified": "검증됨"
     }
   },
   "zh": {
@@ -4032,6 +4144,14 @@
       "colLearn": "学习",
       "colCommunity": "社区",
       "noCloud": "无云端 · 无账号 · 无遥测"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · 现场调音台 · FOH / IEM 总线 · 4 路 AUX",
+      "sounds": "FANFARE SOUNDS · 五引擎统一音色浏览器",
+      "stageSetups": "STAGE SETUPS · 硬件角色与音频路由快照",
+      "midiFx": "MIDI 效果 · 音阶和声与和弦触发",
+      "plugins": "舞台实测兼容（第三方插件，未随附）",
+      "verified": "已验证"
     }
   },
   "hi": {
@@ -4301,6 +4421,14 @@
       "colLearn": "सीखें",
       "colCommunity": "कम्युनिटी",
       "noCloud": "नो क्लाउड · नो अकाउंट · नो टेलीमेट्री"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · लाइव कंसोल · FOH / IEM बसें · 4 AUX",
+      "sounds": "FANFARE SOUNDS · 5-इंजन एकीकृत ब्राउज़र",
+      "stageSetups": "STAGE SETUPS · हार्डवेयर रोल्स व ऑडियो रूटिंग",
+      "midiFx": "MIDI इफेक्ट्स · SCALE HARMONY व CHORD TRIGGER",
+      "plugins": "स्टेज पर जाँचे गए (थर्ड-पार्टी, शामिल नहीं)",
+      "verified": "सत्यापित"
     }
   },
   "pa": {
@@ -4570,6 +4698,14 @@
       "colLearn": "ਸਿੱਖੋ",
       "colCommunity": "ਕਮਿਊਨਿਟੀ",
       "noCloud": "ਕੋਈ ਕਲਾਊਡ ਨਹੀਂ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · ਕੋਈ ਟੈਲੀਮੈਟਰੀ ਨਹੀਂ"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · ਲਾਈਵ ਕੰਸੋਲ · FOH / IEM ਬੱਸਾਂ · 4 AUX",
+      "sounds": "FANFARE SOUNDS · 5-ਇੰਜਣ ਯੂਨੀਫਾਈਡ ਬ੍ਰਾਊਜ਼ਰ",
+      "stageSetups": "STAGE SETUPS · ਹਾਰਡਵੇਅਰ ਰੋਲ ਤੇ ਆਡੀਓ ਰੂਟਿੰਗ",
+      "midiFx": "MIDI ਇਫੈਕਟਸ · SCALE HARMONY ਤੇ CHORD TRIGGER",
+      "plugins": "ਸਟੇਜ ਉੱਤੇ ਪਰਖੇ ਗਏ (ਥਰਡ-ਪਾਰਟੀ, ਸ਼ਾਮਲ ਨਹੀਂ)",
+      "verified": "ਤਸਦੀਕਸ਼ੁਦਾ"
     }
   },
   "th": {
@@ -4839,6 +4975,14 @@
       "colLearn": "เรียนรู้",
       "colCommunity": "ชุมชน",
       "noCloud": "ไม่ใช้คลาวด์ · ไม่ต้องมีบัญชี · ไม่เก็บข้อมูล"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · คอนโซลเล่นสด · บัส FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · เบราว์เซอร์รวม 5 เอนจิน",
+      "stageSetups": "STAGE SETUPS · บทบาทฮาร์ดแวร์ & การกำหนดเส้นทางเสียง",
+      "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "ทดสอบจริงบนเวทีแล้ว (ปลั๊กอินภายนอก ไม่รวมในชุด)",
+      "verified": "ยืนยันแล้ว"
     }
   },
   "vi": {
@@ -5108,6 +5252,14 @@
       "colLearn": "Học",
       "colCommunity": "Cộng đồng",
       "noCloud": "Không đám mây · Không tài khoản · Không theo dõi"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · BÀN MIXER LIVE · BUS FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · TRÌNH DUYỆT HỢP NHẤT 5 BỘ MÁY",
+      "stageSetups": "STAGE SETUPS · VAI TRÒ PHẦN CỨNG & ĐỊNH TUYẾN",
+      "midiFx": "HIỆU ỨNG MIDI · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "ĐÃ KIỂM CHỨNG TRÊN SÂN KHẤU (BÊN THỨ BA)",
+      "verified": "ĐÃ XÁC MINH"
     }
   },
   "id": {
@@ -5377,6 +5529,14 @@
       "colLearn": "Belajar",
       "colCommunity": "Komunitas",
       "noCloud": "Tanpa cloud · Tanpa akun · Tanpa telemetri"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · KONSOL LIVE · BUS FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · BROWSER TERPADU 5 MESIN",
+      "stageSetups": "STAGE SETUPS · PERAN PERANGKAT & ROUTING AUDIO",
+      "midiFx": "EFEK MIDI · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "TERUJI DI PANGGUNG (PIHAK KETIGA, TIDAK TERMASUK)",
+      "verified": "TERVERIFIKASI"
     }
   },
   "ms": {
@@ -5646,6 +5806,14 @@
       "colLearn": "Belajar",
       "colCommunity": "Komuniti",
       "noCloud": "Tanpa awan · Tanpa akaun · Tanpa telemetri"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · KONSOL PENTAS · BAS FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · PELAYAR BERSEPADU 5 ENJIN",
+      "stageSetups": "STAGE SETUPS · PERANAN PERKAKASAN & PENGHALAAN AUDIO",
+      "midiFx": "KESAN MIDI · SCALE HARMONY & CHORD TRIGGER",
+      "plugins": "DISAHKAN DI PENTAS (PIHAK KETIGA, TIDAK DISERTAKAN)",
+      "verified": "DISAHKAN"
     }
   },
   "tl": {
@@ -5915,6 +6083,14 @@
       "colLearn": "Matuto",
       "colCommunity": "Komunidad",
       "noCloud": "Walang cloud · Walang account · Walang telemetry"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · LIVE CONSOLE · FOH / IEM · 4 AUX",
+      "sounds": "FANFARE SOUNDS · PINAG-ISANG 5-ENGINE BROWSER",
+      "stageSetups": "STAGE SETUPS · HARDWARE ROLES AT AUDIO ROUTING",
+      "midiFx": "MIDI EFFECTS · SCALE HARMONY AT CHORD TRIGGER",
+      "plugins": "NASUBUKAN SA STAGE (THIRD-PARTY, HINDI KASAMA)",
+      "verified": "BERIPIKADO"
     }
   }
 }
