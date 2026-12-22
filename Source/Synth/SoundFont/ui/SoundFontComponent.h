@@ -1553,9 +1553,11 @@ public:
 
     bounds.removeFromTop(5);
 
-    // Focused Single-Part Studio Editor (click any top mixer card A | B | C | D to switch parts)
-    const int fxH = juce::jlimit(128, 176, (bounds.getHeight() * 30) / 100);
-    auto activeBayArea = bounds.removeFromTop(juce::jmax(180, bounds.getHeight() - fxH - 8));
+    // Focused Single-Part Studio Editor (balanced height: cap middle hero so envelope/sliders stay crisp & give FX/EQ generous room)
+    const int availH = bounds.getHeight();
+    const int fxH = juce::jlimit(156, 232, (availH * 36) / 100);
+    const int maxBayH = juce::jmax(230, availH - fxH - 6);
+    auto activeBayArea = bounds.removeFromTop(juce::jmin(340, maxBayH));
 
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       auto &ui = parts[(size_t)p];
@@ -1623,15 +1625,17 @@ public:
       inner.removeFromBottom(8);
 
       // Main Studio Stage: 3 recessed dark-glass panels [ADSR + AMP/FILTER] | [4 ADSR Sliders] | [3 Filter + 2 Tune Dials]
+      // Cap stage height at 205px so the envelope trapezoid and vertical sliders keep crisp hardware proportions
+      auto stageArea = inner.withSizeKeepingCentre(inner.getWidth(), juce::jmin(inner.getHeight(), 205));
       const int panelGap = 10;
-      const int adsrW = juce::jlimit(190, 310, (inner.getWidth() * 32) / 100);
-      adsrPanelBounds = inner.removeFromLeft(adsrW);
-      inner.removeFromLeft(panelGap);
+      const int adsrW = juce::jlimit(190, 310, (stageArea.getWidth() * 32) / 100);
+      adsrPanelBounds = stageArea.removeFromLeft(adsrW);
+      stageArea.removeFromLeft(panelGap);
 
-      const int dialColW = juce::jlimit(220, 330, (inner.getWidth() * 54) / 100);
-      dialsPanelBounds = inner.removeFromRight(dialColW);
-      inner.removeFromRight(panelGap);
-      slidersPanelBounds = inner;
+      const int dialColW = juce::jlimit(220, 330, (stageArea.getWidth() * 54) / 100);
+      dialsPanelBounds = stageArea.removeFromRight(dialColW);
+      stageArea.removeFromRight(panelGap);
+      slidersPanelBounds = stageArea;
 
       {
         auto adsrIn = adsrPanelBounds.reduced(10, 8);
@@ -1673,9 +1677,13 @@ public:
       auto envAmtCell = dialRow1;
       filtEnvAmtDial.setVisible(true);
       filtEnvAmtLbl.setVisible(true);
-      filtEnvAmtLbl.setBounds(envAmtCell.removeFromBottom(15));
-      const int eSize = juce::jlimit(34, 54, juce::jmin(envAmtCell.getWidth() - 6, envAmtCell.getHeight() - 2));
-      filtEnvAmtDial.setBounds(envAmtCell.withSizeKeepingCentre(eSize, eSize));
+      {
+        const int eSize = juce::jlimit(34, 52, juce::jmin(envAmtCell.getWidth() - 6, envAmtCell.getHeight() - 20));
+        auto blk = envAmtCell.withSizeKeepingCentre(envAmtCell.getWidth(), juce::jmin(envAmtCell.getHeight(), eSize + 19));
+        filtEnvAmtDial.setBounds(blk.removeFromTop(eSize).withSizeKeepingCentre(eSize, eSize));
+        blk.removeFromTop(3);
+        filtEnvAmtLbl.setBounds(blk.removeFromTop(15));
+      }
 
       layoutControlsInArea(dialRow2, p * 8 + 6, 2, false);
     }
@@ -1707,15 +1715,16 @@ public:
       auto rCol = modInner.removeFromLeft(colW);
       auto dCol = modInner.removeFromLeft(colW);
       auto mCol = modInner;
-      modRateLbl.setBounds(rCol.removeFromBottom(15));
-      const int rSz = juce::jlimit(28, 46, juce::jmin(rCol.getWidth() - 4, rCol.getHeight() - 2));
-      modRateSlider.setBounds(rCol.withSizeKeepingCentre(rSz, rSz));
-      modDepthLbl.setBounds(dCol.removeFromBottom(15));
-      const int dSz = juce::jlimit(28, 46, juce::jmin(dCol.getWidth() - 4, dCol.getHeight() - 2));
-      modDepthSlider.setBounds(dCol.withSizeKeepingCentre(dSz, dSz));
-      leslieMixLbl.setBounds(mCol.removeFromBottom(15));
-      const int mSz = juce::jlimit(28, 46, juce::jmin(mCol.getWidth() - 4, mCol.getHeight() - 2));
-      leslieMixSlider.setBounds(mCol.withSizeKeepingCentre(mSz, mSz));
+      auto packDial = [](juce::Rectangle<int> col, juce::Slider &sl, juce::Label &lb, int maxSz) {
+        const int sz = juce::jlimit(28, maxSz, juce::jmin(col.getWidth() - 4, col.getHeight() - 20));
+        auto blk = col.withSizeKeepingCentre(col.getWidth(), juce::jmin(col.getHeight(), sz + 19));
+        sl.setBounds(blk.removeFromTop(sz).withSizeKeepingCentre(sz, sz));
+        blk.removeFromTop(3);
+        lb.setBounds(blk.removeFromTop(15));
+      };
+      packDial(rCol, modRateSlider, modRateLbl, 48);
+      packDial(dCol, modDepthSlider, modDepthLbl, 48);
+      packDial(mCol, leslieMixSlider, leslieMixLbl, 48);
     }
     {
       auto fxInner = fxSectionBoxes[1].bounds.withTrimmedTop(15).reduced(6, 2);
@@ -1740,9 +1749,12 @@ public:
         fxCtxLabels[(size_t)s].setVisible(show);
         if (show) {
           auto col = fxInner.removeFromLeft(colW);
-          fxCtxLabels[(size_t)s].setBounds(col.removeFromBottom(15));
-          const int ksz = juce::jlimit(28, 48, juce::jmin(col.getWidth() - 4, col.getHeight() - 2));
-          fxCtxSliders[(size_t)s].setBounds(col.withSizeKeepingCentre(ksz, ksz));
+          fxCtxSliders[(size_t)s].setColour(juce::Slider::rotarySliderFillColourId, partAccent(activePart));
+          const int ksz = juce::jlimit(30, 50, juce::jmin(col.getWidth() - 4, col.getHeight() - 20));
+          auto blk = col.withSizeKeepingCentre(col.getWidth(), juce::jmin(col.getHeight(), ksz + 19));
+          fxCtxSliders[(size_t)s].setBounds(blk.removeFromTop(ksz).withSizeKeepingCentre(ksz, ksz));
+          blk.removeFromTop(3);
+          fxCtxLabels[(size_t)s].setBounds(blk.removeFromTop(15));
         }
       }
     }
@@ -1770,15 +1782,18 @@ private:
     for (int j = 0; j < count; ++j) {
       const int idx = startIdx + j;
       auto cell = packed.removeFromLeft(kw);
-      auto labelArea = cell.removeFromBottom(15);
-      controlLabels[(size_t)idx].setBounds(labelArea);
       if (verticalFaders) {
+        auto labelArea = cell.removeFromBottom(15);
+        controlLabels[(size_t)idx].setBounds(labelArea);
         const int faderW = juce::jmin(24, juce::jmax(18, cell.getWidth() - 6));
         controls[(size_t)idx].setBounds(
             cell.withSizeKeepingCentre(faderW, juce::jmax(34, cell.getHeight() - 1)));
       } else {
-        const int knobSize = juce::jlimit(30, 58, juce::jmin(cell.getWidth() - 6, cell.getHeight() - 4));
-        controls[(size_t)idx].setBounds(cell.withSizeKeepingCentre(knobSize, knobSize));
+        const int knobSize = juce::jlimit(30, 54, juce::jmin(cell.getWidth() - 6, cell.getHeight() - 20));
+        auto blk = cell.withSizeKeepingCentre(cell.getWidth(), juce::jmin(cell.getHeight(), knobSize + 19));
+        controls[(size_t)idx].setBounds(blk.removeFromTop(knobSize).withSizeKeepingCentre(knobSize, knobSize));
+        blk.removeFromTop(3);
+        controlLabels[(size_t)idx].setBounds(blk.removeFromTop(15));
       }
     }
   }
