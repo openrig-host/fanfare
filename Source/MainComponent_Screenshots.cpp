@@ -238,13 +238,11 @@ void MainComponent::runManualScreenshotTour(
     // 1. Main Console
     addShot("console", "fanfare_v1_82_console.jpg", nullptr, [this] { return this; });
 
-    // 2. Dual FOH/IEM VU Meters Detail
+    // 2. Dual FOH/IEM VU Meters Detail (keep top analog VU dials + FOH/IEM faders)
     addShot(
         "vu_meters", "vu_meters_detail.png", nullptr, [this] { return this; },
         [this] {
-          return masterColumnBounds.expanded(260, 0)
-              .withTrimmedTop(56)
-              .withTrimmedBottom(120);
+          return masterColumnBounds.expanded(180, 0).withTrimmedBottom(60);
         });
 
     // 3. Snapshots Rail + Master FOH/IEM Meters
