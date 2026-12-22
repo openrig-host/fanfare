@@ -1,0 +1,13 @@
+{
+  "chunk": "05-usb-hotplug.html",
+  "id": "usb-hotplug",
+  "lang": "th",
+  "source_sha256": "edd2419cac858adfd4ad88df8657eb225f7b0146c75d247f65758df2e17db279",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T16:51:34Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}
