@@ -4,7 +4,7 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Fanfare - Free Open-Source Live Performance Host (Windows &amp; macOS)</title>
-	<meta name="description" content="Fanfare v2.0.1 is a free, open-source Windows &amp; macOS live VST3/VST2/CLAP/LV2/AU host built like a real mixing console. Separate FOH &amp; IEM buses, Fanfare Sounds unified browser, Quadra 4-part workstation with commercial-safe Sound Library (36 presets), Doo-B B3 Organ, HotelBar EP, Hairspray, Poloshirt FM, Stage Setups, and Scale Harmony." />
+	<meta name="description" content="Fanfare v2.0.2 is a free, open-source Windows &amp; macOS live VST3/VST2/CLAP/LV2/AU host built like a real mixing console. Now in 22 languages with Stage Genie, redesigned Hairspray &amp; Quadra Edit views, 10-band RTA POST EQ, separate FOH &amp; IEM buses, and five onboard stage instruments." />
 	<meta name="robots" content="index, follow" />
 	<link rel="canonical" href="https://openrig-host.github.io/fanfare/" />
 	<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
@@ -12,8 +12,8 @@
 	<meta property="og:site_name" content="Fanfare" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://openrig-host.github.io/fanfare/" />
-	<meta property="og:title" content="Fanfare v2.0.1 - Live Performance Host for Keyboardists. Free." />
-	<meta property="og:description" content="A mixer-based Windows &amp; macOS live synth host with separate FOH/IEM mixes, Quadra 4-part workstation, B3 organ, Rhodes/Wurli, Stage Setups, and zero node-graph clutter." />
+	<meta property="og:title" content="Fanfare v2.0.2 - Live Performance Host for Keyboardists. Free." />
+	<meta property="og:description" content="A mixer-based Windows &amp; macOS live synth host in 22 languages with separate FOH/IEM mixes, Quadra 4-part workstation, Hairspray v2, B3 organ, Rhodes/Wurli, Stage Genie, and zero node-graph clutter." />
 	<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v2_console.jpg" />
 	<meta name="twitter:card" content="summary_large_image" />
 
@@ -112,11 +112,39 @@
 		.nav-right {
 			display: flex;
 			align-items: center;
-			gap: 16px;
+			gap: 14px;
 			font-size: 13.5px;
 			color: var(--fg-muted);
+			white-space: nowrap;
 		}
 		.nav-right a:hover { color: var(--fg); }
+		.lang-picker {
+			height: 32px;
+			padding: 0 26px 0 10px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			color: var(--fg);
+			border: 1px solid var(--line);
+			font-family: var(--font-sans);
+			font-size: 12.5px;
+			cursor: pointer;
+			appearance: none;
+			-webkit-appearance: none;
+			background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+			background-position: calc(100% - 13px) 13px, calc(100% - 9px) 13px;
+			background-size: 4px 4px, 4px 4px;
+			background-repeat: no-repeat;
+			transition: border-color 0.15s ease, background-color 0.15s ease;
+			max-width: 142px;
+		}
+		.lang-picker:hover, .lang-picker:focus {
+			border-color: var(--accent);
+			outline: none;
+		}
+		.lang-picker option {
+			background: var(--bg-1);
+			color: var(--fg);
+		}
 
 		/* Buttons */
 		.btn {
@@ -876,6 +904,8 @@
 		@media (max-width: 600px) {
 			.container { padding: 0 18px; }
 			.nav-right a.hide-sm { display: none; }
+			.nav-right { gap: 8px; }
+			.lang-picker { max-width: 112px; font-size: 12px; height: 30px; padding-left: 8px; }
 			.spec-strip { grid-template-columns: repeat(2, 1fr); }
 			section.band { padding: 64px 0; }
 			.footer-grid { grid-template-columns: 1fr; }
@@ -891,19 +921,45 @@
 				<span>FANFARE</span>
 			</a>
 			<nav class="nav-links" aria-label="Primary">
-				<a href="#why">Why Fanfare</a>
-				<a href="#instruments">Instruments</a>
-				<a href="#listen">Audio Demos</a>
-				<a href="#stage">Stage Setups</a>
-				<a href="#screenshots">Screenshots</a>
-				<a href="#plugins">Plugins</a>
+				<a href="#why" data-i18n="nav.why">Why Fanfare</a>
+				<a href="#instruments" data-i18n="nav.instruments">Instruments</a>
+				<a href="#listen" data-i18n="nav.listen">Audio Demos</a>
+				<a href="#stage" data-i18n="nav.stage">Stage Setups</a>
+				<a href="#screenshots" data-i18n="nav.screenshots">Screenshots</a>
+				<a href="#plugins" data-i18n="nav.plugins">Plugins</a>
 			</nav>
 			<div class="nav-right">
 				<a class="hide-sm" href="blog/">Blog</a>
-				<a class="hide-sm" href="manual.html">Manual</a>
-				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a>
+				<a class="hide-sm" href="manual.html" data-manual-link data-i18n="nav.manual">Manual</a>
+				<a class="hide-sm" href="help.html" data-genie-link data-i18n="nav.genie">Stage Genie</a>
+				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" data-i18n="nav.discuss">Discuss</a>
 				<a class="hide-sm" href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a>
-				<a class="btn btn-primary btn-sm" href="#download">Download</a>
+				<select id="site-lang" class="lang-picker" aria-label="Language">
+					<option value="en">English</option>
+					<option value="de">Deutsch</option>
+					<option value="es">Espa&#241;ol</option>
+					<option value="fr">Fran&#231;ais</option>
+					<option value="it">Italiano</option>
+					<option value="pt">Portugu&#234;s</option>
+					<option value="nl">Nederlands</option>
+					<option value="pl">Polski</option>
+					<option value="hu">Magyar</option>
+					<option value="tr">T&#252;rk&#231;e</option>
+					<option value="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</option>
+					<option value="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option>
+					<option value="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</option>
+					<option value="ja">&#26085;&#26412;&#35486;</option>
+					<option value="ko">&#54620;&#44397;&#50612;</option>
+					<option value="zh">&#31616;&#20307;&#20013;&#25991;</option>
+					<option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+					<option value="pa">&#2602;&#2672;&#2588;&#2622;&#2604;&#2624;</option>
+					<option value="th">&#3652;&#3607;&#3618;</option>
+					<option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+					<option value="id">Bahasa Indonesia</option>
+					<option value="ms">Bahasa Melayu</option>
+					<option value="tl">Filipino</option>
+				</select>
+				<a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.download">Download</a>
 			</div>
 		</div>
 	</header>
@@ -913,25 +969,25 @@
 		<section class="hero">
 			<div class="container">
 				<div class="hero-meta-row">
-					<a class="release-pill" href="https://github.com/openrig-host/fanfare/releases/tag/v2.0.1" target="_blank" rel="noopener">
-						<span class="badge">NEW · V2.0.1</span>
-						<span>Fanfare Sounds, Quadra Crossfade, Poloshirt FM Overhaul &amp; Tablet PDF Charts</span>
+					<a class="release-pill" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">
+						<span class="badge" data-i18n="hero.badge">NEW · V2.0.2</span>
+						<span data-i18n="hero.pillText">22 Languages, Hairspray &amp; Quadra Edit Redesign, Stage Genie &amp; RTA POST EQ</span>
 					</a>
 					<span class="mono" style="font-size:11.5px; color:var(--fg-dim);">WINDOWS x64 &middot; MACOS UNIVERSAL &middot; GPL V3</span>
 				</div>
 
 				<div class="hero-grid">
 					<div>
-						<h1 class="h-display">A live keyboard rig built like a <span class="hl">mixer.</span></h1>
-						<p class="hero-sub">
+						<h1 class="h-display" data-i18n-html="hero.titleHtml">A live keyboard rig built like a <span class="hl">mixer.</span></h1>
+						<p class="hero-sub" data-i18n="hero.sub">
 							Free, open-source VST3 / VST2 / CLAP / LV2 / AU host for Windows and macOS. Independent FOH and IEM buses, glitch-free song switching, and five onboard stage instruments good enough to gig on out of the box.
 						</p>
 						<div class="hero-actions">
-							<a class="btn btn-primary btn-lg" href="#download">Download v2.0.1 (Free)</a>
-							<a class="btn btn-ghost btn-lg" href="#listen">Hear the Built-In Sounds &rarr;</a>
-							<a class="btn btn-ghost btn-lg" href="manual.html">Read Manual</a>
+							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">Download v2.0.2 (Free)</a>
+							<a class="btn btn-ghost btn-lg" href="#listen" data-i18n="hero.ctaListen">Hear the Built-In Sounds &rarr;</a>
+							<a class="btn btn-ghost btn-lg" href="manual.html" data-manual-link data-i18n="hero.ctaManual">Read Manual</a>
 						</div>
-						<div class="hero-note">Under 20 MB standalone executable &middot; Always free, and worth every penny &middot; No account required</div>
+						<div class="hero-note" data-i18n="hero.note">Under 20 MB standalone executable &middot; Always free, and worth every penny &middot; No account required</div>
 					</div>
 
 					<!-- Quick Hero Audio Preview -->
@@ -981,28 +1037,28 @@
 				<!-- 6-Column Spec Strip -->
 				<div class="spec-strip">
 					<div class="spec-cell">
-						<div class="spec-k">Price</div>
-						<div class="spec-v">Free forever (GPL v3)</div>
+						<div class="spec-k" data-i18n="specs.0.k">Price</div>
+						<div class="spec-v" data-i18n="specs.0.v">Free forever (GPL v3)</div>
 					</div>
 					<div class="spec-cell">
-						<div class="spec-k">Built-in Synths</div>
-						<div class="spec-v">5 instruments + 2-pack lib</div>
+						<div class="spec-k" data-i18n="specs.1.k">Built-in Synths</div>
+						<div class="spec-v" data-i18n="specs.1.v">5 instruments + 2-pack lib</div>
 					</div>
 					<div class="spec-cell">
-						<div class="spec-k">Plug-in Formats</div>
-						<div class="spec-v">VST3, VST2, CLAP, LV2, AU</div>
+						<div class="spec-k" data-i18n="specs.2.k">Plug-in Formats</div>
+						<div class="spec-v" data-i18n="specs.2.v">VST3, VST2, CLAP, LV2, AU</div>
 					</div>
 					<div class="spec-cell">
-						<div class="spec-k">Audio Routing</div>
-						<div class="spec-v">Dual FOH + IEM + 4 Aux</div>
+						<div class="spec-k" data-i18n="specs.3.k">Audio Routing</div>
+						<div class="spec-v" data-i18n="specs.3.v">Dual FOH + IEM + 4 Aux</div>
 					</div>
 					<div class="spec-cell">
-						<div class="spec-k">Controllers</div>
-						<div class="spec-v">78 CC maps + 31 MIDI roles</div>
+						<div class="spec-k" data-i18n="specs.4.k">Controllers</div>
+						<div class="spec-v" data-i18n="specs.4.v">78 CC maps + 31 MIDI roles</div>
 					</div>
 					<div class="spec-cell">
-						<div class="spec-k">Footprint</div>
-						<div class="spec-v">~15 MB standalone app</div>
+						<div class="spec-k" data-i18n="specs.5.k">Footprint</div>
+						<div class="spec-v" data-i18n="specs.5.v">~15 MB standalone app</div>
 					</div>
 				</div>
 
@@ -1010,10 +1066,10 @@
 				<div class="app-frame">
 					<div class="app-frame-bar">
 						<div class="frame-dots"><span></span><span></span><span></span></div>
-						<span>FANFARE v2.0.1 &middot; LIVE CONSOLE &middot; DUAL FOH / IEM BUSES &middot; 4 AUX RETURNS</span>
+						<span>FANFARE v2.0.2 &middot; LIVE CONSOLE &middot; DUAL FOH / IEM BUSES &middot; 4 AUX RETURNS</span>
 						<span class="frame-tag">ASIO / COREAUDIO</span>
 					</div>
-					<img src="fanfare_v2_console.jpg" alt="Fanfare v2.0.1 live mixer console with channel strips, 4 Aux Returns, dual FOH and IEM VU meters, and Snapshots Rail" data-lightbox="fanfare_v2_console.jpg" />
+					<img src="fanfare_v2_console.jpg" data-base-img="fanfare_v2_console.jpg" alt="Fanfare v2.0.2 live mixer console with channel strips, 4 Aux Returns, dual FOH and IEM VU meters, and Snapshots Rail" data-lightbox="fanfare_v2_console.jpg" />
 				</div>
 			</div>
 		</section>
@@ -1023,44 +1079,44 @@
 			<div class="container">
 				<div class="section-head">
 					<div>
-						<div class="eyebrow">Why Fanfare</div>
-						<h2 class="h2">No node graphs. No virtual spaghetti. Just strips, buses, and mains.</h2>
+						<div class="eyebrow" data-i18n="why.eyebrow">Why Fanfare</div>
+						<h2 class="h2" data-i18n="why.h2">No node graphs. No virtual spaghetti. Just strips, buses, and mains.</h2>
 					</div>
-					<p>
+					<p data-i18n="why.lead">
 						Most live hosts greet you with a blank wiring diagram. Fanfare is an open-source, console-first live host built for working musicians, combining Brainspawn Forte's straightforward mixer workflow with modern multi-format hosting and a growing community of players and contributors. You play music; you don't run an IT desk.
 					</p>
 				</div>
 
 				<div class="matrix-3">
 					<div class="m-cell">
-						<div class="m-tag">01 · Stage Architecture</div>
-						<h3 class="h3">Independent FOH &amp; IEM buses.</h3>
-						<p>Separate master faders, VU meters, and per-strip IEM Trim (-inf to +6 dB) so you can turn up your piano in your ears without touching what Front of House hears.</p>
+						<div class="m-tag" data-i18n="why.cards.0.tag">01 · Stage Architecture</div>
+						<h3 class="h3" data-i18n="why.cards.0.h3">Independent FOH &amp; IEM buses.</h3>
+						<p data-i18n="why.cards.0.p">Separate master faders, VU meters, and per-strip IEM Trim (-inf to +6 dB) so you can turn up your piano in your ears without touching what Front of House hears.</p>
 					</div>
 					<div class="m-cell">
-						<div class="m-tag">02 · Zero-Dropout Switching</div>
-						<h3 class="h3">Atomic background song loads.</h3>
-						<p>Setlists preload your next song on background cores, validate every plugin silently, and swap in under a millisecond. If a plugin ever fails, your current song keeps playing.</p>
+						<div class="m-tag" data-i18n="why.cards.1.tag">02 · Zero-Dropout Switching</div>
+						<h3 class="h3" data-i18n="why.cards.1.h3">Atomic background song loads.</h3>
+						<p data-i18n="why.cards.1.p">Setlists preload your next song on background cores, validate every plugin silently, and swap in under a millisecond. If a plugin ever fails, your current song keeps playing.</p>
 					</div>
 					<div class="m-cell">
-						<div class="m-tag">03 · Ready Out of the Box</div>
-						<h3 class="h3">Five serious onboard instruments.</h3>
-						<p>Unified <strong>Fanfare Sounds</strong> browser across all 5 engines: Quadra 4-part workstation (+ optional 2 GB library &amp; 36 presets), Doo-B B3 Organ, HotelBar Rhodes &amp; Wurli, Hairspray Analog/Wavetable, and Poloshirt FM.</p>
+						<div class="m-tag" data-i18n="why.cards.2.tag">03 · Ready Out of the Box</div>
+						<h3 class="h3" data-i18n="why.cards.2.h3">Five serious onboard instruments.</h3>
+						<p data-i18n="why.cards.2.p">Unified Fanfare Sounds browser across all 5 engines: Quadra 4-part workstation (+ optional 2 GB library &amp; 36 presets), Doo-B B3 Organ, HotelBar Rhodes &amp; Wurli, Hairspray Analog/Wavetable, and Poloshirt FM.</p>
 					</div>
 					<div class="m-cell">
-						<div class="m-tag">04 · Hardware Freedom</div>
-						<h3 class="h3">Stage Setups &amp; 78 CC maps.</h3>
-						<p>Bind songs to logical roles (@Main Keys, @Upper Keys, @Control Surface) across up to 31 MIDI devices, plus ASIO/CoreAudio &amp; FOH/IEM routing capture per rig.</p>
+						<div class="m-tag" data-i18n="why.cards.3.tag">04 · Hardware Freedom</div>
+						<h3 class="h3" data-i18n="why.cards.3.h3">Stage Setups &amp; 78 CC maps.</h3>
+						<p data-i18n="why.cards.3.p">Bind songs to logical roles (@Main Keys, @Upper Keys, @Control Surface) across up to 31 MIDI devices, plus ASIO/CoreAudio &amp; FOH/IEM routing capture per rig.</p>
 					</div>
 					<div class="m-cell">
-						<div class="m-tag">05 · Stage Survival</div>
-						<h3 class="h3">Bass-player-proof USB recovery.</h3>
-						<p>Unplugged USB cable mid-set? Plug it back in, count to three, and keep playing. Built-in Panic kills stuck notes in one audio block, and Rig Doctor repairs broken songs.</p>
+						<div class="m-tag" data-i18n="why.cards.4.tag">05 · Stage Survival</div>
+						<h3 class="h3" data-i18n="why.cards.4.h3">Bass-player-proof USB recovery.</h3>
+						<p data-i18n="why.cards.4.p">Unplugged USB cable mid-set? Plug it back in, count to three, and keep playing. Built-in Panic kills stuck notes in one audio block, and Rig Doctor repairs broken songs.</p>
 					</div>
 					<div class="m-cell">
-						<div class="m-tag">06 · Free &amp; Open</div>
-						<h3 class="h3">No subscriptions, no accounts.</h3>
-						<p>One ~15 MB standalone app under GPL v3. Your songs are readable JSON files with automatic backups and version history. Fork it, audit it, or just gig on it forever.</p>
+						<div class="m-tag" data-i18n="why.cards.5.tag">06 · Free &amp; Open</div>
+						<h3 class="h3" data-i18n="why.cards.5.h3">No subscriptions, no accounts.</h3>
+						<p data-i18n="why.cards.5.p">One ~15 MB standalone app under GPL v3. Your songs are readable JSON files with automatic backups and version history. Fork it, audit it, or just gig on it forever.</p>
 					</div>
 				</div>
 			</div>
@@ -1071,10 +1127,10 @@
 			<div class="container">
 				<div class="section-head">
 					<div>
-						<div class="eyebrow">Built-In Instruments</div>
-						<h2 class="h2">Five stage instruments ready before you load a single VST.</h2>
+						<div class="eyebrow" data-i18n="instSection.eyebrow">Built-In Instruments</div>
+						<h2 class="h2" data-i18n="instSection.h2">Five stage instruments ready before you load a single VST.</h2>
 					</div>
-					<p>
+					<p data-i18n="instSection.lead">
 						Every instrument runs natively inside Fanfare with full MIDI CC Learn and instant recall across Songs and Snapshots. Click any instrument below to inspect it and audition live FOH recordings.
 					</p>
 				</div>
@@ -1082,24 +1138,24 @@
 				<div class="inst-shell">
 					<div class="inst-list" role="tablist" aria-label="Built-in instruments">
 						<button type="button" class="inst-btn active" data-inst="0">
-							<div class="inst-btn-title"><span>Quadra Workstation</span><span class="inst-btn-badge">CROSSFADE</span></div>
-							<div class="inst-btn-sub">4-Part SF2/SFZ Rack &middot; 36 Presets</div>
+							<div class="inst-btn-title"><span data-i18n="instSection.items.0.btnTitle">Quadra Workstation</span><span class="inst-btn-badge">CROSSFADE</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.0.btnSub">4-Part SF2/SFZ Rack &middot; 36 Presets</div>
 						</button>
 						<button type="button" class="inst-btn" data-inst="1">
-							<div class="inst-btn-title"><span>Doo-B Organ</span><span class="inst-btn-badge">B3 + 122</span></div>
-							<div class="inst-btn-sub">91-Tonewheel Organ &amp; Dual Leslie</div>
+							<div class="inst-btn-title"><span data-i18n="instSection.items.1.btnTitle">Doo-B Organ</span><span class="inst-btn-badge">B3 + 122</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.1.btnSub">91-Tonewheel Organ &amp; Dual Leslie</div>
 						</button>
 						<button type="button" class="inst-btn" data-inst="2">
-							<div class="inst-btn-title"><span>HotelBar EP</span><span class="inst-btn-badge">MODELING</span></div>
-							<div class="inst-btn-sub">Room 73 Rhodes &amp; Room 200A Wurli</div>
+							<div class="inst-btn-title"><span data-i18n="instSection.items.2.btnTitle">HotelBar EP</span><span class="inst-btn-badge">MODELING</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.2.btnSub">Room 73 Rhodes &amp; Room 200A Wurli</div>
 						</button>
 						<button type="button" class="inst-btn" data-inst="3">
-							<div class="inst-btn-title"><span>Hairspray Synth</span><span class="inst-btn-badge">96 PATCHES</span></div>
-							<div class="inst-btn-sub">16-Voice Analog + 20-Bank Wavetable</div>
+							<div class="inst-btn-title"><span data-i18n="instSection.items.3.btnTitle">Hairspray Synth</span><span class="inst-btn-badge">96 PATCHES</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.3.btnSub">16-Voice Analog + 20-Bank Wavetable</div>
 						</button>
 						<button type="button" class="inst-btn" data-inst="4">
-							<div class="inst-btn-title"><span>Poloshirt FM</span><span class="inst-btn-badge">558 PATCHES</span></div>
-							<div class="inst-btn-sub">32-Voice 6-Op / 4-Op DX &amp; TX FM</div>
+							<div class="inst-btn-title"><span data-i18n="instSection.items.4.btnTitle">Poloshirt FM</span><span class="inst-btn-badge">558 PATCHES</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.4.btnSub">32-Voice 6-Op / 4-Op DX &amp; TX FM</div>
 						</button>
 					</div>
 
@@ -1122,10 +1178,10 @@
 			<div class="container">
 				<div class="section-head">
 					<div>
-						<div class="eyebrow">Listen</div>
-						<h2 class="h2">Twelve demos. Zero external VSTs.</h2>
+						<div class="eyebrow" data-i18n="listen.eyebrow">Listen</div>
+						<h2 class="h2" data-i18n="listen.h2">Twelve demos. Zero external VSTs.</h2>
 					</div>
-					<p>
+					<p data-i18n="listen.lead">
 						Every clip below was played live and captured straight off Fanfare's built-in 24-bit FOH WAV recorder using only the five onboard instruments and the free commercial-safe Quadra sound packs.
 					</p>
 				</div>
@@ -1236,8 +1292,8 @@
 			<div class="container">
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
-						<div class="eyebrow">New in v2.0.1 · Fanfare Sounds &amp; Practice</div>
-						<h2 class="h2">One curated front door for all five onboard instruments.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrow1">New in v2.0.2 · Fanfare Sounds &amp; Practice</div>
+						<h2 class="h2" data-i18n="stage.h2_1">One curated front door for all five onboard instruments.</h2>
 						<ul class="bullet-list">
 							<li><strong>Fanfare Sounds browser:</strong> Audition curated pianos, EPs, B3 organs, brass, pads, leads, and your own presets across all 5 built-in engines from a single categorized browser, with empty-slot safety so VST strips are never overwritten.</li>
 							<li><strong>Click-free Quadra crossfading:</strong> New SF2/SFZ banks preload in the background while held chords keep ringing, then crossfade cleanly over 160 ms.</li>
@@ -1249,16 +1305,16 @@
 						<div class="app-frame-bar">
 							<div class="frame-dots"><span></span><span></span><span></span></div>
 							<span>FANFARE SOUNDS &middot; UNIFIED 5-ENGINE BROWSER</span>
-							<span class="frame-tag">NEW v2.0.1</span>
+							<span class="frame-tag">NEW v2.0.2</span>
 						</div>
-						<img src="fanfare_sounds_v2.jpg" alt="Fanfare Sounds unified 5-engine browser with curated categories and concert hall backdrop" data-lightbox="fanfare_sounds_v2.jpg" />
+						<img src="fanfare_sounds_v2.jpg" data-base-img="fanfare_sounds_v2.jpg" alt="Fanfare Sounds unified 5-engine browser with curated categories and concert hall backdrop" data-lightbox="fanfare_sounds_v2.jpg" />
 					</div>
 				</div>
 
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
-						<div class="eyebrow">New in v2.0 · Stage Setups</div>
-						<h2 class="h2">Swap keyboards or interfaces without touching a single song.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrow2">New in v2.0 · Stage Setups</div>
+						<h2 class="h2" data-i18n="stage.h2_2">Swap keyboards or interfaces without touching a single song.</h2>
 						<ul class="bullet-list">
 							<li><strong>Up to 31 MIDI devices at once:</strong> Bind strips to logical roles like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code> instead of raw OS USB ports.</li>
 							<li><strong>One-tap Learn &amp; Live Monitor:</strong> Tap a key on a rented backline keyboard at soundcheck and every split, layer, and song follows immediately.</li>
@@ -1283,11 +1339,11 @@
 							<span>MIDI EFFECTS &middot; SCALE HARMONY &amp; CHORD TRIGGER</span>
 							<span class="frame-tag">.RPC IMPORT</span>
 						</div>
-						<img src="midi_effects_panel.png" alt="MIDI Effects panel with Transpose, Arpeggiator, Octaver, Scale Harmony, Chord Trigger, and 2D Velocity Curve" data-lightbox="midi_effects_panel.png" />
+						<img src="midi_effects_panel.png" data-base-img="midi_effects_panel.png" alt="MIDI Effects panel with Transpose, Arpeggiator, Octaver, Scale Harmony, Chord Trigger, and 2D Velocity Curve" data-lightbox="midi_effects_panel.png" />
 					</div>
 					<div>
-						<div class="eyebrow">New in v2.0 · MIDI Effects</div>
-						<h2 class="h2">Scale Harmony, Chord Trigger, and Ripchord <code>.rpc</code> import.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrow3">New in v2.0 · MIDI Effects</div>
+						<h2 class="h2" data-i18n="stage.h2_3">Scale Harmony, Chord Trigger, and Ripchord <code>.rpc</code> import.</h2>
 						<ul class="bullet-list">
 							<li><strong>4-Octave Visual Chord Mapper:</strong> Record multi-note voicings straight from your keyboard, quick-fill triads and 7ths, or import third-party Ripchord <code>.rpc</code> presets.</li>
 							<li><strong>Scale Harmony &amp; Stage Presets:</strong> Automatic diatonic 3rds, 5ths, 6ths, and octaves in any key, plus built-in split harmony presets with stuck-note-proof voice tracking.</li>
@@ -1303,9 +1359,9 @@
 			<div class="container">
 				<div class="split-feature">
 					<div>
-						<div class="eyebrow">Bring Your Plug-ins</div>
-						<h2 class="h2">Host the plugins you already own, safely.</h2>
-						<p class="lead" style="margin-top:16px;">
+						<div class="eyebrow" data-i18n="plugins.eyebrow">Bring Your Plug-ins</div>
+						<h2 class="h2" data-i18n="plugins.h2">Host the plugins you already own, safely.</h2>
+						<p class="lead" style="margin-top:16px;" data-i18n="plugins.lead">
 							Out-of-process plugin scanning with watchdog crash quarantine keeps bad plugins from ever taking down your show. Tested live on real gigs with the heavy hitters.
 						</p>
 						<div class="format-pills">
@@ -1345,10 +1401,10 @@
 			<div class="container">
 				<div class="section-head">
 					<div>
-						<div class="eyebrow">Interface Gallery</div>
-						<h2 class="h2">Every screen designed for dark stages.</h2>
+						<div class="eyebrow" data-i18n="gallery.eyebrow">Interface Gallery</div>
+						<h2 class="h2" data-i18n="gallery.h2">Every screen designed for dark stages.</h2>
 					</div>
-					<p>
+					<p data-i18n="gallery.lead">
 						Click any tab below to inspect Fanfare's mixers, DSP strips, Sound Library browser, Tablet HUD, Pedalboard, and Dual-Deck Break DJ. Click any image to expand full screen.
 					</p>
 				</div>
@@ -1358,7 +1414,7 @@
 					<div class="app-frame-bar">
 						<div class="frame-dots"><span></span><span></span><span></span></div>
 						<span id="gallery-bar-title">FANFARE &middot; FULL LIVE RIG</span>
-						<span class="frame-tag">CLICK TO EXPAND</span>
+						<span class="frame-tag" data-i18n="gallery.clickExpand">CLICK TO EXPAND</span>
 					</div>
 					<img id="gallery-img" src="fanfare_v2_console.jpg" alt="Fanfare Screenshot" data-lightbox="fanfare_v2_console.jpg" />
 				</div>
@@ -1370,19 +1426,19 @@
 		<section class="band" id="download">
 			<div class="container">
 				<div class="download-box">
-					<div class="eyebrow">Download</div>
-					<h2 class="h2">Plug in your board and <span style="color:var(--accent);">play tonight.</span></h2>
-					<p class="lead" style="margin:16px auto 0;">
+					<div class="eyebrow" data-i18n="download.eyebrow">Download</div>
+					<h2 class="h2" data-i18n-html="download.h2Html">Plug in your board and <span style="color:var(--accent);">play tonight.</span></h2>
+					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">
 						Free forever under GPL v3. No accounts, no subscriptions, no dongles. Your songs, patches, and plugins stay on your machine.
 					</p>
 
 					<div class="download-actions">
-						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/tag/v2.0.1" target="_blank" rel="noopener">Download v2.0.1 (GitHub)</a>
-						<a class="btn btn-ghost btn-lg" href="downloads/Fanfare-2.0.1-x64.msi">Windows Installer (.msi)</a>
-						<a class="btn btn-ghost btn-lg" href="https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&amp;gl=CA" target="_blank" rel="noopener">Microsoft Store (Signed)</a>
-						<a class="btn btn-ghost btn-lg" href="manual.html">Stage Survival Manual</a>
+						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener" data-i18n="download.btnGithub">Download v2.0.2 (GitHub)</a>
+						<a class="btn btn-ghost btn-lg" href="downloads/Fanfare-2.0.1-x64.msi" data-i18n="download.btnMsi">Windows Installer (.msi)</a>
+						<a class="btn btn-ghost btn-lg" href="https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&amp;gl=CA" target="_blank" rel="noopener" data-i18n="download.btnStore">Microsoft Store (Signed)</a>
+						<a class="btn btn-ghost btn-lg" href="manual.html" data-manual-link data-i18n="download.btnManual">Stage Survival Manual</a>
 					</div>
-					<div class="download-meta">FREE DOWNLOAD &middot; NO ACCOUNT REQUIRED &middot; VERSION 2.0.1</div>
+					<div class="download-meta" data-i18n="download.meta">FREE DOWNLOAD &middot; NO ACCOUNT REQUIRED &middot; VERSION 2.0.2</div>
 
 					<table class="os-table">
 						<thead>
@@ -1418,9 +1474,9 @@
 
 				<div class="community-card">
 					<div>
-						<div class="eyebrow" style="margin-bottom:10px;">Community &amp; Feedback</div>
-						<h3 class="h3">Built with gigging musicians everywhere.</h3>
-						<p>Found a quirk on your rig, want a controller template added, or have an idea for the stage? Use <strong>Help &rarr; Send Feedback</strong> right inside Fanfare or drop it in GitHub Discussions.</p>
+						<div class="eyebrow" style="margin-bottom:10px;" data-i18n="download.communityEyebrow">Community &amp; Feedback</div>
+						<h3 class="h3" data-i18n="download.communityH3">Built with gigging musicians everywhere.</h3>
+						<p data-i18n="download.communityP">Found a quirk on your rig, want a controller template added, or have an idea for the stage? Use Help &rarr; Send Feedback right inside Fanfare or drop it in GitHub Discussions.</p>
 					</div>
 					<div style="display:flex; gap:10px; flex-wrap:wrap;">
 						<a class="btn btn-primary" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">GitHub Discussions &rarr;</a>
@@ -1440,31 +1496,32 @@
 						<img src="Fanfare_Icon.png" alt="Fanfare" />
 						<span>FANFARE</span>
 					</a>
-					<p style="font-size:13.5px; color:var(--fg-dim); max-width:34ch; margin-top:10px;">
+					<p style="font-size:13.5px; color:var(--fg-dim); max-width:34ch; margin-top:10px;" data-i18n="footer.tagline">
 						A free, open-source live performance host built for working musicians and supported by a growing community of players and contributors. Always free, and worth every penny.
 					</p>
 				</div>
 				<div class="footer-col">
-					<h4>Product</h4>
+					<h4 data-i18n="footer.colProduct">Product</h4>
 					<ul>
-						<li><a href="#why">Why Fanfare</a></li>
-						<li><a href="#instruments">Onboard Instruments</a></li>
-						<li><a href="#listen">Audio Demos</a></li>
-						<li><a href="#stage">Stage Setups</a></li>
-						<li><a href="#download">Download</a></li>
+						<li><a href="#why" data-i18n="nav.why">Why Fanfare</a></li>
+						<li><a href="#instruments" data-i18n="nav.instruments">Onboard Instruments</a></li>
+						<li><a href="#listen" data-i18n="nav.listen">Audio Demos</a></li>
+						<li><a href="#stage" data-i18n="nav.stage">Stage Setups</a></li>
+						<li><a href="#download" data-i18n="nav.download">Download</a></li>
 					</ul>
 				</div>
 				<div class="footer-col">
-					<h4>Learn</h4>
+					<h4 data-i18n="footer.colLearn">Learn</h4>
 					<ul>
-						<li><a href="manual.html">Stage Survival Manual</a></li>
+						<li><a href="manual.html" data-manual-link>Stage Survival Manual</a></li>
+						<li><a href="help.html" data-genie-link data-i18n="nav.genie">Stage Genie</a></li>
 						<li><a href="blog/">Developer Blog</a></li>
 						<li><a href="mainstage-for-windows.html">MainStage for Windows?</a></li>
 						<li><a href="https://github.com/openrig-host/fanfare/blob/trunk/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a></li>
 					</ul>
 				</div>
 				<div class="footer-col">
-					<h4>Community</h4>
+					<h4 data-i18n="footer.colCommunity">Community</h4>
 					<ul>
 						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub Repository</a></li>
 						<li><a href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">Latest Release</a></li>
@@ -1475,7 +1532,7 @@
 			</div>
 			<div class="footer-bottom">
 				<span>&copy; 2026 Fanfare &middot; Built with JUCE 8 &middot; GPL v3 License</span>
-				<span>No cloud &middot; No account &middot; No telemetry</span>
+				<span data-i18n="footer.noCloud">No cloud &middot; No account &middot; No telemetry</span>
 			</div>
 		</div>
 	</footer>
@@ -1585,8 +1642,8 @@
 			},
 			{
 				title: "Hairspray 16-Voice Analog + Wavetable Polysynth",
-				img: "bleep_216_wavetables.jpg",
-				desc: "Dual PolyBLEP DCOs plus 20 mipmapped 64-frame wavetable banks, Sub + Noise, 12/24 dB resonant Cytomic SVF filter, dual ADSRs, 6-voice stereo unison stack, BBD Chorus I/II/I+II, stereo delay, LushReverb tank, and 96 presets.",
+				img: "bleep_216_synth.jpg",
+				desc: "Redesigned compact brushed-metal Perform/Edit UI with dual PolyBLEP DCOs + per-oscillator pan, 20 mipmapped 64-frame wavetable banks, Sub + Noise, 12/24 dB resonant Cytomic SVF filter, dual ADSRs, pulsing LFO, 6-voice stereo unison stack, BBD Chorus I/II/I+II, stereo delay, LushReverb, draggable RTA POST 3-band EQ, and 96 presets.",
 				tracks: [
 					{ id: "hairspray-jump", src: "audio/hairspray-jump.mp3", label: "1984 Jump Brass (0:11)" },
 					{ id: "hairspray-polysynth", src: "audio/hairspray-polysynth.mp3", label: "Polysynth Arp (0:21)" },
@@ -1603,18 +1660,67 @@
 			}
 		];
 
+		let currentLang = "en";
+		let currentInstIdx = 0;
+		let currentGalleryIdx = 0;
+		let siteI18nCache = null;
+
+		const COMPLETE_MANUAL_LANGS = new Set(["de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
+		const LOCALIZED_FILES = new Set([
+			"bleep_216_synth.jpg",
+			"quadra_perform_v2.jpg",
+			"fanfare_sounds_v2.jpg",
+			"channel_strip_dsp.png",
+			"midi_effects_panel.png",
+			"cc_assignment_manager.png",
+			"break_music_player.png",
+			"pedalboard_snake.png",
+			"plugin_manager_v1_82.png",
+			"fanfare_b3_organ.jpg",
+			"hotelbar_ep.jpg",
+			"coplandx_fm_synth.jpg"
+		]);
+
+		function localizedImg(baseFile, lang) {
+			if (!lang || lang === "en") return baseFile;
+			if (baseFile === "fanfare_v2_console.jpg") return "screenshots/" + lang + "/fanfare_v1_82_console.jpg";
+			if (LOCALIZED_FILES.has(baseFile)) return "screenshots/" + lang + "/" + baseFile;
+			return baseFile;
+		}
+
+		function setImgWithFallback(imgEl, baseFile, lang) {
+			const src = localizedImg(baseFile, lang);
+			imgEl.onerror = () => {
+				if (imgEl.getAttribute("src") !== baseFile) {
+					imgEl.onerror = null;
+					imgEl.src = baseFile;
+					imgEl.dataset.lightbox = baseFile;
+				}
+			};
+			imgEl.src = src;
+			imgEl.dataset.lightbox = src;
+		}
+
+		function getNested(obj, path) {
+			return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+		}
+
 		function renderInstrument(idx) {
-			const item = instruments[idx];
+			currentInstIdx = idx;
+			const baseItem = instruments[idx];
+			const langPack = siteI18nCache && currentLang !== "en" ? siteI18nCache[currentLang] : null;
+			const locItem = langPack && langPack.instSection && langPack.instSection.items && langPack.instSection.items[idx];
 			document.querySelectorAll(".inst-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
 			const img = document.getElementById("inst-img");
-			img.src = item.img;
-			img.alt = item.title;
-			img.dataset.lightbox = item.img;
-			document.getElementById("inst-title").textContent = item.title;
-			document.getElementById("inst-desc").textContent = item.desc;
+			const title = (locItem && locItem.title) ? locItem.title : baseItem.title;
+			const desc = (locItem && locItem.desc) ? locItem.desc : baseItem.desc;
+			setImgWithFallback(img, baseItem.img, currentLang);
+			img.alt = title;
+			document.getElementById("inst-title").textContent = title;
+			document.getElementById("inst-desc").textContent = desc;
 			const row = document.getElementById("inst-audio-row");
 			row.innerHTML = "";
-			item.tracks.forEach((t) => {
+			baseItem.tracks.forEach((t) => {
 				const b = document.createElement("button");
 				b.type = "button";
 				b.className = "mini-play";
@@ -1630,17 +1736,17 @@
 		document.querySelectorAll(".inst-btn").forEach((btn) => {
 			btn.addEventListener("click", () => renderInstrument(parseInt(btn.dataset.inst, 10)));
 		});
-		renderInstrument(0);
 
 		// Screenshot Gallery
 		const galleryItems = [
-			{ tab: "Live Console", title: "FANFARE v2.0.1 · LIVE CONSOLE", img: "fanfare_v2_console.jpg", caption: "Focused Studio mixer console with Vertical Console Scribble Tape, 4 Aux Returns, dual FOH/IEM VU meters, Snapshots Rail, and multi-format FOH mains recorder (WAV/FLAC/MP3)." },
+			{ tab: "Live Console", title: "FANFARE v2.0.2 · LIVE CONSOLE", img: "fanfare_v2_console.jpg", caption: "Focused Studio mixer console with Vertical Console Scribble Tape, 4 Aux Returns, dual FOH/IEM VU meters, Snapshots Rail, and multi-format FOH mains recorder (WAV/FLAC/MP3)." },
 			{ tab: "Fanfare Sounds", title: "FANFARE SOUNDS · UNIFIED 5-ENGINE BROWSER", img: "fanfare_sounds_v2.jpg", caption: "Browse curated stage patches across Quadra, Doo-B, HotelBar, Hairspray, and Poloshirt FM from one unified browser." },
 			{ tab: "Quadra Perform", title: "QUADRA · 4-PART PERFORMANCE VIEW", img: "quadra_perform_v2.jpg", caption: "4-part multi-timbral workstation with seamless crossfading, warm backlit VU meters, and 36-preset Sound Library drawer." },
-			{ tab: "Quadra Edit", title: "QUADRA · 2x2 EDIT VIEW", img: "quadra_edit_v2.jpg", caption: "Edit all 4 parts simultaneously: ADSR envelopes, filter, tuning, per-part peak meters, unified grouped sound picker, shared FX, and draggable 3-band EQ." },
+			{ tab: "Quadra Edit", title: "QUADRA · COMPACT BRUSHED-METAL EDIT VIEW", img: "quadra_edit_v2.jpg", caption: "Compact brushed-metal Edit view with 4-part mixer, dual envelopes, filter, tuning, shared FX, and draggable 3-band RTA POST EQ." },
+			{ tab: "Hairspray Synth", title: "HAIRSPRAY · v2.0.2 PERFORM / EDIT REDESIGN", img: "bleep_216_synth.jpg", caption: "Redesigned compact Hairspray UI sharing Quadra's brushed-metal controls, per-oscillator pan, pulsing LFO, Perform/Edit toggle, and RTA POST 3-band EQ." },
 			{ tab: "Sound Library", title: "QUADRA · SOUND LIBRARY DOWNLOADS", img: "quadra_downloads_v2.jpg", caption: "One-click background downloads of Fanfare's free commercial-safe sound packs plus community SoundFont collections." },
 			{ tab: "Stage Setups", title: "STAGE SETUPS · MIDI ROLES & ASIO ROUTING", img: "stage_setups_v2.jpg", caption: "Map up to 31 MIDI keyboards and controllers to logical roles with Live MIDI Monitor, per-device conditioning, and ASIO/CoreAudio routing capture." },
-			{ tab: "Channel Strip DSP", title: "CHANNEL STRIP DSP · 4 AUX SENDS", img: "channel_strip_dsp.png", caption: "Noise gate, 10-band Curve-Link EQ, compressor, stereo/tape delay, LushReverb, musette detuner, convolution IR loader, and per-strip IEM trim." },
+			{ tab: "Channel Strip DSP", title: "CHANNEL STRIP DSP · 4 AUX SENDS & RTA POST EQ", img: "channel_strip_dsp.png", caption: "Noise gate, 10-band Curve-Link EQ with live RTA POST FFT spectrum, compressor, stereo/tape delay, LushReverb, musette detuner, convolution IR loader, and per-strip IEM trim." },
 			{ tab: "MIDI FX", title: "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER", img: "midi_effects_panel.png", caption: "Per-strip Transpose, Arpeggiator, Octaver, Scale Harmony & Chord Trigger with live keyboard recording, Ripchord .rpc import, and 2D velocity curve." },
 			{ tab: "CC Manager", title: "CC ASSIGNMENT MANAGER · 78 TEMPLATES", img: "cc_assignment_manager.png", caption: "Global Controller Profiles, B3 drawbar inversion, latch/toggle mode, Quick Learn, and A/B instrument swapping." },
 			{ tab: "Break DJ Player", title: "DUAL-DECK DJ & BREAK MUSIC PLAYER", img: "break_music_player.png", caption: "In-RAM dual-deck break player with Broadcast Auto-Leveler, Auto-DJ & Beat-Sync crossfades, Smart Arrange, and cue trimming." },
@@ -1651,14 +1757,20 @@
 
 		const tabsEl = document.getElementById("gallery-tabs");
 		function selectGallery(i) {
+			currentGalleryIdx = i;
 			const g = galleryItems[i];
-			tabsEl.querySelectorAll(".g-tab").forEach((b, idx) => b.classList.toggle("active", idx === i));
+			const langPack = siteI18nCache && currentLang !== "en" ? siteI18nCache[currentLang] : null;
+			const locG = langPack && langPack.gallery && langPack.gallery.items && langPack.gallery.items[i];
+			tabsEl.querySelectorAll(".g-tab").forEach((b, idx) => {
+				b.classList.toggle("active", idx === i);
+				const li = langPack && langPack.gallery && langPack.gallery.items && langPack.gallery.items[idx];
+				b.textContent = (li && li.tab) ? li.tab : galleryItems[idx].tab;
+			});
 			document.getElementById("gallery-bar-title").textContent = g.title;
 			const img = document.getElementById("gallery-img");
-			img.src = g.img;
-			img.alt = g.tab;
-			img.dataset.lightbox = g.img;
-			document.getElementById("gallery-caption").textContent = g.caption;
+			setImgWithFallback(img, g.img, currentLang);
+			img.alt = (locG && locG.tab) ? locG.tab : g.tab;
+			document.getElementById("gallery-caption").textContent = (locG && locG.caption) ? locG.caption : g.caption;
 		}
 		galleryItems.forEach((g, i) => {
 			const b = document.createElement("button");
@@ -1668,7 +1780,105 @@
 			b.addEventListener("click", () => selectGallery(i));
 			tabsEl.appendChild(b);
 		});
+
+		// Preserve English originals so switching back to "en" restores cleanly
+		const origText = new Map();
+		const origHtml = new Map();
+		document.querySelectorAll("[data-i18n]").forEach((el) => {
+			origText.set(el, el.textContent);
+		});
+		document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+			origHtml.set(el, el.innerHTML);
+		});
+
+		function updateLinksForLang(lang) {
+			const manualHref = COMPLETE_MANUAL_LANGS.has(lang) ? "manual-" + lang + ".html" : "manual.html";
+			document.querySelectorAll("[data-manual-link]").forEach((a) => {
+				a.setAttribute("href", manualHref);
+			});
+			const genieHref = lang && lang !== "en" ? "help.html?lang=" + encodeURIComponent(lang) : "help.html";
+			document.querySelectorAll("[data-genie-link]").forEach((a) => {
+				a.setAttribute("href", genieHref);
+			});
+		}
+
+		function applySiteLanguage(lang, pack) {
+			currentLang = lang;
+			document.documentElement.lang = lang;
+			const select = document.getElementById("site-lang");
+			if (select && select.value !== lang) select.value = lang;
+
+			document.querySelectorAll("[data-i18n]").forEach((el) => {
+				if (lang === "en" || !pack) {
+					el.textContent = origText.get(el);
+				} else {
+					const val = getNested(pack, el.dataset.i18n);
+					el.textContent = (typeof val === "string" && val.length > 0) ? val : origText.get(el);
+				}
+			});
+			document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+				if (lang === "en" || !pack) {
+					el.innerHTML = origHtml.get(el);
+				} else {
+					const val = getNested(pack, el.dataset.i18nHtml);
+					el.innerHTML = (typeof val === "string" && val.length > 0) ? val : origHtml.get(el);
+				}
+			});
+
+			document.querySelectorAll("img[data-base-img]").forEach((imgEl) => {
+				setImgWithFallback(imgEl, imgEl.dataset.baseImg, lang);
+			});
+
+			updateLinksForLang(lang);
+			renderInstrument(currentInstIdx);
+			selectGallery(currentGalleryIdx);
+		}
+
+		async function loadAndApplyLang(lang) {
+			if (!lang || lang === "en") {
+				applySiteLanguage("en", null);
+				return;
+			}
+			try {
+				if (!siteI18nCache) {
+					const res = await fetch("site-i18n.json");
+					if (!res.ok) throw new Error("HTTP " + res.status);
+					siteI18nCache = await res.json();
+				}
+				const pack = siteI18nCache[lang];
+				if (pack) applySiteLanguage(lang, pack);
+				else applySiteLanguage("en", null);
+			} catch (err) {
+				applySiteLanguage("en", null);
+			}
+		}
+
+		function resolveInitialLang() {
+			const supported = new Set(Array.from(document.querySelectorAll("#site-lang option")).map((o) => o.value));
+			const params = new URLSearchParams(window.location.search);
+			const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+			if (qLang && supported.has(qLang)) return qLang;
+			try {
+				const saved = localStorage.getItem("fanfare_site_lang");
+				if (saved && supported.has(saved)) return saved;
+			} catch (_) {}
+			const navLang = (navigator.language || "").toLowerCase().slice(0, 2);
+			if (navLang && supported.has(navLang)) return navLang;
+			return "en";
+		}
+
+		const langSelect = document.getElementById("site-lang");
+		if (langSelect) {
+			langSelect.addEventListener("change", () => {
+				const next = langSelect.value;
+				try { localStorage.setItem("fanfare_site_lang", next); } catch (_) {}
+				loadAndApplyLang(next);
+			});
+		}
+
+		renderInstrument(0);
 		selectGallery(0);
+		loadAndApplyLang(resolveInitialLang());
 
 		// Lightbox
 		const lb = document.getElementById("lightbox");

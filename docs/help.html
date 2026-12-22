@@ -168,19 +168,33 @@
       </div>
       <nav class="nav-links">
         <select id="langSelect" class="lang-select" aria-label="Response language">
-          <option value="auto">Language: Auto</option>
-          <option value="English">English</option>
-          <option value="Spanish">Español</option>
-          <option value="French">Français</option>
-          <option value="German">Deutsch</option>
-          <option value="Japanese">日本語</option>
-          <option value="Korean">한국어</option>
-          <option value="Mandarin Chinese">中文</option>
-          <option value="Portuguese">Português</option>
-          <option value="Italian">Italiano</option>
+          <option value="auto" data-code="en">Language: Auto</option>
+          <option value="English" data-code="en">English</option>
+          <option value="German" data-code="de">Deutsch</option>
+          <option value="Greek" data-code="el">Ελληνικά</option>
+          <option value="Spanish" data-code="es">Español</option>
+          <option value="French" data-code="fr">Français</option>
+          <option value="Hindi" data-code="hi">हिन्दी</option>
+          <option value="Hungarian" data-code="hu">Magyar</option>
+          <option value="Indonesian" data-code="id">Bahasa Indonesia</option>
+          <option value="Italian" data-code="it">Italiano</option>
+          <option value="Japanese" data-code="ja">日本語</option>
+          <option value="Korean" data-code="ko">한국어</option>
+          <option value="Malay" data-code="ms">Bahasa Melayu</option>
+          <option value="Dutch" data-code="nl">Nederlands</option>
+          <option value="Punjabi" data-code="pa">ਪੰਜਾਬੀ</option>
+          <option value="Polish" data-code="pl">Polski</option>
+          <option value="Portuguese" data-code="pt">Português</option>
+          <option value="Russian" data-code="ru">Русский</option>
+          <option value="Thai" data-code="th">ไทย</option>
+          <option value="Filipino" data-code="tl">Filipino</option>
+          <option value="Turkish" data-code="tr">Türkçe</option>
+          <option value="Ukrainian" data-code="uk">Українська</option>
+          <option value="Vietnamese" data-code="vi">Tiếng Việt</option>
+          <option value="Mandarin Chinese" data-code="zh">简体中文</option>
         </select>
-        <a href="manual.html">Full Manual</a>
-        <a href="index.html">Home</a>
+        <a id="manualLink" href="manual.html">Full Manual</a>
+        <a id="homeLink" href="index.html">Home</a>
         <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discussions</a>
       </nav>
     </header>
@@ -204,7 +218,7 @@
         <button id="sendBtn" type="submit" class="send-btn">Ask</button>
       </form>
       <div class="composer-foot">
-        <span id="statusText">Grounded in Fanfare v2.0.1 Stage Survival Manual</span>
+        <span id="statusText">Grounded in Fanfare v2.0.2 Stage Survival Manual (22 Languages)</span>
         <span id="charCount">0 / 500</span>
       </div>
     </footer>
@@ -230,12 +244,35 @@
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
+    const COMPLETE_MANUAL_LANGS = new Set(["de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
+    const manualLinkEl = document.getElementById("manualLink");
+    const homeLinkEl = document.getElementById("homeLink");
+
+    function updateNavLinksForLang() {
+      const opt = langSelect.options[langSelect.selectedIndex];
+      const code = (opt && opt.dataset.code) ? opt.dataset.code : "en";
+      if (manualLinkEl) {
+        manualLinkEl.href = COMPLETE_MANUAL_LANGS.has(code) ? `manual-${code}.html` : "manual.html";
+      }
+      if (homeLinkEl) {
+        homeLinkEl.href = (langSelect.value !== "auto" && code !== "en") ? `index.html?lang=${code}` : "index.html";
+      }
+    }
+
+    const urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().trim();
+    const matchedUrlOpt = urlLang
+      ? Array.from(langSelect.options).find((o) => o.dataset.code === urlLang && o.value !== "auto")
+      : null;
     const savedLang = localStorage.getItem("fanfare_genie_lang");
-    if (savedLang && Array.from(langSelect.options).some((o) => o.value === savedLang)) {
+    if (matchedUrlOpt) {
+      langSelect.value = matchedUrlOpt.value;
+    } else if (savedLang && Array.from(langSelect.options).some((o) => o.value === savedLang)) {
       langSelect.value = savedLang;
     }
+    updateNavLinksForLang();
     langSelect.addEventListener("change", () => {
       localStorage.setItem("fanfare_genie_lang", langSelect.value);
+      updateNavLinksForLang();
     });
 
     const history = [];
@@ -372,7 +409,7 @@
         }
         renderAnswerWithSuggestion(pending.querySelector(".msg-body"), data.answer);
         history.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
-        statusText.textContent = "Grounded in Fanfare v2.0.1 Stage Survival Manual";
+        statusText.textContent = "Grounded in Fanfare v2.0.2 Stage Survival Manual (22 Languages)";
       } catch (err) {
         pending.classList.add("error");
         pending.querySelector(".msg-role").textContent = "Notice";

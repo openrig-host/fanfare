@@ -1,0 +1,1338 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="fr">
+	<head>
+		<title> Fanfare : Manuel de survie sur scène (hôte Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Manuel utilisateur et guide de survie sur scène de Fanfare pour Windows &amp; macOS. Workstation Quadra 4 parties intégrée avec Sound Library 2-pack commerciale (35 presets inclus), Stage Setups avec aliasing matériel &amp; routage ASIO, Scale Harmony &amp; Chord Trigger (import .rpc), orgue Fanfare B3 à 91 roues phoniques + double Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 retours Aux, et hotplug USB à l&#x27;épreuve des bassistes." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content=" Fanfare : Manuel de survie sur scène (hôte Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU)" />
+		<meta property="og:description" content="Le manuel utilisateur et guide de survie sur scène de Fanfare pour Windows : 27 chapitres couvrant l&#x27;orgue Fanfare B3, le synthé analogique/wavetable BLEEP-216, CoplanDX FM, le Rig Doctor et l&#x27;optimisation du moteur." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>Le manuel de survie sur scène Windows &amp; macOS</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Filtrer les sujets (ex. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html" selected>Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Workflow par briques</a></li>
+						<li><a href="#quick-start">2. Démarrage rapide : du son en dix minutes</a></li>
+						<li><a href="#no-sound">3. La checklist d&#x27;urgence « plus de son »</a></li>
+						<li><a href="#main-mixer">4. Console principale &amp; STOP</a></li>
+						<li><a href="#usb-hotplug">5. Hotplug USB</a></li>
+						<li><a href="#strips">6. Tranches, trim FOH &amp; IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. DSP de tranche, LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. Pedalboard FX 12 pédales</a></li>
+						<li><a href="#musette">8. Musette accordéon</a></li>
+						<li><a href="#note-range">9. Plages de notes &amp; splits</a></li>
+						<li><a href="#cc-assignments">10. CC &amp; tirettes B3</a></li>
+						<li><a href="#midi-effects">11. Transpose, arp &amp; accords/harmonie</a></li>
+						<li><a href="#sampler">12. Sampler 8 pads</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray analogique + wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; rig 1984</a></li>
+						<li><a href="#b3-organ">12d. Orgue Fanfare B3</a></li>
+						<li><a href="#hotelbar-ep">12e. Piano électrique HotelBar</a></li>
+						<li><a href="#quadra">12f. Workstation Quadra</a></li>
+						<li><a href="#break-music">13. Cabine DJ (tranche Break DJ)</a></li>
+						<li><a href="#song-builder">14. Le Song Builder</a></li>
+						<li><a href="#scenes">15. Scènes (snapshots)</a></li>
+						<li><a href="#stage-queue">16. File d&#x27;attente de scène &amp; préchargement</a></li>
+						<li><a href="#setlists">17. Setlists &amp; bibliothèque</a></li>
+						<li><a href="#gig-notepad">18. Bloc-notes de concert &amp; accords</a></li>
+						<li><a href="#web-remote">19. HUD tablette &amp; hotspot</a></li>
+						<li><a href="#settings">20. Paramètres &amp; routage</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups &amp; alias matériel</a></li>
+						<li><a href="#engine-tuning">21. Optimisation moteur &amp; CPU</a></li>
+						<li><a href="#resource-inspector">22. Inspecteur de ressources</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (réparation de setup)</a></li>
+						<li><a href="#community">24. Feedback &amp; roll-your-own</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Manuel de Survie sur Scène</h1>
+							<p>Tout ce que Fanfare sait faire, du branchement au dernier rappel. Disponible en 22 langues d’interface avec manuels traduits et <a href="help.html">Stage Genie</a>. Si rien ne sonne, sautez à la <a href="#no-sound">Check-list d’Urgence</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Commencer Ici <span class="arrow">&rarr;</span></h3><p>Briques de base, premier son en dix minutes et check-list d’urgence.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>La Console <span class="arrow">&rarr;</span></h3><p>Faders généraux, bus FOH &amp; IEM, enregistreur WAV/FLAC/MP3, Panic et USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Tranches &amp; DSP <span class="arrow">&rarr;</span></h3><p>Chaînes 4 slots, EQ Curve-Link &amp; <code>RTA POST</code>, pedalboard 12 pédales (NAM), IRs, musette et splits.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CCs <span class="arrow">&rarr;</span></h3><p>78 profils CC, tirettes B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp et octaveur.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Instruments &amp; Breaks <span class="arrow">&rarr;</span></h3><p>Quadra 4 parties, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler et break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Construire &amp; Jouer <span class="arrow">&rarr;</span></h3><p>Song Builder, Scènes (<code>1&ndash;9</code>), Next-Up, Setlists, partitions PDF tablette et Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Remote <span class="arrow">&rarr;</span></h3><p>Rôles MIDI logiques (31 appareils), routage ASIO, Tablet Stage HUD et Inspecteur.</p></a>
+								<a class="manual-card" href="#settings"><h3>Langues &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 langues UI à chaud, manuels HTML localisés, thèmes et assistant Stage Genie.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Moteur <span class="arrow">&rarr;</span></h3><p>Réparation de configs, réglage CPU hybride, garde thermique et open source.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/fr/fanfare_v1_82_console.jpg" alt="Console live Studio Fanfare" /><span class="img-caption">La console de scène complète : 24 tranches, section FOH/IEM et barre de setlist permanente.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Bienvenue dans Fanfare. Pas de panique.</h2>
+										<p>1. Le workflow par briques : Tranches &rarr; Morceaux &rarr; Scènes &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Pourquoi Fanfare existe</span><br />
+										Fanfare a été créé à l'origine pour un public d'une seule personne : son auteur, construit directement autour de ses concerts dans des groupes folk-rock et de reprises de l'Est du Canada. Son vieux hôte VST Windows de confiance, <strong>Brainspawn Forte</strong>, a été abandonné il y a près de dix ans, et il était bien trop radin pour acheter un Mac juste pour faire tourner Apple MainStage. Alors il a construit Fanfare pour combler le vide.
+									</blockquote>
+									<p>Si tu as cliqué sur un bouton <code>Aide</code> (ou <code>Aide &rarr; Manuel d'utilisation...</code>) pendant le soundcheck parce que rien ne sort et que le batteur compte déjà les mesures, respire un coup. Le chapitre qu'il te faut vraiment est <a href="#no-sound">La checklist d'urgence « plus de son »</a> (chapitre 3). Fanfare a été construit pour un seul boulot : amener les claviéristes au bout d'un concert live sans un seul dropout, note coincée ou changement de morceau raté. Pas de câbles de patch virtuels, et pas de graphes de nœuds en spaghetti qui exigent un diplôme d'ingénieur électricien à 23 h 30 dans un bar sombre.</p>
+									<p>La plupart des hôtes de plugins t'obligent à reconstruire tout ton univers à partir de zéro pour chaque morceau, ou à entasser 60 plugins dans un seul fichier gigantesque jusqu'à ce que ton portable sente le grille-pain. Fanfare utilise une hiérarchie stricte à quatre niveaux où tu construis tes instruments favoris une seule fois et les encliquètes ensemble comme des briques LEGO :</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 1 : Tranche (<code>.orstrip</code>)</h4>
+											<p><strong>La brique.</strong> Une tranche de canal unique avec jusqu'à 3 plugins VST3 empilés, EQ 10 bandes, compresseur, delay stéréo/ping-pong/bande, trim IEM par tranche, split de notes et mappings MIDI CC (comme tes tirettes du B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 2 : Morceau (<code>.json</code>)</h4>
+											<p><strong>L'arrangement.</strong> Un rack de mixeur complet de 24 tranches assemblé pour un morceau précis, plus les effets Master FOH/IEM et les grilles d'accords propres au morceau.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 3 : Scène</h4>
+											<p><strong>Le snapshot.</strong> Des snapshots instantanés à latence zéro <em>à l'intérieur</em> d'un morceau qui basculent les mutes de tranches, les niveaux de faders, les plages de notes et les arpégiateurs entre Couplet, Refrain et Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 4 : Setlist (<code>.orset</code>)</h4>
+											<p><strong>Le show.</strong> Ta liste ordonnée de morceaux pour le concert de ce soir, avec préchargement automatique en arrière-plan du morceau suivant pendant que tu joues le courant.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Pourquoi construire les briques d'abord ?</strong> Suppose que tu passes ton mardi après-midi à régler la tranche Hammond B3 + Leslie ultime, avec les neuf tirettes mappées sur les sliders de ton contrôleur, la pédale d'expression sur CC 11, et un filtre passe-haut pour ne pas marcher sur les fréquences du bassiste. Sauve cette tranche une fois sous <code>Dirty B3.orstrip</code>.<br /><br />
+										Maintenant, quand ton groupe ajoute trois nouveaux tubes classic rock le vendredi après-midi, tu ne remappes pas un seul bouton. Tu ouvres <strong>CRÉER MORCEAU</strong>, tu coches la case à côté de <code>Dirty B3</code>, tu coches <code>70s Rhodes</code>, tu coches <code>Oberheim Brass</code>, tu tapes le titre du morceau, et tu appuies sur <strong>CRÉER &amp; CHARGER MORCEAU</strong>. Tu es prêt pour le concert en douze secondes.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Démarrage rapide : du téléchargement au premier son en dix minutes</h3>
+									<p>Tout le reste de ce manuel suppose que tu as un rig qui fonctionne. Voici comment en obtenir un en gros le temps de faire couler un café. Fais ça à la table de la cuisine, pas au soundcheck.</p>
+									<ol>
+										<li><strong>Branche le bloc d'alimentation.</strong> Oui, en premier. Les portables sur batterie font des choses innommables aux horloges audio et aux hubs USB, quoi que prétende n'importe quel écran de réglages (voir la Règle d'or de la scène au chapitre 21). Sous macOS, Fanfare prend aussi une assertion d'alimentation système pour empêcher App Nap et la mise en veille de l'affichage tant qu'il est ouvert.</li>
+										<li><strong>Lance Fanfare et configure l'audio et le MIDI.</strong> Au démarrage, l'<strong>Écran d'accueil</strong> affiche l'état en direct de tes pilotes audio/MIDI, les morceaux récents et des actions de configuration en un clic (rouvre-le à tout moment via <code>Aide &rarr; Écran d'accueil...</code>, ou décoche <em>Afficher au démarrage</em> une fois ton rig au point). <strong>Note macOS :</strong> au premier lancement, macOS peut demander l'<strong>autorisation du microphone</strong> (requise par CoreAudio pour les entrées d'interface audio / <code>Entrée retour</code>) - clique sur <strong>Autoriser</strong>, ou active <strong>Fanfare</strong> dans <em>Réglages Système &rarr; Confidentialité et sécurité &rarr; Microphone</em> et relance. Si Gatekeeper bloque un build GitHub non signé, <strong>clic droit sur <code>Fanfare.app</code> &rarr; Ouvrir</strong> (ou utilise <em>Confidentialité et sécurité &rarr; Ouvrir quand même</em>). Ensuite, ouvre <code>Rig &rarr; Paramètres audio et MIDI...</code> (ou clique sur l'icône engrenage en bas à gauche du rail), choisis ton pilote <strong>ASIO</strong> sous Windows (préfère-le à WASAPI) ou ton interface <strong>CoreAudio</strong> sous macOS, active les canaux de sortie sur lesquels tes enceintes ou ton rig IEM sont réellement branchés, règle la fréquence d'échantillonnage pour qu'elle corresponde au reste de ton matos (44.1 ou 48 kHz), et commence avec un buffer de 256 échantillons. Tu le réduiras plus tard, à la maison, en gardant un œil sur <code>XRUNS</code>. Courir après 64 échantillons pour la première fois au soundcheck, c'est comme ça qu'on fait connaissance avec le nouveau pédalier du guitariste.</li>
+										<li><strong>Active ton clavier MIDI</strong> dans la même fenêtre, puis ne coche que les canaux d'entrée que tu utilises vraiment. Certains contrôleurs exposent des canaux d'entrée supplémentaires qui renvoient des données fantaisistes, et ces données parasites font apparaître des pédales de sustain fantômes.</li>
+										<li><strong>Gère &amp; analyse tes plugins (VST3, VST2, CLAP, LV2 &amp; AU)</strong> via <code>Rig &rarr; Gestion des plugins...</code> ou <code>Rig &rarr; Analyser les plug-ins</code>. Dans le gestionnaire de plugins, tu peux ajouter des dossiers d'analyse perso en plus de ceux du système, chercher par nom/fabricant/chemin, activer ou désactiver chaque plugin pour que le superflu reste hors de ton sélecteur live, et relancer une analyse complète en arrière-plan à tout moment. Fanfare héberge les plugins <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> et <strong>LV2</strong> sur Windows &amp; macOS (plus <strong>AudioUnit / AU</strong> sur macOS) et remappe automatiquement les chemins VST3 Windows vers leurs équivalents macOS installés quand tu déplaces des morceaux d'une machine à l'autre. Depuis la <strong>v1.89</strong>, l'analyse des plugins tourne <strong>hors processus</strong> avec un timeout watchdog, et tout plugin qui plante au chargement est automatiquement <strong>mis en quarantaine</strong> et désactivé au lancement suivant, pour que ton rig démarre toujours sans risque.</li>
+										<li><strong>Construis ta première tranche.</strong> Clique sur <code>+</code> sur une tranche repliée pour la déplier, puis clique sur l'un des 4 slots de couche pour ouvrir le <strong>sélecteur de plugins avec recherche</strong> - tape pour filtrer aussitôt, bascule entre <code>Tout</code>, <code>Intégré</code> (<strong>Doo-B Orgue</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>) et <code>VST3 / LV2</code>, filtre par <strong>fabricant</strong>, clique sur <code>Browse .vst3...</code> pour charger un fichier plugin directement, ou clique sur <strong>Vider le slot</strong> (ou clic droit sur une couche &rarr; <em>Retirer / Vider la couche</em>) pour la décharger proprement. Les 4 synthés intégrés ont aussi dans leur en-tête un bouton <code>_</code> <strong>Réduire</strong> (qui les dock dans une barre compacte en bas) et un toggle <code>100% / 82% / 65%</code> <strong>Opacité</strong> pour garder un œil sur le mixeur.</li>
+										<li><strong>Clique sur le bouton <code>...</code> à côté de <code>CC</code> et <code>DYN</code> en bas de la tranche</strong> (ou clic droit sur la tranche) et choisis <strong><code>Sauver preset tranche...</code></strong> pour la stocker sous <code>My Piano.orstrip</code>. Elle atterrit dans ton dossier de presets de tranches (<code>%APPDATA%\Fanfare\strips</code> sous Windows, <code>~/Library/Fanfare/strips</code> sous macOS), et dès cet instant c'est une brique LEGO que le Song Builder peut encliqueter dans n'importe quel morceau, pour toujours.</li>
+										<li><strong>Répète jusqu'à avoir un piano, un orgue et un pad qui te plaisent.</strong> Ensuite ouvre <code>Fichier &rarr; Créer un morceau depuis des tranches...</code> (ou clique sur <code>Build Song</code> dans la barre latérale <code>File d'attente</code>), coche leurs cases, tape un nom de morceau, et appuie sur <code>CRÉER &amp; CHARGER MORCEAU</code>. Félicitations : te voilà joueur de deux claviers avec un seul clavier.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/fr/plugin_manager_v1_82.png" alt="Gestionnaire de plugins Fanfare - dossiers d&#x27;analyse VST3 et LV2 perso, recherche et toggles activer/désactiver" /><span class="img-caption">Plugin Manager : analysez vos dossiers, cherchez et activez vos plugins sans quitter le concert.</span></span>
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>La règle de la table de cuisine :</strong> chaque minute passée à construire et sauvegarder des tranches à la maison est une minute que tu ne passeras pas à le faire devant un batteur. Dix minutes de montage de rig à table le mardi t'achètent un montage de morceau en douze secondes au soundcheck du vendredi, et ça t'achète la bonne chaise.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. La checklist d'urgence « plus de son »</h3>
+									<p>Rien ne sort et le batteur compte les mesures. Parcours cette liste depuis le haut ; elle est classée par fréquence à laquelle chaque élément s'avère être le coupable, et le numéro un est gênamment courant.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Vérification</th>
+													<th>La solution</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>La tranche est-elle mutée ?</strong></td>
+													<td>Les morceaux se chargent avec toutes les tranches mutées par sécurité (pour que rien n'explose au chargement), et un changement de scène a pu la muter depuis. Réactive le son et passe à la suite.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Les faders sont-ils montés ?</strong></td>
+													<td>Fader <code>FOH</code> doré pour la salle, fader <code>IEM</code> cyan pour tes oreilles. Lis aussi le menu déroulant de routage en bas de la tranche : s'il affiche <code>Direct: Out 3+4</code> alors que tes enceintes sont sur les sorties 1+2, ton piano joue dans une salle vide.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Incompatibilité de canal MIDI.</strong></td>
+													<td>Ton clavier transmet sur un canal ; la tranche écoute sur un autre. Ouvre la fenêtre <code>CC</code> de la tranche et règle <code>MIDI Ch</code> sur <code>Omni</code> pour tester. Du son apparaît ? C'était le canal ; règle-le proprement ensuite.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Plage de notes repliée.</strong></td>
+													<td>Clique sur le bouton de plage de la tranche. Si la zone surlignée n'est qu'une minuscule fraction du clavier, appuie sur <code>RAZ</code> pour retrouver toute la plage.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Mauvais périphérique audio ou canaux.</strong></td>
+													<td>Ouvre <code>AUDIO SETTINGS</code> depuis l'icône engrenage : le bon pilote ASIO sélectionné, et les canaux de sortie de tes enceintes bien activés.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Le plugin ne s'est pas chargé (ou un morceau a planté).</strong></td>
+													<td>Regarde les slots de la tranche : un slot vide signifie que le plugin a échoué ou est absent. Lance <code>ANALYSER LES PLUG-INS</code> et recharge - ou clique sur <code>RIG DOCTOR...</code> dans le bandeau d'avertissement (ou <code>Outils &rarr; Rig doctor...</code>, <a href="#rig-doctor">chapitre 23</a>) pour isoler et réparer un patch cassé ou un plugin planté.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Appuie quand même sur <code>STOP</code>.</strong></td>
+													<td>Notes coincées, sustain bloqué, contrôleurs figés : une pression sur <code>STOP</code> (ou <code>P</code>) balaie les 16 canaux et te donne une table rase.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">La version 23 h 30</span><br />
+										<strong>Mute. Faders. Canal. Plage. Périphérique. Slot. STOP.</strong> Sept vérifications, trente secondes, et c'est pratiquement toujours l'une des trois premières. Si les sept sont clean, vérifie que les enceintes de sono sont allumées. C'est déjà arrivé à de meilleurs musiciens que toi.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Console principale, barre de menus &amp; shell Studio</h3>
+									<span class="image fit"><img src="screenshots/fr/fanfare_v1_82_console.jpg" alt="Console principale Fanfare avec tranches étroites lisibles, boutons E, VU-mètres et enregistreur WAV FOH" /><span class="img-caption">Section master : faders FOH et IEM, VU-mètres, Panic et enregistreur WAV.</span></span>
+									<p>L'espace de travail Studio de Fanfare encadre ta console de mixeur 24 tranches avec une fine <strong>barre de menus &amp; morceau</strong> en haut (incluant un popover métronome/count-in <strong><code>Clic</code></strong> réservé à l'IEM), une <strong>barre de setlist supérieure</strong> à préchargement automatique permanent juste au-dessus du rack, un <strong>ruban vertical</strong> repliable à gauche, un <strong>rail de snapshots</strong> fixe tout à droite, et un <strong>pied de télémétrie</strong> live avec un bouton <strong><code>Réinit. audio</code></strong> en un clic le long du bas :</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Contrôle</th>
+													<th>Ce qu'il fait</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Barre de menus supérieure (<code>Fichier</code> &middot; <code>Affichage</code> &middot; <code>Rig</code> &middot; <code>Outils</code> &middot; <code>Aide</code>)</strong></td>
+													<td>Donne un accès instantané à la gestion des morceaux &amp; de la file d'attente (<code>Fichier &rarr; Créer un morceau depuis des tranches...</code>, <code>Diagnostiquer et réparer (Rig Doctor)...</code>), <strong><code>Affichage &rarr; Thème</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), les toggles Largeur de tranche &amp; Stage Compact, <strong><code>Rig &rarr; Paramètres audio et MIDI...</code></strong> / <strong><code>Profil du contrôleur...</code></strong> / <strong><code>Réglage moteur et CPU...</code></strong>, <code>Outils</code> (<strong><code>Rig doctor...</code></strong>, Bloc-notes de concert, Inspecteur de ressources, Tablet Remote, Moniteur MIDI, et <code>Paramètres...</code>), et <code>Aide</code> (<code>F1</code> User Manual, Écran d'accueil, Démarrage rapide).</td>
+												</tr>
+												<tr>
+													<td><strong>Bouton Langue et <code>Fanfare Sounds</code></strong></td>
+													<td>Cliquez sur le bouton <strong>Language</strong> en haut pour basculer instantanément toute l'interface entre l'anglais et <strong>22 langues intégrées</strong> sans redémarrage (proposé au premier lancement). Le navigateur unifié <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) regroupe les cinq instruments internes avec protection des slots vides.</td>
+												</tr>
+												<tr>
+													<td><strong>Pilule <code>&lt; Nom du morceau &gt;</code> centrée, capsule <code>Next-Up</code> &amp; horloge de scène</strong></td>
+													<td>Affiche le morceau actif au centre avec les flèches pas précédent/suivant de la setlist (<code>&lt;</code> / <code>&gt;</code>), accompagné d'une capsule de préchargement <strong><code>Next-Up</code></strong> cliquable qui reflète la progression de construction de la setlist en arrière-plan et lance le morceau suivant en un clic, plus une horloge de scène en direct juste à côté de <code>STOP</code> pour ne jamais dépasser le couvre-feu. Quand <code>Affichage &rarr; Repartir à zéro pour ce morceau</code> est coché, charger ce morceau décharge d'abord tous les plugins précédents au lieu de réutiliser les instances de plugins correspondantes d'un morceau à l'autre.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Largeur de tranche</code> (menu <code>Affichage</code>)</strong></td>
+													<td><code>Stage compact</code> est par défaut sur <strong>OFF</strong> au chargement pour que les 24 tranches restent visibles (tandis que <code>Retour Aux 1</code> et <code>Retour Aux 2</code> démarrent repliées en fines colonnes de 28 px à droite ; clique sur <code>+</code> sur une tranche repliée pour la déplier). Quand tu passes <code>Affichage &rarr; Stage compact</code> sur <strong>MARCHE</strong>, les tranches mutées se replient en onglets de 28 px et toutes les tranches vides inutilisées se regroupent en une seule tuile <strong><code>+ Ajouter</code></strong> juste à côté de ta dernière tranche active. Choisis un preset <code>Affichage &rarr; Largeur de tranche</code> (ou fais rouler la molette sur les en-têtes de tranches / maintiens <code>Shift</code> + molette n'importe où pour panoramiquer en douceur sur les rigs larges).</td>
+												</tr>
+												<tr>
+													<td><strong>Ruban vertical gauche (rail d'outils)</strong></td>
+													<td>Un fin rail d'icônes le long du bord gauche : les cinq icônes du haut basculent le tiroir latéral entre <strong><code>Morceaux</code></strong> (et <code>Sets</code>), <strong><code>Tranches</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>File d'attente</code></strong> et <strong><code>Moniteur MIDI</code></strong> (reclique sur l'icône active pour replier le tiroir). Sous le séparateur, des lanceurs en un clic pour <strong>Bloc-notes de concert</strong>, <strong>Inspecteur de ressources</strong> et <strong>Tablet Remote</strong>, avec <strong>Démarrage rapide (<code>?</code>)</strong> et <strong>Paramètres (engrenage)</strong> ancrés en bas.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Passe au morceau suivant de ta setlist (ignoré pendant que tu tapes dans une zone de texte).</td>
+												</tr>
+												<tr>
+													<td><strong>Pied de page de télémétrie (<code>AUDIO</code> &middot; <code>Réinit. audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Barre d'état monospace interactive en direct le long du bord inférieur. Affiche ton pilote audio actif, la fréquence d'échantillonnage et la taille du buffer (clic pour ouvrir les paramètres audio et MIDI), suivis directement d'un bouton <strong><code>Réinit. audio</code></strong> en un clic qui ferme et rouvre proprement le pilote ASIO (~1 s, avec une stabilisation de 80&nbsp;ms du point de terminaison USB) si une interface USB laisse tomber silencieusement la sortie audio en plein concert tandis que le MIDI continue de circuler. <code>CPU</code> est le budget temps réel du callback audio (coloration ambre au-dessus de 70 % et rouge au-dessus de 90 %) : survole <code>CPU</code> pour la température du package CPU en direct et le pic de session (en &deg;C), ou clique sur <code>CPU</code> / <code>RAM</code> pour ouvrir l'inspecteur de ressources par tranche. <code>LAT</code> affiche la latence audio aller-retour à seuils de couleur (ou <code>RECONNECT...</code> si ton câble USB a été arraché). <code>XRUNS</code> affiche <code>gap/stall</code> : clique sur <code>XRUNS</code> à tout moment pour remettre le compteur à zéro et ouvrir le journal des glitchs horodaté.</td>
+												</tr>
+												<tr>
+													<td><strong>Badge de garde thermique &amp; limitation</strong></td>
+													<td>Reste complètement caché quand ton portable est en forme. Si les projecteurs de scène chauds, les ouïes du dessous bloquées ou un adaptateur d'alimentation USB-C de faible puissance amènent Windows ou le firmware de la carte mère à brider les fréquences CPU sous la fréquence de base (ou à déclencher la limitation thermique PROCHOT), un badge d'avertissement ambre/rouge apparaît dans le pied de télémétrie à côté de <code>XRUNS</code> (et sur le HUD de scène tablette). Clique dessus pour voir les MHz effectifs en direct, la température du package, la raison exacte de la limitation et une checklist rapide de refroidissement de scène.</td>
+												</tr>
+												<tr>
+													<td><strong>Vérification de version milestone (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Tourne une fois au démarrage sur un thread d'arrière-plan de priorité minimale (après une stabilisation de 2 secondes pour que l'init ASIO n'ait aucune concurrence, avec un timeout strict de 3 secondes qui échoue silencieusement hors ligne ou sur le Wi-Fi hotspot de scène). Il n'affiche jamais de popups et ignore volontairement les correctifs mineurs, faisant apparaître une discrète pilule <code>UPDATE vX.Y</code> à côté de l'horloge de scène du haut (plus <code>Aide &rarr; Get the new release...</code>) uniquement quand une nouvelle release milestone majeure ou mineure est publiée sur GitHub.</td>
+												</tr>
+												<tr>
+													<td><strong><code>STOP</code> (bouton rouge en haut à droite, ou touche <code>P</code>)</strong></td>
+													<td>Le bouton d'urgence de scène. Envoie les MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers) et CC 64 (relâchement de la pédale de sustain) sur les 16 canaux MIDI, y compris les synthés matériel MIDI-OUT externes, et vide tous les buffers audio. Le relâchement du sustain mérite qu'on s'y attarde : un câble de pédale à moitié débranché de son jack est la cause la plus fréquente du « pourquoi cette note SONNE-t-elle ENCORE » en clavier live.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Le do aigu coincé dans la ballade :</strong> Tu joues une ballade où l'on entendrait une mouche. Quelqu'un trébuche sur un câble de pédale de sustain, ou un module de synthé vintage décide que les messages MIDI Note-Off ne sont qu'une simple suggestion polie. Appuie sur l'énorme bouton rouge <code>STOP</code> (ou tape <code>P</code> sur le clavier de ton portable). Même si tu as filtré les contrôleurs MIDI sur cette tranche, Fanfare contourne le filtre CC spécialement pour les messages Panic afin que chaque VST interne et chaque module de rack matériel externe se taise aussitôt.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Hotplug USB à l'épreuve de la scène &amp; auto-récupération</h3>
+<p>Dans la plupart des DAW Windows, si un contrôleur MIDI USB ou une interface audio ASIO USB perd la connexion ne serait-ce qu'une demi-seconde, tu es récompensé par un écran figé, un port MIDI mort qui refuse de se reconnecter tant que tu n'as pas redémarré l'appli, ou une terrible décharge de bruit blanc à pleine échelle.</p>
+									<p> Fanfare surveille en continu tes ports MIDI USB et ton flux audio ASIO/WASAPI :</p>
+									<ul>
+										<li><strong>Ré-association MIDI USB automatique :</strong> chaque seconde, Fanfare vérifie les claviers MIDI USB nouvellement connectés ou redémarrés électriquement. Si un clavier décroche, Fanfare déclenche un <code>STOP</code> automatique pour éviter les notes coincées ; dès que tu le rebranches, Fanfare ferme l'ancien handle Windows et rouvre le port à chaud.</li>
+										<li><strong>Récupération audio ASIO automatique :</strong> si ton interface audio disparaît ou si ses callbacks matériel se bloquent plus de 1.5 seconde, Fanfare passe en mode récupération (affichant <code>LAT: RECONNECT...</code> dans la barre du haut) et réinitialise automatiquement ton pilote ASIO exact, ta fréquence d'échantillonnage, ta taille de buffer et ton routage de canaux dès que le bus USB se stabilise.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>L'incident du bassiste :</strong> quand ton bassiste arrache accidentellement ton câble USB de l'ordinateur en plein morceau, ne touche pas à la souris. Ne redémarre pas Fanfare. N'ouvre même pas les réglages audio. Remets juste le câble USB, compte jusqu'à trois, retourne jouer, et souris à ton bassiste. Probablement la mise à jour la plus importante de l'histoire de Fanfare.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. Tranches de canal, bus FOH/IEM &amp; trim IEM par tranche</h3>
+									<p><span class="image right"><img src="screenshots/fr/vu_meters_detail.png" alt="Faders FOH et IEM jumelés et VU-mètres" /><span class="img-caption">Doubles faders FOH/IEM avec VU-mètres - les deux repères que vous surveillez toute la soirée.</span></span>Fanfare démarre clean et s'adapte à ton morceau grâce aux <strong>tranches séquentielles dynamiques</strong> (jusqu'à 24 tranches de canal principales, plus 2 tranches de retour Aux ancrées à côté de la section Master) :</p>
+									<ul>
+										<li><strong>Tranche 1 (Entrée retour) :</strong> tranche de monitoring d'entrée audio live dédiée, ancrée à l'extrémité droite des tranches principales (étiquetée <code>M</code> sur la règle de tranches). Accepte les <strong>paires stéréo</strong> (ex. <code>In 1+2 (Stereo)</code>) et les entrées <strong>mono</strong>, avec des boutons de bus <code>FOH</code> et <code>IEM</code> indépendants en bas.</li>
+										<li><strong>Tranches d'instruments dynamiques (<code>+</code> &amp; <code>QUADRA</code>) :</strong> clique sur <code>+</code> dans la barre d'outils de tranches pour ajouter des tranches séquentiellement à mesure que ton arrangement grandit, ou clique sur le bouton de tranche <strong><code>QUADRA</code></strong> dédié pour insérer en un clic une tranche workstation Quadra SF2/SFZ pré-configurée. Chaque tranche héberge une <strong>chaîne de plugins verticale à 4 slots</strong>, avec chaque slot en série ou en <strong>Mix FX parallèle (PAR)</strong> (clic droit sur le slot &rarr; <code>Mix FX parallèle</code>, marqué d'un badge <code>P</code>), OU en transmettant le MIDI filtré/transposé vers un synthé matériel externe.</li>
+										<li><strong>Tranche DJ Booth (<code>MP3</code>) :</strong> lecteur dédié de break music double platine et de backing tracks.</li>
+									</ul>
+									<p>Chaque tranche alimente l'architecture de scène à double bus de Fanfare avec un contrôle indépendant de la façade (Front of House) et de ton monitoring personnel :</p>
+									<ul>
+										<li><strong>Fader principal de tranche &amp; VU-mètres micro-LED 48 segments :</strong> contrôle le niveau live de la tranche, envoyant proportionnellement vers les deux bus tout en affichant un metering stéréo fluide à <strong>micro-LED arrondies 48 segments</strong> (rafraîchissement <code>40 Hz</code> avec lissage sub-segment) juste à côté de la piste du fader.</li>
+										<li><strong>Boutons de bus <code>FOH</code> (doré) &amp; <code>IEM</code> (cyan) :</strong> assigne ou retire indépendamment n'importe quelle tranche du mix Front of House et de ton mix de monitoring intra-auriculaire personnel (ex. garder un clic ou une référence vocale en <code>IEM</code> seulement, ou router la break music en <code>FOH</code> seulement).</li>
+										<li><strong><code>IEM TRIM</code> par tranche (dans <code>DYN</code>) :</strong> besoin d'une tranche plus forte ou plus faible dans tes oreilles que dans la salle ? Ouvre <code>DYN</code> sur cette tranche et tourne le bouton cyan <strong><code>IEM TRIM</code></strong> de <code>OFF</code> (<code>-inf</code>) à <code>+6.0 dB</code> par rapport au fader IEM de la tranche (double-clic pour revenir à <code>0.0 dB</code>). Quand un offset de trim est actif, le bouton cyan de la tranche affiche un badge de console live directement sur le mixeur (comme <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> ou <code>IEM OFF</code>).</li>
+										<li><strong>Faders Master <code>FOH</code> &amp; Master <code>IEM</code> (dock droit) :</strong> faders master pleine course associés à des <strong>VU-mètres analogiques rétroéclairés chaud style Quadra</strong>, des <strong>VU-mètres micro-LED arrondis 48 segments</strong> assortis, et des chaînes Master VST/AU indépendantes à 4 slots pour la façade et tes oreilles.</li>
+										<li><strong>Enregistreur WAV de la sortie principale FOH intégré (<code>ENR</code> &amp; <code>WAV</code>) :</strong> ancré tout en bas de la section Master. Clique sur <strong><code>ENR</code></strong> pour commencer à capturer ta sortie <strong>Master FOH</strong> live directement dans un fichier <strong>WAV stéréo 24 bits</strong> sans lock, hors du thread audio (le bouton s'illumine en rouge avec un timer écoulé live). Clique sur <strong><code>WAV</code></strong> pour ouvrir le <strong>gestionnaire de prises &amp; lecteur d'audition</strong> intégré : nomme les prises avant l'enregistrement, choisis ton dossier d'enregistrements (par défaut <code>~/Library/Fanfare/recordings</code> sur macOS ou <code>%APPDATA%\Fanfare\recordings</code> sous Windows), écoute n'importe quel enregistrement ou WAV externe directement via FOH &amp; IEM avec Play/Pause/Stop/Scrub, ou Renomme, Enregistre sous, Supprime et Révèle dans le Finder/Explorer.</li>
+										<li><strong>Sélecteur de routage de sortie :</strong> route n'importe quelle tranche vers <code>Main FOH/IEM</code>, directement vers des paires matériel (<code>Direct: Out 1+2</code> jusqu'à <code>7+8</code> ou mono <code>Out 1..8</code>), ou en <strong>sous-groupe vers une tranche</strong> (router l'audio dans une tranche de numéro supérieur pour qu'une tranche serve de bus de submix).</li>
+										<li><strong>Rangée d'actions de tranche <code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> (ou clic droit sur la tranche) :</strong> donne un accès immédiat en un clic aux mappings CC, au DSP de tranche et à l'appel des splits clavier/plages de notes, tandis que le menu popup <code>...</code> regroupe le reste : outils de performance (<code>Quadra Workstation...</code>, <code>Effets MIDI (Arp / Harmoniseur)...</code>, <code>Sampler 8 pads...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) et utilitaires de tranche (<code>Sauver preset tranche...</code>, <code>Charger preset tranche...</code>, <code>Renommer tranche...</code>, <code>Couleur tranche...</code>). Rien ne se cache silencieusement : le bouton <code>KEY</code> s'illumine en ambre quand la tranche est limitée en plage ou transposée, et <code>...</code> s'illumine en ambre quand l'un de ses outils est actif sur la tranche.</li>
+										<li><strong>Toggle de cible de fader <code>LES 2</code> / <code>FOH</code> / <code>IEM</code> :</strong> un bouton compact à 3 états juste au-dessus de chaque fader de tranche permet de choisir si le grand fader bouge <code>LES 2</code> FOH et IEM ensemble, <code>FOH</code> seulement, ou <code>IEM</code> seulement - un contrôle de niveau FOH vs. IEM indépendant et instantané sur n'importe quelle tranche, sans second fader.</li>
+										<li><strong>Disposition des tranches Studio, <code>LAYERS &middot; 1&ndash;4</code> intégré &amp; expansion au focus :</strong> chaque tranche Studio dispose de 4 slots de couche alignés (gardant le niveau de chaque fader de tranche et le repère d'unité <code>0 dB</code> sur tout le mixeur), un badge de résumé en haut, des puces de routage <code>IN</code> / <code>OUT</code> cliquables (avec options d'entrée matériel en paire stéréo et mono), une plaque nominative avec badge de focus au numéro de tranche cliquable, un tiroir <strong>Channel Setup</strong> à engrenage (<code>&#9881;</code>) (Source, cible de sortie, niveau par couche, activation, et canal MIDI <code>Tranche</code> ou <code>1&ndash;16</code>), et une barre de plage de touches 0&ndash;127 live qui flashe sur les notes MIDI entrantes. Cliquer sur un numéro de tranche ou une couche élargit la tranche et révèle en ligne <code>TRIM</code>, des poignées de plage de touches basse/haute déplaçables, le popup de split/apprentissage <code>Keyboard...</code>, <code>Change...</code> / <code>Charger...</code>, et <code>Edit L&lt;N&gt; GUI</code>.</li>
+										<li><strong>Règle de tranches &amp; navigation clavier :</strong> une règle numérotée le long du bas du rack surligne les tranches visibles et la tranche focalisée (clique sur un numéro pour la focaliser et faire défiler). Utilise <code>&larr;</code>/<code>&rarr;</code> pour faire défiler le focus de tranche, <code>&uarr;</code>/<code>&darr;</code> pour sélectionner les couches <code>1&ndash;4</code>, <code>E</code> pour ouvrir l'éditeur de la couche sélectionnée, <code>M</code> pour muter/réactiver la tranche focalisée, <code>S</code> pour solo/dé-solo, et <code>Escape</code> pour effacer le focus.</li>
+										<li><strong>Solo par tranche :</strong> clique sur <code>S</code> à côté de <code>MUTE</code> sur n'importe quelle tranche (empilé au-dessus de <code>M</code> sur une tranche repliée) pour faire taire toutes les autres tranches pendant que tu écoutes celle-là ; reclique pour relâcher. Plusieurs tranches peuvent être en solo en même temps. Mettre en solo une tranche à laquelle d'autres sont sous-groupées laisse passer tout le groupe, et mettre un membre en solo garde son groupe audible. Chaque tranche continue de tourner pendant le solo, donc le relâcher est instantané et aucune note ne reste coincée. Le solo s'applique à <strong>FOH et IEM ensemble, y compris l'enregistrement WAV principal</strong> ; les sorties matériel directes ne sont pas affectées. Le solo est un outil d'écoute : il n'est jamais sauvegardé avec le morceau et est effacé à chaque chargement d'un morceau.</li>
+									</ul>
+									<p>Dans le panneau <code>DYN</code> de chaque tranche, le module <strong>IEM &amp; AUX SENDS</strong> te donne aussi des boutons d'envoi <code>AUX 1</code> et <code>AUX 2</code> qui alimentent les deux tranches <strong>Aux Return</strong> à droite du rack. Ces retours démarrent repliés pour économiser l'espace horizontal (clique sur <code>+</code> pour les déplier) et agissent comme de vraies tranches de canal à part entière : charge une belle réverbération de hall dans <code>AUX 1 RETURN</code>, envoie un peu de chaque clavier dedans, et tout ton rig partage une même pièce cohérente sans griller le CPU avec vingt plugins de réverbération séparés.</p>
+									<p>Une dernière astuce de tranche : n'importe lequel des quatre slots de chaîne peut passer d'hôte de plugin à destination <strong>MIDI OUT</strong> pour le port MIDI d'un synthé matériel, ou à hôte d'un <strong>Pedalboard FX 12 pédales</strong> complet sans agrandir la hauteur de la tranche. La plage de notes, les transpositions et l'arpégiateur de la tranche s'appliquent toujours avant que les notes ne sortent du bâtiment, donc tes points de split et tes bulles de synthé à un doigt fonctionnent à l'identique sur les voix logicielles et matériel.</p>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>« More Me » sans se faire virer :</strong> à mi-parcours du second set, le guitariste monte son ampli à onze et tu n'entends plus ton comping Rhodes, tandis que ton large pad de synthé stéréo avale tes propres in-ears. Si tu montes le bouton de volume principal d'un clavier classique, l'ingé son de façade descend immédiatement ton fader à la console et le laisse là pour le reste de la soirée. Dans Fanfare, ouvre <code>DYN</code> sur ta tranche Rhodes et pousse doucement <strong><code>IEM TRIM</code></strong> à <code>+4.0 dB</code>, puis ramène le <code>IEM TRIM</code> de ton pad de synthé à <code>-5.0 dB</code>. Ton mix de scène se met net au point, les boutons de tranche affichent <code>IEM +4.0dB</code> et <code>IEM -5.0dB</code> en un coup d'œil, et le mix Front of House ne bouge pas d'un dixième de décibel.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. DSP de tranche (Gate, EQ Curve-Link, compresseur, delay, Space &amp; IR intégrés)</h3>
+									<span class="image fit"><img src="screenshots/fr/channel_strip_dsp.png" alt="Panneau DSP de tranche" /><span class="img-caption">Strip DSP : EQ, dynamique et départs de réverbe par tranche.</span></span>
+									<p>Clique sur le bouton <strong><code>DYN</code></strong> en bas de n'importe quelle tranche (ou clic droit sur un en-tête de tranche et choisis <strong>Ouvrir Channel Strip (EQ/Comp)...</strong>) pour ouvrir la console DSP intégrée à latence zéro de cette tranche. Tout ici est sans lock, pré-alloué, protégé contre les denormaux, tourne après tes 4 slots VST, et persiste complètement à travers les morceaux (<code>.json</code>), les scènes et les presets de tranche (<code>.orstrip</code>) :</p>
+									<ul>
+										<li><strong>Bouton de mode du canal d'entrée (en haut à droite) :</strong> cycle entre <code>STÉRÉO</code>, <code>MONO (G+D)</code>, <code>MONO (GAUCHE)</code> et <code>MONO (DROITE)</code>.</li>
+										<li><strong>Noise Gate :</strong> fait taire les entrées analogiques bruyantes ou le souffle des simu d'amplis vintage quand tu ne joues pas.</li>
+										<li><strong>EQ graphique 10 bandes (modes <code>INDÉPENDANT</code> &amp; <code>LIAISON COURBE</code>) :</strong> bandes d'octave classiques de <code>31.25 Hz</code> à <code>16 kHz</code> (&plusmn;12 dB par bande), trim d'entrée <code>VOL</code>, trim de sortie <code>GAIN</code>, et un bouton de réinitialisation <code>PLAT</code> en un clic (double-clique sur n'importe quel slider pour revenir à <code>0.0 dB</code>). Clique sur le toggle de mode à côté de <code>PLAT</code> pour basculer entre <strong><code>INDÉPENDANT</code></strong> (chaque bande bouge strictement seule pour des encoches chirurgicales de résonance de salle) et <strong><code>LIAISON COURBE</code></strong> (glisser n'importe quel slider entraîne proportionnellement les bandes adjacentes dans un contour fluide et musical de style analogique ; maintiens <code>Alt</code> en glissant pour bouger une seule bande indépendamment sans quitter la Liaison Courbe). <strong><code>RTA POST</code>:</strong> Activez l'analyseur FFT temps réel derrière les bandes de l'EQ pour repérer aussitôt les résonances ou les aigus agressifs.</li>
+										<li><strong>Compresseur + VU-mètre de réduction de gain :</strong> inclut 5 presets réglés pour la scène : <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code> et <code>Brickwall Limiter</code>, avec metering de réduction de gain live descendant (jusqu'à 24 dB) et Makeup Gain.</li>
+										<li><strong>Space / Mod (LushReverb &amp; Chorus) :</strong> chorus stéréo intégré et le nouveau réverbérateur à tank figure-8 <strong>LushReverb</strong> modulé Dattorro / Griesinger (lignée <code>Lexicon-224</code>) - avec conditionnement HPF/LPF en entrée, diffusion d'entrée Schroeder à 4 étages, 4 diffuseurs allpass de tank modulés par LFO en quadrature, lignes de delay à rapports de nombres premiers avec amortissement HF 1 pôle, et 14 sorties stéréo décorrélées pour des queues amples sans métal, sans charger de VST de réverbération externe.</li>
+										<li><strong>Delay / Echo :</strong> module de delay tempo/temps stéréo complet avec quatre voix de scène distinctes : <strong><code>STÉRÉO</code></strong> (vrais repeats G/D), <strong><code>PING-PONG</code></strong> (large rebond alterné gauche-droite), <strong><code>MONO</code></strong> (slapback/echo centré) et <strong><code>TAPE WARM</code></strong> (repeats chauds filtrés analogiques avec légère saturation bande). Inclut un bouton <strong><code>TAP TEMPO</code></strong> live, un slewing <code>TIME</code> fluide sans clic (<code>10 ms</code> à <code>2.00 s</code>), un <code>FEEDBACK</code> anti-emballement (<code>0%</code> à <code>92%</code> avec low-cut et limiting doux), un amortissement high-cut <code>TON (LPF)</code> (<code>600 Hz</code> à <code>16 kHz</code>), et une loi <code>MIX</code> unity-dry pour qu'activer un echo en plein solo ne fasse jamais chuter le volume de ta lead dry.</li>
+										<li><strong>IEM &amp; envois Aux :</strong> <code>IEM TRIM</code> par tranche (<code>OFF</code> à <code>+6.0 dB</code> par rapport au FOH) aux côtés des boutons d'envoi de bus <code>AUX 1</code> et <code>AUX 2</code>.</li>
+										<li><strong>Réponse impulsionnelle (Cab / Room) + 6 espaces acoustiques intégrés :</strong> choisis parmi <strong>6 réponses impulsionnelles stéréo synthétisées physiquement intégrées</strong>, générées nativement dans le code à ta fréquence d'échantillonnage audio exacte sans aucun fichier externe : <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> et <code>2x12 Warm Tube Cab</code>. Ou clique sur <code>CHARGER WAV</code> pour charger depuis le disque n'importe quelle impulse de baffle guitare, de pavillon rotatif ou de corps acoustique perso en <code>.wav</code>, avec contrôle <code>MIX</code> dry/wet fluide.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Réparer la DI « oreille gauche seule », le quack piézo &amp; l'echo lead 80s instantané :</strong> branche un instrument acoustique ou un synthé mono dans l'entrée 1 d'une interface stéréo et il ne sort que par l'enceinte PA gauche ; clique sur le bouton de mode en haut à droite pour passer de <code>STÉRÉO</code> à <code>MONO (GAUCHE)</code> et obtenir une image centrée instantanée. Besoin de réchauffer un piano de scène cassant sans pics d'EQ par bande ? Bascule l'EQ en <code>LIAISON COURBE</code> et monte <code>250 Hz</code> de +2.5 dB pour un large shelf chaud instantané. Un patch d'orgue ou de guitare électrique complètement sec ? Choisis <code>Room: Studio Wood Room (0.55s)</code> ou <code>Cab: 2x12 Warm Tube Cab</code> directement dans le menu de presets IR intégrés (ou dépose ton <code>.wav</code> de corps acoustique favori avec <code>CHARGER WAV</code>). Besoin de faire fleurir ton patch Minimoog en solo d'arène sur le bridge ? Active <strong>Delay / Echo</strong> en mode <code>PING-PONG</code> ou <code>TAPE WARM</code>, tape des noires sur <code>TAP TEMPO</code>, redescends <code>TON</code> à <code>3.5 kHz</code>, et sauvegarde-le directement dans ta scène Solo.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. Pedalboard FX 12 pédales intégré, NAM natif &amp; TONE3000</h3>
+									<p>Besoin d'une chaîne d'effets profonde pour guitare, synthé ou voix sans encombrer ton mixeur ni désaligner les faders de tranches ? Charge <strong><code>Pedalboard FX Chain (Built-in)</code></strong> dans n'importe lequel des 4 slots d'une tranche (ou double-clique / clique sur <code>Éditer</code> sur le slot pour ouvrir le pedalboard boutique style Pedaltrain).</p>
+									<ul>
+										<li><strong>12 slots en série (<code>SER</code>) ou parallèle (<code>PAR</code>) + captures d'amplis NAM natives :</strong> mélange tes effets <strong>VST3 / AU</strong> installés avec <strong>12 pédales DSP Native &amp; DYN intégrées à latence zéro</strong> : <code>NAM: Neural Amp Capture</code> (modèles d'amplis/pédales <code>.nam</code> natifs propulsés par NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> et <code>DYN: Tube Cab / Space IR</code> (6 espaces/baffles intégrés + IR <code>.wav</code> perso).</li>
+										<li><strong>Navigateur TONE3000 (<code>TONE3000</code>) :</strong> cherche, télécharge et charge des captures d'amplis <code>.nam</code> et des IR de baffles <code>.wav</code> directement depuis TONE3000 (ou gère ta bibliothèque locale <code>captures/</code>) sans quitter le Pedalboard.</li>
+										<li><strong>Contrôle MIDI au sol, bypass sans clic, trails &amp; 4 scènes sans trou (<code>A</code>&ndash;<code>D</code>) :</strong> clic droit sur n'importe quelle stompbox pour MIDI-Learner son <strong>Footswitch (<code>MARCHE</code>/<code>ByP</code>)</strong> ou sa <strong>pédale d'expression (<code>MIX</code>/Drive avec Soft Takeover)</strong> et basculer <strong>Trails / Spillover</strong> sur Delay &amp; Reverb. Toutes les pédales utilisent un crossfade de bypass sans clic de 8 ms. Sauvegarde et rappelle 4 scènes instantanées (<code>A</code>&ndash;<code>D</code>) par clic, MIDI CC ou Program Change <code>0&ndash;3</code>.</li>
+										<li><strong>Accordeur guitare chromatique intégré, VU-mètres stéréo à segments LED &amp; disposition flexible :</strong> clique sur <strong><code>TUNER</code></strong> pour une barre de pitch strobe/aiguille en temps réel avec mise en silence de scène <strong><code>MUTE</code></strong> (et Tuner CC mappable). Surveille les niveaux sur les échelles LED stéréo 14 segments <strong><code>IN</code> / <code>OUT</code></strong>, agrandis en pleine fenêtre avec <strong><code>Agrandir</code></strong>, et organise tes setups en dossiers via <strong><code>Biblio...</code></strong>.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Désaccordeur musette d'accordéon (« Wide Musette »)</h3>
+									<p>Situé en bas au centre de la fenêtre DSP de tranche, le <strong>désaccordeur musette d'accordéon</strong> utilise deux lignes de delay à pitch-shift modulées par des LFO en quadrature pour transformer un patch d'accordéon sec à anche simple, d'orgue ou de synthé en un registre musette européen scintillant :</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code> :</strong> désaccord wet classique à deux anches (une anche dry + une anche désaccordée vers l'aigu).</li>
+										<li><strong><code>3-REED (MMM)</code> :</strong> chorus trois anches français/italien complet (anche centrale dry + anches désaccordées symétriquement vers l'aigu et vers le grave).</li>
+										<li><strong><code>WIDE</code> (42 ct) :</strong> verrouille la profondeur de désaccord à 42 cents pour un battement d'ensemble maximum et un wobble de café de rue.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Des tunes de pêche de Terre-Neuve aux baguettes :</strong> l'un des créateurs de l'appli s'est procuré un accordéon pour l'ajouter à quelques morceaux avec son groupe. Bien qu'il soit le pire accordéoniste de sa ville, les gens aimaient le son. Son accordéon avait deux anches, légèrement désaccordées, ce qui donnait un cool côté « café français ». Encouragé par les éloges immérités du public sur son jeu à l'accordéon, il en a acheté un meilleur, mais il n'avait qu'une seule anche. Cool pour les tunes de pêche de Terre-Neuve, mais ça n'évoquait pas les baguettes.<br /><br />
+										<strong>Entre le mode Wide Musette !</strong> Ajoute juste ce qu'il faut de warble à un son d'accordéon à anche simple pour te permettre de lancer d'un air dédaigneux, <em>« ce n'est PAS comme ça qu'on prononce Peugeot... »</em> à ton bassiste.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. Plage de notes, splits clavier &amp; dock clavier de scène du bas</h3>
+									<span class="image fit"><img src="screenshots/fr/note_range_learn.png" alt="Éditeur piano d&#x27;apprentissage de plage de notes" /><span class="img-caption">Note Range Learn : définissez tessiture et splits du clavier en un seul geste.</span></span>
+									<p>Clique sur le bouton <code>KEY</code> (ou sur l'affichage de plage de notes, ex. <code>C-1 - G9 (TOUT)</code>) sur n'importe quelle tranche pour ouvrir l'appel de plage piano non modal à 128 touches <strong>Piano Range Callout</strong> couvrant les <strong>4 couches de chaîne (Sockets 1&ndash;4)</strong> avec de vraies touches de piano aux proportions acoustiques. Dès que l'appel s'ouvre, le <strong>MIDI Learn est armé automatiquement</strong> :</p>
+									<ul>
+										<li><strong>Joue deux touches sur ton contrôleur :</strong> la première note frappée règle Low et High sur cette seule touche ; la seconde note frappée étend la zone entre ta touche la plus grave et la plus aiguë jouée.</li>
+										<li><strong>Ou glisse à la souris :</strong> clique et glisse sur le clavier piano de n'importe quelle couche (ou utilise le dock clavier de scène du bas) pour régler le split visuellement.</li>
+										<li><strong>Dock clavier de scène du bas minimisable :</strong> ancre un moniteur MIDI live et clavier d'audition 128 touches complet (<code>C-1&ndash;G9</code>) en bas de la console, avec à gauche un puits de modulation (indicateurs live <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel et <code>SUS</code> Sustain), des rubans de plage de couches interactifs <code>L1&ndash;L4</code> avec poignées de glissement et boutons <code>Learn</code>/<code>TOUT</code> synchronisés dans les deux sens avec l'appel de plage de notes, et l'affichage inversé <code>C1&ndash;B1</code> <strong><code>P-REGL</code></strong> quand une tranche Doo-B Organ a des touches de preset actives.</li>
+										<li>Clique sur <strong><code>OK</code></strong> pour valider, ou <strong><code>RAZ</code></strong> pour restaurer toute la plage <code>C-1</code> à <code>G9</code> (notes MIDI 0 à 127).</li>
+										<li><strong>Barre de transposition :</strong> sous les quatre sockets, le même appel porte un slider <code>TRANSPOSITION</code> pour toute la tranche (-48 à +48 demi-tons) avec des boutons rapides <code>-12 / -1 / 0 / +1 / +12</code> et un affichage live. C'est le même réglage que le contrôle Transpose de la boîte de dialogue <code>MIDI effects</code>, donc les deux restent synchronisés.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Le Frankensplit 4 zones sur 88 touches :</strong> tu as un seul clavier 88 touches sur scène et l'arrangement demande une basse de synthé dans l'octave du bas, des accords Rhodes au milieu, des stabs de cuivres dans le médium-aigu, et un unique do#7 aigu qui déclenche un sample de gong. Plutôt que de faire des calculs mentaux pour te souvenir si le do central est la note MIDI 60 ou 48, clique sur le bouton Note Range de chaque tranche, tape la touche la plus grave et la plus aiguë de cette zone sur ton clavier physique, et appuie sur <code>OK</code>.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. Assignations CC &amp; tirettes B3 inversées</h3>
+									<span class="image right"><img src="screenshots/fr/cc_assignment_manager.png" alt="Gestionnaire d&#x27;assignations CC" /><span class="img-caption">CC Assignment Manager : 78 modèles couvrant chaque pédale, potentiomètre et fader.</span></span>
+									<p>Clique sur le bouton <code>CC</code> de n'importe quelle tranche (ou maintiens longuement ses contrôles FOH/IEM/Mute) pour ouvrir le <strong>gestionnaire d'assignations CC</strong>. Par défaut, Fanfare filtre délibérément les CC MIDI non mappés (sauf <strong>CC 1 Mod Wheel</strong> et <strong>CC 64 Sustain</strong>) pour qu'une friction accidentelle sur un potard de contrôleur ne désaccorde pas ton synthé en plein solo. Seuls le CC 1, le CC 64 et les CC que tu mappes ou laisses passer sont admis.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Fonctionnalité</th>
+													<th>Comment ça marche</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Profil du contrôleur (<code>Profile</code> / <code>Modifier...</code> ou <code>Rig &rarr; Profil du contrôleur...</code>)</strong></td>
+													<td>Définis les CC des potards, sliders et boutons de ton clavier physique <em>une seule fois</em> (stockés globalement dans <code>%APPDATA%\Fanfare\controller_profile.json</code>, pré-remplis avec les valeurs par défaut du Yamaha CK88). Clique sur <code>Modifier...</code> pour personnaliser ta map matériel, ou clique sur <code>Profile</code> dans la fenêtre CC de n'importe quelle tranche pour pousser les CC passthrough standard de ton contrôleur en un clic.</td>
+												</tr>
+												<tr>
+													<td><strong>CC de fader &amp; Mute de tranche</strong></td>
+													<td>Lie des sliders ou boutons matériel directement au <code>FOH CC</code>, <code>IEM CC</code> ou au toggle <code>Mute</code> de cette tranche, avec en plus le forçage du <code>MIDI Ch</code> de la tranche (<code>Global</code>, <code>Omni</code>, <code>Aucun (Routés uniquement)</code> ou <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Barre <code>&gt; CC</code> de fenêtre VST &amp; <code>Transférer CC</code></strong></td>
+													<td>Chaque fenêtre de plugin VST3/AU hébergé inclut une fine barre repliable <code>&gt; CC</code> en haut (repliée à 16 px au départ). Déplie-la pour basculer <strong><code>Transférer CC</code></strong> afin que le plugin reçoive temporairement tous les CC entrants (0&ndash;127) pour son propre MIDI Learn interne, ou clique sur <strong><code>Map CC</code></strong> pour aller directement à la boîte de dialogue d'assignation CC de cette tranche. <code>Transférer CC</code> se désactive automatiquement et restaure ton filtre CC quand tu fermes la fenêtre du plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="Barre Pass All CC de fenêtre VST avec Learn CC HALion 7" /><span class="img-caption">Pass All CC : laissez un plugin recevoir tous les contrôleurs pour son MIDI Learn interne.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong>Learn <code>RAPIDE</code></strong></td>
+													<td>La façon la plus rapide de mapper quoi que ce soit à la volée : clique sur <code>RAPIDE</code>, tourne un potard dans la fenêtre de ton plugin VST, et bouge un fader de ton clavier MIDI (dans n'importe quel ordre). Fanfare les lie automatiquement.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (inversion de direction)</strong></td>
+													<td>Inverse la polarité du CC pour que tirer un slider physique <em>vers le bas vers toi</em> augmente le paramètre de <code>Min</code> à <code>Max</code>, et que le pousser <em>vers le haut en l'éloignant de toi</em> le diminue.</td>
+												</tr>
+												<tr>
+													<td><strong><code>BASC.</code> (mode toggle à verrouillage)</strong></td>
+													<td>Transforme un footswitch momentané ou un pad de batterie en interrupteur à verrouillage : appuie une fois pour basculer le paramètre à <code>Max</code>, appuie à nouveau pour le ramener à <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Laisse un CC entrer directement dans le plugin (et remappe optionnellement son numéro). Cliquer sur <code>Profile</code> applique en un seul clic tous les CC passthrough définis dans ton profil de contrôleur global (comme Mod Wheel, Expression, Sustain, Sostenuto et Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Assigne un bouton CC pour alterner lequel de deux plugins chargés sur la tranche reçoit les notes MIDI, tout en gardant les deux chauds pour que les notes tenues décroissent naturellement sans être coupées.</td>
+												</tr>
+												<tr>
+													<td><strong>Entrée MIDI par tranche &amp; <code>Accepter sustain (CC64) depuis n'importe quel clavier</code></strong></td>
+													<td>Ouvre le tiroir <strong>Channel Setup</strong> d'une tranche (<code>...</code> &rarr; <code>Channel Setup</code>) pour choisir si la tranche écoute <code>Toutes entrées MIDI</code> ou seulement des claviers précis. Par défaut, le sustain (CC 64) suit le(s) clavier(s) assigné(s) à la tranche pour que pédaler le piano sur le clavier du bas ne bave pas sur une lead de synthé du clavier du haut. Coche <strong><code>Accepter sustain (CC64) depuis n'importe quel clavier</code></strong> sur une tranche de pad ou de strings du haut si tu ne branches qu'une seule pédale de sustain sur ton clavier du bas et veux qu'elle tienne aussi les notes du haut (les notes restent strictement isolées par clavier). Quand plusieurs pédales de sustain alimentent la même tranche, Fanfare les fusionne en OU pour que relâcher une pédale ne coupe jamais un accord tenu par une autre.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Tirer tous les jeux d'orgue (littéralement) :</strong> pourquoi le bouton <strong><code>INV</code> (Invert)</strong> existe-t-il ? À cause des tirettes de l'orgue Hammond B3.<br /><br />
+										Sur un contrôleur MIDI standard, pousser un slider <em>en l'éloignant de toi</em> envoie <code>127</code> (maximum), et le tirer <em>vers toi</em> envoie <code>0</code> (minimum). Sur un vrai orgue Hammond, les tirettes fonctionnent exactement à l'inverse : les enfoncer (en les éloignant de toi) donne <code>0</code> (silence), et <strong>les tirer vers toi</strong> fait rugir l'orgue à <code>8</code> (volume max). D'où l'expression <em>« tirer tous les jeux »</em>.<br /><br />
+										Si tu mappes tes 9 sliders MIDI sur un plugin B3 sans <code>INV</code>, ta mémoire musculaire sera complètement à l'envers toute la soirée : tu tireras les sliders vers toi pour le grand chœur gospel et l'orgue s'évanouira dans les airs. Clique sur <strong><code>INV</code></strong> sur tes 9 mappings de tirettes, et tirer tes sliders physiques vers le bas vers toi sortira les tirettes virtuelles, juste comme Laurens Hammond l'avait prévu en 1935.<br /><br />
+										<strong>Cas bonus (footswitch de vitesse Leslie) :</strong> tu as un footswitch momentané ou un bouton de contrôleur qui n'envoie <code>127</code> que quand ton pied le maintient enfoncé ? Active <strong><code>BASC.</code></strong> sur ton mapping Leslie Fast/Slow pour qu'un tap sur le switch verrouille le rotor en Fast, et qu'un second tap le ramène en Slow.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. Effets MIDI : transposition, arpégiateur &amp; harmoniseur</h3>
+									<span class="image right"><img src="screenshots/fr/midi_effects_panel.png" alt="Panneau d&#x27;effets MIDI" /><span class="img-caption">MIDI Effects : transposition, arpégiateur et Scale Harmony dans un même panneau.</span></span>
+									<p>Clique sur <code>MIDI</code> sur n'importe quelle tranche pour ouvrir son processeur MIDI temps réel. Tout sur cet écran se passe <em>après</em> le filtre de split de plage de notes de la tranche et <em>avant</em> tes plugins VST (ou le synthé MIDI-OUT externe), ce qui ouvre un nombre absurde de raccourcis de scène :</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Ce qu'il fait &amp; comment ça marche</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transposition (<code>-48</code> à <code>+48 st</code>)</strong></td>
+													<td>Décale les notes entrantes en demi-tons pour <em>cette tranche seulement</em>. Comme il tourne après le split de plage de notes, tes points de split sur le clavier physique ne bougent jamais quand tu transposes un son de deux octaves vers le haut ou dans une autre tonalité.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpégiateur (<code>MARCHE / OFF</code>)</strong></td>
+													<td>Générateur de patterns synchronisé au tempo avec <code>BPM</code> exact (<code>1</code> à <code>999</code> avec flèches de nudge <code>+/-</code> à répétition maintenue), <code>OCT +</code> (<code>0..4</code>), <code>OCT -</code> (<code>0..4</code>), longueur de <code>GATE</code> staccato/legato (<code>0.01..1.0</code>), et quatre moteurs de pattern : <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down) et <code>RND</code> (aléatoire).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaveur (<code>OCTAVES HAUT / DOWN</code>)</strong></td>
+													<td>Empile jusqu'à 3 octaves au-dessus et 3 octaves en dessous de chaque note jouée. Utilise un suivi de notes à compteur de références pour que si ta main joue une note que l'octaveur tient déjà, relâcher une touche n'étouffe pas prématurément l'autre.</td>
+												</tr>
+												<tr>
+													<td><strong>Harmonie de gamme &amp; Chord Trigger</strong></td>
+													<td>Clique sur <strong><code>CHORD MAP...</code></strong> pour ouvrir l'éditeur visuel d'harmoniseur &amp; de déclenchement d'accords interactif à 4 octaves. Choisis <strong>Harmonie de gamme</strong> (tierces/quintes/sixtes/octaves diatoniques automatiques dans n'importe quelle tonalité &amp; mode), <strong>Chord Trigger personnalisé</strong> (mapper n'importe quelle touche à n'importe quel voicing multi-notes via <strong>Record from Keyboard</strong> live, Quick-Fill triades/7èmes, ou l'import de fichiers de presets <strong>Ripchord <code>.rpc</code></strong> tiers), ou les presets de scène intégrés <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> et <code>PLAY IN C SPLIT</code>. Le suivi de voix à compteur de références garantit zéro note coincée même sur des déclenchements qui se chevauchent.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTER L'HARMONIE VERS</code></strong></td>
+													<td>Envoie les notes d'harmonie/octave générées à travers la console vers une tranche <em>différente</em> tout en gardant ta note fondamentale jouée sur la tranche courante.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 1 &middot; Transposition</span><br />
+										<strong>Jouer tous les morceaux en do (« la tonalité du peuple ! ») :</strong> écoute, personne ne devient claviériste de concert parce qu'il adore lire cinq bémols en ré bémol majeur à 0 h 45, ou parce que le chanteur s'est réveillé avec la gorge irritée et veut descendre « Valerie » d'un demi-ton en mi bémol.<br /><br />
+										Avec la <strong>transposition</strong> par tranche, tu peux régler chaque morceau de ta setlist pour jouer en <strong>do majeur (la tonalité du peuple !)</strong> toute la nuit. Le morceau est en mi bémol ? Règle la transposition à <code>+3 st</code> et martèle les touches blanches. Le morceau est en si ? Règle-la à <code>-1 st</code>. Le public s'en fiche ! (Même si le bassiste qui regarde tes mains pour connaître le prochain accord va être complètement perdu.)<br /><br />
+										<strong>Bonus split-board :</strong> quand tu découpes un clavier 88 touches en quatre petites zones, ta section de cuivres en haut à droite finit par vivre dans le registre piccolo où les trompettes ressemblent à des moustiques en colère. Descends la transposition de cette tranche à <code>-24 st</code> (deux octaves en dessous), et jouer l'octave du haut de ton clavier déclenche des cuivres baryton et ténor riches qui font trembler la poitrine, droit dans leur zone idéale.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 2 &middot; Arpégiateur</span><br />
+										<strong>« Hungry Like the Wolf » &amp; bulles de synthé 80s à un doigt :</strong> essayer de jouer à la main la percolation incessante de doubles croches du Roland Jupiter-8 de Nick Rhodes sur « Hungry Like the Wolf » pendant quatre minutes d'affilée tout en plaçant les stabs de cuivres du refrain et les strings de synthé, c'est la recette du canal carpien.<br /><br />
+										À la place, isole une seule touche du bas de ton clavier (disons <code>C2</code>) comme zone de tranche à part, mets l'<strong>arpégiateur</strong> sur <code>MARCHE</code>, règle le <code>BPM</code> à <code>127.0</code>, mets Pattern sur <code>RND</code> (ou <code>U/D</code>) avec <code>OCT +: 2</code> et un <code>GATE</code> serré et rebondissant autour de <code>0.35</code>. Maintiens un doigt dans le coin du bas (ou tape une pédale de sustain) et la bulle de synthé Rio 1982 classique se verrouille toute la nuit pendant que tes deux mains restent libres pour le reste de l'arrangement. La même astuce marche pour « Baba O'Riley », « Save a Prayer », les nappes de synthé de Stranger Things, ou pour transformer un pad de strings statique en chop disco rythmique.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Cas de scène 3 &middot; Octaveur &amp; harmoniseur</span><br />
+										<strong>Cuivres monstrueux 3 octaves &amp; « Africa » à une main :</strong> besoin d'un stab de cuivres massif façon Earth, Wind &amp; Fire 1970s ou d'un hit d'octaves de piano cinématique sur 6 octaves, mais ta main gauche est occupée à jouer la basse de synthé ? Mets l'<strong>octaveur</strong> sur <code>MARCHE</code> avec <code>OCTAVES HAUT: 1</code> et <code>OCTAVES DOWN: 1</code>. Chaque ligne de cuivres à note unique que tu joues avec deux doigts part automatiquement sur trois octaves à la fois.<br /><br />
+										Pour « Africa » de Toto, active <code>AFRICA: PART 1</code> (ou <code>PLAY IN C SPLIT</code>), règle <strong>Router l'harmonie vers</strong> pour que les voix d'harmonie alimentent ta tranche Marimba/Cuivres sur la tranche 4 pendant que ton synthé principal joue la lead sur la tranche 3, et règle le canal MIDI de la tranche 4 (dans la fenêtre <code>CC</code>) sur <code>Aucun (Routés uniquement)</code>. Soudain, tu sonnes comme quatre musiciens de studio en 1982 avec une seule main droite.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. Sampler 8 pads One-Shot &amp; Loop (mis à jour en)</h3>
+									<span class="image left"><img src="screenshots/fr/sampler_splice_editor.png" alt="Sampler 8 pads et éditeur de splice de forme d&#x27;onde" /><span class="img-caption">Splice Editor : découpez un sample et assignez les tranches aux 8 pads.</span></span>
+									<p>Chaque tranche inclut un <strong>lecteur d'échantillons 8 pads</strong> intégré (clique sur <code>ECH</code> sur la tranche). Pas besoin de charger une instance Kontakt de 900 Mo juste pour déclencher un effet sonore ou un break de batterie :</p>
+									<ul>
+										<li><strong>Glisser-déposer audio sur les pads ou directement sur le clavier de scène :</strong> dépose des fichiers <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> ou <code>.mp3</code> sur les pads 1&ndash;8, ou glisse un badge de pad (<code>P1&ndash;P8</code>) - ou un fichier audio externe directement depuis l'Explorer/Finder - vers n'importe quelle touche du <strong>dock clavier de scène</strong> du bas pour assigner sa touche de déclenchement et sa note fondamentale sur place (maintiens <strong><code>Shift</code></strong> en déposant pour étendre la plage de touches du pad).</li>
+										<li><strong>Poignées de pad déplaçables sur les touches :</strong> chaque pad de sampler mappé affiche un indicateur <code>P1&ndash;P8</code> directement sur le clavier de scène avec des <strong>poignées de redimensionnement gauche/droite</strong> visibles pour étirer ou rétrécir sa plage de touches et un <strong>corps central à glisser</strong> pour déplacer le pad vers une autre touche sans quitter la vue clavier. Les pads de sampler actifs court-circuitent automatiquement les gates de notes des couches de split sur leurs touches assignées.</li>
+										<li><strong>Contrôles de key map épurés :</strong> chaque pad a son propre bouton <code>Volume</code>, un bind MIDI CC pour le volume du pad, un toggle de mode <code>1-SHOT / LOOP</code>, un offset <code>Pitch</code> (&plusmn;24 demi-tons), une note <code>TONIQUE</code>, des boîtes de notes <code>LOW</code> &ndash; <code>HIGH</code> éditables, et un bouton de réinitialisation de plage <code>TOUT</code> en un clic (synchronisé live avec le clavier de scène).</li>
+										<li><strong>MIDI Learn en un clic (<code>L</code>) :</strong> clique sur <code>L</code> sur n'importe quel pad et frappe une touche de ton contrôleur pour assigner ce sample à une seule touche (ou frappe deux touches pour l'étirer en pitch sur une plage).</li>
+										<li><strong>Éditeur de splice de forme d'onde (en bas) :</strong> clique sur n'importe quelle ligne de pad pour voir sa forme d'onde audio et glisse les poignées de début/fin pour rogner les silences au début ou à la fin du sample.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>« Beds Are Burning » de Midnight Oil :</strong> tu es dans un groupe de reprises. Tu fais « Beds Are Burning » de Midnight Oil. Le groupe te confie, toi et ton sens fantaisiste du rythme, les énormes breaks de percussions qui mènent au refrain 1 et au refrain 2.<br /><br />
+										Sample le disque, dépose le WAV dans les pads, utilise les poignées de l'éditeur de splice en bas pour isoler chaque coup de batterie individuel juste sur la transient, clique sur <code>L</code> pour les mapper sur des touches adjacentes de ton clavier, et te voilà comme un dieu.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216) : synthétiseur analogique &amp; wavetable 16 voix intégré</h3>
+									<span class="image fit"><img src="screenshots/fr/bleep_216_synth.jpg" alt="Synthétiseur analogique et wavetable polyphonique 16 voix Hairspray (BLEEP-216) avec 96 presets" /><span class="img-caption">Hairspray : oscillateurs analogiques et tables d&#x27;ondes, 96 presets prêts pour la scène.</span></span>
+									<p>Chaque tranche de canal de Fanfare inclut un synthétiseur analogique + wavetable 16 voix intégré, sans dépendance : <strong>BLEEP-216</strong>. Clique sur le bouton <strong><code>SYNTH</code></strong> de n'importe quelle tranche (ou ouvre le menu <strong><code>...</code></strong> de la tranche &rarr; <strong><code>BLEEP-216 synth...</code></strong>) pour ouvrir la console de synthé complète. Comme BLEEP-216 tourne nativement dans le moteur audio temps réel sans aucune DLL tierce, il charge instantanément, ne rate jamais un contrôle de licence sur scène, et sauvegarde son état de patch complet dans tes fichiers de morceau (<code>.json</code>), de scène et de tranche (<code>.orstrip</code>) :</p>
+									<ul>
+										<li><strong>Double DCO PolyBLEP + moteur wavetable 20 banques 64 frames :</strong> <code>OSC 1</code> et <code>OSC 2</code> offrent tous deux des formes analogiques classiques à bande limitée (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) aux côtés de <strong>20 banques de wavetables 64 frames mipmappées</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) avec 7 niveaux de mip sûrs Nyquist. Quand une wavetable est sélectionnée, le slider <code>PWM / SHAPE</code> balaie en douceur les 64 frames de morphing via <code>MAN</code>, <code>LFO</code>, <code>RATE</code> ou <code>ENV</code> (enveloppe filtre/ampli), avec en plus le décalage en demi-tons de l'Osc 2 (<code>&plusmn;24 st</code>), le detune fin (<code>&plusmn;50 ct</code>), le sub-oscillateur (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) et le bruit.</li>
+										<li><strong>Filtre passe-haut style Juno &amp; filtre SVF Cytomic 12/24 dB :</strong> slider <code>HPF</code> pré-filtre pour creuser le gras des pads ou doper le punch des basses, alimentant un filtre passe-bas résonant à feedback zéro délai (<code>VCF</code>) commutable entre des pentes chaudes <code>12 dB</code> et raides <code>24 dB</code>, polarité d'enveloppe normale/inversée (<code>+</code> / <code>-</code>), ADSR de filtre dédié (<code>FENV</code>) ou ADSR d'ampli partagé (<code>AENV</code>), tracking clavier (<code>KYBD</code>) et sensibilité à la vélocité (<code>VEL</code>).</li>
+										<li><strong>Assignation de voix, portamento, pile unison &amp; dérive analogique :</strong> bascule entre les modes 16 voix <code>POLY</code>, retrigger <code>MONO</code> ou single-trigger <code>LEG</code> (legato) ; active le <code>PORTAMENTO</code> (<code>OFF</code>, <code>I</code> à taux constant, <code>II</code> legato seulement) et jusqu'à <strong>6 voix de pile unison stéréo</strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) avec <code>DETUNE</code> et <code>WIDTH</code> stéréo réglables, plus la <code>DRIFT</code> des composants analogiques par voix.</li>
+										<li><strong>Chorus BBD, delay stéréo &amp; tank LushReverb :</strong> <strong>chorus</strong> bucket-brigade classique (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code> et <code>CUST</code> personnalisable), <strong>delay</strong> stéréo tempo-friendly (<code>TIME</code>, <code>FDBK</code>, <code>DAMP</code>, <code>MIX</code>), et tank figure-8 <strong>LushReverb</strong> à 3 modes (<code>SALLE</code>, <code>HALL</code>, <code>PLATE</code>).</li>
+										<li><strong>96 presets de scène intégrés + banque de presets utilisateur (<code>synth-presets/</code>) :</strong> livré avec <strong>96 presets prêts pour la scène</strong> réparties en 8 catégories - dont <strong>Wavetable &amp; hybride</strong> (<em>PPG Ice Sweeper</em>, <em>West-Coast Rubber Bass</em>, <em>Hard Sync Solo</em>, <em>Clavinet Funk</em>, <em>Gamelan Pluck</em>, <em>FM Prog Bell Lead</em>, <em>Resonant Acid Formant</em>, <em>Hollow Clarinet Lead</em>, <em>Drawbar &amp; Strings</em>, <em>Super-Saw Anthem</em>, <em>Sub Grit Mono</em>), <strong>80s Icons</strong>, <strong>90s Classics</strong>, <strong>Juno Heritage</strong>, <strong>Pads &amp; Strings</strong>, <strong>Leads &amp; Solos</strong>, <strong>Basses</strong> et <strong>Arp, Keys &amp; Plucks</strong>. Clique sur <strong><code>COMPAR.</code></strong> pour comparer tes réglages en A/B avec le patch sauvegardé, <strong><code>MEMO</code></strong> pour écrire tes propres presets <code>.json</code> dans <code>synth-presets/</code>, ou <strong><code>Keys</code></strong> pour ouvrir le clavier à l'écran 2 octaves intégré + les bandes Pitch/Mod.</li>
+										<li><strong>MIDI Learn au clic droit &amp; saisie de précision :</strong> maintiens <code>Shift</code> en glissant n'importe quel slider ou bouton pour une précision <strong><code>PRÉCIS 10x</code></strong>, ou clic droit sur n'importe quel paramètre pour taper une valeur exacte ou lier un contrôleur MIDI CC physique sur place.</li>
+																			<li><strong>Refonte (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> Interface compacte en métal brossé partageant les contrôles de Quadra, panoramique par oscillateur, graphe d'enveloppe double, faders ADSR gradués, LFO pulsant et <strong>EQ 3 bandes avec <code>RTA POST</code></strong>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Set de reprises 80s instantané sans temps de chargement de plugin :</strong> quelqu'un demande <em>Jump</em>, <em>The Final Countdown</em> ou <em>Take On Me</em> comme rappel à la fin du set 3. Au lieu d'attendre qu'une bibliothèque de samples de 4 Go se streame depuis le disque, clique sur <code>SYNTH</code> sur une tranche vide, choisis <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> ou <strong><code>004 Final Countdown</code></strong> dans le navigateur de patches LCD, et joue aussitôt sans gonfler la RAM et avec une réponse sub-milliseconde.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX) : synthétiseur FM 6-op / 4-op intégré &amp; le rig clavier 1984</h3>
+									<span class="image fit"><img src="screenshots/fr/coplandx_fm_synth.jpg" alt="Synthétiseur FM 16 voix Poloshirt FM (CoplanDX) avec 5 modes matériel, 558 presets vintage et routage d&#x27;algorithmes" /><span class="img-caption">Poloshirt FM : FM 32 voix avec 5 modes matériels et 558 presets vintage.</span></span>
+									<p>Aux côtés de <strong>BLEEP-216</strong>, chaque slot de tranche de canal de Fanfare inclut <strong>CoplanDX</strong> (clique sur <strong><code>DX</code></strong> sur la tranche ou choisis <strong><code>CoplanDX (Built-in)</code></strong> depuis l'un des trois slots de chaîne <code>1</code>, <code>2</code> ou <code>3</code>). Ensemble, <strong>BLEEP-216</strong> et <strong>CoplanDX</strong> te donnent un <strong>rig clavier 1984</strong> surpuissant, natif, zéro VST (Juno-106 + DX7/TX81Z/DX100) directement dans l'exécutable :</p>
+									<ul>
+										<li><strong>Cinq topologies matériel FM Yamaha sélectionnables :</strong> bascule à la volée entre <strong><code>DX7 (6 OP)</code></strong> (6 opérateurs classiques, modulation de phase à 32 algorithmes propulsée par le kernel <code>msfa</code> de Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4 opérateurs, 8 algorithmes), <strong><code>TX81Z (4 OP)</code></strong> (13 algorithmes + 8 multi-formes d'onde <code>W1</code>&ndash;<code>W8</code> par opérateur), <strong><code>DUAL 2x4 OP</code></strong> et les modes en couches <strong><code>DUAL 2x6 OP</code></strong>.</li>
+										<li><strong>558 presets d'usine vintage catégorisés + tags de provenance :</strong> livré avec <strong>558 voix d'usine authentiques</strong> des banques ROM originales <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> et <strong>TX81Z</strong>, organisées en 11 catégories musicales (<em>Piano &amp; Keys</em>, <em>Organs</em>, <em>Bells &amp; Mallets</em>, <em>Strings &amp; Pads</em>, <em>Brass &amp; Winds</em>, <em>Synth Leads</em>, <em>Bass</em>, <em>Guitars &amp; Plucks</em>, <em>Voices &amp; Choir</em>, <em>Drums &amp; Percussion</em> et <em>SFX &amp; Atmospheres</em>). Chaque preset affiche son badge de provenance matériel (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) et se charge avec des réglages de BBD Chorus, Stereo Delay et LushReverb adaptés à sa catégorie.</li>
+										<li><strong>Cartes d'opérateurs complètes, diagramme d'algorithme, LFO/PEG global &amp; import SysEx :</strong> édite les rates d'enveloppe <code>OP1</code>&ndash;<code>OP6</code> (<code>R1</code>&ndash;<code>R4</code>) et les niveaux (<code>L1</code>&ndash;<code>L4</code>), le niveau de sortie (<code>OL</code>), l'accordage coarse/fine/detune, le mode fréquence fixe (<code>Fix</code>) et les formes d'onde TX81Z (<code>W1</code>&ndash;<code>W8</code>) ; parcours les algorithmes <code>1</code>&ndash;<code>32</code> avec un diagramme de routage porteur/modulateur visuel live ; ajuste le feedback global (<code>FB</code>), le LFO et l'enveloppe de pitch (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>) ; clique sur <strong><code>Syx</code></strong> pour importer n'importe quel dump de cartouche vintage 32 voix <code>.syx</code> ; ou clique sur <strong><code>MEMO</code></strong> pour stocker des patches <code>.json</code> perso dans <code>fm-presets/</code>.</li>
+										<li><strong>Empilement de chaîne multi-synthés 4 slots &amp; 11 tranches hybrides « rig 1984 » (<code>strips/</code>) :</strong> chaque tranche de canal a 4 slots de chaîne d'instruments (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) avec plages de touches, niveaux et mutes indépendants. Tu peux empiler <strong>CoplanDX</strong> dans le slot 1 et <strong>BLEEP-216</strong> dans le slot 2 sur la même tranche - ou ouvrir la barre latérale <strong>Tranches</strong> à gauche pour charger n'importe lequel des <strong>11 combos double moteur <code>.orstrip</code> inclus</strong> (<em>01 FM Bell &amp; Flute Pad</em>, <em>02 FM Marimba &amp; Dream Pad</em>, <em>03 Space Vibe &amp; Shimmer Pad</em>, <em>04 Glocken &amp; Enya Chime</em>, <em>05 Brite Celeste &amp; Juno Warmth</em>, <em>06 Tubular Bells &amp; Cathedral</em>, <em>07 Metalimba &amp; PWM Air</em>, <em>08 Great Vibes &amp; Twin Peaks</em>, <em>09 Xylophone &amp; Hollow Pad</em>, <em>10 Space Chime &amp; Nostalgia Flute</em> et <em>flute+fmxylo</em>).</li>
+																			<li><strong>Poloshirt FM (ex-CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> Désormais doté de <strong>8 macros live</strong>, de tranches d'opérateurs visuelles, d'enveloppes glissables, d'un diagramme d'algorithme cliquable et de compatibilité sur les 4 slots (<code>1</code>–<code>4</code>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>La couche 1984 classique (attaque de maillet FM + queue de pad analogique chaude) :</strong> en 1984, les claviéristes de studio et de tournée chaînaient en MIDI un Yamaha DX7 à un Roland Juno-106 ou Jupiter-8 parce que la synthèse FM cloue les transients de cloches/marimba cristallins et percussifs, tandis que les DCO analogiques + chorus BBD possèdent le sustain chaud et respirant.<br /><br />
+										Charge <strong><code>01 FM Bell &amp; Flute Pad</code></strong> ou <strong><code>04 Glocken &amp; Enya Chime</code></strong> depuis la barre latérale <strong>Tranches</strong> sur une seule tranche de canal : chaque note déclenche un chime de maillet DX7/TX81Z cristallin sur l'attaque qui fond sans couture dans un pad de flûte ou PWM BLEEP-216 ample, contrôlé par un fader, un bouton mute et zéro VST externe.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Orgue Fanfare B3 : orgue à 91 roues phoniques intégré &amp; double Leslie 122 / 147 / 760</h3>
+									<p>Chaque slot de chaîne de tranche de canal peut charger l'<strong>orgue Fanfare B3</strong> (choisis <strong><code>Fanfare B3 Organ (Built-in)</code></strong> depuis n'importe quel slot de tranche, ou ouvre-le depuis le menu <strong><code>...</code></strong> de la tranche). Logé dans une vraie console <strong>noyer à veinage du bois &amp; bronze brossé</strong> photoréaliste, il modélise la chaîne de signal complète des roues phoniques jusqu'à la pièce, avec zéro plugin externe :</p>
+									<ul>
+										<li><strong>Générateur 91 roues phoniques &amp; percussion harmonique :</strong> ratios d'engrenages synchrones authentiques avec formes d'onde à réluctance de pièces polaires magnétiques, micro-flutter d'arbre à 12 bins, stagger de key-click des contacts palladium à 9 barres omnibus, diaphonie du compartiment générateur (<code>LEAK</code>), et percussion harmonique classique post-scanner à trigger unique (<code>Perc ON</code>, <code>Doux</code>, <code>Décay rapide</code>, <code>3e harm.</code> avec annulation automatique <code>1'</code>).</li>
+										<li><strong>Vibrato / Chorus scanner LC :</strong> échelle allpass dispersive à 8 étages avec saturation de cœur d'inductance (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>) contrôlée par cases à cocher ou le cadran rotatif Scanner, plus un slider de profondeur <strong><code>V/C WARBLE</code></strong> (par défaut <strong><code>C1</code></strong> et <code>0.22</code> de warble sur le preset d'usine <strong><code>vibe coda</code></strong> <code>888046666</code>).</li>
+										<li><strong>Préampli à tubes AO-28 &amp; expression Swell :</strong> triode asymétrique sur-échantillonnée 4x + push-pull 6550 + saturation de cœur de transformateur avec ripple B+ 120 Hz modulé par le signal et des valeurs par défaut calibrées à midi pour <code>DRIVE</code>, <code>TON</code>, <code>CLIC</code>, <code>LEAK</code>, <code>VOLUME</code> et <code>SWELL</code> (CC 11).</li>
+										<li><strong>Double Leslie asynchrone 122 / 147 / 760 &amp; caissons Open/Closed :</strong> contrôlé par un gros interrupteur à bascule noir <strong><code>LENT / RAPIDE</code></strong> plus un toggle à batte <strong><code>Frein</code></strong> séparé (aussi piloté par la Mod Wheel CC 1 et un switch sustain <code>CC64</code> optionnel). Choisis entre trois modèles de caisson rotatif distincts - <strong><code>122</code></strong> (floraison chaude de tubes 6550 &amp; bois de bouleau doux), <strong><code>147</code></strong> (aboiement de cor punchy rock/gospel, par défaut) et <strong><code>760</code></strong> (projection de scène à rampe rapide à semi-conducteurs) - et bascule entre <strong><code>FERMÉ</code></strong> (résonance de cavité à ondes stationnaires du bois interne double mode &amp; réflexions de louvre) et <strong><code>OUVRIR</code></strong> (chambre arrière ventilée, peigne d'onde arrière, dispersion plus large &amp; couplage pièce en bois), aux côtés de <strong><code>ÉCART MIC</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong> et <strong><code>SALLE</code></strong>.</li>
+										<li><strong>Touches d'enregistrement inversées opt-in (<code>P-REGL</code> + <code>MÉM</code>) :</strong> désactivées par défaut pour que les joueurs 73/88 touches ne les frappent jamais par accident. Active <strong><code>P-REGL</code></strong> dans l'en-tête du B3 pour transformer l'octave du bas (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) en touches d'enregistrement à verrouillage à couleurs inversées Hammond classiques (<code>C1</code> = Cancel, <code>C#1&ndash;A#1</code> = 10 enregistrements de tirettes programmables, <code>B1</code> = restaurer les tirettes live). Programme n'importe quelle touche en cliquant sur <strong><code>MÉM</code></strong> et en appuyant sur une touche d'enregistrement de ton clavier MIDI, ou en <strong>cliquant à droite / Shift+clic</strong> sur une touche inversée du manuel à l'écran. Les 12 slots d'enregistrement sont sauvegardés directement dans chaque preset B3.</li>
+										<li><strong>FX studio embarqués, courbe de voicing retravaillée &amp; inserts VST3 externes :</strong> courbe de voicing studio 10 bandes intégrée, IR de convolution <code>Studio Wood Room</code>, 6 boutons FX (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>RÉVERB</code> et <code>DELAY</code> ping-pong 301 ms), plus des slots d'insert optionnels <code>SAT VST</code> (pré-Leslie) et <code>LESLIE VST</code> (remplace le Leslie natif avec forwarding automatique de la Mod Wheel).</li>
+										<li><strong>Learn CC des tirettes matériel &amp; octave <code>+12</code> :</strong> clique sur le menu déroulant de profil <code>CC</code> pour choisir <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> ou <strong><code>+ Learn / Éditer la map des tirettes...</code></strong> pour sauvegarder des maps de tirettes matériel nommées avec inversion <code>INV CC</code> optionnelle. Inclut un switch octave-up <code>+12</code> et un manuel waterfall 61 touches activable (<code>KEYS</code>, OFF par défaut).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. Piano électrique HotelBar : Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/fr/hotelbar_ep.jpg" alt="Piano électrique HotelBar - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP : timbres Rhodes Room 73 et Wurlitzer Room 200A.</span></span>
+									<p>Chaque slot de chaîne de tranche de canal peut charger le <strong>piano électrique HotelBar</strong> (choisis <strong><code>HotelBar E-Piano (Built-in)</code></strong> depuis n'importe quel slot de tranche, ou ouvre-le depuis le menu <strong><code>...</code></strong> de la tranche). Complètement refondu en, HotelBar livre deux pianos électriques vintage modélisés physiquement et une suite complète d'effets pedalboard/ampli, avec zéro plugin externe :</p>
+									<ul>
+										<li><strong>Room 73 (modèle physique Fender Rhodes) :</strong> modélise une lame libre encastrée alignée en phase et une barre de ton couplée alimentant un <strong>capteur dipôle magnétique 3D Faraday sur-échantillonné 2x</strong>. Un jeu doux produit une fondamentale chaude et claire comme une cloche ; en creusant, la lame dépasse le pôle du capteur pour un aboiement harmonique authentique, avec decay de lame frappée naturel, thump du châssis de touches en bois, ping de cloche cristallin dans l'aigu et attaque de marteau en néoprène douce.</li>
+										<li><strong>Room 200A (modèle physique Wurlitzer 200A) :</strong> modélise le capteur électrostatique à anche &amp; peigne à harmoniques impairs avec aboiement d'anche conditionné par la vélocité, douceur du registre aigu liée à la rigidité de l'anche au-dessus de G4, relâchement d'étouffoir claquant et voicing double haut-parleur 4&quot;&times;8&quot; intégré.</li>
+										<li><strong>14 contrôles de console à jupe &amp; FX vintage embarqués :</strong>
+											<ul>
+												<li><em>Rangée 1 (Tone &amp; Feel) :</em> <strong><code>VOLUME</code></strong>, <strong><code>TON</code></strong>, <strong><code>BARK</code></strong> (proximité du capteur / mordant de l'anche), <strong><code>DRIVE</code></strong> (breakup tube/ampli asymétrique sur-échantillonné 2x qui reste clean sur les notes douces et rugit sur les vélocités fortes et les accords), <strong><code>DECAY</code></strong>, <strong><code>VEL CURVE</code></strong> et <strong><code>WIDTH</code></strong> (pan stéréo du clavier + largeur de scène stéréo Mid/Side live du mono au stéréo large).</li>
+												<li><em>Rangée 2 (FX vintage) :</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (trémolo optique stéréo auto-pan sur le Rhodes &amp; le Wurli), <strong><code>PHASER</code></strong> (phaser analogique stéréo en quadrature 6 étages), <strong><code>CHORUS</code></strong> (chorus BBD continu et fluide style Juno), <strong><code>LESLIE</code></strong> (haut-parleur rotatif Leslie 122 double rotor complet : <code>0%</code> Off, <code>1&ndash;49%</code> Slow Chorale, <code>50&ndash;100%</code> Fast), <strong><code>DELAY</code></strong> (delay ping-pong stéréo chaud amorti bande) et <strong><code>SALLE</code></strong> (room studio LushReverb).</li>
+											</ul>
+										</li>
+										<li><strong>12 presets d'usine prêts pour la scène + presets utilisateur :</strong> livré avec <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em> et <em>Wurli Tremolo</em>, plus la sauvegarde instantanée de presets utilisateur.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra : workstation SF2 / SFZ 4 parties multi-timbrale</h3>
+									<p><strong>Quadra</strong> est la workstation SF2 / SFZ 4 parties multi-timbrale intégrée de Fanfare, dans l'esprit des racks de concert classiques comme le Roland JV/XV et le Yamaha MOTIF. Clique sur le bouton de tranche <strong><code>QUADRA</code></strong> dédié (ou ouvre <code>Quadra Workstation...</code> depuis le menu <code>...</code> de n'importe quelle tranche) pour construire des piles à 4 couches, des splits clavier et des combinaisons cuivres/strings/piano commutées par vélocité sans charger un seul VST tiers.</p>
+									<ul>
+										<li><strong>Interface de scène double mode (<code>Performance View</code> &amp; <code>Edit View</code>) :</strong>
+											<ul>
+												<li><strong>Performance View :</strong> affiche un rack matériel 4 baies épuré (Parts A&ndash;D), chacun avec un scope de forme d'onde live, un VU-mètre analogique rétroéclairé chaud, une barre de presets cliquable, un slider <code>VOL</code> par partie (tiré tout en bas, il affiche <code>VOL OFF</code> et mute proprement), un slider <code>TUNE</code> à saisie au clic, et un VU-mètre LED de sortie master + scope. Clique sur <code>INIT SON</code> dans l'en-tête pour réinitialiser les 4 parties à une table rase.</li>
+												<li><strong>Edit View (grille Quad 2&times;2) :</strong> montre les 4 parties simultanément dans une grille 2&times;2 avec graphes d'enveloppe <code>ATTACK / DECAY / SUSTAIN / RELEASE</code> déplaçables, filtre <code>CUTOFF</code> / <code>RESO</code>, sliders d'accordage <code>SEMI</code>, <code>FINE</code> et <code>OCT</code> plus longs à saisie au clic (clique sur l'affichage numérique sous n'importe quel slider d'accordage pour taper une valeur exacte), un bouton <code>Défaut</code> par partie, et des VU-mètres de crête verticaux live juste à côté de chaque toggle power Part A&ndash;D pour équilibrer les niveaux sans revenir à Performance View.</li>
+											</ul>
+										</li>
+										<li><strong>Learn de plage de touches non modal &amp; vélocité par partie :</strong> clique sur <code>L:</code> ou <code>H:</code> sur n'importe quelle partie et joue une touche sur ton contrôleur MIDI ou le <strong>dock clavier de scène</strong> du bas pour définir les points de split immédiatement sans popups modaux. Chaque partie a aussi sa propre <strong>courbe de vélocité</strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) et sa <strong>sensibilité à la vélocité</strong> (<code>0&ndash;100%</code>).</li>
+										<li><strong>Sound Library 2-pack commerciale &amp; sélecteur groupé unifié :</strong> au premier lancement, l'assistant d'onboarding de Fanfare te laisse choisir un dossier Sound Library et télécharger deux packs de sons gratuits et libres de droits commerciaux (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, ~2&nbsp;Go au total) en arrière-plan avec une <strong>barre de progression live</strong> directement dans la barre d'état principale. Chargée avec Chateau Grand, Salamander C5 6 couches, jRhodes3d, orgues B3/Pipe, strings/cuivres/vents/timbales No Budget Orchestra, accordéons &amp; strings de synthé GeneralUser GS, et guitares/basses prêtes pour ampli. Quand les deux packs sont installés, le menu de presets de Quadra les combine automatiquement en <strong><code>Tous les sons core (groupés par type)</code></strong> pour que tu puisses piocher dans les deux bibliothèques sans changer de banque. Curieux du matériel vintage ? Active <strong><code>Afficher disks vintage Roland S-Series (Expérimental)</code></strong> depuis le menu du dossier de bibliothèque pour parcourir les bibliothèques disquettes Roland S-330/S-550 archivées.</li>
+										<li><strong>FX studio partagés &amp; EQ 3 bandes interactif :</strong> sculpte les 4 parties à travers les <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), un <strong>Juno Chorus</strong> ample, un <strong>Stereo Delay</strong>, une <strong>réverb</strong> douce et un <strong>EQ 3 bandes balayable</strong> avec nœuds de courbe déplaçables.</li>
+										<li><strong>35 User Patches inclus &amp; recall CC complet :</strong> ouvre le tiroir <strong>User Patches</strong> à 2 colonnes pour charger des presets ou sauvegarder les tiens avec <code>Update Existing</code> ou <code>Save as New</code> sous n'importe quelle catégorie. Fanfare 2.0 Pre est livré avec <strong>35 User Patches de démarrage réglés à la main</strong> prêts à l'emploi (de <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> et <em>Don't Stop Believing - 2 Pianos + Chorus</em> à <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em> et <em>Blade Runner Analog Pad</em>). Les 62 paramètres de Quadra sont tous MIDI-Learnables (armer Learn court-circuite automatiquement le firewall CC), 30 contrôles sont exposés dans le gestionnaire d'assignations CC avec tracking de fader live, et chaque réglage se rappelle à travers les User Patches, presets de tranche, morceaux et Setups.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (la tranche Break DJ) : break music double platine, auto-leveler &amp; auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/fr/break_music_player.png" alt="Lecteur DJ double platine Break Music" /><span class="img-caption">Break Music : lecteur double platine pour l&#x27;entracte, les jingles et les ambiances.</span></span>
+									<p>Ta tranche de break est câblée en dur au <strong>DJ Booth</strong> de Fanfare (lecteur de break music &amp; backing tracks double platine). Clique sur <code>MP3</code> sur la tranche (ou bascule sur l'onglet <code>BREAK / DJ</code> de ton HUD tablette) pour l'ouvrir. Chaque morceau (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) est décodé complètement en RAM au chargement pour que la lecture live ne touche jamais ton disque dur ni ton codec sur scène :</p>
+									<ul>
+										<li><strong>Auto-leveler broadcast (<code>Niveau : ON</code>) + VU-mètre de réduction de gain live &amp; fader <code>GAIN</code> :</strong> la colonne master de droite dispose d'un leveler de piste stéréo broadcast dédié (<code>Niveau : ON</code> / <code>Niveau : OFF</code>) associé à un VU-mètre de réduction de gain ambre/rouge live juste en dessous et un fader de sortie master <code>GAIN</code> (<code>0.00</code> à <code>1.50</code>). Les transfers vinyles 1970s trop discrets sont remontés en douceur et les mixes pop modernes brickwallés sont domptés automatiquement, gardant le volume de la break music stable toute la nuit sans toucher au mixeur.</li>
+										<li><strong>6 banques de playlists preset (<code>1: HITS</code> à <code>6: BREAK</code>) :</strong> six boutons instantanés en haut (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Clic gauche sur une banque pour la charger et la jouer aussitôt ; clic droit pour assigner un dossier de musique sur disque ou renommer la banque.</li>
+										<li><strong>Double platines (<code>DECK A</code> &amp; <code>DECK B</code>), trim de cue &amp; verrouillage de tempo :</strong> boutons <code>CHARGER A...</code> / <code>CHARGER B...</code> indépendants, têtes de lecture scrubbables avec timers écoulé, total et compte à rebours (ex. <code>00:46 / 03:15 (-02:28)</code>), analyse BPM &amp; downbeat automatique en arrière-plan, marqueurs de cue non destructifs <code>ENTRÉE DE CUE</code> / <code>SORTIE</code> / <code>CLR</code> (sauter les longs bavardages d'intro ou déclencher des transitions anticipées), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (play, pause, stop), et verrouillage de tempo manuel <code>SYNC SUR B</code> / <code>SYNC SUR A</code>.</li>
+										<li><strong>Crossfader à puissance constante, courbes <code>XFADE</code>, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code> :</strong> glisse le crossfader à la main ou clique sur <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> pour des glissements automatiques en douceur, et clique sur <code>XFADE</code> pour faire défiler les longueurs de transition (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Active <code>AUTO-DJ: ON</code> pour des crossfades automatiques sans silence quand un morceau atteint son point Cue-Out, active <code>BEAT-SYNC: ON</code> pour aligner les tempos et quantifier les downbeats à travers les transitions, et bascule entre <code>MODE: VINYL (CLEAN)</code> (ré-échantillonnage studio sans artefacts) et <code>MODE: KEY-LOCK</code> (time stretching WSOLA préservant le pitch).</li>
+										<li><strong><code>TRI AUTO</code> :</strong> séquence automatiquement ta playlist par <em>Smooth BPM Ramp (Low &rarr; High ou High &rarr; Low)</em>, <em>Minimal Tempo Step (Smooth Flow)</em>, <em>Energy Wave (Build &amp; Peak)</em>, ou ajuste la liste pour tenir exactement dans une pause de set de <em>30, 45 ou 60 minutes</em>.</li>
+										<li><strong>Grabber YouTube MP3 192k (<code>RÉCUP YOUTUBE</code>) :</strong> quelqu'un dans le cortège de mariage demande un morceau que tu n'as jamais entendu cinq minutes avant d'entrer en piste ? Clique sur <code>RÉCUP YOUTUBE</code>, colle l'URL YouTube, et Fanfare le télécharge et le convertit en MP3 192 kbps directement dans ton dossier de destination et ta playlist.</li>
+										<li><strong>Barre d'outils de playlist &amp; <code>EXPORTER</code> de la bibliothèque SQLite :</strong> glisse des fichiers/dossiers directement dans la liste (ou clique sur <code>Ajout fichiers...</code> / <code>Ajouter dossier...</code>), réordonne avec <code>^ Up</code> / <code>v Desc</code> (ou <code>Alt+Up</code> / <code>Alt+Down</code>, <code>SUPPR.</code> pour supprimer), envoie n'importe quelle ligne sélectionnée <code>VERS DECK A</code> ou <code>VERS DECK B</code>, <code>Sauver...</code> / <code>Charger...</code> des playlists, et clique sur <code>EXPORTER</code> pour sauvegarder ou exporter ta base SQLite persistante de tracks/BPM/cues vers <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>M3U étendu (avec points de cue)</strong> ou un <strong>snapshot SQLite <code>.db</code></strong> (plus import de métadonnées depuis CSV).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Survivre à la pause de 20 minutes sans notifications de téléphone ni sauts de volume :</strong> si tu branches ton téléphone sur le mixeur pour la break music, quatre choses sont garanties d'arriver : un ding de SMS explosera dans la sono à 110 dB, une pub YouTube pour tondeuses passera juste après une ballade, un morceau de Fleetwood Mac tranquille disparaîtra sous les conversations du bar juste avant qu'un remix EDM moderne ne décoiffe tout le monde, ou tu iras au bar et ton Bluetooth se déconnectera. Avec la tranche Break DJ, ta playlist tourne dans Fanfare depuis la RAM avec <code>Niveau : ON</code> qui garde chaque morceau à un volume stable dinner-ou-dance, routé vers le FOH (et muté dans tes IEM si tu veux la paix), pendant que tu zappes des morceaux ou règles le volume depuis ta tablette au fond de la salle.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Le Song Builder</h3>
+									<p>Clique sur <strong><code>Build Song</code></strong> dans la barre d'en-tête du haut (ou choisis <code>Fichier &rarr; Créer un morceau depuis des tranches...</code>, ou clique sur <em>Build Song from Strips</em> sur l'écran d'accueil au démarrage) pour ouvrir l'overlay <strong>Song Builder</strong>. Il scanne ton dossier de presets <code>.orstrip</code> sauvegardés et les présente sous forme de checklist :</p>
+									<ol>
+										<li>Coche les cases à côté des tranches que tu veux dans ton nouveau morceau (jusqu'à 24 tranches).</li>
+										<li>Règle le numéro <code>CC :</code> de volume par défaut pour chaque tranche cochée (CC 7 par défaut).</li>
+										<li>Tape un <strong>nom de morceau</strong> (ex. <code>Superstition</code> ou <code>Rosanna</code>).</li>
+										<li>Coche optionnellement <strong>Pré-assigner canaux MIDI consécutifs</strong> (assigne Ch 1, Ch 2, Ch 3... à chaque tranche) et/ou <strong>Clean Slate Load</strong>.</li>
+										<li>Clique sur <strong><code>CRÉER &amp; CHARGER MORCEAU</code></strong>. Fanfare écrit le nouveau fichier de morceau <code>.json</code> dans ta bibliothèque de morceaux et le charge aussitôt sur le mixeur, avec toutes les tranches initialisées mutées par sécurité pour que rien n'explose intempestivement.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>L'audible de soundcheck en 30 secondes :</strong> le leader appelle un audible au soundcheck : « On fait le morceau de Stevie Wonder ce soir. » Au lieu de glisser les plugins un par un, clique sur <code>BUILD SONG</code>, coche <code>Clavinet Wah</code>, <code>Moog Bass</code> et <code>Rhodes Mk1</code>, nomme-le <code>Stevie Clav</code>, et appuie sur <code>CRÉER &amp; CHARGER MORCEAU</code>. Réussir à jouer comme Stevie n'est pas encore supporté, mais c'est prévu pour une future release.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Rail de snapshots (recall de mix &amp; routage instantané à latence zéro)</h3>
+									<span class="image right"><img src="screenshots/fr/snapshots_rail.png" alt="Rail de snapshots tout à droite à côté des VU-mètres Master FOH/IEM, du clic IEM et de STOP" /><span class="img-caption">Snapshots Rail : rappels instantanés de mixage et de routage en un clic.</span></span>
+									<p>Ancré le long du <strong>bord extrême droit</strong> de la console, le <strong>rail de snapshots</strong> stationnaire et repliable (<code>SNAPS</code>, 84&nbsp;px de large ou repliable en onglet de 22&nbsp;px via <code>&gt;</code> / <code>&lt;</code>). Complètement découplé de la barre de setlist supérieure permanente, les snapshots te permettent de charger tous tes VST une fois au début du set et de changer de son instantanément en plein morceau sans jamais recharger un plugin ou un sample :</p>
+									<ul>
+										<li>États Mute / Unmute des tranches (et états d'auto-repli quand <code>STAGE COMPACT</code> est actif)</li>
+										<li>Niveaux de faders FOH &amp; IEM des tranches, routage de bus, offsets <code>IEM TRIM</code> par tranche et envois Aux</li>
+										<li>Splits de plage de notes, réglages de transposition, assignations CC par tranche (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) et forçages de canal MIDI</li>
+										<li>Réglages DSP de tranche (EQ, Gate, compresseur, delay stéréo/ping-pong/bande, réverb, chorus, musette)</li>
+										<li>États de l'arpégiateur, de l'harmoniseur et du sampler</li>
+									</ul>
+									<p><strong>Commutation live sûre (pas d'écrasements accidentels, les notes tenues sonnent) :</strong> clique sur <strong><code>+</code></strong> en bas du rail pour capturer ton rack actuel comme nouveau snapshot étiquetable par couleur, et clique sur <strong><code>MAJ</code></strong> (ou clic droit sur une tuile &rarr; <em>Mettre à jour depuis actuel</em>) uniquement quand tu veux écraser intentionnellement un snapshot - pousser un fader live ne corrompt jamais ton snapshot sauvegardé quand tu changes. Quand tu passes d'un snapshot à l'autre en ne changeant que des mutes, niveaux ou DSP, Fanfare saute le panic MIDI global pour que les accords tenus et les queues de sustain sonnent en douceur (le panic MIDI ne se déclenche que si la plage de touches, la transposition ou le canal MIDI d'une tranche a changé). Clic droit sur n'importe quelle tuile de snapshot pour <strong>Mettre à jour depuis actuel</strong>, <strong>Renommer</strong> (labels de scène compacts ~8 caractères), choisir une <strong>couleur</strong> (9 couleurs de scène), <strong>Assigner un trigger MIDI (Learn)...</strong> ou <strong>Supprimer</strong>. Les touches <strong><code>1</code>&ndash;<code>9</code></strong> du portable rappellent directement les snapshots 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Piano couplet &rarr; cuivres de synthé refrain &rarr; solo du bridge :</strong> ne charge jamais deux morceaux séparés pour le couplet et le refrain du même tune. Mets ton piano sur la tranche 2, tes cuivres de synthé sur la tranche 3 et ta lead Minimoog sur la tranche 4 dans <em>un seul</em> morceau. Dans la <strong>scène 1 (« COUPLET »)</strong>, réactive la tranche 2 (piano) et mute les tranches 3 &amp; 4. Clique sur <code>+ SCENE</code>, renomme-la <strong>« REFRAIN »</strong>, et réactive la tranche 3 (cuivres). Clique sur <code>+ SCENE</code>, renomme-la <strong>« SOLO »</strong>, et réactive la tranche 4 (Moog). Comme les trois plugins sont déjà en RAM dans le même morceau, passer du couplet au refrain et au solo prend <strong>0.0 milliseconde</strong> et ne coupe jamais les queues de réverbération tenues.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Setlist, raccourcis de morceaux &amp; préchargement</h3>
+									<p>La rangée de morceaux du haut et la barre latérale <strong>Setlist</strong> montrent le même ordre de passage. Ajoute des morceaux avec <code>+ MORC.</code>, glisse des morceaux dans la barre latérale et réordonne-les là. Clique sur un morceau dans la rangée du haut pour sauter à cette occurrence dans le set.</p>
+									<ul>
+									 <li><strong>Next :</strong> la flèche, Spacebar, la capsule Next et la tablette utilisent tous la même entrée suivante. Vert signifie que le morceau est prêt. Un morceau manquant reste visible pour que tu puisses choisir une autre entrée. À la fin, Next s'arrête.</li>
+									 <li><strong>Raccourcis de morceaux :</strong> les dix tuiles numérotées sont des morceaux à accès direct pour les demandes et le répertoire habituel. Elles gardent leurs propres assignations pendant que la setlist suit l'ordre de passage. Tu peux importer une vieille map de queue comme setlist depuis la boîte de dialogue d'ouverture de setlist.</li>
+									 <li><strong>Sauvegarder et rouvrir :</strong> sauvegarde la setlist pour réutiliser son ordre. Fanfare se souvient de la setlist active et de ta position séparément quand tu redémarres.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. La barre latérale en ruban vertical (Morceaux, Tranches, Setlist, File d'attente &amp; Moniteur MIDI)</h3>
+									<p>Le long du bord gauche de la console, le <strong>ruban vertical</strong> bascule le tiroir latéral entre cinq outils de scène focalisés (reclique sur l'icône active ou clique sur le bouton du rail du bas pour replier le tiroir) :</p>
+									<ul>
+										<li><strong><code>Morceaux</code> (+ <code>Sets</code>) :</strong> parcourir, chercher, mettre en favoris et organiser les morceaux. Double-clique sur un morceau pour l'ouvrir sans changer l'ordre de la setlist.</li>
+										<li><strong><code>Tranches</code> :</strong> parcourir tes briques <code>.orstrip</code>. Glisse-dépose n'importe quelle tranche depuis cet onglet directement sur n'importe laquelle des 24 tranches du mixeur pour la charger.</li>
+										<li><strong><code>Setlist</code> :</strong> réordonner le show de ce soir, ajouter le morceau courant, retirer des morceaux, ou parcourir la setlist avec préchargement automatique en arrière-plan.</li>
+										<li><strong>Raccourcis de morceaux :</strong> dix tuiles de morceaux à accès direct, plus sauvegarde et chargement des maps de raccourcis.</li>
+										<li><strong><code>Moniteur MIDI</code> :</strong> flux d'entrée MIDI défilant live juste à côté du rack pour vérifier exactement quel canal, quelle note ou quel numéro de CC ton contrôleur ou ton footswitch transmet, sans ouvrir de modal.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Bloc-notes de concert &amp; badges d'accords de scène</h3>
+									<p>Clique sur <strong><code>NOTEPAD</code></strong> dans la barre du haut (ou appuie sur <code>Ctrl+N</code>) pour ouvrir le <strong>bloc-notes de concert</strong>. Les notes sont sauvegardées directement dans le fichier <code>.json</code> du morceau courant et synchronisées live par WebSockets vers ton HUD de scène tablette :</p>
+									<ul>
+										<li><strong>Plusieurs onglets par morceau :</strong> crée des onglets pour <code>Accords</code>, <code>Paroles</code> ou <code>Patch Cues</code> avec les boutons <code>+ Onglet</code> et <code>TABS</code>.</li>
+										<li><strong><code>LIVE LOCKED</code> vs mode édition :</strong> quand <code>LIVE LOCKED</code> est actif, le bloc-notes affiche ta grille en vue scène à fort contraste et empêche toute frappe accidentelle. Clique sur <code>LIVE LOCKED</code> pour déverrouiller l'éditeur et la barre de formatage.</li>
+										<li><strong>Badges d'accords automatiques &amp; tags de couleur :</strong> entoure n'importe quel accord de crochets comme <code>[C#m7]</code>, <code>[F#7alt]</code> ou <code>[G/B]</code> et Fanfare l'affiche en pilule <strong>badge d'accord</strong> bleue lumineuse. Utilise les boutons de couleur ou des tags comme <code>[blue]Couplet 1[/blue]</code>, <code>[green]Refrain[/green]</code>, <code>[yellow]Solo en mi[/yellow]</code>, <code>[red]STOP SUR 4 ![/red]</code> ou <code>**Gras**</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Se souvenir de la modulation du bridge que tu ne joues que deux fois par an :</strong> tu connais 95 % du morceau par cœur, sauf ce bizarre bridge de 5 mesures avant le solo de guitare qui module d'une tierce mineure vers le haut, et le fait que le chanteur saute toujours le troisième couplet aux mariages. Mets <code>[red]SURVEILLER CHANTEUR - SAUTE COUPLET 3 ![/red]</code> et <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> dans le bloc-notes de concert. À chaque chargement de ce morceau, ta grille apparaît automatiquement sur ton portable et sur ta tablette iPad/Android posée sur ton pupitre.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. HUD de scène sur tablette &amp; hotspot Wi-Fi SoftAP</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="HUD de scène sur tablette Fanfare fonctionnant via le Wi-Fi SoftAP de scène" /><span class="img-caption">Tablet Stage HUD : tout le concert d&#x27;un coup d&#x27;œil via le Wi-Fi de scène.</span></span>
+									<p>Ouvre <strong><code>Outils &rarr; Télécommande tablette...</code></strong> (ou clique sur l'<strong>icône Wi-Fi</strong> du ruban vertical gauche) pour lancer le <strong>contrôleur Stage Remote &amp; hotspot Wi-Fi</strong>. Fanfare embarque un serveur HTTP + WebSocket haute vitesse sur le port <code>8080</code> qui transforme n'importe quel iPad, tablette Android ou téléphone en compagnon de scène tactile sans installation :</p>
+									<ul>
+										<li><strong>Colonne gauche (Wi-Fi SoftAP de scène) :</strong> ne fais pas confiance au routeur « Free_Bar_WiFi » du lieu avec 200 clients qui streamment le sport dessus. Clique sur <code>DÉMARRER HOTSPOT SCÈNE</code> pour diffuser un réseau Wi-Fi direct et privé depuis la carte Wi-Fi de ton portable, puis scanne le QR code du haut avec l'appareil photo de ta tablette pour le rejoindre.</li>
+										<li><strong>Colonne droite (compagnon de scène tablette) :</strong> scanne le QR code du bas (ou ouvre l'URL <code>http://...</code> affichée) pour lancer le HUD de scène à 5 onglets dans le navigateur de ta tablette :
+											<ol>
+												<li><strong>STAGE HUD :</strong> énormes boutons de morceau Prev/Next, bande de setlist avec indicateurs de préchargement verts, liste des instruments actifs, <strong>carte visuelle de zones 88 touches</strong>, aperçu rapide de grille d'accords et VU-mètres LED stéréo segmentés FOH/IEM live.</li>
+												<li><strong>SONGS :</strong> grille tactile colorée de toute ta bibliothèque de morceaux avec filtrage par tags instantané (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORIS</code>).</li>
+												<li><strong>GIG NOTEPAD :</strong> visualiseur/éditeur plein écran de grille d'accords &amp; paroles live avec synchronisation WebSocket bidirectionnelle instantanée vers le bloc-notes du desktop.</li>
+												<li><strong>TOUCH MIXER :</strong> faders FOH multi-touch, faders IEM Trim par tranche (<code>0.00x</code> à <code>2.00x</code> par rapport au FOH, <code>1.00x</code> unité), boutons Mute et faders Master.</li>
+												<li><strong>BREAK / DJ :</strong> télécommande du lecteur double platine de la tranche Break DJ, incluant le grabber YouTube MP3.</li>
+											</ol>
+										</li>
+										<li><strong>Contrôles renforcés pour la scène :</strong> l'en-tête du HUD tablette inclut un toggle de skin <strong><code>BRIGHT</code> / <code>DARK</code></strong> en un tap pensé pour les terrasses de festivals en plein soleil, un affichage de latence WebSocket <strong><code>WS: ms</code></strong> live pour toujours savoir que ton lien est sain, et un bouton protégé <strong><code>STOP &middot; HOLD</code></strong> qui exige un appui maintenu délibéré de 0.7 seconde pour qu'un swipe de pouce égaré ne fasse jamais taire un accord tenu en plein milieu d'une ballade.</li>
+										<li><strong>Astuce partage USB :</strong> tu veux une fiabilité filaire sans interférences et sans Wi-Fi ? Branche un câble USB de ta tablette à ton portable et active <em>Partage de connexion USB</em> sur la tablette.</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Mixeur tactile mobile Fanfare avec faders FOH et IEM jumelés" /><span class="img-caption">Touch Mixer : faders, mutes et snapshots depuis un téléphone ou une tablette.</span></span>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Fermer le capot du portable sur scène :</strong> personne n'a l'air cool en fixant un tableur lumineux sur un support de portable au milieu d'un concert funk. Range ton portable en sécurité dans ton sac de rack sur le côté, scratch une tablette de 10 pouces sur le pupitre de ton clavier du haut, et gère toute la nuit (changements de morceaux, grilles d'accords, mouvements de faders et break music) depuis le HUD tactile.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. Configuration, thèmes, historique des versions &amp; test de stress</h3>
+									<p>Ouvre <strong><code>Outils &rarr; Paramètres...</code></strong> (ou <code>Affichage</code> / <code>Rig</code> dans la barre de menus, ou clique sur l'<strong>icône engrenage</strong> en bas du rail gauche) pour configurer Fanfare :</p>
+									<ul>
+										<li><strong><code>ÉCHELLE DE L'INTERFACE</code>, <code>TAILLE DU TEXTE</code> &amp; <code>COULEUR DU TEXTE</code> :</strong> pensé pour les grands écrans 32&Prime;/4K et les éclairages de scène à fort contraste. Mets toute l'interface à l'échelle de <code>100%</code> à <code>150%</code>, améliore la lisibilité avec <strong>Taille du texte</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>), et choisis parmi les presets <strong>couleur du texte</strong> à fort contraste ou n'importe quelle couleur perso via le sélecteur de couleur <code>...</code>.</li>
+										<li><strong><code>THÈME</code> (<code>Affichage &rarr; Thème</code>) :</strong> bascule instantanément entre sept palettes réglées pour la scène : cinq espaces de travail Studio plats - <strong><code>Studio</code></strong> (défaut) (charbon calme + ambre chaud), <strong><code>Studio Scarlett</code></strong> (obsidienne d'éditeur de synthé + rouge cramoisi), <strong><code>Studio Sapphire</code></strong> (ardoise minuit + bleu glace), <strong><code>Studio Jade</code></strong> (graphite forêt sombre + menthe phosphore) et <strong><code>Studio Daylight</code></strong> (papier studio clair plat) - plus le matériel classique <strong><code>Front Panel Dark</code></strong> et le mode plein soleil <strong><code>Front Panel Bright</code></strong>.</li>
+										<li><strong><code>HISTORIQUE DES VERSIONS</code> (clic droit sur n'importe quel morceau, set ou tranche de la bibliothèque) :</strong> à chaque sauvegarde, Fanfare garde des snapshots horodatés rotatifs dans <code>%APPDATA%\Fanfare\history\</code> (plus des backups <code>.bak</code>). Clic droit sur n'importe quel élément de la barre latérale de bibliothèque et choisis <strong><code>Historique des versions...</code></strong> pour inspecter les horodatages et tailles et restaurer n'importe quelle version antérieure en un clic.</li>
+										<li><strong><code>AUDIO SETTINGS</code> :</strong> sélectionne ton pilote ASIO, les canaux d'entrée/sortie actifs, la fréquence d'échantillonnage (44.1 / 48 kHz) et la taille du buffer, plus active/désactive les périphériques d'entrée MIDI.</li>
+										<li><strong><code>RÉGLAGE MOTEUR ET CPU</code> :</strong> ouvre les réglages hybrides d'affinité CPU et de protection des interruptions matériel (voir chapitre 21).</li>
+										<li><strong><code>GESTION DES PLUGINS</code> (<code>Rig &rarr; Gestion des plugins...</code>) :</strong> ajoute/retire des dossiers d'analyse VST3 &amp; LV2 perso, active ou désactive les plugins découverts pour que les plugins indésirables restent cachés du sélecteur, filtre par <code>Tout / Activé / Désactivé</code>, et lance un <code>Tout rescanner</code> en arrière-plan.</li>
+										<li><strong><code>ANALYSER LES PLUG-INS</code> :</strong> analyse tes répertoires VST3 / LV2 (et AU macOS) par défaut et perso pour les plugins récemment installés.</li>
+										<li><strong><code>ROUTAGE DES BUS</code> :</strong> choisis quelles sorties stéréo physiques de ton interface audio portent le <strong>bus master FOH</strong> (sorties <code>1+2</code>, <code>3+4</code>, <code>5+6</code> ou <code>7+8</code>), lesquelles portent le <strong>bus master IEM</strong>, et règle ton canal MIDI global par défaut (<code>Omni</code> ou <code>Ch 1..16</code>).</li>
+										<li><strong><code>IEM CLICK TRACK</code> (bouton <code>Clic</code> de la barre du haut) :</strong> métronome synthétisé sans lock et sans allocation et count-in 1 ou 2 mesures mixé strictement dans le <strong>bus IEM</strong> (jamais envoyé au FOH), avec BPM réglable (30&ndash;260), temps par mesure, niveau et mode (<code>Continu</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>). Depuis la, le tempo du clic et la signature rythmique sont sauvegardés par morceau et affichés directement sur l'écran principal.</li>
+										<li><strong><code>ROUVRIR LE DERNIER MORCEAU AU DÉMARRAGE</code> :</strong> toggle dans Configuration (ON par défaut) qui contrôle si Fanfare recharge automatiquement ton morceau précédent au lancement ou démarre sur un rig vide.</li>
+										<li><strong><code>LIMITEUR BRICKWALL DE SORTIE MASTER &amp; GARDE NaN</code> :</strong> limiteur de sécurité stéréo lié à latence zéro sur les deux bus FOH (<code>-0.3 dBFS</code>) et IEM (<code>-0.5 dBFS</code>) avec un maintien mute de 64 échantillons NaN/Inf pour protéger tes oreilles et les enceintes de sono des plugins qui déconnent.</li>
+										<li><strong><code>RÉMANENCE DE PATCH DE SCÈNE &amp; SUSTAIN PARTAGÉ</code> :</strong> rappeler une scène qui mute ou transpose une tranche laisse les notes actuellement tenues et les queues de sustain sonner naturellement sans coupure abrupte. Le <strong>sustain partagé (CC64)</strong> par tranche permet à une pédale de sustain de tenir des notes sur des setups multi-claviers.</li>
+										<li><strong><code>REMAP CLAVIER DE SECOURS</code> (<code>Rig &rarr; Backup Keyboard Map...</code>) :</strong> remap d'entrée MIDI global appliqué avant que tout morceau, split ou learn CC ne voie le MIDI entrant. Branche un clavier loué ou de secours sur scène et force le canal MIDI, la transposition globale en demi-tons (&plusmn;24), l'inversion de polarité de la pédale de sustain ou un remap de CC unique (ex. CC&nbsp;4 &rarr; CC&nbsp;11) sans éditer un seul fichier de morceau <code>.json</code> sauvegardé.</li>
+										<li><strong><code>RÉINIT. AUDIO</code> (barre d'état du bas &amp; Paramètres) :</strong> ferme proprement le pilote ASIO/WASAPI (avec une stabilisation de 80&nbsp;ms du point de terminaison USB), le rouvre et rafraîchit les ports MIDI USB en ~1 seconde sans débrancher de câbles.</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code> :</strong> définis ton dossier Sound Library SF2/SFZ perso, télécharge le bundle de démarrage 2-pack curaté en arrière-plan avec une barre de progression live, ou importe des banques SoundFont locales pour Quadra.</li>
+										<li><strong><code>LANCER TEST DE STRESS</code> :</strong> torture ton rig en enchaînant des changements de scène rapides et une lourde charge DSP synthétique pour que tu vérifies ta taille de buffer à la maison au lieu de le découvrir pendant le solo de guitare du samedi soir.</li>
+																			<li><strong><code>LANGUE / 22 LANGUES INTÉGRÉES</code> (Barre supérieure &amp; 1er lancement):</strong> Anglais plus <strong>22 langues d'interface</strong> avec bascule instantanée sans redémarrage et <strong>16 manuels HTML localisés</strong> (<code>manual-&lt;lang&gt;.html</code>).</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Help &rarr; Stage Genie...</code>):</strong> Assistant ancré dans le manuel dans les 22 langues avec lien automatique vers le manuel traduit (<code>help.html</code>).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. Configurations de scène &amp; alias matériel</h3>
+									<p>Ouvre <strong><code>Rig &rarr; Configurations de scène...</code></strong> pour découpler tes morceaux et tranches de canal des ports USB physiques et interfaces audio précis. Au lieu de câbler en dur un morceau à un port OS brut comme <code>2- Yamaha CK88-1</code>, assigne tes tranches à des <strong>rôles matériel</strong> logiques (comme <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> ou <code>Foot Pedal</code>) et mappe ces rôles sur le matériel physique branché ce soir (ou basculez vite via <strong><code>Rig &rarr; Switch stage setup</code></strong>).</p>
+									<ul>
+										<li><strong>Support de rig multi-périphériques (jusqu'à 31 entrées MIDI) :</strong> combine plusieurs claviers, surfaces de contrôle USB/Bluetooth (incluant des templates intégrés pour <strong>M-VAVE SMK-25</strong> et <strong>M-VAVE SMC-Mixer</strong> aux côtés de 76 autres contrôleurs) et pédales d'expression simultanément.</li>
+										<li><strong><code>Learn</code> en un tap &amp; moniteur MIDI live :</strong> ouvre les configurations de scène pendant le soundcheck, clique sur <code>Learn</code> sur n'importe quel rôle et tape une seule touche ou un bouton sur le matériel physique. La barre de moniteur MIDI live confirme les événements entrants et allume la ligne de rôle correspondante en temps réel.</li>
+										<li><strong>Conditionnement d'entrée par périphérique :</strong> corrige le matériel incompatible globalement sans toucher à un seul morceau : applique par périphérique la <strong>transposition</strong> (avec tracking NoteOff anti-notes coincées), le <strong>filtre/remap de canal MIDI</strong>, la <strong>courbe de vélocité</strong> et l'<strong>inversion de polarité de pédale de sustain</strong> (sauveur quand une pédale de sustain louée fonctionne à l'envers).</li>
+										<li><strong>Capture d'interface audio &amp; routage FOH/IEM :</strong> chaque configuration de scène peut prendre un snapshot de ton <strong>pilote ASIO</strong>, de ta fréquence d'échantillonnage, de ta taille de buffer et de tes <strong>paires de canaux de sortie FOH / IEM</strong>, te permettant de basculer en un clic entre une interface de bureau à la maison (comme un CK88 onboard) et une interface de rack (comme une Behringer UMC1820).</li>
+										<li><strong>Notes, descriptions &amp; repli fail-safe :</strong> ajoute des notes de configuration (câbles, canaux DI, plans de scène) et choisis parmi cinq cartes de rig visuelles. Si un rôle mappé n'est pas assigné lors d'un concert donné, Fanfare replie prudemment sur l'acceptation de toutes les entrées MIDI et badge la tranche pour que tu ne restes jamais muet sur scène.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. Optimisation du moteur &amp; des cœurs CPU</h3>
+									<p>Les portables Windows modernes (surtout Intel 12e-14e génération &amp; Core Ultra) ont l'habitude de saboter l'audio live même quand ton VU-mètre CPU affiche 12 %. L'écran <strong>optimisation moteur &amp; CPU</strong> de Fanfare te donne plusieurs interrupteurs en langage clair qui domptent le kernel Windows :</p>
+									<ol>
+										<li><strong>Assignation des cœurs CPU (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>) :</strong> sur les CPU hybrides (avec P-cores et E-cores), épingle les threads audio temps réel et workers DSP exclusivement sur les cœurs de performance rapides (P-cores), tout en dirigeant les graphismes UI, le streaming disque et le préchargement de morceaux en arrière-plan vers les cœurs d'efficacité (E-cores) pour qu'un chargement de morceau en arrière-plan ne provoque jamais un clic audio. <strong>Auto-tuning non hybride &amp; petits portables :</strong> sur les CPU non hybrides (sans E-cores) ou les petits portables <code>&le; 4</code> cœurs (comme les i5/i7 quad-core 11e génération thin-and-light), Fanfare utilise <code>Use All Cores</code> par défaut automatiquement (sauf si tu as sauvegardé une préférence explicite dans Engine Tuning) pour que Windows puisse planifier librement les threads audio autour du travail de fond occupé au lieu de les piéger sur des cœurs épinglés.</li>
+										<li><strong>Shelter CPU 0 (bouclier d'interruptions matériel) :</strong> Windows route presque toutes les interruptions matériel de la carte mère (contrôleurs USB, adaptateurs Wi-Fi, capteurs ACPI de batterie) vers le cœur CPU 0. Activer <em>Shelter CPU 0</em> évacue les threads audio temps réel de Fanfare hors du cœur 0 (et, depuis la, exclut aussi le jumeau Hyper-Thread du cœur 0 des tranches de workers DSP épinglées) pour qu'un pic de polling Wi-Fi ou batterie n'interrompe jamais un buffer audio.</li>
+										<li><strong>Empêcher la limitation de puissance Windows 11 (EcoQoS) :</strong> empêche Windows 11 de mettre secrètement tes threads audio en « Mode efficacité » et de couper ta fréquence CPU de moitié entre les morceaux.</li>
+										<li><strong>Pipeline de traitement DSP (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>) :</strong> le mode parallèle distribue les tranches actives sur plusieurs P-cores physiques simultanément avec partage de travail sans lock ; le mode séquentiel traite les tranches les unes après les autres sur un seul thread.</li>
+										<li><strong>Moniteur thermique de scène &amp; limitation firmware (hystérésis réglée) :</strong> surveille en continu la température du package CPU et les bridages d'horloge de la carte mère. Réglé pour les portables Intel/AMD modernes à turbo boost pour que les brefs pics turbo sur un seul poll soient ignorés : la bannière d'avertissement thermique ne se verrouille qu'après <strong>2 polls consécutifs &ge; <code>96&deg;C</code></strong> (ou un pic immédiat &ge; <code>99&deg;C</code>) et s'efface automatiquement à &le; <code>89&deg;C</code>.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Règle d'or de la scène</span><br />
+										<strong>Branche toujours ton bloc d'alimentation AC :</strong> quand un portable Windows tourne sur batterie, le contrôleur embarqué de la carte mère bride agressivement les fréquences CPU et met les hubs USB en veille, quels que soient les réglages logiciels activés. Fanfare t'avertira s'il détecte un fonctionnement sur batterie au démarrage. Branche toujours le secteur AC sur scène !
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. Inspecteur de ressources &amp; DSP par tranche</h3>
+									<span class="image fit"><img src="screenshots/fr/active_vst_windows.png" alt="Plugins VST3 actifs et monitoring de performance" /><span class="img-caption">Resource Inspector : chaque plugin chargé, sa fenêtre et son coût CPU.</span></span>
+									<p>Clique sur l'affichage <strong><code>CPU : %</code></strong> ou <strong><code>RAM: MB</code></strong> dans la barre de télémétrie du haut à tout moment pour ouvrir l'<strong>inspecteur de ressources &amp; DSP</strong> de Fanfare. Il affiche quatre cartes de synthèse mémoire/CPU live en haut (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> et <em>Free System RAM</em>) et un tableau live par tranche montrant exactement quel pourcentage de CPU DSP temps réel chaque tranche et retour Aux consomme.</p>
+									<p>Une particularité à connaître avant que ça ne t'alarme : <em>Total Real-Time DSP Load</em> est la somme des charges individuelles de chaque tranche, et comme les tranches sont traitées en parallèle, elle peut légitimement dépasser 100 %. L'affichage <code>CPU</code> de l'en-tête est le chiffre qui prédit vraiment les dropouts.</p>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Trouver le plugin coupable avant le downbeat :</strong> ton VU-mètre CPU saute soudain à 65 % et tu as huit tranches chargées. Au lieu de deviner quel plugin dévore ton processeur, clique sur <code>CPU :</code> dans la barre du haut. Tu verras aussitôt que la tranche 2 (Rhodes) utilise 1.8 % CPU, que la tranche 3 (B3) utilise 3.2 % CPU, et que la tranche 6 a un synthé boutique avec « Ultra 16x Oversampling » activé qui mange 48 % CPU à lui tout seul. Mute la tranche 6 ou passe son oversampling à 2x, et ton CPU redescend aussitôt à 10 %.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor : diagnostiquer &amp; réhabiliter les setups malades</h3>
+									<p>Tôt ou tard sous Windows, un éditeur de VST3 tiers publie une mise à jour qui s'étouffe sur un vieux blob de patch sauvegardé, une lettre de disque de samples change, ou un plugin nouvellement ajouté reste pendu dans son initialiseur COM/QML - et un setup de morceau (<code>.json</code>) qui marchait le mois dernier refuse soudain de se charger. Au lieu de perdre 24 tranches de faders, splits de touches, mappings CC et scènes, ouvre <strong>Rig Doctor</strong> :</p>
+									<ul>
+										<li><strong>Comment ouvrir Rig Doctor :</strong> clic droit sur n'importe quel morceau dans la barre latérale <strong><code>Morceaux</code></strong> à gauche et choisis <strong><code>Diagnostiquer &amp; réparer (Rig Doctor)...</code></strong>, choisis <strong><code>Outils &rarr; Rig doctor...</code></strong> (ou <code>Fichier &rarr; Diagnose &amp; repair song...</code>), ou clique sur <strong><code>RIG DOCTOR...</code></strong> directement sur le toast Plugins manquants / timeout ou la boîte de dialogue Song Load Failed.</li>
+										<li><strong>Vérification statique automatique, diff <code>.bak</code> &amp; forensique de logs :</strong> dès que tu ouvres un setup, Rig Doctor valide son schéma JSON, les blobs d'état de plugins Base64, les chemins VST3 installés sur disque, les fichiers média WAV/IR/MP3 externes et les chemins verrouillés de session. Si un <code>&lt;song&gt;.json.bak</code> frère existe, Rig Doctor compare automatiquement chaque slot avec la backup (en surlignant <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> ou <code>PATCH EDITED vs .bak</code>) et scanne <code>OpenRig_log.txt</code> pour les blocages ou timeouts récents impliquant ce morceau - nommant généralement le coupable exact avant même que tu lances un test.</li>
+										<li><strong>Testeur de plugins isolé à blanc (<code>TESTER TOUS LES PLUGINS</code> / <code>TESTER LA SÉLECTION</code>) :</strong> instancie chaque VST3 un par un en utilisant exactement le même chemin STA message-thread vs. MTA worker-thread que le chargeur de morceau live, applique son état de patch Base64 sauvegardé, lance un contrôle silencieux <code>prepareToPlay</code> + <code>processBlock</code>, et rapporte le temps de chargement exact en millisecondes (<code>PASS (412 ms)</code>) ou classifie l'échec (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). Coche d'abord <em>Unload active live rig before testing</em> quand tu sondes des setups Kontakt ou Omnisphere gourmands en RAM.</li>
+										<li><strong>Actions chirurgicales par slot (zéro dégât collatéral) :</strong> chaque ligne de plugin a quatre boutons d'action non destructifs :
+											<ul>
+												<li><strong><code>KEEP</code> :</strong> laisse le plugin et son patch sauvegardé intacts.</li>
+												<li><strong><code>OFF</code> :</strong> garde le plugin et le patch dans le slot, mais met <code>enabled = false</code> pour pouvoir le réactiver manuellement plus tard.</li>
+												<li><strong><code>RAZ</code> :</strong> garde le plugin dans le slot, mais efface son blob de patch Base64 corrompu pour que le VST3 démarre proprement sur son patch d'init d'usine tout en préservant les faders, splits, CC et scènes du slot.</li>
+												<li><strong><code>RETIRER</code> :</strong> retire seulement cette entrée de plugin de la chaîne tout en gardant la tranche, le routage du mixeur, la plage de touches, les bindings CC et chaque scène intacts.</li>
+											</ul>
+										</li>
+										<li><strong>Outils de récupération en un clic :</strong> bascule <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> pour les morceaux lourds qui préfèrent décharger les vieilles instances avant de construire, coche <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> pour supprimer les références média mortes, clique sur <strong><code>EFFACER LES VERROUS</code></strong> pour retenter un plugin qui a fait un timeout plus tôt dans la session, ou utilise <strong><code>RESTAURER .BAK</code></strong> / <strong><code>HISTORIQUE...</code></strong> pour revenir à un snapshot antérieur. Quand tu es prêt, choisis <strong><code>SAUVER COPIE...</code></strong>, <strong><code>RÉPARER&amp;ENREG.</code></strong> (écrit atomiquement après backup <code>.bak</code> et enregistrement d'un snapshot d'historique des versions), ou <strong><code>RÉPARER &amp; CHARGER</code></strong>.</li>
+										<li><strong>Compagnon en ligne de commande (<code>tools/rig_doctor.ps1</code>) :</strong> tu préfères inspecter un dossier de morceaux depuis un terminal avant d'ouvrir Fanfare ? Lance <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> pour afficher un inventaire complet des plugins, un diff <code>.bak</code> et un scan de logs, ou passe <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> pour réhabiliter les fichiers hors ligne.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Réhabiliter un setup de groupe à 13 plugins en 45 secondes :</strong> tu cliques sur <em>Last Waltz</em> en répétition et le chargement bloque à mi-parcours. Clic droit sur le morceau dans la barre latérale &rarr; <code>Diagnostiquer &amp; réparer (Rig Doctor)...</code>. Le rapport forensique signale aussitôt <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (ou <code>TESTER TOUS LES PLUGINS</code> signale <code>Strip 7: PATCH FAULT</code>). Clique sur <code>RAZ</code> (ou <code>RETIRER</code>) sur cette seule ligne, appuie sur <strong><code>RÉPARER &amp; CHARGER</code></strong>, et les 24 tranches, splits et scènes se chargent directement sur la console sans rien reconstruire.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. Commentaires, idées de fonctionnalités &amp; roll-your-own</h3>
+									<p>Tu as une histoire de guerre de scène, un rapport de bug, ou une idée de fonctionnalité qui te sauverait la mise un samedi soir ? Rejoins la conversation sur notre page <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> et dis-nous ce que tu joues et ce dont tu as besoin.</p>
+									<blockquote>
+										<span class="use-case-label">L'approche roll-your-own</span><br />
+										<strong>Hacke-le pour l'adapter à ton rig avec Google Antigravity :</strong> comme Fanfare est du C++ et JUCE 100% open-source, tu n'as pas à attendre en espérant qu'une société de logiciel commercial ajoute un bouton pour ton clavier ou ton setup de groupe spécifique.<br /><br />
+										Clone le dépôt, dépose le code source et les dépendances requises dans <strong>Google Antigravity</strong>, et dis à l'agent ce que tu veux changer. Que tu aies besoin d'une gamme d'harmoniseur perso pour un seul tune de reprise 80s, d'un handshake de contrôleur MIDI spécialisé ou d'un affichage de scène perso, tu peux construire ton propre fork personnalisé en un après-midi.
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Rejoindre GitHub Discussions</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Récupérer le code source</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Accueil Fanfare</a></li><li><a href="blog/">Blog de dev</a></li><li>Design : <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

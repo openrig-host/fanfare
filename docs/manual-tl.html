@@ -1,0 +1,1338 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="tl">
+	<head>
+		<title> Fanfare: Stage Survival Manual (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content=" Fanfare User&#x27;s Manual &amp; Stage Survival Guide para sa Windows &amp; macOS. May built-in Quadra 4-Part Workstation na may 2-pack commercial-safe Sound Library (35 bundled presets), Stage Setups hardware aliasing &amp; ASIO routing, Scale Harmony &amp; Chord Trigger (.rpc import), Fanfare B3 91-Tonewheel Organ + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, at bass-player-proof USB hotplugging." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content=" Fanfare: Stage Survival Manual (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)" />
+		<meta property="og:description" content="Ang user&#x27;s manual at stage survival guide ng Fanfare para sa Windows: 27 chapters tungkol sa Fanfare B3 Organ, BLEEP-216 Analog/Wavetable Synth, CoplanDX FM, Rig Doctor, at engine tuning." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>Ang Windows at macOS Stage Survival Manual</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="I-filter ang mga topic (hal. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html" selected>Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Workflow ng mga Bloke</a></li>
+						<li><a href="#quick-start">2. Quick Start: Tunog sa Sampung Minuto</a></li>
+						<li><a href="#no-sound">3. Emergency Checklist Kapag Walang Tunog</a></li>
+						<li><a href="#main-mixer">4. Main Console at Panic</a></li>
+						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
+						<li><a href="#strips">6. Strips, FOH at IEM Trim</a></li>
+						<li><a href="#channel-strip-dsp">7. Strip DSP, LushReverb at IR</a></li>
+						<li><a href="#pedalboard">7b. 12-Pedal FX Pedalboard</a></li>
+						<li><a href="#musette">8. Accordion Musette</a></li>
+						<li><a href="#note-range">9. Note Range at Splits</a></li>
+						<li><a href="#cc-assignments">10. Mga CC at B3 Drawbars</a></li>
+						<li><a href="#midi-effects">11. Transpose, Arp at Chord/Harmony</a></li>
+						<li><a href="#sampler">12. 8-Pad Sampler</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM at 1984 Rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 Organ</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar Electric Piano</a></li>
+						<li><a href="#quadra">12f. Quadra Workstation</a></li>
+						<li><a href="#break-music">13. DJ Booth (Break DJ Strip)</a></li>
+						<li><a href="#song-builder">14. Ang Song Builder</a></li>
+						<li><a href="#scenes">15. Scenes (Snapshots)</a></li>
+						<li><a href="#stage-queue">16. Stage Queue at Preload</a></li>
+						<li><a href="#setlists">17. Setlists at Library</a></li>
+						<li><a href="#gig-notepad">18. Gig Notepad at Chords</a></li>
+						<li><a href="#web-remote">19. Tablet HUD at Hotspot</a></li>
+						<li><a href="#settings">20. Settings at Routing</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups at Hardware Aliases</a></li>
+						<li><a href="#engine-tuning">21. Engine at CPU Tuning</a></li>
+						<li><a href="#resource-inspector">22. Resource Inspector</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (Pag-ayos ng Setup)</a></li>
+						<li><a href="#community">24. Feedback at Roll Your Own</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Gabay sa Stage Survival</h1>
+							<p>Lahat ng kaya ng Fanfare mula pag-plug hanggang sa huling encore. Available sa 22 wika ng UI na may localized manuals at <a href="help.html">Stage Genie</a>. Kung walang tunog ngayon, tumalon agad sa <a href="#no-sound">No-Sound Emergency Checklist</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Magsimula Dito <span class="arrow">&rarr;</span></h3><p>Mga building block, unang tunog sa sampung minuto, at emergency checklist.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>Ang Console <span class="arrow">&rarr;</span></h3><p>Main faders, FOH &amp; IEM buses, WAV/FLAC/MP3 Recorder, Panic, at USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Strips &amp; DSP <span class="arrow">&rarr;</span></h3><p>4-slot chains, Curve-Link &amp; <code>RTA POST</code> EQ, 12-pedal board (NAM), IRs, musette, at note splits.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CCs <span class="arrow">&rarr;</span></h3><p>78 CC templates, B3 drawbars, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp, at octaver.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Mga Instrumento &amp; Breaks <span class="arrow">&rarr;</span></h3><p>Quadra 4-part workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler, at break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Buuin &amp; Tugtugin <span class="arrow">&rarr;</span></h3><p>Song Builder, Scenes (<code>1&ndash;9</code>), Next-Up, Setlists, Tablet PDF charts, at Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Remote <span class="arrow">&rarr;</span></h3><p>Logical MIDI roles (31 devices), ASIO routing capture, Tablet Stage HUD, at Resource Inspector.</p></a>
+								<a class="manual-card" href="#settings"><h3>Mga Wika &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 UI languages na live switching, localized HTML manuals, themes, at Stage Genie help.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Engine <span class="arrow">&rarr;</span></h3><p>Ayusin ang sirang setup, hybrid CPU tuning, thermal guard, at open source.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/tl/fanfare_v1_82_console.jpg" alt=" Fanfare Studio Live Console" /><span class="img-caption">Buong stage console: 24 strips, master FOH/IEM section, at laging nakikitang setlist bar.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Maligayang pagdating sa Fanfare. Huwag ma-panic.</h2>
+										<p>1. Ang Workflow ng mga Bloke: <code>Strips</code> &rarr; <code>Songs</code> &rarr; <code>Scenes</code> &rarr; <code>Setlists</code></p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Bakit Umiiral ang Fanfare</span><br />
+										Ginawa ang Fanfare para sa audience na isang tao lamang: ang mismong author, at binuo ito nang diretso sa mga gig niya sa mga Eastern Canadian folk-rock at cover bands. Ang matagal na niyang pinagkakatiwalaang Windows VST host, ang <strong>Brainspawn Forte</strong>, ay natigil na halos isang dekada na ang nakalipas, at sobrang kuripot niya para bumili ng Mac para lang makapag-tugtog ng Apple MainStage. Kaya ginawa niya ang Fanfare para punan ang bakanteng iyon.
+									</blockquote>
+									<p>Kung na-click mo ang <code>Help</code> (o <code>Help &rarr; User manual...</code>) sa gitna ng soundcheck dahil walang lumalabas na tunog at nagbibilang na ang drummer para magsimula, huminga muna nang malalim. Ang chapter na talagang kailangan mo ay ang <a href="#no-sound">Emergency Checklist Kapag Walang Tunog</a> (Kabanata 3). Ginawa ang Fanfare para sa isang misyon: iligtas ang mga keyboard player sa buong live gig nang walang kahit isang dropout, baradong nota, o sablay na paglipat ng kanta. Walang virtual na patch cords, at walang spaghetti node graphs na kailangan mo pang pag-aralan ng electrical engineering alas-11:30 ng gabi sa madilim na bar.</p>
+									<p>Karamihan sa mga plugin host ay pinipilit kang buuin muli ang buong sansinukbo mo mula sa scratch para sa bawat kanta, o isiksikin ang 60 plugins sa isang higanteng file hanggang sa amoy toaster na ang laptop mo. Ang Fanfare ay gumagamit ng mahigpit na apat na antas: gagawa ka ng mga paborito mong instruments nang isang beses, tapos pinapatong-patong mo na lang sila na parang LEGO bricks:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 1: <code>Strip</code> (<code>.orstrip</code>)</h4>
+											<p><strong>Ang Bloke.</strong> Isang channel strip na may hanggang 3 nakasupat na VST3 plugins, 10-band EQ, compressor, stereo/ping-pong/tape delay, per-strip IEM trim, note split, at MIDI CC mappings (tulad ng mga drawbar ng B3 mo).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 2: <code>Song</code> (<code>.json</code>)</h4>
+											<p><strong>Ang Arrangement.</strong> Kumpletong 24-strip mixer rack na binuo para sa isang partikular na kanta, kasama ang Master FOH/IEM effects at mga chord chart na para sa kantang iyon.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 3: <code>Scene</code></h4>
+											<p><strong>Ang Snapshot.</strong> Mga instant, walang-latency na snapshot <em>sa loob</em> ng <code>Song</code> na nagpapalit ng strip mutes, fader levels, note ranges, at arpeggiators sa pagitan ng Verse, Chorus, at Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 4: <code>Setlist</code> (<code>.orset</code>)</h4>
+											<p><strong>Ang Show.</strong> Ang nakahanay na listahan ng mga <code>Song</code> mo para sa gig ngayong gabi, na may automatic na background preload ng susunod na <code>Song</code> habang tinutugtog mo ang kasalukuyan.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Bakit Mga Bloke Muna?</strong> Halimbawa, ginugol mo ang buong hapon ng Martes sa pag-dial sa pinaka-perpektong <code>Hammond B3 + Leslie</code> na strip, kumpleto sa lahat ng siyam na drawbar na naka-map sa mga slider ng controller mo, expression pedal sa CC 11, at high-pass filter para hindi mo matapakan ang mga frequency ng bass player mo. I-save ang strip na iyon nang isang beses bilang <code>Dirty B3.orstrip</code>.<br /><br />
+										Ngayon, tuwing magdaragdag ang banda mo ng tatlong bagong classic rock na kanta sa hapon ng Biyernes, hindi mo na kailangang i-re-map kahit isang knob. Buksan mo ang <strong><code>BUILD SONG</code></strong>, i-tick ang checkbox sa tabi ng <code>Dirty B3</code>, i-tick ang <code>70s Rhodes</code>, i-tick ang <code>Oberheim Brass</code>, i-type ang pamagat ng kanta, saka pindutin ang <strong><code>BUILD &amp; LOAD SONG</code></strong>. Sa labindalawang segundo, gig-ready ka na.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Quick Start: Mula sa Download Hanggang Tunog sa Loob ng Sampung Minuto</h3>
+									<p>Lahat ng iba pa sa manual na ito ay ina-assume na may gumaganang rig ka na. Ito ang paraan para makabuo ng isa sa bandang oras na matagal ang isang timplang kape. Gawin ito sa mesa ng kusina, hindi sa soundcheck.</p>
+									<ol>
+										<li><strong>Isaksak muna ang power brick.</strong> Oo, una. Ang mga laptop na naka-battery ay gumagawa ng mga kalokohan sa audio clocks at USB hubs, kahit anong sabihin ng settings screen (tingnan ang Golden Stage Rule sa Kabanata 21). Sa macOS, humahawak din ang Fanfare ng system power assertion para maiwasan ang App Nap at display sleep habang nakabukas ito.</li>
+										<li><strong>I-launch ang Fanfare at i-set up ang Audio &amp; MIDI.</strong> Sa pagbukas, ipinapakita ng <strong>Welcome Screen</strong> ang live na status ng Audio/MIDI driver mo, ang mga Recent Songs, at mga one-click na setup action (maari itong buksan ulit kahit kailan sa <code>Help &rarr; Welcome screen...</code>, o i-uncheck ang <em><code>Show on startup</code></em> kapag ayos na ang rig mo). <strong>Tungkol sa macOS:</strong> sa unang pagbukas, maaaring mag-request ang macOS ng <strong>Microphone authorization</strong> (kailangan ito ng CoreAudio para sa mga audio interface input / <code>Monitor In</code>) - pindutin ang <strong>Allow</strong>, o i-enable ang <strong>Fanfare</strong> sa ilalim ng <em><code>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</code></em> tapos i-relaunch. Kapag hinadlangan ng Gatekeeper ang isang unsigned GitHub build, <strong>I-right-click ang <code>Fanfare.app</code> &rarr; Open</strong> (o gamitin ang <em><code>Privacy &amp; Security &rarr; Open Anyway</code></em>). Susunod, buksan ang <code>Rig &rarr; Audio &amp; MIDI settings...</code> (o i-click ang Gear Icon sa kaliwang ibaba ng rail), piliin ang <strong>ASIO</strong> driver mo sa Windows (mas pipiliin ito kaysa WASAPI) o ang <strong>CoreAudio</strong> interface sa macOS, i-enable ang mga output channel kung saan talaga nakasaksak ang mga speaker o IEM rig mo, itugma ang sample rate sa iba mong kagamitan (44.1 o 48 kHz), at magsimula sa 256-sample buffer. Babaan mo iyon mamaya, sa bahay, habang binabantayan ang <code>XRUNS</code>. Ang paghabol sa 64 samples sa unang beses pa lang, sa soundcheck pa, doon ka makakilala sa bagong pedalboard ng gitarista mo.</li>
+										<li><strong>I-enable ang MIDI keyboard mo</strong> sa parehong window, tapos i-tick lang ang mga input channel na talaga mong ginagamit. May mga controller na naglalabas ng dagdag na input channels na puro junk data, at ang junk data ang sanhi ng mga phantom sustain pedal.</li>
+										<li><strong>I-manage at i-scan ang mga plugin mo (VST3, VST2, CLAP, LV2 &amp; AU)</strong> sa pamamagitan ng <code>Rig &rarr; Plugin manager...</code> o <code>Rig &rarr; Scan for plugins</code>. Sa <strong>Plugin Manager</strong>, maaari kang magdagdag ng custom scan folders katabi ng mga system defaults mo, maghanap ayon sa name/manufacturer/path, i-enable o i-disable ang mga indibidwal na plugin para hindi kalat ang live picker mo, at patakbuhin muli ang background rescan kahit kailan. Nire-host ng Fanfare ang mga <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong>, at <strong>LV2</strong> plugin sa Windows at macOS (pati na ang <strong>AudioUnit / AU</strong> sa macOS) at awtomatikong nagre-map ng mga Windows VST3 path sa katumbas nitong naka-install sa macOS kapag nagdadaan ng songs sa pagitan ng mga machine. Simula sa <strong>v1.89</strong>, ang plugin scanning ay tumatakbo nang <strong>out-of-process</strong> na may watchdog timeout, at anumang plugin na mag-crash habang naglo-load ay awtomatikong <strong>quarantined</strong> at hindi papayagang gumana sa susunod na pagbukas, para laging ligtas ang pag-simula ng rig mo.</li>
+										<li><strong>Bumuo ng unang strip mo.</strong> I-click ang <code>+</code> sa kahit anong nakatiklop na strip para lumawak ito, tapos i-click ang kahit alin sa 4 layer slots para buksan ang <strong>Searchable Plugin Picker</strong> - mag-type para agad mag-filter, lumipat-lipat sa <code>All</code>, <code>Built-in</code> (<strong>Doo-B Organ</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>), at <code>VST3 / LV2</code>, i-filter ayon sa <strong>Manufacturer</strong>, i-click ang <code>Browse .vst3...</code> para direktang mag-load ng plugin file, o i-click ang <strong>Remove / Clear Slot</strong> (o i-right-click ang kahit anong layer &rarr; <em><code>Remove / Clear layer</code></em>) para ma-unload ito nang malinis. Lahat ng 4 built-in synths ay may header <code>_</code> <strong>Minimize</strong> button (naka-dock sa compact bottom bar) at <code>100% / 82% / 65%</code> <strong>Opacity</strong> toggle para habang tumutugtog ka, nakikita mo pa rin ang mixer.</li>
+										<li><strong>I-click ang <code>...</code> na button sa tabi ng <code>CC</code> at <code>DYN</code> sa ibaba ng strip</strong> (o i-right-click ang strip) at piliin ang <strong><code>Save strip preset...</code></strong> para i-save ito bilang <code>My Piano.orstrip</code>. Mapupunta ito sa strip presets folder mo (<code>%APPDATA%\Fanfare\strips</code> sa Windows, <code>~/Library/Fanfare/strips</code> sa macOS), at sa sandaling iyon, isang LEGO brick na siya na puwedeng ipatong ng Song Builder sa kahit anong kanta, habang-buhay.</li>
+										<li><strong>Ulitin hanggang may piano, organ, at pad ka nang gusto-gusto mo.</strong> Tapos buksan ang <code>File &rarr; Build song from strips...</code> (o i-click ang <code>Build Song</code> sa <code>Queue</code> sidebar), i-tick ang mga checkbox nila, mag-type ng pangalan ng kanta, saka pindutin ang <code>BUILD &amp; LOAD SONG</code>. Congrats: dalawang-keyboard player ka na, iisa lang ang keyboard mo.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/tl/plugin_manager_v1_82.png" alt=" Fanfare Plugin Manager - custom na VST3 at LV2 scan folders, search, at mga enable/disable toggle" /><span class="img-caption">Plugin Manager: mag-scan ng folder, maghanap, at mag-toggle ng plugin nang hindi umaalis sa show.</span></span>
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang Kitchen Table Rule:</strong> Bawat minutong ginugol mo sa pagbuo at pag-i-save ng strips sa bahay ay isang minutong hindi mo ginugol sa harap ng drummer. Sampung minuto ng kitchen-table rig building sa Martes ay magbibigay sa iyo ng labindalawang segundong song build sa soundcheck ng Biyernes, at masisiguro ang magandang upuan mo.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+									<div class="container">
+										<h3>3. Checklist sa Emerhensiya: Walang Tunog</h3>
+										<p>Walang lumalabas na tunog at nagbibilang na ang drummer. Simulan mo ang listahang ito mula sa taas; sunod-sunod ito ayon kung alin ang madalas maging salarin, at ang una ang pinakakaraniwan, nakakahiya mang aminin.</p>
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>#</th>
+														<th>Tseke</th>
+														<th>Solusyon</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>1</td>
+														<td><strong>Naka-mute ba ang <code>strip</code>?</strong></td>
+														<td>Bumubukas ang mga kanta na naka-mute nang ligtas ang bawat <code>strip</code> (para walang biglang sumasabog na tunog), at maaaring may pagbabago ng <code>Scene</code> na nag-mute rito simula noon. I-unmute na at ituloy ang tugtugan.</td>
+													</tr>
+													<tr>
+														<td>2</td>
+														<td><strong>Nakataas ba ang mga <code>fader</code>?</strong></td>
+														<td>Gintong <code>FOH fader</code> para sa house, cyan na <code>IEM fader</code> para sa mga tenga mo. Basahin din ang routing dropdown sa ilalim ng <code>strip</code>: kung nakalagay doon ay <code>Direct: Out 3+4</code> pero nasa outputs 1+2 ang mga speaker mo, para kang tumutugtog sa walang nanonood.</td>
+													</tr>
+													<tr>
+														<td>3</td>
+														<td><strong>Hindi tugma ang <code>MIDI</code> channel.</strong></td>
+														<td>Magkaiba ang channel na pinapadala ng keyboard mo at ang channel na pinakikinggan ng <code>strip</code>. Buksan ang <code>CC</code> window ng <code>strip</code> at i-set ang <code>MIDI Ch</code> sa <code>Omni</code> bilang pagsubok. Lumabas ba ang tunog? Ang channel nga ang salarin; i-set nang tama pagkatapos.</td>
+													</tr>
+													<tr>
+														<td>4</td>
+														<td><strong>Nag-collapse ang <code>Note Range</code>.</strong></td>
+														<td>I-click ang <code>range button</code> sa <code>strip</code>. Kung ang naka-highlight na bahagi ay maliit na sipi lang ng keyboard, pindutin ang <code>RESET</code> para maibalik ang buong <code>range</code>.</td>
+													</tr>
+													<tr>
+														<td>5</td>
+														<td><strong>Mali ang <code>audio device</code> o mga <code>channel</code>.</strong></td>
+														<td>Buksan ang <code>AUDIO SETTINGS</code> mula sa <code>Gear Icon</code>: tiyaking tama ang napiling <code>ASIO driver</code>, at naka-enable ang mga <code>output channel</code> kung saan nakaplug ang mga speaker mo.</td>
+													</tr>
+													<tr>
+														<td>6</td>
+														<td><strong>Hindi nag-load ang <code>plugin</code> (o may <code>Song</code> na natigil).</strong></td>
+														<td>Tingnan ang mga <code>slot</code> ng <code>strip</code>: ang bakanteng <code>slot</code> ay ibig sabihin ay pumalpak o nawala ang <code>plugin</code>. Patakbuhin ang <code>SCAN FOR PLUGINS</code> at i-load muli - o i-click ang <code>RIG DOCTOR...</code> sa <code>warning banner</code> (o ang <code>Tools &rarr; Rig doctor...</code>, <a href="#rig-doctor">Kabanata 23</a>) para ihiwalay at ayusin ang sirang <code>patch</code> o natigil na <code>plugin</code>.</td>
+													</tr>
+													<tr>
+														<td>7</td>
+														<td><strong>Pindutin pa rin ang <code>PANIC</code>.</strong></td>
+														<td>Mga notang ayaw tumigil, nakaipit na sustain, baradong controller: isang pindot lang ng <code>PANIC</code> (o ng <code>P</code>) at dadaanin nito ang lahat ng 16 channel at babalik ka sa malinis na simula.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<blockquote>
+											<span class="use-case-label">Ang Bersyon ng 11:30 PM</span><br />
+											<strong><code>Mute</code>. <code>Fader</code>. <code>Channel</code>. <code>Range</code>. <code>Device</code>. <code>Slot</code>. <code>Panic</code>.</strong> Pitong tsek, tatlumpung segundo, at sa halos lahat ng pagkakataon, isa lang sa unang tatlo ang salarin. Kung malinis ang lahat ng pito, tingnan mo kung naka-on ba ang mga speaker ng PA. Nangyari na ito kahit sa mas magagaling pa sa iyo.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+									<div class="container">
+										<h3>4. Pangunahing <code>Console</code>, <code>Menu Bar</code> &amp; <code>Studio Shell</code></h3>
+										<span class="image fit"><img src="screenshots/tl/fanfare_v1_82_console.jpg" alt=" Fanfare Main Console na may malilinaw na makitid na strips, mga E button, VU meters, at FOH WAV Recorder" /><span class="img-caption">Master section: FOH at IEM faders, VU meters, Panic, at ang WAV recorder.</span></span>
+										<p>Binabalutan ng <code>Studio workspace</code> ng Fanfare ang 24-strip na mixer <code>console</code> mo gamit ang payat na <strong><code>Menu &amp; Song Bar</code></strong> sa taas (kasama ang <strong><code>Click</code></strong> na metronome/count-in pop-up na pang-IEM lang), isang laging nariyan at kusang nagpapa-preload na <strong><code>Top Setlist Bar</code></strong> na diretong nasa itaas ng <code>rack</code>, isang nakukusot na <strong><code>Vertical Ribbon</code></strong> sa kaliwa, isang di-gumagalaw na <strong><code>Snapshots Rail</code></strong> sa dulong kanan, at isang live na <strong><code>Telemetry Footer</code></strong> na may isang-pindot na <strong><code>Reset Audio</code></strong> na pindutan sa pinakaibaba:</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>Kontrol</th>
+														<th>Ano ang Ginagawa Nito</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong><code>Menu Bar</code> sa Taas (<code>File</code> &middot; <code>View</code> &middot; <code>Rig</code> &middot; <code>Tools</code> &middot; <code>Help</code>)</strong></td>
+														<td>Direkta nitong binubuksan ang pamamahala ng <code>Song</code> &amp; <code>Queue</code> (<code>File &rarr; Build song from strips...</code>, <code>Diagnose &amp; repair song (Rig Doctor)...</code>), ang <strong><code>View &rarr; Theme</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), mga on/off na kontrol para sa <code>Strip Width</code> &amp; <code>Stage Compact</code>, ang <strong><code>Rig &rarr; Audio &amp; MIDI settings...</code></strong> / <strong><code>Controller profile...</code></strong> / <strong><code>Engine &amp; CPU tuning...</code></strong>, ang <code>Tools</code> (<strong><code>Rig doctor...</code></strong>, <code>Gig Notepad</code>, <code>Resource Inspector</code>, <code>Tablet Remote</code>, <code>MIDI Monitor</code>, at <code>Settings...</code>), at ang <code>Help</code> (<code>F1</code> na <code>User Manual</code>, <code>Welcome Screen</code>, <code>Quick Start</code>).</td>
+													</tr>
+												<tr>
+													<td><strong>Button ng Wika at <code>Fanfare Sounds</code></strong></td>
+													<td>I-click ang button na <strong>Language</strong> sa itaas para palitan agad ang buong UI sa pagitan ng Ingles at <strong>22 bundled na wika</strong> nang walang restart (lumalabas din sa unang pagbukas). Pinagsasama ng <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) ang mga patch mula sa limang built-in na instrumento na may proteksyon sa bakanteng slot.</td>
+												</tr>
+													<tr>
+														<td><strong>Ang <code>&lt; Song Name &gt;</code> na <code>pill</code> sa Gitna, <code>Next-Up</code> Capsule &amp; <code>Stage Clock</code></strong></td>
+														<td>Ipinapakita nang harap-harapan ang aktibong <code>Song</code> kasama ang mga <code>arrow</code> na hakbang ng <code>setlist</code> (pabalik/pasulong: <code>&lt;</code> / <code>&gt;</code>), kapareha ang napipindot na <strong><code>Next-Up</code></strong> na preload capsule na sumasalamin sa progreso ng background na pagbuo ng <code>setlist</code> at inilalunsad ang susunod na kanta sa iisang pindot, plus ang live na <code>Stage Clock</code> sa tabi lang ng <code>Panic</code> para hindi ka lumagpas sa curfew. Kapag naka-tsek ang <code>View &rarr; Clean slate for this song</code>, ang pag-load sa <code>Song</code> na ito ay muna mag-a-unload ng lahat ng datihang <code>plugin</code> bago gumamit ulit ng mga tumutugmang <code>plugin instance</code> sa pagitan ng mga kanta.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Stage Compact</code> &amp; <code>Strip Width</code> (<code>View</code> Menu)</strong></td>
+														<td>Ang <code>Stage compact</code> ay naka-<strong>OFF</strong> by default pagka-load para kitang-kita ang lahat ng 24 na <code>strip</code> (habang ang <code>Aux 1 Return</code> at <code>Aux 2 Return</code> ay tiklop muna bilang payat na 28px na haligi sa kanan; i-click ang <code>+</code> sa kahit anong tiklop na <code>strip</code> para buksan ito). Kapag inihirit mo ang <code>View &rarr; Stage compact</code> sa <strong>ON</strong>, ang mga naka-mute na <code>strip</code> ay nagiging 28px na tab habang ang lahat ng walang laman at hindi ginagamit na <code>strip</code> ay nagbubuklod sa iisang <strong><code>+ ADD</code></strong> na <code>tile</code> sa tabi lang ng huling aktibong <code>strip</code> mo. Pumili ng <code>preset</code> sa <code>View &rarr; Strip width</code> (o ikutin ang mousewheel sa mga header ng <code>strip</code> / hawakan ang <code>Shift</code> + mousewheel kahit saan para dumausdos nang makinis sa mga malalawak na rig).</td>
+													</tr>
+													<tr>
+														<td><strong><code>Vertical Ribbon</code> sa Kaliwa (<code>Tool Rail</code>)</strong></td>
+														<td>Payat na <code>rail</code> ng mga <code>icon</code> sa buong gilid na kaliwa: ang limang <code>icon</code> sa taas ang nagpapalit ng <code>sidebar drawer</code> sa <strong><code>Songs</code></strong> (at <code>Sets</code>), <strong><code>Strips</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Queue</code></strong>, at <strong><code>MIDI Monitor</code></strong> (i-click muli ang aktibong <code>icon</code> para ikusot ang <code>drawer</code>). Sa ibaba ng <code>divider</code> naroon ang mga launcher na isang pindot lang para sa <strong><code>Gig Notepad</code></strong>, <strong><code>Resource Inspector</code></strong>, at <strong><code>Tablet Remote</code></strong>, nakatutuwid naman sa pinakaibaba ang <strong><code>Quick Start</code> (<code>?</code>)</strong> at <strong><code>Settings</code> (<code>Gear</code>)</strong>.</td>
+													</tr>
+<tr>
+														<td><strong><code>Spacebar</code></strong></td>
+														<td>Humahakbang sa susunod na <code>Song</code> sa <code>Setlist</code> mo (hindi pinapansin habang nagta-type ka sa isang <code>text box</code>).</td>
+													</tr>
+													<tr>
+														<td><strong><code>Telemetry Footer</code> sa Ibaba (<code>AUDIO</code> &middot; <code>Reset Audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+														<td>Live na <code>status bar</code> na monospace at napipindot sa buong ibabang gilid. Ipinapakita rito ang aktibong <code>audio driver</code> mo, <code>sample rate</code>, at <code>buffer size</code> (i-click para buksan ang <code>Audio &amp; MIDI Settings</code>), sinusundan nang direkta ng isang-pindot na <strong><code>Reset Audio</code></strong> na pindutan na malinis na nagpapara at nagbubukas muli ng <code>ASIO driver</code> (mga ~1s, may 80&nbsp;ms na settle para sa USB endpoint) sakaling biglang huminto ang audio output ng USB interface mo sa gitna ng gig habang tuloy pa rin ang MIDI. Ang <code>CPU</code> ang badyet ng real-time na audio callback (kumukulay amber kapag lampas 70% at pula kapag lampas 90%): i-hover ang <code>CPU</code> para sa live at session-peak na temperatura ng CPU package (sa &deg;C), o i-click ang <code>CPU</code> / <code>RAM</code> para buksan ang <code>Per-Strip Resource Inspector</code>. Ang <code>LAT</code> ay nagpapakita ng round-trip audio latency na may kulay ayon sa antas (o <code>RECONNECT...</code> kung biglang hila ang USB cable mo). Ang <code>XRUNS</code> ay nagbabasa ng <code>gap/stall</code>: i-click ang <code>XRUNS</code> kahit kailan para i-reset ang bilang at buksan ang <code>glitch log</code> na may timestamp.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Thermal &amp; Throttle Guard Badge</code></strong></td>
+														<td>Lubos na nakatago ito kapag malusog ang laptop mo. Kapag mainit ang mga ilaw sa stage, harang ang mga benta sa ibaba, o mababa ang wattage ng USB-C adapter mo at dahil doon ipinipilit ng Windows o ng firmware ng motherboard na ibaba ang CPU clock speed sa ilalim ng base frequency (o nag-trigger ng <code>PROCHOT</code> thermal throttling), isang amber/pulang <code>warning badge</code> ang lumalabas sa <code>Telemetry Footer</code> sa ibaba, katabi ng <code>XRUNS</code> (at sa <code>Tablet Stage HUD</code>). I-click ito para makita ang live na epektibong MHz, temperatura ng CPU package, ang eksaktong dahilan ng throttle, at isang mabilisang <code>Stage Cooling Checklist</code>.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Milestone Version Check</code> (<code>UPDATE vX.Y</code>)</strong></td>
+														<td>Tumatakbo nang isang beses sa startup sa pinakamababang-prioridad na background thread (pagkatapos ng 2-segundong panahon para mag-settle, para walang kumpetensya habang nag-i-initialize ang <code>ASIO</code>, na may mahigpit na 3-segundong <code>timeout</code> na tahimik na bumibigo kapag offline o naka-hotspot na Wi-Fi sa stage). Hindi ito nagpapakita ng mga pop-up at sadyang hindi pinapansin ang mga menoryang point patch; lumalabas lang ang tahimik na <code>UPDATE vX.Y</code> na <code>pill</code> sa tabi ng <code>Stage Clock</code> sa taas (kasama ang <code>Help &rarr; Get the new release...</code>) kapag may bagong major o minor milestone release na inilabas sa GitHub.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Panic</code> (Pulang Pindutan sa Kanan sa Taas, o pindutin ang <code>P</code>)</strong></td>
+														<td>Ang <code>Stage Emergency Button</code>. Nagpapadala ng <code>MIDI CC 123 (All Notes Off)</code>, <code>CC 120 (All Sound Off)</code>, <code>CC 121 (Reset All Controllers)</code>, at <code>CC 64 (sustain pedal release)</code> sa lahat ng 16 MIDI channel, kasama ang mga external na MIDI-OUT hardware synth, at nililinis ang lahat ng audio buffer. Ang sustain release ang karapat-dapat banggitin: ang pedal cable na kalahati nang nakalabas sa jack ang pinakakaraniwang dahilan ng "bakit tumutunog PA RIN ang notang iyan" sa buong keyboard na gawain.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Ang Naiwang High C sa Ballad:</strong> Tumutugtog ka ng isang ballad na kung saan maririnig mo ang pagpatak ng karayom. May nadapa sa cable ng sustain pedal, o nagpasya ang vintage synth module na ang mga MIDI Note-Off ay mahinahong mungkahi lang na puwede niyang hindi sundin. Pindutin ang higantang pulang <code>PANIC</code> na pindutan (o pindutin ang <code>P</code> sa keyboard mo). Kahit naka-block mo na ang mga MIDI controller sa <code>strip</code> na iyan, nilalampasan ng Fanfare ang CC filter para lang sa mga Panic mensahe para tumahimik agad ang bawat panloob na VST at external na hardware rack module.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. USB Hotplug na Stage-Proof &amp; Auto-Recovery</h3>
+								<p>Sa karamihan ng Windows DAWs, kapag nawalan ng connection nang kalahating segundo ang USB MIDI controller mo o USB ASIO audio interface, ang gantimpala sa iyo ay isang frozen screen, isang patay na MIDI port na ayaw mag-reconnect hanggang mag-restart ka ng app, o isang nakakatakot na pagsabog ng full-scale white noise.</p>
+									<p>Ang Fanfare ay walang tigil na nagbabantay sa mga USB MIDI port mo at sa ASIO/WASAPI audio stream mo:</p>
+									<ul>
+										<li><strong>Automatic na USB MIDI Re-Binding:</strong> Bawat segundo, sinusuri ng Fanfare kung may bagong nakakonekta o bagong nag-power-cycle na USB MIDI keyboard. Kapag nawala ang keyboard, nagpapadala agad ang Fanfare ng automatic na <code>PANIC</code> para maiwasan ang mga baradong nota; sa sandaling naisaksak mo ulit ito, isinasara ng Fanfare ang lumang Windows handle at binubuksan agad ang port nang live.</li>
+										<li><strong>Automatic na ASIO Audio Recovery:</strong> Kapag nawala ang audio interface mo o nag-stall ang hardware callbacks nito nang lampas 1.5 segundo, pumapasok ang Fanfare sa recovery mode (may nakasabit na <code>LAT: RECONNECT...</code> sa top bar) at muling isinasagawa nang awtomatiko ang eksaktong ASIO driver mo, sample rate, buffer size, at channel routing sa sandaling maayos na muli ang USB bus.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang Bass Player Incident:</strong> Kapag aksidenteng ginuyod ng bass player mo ang USB cable mo palabas ng computer sa gitna ng kanta, huwag galawin ang mouse. Huwag i-restart ang Fanfare. Huwag na ring buksan ang Audio Settings. Isaksak lang ulit ang USB cable, bilang hanggang tatlo, bumalik sa pagtugtog, tapos ngiti sa bass player mo. Marahil na nga ito ang pinakamahalagang update sa buong kasaysayan ng Fanfare.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+									<div class="container">
+										<h3>6. Mga Channel Strip, FOH/IEM Bus &amp; IEM Trim kada Strip</h3>
+										<p><span class="image right"><img src="screenshots/tl/vu_meters_detail.png" alt="Dual na FOH at IEM faders at VU meters" /><span class="img-caption">Dual FOH/IEM faders na may VU meters - ang dalawang numerong binabantayan mo buong gabi.</span></span>Nagsisimula nang malinis ang Fanfare at lumalaki kasama ang paghaba ng kanta mo, gamit ang <strong>Dynamic Sequential Strips</strong> (hanggang 24 na pangunahing channel strip, dagdag pa ang 2 <code>Aux Return</code> strip sa tabi ng <code>Master section</code>):</p>
+										<ul>
+											<li><strong><code>Strip 1</code> (<code>Monitor In</code>):</strong> Nakalaang <code>strip</code> para sa <code>live audio input</code> na monitor, nakadikit sa pinaka-kanang dulo ng mga pangunahing strip (nakalagay ang <code>M</code> sa <code>strip ruler</code>). Kayang tumanggap ng <strong><code>stereo pair</code></strong> (hal. <code>In 1+2 (Stereo)</code>) at <strong><code>mono</code></strong> na input, na may hiwalay na <code>FOH</code> at <code>IEM</code> na pindutan ng bus sa ibaba.</li>
+											<li><strong>Dynamic Instrument Strips (<code>+</code> &amp; <code>QUADRA</code>):</strong> I-click ang <code>+</code> sa <code>strip toolbar</code> para maidagdag nang sunud-sunod ang mga strip habang humahaba ang arrangement mo, o i-click ang nakalaang <strong><code>QUADRA</code></strong> na pindutan ng strip para maising agad, sa iisang click, ang isang handa nang <code>Quadra SF2/SFZ Workstation</code> na strip. May dala ang bawat strip na <strong>4-slot na patayong <code>plugin chain</code></strong>, pwedeng patakbuhin ang anumang <code>slot</code> sa <strong><code>Series</code></strong> o <strong><code>Parallel FX blend (PAR)</code></strong> (i-right-click ang <code>slot</code> &rarr; <code>Parallel FX blend</code>, may <code>P</code> badge), O ipasa ang naisala o na-transpose na <code>MIDI</code> palabas papunta sa isang external na <code>hardware synth</code>.</li>
+											<li><strong><code>DJ Booth</code> Strip (<code>MP3</code>):</strong> Nakalaang <code>dual-deck</code> na <code>player</code> para sa <code>break music</code> at <code>backing track</code>.</li>
+										</ul>
+										<p>Bawat <code>strip</code> ay dumadaloy sa <code>dual-bus</code> na istruktura ng stage ng Fanfare, na may hiwalay na kontrol para sa <code>Front of House</code> at sa personal mong <code>monitor</code>:</p>
+										<ul>
+											<li><strong><code>Main Strip Fader &amp; 48-Segment Micro-LED Meters</code>:</strong> Kinokontrol ang live na lakas ng <code>strip</code>, ipinapadala nang proporsyonal sa dalawang bus habang ipinapakita ang makinis na <strong><code>48-segment rounded micro-LED</code></strong> na <code>stereo metering</code> (<code>40 Hz</code> na <code>refresh</code>, may smoothing kada sub-segment) katabi mismo ng <code>fader track</code>.</li>
+											<li><strong><code>FOH</code> (Gold) &amp; <code>IEM</code> (Cyan) Bus Buttons:</strong> Hiwalay mong mapapasama o matatanggal ang anumang <code>strip</code> sa <code>Front of House</code> mix at sa personal mong <code>In-Ear Monitor</code> mix (hal., panatilihin ang <code>click track</code> o sanggunian ng boses sa <code>IEM</code> lang, o ipada ang <code>break music</code> sa <code>FOH</code> lang).</li>
+											<li><strong><code>IEM TRIM</code> kada <code>Strip</code> (sa loob ng <code>DYN</code>):</strong> May <code>strip</code> ka bang gusto mong mas malakas o mas mahina sa mga tenga mo kaysa sa mismong <code>FOH</code>? Buksan ang <code>DYN</code> sa <code>strip</code> na iyon at ikutin ang cyan na <strong><code>IEM TRIM</code></strong> na <code>knob</code> mula <code>OFF</code> (<code>-inf</code>) hanggang <code>+6.0 dB</code> kumpara sa IEM <code>fader</code> ng <code>strip</code> (<code>double-click</code> para mabalik agad sa <code>0.0 dB</code>). Kapag may aktibong <code>trim offset</code>, ipinapakita ng cyan na pindutan ng <code>strip</code> ang isang live na <code>console badge</code> mismo sa <code>mixer</code> (tulad ng <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code>, o <code>IEM OFF</code>).</li>
+											<li><strong>Master <code>FOH</code> &amp; Master <code>IEM</code> <code>Faders</code> (sa <code>Right Dock</code>, in-update sa):</strong> Mga <code>full-throw</code> na <code>master fader</code> na may kasamang <strong><code>Quadra-style warm backlit analog VU meters</code></strong>, katambal na <strong><code>48-segment rounded micro-LED meters</code></strong>, at magkahiwalay na <code>4-slot</code> na <code>Master VST/AU chain</code> para sa <code>FOH</code> at isa pa para sa mga tenga mo.</li>
+											<li><strong><code>Built-In FOH Main Output WAV Recorder</code> (<code>REC</code> &amp; <code>WAV</code>):</strong> Nakadikit mismo sa ibaba ng <code>Master section</code>. I-click ang <strong><code>REC</code></strong> para magsimulang manghuli ng live na <strong><code>Master FOH</code></strong> na <code>output</code> nang diretso papunta sa isang <code>lock-free</code> na <strong><code>24-bit stereo WAV</code></strong> na file na hindi inaabala ang <code>audio thread</code> (kumikinang na pula ang pindutan, may live na orasan). I-click ang <strong><code>WAV</code></strong> para buksan ang built-in na <strong><code>Take Manager &amp; Audition Player</code></strong>: pangalanan ang mga take bago mag-record, piliin ang <code>recordings folder</code> mo (default: <code>~/Library/Fanfare/recordings</code> sa macOS o <code>%APPDATA%\Fanfare\recordings</code> sa Windows), pakinggan ang anumang rekording o external na <code>WAV</code> nang diretso sa <code>FOH</code> &amp; <code>IEM</code> gamit ang <code>Play/Pause/Stop/Scrub</code>, o <code>Rename</code>, <code>Save As</code>, <code>Delete</code>, at <code>Reveal in Finder/Explorer</code>.</li>
+											<li><strong><code>Output Routing Selector</code>:</strong> I-route ang anumang <code>strip</code> sa <code>Main FOH/IEM</code>, nang diretso palabas sa mga <code>hardware pair</code> (<code>Direct: Out 1+2</code> hanggang <code>7+8</code> o <code>mono</code> na <code>Out 1..8</code>), o <strong>Subgroup sa <code>Strip</code></strong> (ipapasok ang <code>audio</code> sa anumang <code>strip</code> na mas mataas ang numero para magamit ang isang <code>strip</code> bilang <code>submix bus</code>).</li>
+											<li><strong><code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> Strip Action Row (o i-right-click ang <code>strip</code>):</strong> Isang click agad papunta sa <code>CC mappings</code>, <code>Strip DSP</code>, at sa <code>keyboard splits/note-range callout</code>, habang ang <code>...</code> na <code>popup menu</code> ang nag-iipon ng iba pa: <code>Performance tools</code> (<code>Quadra Workstation...</code>, <code>MIDI effects (Arp / Harmonizer)...</code>, <code>8-pad sampler...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) at <code>Strip utilities</code> (<code>Save strip preset...</code>, <code>Load strip preset...</code>, <code>Rename strip...</code>, <code>Strip colour...</code>). Walang nagtatago nang tahimik: nag-iilaw ng amber ang <code>KEY</code> na pindutan kapag may limit ang range ng <code>strip</code> o may transpose ito, at nag-iilaw din ng amber ang <code>...</code> kapag aktibo ang alinman sa mga <code>tool</code> nito sa <code>strip</code>.</li>
+											<li><strong><code>BOTH</code> / <code>FOH</code> / <code>IEM</code> <code>Fader-Target Toggle</code>:</strong> Isang maliit na <code>3-state</code> na pindutan sa itaas mismo ng <code>fader</code> ng bawat <code>strip</code> para piliin kung ang malaking <code>fader</code> ba ay gagalaw sa <code>BOTH</code> (sabay ang <code>FOH</code> at <code>IEM</code>), sa <code>FOH</code> lang, o sa <code>IEM</code> lang - instant na hiwalay na kontrol ng lakas sa <code>FOH</code> vs. <code>IEM</code> sa anumang <code>strip</code>, nang hindi na kailangan ng pangalawang <code>fader</code>.</li>
+											<li><strong><code>Studio Strip Layout</code>, Inline <code>LAYERS &middot; 1&ndash;4</code> &amp; <code>Focus Expansion</code>:</strong> May apat na magkahanay na <code>layer slot</code> ang bawat <code>Studio strip</code> (para pantay ang bawat <code>strip fader</code> at <code>0 dB</code> <code>unity marker</code> sa buong <code>mixer</code>), may <code>summary badge</code> sa taas, mga <code>IN</code> / <code>OUT</code> <code>routing chip</code> na kayang i-click (may opsyon para sa <code>stereo pair</code> at <code>mono hardware input</code>), may <code>nameplate</code> na may <code>strip-number focus badge</code> na kayang i-click, may <code>gear</code> (<code>&#9881;</code>) na <strong><code>Channel Setup</code> drawer</strong> (<code>Source</code>, <code>Output Target</code>, lakas kada <code>layer</code>, <code>enable</code>, at <code>Strip</code> o <code>1&ndash;16</code> na <code>MIDI channel</code>), at live na <code>0&ndash;127 key-range bar</code> na kumukislap kapag may papasok na <code>MIDI</code> nota. Kapag ni-click mo ang numero ng <code>strip</code> o isang <code>layer</code>, lumalapad ang <code>strip</code> at lumalabas ang inline na <code>TRIM</code>, mga <code>draggable</code> na <code>low/high key-range</code> handle, <code>Keyboard...</code> na <code>split/learn popup</code>, <code>Change...</code> / <code>Load...</code>, at <code>Edit L&lt;N&gt; GUI</code>.</li>
+											<li><strong><code>Strip Ruler</code> &amp; <code>Keyboard Navigation</code>:</strong> May nakabilang na <code>ruler</code> sa buong ibaba ng <code>rack</code> na nagha-highlight sa mga nakikitang <code>strip</code> at sa nakatuong <code>strip</code> (i-click ang anumang numero para ituon at i-scroll). Gamitin ang <code>&larr;</code>/<code>&rarr;</code> para ikutin ang focus ng <code>strip</code>, <code>&uarr;</code>/<code>&darr;</code> para pumili ng <code>layer</code> <code>1&ndash;4</code>, <code>E</code> para buksan ang <code>editor</code> ng napiling <code>layer</code>, <code>M</code> para i-mute/i-unmute ang nakatuong <code>strip</code>, <code>S</code> para i-solo/i-un-solo ito, at <code>Escape</code> para burahin ang focus.</li>
+											<li><strong>Solo kada <code>Strip</code>:</strong> I-click ang <code>S</code> sa tabi ng <code>MUTE</code> sa anumang <code>strip</code> (naka-istack sa itaas ng <code>M</code> kapag nakatiklop ang <code>strip</code>) para patahimikin ang lahat ng ibang <code>strip</code> habang nakikinig ka lang doon; i-click muli para bitawan. Pwede ring magsabay ang ilang solo. Kapag nag-solo ka ng <code>strip</code> na kinukuhanan ng subgroup ng iba, papayagan ang buong grupo, at kapag nag-solo ka ng isang miyembro, nananatiling naririnig ang grupo nito. Patuloy na gumagana ang bawat <code>strip</code> habang naka-solo, kaya instant ang pag-bitaw at walang notang naiiwan. Saklaw ng solo ang <strong><code>FOH</code> at <code>IEM</code> nang sabay, kasama ang pangunahing <code>WAV</code> na rekording</strong>; hindi apektado ang mga direktang <code>hardware output</code>. Pang-makinig lang itong <code>tool</code>: hindi ito sine-save kasama ng <code>Song</code> at mabubura tuwing may maglo-load na <code>Song</code>.</li>
+										</ul>
+										<p>Sa loob ng <code>DYN</code> na <code>panel</code> ng bawat <code>strip</code>, binibigyan ka rin ng <strong>IEM &amp; AUX SENDS</strong> na <code>module</code> ng <code>AUX 1</code> at <code>AUX 2</code> na <code>send knob</code> papunta sa dalawang <strong>Aux Return</strong> na <code>strip</code> sa kanan ng <code>rack</code>. Naka-tiklop muna ang mga <code>return</code> na iyon para makatipid sa pahalang na espasyo (i-click ang <code>+</code> para palawakin sila) at kumikilos sila bilang buong <code>channel strip</code> sa sarili nila: maglagay ng isang malalim na <code>hall reverb</code> sa <code>AUX 1 RETURN</code>, magpadala ng kaunting tunog mula sa bawat <code>keyboard</code> papunta dito, at magkakaroon ng iisang panatag na <code>room sound</code> ang buong <code>rig</code> mo nang hindi susunugin ang CPU sa dalawampung hiwalay na <code>reverb plugin</code>.</p>
+										<p>Isang tip pa: kahit alin sa apat na <code>chain slot</code> ay pwedeng palitan mula sa pagho-host ng <code>plugin</code> para maging <strong><code>MIDI OUT</code></strong> na puntahan ng <code>MIDI port</code> ng isang <code>hardware synth</code>, o para mag-host ng buong <strong><code>12-Pedal FX Pedalboard</code></strong> nang hindi pinapalapad ang <code>strip</code>. Patuloy pa rin ang bisa ng <code>note range</code>, transpose, at <code>arpeggiator</code> ng <code>strip</code> bago pa lumabas ang mga nota, kaya pareho lang ang gagawin ng mga <code>split point</code> at ng mga one-finger synth bubble mo sa <code>software</code> man o <code>hardware</code> na boses.</p>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>"More Me" Nang Hindi Ka Pinapalayas:</strong> Kalagitnaan ng ikalawang set, itinutulak ng gitarista ang amp niya hanggang sampu't-isa at hindi mo na marinig ang comping ng Rhodes mo, habang ang malapad mong <code>stereo synth pad</code> ay nilulunok na ang mga <code>IEM</code> mo. Kapag itinaas mo ang <code>main volume knob</code> ng ordinaryong <code>keyboard</code>, agad-agad ibababa ng <code>FOH</code> engineer ang <code>fader</code> mo sa <code>mixing desk</code> at iiwanan ka doon hanggang matapos ang gabi. Sa Fanfare, buksan lang ang <code>DYN</code> sa <code>strip</code> ng Rhodes mo at itaas nang konti ang <strong><code>IEM TRIM</code></strong> sa <code>+4.0 dB</code>, tapos ibaba naman ang <code>IEM TRIM</code> ng <code>synth pad</code> mo sa <code>-5.0 dB</code>. Kumakabit agad ang <code>stage mix</code> mo sa tamang focus, ipinapakita ng mga pindutan ng <code>strip</code> ang <code>IEM +4.0dB</code> at <code>IEM -5.0dB</code> sa isang sulyap, at hindi gagalaw kahit isang ikapu ng decibel ang <code>Front of House</code> mix.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. Strip DSP (Gate, EQ na may Curve Link, Compressor, Delay, Space &amp; mga Built-In na IR)</h3>
+									<span class="image fit"><img src="screenshots/tl/channel_strip_dsp.png" alt="Panel ng DSP ng channel strip" /><span class="img-caption">Strip DSP: EQ, dynamics, at reverb sends bawat channel.</span></span>
+									<p>Pindutin ang <strong><code>DYN</code></strong> na button sa ibaba ng kahit anong strip (o i-right-click ang strip header at piliin ang <strong><code>Open Channel Strip (EQ/Comp)...</code></strong>) para buksan ang built-in na zero-latency DSP console para sa strip na iyon. Lahat ng nandito ay lock-free, pre-allocated, denormal-protected, tumatakbo pagkatapos ng 4 VST slot mo, at ganap na nananatili sa mga Kanta (<code>.json</code>), mga Scene, at mga Strip preset (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Button ng <code>Input Channel Mode</code> (Kanan sa Itaas):</strong> Nag-iikot sa <code>STEREO</code>, <code>MONO (L+R)</code>, <code>MONO (LEFT)</code>, at <code>MONO (RIGHT)</code>.</li>
+										<li><strong>Noise Gate:</strong> Pinatatahimik ang maingay na analog input o ang hiss ng vintage amp-sim kapag hindi ka tumutugtog.</li>
+										<li><strong>10-Band Graphic EQ (mga <code>INDEPENDENT</code> at <code>CURVE LINK</code> mode):</strong> Mga klasikong octave band mula <code>31.25 Hz</code> hanggang <code>16 kHz</code> (&plusmn;12 dB bawat band), <code>VOL</code> trim ng input, <code>GAIN</code> trim ng output, at isang-pindot na <code>FLAT</code> reset button (i-double-click ang kahit anong slider para agad bumalik sa <code>0.0 dB</code>). Pindutin ang mode toggle sa tabi ng <code>FLAT</code> para lumipat sa <strong><code>INDEPENDENT</code></strong> (kumikilos nang mag-isa ang bawat band, para sa malinis na notch laban sa room ring-out) at <strong><code>CURVE LINK</code></strong> (kapag hinila mo ang isang slider, sabay na hatak ng proporsyonal ang mga katabing band papunta sa makinis at musikal na kontur na parang analog; hawakan ang <code>Alt</code> habang naghihila para magalaw nang mag-isa ang isang band nang hindi lalabas sa <code>CURVE LINK</code>). <strong><code>RTA POST</code>:</strong> I-on ang live na FFT spectrum sa likod ng mga EQ band para makita agad ang mga resonance o matalas na treble.</li>
+										<li><strong>Compressor + <code>Gain Reduction Meter</code>:</strong> Kasama ang 5 preset na inayos para sa stage: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code>, at <code>Brickwall Limiter</code>, na may live na <code>Gain Reduction</code> metering na pababa (hanggang <code>24 dB</code>) at <code>Makeup Gain</code>.</li>
+										<li><strong>Space / Mod (<code>LushReverb</code> &amp; Chorus):</strong> Built-in na stereo chorus at ang bagong <strong><code>LushReverb</code></strong>, isang modulated Dattorro / Griesinger (ang lahi ng <code>Lexicon-224</code>) na figure-8 tank reverberator - may HPF/LPF na pagkondisyon sa input, 4-stage Schroeder input diffusion, 4 na quadrature-LFO-modulated tank allpass diffuser, prime-ratio delay line na may 1-pole HF damping, at 14 na decorrelated stereo output tap para sa lush at hindi-metalik na tails, nang hindi mo na kailangang mag-load ng panlabas na reverb VST.</li>
+										<li><strong>Delay / Echo:</strong> Kumpletong stereo delay module na tempo/time na may apat na magkakaibang stage voice: <strong><code>STEREO</code></strong> (totoong L/R repeats), <strong><code>PING-PONG</code></strong> (malawak na pabaliktad na bounce ng kaliwa-kanan), <strong><code>MONO</code></strong> (naka-sentro na slapback/echo), at <strong><code>TAPE WARM</code></strong> (mainit-init na repeats na may analog na filtro at banayad na tape saturation). May live na <strong><code>TAP TEMPO</code></strong> button, makinis at walang-click na <code>TIME</code> slewing (<code>10 ms</code> hanggang <code>2.00 s</code>), <code>FEEDBACK</code> na bawal magwala (<code>0%</code> hanggang <code>92%</code> na may low-cut at soft limiting), <code>TONE (LPF)</code> na humahatak pababa sa mataas na frequency (<code>600 Hz</code> hanggang <code>16 kHz</code>), at unity-dry na <code>MIX</code> behavior kaya kahit bigla mong i-on ang echo sa gitna ng solo mo, hindi kailanman bababa ang lakas ng dry lead mo.</li>
+										<li><strong>IEM &amp; Aux Sends:</strong> Per-strip na <code>IEM TRIM</code> (<code>OFF</code> hanggang <code>+6.0 dB</code> kumpara sa FOH) katabi ng mga <code>AUX 1</code> at <code>AUX 2</code> bus send knob.</li>
+										<li><strong>Impulse Response (Cab / Room) + 6 Built-In Acoustic Spaces:</strong> Pumili sa <strong>6 built-in na stereo impulse response na physically synthesized</strong> - ginawa mismo sa loob ng code sa eksaktong audio sample rate mo, walang ibang kailangang panlabas na file: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code>, at <code>2x12 Warm Tube Cab</code>. O pindutin ang <code>LOAD WAV</code> para i-load ang kahit anong custom na <code>.wav</code> na guitar cab, rotary horn, o acoustic body impulse mula sa disk, na may makinis na dry/wet <code>MIX</code> control.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ayos sa "Kaliwang Tainga Lang" na DI, sa Piezo Quack, at sa Agad na Lead Echo ng 80s:</strong> Isaksak ang acoustic na instrumento o mono synth sa Input 1 ng stereo interface at sa kaliwang PA speaker lang lalabas; pindutin ang pindutan ng mode sa kanan sa itaas at lipat mula <code>STEREO</code> patungong <code>MONO (LEFT)</code> para agad naka-sentro ang imahe. Gustong painitin ang malutong na stage piano nang walang matutulis na EQ peak sa iisang band? Ilipat ang EQ sa <code>CURVE LINK</code> at itaas nang konti ang <code>250 Hz</code> sa <code>+2.5 dB</code> para sa malawak at mainit-init na shelf agad-agad. May organ o electric guitar patch na sobrang tuyo? Pumili ng <code>Room: Studio Wood Room (0.55s)</code> o <code>Cab: 2x12 Warm Tube Cab</code> mismo sa built-in na IR preset menu (o isaksak ang paborito mong acoustic body <code>.wav</code> gamit ang <code>LOAD WAV</code>). Gustong sumirit ang Minimoog patch mo papuntang arena solo sa bridge? I-enable ang <strong>Delay / Echo</strong> sa <code>PING-PONG</code> o <code>TAPE WARM</code> na mode, tapikin ang mga quarter note sa <code>TAP TEMPO</code>, iurong ang <code>TONE</code> sa <code>3.5 kHz</code>, at i-save agad sa Solo Scene mo.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+									<div class="container">
+										<h3>7b. <code>Built-In 12-Pedal FX Pedalboard</code>, <code>Native NAM</code> &amp; <code>TONE3000</code></h3>
+										<p>Kailangan ba ng malalim na <code>effects chain</code> para sa gitara, synth, o boses nang hindi nagkakagulo ang <code>mixer</code> mo o hindi naililigaw ang mga <code>strip fader</code>? I-load ang <strong><code>Pedalboard FX Chain (Built-in)</code></strong> sa kahit alin sa 4 na <code>slot</code> ng strip (o <code>double-click</code> / i-click ang <code>Edit</code> sa <code>slot</code> para buksan ang <code>Pedaltrain-style</code> na boutique <code>pedalboard</code>).</p>
+										<ul>
+											<li><strong><code>12 Slots</code> sa <code>Series</code> (<code>SER</code>) o <code>Parallel</code> (<code>PAR</code>) + <code>Native NAM Amp Captures</code>:</strong> Pagsamahin ang mga naka-install mong <code>effect</code> na <strong><code>VST3 / AU</code></strong> at ang <strong><code>12 built-in zero-latency Native &amp; DYN DSP pedals</code></strong>: <code>NAM: Neural Amp Capture</code> (mga <code>native</code> na <code>amp/pedal model</code> sa <code>.nam</code>, pinapatakbo ng NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code>, at <code>DYN: Tube Cab / Space IR</code> (<code>6 built-in</code> na space/cab + custom na <code>.wav</code> na IRs).</li>
+											<li><strong><code>TONE3000 Browser</code> (<code>TONE3000</code>):</strong> Maghanap, mag-download, at mag-load ng <code>.nam</code> na <code>amp captures</code> at <code>.wav</code> na cab IRs nang diretso mula sa <code>TONE3000</code> (o ayusin ang lokal mong <code>captures/</code> library) mismo sa loob ng <code>Pedalboard</code>.</li>
+											<li><strong><code>MIDI Floorboard Control</code>, <code>Clickless Bypass</code>, <code>Trails</code> &amp; 4 <code>Gapless Scenes</code> (<code>A</code>&ndash;<code>D</code>):</strong> I-right-click ang anumang stompbox para i-<code>MIDI-Learn</code> ang <strong><code>Footswitch</code> (<code>ON</code>/<code>BYP</code>)</strong> nito o ang <strong><code>Expression Pedal</code> (<code>MIX</code>/<code>Drive</code> na may <code>Soft Takeover</code>)</strong>, at i-toggle ang <strong><code>Trails / Spillover</code></strong> sa <code>Delay</code> &amp; <code>Reverb</code>. Gumagamit ang lahat ng pedal ng 8 ms na <code>clickless bypass crossfade</code>. I-save at ibalik ang 4 na instant na <code>Scene</code> (<code>A</code>&ndash;<code>D</code>) via click, <code>MIDI CC</code>, o <code>Program Change</code> <code>0&ndash;3</code>.</li>
+											<li><strong><code>Built-In Chromatic Guitar Tuner</code>, <code>Segmented Stereo LED Meters</code> &amp; <code>Flexible Layout</code>:</strong> I-click ang <strong><code>TUNER</code></strong> para sa <code>real-time</code> na <code>strobe/needle pitch bar</code> na may <strong><code>MUTE</code></strong> para patahimikin ang stage (at mape-petang <code>Tuner CC</code>). Subaybayan ang lakas sa <code>14-segment stereo</code> na <strong><code>IN</code> / <code>OUT</code> <code>LED ladders</code></strong>, palawakin para kumpleto ang buong <code>window</code> gamit ang <strong><code>Max</code></strong>, at ayusin ang mga setup sa mga <code>folder</code> gamit ang <strong><code>Library...</code></strong>.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Ang Accordion Musette Detuner ("Wide Musette")</h3>
+									<p>Nasa gitnang ibaba ng <code>Strip DSP</code> window ang <strong>Accordion Musette Detuner</strong>. Gumagamit ito ng dalawang linya ng pitch-shifting delay na mino-modulate ng quadrature LFO para gawing kumikinang na European musette register ang tuyong single-reed na accordion, organ, o synth patch:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> Klasikong two-reed na wet detune (isang tuyong reed + isang sharp na detuned reed).</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> Buong French/Italian three-reed chorus (tuyong reed sa gitna + symmetric na sharp at flat na detuned reeds).</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> Naka-kandado ang detune depth sa 42 cents para sa maximum na ensemble beat at wobble na pang-kalye-kantina.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Mula sa Newfoundland Fish Tunes Hanggang Baguettes:</strong> Isa sa mga lumikha ng app ang kumuha ng accordion para idagdag sa ilang kanta habang tumutugtog sa banda niya. Kahit siya ang pinakapangit na accordion player sa buong lungsod niya, nagustuhan pa rin ng mga tao ang tunog. Dalawang reed ang accordion niya, bahagyang detuned, kaya may astig na "French cafe" na dating. Dahil sa hindi karapat-dapat na papuri ng audience sa pagtugtog niya ng accordion, bumili siya ng mas maganda, kaso iisa na lang ang reed nito. Astig pa rin para sa mga Newfoundland fish tunes, pero walang ka-amoy-amoy na baguettes.<br /><br />
+										Pasok ang <strong>Wide Musette Mode!</strong> Dinadagdagan nito ng sapat na warble ang single-reed na accordion tone para maartehang masabi mo sa bass player mo, na <em>"hindi GANYAN ang bigkas ng Peugeot..."</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+									<div class="container">
+										<h3>9. Note Range, Keyboard Splits &amp; Bottom Stage Keyboard Dock</h3>
+										<span class="image fit"><img src="screenshots/tl/note_range_learn.png" alt="Piano editor para sa pag-learn ng note range" /><span class="img-caption">Note Range Learn: i-map ang range at splits ng keyboard sa isang pasa lang.</span></span>
+										<p>I-click ang <code>KEY</code> na pindutan (o ang <code>Note Range</code> readout, hal. <code>C-1 - G9 (Full)</code>) sa anumang <code>strip</code> para buksan ang non-modal na 128-key na <strong><code>Piano Range Callout</code></strong> na sumasaklaw sa lahat ng <strong>4 na <code>chain layer</code> (<code>Socket</code> 1&ndash;4)</strong> na may totoong mga <code>piano key</code> na nasa tamang proporsyon, gaya ng isang acoustic na piano. Sa sandaling bumukas ang <code>callout</code>, <strong>awtomatikong naka-arm na ang <code>MIDI Learn</code></strong>:</p>
+										<ul>
+											<li><strong>Tugtugin ang dalawang key sa <code>controller</code> mo:</strong> Ang unang nota na tupukin mo ay magtatakda ng parehong <code>Low</code> at <code>High</code> sa iisang key na iyon; ang pangalawang nota naman ang maglalawak ng sona mula sa pinakamababa hanggang sa pinakamataas na tinugtog mo.</li>
+											<li><strong>O i-drag gamit ang mouse:</strong> I-click at i-drag sa piano keyboard ng anumang <code>layer</code> (o gamitin ang <code>Stage Keyboard Dock</code> sa ibaba) para i-set ang <code>split</code> nang nakikita.</li>
+											<li><strong>Minimizable Bottom Stage Keyboard Dock:</strong> Nagdadagdag ng buong 128-key (<code>C-1&ndash;G9</code>) na live <code>MIDI monitor</code> at <code>audition keyboard</code> sa ibaba ng <code>console</code>, kumpleto sa isang <code>modulation well</code> sa kaliwa (live na <code>PB</code> <code>Pitch Bend</code>, <code>MW</code> <code>Mod Wheel</code>, at <code>SUS</code> <code>Sustain</code> indicator), mga interactive na <code>L1&ndash;L4</code> <code>layer range ribbon</code> na may <code>drag handle</code> at mga <code>Learn</code>/<code>Full</code> na pindutan na magka-sync nang patimbangan sa <code>Note Range callout</code>, at mga baliktad na <code>C1&ndash;B1</code> <strong>P-KEYS</strong> kapag aktibo ang mga preset key ng isang <code>Doo-B Organ</code> na <code>strip</code>.</li>
+											<li>I-click ang <strong><code>DONE</code></strong> para i-kasa, o ang <strong><code>RESET</code></strong> para ibalik ang buong <code>C-1</code> hanggang <code>G9</code> na <code>range</code> (mga <code>MIDI</code> nota 0 hanggang 127).</li>
+											<li><strong><code>Transpose</code> bar:</strong> Sa ilalim ng apat na socket, may <code>strip-wide</code> na <code>TRANSPOSE</code> <code>slider</code> ang parehong <code>callout</code> (-48 hanggang +48 na semitono) na may <code>-12 / -1 / 0 / +1 / +12</code> na mabilisang pindutan at live na <code>readout</code>. Iisa lang ang <code>setting</code> na ito sa <code>Transpose</code> <code>control</code> sa <code>MIDI effects</code> na <code>dialog</code>, kaya laging magkatugma ang dalawa.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Ang <code>4-Zone</code> 88-Key Frankensplit:</strong> May iisang 88-key <code>board</code> ka sa stage at ang arrangement ay nangangailangan ng <code>synth bass</code> sa pinakamababang <code>octave</code>, mga chord ng Rhodes sa gitna, mga <code>brass stab</code> sa upper-mid, at isang mataas na C#7 na nagti-trigger ng <code>gong sample</code>. Sa halip na mag-isip pa kung <code>Middle C</code> ba ay <code>MIDI</code> nota 60 o 48, i-click ang <code>Note Range</code> na pindutan sa bawat <code>strip</code>, pindutin ang pinakamababa at pinakamataas na key ng sonang iyon sa tunay mong <code>keyboard</code>, tapos pindutin ang <code>DONE</code>.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. Mga CC Assignment at Baliktad na B3 Drawbar</h3>
+									<span class="image right"><img src="screenshots/tl/cc_assignment_manager.png" alt="CC Assignment Manager" /><span class="img-caption">CC Assignment Manager: 78 templates para sa bawat pedal, knob, at fader.</span></span>
+									<p>Pindutin ang <code>CC</code> button sa kahit anong strip (o pindutin nang matagal ang mga <code>FOH</code>/<code>IEM</code>/<code>Mute</code> control nito) para buksan ang <strong>CC Assignment Manager</strong>. Sa default, sadyang sinasala ng Fanfare ang mga MIDI CC na walang mapping (maliban sa <strong>CC 1 Mod Wheel</strong> at <strong>CC 64 Sustain</strong>) para hindi magalaw ang tuning ng synth mo sa gitna ng solo dahil lang sa aksidenteng galaw ng isang knob ng controller. Ang <strong>CC 1</strong>, <strong>CC 64</strong>, at ang mga CC na i-map o pinapapasada mo lang ang pinapapasok.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Feature</th>
+													<th>Paano Ito Gumagana</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong><code>Controller Profile</code> (<code>Profile</code> / <code>Edit...</code> o <code>Rig &rarr; Controller profile...</code>)</strong></td>
+													<td>Itakda nang <em>isang beses</em> lang ang mga CC ng mga knob, slider, at button ng pisikal mong keyboard (nakaimbak nang global sa <code>%APPDATA%\Fanfare\controller_profile.json</code>, may paunang Yamaha CK88 defaults). Pindutin ang <code>Edit...</code> para i-customize ang hardware map mo, o pindutin ang <code>Profile</code> sa loob ng CC window ng kahit anong strip para mapindot nang isang beses ang mga standard passthrough CC ng controller mo.</td>
+												</tr>
+												<tr>
+													<td><strong>Mga CC ng <code>Strip Fader</code> at <code>Mute</code></strong></td>
+													<td>Ikabit nang diretso ang mga hardware slider o button sa <code>FOH CC</code>, <code>IEM CC</code>, o <code>Mute</code> toggle ng strip na ito, kasama ang pag-override sa <code>MIDI Ch</code> nito (<code>Global</code>, <code>Omni</code>, <code>None (Routed Only)</code>, o <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Bar ng <code>&gt; CC</code> sa <code>VST Window</code> at <code>Pass All CC</code></strong></td>
+													<td>Bawat naka-host na VST3/AU plugin window ay may manipis na <code>&gt; CC</code> bar sa taas na kayang i-collapse (naka-collapse muna sa <code>16 px</code>). I-expand ito para i-toggle ang <strong><code>Pass All CC</code></strong> para pansamantalang matanggap ng plugin ang lahat ng papasok na CC (<code>0&ndash;127</code>) para sa sarili nitong internal MIDI Learn, o pindutin ang <strong><code>CC Map</code></strong> para tumalon nang diretso sa CC Assignment dialog ng strip na ito. Awtomatikong babalik ang <code>Pass All CC</code> sa OFF at maibabalik ang CC filter mo kapag sinara mo ang plugin window.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="Bar ng Pass All CC sa VST Window na may HALion 7 Learn CC" /><span class="img-caption">Pass All CC: hayaang marinig ng plugin ang lahat ng controller para sa sarili nitong MIDI Learn.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>QUICK</code> Learn</strong></td>
+													<td>Ang pinakamabilis na paraan para mag-map ng kahit ano on the fly: pindutin ang <code>QUICK</code>, galawin ang isang knob sa loob ng VST plugin window mo, at galawin ang isang fader sa MIDI keyboard mo (kahit alin ang mauna sa dalawa). Awtomatikong magsasama ang Fanfare ng dalawa.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Baliktad na Direksyon)</strong></td>
+													<td>Binabaliktad ang polarity ng CC para kapag hinila mo nang pababa (<em>palapit sa iyo</em>) ang pisikal na slider, tataas ang parameter mula <code>Min</code> papuntang <code>Max</code>, at kapag itinulak nang pataas (<em>palayo sa iyo</em>), bababa naman ito.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Naka-Latch na Toggle Mode)</strong></td>
+													<td>Ginagawang naka-latch na switch ang momentary na footswitch o drum pad: pindutin nang isang beses para ilipat ang parameter sa <code>Max</code>, pindutin ulit para ibalik sa <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Pinapayagang pumasok nang diretso ang CC sa plugin (at pwede pang palitan ang numero nito). Ang pagpindot sa <code>Profile</code> ay naglalapat agad ng lahat ng passthrough CC na nakasaad sa global <code>Controller Profile</code> mo (tulad ng <code>Mod Wheel</code>, <code>Expression</code>, <code>Sustain</code>, <code>Sostenuto</code>, at <code>Soft Pedal</code>) sa iisang pindot lang.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Nagtatalaga ng isang CC button para pagsalitan kung alin sa dalawang naka-load na plugin sa strip ang tumatanggap ng MIDI notes, habang iniwan mong mainit-init ang dalawa para ang mga hawak na notes ay mag-decay nang natural at hindi biglang mapuputol.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI Input kada <code>Strip</code> at <code>Accept sustain (CC64) from any keyboard</code></strong></td>
+													<td>Buksan ang <code>Channel Setup</code> drawer ng strip (<code>...</code> &rarr; <code>Channel Setup</code>) para piliin kung pakikinggan ng strip ang <code>All MIDI Inputs</code> o mga partikular na keyboard lang. Sa default, ang sustain (CC 64) ay sumusunod sa mga keyboard na nakatalaga sa strip, kaya ang pag-pedal ng piano sa ibabang board ay hindi mababahiran ang lead ng synth sa itaas na board. I-tick ang <strong><code>Accept sustain (CC64) from any keyboard</code></strong> sa pad o strings strip ng itaas na board kung isang sustain pedal lang ang naka-tsab sa ibabang board mo pero gusto mo ring panghawakan nito ang mga notes sa itaas na board (hiwalay na hiwalay ang mga notes kada keyboard). Kapag maraming sustain pedal ang sabay nagpapakain sa iisang strip, OR-merges ito ng Fanfare para kahit bitawan mo ang isang pedal, hindi mawawala ang chord na hawak ng iba.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>"Pulling Out All The Stops" (Literally!):</strong> Bakit may <strong><code>INV</code></strong> (Baliktad) na button? Dahil sa mga drawbar ng Hammond B3.<br /><br />
+										Sa karaniwang MIDI controller, kapag itinulak mo ang slider <em>palayo</em> sa iyo, <code>127</code> (pinakamataas) ang ipinapadala nito, at kapag hinila mo ito <em>palapit</em> sa iyo, <code>0</code> (pinakamababa). Sa tunay na Hammond organ, kabaligtaran nang tuluyan ang mga drawbar: kapag itinulak mo sila papaloob (palayo sa iyo), <code>0</code> (katahimikan), at kapag <strong>hinila mo sila palabas palapit sa iyo</strong>, sisigaw ang organ sa <code>8</code> (puno ang lakas). Kaya nga may kasabihang <em>"pulling out all the stops."</em><br /><br />
+										Kung i-map mo ang 9 MIDI slider mo sa isang B3 plugin nang walang <code>INV</code>, baliktad nang tuluyan ang muscle memory mo buong gabi: hihilahin mo papalapit sa iyo ang mga slider para sa malaking gospel chorus, at bigla na lang mawawala sa hangin ang organ. Pindutin ang <strong><code>INV</code></strong> sa 9 drawbar mapping mo, at kapag hinila mo nang pababa papalapit sa iyo ang mga pisikal na slider, sabay na lalabas ang mga virtual na drawbar, eksakto gaya ng ninais ni Laurens Hammond noong 1935.<br /><br />
+										<strong>Bonus (Leslie Speed Footswitch):</strong> May momentary footswitch o button ka ba sa controller na nagpapadala lang ng <code>127</code> habang nakadiin ang paa mo? I-enable ang <strong><code>TOG</code></strong> sa Leslie Fast/Slow mapping mo para sa isang tapik lang, naka-latch agad ang rotor sa Fast, at sa sunod na tapik, balik ulit sa Slow.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. Mga MIDI Effect: Transpose, Arpeggiator at Harmonizer</h3>
+									<span class="image right"><img src="screenshots/tl/midi_effects_panel.png" alt="Panel ng MIDI Effects" /><span class="img-caption">MIDI Effects: transpose, arpeggiator, at Scale Harmony sa isang panel.</span></span>
+									<p>Pindutin ang <code>MIDI</code> sa kahit anong strip para buksan ang real-time MIDI processor nito. Lahat ng nangyayari sa screen na ito ay nangyayari <em>pagkatapos</em> ng <code>Note Range</code> split filter ng strip at <em>bago</em> ang mga VST plugin mo (o panlabas na MIDI-OUT synth), kaya ang daming stage shortcut ang mabubuksan para sa iyo:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Ano ang Ginagawa Nito at Paano Ito Gumagana</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> hanggang <code>+48 st</code>)</strong></td>
+													<td>Nagli-shift ng mga papasok na note sa mga semitono, para <em>sa strip na ito lang</em>. Dahil tumatakbo ito pagkatapos ng <code>Note Range</code> split, hindi gumagalaw ang mga split point mo sa pisikal na keyboard kahit i-transpose mo ang isang tunog nang dalawang Octave pataas o sa ibang key.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Tempo-synced na pattern generator na may eksaktong <code>BPM</code> (<code>1</code> hanggang <code>999</code>, hawakan lang ang <code>+/-</code> na arrow para bumilis ang pagbabago), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), haba ng <code>GATE</code> na staccato/legato (<code>0.01..1.0</code>), at apat na pattern engine: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down), at <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Nagdadampong hanggang 3 Octave sa itaas at 3 Octave sa ibaba ng bawat note na tugtugin mo. May reference counting sa pagsubaybay sa mga note, kaya kapag tinugtog ng kamay mo ang note na hawak na ng Octaver, hindi agad mapuputol ang isa kapag bumitaw ka sa isang key.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Scale Harmony</code> &amp; <code>Chord Trigger</code></strong></td>
+													<td>Pindutin ang <strong><code>CHORD MAP...</code></strong> para buksan ang interactive na 4-Octave visual harmonizer at chord-trigger editor. Pumili ng <strong><code>Scale Harmony</code></strong> (awtomatikong diatonic na 3rds/5ths/6ths/octaves sa kahit anong key at mode), <strong><code>Custom Chord Trigger</code></strong> (i-map ang kahit anong isang key sa kahit anong voicing na maraming note, sa pamamagitan ng live na <strong><code>Record from Keyboard</code></strong>, mga <strong><code>Quick-Fill</code></strong> na triad/7ths, o pag-import ng <strong>Ripchord <code>.rpc</code></strong> preset file mula sa ibang app), o mga built-in na stage preset na <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, at <code>PLAY IN C SPLIT</code>. May reference counting sa bawat voice, kaya garantisadong walang maiiipit na note kahit mag-overlap ang mga trigger.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Ipinapadala ang mga nabuong harmony/octave note sa buong console papunta sa <em>ibang</em> strip, habang ang tinugtog mong root note ay nananatili sa kasalukuyang strip.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 1 &middot; Transpose</span><br />
+										<strong>Tugtugin ang Bawat Kanta sa C ("Ang Key ng Bayan!"):</strong> Tignan mo, walang naging gigging keyboard player dahil mahilig silang bumasa ng 5 flat sa D-flat major sa 12:45 AM, o dahil gumising ang singer na garalgal ang throat at gusto niyang ibaba ang "Valerie" nang kalahating tono papuntang E-flat.<br /><br />
+										Sa per-strip na <strong>Transpose</strong>, kaya mong i-setup ang bawat kanta sa setlist mo para sa buong gabi, sa <strong>C Major (Ang Key ng Bayan!)</strong> ka tumutugtog. Nasa E-flat ang kanta? Takda ang Transpose sa <code>+3 st</code> at bumatok ka lang sa mga puting key. Nasa B ang kanta? Takda sa <code>-1 st</code>. Walang pakialam ang audience! (Pero yung bass player na nanonood sa mga kamay mo para malaman ang susunod na chord, tuliro na sa gulat iyon.)<br /><br />
+										<strong>Bonus sa Split-Board:</strong> Kapag hinati mo ang 88-key na board sa apat na maliit na zone, ang horn section mo sa kanan sa itaas ay matitira sa rehiyon ng piccolo kung saan ang mga trumpet ay parang galit na lamok. Ibaba ang Transpose ng strip na iyon sa <code>-24 st</code> (dalawang Octave pababa), at ang pinakamataas na Octave ng keyboard mo ay magti-trigger ng mayaman at kumakalandong sa dibdib na baritone at tenor brass sa eksaktong sweet spot nila.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" at Isang-Daliring 80s Synth Bubble:</strong> Ang subukang tugtugin nang mano-mano ang walang-humpay na 16th-note Roland Jupiter-8 percolation sa "Hungry Like the Wolf" nang apat na minutong sunod-sunod, habang binubugtungan mo pa ang mga chorus brass stab at synth strings - reseta iyan para sa carpal tunnel.<br /><br />
+										Sa halip, ihiwalay ang isang pinakababang key sa keyboard mo (kunwari, <code>C2</code>) bilang sariling zone ng strip, i-<code>ON</code> ang <strong>Arpeggiator</strong>, itakda ang <code>BPM</code> sa <code>127.0</code>, takda ang Pattern sa <code>RND</code> (o <code>U/D</code>) na may <code>OCT UP: 2</code> at masiksik, maliksi na <code>GATE</code> na mga <code>0.35</code>. Pindutin nang tuloy-tuloy ang isang daliri sa pinakasulok sa ibaba (o tapikin ang sustain pedal), at kumabit na ang klasikong 1982 Rio synth bubble buong gabi habang malaya ang dalawang kamay mo para sa iba pang bahagi ng arrangement. Parehong trick ang gumagana sa "Baba O'Riley," "Save a Prayer," mga synth bed ng Stranger Things, o sa paggawa ng rhythmic na disco chop mula sa nakatigil na string pad.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Halimbawa sa Stage 3 &middot; Octaver at Harmonizer</span><br />
+										<strong>Halimaw na 3-Octave Brass at "Africa" na Isang Kamay Lang:</strong> Kailangan mo ba ng malakas na horn stab ng 1970s Earth, Wind &amp; Fire o isang 6-Octave na cinematic piano octave hit na pang-pelikula, pero abala ang kaliwang kamay mo sa synth bass? I-<code>ON</code> ang <strong>Octaver</strong> na may <code>OCTAVES UP: 1</code> at <code>OCTAVES DOWN: 1</code>. Bawat brass line na isang-note lang ang tugtugin mo gamit ang dalawang daliri, awtomatikong sisiklab sa tatlong Octave nang sabay-sabay.<br /><br />
+										Para sa "Africa" ng Toto, buksan ang <code>AFRICA: PART 1</code> (o <code>PLAY IN C SPLIT</code>), takda ang <strong><code>Route Harmony To</code></strong> para ang mga harmony voice ay papunta sa Marimba/Brass strip mo sa Strip 4 habang ang pangunahing synth mo ang tumutugtog ng lead sa Strip 3, at itakda ang MIDI Channel ng Strip 4 (sa <code>CC</code> window) sa <code>None (Routed Only)</code>. Bigla kang magiging apat na session player noong 1982 na gumagamit lang ng isang kanang kamay.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8-Pad One-Shot &amp; Loop Sampler (Na-update sa)</h3>
+									<span class="image left"><img src="screenshots/tl/sampler_splice_editor.png" alt="8-Pad Sampler at Waveform Splice Editor" /><span class="img-caption">Splice Editor: hatiin ang sample at i-map ang mga piraso sa 8 pads.</span></span>
+									<p>May sariling <strong><code>8-Pad Sample Player</code></strong> (built-in) ang bawat strip (i-click ang <code>SMP</code> sa strip). Hindi mo na kailangang mag-load ng 900 MB na <code>Kontakt</code> para lang sa isang <code>sound effect</code> o isang drum break:</p>
+									<ul>
+										<li><strong>I-drag &amp; I-drop ang audio sa mga pad o diretso sa <code>Stage Keyboard</code>:</strong> Ihulog ang mga <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code>, o <code>.mp3</code> na file sa mga pad 1&ndash;8, o i-drag ang tag ng pad (<code>P1&ndash;P8</code>) - o isang panlabas na audio file na galing mismo sa <code>Explorer/Finder</code> - pababa sa kahit anong key ng <code>Stage Keyboard Dock</code> sa ibaba, para maitakda agad ang trigger key at root note nito (hawakan ang <strong><code>Shift</code></strong> habang hinuhulog para palawakin ang key range ng pad).</li>
+										<li><strong>Mga Draggable na Pad Handle sa mismong key:</strong> Bawat sampler pad na naitalaga na sa isang key ay may ipinapakitang <code>P1&ndash;P8</code> na marka mismo sa <code>Stage Keyboard</code>, na may nakikitang <strong>mga hawakan sa kaliwa/kanan para i-resize</strong> para habaan o ipakipot ang key range nito, at <strong>gitnang bahagi na hihilahin</strong> para mailipat ang pad sa ibang key nang hindi lumalayas sa view ng keyboard. Awtomatikong bumabypass ang mga aktibong sampler pad ng split-layer note gate sa mga key na naitalaga sa kanila.</li>
+										<li><strong>Malinis na kontrol ng key map:</strong> Bawat pad ay may sariling <code>Volume</code> knob, MIDI CC bind para sa lakas ng pad, <code>1-SHOT / LOOP</code> mode toggle, <code>Pitch</code> offset (&plusmn;24 na semitono), <code>Root</code> note, mga box na pwedeng i-edit para sa <code>LOW</code> &ndash; <code>HIGH</code> na nota, at isang-klik na <code>FULL</code> range reset button (live na naka-sync sa <code>Stage Keyboard</code>).</li>
+										<li><strong>One-Click MIDI Learn (<code>L</code>):</strong> I-click ang <code>L</code> sa kahit anong pad at pindutin ang isang key sa MIDI keyboard mo para italaga ang sample na iyon sa isang key lang (o pindutin ang dalawang key para i-haba ang tono ng sample sa buong range).</li>
+										<li><strong><code>Waveform Splice Editor</code> (Sa Ibaba):</strong> I-click ang linya ng kahit anong pad para makita ang waveform ng audio nito, at i-drag ang mga handle ng simula't wakas para putulin ang patay na hangin sa harap o likod ng sample.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang "Beds Are Burning" ng Midnight Oil:</strong> Kasama ka sa isang cover banda, at tinutugtog niyo ang "Beds Are Burning" ng Midnight Oil. Ang banda ang umuasa sa iyo at sa kalokhan mong sense ng ritmo para tumugtog ng mga malalaking percussion break papasok sa <code>Chorus 1</code> at <code>Chorus 2</code>.<br /><br />
+										I-sample mo yung plaka, ihulog ang <code>WAV</code> sa mga pad, gamitin ang mga handle ng <code>Waveform Splice Editor</code> sa ibaba para ihiwalay ang bawat hatak ng drum stick mismo sa transient, i-click ang <code>L</code> para i-map ang mga ito sa magkatabing key ng keyboard mo, at magiging parang diyos ka pagkatapos noon.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): built-in na <code>16-Voice Analog &amp; Wavetable Synthesizer</code></h3>
+									<span class="image fit"><img src="screenshots/tl/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 16-voice polyphonic analog at wavetable synthesizer na may 96 presets" /><span class="img-caption">Hairspray: analog oscillators plus wavetables, 96 presets na handa sa gig.</span></span>
+									<p>May sariling built-in na <code>16-voice</code> analog + wavetable synth na hindi nakadepende sa iba ang bawat <code>channel strip</code> ng Fanfare: ang <strong>BLEEP-216</strong>. I-click ang <strong><code>SYN</code></strong> na button sa kahit anong strip (o buksan ang <code>...</code> menu ng strip &rarr; <strong><code>BLEEP-216 synth...</code></strong>) para mabuksan ang buong synth console. Dahil native itong tumatakbo sa loob ng <code>real-time audio engine</code> na walang kahit isang third-party DLL, naglo-load ito agad-agad, hindi kailanman bibigo sa beripikasyon ng lisensya sa gitna ng gig, at inii-save ang buong estado ng patch nito sa loob ng <code>.json</code> na <code>Song</code>, <code>Scene</code>, at <code>.orstrip</code> na <code>Strip</code> file:</p>
+									<ul>
+										<li><strong><code>Dual PolyBLEP DCO</code> + 20-bank na <code>64-frame wavetable engine</code>:</strong> Parehong nag-aalok ang <code>OSC 1</code> at <code>OSC 2</code> ng mga klasikong <code>band-limited</code> analog shape (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) kasama ang <strong>20 mipmapped na <code>64-frame wavetable bank</code></strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) na may 7 Nyquist-safe na mip level. Kapag may napiling wavetable, ang <code>PWM / SHAPE</code> slider ay dumadausdos nang makinis sa lahat ng 64 morphing frame gamit ang <code>MAN</code>, <code>LFO</code>, <code>RATE</code>, o <code>ENV</code> (filter/amp envelope), katuwang ang <code>Osc 2</code> semitone offset (<code>&plusmn;24 st</code>), fine detune (<code>&plusmn;50 ct</code>), Sub-Oscillator (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>), at Noise.</li>
+										<li><strong>Juno-style na <code>High-Pass Filter</code> &amp; <code>12/24 dB Cytomic SVF Filter</code>:</strong> May pre-filter na <code>HPF</code> slider para alisin ang putik sa mga pad o palakasin ang bass punch, na humahatid sa zero-delay feedback resonant <code>low-pass filter</code> (<code>VCF</code>) na pwedeng ipalit sa malambot na <code>12 dB</code> o sa matarik na <code>24 dB</code> na slope, normal/baligtad na envelope polarity (<code>+</code> / <code>-</code>), nakalaang <code>Filter ADSR</code> (<code>FENV</code>) o shared na Amp ADSR (<code>AENV</code>), keyboard tracking (<code>KYBD</code>), at velocity sensitivity (<code>VEL</code>).</li>
+										<li><strong><code>Voice Assign</code>, <code>Portamento</code>, <code>Unison Stack</code> &amp; <code>Analog Drift</code>:</strong> Lumipat sa <code>16-voice</code> na <code>POLY</code>, retrigger na <code>MONO</code>, o single-trigger na <code>LEG</code> (legato) mode; i-activate ang <code>PORTAMENTO</code> (<code>OFF</code>, <code>I</code> constant-rate, <code>II</code> legato-only) at hanggang <strong><code>6-voice Stereo Unison Stack</code></strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) na may naaayos na <code>DETUNE</code> at stereo na <code>WIDTH</code>, pati na ang <code>per-voice</code> analog na <code>DRIFT</code>.</li>
+										<li><strong><code>BBD Chorus, Stereo Delay &amp; LushReverb Tank</code>:</strong> Klasikong bucket-brigade na <strong>Chorus</strong> (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code>, at pwedeng ayusan na <code>CUST</code>), <strong><code>Stereo Delay</code></strong> na sumusunod sa tempo (<code>TIME</code>, <code>FDBK</code>, <code>DAMP</code>, <code>MIX</code>), at 3-mode na <strong>LushReverb</strong> figure-8 tank (<code>ROOM</code>, <code>HALL</code>, <code>PLATE</code>).</li>
+										<li><strong>96 Built-In Stage Presets + <code>User Preset Bank</code> (<code>synth-presets/</code>):</strong> Kasama ang <strong>96 stage-ready presets</strong> sa loob ng 8 kategorya - kabilang ang <strong><code>Wavetable &amp; Hybrid</code></strong> (<code>PPG Ice Sweeper</code>, <code>West-Coast Rubber Bass</code>, <code>Hard Sync Solo</code>, <code>Clavinet Funk</code>, <code>Gamelan Pluck</code>, <code>FM Prog Bell Lead</code>, <code>Resonant Acid Formant</code>, <code>Hollow Clarinet Lead</code>, <code>Drawbar &amp; Strings</code>, <code>Super-Saw Anthem</code>, <code>Sub Grit Mono</code>), <strong><code>80s Icons</code></strong>, <strong><code>90s Classics</code></strong>, <strong><code>Juno Heritage</code></strong>, <strong><code>Pads &amp; Strings</code></strong>, <strong><code>Leads &amp; Solos</code></strong>, <strong><code>Basses</code></strong>, at <strong><code>Arp, Keys &amp; Plucks</code></strong>. I-click ang <strong><code>Compare</code></strong> para i-A/B ang mga binago mo laban sa na-save na patch, ang <strong><code>Save</code></strong> para isulat ang sarili mong <code>.json</code> presets sa <code>synth-presets/</code>, o ang <strong><code>Keys</code></strong> para buksan ang panloob na onscreen keyboard na 2-octave + mga <code>Pitch/Mod</code> strip.</li>
+										<li><strong>Right-Click MIDI Learn &amp; Precision Entry:</strong> Hawakan ang <code>Shift</code> habang hinihila ang kahit anong slider o knob para sa <strong><code>FINE 10x</code></strong> na precision, o i-right-click ang kahit anong parameter para mag-type ng eksaktong value o para ikabit agad ang isang pisikal na MIDI CC controller.</li>
+																			<li><strong>Bagong disenyo (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> Compact brushed-metal UI gamit ang controls ng Quadra, hiwalay na pan bawat oscillator, dual envelope graph, ticked ADSR faders, pulsing LFO, at <strong>3-band EQ na may <code>RTA POST</code></strong>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Biglaang 80s cover set na walang antayin sa plugin:</strong> Kapag may kumakatok ng <em>Jump</em>, <em>The Final Countdown</em>, o <em>Take On Me</em> bilang biglaang palit sa dulo ng Set 3: sa halip na maghintay pa ng 4 GB na sample library na mag-stream mula sa disk, i-click ang <code>SYN</code> sa isang walang lamang strip, pumili ng <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong>, o <strong><code>004 Final Countdown</code></strong> mula sa LCD patch browser, at tumugtog kaagad na walang RAM bloat at mas mabilis pa sa millisecond ang tugon.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): built-in na <code>6-Op / 4-Op FM Synthesizer</code> &amp; ang 1984 <code>Keyboard Rig</code></h3>
+									<span class="image fit"><img src="screenshots/tl/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 16-voice FM synthesizer na may 5 hardware modes, 558 vintage presets, at algorithm routing" /><span class="img-caption">Poloshirt FM: 32-voice FM na may 5 hardware modes at 558 vintage presets.</span></span>
+									<p>Kasabay ng <strong>BLEEP-216</strong>, ang bawat <code>channel strip slot</code> sa Fanfare ay may <strong>CoplanDX</strong> na rin (i-click ang <strong><code>DX</code></strong> sa strip o piliin ang <strong><code>CoplanDX (Built-in)</code></strong> mula sa kahit alinman sa tatlong <code>chain slot</code> na <code>1</code>, <code>2</code>, o <code>3</code>). Kapag pinagsama, bibigyan ka ng <strong>BLEEP-216</strong> at <strong>CoplanDX</strong> ng isang napakalakas na native, zero-VST na <strong><code>1984 Keyboard Rig</code></strong> (Juno-106 + DX7/TX81Z/DX100) mismo sa loob ng executable:</p>
+									<ul>
+										<li><strong>Limang mapagpipilian na hardware topology ng <code>Yamaha FM</code>:</strong> Palitan kahit gitna ng tugtugan ang <strong><code>DX7 (6 OP)</code></strong> (klasikong <code>6-operator</code>, <code>32-algorithm</code> phase modulation na pinapatakbo ng <code>msfa</code> kernel ng Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4-operator, 8 algorithm), <strong><code>TX81Z (4 OP)</code></strong> (13 algorithm + 8 multi-waveform na <code>W1</code>&ndash;<code>W8</code> kada operator), <strong><code>DUAL 2x4 OP</code></strong>, at <strong><code>DUAL 2x6 OP</code></strong> layered mode.</li>
+										<li><strong>558 na kategoryang vintage factory presets + <code>provenance tags</code>:</strong> Kasama ang <strong>558 totoong factory voices</strong> mula sa orihinal na <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong>, at <strong>TX81Z</strong> ROM bank, na nakaayos sa 11 musikal na kategorya (<code>Piano &amp; Keys</code>, <code>Organs</code>, <code>Bells &amp; Mallets</code>, <code>Strings &amp; Pads</code>, <code>Brass &amp; Winds</code>, <code>Synth Leads</code>, <code>Bass</code>, <code>Guitars &amp; Plucks</code>, <code>Voices &amp; Choir</code>, <code>Drums &amp; Percussion</code>, at <code>SFX &amp; Atmospheres</code>). Bawat preset ay may ipinapakitang tatak ng pinanggalingan sa hardware (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) at naglo-load na may <code>BBD Chorus</code>, <code>Stereo Delay</code>, at <code>LushReverb</code> settings na angkop sa kategorya nito.</li>
+										<li><strong>Buong <code>Operator Cards</code>, <code>Algorithm Diagram</code>, Global LFO/PEG &amp; SysEx Import:</strong> Baguhin ang mga envelope rate ng <code>OP1</code>&ndash;<code>OP6</code> (<code>R1</code>&ndash;<code>R4</code>) at mga level (<code>L1</code>&ndash;<code>L4</code>), output level (<code>OL</code>), coarse/fine/detune tuning, <code>fixed-frequency mode</code> (<code>Fix</code>), at mga waveform ng TX81Z (<code>W1</code>&ndash;<code>W8</code>); dumaan sa mga Algorithm <code>1</code>&ndash;<code>32</code> na may live na <code>carrier/modulator routing diagram</code>; ayusin ang Global Feedback (<code>FB</code>), LFO, at <code>Pitch Envelope</code> (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); i-click ang <strong><code>Syx</code></strong> para mag-import ng kahit anong vintage na 32-voice na <code>.syx</code> cartridge dump; o i-click ang <strong><code>Save</code></strong> para itago ang sarili mong <code>.json</code> patches sa <code>fm-presets/</code>.</li>
+										<li><strong>4-Slot na <code>Multi-Synth Chain Stacking</code> &amp; 11 Hybrid &ldquo;1984 Rig&rdquo; <code>Strips</code> (<code>strips/</code>):</strong> Ang bawat channel strip ay may 4 na <code>chain slot</code> ng instrumento (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) na may hiwalay na <code>key range</code>, level, at mute. Pwedeng i-stack ang <strong>CoplanDX</strong> sa <code>Slot 1</code> at ang <strong>BLEEP-216</strong> sa <code>Slot 2</code> sa iisang strip - o buksan ang <code>Strips</code> sidebar sa kaliwa para i-load ang kahit alin sa <strong>11 kasamang dual-engine na <code>.orstrip</code> combo</strong> (<code>01 FM Bell &amp; Flute Pad</code>, <code>02 FM Marimba &amp; Dream Pad</code>, <code>03 Space Vibe &amp; Shimmer Pad</code>, <code>04 Glocken &amp; Enya Chime</code>, <code>05 Brite Celeste &amp; Juno Warmth</code>, <code>06 Tubular Bells &amp; Cathedral</code>, <code>07 Metalimba &amp; PWM Air</code>, <code>08 Great Vibes &amp; Twin Peaks</code>, <code>09 Xylophone &amp; Hollow Pad</code>, <code>10 Space Chime &amp; Nostalgia Flute</code>, at <code>flute+fmxylo</code>).</li>
+																			<li><strong>Poloshirt FM (dating CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> May <strong>8 live macros</strong>, visual operator strips, draggable envelopes, clickable algorithm diagram, at suporta sa lahat ng 4 chain slots (<code>1</code>–<code>4</code>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang klasikong 1984 layer (FM mallet attack + malambot na analog pad na buntot):</strong> Noong 1984, pinagkakabit ng mga keyboardist sa studio at sa paglilibot sa pamamagitan ng MIDI chain ang isang Yamaha DX7 sa isang Roland Juno-106 o Jupiter-8, dahil perpekto ang FM synthesis sa malinis at pang-percussion na transient ng bell/marimba, habang ang analog DCO + BBD chorus ang siyang naghahari sa mainit at humihihingang sustain.<br /><br />
+										I-load ang <strong><code>01 FM Bell &amp; Flute Pad</code></strong> o <strong><code>04 Glocken &amp; Enya Chime</code></strong> mula sa <code>Strips</code> sidebar papunta sa iisang channel strip: bawat nota ay may malinis at mabilis na hatak ng DX7/TX81Z mallet sa attack na walang putol na natutunaw papaloob sa luntiang BLEEP-216 flute o PWM pad, sa ilalim ng kontrol ng iisang fader, iisang mute button, at zero external VST.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: Built-In 91-Tonewheel Organ &amp; Dual Leslie 122 / 147 / 760</h3>
+									<p>Ang kahit anong <code>chain slot</code> ng <code>channel strip</code> ay pwedeng mag-load ng <strong>Fanfare B3 Organ</strong> (piliin ang <strong><code>Fanfare B3 Organ (Built-in)</code></strong> mula sa kahit anong strip slot, o buksan ito mula sa <code>...</code> menu ng strip). Nakaupo ito sa console na kamukhang-kamukha ang totoo: binuradong bronze at grain ng kahoy na walnut, at tinutularan nito ang buong daloy ng tunog mula <code>tonewheel</code> hanggang kwarto na walang kahit isang external plugin:</p>
+									<ul>
+										<li><strong><code>91-Tonewheel Generator</code> &amp; <code>Harmonic Percussion</code>:</strong> Totoong-totoo ang <code>synchronous gear ratio</code> na may magnetic pole-piece reluctance waveform, 12-bin na napakaliit na pag-uga ng shaft, 9-busbar na palladium contact na paisa-isang tama para sa key-click, crosstalk ng generator compartment (<code>LEAK</code>), at klasikong <code>single-trigger post-scanner</code> <code>Harmonic Percussion</code> (<code>Perc ON</code>, <code>Soft</code>, <code>Fast decay</code>, <code>3RD harm</code> na may awtomatikong pagkansela ng <code>1'</code>).</li>
+										<li><strong><code>LC Scanner Vibrato / Chorus</code>:</strong> <code>8-stage dispersive allpass ladder</code> na may inductor-core saturation (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>) na nasa kontrol ng mga checkbox o ng <code>Scanner dial</code>, pati na ang <strong><code>V/C WARBLE</code></strong> depth slider (paunang <strong><code>C1</code></strong> at <code>0.22</code> warble sa factory preset na <code>vibe coda</code> <code>888046666</code>).</li>
+										<li><strong><code>AO-28 Tube Preamp</code> &amp; Swell Expression:</strong> 4x-oversampled na asymmetric triode + 6550 push-pull + transformer core saturation na may signal-gated na 120 Hz B+ ripple at mga naka-ikalibrasyong paunang posisyon sa alas-dose para sa <code>DRIVE</code>, <code>TONE</code>, <code>CLICK</code>, <code>LEAK</code>, <code>VOLUME</code>, at <code>SWELL</code> (CC 11).</li>
+										<li><strong>Dobleng <code>Asynchronous Leslie 122 / 147 / 760</code> &amp; Open/Closed na Cabinet:</strong> Kontrolado ng malaking itim na <strong><code>SLOW / FAST</code></strong> <code>rocker switch</code> at ng hiwalay na <strong><code>Brake</code></strong> bat toggle (pinapatakbo rin ng Mod Wheel CC 1 at ng opsyonal na <code>CC64 sustain switch</code>). Pumili sa tatlong magkakaibang rotary cabinet model - <strong><code>122</code></strong> (mainit-init na 6550 tube bloom &amp; malambot na kahoy na birch), <strong><code>147</code></strong> (malakas na rock/gospel horn bark, default), at <strong><code>760</code></strong> (mabilis umarangkadang solid-state stage projection) - at magpalit sa <strong><code>CLOSED</code></strong> (dual-mode na panloob na cavity resonance ng kahoy na nakatindig na alon &amp; louvre reflections) at <strong><code>OPEN</code></strong> (butas na chamber sa likuran, comb ng back-wave, mas malawak na dispersion &amp; coupling ng kahoy sa kwarto), katuwang ang <code>SPREAD</code>, <code>WARMTH</code>, <code>CHORUS</code>, at <code>ROOM</code>.</li>
+										<li><strong>Opt-In na baligtad na <code>Registration Keys</code> (<code>P-KEYS</code> + <code>SET</code>):</strong> Naka-off ito sa umpisa para hindi mapindutan ng aksidente ng mga nagtutugtog ng 73/88-key. I-enable ang <strong><code>P-KEYS</code></strong> sa B3 header para maging classic Hammond na <code>registration keys</code> ang pinakamababang oktaba (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) na baligtad ang kulay at naka-latch (<code>C1</code> = kansela, <code>C#1&ndash;A#1</code> = 10 <code>drawbar registration</code> na pwedeng i-program, <code>B1</code> = ibalik ang <code>Live Drawbars</code>). I-program ang kahit anong key: pindutin ang <strong><code>SET</code></strong> tapos pindutin ang isang <code>registration key</code> sa MIDI keyboard mo, o <strong>i-right-click / Shift+click</strong> ang isang baligtad na key sa manual na nasa screen. Lahat ng 12 <code>registration slot</code> ay nase-save nang direkta sa loob ng bawat B3 preset.</li>
+										<li><strong>Onboard Studio FX, Retuned <code>Voicing Curve</code> &amp; External VST3 Inserts:</strong> Built-in na 10-band studio <code>voicing curve</code>, <code>Studio Wood Room</code> convolution IR, 6 FX knob (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>REVERB</code>, at 301 ms na Ping-Pong <code>DELAY</code>), pati na ang opsyonal na <code>SAT VST</code> (pre-Leslie) at <code>LESLIE VST</code> (pinapalitan ang native Leslie at may awtomatikong <code>Mod Wheel forwarding</code>) na insert slot.</li>
+										<li><strong>Hardware <code>Drawbar CC Learn</code> &amp; <code>+12 Octave</code>:</strong> I-click ang <code>CC profile dropdown</code> para pumili ng <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code>, o <strong><code>+ Learn / Edit Drawbar Map...</code></strong> para i-save ang mga pinangalanang hardware drawbar map na may opsyonal na <code>INV CC</code> inversion. Kasama ang <code>+12 octave-up switch</code> at pwedeng i-on/off na <code>61-key waterfall manual</code> (<code>KEYS</code>, naka-<code>OFF</code> sa umpisa).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Electric Piano: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/tl/hotelbar_ep.jpg" alt="HotelBar Electric Piano - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: tunog ng Room 73 Rhodes at Room 200A Wurlitzer.</span></span>
+									<p>Ang kahit anong <code>chain slot</code> ng <code>channel strip</code> ay pwedeng mag-load ng <strong><code>HotelBar Electric Piano</code></strong> (piliin ang <strong><code>HotelBar E-Piano (Built-in)</code></strong> mula sa kahit anong strip slot, o buksan ito mula sa <code>...</code> menu ng strip). Binago nang lubos sa, hatid ng HotelBar ang dalawang vintage electric piano na gawa sa pisikal na pagmomodelo, kasama ang buong pedalboard/amp FX suite na walang kahit isang external plugin:</p>
+									<ul>
+										<li><strong><code>Room 73</code> (Pisikal na Modelo ng Fender Rhodes):</strong> Inihahalintulad ang <code>phase-aligned clamped-free</code> na tine at magkapares na tonebar na pumapatusok sa <strong><code>2x-oversampled 3D magnetic dipole Faraday pickup</code></strong>. Kapag mahinhin ang tugtog, mainit at kampanelyong-linaw ang fundamental; kapag binanatan, lumalampas ang tine sa pickup pole para sa totoong harmonic bark, na katuwang ang likas na decay ng tinamaang tine, tibok ng keybed na kahoy, malinis na bell ping sa itaas na register, at banayad na neoprene hammer attack.</li>
+										<li><strong><code>Room 200A</code> (Pisikal na Modelo ng Wurlitzer 200A):</strong> Inihahalintulad ang <code>odd-harmonic electrostatic reed &amp; comb pickup</code> na may <code>velocity-gated</code> na reed bark, tamis ng reed na matigas sa itaas na register mula G4 pataas, mabilis na pagkawala ng damper, at dobleng 4&quot;&times;8&quot; built-in na ispiker voicing.</li>
+										<li><strong>14 na kontrol ng <code>Skirted Console</code> &amp; <code>Onboard Vintage FX</code>:</strong>
+											<ul>
+												<li><em>Row 1 (Tono &amp; Feel):</em> <strong><code>VOLUME</code></strong>, <strong><code>TONE</code></strong>, <strong><code>BARK</code></strong> (lapit ng pickup / kagat ng reed), <strong><code>DRIVE</code></strong> (<code>2x-oversampled asymmetric tube/amp breakup</code> na nananatiling malinis sa mahihinang nota at sumisigaw sa matitinding velocity at chord), <strong><code>DECAY</code></strong>, <strong><code>VEL CURVE</code></strong>, at <strong><code>WIDTH</code></strong> (keyboard stereo pan + live na <code>Mid/Side</code> stereo stage width mula mono hanggang malawak na stereo).</li>
+												<li><em>Row 2 (<code>Vintage FX</code>):</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (optical stereo auto-pan tremolo sa parehong Rhodes at Wurli), <strong><code>PHASER</code></strong> (<code>6-stage stereo quadrature analog phaser</code>), <strong><code>CHORUS</code></strong> (makinis at tuloy-tuloy na Juno-style BBD chorus), <strong><code>LESLIE</code></strong> (buong dual-rotor Leslie 122 rotary speaker: <code>0% Off</code>, <code>1&ndash;49% Slow Chorale</code>, <code>50&ndash;100% Fast</code>), <strong><code>DELAY</code></strong> (delay na stereo ping-pong na may damping ng tape), at <strong><code>ROOM</code></strong> (<code>LushReverb</code> studio room).</li>
+											</ul>
+										</li>
+										<li><strong>12 Stage-Ready Factory Presets + <code>User Presets</code>:</strong> Kasama ang <code>Mark II Ballad</code>, <code>Mark I Stage</code>, <code>Suitcase Trem</code>, <code>70s Phaser EP</code>, <code>Leslie Lounge</code>, <code>Bark City</code>, <code>Cranked Twin</code>, <code>Dyno EP</code>, <code>Wurli Clean</code>, <code>Wurli Bark</code>, <code>Wurli Leslie</code>, at <code>Wurli Tremolo</code>, pati na ang agad-agad na pag-save ng sariling preset.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4-Part Multi-Timbral SF2 / SFZ Workstation</h3>
+									<p>Ang <strong>Quadra</strong> ay ang built-in na 4-part multi-timbral na SF2 / SFZ workstation na hawig sa hardware ng Fanfare, nalikha mula sa mga klasikong pang-gig na rack tulad ng Roland JV/XV at Yamaha MOTIF. I-click ang nakalaang <strong><code>QUADRA</code></strong> na strip button (o buksan ang <code>Quadra Workstation...</code> mula sa <code>...</code> menu ng kahit anong strip) para bumuo ng 4-layer stack, keyboard split, at velocity-switched na brass/string/piano na kombinasayon nang hindi na kailangang mag-load ni isang third-party VST.</p>
+									<ul>
+										<li><strong>Dual-Mode na Stage Interface (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong><code>Performance View</code>:</strong> Nagpapakita ng malinis na <code>4-bay hardware rack</code> (<code>Part A&ndash;D</code>), na may kanya-kanyang live na waveform scope, mainit-init na backlit analog VU meter, clickable na preset bar, <code>VOL</code> slider kada <code>Part</code> (kapag pinababa hanggang dulo, lalabas ang <code>VOL OFF</code> at mumute nang malinis), <code>click-to-type</code> na <code>TUNE</code> slider, at master output LED meter + scope. I-click ang <code>INIT SOUND</code> sa header para i-reset ang lahat ng 4 na <code>Part</code> sa malinis na kalagayan.</li>
+												<li><strong><code>Edit View</code> (2&times;2 Quad Grid):</strong> Magkasabay na nakikita ang lahat ng 4 na <code>Part</code> sa 2&times;2 grid na may <code>ATTACK / DECAY / SUSTAIN / RELEASE</code> envelope graph na kayang hila-hilahin, filter <code>CUTOFF</code> / <code>RESO</code>, mas mahahabang <code>click-to-type</code> na <code>SEMI</code>, <code>FINE</code>, at <code>OCT</code> tuning slider (i-click ang numeric readout sa ilalim ng kahit anong tuning slider para ilagay ang eksaktong halaga), <code>INIT</code> button kada <code>Part</code>, at live na patayong peak meter sa tabi ng power toggle ng bawat <code>Part A&ndash;D</code> para mabalanse mo ang mga level nang hindi na bumabalik sa <code>Performance View</code>.</li>
+											</ul>
+										</li>
+										<li><strong>Non-Modal na Key Range Learn &amp; Velocity kada <code>Part</code>:</strong> I-click ang <code>L:</code> o <code>H:</code> sa kahit anong <code>Part</code> at tugtugin ang isang key sa MIDI controller mo o sa <code>Stage Keyboard Dock</code> sa ibaba para maitakda agad ang split point nang walang modal popup. Bawat <code>Part</code> ay may sariling <strong>Velocity Curve</strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) at <strong>Velocity Sensitivity</strong> (<code>0&ndash;100%</code>).</li>
+										<li><strong>Commercial-Safe na <code>2-Pack Sound Library</code> &amp; Pinagsamang <code>Grouped Picker</code>:</strong> Sa unang pagbukas, hahayaan ka ng onboarding wizard ng Fanfare na pumili ng <code>Sound Library</code> folder at mag-download nang libre ng dalawang <code>commercial-safe</code> na sound pack (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, ~2&nbsp;GB kabuuan) sa background na may <strong>live na progress bar</strong> mismo sa main status bar. Kasama rito ang Chateau Grand, ang Salamander C5 na 6-layer, jRhodes3d, mga organ na B3/Pipe, mga string/brass/wind/timpani ng No Budget Orchestra, mga accordion at synth string ng GeneralUser GS, at mga gitara at bass na handa sa amp. Kapag naka-install na ang parehong <code>pack</code>, awtomatikong pinagsasama ng preset menu ng Quadra ang mga ito sa <strong><code>All Core Sounds (Grouped by Type)</code></strong> para makapili ka sa dalawang <code>library</code> nang hindi na nagpapalit ng bank. Curious sa vintage hardware? I-enable ang <strong><code>Show Vintage Roland S-Series Disks (Experimental)</code></strong> mula sa <code>library folder menu</code> para ma-browse ang mga naka-arkibong Roland S-330/S-550 floppy <code>library</code>.</li>
+										<li><strong>Pangkalahatang <code>Studio FX</code> &amp; Interactive na 3-Band EQ:</strong> Hulmahin ang lahat ng 4 na <code>Part</code> sa pamamagitan ng <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), malumanay na <strong><code>Juno Chorus</code></strong>, <strong><code>Stereo Delay</code></strong>, <strong><code>Reverb</code></strong>, at <strong>3-Band Sweepable EQ</strong> na may curve node na kayang hila-hilahin.</li>
+										<li><strong>35 Bundled <code>User Patches</code> &amp; Buong CC Recall:</strong> Buksan ang 2-column na <code>User Patches</code> drawer para piliin ang presets o mag-save ng sarili mo gamit ang <code>Update Existing</code> o <code>Save as New</code> sa kahit anong kategorya. Kasama sa Fanfare 2.0 Pre ang <strong>35 hand-voiced na panimulang <code>User Patches</code></strong> na handa nang gamitin pagkabukas (mula sa <code>Fanfare Grand (Chateau Piano)</code>, <code>Amped Rhodes</code>, at <code>Don't Stop Believing - 2 Pianos + Chorus</code> hanggang sa <code>String Orchestra - 4 pt</code>, <code>Big Band Horn Section</code>, <code>Oktoberfest: Tuba and Accordions</code>, at <code>Blade Runner Analog Pad</code>). Lahat ng 62 Quadra parameter ay MIDI-Learnable (kapag naka-arma ang <code>Learn</code>, awtomatikong bumabypass ito ng CC firewall), 30 kontrol ang nakalantad sa CC Assignment Manager na may live na fader tracking, at bawat setting ay naibabalik sa <code>User Patches</code>, <code>Strip Presets</code>, <code>Songs</code>, at <code>Setups</code>.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+									<div class="container">
+										<h3>13. DJ Booth (Ang Break DJ Strip): Dual-Deck Break Music, Auto-Leveler &amp; Auto-DJ</h3>
+										<span class="image fit"><img src="screenshots/tl/break_music_player.png" alt="Break Music Dual-Deck DJ Player" /><span class="img-caption">Break Music: dual-deck player para sa walk-on songs at break beds.</span></span>
+										<p>Ang break Strip mo ay direktang nakakabit sa <strong>DJ Booth</strong> ng Fanfare (dual-deck na musika sa break at backing track player). Pindutin ang <code>MP3</code> sa Strip (o lumipat sa <code>BREAK / DJ</code> tab sa Tablet HUD mo) para buksan ito. Bawat tugtugin (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) ay ganap na na-de-decode sa RAM sa pagkarga, kaya hindi kailanman gagalaw ang hard drive o codec mo habang nasa stage ka:</p>
+										<ul>
+											<li><strong>Broadcast Auto-Leveler (<code>LEVEL: ON</code>) + Live na Gain Reduction Meter &amp; <code>GAIN</code> Fader:</strong> Ang master column sa kanan ay may dedikadong stereo broadcast track leveler (<code>LEVEL: ON</code> / <code>LEVEL: OFF</code>) na may katabing live na amber/red na Gain Reduction meter sa ilalim nito at may master output na <code>GAIN</code> fader (mula <code>0.00</code> hanggang <code>1.50</code>). Ang mahihinang vinyl transfer mula dekada 1970 ay dahan-dahang itinataas, at ang sobrang lakas na brickwalled na modern pop mix ay awtomatikong hinihina, kaya steady ang lakas ng musika sa break magdamag nang hindi mo kailangang galawin ang mixer.</li>
+											<li><strong>6 Preset Playlist Bank (<code>1: HITS</code> hanggang <code>6: BREAK</code>):</strong> Anim na instant button sa itaas (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). I-left-click ang kahit anong bank para kargahan ito at tumugtog agad; i-right-click para magtalaga ng folder ng musika sa disk o palitan ang pangalan ng bank.</li>
+											<li><strong>Dual Decks (<code>DECK A</code> &amp; <code>DECK B</code>), Cue Trimming &amp; Tempo Lock:</strong> May hiwalay na <code>LOAD A...</code> / <code>LOAD B...</code> button, scrubbable playhead na may elapsed, total, at countdown timer (hal. <code>00:46 / 03:15 (-02:28)</code>), awtomatikong pagsusuri ng BPM at downbeat sa background, non-destructive na <code>SET IN</code> / <code>SET OUT</code> / <code>CLR</code> cue marker (laktawan ang mahabang kantiyawan sa intro o i-trigger ang palitan nang mas maaga), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (play, pause, stop), at manual na <code>SYNC TO B</code> / <code>SYNC TO A</code> tempo lock.</li>
+											<li><strong>Equal-Power Crossfader, <code>XFADE</code> Curves, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> I-drag nang mano-mano ang crossfader o pindutin ang <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> para sa makinis na awtomatikong glide, at pindutin ang <code>XFADE</code> para pakuyurin ang haba ng transition (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). I-enable ang <code>AUTO-DJ: ON</code> para sa awtomatikong crossfade na walang patay na hangin kapag tumama ang tugtugin sa Cue-Out point nito, i-enable ang <code>BEAT-SYNC: ON</code> para pantayin ang tempo at i-quantize ang mga downbeat sa bawat transition, at magpalit-palit sa pagitan ng <code>MODE: VINYL (CLEAN)</code> (studio resampling na walang artifacts) at <code>MODE: KEY-LOCK</code> (WSOLA time stretching na nag-iingat ng pitch).</li>
+											<li><strong><code>SMART ARRANGE</code>:</strong> Awtomatikong sasalansanin ang listahan mo ayon sa <em>Smooth BPM Ramp (Mababa &rarr; Mataas o Mataas &rarr; Mababa)</em>, <em>Minimal na Tempo Step (Makinis na Daloy)</em>, <em>Energy Wave (Build &amp; Peak)</em>, o gagupitin ang listahan para umakma sa eksaktong <em>30, 45, o 60-minutong</em> set break.</li>
+											<li><strong>YouTube 192k MP3 Grabber (<code>GRAB YOUTUBE</code>):</strong> May taga-kasalang humingi ng kanta na hindi mo pa narinig, limang minuto bago sila pumasok? Pindutin ang <code>GRAB YOUTUBE</code>, idikit ang YouTube URL, at ida-download at gawing 192 kbps MP3 ito ng Fanfare na diretso sa folder na pinili mo at sa listahan mo.</li>
+											<li><strong>Playlist Toolbar &amp; SQLite Library <code>EXPORT</code>:</strong> I-drag nang direkta ang mga file/folder sa listahan (o pindutin ang <code>ADD FILES...</code> / <code>ADD FOLDER...</code>), isaayos ang order gamit ang <code>^ UP</code> / <code>V DN</code> (o <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Delete</code> para alisin), ipadala ang kahit anong napiling row sa <code>TO DECK A</code> o <code>TO DECK B</code>, <code>SAVE...</code> / <code>LOAD...</code> ang playlist, at pindutin ang <code>EXPORT</code> para i-backup o i-export ang permanenteng SQLite track/BPM/cue database sa <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (with cue points)</strong>, o sa isang <strong>SQLite <code>.db</code> snapshot</strong> (pati na ang pag-import ng metadata mula sa CSV).</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Paglagpas sa 20-Minutong Set Break Nang Walang Phone Notification o Biglang Pag-igting ng Lakas:</strong> Kung isasaksak mo ang phone mo sa mixer para sa musika sa break, apat na bagay ang siguradong mangyayari: isang ding ng text message ang bumarangsag sa PA sa 110 dB, isang YouTube ad ng lawnmower ang tutugtog pagkatapos ng isang ballad, isang tahimik na Fleetwood Mac tugtugin ang mawawala sa ingay ng bar ilang sandali bago rumehis ang modernong EDM remix na bubunutin sa kilay ng lahat, o maglalakad ka papunta sa bar at madidiskonekta ang Bluetooth mo. Sa Break DJ Strip, tumatakbo ang listahan mo sa loob ng Fanfare mula sa RAM na may <code>LEVEL: ON</code> na nagpapanatili ng steady na lakas na pang-dinner-o-sayaw sa bawat kanta, naka-route sa FOH (at naka-mute sa IEM mo kung gusto mo ng katahimikan), habang sine-skip mo ang mga tugtugin at hinihila ang lakas ng tunog mula sa tablet mo sa kabilang panig ng kuwarto.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Ang Song Builder</h3>
+									<p>I-click ang <strong><code>Build Song</code></strong> sa top header bar (o piliin ang <code>File &rarr; Build song from strips...</code>, o i-click ang <em><code>Build Song from Strips</code></em> sa Startup Welcome screen) para buksan ang <strong><code>Song Builder</code></strong> overlay. Sinusuri nito ang folder ng mga naka-save mong <code>.orstrip</code> preset at ipinapakita ang mga ito bilang checklist:</p>
+									<ol>
+										<li>I-tick ang mga checkbox sa tabi ng mga Strip na gusto mong maisama sa bagong Song mo (hanggang 24 strips).</li>
+										<li>Itakda ang default na volume <code>CC:</code> number sa bawat na-tick na strip (default sa CC 7).</li>
+										<li>Mag-type ng <strong><code>Song Name</code></strong> (hal., <code>Superstition</code> o <code>Rosanna</code>).</li>
+										<li>Kung gusto mo, i-tick din ang <strong><code>Pre-assign Consecutive MIDI Channels</code></strong> (naglalagay ng Ch 1, Ch 2, Ch 3... sa bawat strip) at/o ang <strong><code>Clean Slate Load</code></strong>.</li>
+										<li>I-click ang <strong><code>BUILD &amp; LOAD SONG</code></strong>. Isusulat ng Fanfare ang bagong <code>.json</code> Song file sa Songs library mo at i-lo-load agad ito sa mixer, na ligtas na naka-mute lahat ng strips sa umpisa para walang biglang sumasabog.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang 30-Segundong Soundcheck Audible:</strong> Nagbigay ang bandleader ng audible sa soundcheck: "Tugtugin natin ngayong gabi ang kanta ng Stevie Wonder." Imbes na maghakot-hakot ng plugins na isa-isa, i-click ang <code>BUILD SONG</code>, i-tick ang <code>Clavinet Wah</code>, <code>Moog Bass</code>, at <code>Rhodes Mk1</code>, pangalanan itong <code>Stevie Clav</code>, tapos pindutin ang <code>BUILD &amp; LOAD SONG</code>. Ang tumugtog na kamukha talaga ni Stevie, hindi pa suportado, pero naka-lineup sa susunod na release.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+									<div class="container">
+										<h3>15. Snapshots Rail (Instant na <code>Zero-Latency</code> Mix &amp; Routing Recall)</h3>
+										<span class="image right"><img src="screenshots/tl/snapshots_rail.png" alt="Snapshots Rail sa dulong kanan, katabi ng Master FOH/IEM meters, IEM Click Track, at Panic" /><span class="img-caption">Snapshots Rail: instant mute-solo mixes at routing recall sa isang tap.</span></span>
+										<p>Nakapako sa <strong>pinaka-kanang gilid</strong> ng <code>console</code> ang nakatirik at tiklop-na-tiklop na <strong>Snapshots Rail</strong> (<code>SNAPS</code>, 84&nbsp;px ang lapad o kayang tiklupin hanggang 22&nbsp;px na <code>tab</code> gamit ang <code>&gt;</code> / <code>&lt;</code>). Lubos na hiwalay sa permanente na <code>Top Setlist Bar</code>, hinahayaan ka ng mga <code>Snapshot</code> na i-load nang isang beses ang lahat ng VST sa simula pa lang ng set, tapos pagpalitin ang mga tunog nang kasingbilis ng kidlat kahit gitna na ng kanta, nang hindi na kailanman maglo-load muli ng <code>plugin</code> o <code>sample</code>:</p>
+										<ul>
+											<li>Mga <code>Mute</code> / <code>Unmute</code> <code>state</code> ng <code>strip</code> (at mga <code>auto-collapse</code> state kapag naka-on ang <code>STAGE COMPACT</code>)</li>
+											<li>Mga <code>FOH</code> &amp; <code>IEM</code> <code>fader level</code> ng <code>strip</code>, <code>bus routing</code>, mga <code>IEM TRIM</code> offset kada <code>strip</code>, at mga <code>Aux send</code></li>
+											<li>Mga <code>Note Range</code> <code>split</code>, <code>Transpose</code> setting, mga CC <code>assignment</code> kada <code>strip</code> (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), at mga <code>MIDI channel</code> override</li>
+											<li>Mga <code>Strip DSP</code> setting (<code>EQ</code>, <code>Gate</code>, <code>Compressor</code>, <code>Stereo/Ping-Pong/Tape Delay</code>, <code>Reverb</code>, <code>Chorus</code>, <code>Musette</code>)</li>
+											<li>Mga <code>Arpeggiator</code>, <code>Harmonizer</code>, at <code>Sampler</code> state</li>
+										</ul>
+										<p><strong>Ligtas na Pagpalit Habang Live (Walang Maling Pag-overwrite, Tuloy ang Tunog ng mga Hawak na Nota):</strong> I-click ang <strong><code>+</code></strong> sa ibaba ng <code>rail</code> para i-capture ang kasalukuyang <code>rack</code> mo bilang bagong <code>Snapshot</code> na pwede pang kulayan, at i-click ang <strong><code>UPD</code></strong> (o i-right-click ang isang <code>tile</code> &rarr; <em><code>Update from Current</code></em>) lang kapag sadya mong gusto mong i-overwrite ang isang <code>Snapshot</code> - kahit kalikutin mo pa ang <code>fader</code> habang live, hindi masisira ang na-save mong <code>Snapshot</code> kapag lumipat ka. Kapag nagpalit ka ng mga <code>Snapshot</code> na nagbabago lang sa mute, lakas, o <code>DSP</code>, lalaktawan ng Fanfare ang <code>global MIDI panic</code> kaya tuloy ang tunog ng mga hawak na chord at <code>sustain tail</code> (gagana lang ang <code>MIDI panic</code> kapag nagbago ang <code>key range</code>, <code>transpose</code>, o <code>MIDI channel</code> ng isang <code>strip</code>). I-right-click ang anumang <code>Snapshot tile</code> para sa <strong><code>Update from Current</code></strong>, <strong><code>Rename</code></strong> (maikling <code>~8-char</code> na <code>stage label</code>), pumili ng <strong><code>Color</code></strong> (9 na <code>stage color</code>), <strong><code>Assign MIDI Trigger (Learn)...</code></strong>, o <strong><code>Delete</code></strong>. Sa laptop, direkta nang naire-recall ng mga number key na <strong><code>1</code>&ndash;<code>9</code></strong> ang mga <code>Snapshot</code> 1&ndash;9.</p>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Piano sa Verse &rarr; Synth Brass sa Chorus &rarr; Solo sa Bridge:</strong> Huwag nang mag-load ng dalawang hiwalay na <code>Song</code> para sa Verse at Chorus ng iisang kanta. Ilagay ang Piano mo sa <code>Strip 2</code>, ang Synth Brass mo sa <code>Strip 3</code>, at ang Minimoog Lead mo sa <code>Strip 4</code>, sa loob ng <em>isang</em> <code>Song</code>. Sa <strong>Scene 1 ("VERSE")</strong>, i-unmute ang <code>Strip 2</code> (Piano) at i-mute ang <code>Strip 3</code> &amp; <code>Strip 4</code>. I-click ang <code>+ SCENE</code>, palitan ang pangalan nito ng <strong>"CHORUS"</strong>, at i-unmute ang <code>Strip 3</code> (Brass). I-click ang <code>+ SCENE</code>, palitan ang pangalan nito ng <strong>"SOLO"</strong>, at i-unmute ang <code>Strip 4</code> (Moog). Dahil nasa loob na ng RAM ang tatlong <code>plugin</code> sa iisang <code>Song</code>, ang pagpalit sa Verse, Chorus, at Solo ay <strong>0.0 millisecond</strong> lang at hindi kailanman mapuputol ang mga hawak na <code>reverb tail</code>.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+									<div class="container">
+										<h3>16. <code>Setlist</code>, Mga <code>Song Shortcut</code> &amp; Pag-Preload</h3>
+										<p>Ang <code>song row</code> sa taas at ang <strong><code>Setlist</code> sidebar</strong> ay iisa ang pinapakita: ang takbo ng programa. Magdagdag ng mga kanta gamit ang <code>+ Song</code>, i-drag ang mga kanta sa <code>sidebar</code>, at isaayos ang mga ito doon. I-click ang isang kanta sa taas na row para dumiretso sa pagkakalagay ng kantang iyan sa set.</p>
+										<ul>
+										 <li><strong><code>Next</code>:</strong> Ang <code>arrow</code>, <code>Spacebar</code>, <code>Next capsule</code>, at ang tablet: lahat ng ito ay iisa ang tinutulak na susunod na <code>entry</code>. Kapag berde, handa na ang kanta. Kapag nawawala ang isang kanta, nananatili itong nakikita para makapili ka ng ibang <code>entry</code>. Sa dulo, humihinto ang <code>Next</code>.</li>
+										 <li><strong>Mga <code>Song Shortcut</code>:</strong> Ang sampung numerong <code>tile</code> ay mga diretsong peg na kanta para sa mga request at sa mga laging tinutugtog mo. May sarili silang pagka-assign habang sinusubaybayan ng <code>setlist</code> ang takbo ng programa. Puwede mong i-import ang lumang <code>queue map</code> bilang <code>setlist</code> mula sa <code>Setlist open dialog</code>.</li>
+										 <li><strong>I-save at muling buksan:</strong> I-save ang <code>setlist</code> para magamit muli ang pagsusunud-sunod nito. Natatandaan ng Fanfare nang hiwalay ang aktibong <code>setlist</code> at ang pinaglalagyan mo kapag nag-restart ka.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+									<div class="container">
+										<h3>17. Ang <code>Vertical Ribbon</code> sa Gilid (<code>Songs</code>, <code>Strips</code>, <code>Setlist</code>, <code>Queue</code> &amp; <code>MIDI Monitor</code>)</h3>
+										<p>Sa pinakakaliwang gilid ng <code>console</code>, ipinagpapalit ng <strong><code>Vertical Ribbon</code></strong> ang <code>sidebar drawer</code> sa limang piling gig tool (i-click muli ang aktibong <code>icon</code> o i-click ang <code>button</code> sa ibabang <code>rail</code> para ikusot ang <code>drawer</code>):</p>
+										<ul>
+											<li><strong><code>Songs</code> (+ <code>Sets</code>):</strong> Mag-browse, maghanap, i-favorite, at ipag-ayos ang mga kanta. Pindutin nang dalawang beses ang isang kanta para bumukas ito nang hindi ginagalaw ang pagsusunud-sunod ng <code>setlist</code>.</li>
+											<li><strong><code>Strips</code>:</strong> I-browse ang mga <code>.orstrip</code> building blocks mo. I-drag at i-drop ang kahit anong <code>strip</code> mula sa tab na ito diretso sa alinman sa 24 na <code>mixer strip</code> para i-load ito.</li>
+											<li><strong><code>Setlist</code>:</strong> Ayusin muli ang takbo ng show ngayong gabi, isama ang kasalukuyang <code>Song</code>, alisin ang mga kanta, o lakarin ang <code>setlist</code> habang kusang nagpapa-preload sa likod.</li>
+											<li><strong>Mga <code>Song Shortcut</code>:</strong> Sampung <code>song tile</code> na diretsong maabot, kabilang ang i-save at i-load ng mga <code>shortcut map</code>.</li>
+											<li><strong><code>MIDI Monitor</code>:</strong> Live na <code>MIDI input feed</code> na dumadaloy sa tabi lang ng <code>rack</code> para makita mo nang eksakto kung anong channel, nota, o CC ang pinapadala ng controller o footswitch mo, nang hindi mo na kailangang magbukas ng <code>modal</code>.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+									<div class="container">
+										<h3>18. Gig Notepad &amp; Mga Chord Badge sa Stage</h3>
+										<p>I-click ang <strong><code>NOTEPAD</code></strong> sa top bar (o pindutin ang <code>Ctrl+N</code>) para buksan ang <strong>Gig Notepad</strong>. Nai-save ang mga note nang direkta sa <code>.json</code> file ng kasalukuyang kanta at naka-live sync sa Tablet Stage HUD mo sa pamamagitan ng WebSocket:</p>
+										<ul>
+											<li><strong>Maraming Tab kada Kanta:</strong> Gumawa ng tabs para sa <code>Chords</code>, <code>Lyrics</code>, o <code>Patch Cues</code> gamit ang <code>+ TAB</code> at <code>TABS</code> button.</li>
+											<li><strong><code>LIVE LOCKED</code> vs Edit Mode:</strong> Kapag aktibo ang <code>LIVE LOCKED</code>, inilalabas ng notepad ang chart mo sa high-contrast na stage view at pinipigilan ang aksidenteng pag-type. I-click ang <code>LIVE LOCKED</code> para i-unlock ang editor at ang formatting toolbar.</li>
+											<li><strong>Awtomatikong Chord Badge &amp; Color Tags:</strong> I-wrap ang kahit anong chord sa bracket tulad ng <code>[C#m7]</code>, <code>[F#7alt]</code>, o <code>[G/B]</code> at iringi-render ito ng Fanfare bilang kumikinang na asul na <strong>Chord Badge</strong> pill. Gumamit ng mga color button o tag tulad ng <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code>, o <code>**Bold**</code>.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Pag-alala sa Bridge Modulation na Tugtugin Mo Lang Dalawang Beses kada Taon:</strong> Kabisado mo na ang 95% ng kanta, maliban lang doon sa kakaibang 5-bar na bridge bago ang guitar solo na tumataas nang minor third, at maliban sa katotohanang laging nilalaktawan ng singer ang third verse tuwing may kasal. Ilagay ang <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> at <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> sa Gig Notepad. Tuwing kargado ang kantang iyon, lalabas awtomatiko ang chart mo sa laptop mo at sa iPad/Android tablet na nakatayo sa music stand mo.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+									<div class="container">
+										<h3>19. Tablet Stage HUD &amp; Wi-Fi SoftAP Hotspot</h3>
+										<span class="image fit"><img src="tablet_stage_hud.png" alt="Fanfare Tablet Stage HUD na tumatakbo sa Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: buong setlist sa isang tingin sa Stage Wi-Fi.</span></span>
+										<p>Buksan ang <strong><code>Tools &rarr; Tablet remote...</code></strong> (o i-click ang <strong><code>Wi-Fi icon</code></strong> sa kaliwang <code>Vertical Ribbon</code>) para ilunsad ang <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong>. May naka-embed na mabilis na HTTP + WebSocket server ang Fanfare sa port <code>8080</code> na ginagawang zero-install na touchscreen <code>Stage Companion</code> ang kahit anong iPad, Android tablet, o phone:</p>
+										<ul>
+											<li><strong>Kaliwang Column (<code>Stage Wi-Fi SoftAP</code>):</strong> Huwag magtiwala sa "Free_Bar_WiFi" router ng venue na may 200 bisitang sabay-sabay nag-stream ng sports. Pindutin ang <code>START STAGE HOTSPOT</code> para magpalabas nang direkta ng pribadong Wi-Fi network mula mismo sa Wi-Fi card ng laptop mo, tapos i-scan ang QR sa itaas gamit ang camera ng tablet para makasali.</li>
+											<li><strong>Kanang Column (<code>Tablet Stage Companion</code>):</strong> Iskanin ang QR sa ibaba (o buksan ang ipinapakitang <code>http://...</code> URL) para ilunsad ang 5-tab na <code>Stage HUD</code> sa browser nito:
+												<ol>
+													<li><strong><code>STAGE HUD</code>:</strong> Malalaking pindutan para sa Prev/Next na kanta, setlist na may berdeng indikador ng preload, listahan ng mga aktibong instrumento, <strong><code>88-Key Visual Zone Map</code></strong>, mabilisang sulyap sa tsart ng chord, at segmented stereo LED FOH/IEM VU meter na tumutugma sa tunog.</li>
+													<li><strong><code>SONGS</code>:</strong> Color-coded na touch grid ng buong <code>Song library</code> mo na may tag filtering na agad-agad (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORITES</code>).</li>
+													<li><strong><code>GIG NOTEPAD</code>:</strong> Buong screen na live na tsart ng chord &amp; lyric viewer/editor na may WebSocket sync na agad sa dalawang direksyon pabalik sa desktop Notepad.</li>
+													<li><strong><code>TOUCH MIXER</code>:</strong> Multi-touch na FOH fader, per-strip na <code>IEM Trim fader</code> (<code>0.00x</code> hanggang <code>2.00x</code> kumpara sa FOH, <code>1.00x</code> unity), mga pindutan ng Mute, at mga Master fader.</li>
+													<li><strong><code>BREAK / DJ</code>:</strong> Pangkontrol mula sa malayo para sa Dual-Deck player ng Break DJ Strip, kasama na ang YouTube MP3 grabber.</li>
+												</ol>
+											</li>
+											<li><strong>Stage-Hardened na mga Kontrol:</strong> May one-tap na pagpalit ng skin sa <strong><code>BRIGHT</code> / <code>DARK</code></strong> ang header ng <code>Tablet HUD</code>, dinisenyo para sa maaraw na festival patio sa labas, may pagbasa ng WebSocket latency sa <strong><code>WS: ms</code></strong> na laging sariwa para alam mong malusog ang koneksyon mo, at may bantay-saradong <strong><code>PANIC &middot; HOLD</code></strong> na pindutan na nangangailangan ng sadyang 0.7-segundong pagpindot nang nakahawak para ang ligaw na galaw ng hinlalaki ay hindi kailanman makapagpatahimik sa sustained chord sa gitna ng isang ballad.</li>
+											<li><strong>Payo sa USB Tethering:</strong> Gusto mo ng de-kable, walang interferensyang maaasahan nang walang Wi-Fi? Isaksak ang USB cable mula sa tablet mo papuntang laptop at i-enable ang <em>USB Tethering</em> sa tablet.</li>
+										</ul>
+										<span class="image right"><img src="tablet_touch_mixer.png" alt="Fanfare mobile Touch Mixer na may dual FOH at IEM faders" /><span class="img-caption">Touch Mixer: faders, mutes, at snapshots mula sa phone o tablet.</span></span>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Pagsara ng Laptop Lid sa Stage:</strong> Walang mukhang astig na nakatitig sa kumikinang na spreadsheet sa laptop stand sa gitna ng isang funk gig. Itago ang laptop mo nang ligtas sa rack bag mo sa gilid, ikabit ng Velcro ang 10-inch na tablet sa music rest ng top keyboard mo, at patakbuhin ang buong gabi (pagpalit ng kanta, tsart ng chord, paghila ng fader, at musika sa break) mula sa touchscreen HUD.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+									<div class="container">
+										<h3>20. Configuration, Mga Theme, Version History &amp; Stress Test</h3>
+										<p>Buksan ang <strong><code>Tools &rarr; Settings...</code></strong> (o <code>View</code> / <code>Rig</code> sa <code>Menu Bar</code>, o i-click ang <strong><code>Gear Icon</code></strong> sa ilalim ng kaliwang rail) para i-configure ang Fanfare:</p>
+										<ul>
+											<li><strong><code>UI SCALE</code>, <code>TEXT SIZE</code> &amp; <code>TEXT COLOR</code>:</strong> Dinisenyo para sa malalaking 32&Prime;/4K display at stage lighting na may mataas na kontrast. I-scale ang buong interface mula <code>100%</code> hanggang <code>150%</code>, dagdagan ang laki ng mga letra gamit ang <strong><code>Text Size</code></strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>), at pumili sa mga <strong><code>Text Color</code></strong> preset na may mataas na kontrast o kahit anong sarili mong kulay sa pamamagitan ng <code>...</code> color picker.</li>
+											<li><strong><code>THEME</code> (<code>View &rarr; Theme</code>):</strong> Lumipat agad sa pitong stage-tuned palette: limang flat na Studio workspace - <strong><code>Studio</code> (Default)</strong> (kalmadong charcoal + mainit na amber), <strong><code>Studio Scarlett</code></strong> (obsidian ng synth editor + pulang crimson), <strong><code>Studio Sapphire</code></strong> (midnight slate + ice blue), <strong><code>Studio Jade</code></strong> (madilim na forest graphite + mint na phosphor), at <strong><code>Studio Daylight</code></strong> (flat na maliwanag na studio paper) - pati na ang klasikong hardware <strong><code>Front Panel Dark</code></strong> at ang para sa sikat ng araw sa labas, <strong><code>Front Panel Bright</code></strong>.</li>
+											<li><strong><code>VERSION HISTORY</code> (I-right-click ang kahit anong <code>Song</code>, <code>Set</code>, o <code>Strip</code> sa <code>Library</code>):</strong> Sa bawat pag-save mo, nag-iimbak ang Fanfare ng mga paikot na timestamped snapshot sa <code>%APPDATA%\Fanfare\history\</code> (pati na ang mga <code>.bak</code> backup). I-right-click ang kahit anong item sa <code>Library Sidebar</code> at piliin ang <strong><code>Version history...</code></strong> para tingnan ang mga timestamp at laki at maibalik ang kahit anong naunang bersyon sa isang pindot.</li>
+											<li><strong><code>AUDIO SETTINGS</code>:</strong> Piliin ang ASIO driver mo, ang mga aktibong input/output channel, ang sample rate (44.1 / 48 kHz), at ang buffer size, pati na ang pag-enable/disable ng mga MIDI input device.</li>
+											<li><strong><code>ENGINE &amp; CPU TUNING</code>:</strong> Binubuksan ang mga hybrid CPU affinity at hardware interrupt shield setting (tingnan ang Kabanata 21).</li>
+											<li><strong><code>PLUGIN MANAGER</code> (<code>Rig &rarr; Plugin manager...</code>):</strong> Magdagdag/mag-alis ng sarili mong mga VST3 &amp; LV2 scan folder, i-enable o i-disable ang mga nadiskubreng plugin para manatiling nakatago sa picker ang mga ayaw mong makita, i-filter gamit ang <code>All / Enabled / Disabled</code>, at patakbuhin ang background na <code>Rescan Now</code>.</li>
+											<li><strong><code>SCAN FOR PLUGINS</code>:</strong> Nagsi-scan sa mga default at sarili mong VST3 / LV2 (at AU sa macOS) na directory para sa mga bagong naka-install na plugin.</li>
+											<li><strong><code>BUS ROUTING</code>:</strong> Piliin kung aling mga pisikal na stereo output sa audio interface mo ang magdadala ng <strong>FOH Master Bus</strong> (Mga output na <code>1+2</code>, <code>3+4</code>, <code>5+6</code>, o <code>7+8</code>), kung alin ang magdadala ng <strong>IEM Master Bus</strong>, at itakda ang <code>Global Default MIDI Channel</code> mo (<code>Omni</code> o <code>Ch 1..16</code>).</li>
+											<li><strong><code>IEM CLICK TRACK</code> (Top-Bar na <code>Click</code> Button, na-update sa):</strong> Lock-free, zero-allocation na synthesized metronome at 1-bar / 2-bar count-in na mahigpit na hinalo sa <strong>IEM bus</strong> (hindi kailanman ipinapadala sa FOH), na may BPM na nababago (30&ndash;260), beats per bar, level, at mode (<code>Continuous</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>). Mula, nai-save kada kanta ang Click tempo at time signature at ipinapakita mismo sa main screen.</li>
+											<li><strong><code>REOPEN LAST SONG ON STARTUP</code>:</strong> Toggle sa <code>Configuration</code> (ON bilang default) na nagpapasya kung awtomatikong kargahin muli ng Fanfare ang huling kanta mo sa pagbukas o mag-boot sa walang lamang rig.</li>
+											<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> Zero-latency na stereo-linked safety limiter sa parehong FOH (<code>-0.3 dBFS</code>) at IEM (<code>-0.5 dBFS</code>) bus na may 64-sample na NaN/Inf mute hold para protektahan ang mga tenga at PA speaker mo laban sa mga pasaway na plugin.</li>
+											<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> Kapag tinawag muli ang isang scene na nagmu-mute o nagta-transpose sa isang Strip, tuloy-tuloy na tutunog ang mga kasalukuyang hinahawakang note at sustain tail nang walang biglang pagpuputol. Ang per-strip na <strong><code>Shared Sustain (CC64)</code></strong> ay nagpapahintulot na isang sustain pedal ang humawak ng mga note sa mga multi-keyboard setup.</li>
+											<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>Rig &rarr; Backup Keyboard Map...</code>):</strong> Global na MIDI ingress remap na inilalapat bago pa makakita ng papasok na MIDI ang kahit anong kanta, split, o CC learn. Isaksak ang nirenta o backup keyboard sa stage at pilitin ang MIDI channel, global semitone transpose (&plusmn;24), sustain pedal polarity inversion, o isang CC remap (hal. CC&nbsp;4 &rarr; CC&nbsp;11) nang hindi nag-e-edit ng kahit isang naka-save na <code>.json</code> song file.</li>
+											<li><strong><code>RESET AUDIO</code> (Bottom Status Bar &amp; Settings):</strong> Malinis na isasara ang ASIO/WASAPI driver (na may 80&nbsp;ms na USB endpoint settle), muling bubuksan, at sasariwain ang mga USB MIDI port sa loob ng ~1 segundo nang hindi hahatak ng mga kable.</li>
+											<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> Itakda ang sarili mong SF2/SFZ Sound Library folder, i-download ang curated 2-pack starter bundle sa background na may live na progress bar, o mag-import ng mga lokal na SoundFont bank para sa Quadra.</li>
+											<li><strong><code>RUN STRESS TEST</code>:</strong> Torture-test ang rig mo sa pamamagitan ng mabilisang pagpapalit-palit ng scene at mabigat na synthetic DSP load para maverify mo ang buffer size mo sa bahay, sa halip na malaman ito sa gitna ng guitar solo tuwing Sabado ng gabi.</li>
+																				<li><strong><code>WIKA / 22 BUNDLED NA WIKA</code> (Top bar at unang bukas):</strong> Ingles plus <strong>22 UI languages</strong> na live-switching nang walang restart at <strong>16 localized HTML manuals</strong> (<code>manual-&lt;lang&gt;.html</code>).</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Help &rarr; Stage Genie...</code>):</strong> Assistant na nakabatay sa manual sa lahat ng 22 wika na awtomatikong nagli-link sa katugmang manual (<code>help.html</code>).</li>
+									</ul>
+									</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+									<div class="container">
+										<h3>20b. Stage Setups &amp; Mga Hardware Alias</h3>
+										<p>Buksan ang <strong><code>Rig &rarr; Stage Setups...</code></strong> para ihiwalay ang mga kanta at <code>channel strip</code> mo sa mga partikular na pisikal na USB port at audio interface. Sa halip na ikawitin ang isang kanta sa raw na OS port tulad ng <code>2- Yamaha CK88-1</code>, italaga ang mga Strip mo sa mga logical na <strong><code>Hardware Role</code></strong> (tulad ng <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code>, o <code>Foot Pedal</code>) at i-map ang mga role na iyon sa kahit anong pisikal na kagamitan ang nakasaksak ngayong gabi (o lumipat agad sa <strong><code>Rig &rarr; Switch stage setup</code></strong>).</p>
+										<ul>
+											<li><strong>Multi-Device Rig Support (Hanggang 31 MIDI Input):</strong> Pagsamahin nang sabay-sabay ang maramihang keyboard, USB/Bluetooth control surface (kasama ang mga built-in template para sa <strong>M-VAVE SMK-25</strong> at <strong>M-VAVE SMC-Mixer</strong> katabi ang 76 pang controller), at mga expression pedal.</li>
+											<li><strong>One-Tap na <code>Learn</code> &amp; Live MIDI Monitor:</strong> Buksan ang <code>Stage Setups</code> tuwing soundcheck, i-click ang <code>Learn</code> sa kahit anong role, at pindutin ang isang key o knob sa pisikal na hardware. Kinukumpirma ng live MIDI monitor bar ang papasok na events at sinisindihan nang real time ang kaukulang role row.</li>
+											<li><strong>Per-Device Input Conditioning:</strong> Ayusin ang mga hindi nagtutugmang hardware nang global nang hindi galawin ang kahit isang kanta: mag-apply ng per-device na <strong>Transpose</strong> (na may stuck-note-safe na NoteOff tracking), <strong><code>MIDI Channel Filter / Remap</code></strong>, <strong>Velocity Curve</strong>, at <strong>Sustain Pedal Polarity Inversion</strong> (salbabida kapag ang nirentang sustain pedal ay baliktad gumana).</li>
+											<li><strong>Audio Interface &amp; FOH/IEM Routing Capture:</strong> Ang bawat <code>Stage Setup</code> ay puwedeng mag-snapshot ng <strong>ASIO driver</strong> mo, ng sample rate, ng buffer size, at ng <strong><code>FOH / IEM output channel pairs</code></strong>, para sa isang pindot ay makapagpalit ka mula sa home desk interface (tulad ng onboard na CK88) patungong rack interface (tulad ng Behringer UMC1820).</li>
+											<li><strong>Mga Tala, Description &amp; Fail-Safe Fallback:</strong> Magdagdag ng mga tala sa setup (mga kable, DI channel, stage plot) at pumili sa limang visual rig card. Kung may naka-map na role na walang nakatalaga sa isang gig, ligtas na babalik ang Fanfare sa pagtanggap ng lahat ng MIDI input at bibigyan ng badge ang <code>Strip</code> para hindi ka kailanman maiwan na tahimik sa stage.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+									<div class="container">
+										<h3>21. Engine &amp; CPU Core Optimization</h3>
+										<p>Ang mga modernong Windows laptop (lalo na ang 12th-14th Gen Intel &amp; Core Ultra) ay may ugaling siraan ang live audio kahit 12% lang ang sabi ng CPU meter mo. Sa <strong><code>Engine &amp; CPU Optimization</code></strong> ng Fanfare, may apat na simplehng switch na nagpapakalma sa Windows kernel:</p>
+										<ol>
+											<li><strong>CPU Core Assignment (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> Sa mga hybrid CPU (may <code>P-cores</code> at <code>E-cores</code>), ididikit nang eksklusibo sa mga mabilis na P-core (ang <code>Performance Cores</code>) ang real-time audio at mga DSP worker thread, habang ang UI graphics, disk streaming, at pag-preload ng mga kanta sa likod ay itatapunta sa mga E-core (ang <code>Efficiency Cores</code>) para hindi kailanman magdulot ng audio click ang pagkarga ng kanta sa likod. <strong>v1.7.1 Awtomatikong Pagsasaayos para sa Non-Hybrid at Maliliit na Laptop:</strong> Sa mga non-hybrid na CPU (walang <code>E-cores</code>) o maliliit na <code>&le; 4</code>-core na laptop (tulad ng 11th-Gen quad-core i5/i7 thin-and-lights), awtomatikong magde-default ang Fanfare sa <code>Use All Cores</code> (maliban kung may na-save kang sariling pili sa <code>Engine Tuning</code>) para malayang makaiskedyul ang Windows ng mga audio thread sa paligid ng abalang trabaho sa likod, sa halip na ikulong sila sa mga naka-pin na core.</li>
+											<li><strong>Shelter CPU 0 (Hardware Interrupt Shield):</strong> Sa CPU Core 0 itinuturo ng Windows ang halos lahat ng hardware interrupt ng motherboard (mga USB controller, Wi-Fi adapter, ACPI sensor ng baterya). Kapag binuksan mo ang <em>Shelter CPU 0</em>, ilalayas ang mga real-time audio thread ng Fanfare mula sa Core 0 (at, mula, ibubukod din sa mga naka-pin na DSP worker slice ang kambal na Hyper-Thread ng Core 0) para ang isang spike ng Wi-Fi o pag-poll ng baterya ay hindi kailanman makagambala sa isang buffer.</li>
+											<li><strong>Pigilan ang Windows 11 Power Throttling (EcoQoS):</strong> Pinipigilan ang Windows 11 na palihim na ilagay ang mga audio thread mo sa <code>Efficiency Mode</code> at pahinain nang kalahati ang CPU clock speed mo sa mga pagitan ng mga kanta.</li>
+											<li><strong>DSP Processing Pipeline (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> Ang parallel mode ay namamahagi ng mga aktibong Strip sa maramihang pisikal na <code>P-cores</code> nang sabay-sabay gamit ang pamamahaging <code>lock-free</code> ng trabaho; ang sequential mode ay pinoproseso ang mga Strip isa-isa sa isang thread.</li>
+											<li><strong>Stage Thermal &amp; Firmware Throttle Monitor:</strong> Patuloy na binabantayan ang CPU package temperature at mga clock clamp ng motherboard. Naka-tune para sa mga modernong Intel/AMD laptop na gumagamit ng turbo boost kaya binabalewala ang maiikling turbo spike ng isang poll: ang banner ng babala sa thermal ay lalabas at mananatili lamang pagkatapos ng <strong>2 magkasunod na poll na &ge; <code>96&deg;C</code></strong> (o agarang spike na &ge; <code>99&deg;C</code>) at awtomatikong mawawala kapag &le; <code>89&deg;C</code>.</li>
+										</ol>
+
+										<blockquote>
+											<span class="use-case-label">Ginintuang Panuntunan sa Stage</span><br />
+											<strong>Laging Isaksak ang AC Power Brick Mo:</strong> Kapag naka-baterya ang Windows laptop, agresibong pinapababa ng embedded controller ng motherboard ang CPU clock speed at pinapatulog ang mga USB hub, anuman ang mga software setting na buhayin mo. Magbababala ang Fanfare kapag nakita nitong naka-baterya ka sa pagbukas. Laging isaksak sa AC mains sa stage!
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+									<div class="container">
+										<h3>22. Inspector ng Resource &amp; DSP ng Bawat <code>Strip</code></h3>
+										<span class="image fit"><img src="screenshots/tl/active_vst_windows.png" alt="Mga aktibong VST3 plugin at performance monitoring" /><span class="img-caption">Resource Inspector: bawat naka-load na plugin, window nito, at gamit sa CPU.</span></span>
+										<p>I-click ang <strong><code>CPU: %</code></strong> o <strong><code>RAM: MB</code></strong> na <code>readout</code> sa <code>telemetry bar</code> sa taas kahit anong oras para buksan ang <strong><code>Fanfare Resource &amp; DSP Inspector</code></strong>. Ipinapakita rito ang apat na live na memory/CPU <code>summary card</code> sa itaas (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, at <em>Free System RAM</em>) at isang live na table kada <code>strip</code> na eksaktong nagpapakita kung magkano porsyento ng real-time DSP CPU ang kinokonsumo ng bawat <code>strip</code> at <code>Aux Return</code>.</p>
+										<p>Isang kakaibang detalye na dapat mong malaman bago ka nito mabahala: ang <em>Total Real-Time DSP Load</em> ay kabuuan ng indibidwal na load ng bawat <code>strip</code>, at dahil sabay-sabay na pinoproseso ang mga <code>strip</code>, normal lang na lumagpas ito sa 100%. Ang <code>CPU</code> readout sa <code>header</code> ang tunay na tagapagbabala kung kailan darating ang mga dropout.</p>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Hanapin ang Salaring <code>Plugin</code> Bago Pa Ang Unang Beat:</strong> Biglang tumalon sa 65% ang <code>CPU</code> meter mo at walong <code>strip</code> ang naka-load. Sa halip na hulaan kung aling <code>plugin</code> ang kumakain ng processor mo nang buhay, i-click ang <code>CPU:</code> sa bar sa itaas. Makikita mo agad na ang <code>Strip</code> 2 (Rhodes) ay kumokonsumo ng 1.8% CPU, ang <code>Strip</code> 3 (B3) ay kumokonsumo ng 3.2% CPU, at ang <code>Strip</code> 6 ay may isang boutique synth na naka-on ang "Ultra 16x Oversampling" na 48% CPU ang kain mag-isa. I-mute ang <code>Strip</code> 6 o ilipat ang oversampling nito sa 2x, at babalik agad sa 10% ang <code>CPU</code> mo.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+									<div class="container">
+										<h3>23. Rig Doctor: Pag-diagnose &amp; Pag-rehabilitate ng Maysakit na Setup</h3>
+										<p>Darating at darating ang panahon sa Windows na maglalabas ang isang third-party na VST3 vendor ng update na nasisira sa lumang naka-save na patch blob, magbabago ang drive letter ng sample drive mo, o mananatiling nakasabit ang bagong plugin sa loob ng COM/QML initializer nito - at ang isang Song setup (<code>.json</code>) na gumagana noong nakaraang buwan ay biglang tumangging mag-load. Sa halip na mawalan ng 24 Strip na fader, key split, CC mapping, at mga scene, buksan ang <strong>Rig Doctor</strong>:</p>
+										<ul>
+											<li><strong>Paano Buksan ang Rig Doctor:</strong> I-right-click ang kahit anong kanta sa kaliwang <strong><code>Songs</code></strong> sidebar at piliin ang <strong><code>Diagnose &amp; repair (Rig Doctor)...</code></strong>, piliin ang <strong><code>Tools &rarr; Rig doctor...</code></strong> (o <code>File &rarr; Diagnose &amp; repair song...</code>), o pindutin ang <strong><code>RIG DOCTOR...</code></strong> nang direkta sa Missing / Timed-Out Plugins toast o Song Load Failed dialog.</li>
+											<li><strong>Awtomatikong Static Check, <code>.bak</code> Diff &amp; Log Forensics:</strong> Sa sandaling buksan mo ang isang setup, iva-validate ng Rig Doctor ang JSON schema nito, ang mga Base64 plugin state blob, ang mga naka-install na VST3 path sa disk, ang mga external na WAV/IR/MP3 media file, at ang mga session-locked path. Kung may kapatid na <code>&lt;song&gt;.json.bak</code>, awtomatikong mag-i-diff ang Rig Doctor ng bawat slot laban sa backup (hini-highlight ang <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code>, o <code>PATCH EDITED vs .bak</code>) at sisi-scanin ang <code>OpenRig_log.txt</code> para sa mga kamakailang stall o timeout na kasangkot ang kantang iyon - kadalasan ay tinutukoy na ang eksaktong salarin bago ka pa man tumakbo ng kahit isang test.</li>
+											<li><strong>Isoladong Dry-Run Plugin Tester (<code>TEST ALL PLUGINS</code> / <code>TEST SELECTED</code>):</strong> Ini-instantiate ang bawat VST3 isa-isa gamit ang eksaktong parehong STA message-thread vs. MTA worker-thread path na ginagamit ng live song loader, inilalapat ang naka-save nitong Base64 patch state, tumatakbo ng tahimik na <code>prepareToPlay</code> + <code>processBlock</code> check, at nag-uulat ng eksaktong load time sa millisecond (<code>PASS (412 ms)</code>) o inuuri ang pagkabigo (<code>PATCH FAULT &rarr; Reset Patch</code> kumpara sa <code>STALLED &rarr; Remove/Reset</code>). I-tick muna ang <em>Unload active live rig before testing</em> kapag nag-poprobe ng RAM-heavy na Kontakt o Omnisphere setup.</li>
+											<li><strong>Surgical na Per-Slot Actions (Walang Pinsalang Kasama):</strong> May apat na non-destructive action button ang bawat plugin row:
+												<ul>
+													<li><strong><code>KEEP</code>:</strong> Hayaang hindi magalaw ang plugin at ang naka-save nitong patch.</li>
+													<li><strong><code>OFF</code>:</strong> Panatilihin ang plugin at patch sa slot, pero itakda ang <code>enabled = false</code> para puwede mo itong i-enable nang mano-mano sa susunod.</li>
+													<li><strong><code>RESET</code>:</strong> Panatilihin ang plugin sa slot, pero burahin ang sirang Base64 patch blob nito para mag-boot nang malinis ang VST3 sa factory init patch nito habang pinananatili ang mga fader, split, CC, at scene ng slot.</li>
+													<li><strong><code>REMOVE</code>:</strong> Alisin lang ang entry na iyon ng plugin sa chain habang pinananatili ang Strip, mixer routing, key range, CC binding, at bawat <code>Scene</code>.</li>
+												</ul>
+											</li>
+											<li><strong>One-Click Recovery Tools:</strong> I-toggle ang <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> para sa mga mabibigat na kanta na mas gustong mag-unload ng mga lumang instance bago mag-build, i-tick ang <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> para alisin ang mga patay na media reference, pindutin ang <strong><code>CLEAR SESSION LOCKS</code></strong> para subukang muli ang plugin na nag-time out mas maaga sa session, o gamitin ang <strong><code>RESTORE .BAK</code></strong> / <strong><code>HISTORY...</code></strong> para bumalik sa isang naunang snapshot. Kapag handa na, piliin ang <strong><code>SAVE COPY...</code></strong>, <strong><code>REPAIR &amp; SAVE</code></strong> (sumusulat nang atomic pagkatapos i-backup ang <code>.bak</code> at mag-record ng Version History snapshot), o <strong><code>REPAIR &amp; LOAD NOW</code></strong>.</li>
+											<li><strong>Command-Line Companion (<code>tools/rig_doctor.ps1</code>):</strong> Mas gusto mo bang suriin ang isang folder ng mga kanta mula sa terminal bago pa buksan ang Fanfare? Patakbuhin ang <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> para i-print ang buong plugin inventory, <code>.bak</code> diff, at log scan, o magpasa ng <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> para i-rehabilitate ang mga file nang offline.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Pag-rehabilitate ng 13-Plugin na Band Setup sa Loob ng 45 Segundo:</strong> I-click mo ang <em>Last Waltz</em> sa rehearsal at nag-ha-hang ang load sa kalahati ng daan. I-right-click ang kanta sa sidebar &rarr; <code>Diagnose &amp; repair (Rig Doctor)...</code>. Agad nang ituturo ng forensic report ang <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (o magba-flag ang <code>TEST ALL PLUGINS</code> ng <code>Strip 7: PATCH FAULT</code>). I-click ang <code>RESET</code> (o <code>REMOVE</code>) sa row na iyon lang, pindutin ang <strong><code>REPAIR &amp; LOAD NOW</code></strong>, at kakarga nang diretso sa console ang lahat ng 24 Strip, split, at scene nang walang kahit isang muling pag-build.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+									<div class="container">
+										<h3>24. Mga Komento, Ideya ng Feature &amp; DIY</h3>
+										<p>May kwento ka bang galing sa gig, bug na gusto mong iulat, o ideya ng feature na sasagip sa iyo sa isang Sabado ng gabi? Sumabak sa usapan sa aming <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> at sabihin mo sa amin kung ano ang tinutugtog mo at ano ang kailangan mo.</p>
+										<blockquote>
+											<span class="use-case-label">Ang DIY na Paraan</span><br />
+											<strong>I-Hack para Umangkop sa Rig Mo Gamit ang Google Antigravity:</strong> Dahil 100% open-source C++ at JUCE ang Fanfare, hindi mo na kailangang umasa pa na sana magdaragdag ang isang komersyal na software kompanya ng pindutan para sa keyboard mo o sa setup ng banda mo.<br /><br />
+											I-clone ang repo, ipasok ang <code>source code</code> at mga kailangang dependency sa <strong>Google Antigravity</strong>, at sabihan mo ang agent ng mga gusto mong baguhin. Kailangan mo man ng custom na harmonizer scale para sa isang 80s na cover, ng espesyal na MIDI controller handshake, o ng custom na stage display, puwede kang makagawa ng sarili mong personalized na fork sa loob lang ng isang hapon.
+										</blockquote>
+										<ul class="actions">
+											<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Sumali sa GitHub Discussions</a></li>
+											<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Kunin ang Source Code</a></li>
+										</ul>
+									</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Home ng Fanfare</a></li><li><a href="blog/">Dev Blog</a></li><li>Disenyo: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

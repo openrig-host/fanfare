@@ -1,0 +1,1336 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="uk">
+	<head>
+		<title>Fanfare: Посібник з виживання на сцені (хост Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Посібник користувача Fanfare та гід з виживання на сцені для Windows &amp; macOS. Тепер 22 мови інтерфейсу (з 16 локалізованими посібниками) та Stage Genie. Вбудований браузер Fanfare Sounds, робоча станція Quadra на 4 партії, Hairspray Analog/Wavetable, Poloshirt FM, орган Doo-B B3 + подвійний Leslie, HotelBar EP, 10-смуговий RTA POST EQ, апаратне аліасування Stage Setups і захист USB hotplug від бас-гітаристів." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare: Посібник з виживання на сцені (хост Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU)" />
+		<meta property="og:description" content="Посібник користувача Fanfare та гід з виживання на сцені 22 мовами інтерфейсу (16 локалізованих посібників), що охоплює Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, орган Doo-B B3, HotelBar EP, Rig Doctor і налаштування двигуна." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">Fanfare</a></h1>
+							<p>Посібник з виживання на сцені для Windows &amp; macOS</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Фільтр тем (напр. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html" selected>Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Робочий процес з блоків</a></li>
+						<li><a href="#quick-start">2. Швидкий старт: шум за десять хвилин</a></li>
+						<li><a href="#no-sound">3. Аварійний чек-лист «немає звуку»</a></li>
+						<li><a href="#main-mixer">4. Головний пульт і PANIC</a></li>
+						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
+						<li><a href="#strips">6. Канали, FOH і підрізка IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. DSP каналу, LushReverb і IR</a></li>
+						<li><a href="#pedalboard">7b. Педалборд FX на 12 педалей</a></li>
+						<li><a href="#musette">8. Акордеон Musette</a></li>
+						<li><a href="#note-range">9. Діапазон нот і спліти</a></li>
+						<li><a href="#cc-assignments">10. CC та регістри B3</a></li>
+						<li><a href="#midi-effects">11. Транспозиція, Arp і акорди/гармонія</a></li>
+						<li><a href="#sampler">12. Семплер на 8 падів</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM і ріг 1984</a></li>
+						<li><a href="#b3-organ">12d. Орган Fanfare B3</a></li>
+						<li><a href="#hotelbar-ep">12e. Електропіано HotelBar</a></li>
+						<li><a href="#quadra">12f. Робоча станція Quadra</a></li>
+						<li><a href="#break-music">13. DJ-кабіна (DJ-канал Break)</a></li>
+						<li><a href="#song-builder">14. Конструктор пісень</a></li>
+						<li><a href="#scenes">15. Сцени (знімки)</a></li>
+						<li><a href="#stage-queue">16. Черга сцени та попереднє завантаження</a></li>
+						<li><a href="#setlists">17. Сет-листи та бібліотека</a></li>
+						<li><a href="#gig-notepad">18. Нотатки гігу та акорди</a></li>
+						<li><a href="#web-remote">19. Планшетний HUD і хотспот</a></li>
+						<li><a href="#settings">20. Налаштування та маршрутизація</a></li>
+						<li><a href="#stage-setups">20b. Сценічні схеми та апаратні аліаси</a></li>
+						<li><a href="#engine-tuning">21. Налаштування двигуна та CPU</a></li>
+						<li><a href="#resource-inspector">22. Інспектор ресурсів</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (ремонт схеми)</a></li>
+						<li><a href="#community">24. Відгуки та власна збірка</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Посібник із виживання на сцені</h1>
+							<p>Усе, що вміє Fanfare - від підключення до останнього бісу. Доступно 22 мовами інтерфейсу з перекладеними посібниками та <a href="help.html">Stage Genie</a>. Якщо зараз немає звуку, переходьте одразу до <a href="#no-sound">аварійного чек-листа</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Почніть тут <span class="arrow">&rarr;</span></h3><p>Базові блоки, перший звук за десять хвилин і аварійний чек-лист.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>Консоль <span class="arrow">&rarr;</span></h3><p>Майстер-фейдери, шини FOH та IEM, рекордер WAV/FLAC/MP3, Panic і USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Канали та DSP <span class="arrow">&rarr;</span></h3><p>Ланцюги на 4 слоти, EQ Curve-Link та <code>RTA POST</code>, педалборд на 12 педалей (NAM), IR, мюзет і спліти.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI та CC <span class="arrow">&rarr;</span></h3><p>78 шаблонів CC, регістри B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп та октавер.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Інструменти й паузи <span class="arrow">&rarr;</span></h3><p>Quadra (4 партії), Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, семплер і break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Збірка та виступ <span class="arrow">&rarr;</span></h3><p>Song Builder, Сцени (<code>1&ndash;9</code>), Next-Up, сетлисти, PDF-ноти на планшеті та Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups і пульт <span class="arrow">&rarr;</span></h3><p>Логічні ролі MIDI (31 пристрій), знімок ASIO, Tablet Stage HUD та інспектор ресурсів.</p></a>
+								<a class="manual-card" href="#settings"><h3>Мови та Stage Genie <span class="arrow">&rarr;</span></h3><p>22 мови UI на льоту, локалізовані HTML-посібники, теми й допомога Stage Genie.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor і рушій <span class="arrow">&rarr;</span></h3><p>Діагностика й ремонт сетапів, гібридне налаштування CPU, термозахист і open source.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/uk/fanfare_v1_82_console.jpg" alt="Жива студійна консоль Fanfare" /><span class="img-caption">Повна сценічна консоль: 24 канали, майстер-секція FOH/IEM і постійна панель сетлиста.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Ласкаво просимо до Fanfare. Без паніки.</h2>
+										<p>1. Робочий процес із блоків: канали &rarr; пісні &rarr; сцени &rarr; сет-листи</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Навіщо існує Fanfare</span><br />
+										Fanfare спочатку був створений для аудиторії з однієї людини: автора, який будував його прямо під свої гіги в східноканадських фольк-рок і кавер-гуртах. Його вірний старий улюблений Windows VST-хост <strong>Brainspawn Forte</strong> був знятий з підтримки майже десять років тому, і він був надто скупий, щоб купувати Mac лише заради Apple MainStage. Тож він збудував Fanfare, щоб заповнити порожнечу.
+									</blockquote>
+									<p>Якщо ви натиснули кнопку <code>ДОВ.</code> (або <code>ДОВ. &rarr; Посібник користувача...</code>) під час саундчеку, бо нічого не видає звуку, а барабанщик уже відраховує, видихніть. Розділ, який вам насправді потрібен, - <a href="#no-sound">Аварійний чек-лист «немає звуку»</a> (розділ 3). Fanfare створений для однієї роботи: провести клавішника через живий концерт без жодного зриву, застряглої ноти чи переплутаного перемикання пісень. Жодних віртуальних патч-кордів і жодних графів-спагеті, для розуміння яких о 23:30 у темному барі потрібен диплом електроінженера.</p>
+									<p>Більшість хостів плагінів змушують вас відбудовувати весь свій всесвіт з нуля для кожної мелодії або запихати 60 плагінів в один гігантський файл, доки ваш ноутбук не почне пахнути тостером. Fanfare використовує жорстку чотирирівневу ієрархію, де ви один раз будуєте улюблені інструменти, а потім защіпаєте їх докупи, як цеглинки LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Рівень 1: канал (<code>.orstrip</code>)</h4>
+											<p><strong>Цеглинка.</strong> Окремий канал із до 3 штабельованими плагінами VST3, 10-смуговим EQ, компресором, стеріо/ping-pong/стрічковою затримкою, підрізкою IEM на канал, сплітом нот і відображеннями MIDI CC (як ваші регістри B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Рівень 2: пісня (<code>.json</code>)</h4>
+											<p><strong>Аранжування.</strong> Повний мікшерний ріг на 24 канали, зібраний для конкретної мелодії, плюс ефекти Master FOH/IEM і акордові сітки для цієї пісні.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Рівень 3: сцена</h4>
+											<p><strong>Знімок.</strong> Миттєві знімки з нульовою затримкою <em>всередині</em> пісні, які перемикають м’юти каналів, рівні фейдерів, діапазони нот і арпеджіатори між куплетом, приспівом і соло.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Рівень 4: сет-лист (<code>.orset</code>)</h4>
+											<p><strong>Шоу.</strong> Ваш впорядкований список пісень на сьогоднішній гіг із автоматичним фоновим попереднім завантаженням наступної пісні, поки ви граєте поточну.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Навіщо спочатку будувати цеглинки?</strong> Припустімо, ви витратили вівторковий день, виводячи ідеальний канал Hammond B3 + Leslie: усі дев’ять регістрів відображені на повзунки вашого контролера, педаль експресії на CC 11 і фільтр високих частот, щоб не наступати бас-гітаристу на частоти. Збережіть цей канал один раз як <code>Dirty B3.orstrip</code>.<br /><br />
+										Тепер, щоразу коли ваш гурт у п’ятницю після обіду додає три нові класичні рок-мелодії, вам не треба перепризначати жодної ручки. Ви відкриваєте <strong>ЗБУДУВАТИ ПІСНЮ</strong>, ставите галочку біля <code>Dirty B3</code>, відмічаєте <code>70s Rhodes</code>, відмічаєте <code>Oberheim Brass</code>, вводите назву пісні й тиснете <strong>ЗБУДУВАТИ ТА ЗАВТ. ПІСНЮ</strong>. Ви готові до гігу за дванадцять секунд.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Швидкий старт: від завантаження до шуму за десять хвилин</h3>
+									<p>Усе інше в цьому посібнику припускає, що у вас є робочий ріг. Ось як зібрати його приблизно за час, потрібний на заварювання кави. Робіть це за кухонним столом, а не на саундчеку.</p>
+									<ol>
+										<li><strong>Підключіть блок живлення.</strong> Так, спершу. Ноутбуки на батареї виробляють неймовірні речі з аудіотактовими генераторами та USB-хабами, що б не стверджував будь-який екран налаштувань (див. Золоте сценічне правило в розділі 21). У macOS Fanfare також утримує системну заявку на живлення, щоб запобігти App Nap і сну дисплея, поки програма відкрита.</li>
+										<li><strong>Запустіть Fanfare і налаштуйте аудіо &amp; MIDI.</strong> Під час запуску <strong>Вітальний екран</strong> показує поточний стан аудіо/MIDI-драйверів, останні пісні та дії налаштування в один клік (відкрити його будь-коли можна через <code>ДОВ. &rarr; Вітальний екран...</code> або зняти галочку <em>Показувати при запуску</em>, коли ваш ріг уже налаштований). <strong>Примітка для macOS:</strong> під час першого запуску macOS може запитати <strong>дозвіл на мікрофон</strong> (потрібен CoreAudio для входів аудіоінтерфейсу / <code>Вхід монітора</code>) - натисніть <strong>Дозволити</strong> або увімкніть <strong>Fanfare</strong> у <em>Системні налаштування &rarr; Конфіденційність і безпека &rarr; Мікрофон</em> і перезапустіть. Якщо Gatekeeper блокує непідписану збірку з GitHub, <strong>клацніть правою кнопкою <code>Fanfare.app</code> &rarr; Відкрити</strong> (або скористайтеся <em>Конфіденційність і безпека &rarr; Все одно відкрити</em>). Далі відкрийте <code>Ріг &rarr; Налаштування аудіо та MIDI...</code> (або клацніть іконку шестерні внизу ліворуч на рейці), оберіть драйвер <strong>ASIO</strong> у Windows (надавайте йому перевагу над WASAPI) або інтерфейс <strong>CoreAudio</strong> на macOS, увімкніть вихідні канали, до яких фактично підключені ваші колонки чи IEM-ріг, установіть частоту дискретизації відповідно до решти апаратури (44.1 або 48 кГц) і почніть із буфера на 256 семплів. Зменште його пізніше, вдома, тримаючи одне око на <code>XRUNS</code>. Перше полювання за 64 семплами на саундчеку - це спосіб познайомитися з новим педалбордом гітариста.</li>
+										<li><strong>Увімкніть свою MIDI-клавіатуру</strong> в тому самому вікні, а потім відмітьте лише ті вхідні канали, які ви справді використовуєте. Деякі контролери надають зайві вхідні канали, що повертають сміттєві дані, а сміттєві дані - це так з’являються примарні педалі сустейну.</li>
+										<li><strong>Керуйте та скануйте свої плагіни (VST3, VST2, CLAP, LV2 &amp; AU)</strong> через <code>Ріг &rarr; Менеджер плагінів...</code> або <code>Ріг &rarr; Сканувати плагіни</code>. У <strong>Менеджері плагінів</strong> ви можете додавати власні папки сканування поряд із системними типовими, шукати за назвою/виробником/шляхом, вмикати чи вимикати окремі плагіни, щоб мотлох не потрапляв до вашого концертного вибору, і будь-коли запускати свіже фонове пересканування. Fanfare приймає плагіни <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> і <strong>LV2</strong> на Windows &amp; macOS (плюс <strong>AudioUnit / AU</strong> на macOS) і автоматично перествставляє шляхи Windows VST3 на встановлені еквіваленти macOS під час перенесення пісень між машинами. Сканування плагінів працює <strong>поза процесом</strong> із сторожовим тайм-аутом, і будь-який плагін, що падає під час завантаження, автоматично потрапляє в <strong>карантин</strong> і вимикається при наступному запуску, тому ваш ріг завжди стартує безпечно.</li>
+										<li><strong>Збудуйте свій перший канал.</strong> Клацніть <code>+</code> на будь-якому згорнутому каналі, щоб розгорнути його, потім клацніть будь-який із 4 слотів шарів, щоб відкрити <strong>пошуковий вибір плагінів</strong> - друкуйте для миттєвої фільтрації, перемикайтеся між <code>Усі</code>, <code>Вбудовані</code> (<strong>орган Doo-B</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>ПЕДАЛБОРД</strong>) і <code>VST3 / LV2</code>, фільтруйте за <strong>виробником</strong>, клацніть <code>Browse .vst3...</code>, щоб завантажити файл плагіна напряму, або клацніть <strong>Очистити слот</strong> (чи клацніть правою кнопкою будь-який шар &rarr; <em>Вилучити / очистити шар</em>), щоб чисто вивантажити його. Усі 4 вбудовані синтезатори також мають у заголовку кнопку <code>_</code> <strong>Згорнути</strong> (пристиковується до компактної нижньої панелі) і перемикач <code>100% / 82% / 65%</code> <strong>Прозорість</strong>, щоб ви могли стежити за мікшером.</li>
+										<li><strong>Клацніть кнопку <code>...</code> біля <code>CC</code> і <code>DYN</code> унизу каналу</strong> (або клацніть канал правою кнопкою) і виберіть <strong><code>Зберегти пресет...</code></strong>, щоб зберегти його як <code>My Piano.orstrip</code>. Він потрапляє до вашої теки пресетів каналів (<code>%APPDATA%\\Fanfare\\strips</code> у Windows, <code>~/Library/Fanfare/strips</code> на macOS), і відтоді назавжди стає цеглинкою LEGO, яку Конструктор пісень може защіпнути в будь-яку пісню.</li>
+										<li><strong>Повторюйте, доки не матимете піаніно, орган і пад, які вам подобаються.</strong> Потім відкрийте <code>Файл &rarr; Створити пісню з каналів...</code> (або клацніть <code>Build Song</code> на бічній панелі <code>Черга</code>), відмітьте їхні галочки, введіть назву пісні й натисніть <code>ЗБУДУВАТИ ТА ЗАВТ. ПІСНЮ</code>. Вітаємо: тепер ви клавішник на два інструменти з однією клавіатурою.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/uk/plugin_manager_v1_82.png" alt="Менеджер плагінів Fanfare - власні папки сканування VST3 і LV2, пошук і перемикачі ввімкнення/вимкнення" /><span class="img-caption">Plugin Manager: сканування тек, пошук і перемикання плагінів без зупинки концерту.</span></span>
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Правило кухонного столу:</strong> Кожна хвилина, витрачена на побудову й збереження каналів удома, - це хвилина, яку ви не витрачаєте на це перед барабанщиком. Десять хвилин збірки рігу за кухонним столом у вівторок купують вам дванадцятисекундну збірку пісні на п’ятничному саундчеку, а це купує вам хороший стілець.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. Аварійний чек-лист «немає звуку»</h3>
+									<p>Нічого не виходить, а барабанщик уже відраховує. Пройдіть цей список згори донизу; він впорядкований за тим, як часто кожен пункт виявляється винуватцем, і номер один трапляється до сорому часто.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Перевірка</th>
+													<th>Виправлення</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Канал на м’юті?</strong></td>
+													<td>Пісні завантажуються з усіма каналами, безпечно вимкненими (щоб нічого не заграло гучно в момент завантаження), і зміна сцени могла відтоді його вимкнути. Увімкніть звук і йдіть далі.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Фейдери підняті?</strong></td>
+													<td>Золотий фейдер <code>FOH</code> - для залу, блакитний фейдер <code>IEM</code> - для ваших вух. Також прочитайте нижнє випадне меню маршрутизації каналу: якщо там написано <code>Direct: Out 3+4</code>, а ваші колонки підключені до виходів 1+2, ваше піаніно грає для порожньої зали.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Невідповідність MIDI-каналу.</strong></td>
+													<td>Ваша клавіатура передає на одному каналі, а канал слухає інший. Відкрийте вікно <code>CC</code> каналу і встановіть <code>MIDI Ch</code> на <code>Омні</code> як тест. З’явився звук? Отже, справа була в каналі; потім установіть його правильно.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Діапазон нот звузився.</strong></td>
+													<td>Клацніть кнопку діапазону на каналі. Якщо виділена зона - крихітна смужка клавіатури, натисніть <code>СКИНУТИ</code> для повного діапазону.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Неправильний аудіопристрій або канали.</strong></td>
+													<td>Відкрийте <code>НАЛАШТУВАННЯ АУДІО</code> від іконки шестерні: обрано правильний драйвер ASIO, і вихідні канали, на яких сидять ваші колонки, фактично ввімкнені.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Плагін не завантажився (або пісня застрягла).</strong></td>
+													<td>Подивіться на слоти каналу: порожній слот означає, що плагін не завантажився або відсутній. Запустіть <code>СКАНУВАТИ ПЛАГІНИ</code> і перезавантажте - або клацніть <code>RIG DOCTOR...</code> на банері попередження (чи <code>Сервіс &rarr; Rig doctor...</code>, <a href="#rig-doctor">розділ 23</a>), щоб ізолювати й полагодити зламаний патч або застрялий плагін.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Усе одно натисніть <code>PANIC</code>.</strong></td>
+													<td>Застряглі ноти, застрялий сустейн, заклинені контролери: одне натискання <code>PANIC</code> (або <code>P</code>) прочистить усі 16 каналів і дасть вам чистий аркуш.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Версія на 23:30</span><br />
+										<strong>М’ют. Фейдери. Канал. Діапазон. Пристрій. Слот. Паніка.</strong> Сім перевірок, тридцять секунд, і це майже завжди один із перших трьох. Якщо всі сім чисті, перевірте, чи ввімкнені PA-колонки. Це траплялося й з кращими гравцями, ніж ви.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Головна консоль, панель меню та студійна оболонка</h3>
+									<span class="image fit"><img src="screenshots/uk/fanfare_v1_82_console.jpg" alt="Головна консоль Fanfare з читабельними вузькими каналами, кнопками E, VU-метрами та WAV-рекордером FOH" /><span class="img-caption">Майстер-секція: фейдери FOH та IEM, VU-метри, Panic і WAV-рекордер.</span></span>
+									<p>Робоча область Studio у Fanfare обрамлює вашу мікшерну консоль на 24 канали вузькою верхньою панеллю <strong>Меню &amp; пісня</strong> (включно зі спливаючим вікном метронома/відліку <strong><code>Клік</code></strong> лише для IEM), постійною панеллю <strong>Верхній сет-лист</strong> з автоматичним попереднім завантаженням прямо над рігом, згортаною лівою <strong>Вертикальною стрічкою</strong>, нерухомою крайньою правою <strong>Рейкою знімків</strong> і живим <strong>Телеметричним підвалом</strong> із кнопкою <strong><code>Скинути звук</code></strong> в один клік уздовж низу:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Керування</th>
+													<th>Що воно робить</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Верхня панель меню (<code>Файл</code> &middot; <code>Вид</code> &middot; <code>Ріг</code> &middot; <code>Сервіс</code> &middot; <code>ДОВ.</code>)</strong></td>
+													<td>Дає миттєвий доступ до керування піснями та чергою (<code>Файл &rarr; Створити пісню з каналів...</code>, <code>Діагностика та ремонт пісні (Rig Doctor)...</code>), <strong><code>Вид &rarr; Тема</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), перемикачі ширини каналу та Stage Compact, <strong><code>Ріг &rarr; Сценічні схеми...</code></strong> / <strong><code>Перемкнути сценічну схему</code></strong> / <strong><code>Налаштування аудіо та MIDI...</code></strong> / <strong><code>Профіль контролера...</code></strong> / <strong><code>Двигун та оптимізація CPU...</code></strong>, <code>Сервіс</code> (<strong><code>Rig doctor...</code></strong>, нотатки гігу, Інспектор ресурсів, планшетне керування, монітор MIDI і <code>Налашт...</code>), і <code>ДОВ.</code> (<code>F1</code> Посібник користувача, <strong><code>Stage Genie...</code></strong>, Вітальний екран, Швидкий старт).</td>
+												</tr>
+												<tr>
+													<td><strong>Кнопка мови на верхній панелі &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>Клацніть компактну кнопку <strong>Мова</strong> на верхній панелі, щоб миттєво перемкнути весь інтерфейс Fanfare між англійською та <strong>22 вбудованими мовами</strong> без перезапуску (також пропонується при першому запуску). Використовуйте уніфікований браузер <strong>Fanfare Sounds</strong>, щоб прослуховувати куровані патчі всіх п’яти бортових інструментів (Quadra, Doo-B B3, HotelBar EP, Hairspray і Poloshirt FM) з одного категоризованого вигляду, із захистом порожніх слотів, щоб наявні VST-канали ніколи не перезаписувалися.</td>
+												</tr>
+												<tr>
+													<td><strong>Пігулка <code>&lt; Назва пісні &gt;</code> по центру, капсула <code>Next-Up</code> &amp; сценічний годинник</strong></td>
+													<td>Показує активну пісню в центрі на передньому плані зі стрілками попереднього/наступного кроку сет-листу (<code>&lt;</code> / <code>&gt;</code>), у парі з клікабельною капсулою попереднього завантаження <strong><code>Next-Up</code></strong>, яка віддзеркалює прогрес фонової збірки сет-листу й запускає наступну пісню в один клік, плюс живий сценічний годинник прямо біля <code>PANIC</code>, щоб ви ніколи не вилетіли за комендантську годину. Коли відмічено <code>Вид &rarr; Чистий старт для цієї пісні</code>, завантаження цієї пісні спочатку вивантажує всі попередні плагіни замість повторного використання відповідних екземплярів плагінів між піснями.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Ширина каналу</code> (меню <code>Вид</code>)</strong></td>
+													<td><code>Stage compact</code> типово <strong>ВИМК</strong> при завантаженні, тому всі 24 канали залишаються видимими (тоді як <code>Aux 1 Повернення</code> і <code>Aux 2 Повернення</code> починаються акуратно згорнутими як вузькі стовпці 28 пкс праворуч; клацніть <code>+</code> на будь-якому згорнутому каналі, щоб розгорнути його). Коли ви вмикаєте <code>Вид &rarr; Stage compact</code> <strong>УВІМ</strong>, вимкнені канали складаються у вкладки 28 пкс, і всі невикористані порожні канали згортаються в одну плитку <strong><code>+ Додати</code></strong> прямо біля вашого останнього активного каналу. Оберіть пресет <code>Вид &rarr; Ширина каналу</code> (або крутіть коліщатко миші над заголовками каналів / тримайте <code>Shift</code> + коліщатко будь-де, щоб плавно панорамувати широкими рігами).</td>
+												</tr>
+												<tr>
+													<td><strong>Ліва вертикальна стрічка (рейка інструментів)</strong></td>
+													<td>Вузька іконкова рейка вздовж лівого краю: верхні п’ять іконок перемикають бічну шухляду між <strong><code>Пісні</code></strong> (і <code>Sets</code>), <strong><code>Канали</code></strong>, <strong><code>Сет-лист</code></strong>, <strong><code>Черга</code></strong> і <strong><code>Монітор MIDI</code></strong> (клацніть активну іконку ще раз, щоб згорнути шухляду). Нижче розділювача сидять запускачі в один клік для <strong>Нотатки гігу</strong>, <strong>Інспектор ресурсів</strong> і <strong>Планшетне керування</strong>, з <strong>Швидкий старт (<code>?</code>)</strong> і <strong>Налаштування (шестерня)</strong>, закріпленими внизу.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Переходить до наступної пісні у вашому сет-листі (ігнорується, поки ви друкуєте в текстовому полі).</td>
+												</tr>
+												<tr>
+													<td><strong>Нижній телеметричний підвал (<code>AUDIO</code> &middot; <code>Скинути звук</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Живий інтерактивний моноширинний рядок стану вздовж нижнього краю. Показує ваш активний аудіодрайвер, частоту дискретизації та розмір буфера (клацніть, щоб відкрити налаштування аудіо та MIDI), а одразу далі - кнопку <strong><code>Скинути звук</code></strong> в один клік, яка чисто закриває й знову відкриває драйвер ASIO (~1s, із заспокоєнням USB-кінцевої точки 80&nbsp;ms), якщо USB-інтерфейс колись мовчки скине аудіовихід посеред гігу, поки MIDI продовжує текти. <code>CPU</code> - це бюджет аудіовиклику в реальному часі (жовтіє вище 70% і червоніє вище 90%): наведіть на <code>CPU</code>, щоб побачити живу та пікову за сесію температуру пакета CPU (у &deg;C), або клацніть <code>CPU</code> / <code>RAM</code>, щоб відкрити Інспектор ресурсів на канал. <code>LAT</code> показує прохідну аудіозатримку з кольоровими порогами (або <code>RECONNECT...</code>, якщо ваш USB-кабель вирвали). <code>XRUNS</code> читає <code>gap/stall</code>: клацніть <code>XRUNS</code> будь-коли, щоб скинути лічильник і відкрити журнал збоїв із позначками часу.</td>
+												</tr>
+												<tr>
+													<td><strong>Значок теплового захисту та тротлінгу</strong></td>
+													<td>Залишається повністю прихованим, коли ваш ноутбук здоровий. Якщо гарячі сценічні ліхтарі, заблоковані нижні вентиляційні отвори або малопотужний адаптер живлення USB-C змушують Windows або прошивку материнської плати обмежити тактові частоти CPU нижче базової (або спрацювати теплове тротлювання PROCHOT), жовто/червоний попереджувальний значок з’являється в нижньому телеметричному підвалі біля <code>XRUNS</code> (і на планшетному Stage HUD). Клацніть його, щоб переглянути живі ефективні МГц, температуру пакета, точну причину тротлінгу та короткий контрольний список сценічного охолодження.</td>
+												</tr>
+												<tr>
+													<td><strong>Перевірка версії-віхи (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Запускається один раз при старті у фоновому потоці найнижчого пріоритету (після 2-секундного заспокоєння, щоб ініціалізація ASIO не мала конкуренції, із суворим 3-секундним тайм-аутом, який мовчки здається офлайн або на сценічному хотспоті Wi-Fi). Він ніколи не показує спливаючих вікон і навмисно ігнорує дрібні патчі, показуючи тиху пігулку <code>UPDATE vX.Y</code> біля верхнього сценічного годинника (плюс <code>ДОВ. &rarr; Отримати новий реліз...</code>) лише коли на GitHub опубліковано новий великий або мінорний віховий реліз.</td>
+												</tr>
+												<tr>
+													<td><strong><code>PANIC</code> (червона кнопка праворуч зверху, або клавіша <code>P</code>)</strong></td>
+													<td>Кнопка сценічної надзвичайної ситуації. Надсилає MIDI CC 123 (усі ноти вимк), CC 120 (увесь звук вимк), CC 121 (скинути всі контролери) і CC 64 (відпускання педалі сустейну) на всіх 16 MIDI-каналах, включно із зовнішніми апаратними синтезаторами MIDI-OUT, і скидає кожен аудіобуфер. Відпускання сустейну заслуговує на згадку: напіввисмикнутий кабель педалі з гнізда - найпоширеніша причина «чому ця нота ВСЕ ЩЕ дзвенить» у живій клавішній роботі.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Застряле високе C у баладі:</strong> Ви граєте баладу, під яку чутно, як муха пролітає. Хтось спотикається об кабель педалі сустейну, або вінтажний синт-модуль вирішує, що MIDI-повідомлення Note-Off - це лише ввічлива пропозиція. Натисніть гігантську червону кнопку <code>PANIC</code> (або торкніться <code>P</code> на клавіатурі ноутбука). Навіть якщо ви відфільтрували MIDI-контролери на тому каналі, Fanfare обходить CC-фільтр спеціально для повідомлень Panic, тому кожен внутрішній VST і зовнішній апаратний ріг-модуль негайно замовкає.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Сценічно-захищений USB Hotplug і автоматичне відновлення</h3>
+<p>У більшості Windows DAW, якщо USB MIDI-контролер або USB ASIO аудіоінтерфейс втрачає з’єднання на пів секунди, ви отримуєте нагороду у вигляді замерзлого екрана, мертвого MIDI-порту, який відмовляється перепідключитися, доки ви не перезапустите програму, або жахливого вибуху білого шуму на повну шкалу.</p>
+									<p>Fanfare безперервно моніторить як ваші USB MIDI-порти, так і ваш аудіопотік ASIO/WASAPI:</p>
+									<ul>
+										<li><strong>Автоматичне переприв’язування USB MIDI:</strong> Щосекунди Fanfare перевіряє новопідключені або перезапущені по живленню USB MIDI-клавіатури. Якщо клавіатура відпадає, Fanfare запускає автоматичний <code>PANIC</code>, щоб запобігти завислим нотам; щойно ви підключаєте її назад, Fanfare закриває застарілий дескриптор Windows і відкриває порт наживо.</li>
+										<li><strong>Автоматичне відновлення аудіо ASIO:</strong> Якщо ваш аудіоінтерфейс зникає або його апаратні зворотні виклики зупиняються більш ніж на 1.5 секунди, Fanfare входить у режим відновлення (показуючи <code>LAT: RECONNECT...</code> у верхній панелі) і автоматично переініціалізує ваш точний драйвер ASIO, частоту дискретизації, розмір буфера та маршрутизацію каналів, щойно USB-шина заспокоїться.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Інцидент із бас-гітаристом:</strong> Коли ваш бас-гітарист випадково вириває ваш USB-кабель із комп’ютера посеред пісні, не чіпайте мишу. Не перезапускайте Fanfare. Навіть не відкривайте налаштування аудіо. Просто вставте USB-кабель назад, порахуйте до трьох, поверніться до гри й посміхніться своєму бас-гітаристу. Можливо, найважливіше оновлення в історії Fanfare.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. Канали, шини FOH/IEM і підрізка IEM на канал</h3>
+									<p><span class="image right"><img src="screenshots/uk/vu_meters_detail.png" alt="Подвійні фейдери FOH і IEM та VU-метри" /><span class="img-caption">Подвійні фейдери FOH/IEM із VU-метрами - два показники, за якими ви стежите весь вечір.</span></span>Fanfare починає чисто і масштабується разом із вашою піснею за допомогою <strong>динамічних послідовних каналів</strong> (до 24 головних каналів плюс 2 канали Aux Return, пристиковані біля секції Master):</p>
+									<ul>
+										<li><strong>Канал 1 (Вхід монітора):</strong> Окремий канал моніторингу живого аудіовходу, пристикований до правого кінця головних каналів (позначений <code>M</code> на лінійці каналів). Підтримує як <strong>стереопари</strong> (напр. <code>In 1+2 (Stereo)</code>), так і <strong>моно</strong> входи, з незалежними кнопками шин <code>FOH</code> і <code>IEM</code> унизу.</li>
+										<li><strong>Динамічні інструментальні канали (<code>+</code> &amp; <code>QUADRA</code>):</strong> Клацніть <code>+</code> на панелі каналів, щоб додавати канали послідовно в міру росту аранжування, або клацніть спеціальну кнопку каналу <strong><code>QUADRA</code></strong>, щоб вставити попередньо налаштований канал робочої станції Quadra SF2/SFZ в один клік. Кожен канал приймає <strong>вертикальний ланцюжок плагінів на 4 слоти</strong>, запускаючи будь-який слот у режимі <strong>Series</strong> або <strong>Паралельний мікс FX (PAR)</strong> (клацніть слот правою кнопкою &rarr; <code>Паралельний мікс FX</code>, позначений значком <code>P</code>), АБО пересилаючи відфільтрований/транспонований MIDI назовні на зовнішній апаратний синтезатор.</li>
+										<li><strong>Канал DJ-кабіни (<code>MP3</code>):</strong> Окремий двохдековий програвач брейк-музики та бек-треків.</li>
+									</ul>
+									<p>Кожен канал живить двошинну сценічну архітектуру Fanfare з незалежним керуванням Front of House і персональним моніторингом:</p>
+									<ul>
+										<li><strong>Фейдер каналу &amp; 48-сегментні мікро-LED метри:</strong> Керує живим рівнем каналу, пропорційно надсилаючи на обидві шини, водночас показуючи плавне <strong>48-сегментне заокруглене мікро-LED</strong> стерео-вимірювання (оновлення <code>40 Hz</code> з підсегментним згладжуванням) прямо біля доріжки фейдера.</li>
+										<li><strong>Кнопки шин <code>FOH</code> (золота) &amp; <code>IEM</code> (блакитна):</strong> Незалежно призначають або знімають будь-який канал із міксу Front of House і вашого персонального внутрішньовушного моніторного міксу (напр., тримати клік-трек або вокальний орієнтир лише в <code>IEM</code> або спрямувати брейк-музику лише в <code>FOH</code>).</li>
+										<li><strong>Підрізка <code>IEM TRIM</code> на канал (у <code>DYN</code>):</strong> Потрібен конкретний канал гучніше або тихіше у ваших вухах, ніж у залі? Відкрийте <code>DYN</code> на тому каналі й поверніть блакитну ручку <strong><code>РІВЕНЬ IEM</code></strong> від <code>ВИМК</code> (<code>-inf</code>) до <code>+6.0 dB</code> відносно фейдера IEM каналу (подвійний клік повертає до <code>0.0 dB</code>). Коли зміщення підрізки активне, блакитна кнопка каналу показує живий консольний значок прямо на мікшері (такий як <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> або <code>IEM ВИМК</code>).</li>
+										<li><strong>Головні фейдери <code>FOH</code> &amp; головні <code>IEM</code> (правий док):</strong> Повнохідні головні фейдери в парі з <strong>теплими аналоговими VU-метрами з підсвіткою в стилі Quadra</strong>, відповідними <strong>48-сегментними заокругленими мікро-LED метрами</strong> та незалежними головними ланцюжками VST/AU на 4 слоти для залу й ваших вух.</li>
+										<li><strong>Вбудований головний вихідний WAV-рекордер FOH (<code>ЗАПИС</code> &amp; <code>WAV</code>):</strong> Пристикований прямо внизу секції Master. Клацніть <strong><code>ЗАПИС</code></strong>, щоб почати захоплення вашого живого виходу <strong>Master FOH</strong> напряму у вільний від блокувань <strong>24-бітний стерео WAV</strong> файл поза аудіопотоком (кнопка світиться червоним із живим таймером минулого часу). Клацніть <strong><code>WAV</code></strong>, щоб відкрити вбудований <strong>Менеджер дублів і програвач прослуховування</strong>: називайте дублі перед записом, обирайте теку записів (типово <code>~/Library/Fanfare/recordings</code> на macOS або <code>%APPDATA%\\Fanfare\\recordings</code> у Windows), прослуховуйте будь-який запис або зовнішній WAV прямо через FOH &amp; IEM із Play/Pause/Stop/Scrub, або перейменовуйте, зберігайте як, видаляйте й показуйте у Finder/Explorer.</li>
+										<li><strong>Селектор вихідної маршрутизації:</strong> Спрямуйте будь-який канал до <code>Головний FOH/IEM</code>, напряму назовні на апаратні пари (<code>Direct: Out 1+2</code> до <code>7+8</code> або моно <code>Out 1..8</code>), або <strong>підгрупуйте до каналу</strong> (спрямовуючи аудіо в будь-який канал із більшим номером, щоб один канал діяв як шина підміксу).</li>
+										<li><strong>Рядок дій каналу <code>CC</code> &middot; <code>DYN</code> &middot; <code>КЛАВІША</code> &middot; <code>...</code> (або клацніть канал правою кнопкою):</strong> Дає миттєвий доступ в один клік до відображень CC, DSP каналу та виноски сплітів клавіатури/діапазону нот, тоді як спливаюче меню <code>...</code> групує решту: інструменти продуктивності (<code>Quadra Workstation...</code>, <code>MIDI-ефекти (Arp / Гармонізер)...</code>, <code>Семплер на 8 падів...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) і утиліти каналу (<code>Зберегти пресет...</code>, <code>Завантажити пресет...</code>, <code>Перейменувати...</code>, <code>Колір каналу...</code>). Ніщо не ховається тихо: кнопка <code>КЛАВІША</code> світиться янтарним, коли канал обмежений діапазоном або транспонований, і <code>...</code> світиться янтарним, коли будь-який його інструмент активний на каналі.</li>
+										<li><strong>Перемикач цілі фейдера <code>ОБИДВА</code> / <code>FOH</code> / <code>IEM</code>:</strong> Компактна 3-станова кнопка прямо над кожним фейдером каналу дозволяє перемикати, чи великий фейдер рухає <code>ОБИДВА</code> FOH і IEM разом, лише <code>FOH</code>, або лише <code>IEM</code> - даючи вам миттєве незалежне керування рівнем FOH проти IEM на будь-якому каналі без потреби в другому фейдері.</li>
+										<li><strong>Студійне розташування каналів, вбудовані <code>ШАРИ &middot; 1&ndash;4</code> та розширення фокуса:</strong> Кожен студійний канал має 4 вирівняні слоти шарів (зберігаючи рівень кожного фейдера каналу та маркер єдності <code>0 dB</code> по всьому мікшеру), верхній підсумковий значок, клікабельні чіпи маршрутизації <code>IN</code> / <code>OUT</code> (з опціями стереопари та моно апаратного входу), табличку з іменем із клікабельним значком фокуса номера каналу, шухляду <strong>Налаштування каналу</strong> від шестерні (<code>&#9881;</code>) (джерело, ціль виходу, рівень на шар, увімкнення та <code>Канал</code> або MIDI-канал <code>1&ndash;16</code>) і живу смугу діапазону клавіш 0&ndash;127, яка спалахує на вхідних MIDI-нотах. Клацання номера каналу або шару розширює канал і показує вбудовані <code>ТРІМ</code>, перетягувані ручки нижнього/верхнього діапазону клавіш, спливаюче вікно спліту/вивчення <code>Keyboard...</code>, <code>Змінити...</code> / <code>Завант...</code> і <code>Edit L&lt;N&gt; GUI</code>.</li>
+										<li><strong>Лінійка каналів і навігація клавіатурою:</strong> Нумерована лінійка вздовж низу рігу підсвічує видимі канали та канал у фокусі (клацніть будь-який номер, щоб сфокусуватися й прокрутити). Використовуйте <code>&larr;</code>/<code>&rarr;</code> для циклічного перемикання фокуса каналів, <code>&uarr;</code>/<code>&darr;</code> для вибору шарів <code>1&ndash;4</code>, <code>E</code> для відкриття редактора вибраного шару, <code>M</code> для м’юту/зняття м’юту зі сфокусованого каналу, <code>S</code> для соло/зняття соло з нього та <code>Escape</code> для скидання фокуса.</li>
+										<li><strong>Соло на канал:</strong> Клацніть <code>S</code> біля <code>М’ЮТ</code> на будь-якому каналі (штабельоване над <code>M</code> на згорнутому каналі), щоб замовкнути всі інші канали, поки ви слухаєте цей; клацніть знову, щоб відпустити. Кілька каналів можуть бути в соло одночасно. Соло каналу, до якого інші підгруповані, пропускає всю групу, і соло одного учасника тримає його групу чутною. Кожен канал продовжує працювати під час соло, тому відпускання миттєве, і ноти не зависають. Соло застосовується до <strong>FOH і IEM разом, включно з головним WAV-записом</strong>; прямі апаратні виходи не зачіпаються. Соло - це інструмент слухання: воно ніколи не зберігається з піснею і скидається щоразу, коли завантажується пісня.</li>
+									</ul>
+									<p>У панелі <code>DYN</code> кожного каналу модуль <strong>ПОСИЛИ IEM ТА AUX</strong> також дає вам ручки надсилання <code>AUX 1</code> і <code>AUX 2</code>, що живлять два канали <strong>ВХІД AUX</strong> праворуч від рігу. Ці повернення починаються згорнутими для економії горизонтального простору (клацніть <code>+</code>, щоб розгорнути їх) і діють як повноцінні канали самі по собі: завантажте одну пишну реверберацію зали в <code>AUX 1 RETURN</code>, надішліть трохи кожної клавіатури туди, і весь ваш ріг ділить одну згуртовану кімнату без спалювання CPU на двадцять окремих плагінів реверберації.</p>
+									<p>Ще один трюк каналу: будь-який із чотирьох слотів ланцюжка можна перемкнути від приймання плагіна до дії як призначення <strong>MIDI OUT</strong> для MIDI-порту апаратного синтезатора, або до приймання повного <strong>FX педалборду на 12 педалей</strong> без розширення висоти каналу. Діапазон нот каналу, транспозиції та арпеджіатор усе одно застосовуються перед тим, як ноти покинуть будівлю, тому ваші точки спліту та однопальцеві синт-бульбашки працюють однаково на програмних і апаратних голосах.</p>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>«Більше мене» без звільнення:</strong> Посеред другого сету гітарист викручує свій підсилювач на одинадцять, і ви вже не чуєте свій акомпанемент Rhodes, тоді як ваш широкий стерео синт-пад поглинає ваші власні внутрішньовушні монітори. Якщо ви підкрутите головну ручку гучності на звичайній клавіатурі, інженер Front of House негайно опустить ваш фейдер на пульті й залишить його там до кінця ночі. У Fanfare відкрийте <code>DYN</code> на своєму каналі Rhodes і підкрутіть <strong><code>РІВЕНЬ IEM</code></strong> до <code>+4.0 dB</code>, потім відтягніть <code>РІВЕНЬ IEM</code> свого синт-паду назад до <code>-5.0 dB</code>. Ваш сценічний мікс одразу фокусується, кнопки каналу показують <code>IEM +4.0dB</code> і <code>IEM -5.0dB</code> з першого погляду, і мікс Front of House ані на десяту децибела не зворухнеться.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. DSP каналу (гейт, Curve-Link EQ, компресор, затримка, простір і вбудовані IR)</h3>
+									<span class="image fit"><img src="screenshots/uk/channel_strip_dsp.png" alt="Панель DSP каналу" /><span class="img-caption">Strip DSP: еквалайзер, динаміка та посили реверберації на кожному каналі.</span></span>
+									<p>Клацніть кнопку <strong><code>DYN</code></strong> унизу будь-якого каналу (або клацніть заголовок каналу правою кнопкою й виберіть <strong>Відкрити канал (EQ/Comp)...</strong>), щоб відкрити вбудовану DSP-консоль з нульовою затримкою для цього каналу. Усе тут вільне від блокувань, попередньо виділене, захищене від денормалів, працює після ваших 4 VST-слотів і повністю зберігається між піснями (<code>.json</code>), сценами та пресетами каналів (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Кнопка режиму вхідного каналу (праворуч зверху):</strong> Циклічно перемикає між <code>СТЕРЕО</code>, <code>МОНО (L+R)</code>, <code>МОНО (ЛІВ)</code> і <code>МОНО (ПРАВ)</code>.</li>
+										<li><strong>Шумовий гейт:</strong> Замовчує шумні аналогові входи або шипіння вінтажних симуляторів підсилювачів, коли ви не граєте.</li>
+										<li><strong>10-смуговий графічний EQ (<code>НЕЗАЛЕЖНІ</code>, <code>ЗВ’ЯЗОК КРИВОЇ</code> &amp; <code>RTA POST</code> FFT):</strong> Класичні октавні смуги від <code>31.25 Hz</code> до <code>16 kHz</code> (&plusmn;12 dB на смугу), підрізка вхідного <code>ГУЧ</code>, підрізка вихідного <code>ГЕЙН</code> і кнопка скидання <code>ПЛОСКА</code> в один клік (подвійний клік будь-якого повзунка повертає до <code>0.0 dB</code>). Увімкніть <strong><code>RTA POST</code></strong> всередині графіка EQ для живого пост-EQ накладання FFT-спектра прямо за вашими вузлами EQ, щоб з першого погляду помічати гуркіт сценічних резонансів або різкі верхні частоти. Клацніть перемикач режиму біля <code>ПЛОСКА</code>, щоб перемикатися між <strong><code>НЕЗАЛЕЖНІ</code></strong> (кожна смуга рухається суворо сама по собі для хірургічних вирізів дзвону кімнати) і <strong><code>ЗВ’ЯЗОК КРИВОЇ</code></strong> (перетягування будь-якого повзунка пропорційно підтягує сусідні смуги у плавний, музичний контур в аналоговому стилі; тримайте <code>Alt</code> під час перетягування, щоб рухати одну смугу незалежно, не виходячи з Curve Link).</li>
+										<li><strong>Компресор + метр зменшення посилення:</strong> Включає 5 сценічно налаштованих пресетів: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code> і <code>Brickwall Limiter</code>, з живим вимірюванням зменшення посилення вниз (до 24 dB) і Makeup Gain.</li>
+										<li><strong>Простір / Mod (LushReverb і хорус):</strong> Вбудований стерео хорус і новий модуляційний танковий ревербератор <strong>LushReverb</strong> у стилі Dattorro / Griesinger (лінійка <code>Lexicon-224</code>) з вісімкою - з кондиціонуванням входу HPF/LPF, 4-ступеневою вхідною дифузією Шредера, 4 квадрафазними LFO-модульованими танковими дифузорами allpass, лініями затримки з простими співвідношеннями та 1-полюсним ВЧ-демпфуванням і 14 декорельованими стерео вихідними відводами для пишних хвостів без металу, без завантаження зовнішнього ревербераційного VST.</li>
+										<li><strong>Затримка / ехо:</strong> Повний стерео темпо/часовий модуль затримки з чотирма різними сценічними голосами: <strong><code>СТЕРЕО</code></strong> (справжні L/R повтори), <strong><code>ПІНГ-ПОНГ</code></strong> (широкий черговий відскок ліворуч-праворуч), <strong><code>МОНО</code></strong> (центрований слепбек/ехо) і <strong><code>ТЕПЛА ПЛІВКА</code></strong> (теплі аналогово-фільтровані повтори з ніжною насиченістю плівки). Включає живу кнопку <strong><code>ТАП ТЕМП</code></strong>, плавне безклацкове ковзання <code>ЧАС</code> (<code>10 ms</code> до <code>2.00 s</code>), захищений від розгону <code>ЗВОРОТНИЙ ЗВ’ЯЗОК</code> (<code>0%</code> до <code>92%</code> з низьким зрізом і м’яким обмеженням), ВЧ-демпфування <code>ТОН (LPF)</code> (<code>600 Hz</code> до <code>16 kHz</code>) і закон <code>МІКС</code> із єдиним сухим сигналом, щоб увімкнення ехо посеред соло ніколи не скидало гучність вашого сухого ліду.</li>
+										<li><strong>Надсилання IEM і Aux:</strong> Підрізка <code>РІВЕНЬ IEM</code> на канал (<code>ВИМК</code> до <code>+6.0 dB</code> відносно FOH) поряд із ручками надсилання шин <code>AUX 1</code> і <code>AUX 2</code>.</li>
+										<li><strong>Імпульсна характеристика (кабінет / кімната) + 6 вбудованих акустичних просторів:</strong> Обирайте з <strong>6 вбудованих фізично синтезованих стерео імпульсних характеристик</strong>, генерованих нативно в коді за вашої точної частоти дискретизації без жодних зовнішніх файлів: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> і <code>2x12 Warm Tube Cab</code>. Або клацніть <code>ЗАВТ. WAV</code>, щоб завантажити з диска будь-яку власну імпульсу гітарного кабінета, ротарного рупора або акустичного корпусу <code>.wav</code>, з плавним керуванням сухе/вологе <code>МІКС</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Полагодження DI «лише в ліве вухо», п’єзо-крякання та миттєвого 80-х лід-ехо:</strong> Підключіть акустичний інструмент або моно синтезатор до входу 1 стереоінтерфейсу - і він виходить лише з лівої PA-колонки; клацніть верхню праву кнопку режиму, щоб перемкнути з <code>СТЕРЕО</code> на <code>МОНО (ЛІВ)</code> для миттєвого центрованого зображення. Треба зігріти крихке сценічне піаніно без гострих піків односмугового EQ? Перемкніть EQ у <code>ЗВ’ЯЗОК КРИВОЇ</code> і підкрутіть <code>250 Hz</code> вгору на +2.5 dB для миттєвої широкої теплої полиці. Маєте кістково-сухий патч органу або електрогітари? Оберіть <code>Room: Studio Wood Room (0.55s)</code> або <code>Cab: 2x12 Warm Tube Cab</code> прямо з вбудованого меню пресетів IR (або киньте улюблену імпульсу акустичного корпусу <code>.wav</code> через <code>ЗАВТ. WAV</code>). Треба, щоб ваш патч Minimoog розквітав аренним соло на бриджі? Увімкніть <strong>Затримка / ехо</strong> в режимі <code>ПІНГ-ПОНГ</code> або <code>ТЕПЛА ПЛІВКА</code>, відстукайте чвертні на <code>ТАП ТЕМП</code>, відкрутіть <code>ТОН</code> назад до <code>3.5 kHz</code> і збережіть прямо у свою сольну сцену.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. Вбудований FX педалборд на 12 педалей, нативний NAM і TONE3000</h3>
+									<p>Потрібен глибокий ланцюжок ефектів для гітари, синтезатора або вокалу без захаращення мікшера або роз’їзду фейдерів каналу? Завантажте <strong><code>Pedalboard FX Chain (Built-in)</code></strong> у будь-який із 4 слотів каналу (або двічі клацніть / клацніть <code>РЕД.</code> на слоті, щоб відкрити бутиковий педалборд у стилі Pedaltrain).</p>
+									<ul>
+										<li><strong>12 слотів послідовно (<code>SER</code>) або паралельно (<code>PAR</code>) + нативні захоплення підсилювачів NAM:</strong> Змішуйте встановлені ефекти <strong>VST3 / AU</strong> з <strong>12 вбудованими педалями DSP з нульовою затримкою Native &amp; DYN</strong>: <code>NAM: Neural Amp Capture</code> (нативні моделі підсилювачів/педалей <code>.nam</code> на базі NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> і <code>DYN: Tube Cab / Space IR</code> (6 вбудованих просторів/кабінетів + власні IR <code>.wav</code>).</li>
+										<li><strong>Браузер TONE3000 (<code>TONE3000</code>):</strong> Шукайте, скачуйте та завантажуйте захоплення підсилювачів <code>.nam</code> і IR кабінетів <code>.wav</code> прямо з TONE3000 (або керуйте своєю локальною бібліотекою <code>captures/</code>) просто всередині педалборду.</li>
+										<li><strong>MIDI-керування з підлоги, безклацковий обхід, хвости та 4 безшовні сцени (<code>A</code>&ndash;<code>D</code>):</strong> Клацніть правою кнопкою будь-яку стомпбокс, щоб через MIDI-Learn призначити її <strong>ножний перемикач (<code>УВІМ</code>/<code>ОБХІД</code>)</strong> або <strong>педаль експресії (<code>МІКС</code>/Drive з м’яким підхопленням)</strong> і перемикати <strong>Trails / Spillover</strong> на затримці та реверберації. Усі педалі використовують безклацковий кросфейд обходу 8 ms. Зберігайте й викликайте 4 миттєві сцени (<code>A</code>&ndash;<code>D</code>) клацанням, MIDI CC або Program Change <code>0&ndash;3</code>.</li>
+										<li><strong>Вбудований хроматичний гітарний тюнер, сегментовані стерео LED-метри та гнучке розташування:</strong> Клацніть <strong><code>ТЮНЕР</code></strong> для смуги висоти тону зі стробом/стрілкою в реальному часі та сценічним замовчанням <strong><code>М’ЮТ</code></strong> (і призначуваним Tuner CC). Моніторте рівні на 14-сегментних стерео <strong>сходах LED <code>IN</code> / <code>OUT</code></strong>, розгорніть на повне вікно через <strong><code>Макс</code></strong> і організовуйте схеми в теках через <strong><code>Бібліот...</code></strong>.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Детюнер акордеонного Musette ("Wide Musette")</h3>
+									<p>Розташований унизу по центру вікна DSP каналу, <strong>детюнер акордеонного Musette</strong> використовує подвійні лінії затримки зі зсувом висоти тону, модульовані квадрафазними LFO, щоб перетворити сухий одноязичковий акордеон, орган або синт-патч на мерехтливий європейський регістр musette:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> Класичний вологий детюн двох язичків (один сухий язичок + один різко детюнований язичок).</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> Повний французький/італійський хорус трьох язичків (сухий центральний язичок + симетричні підвищений і знижений детюновані язички).</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> Фіксує глибину детюну на 42 центах для максимального ансамблевого биття та хитання вуличного кафе.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Від ньюфаундлендських рибальських мелодій до багетів:</strong> Один із творців програми розжився акордеоном, щоб додати його до кількох пісень під час гри у своєму гурті. Незважаючи на те, що він був найгіршим акордеоністом у своєму місті, людям звук подобався. Його акордеон мав два язички, злегка детюновані, що давало круте відчуття «французького кафе». Заохочений незаробленим позитивним підкріпленням від аудиторії щодо своєї акордеонної гри, він купив кращий інструмент, але в ньому був лише один язичок. Круто для ньюфаундлендських рибальських мелодій, але багетів не викликало.<br /><br />
+										Знайомтеся: <strong>режим Wide Musette!</strong> Додає рівно стільки тремтіння до тону одноязичкового акордеона, щоб ви могли зневажливо хмикнути й кинути своєму бас-гітаристу: <em>«так НЕ вимовляється Peugeot...»</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. Діапазон нот, спліти клавіатури та нижній док сценічної клавіатури</h3>
+									<span class="image fit"><img src="screenshots/uk/note_range_learn.png" alt="Редактор-піаніно для вивчення діапазону нот" /><span class="img-caption">Note Range Learn: налаштуйте діапазон і спліти клавіатури за один прохід.</span></span>
+									<p>Клацніть кнопку <code>КЛАВІША</code> (або показання діапазону нот, напр. <code>C-1 - G9 (Full)</code>) на будь-якому каналі, щоб відкрити немодальну 128-клавішну виноску <strong>діапазону піаніно</strong>, що охоплює всі <strong>4 шари ланцюжка (сокети 1&ndash;4)</strong> з реалістично пропорційними акустичними клавішами піаніно. Щойно виноска відкривається, <strong>MIDI Learn автоматично стає на озброєння</strong>:</p>
+									<ul>
+										<li><strong>Зіграйте дві клавіші на своєму контролері:</strong> Перша нота, яку ви вдарите, встановлює і низ, і верх на цю одну клавішу; друга нота, яку ви вдарите, розширює зону між вашою найнижчою та найвищою зіграними клавішами.</li>
+										<li><strong>Або перетягніть мишею:</strong> Клацніть і перетягніть клавіатуру піаніно будь-якого шару (або скористайтеся нижнім доком сценічної клавіатури), щоб встановити спліт візуально.</li>
+										<li><strong>Мінімізований нижній док сценічної клавіатури:</strong> Пристиковує повний 128-клавішний (<code>C-1&ndash;G9</code>) живий MIDI-монітор і клавіатуру прослуховування внизу консолі, повний з лівим модуляційним колодязем (живі індикатори <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel і <code>SUS</code> Sustain), інтерактивними стрічками діапазону шарів <code>L1&ndash;L4</code> з ручками перетягування та кнопками <code>ЗВ’ЯЗАТИ</code>/<code>ПОВН.</code>, синхронізованими двонаправлено з виноскою діапазону нот, і інвертованими <code>C1&ndash;B1</code> <strong>P-KEYS</strong>, коли на каналі органу Doo-B активні пресетні клавіші.</li>
+										<li>Клацніть <strong><code>ЗАВЕРШ.</code></strong>, щоб зафіксувати, або <strong><code>СКИНУТИ</code></strong>, щоб відновити повний діапазон <code>C-1</code> до <code>G9</code> (MIDI-ноти 0 до 127).</li>
+										<li><strong>Смуга транспозиції:</strong> Під чотирма сокетами та сама виноска несе загальноканальний повзунок <code>ТРАНСПОЗИЦІЯ</code> (-48 до +48 півтонів) з кнопками швидкого вибору <code>-12 / -1 / 0 / +1 / +12</code> і живим показанням. Це те саме налаштування, що й контроль Transpose у діалозі <code>ЕФЕКТИ MIDI</code>, тому обидва залишаються синхронізованими.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Франкенспліт із 4 зон на 88 клавіш:</strong> У вас на сцені одна 88-клавішна клавіатура, і аранжування вимагає синт-басу в нижній октаві, акордів Rhodes посередині, brass-ударів у верхній середині та однієї високої C#7, яка запускає семпл гонга. Замість розумової арифметики, щоб пам’ятати, чи середнє C - це MIDI-нота 60 чи 48, клацніть кнопку діапазону нот на кожному каналі, вдарьте найнижчу та найвищу клавішу цієї зони на своїй фізичній клавіатурі й натисніть <code>ЗАВЕРШ.</code>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. Призначення CC та інверсні регістри B3</h3>
+									<span class="image right"><img src="screenshots/uk/cc_assignment_manager.png" alt="Менеджер призначень CC" /><span class="img-caption">CC Assignment Manager: 78 шаблонів для кожної педалі, ручки й фейдера.</span></span>
+									<p>Клацніть кнопку <code>CC</code> на будь-якому каналі (або довго утримуйте його контролі FOH/IEM/Mute), щоб відкрити <strong>Менеджер призначень CC</strong>. Типово Fanfare навмисно відфільтровує неназначені MIDI CC (крім <strong>CC 1 Mod Wheel</strong> і <strong>CC 64 Sustain</strong>), щоб випадковий дотик до ручки контролера не розстроїв ваш синтезатор посеред соло. Дозволені лише CC 1, CC 64 і ті CC, які ви призначили або пропускаєте.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Можливість</th>
+													<th>Як це працює</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Профіль контролера (<code>Profile</code> / <code>Редагув...</code> або <code>Ріг &rarr; Профіль контролера...</code>)</strong></td>
+													<td>Визначте CC ручок, повзунків і кнопок вашої фізичної клавіатури <em>один раз</em> (зберігається глобально в <code>%APPDATA%\\Fanfare\\controller_profile.json</code>, попередньо заповнений типовими значеннями Yamaha CK88). Клацніть <code>Редагув...</code>, щоб налаштувати свою апаратну карту, або клацніть <code>Profile</code> у вікні CC будь-якого каналу, щоб в один клік проштовхнути стандартні прохідні CC вашого контролера.</td>
+												</tr>
+												<tr>
+													<td><strong>CC фейдера каналу та м’юту</strong></td>
+													<td>Прив’яжіть апаратні повзунки або кнопки безпосередньо до перемикачів <code>FOH CC</code>, <code>IEM CC</code> або <code>М’ЮТ</code> цього каналу, плюс перевизначте <code>MIDI Ch</code> каналу (<code>Для всіх</code>, <code>Омні</code>, <code>Немає (лише в маршруті)</code> або <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Смуга VST Window <code>&gt; CC</code> &amp; <code>Пропустити CC</code></strong></td>
+													<td>Кожне вікно прийнятого плагіна VST3/AU включає вузьку згортану смугу <code>&gt; CC</code> зверху (починається згорнутою до 16 пкс). Розгорніть її, щоб перемкнути <strong><code>Пропустити CC</code></strong>, дозволяючи плагіну тимчасово отримувати всі вхідні CC (0&ndash;127) для власного внутрішнього MIDI Learn, або клацніть <strong><code>Карта CC</code></strong>, щоб перейти прямо до діалогу призначень CC цього каналу. <code>Пропустити CC</code> автоматично перемикається назад і відновлює ваш CC-фільтр, коли ви закриваєте вікно плагіна.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="Смуга VST Window Pass All CC з HALion 7 Learn CC" /><span class="img-caption">Pass All CC: пропустіть усі контролери до плагіна для його власного MIDI Learn.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong>Вивчення <code>ШВИДКО</code></strong></td>
+													<td>Найшвидший спосіб призначити будь-що на льоту: клацніть <code>ШВИДКО</code>, покрутіть ручку у вікні вашого VST-плагіна і порухайте фейдер на своїй MIDI-клавіатурі (у будь-якому порядку). Fanfare прив’яже їх автоматично.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ІНВ.</code> (інверсія напрямку)</strong></td>
+													<td>Змінює полярність CC на протилежну, так що витягування фізичного повзунка <em>донизу до себе</em> збільшує параметр від <code>Min</code> до <code>Макс</code>, а штовхання його <em>вгору від себе</em> зменшує.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ПЕР.</code> (фіксований режим перемикача)</strong></td>
+													<td>Перетворює миттєвий ножний перемикач або барабанний пад на фіксований перемикач: натисніть один раз, щоб перемкнути параметр на <code>Макс</code>, натисніть знову, щоб повернути до <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Дозволяє CC проходити прямо в плагін (і за потреби переназначає його номер). Клацання <code>Profile</code> застосовує всі прохідні CC, визначені у вашому глобальному профілі контролера (такі як Mod Wheel, Expression, Sustain, Sostenuto і Soft Pedal), в один клік.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Призначає одну CC-кнопку для чергування, який із двох завантажених плагінів на каналі отримує MIDI-ноти, водночас тримаючи обидва «в теплі», щоб утримувані ноти згасали природно, не обрізаючись.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI-вхід на канал і <code>Приймати педаль (CC64) з будь-якої клавіатури</code></strong></td>
+													<td>Відкрийте шухляду <strong>Налаштування каналу</strong> каналу (<code>...</code> &rarr; <code>Налаштування каналу</code>), щоб обрати, чи канал слухає <code>Усі MIDI-входи</code>, чи лише конкретні клавіатури. Типово сустейн (CC 64) йде за призначеною(и) клавіатурою(ами) каналу, тому педалювання піаніно на нижній клавіатурі не розмаже синт-лід на верхній. Відмітьте <strong><code>Приймати педаль (CC64) з будь-якої клавіатури</code></strong> на паді або струнному каналі верхньої клавіатури, якщо ви підключаєте лише одну педаль сустейну до нижньої клавіатури й хочете, щоб вона тримала ноти й на верхній (ноти залишаються суворо ізольованими за клавіатурами). Коли кілька педалей сустейну живлять один канал, Fanfare об’єднує їх через OR, тому відпускання однієї педалі ніколи не скидає акорд, який тримає інша.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Витягування всіх регістрів (буквально):</strong> Навіщо існує кнопка <strong><code>ІНВ.</code> (інверсія)</strong>? Через регістри Hammond B3.<br /><br />
+										На стандартному MIDI-контролері штовхання повзунка <em>від себе</em> надсилає <code>127</code> (максимум), а витягування <em>до себе</em> надсилає <code>0</code> (мінімум). На справжньому органі Hammond регістри працюють точно навпаки: штовхання їх всередину (від себе) - це <code>0</code> (тиша), а <strong>витягування назовні до себе</strong> змушує орган ревіти на <code>8</code> (повна гучність). Звідси й вираз <em>«витягувати всі регістри».</em><br /><br />
+										Якщо ви призначите свої 9 MIDI-повзунків на B3-плагін без <code>ІНВ.</code>, ваша м’язова пам’ять буде повністю навпаки всю ніч: ви тягнутимете повзунки до себе для великого госпел-хоруса, а орган зникне в нікуди. Клацніть <strong><code>ІНВ.</code></strong> на своїх 9 призначеннях регістрів, і витягування фізичних повзунків донизу до себе витягуватиме віртуальні регістри назовні, як Лоуренс Гаммонд і задумав у 1935 році.<br /><br />
+										<strong>Бонусний випадок (ножний перемикач швидкості Leslie):</strong> Маєте миттєвий ножний перемикач або кнопку контролера, яка надсилає лише <code>127</code>, поки ваша нога активно тримає її натиснутою? Увімкніть <strong><code>ПЕР.</code></strong> на своєму призначенні Leslie Fast/Slow, щоб одне натискання перемикача фіксувало ротор у Fast, а повторне натискання повертало його в Slow.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI-ефекти: транспозиція, арпеджіатор і гармонізер</h3>
+									<span class="image right"><img src="screenshots/uk/midi_effects_panel.png" alt="Панель MIDI-ефектів" /><span class="img-caption">MIDI Effects: транспонування, арпеджіатор і Scale Harmony в одній панелі.</span></span>
+									<p>Клацніть <code>MIDI</code> на будь-якому каналі, щоб відкрити його MIDI-процесор реального часу. Усе на цьому екрані відбувається <em>після</em> спліт-фільтра діапазону нот каналу і <em>перед</em> вашими VST-плагінами (або зовнішнім синтезатором MIDI-OUT), що відкриває абсурдну кількість сценічних скорочень:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Модуль</th>
+													<th>Що воно робить і як працює</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Транспозиція (<code>-48</code> до <code>+48 st</code>)</strong></td>
+													<td>Зсуває вхідні ноти в півтонах <em>лише для цього каналу</em>. Оскільки вона працює після спліту діапазону нот, ваші точки спліту на фізичній клавіатурі ніколи не рухаються, коли ви транспонуєте звук на дві октави вгору або в іншу тональність.</td>
+												</tr>
+												<tr>
+													<td><strong>Арпеджіатор (<code>УВІМ / ВИМК</code>)</strong></td>
+													<td>Генератор патернів із синхронізацією темпу з точним <code>BPM</code> (<code>1</code> до <code>999</code> зі стрілками підштовхування <code>+/-</code> з утриманням для повтору), <code>ОКТ+</code> (<code>0..4</code>), <code>ОКТ-</code> (<code>0..4</code>), довжиною стакато/легато <code>ГЕЙТ</code> (<code>0.01..1.0</code>) і чотирма патерн-двигунами: <code>ВГ</code>, <code>ВНИЗ</code>, <code>В/Н</code> (вгору/вниз) і <code>ВИП.</code> (випадковий).</td>
+												</tr>
+												<tr>
+													<td><strong>Октавер (<code>ОКТАВИ ВГОРУ / ВНИЗ</code>)</strong></td>
+													<td>Накладає до 3 октав вище і 3 октави нижче кожної ноти, яку ви граєте. Використовує відстеження нот із підрахунком посилань, тому якщо ваша рука грає ноту, яку октавер уже тримає, відпускання однієї клавіші не передчасно задушить іншу.</td>
+												</tr>
+												<tr>
+													<td><strong>Гармонія гами та тригер акордів</strong></td>
+													<td>Клацніть <strong><code>CHORD MAP...</code></strong>, щоб відкрити інтерактивний візуальний гармонізер на 4 октави та редактор тригерів акордів. Оберіть <strong>Гармонія гами</strong> (автоматичні діатонічні терції/квінти/сексти/октави в будь-якій тональності та ладі), <strong>власний тригер акордів</strong> (призначте будь-яку окрему клавішу будь-якому багатоголосому voicing через живий <strong>запис із клавіатури</strong>, швидке заповнення тризвуками/септакордами або імпорт сторонніх пресетних файлів <strong>Ripchord <code>.rpc</code></strong>), або вбудовані сценічні пресети <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> і <code>PLAY IN C SPLIT</code>. Відстеження голосів із підрахунком посилань гарантує нуль застрялих нот навіть на перекривних тригерах.</td>
+												</tr>
+												<tr>
+													<td><strong><code>МАРШРУТ ГАРМОНІЇ</code></strong></td>
+													<td>Надсилає згенеровані ноти гармонії/октави через консоль в <em>інший</em> канал, водночас тримаючи зіграну вами основну ноту на поточному каналі.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок 1 &middot; Транспозиція</span><br />
+										<strong>Граємо всі пісні в C («Народна тональність!»):</strong> Слухайте, ніхто не став гастролюючим клавішником через любов до читання п’яти бемолів у D-flat major о 00:45 ранку, або через те, що співак прокинувся з хрипким горлом і хоче опустити «Valerie» на півтон униз у E-flat.<br /><br />
+										З поканальною <strong>транспозицією</strong> ви можете налаштувати кожну окрему пісню у своєму сет-листі так, щоб усю ніч грати в <strong>C Major (народна тональність!)</strong>. Пісня в E-flat? Встановіть транспозицію на <code>+3 st</code> і гатите по білих клавішах. Пісня в B? Встановіть <code>-1 st</code>. Публіці все одно! (Хоча бас-гітарист, який стежить за вашими руками, щоб знати наступний акорд, остаточно злетить з котушок.)<br /><br />
+										<strong>Бонус розділеної клавіатури:</strong> Коли ви ріже 88-клавішну клавіатуру на чотири малі зони, ваша верхня права духова секція опиняється в пікколо-регістрі, де труби звучать як розлючені комарі. Опустіть транспозицію того каналу до <code>-24 st</code> (дві октави вниз), і гра у верхній октаві вашої клавіатури запускає багатий, груди, що трясе, баритон і тенор brass саме в їхній солодкій точці.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок 2 &middot; Арпеджіатор</span><br />
+										<strong>«Hungry Like the Wolf» і однопальцеві синт-бульбашки 80-х:</strong> Спроба вручну зіграти невблаганну перколяцію шістнадцятих Ніка Роудза на Roland Jupiter-8 у «Hungry Like the Wolf» чотири хвилини поспіль, водночас влучаючи в brass-удари приспіву та синт-струнні, - це рецепт карпального тунелю.<br /><br />
+										Натомість ізолюйте одну нижню клавішу на своїй клавіатурі (скажімо, <code>C2</code>) як окрему зону каналу, увімкніть <strong>арпеджіатор</strong> <code>УВІМ</code>, накрутіть <code>BPM</code> до <code>127.0</code>, встановіть патерн на <code>ВИП.</code> (або <code>В/Н</code>) з <code>ОКТ+: 2</code> і тісним, стрибучим <code>ГЕЙТ</code> близько <code>0.35</code>. Утримуйте один палець у нижньому кутку (або натискайте педаль сустейну), і класична синт-бульбашка Rio 1982 року фіксується на всю ніч, поки обидві ваші руки вільні для решти аранжування. Той самий трюк працює для «Baba O'Riley», «Save a Prayer», синт-підкладок Stranger Things або перетворення статичного струнного паду на ритмічний диско-чоп.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок 3 &middot; Октавер і гармонізер</span><br />
+										<strong>Монстровий 3-октавний brass і «Africa» однією рукою:</strong> Потрібен масивний brass-удар Earth, Wind &amp; Fire 1970-х або 6-октавний кінематографічний октавний удар піаніно, але ваша ліва рука зайнята синт-басом? Увімкніть <strong>Октавер</strong> <code>УВІМ</code> з <code>ОКТАВИ ВГОРУ: 1</code> і <code>ОКТАВИ ВНИЗ: 1</code>. Кожна одноголосна brass-лінія, яку ви граєте двома пальцями, автоматично вистрілює одразу в трьох октавах.<br /><br />
+										Для «Africa» Toto увімкніть <code>AFRICA: PART 1</code> (або <code>PLAY IN C SPLIT</code>), встановіть <strong>Маршрут гармонії</strong> так, щоб голоси гармонії живили ваш канал Marimba/Brass на каналі 4, поки ваш головний синт грає лід на каналі 3, і встановіть MIDI-канал каналу 4 (у вікні <code>CC</code>) на <code>Немає (лише в маршруті)</code>. Раптом ви звучите як четверо сесійних музикантів 1982 року однією правою рукою.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. Семплер One-Shot і Loop на 8 падів</h3>
+									<span class="image left"><img src="screenshots/uk/sampler_splice_editor.png" alt="Семплер на 8 падів і редактор сплайсингу хвиль" /><span class="img-caption">Splice Editor: наріжте семпл і розподіліть фрагменти по 8 педах.</span></span>
+									<p>Кожен канал включає вбудований <strong>програвач семплів на 8 падів</strong> (клацніть <code>SMP</code> на каналі). Вам не треба завантажувати 900 МБ екземпляр Kontakt лише щоб запустити звуковий ефект або барабанний брейк:</p>
+									<ul>
+										<li><strong>Перетягніть аудіо на пади або прямо на сценічну клавіатуру:</strong> Киньте файли <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> або <code>.mp3</code> на пади 1&ndash;8, або перетягніть значок паду (<code>P1&ndash;P8</code>) - чи зовнішній аудіофайл прямо з Explorer/Finder - донизу на будь-яку клавішу нижнього <strong>доку сценічної клавіатури</strong>, щоб на місці призначити його тригерну клавішу та основну ноту (утримуйте <strong><code>Shift</code></strong> під час кидання, щоб розширити діапазон клавіш паду).</li>
+										<li><strong>Перетягувані ручки падів на клавішах:</strong> Кожен призначений пад семплера показує індикатор <code>P1&ndash;P8</code> прямо на сценічній клавіатурі з видимими <strong>ручками зміни розміру ліворуч/праворуч</strong>, щоб розтягувати або звужувати його діапазон клавіш, і <strong>центральним тілом перетягування</strong>, щоб перемістити пад на іншу клавішу, не виходячи з вигляду клавіатури. Активні пади семплера автоматично обходять нотні гейти спліт-шарів на своїх призначених клавішах.</li>
+										<li><strong>Чисті контролі карти клавіш:</strong> Кожен пад має власну ручку <code>Гучність</code>, прив’язку MIDI CC для гучності паду, перемикач режиму <code>1-РАЗ / ПЕТЛЯ</code>, зміщення <code>ВИСОТА</code> (&plusmn;24 півтони), основну ноту <code>ТОНІКА</code>, редаговані поля нот <code>НЧ</code> &ndash; <code>ВЧ</code> і кнопку скидання діапазону <code>ПОВН.</code> в один клік (синхронізовану наживо зі сценічною клавіатурою).</li>
+										<li><strong>MIDI Learn в один клік (<code>L</code>):</strong> Клацніть <code>L</code> на будь-якому паді й вдарьте клавішу на своєму контролері, щоб призначити цей семпл на одну клавішу (або вдарьте дві клавіші, щоб розтягнути його за висотою на діапазон).</li>
+										<li><strong>Редактор сплайсингу хвилі (внизу):</strong> Клацніть будь-який рядок паду, щоб переглянути його аудіохвилю, і перетягніть ручки початку/кінця, щоб обрізати мертве повітря з переду або заду семплу.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>«Beds Are Burning» Midnight Oil:</strong> Ви в кавер-гурті. Ви граєте «Beds Are Burning» Midnight Oil. Гурт довіряє вам і вашому примхливому відчуттю ритму зіграти масивні перкусійні брейки на вході в приспів 1 і приспів 2.<br /><br />
+										Семплуйте запис, киньте WAV у пади, скористайтеся ручками редактора сплайсингу хвилі внизу, щоб ізолювати кожен окремий удар барабанів прямо на транзиєнті, клацніть <code>L</code>, щоб призначити їх на сусідні клавіші вашої клавіатури, - і ви будете як бог.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): вбудований 16-голосний аналоговий і хвильовий синтезатор</h3>
+									<span class="image fit"><img src="screenshots/uk/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) - 16-голосний поліфонічний аналоговий і хвильовий синтезатор із 96 пресетами" /><span class="img-caption">Hairspray: аналогові осцилятори та хвильові таблиці, 96 готових пресетів.</span></span>
+									<p>Кожен канал у Fanfare включає вбудований синтезатор без залежностей із 16 голосами аналогового + хвильового синтезу: <strong>Hairspray</strong> (раніше з кодовою назвою <code>BLEEP-216</code>). Клацніть кнопку <strong><code>SYN</code></strong> на будь-якому каналі (або відкрийте меню каналу <strong><code>...</code></strong> &rarr; <strong><code>Hairspray synth...</code></strong>), щоб відкрити перероблену компактну синт-консоль із шліфованого металу <strong><code>PERFORM</code> / <code>РЕД.</code></strong>, що відповідає апаратним контролам Quadra. Оскільки Hairspray працює нативно всередині аудіодвигуна реального часу з нульовими сторонніми DLL, він завантажується миттєво, ніколи не завалює перевірку ліцензії на сцені і зберігає повний стан патча всередині ваших файлів пісні (<code>.json</code>), сцени та каналу (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Подвійні PolyBLEP DCO + панорама на осцилятор + хвильовий двигун на 20 банках по 64 кадри:</strong> Обидва <code>OSC 1</code> і <code>OSC 2</code> пропонують класичні обмежені за смугою аналогові форми (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) поряд із <strong>20 міпмепованими хвильовими банками по 64 кадри</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>РЕЗО</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) з 7 безпечними за Найквістом міп-рівнями. Кожен осцилятор має власні <strong>повзунок рівня та ручку панорами</strong>, плюс <code>PWM / MORPH</code>, що пробігає всі 64 кадри через <code>РУЧ</code>, <code>LFO</code> або <code>ОГА</code>, зміщення осцилятора 2 у півтонах (<code>&plusmn;24 st</code>), тонкий детюн (<code>&plusmn;50 ct</code>), суб-осцилятор (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) і шум.</li>
+										<li><strong>Фільтр високих частот у стилі Juno, SVF-фільтр 12/24 dB і подвійні огинаючі:</strong> Повзунок пре-фільтрного <code>HPF</code> живить резонансний фільтр низьких частот із зворотним зв’язком без затримки (<code>VCF</code>), що перемикається між теплими схилами <code>12 dB</code> і крутими <code>24 dB</code>, нормальною/інвертованою полярністю огинаючої (<code>+</code> / <code>-</code>), виділеною фільтровою ADSR (<code>FENV</code>) або спільною амплітудною ADSR (<code>AENV</code>), інтерактивним графіком огинаючої (суцільна = активна, пунктирна = інша огинаюча), вертикальними фейдерами ADSR з галочками, відстеженням клавіатури (<code>КЛАВ</code>) і чутливістю до швидкості (<code>ШВИДКІСТЬ</code>).</li>
+										<li><strong>Призначення голосів, портаменто, унісон-стек, аналоговий дрифт і пульсуючий LFO:</strong> Перемикайтеся між 16-голосним <code>ПОЛІ</code>, режимами перезапуску <code>МОНО</code> або однотригерним <code>ЛЕГАТО</code> (legato); увімкніть glide/portamento і до <strong>6-голосного стерео унісон-стека</strong> (<code>ВИМК</code>, <code>2</code>, <code>4</code>, <code>6</code>) з регульованим <code>ДЕТЮН</code> і аналоговим <code>ДРИФТ</code> компонентів на голос; формуйте модуляцію живим пульсуючим <strong>LFO</strong> (<code>TRI</code>, <code>SQR</code>, <code>S&amp;H</code>, <code>SIN</code>, синхронізація <code>ВІЛЬН</code>/<code>КЛАВІША</code>).</li>
+										<li><strong>BBD хорус, стерео затримка, танк LushReverb і 3-смуговий EQ <code>RTA POST</code>:</strong> Секція сценічних FX на вкладках, що містить класичний відровий <strong>ХОРУС</strong> (<code>ВИМК</code>, <code>I</code>, <code>II</code>, <code>I+II</code> і <code>ВЛАС</code>), стерео <strong>ЗАТРИМКА</strong> (<code>ЧАС</code>, <code>FDBK</code>, <code>ЗАГАС.</code>, <code>МІКС</code>) і 3-режимний вісімковий танк <strong>LushReverb</strong> (<code>КІМНАТА</code>, <code>ЗАЛА</code>, <code>ПЛАСТИНА</code>), у парі з перетягуваним <strong>3-смуговим EQ Quadra з живим FFT-аналізатором <code>RTA POST</code></strong>.</li>
+										<li><strong>96 вбудованих сценічних пресетів + банк користувацьких пресетів (<code>synth-presets/</code>):</strong> Постачається з <strong>96 сценічно готовими пресетами</strong> у 8 категоріях - включно з <strong>хвильовими та гібридними</strong> (<em>PPG Ice Sweeper</em>, <em>West-Coast Rubber Bass</em>, <em>Hard Sync Solo</em>, <em>Clavinet Funk</em>, <em>Gamelan Pluck</em>, <em>FM Prog Bell Lead</em>, <em>Resonant Acid Formant</em>, <em>Hollow Clarinet Lead</em>, <em>Drawbar &amp; Strings</em>, <em>Super-Saw Anthem</em>, <em>Sub Grit Mono</em>), <strong>іконами 80-х</strong>, <strong>класикою 90-х</strong>, <strong>спадщиною Juno</strong>, <strong>Пади та струнні</strong>, <strong>лідами та соло</strong>, <strong>басами</strong> і <strong>Arp, клавішами та плаками</strong>. Клацніть <strong><code>ПОРІВН.</code></strong>, щоб A/B порівняти свої налаштування зі збереженим патчем, <strong><code>ЗБЕР.</code></strong>, щоб записати власні пресети <code>.json</code> у <code>synth-presets/</code>, або <strong><code>КЛАВІШІ</code></strong>, щоб відкрити вбудовану 2-октавну екранну клавіатуру + смуги Pitch/Mod.</li>
+										<li><strong>MIDI Learn правим кліком і точний ввід:</strong> Утримуйте <code>Shift</code> під час перетягування будь-якого повзунка або ручки для точності <strong><code>ТОНКЕ 10x</code></strong>, або клацніть правою кнопкою будь-який параметр, щоб ввести точне значення або прив’язати фізичний MIDI CC контролер на місці.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Миттєвий кавер-сет 80-х із нульовим часом завантаження плагінів:</strong> Хтось викрикує <em>Jump</em>, <em>The Final Countdown</em> або <em>Take On Me</em> як імпровізацію в кінці сету 3. Замість очікування, поки 4 ГБ семплової бібліотеки потечуть з диска, клацніть <code>SYN</code> на порожньому каналі, оберіть <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> або <strong><code>004 Final Countdown</code></strong> у LCD-браузері патчів і грайте негайно з нульовим роздуттям RAM і відгуком підмілісекунди.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): вбудований FM-синтезатор 6-Op / 4-Op і клавішний ріг 1984</h3>
+									<span class="image fit"><img src="screenshots/uk/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) - 32-голосний FM-синтезатор із 5 апаратними режимами, 558 вінтажними пресетами та маршрутизацією алгоритмів" /><span class="img-caption">Poloshirt FM: 32-голосний FM із 5 апаратними режимами та 558 вінтажними пресетами.</span></span>
+									<p>Поряд із <strong>Hairspray</strong> кожен слот каналу в Fanfare включає <strong>Poloshirt FM</strong> (раніше з кодовою назвою <code>CoplanDX</code>; клацніть <strong><code>DX</code></strong> на каналі або оберіть <strong><code>Poloshirt FM (Built-in)</code></strong> з будь-якого з 4 слотів ланцюжка <code>1</code>&ndash;<code>4</code>). Перероблений інтерфейс <strong><code>ГРАТИ</code> / <code>РЕД.</code></strong> дає вам швидкий сценічний перегляд із категоріями, пошуком і <strong>8 живими сценічними макросами</strong> поряд із глибоким редактором операторів (візуальні смуги операторів із перетягуваними смугами рівня, перетягуваними огинаючими та клікабельною діаграмою алгоритму). Разом <strong>Hairspray</strong> і <strong>Poloshirt FM</strong> утворюють нативний <strong>клавішний ріг 1984</strong> без VST (Juno-106 + DX7/TX81Z/DX100) прямо всередині виконуваного файлу:</p>
+									<ul>
+										<li><strong>П’ять вибіркових апаратних топологій Yamaha FM:</strong> Перемикайтеся на льоту між <strong><code>DX7 (6 OP)</code></strong> (класична 6-операторна, 32-алгоритмова фазова модуляція на ядрі Google <code>msfa</code>), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4-операторна, 8 алгоритмів), <strong><code>TX81Z (4 OP)</code></strong> (13 алгоритмів + 8 мультихвильових форм <code>W1</code>&ndash;<code>W8</code> на оператор), <strong><code>DUAL 2x4 OP</code></strong> і шаровими режимами <strong><code>DUAL 2x6 OP</code></strong>.</li>
+										<li><strong>558 категоризованих вінтажних фабричних пресетів + теги походження:</strong> Постачається з <strong>558 автентичними фабричними голосами</strong> з оригінальних ROM-банків <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> і <strong>TX81Z</strong>, організованими в 11 музичних категорій (<em>Піаніно та клавіші</em>, <em>Органи</em>, <em>Дзвоники та малети</em>, <em>Струнні та пади</em>, <em>Брасс і духові</em>, <em>Синт-ліди</em>, <em>Бас</em>, <em>Гітари та плаки</em>, <em>Голоси та хор</em>, <em>Барабани та перкусія</em> і <em>SFX і атмосфери</em>). Кожен пресет показує значок апаратного походження (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) і завантажується з налаштуваннями BBD хорусу, стерео затримки та LushReverb, підігнаними під категорію.</li>
+										<li><strong>Повні картки операторів, діаграма алгоритму, глобальні LFO/PEG і імпорт SysEx:</strong> Редагуйте швидкості огинаючих <code>OP1</code>&ndash;<code>OP6</code> (<code>R1</code>&ndash;<code>R4</code>) і рівні (<code>L1</code>&ndash;<code>L4</code>), вихідний рівень (<code>OL</code>), грубе/тонке/детюн налаштування, режим фіксованої частоти (<code>Fix</code>) і хвильові форми TX81Z (<code>W1</code>&ndash;<code>W8</code>); крокуйте алгоритмами <code>1</code>&ndash;<code>32</code> з живою візуальною діаграмою маршрутизації несуча/модулятор; крутіть глобальний зворотний зв’язок (<code>FB</code>), LFO і огинаючу висоти тону (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); клацніть <strong><code>Syx</code></strong>, щоб імпортувати будь-який вінтажний дамп картриджа на 32 голоси <code>.syx</code>; або клацніть <strong><code>ЗБЕР.</code></strong>, щоб зберегти власні патчі <code>.json</code> у <code>fm-presets/</code>.</li>
+										<li><strong>Штабелювання 4-слотового мультисинт-ланцюжка та 11 гібридних каналів &ldquo;ріг 1984&rdquo; (<code>strips/</code>):</strong> Кожен канал має 4 слоти інструментального ланцюжка (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) з незалежними діапазонами клавіш, рівнями та м’ютами. Ви можете штабелювати <strong>CoplanDX</strong> у слот 1 і <strong>BLEEP-216</strong> у слот 2 на тому самому каналі - або відкрити ліву бічну панель <strong>Канали</strong>, щоб завантажити будь-яку з <strong>11 включених двохдвигунових комбінацій <code>.orstrip</code></strong> (<em>01 FM Bell &amp; Flute Pad</em>, <em>02 FM Marimba &amp; Dream Pad</em>, <em>03 Space Vibe &amp; Shimmer Pad</em>, <em>04 Glocken &amp; Enya Chime</em>, <em>05 Brite Celeste &amp; Juno Warmth</em>, <em>06 Tubular Bells &amp; Cathedral</em>, <em>07 Metalimba &amp; PWM Air</em>, <em>08 Great Vibes &amp; Twin Peaks</em>, <em>09 Xylophone &amp; Hollow Pad</em>, <em>10 Space Chime &amp; Nostalgia Flute</em> і <em>flute+fmxylo</em>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із життя</span><br />
+										<strong>Класичний шар 1984 (FM-малет-атака + теплий аналоговий пад-хвіст):</strong> У 1984 році студійні та гастролюючі клавішники з’єднували Yamaha DX7 через MIDI з Roland Juno-106 або Jupiter-8, бо FM-синтез влучає в скляні, перкусійні транзиєнти дзвоників і маримби, тоді як аналогові DCO + BBD хорус володіють теплим, дихаючим сустейном.<br /><br />
+										Завантажте <strong><code>01 FM Bell &amp; Flute Pad</code></strong> або <strong><code>04 Glocken &amp; Enya Chime</code></strong> з бічної панелі <strong>Канали</strong> на один канал: кожна нота запускає чіткий малет-дзвін DX7/TX81Z на атаці, який безшовно тане у пишний флейтовий або PWM пад BLEEP-216, керований одним фейдером, однією кнопкою м’юту та нулем зовнішніх VST.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: вбудований орган на 91 тонколесі та подвійний Leslie 122 / 147 / 760</h3>
+									<p>Кожен слот ланцюга канальної смуги може завантажити <strong>Fanfare B3 Organ</strong> (оберіть <strong><code>Fanfare B3 Organ (Built-in)</code></strong> у будь-якому слоті смуги або відкрийте його з меню смуги <strong><code>...</code></strong>). У фотореалістичній <strong>консолі з текстурою горіхового дерева та шліфованої бронзи</strong> він моделює повний сигнальний ланцюжок від тонколеса до кімнати без жодного зовнішнього плагіна:</p>
+									<ul>
+										<li><strong>Генератор на 91 тонколесі та гармонійна перкусія:</strong> Автентичні синхронні передатні відношення шестерень із хвильовими формами релуктивності магнітних полюсних наконечників, 12-бінове мікровібрування вала, рознесення паладієвих контактів 9 шин для клацання клавіш, перехресні перешкоди відсіку генератора (<code>LEAK</code>) та класична післясканерна гармонійна перкусія з одинарним тригером (<code>Perc ON</code>, <code>М’яко</code>, <code>Швидке гас.</code>, <code>3-ГАРМОНІКА</code> з автоматичним скасуванням <code>1'</code>).</li>
+										<li><strong>Вібрато / хорус LC-сканера:</strong> 8-каскадна дисперсивна все-пропускна драбинка з насиченням індукторних осердь (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>), що керується прапорцями або поворотним регулятором Scanner, плюс повзунок глибини <strong><code>ХИТАННЯ V/C</code></strong> (за замовчуванням <strong><code>C1</code></strong> і <code>0.22</code> хитання у фабричному пресеті <strong><code>vibe coda</code></strong> <code>888046666</code>).</li>
+										<li><strong>Ламповий передпідсилювач AO-28 та експресія Swell:</strong> 4x-передискретизований асиметричний тріод + двотактний 6550 + насичення осердя трансформатора з керованими сигналом пульсаціями B+ 120 Гц і каліброваними значеннями «на 12 годин» за замовчуванням для <code>ДРАЙВ</code>, <code>ТОН</code>, <code>Клік</code>, <code>LEAK</code>, <code>Гучність</code> і <code>ЕКСПР.</code> (CC 11).</li>
+										<li><strong>Подвійний асинхронний Leslie 122 / 147 / 760 та відкриті/закриті корпуси:</strong> Керування великим чорним клавішним перемикачем <strong><code>ПОВІЛ. / ШВИД.</code></strong> плюс окремий тумблер <strong><code>Гальмо</code></strong> (також керований колесом модуляції CC 1 і опційним перемикачем сустейну <code>CC64</code>). Обирайте між трьома різними моделями обертових корпусів - <strong><code>122</code></strong> (тепле лампове цвітіння 6550 та м’яке березове дерево), <strong><code>147</code></strong> (соковитий рок/госпел ріг, за замовчуванням) і <strong><code>760</code></strong> (швидконаростаюча твердотільна сценічна проекція) - і перемикайтеся між <strong><code>ЗАКРИТО</code></strong> (дворежимна внутрішня дерев’яна порожнина стоячих хвиль і відбиття від жалюзі) та <strong><code>ВІДКРИТИ</code></strong> (вентильована задня камера, гребінчастий фільтр задньої хвилі, ширша дисперсія та зв’язок із дерев’яною кімнатою), разом із <strong><code>РОЗКИД</code></strong>, <strong><code>ТЕПЛО</code></strong>, <strong><code>ХОРУС</code></strong> і <strong><code>КІМНАТА</code></strong>.</li>
+										<li><strong>Інвертовані клавіші реєстрації за запитом (<code>P-KEYS</code> + <code>ЗАП.</code>):</strong> За замовчуванням вимкнені, щоб гравці на 73/88 клавішах ніколи не зачіпали їх випадково. Увімкніть <strong><code>P-KEYS</code></strong> у заголовку B3, щоб перетворити нижню октаву (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) на класичні фіксовані клавіші реєстрації Hammond зі зворотним кольором (<code>C1</code> = скасувати, <code>C#1&ndash;A#1</code> = 10 програмованих реєстрацій дроубарів, <code>B1</code> = відновити живі дроубари). Запрограмуйте будь-яку клавішу, натиснувши <strong><code>ЗАП.</code></strong> і клавішу реєстрації на вашій MIDI-клавіатурі, або <strong>клацнувши правою кнопкою миші / Shift+клацанням</strong> інвертовану клавішу на екранній мануалі. Усі 12 слотів реєстрації зберігаються безпосередньо всередині кожного пресету B3.</li>
+										<li><strong>Бортові студійні FX, перекалібрована крива тембру та зовнішні VST3-врізки:</strong> Вбудована 10-смугова студійна крива тембру, конволюційна IR <code>Studio Wood Room</code>, 6 ручок FX (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>РЕВЕРБ</code> і 301 мс Ping-Pong <code>ЗАТРИМКА</code>), плюс опційні слоти врізок <code>SAT VST</code> (перед Leslie) і <code>LESLIE VST</code> (замінює рідний Leslie з автоматичним пересиланням колеса модуляції).</li>
+										<li><strong>Вивчення CC апаратних дроубарів та октава <code>+12</code>:</strong> Натисніть випадний список профілю <code>CC</code>, щоб обрати <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> або <strong><code>+ Зв’язати/змінити мапу дроубарів...</code></strong> для збереження іменованих мап апаратних дроубарів з опційною інверсією <code>ІНВ. CC</code>. Має перемикач октави вгору <code>+12</code> і мануал-«водоспад» на 61 клавішу (<code>КЛАВІШІ</code>, за замовчуванням ВИМК).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Electric Piano: Room 73 Rhodes та Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/uk/hotelbar_ep.jpg" alt="Електропіано HotelBar - Room 73 Rhodes і Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: тембри Room 73 Rhodes і Room 200A Wurlitzer.</span></span>
+									<p>Кожен слот ланцюга канальної смуги може завантажити <strong>HotelBar Electric Piano</strong> (оберіть <strong><code>HotelBar E-Piano (Built-in)</code></strong> у будь-якому слоті смуги або відкрийте його з меню смуги <strong><code>...</code></strong>). HotelBar пропонує два фізично змодельованих вінтажних електропіаніно та повний набір FX для педалборду/підсилювача без жодного зовнішнього плагіна:</p>
+									<ul>
+										<li><strong>Room 73 (фізична модель Fender Rhodes):</strong> Моделює фазово вирівняний затиснутий вільний стрижень і зв’язану тональну планку, що живлять <strong>2x-передискретизований 3D магнітний дипольний звукознімач Фарадея</strong>. М’яка гра дає теплу, дзвінко-чисту основну частоту; енергійний натиск жене стрижень повз полюс звукознімача, даючи автентичний гармонійний ряв, у парі з природним затуханням вдареного стрижня, дерев’яним стукотом клавіатури, скляним дзвінким пінгом верхнього регістра та м’якою неопреновою атакою молоточка.</li>
+										<li><strong>Room 200A (фізична модель Wurlitzer 200A):</strong> Моделює електростатичний язичок із непарними гармоніками та гребінчастий звукознімач із керованим швидкістю рявом язичка, солодкістю верхнього регістра завдяки жорсткості язичка вище G4, чітким відпусканням демпфера та тембром двох вбудованих динаміків 4&quot;&times;8&quot;.</li>
+										<li><strong>14 консольних регуляторів із спідницею та бортові вінтажні FX:</strong>
+											<ul>
+												<li><em>Рядок 1 (тон і відчуття):</em> <strong><code>Гучність</code></strong>, <strong><code>ТОН</code></strong>, <strong><code>РЯВ</code></strong> (близькість звукознімача / укус язичка), <strong><code>ДРАЙВ</code></strong> (2x-передискретизоване асиметричне лампове/підсилювачеве перевантаження, яке залишається чистим на м’яких нотах і реве на сильних велоситі та акордах), <strong><code>СПАД</code></strong>, <strong><code>КРИВА ШВИДКОСТІ</code></strong> і <strong><code>ШИРИНА</code></strong> (стереопанорама клавіатури + жива стереосцена Mid/Side від моно до широкого стерео).</li>
+												<li><em>Рядок 2 (вінтажні FX):</em> <strong><code>ЧАСТОТА ТРЕМОЛО</code></strong> та <strong><code>ГЛИБИНА ТРЕМОЛО</code></strong> (оптичне стерео автопан-тремоло для обох Rhodes і Wurli), <strong><code>ФАЗЕР</code></strong> (6-каскадний стерео квадратурний аналоговий фазер), <strong><code>ХОРУС</code></strong> (гладкий безперервний BBD-хорус у стилі Juno), <strong><code>LESLIE</code></strong> (повний двохроторний обертовий динамік Leslie 122: <code>0%</code> вимкнено, <code>1&ndash;49%</code> повільний хорал, <code>50&ndash;100%</code> швидко), <strong><code>ЗАТРИМКА</code></strong> (тепла стрічково-приглушена стерео затримка ping-pong) і <strong><code>КІМНАТА</code></strong> (студійна кімната LushReverb).</li>
+											</ul>
+										</li>
+										<li><strong>12 сценічних фабричних пресетів + користувацькі пресети:</strong> Постачається з <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em> і <em>Wurli Tremolo</em>, плюс миттєве збереження користувацьких пресетів.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4-частинна мультитембральна SF2 / SFZ робоча станція</h3>
+									<p><strong>Quadra</strong> - це вбудована у Fanfare 4-частинна мультитембральна SF2 / SFZ робоча станція апаратного стилю, натхненна класичними гастрольними рейками на кшталт Roland JV/XV і Yamaha MOTIF. Натисніть окрему кнопку смуги <strong><code>QUADRA</code></strong> (або відкрийте <code>Quadra Workstation...</code> з меню <code>...</code> будь-якої смуги), щоб будувати 4-шарові стеки, розділення клавіатури та комбінації духових/струнних/піаніно з перемиканням за велоситі, не завантажуючи жодного стороннього VST.</p>
+									<ul>
+										<li><strong>Дворежимний сценічний інтерфейс (<code>Performance View</code> та <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> Показує чисту 4-секційну апаратну рейку (частини A&ndash;D), кожна з живим осцилографом хвильової форми, теплим підсвіченим аналоговим VU-метром, клікабельною панеллю пресетів, повзунком <code>ГУЧ</code> для кожної частини (повне витягування донизу показує <code>ГУЧН ВИМК</code> і чисто вимикає звук), повзунком <code>TUNE</code> з введенням кліком і головним світлодіодним вимірювачем виходу + осцилографом. Натисніть <code>СКИН. ЗВУК</code> у заголовку, щоб скинути всі 4 частини до чистого стану.</li>
+												<li><strong>Edit View (сітка Quad 2&times;2):</strong> Показує всі 4 частини одночасно у сітці 2&times;2 з графіками огинаючих <code>АТАКА / СПАД / Сустейн / ЗАТУХАННЯ</code>, що перетягуються, фільтром <code>ЗРІЗ</code> / <code>РЕЗО</code>, довшими повзунками налаштування <code>ПІВТОН</code>, <code>ТОНКЕ</code> і <code>OCT</code> з введенням кліком (натисніть числовий індикатор під будь-яким повзунком налаштування, щоб ввести точне значення), кнопкою <code>СКИН.</code> для кожної частини та живими вертикальними піковими вимірювачами прямо біля перемикача живлення кожної частини A&ndash;D, щоб балансувати рівні без перемикання назад у Performance View.</li>
+											</ul>
+										</li>
+										<li><strong>Немодальне вивчення діапазону клавіш і велоситі для кожної частини:</strong> Натисніть <code>L:</code> або <code>H:</code> на будь-якій частині та зіграйте клавішу на вашому MIDI-контролері або нижньому <strong>доці сценічної клавіатури</strong>, щоб одразу задати точки розділення без модальних вікон. Кожна частина також має власну <strong>криву велоситі</strong> (<code>LIN</code>, <code>М’яко</code>, <code>HARD</code>, <code>FIX</code>) і <strong>чутливість до велоситі</strong> (<code>0&ndash;100%</code>).</li>
+										<li><strong>Комерційно безпечна бібліотека звуків у форматі 2-в-1 та уніфікований згрупований вибір:</strong> Під час першого запуску майстер ознайомлення Fanfare дозволяє обрати теку бібліотеки звуків і у фоновому режимі завантажити два безкоштовних комерційно безпечних пакети звуків (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, загалом ~2&nbsp;GB) з <strong>живим індикатором прогресу</strong> прямо в головному рядку стану. Завантажено разом із Chateau Grand, 6-шаровим Salamander C5, jRhodes3d, органами B3/Pipe, струнними/духовими/дерев’яними духовими/литаврами No Budget Orchestra, акордеонами та синт-струнними GeneralUser GS і готовими до підсилювача гітарами/басами. Коли обидва пакети встановлено, меню пресетів Quadra автоматично об’єднує їх у <strong><code>Усі базові звуки (згруповані за типом)</code></strong>, щоб ви могли обирати з обох бібліотек без перемикання банків. Цікавитеся вінтажним залізом? Увімкніть <strong><code>Показати ретро-диски Roland S-Series (експериментально)</code></strong> з меню теки бібліотеки, щоб переглядати архівні дискетні бібліотеки Roland S-330/S-550.</li>
+										<li><strong>Спільні студійні FX та інтерактивний 3-смуговий EQ:</strong> Формуйте всі 4 частини через <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), соковитий <strong>Juno Хорус</strong>, <strong>стереозатримку</strong>, гладкий <strong>РЕВЕРБ</strong> і <strong>3-смуговий EQ з підмітанням частоти</strong> з вузлами кривої, що перетягуються.</li>
+										<li><strong>35 комплектних патчів користувача та повне відкликання CC:</strong> Відкрийте 2-колонкову шухляду <strong>ПАТЧІ КОРИСТУВАЧА</strong>, щоб завантажувати пресети або зберігати власні за допомогою <code>Update Existing</code> чи <code>Save as New</code> у будь-якій категорії. Fanfare 2.0 Pre постачається з <strong>35 вручну озвученими стартовими патчами користувача</strong>, готовими одразу з коробки (від <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> і <em>Don't Stop Believing - 2 Pianos + Chorus</em> до <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em> і <em>Blade Runner Analog Pad</em>). Усі 62 параметри Quadra піддаються MIDI-Learn (постановка на вивчення автоматично обходить CC-брандмауер), 30 керувань доступні в менеджері призначень CC з живим відстеженням фейдерів, і кожне налаштування відкликається в межах патчів користувача, пресетів смуг, пісень і схем.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (діджейська смуга перерви): музика перерви на двох деках, автовирівнювач і Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/uk/break_music_player.png" alt="Двохдековий DJ-програвач Break Music" /><span class="img-caption">Break Music: дводековий плеєр для музики в перервах і відбивок.</span></span>
+									<p>Ваша смуга перерви жорстко прив’язана до <strong>DJ Booth</strong> Fanfare (програвач музики перерви та бек-треків на двох деках). Натисніть <code>MP3</code> на смузі (або перемкніться на вкладку <code>BREAK / DJ</code> у вашому планшетному HUD), щоб відкрити його. Кожен трек (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) під час завантаження повністю декодується в RAM, тому відтворення наживо ніколи не торкається вашого жорсткого диска чи кодека на сцені:</p>
+									<ul>
+										<li><strong>Мовний автовирівнювач (<code>Рівень: УВІМК</code>) + живий вимірювач зниження посилення та фейдер <code>ГЕЙН</code>:</strong> Права головна колонка має окремий стерео мовний вирівнювач рівня треку (<code>Рівень: УВІМК</code> / <code>Рівень: ВИМК</code>) у парі з живим бурштиново-червоним вимірювачем Gain Reduction прямо під ним і головним вихідним фейдером <code>ГЕЙН</code> (від <code>0.00</code> до <code>1.50</code>). Тихі вінілові переноси 1970-х делікатно піднімаються, а надгучні сучасні поп-мікси автоматично приборкуються, тримаючи гучність музики перерви стабільною всю ніч без втручання в мікшер.</li>
+										<li><strong>6 банків пресетних плейлистів (від <code>1: ХІТИ</code> до <code>6: ПЕРЕРВА</code>):</strong> Шість миттєвих кнопок угорі (<em>Хіти, Старі хіти, Вечеря, Танці, Вечірка, Перерва</em>). Лівий клік по будь-якому банку завантажує його й одразу починає відтворення; правий клік призначає теку з музикою на диску або перейменовує банк.</li>
+										<li><strong>Дві деки (<code>ДЕК A</code> та <code>ДЕК B</code>), підрізання cue і фіксація темпу:</strong> Незалежні кнопки <code>ЗАВТ. A...</code> / <code>ЗАВТ. B...</code>, прокручувані головки відтворення з таймерами минулого, загального та зворотного відліку часу (наприклад, <code>00:46 / 03:15 (-02:28)</code>), автоматичний фоновий аналіз BPM і першої долі, неруйнівні cue-маркери <code>ВХІД</code> / <code>ВИХІД</code> / <code>ОЧ.</code> (пропускайте довгі вступні розмови або запускайте ранні переходи), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (грати, пауза, стоп) і ручна фіксація темпу <code>СИНХРОН З B</code> / <code>СИНХРОН З A</code>.</li>
+										<li><strong>Кросфейдер рівної потужності, криві <code>XFADE</code>, <code>AUTO-DJ</code> та <code>BEAT-SYNC</code>:</strong> Перетягуйте кросфейдер вручну або натисніть <code>&lt;&lt; ФЕЙД A</code> / <code>ФЕЙД B &gt;&gt;</code> для плавних автоматичних заїздів, а натискання <code>XFADE</code> перемикає довжину переходів (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Увімкніть <code>АВТОДЖ: УВІМК</code> для автоматичних кросфейдів без мертвого ефіру, коли трек досягає точки Cue-Out, увімкніть <code>БІТ-СИНХРОН: УВІМК</code>, щоб узгоджувати темпи та квантувати перші долі між переходами, і перемикайтеся між <code>РЕЖИМ: ВІНІЛ (ЧИСТИЙ)</code> (студійне ресемплювання без артефактів) і <code>РЕЖИМ: ФІКС. ТОНУ</code> (розтягування часу WSOLA зі збереженням висоти тону).</li>
+										<li><strong><code>ВПОРЯДКУВАННЯ</code>:</strong> Автоматично впорядковує ваш плейлист за <em>плавним наростанням BPM (від низького &rarr; високого або високого &rarr; низького)</em>, <em>мінімальним темповим кроком (плавний потік)</em>, <em>хвилею енергії (наростання та пік)</em> або підрізає список під точну перерву сети <em>30, 45 або 60 хвилин</em>.</li>
+										<li><strong>Захоплювач YouTube 192k MP3 (<code>ВЗЯТИ З YOUTUBE</code>):</strong> Хтось із весільної компанії за п’ять хвилин до входу просить пісню, якої ви ніколи не чули? Натисніть <code>ВЗЯТИ З YOUTUBE</code>, вставте URL YouTube, і Fanfare завантажить і конвертує її у MP3 192 kbps прямо у вашу цільову теку та плейлист.</li>
+										<li><strong>Панель інструментів плейлиста та <code>ЕКСПОРТ</code> бібліотеки SQLite:</strong> Перетягуйте файли/теки прямо в список (або натисніть <code>Додати файл...</code> / <code>Додати теку...</code>), змінюйте порядок за допомогою <code>^ ВГ</code> / <code>v ВН</code> (або <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Видалити</code> для видалення), надсилайте будь-який вибраний рядок <code>У ДЕК A</code> або <code>У ДЕК B</code>, <code>Зберегти...</code> / <code>Завант...</code> плейлисти та натисніть <code>ЕКСПОРТ</code>, щоб створити резервну копію або експортувати вашу постійну базу даних треків/BPM/cue SQLite у <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (з cue-точками)</strong> або <strong>знімок SQLite <code>.db</code></strong> (плюс імпорт метаданих із CSV).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Як пережити 20-хвилинну перерву сети без сповіщень телефону та стрибків гучності:</strong> Якщо ви підключите телефон до мікшера для музики перерви, гарантовано станеться чотири речі: дзвінок текстового повідомлення на 110 dB вибухне через PA, реклама YouTube про газонокосарки зіграє одразу після балади, тихий трек Fleetwood Mac зникне під барним гомоном саме перед тим, як сучасний EDM-ремікс знесе всім брови, або ви підете до бару - і ваш Bluetooth відключиться. Зі смугою Break DJ ваш плейлист працює всередині Fanfare з RAM, де <code>Рівень: УВІМК</code> тримає кожну пісню на стабільній гучності «вечеря чи танці», спрямованій на FOH (і вимкненій у ваших IEM, якщо хочете тиші й спокою), поки ви пропускаєте треки або керуєте гучністю з планшета з іншого кінця залу.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Творець пісні</h3>
+									<p>Натисніть <strong><code>ЗБУДУВАТИ ПІСНЮ</code></strong> у верхній панелі заголовка (або оберіть <code>Файл &rarr; Створити пісню з каналів...</code>, або натисніть <em>Збудувати пісню з каналів</em> на стартовому вітальному екрані), щоб відкрити накладку <strong>Творця пісні</strong>. Він сканує вашу теку збережених пресетів <code>.orstrip</code> і подає їх як контрольний список:</p>
+									<ol>
+										<li>Позначте прапорці біля каналів, які хочете бачити у своїй новій пісні (до 24 каналів).</li>
+										<li>Задайте типовий номер гучності <code>CC:</code> для кожного позначеного каналу (за замовчуванням CC 7).</li>
+										<li>Введіть <strong>назву пісні</strong> (наприклад, <code>Superstition</code> або <code>Rosanna</code>).</li>
+										<li>За бажанням позначте <strong>Призначити MIDI-канали поспіль</strong> (призначає Ch 1, Ch 2, Ch 3... кожному каналу) та/або <strong>Завантаження з чистого аркуша</strong>.</li>
+										<li>Натисніть <strong><code>ЗБУДУВАТИ ТА ЗАВТ. ПІСНЮ</code></strong>. Fanfare записує новий файл пісні <code>.json</code> у вашу бібліотеку пісень і одразу завантажує його на мікшер, причому всі канали безпечно ініціалізовані вимкненими, тож нічого не вибухне несподівано.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>30-секундна звукова перевірка з імпровізацією:</strong> Керівник гурту оголошує імпровізацію на саундчеку: «Сьогодні ввечері зіграємо оту штуку Стіві Вандера». Замість того, щоб перетягувати плагіни по одному, натисніть <code>ЗБУДУВАТИ ПІСНЮ</code>, позначте <code>Clavinet Wah</code>, <code>Moog Bass</code> і <code>Rhodes Mk1</code>, назвіть її <code>Stevie Clav</code> і натисніть <code>ЗБУДУВАТИ ТА ЗАВТ. ПІСНЮ</code>. Те, щоб справді грати як Стіві, поки що не підтримується, але заплановано для майбутнього релізу.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Рейка знімків (миттєве відкликання міксу та маршрутизації з нульовою затримкою)</h3>
+									<span class="image right"><img src="screenshots/uk/snapshots_rail.png" alt="Крайня права рейка знімків біля головних метрів FOH/IEM, клік-треку IEM і Panic" /><span class="img-caption">Snapshots Rail: миттєве викликання міксів mute/solo та маршрутизації одним дотиком.</span></span>
+									<p>Уздовж <strong>крайнього правого краю</strong> консолі розташована стаціонарна складана <strong>рейка знімків</strong> (<code>ЗНІМКИ</code>, шириною 84&nbsp;px або така, що згортається у вкладку 22&nbsp;px через <code>&gt;</code> / <code>&lt;</code>). Повністю незалежна від постійної верхньої панелі сет-листа, рейка знімків дозволяє завантажити всі ваші VST один раз на початку сети й миттєво перемикати звуки посеред пісні, ніколи не перезавантажуючи плагін чи семпл:</p>
+									<ul>
+										<li>Стани вимкнення/увімкнення звуку каналів (і стани автозгортання, коли увімкнено <code>STAGE COMPACT</code>)</li>
+										<li>Рівні фейдерів FOH та IEM каналів, маршрутизація шин, зміщення <code>РІВЕНЬ IEM</code> для кожного каналу та надсилання Aux</li>
+										<li>Розділення діапазонів нот, налаштування транспозиції, призначення CC для кожного каналу (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) і перевизначення MIDI-каналів</li>
+										<li>Налаштування DSP каналів (EQ, гейт, компресор, стерео/Ping-Pong/стрічкова затримка, реверб, хорус, Musette)</li>
+										<li>Стани арпеджіатора, гармонізатора та семплера</li>
+									</ul>
+									<p><strong>Безпечне живе перемикання (без випадкових перезаписів, утримувані ноти дзвенять далі):</strong> Натисніть <strong><code>+</code></strong> унизу рейки, щоб захопити поточну рейку як новий знімок із кольоровою міткою, і натискайте <strong><code>ОНОВ</code></strong> (або клацніть правою кнопкою плитку &rarr; <em>Оновити з поточного</em>) лише тоді, коли свідомо хочете перезаписати знімок - живе підштовхування фейдера ніколи не псує збережений знімок, коли ви перемикаєтеся. Під час перемикання між знімками, що змінюють лише вимкнення звуку, рівні або DSP, Fanfare пропускає глобальну MIDI-паніку, тож утримувані акорди та хвости сустейну дзвенять плавно (MIDI-паніка спрацьовує лише якщо змінилися діапазон клавіш, транспозиція або MIDI-канал каналу). Клацніть правою кнопкою будь-яку плитку знімка, щоб <strong>оновити з поточного</strong>, <strong>перейменувати</strong> (компактні сценічні мітки ~8 символів), обрати <strong>колір</strong> (9 сценічних кольорів), <strong>призначити тригер MIDI (зв’язати)...</strong> або <strong>видалити</strong>. Клавіші ноутбука <strong><code>1</code>&ndash;<code>9</code></strong> напряму відкликають знімки 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Куплет - піаніно &rarr; приспів - синт-духові &rarr; соло на мосту:</strong> Ніколи не завантажуйте два окремі пісні для куплета й приспіву однієї й тієї ж мелодії. Розмістіть своє піаніно на каналі 2, синт-духові на каналі 3, а Minimoog Lead на каналі 4 всередині <em>однієї</em> пісні. У <strong>сцені 1 («КУПЛЕТ»)</strong> увімкніть звук каналу 2 (піаніно) і вимкніть канали 3 і 4. Натисніть <code>+ СЦЕНА</code>, перейменуйте її на <strong>«ПРИСПІВ»</strong> і увімкніть звук каналу 3 (духові). Натисніть <code>+ СЦЕНА</code>, перейменуйте на <strong>«СОЛО»</strong> і увімкніть звук каналу 4 (Moog). Оскільки всі три плагіни вже сидять у RAM всередині однієї пісні, перемикання між куплетом, приспівом і соло займає <strong>0.0 мілісекунди</strong> і ніколи не обриває хвости ревербу, що тривають.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Сет-лист, ярлики пісень і попереднє завантаження</h3>
+									<p>Верхній рядок пісень і бічна панель <strong>Сет-лист</strong> показують однаковий порядок виконання. Додавайте пісні за допомогою <code>+ ПІСНЯ</code>, перетягуйте пісні в бічну панель і змінюйте їхній порядок там. Натисніть пісню у верхньому рядку, щоб перейти до цього входження в сеті.</p>
+									<ul>
+									 <li><strong>Далі:</strong> Стрілка, Spacebar, капсула «Далі» і планшет - усе використовує один і той самий наступний запис. Зелений колір означає, що пісня готова. Відсутня пісня залишається видимою, щоб ви могли обрати інший запис. Наприкінці «Далі» зупиняється.</li>
+									 <li><strong>Ярлики пісень:</strong> Десять пронумерованих плиток - це пісні прямого доступу для замовлень і постійного репертуару. Вони зберігають власні призначення, поки сет-лист відстежує порядок виконання. Ви можете імпортувати стару мапу черги як сет-лист із діалогу відкриття сет-листа.</li>
+									 <li><strong>Збереження та повторне відкриття:</strong> Збережіть сет-лист, щоб повторно використати його порядок. Fanfare окремо запам’ятовує активний сет-лист і ваше місце в ньому під час перезапуску.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. Бічна панель Vertical Ribbon (пісні, канали, сет-лист, черга та монітор MIDI)</h3>
+									<p>Уздовж лівого краю консолі <strong>Vertical Ribbon</strong> перемикає шухляду бічної панелі між п’ятьма сфокусованими сценічними інструментами (натисніть активну іконку ще раз або кнопку нижньої рейки, щоб згорнути шухляду):</p>
+									<ul>
+										<li><strong><code>Пісні</code> (+ <code>Сети</code>):</strong> Переглядайте, шукайте, додавайте в обране та впорядковуйте пісні. Подвійний клік по пісні відкриває її без зміни порядку сет-листа.</li>
+										<li><strong><code>Канали</code>:</strong> Переглядайте ваші будівельні блоки <code>.orstrip</code>. Перетягніть будь-який канал із цієї вкладки прямо на будь-який із 24 каналів мікшера, щоб завантажити його.</li>
+										<li><strong><code>Сет-лист</code>:</strong> Змінюйте порядок сьогоднішнього шоу, додавайте поточну пісню, видаляйте пісні або проходьте сет-лист із автоматичним фоновим попереднім завантаженням.</li>
+										<li><strong>Ярлики пісень:</strong> Десять плиток пісень прямого доступу, плюс збереження та завантаження мап ярликів.</li>
+										<li><strong><code>Монітор MIDI</code>:</strong> Жива прокручувана стрічка MIDI-входу прямо біля рейки, щоб ви могли точно перевірити, який канал, ноту або номер CC передає ваш контролер або ножна педаль, не відкриваючи модального вікна.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Нотатки гігу та сценічні бейджі акордів</h3>
+									<p>Натисніть <strong><code>НОТАТКИ</code></strong> у верхній панелі (або натисніть <code>Ctrl+N</code>), щоб відкрити <strong>Нотатки гігу</strong>. Нотатки зберігаються безпосередньо всередині <code>.json</code>-файлу поточної пісні та синхронізуються наживо через WebSockets з вашим планшетним сценічним HUD:</p>
+									<ul>
+										<li><strong>Кілька вкладок на пісню:</strong> Створюйте вкладки для <code>Акорди</code>, <code>Лірика</code> або <code>Cue патчів</code> за допомогою кнопок <code>+ Вклад.</code> і <code>ВКЛАДКИ</code>.</li>
+										<li><strong><code>НАЖИВО ЗАБЛОКОВАНО</code> проти режиму редагування:</strong> Коли активне <code>НАЖИВО ЗАБЛОКОВАНО</code>, блокнот відображає вашу схему у висококонтрастному сценічному вигляді та запобігає випадковому друку. Натисніть <code>НАЖИВО ЗАБЛОКОВАНО</code>, щоб розблокувати редактор і панель форматування.</li>
+										<li><strong>Автоматичні бейджі акордів і кольорові теги:</strong> Обгорніть будь-який акорд у квадратні дужки, наприклад <code>[C#m7]</code>, <code>[F#7alt]</code> або <code>[G/B]</code>, і Fanfare відобразить його як світну синю пігулку <strong>бейджа акорда</strong>. Використовуйте кольорові кнопки або теги на кшталт <code>[blue]Куплет 1[/blue]</code>, <code>[green]Приспів[/green]</code>, <code>[yellow]Соло в E[/yellow]</code>, <code>[red]СТОП НА 4![/red]</code> або <code>**Жирний**</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Запам’ятовування модуляції мосту, яку ви граєте лише двічі на рік:</strong> Ви знаєте 95% пісні на пам’ять, крім того дивного 5-тактового мосту перед гітарним соло, який модулює вгору на малу терцію, і того факту, що співак на весіллях завжди пропускає третій куплет. Додайте <code>[red]СТЕЖ ЗА СПІВАКОМ - ПРОПУСКАЄ КУПЛЕТ 3![/red]</code> і <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> у Нотатки гігу. Щоразу, коли ця пісня завантажується, ваша схема автоматично з’являється і на вашому ноутбуці, і на вашому iPad/Android-планшеті, що стоїть на пюпітрі.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Планшетний сценічний HUD і Wi-Fi точка доступу SoftAP</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Планшетний Stage HUD Fanfare, що працює через Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: увесь сетлист як на долоні через Stage Wi-Fi.</span></span>
+									<p>Відкрийте <strong><code>Сервіс &rarr; Пульт планшета...</code></strong> (або натисніть <strong>іконку Wi-Fi</strong> на лівій Vertical Ribbon), щоб запустити <strong>контролер сценічного пульта та Wi-Fi точки доступу</strong>. Fanfare вбудовує високошвидкісний HTTP + WebSocket-сервер на порту <code>8080</code>, який перетворює будь-який iPad, Android-планшет або телефон на сценічного супутника з сенсорним екраном без інсталяції:</p>
+									<ul>
+										<li><strong>Ліва колонка (сценічний Wi-Fi SoftAP):</strong> Не довіряйте маршрутизатору закладу «Free_Bar_WiFi» із 200 відвідувачами, що стрімлять спорт на ньому. Натисніть <code>УВІМКНУТИ ТОЧКУ ДОСТУПУ</code>, щоб транслювати пряму приватну Wi-Fi мережу прямо з Wi-Fi карти вашого ноутбука, а потім відскануйте верхній QR-код камерою планшета, щоб підключитися до неї.</li>
+										<li><strong>Права колонка (планшетний сценічний супутник):</strong> Відскануйте нижній QR-код (або відкрийте показаний URL <code>http://...</code>), щоб запустити 5-вкладковий Stage HUD у браузері вашого планшета:
+											<ol>
+												<li><strong>СЦЕНІЧНИЙ HUD:</strong> Гігантські кнопки пісень «попередня/наступна», смуга сет-листа із зеленими індикаторами попереднього завантаження, список активних інструментів, <strong>візуальна карта зон на 88 клавіш</strong>, швидкий перегляд схеми акордів і живі сегментовані стерео LED VU-метри FOH/IEM.</li>
+												<li><strong>ПІСНІ:</strong> Кольорово закодована сенсорна сітка всієї вашої бібліотеки пісень із миттєвою фільтрацією за тегами (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / ПАД</code>, <code>BRASS / HORNS</code>, <code>ОБРАНІ</code>).</li>
+												<li><strong>НОТАТКИ ГІГУ:</strong> Повноекранний живий переглядач/редактор схем акордів і текстів пісень із миттєвою двосторонньою WebSocket-синхронізацією назад до настільного блокнота.</li>
+												<li><strong>СЕНСОРНИЙ МІКШЕР:</strong> Мультитач-фейдери FOH, фейдери IEM Trim для кожного каналу (від <code>0.00x</code> до <code>2.00x</code> відносно FOH, <code>1.00x</code> - єдине посилення), кнопки вимкнення звуку та головні фейдери.</li>
+												<li><strong>ПЕРЕРВА / DJ:</strong> Дистанційне керування двохдековим програвачем смуги Break DJ, включно із захоплювачем YouTube MP3.</li>
+											</ol>
+										</li>
+										<li><strong>Сценічно загартовані керування:</strong> Заголовок планшетного HUD містить перемикач скінів <strong><code>ЯСКРАВИЙ</code> / <code>ТЕМНИЙ</code></strong> в одне натискання, створений для сонячних відкритих фестивалних майданчиків, живий показник затримки WebSocket <strong><code>WS: ms</code></strong>, щоб ви завжди знали, що ваш зв’язок справний, і захищену кнопку <strong><code>PANIC &middot; HOLD</code></strong>, яка вимагає навмисного натискання й утримання протягом 0.7 секунди, щоб випадковий свайп пальця ніколи не вимкнув утримуваний акорд посеред балади.</li>
+										<li><strong>Порада щодо USB-модему:</strong> Хочете надійність дротового з’єднання без перешкод і без Wi-Fi? Підключіть USB-кабель від планшета до ноутбука та увімкніть <em>USB-модем</em> на планшеті.</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Мобільний Touch Mixer Fanfare з подвійними фейдерами FOH і IEM" /><span class="img-caption">Touch Mixer: фейдери, м’юти та снепшоти зі смартфона чи планшета.</span></span>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Закривання кришки ноутбука на сцені:</strong> Ніхто не виглядає круто, втупившись у світну електронну таблицю на стійці для ноутбука посеред фанк-концерту. Приберіть ноутбук у безпечне місце у вашій рейковій сумці збоку, прикріпіть 10-дюймовий планшет на липучці до пюпітра вашої верхньої клавіатури і ведіть усю ніч (перемикання пісень, схеми акордів, їзда на фейдерах і музика перерви) із сенсорного HUD.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. Конфігурація, теми, історія версій і стрес-тест</h3>
+									<p>Відкрийте <strong><code>Сервіс &rarr; Налашт...</code></strong> (або <code>Вид</code> / <code>Ріг</code> у рядку меню, або натисніть <strong>іконку шестерні</strong> внизу лівої рейки), щоб налаштувати Fanfare:</p>
+									<ul>
+										<li><strong><code>МАСШТАБ UI</code>, <code>РОЗМІР ТЕКСТУ</code> та <code>КОЛІР ТЕКСТУ</code>:</strong> Розроблено для великих дисплеїв 32&Prime;/4K і висококонтрастного сценічного освітлення. Масштабуйте весь інтерфейс від <code>100%</code> до <code>150%</code>, підвищуйте читабельність тексту за допомогою <strong>розміру тексту</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) і обирайте з висококонтрастних пресетів <strong>кольору тексту</strong> або будь-який власний колір через вибір кольору <code>...</code>.</li>
+										<li><strong><code>ТЕМА</code> (<code>Вид &rarr; Тема</code>):</strong> Миттєво перемикайтеся між сімома сценічно налаштованими палітрами: п’ять плоских студійних робочих просторів - <strong><code>Studio</code> (типово)</strong> (спокійне вугільне + теплий бурштин), <strong><code>Studio Scarlett</code></strong> (обсидіан синт-редактора + малиновий червоний), <strong><code>Studio Sapphire</code></strong> (північний шифер + крижаний блакитний), <strong><code>Studio Jade</code></strong> (темний лісовий графіт + фосфорна м’ята) і <strong><code>Studio Daylight</code></strong> (плоский світлий студійний папір) - плюс класичні апаратні <strong><code>Front Panel Dark</code></strong> і варіант для яскравого вуличного сонця <strong><code>Front Panel Bright</code></strong>.</li>
+										<li><strong><code>ІСТОРІЯ ВЕРСІЙ</code> (правий клік по будь-якій пісні, сеті або каналу в бібліотеці):</strong> Щоразу під час збереження Fanfare зберігає ротаційні знімки з часовими мітками у <code>%APPDATA%\Fanfare\history\</code> (плюс резервні копії <code>.bak</code>). Клацніть правою кнопкою будь-який елемент у бічній панелі бібліотеки та оберіть <strong><code>Історія версій...</code></strong>, щоб переглянути часові мітки й розміри та відновити будь-яку попередню версію в один клік.</li>
+										<li><strong><code>НАЛАШТУВАННЯ ЗВУКУ</code>:</strong> Оберіть ваш ASIO-драйвер, активні вхідні/вихідні канали, частоту дискретизації (44.1 / 48 kHz) і розмір буфера, а також увімкніть або вимкніть MIDI-пристрої введення.</li>
+										<li><strong><code>ДВИГУН ТА ОПТИМІЗАЦІЯ CPU</code>:</strong> Відкриває налаштування гібридної афінності CPU та захисту апаратних переривань (див. розділ 21).</li>
+										<li><strong><code>МЕНЕДЖЕР ПЛАГІНІВ</code> (<code>Ріг &rarr; Менеджер плагінів...</code>):</strong> Додавайте або видаляйте власні теки сканування VST3 і LV2, вмикайте чи вимикайте виявлені плагіни, щоб небажані плагіни залишалися прихованими від вибору, фільтруйте за <code>Усі / Увімкнені / Вимкнені</code> і запускайте фонове <code>Пересканувати</code>.</li>
+										<li><strong><code>СКАНУВАТИ ПЛАГІНИ</code>:</strong> Сканує ваші типові та власні каталоги VST3 / LV2 (і macOS AU) на наявність щойно встановлених плагінів.</li>
+										<li><strong><code>МАРШРУТИЗАЦІЯ ШИН</code>:</strong> Оберіть, які фізичні стереовиходи вашого аудіоінтерфейсу несуть <strong>головну шину FOH</strong> (виходи <code>1+2</code>, <code>3+4</code>, <code>5+6</code> або <code>7+8</code>), які несуть <strong>головну шину IEM</strong>, і задайте глобальний типовий MIDI-канал (<code>Омні</code> або <code>Ch 1..16</code>).</li>
+										<li><strong><code>IEM КЛІК-ТРЕК</code> (кнопка верхньої панелі <code>Клік</code>):</strong> Метроном і відлік на 1 такт / 2 такти без блокувань і з нульовим виділенням пам’яті, змікшований строго у <strong>шину IEM</strong> (ніколи не надсилається на FOH), з регульованими BPM (30&ndash;260), долями на такт, рівнем і режимом (<code>Безперервний</code>, <code>Відлік 1 такт</code>, <code>Відлік 2 такти</code>). Темп кліку та розмір такта зберігаються для кожної пісні й відображаються прямо на головному екрані.</li>
+										<li><strong><code>Відкривати останню пісню при запуску</code>:</strong> Перемикач у конфігурації (за замовчуванням УВІМК), який контролює, чи Fanfare автоматично перезавантажує вашу попередню пісню при запуску, чи стартує з порожнім ригом.</li>
+										<li><strong><code>ЦЕГЛЯНИЙ ОБМЕЖУВАЧ ГОЛОВНОГО ВИХОДУ ТА ЗАХИСТ NaN</code>:</strong> Стереозв’язаний обмежувач безпеки з нульовою затримкою на обох шинах FOH (<code>-0.3 dBFS</code>) та IEM (<code>-0.5 dBFS</code>) з 64-семпловим утриманням вимкнення NaN/Inf, щоб захистити вуха та динаміки PA від плагінів, що погано поводяться.</li>
+										<li><strong><code>ЗАЛИШОК ПАТЧА СЦЕНИ ТА СПІЛЬНИЙ СУСТЕЙН</code>:</strong> Відкликання сцени, що вимикає звук або транспонує канал, дозволяє поточним утримуваним нотам і хвостам сустейну дзвеніти природно без різких обривів. <strong>Спільний сустейн (CC64)</strong> для кожного каналу дозволяє одній педалі сустейну утримувати ноти в установках із кількома клавіатурами.</li>
+										<li><strong><code>ПЕРЕПРИЗНАЧЕННЯ ЗАПАСНОЇ КЛАВІАТУРИ</code> (<code>Ріг &rarr; Карта запасної клавіатури...</code>):</strong> Глобальне перепризначення вхідного MIDI, застосоване до того, як будь-яка пісня, розділення або вивчення CC побачить вхідний MIDI. Підключіть на сцені орендовану або запасну клавіатуру та примусово задайте MIDI-канал, глобальне транспонування в півтонах (&plusmn;24), інверсію полярності педалі сустейну або перепризначення одного CC (наприклад, CC&nbsp;4 &rarr; CC&nbsp;11) без редагування жодного збереженого <code>.json</code>-файлу пісні.</li>
+										<li><strong><code>Скинути звук</code> (нижній рядок стану та налаштування):</strong> Чисто закриває драйвер ASIO/WASAPI (з 80&nbsp;ms осідання USB-точки), відкриває його знову та оновлює USB MIDI-порти за ~1 секунду без виймання кабелів.</li>
+										<li><strong><code>QUADRA ТА БІБЛІОТЕКА ЗВУКІВ</code>:</strong> Задайте власну теку бібліотеки звуків SF2/SFZ, завантажте у фоновому режимі курований стартовий комплект 2-в-1 з живим індикатором прогресу або імпортуйте локальні банки SoundFont для Quadra.</li>
+										<li><strong><code>МОВА / 22 ВБУДОВАНІ МОВИ</code> (кнопка мови верхньої панелі та вибір при першому запуску):</strong> Fanfare постачається з англійською плюс <strong>22 вбудованими мовами UI</strong> (<code>de, es, fr, it, pt, nl, pl, hu, tr, el, ru, uk, ja, ko, zh, hi, pa, th, vi, id, ms, tl</code>) з мітками рідною абеткою та миттєвим живим перезавантаженням UI (без перезапуску). Перший запуск показує вибір мови перед майстром ознайомлення. <strong>16 повних локалізованих HTML-посібників</strong> (<code>manual-&lt;lang&gt;.html</code>) автоматично відповідають термінології UI.</li>
+										<li><strong><code>STAGE GENIE</code> (<code>ДОВ. &rarr; Stage Genie...</code>):</strong> Обґрунтований помічник з усунення несправностей, побудований прямо з Stage Survival Manual Fanfare та бази знань. Підтримує англійську та всі 22 мови, автоматично посилається на відповідний локалізований посібник (<code>manual-&lt;lang&gt;.html</code>), коли він доступний, і відкривається на <code>help.html</code> у вебі.</li>
+										<li><strong><code>ЗАПУСТИТИ ТЕСТ НАВАНТАЖЕННЯ</code>:</strong> Катування вашого ріга швидкими змінами сцен і важким синтетичним DSP-навантаженням, щоб ви могли перевірити розмір буфера вдома, а не дізнаватися про нього під час гітарного соло в суботу ввечері.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. Сценічні схеми та апаратні псевдоніми</h3>
+									<p>Відкрийте <strong><code>Ріг &rarr; Сценічні схеми...</code></strong> (або переходьте прямо між збереженими ригами через <strong><code>Ріг &rarr; Перемкнути сценічну схему</code></strong>), щоб відв’язати ваші пісні та канальні смуги від конкретних фізичних USB-портів і аудіоінтерфейсів. Замість жорсткого прив’язування пісні до сирого OS-порту на кшталт <code>2- Yamaha CK88-1</code> призначте свої смуги логічним <strong>апаратним ролям</strong> (на кшталт <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> або <code>Foot Pedal</code>) і зіставте ці ролі з тим фізичним залізом, яке підключене сьогодні ввечері.</p>
+									<ul>
+										<li><strong>Підтримка мультипристроєвого ріга (до 31 MIDI-входу):</strong> Поєднуйте одночасно кілька клавіатур, USB/Bluetooth-контрольні поверхні (включно зі вбудованими шаблонами для <strong>M-VAVE SMK-25</strong> і <strong>M-VAVE SMC-Mixer</strong> разом із 76 іншими контролерами) та педалі експресії.</li>
+										<li><strong><code>ЗВ’ЯЗАТИ</code> в одне натискання та живий MIDI-монітор:</strong> Відкрийте «Сценічні схеми» під час саундчеку, натисніть <code>ЗВ’ЯЗАТИ</code> на будь-якій ролі та торкніться однієї клавіші чи ручки на фізичному залізі. Жива смуга MIDI-монітора підтверджує вхідні події та в реальному часі підсвічує відповідний рядок ролі.</li>
+										<li><strong>Кондиціонування входу для кожного пристрою:</strong> Виправляйте невідповідності заліза глобально, не торкаючись жодної пісні: застосовуйте для кожного пристрою <strong>транспозицію</strong> (з відстеженням NoteOff, безпечним для застряглих нот), <strong>фільтр/перепризначення MIDI-каналу</strong>, <strong>криву велоситі</strong> та <strong>інверсію полярності педалі сустейну</strong> (рятівник, коли орендована педаль сустейну працює навпаки).</li>
+										<li><strong>Захоплення аудіоінтерфейсу та маршрутизації FOH/IEM:</strong> Кожна сценічна схема може зробити знімок вашого <strong>ASIO-драйвера</strong>, частоти дискретизації, розміру буфера та <strong>пар вихідних каналів FOH / IEM</strong>, дозволяючи перемикатися між домашнім настільним інтерфейсом (на кшталт вбудованого CK88) і рейковим інтерфейсом (на кшталт Behringer UMC1820) в один клік.</li>
+										<li><strong>Нотатки, описи та безпечне резервне перемикання:</strong> Додавайте нотатки до схеми (кабелі, DI-канали, сценічні плани) і обирайте з п’яти візуальних карток ріга. Якщо зіставлена роль не призначена на конкретному концерті, Fanfare безпечно перемикається на приймання всіх MIDI-входів і позначає смугу бейджем, тож ви ніколи не залишитеся без звуку на сцені.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. Оптимізація двигуна та ядер CPU</h3>
+									<p>Сучасні ноутбуки з Windows (особливо Intel 12-14-го покоління та Core Ultra) мають звичку саботувати живий звук, навіть коли ваш CPU-метр показує 12%. Екран <strong>ОПТИМІЗАЦІЯ ДВИГУНА &amp; CPU</strong> Fanfare дає вам чотири перемикачі простою мовою, які приборкують ядро Windows:</p>
+									<ol>
+										<li><strong>Призначення ядер CPU (<code>Авто: лише швидкі ядра продуктивності</code> проти <code>Використовувати всі ядра</code>):</strong> На гібридних CPU (з P-ядрами та E-ядрами) закріплює аудіопотоки реального часу та DSP-потоки-виконавці виключно за швидкими ядрами продуктивності (P-cores), водночас спрямовуючи графіку UI, потокове читання з диска та фонове попереднє завантаження пісень на ядра ефективності (E-cores), тож фонове завантаження пісні ніколи не спричинить аудіо-клацання. <strong>Автоналаштування для негібридних і малих ноутбуків:</strong> На негібридних CPU (без E-ядер) або малих ноутбуках із <code>&le; 4</code> ядрами (як-от тонкі й легкі чотириядерні i5/i7 11-го покоління) Fanfare автоматично типово обирає <code>Використовувати всі ядра</code> (якщо ви явно не зберегли вподобання в Engine Tuning), щоб Windows могла вільно планувати аудіопотоки навколо зайнятої фонової роботи замість того, щоб тримати їх на закріплених ядрах.</li>
+										<li><strong>Притулок для CPU 0 (щит апаратних переривань):</strong> Windows спрямовує майже всі апаратні переривання материнської плати (USB-контролери, Wi-Fi-адаптери, ACPI-датчики батареї) на ядро CPU 0. Увімкнення <em>притулку CPU 0</em> евакуює аудіопотоки реального часу Fanfare з ядра 0 (і також виключає Hyper-Thread-близнюка ядра 0 із закріплених DSP-слайсів виконавців), тож стрибок опитування Wi-Fi або батареї ніколи не перерве аудіобуфер.</li>
+										<li><strong>Запобігання дроселюванню живлення Windows 11 (EcoQoS):</strong> Зупиняє Windows 11 від таємного переведення ваших аудіопотоків у «режим ефективності» та зниження тактової частоти вашого CPU вдвічі між піснями.</li>
+										<li><strong>DSP-конвеєр обробки (<code>паралельна багатопотоковість</code> проти <code>послідовний вбудований</code>):</strong> Паралельний режим розподіляє активні смуги між кількома фізичними P-ядрами одночасно з неблокуючим розподілом роботи; послідовний режим обробляє смуги одну за одною в одному потоці.</li>
+										<li><strong>Монітор сценічного тепла та дроселювання прошивки:</strong> Безперервно моніторить температуру корпуса CPU та обмеження тактової частоти материнської плати. Налаштований для сучасних ноутбуків Intel/AMD з турбоприскоренням, тож короткі одноопитувальні турбо-сплески ігноруються: банер теплового попередження фіксується лише після <strong>2 послідовних опитувань &ge; <code>96&deg;C</code></strong> (або миттєвого сплеску &ge; <code>99&deg;C</code>) і автоматично скидається при &le; <code>89&deg;C</code>.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Золоте сценічне правило</span><br />
+										<strong>Завжди підключайте блок живлення AC:</strong> Коли ноутбук із Windows працює від батареї, вбудований контролер материнської плати агресивно дроселює тактові частоти CPU і присипляє USB-хаби, незалежно від того, які програмні налаштування ви увімкнули. Fanfare попередить вас, якщо виявить роботу від батареї під час запуску. Завжди підключайтеся до мережі AC на сцені!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. Інспектор ресурсів і DSP для кожного каналу</h3>
+									<span class="image fit"><img src="screenshots/uk/active_vst_windows.png" alt="Активні плагіни VST3 і моніторинг продуктивності" /><span class="img-caption">Resource Inspector: кожен завантажений плагін, його вікно та навантаження на CPU.</span></span>
+									<p>Натисніть показання <strong><code>CPU: %</code></strong> або <strong><code>RAM: MB</code></strong> у верхній телеметричній панелі будь-коли, щоб відкрити <strong>інспектор ресурсів і DSP Fanfare</strong>. Він показує чотири живі картки-підсумки пам’яті/CPU угорі (<em>робочий набір RAM процесу</em>, <em>віртуальний commit charge</em>, <em>загальне навантаження DSP реального часу</em> і <em>вільна системна RAM</em>) і живу таблицю для кожного каналу, що точно показує, скільки відсотків CPU DSP реального часу споживає кожен канал і Aux Return.</p>
+									<p>Одна особливість, яку варто знати, перш ніж вона вас налякає: <em>загальне навантаження DSP реального часу</em> - це сума індивідуального навантаження всіх каналів, і оскільки канали обробляються паралельно, воно може цілком законно перевищувати 100%. Показання <code>CPU</code> у заголовку - це число, яке насправді передбачає зриви звуку.</p>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Знаходження винного плагіна до першої долі:</strong> Ваш CPU-метр раптом підстрибує до 65%, і у вас завантажено вісім каналів. Замість здогадувань, який плагін живцем з’їдає ваш процесор, натисніть <code>CPU:</code> у верхній панелі. Ви одразу побачите, що канал 2 (Rhodes) використовує 1.8% CPU, канал 3 (B3) - 3.2% CPU, а в каналі 6 сидить бутиковий синтезатор із увімкненим «Ultra 16x Oversampling», який самотужки з’їдає 48% CPU. Вимкніть звук каналу 6 або перемкніть його oversampling на 2x, і ваш CPU одразу впаде назад до 10%.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor: діагностика та реабілітація хворих установок</h3>
+									<p>Рано чи пізно у Windows якийсь сторонній постачальник VST3 випускає оновлення, яке давиться старим збереженим blobm патча, змінюється літера диска із семплами або щойно доданий плагін зависяє у своєму COM/QML-ініціалізаторі - і налаштування пісні (<code>.json</code>), яке минулого місяця працювало, раптом відмовляється завантажуватися. Замість того, щоб втратити 24 канали з фейдерами, розділеннями клавіш, мапуваннями CC і сценами, відкрийте <strong>Rig Doctor</strong>:</p>
+									<ul>
+										<li><strong>Як відкрити Rig Doctor:</strong> Клацніть правою кнопкою будь-яку пісню в лівій бічній панелі <strong><code>Пісні</code></strong> і оберіть <strong><code>Діагностика та ремонт (Rig Doctor)...</code></strong>, оберіть <strong><code>Сервіс &rarr; RIG DOCTOR...</code></strong> (або <code>Файл &rarr; Діагностика та ремонт пісні...</code>), або натисніть <strong><code>RIG DOCTOR...</code></strong> безпосередньо на сповіщенні про відсутні плагіни або плагіни, що вийшли за тайм-аутом, чи діалозі «Завантаження пісні не вдалося».</li>
+										<li><strong>Автоматична статична перевірка, diff <code>.bak</code> і лог-форензика:</strong> Щойно ви відкриваєте установку, Rig Doctor валідує її JSON-схему, Base64-блоби стану плагінів, встановлені шляхи VST3 на диску, зовнішні медіафайли WAV/IR/MP3 і заблоковані сесією шляхи. Якщо існує сусідній <code>&lt;song&gt;.json.bak</code>, Rig Doctor автоматично порівнює кожен слот із резервною копією (підсвічуючи <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> або <code>PATCH EDITED vs .bak</code>) і сканує <code>OpenRig_log.txt</code> на недавні зависання або тайм-аути, пов’язані з цією піснею - зазвичай називаючи точного винуватця ще до того, як ви запустите тест.</li>
+										<li><strong>Ізольований тестовий прогін плагінів (<code>ТЕСТУВАТИ ВСІ ПЛАГІНИ</code> / <code>ТЕСТУВАТИ ВИБРАНІ</code>):</strong> Створює екземпляр кожного VST3 по одному, використовуючи точно той самий шлях STA-потоку повідомлень проти MTA-робочого потоку, що й живий завантажувач пісень, застосовує його збережений Base64-стан патча, запускає тишкову перевірку <code>prepareToPlay</code> + <code>processBlock</code> і повідомляє точний час завантаження в мілісекундах (<code>PASS (412 ms)</code>) або класифікує відмову (<code>PATCH FAULT &rarr; Reset Patch</code> проти <code>STALLED &rarr; Remove/Reset</code>). Спочатку позначте <em>вивантажити активний живий риг перед тестуванням</em>, коли перевіряєте RAM-ненажерливі установки Kontakt або Omnisphere.</li>
+										<li><strong>Хірургічні дії для кожного слота (нульові побічні втрати):</strong> Кожен рядок плагіна має чотири неруйнівні кнопки дій:
+											<ul>
+												<li><strong><code>ЗАЛИШИТИ</code>:</strong> Залишити плагін і його збережений патч недоторканими.</li>
+												<li><strong><code>OFF</code>:</strong> Залишити плагін і патч у слоті, але встановити <code>enabled = false</code>, щоб ви могли вручну увімкнути його пізніше.</li>
+												<li><strong><code>СКИНУТИ</code>:</strong> Залишити плагін у слоті, але очистити його пошкоджений Base64-блоб патча, щоб VST3 чисто завантажився до фабричного init-патча, зберігаючи фейдери, розділення, CC і сцени слота.</li>
+												<li><strong><code>ВИЛУЧИТИ</code>:</strong> Видалити лише цей запис плагіна з ланцюга, зберігаючи канал, маршрутизацію мікшера, діапазон клавіш, прив’язки CC і кожну сцену недоторканими.</li>
+											</ul>
+										</li>
+										<li><strong>Інструменти відновлення в один клік:</strong> Перемкніть <strong><em>примусове завантаження з чистого аркуша (<code>freshBuild</code>)</em></strong> для важких пісень, які воліють вивантажувати старі екземпляри перед побудовою, позначте <strong><em>очистити відсутні шляхи WAV/IR/MP3</em></strong>, щоб прибрати мертві медіапосилання, натисніть <strong><code>ОЧИСТИТИ БЛОКИ СЕСІЇ</code></strong>, щоб повторити спробу з плагіном, який раніше в цій сесії вийшов за тайм-аутом, або скористайтеся <strong><code>ВІДНОВИТИ .BAK</code></strong> / <strong><code>ІСТОРІЯ...</code></strong>, щоб відкотитися до попереднього знімка. Коли будете готові, оберіть <strong><code>ЗБЕР. КОПІЮ...</code></strong>, <strong><code>ВІДНОВИТИ ЗБЕР.</code></strong> (записує атомарно після резервного копіювання <code>.bak</code> і фіксації знімка в історії версій) або <strong><code>ВІДНОВИТИ ТА ЗАВТ.</code></strong>.</li>
+										<li><strong>Консольний супутник (<code>tools/rig_doctor.ps1</code>):</strong> Волієте оглянути теку пісень із термінала перед відкриттям Fanfare? Запустіть <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code>, щоб вивести повний інвентар плагінів, diff <code>.bak</code> і сканування журналу, або передайте <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> для офлайн-реабілітації файлів.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Сценічний випадок із реального життя</span><br />
+										<strong>Реабілітація установки гурту з 13 плагінами за 45 секунд:</strong> Ви натискаєте <em>Last Waltz</em> на репетиції, і завантаження зупиняється на півдорозі. Клацніть правою кнопкою пісню в бічній панелі &rarr; <code>Діагностика та ремонт (Rig Doctor)...</code>. Форензичний звіт одразу позначає <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (або <code>ТЕСТУВАТИ ВСІ ПЛАГІНИ</code> позначає <code>Strip 7: PATCH FAULT</code>). Натисніть <code>СКИНУТИ</code> (або <code>ВИЛУЧИТИ</code>) лише на цьому рядку, натисніть <strong><code>ВІДНОВИТИ ТА ЗАВТ.</code></strong> - і всі 24 канали, розділення та сцени завантажуються прямо на консоль без жодної перебудови.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. Коментарі, ідеї функцій і створення власної версії</h3>
+									<p>Маєте сценічну воєнну історію, звіт про помилку чи ідею функції, яка врятує вам шкіру в суботу ввечері? Долучайтеся до розмови на нашій сторінці <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> і розкажіть, що ви граєте і що вам потрібно.</p>
+									<blockquote>
+										<span class="use-case-label">Підхід «зроби сам»</span><br />
+										<strong>Підженьте під свій риг за допомогою Google Antigravity:</strong> Оскільки Fanfare на 100% відкритий C++ і JUCE, вам не треба сидіти й мріяти, що якась комерційна софтверна компанія додасть кнопку для вашої конкретної клавіатури або установки гурту.<br /><br />
+										Клонуйте репозиторій, киньте вихідний код і необхідні залежності в <strong>Google Antigravity</strong> і скажіть агенту, що ви хочете змінити. Чи то власна шкала гармонізатора для однієї кавер-мелодії 80-х, спеціальне рукостискання MIDI-контролера чи власний сценічний дисплей - ви можете зібрати свій персоналізований форк за один післяобід.
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Долучитися до GitHub Discussions</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Отримати вихідний код</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Головна Fanfare</a></li><li><a href="help.html">Stage Genie</a></li><li><a href="blog/">Блог розробників</a></li><li>Дизайн: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

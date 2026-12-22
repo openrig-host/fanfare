@@ -1,0 +1,1336 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="ja">
+	<head>
+		<title>Fanfare: ステージサバイバルマニュアル (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Windows &amp; macOS 向けの Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス &amp; ASIO ルーティング、スケールハーモニー &amp; コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。" />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare: ステージサバイバルマニュアル (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)" />
+		<meta property="og:description" content="Windows 向け Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM FM、Rig Doctor、エンジンチューニングを解説。" />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">Fanfare</a></h1>
+							<p>Windows &amp; macOS ステージサバイバルマニュアル</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="トピックを絞り込み (例: Quadra、SF2、NAM、ペダルボード、HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html" selected>日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. 積み木式ワークフロー</a></li>
+						<li><a href="#quick-start">2. クイックスタート: 10分で音を出す</a></li>
+						<li><a href="#no-sound">3. 音が出ないときの緊急チェックリスト</a></li>
+						<li><a href="#main-mixer">4. メインコンソールとパニック</a></li>
+						<li><a href="#usb-hotplug">5. USB ホットプラグ</a></li>
+						<li><a href="#strips">6. ストリップ、FOH &amp; IEM トリム</a></li>
+						<li><a href="#channel-strip-dsp">7. ストリップDSP、LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. 12ペダルFXペダルボード</a></li>
+						<li><a href="#musette">8. アコーディオン・ミュゼット</a></li>
+						<li><a href="#note-range">9. ノートレンジ &amp; スプリット</a></li>
+						<li><a href="#cc-assignments">10. CCとB3ドローバー</a></li>
+						<li><a href="#midi-effects">11. トランスポーズ、アルペジオ &amp; コード/ハーモニー</a></li>
+						<li><a href="#sampler">12. 8パッドサンプラー</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray アナログ + ウェーブテーブル</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FMと1984リグ</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 オルガン</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar エレクトリックピアノ</a></li>
+						<li><a href="#quadra">12f. Quadra ワークステーション</a></li>
+						<li><a href="#break-music">13. DJブース (ブレイクDJストリップ)</a></li>
+						<li><a href="#song-builder">14. ソングビルダー</a></li>
+						<li><a href="#scenes">15. シーン (スナップショット)</a></li>
+						<li><a href="#stage-queue">16. ステージキュー &amp; プリロード</a></li>
+						<li><a href="#setlists">17. セットリスト &amp; ライブラリ</a></li>
+						<li><a href="#gig-notepad">18. ギグノートパッド &amp; コード</a></li>
+						<li><a href="#web-remote">19. タブレットHUD &amp; ホットスポット</a></li>
+						<li><a href="#settings">20. 設定 &amp; ルーティング</a></li>
+						<li><a href="#stage-setups">20b. ステージセットアップ &amp; ハードウェアエイリアス</a></li>
+						<li><a href="#engine-tuning">21. エンジン &amp; CPU チューニング</a></li>
+						<li><a href="#resource-inspector">22. リソースインスペクター</a></li>
+						<li><a href="#rig-doctor">23. リグドクター (セットアップ修復)</a></li>
+						<li><a href="#community">24. フィードバックと自作</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>ステージサバイバルマニュアル</h1>
+							<p>ケーブルを繋いでから最後のアンコールまで、Fanfare の全機能を解説。22 の UI 言語、各国語マニュアル、<a href="help.html">Stage Genie</a> に対応。今すぐ音が出ないときは <a href="#no-sound">無音トラブル緊急チェックリスト</a> へ直行してください。</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>ここから始める <span class="arrow">&rarr;</span></h3><p>基本構成、10 分で音を出す手順、緊急チェックリスト。</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>メインコンソール <span class="arrow">&rarr;</span></h3><p>マスターフェーダー、FOH &amp; IEM バス、WAV/FLAC/MP3 レコーダー、Panic、USB ホットプラグ。</p></a>
+								<a class="manual-card" href="#strips"><h3>ストリップ &amp; DSP <span class="arrow">&rarr;</span></h3><p>4 スロットチェーン、Curve-Link &amp; <code>RTA POST</code> EQ、12 ペダルボード (NAM)、IR、ミュゼット、スプリット。</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 種 CC テンプレート、B3 ドローバー、Scale Harmony、Chord Trigger (<code>.rpc</code>)、アルペジエーター、オクターバー。</p></a>
+								<a class="manual-card" href="#quadra"><h3>内蔵音源 &amp; ブレイク <span class="arrow">&rarr;</span></h3><p>Quadra 4 パート、Fanfare Sounds、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FM、サンプラー、ブレイク DJ。</p></a>
+								<a class="manual-card" href="#song-builder"><h3>構築 &amp; 本番運用 <span class="arrow">&rarr;</span></h3><p>Song Builder、シーン (<code>1&ndash;9</code>)、Next-Up、セットリスト、タブレット PDF 譜面、Gig Notepad。</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; リモート <span class="arrow">&rarr;</span></h3><p>論理 MIDI ロール (最大 31 台)、ASIO ルーティング保存、Tablet Stage HUD、Resource Inspector。</p></a>
+								<a class="manual-card" href="#settings"><h3>22 言語 &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>再起動不要の 22 UI 言語切替、多言語 HTML マニュアル、テーマ、Stage Genie ヘルプ。</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; エンジン <span class="arrow">&rarr;</span></h3><p>不調リグの診断・修復、ハイブリッド CPU 最適化、サーマル監視、オープンソース改造。</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/ja/fanfare_v1_82_console.jpg" alt="Fanfare スタジオライブコンソール" /><span class="img-caption">フル構成のステージコンソール: 24 ストリップ、FOH/IEM マスター、常時表示セットリストバー。</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare へようこそ。パニックはまだ早い。</h2>
+										<p>1. 積み木式ワークフロー: ストリップ &rarr; ソング &rarr; シーン &rarr; セットリスト</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Fanfare が生まれた理由</span><br />
+										もともと Fanfare は、観客たった1人のために作られました。作者本人が、カナダ東部のフォークロックやカバーバンドでプレイするライブに直結する形で。長年連れ添ったお気に入りの Windows VST ホスト <strong>Brainspawn Forte</strong> は約10年前に開発終了し、Apple MainStage を動かすためだけに Mac を買うには、彼はあまりにケチでした。だから Fanfare を自分で作ったのです。
+									</blockquote>
+									<p>サウンドチェック中に <code>Help</code> ボタン (または <code>Help &rarr; ユーザーマニュアル...</code>) をクリックしてしまった、という方もいるかもしれませんね。音は出ない、ドラマーはもうカウントを始めている。深呼吸しましょう。本当に読むべきは <a href="#no-sound">音が出ないときの緊急チェックリスト</a> (第3章) です。Fanfare はただひとつの仕事のために作られました: 音切れも、鳴りっぱなしのノートも、曲スイッチのもたつきもなく、キーボーディストをライブギグで生き延びさせること。仮想的なパッチケーブルも、深夜11時半の暗いバーで電気工学の学位が必要になるスパゲッティ状ノードグラフも、ありません。</p>
+									<p>多くのプラグインホストは、曲ごとにあなたの Universe を丸ごと作り直させるか、60個のプラグインを1つの巨大ファイルに詰め込んで、ノートPCがトースターみたいになりたがるまで放置します。Fanfare は厳格な4階層構造: 好きな楽器を一度作っておけば、LEGO ブロックのようにカチッと組み替えられるんです。</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル1: ストリップ (<code>.orstrip</code>)</h4>
+											<p><strong>積み木。</strong>1本のチャンネルストリップに、積み上げた VST3 プラグイン最大3個、10バンドEQ、コンプレッサー、ステレオ/ピンポン/テープディレイ、ストリップごとの IEM トリム、ノートスプリット、MIDI CC 割り当て (B3 のドローバーのような) までまとめて収録。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル2: ソング (<code>.json</code>)</h4>
+											<p><strong>アレンジ。</strong>特定の曲向けに組み上げた24ストリップ分のミキサーラック一式に、マスター FOH/IEM エフェクトと曲専用のコードチャートをプラス。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル3: シーン</h4>
+											<p><strong>スナップショット。</strong>ソングの<em>中</em>で、ストリップのミュート、フェーダー値、ノートレンジ、アルペジオを A メロ/サビ/ソロに切り替える、即時・レイテンシーゼロのスナップショット。</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>レベル4: セットリスト (<code>.orset</code>)</h4>
+											<p><strong>本番。</strong>今夜のギグ用ソングの順序付きリスト。今の曲を弾いている間に、次の曲を裏で自動プリロードします。</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>なぜまず積み木を作るのか?</strong> 火曜の午後、究極の Hammond B3 + Leslie ストリップ作りにつっこむとしましょう。9本のドローバー全部をコントローラーのスライダーに割り当て、エクスプレッションペダルは CC 11、ベースの帯域を踏まないようハイパスフィルターも掛けた、あれです。そのストリップを <code>Dirty B3.orstrip</code> として1回保存すれば OK。<br /><br />
+										金曜の午後にバンドが定番ロックを3曲追加しても、ノブを1つ再マップする必要はありません。<strong>ソング作成</strong>を開き、<code>Dirty B3</code> にチェック、<code>70s Rhodes</code> にチェック、<code>Oberheim Brass</code> にチェック、曲名を打って <strong>曲を作成して読込</strong> を押す。12秒後には本番準備完了です。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. クイックスタート: ダウンロードから10分で音を出す</h3>
+									<p>このマニュアルの残りはすべて、動くリグを持っている前提で書かれています。ここでは、コーヒーを淹れるのとほぼ同じ時間でそれを手に入れる手順を。これはサウンドチェックの現場ではなく、キッチンのテーブルでやる作業です。</p>
+									<ol>
+										<li><strong>電源アダプターをコンセントに挿す。</strong>はい、最初にです。バッテリー駆動のノートPCは、設定画面が何を約束しようとも、オーディオクロックと USB ハブに言語道断の悪さをします (第21章のゴールデン・ステージ・ルールを参照)。macOS では、Fanfare は起動中にシステムのパワーアサーションを保持し、App Nap とディスプレイスリープも防ぎます。</li>
+										<li><strong>Fanfare を起動し、オーディオ &amp; MIDI を設定する。</strong>起動時の<strong>ウェルカムスクリーン</strong>には、稼働中のオーディオ/MIDI ドライバー状態、最近のソング、ワンクリックのセットアップ操作が並びます (いつでも <code>ヘルプ &rarr; ようこそ画面...</code> で再表示可。リグが決まったら <em>起動時に表示</em> のチェックを外しておけば OK)。<strong>macOS の注意:</strong> 初回起動時に<strong>マイクのアクセス許可</strong>を求められることがあります (オーディオインターフェースの入力 / <code>モニター入力</code> に CoreAudio が必要なので) - <strong>Allow</strong> をクリック、または <strong>Fanfare</strong> を <em>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</em> 配下で有効にして再起動してください。ゲートキーパーが署名なしの GitHub ビルドをブロックしたら、<strong>右クリックで <code>Fanfare.app</code> &rarr;「開く」</strong> (または <em>Privacy &amp; Security &rarr; Open Anyway</em>)。次に <code>リグ &rarr; オーディオと MIDI 設定...</code> を開く (かレール左下の歯車アイコンをクリック)、Windows では <strong>ASIO</strong> ドライバーを選ぶ (WASAPI より推奨)、macOS では <strong>CoreAudio</strong> インターフェースを選択。スピーカーや IEM リグに実際に挿している出力チャンネルだけを有効化し、他の機材にサンプルレートを合わせて (44.1 または 48 kHz)、バッファは 256 サンプルから開始。下げるのは後で、自宅でもう片方の目を <code>XRUNS</code> に置いている時にやってください。サウンドチェックで初めて 64 サンプルを追いかけるのは、ギタリストの新調したペダルボードとご対面する最速の方法ですから。</li>
+										<li><strong>同じウィンドウで MIDI キーボードを有効化</strong>し、実際に使う入力チャンネルだけにチェックを付けてください。一部のコントローラーは余計な入力チャンネルまで晒していて、そこからゴミデータが返ってきます。幽霊サステインペダルの正体は、たいていそのゴミデータです。</li>
+										<li><strong>プラグイン (VST3、VST2、CLAP、LV2 &amp; AU) の管理 &amp; スキャン</strong>は <code>リグ &rarr; プラグインマネージャー...</code> または <code>リグ &rarr; プラグインをスキャン</code> から。<strong>プラグインマネージャー</strong>なら、システム既定のフォルダーにプラスしてカスタムスキャンフォルダーを追加でき、名前/メーカー/パスで検索、プラグイン個別の有効/無効切り替えでごちゃつきをライブ用ピッカーから締め出し、いつでもバックグラウンドの再スキャンを発動できます。Fanfare は Windows &amp; macOS で <strong>VST3</strong>、<strong>VST2</strong>、<strong>CLAP</strong>、<strong>LV2</strong> プラグインをホストし (macOS では<strong>オーディオユニット / AU</strong> も)、マシン間でソングを移動する際は Windows 用 VST3 パスを macOS のインストール済み先に自動リマップします。<strong>v1.89</strong> 以降、プラグインスキャンはウォッチドッグタイムアウト付きの<strong>プロセス外実行</strong>になり、ロード中にクラッシュしたプラグインは自動的に<strong>隔離中</strong>へ送られて次回起動時は無効化されるため、リグはいつでも安全に起動します。</li>
+										<li><strong>最初のストリップを作る。</strong>折りたたまれたストリップの <code>+</code> をクリックして展開し、4 つのレイヤースロットのどれかをクリックすると<strong>検索式プラグインピッカー</strong>が開きます - 打った瞬間に絞り込みが掛かり、<code>すべて</code>、<code>内蔵</code> (<strong>Doo-B オルガン</strong>、<strong>HotelBar EP</strong>、<strong>Hairspray</strong>、<strong>Poloshirt FM</strong>、<strong>ペダルボード</strong>)、<code>VST3 / LV2</code> を切り替え、<strong>メーカー</strong>で絞り込み、<code>Browse .vst3...</code> でプラグインファイルを直接読み込み、<strong>削除 / スロットをクリア</strong> (またはレイヤーを右クリック &rarr; <em>レイヤーを削除 / クリア</em>) でクリーンにアンロードできます。4 機種すべての内蔵シンセには、ヘッダーの <code>_</code> <strong>最小化</strong>ボタン (コンパクトなボトムバーへドック) と <code>100% / 82% / 65%</code> の<strong>不透明度</strong>トグルも付いていて、ミキサー側に目を配れます。</li>
+										<li><strong>ストリップ下部の <code>...</code> ボタンをクリック (<code>CC</code> と <code>DYN</code> の横)</strong> (またはストリップを右クリック) し、<strong><code>ストリッププリセットを保存...</code></strong> を選んで <code>My Piano.orstrip</code> として保存。置かれる先はストリッププリセットフォルダー (Windows なら <code>%APPDATA%\Fanfare\strips</code>、macOS なら <code>~/Library/Fanfare/strips</code>) で、その瞬間からこれは、ソングビルダーがどんなソングにも永遠にカチッと嵌められる レゴブロック です。</li>
+										<li><strong>ピアノ、オルガン、気に入ったパッドが揃うまで繰り返す。</strong>それから <code>ファイル &rarr; ストリップからソングを作成...</code> (または <code>Build Song</code> を <code>キュー</code> サイドバーでクリック)、チェックを付けて、ソング名を打って、<code>曲を作成して読込</code> を押す。おめでとうございます: これであなたはキーボード1台の2鍵盤プレイヤーです。</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/ja/plugin_manager_v1_82.png" alt="Fanfare プラグインマネージャー - カスタムVST3/LV2スキャンフォルダー、検索、有効/無効トグル" /><span class="img-caption">Plugin Manager: 本番を止めずにフォルダスキャン、検索、プラグイン有効/無効を切替。</span></span>
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>キッチンテーブルの掟:</strong> 自宅で作って保存したストリップの1分1分は、ドラマーの目の前でそれをやらずに済んだ1分です。火曜の夜にキッチンテーブルで10分のリグ作りをすれば、金曜のサウンドチェックで12秒のソングビルドが手に入り、その12秒が「いい椅子」を連れてきます。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. 音が出ないときの緊急チェックリスト</h3>
+									<p>何も出てこないのに、ドラマーはカウントを始めている。このリストを上から順に潰してください。犯人になりやすい頻度の順で並べてあって、1番は恥ずかしいほどよくあるやつです。</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>確認項目</th>
+													<th>対処法</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>ストリップがミュートになっていないか?</strong></td>
+													<td>ソングは読込時、全ストリップが安全にミュートされた状態で開きます (読込の瞬間に爆音が出ないように)。シーン切替で後からミュートされた可能性も。ミュートを解除して、次へ。</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>フェーダーは上がっているか?</strong></td>
+													<td>客席用は金の <code>FOH</code> フェーダー、自分の耳用は水色の <code>IEM</code> フェーダーです。ストリップ下部のルーティングドロップダウンも読んでみてください: <code>Direct: Out 3+4</code> なのにスピーカーが出力1+2に繋がっていたら、ピアノは空き部屋に向かって鳴っているだけです。</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDIチャンネルの食い違い。</strong></td>
+													<td>キーボードはあるチャンネルで送信、ストリップは別チャンネルで受信中、という状態です。ストリップの <code>CC</code> ウィンドウを開き、テストがてら <code>MIDI Ch</code> を <code>オムニ</code> に設定。音が出た? 犯人はチャンネルです。あとで正しいチャンネルに設定しましょう。</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>音域が潰れている。</strong></td>
+													<td>ストリップのレンジボタンをクリック。ハイライトされているゾーンが鍵盤の細い一部分なら、<code>リセット</code> を押して全音域に戻します。</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>オーディオデバイスやチャンネル違い。</strong></td>
+													<td>ギアアイコンから <code>AUDIO SETTINGS</code> を開き、正しい ASIO ドライバーが選ばれているか、スピーカーの繋がっている出力チャンネルが実際に有効になっているかを確認。</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>プラグインが読込できていない (またはソングが途中で止まった)。</strong></td>
+													<td>ストリップのスロットを確認: 空ならプラグインの読込失敗か、見つかっていません。<code>プラグインをスキャン</code> を走らせて再読込するか、警告バナーの <code>診断ツール...</code> をクリック (または <code>ツール &rarr; 診断ツール...</code>、<a href="#rig-doctor">第23章</a>) して、壊れたパッチや止まったプラグインを切り分けて修復してください。</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>とにかく <code>パニック</code> を押す。</strong></td>
+													<td>鳴りっぱなしのノート、効いたままのサステイン、詰まったコントローラー: <code>パニック</code> (または <code>P</code>) を1回押すだけで16チャンネル全部を掃引し、まっさらに戻ります。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">深夜11時半版</span><br />
+										<strong>ミュート。フェーダー。チャンネル。音域。デバイス。スロット。パニック。</strong> 7項目、30秒。そして犯人はほぼ必ず上から3つのどれかです。7つ全部がクリーンなら、PA スピーカーの電源が入っているか確認してください。そんなこと、あなたよりすごいプレイヤーにも起きるものです。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. メインコンソール、メニューバー &amp; スタジオシェル</h3>
+									<span class="image fit"><img src="screenshots/ja/fanfare_v1_82_console.jpg" alt="見やすい細身ストリップ、Eボタン、VUメーター、FOH WAVレコーダーを備えた Fanfare メインコンソール" /><span class="img-caption">マスターセクション: FOH / IEM フェーダー、VU メーター、Panic、WAV レコーダー。</span></span>
+									<p>Fanfare の Studio ワークスペースは、24 ストリップのミキサーコンソールを、IEM 専用の <strong><code>クリック</code></strong> メトロノーム/カウントインポップオーバーを含む細い上部の <strong>メニュー &amp; ソングバー</strong>、ラックの真上に常設された自動プリロードの <strong>トップセットリストバー</strong>、折りたたみ可能な左の <strong>垂直リボン</strong>、右端に固定された <strong>スナップショットレール</strong>、そして下部にワンクリックの <strong><code>オーディオリセット</code></strong> ボタンを備えたライブの <strong>テレメトリーフッター</strong> で囲みます:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>コントロール</th>
+													<th>役割</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>トップメニューバー (<code>ファイル</code> &middot; <code>表示</code> &middot; <code>リグ</code> &middot; <code>ツール</code> &middot; <code>ヘルプ</code>)</strong></td>
+													<td>ソング &amp; キューの管理 (<code>ファイル &rarr; ストリップからソングを作成...</code>、<code>ソングの診断と修復 (Rig Doctor)...</code>)、<strong><code>表示 &rarr; テーマ</code></strong> (<code>Studio</code>、<code>Studio Scarlett</code>、<code>Studio Sapphire</code>、<code>Studio Jade</code>、<code>Studio Daylight</code>、<code>Front Panel Dark</code>、<code>Front Panel Bright</code>)、ストリップ幅 &amp; ステージコンパクトのトグル、<strong><code>リグ &rarr; ステージセットアップ...</code></strong> / <strong><code>ステージセットアップを切り替え</code></strong> / <strong><code>オーディオと MIDI 設定...</code></strong> / <strong><code>コントローラープロファイル...</code></strong> / <strong><code>エンジンと CPU チューニング...</code></strong>、<code>ツール</code> (<strong><code>リグドクター...</code></strong>、ギグメモ帳、リソースインスペクター、Tablet Remote、MIDI モニター、<code>設定...</code>)、<code>ヘルプ</code> (<code>F1</code> ユーザーマニュアル、<strong><code>Stage Genie...</code></strong>、ウェルカム画面、クイックスタート) への即時アクセスを提供します。</td>
+												</tr>
+												<tr>
+													<td><strong>トップバーの言語ボタン &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>トップバーのコンパクトな <strong>Language</strong> ボタンをクリックすると、再起動なしで Fanfare の UI 全体を英語と <strong>バンドルされた 22 言語</strong> の間で瞬時に切り替えられます (初回起動時にも提示されます)。統合された <strong>Fanfare Sounds</strong> ブラウザーでは、5 つの内蔵インストゥルメント (Quadra、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FM) の厳選されたパッチを、カテゴリ分けされた 1 つのビューから試聴でき、空きスロット保護により既存の VST ストリップが上書きされることはありません。</td>
+												</tr>
+												<tr>
+													<td><strong>中央表示の <code>&lt; ソング名 &gt;</code> ピル、<code>Next-Up</code> カプセル &amp; ステージクロック</strong></td>
+													<td>アクティブなソングを前面中央に表示し、前後のセットリストステップ矢印 (<code>&lt;</code> / <code>&gt;</code>) を添えます。背景でのセットリスト構築の進捗を映し、ワンクリックで次のソングを鳴らすクリック可能な <strong><code>Next-Up</code></strong> プリロードカプセルと組み合わせ、さらに <code>パニック</code> のすぐ隣にライブのステージクロックを置くので、終了時刻 (カーフュー) を過ぎてしまう心配がありません。<code>表示 &rarr; このソングをクリーンな状態にする</code> にチェックが入っている場合、このソングの読込時には、ソング間で一致するプラグインインスタンスを再利用するのではなく、まずそれまでのプラグインをすべてアンロードします。</td>
+												</tr>
+												<tr>
+													<td><strong><code>ステージコンパクト</code> &amp; <code>ストリップ幅</code> (<code>表示</code> メニュー)</strong></td>
+													<td><code>ステージコンパクト</code> は読込時の既定が <strong>オフ</strong> なので、24 本のストリップがすべて表示されたままになります (<code>Aux 1 リターン</code> と <code>Aux 2 リターン</code> は右側に細い 28px の列としてきれいに折りたたまれた状態で始まります。折りたたまれたストリップの <code>+</code> をクリックすれば展開できます)。<code>表示 &rarr; ステージコンパクト</code> を <strong>オン</strong> に切り替えると、ミュートされたストリップは 28px のタブに畳まれ、未使用の空ストリップはすべて、最後にアクティブだったストリップのすぐ隣の 1 つの <strong><code>+ 追加</code></strong> タイルにまとめられます。<code>表示 &rarr; ストリップ幅</code> のプリセットを選んでください (またはストリップヘッダーの上でマウスホイールを回すか、どこでも <code>Shift</code> + マウスホイールを押したままにして、広いリグをスムーズにパンできます)。</td>
+												</tr>
+												<tr>
+													<td><strong>左の垂直リボン (ツールレール)</strong></td>
+													<td>左端に沿って走る細いアイコンレール: 上の 5 つのアイコンがサイドバーのドロワーを <strong><code>ソング</code></strong> (<code>Sets</code> を含む)、<strong><code>ストリップ</code></strong>、<strong><code>セットリスト</code></strong>、<strong><code>キュー</code></strong>、<strong><code>MIDI モニター</code></strong> に切り替えます (アクティブなアイコンをもう一度クリックするとドロワーが折りたたまれます)。区切り線の下には <strong>ギグメモ帳</strong>、<strong>リソースインスペクター</strong>、<strong>Tablet Remote</strong> のワンクリックランチャーが並び、最下部には <strong>クイックスタート (<code>?</code>)</strong> と <strong>設定 (歯車)</strong> が固定されています。</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>セットリスト内の次のソングへ進みます (テキストボックスに入力中は無視されます)。</td>
+												</tr>
+												<tr>
+													<td><strong>下部のテレメトリーフッター (<code>AUDIO</code> &middot; <code>オーディオリセット</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>下端に沿った、ライブで操作できる等幅ステータスバーです。アクティブなオーディオドライバー、サンプルレート、バッファーサイズを表示します (クリックするとオーディオと MIDI 設定が開きます)。その直後にワンクリックの <strong><code>オーディオリセット</code></strong> ボタンが続き、ギグ中に USB インターフェースが音声出力だけを静かに落としても MIDI は流れ続ける、という事態になったとき、ASIO ドライバーをきれいに閉じてから再度開きます (約 1 秒、80&nbsp;ms の USB エンドポイント安定待ち付き)。<code>CPU</code> はリアルタイムのオーディオコールバック予算です (70%を超えると琥珀色、90%を超えると赤になります): <code>CPU</code> にホバーするとライブおよびセッションピークの CPU パッケージ温度 (&deg;C) が表示され、<code>CPU</code> / <code>RAM</code> をクリックするとストリップ別のリソースインスペクターが開きます。<code>LAT</code> は色のしきい値付きの往復オーディオレイテンシーを表示します (USB ケーブルが抜かれた場合は <code>RECONNECT...</code>)。<code>XRUNS</code> は <code>gap/stall</code> を表示: いつでも <code>XRUNS</code> をクリックするとカウンターがリセットされ、タイムスタンプ付きのグリッチログが開きます。</td>
+												</tr>
+												<tr>
+													<td><strong>温度 &amp; スロットルガードバッジ</strong></td>
+													<td>ラップトップが健康な間は完全に隠れたままです。熱いステージ照明、塞がれた底面ベント、低ワット数の USB-C 電源アダプターが原因で Windows またはマザーボードのファームウェアが CPU クロックを基本周波数未満に制限した場合 (または PROCHOT の温度スロットリングが発動した場合)、琥珀色/赤の警告バッジが下部のテレメトリーフッターの <code>XRUNS</code> の隣 (および Tablet Stage HUD 上) に表示されます。クリックすると、ライブの有効 MHz、パッケージ温度、正確なスロットル理由、簡単なステージ冷却チェックリストを確認できます。</td>
+												</tr>
+												<tr>
+													<td><strong>マイルストーンバージョンチェック (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>起動時に最低優先度のバックグラウンドスレッドで 1 回だけ実行されます (2 秒間落ち着かせた後なので ASIO の初期化と競合せず、オフラインまたはステージのホットスポット Wi-Fi では静かに失敗する厳格な 3 秒タイムアウト付き)。ポップアップは一切出さず、マイナーなポイントパッチは意図的に無視し、GitHub で新しいメジャーまたはマイナーのマイルストーンリリースが公開されたときだけ、上部のステージクロックの隣に控えめな <code>UPDATE vX.Y</code> ピルを表示します (<code>ヘルプ &rarr; Get the new release...</code> も)。</td>
+												</tr>
+												<tr>
+													<td><strong><code>パニック</code> (右上の赤いボタン、または <code>P</code> キー)</strong></td>
+													<td>ステージの緊急ボタンです。外部の MIDI-OUT ハードウェアシンセを含む全 16 MIDI チャンネルに、MIDI CC 123 (All Notes Off)、CC 120 (All Sound Off)、CC 121 (Reset All Controllers)、CC 64 (サステインペダルのリリース) を送信し、すべてのオーディオバッファーをフラッシュします。サステインリリースは特筆に値します: ペダルケーブルがジャックから半分抜けかかっていることは、ライブのキーボード演奏で「なぜあの音はまだ鳴り続けているのか」の最もよくある原因です。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">実際のステージでのユースケース</span><br />
+										<strong>バラードで高いドが鳴りっぱなし:</strong> 息をのむほど静かなバラードを演奏しているとします。誰かがサステインペダルのケーブルにつまずくか、ビンテージのシンセモジュールが MIDI Note-Off メッセージを単なる丁寧な提案にすぎないと判断するか。巨大な赤い <code>パニック</code> ボタンを押すか (またはラップトップのキーボードで <code>P</code> をタップ)。そのストリップで MIDI コントローラーをフィルター除外していても、Fanfare はパニックメッセージに限り CC フィルターをバイパスするので、内部のすべての VST と外部のハードウェアラックモジュールが即座に黙ります。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. ステージで耐える USB ホットプラグ &amp; 自動リカバリ</h3>
+<p>大抵の Windows DAW では、USB MIDI コントローラーや USB ASIO オーディオインターフェースの接続が半秒途絶えただけで、返ってくる「ご褒美」はこうです: フリーズした画面、アプリを再起動するまで再接続を拒否する死んだ MIDI ポート、あるいはフルレベルのホワイトノイズという耳に恐怖の炸裂音。</p>
+									<p>Fanfare は、USB MIDI ポートと ASIO/WASAPI オーディオストリームの両方を継続的に監視しています:</p>
+									<ul>
+										<li><strong>USB MIDI の自動再バインド:</strong> 毎秒、新たに接続された (または電源を入れ直された) USB MIDI キーボードを Fanfare がチェック。キーボードが落ちたら、Fanfare は自動で <code>パニック</code> を発動して鳴りっぱなしノートを防ぎ、挿し直した瞬間に、古くなった Windows ハンドルを閉じてポートをライブで開き直します。</li>
+										<li><strong>ASIO オーディオの自動復旧:</strong> オーディオインターフェースが消えた、またはハードウェアコールバックが1.5秒以上止まったら、Fanfare はリカバリモードに入り (トップバーに <code>LAT: RECONNECT...</code> と表示)、USB バスが落ち着き次第、まったく同じ ASIO ドライバー、サンプルレート、バッファサイズ、チャンネルルーティングを自動で再初期化します。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ベース奏者のケーブル事件:</strong> 曲の途中でベース奏者がうっかり PC から USB ケーブルを抜いても、マウスに触らないこと。Fanfare を再起動しないこと。オーディオ設定すら開かなくて結構。USB ケーブルを戻して、3つ数えて、演奏に戻り、ベース奏者に笑顔を見せれば OK。ひょっとすると、Fanfare 史上もっとも重要なアップデートです。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. チャンネルストリップ、FOH/IEM バス &amp; ストリップ別 IEM トリム</h3>
+									<p><span class="image right"><img src="screenshots/ja/vu_meters_detail.png" alt="FOHとIEMのデュアルフェーダーとVUメーター" /><span class="img-caption">VU メーター付きデュアル FOH/IEM フェーダー - 本番中ずっと目に入る 2 つの指標。</span></span>Fanfare はクリーンな状態から始まり、曲に合わせて <strong>ダイナミックシーケンシャルストリップ</strong> でスケールしていきます (メインのチャンネルストリップ最大 24 本 + マスターブロック横にドックされた Aux リターンストリップ 2 本):</p>
+									<ul>
+										<li><strong>ストリップ 1 (モニター入力):</strong> ライブ音声入力専用のモニターストリップで、メインストリップの右端にドック (ストリップルーラーには <code>M</code> と表示)。<strong>ステレオペア</strong> (<code>In 1+2 (Stereo)</code> など) と <strong>モノ</strong> 入力の両方に対応し、下部には <code>FOH</code> と <code>IEM</code> のバスボタンを独立に装備。</li>
+										<li><strong>ダイナミックインストゥルメントストリップ (<code>+</code> &amp; <code>QUADRA</code>):</strong> ストリップツールバーの <code>+</code> をクリックすれば、アレンジの拡大に合わせて後続にストリップを追加。専用ボタン <strong><code>QUADRA</code></strong> のクリックで、設定済みの Quadra SF2/SFZ ワークステーションストリップをワンクリック挿入します。各ストリップは <strong>4スロット縦積みのプラグインチェーン</strong> を保持。各スロットは <strong>シリーズ</strong> でも <strong>パラレル FX ブレンド (PAR)</strong> でも動かせる (スロット右クリック &rarr; <code>Parallel FX blend</code>、<code>P</code> バッジ表示) し、フィルター/トランスポーズ済みの MIDI を外部ハードウェアシンセへそのまま転送することもできます。</li>
+										<li><strong>DJ Booth ストリップ (<code>MP3</code>):</strong> ブレイクミュージックとバッキングトラック再生専用のデュアルデッキ。</li>
+									</ul>
+									<p>全ストリップは Fanfare のステージ用デュアルバス設計に接続され、客席出しと手元モニターを独立にコントロールできます:</p>
+									<ul>
+										<li><strong>メインストリップフェーダー &amp; 48セグメント Micro-LED メーター:</strong> ストリップのライブレベルを操作しつつ両バスへ比例配分。フェーダートレックの真横には、なめらかな <strong>48セグメントの角丸 Micro-LED</strong> ステレオメーター (<code>40 Hz</code> 更新 + サブセグメント補完) を表示します。</li>
+										<li><strong><code>FOH</code> (ゴールド) &amp; <code>IEM</code> (シアン) バスボタン:</strong> 任意のストリップを客席ミックスと自分のインイヤーモニターミックスへ独立に割り当てたり、除外したり (クリックトラックやボーカルリファレンスを <code>IEM</code> のみに残す、ブレイクミュージックは <code>FOH</code> のみに送る、など)。</li>
+										<li><strong>ストリップ別 <code>IEM TRIM</code> (<code>DYN</code> 内):</strong> 客席ではなく耳元だけ、特定のストリップを出したい/引っ込めたい? そのストリップの <code>DYN</code> を開き、シアンの <strong><code>IEM TRIM</code></strong> ノブを <code>オフ</code> (<code>-inf</code>) から、ストリップの IEM フェーダー基準で <code>+6.0 dB</code> まで回す (ダブルクリックで <code>0.0 dB</code> にスナップ)。トリムのオフセットが効いている間、ストリップのシアンボタンにはコンソールバッジがリアルタイム表示 (<code>IEM +3.5dB</code>、<code>IEM -6.0dB</code>、<code>IEM 切</code> など)。</li>
+										<li><strong>マスター <code>FOH</code> &amp; マスター <code>IEM</code> フェーダー (右ドック、v2.0 で刷新):</strong> フルスローのマスターフェーダーに、<strong>Quadra 風の温かみあるバックライト式アナログ VU メーター</strong>、それと揃えた <strong>48セグメント角丸 Micro-LED メーター</strong>、そして客席出し用と耳元用で独立した 4スロットのマスター VST/AU チェーンをペアリング。</li>
+										<li><strong>内蔵 FOH メイン出力 WAV レコーダー (<code>録音</code> &amp; <code>WAV</code>、v1.8):</strong> マスターセクションの一番下にドック。<strong><code>録音</code></strong> クリックで、ライブの <strong>マスター FOH</strong> 出力を、オーディオスレッドを煩わせないロックフリーな <strong>24-bit ステレオ WAV</strong> へ直接キャプチャ開始 (ボタンは赤く点灯し、経過時間もリアルタイム表示)。<strong><code>WAV</code></strong> をクリックすると内蔵の <strong>Take Manager &amp; Audition Player</strong> が開きます: 録音前のテイク命名、録音フォルダ選び (macOS 既定は <code>~/Library/Fanfare/recordings</code>、Windows 既定は <code>%APPDATA%\Fanfare\recordings</code>)、録音物や外部 WAV を FOH &amp; IEM 直通の再生/一時停止/停止/スクラブで試聴、さらには名前変更・名前を付けて保存・削除・Finder/Explorer 表示まで。</li>
+										<li><strong>出力ルーティングセレクター:</strong> 任意のストリップの行き先を <code>メイン FOH/IEM</code>、ハードウェアペアへのダイレクト出力 (<code>Direct: Out 1+2</code> から <code>7+8</code>、またはモノ <code>Out 1..8</code>)、<strong>Subgroup to Strip</strong> (自分より後ろ番号のストリップへオーディオを送り、サブミックスバスとして使わせる) から選択。</li>
+										<li><strong><code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> ストリップアクション行 (またはストリップ右クリック):</strong> CC マッピング、ストリップ DSP、鍵盤スプリット/ノートレンジのコールアウトへワンクリックで直行。残りは <code>...</code> ポップアップメニューが集約します: パフォーマンスツール (<code>Quadra Workstation...</code>、<code>MIDI エフェクト (アルペジオ / ハーモナイザー)...</code>、<code>8 パッドサンプラー...</code>、<code>BLEEP-216 synth...</code>、<code>CoplanDX synth...</code>、<code>DJ Booth...</code>) とストリップユーティリティ (<code>ストリッププリセットを保存...</code>、<code>ストリッププリセットを読込...</code>、<code>ストリップの名前を変更...</code>、<code>ストリップの色...</code>)。黙って隠れる機能はなし: 範囲制限やトランスポーズが掛かれば <code>KEY</code> がアンバーに点灯、そのツールが 1 つでも有効なら <code>...</code> がアンバーに点灯。</li>
+										<li><strong><code>両方</code> / <code>FOH</code> / <code>IEM</code> フェーダーターゲット切替:</strong> 各ストリップフェーダーの真上にあるコンパクトな 3 態ボタンで、大フェーダーが <code>両方</code> (FOH と IEM を連動) / <code>FOH</code> のみ / <code>IEM</code> のみ を指すかを切替 - 2本目のフェーダーなしで、どのストリップでも FOH と IEM のレベルをその場で独立操作できます。</li>
+										<li><strong>Studio ストリップレイアウト、インライン <code>LAYERS &middot; 1&ndash;4</code> &amp; フォーカス展開:</strong> 各 Studio ストリップは 4 つの揃えたレイヤースロットを備え (ミキサー全体のフェーダーと <code>0 dB</code> ユニティマーカーの水準が全ストリップでそろう)、上部にサマリーバッジ、クリックできる <code>IN</code> / <code>OUT</code> ルーティングチップ (ステレオペアとモノのハードウェア入力もあり)、クリックでフォーカスできるストリップ番号バッジ付きのネームプレート、歯車 (<code>&#9881;</code>) の <strong>Channel Setup</strong> ドロワー (入力ソース、出力先、レイヤー別レベル、有効化、MIDI チャンネルを <code>ストリップ</code> または <code>1&ndash;16</code> で指定)、入力 MIDI ノートでフラッシュするリアルタイム 0&ndash;127 キーレンジバー。ストリップ番号かレイヤーをクリックすると幅が伸び、インラインの <code>トリム</code>、ドラッグ式のロー/ハイ・キーレンジハンドル、<code>Keyboard...</code> のスプリット/学習ポップアップ、<code>Change...</code> / <code>読込...</code>、<code>Edit L&lt;N&gt; GUI</code> が姿を現します。</li>
+										<li><strong>ストリップルーラー &amp; キーボードナビゲーション:</strong> ラック下部の数字ルーラーが見えているストリップとフォーカス中のストリップをハイライト (数字クリックでフォーカスしてスクロール)。<code>&larr;</code>/<code>&rarr;</code> でストリップフォーカスを巡回、<code>&uarr;</code>/<code>&darr;</code> でレイヤー <code>1&ndash;4</code> を選択、<code>E</code> で選択レイヤーのエディターを開き、<code>M</code> でフォーカス中のストリップをミュート/解除、<code>S</code> でソロ/解除、<code>Escape</code> でフォーカスを外します。</li>
+										<li><strong>ストリップ別ソロ:</strong> 任意のストリップで <code>S</code> をクリック (<code>ミュート</code> のとなり。折りたたまれたストリップでは <code>M</code> の上に積まれている) すれば、そのストリップだけを残して他は無音。再クリックで解除します。複数ストリップの同時ソロも可能。サブグループ元をソロすればグループ全体が鳴り、メンバー 1 本をソロしてもグループの音は残ります。ソロ中も全ストリップは動き続けているので、解除は即時、鳴りっ放しのノートもなし。ソロは <strong>FOH と IEM セットで作用し、メイン WAV 録音にも反映</strong>; ハードウェアのダイレクト出力には掛かりません。ソロはモニター用の道具: ソングには決して保存されず、ソングを読込のたびにクリアされます。</li>
+									</ul>
+									<p>各ストリップの <code>DYN</code> パネル内にある <strong>IEM &amp; AUX SENDS</strong> モジュールには <code>AUX 1</code> と <code>AUX 2</code> のセンドノブがあり、ラック右側の 2 本 <strong>Aux リターン</strong>ストリップへ送れます。この 2 本は横場所節約のため最初は折りたたみ (<code>+</code> クリックで展開) ですが、展開すれば立派なフルチャンネルストリップ:<code>Aux 1 リターン</code> に贅沢なホールリバーブを 1 つ掛ければ全鍵盤から少しずつ送れて、別々のリバーブプラグイン 20 個ぶんで CPU を燃やさなくても、リグ全体がまとめて 1 つの部屋を共有できます。</p>
+									<p>もう 1 つのストリップ小技: 4 つのチェーンスロットのどれか 1 つを、プラグインホストから、ハードウェアシンセの MIDI ポート行き <strong>MIDI OUT</strong> へ切り替えたり、ストリップの高さを増やさずに <strong>12ペダルFXペダルボード</strong> 1 式を収めたりできます。ノートが外へ出る前に必ずそのストリップのノートレンジ、トランスポーズ、アルペジオを通るので、スプリットポイントも 1 指で鳴らすバブル系シンセリフも、ソフト音源でもハード音源でも同じように効きます。</p>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>クビにならず「もっと自分」を:</strong> セット 2 の途中、ギタリストがアンプのボリュームを 11 まで張り上げ、自分の Rhodes のコンピングはかき消される上、広大なステレオシンセパッドには手元のモニターごと飲まれていく。普通のキーボードでメインボリュームを上げたなら、その瞬間 FOH エンジニアは容赦なくミキシングデスクのフェーダーを絞り、一晩そのままです。Fanfare なら、Rhodes のストリップで <code>DYN</code> を開いて <strong><code>IEM TRIM</code></strong> を <code>+4.0 dB</code> にちょっと押し上げ、シンセパッドの <code>IEM TRIM</code> を <code>-5.0 dB</code> まで引っ込める。ステージミックスは一気にピントが合い、ストリップボタンには <code>IEM +4.0dB</code> と <code>IEM -5.0dB</code> がひと目で分かれ、客席ミックスは 0.1dB とてびくともしません。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. ストリップDSP (ゲート、カーブ連動EQ、コンプレッサー、ディレイ、スペース &amp; 内蔵IR)</h3>
+									<span class="image fit"><img src="screenshots/ja/channel_strip_dsp.png" alt="チャンネルストリップDSPパネル" /><span class="img-caption">Strip DSP: チャンネルごとの EQ、ダイナミクス、リバーブセンド。</span></span>
+									<p>任意のストリップの下部にある <strong><code>DYN</code></strong> ボタンをクリック (またはストリップヘッダーを右クリックして <strong>Open Channel Strip (EQ/Comp)...</strong> を選択) すると、そのストリップ専用の内蔵ゼロレイテンシ DSP コンソールが開きます。ここでの処理はすべてロックフリー、事前確保、非正規数保護で、4つの VST スロットの後段で動作。ソング (<code>.json</code>) もシーンもストリッププリセット (<code>.orstrip</code>) もまたいで設定は完全に保持されます:</p>
+									<ul>
+										<li><strong>入力チャンネルモードボタン (右上):</strong> <code>ステレオ</code>、<code>モノ (L+R)</code>、<code>モノ (左)</code>、<code>モノ (右)</code> を循環します。</li>
+										<li><strong>ノイズゲート:</strong> 演奏していない間は、騒がしいアナログ入力やヴィンテージアンプシミュのヒスノイズを無音化します。</li>
+										<li><strong>10バンド・グラフィックEQ (<code>独立</code> &amp; <code>カーブ連動</code> モード、v1.41):</strong> <code>31.25 Hz</code> から <code>16 kHz</code> までの正統オクターブバンド (1バンドあたり &plusmn;12 dB)、入力 <code>音量</code> トリム、出力 <code>ゲイン</code> トリム、ワンクリックの <code>フラット</code> リセットボタン装備 (スライダーをダブルクリックすると <code>0.0 dB</code> にジャンプ)。モード切替は <code>フラット</code> の横のトグルから。<strong><code>独立</code></strong> (各バンドが厳密に単独で動くので、部屋の轟きだけをメスみたいに削れます) と <strong><code>カーブ連動</code></strong> (いずれかのスライダーをドラッグすると隣接バンドが比例して引き寄せられ、なめらかで音楽的なアナログライクなカーブになります) を切替。カーブ連動を保ったまま単一バンドだけを独立させたいときは、ドラッグ中に <code>Alt</code> を長押し。 <strong><code>RTA POST</code>:</strong> EQ バンドの背後にリアルタイム FFT スペクトラムを重ねて表示でき、ハウリングや耳に痛い高域をひと目で特定できます。</li>
+										<li><strong>コンプレッサー + ゲインリダクションメーター:</strong> ステージ向けチューニング済み5プリセット <code>Manual</code>、<code>MP3 / Track Leveler</code>、<code>Vocal / Lead Focus</code>、<code>Punchy Drums</code>、<code>Brickwall Limiter</code> を収録。下向きゲインリダクションのライブメーター (最大 24 dB) とメイクアップゲイン付き。</li>
+										<li><strong>スペース / モジュレーション (LushReverb &amp; コーラス、v1.60):</strong> 内蔵ステレオコーラスに加え、新搭載の <strong>LushReverb</strong> は、Dattorro / Griesinger 系 (<code>Lexicon-224</code> 血統) の変調フィギュアエイト・タンクリバーブ。入力 HPF/LPF コンディショニング、4段 Schroeder 入力拡散、直交 LFO 変調の4タンク全通過拡散器、1極HFダンピング付き素数比ディレイライン、位相のバラけた14ステレオ出力タップにより、外部リバーブ VST を読み込まずに、うるおいたっぷりでメタリックな癖ゼロの残響が出せます。</li>
+										<li><strong>ディレイ / エコー:</strong> フルステレオのテンポ/タイムディレイモジュール。4つの明確なステージボイス: <strong><code>ステレオ</code></strong> (本物の左右リピート)、<strong><code>ピンポン</code></strong> (広い左右交互バウンス)、<strong><code>モノ</code></strong> (センターに据えたスラップバック/エコー)、<strong><code>テープウォーム</code></strong> (やさしいテープサチュレーションを伴う暖かいアナログフィルターリピート)。ライブ <strong><code>タップテンポ</code></strong> ボタン、クリックノイズなしのなめらかな <code>TIME</code> スルー (<code>10 ms</code> 〜 <code>2.00 s</code>)、暴走防止の <code>FEEDBACK</code> (<code>0%</code> 〜 <code>92%</code>、ローカットとソフトリミッター付き)、<code>TONE (LPF)</code> ハイカット・ダンピング (<code>600 Hz</code> 〜 <code>16 kHz</code>)、ドライ水準を常に保つ <code>ミックス</code> ロウにより、ソロの途中でエコーを足してもドライのリード音量が落ちることはありません。</li>
+										<li><strong>IEM &amp; Aux センド:</strong> ストリップ毎の <code>IEM TRIM</code> (FOH に対して <code>オフ</code> 〜 <code>+6.0 dB</code>) に加え、<code>AUX 1</code> と <code>AUX 2</code> のバスセンドノブ。</li>
+										<li><strong>インパルスレスポンス (キャブ / ルーム) + 内蔵6つのアコースティックスペース:</strong> 外部ファイル不要、現在のオーディオサンプルレートでコードからネイティブ生成される <strong>内蔵6種の物理合成ステレオIR</strong> から選択: <code>Studio Wood Room (0.55s)</code>、<code>Warm Studio Chamber (1.05s)</code>、<code>Symphony Concert Hall (2.1s)</code>、<code>Stone Sanctuary (3.0s)</code>、<code>Vintage Studio Plate (1.5s)</code>、<code>2x12 Warm Tube Cab</code>。または <code>WAV 読込</code> をクリックすれば、任意のカスタム <code>.wav</code> ギターキャブ、ロータリースピーカーホーン、アコースティックボディのインパルスをディスクから読込可。ドライ/ウェットなめらかな <code>ミックス</code> コントロール付き。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>「左からしか鳴らない」DI とピエゾのクワック音 &amp; 一発 80s リードエコー:</strong> ステレオインターフェースの Input 1 にアコースティック楽器やモノフォニックシンセを繋ぐと、PA の左スピーカーからしか聞こえない。そんなときは右上のモードボタンをクリックして <code>ステレオ</code> から <code>モノ (左)</code> に切替、一瞬でセンター定位の音像です。トゲトゲした単一バンドの EQ ピークなしで、硬質なステージピアノを暖めたい? EQ を <code>カーブ連動</code> にして <code>250 Hz</code> を +2.5 dB ふわりと持ち上げるだけで、幅広で暖かいシェルフが一丁上がり。骨までドライなオルガンやエレギのパッチなら? 内蔵 IR プリセットメニューから <code>Room: Studio Wood Room (0.55s)</code> や <code>Cab: 2x12 Warm Tube Cab</code> をそのまま選ぶか (お気に入りのアコースティックボディ <code>.wav</code> を <code>WAV 読込</code> で放り込むのも可)。ブリッジで Minimoog のパッチをアリーナ規模に咲かせたいなら? <strong>ディレイ / エコー</strong> を <code>ピンポン</code> か <code>テープウォーム</code> でオン、<code>タップテンポ</code> に4分音符を刻ませ、<code>トーン</code> を <code>3.5 kHz</code> まで絞って、そのままソロ用シーンに保存すれば OK。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. 内蔵12ペダル FX ペダルボード、ネイティブ NAM &amp; TONE3000</h3>
+									<p>ギター、シンセ、ボーカル用に深いエフェクトチェーンを組みたい。でもミキサーをごちゃつかせたくなく、ストリップのフェーダー位置も崩したくない。ならストリップの4スロットのいずれかに <strong><code>Pedalboard FX Chain (Built-in)</code></strong> を読み込めば OK (スロットのダブルクリック、または <code>編集</code> クリックで、ペダルトレイン風のブティック・ペダルボードが開きます)。</p>
+									<ul>
+										<li><strong>12スロットを直列 (<code>SER</code>) か並列 (<code>PAR</code>) + ネイティブ NAM アンプキャプチャー:</strong> インストール済みの <strong>VST3 / AU</strong> エフェクトと、<strong>ゼロレイテンシの内蔵ネイティブ &amp; DYN DSP ペダル12種</strong>をミックスできる: <code>NAM: Neural Amp Capture</code> (NeuralAmpModelerCore 駆動のネイティブ <code>.nam</code> アンプ/ペダルモデル)、<code>Tube Overdrive</code>、<code>6-Stage Phaser</code>、<code>Juno BBD Chorus</code>、<code>Leslie 122 Rotary</code>、<code>Optical Tremolo</code>、<code>Tape Ping-Pong Delay</code>、<code>Lush Hall Reverb</code>、<code>DYN: Noise Gate</code>、<code>DYN: 10-Band Warm/Scoop EQ</code>、<code>DYN: Optical Compressor</code>、<code>DYN: Tube Cab / Space IR</code> (内蔵スペース/キャビ6種 + カスタム <code>.wav</code> IR)。</li>
+										<li><strong>TONE3000 ブラウザー (<code>TONE3000</code>):</strong> ペダルボードを出ることなく、TONE3000 から <code>.nam</code> アンプキャプチャーと <code>.wav</code> キャブ IR を検索・ダウンロード・読み込み (ローカルの <code>captures/</code> ライブラリ管理もここで)。</li>
+										<li><strong>MIDI フロアボード操作、クリックレス・バイパス、トレイル &amp; 途切れなしの4シーン (<code>A</code>&ndash;<code>D</code>):</strong> ストンプボックスを右クリックすれば <strong>フットスイッチ (<code>オン</code>/<code>BYP</code>)</strong> も <strong>エクスプレッションペダル (<code>ミックス</code>/歪み、ソフトテイクオーバー付き)</strong> も MIDI 学習でき、ディレイ &amp; リバーブでは <strong>トレイル / スピルオーバー</strong> をトグル可能。全ペダルのバイパスは 8 ms のクリックレス・クロスフェード。即時シーンの4つ (<code>A</code>&ndash;<code>D</code>) は、クリック、MIDI CC、プログラムチェンジ <code>0&ndash;3</code> で保存と呼び出し。</li>
+										<li><strong>内蔵クロマチックギターチューナー、セグメント式ステレオ LED メーター &amp; 柔軟なレイアウト:</strong> <strong><code>チューナー</code></strong>をクリックすると、リアルタイムのストローブ/ニードル式ピッチバーが起動。ステージ消音用の <strong><code>ミュート</code></strong> (マッピング可能なチューナー CC 付き) もある。レベルは14セグメントのステレオ <strong><code>IN</code> / <code>OUT</code> LED ラダー</strong>で確認、<strong><code>最大化</code></strong>でフルウィンドウ展開、<strong><code>ライブラリ...</code></strong>でセットアップをフォルダー整理。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. アコーディオン・ミュゼット・デチューナー ("Wide Musette")</h3>
+									<p>ストリップ DSP ウィンドウの下部中央にある <strong>アコーディオン・ミュゼット・デチューナー</strong> は、直交する 2 系統の LFO が変調するデュアルピッチシフトのディレイラインを使い、乾いたシングルリードのアコーディオン、オルガン、シンセパッチを、きらめくヨーロピアン・ミュゼット・レジスターに変身させます:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> 定番の 2 リード、ウェットなデチューン (ドライなリード 1 枚 + シャープ側にデチューンしたリード 1 枚)。</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> フレンチ/イタリアンの 3 リード・フルコーラス (センターはドライ + シャープ/フラット対称のデチューン 2 枚)。</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> デチューン量を 42 セントにロックし、アンサンブルのうなりとカフェ通りの揺れを最大化します。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ニューファンドランドのフィッシュ・チューンからバゲットまで:</strong> このアプリの制作者の一人が、バンドの演奏で何曲かに入れたくてアコーディオンを手に入れました。市内でぶっちぎりのヘタクソなのに、音はなぜか好評。そのアコーディオンは 2 リードが微妙にデチューンされていて、粋な「フレンチカフェ」の香りだったのです。観客からの分に過ぎた高評価に気を良くして、より良いアコーディオンを買ったのですが、それはシングルリードでした。ニューファンドランドのフィッシュ・チューンには最高だが、バゲットの影も形もない。<br /><br />
+										ここで <strong>Wide Musette モード</strong>の登場! シングルリードのアコーディオン音に、効き過ぎない程度のウォーブルを絶妙に足してくれるので、ベース弾きに向けて鼻で笑うひと言が言えるようになります: <em>「その Peugeot、発音違うぞ...」</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. ノートレンジ、キーボードスプリット &amp; 下部ステージキーボード ドック</h3>
+									<span class="image fit"><img src="screenshots/ja/note_range_learn.png" alt="ノートレンジ学習用ピアノエディター" /><span class="img-caption">Note Range Learn: 鍵盤の音域とスプリットを一発でマッピング。</span></span>
+									<p>任意のストリップで <code>KEY</code> ボタン (または音域表示、例: <code>C-1 - G9 (Full)</code>) をクリックすると、モーダルではない128鍵の <strong>Piano Range Callout</strong> が開きます。全 <strong>4チェーンレイヤー (ソケット1&ndash;4)</strong> をカバーし、実物のアップライトピアノと同じ比率の鍵盤が並ぶ優れものです。そして開いた瞬間、<strong>MIDI 学習が自動で待機状態になります</strong>:</p>
+									<ul>
+										<li><strong>コントローラーで2つの鍵盤を弾く:</strong> 最初に弾いた音で下限と上限の両方がその鍵に設定。2番目に弾いた音で、最低音から最高音までをまたぐゾーンに自動的に広がります。</li>
+										<li><strong>またはマウスでドラッグ:</strong> 各レイヤーのピアノ鍵盤の上をクリックしてドラッグ (下部のステージキーボード ドックを使っても OK) すれば、見た目通りにスプリットをセットできます。</li>
+										<li><strong>最小化可能な下部ステージキーボード ドック:</strong> 128鍵 (<code>C-1&ndash;G9</code>) 全面の MIDI ライブモニターと試弾鍵盤がコンソールの下部にドック。左端にはモジュレーションウェル (ライブ表示の <code>PB</code> ピッチベンド、<code>MW</code> モジュレーションホイール、<code>SUS</code> サステイン) を備え、ドラッグハンドル付きのインタラクティブな <code>L1&ndash;L4</code> レイヤーレンジリボンには、ノートレンジコールアウトと双方向シンクの <code>学習</code>/<code>全鍵域</code> ボタンも。Doo-B オルガンストリップでプリセット鍵がアクティブなときは、反転表示の <code>C1&ndash;B1</code> <strong>プリセット鍵</strong> も現れます。</li>
+										<li>確定するなら <strong><code>完了</code></strong>、あるいは <strong><code>リセット</code></strong> で <code>C-1</code> から <code>G9</code> (MIDI ノート0〜127) の全音域に戻します。</li>
+										<li><strong>移調バー:</strong> 4つのソケットの下、同じコールアウトにストリップ全体の <code>移調</code> スライダー (-48 〜 +48 半音)、<code>-12 / -1 / 0 / +1 / +12</code> クイックボタン、ライブ数値表示が格納されています。これは <code>MIDI effects</code> ダイアログの移調コントロールと同じ設定なので、両者は常にシンクします。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>88鍵を4ゾーンに切り裂くフランケンスプリット:</strong> ステージの鍵盤は88鍵1台のみ。アレンジは最下オクターブにシンセベース、中域に Rhodes のコード、中高音域にブラスのスタブ、最上部の C#7 1鍵でゴングのサンプルを鳴らすという段取り。ミドルCが MIDI ノート60か48かという暗算に脳みそを割く代わりに、各ストリップの音域ボタンをクリックし、そのゾーンの最低音と最高音を目の前の実物の鍵盤で叩いて、<code>完了</code> を押すだけです。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. CC アサインメント &amp; B3 反転ドローバー</h3>
+									<span class="image right"><img src="screenshots/ja/cc_assignment_manager.png" alt="CCアサインメントマネージャー" /><span class="img-caption">CC Assignment Manager: ペダル・ノブ・フェーダーを網羅する 78 テンプレート。</span></span>
+									<p>任意のストリップの <code>CC</code> ボタンをクリック (そのストリップの FOH/IEM/ミュート操作を長押しでもOK) すると、<strong>CC アサインメントマネージャー</strong> が開きます。既定で、Fanfare はわざと未割り当ての MIDI CC をフィルタアウトしています (<strong>CC 1 モジュレーションホイール</strong> と <strong>CC 64 サステイン</strong> を除く)。ソロの最中にコントローラーのノブをうっかり触っただけでシンセのチューニングがズレる、なんて事故を防ぐためです。通るのは CC 1、CC 64、自分で割り当てた CC とパススルー設定した CC だけです。</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>機能</th>
+													<th>仕組み</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>コントローラープロフィール (<code>Profile</code> / <code>編集...</code> または <code>リグ &rarr; コントローラープロファイル...</code>)</strong></td>
+													<td>実機キーボードのノブ、スライダー、ボタンの CC を <em>一度だけ</em> 定義しておきます (グローバル設定は <code>%APPDATA%\Fanfare\controller_profile.json</code> に保存、Yamaha CK88 既定値入りでプレシード済み)。ハードウェアマップのカスタマイズは <code>編集...</code> をクリック。任意のストリップの CC ウィンドウで <code>Profile</code> を押せば、そのコントローラーの標準パススルー CC がワンクリックで流し込めます。</td>
+												</tr>
+												<tr>
+													<td><strong>ストリップフェーダー &amp; ミュート CC</strong></td>
+													<td>ハードウェアのスライダーやボタンを、このストリップの <code>FOH CC</code>、<code>IEM CC</code>、<code>ミュート</code> トグルに直接バインドできます。さらにストリップの <code>MIDI Ch</code> の上書きも可能 (<code>グローバル</code>、<code>オムニ</code>、<code>なし (ルーティング済のみ)</code>、または <code>Ch 1..16</code>)。</td>
+												</tr>
+												<tr>
+													<td><strong>VST ウィンドウの <code>&gt; CC</code> バー &amp; <code>全 CC を通過</code> (v1.86)</strong></td>
+													<td>読み込んだ VST3/AU プラグインのウィンドウには、必ず細身の折りたたみ式 <code>&gt; CC</code> バーが上部に着いています (初期状態は 16 px に畳んだ状態)。展開して <strong><code>全 CC を通過</code></strong> をオンにすれば、プラグイン内部の MIDI 学習用に受信 CC を全部 (0&ndash;127) 一時受け取れるようになり、<strong><code>CC マップ</code></strong> をクリックすればこのストリップの CC アサインメントダイアログへ一直線。<code>全 CC を通過</code> は、プラグインウィンドウを閉じると自動でオフに戻り、CC フィルタも元どおりになります。<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="HALion 7 の Learn CC を表示した VSTウィンドウの Pass All CC バー" /><span class="img-caption">Pass All CC: プラグイン自身の MIDI Learn 用に全コントローラーを一時解放。</span></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>クイック</code> 学習</strong></td>
+													<td>その場で何でもマップする最速ルート: <code>クイック</code> をクリックし、VST プラグインウィンドウ内のノブを動かし、MIDI キーボードのフェーダーを動かす (順番はどちらが先でもOK)。Fanfare が自動で紐づけてくれます。</td>
+												</tr>
+												<tr>
+													<td><strong><code>反転</code> (方向反転)</strong></td>
+													<td>CC の極性を反転し、実機のスライダーを <em>手前に下げる</em> とパラメータが <code>Min</code> から <code>Max</code> に上がり、<em>奥へ押し上げる</em> と下がるようにします。</td>
+												</tr>
+												<tr>
+													<td><strong><code>トグル</code> (ラッチトグルモード)</strong></td>
+													<td>モーメンタリーのフットスイッチやドラムパッドを、ラッチ式スイッチに変身させます: 1回押すとパラメータが <code>Max</code> に切り替わり、もう1回押すと <code>Min</code> に戻ります。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>CC をプラグインへ直接通過させられます (番号のリマップも任意で可)。グローバルのコントローラープロフィールで定義したパススルー CC (モジュレーションホイール、エクスプレッション、サステイン、ソステヌート、ソフトペダルなど) 全部を一度に適用するのが <code>Profile</code> のワンクリックです。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>CC ボタン1本で、ストリップに読み込んだ2プラグインのうちどちらに MIDI ノートを届けるか交互に切替できます。両プラグインを生かしっぱなし (ウェットなまま) にするので、押弦中のノートは切られず自然に減衰します。</td>
+												</tr>
+												<tr>
+													<td><strong>ストリップ単位の MIDI 入力 &amp; <code>全キーボードのサステイン (CC64) を受付</code></strong></td>
+													<td>ストリップの<strong>チャンネルセットアップ</strong>ドロワー (<code>...</code> &rarr; <code>Channel Setup</code>) を開くと、そのストリップを <code>全 MIDI 入力</code> に聞かせるか、特定のキーボードだけに聞かせるかを選べます。既定ではサステイン (CC 64) はそのストリップに割り当てられたキーボードだけを追うので、下段鍵盤でピアノのペダルを踏んでも上段のシンセリードが曇ることはありません。サステインペダルを下段に1本しか繋いでいなくても上段のノートをホールドしたいなら、上段のパッドやストリングス系ストリップで <strong><code>全キーボードのサステイン (CC64) を受付</code></strong> にチェックを付けてください (ノート自体はキーボードごとに厳密に分離されたままです)。複数のサステインペダルが同じストリップに入力している場合、Fanfare はそれらを OR でマージするので、片方のペダルを離してももう片方で押さえているコードは消えません。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ドローバーを全部引き出す (比喩ではなく):</strong> なぜ <strong><code>反転</code></strong> ボタンが存在するのか? Hammond B3 のドローバーのためです。<br /><br />
+										標準的な MIDI コントローラーでは、スライダーを <em>奥へ押すと</em> <code>127</code> (最大)、<em>手前に引くと</em> <code>0</code> (最小) が送信されます。実物の Hammond オルガンではドローバーの動きがまさに逆で、奥へ押し込む (自分から離す) のが <code>0</code> (無音)、<strong>手前に引き出す</strong>とオルガンが <code>8</code> (全音量) で吠えます。だから <em>"pulling out all the stops."</em> (要は「全部引き出す」) という言い回しが生まれたわけです。<br /><br />
+										9本の MIDI スライダーを B3 プラグインに割り当てる際 <code>反転</code> を使わないと、一晩中筋肉記憶が真逆になります。ゴスペル風の大きなサビでスライダーを手前に引いても、オルガンは空中に消えてしまう。<strong><code>反転</code></strong> を9本のドローバー割り当て全部でクリックすれば、実機スライダーを手前に下げるほど仮想ドローバーが引き出され、1935年に Laurens Hammond が設計したとおりの挙動です。<br /><br />
+										<strong>おまけの実戦例 (Leslie スピードのフットスイッチ):</strong> 踏んでいる間だけ <code>127</code> を送るモーメンタリーのフットスイッチやコントローラーボタンはありますか? Leslie の Fast/Slow 割り当てに <strong><code>トグル</code></strong> をオンにすれば、スイッチを1回タップでローターが Fast にラッチし、もう1回タップで Slow に戻ります。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI エフェクト: トランスポーズ、アルペジエーター &amp; ハーモナイザー</h3>
+									<span class="image right"><img src="screenshots/ja/midi_effects_panel.png" alt="MIDIエフェクツパネル" /><span class="img-caption">MIDI Effects: 移調、アルペジエーター、Scale Harmony を 1 パネルに集約。</span></span>
+									<p>任意のストリップの <code>MIDI</code> をクリックして、リアルタイム MIDI プロセッサーを開きます。この画面の処理はすべて、ストリップの音域スプリットフィルターの <em>後</em>、VST プラグイン (または外部 MIDI-OUT シンセ) の <em>前</em> で行われるため、ステージの近道が信じられないほど増えます:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>モジュール</th>
+													<th>働きと仕組み</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>トランスポーズ (<code>-48</code> から <code>+48 st</code>)</strong></td>
+													<td>入力ノートを半音単位で移動します (<em>このストリップのみ</em>)。音域スプリットの後で動作するため、音を 2 オクターブ上げたり別のキーに移調したりしても、物理キーボード上のスプリット位置が動くことはありません。</td>
+												</tr>
+												<tr>
+													<td><strong>アルペジエーター (<code>オン / オフ</code>)</strong></td>
+													<td>テンポ同期のパターンジェネレーター。正確な <code>BPM</code> (<code>1</code> から <code>999</code>、長押しで連続変化する <code>+/-</code> 微調整矢印付き)、<code>オクターブ上</code> (<code>0..4</code>)、<code>OCT -</code> (<code>0..4</code>)、スタッカート/レガートの <code>ゲート</code> 長 (<code>0.01..1.0</code>)、そして 4 つのパターンエンジン: <code>上へ</code>、<code>下降</code>、<code>上下</code> (Up/Down)、<code>ランダム</code> (Random)。</td>
+												</tr>
+												<tr>
+													<td><strong>オクターバー (<code>オクターブ上 / オクターブ下</code>)</strong></td>
+													<td>演奏するすべての音に、上 3 オクターブと下 3 オクターブまでを重ねます。参照カウント方式のノート追跡を使うため、オクターバーがすでに保持している音を手で弾いた場合も、一方のキーを離しただけで他方が早まって途切れることはありません。</td>
+												</tr>
+												<tr>
+													<td><strong>スケールハーモニー &amp; コードトリガー</strong></td>
+													<td><strong><code>CHORD MAP...</code></strong> をクリックして、インタラクティブな 4 オクターブのビジュアルハーモナイザー &amp; コードトリガーエディターを開きます。<strong>スケールハーモニー</strong> (任意のキー &amp; モードでダイアトニックの 3度/5度/6度/オクターブを自動生成)、<strong>カスタムコードトリガー</strong> (ライブの <strong>キーボードから録音</strong>、クイックフィルのトライアド/7th、またはサードパーティの <strong>Ripchord <code>.rpc</code></strong> プリセットファイルの取込で、任意の 1 キーに任意の複数音ボイシングを割り当て)、または内蔵の <code>AFRICA: PART 1</code>、<code>AFRICA: PART 2</code>、<code>PLAY IN C SPLIT</code> ステージプリセットを選べます。参照カウント方式のボイス追跡により、トリガーが重なっても音が鳴りっぱなしになることはありません。</td>
+												</tr>
+												<tr>
+													<td><strong><code>ハーモニーのルーティング先</code></strong></td>
+													<td>生成されたハーモニー/オクターブ音をコンソールを越えて <em>別の</em> ストリップへ送り、演奏したルート音は現在のストリップに残します。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 1 &middot; トランスポーズ</span><br />
+										<strong>毎曲すべて C で演奏 (「みんなのキー!」):</strong> 正直なところ、深夜 12:45 に D-flat メジャーのフラット 5 つを読むのが好きでギグのキーボーディストになった人なんていません。歌手がガラガラ声で目を覚まして「Valerie」を半音下げて E-flat にしてくれと言うからでもありません。<br /><br />
+										ストリップごとの <strong>トランスポーズ</strong> を使えば、セットリストのすべての曲を設定して、一晩中 <strong>C メジャー (「みんなのキー!」)</strong> で弾き通せます。曲が E-flat なら、トランスポーズを <code>+3 st</code> にして白鍵を叩きまくれば OK。曲が B なら <code>-1 半音</code> に設定。観客は気にしません! (ただし、次のコードを知るためにあなたの手を見ているベーシストは、完全に混乱するでしょう。)<br /><br />
+										<strong>スプリットボードのボーナス:</strong> 88 鍵盤を 4 つの小さなゾーンに分割すると、右上のホーンセクションはピッコロの音域に住み着き、トランペットが怒れる蚊のように聞こえる場所になってしまいます。そのストリップのトランスポーズを <code>-24 st</code> (2 オクターブ下) に下げると、キーボードの最上オクターブを弾くだけで、リッチで胸を揺らすバリトンとテナーのブラスがスイートスポットで鳴り響きます。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 2 &middot; アルペジエーター</span><br />
+										<strong>「Hungry Like the Wolf」と 1 本指の 80s シンセバブル:</strong> 「Hungry Like the Wolf」で Nick Rhodes の容赦ない 16 分音符の Roland Jupiter-8 パーコレーションを 4 分間ぶっ通しで手弾きしながら、コーラスのブラススタブとシンセストリングスも叩くなんて、手根管症候群へのレシピです。<br /><br />
+										代わりに、キーボードの最下部の 1 キー (たとえば <code>C2</code>) を独立したストリップゾーンにし、<strong>アルペジエーター</strong> を <code>オン</code> にして、<code>BPM</code> を <code>127.0</code> に合わせ、パターンを <code>ランダム</code> (<code>上下</code> でも可) に設定し、<code>オクターブ上: 2</code> と <code>0.35</code> 前後のタイトで弾む <code>ゲート</code> にします。左下の隅で 1 本指を押さえたまま (またはサステインペダルを踏み続け) れば、両手がアレンジの残りのために自由なまま、1982 年リオのクラシックなシンセバブルが一晩中決まります。この技は「Baba O'Riley」「Save a Prayer」、Stranger Things のシンセベッド、または静的なストリングパッドをリズミカルなディスコチョップに変えるのにも使えます。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 3 &middot; オクターバー &amp; ハーモナイザー</span><br />
+										<strong>モンスター 3 オクターブブラスと片手「Africa」:</strong> 1970 年代の Earth, Wind &amp; Fire のような巨大なホーンスタブや、6 オクターブのシネマティックなピアノオクターブヒットが必要なのに、左手はシンセベースを弾くのに忙しい? <strong>オクターバー</strong> を <code>オン</code> にして、<code>オクターブ上: 1</code> と <code>オクターブ下: 1</code> にしてください。2 本の指で弾く単音のブラスラインがすべて、自動的に 3 オクターブにわたって同時に鳴ります。<br /><br />
+										Toto の「Africa」では、<code>AFRICA: PART 1</code> (または <code>PLAY IN C SPLIT</code>) をオンにし、<strong>ハーモニーのルーティング先</strong> を設定して、ハーモニーボイスがストリップ 4 の Marimba/Brass ストリップに送られ、メインのシンセがストリップ 3 でリードを弾くようにし、ストリップ 4 の MIDI チャンネル (<code>CC</code> ウィンドウ内) を <code>なし (ルーティング済のみ)</code> に設定します。突然、右手 1 本で 1982 年の 4 人のセッションプレイヤーのように聞こえます。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8パッド ワンショット &amp; ループ サンプラー (v1.89 で更新)</h3>
+									<span class="image left"><img src="screenshots/ja/sampler_splice_editor.png" alt="8パッドサンプラーとウェーブフォーム・スプライスエディター" /><span class="img-caption">Splice Editor: サンプルをスライスして 8 つのパッドへ割り当て。</span></span>
+									<p>どのストリップにも内蔵の <strong>8パッド・サンプルプレイヤー</strong> (ストリップの <code>SMP</code> をクリック) が付いています。効果音やドラムブレイクを1発鳴らすためだけに、900 MB の Kontakt を読み込む必要はありません:</p>
+									<ul>
+										<li><strong>オーディオをパッドへドラッグ &amp; ドロップ、ステージキーボードへも直接 (v1.89):</strong> <code>.wav</code>、<code>.aif</code>、<code>.aiff</code>、<code>.flac</code>、<code>.ogg</code>、<code>.mp3</code> ファイルをパッド1&ndash;8 にドロップ。またはパッドバッジ (<code>P1&ndash;P8</code>) を - Explorer/Finder からの外部オーディオファイルでも - 下部の <strong>ステージキーボード ドック</strong> の任意の鍵盤までドラッグすれば、トリガー鍵とルートノートをその場で割当可 (ドロップ中に <strong><code>Shift</code></strong> を長押しすると、パッドの鍵範囲を拡張できます)。</li>
+										<li><strong>鍵盤上でそのまま動かせるパッドハンドル (v1.89):</strong> マップ済みのサンプラーパッドは、すべてステージキーボード上に <code>P1&ndash;P8</code> インジケーターを表示。<strong>左右のリサイズハンドル</strong>で鍵範囲を引き伸ばしたり窄めたり、<strong>中央のドラッグボディ</strong>でキーボードビューから離れずに別の鍵へ移動したりできます。アクティブなサンプラーパッドの割り当て鍵では、スプリットレイヤーのノートゲートが自動的にバイパスされます。</li>
+										<li><strong>クリーンなキーマップ操作 (v1.89):</strong> パッドごとに <code>音量</code> ノブ、パッド音量用の MIDI CC バインド、<code>1ショット / LOOP</code> モード切替、<code>ピッチ</code> オフセット (&plusmn;24 半音)、<code>ルート</code> ノート、編集可能な <code>LOW</code> &ndash; <code>HIGH</code> のノート入力ボックス、ワンクリックの <code>全鍵域</code> リセットボタン (ステージキーボードとライブ同期) を装備。</li>
+										<li><strong>ワンクリックの MIDI 学習 (<code>L</code>):</strong> パッドで <code>L</code> をクリックし、コントローラーで鍵を1つ叩くと、そのサンプルを1鍵に割当 (2つ叩けば、その範囲へピッチストレッチ)。</li>
+										<li><strong>ウェーブフォーム・スプライスエディター (下部):</strong> パッド行をクリックすると波形が表示され、始点/終点ハンドルをドラッグして、サンプルの頭払い・尾払いの無音部分をカットできます。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>Midnight Oil の "Beds Are Burning":</strong> カバーバンドのライブ。あなたたちは Midnight Oil の "Beds Are Burning" をやる。サビ1とサビ2へ向かうあの分厚いパーカッションブレイクを、バンドはあなたと、あなたの (やや奇抜な) リズム感に託してきている。<br /><br />
+										レコードからサンプルして、WAV をパッドに落とし、下部のウェーブフォーム・スプライスエディターのハンドルで各ドラムヒットをトランジェント寸で切り出し、<code>L</code> をクリックして鍵盤の隣り合う鍵に割当てれば、もうあなたは神です。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): 内蔵 16 ボイスアナログ &amp; ウェーブテーブルシンセサイザー</h3>
+									<span class="image fit"><img src="screenshots/ja/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 16ボイス・ポリフォニック、アナログ+ウェーブテーブル・シンセ、プリセット96種" /><span class="img-caption">Hairspray: アナログ + ウェーブテーブル、即戦力の 96 プリセット搭載。</span></span>
+									<p>Fanfare のすべてのチャンネルストリップには、依存関係ゼロの内蔵 16 ボイスアナログ + ウェーブテーブルシンセサイザー <strong>Hairspray</strong> (旧コードネーム <code>BLEEP-216</code>) が搭載されています。任意のストリップの <strong><code>SYN</code></strong> ボタン (またはストリップの <strong><code>...</code></strong> メニュー &rarr; <strong><code>Hairspray synth...</code></strong>) をクリックすると、Quadra のハードウェアコントロールに合わせた、刷新されたコンパクトな <strong><code>PERFORM</code> / <code>編集</code></strong> ブラッシュドメタル製シンセコンソールが開きます。Hairspray はリアルタイムオーディオエンジン内でネイティブに動作し、サードパーティの DLL を一切使わないため、瞬時にロードされ、ステージでライセンスチェックに失敗することもなく、パッチ状態の全体をソング (<code>.json</code>)、シーン、ストリップ (<code>.orstrip</code>) ファイル内に保存します:</p>
+									<ul>
+										<li><strong>デュアル PolyBLEP DCO + オシレーター別パン + 20 バンク 64 フレームウェーブテーブルエンジン:</strong> <code>OSC 1</code> と <code>OSC 2</code> の両方が、クラシックな帯域制限アナログ波形 (<code>SAW</code>、<code>PUL</code>、<code>TRI</code>、<code>S+P</code>) に加えて、<strong>20 個のミップマップ付き 64 フレームウェーブテーブルバンク</strong> (<code>CHOIR</code>、<code>GLASS</code>、<code>VSAIR</code>、<code>SHIMR</code>、<code>CELST</code>、<code>TINE</code>、<code>DX EP</code>、<code>CLAV</code>、<code>BELL</code>、<code>STEEL</code>、<code>FMCLG</code>、<code>SYNC</code>、<code>FOLD</code>、<code>レゾ</code>、<code>SUPER</code>、<code>SUBGR</code>、<code>オルガン</code>、<code>REED</code>、<code>FLUTE</code>、<code>BRASS</code>) を 7 段のナイキストセーフなミップレベルで提供します。各オシレーターには専用の <strong>レベルスライダーとパンノブ</strong>があり、さらに <code>手動</code>、<code>LFO 変調</code>、<code>エンベロープ</code> で全 64 フレームにわたってスイープする <code>PWM / MORPH</code>、Osc 2 の半音オフセット (<code>&plusmn;24 st</code>)、微細デチューン (<code>&plusmn;50 ct</code>)、サブオシレーター (<code>-1SQ</code>、<code>-2SQ</code>、<code>-2PL</code>)、ノイズを備えています。</li>
+										<li><strong>Juno スタイルハイパスフィルター、12/24 dB Cytomic SVF フィルター &amp; デュアルエンベロープ:</strong> フィルター前の <code>ハイパス</code> スライダーが、ゼロ遅延フィードバック型レゾナントローパスフィルター (<code>VCF フィルタ</code>) に信号を送り、ウォームな <code>12 dB</code> と急峻な <code>24 dB</code> のスロープを切り替えられます。通常/反転のエンベロープ極性 (<code>+</code> / <code>-</code>)、専用フィルター ADSR (<code>FENV</code>) または共有アンプ ADSR (<code>AENV</code>)、インタラクティブなエンベロープグラフ (実線 = アクティブ、破線 = もう一方のエンベロープ)、目盛り付き垂直 ADSR フェーダー、キーボードトラッキング (<code>鍵盤追従</code>)、ベロシティ感度 (<code>強弱</code>) を備えています。</li>
+										<li><strong>ボイス割り当て、ポルタメント、ユニゾンスタック、アナログドリフト &amp; 脈動する LFO:</strong> 16 ボイスの <code>ポリ</code>、リトリガーの <code>モノ</code>、シングルトリガーの <code>レガート</code> (legato) モードを切り替え、グライド/ポルタメントと最大 <strong>6 ボイスのステレオユニゾンスタック</strong> (<code>オフ</code>、<code>2</code>、<code>4</code>、<code>6</code>) を調整可能な <code>デチューン</code> とボイスごとのアナログ部品 <code>ドリフト</code> で使用し、ライブで脈動する <strong>LFO</strong> (<code>TRI</code>、<code>SQR</code>、<code>S&amp;H</code>、<code>SIN</code>、<code>フリー</code>/<code>キー</code> 同期) でモジュレーションを形作ります。</li>
+										<li><strong>BBD コーラス、ステレオディレイ、LushReverb タンク &amp; <code>RTA POST</code> 3 バンド EQ:</strong> タブ付きステージ FX セクションに、クラシックなバケットブリゲード方式の <strong>コーラス</strong> (<code>オフ</code>、<code>I</code>、<code>II</code>、<code>I+II</code>、<code>カスタム</code>)、ステレオ <strong>ディレイ</strong> (<code>タイム</code>、<code>フィードバック</code>、<code>ダンピング</code>、<code>ミックス</code>)、3 モードの <strong>LushReverb</strong> フィギュア 8 タンク (<code>ルーム</code>、<code>ホール</code>、<code>プレート</code>) を収め、Quadra 譲りのドラッグ可能な <strong>ライブ <code>RTA POST</code> FFT アナライザー付き 3 バンド EQ</strong> と組み合わせています。</li>
+										<li><strong>96 個の内蔵ステージプリセット + ユーザープリセットバンク (<code>synth-presets/</code>):</strong> 8 カテゴリにわたる <strong>96 個のステージ対応プリセット</strong> を同梱しています。たとえば <strong>ウェーブテーブル &amp; ハイブリッド</strong> (<em>PPG Ice Sweeper</em>、<em>West-Coast Rubber Bass</em>、<em>Hard Sync Solo</em>、<em>Clavinet Funk</em>、<em>Gamelan Pluck</em>、<em>FM Prog Bell Lead</em>、<em>Resonant Acid Formant</em>、<em>Hollow Clarinet Lead</em>、<em>Drawbar &amp; Strings</em>、<em>Super-Saw Anthem</em>、<em>Sub Grit Mono</em>)、<strong>80s アイコン</strong>、<strong>90s クラシック</strong>、<strong>Juno ヘリテージ</strong>、<strong>パッド &amp; ストリングス</strong>、<strong>リード &amp; ソロ</strong>、<strong>ベース</strong>、<strong>Arp、鍵盤 &amp; プラック</strong> など。保存済みパッチに対して調整を A/B 比較する <strong><code>比較</code></strong>、独自の <code>.json</code> プリセットを <code>synth-presets/</code> に書き出す <strong><code>保存</code></strong>、内蔵 2 オクターブのスクリーンキーボード + Pitch/Mod ストリップを開く <strong><code>鍵盤</code></strong> をクリックできます。</li>
+										<li><strong>右クリック MIDI ラーン &amp; 精密入力:</strong> 任意のスライダーやノブをドラッグ中に <code>Shift</code> を押し続けると <strong><code>微調整 10x</code></strong> の精密操作になり、任意のパラメーターを右クリックすると正確な値の入力や物理 MIDI CC コントローラーのその場でのバインドができます。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">実際のステージでのユースケース</span><br />
+										<strong>プラグイン読込時間ゼロの 80s カバーセットを即座に:</strong> セット 3 の終わりに、誰かが声を上げて <em>Jump</em>、<em>The Final Countdown</em>、<em>Take On Me</em> をリクエストしてきたとします。4 GB のサンプルライブラリがディスクからストリーミングされるのを待つのではなく、空きストリップの <code>SYN</code> をクリックし、LCD パッチブラウザーから <strong><code>002 Jump 1984 Brass</code></strong>、<strong><code>003 Take On Me Riff</code></strong>、<strong><code>004 Final Countdown</code></strong> を選べば、RAM の肥大化ゼロ、ミリ秒未満の応答で即座に演奏できます。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): 内蔵 6-Op / 4-Op FM シンセサイザー &amp; 1984 キーボードリグ</h3>
+									<span class="image fit"><img src="screenshots/ja/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 16ボイスFMシンセ、5ハードウェアモード、558ビンテージプリセット、アルゴリズムルーティング" /><span class="img-caption">Poloshirt FM: 5 種のハードウェアモードと 558 種のヴィンテージ音色を備える 32 音 FM。</span></span>
+									<p><strong>Hairspray</strong> と並んで、Fanfare のすべてのチャンネルストリップスロットには <strong>Poloshirt FM</strong> (旧コードネーム <code>CoplanDX</code>。ストリップの <strong><code>DX</code></strong> をクリックするか、4 つのチェーンスロット <code>1</code>&ndash;<code>4</code> のいずれかから <strong><code>Poloshirt FM (Built-in)</code></strong> を選択) が搭載されています。刷新された <strong><code>再生</code> / <code>編集</code></strong> インターフェースは、カテゴリ、検索、<strong>8 つのライブステージマクロ</strong> による高速なステージブラウジングと、深いオペレーターエディター (ドラッグ可能なレベルバー、ドラッグ可能なエンベロープ、クリック可能なアルゴリズム図を備えたビジュアルオペレーターストリップ) を提供します。<strong>Hairspray</strong> と <strong>Poloshirt FM</strong> を合わせれば、実行ファイル内にネイティブでゼロ VST の <strong>1984 キーボードリグ</strong> (Juno-106 + DX7/TX81Z/DX100) が完成します:</p>
+									<ul>
+										<li><strong>5 つから選べる Yamaha FM ハードウェアトポロジー:</strong> <strong><code>DX7 (6 OP)</code></strong> (Google の <code>msfa</code> カーネルによるクラシックな 6 オペレーター、32 アルゴリズムのフェーズモジュレーション)、<strong><code>DX21 / DX100 (4 OP)</code></strong> (4 オペレーター、8 アルゴリズム)、<strong><code>TX81Z (4 OP)</code></strong> (13 アルゴリズム + オペレーターごとに 8 つのマルチウェーブフォーム <code>W1</code>&ndash;<code>W8</code>)、<strong><code>DUAL 2x4 OP</code></strong>、<strong><code>DUAL 2x6 OP</code></strong> のレイヤードモードを、その場で切り替えられます。</li>
+										<li><strong>558 個のカテゴリ分類されたビンテージ工場出荷プリセット + 由来タグ:</strong> オリジナルの <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>)、<strong>DX100</strong>、<strong>TX81Z</strong> の ROM バンクから集めた <strong>558 個の本物の工場出荷ボイス</strong> を同梱し、11 の音楽カテゴリ (<em>ピアノ &amp; 鍵盤</em>、<em>オルガン</em>、<em>ベル &amp; マレット</em>、<em>ストリングス &amp; パッド</em>、<em>ブラス &amp; 管楽器</em>、<em>シンセリード</em>、<em>ベース</em>、<em>ギター &amp; プラック</em>、<em>ボイス &amp; クワイア</em>、<em>ドラム &amp; 打楽器</em>、<em>効果音 &amp; アンビエント</em>) に整理しています。すべてのプリセットはハードウェア由来バッジ (<code>[DX7]</code>、<code>[DX100]</code>、<code>[TX81Z]</code>) を表示し、カテゴリに合わせた BBD コーラス、ステレオディレイ、LushReverb の設定で読み込まれます。</li>
+										<li><strong>フルオペレーターカード、アルゴリズム図、グローバル LFO/PEG &amp; SysEx 取込:</strong> <code>OP1</code>&ndash;<code>OP6</code> のエンベロープレート (<code>R1</code>&ndash;<code>R4</code>) とレベル (<code>L1</code>&ndash;<code>L4</code>)、出力レベル (<code>OL</code>)、粗調/微調/デチューンのチューニング、固定周波数モード (<code>Fix</code>)、TX81Z ウェーブフォーム (<code>W1</code>&ndash;<code>W8</code>) を編集し、ライブのビジュアルキャリア/モジュレータールーティング図でアルゴリズム <code>1</code>&ndash;<code>32</code> を順に確認し、グローバルフィードバック (<code>FB</code>)、LFO、ピッチエンベロープ (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>) を調整できます。<strong><code>Syx</code></strong> をクリックして任意のビンテージ 32 ボイス <code>.syx</code> カートリッジダンプを取り込んだり、<strong><code>保存</code></strong> をクリックしてカスタム <code>.json</code> パッチを <code>fm-presets/</code> に保存したりできます。</li>
+										<li><strong>4 スロットマルチシンセチェーンのスタッキング &amp; 11 個のハイブリッド &ldquo;1984 Rig&rdquo; ストリップ (<code>strips/</code>):</strong> すべてのチャンネルストリップには、独立したキーレンジ、レベル、ミュートを持つ 4 つのインストゥルメントチェーンスロット (<code>1</code>、<code>2</code>、<code>3</code>、<code>4</code>) があります。同じストリップのスロット 1 に <strong>CoplanDX</strong>、スロット 2 に <strong>BLEEP-216</strong> を重ねることも、左の <strong>ストリップ</strong> サイドバーを開いて、<strong>同梱の 11 個のデュアルエンジン <code>.orstrip</code> コンボ</strong> (<em>01 FM Bell &amp; Flute Pad</em>、<em>02 FM Marimba &amp; Dream Pad</em>、<em>03 Space Vibe &amp; Shimmer Pad</em>、<em>04 Glocken &amp; Enya Chime</em>、<em>05 Brite Celeste &amp; Juno Warmth</em>、<em>06 Tubular Bells &amp; Cathedral</em>、<em>07 Metalimba &amp; PWM Air</em>、<em>08 Great Vibes &amp; Twin Peaks</em>、<em>09 Xylophone &amp; Hollow Pad</em>、<em>10 Space Chime &amp; Nostalgia Flute</em>、<em>flute+fmxylo</em>) のいずれかを読み込むこともできます。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">実際のステージでのユースケース</span><br />
+										<strong>クラシックな 1984 レイヤー (FM マレットアタック + ウォームなアナログパッドの尾):</strong> 1984 年、スタジオやツアーのキーボーディストは Yamaha DX7 を Roland Juno-106 や Jupiter-8 に MIDI チェーンで接続していました。FM シンセシスがガラス質で打楽器的なベル/マリンバのトランジェントを決め、アナログ DCO + BBD コーラスがウォームで息づくサステインを担当するからです。<br /><br />
+										<strong>ストリップ</strong> サイドバーから <strong><code>01 FM Bell &amp; Flute Pad</code></strong> または <strong><code>04 Glocken &amp; Enya Chime</code></strong> を 1 つのチャンネルストリップに読み込むと、すべてのノートがアタックでクリアな DX7/TX81Z マレットチャイムを鳴らし、それがシームレスに豊かな BLEEP-216 のフルートまたは PWM パッドへ溶け込みます。制御は 1 本のフェーダー、1 つのミュートボタン、外部 VST ゼロです。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 オルガン: 内蔵 91 トーンホイールオルガン &amp; デュアル Leslie 122 / 147 / 760</h3>
+									<p>すべてのチャンネルストリップのチェーンスロットに <strong>Fanfare B3 オルガン</strong> を読み込めます (任意のストリップスロットから <strong><code>Fanfare B3 Organ (Built-in)</code></strong> を選ぶか、ストリップの <strong><code>...</code></strong> メニューから開きます)。本物のようなフォトリアルな <strong>ウォールナット木目 &amp; ブラッシュドブロンズのコンソール</strong> に収められ、外部プラグインゼロでトーンホイールから部屋までの完全な信号チェーンをモデル化しています:</p>
+									<ul>
+										<li><strong>91 トーンホイールジェネレーター &amp; ハーモニックパーカッション:</strong> 磁気ポールピースのリラクタンス波形による本物の同期ギア比、12 ビンのシャフト微小揺らぎ、9 バスバーのパラジウム接点スタッガーキークリック、ジェネレーター室のクロストーク (<code>LEAK</code>)、そしてクラシックなシングルトリガーのポストスキャナーハーモニックパーカッション (<code>Perc ON</code>、<code>ソフト</code>、<code>短い減衰</code>、自動 <code>1'</code> キャンセル付きの <code>第3倍音</code>) を備えています。</li>
+										<li><strong>LC スキャナービブラート / コーラス:</strong> インダクターコアの飽和を備えた 8 段の分散型オールパスラダー (<code>オフ</code>、<code>V1</code>&ndash;<code>V3</code>、<code>C1</code>&ndash;<code>C3</code>) をチェックボックスまたはロータリースキャナーダイヤルで制御し、さらに <strong><code>V/C ゆらぎ</code></strong> の深さスライダー (工場出荷の <strong><code>vibe coda</code></strong> <code>888046666</code> プリセットでは既定で <strong><code>C1</code></strong> と <code>0.22</code> のゆらぎ) を備えています。</li>
+										<li><strong>AO-28 真空管プリアンプ &amp; スウェルエクスプレッション:</strong> 4 倍オーバーサンプリングの非対称トライオード + 6550 プッシュプル + トランスコア飽和に、信号ゲート付き 120 Hz B+ リップルを備え、<code>ドライブ</code>、<code>音色</code>、<code>クリック</code>、<code>LEAK</code>、<code>音量</code>、<code>スウェル</code> (CC 11) の校正済み 12 時方向の既定値を持ちます。</li>
+										<li><strong>デュアル非同期 Leslie 122 / 147 / 760 &amp; 開閉キャビネット:</strong> 大きな黒い <strong><code>低速 / 高速</code></strong> ロッカースイッチと、独立した <strong><code>ブレーキ</code></strong> バットトグル (Mod Wheel CC 1 とオプションの <code>CC64</code> サステインスイッチでも駆動) で制御します。3 つの異なるロータリーキャビネットモデル、<strong><code>122</code></strong> (ウォームな 6550 真空管のブルーム &amp; まろやかな白樺材)、<strong><code>147</code></strong> (パンチのあるロック/ゴスペルホーンバーク、既定)、<strong><code>760</code></strong> (高速に立ち上がるソリッドステートのステージ投影) から選び、<strong><code>閉</code></strong> (デュアルモードの内部木製定在波キャビティ共鳴 &amp; ルーバー反射) と <strong><code>開く</code></strong> (ベント付きリアチャンバー、バックウェーブコーム、広い分散 &amp; 木の部屋との結合) を切り替えられます。さらに <strong><code>広がり</code></strong>、<strong><code>WARMTH</code></strong>、<strong><code>コーラス</code></strong>、<strong><code>ルーム</code></strong> も備えています。</li>
+										<li><strong>オプトインの反転レジストレーションキー (<code>プリセット鍵</code> + <code>登録</code>):</strong> 既定では無効なので、73/88 鍵盤のプレイヤーが誤って押してしまうことはありません。B3 ヘッダーで <strong><code>プリセット鍵</code></strong> を有効にすると、最下オクターブ (<code>C1&ndash;B1</code>、MIDI 24&ndash;35) がクラシックな Hammond の反転色ラッチ式レジストレーションキー (<code>C1</code> = キャンセル、<code>C#1&ndash;A#1</code> = 10 個のプログラム可能なドローバー登録、<code>B1</code> = ライブドローバーを復元) に変わります。<strong><code>登録</code></strong> をクリックして MIDI キーボードのレジストレーションキーを押すか、スクリーンマニュアル上の反転キーを <strong>右クリック / Shift+クリック</strong> することで、任意のキーをプログラムできます。12 個の登録スロットはすべて各 B3 プリセット内に直接保存されます。</li>
+										<li><strong>オンボードスタジオ FX、調整済みボイシングカーブ &amp; 外部 VST3 インサート:</strong> 内蔵 10 バンドスタジオボイシングカーブ、<code>Studio Wood Room</code> コンボリューション IR、6 つの FX ノブ (<code>EQ LOW</code>、<code>EQ MID</code>、<code>EQ HIGH</code>、<code>COMP</code>、<code>リバーブ</code>、301 ms ピンポン <code>ディレイ</code>)、さらにオプションの <code>SAT VST</code> (Leslie 前) と <code>LESLIE VST</code> (ネイティブ Leslie を置き換え、Mod Wheel を自動転送) のインサートスロットを備えています。</li>
+										<li><strong>ハードウェアドローバー CC ラーン &amp; <code>+12</code> オクターブ:</strong> <code>CC</code> プロファイルのドロップダウンをクリックして <code>Auto (CK88+All)</code>、<code>CK88</code>、<code>Faders</code>、<code>Sound</code>、<code>Classic</code>、または <strong><code>+ ドロワーバー CC マップを学習 / 編集...</code></strong> を選び、オプションの <code>CC 反転</code> も付けて名前付きハードウェアドローバーマップを保存できます。<code>+12</code> オクターブアップスイッチと、切り替え可能な 61 鍵ウォーターフォールマニュアル (<code>鍵盤</code>、既定ではオフ) も含まれています。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar エレクトリックピアノ: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/ja/hotelbar_ep.jpg" alt="HotelBar エレクトリックピアノ - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: Room 73 Rhodes と Room 200A Wurlitzer の物理モデリング。</span></span>
+									<p>チャンネルストリップのチェーンスロットならどこでも <strong>HotelBar エレクトリックピアノ</strong>を読み込める (スロットで <strong><code>HotelBar E-Piano (Built-in)</code></strong> を選ぶか、ストリップの <strong><code>...</code></strong> メニューから開く)。v1.8 で全面刷新された HotelBar は、物理モデリングのヴィンテージエレピ2機種と、外部プラグインゼロのフル FX スイート (ペダルボード/アンプ系) を積んでいる:</p>
+									<ul>
+										<li><strong>Room 73 (Fender Rhodes 物理モデリング):</strong> 一端固定式の位相整合ティンと、それに結合するトーンバーをモデリングし、<strong>2倍オーバーサンプリングの 3D 磁気双極子ファーデー・ピックアップ</strong>へ供給。弱く弾けば温かく鈴のように抜ける基本音、深く突けばティンがピックアップのポールを突き抜けて本物の倍音の吠えがあがる。そこに自然なティン打鍵の減衰、木製キーベッドのサストゥン、ガラス質の高い響きのベル音、柔らかいネオプレン・ハマーのアタックが揃う。</li>
+										<li><strong>Room 200A (Wurlitzer 200A 物理モデリング):</strong> 奇倍音の静電式リード &amp; コーム・ピックアップを、ベロシティでゲートされるリードの吠え、G4 を超えて甘さが増すリード硬度、キレのいいダンパーリリース、内蔵デュアル 4&quot;&times;8&quot; スピーカーのボイシング込みでモデリング。</li>
+										<li><strong>スカート付きコンソールの14コントロール &amp; オンボードのヴィンテージ FX:</strong>
+											<ul>
+												<li><em>列1 (トーン &amp; フィール):</em> <strong><code>音量</code></strong>、<strong><code>トーン   </code></strong>、<strong><code>BARK</code></strong> (ピックアップ近接 / リートの吠え)、<strong><code>歪み</code></strong> (2倍オーバーサンプリングの非対称チューブ/アンプ・ブレークアップで、ソフトな音ではクリーン、強いベロシティとコードで咆哮する)、<strong><code>DECAY</code></strong>、<strong><code>VEL CURVE</code></strong>、<strong><code>WIDTH</code></strong> (鍵盤ステレオパン + モノから広がり一杯のステレオまでライブで効かせるミッド/サイドのステージ幅)。</li>
+												<li><em>列2 (ヴィンテージ FX):</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (光学式ステレオ・オートパンのトレモロ、ロッズ &amp; ウーリ両方に対応)、<strong><code>PHASER</code></strong> (6段ステレオ直交位相のアナログフェイザー)、<strong><code>コーラス</code></strong> (なめらか連続可変の Juno 風 BBD コーラス)、<strong><code>LESLIE</code></strong> (デュアルローターの Leslie 122 ロータリー・スピーカーを完備: <code>0%</code> オフ、<code>1&ndash;49%</code> 低速コレート、<code>50&ndash;100%</code> 高速)、<strong><code>DELAY</code></strong> (温かいテープ・ダンプ式ステレオ・ピンポンディレイ)、<strong><code>部屋</code></strong> (LushReverb のスタジオルーム)。</li>
+											</ul>
+										</li>
+										<li><strong>ステージ即戦力のファクトリープリセット12種 + ユーザープリセット:</strong> <em>Mark II Ballad</em>、<em>Mark I Stage</em>、<em>Suitcase Trem</em>、<em>70s Phaser EP</em>、<em>Leslie Lounge</em>、<em>Bark City</em>、<em>Cranked Twin</em>、<em>Dyno EP</em>、<em>Wurli Clean</em>、<em>Wurli Bark</em>、<em>Wurli Leslie</em>、<em>Wurli Tremolo</em> を同梱し、ユーザープリセットはその場で即時保存できる。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4 パートマルチティンバル SF2 / SFZ ワークステーション</h3>
+									<p><strong>Quadra</strong> は Fanfare 内蔵の 4 パートマルチティンバル SF2 / SFZ ハードウェアスタイルワークステーションで、Roland JV/XV や Yamaha MOTIF といったクラシックなギグ用ラックに触発されています。専用の <strong><code>QUADRA</code></strong> ストリップボタン (または任意のストリップの <code>...</code> メニューから <code>Quadra Workstation...</code> を開く) をクリックして、サードパーティの VST を 1 つも読み込むことなく、4 レイヤーのスタック、キーボードスプリット、ベロシティ切り替えのブラス/ストリング/ピアノの組み合わせを構築できます。</p>
+									<ul>
+										<li><strong>デュアルモードステージインターフェース (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> クリーンな 4 ベイのハードウェアラック (パーツ A&ndash;D) を表示し、各パートにライブ波形スコープ、ウォームなバックライト付きアナログ VU メーター、クリック可能なプリセットバー、パート別 <code>音量</code> スライダー (一番下まで下げると <code>音量オフ</code> と表示され、きれいにミュート)、クリックして入力できる <code>TUNE</code> スライダー、マスター出力 LED メーター + スコープを備えます。ヘッダーの <code>音色初期化</code> をクリックして、4 パートすべてをクリーンな状態にリセットできます。</li>
+												<li><strong>Edit View (2&times;2 クアッドグリッド):</strong> 4 パートすべてを 2&times;2 グリッドに同時に表示し、ドラッグ可能な <code>アタック / ディケイ / サステイン / リリース</code> エンベロープグラフ、フィルター <code>カットオフ</code> / <code>レゾ</code>、長めのクリック入力式 <code>半音</code>、<code>微調</code>、<code>OCT</code> チューニングスライダー (任意のチューニングスライダーの下の数値表示をクリックして正確な値を入力)、パート別の <code>初期化</code> ボタン、各パーツ A&ndash;D の電源トグルのすぐ横にライブ垂直ピークメーターを備え、Performance View に戻らずにレベルを調整できます。</li>
+											</ul>
+										</li>
+										<li><strong>非モーダルキーレンジ学習 &amp; パート別ベロシティ:</strong> 任意のパートの <code>L:</code> または <code>H:</code> をクリックし、MIDI コントローラーまたは下部の <strong>Stage Keyboard Dock</strong> でキーを弾くと、モーダルポップアップなしですぐにスプリットポイントを設定できます。各パートには独自の <strong>ベロシティカーブ</strong> (<code>LIN</code>、<code>ソフト</code>、<code>HARD</code>、<code>FIX</code>) と <strong>ベロシティ感度</strong> (<code>0&ndash;100%</code>) もあります。</li>
+										<li><strong>商用利用可能な 2 パックサウンドライブラリ &amp; 統合グループ化ピッカー:</strong> 初回起動時、Fanfare のオンボーディングウィザードでサウンドライブラリフォルダーを選び、2 つの無料で商用利用可能なサウンドパック (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>、合計約 2&nbsp;GB) をバックグラウンドでダウンロードでき、メインのステータスバーに <strong>ライブ進捗バー</strong> が表示されます。Chateau Grand、6 レイヤーの Salamander C5、jRhodes3d、B3/Pipe オルガン、No Budget Orchestra のストリングス/ブラス/管楽器/ティンパニ、GeneralUser GS のアコーディオン &amp; シンセストリングス、アンプ対応のギター/ベースを収録しています。両方のパックをインストールすると、Quadra のプリセットメニューが自動的に <strong><code>全コア音源 (タイプ別)</code></strong> に統合するので、バンクを切り替えずに両方のライブラリから選べます。ビンテージハードウェアに興味がありますか? ライブラリフォルダーメニューから <strong><code>ビンテージ Roland S シリーズディスクを表示 (実験的)</code></strong> を有効にすると、アーカイブされた Roland S-330/S-550 のフロッピーライブラリを閲覧できます。</li>
+										<li><strong>共有スタジオ FX &amp; インタラクティブ 3 バンド EQ:</strong> <strong>Mod FX</strong> (<code>オフ</code>、<code>Stereo Suitcase Tremolo</code>、<code>Dual-Rotor Leslie 122</code>)、リッチな <strong>Juno コーラス</strong>、<strong>ステレオディレイ</strong>、滑らかな <strong>リバーブ</strong>、ドラッグ可能なカーブノード付き <strong>3 バンドスイープ EQ</strong> を通して 4 パートすべての音を形作れます。</li>
+										<li><strong>35 個の同梱ユーザーパッチ &amp; フル CC リコール:</strong> 2 列の <strong>ユーザーパッチ</strong> ドロワーを開いて、プリセットを読み込んだり、<code>Update Existing</code> または <code>Save as New</code> で任意のカテゴリに独自のパッチを保存したりできます。Fanfare 2.0 Pre には、すぐ使える <strong>35 個の手作りボイシングのスターターユーザーパッチ</strong> が同梱されています (<em>Fanfare Grand (Chateau Piano)</em>、<em>Amped Rhodes</em>、<em>Don't Stop Believing - 2 Pianos + Chorus</em> から <em>String Orchestra - 4 pt</em>、<em>Big Band Horn Section</em>、<em>Oktoberfest: Tuba and Accordions</em>、<em>Blade Runner Analog Pad</em> まで)。Quadra の全 62 パラメーターが MIDI ラーン可能で (Learn を待機にすると CC ファイアウォールが自動的にバイパス)、30 個のコントロールがライブフェーダートラッキング付きで CC Assignment Manager に公開され、すべての設定がユーザーパッチ、ストリッププリセット、ソング、セットアップをまたいでリコールされます。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ ブース (ブレイク DJ ストリップ): デュアルデッキブレイクミュージック、オートレベラー &amp; Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/ja/break_music_player.png" alt="ブレイクミュージック・デュアルデッキDJプレイヤー" /><span class="img-caption">Break Music: 転換 BGM やジングル用のデュアルデッキプレイヤー。</span></span>
+									<p>ブレイクストリップは Fanfare の <strong>DJ ブース</strong> (デュアルデッキブレイクミュージック &amp; バッキングトラックプレーヤー) に直結しています。ストリップの <code>MP3</code> をクリックするか (または Tablet HUD の <code>BREAK / DJ</code> タブに切り替えて) 開きます。すべてのトラック (<code>MP3</code>、<code>WAV</code>、<code>AIFF</code>、<code>FLAC</code>、<code>OGG</code>) は読込時に完全に RAM へデコードされるため、ステージでのライブ再生がハードドライブやコーデックに触れることはありません:</p>
+									<ul>
+										<li><strong>ブロードキャストオートレベラー (<code>レベル: ON</code>) + ライブゲインリダクションメーター &amp; <code>ゲイン</code> フェーダー:</strong> 右側のマスターカラムには、専用のステレオブロードキャストトラックレベラー (<code>レベル: ON</code> / <code>レベル: OFF</code>) があり、その真下にライブのアンバー/レッドのゲインリダクションメーター、マスター出力の <code>ゲイン</code> フェーダー (<code>0.00</code> から <code>1.50</code>) を備えています。静かな 1970 年代のビニール転送音源は優しく持ち上げられ、ブリックウォールされた現代のポップミックスは自動的に抑えられ、ミキサーに触れることなく一晩中ブレイクミュージックの音量を一定に保ちます。</li>
+										<li><strong>6 つのプリセットプレイリストバンク (<code>1: HITS</code> から <code>6: BREAK</code>):</strong> 上部に 6 つのインスタントボタンが並びます (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>)。任意のバンクを左クリックするとすぐに読込んで再生を開始し、右クリックするとディスク上の音楽フォルダーを割り当てたりバンク名を変更したりできます。</li>
+										<li><strong>デュアルデッキ (<code>デッキ A</code> &amp; <code>デッキ B</code>)、キューのトリム &amp; テンポロック:</strong> 独立した <code>A を読込...</code> / <code>B を読込...</code> ボタン、経過時間・全体時間・カウントダウンタイマー付きのスクラブ可能な再生ヘッド (例: <code>00:46 / 03:15 (-02:28)</code>)、バックグラウンドでの自動 BPM &amp; ダウンビート解析、非破壊の <code>インを設定</code> / <code>アウトを設定</code> / <code>消去</code> キューマーカー (長いイントロの喋りをスキップしたり早めの転換をトリガーしたり)、<code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (再生、一時停止、停止)、手動の <code>B に同期</code> / <code>A に同期</code> テンポロックを備えています。</li>
+										<li><strong>イコールパワークロスフェーダー、<code>XFADE</code> カーブ、<code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> クロスフェーダーを手動でドラッグするか、<code>&lt;&lt; Aへフェード</code> / <code>Bへフェード &gt;&gt;</code> をクリックして滑らかな自動グライドを行い、<code>XFADE</code> をクリックして転換の長さ (<code>CUT</code>、<code>2s</code>、<code>4s</code>、<code>6s</code>、<code>8s</code>) を切り替えます。トラックがキューアウト点に達したとき無音のない自動クロスフェードを行う <code>オートDJ: オン</code> を有効にし、転換をまたいでテンポを合わせダウンビートをクオンタイズする <code>ビート同期: オン</code> を有効にし、<code>モード: ビニール（クリーン）</code> (アーティファクトのないスタジオリサンプリング) と <code>モード: キーロック</code> (ピッチを保持する WSOLA タイムストレッチ) を切り替えられます。</li>
+										<li><strong><code>スマートアレンジ</code>:</strong> <em>スムーズ BPM ランプ (低 &rarr; 高 または 高 &rarr; 低)</em>、<em>最小テンポステップ (スムーズな流れ)</em>、<em>エナジーウェーブ (ビルド &amp; ピーク)</em> でプレイリストを自動的に並べ替えたり、ちょうど <em>30、45、60 分</em> のセットブレイクに収まるようリストをトリムしたりします。</li>
+										<li><strong>YouTube 192k MP3 取得機能 (<code>YouTube 取得</code>):</strong> 結婚式の参列者が、入場の 5 分前に聞いたことのない曲をリクエストしてきたとします。<code>YouTube 取得</code> をクリックして YouTube の URL を貼り付けると、Fanfare がダウンロードして 192 kbps の MP3 に変換し、指定のフォルダーとプレイリストに直接保存します。</li>
+										<li><strong>プレイリストツールバー &amp; SQLite ライブラリの <code>書出</code>:</strong> ファイル/フォルダーをリストに直接ドラッグし (または <code>ファイル追加...</code> / <code>フォルダ追加...</code> をクリック)、<code>^ 上へ</code> / <code>v 下へ</code> (または <code>Alt+Up</code> / <code>Alt+Down</code>、削除するには <code>削除</code>) で並べ替え、選択した行を <code>デッキ A へ</code> または <code>デッキ B へ</code> 送り、<code>保存...</code> / <code>読込...</code> でプレイリストを保存/読込し、<code>書出</code> をクリックして永続的な SQLite のトラック/BPM/キュー データベースを <strong>CSV (Excel)</strong>、<strong>JSON</strong>、<strong>拡張 M3U (キューポイント付き)</strong>、または <strong>SQLite <code>.db</code> スナップショット</strong> にバックアップまたは書き出します (CSV からのメタデータ取込も可能)。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">実際のステージでのユースケース</span><br />
+										<strong>電話の通知も音量の跳ねもなしで 20 分のセットブレイクを生き抜く:</strong> ブレイクミュージックのために電話をミキサーに繋ぐと、確実に 4 つのことが起こります。着信音が 110 dB で PA を突き抜ける、バラードの直後に芝刈り機の YouTube 広告が流れる、静かな Fleetwood Mac の曲がバーの雑談にかき消されたかと思うと現代の EDM リミックスが全員の眉毛を吹き飛ばす、バーへ歩いて行くと Bluetooth が切れる、のどれかです。ブレイク DJ ストリップなら、プレイリストは Fanfare 内で RAM から再生され、<code>レベル: ON</code> がすべての曲を一定のディナー向け/ダンス向けの音量に保ち、FOH にルーティングされ (静かにしたいときは IEM ではミュート)、部屋の向こう側のタブレットから曲をスキップしたり音量を操作したりできます。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. ソングビルダー</h3>
+									<p>トップヘッダーバーの <strong><code>Build Song</code></strong> をクリック (または <code>ファイル &rarr; ストリップからソングを作成...</code>、あるいは起動時のようこそ画面で <em>ストリップからソングを作成</em> をクリック) すると、<strong>ソングビルダー</strong>オーバーレイが開きます。保存済み <code>.orstrip</code> プリセットフォルダをスキャンし、チェックリストとして提示します:</p>
+									<ol>
+										<li>新しいソングに入れたいストリップのボックスにチェック (最大 24 ストリップ)。</li>
+										<li>チェックした各ストリップのデフォルト音量 <code>CC:</code> 番号を設定 (デフォルトは CC 7)。</li>
+										<li><strong>曲名</strong>を入力 (例: <code>Superstition</code> や <code>Rosanna</code>)。</li>
+										<li>任意で <strong>連番 MIDI チャンネルを事前割当</strong> (各ストリップに Ch 1、Ch 2、Ch 3... を割り当て) や <strong>クリーン読込</strong> にもチェック。</li>
+										<li><strong><code>曲を作成して読込</code></strong> をクリック。Fanfare は新しい <code>.json</code> ソングファイルをソングライブラリに書き出し、即時ミキサーにロードします。全ストリップは安全側でミュート初期化なので、突然爆音が吹き出すこともなし。</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>30 秒で仕込むサウンドチェック曲替え:</strong> サウンドチェック中にバンドリーダーが急遽曲替えを宣言: 「今夜はあの Stevie Wonder をやろう」。プラグインを 1 つずつ引きずる代わりに、<code>BUILD SONG</code> をクリック、<code>Clavinet Wah</code>、<code>Moog Bass</code>、<code>Rhodes Mk1</code> にチェックを入れ、<code>Stevie Clav</code> と命名して <code>曲を作成して読込</code> を押す。Stevie のように弾ける機能はまだ未対応ですが、将来のリリースで予定されています。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. スナップショットレール (ミックス &amp; ルーティングのゼロレイテンシー即時呼出、v1.73)</h3>
+									<span class="image right"><img src="screenshots/ja/snapshots_rail.png" alt="マスターFOH/IEMメーターの右端にあるスナップショットレール、IEMクリックトラック、パニック" /><span class="img-caption">Snapshots Rail: ミュート・ソロ構成やルーティングをワンタップで瞬時リコール。</span></span>
+									<p>コンソールの <strong>最右端</strong> に据わる、固定かつ折りたたみ式の <strong>スナップショットレール</strong> (<code>スナップ</code>、幅 84&nbsp;px、<code>&gt;</code> / <code>&lt;</code> で 22&nbsp;px のタブに折りたためます)。常設のトップセットリストバーとは完全に独立しており、スナップショットを使えば VST はセ始まりに1回読み込むだけ。プラグインもサンプルも再読込せず、曲の途中でも一瞬でサウンドを切り替えられます:</p>
+									<ul>
+										<li>ストリップのミュート/解除状態 (<code>STAGE COMPACT</code> オン時の自動折りたたみ状態も)</li>
+										<li>ストリップの FOH &amp; IEM フェーダーレベル、バスルーティング、ストリップ毎の <code>IEM TRIM</code> オフセット、Aux センド</li>
+										<li>音域スプリット、移調設定、ストリップ毎の CC 割当 (<code>FOH CC</code>、<code>IEM CC</code>、<code>MUTE CC</code>)、MIDI チャンネルの上書き</li>
+										<li>ストリップ DSP 設定 (EQ、ゲート、コンプレッサー、ステレオ/ピンポン/テープディレイ、リバーブ、コーラス、ミュゼット)</li>
+										<li>アルペジエーター、ハーモナイザー、サンプラーの状態</li>
+									</ul>
+									<p><strong>安全なライブ切替 (誤上書きなし、押しっぱなしの音も鳴り切る):</strong> レール下部の <strong><code>+</code></strong> で、現在のラックを色タグ付け可能な新しいスナップショットとしてキャプチャー。既存スナップショットをあえて上書きしたいときだけ <strong><code>更新</code></strong> (またはタイルを右クリック &rarr; <em>現在の状態で更新</em>) を押します - 本番中にフェーダーを少しいじっても、切替時に保存済みスナップショットが壊れることはありません。ミュート・レベル・DSPだけを変えるスナップショット間での切替では、Fanfare はグローバルの MIDI パニックをスキップするので、押さえ込んだコードもサステインの尾もなめらかに鳴り続けます (MIDI パニックが発動するのは、ストリップの鍵盤レンジ・移調・MIDI チャンネルが変わったときだけ)。スナップショットタイルの右クリックからは、<strong>現在の状態で更新</strong>、<strong>名前変更</strong> (ステージ向けの約8文字ラベル)、<strong>Color</strong> (9色のステージカラー)、<strong>MIDI トリガーを割当 (学習)...</strong>、<strong>削除</strong> が選べます。ノートPCのキー <strong><code>1</code>&ndash;<code>9</code></strong> はスナップショット1&ndash;9 を直接呼び出します。</p>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>Aメロ ピアノ &rarr; サビ シンセブラス &rarr; ブリッジソロ:</strong> 同じ曲の Aメロとサビのために、別々のソングを2つ読み込むのはナシ。ピアノはストリップ2、シンセブラスはストリップ3、Minimoog リードはストリップ4、すべて <em>1つの</em>ソングの中に置きます。<strong>シーン1 ("VERSE")</strong> ではストリップ2 (ピアノ) のミュートを解除し、ストリップ3 &amp; 4 をミュート。<code>+ SCENE</code> をクリックして <strong>"CHORUS"</strong> に名前変更し、ストリップ3 (ブラス) を解除。もう一度 <code>+ SCENE</code> で <strong>"SOLO"</strong> に名前変更し、ストリップ4 (Moog) を解除。3つのプラグインは同じソングの RAM の中に居座ったままなので、Aメロ・サビ・ソロの切り替えは <strong>0.0ミリ秒</strong>。保持したリバーブの残響を決して途切れさせません。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. セットリスト、ソングショートカット &amp; プリロード</h3>
+									<p>上のソング列と <strong>セットリスト</strong> サイドバーは、同じ進行順を表示しています。追加は <code>+ 曲追加</code>、サイドバーへドラッグすればその場で並べ替え。上の列で曲をクリックすると、セット内のその回の位置へジャンプします。</p>
+									<ul>
+									    <li><strong>次:</strong> 矢印、Spacebar、次へカプセル、タブレットは、いずれも同じ「次」のエントリを進みます。緑はその曲が準備完了のしるし。見つからない曲も表示されたままなので、他のエントリを選べます。末尾に到達すると、次へは止まります。</li>
+									    <li><strong>ソングショートカット:</strong> 番号付きタイル 10 枚は、リクエストや定番曲用のダイレクトアクセス枠。進行順の管理はセットリストが担う一方、タイルの割当はマイペースを貫きます。旧キューマップなら、セットリストの「開く」ダイアログからセットリストとしてインポートできます。</li>
+									    <li><strong>保存と再開:</strong> セットリストを保存すれば、その順序を再利用できます。再起動後、Fanfare はアクティブ中のセットリストと、あなたの演奏ポジションを別々に記憶しています。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. 垂直リボンサイドバー (ソング、ストリップ、セットリスト、キュー &amp; MIDI モニター)</h3>
+									<p>コンソールの左端に沿った <strong>垂直リボン</strong> が、サイドバーのドロワーを 5 つのステージ向けツールに切り替えます (アクティブなアイコンをもう一度クリックするか、下部のレールボタンをクリックするとドロワーが折りたたまれます):</p>
+									<ul>
+										<li><strong><code>ソング</code> (+ <code>Sets</code>):</strong> 曲の閲覧、検索、お気に入り、整理ができます。曲をダブルクリックすると、セットリストの順序を変えずに開けます。</li>
+										<li><strong><code>ストリップ</code>:</strong> <code>.orstrip</code> の構成ブロックを閲覧できます。このタブから任意のストリップを 24 本のミキサーストリップのいずれかへ直接ドラッグ＆ドロップして読み込めます。</li>
+										<li><strong><code>セットリスト</code>:</strong> 今夜のショーの順序を並べ替え、現在のソングを追加、曲を削除、自動バックグラウンドプリロード付きでセットリストを順に進められます。</li>
+										<li><strong>曲ショートカット:</strong> 10 個のダイレクトアクセス曲タイルに加え、ショートカットマップの保存と読込ができます。</li>
+										<li><strong><code>MIDI モニター</code>:</strong> ラックのすぐ横でライブスクロールする MIDI 入力フィードを表示し、モーダルを開かずに、コントローラーやフットスイッチがどのチャンネル、ノート、CC 番号を送信しているかを正確に確認できます。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. ギグメモ帳 &amp; ステージコードバッジ</h3>
+									<p>トップバーの <strong><code>NOTEPAD</code></strong> をクリックするか (または <code>Ctrl+N</code> を押して)、<strong>ギグメモ帳</strong> を開きます。メモは現在のソングの <code>.json</code> ファイル内に直接保存され、WebSockets 経由で Tablet Stage HUD とライブ同期します:</p>
+									<ul>
+										<li><strong>ソングごとの複数タブ:</strong> <code>+ タブ</code> と <code>TABS</code> ボタンを使って、<code>コード</code>、<code>歌詞</code>、<code>Patch Cues</code> のタブを作成できます。</li>
+										<li><strong><code>LIVE LOCKED</code> と編集モードの違い:</strong> <code>LIVE LOCKED</code> がアクティブなとき、メモ帳は譜面を高コントラストのステージ表示で描画し、誤った入力を防ぎます。<code>LIVE LOCKED</code> をクリックして、エディターと書式ツールバーのロックを解除します。</li>
+										<li><strong>自動コードバッジ &amp; カラータグ:</strong> <code>[C#m7]</code>、<code>[F#7alt]</code>、<code>[G/B]</code> のように任意のコードをブラケットで囲むと、Fanfare がそれを光る青い <strong>コードバッジ</strong> ピルとして描画します。<code>[blue]ヴァース 1[/blue]</code>、<code>[green]コーラス[/green]</code>、<code>[yellow]E でソロ[/yellow]</code>、<code>[red]4 で停止![/red]</code>、<code>**太字**</code> のような色ボタンまたはタグを使えます。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">実際のステージでのユースケース</span><br />
+										<strong>年に 2 回しか弾かないブリッジの転調を覚えておく:</strong> 曲の 95% は暗記しているのに、ギターソロ前の妙な 5 小節のブリッジが短 3 度上に転調することと、歌手が結婚式では必ず 3 番を飛ばすことだけは頭から抜けがち、ということはありませんか。ギグメモ帳に <code>[red]歌手に注意 - 3 番を飛ばす![/red]</code> と <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> を書いておきましょう。そのソングを読み込むたびに、譜面がラップトップと、譜面台に置いた iPad/Android タブレットの両方に自動で表示されます。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. タブレットステージHUD &amp; Wi-Fi SoftAP ホットスポット</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="ステージWi-Fi SoftAP上で動く Fanfare タブレット・ステージHUD" /><span class="img-caption">Tablet Stage HUD: Stage Wi-Fi 経由でセット全体を一目で確認。</span></span>
+									<p><strong><code>ツール &rarr; タブレットリモート...</code></strong> を開く (または左のバーティカルリボンにある <strong>Wi-Fi アイコン</strong>をクリック) と、<strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong> が起動します。Fanfare はポート <code>8080</code> に高速な HTTP + WebSocket サーバーを内蔵しており、iPad でも Android タブレットでもスマホでも、インストール不要でタッチ式のステージコンパニオンに早変わりします:</p>
+									<ul>
+										<li><strong>左カラム (ステージ Wi-Fi SoftAP):</strong> 観客200人がスポーツ中継をストリーミングしている会場 Wi-Fi («Free_Bar_WiFi» とか) を信用してはいけません。<code>ステージホットスポットを開始</code> をクリックすると、ノートPCの Wi-Fi カードから直接、専用プライベート Wi-Fi ネットワークが立ち上がります。タブレットのカメラで上の QR コードをスキャンすれば接続完了です。</li>
+										<li><strong>右カラム (タブレット・ステージコンパニオン):</strong> 下の QR コードをスキャン (または表示されている <code>http://...</code> URL を開く) すると、タブレットのブラウザに5タブ構成のステージHUDが表示されます:
+											<ol>
+												<li><strong>STAGE HUD:</strong> 巨大な 前へ/次へ ボタン、緑のプリロードインジケーター付きセットリストストリップ、稼働中のインストゥルメント一覧、<strong>88鍵ビジュアルゾーンマップ</strong>、コードチャートのクイックプレビュー、ライブ表示のセグメント式ステレオLED FOH/IEM VUメーター。</li>
+												<li><strong>SONGS:</strong> ソングライブラリ全体を色分け表示したタッチグリッド。タグ絞り込みも即時 (<code>PIANO</code>、<code>B3 ORGAN</code>、<code>SYNTH / PAD</code>、<code>BRASS / HORNS</code>、<code>お気に入り</code>)。</li>
+												<li><strong>GIG NOTEPAD:</strong> 全画面のライブ・コードチャート &amp; 歌詞ビューワー/エディター。デスクトップのノートパッドと WebSocket で双方向リアルタイム同期。</li>
+												<li><strong>TOUCH MIXER:</strong> マルチタッチのFOHフェーダー、ストリップごとのIEMトリムフェーダー (FOH 基準で <code>0.00x</code>〜<code>2.00x</code>、<code>1.00x</code> はユニティ)、ミュートボタン、マスターフェーダー。</li>
+												<li><strong>BREAK / DJ:</strong> ブレイクDJストリップのデュアルデッキプレイヤーの遠隔操作。YouTube MP3 グラバーまで使えます。</li>
+											</ol>
+										</li>
+										<li><strong>本番仕様のかたいコントロール:</strong> HUD ヘッダーには、日差しの強い屋外フェスステージ用にワンタップの <strong><code>BRIGHT</code> / <code>DARK</code></strong> スキン切替、リンクが健全かどうか常に分かるライブの <strong><code>WS: ms</code></strong> WebSocket レイテンシー表示、そしてバラードの途中で親指が滑っただけでサステインコードが消えないよう、わざとらしい0.7秒の長押しが必要なガード付き <strong><code>PANIC &middot; HOLD</code></strong> ボタンが備わっています。</li>
+										<li><strong>USB テザリングのコツ:</strong> Wi-Fi なしで、有線ならではの干渉に強い信頼性が欲しい? タブレットとPCをUSBケーブルで繋ぎ、タブレット側で<em>USBテザリング</em>を有効にするだけです。</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="FOH/IEMデュアルフェーダー付き Fanfare モバイル・タッチミキサー" /><span class="img-caption">Touch Mixer: スマホやタブレットからフェーダー、ミュート、スナップショットを操作。</span></span>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ステージでノートPCのフタを閉じる:</strong> ファンクの本番のど真ん中で、スタンドの上の光り輝くスプレッドシートを覗き込んでいる姿は、誰にもカッコよく見えません。ノートPCは横のラックバッグに安全にしまっておいて、10インチタブレットを最上段キーボードの譜面台にベルクロで貼り付け、その夜すべて (ソング切替、コードチャート、フェーダーライド、ブレイクミュージック) をタッチスクリーンのHUDで操りましょう。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. 設定、テーマ、バージョン履歴 &amp; ストレステスト</h3>
+									<p><strong><code>ツール &rarr; 設定...</code></strong> を開きます (メニューバーの <code>表示</code> / <code>リグ</code> からでもOK、左レール最下部の <strong>ギアアイコン</strong>をクリックでもOK)。ここで Fanfare を好みに設定します:</p>
+									<ul>
+										<li><strong><code>UI スケール</code>、<code>文字サイズ</code> &amp; <code>文字色</code>:</strong> 大型 32&Prime;/4K ディスプレイと、ステージのハイコントラスト照明向けに設計されました。UI 全体を <code>100%</code>〜<code>150%</code> に拡大縮小、<strong>文字サイズ</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) で視認性アップ、ハイコントラストの<strong>文字色</strong>プリセット、または <code>...</code> のカラーピッカーで任意のカスタムカラーを選べます。</li>
+										<li><strong><code>テーマ</code> (<code>表示 &rarr; テーマ</code>):</strong> ステージ調整済みの7パレットへ即座に切替。フラットな Studio ワークスペースが5種 - <strong><code>Studio</code> (デフォルト)</strong> (落ち着いたチャコール + 温かいアンバー)、<strong><code>Studio Scarlett</code></strong> (シンセエディター風のオブシディアン + クリムゾンレッド)、<strong><code>Studio Sapphire</code></strong> (ミッドナイトスレート + アイスブルー)、<strong><code>Studio Jade</code></strong> (ダークフォレストグラファイト + ホスファーミント)、<strong><code>Studio Daylight</code></strong> (フラットな明るいペーパー調) - さらに クラシックなハードウェア風 <strong><code>Front Panel Dark</code></strong> と、屋外直射日光用の <strong><code>Front Panel Bright</code></strong>。</li>
+										<li><strong><code>VERSION HISTORY</code> (ライブラリ内のソング、セット、ストリップを右クリック):</strong> 保存のたびに、Fanfare は <code>%APPDATA%\Fanfare\history\</code> にタイムスタンプ付きスナップショットを循環保存 (<code>.bak</code> バックアップも併設)。ライブラリサイドバーで項目を右クリックして <strong><code>バージョン履歴...</code></strong> を選べば、タイムスタンプとサイズを確認し、過去バージョンをワンクリックで復元できます。</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> ASIO ドライバー、使用中の入出力チャンネル、サンプルレートの選択 (44.1 / 48 kHz) とバッファーサイズ設定、さらに MIDI 入力デバイスの有効/無効まで。</li>
+										<li><strong><code>エンジンと CPU チューニング</code>:</strong> ハイブリッド CPU アフィニティとハードウェア割り込みシールドの設定画面を開きます (第21章参照)。</li>
+										<li><strong><code>プラグインマネージャー</code> (<code>リグ &rarr; プラグインマネージャー...</code>):</strong> カスタムの VST3 &amp; LV2 スキャンフォルダーの追加/削除、検出済みプラグインの有効化/無効化で、使いたくないプラグインをピッカーから非表示に。フィルタは <code>すべて / 有効 / 無効</code>、背景で <code>今すぐ再スキャン</code> の実行も可能。</li>
+										<li><strong><code>プラグインをスキャン</code>:</strong> デフォルトとカスタムの VST3 / LV2 (macOS では AU) ディレクトリを走査して、新規インストール済みプラグインを検出します。</li>
+										<li><strong><code>バスルーティング</code>:</strong> オーディオインターフェースのどの物理ステレオ出力を <strong>FOH マスターバス</strong> (出力 <code>1+2</code>、<code>3+4</code>、<code>5+6</code>、<code>7+8</code>) に、どれを <strong>IEM マスターバス</strong>に載せるかを選択し、グローバルデフォルトの MIDI チャンネル (<code>オムニ</code> または <code>Ch 1..16</code>) も設定します。</li>
+										<li><strong><code>IEM CLICK TRACK</code> (トップバーの <code>クリック</code> ボタン、v1.89 で更新):</strong> ロックフリー・ゼロアロケーションの合成メトロノームと1小節/2小節のカウントイン。ミックスは厳密に <strong>IEM バス</strong> のみ (FOH には絶対に送りません)。BPM (30&ndash;260)、拍数、レベル、モード (<code>連続</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>) を調整可能。v1.89 以降、クリックのテンポと拍子はソング単位で保存され、メイン画面にも表示されます。</li>
+										<li><strong><code>起動時に前回のソングを再度開く</code>:</strong> 設定画面でのトグル (デフォルトはオン)。Fanfare 起動時に前回のソングを自動読込するか、空のリグで起動するかを決定します。</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> FOH (<code>-0.3 dBFS</code>) と IEM (<code>-0.5 dBFS</code>) の両バスに、ゼロレイテンシーのステレオ連動セーフティリミッターを搭載。64サンプルの NaN/Inf ミュートホールドで、暴走プラグインから耳と PA スピーカーを守ります。</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> ミュートやトランスポーズを含むシーンを呼び出しても、押弦中のノートとサステインテールは自然に鳴り終わるまで残り、ブツ切りされません。ストリップ単位の <strong>Shared Sustain (CC64)</strong> を使えば、複数のキーボード構成でも1本のサステインペダルで全ストリップのノートをホールドできます。</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>リグ &rarr; Backup Keyboard Map...</code>、v1.73):</strong> ソング、スプリット、CC 学習が MIDI を目にするより前段で適用される、グローバルな MIDI 入力リマップ。ステージで借り物のキーボードや予備キーボードを繋いだら、MIDI チャンネル強制、グローバル半音トランスポーズ (&plusmn;24)、サステインペダルの極性反転、単一 CC のリマップ (例: CC&nbsp;4 &rarr; CC&nbsp;11) を、保存済み <code>.json</code> を1つも編集せずに実行できます。</li>
+										<li><strong><code>オーディオリセット</code> (下部ステータスバー &amp; 設定、v1.73):</strong> ASIO/WASAPI ドライバーをクリーンに閉じて (USB エンドポイントのセトルに 80&nbsp;ms) 開き直し、ケーブルを抜き差しすることなく約1秒で USB MIDI ポートも更新します。</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> カスタムの SF2/SFZ サウンドライブラリフォルダーの設定、厳選2パックスターターバンドルの背景ダウンロード (ライブ進捗バー付き)、ローカル SoundFont バンクの Quadra 向けインポート。</li>
+										<li><strong><code>ストレステストを実行</code>:</strong> シーン切替の連発とヘビーな擬似 DSP ロードでリグを拷問テストし、土曜夜のギターソロ中に発見する前に、自宅でバッファーサイズを検証できるようにします。</li>
+																			<li><strong><code>言語 / 22 対応言語</code>（上部バーと初回起動時）:</strong> 英語に加えて <strong>22 の UI 言語</strong> を収録し、再起動なしで即座にライブ切替できます。UI 用語と揃えた <strong>22 言語の HTML マニュアル</strong>（<code>manual-&lt;lang&gt;.html</code>）も付属します。</li>
+										<li><strong><code>STAGE GENIE</code>（<code>Help &rarr; Stage Genie...</code>）:</strong> ステージサバイバルマニュアルに基づいた質問応答アシスタント。全 22 言語に対応し、選択中の言語のローカルマニュアルへ自動でリンクします（Web 版は <code>help.html</code>）。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. ステージセットアップ &amp; ハードウェアエイリアス</h3>
+									<p><strong><code>リグ &rarr; ステージセットアップ...</code></strong> を開くと、ソングやチャンネルストリップを特定の物理 USB ポートやオーディオインターフェースから切り離せます。<code>2- Yamaha CK88-1</code> のような OS 生のポートにソングを直結する代わりに、ストリップを論理な <strong>ハードウェアルール (役割)</strong> (<code>Main 88</code>、<code>Top Synth</code>、<code>Fader Controller</code>、<code>Foot Pedal</code> など) に割り当て、その夜つながっている実際の機材に役割側をマッピングする仕組みです（保存済みのリグを素早く切り替えるには <strong><code>Rig &rarr; Switch stage setup</code></strong> を使用）。</p>
+									<ul>
+										<li><strong>マルチデバイスリグ対応 (MIDI 入力最大31系統):</strong> 複数のキーボード、USB/Bluetooth のコントロールサーフェス (<strong>M-VAVE SMK-25</strong> と <strong>M-VAVE SMC-Mixer</strong> の内蔵テンプレートを含む、ほか76機種)、エクスプレッションペダルをすべて同時に使えます。</li>
+										<li><strong>ワンタップ <code>学習</code> &amp; ライブMIDIモニター:</strong> サウンドチェック中にステージセットアップを開き、役割の <code>学習</code> をクリックして、実機鍵盤やノブを1つ触るだけ。ライブMIDIモニターバーが受信イベントを確認し、該当する役割行をリアルタイムで光らせます。</li>
+										<li><strong>デバイス単位の入力コンディショニング:</strong> ソングに一切触れずに、機材のミスマッチをグローバルに修正。デバイスごとの <strong>移調</strong> (ノートオフ追跡で鳴りっぱなし防止)、<strong>MIDIチャンネルフィルタ / リマップ</strong>、<strong>ベロシティカーブ</strong>、<strong>サステインペダルの極性反転</strong> (借り物のペダルが逆動作したときの救世主) が適用できます。</li>
+										<li><strong>オーディオインターフェース &amp; FOH/IEM ルーティングのスナップショット:</strong> ステージセットアップごとに <strong>ASIO ドライバー</strong>、サンプルレート、バッファーサイズ、<strong>FOH / IEM 出力チャンネルペア</strong>まで保存でき、自宅のデスクトップ機 (内蔵 CK88 など) とラック機 (Behringer UMC1820 など) をワンクリックで切り替えられます。</li>
+										<li><strong>メモ、説明 &amp; フェイルセーフなフォールバック:</strong> セットアップメモ (ケーブル、DI チャンネル、ステージプラン) を追加でき、5種類のビジュアルリグカードから選択可能。もし割り当てた役割が本番で未割り当てでも、Fanfare はすべての MIDI 入力を受け取る状態に安全フォールバックし、ストリップにバッジを表示。ステージで無音になることはありません。</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. エンジン &amp; CPU コアの最適化</h3>
+									<p>最近の Windows ノートPC (特に 12〜14世代 Intel &amp; Core Ultra) は、CPU メーターが 12% を指していても平気でライブオーディオを妨害してくる癖があります。Fanfare の <strong>エンジンと CPU の最適化</strong> 画面は、Windows カーネルを大人しくさせる4つのわかりやすいスイッチを用意しています:</p>
+									<ol>
+										<li><strong>CPUコア割り当て (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>)):</strong> ハイブリッドCPU (PコアとEコアの両方を持つ) では、リアルタイムオーディオと DSP ワーカースレッドを高速な Performance コア (Pコア) 専属にピン留めし、UI グラフィック、ディスクストリーミング、バックグラウンドのソングプリロードは Efficiency コア (Eコア) に逃がします。裏で次の曲をロードしていてもオーディオにクリックが出ないのはこの仕組みのおかげです。<strong>v1.7.1 非ハイブリッド &amp; 小型ノートPC向けオートチューニング:</strong> 非ハイブリッドCPU (Eコアなし) や <code>&le; 4</code> コアの小型ノートPC (11世代クアッドコア i5/i7 の薄型軽量機など) では、エンジンチューニングで明示的に設定を保存しない限り、Fanfare は自動で <code>Use All Cores</code> を既定にします。Windows のスケジューラーがバックグラウンド作業の合間にオーディオスレッドを自由に動かせるよう、ピン留めでコアに閉じ込めないためです。</li>
+										<li><strong>CPU 0 を隔離 (ハードウェア割り込みシールド):</strong> Windows はマザーボードのハードウェア割り込み (USB コントローラー、Wi-Fi アダプター、バッテリーの ACPI センサー) をほぼすべて CPU Core 0 に流し込みます。<em>CPU 0 隔離</em> を有効にすると、Fanfare のリアルタイムオーディオスレッドが Core 0 から避難します (v1.7.1 以降は Core 0 のハイパースレッディング兄弟スレッドもピン留め DSP ワーカーの割当対象外)。これで Wi-Fi やバッテリーポーリングのスパイクにオーディオバッファーを割り込まれません。</li>
+										<li><strong>Windows 11 のパワースロットリング防止 (EcoQoS):</strong> Windows 11 がこっそりオーディオスレッドを「省エネモード」に格下げし、曲と曲の合間に CPU クロックを半分に削るのを防ぎます。</li>
+										<li><strong>DSP処理パイプライン (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> Parallel モードは稼働中のストリップをロックフリーのワークシェアリングで複数の物理 Pコアに同時分配し、Sequential モードは単一スレッドでストリップを1本ずつ処理します。</li>
+										<li><strong>ステージ温度 &amp; ファームウェアスロットル監視 (v1.60 チューニング済みヒステリシス):</strong> CPU パッケージ温度とマザーボードのクロッククランプを継続監視。ターボを積極的に使う最近の Intel/AMD ノートPC向けに調整済みで、単発のターボスパイクは無視します。熱警告バナーが確定するのは <strong>連続2回のポーリングで &ge; <code>96&deg;C</code></strong> (または即時スパイク &ge; <code>99&deg;C</code>) を記録したときだけで、&le; <code>89&deg;C</code> になると自動で消えます。</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">ステージ黄金律</span><br />
+										<strong>AC アダプターは必ずコンセントへ:</strong> Windows ノートPCをバッテリーで動かすと、マザーボードの組み込みコントローラーが容赦なく CPU クロックを絞り、USB ハブをスリープさせます。どのソフトウェア設定を有効にしても同じです。Fanfare は起動時にバッテリー動作を検知すると警告を出します。ステージでは必ず AC 電源に接続してください!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. ストリップ別リソース &amp; DSP インスペクター</h3>
+									<span class="image fit"><img src="screenshots/ja/active_vst_windows.png" alt="稼働中のVST3プラグインとパフォーマンスモニタリング" /><span class="img-caption">Resource Inspector: 読込済みプラグイン一覧、ウィンドウ、CPU 負荷を表示。</span></span>
+									<p>上部テレメトリーバーの <strong><code>CPU: %</code></strong> または <strong><code>RAM: MB</code></strong> 表示をクリックすると、いつでも <strong>Fanfare Resource &amp; DSP Inspector</strong> が開きます。上部には4枚のライブ集計カード (<em>Process RAM Working Set</em>、<em>Virtual Commit Charge</em>、<em>Total Real-Time DSP Load</em>、<em>Free System RAM</em>)、その下に、各ストリップと Aux Return がリアルタイム DSP CPU をどれだけ消費しているかを示すライブテーブルが表示されます。</p>
+									<p>驚く前に知っておきたい一点: <em>Total Real-Time DSP Load</em> は各ストリップの個別負荷の合計値で、ストリップは並列処理されるため、正当に 100% を超え得ます。音切れを本当に予兆するのはヘッダーの <code>CPU</code> 表示のほうです。</p>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ダウンビート前に犯人プラグインを見つける:</strong> CPU メーターが突然 65% に跳ね上がり、ストリップは8本ロード済み。どのプラグインがプロセッサーを食い散らかしているか勘で探す代わりに、トップバーの <code>CPU:</code> をクリック。すれば一目瞭然、Strip 2 (Rhodes) が 1.8%、Strip 3 (B3) が 3.2%、そして Strip 6 のブティックシンセは「Ultra 16x Oversampling」がオンのまま、独りで 48% を平らげている。Strip 6 をミュートするかオーバーサンプリングを 2x に落とせば、CPU はあっさり 10% に戻るわけです。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. リグドクター: 絶不調セットアップの診断 &amp; リハビリ</h3>
+									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフックしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
+									<ul>
+										<li><strong>開き方:</strong> 左の <strong><code>ソング</code></strong> サイドバーで対象ソングを右クリックして <strong><code>診断と修復 (Rig Doctor)...</code></strong>、または <strong><code>ツール &rarr; Rig doctor...</code></strong> (<code>ファイル &rarr; Diagnose &amp; repair song...</code> でもOK)。あるいは Missing / Timed-Out Plugins トーストや Song Load Failed ダイアログ上の <strong><code>診断ツール...</code></strong> ボタンを直接押しても構いません。</li>
+										<li><strong>自動の静的チェック、<code>.bak</code> 差分 &amp; ログフォレンジック:</strong> セットアップを開いた瞬間に、Rig Doctor は JSON スキーマ、Base64 のプラグイン状態ブロブ、ディスク上のインストール済み VST3 パス、外部の WAV/IR/MP3 メディアファイル、セッションロック中のパスを検証します。同階層に <code>&lt;song&gt;.json.bak</code> があれば、全スロットをバックアップと自動で突き合わせ (<code>+NEW vs .bak</code>、<code>REPLACED vs .bak</code>、<code>PATCH EDITED vs .bak</code> をハイライト)、そのソングに関わる最近のスタールやタイムアウトを <code>OpenRig_log.txt</code> から漁ります。テストを実行する前に、犯人にだいたいついてしまうのです。</li>
+										<li><strong>隔離されたドライラン型プラグインテスター (<code>全プラグインをテスト</code> / <code>選択項目をテスト</code>):</strong> 各 VST3 を1つずつ、ライブのソングローダーと完全に同一の STA メッセージスレッド vs MTA ワーカースレッド経路でインスタンス化し、保存済みの Base64 パッチ状態を適用し、無音の <code>prepareToPlay</code> + <code>processBlock</code> チェックを実行し、ロード時間をミリ秒で正確に報告 (<code>PASS (412 ms)</code>) か失敗を分類 (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>) します。RAM を食いまくる Kontakt や Omnisphere のリグを試すときは、先に <em>Unload active live rig before testing</em> をチェックしておきましょう。</li>
+										<li><strong>メスを入れるスロット単位の操作 (巻き添えゼロ):</strong> 各プラグイン行に、非破壊のアクションボタンが4つあります:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> プラグインも保存済みパッチも触らずそのままで。</li>
+												<li><strong><code>オフ</code>:</strong> プラグインとパッチはスロットに置いたまま、<code>enabled = false</code> に。後で手で復活できます。</li>
+												<li><strong><code>リセット</code>:</strong> プラグインはスロットに維持しつつ、破損した Base64 パッチブロブだけを消去。VST3 はファクトリーのイニシャルパッチでクリーンに起動し、スロットのフェーダー、スプリット、CC、シーンはそのまま残ります。</li>
+												<li><strong><code>削除</code>:</strong> チェーンからそのプラグイン項目だけを除去。ストリップ、ミキサーのルーティング、キーレンジ、CC バインディング、すべてのシーンは無傷です。</li>
+											</ul>
+										</li>
+										<li><strong>ワンクリックの復旧ツール:</strong> 重いソングで、古いインスタンスを終了してから組み立て直したいときは <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> をトグル、死んだメディア参照を掃除したいときは <strong><em>Clear missing WAV/IR/MP3 paths</em></strong>、セッション中に一度タイムアウトしたプラグインを再挑戦したいときは <strong><code>スキップ一覧を消去</code></strong>、そして過去スナップショットへのロールバックには <strong><code>.BAK を復元</code></strong> / <strong><code>履歴...</code></strong> を。準備ができたら <strong><code>コピーを保存...</code></strong>、<strong><code>修復して保存</code></strong> (<code>.bak</code> バックアップ書き出しとバージョン履歴スナップショット記録の後、アトミックに保存)、または <strong><code>修復して今すぐ読込</code></strong> を選んでください。</li>
+										<li><strong>コマンドラインの相棒 (<code>tools/rig_doctor.ps1</code>):</strong> Fanfare を開く前にターミナルからソングフォルダーを調査したい派は、<code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> でプラグイン一覧、<code>.bak</code> 差分、ログスキャンを全部出力できます。ファイルへの offline リハビリには <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> を渡します。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>13プラグイン構成のバンドセットアップを45秒で再起動:</strong> リハで <em>Last Waltz</em> をクリックしたら、読み込みが途中でフリーズ。サイドバーのソングを右クリック &rarr; <code>診断と修復 (Rig Doctor)...</code>。フォレンジックレポートは即座に <code>+NEW vs .bak &rarr; Strip 16: Raum</code> を指し示し (<code>全プラグインをテスト</code> が <code>Strip 7: PATCH FAULT</code> を弾く場合も)、その行だけ <code>リセット</code> (または <code>削除</code>) クリック、<strong><code>修復して今すぐ読込</code></strong> で、24本のストリップもスプリットもシーンも、再構築ゼロでそのままコンソールに載ります。
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. コメント、機能アイデア &amp; 自作</h3>
+									<p>本番での武勇伝、バグ報告、あるいは土曜の夜にあなたを救ってくれそうな機能のアイデア、ありますか? ぜひ <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> ページに飛び込んで、会話に加わってください。何をプレイしていて、何が必要かを聞かせてもらえます。</p>
+									<blockquote>
+										<span class="use-case-label">自作という流儀</span><br />
+										<strong>Google Antigravity で自分の機材に合わせてハックする:</strong> Fanfare は 100% オープンソースの C++ / JUCE 製です。手持ちの特定のキーボードやバンド構成用に、商用ソフトのメーカーがいつかボタンを 1 つ足してくれる日を、ぼんやり待ち続ける必要はありません。<br /><br />
+										リポジトリをクローンし、ソースコードと必要な依存を <strong>Google Antigravity</strong> に放り込んで、変えたい内容をエージェントに伝えるだけ。80 年代カバー 1 曲だけの専用ハーモナイザースケールでも、特殊な MIDI コントローラーとのハンドシェイクでも、自分だけのステージ表示でも、午後のひとときで自分仕様フォークが完成します。
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">GitHub Discussions に参加</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">ソースコードを取得</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Fanfare ホーム</a></li><li><a href="help.html">Stage Genie</a></li><li><a href="blog/">開発ブログ</a></li><li>Design: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

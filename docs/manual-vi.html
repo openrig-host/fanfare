@@ -1,0 +1,1338 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="vi">
+	<head>
+		<title> Fanfare: Sổ tay Sinh tồn Sân khấu (Host VST3 / VST2 / CLAP / LV2 / AU cho Windows &amp; macOS)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Sổ tay sử dụng &amp; Cẩm nang Sinh tồn Sân khấu Fanfare cho Windows &amp; macOS. Workstation Quadra 4 phần tích hợp với Thư viện Âm thanh 2 pack an toàn thương mại (35 mẫu âm kèm sẵn), Stage Setups ánh xạ phần cứng &amp; định tuyến ASIO, Scale Harmony &amp; Chord Trigger (nhập .rpc), Organ Fanfare B3 91-Tonewheel + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, và cắm nóng USB mà tay bass cũng không làm hỏng được." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content=" Fanfare: Sổ tay Sinh tồn Sân khấu (Host VST3 / VST2 / CLAP / LV2 / AU cho Windows &amp; macOS)" />
+		<meta property="og:description" content="Sổ tay sử dụng &amp; cẩm nang sinh tồn sân khấu của Fanfare cho Windows: 27 chương bao gồm Organ Fanfare B3, Synth BLEEP-216 Analog/Wavetable, CoplanDX FM, Rig Doctor, và tinh chỉnh engine." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
+				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
+				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
+				--accent: #ffa02f; --on-accent: #1c1409;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
+			a:hover { color: #ffb964; }
+			::selection { background: rgba(255, 160, 47, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(255, 160, 47, 0.08);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>Sổ tay Sinh tồn Sân khấu cho Windows &amp; macOS</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Lọc chủ đề (vd. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html" selected>Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Quy trình dựng theo khối</a></li>
+						<li><a href="#quick-start">2. Bắt đầu nhanh: Có tiếng trong mười phút</a></li>
+						<li><a href="#no-sound">3. Danh sách kiểm tra khẩn cấp khi mất tiếng</a></li>
+						<li><a href="#main-mixer">4. Bàn trộn chính &amp; PANIC</a></li>
+						<li><a href="#usb-hotplug">5. Cắm nóng USB</a></li>
+						<li><a href="#strips">6. Kênh, FOH &amp; Tinh chỉnh IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. DSP Kênh, LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. Pedalboard 12 pedal FX</a></li>
+						<li><a href="#musette">8. Musette Accordion</a></li>
+						<li><a href="#note-range">9. Vùng nốt &amp; Chia tách</a></li>
+						<li><a href="#cc-assignments">10. CC &amp; Drawbar B3</a></li>
+						<li><a href="#midi-effects">11. Chuyển tông, Arp &amp; Hợp âm/Hòa âm</a></li>
+						<li><a href="#sampler">12. Sampler 8 Pad</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; Rig 1984</a></li>
+						<li><a href="#b3-organ">12d. Organ Fanfare B3</a></li>
+						<li><a href="#hotelbar-ep">12e. Piano điện HotelBar</a></li>
+						<li><a href="#quadra">12f. Workstation Quadra</a></li>
+						<li><a href="#break-music">13. Bàn DJ (Kênh Break DJ)</a></li>
+						<li><a href="#song-builder">14. Song Builder</a></li>
+						<li><a href="#scenes">15. Cảnh (Ảnh chụp)</a></li>
+						<li><a href="#stage-queue">16. Stage Queue &amp; Tải trước</a></li>
+						<li><a href="#setlists">17. Danh sách bài &amp; Thư viện</a></li>
+						<li><a href="#gig-notepad">18. Sổ tay gig &amp; Hợp âm</a></li>
+						<li><a href="#web-remote">19. Tablet HUD &amp; Hotspot</a></li>
+						<li><a href="#settings">20. Cài đặt &amp; Định tuyến</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups &amp; Bí danh phần cứng</a></li>
+						<li><a href="#engine-tuning">21. Tối ưu Engine &amp; CPU</a></li>
+						<li><a href="#resource-inspector">22. Trình kiểm tra tài nguyên</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (Sửa setup)</a></li>
+						<li><a href="#community">24. Góp ý &amp; Tự tay xây dựng</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Sổ tay Sinh tồn trên Sân khấu</h1>
+							<p>Mọi thứ Fanfare có thể làm, từ lúc cắm dây đến bài encore cuối cùng. Hỗ trợ 22 ngôn ngữ giao diện với tài liệu bản địa hóa và <a href="help.html">Stage Genie</a>. Nếu đang mất tiếng, mở ngay <a href="#no-sound">Danh sách Khẩn cấp</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Bắt đầu tại đây <span class="arrow">&rarr;</span></h3><p>Các khối cơ bản, có tiếng trong 10 phút và danh sách khẩn cấp.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>Bàn Mixer chính <span class="arrow">&rarr;</span></h3><p>Fader tổng, bus FOH &amp; IEM, ghi âm WAV/FLAC/MP3, Panic và USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Strip &amp; DSP <span class="arrow">&rarr;</span></h3><p>Chuỗi 4 slot, EQ Curve-Link &amp; <code>RTA POST</code>, pedalboard 12 pedal (NAM), IR, musette và chia phím.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 mẫu CC, thanh kéo B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp và octaver.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Nhạc cụ &amp; Nhạc nghỉ <span class="arrow">&rarr;</span></h3><p>Quadra 4 phần, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler và break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Dựng bài &amp; Biểu diễn <span class="arrow">&rarr;</span></h3><p>Song Builder, Cảnh (<code>1&ndash;9</code>), Next-Up, Setlist, PDF trên tablet và Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Điều khiển <span class="arrow">&rarr;</span></h3><p>Vai trò MIDI logic (31 thiết bị), lưu định tuyến ASIO, Tablet Stage HUD và Trình kiểm tra tài nguyên.</p></a>
+								<a class="manual-card" href="#settings"><h3>Ngôn ngữ &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 ngôn ngữ UI đổi trực tiếp, tài liệu HTML bản địa hóa, giao diện và hỗ trợ Stage Genie.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Engine <span class="arrow">&rarr;</span></h3><p>Chẩn đoán &amp; sửa setup lỗi, tối ưu CPU lai, bảo vệ nhiệt và mã nguồn mở.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/vi/fanfare_v1_82_console.jpg" alt="Bàn trộn trực tiếp Fanfare Studio" /><span class="img-caption">Bàn mixer sân khấu đầy đủ: 24 strip, khu master FOH/IEM và thanh setlist luôn hiển thị.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Chào mừng đến với Fanfare. Đừng hoảng loạn.</h2>
+										<p>1. Quy trình dựng theo khối: Kênh &rarr; Bài hát &rarr; Cảnh &rarr; Danh sách bài</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Vì sao Fanfare ra đời</span><br />
+										Ban đầu Fanfare được tạo ra cho một khán giả duy nhất: chính tác giả, dựng thẳng quanh các đêm diễn của anh trong các ban nhạc rock dân gian và cover ở Đông Canada. Người bạn tin cậy <strong>Brainspawn Forte</strong> - host VST Windows yêu thích của anh - đã bị ngừng phát triển gần một thập kỷ, và anh ta hà tiện quá, không chịu mua Mac chỉ để chạy Apple MainStage. Thế là anh tự dựng Fanfare để lấp khoảng trống đó.
+									</blockquote>
+									<p>Nếu bạn vừa bấm nút <code>Giúp</code> (hoặc <code>Giúp &rarr; Sổ tay...</code>) lúc kiểm âm vì không có gì phát ra tiếng và tay trống đã bắt đầu đếm vào, hãy hít một hơi thật sâu. Chương bạn thực sự cần là <a href="#no-sound">Danh sách kiểm tra khẩn cấp khi mất tiếng</a> (Chương 3). Fanfare được dựng cho đúng một nhiệm vụ: đưa người chơi đàn qua đêm diễn trực tiếp không một lần rớt tiếng, không nốt bị kẹt, không lúng túng chuyển bài. Không có dây patch ảo, và không có đồ thị nối rối như mì Ý đòi bằng kỹ sư điện lúc 11:30 đêm trong quán bar tối om.</p>
+									<p>Hầu hết plugin host ép bạn dựng lại cả vũ trụ từ đầu cho mỗi bản nhạc, hoặc nhồi 60 plugin vào một tệp khổng lồ cho đến khi laptop tỏa mùi như chiếc máy nướng bánh. Fanfare dùng một hệ thống phân cấp bốn cấp độ nghiêm ngặt, nơi bạn dựng các nhạc cụ yêu thích một lần rồi ghép chúng vào nhau như những viên gạch LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 1: Kênh (<code>.orstrip</code>)</h4>
+											<p><strong>Viên gạch.</strong> Một kênh đơn với tối đa 3 plugin VST3 xếp lớp, EQ 10 dải, nén tiếng, trễ âm stereo/ping-pong/tape, tinh chỉnh IEM riêng cho từng kênh, chia tách vùng nốt, và bản đồ MIDI CC (như các drawbar B3 của bạn).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 2: Bài hát (<code>.json</code>)</h4>
+											<p><strong>Bản dàn.</strong> Một rack trộn hoàn chỉnh 24 kênh được lắp ráp cho một bản nhạc cụ thể, cộng thêm hiệu ứng Master FOH/IEM và bảng hợp âm riêng của bài hát.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 3: Cảnh</h4>
+											<p><strong>Ảnh chụp.</strong> Ảnh chụp tức thì, không trễ <em>bên trong</em> một Bài hát, chuyển trạng thái tắt tiếng, mức cần gạt, vùng nốt và arpeggiator của các kênh giữa Verse, Chorus và Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 4: Danh sách bài (<code>.orset</code>)</h4>
+											<p><strong>Màn diễn.</strong> Danh sách Bài hát đã sắp thứ tự cho đêm diễn tối nay, với tính năng tự tải trước Bài hát kế tiếp ở chế độ nền trong khi bạn đang chơi bài hiện tại.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Vì sao dựng gạch trước?</strong> Giả sử bạn dành cả chiều thứ Ba để chỉnh hoàn hảo một kênh Hammond B3 + Leslie, với đủ chín drawbar map hết lên slider của bộ điều khiển, pedal expression trên CC 11, và một high-pass filter để bạn không giẫm đè lên tần số của tay bass. Lưu kênh đó một lần duy nhất thành <code>Dirty B3.orstrip</code>.<br /><br />
+										Sau đó, cứ mỗi khi ban nhạc thêm ba bản classic rock mới vào chiều thứ Sáu, bạn không phải map lại bất kỳ nút nào. Bạn mở <strong>DỰNG BÀI HÁT</strong>, tick ô cạnh <code>Dirty B3</code>, tick <code>70s Rhodes</code>, tick <code>Oberheim Brass</code>, gõ tên bài, rồi bấm <strong>DỰNG &amp; MỞ BÀI HÁT</strong>. Mười hai giây sau bạn đã sẵn sàng lên sàn.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Bắt đầu nhanh: Từ lúc tải về đến khi có tiếng trong mười phút</h3>
+									<p>Mọi phần còn lại của sổ tay này đều giả định bạn đã có một rig chạy tốt. Đây là cách có được nó trong khoảng thời gian pha một ly cà phê. Hãy làm việc này ở bàn ăn trong nhà, đừng làm lúc kiểm âm.</p>
+									<ol>
+										<li><strong>Cắm khối nguồn vào.</strong> Ừ, cắm trước đã. Laptop chạy pin gây ra những chuyện khó nói với audio clock và hub USB, bất kể màn hình cài đặt hứa hẹn gì (xem Quy tắc Vàng khi lên sân khấu ở Chương 21). Trên macOS, Fanfare còn giữ một <code>system power assertion</code> để chặn App Nap và màn hình ngủ trong lúc ứng dụng đang mở.</li>
+										<li><strong>Khởi động Fanfare và cấu hình âm thanh &amp; MIDI.</strong> Khi khởi động, <strong>Màn hình chào mừng</strong> hiển thị trạng thái driver âm thanh/MIDI trực tiếp, các Bài hát gần đây, và các thao tác thiết lập một lần bấm (mở lại bất cứ lúc nào qua <code>Giúp &rarr; Màn hình chào mừng...</code>, hoặc bỏ chọn <em>Hiện khi khởi động</em> khi rig đã chỉnh xong). <strong>Ghi chú macOS:</strong> lần mở đầu tiên, macOS có thể yêu cầu <strong>quyền truy cập Microphone</strong> (CoreAudio cần nó cho ngõ vào của card âm thanh / <code>Monitor In</code>) - bấm <strong>Cho phép</strong>, hoặc bật <strong>Fanfare</strong> trong <em>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</em> rồi khởi động lại. Nếu Gatekeeper chặn bản build GitHub chưa ký, <strong>Nhấp chuột phải <code>Fanfare.app</code> &rarr; Open</strong> (hoặc dùng <em>Privacy &amp; Security &rarr; Open Anyway</em>). Tiếp theo, mở <code>Rig &rarr; Cài đặt âm thanh &amp; MIDI...</code> (hoặc bấm biểu tượng bánh răng ở góc dưới bên trái), chọn driver <strong>ASIO</strong> trên Windows (ưu tiên hơn WASAPI) hoặc giao diện <strong>CoreAudio</strong> trên macOS, bật những kênh ngõ ra mà loa hoặc hệ IEM của bạn thực sự cắm vào, đặt tần số mẫu khớp với phần còn lại của thiết bị (44.1 hoặc 48 kHz), và bắt đầu với buffer 256 sample. Hạ xuống sau, ở nhà, với một mắt dán vào <code>XRUNS</code>. Đu theo 64 mẫu lần đầu ngay lúc kiểm âm là cách bạn làm quen với bàn pedal mới của tay guitar.</li>
+										<li><strong>Bật đàn MIDI của bạn</strong> trong cùng cửa sổ đó, rồi chỉ đánh dấu những kênh ngõ vào bạn thực sự dùng. Một số controller lộ ra thêm các kênh ngõ vào trả về dữ liệu rác, và dữ liệu rác chính là nguồn gốc của những cây pedal sustain ma.</li>
+										<li><strong>Quản lý &amp; quét plugin của bạn (VST3, VST2, CLAP, LV2 &amp; AU)</strong> qua <code>Rig &rarr; Quản lý Plugin...</code> hoặc <code>Rig &rarr; Quét plugin</code>. Trong <strong>Quản lý Plugin</strong>, bạn có thể thêm thư mục quét riêng bên cạnh mặc định của hệ thống, tìm theo tên/nhà sản xuất/đường dẫn, bật hoặc tắt từng plugin để đồ thừa không lọt vào bộ chọn lúc diễn, và kích hoạt quét lại nền bất cứ lúc nào. Fanfare host plugin <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> và <strong>LV2</strong> trên Windows &amp; macOS (cộng thêm <strong>AudioUnit / AU</strong> trên macOS) và tự đổi tuyến đường dẫn VST3 Windows sang đường dẫn macOS tương ứng khi chuyển bài hát giữa các máy. Từ <strong>v1.89</strong>, việc quét plugin chạy <strong><code>out-of-process</code></strong> với <code>watchdog timeout</code>, và mọi plugin gây crash khi mở sẽ được tự động <strong>cách ly</strong> và vô hiệu hóa ở lần khởi động kế tiếp để rig của bạn lúc nào cũng khởi động an toàn.</li>
+										<li><strong>Dựng kênh đầu tiên của bạn.</strong> Bấm <code>+</code> trên bất kỳ kênh đang thu gọn để mở rộng, rồi bấm một trong 4 slot lớp để mở <strong>Bộ chọn plugin có tìm kiếm</strong> - gõ để lọc ngay lập tức, chuyển giữa <code>Tất cả</code>, <code>Tích hợp</code> (<strong>Doo-B Organ</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>) và <code>VST3 / LV2</code>, lọc theo <strong>Nhà sản xuất</strong>, bấm <code>Duyệt .vst3...</code> để mở thẳng một tệp plugin, hoặc bấm <strong>Bỏ / Dọn slot</strong> (hoặc nhấp chuột phải vào lớp bất kỳ &rarr; <em>Bỏ / xóa layer</em>) để gỡ ra sạch sẽ. Cả 4 synth tích hợp đều có nút <code>_</code> <strong>Thu nhỏ</strong> ở thanh tiêu đề (sập xuống một thanh gọn phía dưới) và nút chuyển <strong>độ mờ</strong> <code>100% / 82% / 65%</code> để bạn vẫn trông thấy mixer.</li>
+										<li><strong>Bấm nút <code>...</code> cạnh <code>CC</code> và <code>DYN</code> ở đáy kênh</strong> (hoặc nhấp chuột phải vào kênh) và chọn <strong><code>Lưu mẫu âm kênh...</code></strong> để lưu nó thành <code>My Piano.orstrip</code>. Nó nằm trong thư mục mẫu âm kênh của bạn (<code>%APPDATA%\Fanfare\strips</code> trên Windows, <code>~/Library/Fanfare/strips</code> trên macOS), và từ giây phút đó nó là một viên gạch LEGO mà Song Builder có thể ghép vào bất kỳ bài hát nào, mãi mãi.</li>
+										<li><strong>Lặp lại đến khi bạn có một piano, một organ và một pad ưng ý.</strong> Rồi mở <code>Tệp &rarr; Tạo bài hát từ các Kênh...</code> (hoặc bấm <code>Dựng Bài hát</code> ở thanh bên <code>Hàng chờ</code>), đánh dấu các ô của chúng, gõ tên bài, và bấm <code>DỰNG &amp; MỞ BÀI HÁT</code>. Chúc mừng: giờ bạn là tay chơi hai đàn với đúng một cây đàn.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/vi/plugin_manager_v1_82.png" alt="Quản lý Plugin Fanfare - thư mục quét VST3 và LV2 tùy chỉnh, tìm kiếm, và công tắc bật/tắt" /><span class="img-caption">Plugin Manager: quét thư mục, tìm kiếm và bật/tắt plugin mà không rời buổi diễn.</span></span>
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Quy tắc bàn ăn:</strong> Mỗi phút dành để dựng và lưu kênh ở nhà là một phút không phải làm điều đó trước mặt tay trống. Mười phút dựng rig ở bàn ăn hôm thứ Ba mua cho bạn mười hai giây dựng bài ở kiểm âm chiều thứ Sáu, và món đầu tư đó mua cho bạn chiếc ghế đẹp nhất.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. Danh sách kiểm tra khẩn cấp khi mất tiếng</h3>
+									<p>Không có gì phát ra và tay trống đang đếm nhịp. Chạy danh sách này từ trên xuống; nó được xếp theo tần suất mỗi mục hóa ra là thủ phạm, và mục số một phổ biến đến mức đáng xấu hổ.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Kiểm tra</th>
+													<th>Cách sửa</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Kênh có bị tắt tiếng không?</strong></td>
+													<td>Bài hát được mở với mọi kênh ở trạng thái tắt tiếng an toàn (để không thứ gì ồ ạt phá tai lúc mở), và một lần đổi Cảnh có thể đã tắt tiếng nó sau đó. Bật tiếng lại và đi tiếp.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Các cần gạt đã đẩy lên chưa?</strong></td>
+													<td>Cần gạt <code>FOH</code> màu vàng cho hệ thống house, cần gạt <code>IEM</code> màu cyan cho đôi tai của bạn. Đọc thêm dropdown định tuyến ở đáy kênh: nếu nó ghi <code>Direct: Out 3+4</code> trong khi loa của bạn cắm ở ngõ ra 1+2, cây piano của bạn đang chơi cho một căn phòng trống trơn.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Lệch kênh MIDI.</strong></td>
+													<td>Keyboard của bạn phát trên kênh này; kênh lại lắng nghe trên kênh khác. Mở cửa sổ <code>CC</code> của kênh và đặt <code>Ch MIDI</code> sang <code>Omni</code> để thử. Có tiếng chưa? Đúng là tại kênh; đặt lại cho chuẩn sau.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Vùng nốt bị thu hẹp.</strong></td>
+													<td>Bấm nút vùng nốt trên kênh. Nếu vùng được tô sáng chỉ là một lát mỏng của bàn phím, bấm <code>ĐẶT LẠI</code> để lấy lại toàn bộ vùng.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Sai thiết bị hoặc kênh âm thanh.</strong></td>
+													<td>Mở <code>Cài đặt Audio & MIDI</code> từ biểu tượng bánh răng: driver ASIO đúng được chọn, và các kênh ngõ ra mà loa của bạn cắm vào thực sự được bật.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Plugin không mở được (hoặc một Bài hát bị treo).</strong></td>
+													<td>Nhìn vào các slot của kênh: slot trống nghĩa là plugin lỗi hoặc bị thiếu. Chạy <code>QUÉT PLUGIN</code> rồi mở lại - hoặc bấm <code>RIG DOCTOR...</code> trên banner cảnh báo (hoặc <code>Công cụ &rarr; Rig doctor...</code>, <a href="#rig-doctor">Chương 23</a>) để cô lập và sửa một bản âm hỏng hoặc plugin bị treo.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Bấm <code>PANIC</code> luôn cho chắc.</strong></td>
+													<td>Nốt bị kẹt, sustain bị kẹt, controller treo cứng: một lần bấm <code>PANIC</code> (hoặc <code>P</code>) quét sạch cả 16 kênh và trả cho bạn một tờ giấy trắng.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Bản 11:30 đêm</span><br />
+										<strong>Tắt tiếng. Cần gạt. Kênh. Vùng nốt. Thiết bị. Slot. PANIC.</strong> Bảy bước kiểm, ba mươi giây, và gần như luôn luôn là một trong ba bước đầu. Nếu cả bảy bước đều sạch bóng, hãy kiểm tra xem loa PA đã được bật chưa. Chuyện này đã xảy ra với những tay chơi giỏi hơn bạn rồi.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Bàn trộn chính, thanh Menu &amp; Vỏ Studio</h3>
+									<span class="image fit"><img src="screenshots/vi/fanfare_v1_82_console.jpg" alt="Bàn trộn chính Fanfare với các kênh hẹp dễ đọc, nút E, đồng hồ VU, và FOH WAV Recorder" /><span class="img-caption">Khu master: fader FOH và IEM, đồng hồ VU, Panic và bộ ghi WAV.</span></span>
+									<p>Không gian làm việc Studio của Fanfare bao quanh bàn trộn 24 kênh của bạn bằng một <strong>thanh Menu &amp; Bài hát</strong> mảnh ở trên (gồm popover <strong><code>Click</code></strong> metronome/đếm nhịp chỉ qua IEM), một <strong>thanh DS bài trên cùng</strong> tự tải trước cố định nằm ngay trên rack, một <strong>Ribbon dọc</strong> có thể thu gọn bên trái, một <strong>thanh Ảnh chụp</strong> đứng yên ở tận cùng bên phải, và một <strong>Footer đo từ xa</strong> chạy trực tiếp với nút <strong><code>Đặt lại Audio</code></strong> một lần bấm dọc theo đáy:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Điều khiển</th>
+													<th>Chức năng</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Thanh Menu trên cùng (<code>Tệp</code> &middot; <code>Xem</code> &middot; <code>Rig</code> &middot; <code>Công cụ</code> &middot; <code>Giúp</code>)</strong></td>
+													<td>Truy cập tức thì vào quản lý Bài hát &amp; Hàng chờ (<code>Tệp &rarr; Tạo bài hát từ các Kênh...</code>, <code>Chẩn đoán &amp; sửa bài hát (Rig Doctor)...</code>), <strong><code>Xem &rarr; Chủ đề</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), các nút chuyển Độ rộng Kênh &amp; Stage Compact, <strong><code>Rig &rarr; Cài đặt âm thanh &amp; MIDI...</code></strong> / <strong><code>Hồ sơ Controller...</code></strong> / <strong><code>Tối ưu Engine &amp; CPU...</code></strong>, <code>Công cụ</code> (<strong><code>Rig doctor...</code></strong>, Sổ tay gig, Trình kiểm tra tài nguyên, Tablet Remote, Giám sát MIDI, và <code>Cài đặt...</code>), và <code>Giúp</code> (<code>F1</code> Sổ tay sử dụng, Màn hình chào mừng, Bắt đầu nhanh).</td>
+												</tr>
+												<tr>
+													<td><strong>Nút ngôn ngữ &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>Nhấn nút <strong>Language</strong> trên thanh trên cùng để chuyển đổi trực tiếp toàn bộ giao diện giữa tiếng Anh và <strong>22 ngôn ngữ tích hợp</strong> mà không cần khởi động lại (hiện cả ở lần mở đầu). Trình duyệt hợp nhất <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) gom patch của cả 5 nhạc cụ tích hợp với cơ chế bảo vệ slot trống.</td>
+												</tr>
+												<tr>
+													<td><strong>Viên thuốc <code>&lt; Tên Bài hát &gt;</code> ở giữa, Viên nang <code>Next-Up</code> &amp; Đồng hồ sân khấu</strong></td>
+													<td>Hiển thị Bài hát đang chơi ngay giữa trung tâm với các mũi tên chuyển qua/lại từng bước danh sách bài (<code>&lt;</code> / <code>&gt;</code>), đi kèm viên nang tải trước <strong><code>Next-Up</code></strong> bấm được, phản chiếu tiến độ dựng danh sách bài ở chế độ nền và nạp bài kế tiếp trong một lần bấm, cộng thêm đồng hồ sân khấu chạy thật ngay cạnh <code>PANIC</code> để bạn không bao giờ lướt qua giờ giới nghiêm. Khi <code>Xem &rarr; Khởi đầu mới cho bài hát này</code> được tick, mở Bài hát này sẽ gỡ toàn bộ plugin cũ trước, thay vì tái sử dụng các thực thể plugin trùng khớp giữa các bài.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Độ rộng Kênh</code> (menu <code>Xem</code>)</strong></td>
+													<td><code>Stage compact</code> mặc định ở mức <strong>TẮT</strong> khi mở bài để cả 24 kênh đều hiện diện (trong khi <code>Trả về Aux 1</code> và <code>Trả về Aux 2</code> khởi đầu gọn gàng ở dạng thu gọn, những cột mảnh 28px bên phải; bấm <code>+</code> trên kênh đang thu gọn bất kỳ để mở rộng). Khi bạn bật <code>Xem &rarr; Stage compact</code> lên <strong>BẬT</strong>, các kênh bị tắt tiếng xếp lại thành tab 28px và mọi kênh trống không dùng thu gọn thành một ô <strong><code>+ THÊM</code></strong> duy nhất ngay cạnh kênh hoạt động cuối cùng của bạn. Chọn một mẫu <code>Xem &rarr; Độ rộng Kênh</code> (hoặc lăn chuột trên đầu các kênh / giữ <code>Shift</code> + lăn chuột ở bất cứ đâu để trượt mượt qua những rig rộng).</td>
+												</tr>
+												<tr>
+													<td><strong>Ribbon dọc bên trái (Rail công cụ)</strong></td>
+													<td>Một rail biểu tượng mảnh chạy suốt cạnh trái: năm biểu tượng trên cùng chuyển ngăn kéo thanh bên giữa <strong><code>Bài hát</code></strong> (và <code>Sets</code>), <strong><code>Kênh</code></strong>, <strong><code>DS bài</code></strong>, <strong><code>Hàng chờ</code></strong>, và <strong><code>Giám sát MIDI</code></strong> (bấm biểu tượng đang hoạt động lần nữa để thu ngăn kéo). Dưới vạch phân cách là các nút khởi chạy một lần bấm cho <strong>Sổ tay gig</strong>, <strong>Trình kiểm tra tài nguyên</strong>, và <strong>Tablet Remote</strong>, với <strong>Bắt đầu nhanh (<code>?</code>)</strong> và <strong>Cài đặt (bánh răng)</strong> neo ở đáy.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Nhảy sang Bài hát kế tiếp trong Danh sách bài của bạn (bị bỏ qua khi bạn đang gõ trong một ô văn bản).</td>
+												</tr>
+												<tr>
+													<td><strong>Footer đo từ xa dưới cùng (<code>AUDIO</code> &middot; <code>Đặt lại Audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Thanh trạng thái monospace tương tác trực tiếp chạy dọc cạnh dưới. Hiển thị driver âm thanh đang dùng, sample rate và cỡ buffer (bấm để mở Cài đặt Audio &amp; MIDI), theo sau ngay là nút <strong><code>Đặt lại Audio</code></strong> một lần bấm, đóng và mở lại driver ASIO một cách sạch sẽ (~1s, với 80&nbsp;ms ổn định endpoint USB) nếu giao diện USB có lúc âm thầm đánh rơi ngõ ra âm thanh giữa đêm diễn trong khi MIDI vẫn chảy đều. <code>CPU</code> là ngân sách audio-callback thời gian thực (hoàng hổ trên 70% và đỏ trên 90%): rê chuột lên <code>CPU</code> để xem nhiệt độ package CPU trực tiếp và đỉnh của phiên (theo &deg;C), hoặc bấm <code>CPU</code> / <code>RAM</code> để mở Trình kiểm tra tài nguyên theo từng Kênh. <code>LAT</code> hiển thị trễ âm thanh khứ hồi theo ngưỡng màu (hoặc <code>RECONNECT...</code> nếu cáp USB của bạn bị giật ra). <code>XRUNS</code> đọc <code>gap/stall</code>: bấm <code>XRUNS</code> bất cứ lúc nào để đặt lại bộ đếm và mở nhật ký trục trặc có dấu thời gian.</td>
+												</tr>
+												<tr>
+													<td><strong>Huy hiệu Giám sát Nhiệt &amp; Throttle</strong></td>
+													<td>Ẩn hoàn toàn khi laptop của bạn khỏe mạnh. Nếu đèn sân khấu nóng, khe tản nhiệt dưới bị chắn, hoặc adapter nguồn USB-C công suất thấp khiến Windows hoặc firmware bo mạch kẹp xung CPU xuống dưới tần số cơ bản (hoặc kích hoạt throttling nhiệt PROCHOT), một huy hiệu cảnh báo vàng/đỏ xuất hiện ở footer đo từ xa bên cạnh <code>XRUNS</code> (và trên Tablet Stage HUD). Bấm vào đó để xem MHz hiệu dụng trực tiếp, nhiệt độ package, lý do throttle chính xác, và một Danh sách làm mát sân khấu nhanh.</td>
+												</tr>
+												<tr>
+													<td><strong>Kiểm tra phiên bản cột mốc (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Chạy một lần lúc khởi động trên thread nền ưu tiên thấp nhất (sau 2 giây ổn định để ASIO init không bị tranh chấp, với timeout nghiêm ngặt 3 giây, thất bại lặng lẽ khi offline hoặc trên Wi-Fi hotspot sân khấu). Không bao giờ bật popup và cố tình bỏ qua các bản vá nhỏ, chỉ xuất một viên thuốc <code>UPDATE vX.Y</code> trầm tính cạnh đồng hồ sân khấu phía trên (cộng thêm <code>Giúp &rarr; Tải bản phát hành mới...</code>) khi một bản phát hành cột mốc major hoặc minor mới được đăng trên GitHub.</td>
+												</tr>
+												<tr>
+													<td><strong><code>PANIC</code> (Nút đỏ trên cùng bên phải, hoặc phím <code>P</code>)</strong></td>
+													<td>Nút khẩn cấp sân khấu. Gửi MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers), và CC 64 (nhả pedal sustain) trên cả 16 kênh MIDI, gồm cả synth phần cứng qua MIDI-OUT ngoài, và xả sạch mọi buffer âm thanh. Phần nhả sustain xứng đáng được nhắc riêng: cáp pedal lêu nghêu nửa chừng khỏi ổ cắm là nguyên nhân phổ biến nhất của kiểu câu hỏi "sao nốt đó VẪN còn vang" trong nghề keyboard trực tiếp.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Nốt C cao bị kẹt trong bản ballad:</strong> Bạn đang chơi một bản ballad tĩnh lặng đến mức kim rơi cũng nghe thấy. Ai đó vướng cáp pedal sustain, hoặc một module synth cổ quyết định rằng tin nhắn MIDI Note-Off chỉ là một lời gợi ý lịch sự. Đấm nút <code>PANIC</code> đỏ chót (hoặc gõ <code>P</code> trên keyboard laptop). Ngay cả khi bạn đã lọc bỏ MIDI controller trên kênh đó, Fanfare vẫn né bộ lọc CC riêng cho các tin nhắn PANIC để mọi VST nội bộ và module rack phần cứng ngoài im bặt ngay lập tức.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Cắm nóng USB chịu sân khấu &amp; Tự phục hồi</h3>
+<p>Trong hầu hết DAW Windows, nếu một bộ điều khiển MIDI USB hoặc card âm thanh ASIO USB đánh mất kết nối chỉ nửa giây, phần thưởng của bạn là một màn hình đóng băng, một cổng MIDI chết lì không chịu kết nối lại cho đến khi bạn khởi động lại ứng dụng, hoặc một tràng ồn trắng toàn dải đáng sợ.</p>
+									<p> Fanfare giám sát liên tục cả các cổng MIDI USB lẫn luồng âm thanh ASIO/WASAPI của bạn:</p>
+									<ul>
+										<li><strong>Tự gắn lại MIDI USB:</strong> Mỗi giây, Fanfare rà tìm các đàn MIDI USB vừa cắm vào hoặc vừa reset nguồn. Nếu một cây đàn rơi ra, Fanfare bắn một <code>PANIC</code> tự động để chặn nốt bị treo; khoảnh khắc bạn cắm nó lại, Fanfare đóng handle Windows cũ kỹ và mở lại cổng ngay lúc đó.</li>
+										<li><strong>Tự phục hồi âm thanh ASIO:</strong> Nếu card âm thanh của bạn biến mất hoặc callback phần cứng của nó đứng yên quá 1.5 giây, Fanfare bước vào chế độ phục hồi (hiển thị <code>LAT: RECONNECT...</code> trên thanh trên cùng) và tự khởi tạo lại đúng driver ASIO, tần số mẫu, cỡ buffer, và định tuyến kênh của bạn ngay khi bus USB ổn định.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Sự cố Tay Bass:</strong> Khi tay bass vô tình giật sập cáp USB của bạn khỏi máy tính giữa bài, đừng đụng vào con chuột. Đừng khởi động lại Fanfare. Đừng thèm mở Cài đặt Âm thanh. Chỉ cần cắm cáp USB lại vào, đếm đến ba, quay lại chơi đàn, và mỉm cười với tay bass. Có lẽ đây là bản cập nhật quan trọng số một trong lịch sử Fanfare.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+									<div class="container">
+										<h3>6. Kênh, bus FOH/IEM &amp; Trim IEM theo từng kênh</h3>
+										<p><span class="image right"><img src="screenshots/vi/vu_meters_detail.png" alt="Cần gạt và đồng hồ VU kép FOH và IEM" /><span class="img-caption">Fader đôi FOH/IEM kèm VU meter - hai chỉ số bạn theo dõi suốt cả đêm.</span></span>Fanfare khởi đầu nhẹ nhàng rồi mở rộng cùng bài hát của bạn nhờ <strong>Kênh Tuần Tự Động</strong> (Dynamic Sequential Strips): tối đa 24 kênh chính, cộng thêm 2 kênh Trả về Aux neo cạnh phần Master:</p>
+										<ul>
+											<li><strong>Kênh 1 (Vào Monitor):</strong> kênh giám sát audio vào trực tiếp, neo ở đầu bên phải của dải kênh chính (có nhãn <code>M</code> trên thước kênh). Nhận cả <strong>cặp stereo</strong> (ví dụ <code>In 1+2 (Stereo)</code>) lẫn input <strong>mono</strong>, với hai nút bus <code>FOH</code> và <code>IEM</code> độc lập ở phía dưới.</li>
+											<li><strong>Kênh Nhạc Cụ Động (<code>+</code> &amp; <code>QUADRA</code>):</strong> Nhấp <code>+</code> trên thanh công cụ kênh để thêm kênh tuần tự khi bài hát dày lên, hoặc nhấp nút kênh <strong><code>QUADRA</code></strong> chuyên dụng để chèn một kênh Workstation Quadra SF2/SFZ đã cấu hình sẵn chỉ trong một cú nhấp. Mỗi kênh chứa một <strong>chuỗi plugin dọc 4 slot</strong>, chạy bất kỳ slot nào ở chế độ <strong>nối tiếp</strong> hoặc <strong>Trộn FX song song (PAR)</strong> (chuột phải vào slot &rarr; <code>Trộn FX song song</code>, đánh dấu bằng huy hiệu <code>P</code>), HOẶC chuyển tiếp MIDI ra đã lọc/đã chuyển tông đến một synth phần cứng bên ngoài.</li>
+											<li><strong>Kênh DJ Booth (<code>MP3</code>):</strong> trình phát nhạc nghỉ và nhạc đệm hai deck chuyên dụng.</li>
+										</ul>
+										<p>Mọi kênh đều cấp cho kiến trúc song bus trên sân khấu của Fanfare, với điều khiển Front of House và monitor cá nhân độc lập:</p>
+										<ul>
+											<li><strong>Cần gạt kênh &amp; đồng hồ micro-LED 48 đoạn:</strong> Điều khiển mức live của kênh, cấp tín hiệu theo đúng tỷ lệ cho cả hai bus, đồng thời hiển thị đồng hồ stereo <strong>micro-LED bo tròn 48 đoạn</strong> mượt mà (<code>40 Hz</code> làm mới với làm mịn dưới đoạn) ngay cạnh rãnh cần gạt.</li>
+											<li><strong>Nút bus <code>FOH</code> (vàng gold) &amp; <code>IEM</code> (xanh cyan):</strong> Gán hoặc rút bất kỳ kênh nào khỏi mix Front of House và mix in-ear cá nhân của bạn một cách độc lập (ví dụ: giữ click track hoặc tham chiếu vocal chỉ trong <code>IEM</code>, hoặc route nhạc nghỉ chỉ sang <code>FOH</code>).</li>
+											<li><strong><code>IEM TRIM</code> theo từng kênh (nằm trong <code>DYN</code>):</strong> Cần một kênh nào đó to hơn hoặc nhỏ hơn trong tai bạn so với ngoài house? Mở <code>DYN</code> trên kênh đó rồi vặn núm cyan <strong><code>IEM TRIM</code></strong> từ <code>TẮT</code> (<code>-inf</code>) đến <code>+6.0 dB</code> so với cần gạt IEM của kênh (nhấp đúp để hít về <code>0.0 dB</code>). Mỗi khi một độ lệch trim còn hiệu lực, nút cyan của kênh hiển thị ngay một huy hiệu console trực tiếp trên mixer (chẳng hạn <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code>, hoặc <code>IEM TẮT</code>).</li>
+											<li><strong>Cần gạt Master <code>FOH</code> &amp; Master <code>IEM</code> (dock bên phải, cập nhật ở):</strong> Cần gạt master hành trình đầy đủ, ghép cùng <strong>VU meter analog nền sáng ấm kiểu Quadra</strong>, khớp với <strong>đồng hồ micro-LED bo tròn 48 đoạn</strong>, và hai chuỗi VST/AU Master 4 slot độc lập cho feed house và tai bạn.</li>
+											<li><strong>Máy ghi WAV đầu ra FOH chính tích hợp (<code>GHI</code> &amp; <code>WAV</code>):</strong> Neo ngay dưới đáy phần Master. Nhấp <strong><code>GHI</code></strong> để bắt đầu ghi đầu ra <strong>Master FOH</strong> live của bạn thẳng vào tệp <strong>WAV stereo 24-bit</strong> lock-free, ngoài audio thread (nút sáng đỏ kèm đồng hồ thời gian chạy thực). Nhấp <strong><code>WAV</code></strong> để mở <strong>Trình Quản Lý Take &amp; Nghe Thử</strong> tích hợp: đặt tên take trước khi ghi, chọn thư mục bản thu (mặc định là <code>~/Library/Fanfare/recordings</code> trên macOS hoặc <code>%APPDATA%\Fanfare\recordings</code> trên Windows), nghe thử bất kỳ bản thu hay WAV ngoài nào thẳng qua FOH &amp; IEM với Play/Pause/Stop/Scrub, hoặc Đổi tên, Lưu thành, Xóa, và Hiện trong Finder/Explorer.</li>
+											<li><strong>Bộ chọn định tuyến đầu ra:</strong> Route bất kỳ kênh nào đến <code>FOH/IEM chính</code>, ra thẳng các cặp phần cứng (<code>Trực tiếp: Out 1+2</code> đến <code>7+8</code> hoặc mono <code>Out 1..8</code>), hoặc <strong>Subgroup sang kênh</strong> (route audio vào bất kỳ kênh có số lớn hơn để một kênh đóng vai bus submix).</li>
+											<li><strong>Hàng hành động kênh <code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> (hoặc chuột phải vào kênh):</strong> Cho truy cập một cú nhấp là tới ngay các map CC, Strip DSP và callout vùng nốt/chia tách bàn phím, còn menu popup <code>...</code> gom phần còn lại: công cụ biểu diễn (<code>Quadra Workstation...</code>, <code>Hiệu ứng MIDI (Arp / Harmonizer)...</code>, <code>Sampler 8 pad...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) và tiện ích kênh (<code>Lưu mẫu âm kênh...</code>, <code>Mở mẫu âm kênh...</code>, <code>Đổi tên kênh...</code>, <code>Màu kênh...</code>). Không có gì ẩn tĩnh: nút <code>KEY</code> sáng màu hổ phách khi kênh bị giới hạn vùng nốt hoặc đã chuyển tông, và <code>...</code> sáng màu hổ phách khi bất kỳ công cụ của nó đang bật trên kênh.</li>
+											<li><strong>Nút chuyển đích cần gạt <code>CẢ HAI</code> / <code>FOH</code> / <code>IEM</code>:</strong> Một nút 3 trạng thái gọn gàng nằm ngay trên mỗi cần gạt kênh cho bạn chọn liệu cần gạt lớn có di chuyển <code>CẢ HAI</code> bus FOH và IEM cùng lúc, chỉ <code>FOH</code>, hay chỉ <code>IEM</code> - cho bạn điều khiển mức FOH và IEM độc lập tức thì trên mọi kênh mà không cần thêm cần gạt thứ hai.</li>
+											<li><strong>Bố cục kênh Studio, <code>LAYERS &middot; 1&ndash;4</code> inline &amp; mở rộng tiêu điểm:</strong> Mỗi kênh Studio có 4 slot layer thẳng hàng (giữ mọi cần gạt kênh và vạch <code>0 dB</code> unity ngang mức nhau trên toàn bộ mixer), một huy hiệu tổng quan trên đỉnh, các chip định tuyến <code>IN</code> / <code>OUT</code> bấm được (có tùy chọn cặp stereo và input phần cứng mono), một tấm tên với huy hiệu số kênh bấm được để lấy tiêu điểm, một ngăn kéo <strong>Channel Setup</strong> có núm (<code>&#9881;</code>) (Nguồn, Đích đầu ra, mức từng layer, bật/tắt, và kênh MIDI <code>Strip</code> hoặc <code>1&ndash;16</code>), cùng một thanh vùng phím 0&ndash;127 trực tiếp nhấp nháy khi có nốt MIDI đi vào. Nhấp vào số kênh hoặc layer sẽ nới rộng kênh và lộ ra <code>TRIM</code> inline, hai điểm chỉnh vùng phím thấp/cao kéo được, popup <code>Keyboard...</code> chia tách/học, <code>Change...</code> / <code>Mở...</code>, và <code>Edit L&lt;N&gt; GUI</code>.</li>
+											<li><strong>Thước kênh &amp; điều hướng bằng bàn phím:</strong> Một thước đánh số dọc đáy rack làm nổi các kênh đang hiển thị và kênh đang focus (nhấp số bất kỳ để focus và cuộn tới). Dùng <code>&larr;</code>/<code>&rarr;</code> để xoay vòng tiêu điểm kênh, <code>&uarr;</code>/<code>&darr;</code> để chọn layer <code>1&ndash;4</code>, <code>E</code> để mở trình soạn thảo layer đang chọn, <code>M</code> để tắt tiếng/bật tiếng kênh đang focus, <code>S</code> để solo/hủy solo, và <code>Escape</code> để xóa tiêu điểm.</li>
+											<li><strong>Solo theo từng kênh:</strong> Nhấp <code>S</code> cạnh <code>TẮT TIẾNG</code> trên bất kỳ kênh nào (xếp chồng phía trên <code>M</code> khi kênh đang thu gọn) để làm im mọi kênh khác trong khi bạn nghe riêng kênh đó; nhấp lần nữa để nhả. Nhiều kênh có thể solo cùng lúc. Solo một kênh mà các kênh khác subgroup về nó sẽ cho cả nhóm đi qua, và solo một thành viên vẫn giữ nhóm của nó nghe được. Mọi kênh vẫn chạy khi đang solo, nên việc nhả là tức thì và không nốt nào bị treo. Solo áp dụng cho <strong>cả FOH lẫn IEM, gồm cả bản thu WAV chính</strong>; các đầu ra phần cứng trực tiếp không bị ảnh hưởng. Solo là công cụ để nghe: nó không bao giờ được lưu cùng Bài hát và luôn được xóa khi một Bài hát được Mở.</li>
+										</ul>
+										<p>Bên trong panel <code>DYN</code> của mỗi kênh, module <strong>SEND IEM &amp; AUX</strong> cũng cho bạn hai núm send <code>AUX 1</code> và <code>AUX 2</code> cấp tín hiệu cho hai kênh <strong>Trả về Aux</strong> ở bên phải rack. Các kênh trả về này khởi đầu thu gọn để tiết kiệm chiều ngang (nhấp <code>+</code> để mở rộng) và là những kênh đầy đủ đúng nghĩa: Mở một reverb hall rộng vào <code>Trả về Aux 1</code>, gửi một chút âm từ mọi keyboard sang đó, và cả rig của bạn dùng chung một không gian liền mạch mà không phải đốt CPU cho hai mươi plugin reverb riêng lẻ.</p>
+										<p>Một mẹo kênh nữa: bất kỳ slot nào trong bốn slot chuỗi cũng có thể chuyển từ chứa plugin sang làm đích <strong>MIDI OUT</strong> cho cổng MIDI của một synth phần cứng, hoặc sang chứa cả một <strong>Pedalboard FX 12 pedal</strong> mà không cần kéo cao chiều cao kênh. Vùng nốt, chuyển tông và arpeggiator của kênh đều vẫn áp dụng trước khi các nốt rời khỏi Fanfare, nên các điểm split và các "bong bóng synth" một ngón tay của bạn hoạt động giống hệt trên cả giọng phần mềm lẫn phần cứng.</p>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>"Cho Tôi Nghe Rõ Hơn" Mà Vẫn Giữ Được Chỗ:</strong> Giữa set thứ hai, tay guitar vặn amp lên mức mười một và bạn không còn nghe thấy phần đệm Rhodes của mình nữa, trong khi pad stereo rộng của bạn lại đang nuốt chửng chính in-ear của bạn. Nếu bạn vặn to núm âm lượng chính trên một keyboard thường, engineer Front of House lập tức kéo cần gạt của bạn xuống tại bàn mixer và để nguyên đó suốt tối. Trong Fanfare, mở <code>DYN</code> trên kênh Rhodes và đẩy nhẹ <strong><code>IEM TRIM</code></strong> lên <code>+4.0 dB</code>, rồi kéo <code>IEM TRIM</code> của pad synth về <code>-5.0 dB</code>. Mix trên sân của bạn khóa ngay vào đúng tiêu điểm, các nút kênh hiển thị <code>IEM +4.0dB</code> và <code>IEM -5.0dB</code> nhìn một cái là thấy, còn mix Front of House không nhích cả một phần mười decibel.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+									<div class="container">
+										<h3>7. Strip DSP (Cổng ồn, EQ Liên Kết Cong, Nén tiếng, Trễ âm, Không gian &amp; IR Tích Hợp)</h3>
+										<span class="image fit"><img src="screenshots/vi/channel_strip_dsp.png" alt="Bảng DSP kênh (channel strip)" /><span class="img-caption">Strip DSP: EQ, dynamics và send reverb trên từng kênh.</span></span>
+										<p>Nhấp nút <strong><code>DYN</code></strong> ở đáy bất kỳ kênh nào (hoặc chuột phải vào header kênh và chọn <strong>Open Channel Strip (EQ/Comp)...</strong>) để mở bàn điều khiển DSP không độ trễ tích hợp của kênh đó. Mọi thứ ở đây đều lock-free, cấp phát sẵn, chống denormal, chạy sau 4 slot VST của bạn, và được lưu giữ trọn vẹn qua các Bài hát (<code>.json</code>), Cảnh, và mẫu âm kênh (<code>.orstrip</code>):</p>
+										<ul>
+											<li><strong>Nút chế độ kênh vào (góc trên bên phải):</strong> Xoay vòng giữa <code>STEREO</code>, <code>MONO (L+R)</code>, <code>MONO (TRÁI)</code>, và <code>MONO (PHẢI)</code>.</li>
+											<li><strong>Cổng ồn:</strong> Làm im các input analog ồn ào hoặc tiếng xì của amp-sim đời cũ khi bạn không chơi đàn.</li>
+											<li><strong>EQ Graphic 10 dải (chế độ <code>ĐỘC LẬP</code> &amp; <code>LIÊN KẾT CONG</code>):</strong> Các dải quãng tám cổ điển từ <code>31.25 Hz</code> đến <code>16 kHz</code> (&plusmn;12 dB mỗi dải), trim <code>VOL</code> đầu vào, trim <code>ĐỘ LỢI</code> đầu ra, và nút đặt lại <code>PHẲNG</code> một cú nhấp (nhấp đúp vào bất kỳ thanh trượt nào để hít về <code>0.0 dB</code>). Nhấp nút chuyển chế độ cạnh <code>PHẲNG</code> để đổi giữa <strong><code>ĐỘC LẬP</code></strong> (mỗi dải di chuyển nghiêm ngặt theo riêng mình cho các notch khoét tần số vọng phòng thật chính xác) và <strong><code>LIÊN KẾT CONG</code></strong> (kéo bất kỳ thanh trượt nào sẽ kéo các dải lân cận theo tỷ lệ thành một đường cong mượt, nhạc tính kiểu analog; giữ <code>Alt</code> khi kéo để di chuyển một dải độc lập mà không rời khỏi Curve Link). <strong><code>RTA POST</code>:</strong> Bật phổ FFT trực tiếp ngay sau các băng EQ để phát hiện cộng hưởng hoặc dải cao chói ngay lập tức.</li>
+											<li><strong>Nén tiếng + Đồng hồ Giảm Độ lợi:</strong> Gồm 5 mẫu âm được tinh chỉnh cho sân khấu: <code>Thủ công</code>, <code>MP3 / Cân mức track</code>, <code>Nhấn vocal / lead</code>, <code>Trống có lực</code>, và <code>Brickwall Limiter</code>, với đồng hồ Giảm Độ lợi (Gain Reduction) trực tiếp (lên đến 24 dB) và độ lợi bù (Makeup Gain).</li>
+											<li><strong>Không gian / Mod (LushReverb &amp; Hợp xướng):</strong> Hợp xướng stereo tích hợp và bộ reverberation bể <strong>LushReverb</strong> mới, kiểu Dattorro / Griesinger có điều biến (thuộc dòng <code>Lexicon-224</code>) dạng figure-8 - với xử lý HPF/LPF đầu vào, khuếch tán đầu vào Schroeder 4 tầng, 4 bộ khuếch tán allpass bể được điều biến bằng LFO vuông pha, các đường trễ âm tỷ lệ số nguyên tố với dập tắt HF 1 cực, và 14 tap đầu ra stereo khử tương quan cho phần đuôi dày đồng thời không kim loại, mà không cần Mở VST reverb bên ngoài.</li>
+											<li><strong>Trễ âm / Echo:</strong> Module trễ âm theo tempo/thời gian stereo đầy đủ với bốn giọng sân khấu khác biệt: <strong><code>STEREO</code></strong> (repeat L/R thật), <strong><code>PING-PONG</code></strong> (nảy trái-phải xen kẽ rộng), <strong><code>MONO</code></strong> (slapback/echo căn giữa), và <strong><code>TAPE WARM</code></strong> (repeat ấm qua bộ lọc analog với bão hòa băng nhẹ nhàng). Gồm nút <strong><code>CHẠM NHỊP</code></strong> trực tiếp, slewing <code>TIME</code> mượt không click (<code>10 ms</code> đến <code>2.00 s</code>), <code>PHẢN HỒI</code> an toàn không loãng (<code>0%</code> đến <code>92%</code> với low-cut và giới hạn mềm), dập tắt high-cut <code>ÂM SẮC (LPF)</code> (<code>600 Hz</code> đến <code>16 kHz</code>), và luật <code>MIX</code> giữ nguyên dry để bật echo giữa chừng solo không bao giờ làm rớt âm lượng dry của lead.</li>
+											<li><strong>SEND IEM &amp; AUX:</strong> <code>IEM TRIM</code> theo từng kênh (<code>TẮT</code> đến <code>+6.0 dB</code> so với FOH) nằm cạnh hai núm send bus <code>AUX 1</code> và <code>AUX 2</code>.</li>
+											<li><strong>Impulse Response (Cab / Phòng) + 6 Không Gian Âm Học Tích Hợp:</strong> Chọn trong <strong>6 impulse response stereo được tổng hợp vật lý tích hợp</strong>, sinh thuần trong code đúng sample rate audio của bạn và không cần bất kỳ tệp ngoài nào: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code>, và <code>2x12 Warm Tube Cab</code>. Hoặc nhấp <code>MỞ WAV</code> để Mở bất kỳ impulse <code>.wav</code> cab guitar, loa rotary, hay thân vang acoustic tùy ý từ đĩa, với điều khiển dry/wet <code>MIX</code> mượt mà.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Chữa DI "chỉ ra một tai trái", tiếng kêu vịt của piezo &amp; echo lead thập niên 80 ngay tức khắc:</strong> Cắm một nhạc cụ acoustic hoặc mono synth vào Input 1 của một giao diện stereo và nó chỉ phát ra loa PA bên trái; nhấp nút chế độ ở góc trên bên phải để chuyển từ <code>STEREO</code> sang <code>MONO (TRÁI)</code> và có ngay hình âm căn giữa. Cần làm ấm một stage piano gắt gỏng mà không tạo các đỉnh EQ nhọn single-band? Bật EQ sang <code>LIÊN KẾT CONG</code> và đẩy nhẹ <code>250 Hz</code> lên +2.5 dB để có ngay một dải ấm rộng. Có một bản organ hay electric guitar khô cong? Chọn <code>Room: Studio Wood Room (0.55s)</code> hoặc <code>Cab: 2x12 Warm Tube Cab</code> ngay trong menu mẫu âm IR tích hợp (hoặc ném vào tệp <code>.wav</code> acoustic body yêu thích của bạn bằng <code>MỞ WAV</code>). Muốn bản patch Minimoog của bạn nở rộ thành một solo sân vận động đúng lúc đoạn bridge? Bật <strong>Trễ âm / Echo</strong> ở chế độ <code>PING-PONG</code> hoặc <code>TAPE WARM</code>, chọc phím đen theo nhịp trên <code>CHẠM NHỊP</code>, vặn <code>TONE</code> về <code>3.5 kHz</code>, rồi lưu thẳng vào Cảnh Solo của bạn.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+									<div class="container">
+										<h3>7b. Pedalboard FX 12 pedal tích hợp, NAM thuần &amp; TONE3000</h3>
+										<p>Cần một chuỗi hiệu ứng sâu cho guitar, synth hay vocal mà không làm đầy mixer hay đẩy các cần gạt kênh lệch khỏi hàng? Mở <strong><code>Pedalboard FX Chain (Built-in)</code></strong> vào bất kỳ slot nào trong 4 khe cắm của kênh (hoặc nhấp đúp / nhấp <code>Sửa</code> trên khe đó để mở bàn đạp kiểu Pedaltrain).</p>
+										<ul>
+											<li><strong>12 slot nối tiếp (<code>SER</code>) hoặc song song (<code>PAR</code>) + NAM Amp Captures thuần:</strong> Trộn hiệu ứng <strong>VST3 / AU</strong> đã cài đặt với <strong>12 pedal DSP Native &amp; DYN tích hợp không độ trễ</strong>: <code>NAM: Neural Amp Capture</code> (các model amp/pedal <code>.nam</code> thuần được vận hành bởi NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code>, và <code>DYN: Tube Cab / Space IR</code> (6 không gian/cab tích hợp + IR <code>.wav</code> tùy chọn).</li>
+											<li><strong>Trình duyệt TONE3000 (<code>TONE3000</code>):</strong> Tìm kiếm, tải về và Mở các amp capture <code>.nam</code> cùng cab IR <code>.wav</code> thẳng từ TONE3000 (hoặc quản lý thư viện <code>captures/</code> nội bộ của bạn) ngay bên trong Pedalboard.</li>
+											<li><strong>Điều khiển floorboard MIDI, Bỏ qua không tách tiếng, đuôi vọng &amp; 4 Cảnh liền mạch (<code>A</code>&ndash;<code>D</code>):</strong> Chuột phải vào bất kỳ stompbox nào để MIDI-Learn <strong>Footswitch (<code>ON</code>/<code>BYP</code>)</strong> hoặc <strong>Pedal Expression (<code>MIX</code>/Độ vỡ tiếng với Soft Takeover)</strong> của nó, và bật/tắt <strong>Trails / Spillover</strong> trên Trễ âm &amp; Vang. Mọi pedal đều Bỏ qua qua một crossfade 8 ms không tách tiếng. Lưu và gọi lại 4 Cảnh tức thì (<code>A</code>&ndash;<code>D</code>) qua nhấp chuột, MIDI CC, hoặc Program Change <code>0&ndash;3</code>.</li>
+											<li><strong>Tuner guitar chromatic tích hợp, đồng hồ LED stereo chia đoạn &amp; bố cục linh hoạt:</strong> Nhấp <strong><code>TUNER</code></strong> để có thanh cao độ strobe/kim thời gian thực, kèm khả năng làm im sân khấu bằng <strong><code>TẮT TIẾNG</code></strong> (và CC của nó có thể gán phím). Theo dõi mức trên các <strong>thang LED <code>IN</code> / <code>OUT</code> 14 đoạn</strong>, mở rộng ra toàn cửa sổ với <strong><code>Phóng to</code></strong>, và sắp xếp các setup thành thư mục qua <strong><code>Thư viện...</code></strong>.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+									<div class="container">
+										<h3>8. Bộ Lệch Tông Musette Accordion ("Wide Musette")</h3>
+										<p>Nằm ở chính giữa đáy cửa sổ Strip DSP, <strong>Bộ Lệch Tông Musette Accordion</strong> dùng hai đường trễ âm dịch cao độ được điều biến bởi các LFO vuông pha để biến một bản accordion, organ, hay synth patch khô một lưỡi gà thành bè musette châu Âu lấp lánh:</p>
+										<ul>
+											<li><strong><code>2-REED (MM)</code>:</strong> Lệch tông hai lưỡi gà kiểu ướt cổ điển (một lưỡi gà khô + một lưỡi gà bị lệch tông lên).</li>
+											<li><strong><code>3-REED (MMM)</code>:</strong> Hợp xướng ba lưỡi gà kiểu Pháp/Ý trọn vẹn (lưỡi gà khô ở giữa + hai lưỡi gà lệch tông đối xứng lên và xuống).</li>
+											<li><strong><code>WIDE</code> (42 ct):</strong> Khóa độ sâu lệch tông ở 42 cent để có nhịp đập ensemble tối đa và độ wobble kiểu quán cà phê vỉa hè.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Từ Nhạc Cá Newfoundland Đến Bánh Baguette:</strong> Một trong những người tạo ra ứng dụng đã mua một cây accordion để thêm vào vài bài hát khi chơi cùng ban nhạc của mình. Dù là người chơi accordion tệ nhất thành phố, mọi người vẫn thích thứ âm thanh đó. Cây accordion của anh ấy có hai lưỡi gà, lệch tông nhẹ, tạo cảm giác "quán cà phê Pháp" rất ngầu. Được khích lệ bởi những lời khen không xứng đáng từ khán giả cho tài chơi accordion của mình, anh ấy đã mua một cây tốt hơn, nhưng nó chỉ có một lưỡi gà. Ngầu cho nhạc cá Newfoundland đấy, nhưng chẳng gợi nổi hình ảnh bánh baguette.<br /><br />
+											Và rồi <strong>Chế Độ Wide Musette xuất hiện!</strong> Thêm đúng lượng rung cần thiết vào giọng accordion một lưỡi gà để bạn có thể hít mũi và nói với tay bass: <em>"đó KHÔNG phải cách phát âm Peugeot..."</em>
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+									<div class="container">
+										<h3>9. Vùng nốt, chia tách bàn phím &amp; Dock Stage Keyboard dưới đáy</h3>
+										<span class="image fit"><img src="screenshots/vi/note_range_learn.png" alt="Trình soạn piano học vùng phím" /><span class="img-caption">Note Range Learn: gán dải phím và điểm chia phím chỉ trong một lần bấm.</span></span>
+										<p>Nhấp nút <code>KEY</code> (hoặc chỉ số Vùng nốt, ví dụ <code>C-1 - G9 (Full)</code>) trên bất kỳ kênh nào để mở <strong>callout Vùng Nốt Piano</strong> không modal với 128 phím, phủ tất cả <strong>4 layer chuỗi (Socket 1&ndash;4)</strong> bằng các phím đàn đúng tỷ lệ acoustic thật. Khoảnh khắc hộp thoại mở ra, <strong>MIDI Learn được kích hoạt tự động</strong>:</p>
+										<ul>
+											<li><strong>Chơi hai phím trên controller của bạn:</strong> Nốt đầu tiên bạn đánh đặt cả Low lẫn High vào đúng phím đó; nốt thứ hai bạn đánh sẽ nới vùng trải rộng giữa phím thấp nhất và phím cao nhất bạn vừa chơi.</li>
+											<li><strong>Hoặc kéo bằng chuột:</strong> Nhấp và kéo qua bàn phím đàn của bất kỳ layer nào (hoặc dùng bàn đàn dưới đáy màn hình) để đặt điểm split bằng mắt.</li>
+											<li><strong>Dock Stage Keyboard dưới đáy, thu gọn được:</strong> Neo một bàn giám sát MIDI live và nghe thử đầy đủ 128 phím (<code>C-1&ndash;G9</code>) ở đáy bàn điều khiển, hoàn chỉnh với hốc điều biến bên trái (các chỉ số trực tiếp <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel, và <code>SUS</code> Sustain), các dải vùng layer <code>L1&ndash;L4</code> tương tác với điểm kéo và nút <code>Học</code>/<code>ĐẦY</code> đồng bộ hai chiều với hộp Vùng nốt, cùng <strong>P-KEYS</strong> <code>C1&ndash;B1</code> đảo màu khi một kênh Doo-B Organ có các phím mẫu âm đang bật.</li>
+											<li>Nhấp <strong><code>XONG</code></strong> để khóa chặt, hoặc <strong><code>ĐẶT LẠI</code></strong> để khôi phục vùng <code>C-1</code> đến <code>G9</code> đầy đủ (nốt MIDI 0 đến 127).</li>
+											<li><strong>Thanh chuyển tông:</strong> Bên dưới bốn socket, hộp này mang một thanh trượt <code>CHUYỂN TÔNG</code> áp cho cả kênh (-48 đến +48 semitone) với các nút nhanh <code>-12 / -1 / 0 / +1 / +12</code> và một chỉ số trực tiếp. Đây cũng chính là thiết lập với điều khiển Chuyển tông trong hộp thoại <code>HIỆU ỨNG MIDI</code>, nên cả hai luôn đồng bộ.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Frankensplit 4 vùng trên 88 phím:</strong> Bạn có một bàn 88 phím trên sân khấu và bài hát cần synth bass ở quãng tám dưới, hợp âm Rhodes ở giữa, những cú đập đồng thau ở dải trên-trung, cùng một nốt C#7 cao duy nhất để kích hoạt sample cồng chiêng. Thay vì tính nhẩm xem nốt Đô giữa là nốt MIDI 60 hay 48, hãy nhấp nút Vùng nốt trên từng kênh, chạm phím thấp nhất và cao nhất của vùng đó trên keyboard vật lý của bạn, rồi bấm <code>XONG</code>.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+									<div class="container">
+										<h3>10. Gán CC &amp; Drawbar Đảo Trên B3</h3>
+										<span class="image right"><img src="screenshots/vi/cc_assignment_manager.png" alt="Trình quản lý gán CC" /><span class="img-caption">CC Assignment Manager: 78 mẫu cho mọi bàn đạp, núm xoay và fader.</span></span>
+										<p>Nhấp nút <code>CC</code> trên bất kỳ kênh nào (hoặc nhấn giữ các điều khiển FOH/IEM/Tắt tiếng của nó) để mở <strong>Trình Quản Lý Gán CC</strong>. Theo mặc định, Fanfare cố ý lọc bỏ các MIDI CC chưa được map (trừ <strong>CC 1 Mod Wheel</strong> và <strong>CC 64 Sustain</strong>) để một cú chạm nhầm vào núm trên controller không làm lệch tông synth của bạn giữa chừng solo. Chỉ có CC 1, CC 64, và những CC bạn map hoặc cho chuyển tiếp mới được vào trong.</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>Tính năng</th>
+														<th>Cách hoạt động</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong>Hồ sơ Controller (<code>Profile</code> / <code>Sửa...</code> hoặc <code>Rig &rarr; Hồ sơ controller...</code>)</strong></td>
+														<td>Định nghĩa các CC của núm, thanh trượt, và nút bấm trên keyboard vật lý của bạn <em>một lần</em> (lưu toàn cục trong <code>%APPDATA%\Fanfare\controller_profile.json</code>, được gán sẵn mặc định Yamaha CK88). Nhấp <code>Sửa...</code> để tùy biến bản đồ phần cứng của bạn, hoặc nhấp <code>Profile</code> bên trong cửa sổ CC của bất kỳ kênh nào để đẩy các CC chuyển tiếp chuẩn của controller vào chỉ trong một cú nhấp.</td>
+													</tr>
+													<tr>
+														<td><strong>CC Cần gạt &amp; Tắt tiếng của kênh</strong></td>
+														<td>Gán các thanh trượt hoặc nút phần cứng thẳng vào <code>FOH CC</code>, <code>IEM CC</code>, hoặc công tắc <code>TẮT TIẾNG</code> của kênh này, cộng với khả năng ghi đè <code>Ch MIDI</code> của kênh (<code>Toàn cục</code>, <code>Omni</code>, <code>Không (chỉ đã route)</code>, hoặc <code>Ch 1..16</code>).</td>
+													</tr>
+													<tr>
+														<td><strong>Thanh <code>&gt; CC</code> trên cửa sổ VST &amp; <code>Cho qua mọi CC</code></strong></td>
+														<td>Mọi cửa sổ plugin VST3/AU được host đều có một thanh <code>&gt; CC</code> mỏng thu gọn được ở đỉnh (khởi đầu thu gọn còn 16 px). Mở rộng nó để bật <strong><code>Cho qua mọi CC</code></strong>, để plugin tạm thời nhận mọi CC đi vào (0&ndash;127) cho MIDI Learn nội bộ của chính nó, hoặc nhấp <strong><code>Bản đồ CC</code></strong> để nhảy thẳng vào hộp thoại Gán CC của kênh này. <code>Cho qua mọi CC</code> tự động tắt lại và khôi phục bộ lọc CC của bạn khi bạn đóng cửa sổ plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="Thanh VST Window Pass All CC với Learn CC của HALion 7" /><span class="img-caption">Pass All CC: cho phép plugin nhận mọi bộ điều khiển cho MIDI Learn riêng.</span></span></td>
+													</tr>
+													<tr>
+														<td><strong>Học <code>NHANH</code></strong></td>
+														<td>Cách nhanh nhất để map mọi thứ ngay tại chỗ: nhấp <code>NHANH</code>, lay một núm bên trong cửa sổ plugin VST của bạn, rồi lay một cần gạt trên MIDI keyboard của bạn (thứ tự nào cũng được). Fanfare gán chúng tự động.</td>
+													</tr>
+													<tr>
+														<td><strong><code>ĐẢO</code> (đảo chiều)</strong></td>
+														<td>Đảo cực CC kéo một thanh trượt vật lý <em>xuống phía bạn</em> làm tham số tăng từ <code>Min</code> đến <code>Max</code>, và đẩy nó <em>lên xa bạn</em> làm tham số giảm.</td>
+													</tr>
+													<tr>
+														<td><strong><code>TOG</code> (chế độ bật tắt có khóa)</strong></td>
+														<td>Biến một footswitch momentary hoặc pad trống thành công tắc có khóa: nhấn một lần để lật tham số lên <code>Max</code>, nhấn lần nữa để lật nó về <code>Min</code>.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+														<td>Cho một CC đi thẳng vào plugin (và tùy chọn remap số của nó). Nhấp <code>Profile</code> sẽ áp tất cả CC chuyển tiếp được định nghĩa trong Hồ sơ Controller toàn cục của bạn (như Mod Wheel, Expression, Sustain, Sostenuto, và Soft Pedal) chỉ trong một cú nhấp.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+														<td>Gán một nút CC để luân phiên hai plugin đã load trên kênh, plugin nào nhận các nốt MIDI, trong khi giữ cả hai luôn ấm nóng nên các nốt đang giữ tắt dần tự nhiên chứ không bị cắt cụt.</td>
+													</tr>
+													<tr>
+														<td><strong>MIDI Input theo từng kênh &amp; <code>Chấp nhận sustain (CC64) từ mọi keyboard</code></strong></td>
+														<td>Mở ngăn kéo <strong>Channel Setup</strong> của một kênh (<code>...</code> &rarr; <code>Channel Setup</code>) để chọn kênh đó nghe <code>Tất cả MIDI In</code> hay chỉ những keyboard cụ thể. Theo mặc định, sustain (CC 64) đi theo (các) keyboard được gán của kênh, nên đạp pedal piano trên bàn dưới sẽ không làm nhòe lead synth trên bàn trên. Đánh dấu <strong><code>Chấp nhận sustain (CC64) từ mọi keyboard</code></strong> trên kênh pad hay strings của bàn trên nếu bạn chỉ cắm một pedal sustain vào bàn dưới mà vẫn muốn nó giữ nốt trên bàn trên (các nốt vẫn được cách ly nghiêm ngặt theo từng keyboard). Bất cứ khi nào nhiều pedal sustain cùng cấp cho một kênh, Fanfare hợp nhất chúng kiểu OR nên nhả một pedal không bao giờ làm rơi hợp âm mà pedal khác đang giữ.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Kéo Thẳng Từng Thanh Drawbar (Nghĩa Đen Luôn):</strong> Vì sao nút <strong><code>ĐẢO</code> (đảo chiều)</strong> tồn tại? Tất cả là nhờ các drawbar của Hammond B3.<br /><br />
+											Trên một MIDI controller tiêu chuẩn, đẩy thanh trượt <em>xa</em> bạn gửi <code>127</code> (tối đa), và kéo nó <em>về phía bạn</em> gửi <code>0</code> (tối thiểu). Trên một Hammond organ thật, các drawbar hoạt động ngược lại hoàn toàn: đẩy chúng vào (xa bạn) là <code>0</code> (im lặng), và <strong>kéo chúng ra về phía bạn</strong> làm organ gầm lên ở <code>8</code> (âm lượng trọn vẹn). Vì vậy mới có câu nói <em>"pulling out all the stops."</em><br /><br />
+											Nếu bạn map 9 thanh trượt MIDI vào một plugin B3 mà không có <code>ĐẢO</code>, trí nhớ cơ bắp của bạn sẽ ngược hoàn toàn cả đêm: bạn kéo các thanh trượt về phía mình cho đoạn hợp xướng gospel hoành tráng và organ biến mất khỏi không trung. Nhấp <strong><code>ĐẢO</code></strong> trên cả 9 map drawbar của bạn, và việc kéo các thanh trượt vật lý xuống phía bạn sẽ kéo các drawbar ảo ra ngoài, đúng như điều Laurens Hammond muốn năm 1935.<br /><br />
+											<strong>Trường Hợp Dùng Thêm (Footswitch Tốc Độ Leslie):</strong> Có một footswitch momentary hoặc nút controller chỉ gửi <code>127</code> khi chân bạn đang đạp giữ? Bật <strong><code>TOG</code></strong> trên map Leslie Fast/Slow của bạn để chạm công tắc một lần sẽ khóa rotor vào Fast, và chạm lần nữa sẽ hạ nó về Slow.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. Hiệu ứng <code>MIDI</code>: Chuyển tông, <code>Arpeggiator</code> &amp; <code>Harmonizer</code></h3>
+									<span class="image right"><img src="screenshots/vi/midi_effects_panel.png" alt="Bảng MIDI Effects" /><span class="img-caption">MIDI Effects: dịch giọng, arpeggiator và Scale Harmony trong một bảng.</span></span>
+									<p>Nhấp <code>MIDI</code> trên kênh bất kỳ để mở bộ xử lý <code>MIDI</code> thời gian thực của kênh đó. Mọi thứ trên màn hình này chạy <em>sau</em> phần chia dải <code>Note Range</code> của kênh và <em>trước</em> các plugin VST của bạn (hoặc synth ngoài qua <code>MIDI-OUT</code>), mở ra một kho mẹo sân khấu khó tin:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Khối</th>
+													<th>Chức Năng &amp; Cách Hoạt Động</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Chuyển tông (<code>-48</code> đến <code>+48 st</code>)</strong></td>
+													<td>Dịch các nốt vào theo nửa cung, <em>chỉ trên kênh này</em>. Vì nó chạy sau phần chia dải <code>Note Range</code>, các điểm chia trên bàn phím thật của bạn không bao giờ xê dịch khi bạn chuyển một âm lên hai quãng tám hay sang tông khác.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Arpeggiator</code> (<code>ON / OFF</code>)</strong></td>
+													<td>Bộ sinh mẫu đồng bộ nhịp với <code>BPM</code> chính xác (<code>1</code> đến <code>999</code>, giữ để nhấn lặp các mũi tên <code>+/-</code>), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), độ dài <code>GATE</code> giòn rụm kiểu staccato hay nối dài legato (<code>0.01..1.0</code>), và bốn máy sinh mẫu: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Lên/Xuống), và <code>RND</code> (Ngẫu nhiên).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Octaver</code> (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Xếp tối đa 3 quãng tám phía trên và 3 quãng tám phía dưới mỗi nốt bạn chơi. Cơ chế đếm tham chiếu theo dõi từng nốt, nên nếu tay bạn chơi một nốt mà <code>Octaver</code> đang giữ, việc nhả một phím sẽ không làm nghẹt sớm nốt còn lại.</td>
+												</tr>
+												<tr>
+													<td><strong>Hòa Âm Theo Gam &amp; <code>Chord Trigger</code></strong></td>
+													<td>Nhấp <strong><code>CHORD MAP...</code></strong> để mở trình soạn hòa âm &amp; kích hoạt hợp âm trực quan trải 4 quãng tám. Chọn <strong><code>Scale Harmony</code></strong> (tự động thêm quãng 3/5/6/quãng tám đúng gam ở mọi tông &amp; chế độ), <strong><code>Chord Trigger</code> tùy chỉnh</strong> (gán một phím đơn cho một cụm đa nốt bất kỳ qua <strong><code>Record from Keyboard</code></strong> trực tiếp, <code>Quick-Fill</code> hợp âm tam/7, hoặc nhập tệp mẫu âm <strong><code>Ripchord</code> <code>.rpc</code></strong> của bên thứ ba), hoặc dùng ngay các mẫu âm sân khấu tích hợp <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, và <code>PLAY IN C SPLIT</code>. Cơ chế đếm tham chiếu bảo đảm không một nốt kẹt, kể cả khi các lần kích chồng lên nhau.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Gửi các nốt hòa âm/quãng tám vừa sinh sang một kênh <em>khác</em> trên bàn phối, trong khi nốt gốc bạn chơi vẫn nằm trên kênh hiện tại.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 1 &middot; Chuyển Tông</span><br />
+										<strong>Chơi Mọi Bài Hát ở Tông C ("Tông Của Dân!"):</strong> Nói thật, không ai trở thành keyboardist đi diễn vì mê đọc năm dấu giáng ở Rê giáng trưởng lúc 12:45 đêm, cũng chẳng phải vì ca sĩ thức dậy với cổ họng khàn đặc rồi đòi hạ "Valerie" xuống nửa cung sang Mi giáng.<br /><br />
+										Với <strong>Chuyển tông</strong> theo từng kênh, bạn có thể dựng sẵn từng bài trong Danh sách bài để cả đêm chỉ chơi <strong>C trưởng (Tông Của Dân!)</strong>. Bài hát ở Mi giáng? Đặt Chuyển tông <code>+3 st</code> rồi phê các phím trắng. Bài ở tông B? Đặt <code>-1 st</code>. Khán giả chẳng bận tâm! (Dù anh bass đang nhìn tay bạn để biết hợp âm kế tiếp sẽ bị quay như cái chong chóng.)<br /><br />
+										<strong>Tiện Lợi Thêm Cho Bàn Phím Chia:</strong> Khi bạn cắt một bàn 88 phím thành bốn vùng nhỏ, khu kèn ở góc trên phải sẽ sống ở quãng cao piccolo, nơi trumpet kêu như lũ muỗi đang giận. Hạ Chuyển tông của kênh đó xuống <code>-24 st</code> (hai quãng tám xuống), và quãng tám cao nhất trên bàn phím sẽ kích dàn kèn baritone và tenor dày, rung lồng ngực, ngay đúng vùng ngọt của chúng.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 2 &middot; <code>Arpeggiator</code></span><br />
+										<strong>"Hungry Like the Wolf" &amp; Bong Bóng Synth Thập Niên 80 Một Ngón:</strong> Cố tay chơi trọn bốn phút liền phần nốt 16 không nghỉ của Roland Jupiter-8 trong "Hungry Like the Wolf" của Nick Rhodes, trong khi còn phải đấm các cú kèn ở đoạn điệp khúc và dây synth, là công thức bảo đảm hội chứng ống cổ tay.<br /><br />
+										Thay vào đó, tách một phím thấp duy nhất trên bàn phím của bạn (chẳng hạn <code>C2</code>) thành một vùng kênh riêng, bật <strong><code>Arpeggiator</code></strong> <code>ON</code>, vặn <code>BPM</code> tới <code>127.0</code>, đặt kiểu chạy thành <code>RND</code> (hoặc <code>U/D</code>) với <code>OCT UP: 2</code> và một <code>GATE</code> ngắn gọn, nảy quanh <code>0.35</code>. Giữ một ngón tay ở góc dưới (hoặc đạp nhẹ bàn đạp giữ nốt) và bong bóng synth Rio 1982 kinh điển sẽ khóa chặt suốt đêm, trong khi cả hai tay bạn rảnh ro cho phần bố cục còn lại. Mẹo tương tự áp dụng được cho "Baba O'Riley", "Save a Prayer", các nền synth của Stranger Things, hoặc biến một pad dây tĩnh thành khúc disco cắt nhịp.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Ví Dụ Sân Khấu 3 &middot; <code>Octaver</code> &amp; <code>Harmonizer</code></span><br />
+										<strong>Dàn Kèn 3 Quãng Tám Khổng Lồ &amp; "Africa" Một Tay:</strong> Cần một cú kèn kiểu Earth, Wind &amp; Fire thập niên 70 khổng lồ, hay một cú quãng tám piano điện ảnh trải dài 6 quãng tám, nhưng tay trái đang bận gánh bass synth? Bật <strong><code>Octaver</code></strong> <code>ON</code> với <code>OCTAVES UP: 1</code> và <code>OCTAVES DOWN: 1</code>. Mỗi tuyến kèn đơn nốt bạn chơi bằng hai ngón sẽ tự động phóng rộng trên ba quãng tám cùng lúc.<br /><br />
+										Cho "Africa" của Toto, bật <code>AFRICA: PART 1</code> (hoặc <code>PLAY IN C SPLIT</code>), đặt <strong><code>Route Harmony To</code></strong> để các nốt hòa âm đổ vào kênh Marimba/Kèn của bạn ở Kênh 4, trong khi máy chính chơi lead trên Kênh 3, rồi đặt <code>MIDI Channel</code> của Kênh 4 (trong cửa sổ <code>CC</code>) thành <code>None (Routed Only)</code>. Bỗng bạn nghe như bốn nhạc công dọc năm 1982 với một bàn tay phải duy nhất.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. <code>Sampler</code> 8 Pad <code>One-Shot</code> &amp; <code>Loop</code> (Cập nhật ở)</h3>
+									<span class="image left"><img src="screenshots/vi/sampler_splice_editor.png" alt="Sampler 8 Pad và Trình soạn cắt waveform" /><span class="img-caption">Splice Editor: cắt mẫu âm thanh và gán từng đoạn lên 8 pad.</span></span>
+									<p>Mỗi kênh đều có sẵn một <strong>Trình Phát Sample 8 Pad</strong> (nhấp <code>SMP</code> trên kênh). Bạn không cần mở cả một bản Kontakt 900 MB chỉ để bắn ra một hiệu ứng âm thanh hay một cú trống đệm:</p>
+									<ul>
+										<li><strong>Kéo &amp; Thả Âm Thanh Vào Pad Hoặc Thẳng Vào <code>Stage Keyboard</code>:</strong> Thả các tệp <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code>, hoặc <code>.mp3</code> vào Pad 1&ndash;8, hoặc kéo một thẻ pad (<code>P1&ndash;P8</code>) - hoặc một tệp âm thanh ngoài thẳng từ Explorer/Finder - xuống bất kỳ phím nào trên <strong><code>Dock Stage Keyboard</code></strong> phía dưới để gán phím kích hoạt và nốt gốc ngay tại chỗ (giữ <strong><code>Shift</code></strong> khi thả để mở rộng dải phím của pad).</li>
+										<li><strong>Tay Cầm Pad Kéo Được Trên <code>Stage Keyboard</code>:</strong> Mỗi pad đã gán hiển thị một thẻ <code>P1&ndash;P8</code> ngay trên <code>Stage Keyboard</code> với các <strong>tay cầm co giãn trái/phải</strong> rõ ràng để kéo rộng hay thu hẹp dải phím, cùng một <strong>thân kéo ở giữa</strong> để dời pad sang phím khác mà không cần rời khung bàn phím. Pad đang hoạt động tự động bỏ qua các cổng nốt chia lớp trên đúng những phím được gán.</li>
+										<li><strong>Điều Khiển Key Map Gọn Gàng:</strong> Mỗi pad có núm <code>Volume</code> riêng, gắn <code>MIDI CC</code> cho âm lượng pad, công tắc chế độ <code>1-SHOT / LOOP</code>, độ lệch <code>Pitch</code> (&plusmn;24 nửa cung), nốt <code>Root</code>, các ô nốt <code>LOW</code> &ndash; <code>HIGH</code> sửa được, và nút đặt lại dải <code>FULL</code> một nhấp (đồng bộ trực tiếp với <code>Stage Keyboard</code>).</li>
+										<li><strong><code>MIDI Learn</code> Một Nhấp (<code>L</code>):</strong> Nhấp <code>L</code> trên pad bất kỳ rồi bấm một phím trên controller của bạn để gán âm sample đó vào một phím duy nhất (hoặc bấm hai phím để kéo giãn cao độ của sample trải theo một dải).</li>
+										<li><strong>Trình Cắt Dạng Sóng (Phía Dưới):</strong> Nhấp vào dòng pad bất kỳ để xem dạng sóng âm thanh của nó và kéo các tay cầm đầu/cuối để cắt bỏ đoạn câm phía trước hay phía sau sample.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>"Beds Are Burning" của Midnight Oil:</strong> Bạn chơi trong một ban cover. Ban chơi "Beds Are Burning" của Midnight Oil. Cả ban giao cho bạn và cảm nhịp khó đoán của bạn nhiệm vụ chơi các cú đập nhạc gõ khổng lồ dẫn vào điệp khúc 1 và điệp khúc 2.<br /><br />
+										Thu âm lại từ đĩa, thả <code>WAV</code> vào các pad, dùng tay cầm của Trình Cắt Dạng Sóng ở phía dưới để bóc từng cú trống riêng lẻ ngay đúng transient, nhấp <code>L</code> để gán chúng vào các phím kề nhau trên bàn phím của bạn, và bạn sẽ như một vị thần.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. <code>BLEEP-216</code>: Máy Tổng Hợp Analog &amp; <code>Wavetable</code> 16 Voice Tích Hợp</h3>
+									<span class="image fit"><img src="screenshots/vi/bleep_216_synth.jpg" alt="Synth Hairspray (BLEEP-216) analog và wavetable 16 voice với 96 mẫu âm" /><span class="img-caption">Hairspray: bộ dao động analog cùng wavetable, 96 preset sẵn sàng diễn live.</span></span>
+									<p>Mỗi kênh trong Fanfare đều mang theo một máy tổng hợp analog + <code>wavetable</code> 16 voice tích hợp, không phụ thuộc gì thêm: <strong><code>BLEEP-216</code></strong>. Nhấp nút <strong><code>SYN</code></strong> trên kênh bất kỳ (hoặc mở trình đơn <strong><code>...</code></strong> của kênh &rarr; <strong><code>BLEEP-216 synth...</code></strong>) để mở trọn bàn điều khiển của máy. Vì <code>BLEEP-216</code> chạy native ngay trong bộ máy âm thanh thời gian thực, không một DLL bên thứ ba nào, nó mở ngay tức thì, không bao giờ vướng vấn đề bản quyền trên sân khấu, và lưu trọn trạng thái bản âm bên trong các tệp Bài hát (<code>.json</code>), Cảnh, và Kênh (<code>.orstrip</code>) của bạn:</p>
+									<ul>
+										<li><strong>Hai DCO PolyBLEP + Bộ Máy <code>Wavetable</code> 20 Bank 64 Khung:</strong> Cả <code>OSC 1</code> lẫn <code>OSC 2</code> đều có các hình sóng analog kinh điển giới hạn băng tần (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) bên cạnh <strong>20 kho <code>wavetable</code> 64 khung hình dạng mip</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) với 7 mức mip an toàn Nyquist. Khi một kho <code>wavetable</code> được chọn, thanh trượt <code>PWM / SHAPE</code> quét mượt qua cả 64 khung biến hình thông qua <code>MAN</code>, <code>LFO</code>, <code>RATE</code>, hoặc <code>ENV</code> (envelope bộ lọc/khuếch đại), đi kèm độ lệch nửa cung của Osc 2 (<code>&plusmn;24 st</code>), detune tinh (<code>&plusmn;50 ct</code>), dao động phụ (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>), và <code>Noise</code>.</li>
+										<li><strong>Bộ Lọc Thông Cao Kiểu Juno &amp; Bộ Lọc SVF Cytomic 12/24 dB:</strong> Thanh trượt <code>HPF</code> đặt ngay trước bộ lọc để nạo bùn khỏi các pad hoặc đẩy mạnh cú đấm trầm, đổ vào một bộ lọc thông thấp cộng hưởng phản hồi không trễ (<code>VCF</code>) chuyển được giữa độ dốc <code>12 dB</code> ấm và <code>24 dB</code> dốc đứng, cực envelope thường/đảo (<code>+</code> / <code>-</code>), ADSR lọc riêng (<code>FENV</code>) hoặc ADSR khuếch đại dùng chung (<code>AENV</code>), bám theo bàn phím (<code>KYBD</code>), và độ nhạy velocity (<code>VEL</code>).</li>
+										<li><strong>Gán Voice, Portamento, Chồng Unison &amp; Drift Analog:</strong> Chuyển giữa <code>POLY</code> 16 voice, <code>MONO</code> retrigger, hoặc <code>LEG</code> (legato) kích một lần; bật <code>PORTAMENTO</code> (<code>OFF</code>, <code>I</code> tốc độ đều, <code>II</code> chỉ legato) và <strong>Chồng Unison Stereo tới 6 voice</strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) với <code>DETUNE</code> và độ rộng stereo <code>WIDTH</code> chỉnh được, cộng <code>DRIFT</code> linh kiện analog riêng cho từng giọng.</li>
+										<li><strong>Hợp Xướng BBD, Trễ Âm Stereo &amp; Bể <code>LushReverb</code>:</strong> <strong>Hợp xướng</strong> BBD kinh điển (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code>, và <code>CUST</code> tùy biến), <strong>trễ âm</strong> hai kênh theo nhịp (<code>TIME</code>, <code>FDBK</code>, <code>DAMP</code>, <code>MIX</code>), và một bể <strong><code>LushReverb</code></strong> hình số 8 ba chế độ (<code>ROOM</code>, <code>HALL</code>, <code>PLATE</code>).</li>
+										<li><strong>96 Mẫu Âm Sân Khấu Tích Hợp + Kho Mẫu Âm Người Dùng (<code>synth-presets/</code>):</strong> Kèm sẵn <strong>96 mẫu âm sẵn sàng lên sân khấu</strong> trải 8 danh mục - trong đó có <strong><code>Wavetable &amp; Hybrid</code></strong> (<code>PPG Ice Sweeper</code>, <code>West-Coast Rubber Bass</code>, <code>Hard Sync Solo</code>, <code>Clavinet Funk</code>, <code>Gamelan Pluck</code>, <code>FM Prog Bell Lead</code>, <code>Resonant Acid Formant</code>, <code>Hollow Clarinet Lead</code>, <code>Drawbar &amp; Strings</code>, <code>Super-Saw Anthem</code>, <code>Sub Grit Mono</code>), <strong><code>80s Icons</code></strong>, <strong><code>90s Classics</code></strong>, <strong><code>Juno Heritage</code></strong>, <strong><code>Pads &amp; Strings</code></strong>, <strong><code>Leads &amp; Solos</code></strong>, <strong><code>Basses</code></strong>, và <strong><code>Arp, Keys &amp; Plucks</code></strong>. Nhấp <strong><code>Compare</code></strong> để A/B các chỉnh sửa của bạn với bản âm đã lưu, <strong><code>Save</code></strong> để ghi các mẫu âm <code>.json</code> riêng vào <code>synth-presets/</code>, hoặc <strong><code>Keys</code></strong> để bung ngay bàn phím 2 quãng tám trên màn hình kèm hai thanh <code>Pitch</code>/<code>Mod</code>.</li>
+										<li><strong>Chuột Phải <code>MIDI Learn</code> &amp; Nhập Liệu Chính Xác:</strong> Giữ <code>Shift</code> khi kéo bất kỳ thanh trượt hay núm nào để có độ chính xác <strong><code>FINE 10x</code></strong>, hoặc chuột phải vào tham số bất kỳ để gõ một giá trị chính xác hay gán ngay một <code>MIDI CC</code> trên thiết bị điều khiển thật.</li>
+																			<li><strong>Thiết kế lại (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> Giao diện kim loại xước gọn gàng dùng chung nút điều khiển của Quadra, pan riêng từng oscillator, đồ thị envelope kép, fader ADSR có vạch, LFO nhấp nháy và <strong>EQ 3 băng kèm <code>RTA POST</code></strong>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Đêm Nhạc 80s Tức Thì Với Thời Gian Mở Plugin Bằng 0:</strong> Ai đó hô <em>Jump</em>, <em>The Final Countdown</em>, hay <em>Take On Me</em> vào phút chót của Set 3. Thay vì chờ một thư viện mẫu 4 GB đọc từ đĩa, nhấp <code>SYN</code> trên một kênh trống, chọn <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong>, hoặc <strong><code>004 Final Countdown</code></strong> từ trình duyệt bản âm trên LCD, và chơi ngay lập tức với không một gram RAM thừa và phản hồi dưới một phần nghìn giây.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. <code>CoplanDX</code>: Synthesizer FM 6-Op / 4-Op Tích Hợp &amp; Rig Bàn Phím 1984</h3>
+									<span class="image fit"><img src="screenshots/vi/coplandx_fm_synth.jpg" alt="Synth FM Poloshirt FM (CoplanDX) 16 voice với 5 chế độ phần cứng, 558 mẫu âm vintage, và định tuyến algorithm" /><span class="img-caption">Poloshirt FM: FM 32 giọng với 5 chế độ phần cứng và 558 preset cổ điển.</span></span>
+									<p>Song song với <strong><code>BLEEP-216</code></strong>, mọi khe cắm (slot) kênh trong Fanfare đều có <strong><code>CoplanDX</code></strong> (nhấp <strong><code>DX</code></strong> trên kênh hoặc chọn <strong><code>CoplanDX (Built-in)</code></strong> từ bất kỳ khe cắm chuỗi nào trong ba khe <code>1</code>, <code>2</code>, hoặc <code>3</code>). Cùng nhau, <strong><code>BLEEP-216</code></strong> và <strong><code>CoplanDX</code></strong> trao cho bạn một <strong>1984 Keyboard Rig</strong> (Juno-106 + DX7/TX81Z/DX100) chạy thuần trong ứng dụng, không cần VST, siêu tăng lực, ngay bên trong tệp thực thi:</p>
+									<ul>
+										<li><strong>Năm Kiến Trúc Phần Cứng FM Yamaha Chọn Được:</strong> Chuyển qua lại ngay giữa <strong><code>DX7 (6 OP)</code></strong> (6 operator kinh điển, điều chế pha 32 thuật toán chạy trên nhân <code>msfa</code> của Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4 operator, 8 thuật toán), <strong><code>TX81Z (4 OP)</code></strong> (13 thuật toán + 8 dạng sóng đa hình <code>W1</code>&ndash;<code>W8</code> mỗi operator), cùng hai chế độ xếp lớp <strong><code>DUAL 2x4 OP</code></strong> và <strong><code>DUAL 2x6 OP</code></strong>.</li>
+										<li><strong>558 Mẫu Âm Nhà Máy Cổ Điển Đã Phân Loại + Thẻ Nguồn Gốc:</strong> Kèm sẵn <strong>558 âm gốc từ nhà máy</strong> nằm trong các bank ROM <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong>, và <strong>TX81Z</strong> nguyên bản, sắp thành 11 danh mục âm nhạc (<code>Piano &amp; Phím</code>, <code>Organ</code>, <code>Chuông &amp; Mallet</code>, <code>Dàn dây &amp; Pads</code>, <code>Kèn đồng &amp; Kèn gỗ</code>, <code>Synth Lead</code>, <code>Bass</code>, <code>Guitar &amp; Pluck</code>, <code>Vox &amp; Hợp xướng</code>, <code>Trống &amp; Nhạc gõ</code>, và <code>SFX &amp; Âm Nền</code>). Mỗi mẫu âm hiển thị thẻ nguồn gốc phần cứng của nó (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) và mở kèm sẵn thiết lập Hợp xướng BBD, Trễ Âm Stereo, và <code>LushReverb</code> được chỉnh theo từng danh mục.</li>
+										<li><strong>Thẻ Operator Đầy Đủ, Sơ Đồ Thuật Toán, LFO/PEG Toàn Cục &amp; Nhập SysEx:</strong> Chỉnh tốc độ envelope (<code>R1</code>&ndash;<code>R4</code>) và mức (<code>L1</code>&ndash;<code>L4</code>) của <code>OP1</code>&ndash;<code>OP6</code>, mức ra (<code>OL</code>), chỉnh tông thô/tinh/lệch tông, chế độ tần số cố định (<code>Fix</code>), và các dạng sóng TX81Z (<code>W1</code>&ndash;<code>W8</code>); duyệt lần lượt các Thuật toán <code>1</code>&ndash;<code>32</code> với sơ đồ định tuyến carrier/modulator trực quan cập nhật trực tiếp; tinh chỉnh Phản hồi toàn cục (<code>FB</code>), LFO, và <code>Pitch Envelope</code> (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); nhấp <strong><code>Syx</code></strong> để nhập nguyên vẹn bất kỳ băng cartridge <code>.syx</code> 32 âm cổ điển nào; hoặc nhấp <strong><code>Save</code></strong> để lưu các bản âm <code>.json</code> riêng vào <code>fm-presets/</code>.</li>
+										<li><strong>Xếp Chồng Chuỗi Nhạc Cụ 4 Khe Cắm &amp; 11 Kênh Lai &ldquo;1984 Rig&rdquo; (<code>strips/</code>):</strong> Mỗi kênh có 4 khe cắm chuỗi nhạc cụ (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) với dải phím, mức, và tắt tiếng riêng. Bạn có thể xếp <strong><code>CoplanDX</code></strong> ở khe cắm 1 và <strong><code>BLEEP-216</code></strong> ở khe cắm 2 trên cùng một kênh - hoặc mở thanh bên <strong>Kênh</strong> bên trái để mở bất kỳ trong số <strong>11 tổ hợp <code>.orstrip</code> lưỡng máy tích hợp</strong> (<code>01 FM Bell &amp; Flute Pad</code>, <code>02 FM Marimba &amp; Dream Pad</code>, <code>03 Space Vibe &amp; Shimmer Pad</code>, <code>04 Glocken &amp; Enya Chime</code>, <code>05 Brite Celeste &amp; Juno Warmth</code>, <code>06 Tubular Bells &amp; Cathedral</code>, <code>07 Metalimba &amp; PWM Air</code>, <code>08 Great Vibes &amp; Twin Peaks</code>, <code>09 Xylophone &amp; Hollow Pad</code>, <code>10 Space Chime &amp; Nostalgia Flute</code>, và <code>flute+fmxylo</code>).</li>
+																			<li><strong>Poloshirt FM (trước là CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> Nay có <strong>8 macro trực tiếp</strong>, dải operator trực quan, envelope kéo thả, sơ đồ thuật toán bấm chọn và hỗ trợ cả 4 slot chuỗi (<code>1</code>–<code>4</code>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Lớp Âm 1984 Kinh Điển (Cú Mallet FM Cắn Nhanh + Đuôi Pad Analog Ấm):</strong> Năm 1984, keyboardist phòng thu lẫn đi tour nối <code>MIDI</code> một Yamaha DX7 với một Roland Juno-106 hay Jupiter-8, vì sóng FM bắt gọn cú đánh đầu chuông/marimba trong veo, giòn gọn, còn DCO analog + hợp xướng BBD nắm trọn phần ngân dài ấm, phập phồng như đang thở.<br /><br />
+										Mở <strong><code>01 FM Bell &amp; Flute Pad</code></strong> hoặc <strong><code>04 Glocken &amp; Enya Chime</code></strong> từ thanh bên <strong>Kênh</strong> vào một kênh duy nhất: mỗi nốt sẽ phóng một tiếng chuông gõ DX7/TX81Z giòn tan ngay lúc đánh, rồi tan liền mạch vào một pad sáo hoặc PWM <code>BLEEP-216</code> mênh mông, tất cả gói gọn trong một cần gạt, một nút tắt tiếng, và con số không VST ngoài.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. <code>Fanfare B3 Organ</code>: Organ 91 <code>Tonewheel</code> Tích Hợp &amp; <code>Leslie</code> Đôi 122 / 147 / 760</h3>
+									<p>Mọi slot chuỗi trên kênh đều có thể mở <strong><code>Fanfare B3 Organ</code></strong> (chọn <strong><code>Fanfare B3 Organ (Built-in)</code></strong> từ slot kênh bất kỳ, hoặc mở từ menu <strong><code>...</code></strong> của kênh). Ngồi trong một tủ đàn hiện hữu như ảnh chụp với <strong>vân gỗ óc chó thật &amp; thân đồng chải xước</strong>, nó mô hình hóa trọn vẹn chuỗi tín hiệu từ <code>tonewheel</code> tới căn phòng mà không cần một plugin ngoài:</p>
+									<ul>
+										<li><strong>Bộ Sinh 91 <code>Tonewheel</code> &amp; <code>Harmonic Percussion</code>:</strong> Tỷ lệ bánh răng đồng bộ đúng chuẩn thật với dạng sóng từ trở tại các cực nam châm, vi-rung trục 12-bin, tiếng tách phím sinh ra do các tiếp điểm palladi lệch nhịp trên 9 thanh dẫn chung, nghe lọt giữa các khoang máy phát (<code>LEAK</code>), và <code>Harmonic Percussion</code> kích một lần kinh điển đặt sau <code>Scanner</code> (<code>Perc ON</code>, <code>Soft</code>, <code>Fast decay</code>, <code>3RD harm</code> với tự động hủy <code>1'</code>).</li>
+										<li><strong><code>LC Scanner Vibrato / Hợp Xướng</code>:</strong> Bậc thang dịch pha phân tán 8 tầng với bão hòa lõi cuộn cảm (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>) điều khiển qua checkbox hoặc núm xoay <code>Scanner</code>, cùng một thanh trượt độ sâu <strong><code>V/C WARBLE</code></strong> (mặc định <strong><code>C1</code></strong> và warble <code>0.22</code> trên mẫu âm nhà máy <strong><code>vibe coda</code></strong> <code>888046666</code>).</li>
+										<li><strong>Preamp Đèn AO-28 &amp; Pedal Biểu Hiện (Swell):</strong> Bão hòa bất đối xứng của đèn ba cực oversample 4x + khuếch đại đẩy-kéo 6550 + lõi biến áp, với gợn B+ 120 Hz mở theo tín hiệu và các giá trị mặc định được hiệu chỉnh ở đúng vị trí 12 giờ cho <code>DRIVE</code>, <code>TONE</code>, <code>CLICK</code>, <code>LEAK</code>, <code>VOLUME</code>, và <code>SWELL</code> (CC 11).</li>
+										<li><strong><code>Leslie</code> Không Đồng Bộ Đôi 122 / 147 / 760 &amp; Thùng Mở/Đóng:</strong> Điều khiển bằng một công tắc gạt <strong><code>SLOW / FAST</code></strong> đen thui to bự cộng thêm một cần gạt <strong><code>Brake</code></strong> riêng (còn được dẫn bởi <code>Mod Wheel</code> CC 1 và công tắc sustain <code>CC64</code> tùy chọn). Chọn giữa ba mô hình thùng quay khác biệt - <strong><code>122</code></strong> (sự nở ấm của đèn 6550 &amp; gỗ bạch dương dịu dàng), <strong><code>147</code></strong> (tiếng gằn kèn rock/gospel đanh thép, mặc định), và <strong><code>760</code></strong> (sức phóng sân khấu mạch rắn lên tốc thần tốc) - rồi chuyển giữa <strong><code>CLOSED</code></strong> (khoang cộng hưởng sóng đứng gỗ nội tại hai chế độ &amp; phản xạ cửa gió) và <strong><code>OPEN</code></strong> (buồng sau thông gió, gai lọc lược từ sóng sau, độ tỏa rộng hơn &amp; ghép nối phòng gỗ), cùng với <strong><code>SPREAD</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong>, và <strong><code>ROOM</code></strong>.</li>
+										<li><strong>Phím Ghi Nhớ Đảo Tùy Chọn (<code>P-KEYS</code> + <code>SET</code>):</strong> Mặc định tắt để người chơi bàn 73/88 phím không bao giờ lỡ tay đè vào. Bật <strong><code>P-KEYS</code></strong> trên đầu B3 để biến quãng tám dưới cùng (<code>C1&ndash;B1</code>, <code>MIDI</code> 24&ndash;35) thành các phím ghi nhớ latch màu đảo kiểu Hammond kinh điển (<code>C1</code> = hủy, <code>C#1&ndash;A#1</code> = 10 thiết lập drawbar lập trình được, <code>B1</code> = trả lại <code>Live Drawbars</code>). Lập trình phím bất kỳ bằng cách nhấp <strong><code>SET</code></strong> rồi nhấn một phím ghi nhớ trên bàn phím <code>MIDI</code> của bạn, hoặc bằng cách <strong>chuột phải / <code>Shift</code>+click</strong> vào một phím đảo trên bàn phím trên màn hình. Cả 12 ô ghi nhớ được lưu thẳng vào từng mẫu âm B3.</li>
+										<li><strong><code>Studio FX</code> Tại Chỗ, Đường Cong Giọng Hóa Tinh Chỉnh Lại &amp; Khe Cắm VST3 Ngoài:</strong> Đường cong giọng hóa 10 dải tích hợp, IR hội tụ <code>Studio Wood Room</code>, 6 núm FX (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>REVERB</code>, và <code>DELAY</code> <code>Ping-Pong</code> 301 ms), cùng hai khe cắm tùy chọn <code>SAT VST</code> (đặt trước Leslie) và <code>LESLIE VST</code> (thay Leslie gốc, tự chuyển tiếp <code>Mod Wheel</code>).</li>
+										<li><strong>Học CC <code>Drawbar</code> Phần Cứng &amp; <code>+12</code> Quãng Tám:</strong> Nhấp menu thả xuống profile <code>CC</code> để chọn <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code>, hoặc <strong><code>+ Learn / Edit Drawbar Map...</code></strong> để lưu các bản đồ drawbar phần cứng có đặt tên, kèm tùy chọn đảo <code>INV CC</code>. Có sẵn công tắc <code>+12</code> lên quãng tám và bàn phím dạng thác nước 61 phím bật/tắt được (<code>KEYS</code>, mặc định OFF).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Electric Piano: <code>Room 73</code> Rhodes &amp; <code>Room 200A</code> Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/vi/hotelbar_ep.jpg" alt="Piano điện HotelBar - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: âm sắc Room 73 Rhodes và Room 200A Wurlitzer.</span></span>
+									<p>Mọi khe cắm (slot) chuỗi trên kênh đều có thể mở <strong><code>HotelBar Electric Piano</code></strong> (chọn <strong><code>HotelBar E-Piano (Built-in)</code></strong> từ khe kênh bất kỳ, hoặc mở từ trình đơn <strong><code>...</code></strong> của kênh). Đại tu toàn diện trong, <code>HotelBar</code> mang đến hai cây đàn điện cổ điển được mô hình vật lý hoàn chỉnh cùng một bộ FX pedalboard/amp đầy đủ, với con số không plugin ngoài:</p>
+									<ul>
+										<li><strong><code>Room 73</code> (Mô Hình Vật Lý Fender Rhodes):</strong> Mô hình hóa một tine kẹp-một-đầu cùng pha với thanh tán ghép cộng hưởng, đổ vào một <strong>đầu thu Faraday lưỡng cực từ 3D oversample 2x</strong>. Chơi nhẹ cho ra âm nền ấm, trong veo như chuông; dập tay vào thì tine phóng qua cực đầu thu tạo ra gằn hòa âm đúng chất, đi cùng độ ngân gõ tự nhiên, tiếng bụp gỗ từ khung đàn, tiếng chuông lấp lánh ở quãng cao, và một cú đánh đầu mềm của búa neoprene.</li>
+										<li><strong><code>Room 200A</code> (Mô Hình Vật Lý Wurlitzer 200A):</strong> Mô hình hóa lưỡi gà điện tĩnh bậc hài lẻ &amp; đầu thu lược với tiếng gằn mở theo lực đánh, độ ngọt quãng cao theo độ cứng lưỡi gà trên G4, cơ chế hãm nhả dứt khoát, và cách giọng hóa loa tích hợp kép 4&quot;&times;8&quot;.</li>
+										<li><strong>14 Núm Điều Khiển Trên Tủ Đàn Có Vành &amp; FX Cổ Điển Tại Chỗ:</strong>
+											<ul>
+												<li><em>Hàng 1 (Âm Sắc &amp; Cảm Giác):</em> <strong><code>VOLUME</code></strong>, <strong><code>TONE</code></strong>, <strong><code>BARK</code></strong> (khoảng sát đầu thu / độ cắn của lưỡi gà), <strong><code>DRIVE</code></strong> (độ vỡ tiếng đèn/amp bất đối xứng oversample 2x, nốt nhẹ vẫn trong trẻo còn đánh mạnh và hợp âm thì gầm gừ), <strong><code>DECAY</code></strong>, <strong><code>VEL CURVE</code></strong>, và <strong><code>WIDTH</code></strong> (pan stereo bàn phím + chiều rộng sân khấu <code>Mid/Side</code> trực tiếp, từ một kênh đến trải rộng hai bên).</li>
+												<li><em>Hàng 2 (FX Cổ Điển):</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (rung pan quang học tự động trên cả Rhodes &amp; Wurli), <strong><code>PHASER</code></strong> (bộ lệch pha mô phỏng 6 tầng, lệch pha 90 độ), <strong><code>CHORUS</code></strong> (hợp xướng BBD kiểu Juno mượt mà, liên tục), <strong><code>LESLIE</code></strong> (trọn bộ loa quay hai cánh Leslie 122: <code>0%</code> Off, <code>1&ndash;49%</code> <code>Slow Chorale</code>, <code>50&ndash;100%</code> <code>Fast</code>), <strong><code>DELAY</code></strong> (trễ âm <code>Ping-Pong</code> hai kênh ấm, dập kiểu băng từ), và <strong><code>ROOM</code></strong> (phòng thu <code>LushReverb</code>).</li>
+											</ul>
+										</li>
+										<li><strong>12 Mẫu Âm Nhà Máy Sẵn Sàng Lên Sân Khấu + Mẫu Âm Người Dùng:</strong> Kèm sẵn <code>Mark II Ballad</code>, <code>Mark I Stage</code>, <code>Suitcase Trem</code>, <code>70s Phaser EP</code>, <code>Leslie Lounge</code>, <code>Bark City</code>, <code>Cranked Twin</code>, <code>Dyno EP</code>, <code>Wurli Clean</code>, <code>Wurli Bark</code>, <code>Wurli Leslie</code>, và <code>Wurli Tremolo</code>, cộng lưu mẫu âm người dùng tức thì.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: Workstation SF2 / SFZ đa âm sắc 4 phần</h3>
+									<p><strong>Quadra</strong> là workstation SF2 / SFZ đa âm sắc 4 phần kiểu phần cứng được tích hợp sẵn trong Fanfare, lấy cảm hứng từ những rack diễn hàng thời như Roland JV/XV hay Yamaha MOTIF. Nhấp nút <strong><code>QUADRA</code></strong> trên kênh (hoặc mở <code>Quadra Workstation...</code> từ menu <code>...</code> của bất kỳ kênh nào) để dựng chồng 4 lớp, chia dải bàn phím, và các tổ hợp đồng khí/dàn dây/piano chuyển theo lực đánh mà không cần mở một VST của bên thứ ba nào.</p>
+									<ul>
+										<li><strong>Giao diện sân khấu hai chế độ (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> Hiển thị một rack 4 khoang kiểu phần cứng gọn gàng (Phần A&ndash;D), mỗi khoang có scope dạng sóng chạy trực tiếp, đồng hồ VU analog đèn nền ấm áp, thanh mẫu âm nhấp được, cần gạt <code>VOL</code> riêng cho từng phần (kéo xuống tận cùng sẽ hiện <code>VOL TẮT</code> và tắt tiếng sạch sẽ), cần gạt <code>TUNE</code> nhấp để gõ số, cùng đồng hồ LED + scope đầu ra master. Nhấp <code>INIT SOUND</code> trên thanh tiêu đề để đưa cả 4 phần về trạng thái trắng tinh.</li>
+												<li><strong>Edit View (lưới quad 2&times;2):</strong> Hiển thị cả 4 phần cùng lúc trong lưới 2&times;2 với đồ thị envelope <code>ATTACK / DECAY / SUSTAIN / RELEASE</code> kéo được, <code>CUTOFF</code> / <code>RESO</code> của bộ lọc, các cần gạt chỉnh cao độ <code>SEMI</code>, <code>FINE</code>, <code>OCT</code> dài hơn, nhấp để gõ số (nhấp vào ô đọc số dưới bất kỳ cần gạt chỉnh cao độ nào để gõ đúng giá trị mong muốn), nút <code>INIT</code> riêng cho từng phần, và đồng hồ đỉnh dọc chạy trực tiếp ngay cạnh mỗi công tắc nguồn Phần A&ndash;D để bạn cân bằng mức mà không phải quay lại Performance View.</li>
+											</ul>
+										</li>
+										<li><strong>Học vùng nốt không qua hộp thoại &amp; lực đánh riêng từng phần:</strong> Nhấp <code>L:</code> hoặc <code>H:</code> trên bất kỳ phần nào rồi chơi một phím trên MIDI controller hoặc <strong>Stage Keyboard Dock</strong> phía dưới để đặt điểm split ngay lập tức, không cần popup chặn màn hình. Mỗi phần còn có riêng <strong>đường cong Velocity</strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) và <strong>độ nhạy Velocity</strong> (<code>0&ndash;100%</code>).</li>
+										<li><strong>Thư viện âm thanh 2 gói an toàn thương mại &amp; trình chọn nhóm hợp nhất:</strong> Lần chạy đầu tiên, trình hướng dẫn làm quen của Fanfare cho bạn chọn thư mục Sound Library và tải hai gói âm thanh miễn phí, an toàn thương mại (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, tổng ~2&nbsp;GB) ngay trong nền, kèm <strong>thanh tiến độ chạy thật</strong> ngay trên thanh trạng thái chính. Bên trong có Chateau Grand, Salamander C5 6 lớp, jRhodes3d, đàn organ B3/ống, dàn dây/đồng khí/gỗ/timpani của No Budget Orchestra, accordion &amp; dàn dây synth của GeneralUser GS, và guitar/bass sẵn sàng cắm amp. Khi cả hai gói đã cài, menu mẫu âm của Quadra tự gộp chúng thành <strong><code>Tất cả âm thanh gốc (nhóm theo loại)</code></strong> để bạn chọn xuyên qua cả hai thư viện mà không phải lật bank. Tò mò về phần cứng đời cũ? Bật <strong><code>Hiện đĩa Roland S-Series đời cũ (Thử nghiệm)</code></strong> trong menu thư mục thư viện để duyệt bộ đĩa mềm lưu trữ Roland S-330/S-550.</li>
+										<li><strong>FX studio dùng chung &amp; EQ 3 dải tương tác:</strong> Định hình cả 4 phần qua <strong>Mod FX</strong> (<code>TẮT</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), <strong>Hợp xướng Juno</strong> dày dặn, <strong>Trễ âm stereo</strong>, <strong>Vang</strong> mượt, và <strong>EQ 3 dải quét được</strong> với các nút đường cong kéo thoải mái.</li>
+										<li><strong>35 Bản âm người dùng kèm sẵn &amp; nhớ lại CC toàn phần:</strong> Mở ngăn kéo <strong>Bản âm người dùng</strong> 2 cột để mở mẫu âm hoặc lưu bản của bạn bằng <code>Update Existing</code> hay <code>Save as New</code> trong bất kỳ danh mục nào. Fanfare 2.0 Pre đi kèm <strong>35 Bản âm người dùng khởi đầu được tinh chỉnh thủ công</strong>, dùng ngay khỏi hộp (từ <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em>, và <em>Don't Stop Believing - 2 Pianos + Chorus</em> đến <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em>, và <em>Blade Runner Analog Pad</em>). Cả 62 tham số của Quadra đều học được qua MIDI (bật Học là tường lửa CC tự động bị bỏ qua), 30 điều khiển hiện trong Trình quản lý gán CC kèm theo dõi cần gạt trực tiếp, và mọi thiết lập được nhớ lại xuyên suốt Bản âm người dùng, Mẫu âm kênh, Bài hát và Setups.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (Kênh Break DJ): Nhạc break hai deck, Auto-Leveler &amp; Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/vi/break_music_player.png" alt="Trình phát DJ hai deck Break Music" /><span class="img-caption">Break Music: trình phát hai deck cho nhạc nghỉ và đoạn chuyển cảnh.</span></span>
+									<p>Kênh break của bạn được nối cứng vào <strong>DJ Booth</strong> của Fanfare (trình phát nhạc break &amp; nhạc đệm hai deck). Nhấp <code>MP3</code> trên kênh (hoặc chuyển sang thẻ <code>BREAK / DJ</code> trên Tablet HUD) để mở nó. Mọi track (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) được giải mã trọn vẹn vào RAM ngay khi mở để lúc diễn, việc phát không bao giờ chạm vào ổ cứng hay codec của bạn:</p>
+									<ul>
+										<li><strong>Auto-Leveler phát thanh (<code>LEVEL: BẬT</code>) + đồng hồ Giảm độ lợi chạy trực tiếp &amp; cần gạt <code>ĐỘ LỢI</code>:</strong> Cột master bên phải có hẳn một bộ cân bằng track phát thanh stereo (<code>LEVEL: BẬT</code> / <code>LEVEL: TẮT</code>) đi cùng đồng hồ Giảm độ lợi màu hổ phách/đỏ chạy trực tiếp ngay bên dưới và cần gạt <code>ĐỘ LỢI</code> đầu ra master (<code>0.00</code> đến <code>1.50</code>). Bản rip vinyl thập niên 70 nhỏ nhẹ được nâng nhẹ nhàng, còn mix pop hiện đại bị ép brickwall được hóa dịu tự động, giữ âm lượng nhạc break ổn định suốt cả đêm mà không cần đụng vào mixer.</li>
+										<li><strong>6 bank playlist mẫu âm (<code>1: HITS</code> đến <code>6: BREAK</code>):</strong> Sáu nút phát ngay xếp ngang phía trên (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Nhấp trái vào bank nào là mở và phát ngay lập tức; nhấp phải để gán một thư mục nhạc trên đĩa hoặc đổi tên bank.</li>
+										<li><strong>Hai deck (<code>DECK A</code> &amp; <code>DECK B</code>), chỉnh điểm Cue &amp; khóa nhịp:</strong> Các nút <code>MỞ A...</code> / <code>MỞ B...</code> độc lập, playhead kéo tua được với đồng hồ thời gian đã phát, tổng thời lượng và đếm ngược (vd. <code>00:46 / 03:15 (-02:28)</code>), phân tích BPM &amp; downbeat tự động chạy nền, điểm cue <code>ĐẶT CUE IN</code> / <code>ĐẶT CUE OUT</code> / <code>XÓA</code> không phá hủy (nhảy qua phần dẫn dài dòng ở đầu bài hoặc kích chuyển nhạc sớm), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (phát, tạm dừng, dừng), và khóa nhịp thủ công <code>ĐỒNG BỘ B</code> / <code>ĐỒNG BỘ A</code>.</li>
+										<li><strong>Crossfader equal-power, đường cong <code>XFADE</code>, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> Kéo crossfader bằng tay hoặc nhấp <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> để trượt mượt tự động, và nhấp <code>XFADE</code> để xoay vòng độ dài chuyển (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Bật <code>AUTO-DJ: BẬT</code> để crossfade tự động không một giây chết khi track chạm điểm Cue-Out, bật <code>BEAT-SYNC: BẬT</code> để khớp nhịp và căn đều downbeat xuyên qua các đoạn chuyển, và bật tắt giữa <code>MODE: VINYL (CLEAN)</code> (resample phòng thu không lỗi âm) và <code>MODE: KEY-LOCK</code> (giãn thời gian WSOLA giữ nguyên cao độ).</li>
+										<li><strong><code>TỰ SẮP XẾP</code>:</strong> Tự xếp thứ tự playlist của bạn theo <em>Trượt BPM mượt (Thấp &rarr; Cao hoặc Cao &rarr; Thấp)</em>, <em>Bước nhịp tối thiểu (Chảy đều mượt)</em>, <em>Sóng năng lượng (Dồn &amp; Bùng nổ)</em>, hoặc cắt danh sách vừa khít một break <em>30, 45 hoặc 60 phút</em> đúng đường.</li>
+										<li><strong>Trình bắt MP3 192k từ YouTube (<code>TẢI TỪ YOUTUBE</code>):</strong> Còn năm phút nữa cả nhà mới bước vào mà người nhà đã điểm một bài bạn chưa từng nghe tới? Nhấp <code>TẢI TỪ YOUTUBE</code>, dán URL YouTube vào, và Fanfare tải về, đổi thành MP3 192 kbps, thẳng vào thư mục đích và playlist của bạn.</li>
+										<li><strong>Thanh công cụ playlist &amp; <code>XUẤT</code> thư viện SQLite:</strong> Kéo tệp/thư mục thẳng vào danh sách (hoặc nhấp <code>ADD FILES...</code> / <code>ADD FOLDER...</code>), xếp lại thứ tự bằng <code>^ UP</code> / <code>V DN</code> (hoặc <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Delete</code> để bỏ), gửi bất kỳ hàng đang chọn vào <code>VÀO DECK A</code> hoặc <code>VÀO DECK B</code>, <code>LƯU...</code> / <code>MỞ...</code> playlist, và nhấp <code>XUẤT</code> để sao lưu hoặc xuất cơ sở dữ liệu SQLite track/BPM/cue lâu dài của bạn ra <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (kèm điểm cue)</strong>, hoặc một <strong>snapshot <code>.db</code> SQLite</strong> (kèm nhập metadata từ CSV).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Sống sót break 20 phút giữa set mà không phải chuông tin nhắn hay cú nhảy âm lượng:</strong> Nếu cắm điện thoại vào mixer để phát nhạc break, bốn chuyện chắc chắn sẽ xảy ra: tiếng "ting" của tin nhắn sẽ vọng qua PA ở 110 dB, một quảng cáo máy cắt cỏ trên YouTube sẽ phát ngay sau bản ballad, một track Fleetwood Mac trầm lặng sẽ chìm trong ồn ào quán bar ngay trước khi một bản remix EDM hiện đại làm bay lông mày mọi người, hoặc bạn vừa bước ra quầy bar thì Bluetooth tự ngắt. Với kênh Break DJ, playlist của bạn chạy ngay trong Fanfare, từ RAM, với <code>LEVEL: BẬT</code> giữ mọi bài ở mức âm lượng ổn định kiểu ăn tối hay quẩy hết mình, định tuyến ra FOH (và tắt tiếng trong IEM nếu bạn muốn chút yên tĩnh), trong khi bạn chuyển track hay đẩy âm lượng từ chiếc tablet ở bên kia phòng.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Song Builder</h3>
+									<p>Nhấp <strong><code>Build Song</code></strong> trên thanh tiêu đề (hoặc chọn <code>Tệp &rarr; Tạo bài hát từ các Kênh...</code>, hoặc nhấp <em>Tạo bài hát từ các Kênh</em> trên màn hình Chào mừng khởi động) để mở lớp phủ <strong>Song Builder</strong>. Nó quét thư mục mẫu âm <code>.orstrip</code> đã lưu của bạn và liệt kê thành danh sách đánh dấu:</p>
+									<ol>
+										<li>Đánh dấu ô cạnh những Kênh bạn muốn đưa vào Bài hát mới (tối đa 24 kênh).</li>
+										<li>Đặt số <code>CC:</code> âm lượng mặc định cho từng kênh được đánh dấu (mặc định là CC 7).</li>
+										<li>Gõ một <strong>tên bài hát</strong> (vd. <code>Superstition</code> hoặc <code>Rosanna</code>).</li>
+										<li>Tùy chọn đánh dấu <strong>Gán sẵn kênh MIDI liên tiếp</strong> (gán Ch 1, Ch 2, Ch 3... cho từng kênh) và/hoặc <strong>Clean Slate Load</strong> (mở sạch).</li>
+										<li>Nhấp <strong><code>DỰNG &amp; MỞ BÀI HÁT</code></strong>. Fanfare ghi tệp Bài hát <code>.json</code> mới vào thư viện Bài hát của bạn và mở ngay lên mixer, với mọi kênh được khởi tạo an toàn ở trạng thái tắt tiếng để không có gì bất ngờ òa ra.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Pha "đổi kèo" 30 giây lúc soundcheck:</strong> Trưởng ban nhạc "đổi kèo" ngay tại soundcheck: "Tối nay đánh bản Stevie Wonder đó nhé." Thay vì kéo plugin từng cái một, nhấp <code>BUILD SONG</code>, đánh dấu <code>Clavinet Wah</code>, <code>Moog Bass</code>, và <code>Rhodes Mk1</code>, đặt tên <code>Stevie Clav</code>, rồi bấm <code>DỰNG &amp; MỞ BÀI HÁT</code>. Còn chuyện chơi hay đúng độ Stevie thì chưa được hỗ trợ, nhưng đã nằm trong lộ trình cho bản phát hành sau.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Snapshots Rail (Nhớ lại mix &amp; định tuyến tức thì, độ trễ bằng 0)</h3>
+									<span class="image right"><img src="screenshots/vi/snapshots_rail.png" alt="Rail Ảnh chụp ở tận cùng bên phải cạnh đồng hồ Master FOH/IEM, Click Track IEM, và PANIC" /><span class="img-caption">Snapshots Rail: gọi lại bản phối mute-solo và định tuyến tức thì chỉ với một chạm.</span></span>
+									<p>Neo dọc theo <strong>rìa phải cùng</strong> của bàn phối là <strong>Snapshots Rail</strong> đứng yên một chỗ, thu gọn được (<code>SNAP</code>, rộng 84&nbsp;px hoặc thu về tab 22&nbsp;px qua <code>&gt;</code> / <code>&lt;</code>). Hoàn toàn tách rời khỏi Thanh Danh sách bài trên cùng cố định, Snapshot cho bạn mở toàn bộ VST một lần đầu set rồi đổi âm thanh tức thì giữa bài mà không bao giờ phải tải lại plugin hay sample nào:</p>
+									<ul>
+										<li>Trạng thái tắt tiếng / mở tiếng của kênh (và trạng thái tự thu gọn khi <code>STAGE COMPACT</code> đang bật)</li>
+										<li>Mức cần gạt FOH &amp; IEM của kênh, định tuyến bus, độ lệch <code>IEM TRIM</code> riêng từng kênh, và các send Aux</li>
+										<li>Chia vùng nốt, thiết lập Chuyển tông, gán CC riêng từng kênh (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), và ghi đè kênh MIDI</li>
+										<li>Thiết lập DSP kênh (EQ, Cổng ồn, Nén tiếng, Trễ âm Stereo/Ping-Pong/Tape, Vang, Hợp xướng, Musette)</li>
+										<li>Trạng thái Arpeggiator, Harmonizer và Sampler</li>
+									</ul>
+									<p><strong>Chuyển cảnh diễn an toàn (không ghi đè vô tình, nốt giữ vẫn vang hết):</strong> Nhấp <strong><code>+</code></strong> ở đáy thanh để bắt nguyên trạng thái rack hiện tại thành một Snapshot mới có thể gắn màu, và chỉ nhấp <strong><code>UPD</code></strong> (hoặc nhấp phải vào ô &rarr; <em>Cập nhật từ hiện tại</em>) khi bạn thật sự muốn ghi đè một Snapshot - đẩy cần gạt lúc diễn không bao giờ làm hỏng Snapshot đã lưu của bạn khi chuyển đi. Khi chuyển giữa các Snapshot chỉ thay đổi tắt tiếng, mức hoặc DSP, Fanfare bỏ qua MIDI panic toàn cục để hợp âm giữ và đuôi sustain vang mượt (MIDI panic chỉ kích khi vùng nốt, chuyển tông hoặc kênh MIDI của một kênh thay đổi). Nhấp phải vào ô Snapshot bất kỳ để <strong>Cập nhật từ hiện tại</strong>, <strong>Đổi tên</strong> (nhãn sân khấu gọn ~8 ký tự), chọn <strong>Màu</strong> (9 màu sân khấu), <strong>Gán MIDI Trigger (Học)...</strong>, hoặc <strong>Xóa</strong>. Các phím <strong><code>1</code>&ndash;<code>9</code></strong> trên laptop gọi thẳng Snapshot 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Piano đoạn verse &rarr; đồng khí synth đoạn chorus &rarr; Solo đoạn bridge:</strong> Đừng bao giờ mở hai Bài hát riêng cho đoạn verse và đoạn chorus của cùng một bản nhạc. Đặt Piano ở Kênh 2, Synth Brass ở Kênh 3, và Minimoog Lead ở Kênh 4 trong <em>một</em> Bài hát. Ở <strong>Cảnh 1 ("VERSE")</strong>, mở tiếng Kênh 2 (Piano) và tắt tiếng Kênh 3 &amp; 4. Nhấp <code>+ SCENE</code>, đổi tên thành <strong>"CHORUS"</strong>, và mở tiếng Kênh 3 (Brass). Nhấp <code>+ SCENE</code>, đổi tên thành <strong>"SOLO"</strong>, và mở tiếng Kênh 4 (Moog). Vì cả ba plugin đã nằm sẵn trong RAM của cùng một Bài hát, việc chuyển giữa Verse, Chorus và Solo mất đúng <strong>0.0 mili giây</strong> và không bao giờ cắt mất đuôi vang đang ngân.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Danh sách bài, phím tắt bài hát &amp; tải trước</h3>
+									<p>Hàng bài hát trên cùng và thanh bên <strong>Danh sách bài</strong> hiển thị cùng một thứ tự chạy. Thêm bài bằng <code>+ Bài hát</code>, kéo bài vào thanh bên và sắp xếp lại tại đó. Nhấp một bài ở hàng trên cùng để nhảy tới lần xuất hiện đó trong set.</p>
+									<ul>
+									 <li><strong>Tiếp:</strong> Phím mũi tên, Spacebar, nút Tiếp và tablet đều trỏ tới cùng một mục kế tiếp. Màu xanh lá nghĩa là bài đã sẵn sàng. Bài thiếu tệp vẫn hiện ra để bạn chọn mục khác. Đến cuối danh sách, Tiếp dừng lại.</li>
+									 <li><strong>Phím tắt bài hát:</strong> Mười ô đánh số là những bài gọi thẳng cho lời yêu cầu và kho bài quen thuộc. Chúng giữ riêng phần gán của mình trong khi danh sách bài theo dõi thứ tự chạy. Bạn có thể nhập một bản đồ hàng chờ cũ thành danh sách bài từ hộp thoại Mở danh sách bài.</li>
+									 <li><strong>Lưu và mở lại:</strong> Lưu danh sách bài để dùng lại thứ tự của nó. Fanfare nhớ riêng danh sách bài đang hoạt động và vị trí của bạn khi khởi động lại.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. Thanh bên Ribbon dọc (Bài hát, Kênh, Danh sách bài, Hàng chờ &amp; Giám sát MIDI)</h3>
+									<p>Dọc theo rìa trái của bàn phối, <strong>Ribbon dọc</strong> chuyển ngăn kéo thanh bên giữa năm công cụ sân khấu chuyên trách (nhấp thêm lần nữa vào biểu tượng đang chọn hoặc nhấp nút trên thanh đáy để thu gọn ngăn kéo):</p>
+									<ul>
+										<li><strong><code>Bài hát</code> (+ <code>Sets</code>):</strong> Duyệt, tìm kiếm, đánh dấu yêu thích và sắp xếp bài hát. Nhấp đúp một bài để mở mà không đổi thứ tự danh sách bài.</li>
+										<li><strong><code>Kênh</code>:</strong> Duyệt các khối dựng <code>.orstrip</code> của bạn. Kéo thả bất kỳ kênh nào từ thẻ này thẳng lên một trong 24 kênh mixer để mở nó.</li>
+										<li><strong><code>DS bài</code>:</strong> Sắp xếp lại show tối nay, thêm Bài hát hiện tại, bỏ bớt bài, hoặc đi qua danh sách bài với việc tải trước tự động chạy nền.</li>
+										<li><strong>Phím tắt bài hát:</strong> Mười ô bài truy cập thẳng, kèm lưu và mở cho các bản đồ phím tắt.</li>
+										<li><strong><code>Giám sát MIDI</code>:</strong> Luồng MIDI đầu vào cuộn trực tiếp ngay cạnh rack để bạn kiểm chứng chính xác controller hoặc footswitch của mình đang gửi kênh, nốt hay số CC nào mà không cần mở hộp thoại chặn màn hình.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Gig Notepad &amp; Huy hiệu hợp âm sân khấu</h3>
+									<p>Nhấp <strong><code>NOTEPAD</code></strong> trên thanh trên cùng (hoặc nhấn <code>Ctrl+N</code>) để mở <strong>Gig Notepad</strong>. Ghi chú được lưu ngay trong tệp <code>.json</code> của Bài hát hiện tại và đồng bộ trực tiếp qua WebSockets tới Tablet Stage HUD của bạn:</p>
+									<ul>
+										<li><strong>Nhiều thẻ cho mỗi Bài hát:</strong> Tạo thẻ <code>Hợp âm</code>, <code>Lời</code> hoặc <code>Patch Cues</code> bằng các nút <code>+ TAB</code> và <code>TABS</code>.</li>
+										<li><strong><code>LIVE LOCKED</code> so với chế độ sửa:</strong> Khi <code>LIVE LOCKED</code> đang bật, notepad hiển thị bảng hợp âm của bạn ở chế độ sân khấu tương phản cao và chặn mọi cú gõ phím vô tình. Nhấp <code>LIVE LOCKED</code> để mở khóa trình soạn thảo và thanh công cụ định dạng.</li>
+										<li><strong>Huy hiệu hợp âm tự động &amp; thẻ màu:</strong> Bọc hợp âm bất kỳ trong ngoặc như <code>[C#m7]</code>, <code>[F#7alt]</code>, hoặc <code>[G/B]</code> và Fanfare hiển thị nó thành viên <strong>Huy hiệu hợp âm</strong> xanh phát sáng. Dùng các nút màu hoặc thẻ như <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code>, hoặc <code>**Bold**</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Nhớ đoạn bridge đổi giọng mà cả năm bạn chỉ đánh hai lần:</strong> Bạn thuộc 95% bài hát, chỉ trừ đoạn bridge 5 ô nhịp kỳ quặc trước đoạn guitar solo, đoạn lêch lên một quãng ba thứ, và chuyện ca sĩ lúc nào cũng bỏ qua câu thứ ba ở đám cưới. Đặt <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> và <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> vào Gig Notepad. Mỗi lần Bài hát đó được mở, bảng hợp âm của bạn hiện tự động trên cả laptop và chiếc iPad/Android tablet đặt trên giá nhạc.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Tablet Stage HUD &amp; hotspot Wi-Fi SoftAP</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Tablet Stage HUD của Fanfare chạy qua Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: toàn bộ setlist trong một ánh nhìn qua Stage Wi-Fi.</span></span>
+									<p>Mở <strong><code>Công cụ &rarr; Điều khiển tablet...</code></strong> (hoặc nhấp <strong>biểu tượng Wi-Fi</strong> trên Ribbon dọc bên trái) để khởi chạy <strong><code>Stage Remote &amp; Wi-Fi Hotspot Controller</code></strong>. Fanfare nhúng sẵn máy chủ HTTP + WebSocket tốc độ cao trên cổng <code>8080</code>, biến mọi iPad, Android tablet hay điện thoại thành người bạn đồng hành sân khấu màn hình cảm ứng không cần cài đặt:</p>
+									<ul>
+										<li><strong>Cột trái (<code>Stage Wi-Fi SoftAP</code>):</strong> Đừng tin router <code>"Free_Bar_WiFi"</code> của sân khấu đang có 200 khách rót cả vào đó stream thể thao. Nhấp <code>BẬT HOTSPOT SÂN KHẤU</code> để phát thẳng từ card Wi-Fi của laptop bạn một mạng Wi-Fi riêng tư, kết nối trực tiếp, rồi quét mã QR phía trên bằng camera tablet để vào mạng.</li>
+										<li><strong>Cột phải (<code>Tablet Stage Companion</code>):</strong> Quét mã QR phía dưới (hoặc mở URL <code>http://...</code> đang hiển thị) để khởi chạy <code>Stage HUD</code> 5 thẻ trong trình duyệt tablet của bạn:
+											<ol>
+												<li><strong><code>STAGE HUD</code>:</strong> Các nút bài <code>Prev/Next</code> khổng lồ, dải danh sách bài với chỉ báo tải trước màu xanh lá, danh sách nhạc cụ đang hoạt động, <strong>Bản đồ vùng trực quan 88 phím</strong>, xem nhanh bảng hợp âm, và đồng hồ VU LED stereo phân đoạn FOH/IEM chạy trực tiếp.</li>
+												<li><strong><code>SONGS</code>:</strong> Lưới cảm ứng mã màu toàn bộ thư viện Bài hát của bạn với lọc thẻ tức thì (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>YÊU THÍCH</code>).</li>
+												<li><strong><code>GIG NOTEPAD</code>:</strong> Trình xem/sửa bảng hợp âm &amp; lời toàn màn hình chạy trực tiếp, đồng bộ WebSocket hai chiều tức thì ngược về Notepad trên máy.</li>
+												<li><strong><code>TOUCH MIXER</code>:</strong> Cần gạt FOH đa điểm chạm, cần gạt IEM Trim riêng từng kênh (<code>0.00x</code> đến <code>2.00x</code> so với FOH, <code>1.00x</code> là đồng mức), các nút tắt tiếng, và cần gạt Master.</li>
+												<li><strong><code>BREAK / DJ</code>:</strong> Điều khiển từ xa trình phát <code>Dual-Deck</code> của kênh <code>Break DJ</code>, bao gồm cả trình bắt MP3 YouTube.</li>
+											</ol>
+										</li>
+										<li><strong>Điều khiển bọc giáp cho sân khấu:</strong> Phần đầu <code>Tablet HUD</code> có nút một chạm chuyển giao diện <strong><code>BRIGHT</code> / <code>DARK</code></strong> dựng riêng cho sân ngoài lễ hội nắng chang chang, đồng hồ độ trễ WebSocket <strong><code>WS: ms</code></strong> chạy trực tiếp để lúc nào bạn cũng biết đường truyền đang khỏe, và nút <strong><code>PANIC &middot; HOLD</code></strong> có khóa an toàn đòi giữ chặt đúng 0.7 giây mới ăn, để một cú quét ngón cái trót lọt không bao giờ câm lặng hợp âm đang ngân giữa bản ballad.</li>
+										<li><strong>Mẹo USB Tethering:</strong> Muốn độ tin cậy có dây, không nhiễu, khỏi cần Wi-Fi? Cắm cáp USB từ tablet sang laptop và bật <em>USB Tethering</em> trên tablet.</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Touch Mixer di động Fanfare với cần gạt kép FOH và IEM" /><span class="img-caption">Touch Mixer: điều khiển fader, mute và snapshot từ điện thoại hoặc máy tính bảng.</span></span>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Đóng nắp laptop ngay trên sân khấu:</strong> Chẳng ai trông cool ngầu khi chằm chằm vào tờ bảng tính phát sáng trên giá laptop giữa giờ chơi funk. Đậu laptop an toàn trong túi rack xếp một bên, dán một tablet 10 inch bằng Velcro lên giá nhạc của keyboard trên cùng, và điều hành trọn đêm (chuyển bài, bảng hợp âm, đẩy cần gạt, và nhạc break) từ HUD màn hình cảm ứng.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+									<div class="container">
+										<h3>20. Cấu hình, Chủ đề, Lịch sử phiên bản &amp; Kiểm tra áp lực</h3>
+										<p>Mở <strong><code>Công cụ &rarr; Cài đặt...</code></strong> (hoặc <code>Xem</code> / <code>Rig</code> trên thanh menu, hoặc nhấp vào <strong>Biểu tượng bánh răng</strong> ở đáy thanh bên trái) để cấu hình Fanfare:</p>
+										<ul>
+											<li><strong><code>TỶ LỆ UI</code>, <code>CỠ CHỮ</code> &amp; <code>MÀU CHỮ</code>:</strong> Thiết kế cho màn hình 32&Prime;/4K lớn và ánh sáng sân khấu tương phản cao. Phóng to toàn bộ giao diện từ <code>100%</code> lên <code>150%</code>, cải thiện độ đọc của chữ bằng <strong>Cỡ chữ</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>), và chọn trong các mẫu <strong>Màu chữ</strong> tương phản cao hoặc bất kỳ màu tùy ý qua bộ chọn màu <code>...</code>.</li>
+											<li><strong><code>CHỦ ĐỀ</code> (<code>Xem &rarr; Chủ đề</code>):</strong> Chuyển tức thì giữa bảy bảng màu chỉnh sẵn cho sân khấu: năm không gian Studio phẳng - <strong><code>Studio</code> (Mặc định)</strong> (than trầm + hổ phách ấm), <strong><code>Studio Scarlett</code></strong> (đá obsidian của trình soạn synth + đỏ crimson), <strong><code>Studio Sapphire</code></strong> (đá phiến nửa đêm + xanh băng), <strong><code>Studio Jade</code></strong> (graphite rừng tối + bạc hà phát quang), và <strong><code>Studio Daylight</code></strong> (giấy studio màu sáng phẳng) - cộng thêm <strong><code>Front Panel Dark</code></strong> bảng mạch kinh điển và <strong><code>Front Panel Bright</code></strong> cho ngoài trời nắng gắt.</li>
+											<li><strong><code>Lịch sử phiên bản</code> (Nhấp chuột phải vào Bài hát, Set hoặc Kênh bất kỳ trong Thư viện):</strong> Mỗi lần bạn Lưu, Fanfare giữ lại các snapshot đóng dấu thời gian xoay vòng trong <code>%APPDATA%\Fanfare\history\</code> (cùng các bản sao lưu <code>.bak</code>). Nhấp chuột phải vào mục bất kỳ trên Thanh bên Thư viện và chọn <strong><code>Lịch sử phiên bản...</code></strong> để xem dấu thời gian và kích thước, rồi khôi phục bất kỳ phiên bản cũ nào chỉ với một cú nhấp.</li>
+											<li><strong><code>Cài đặt Audio &amp; MIDI</code>:</strong> Chọn driver ASIO, các kênh vào/ra đang hoạt động, sample rate (44.1 / 48 kHz), kích thước bộ đệm, cùng bật/tắt các thiết bị MIDI vào.</li>
+											<li><strong><code>Tinh chỉnh Engine &amp; CPU</code>:</strong> Mở phần cài đặt gán nhân CPU lai và khiên ngắt phần cứng (xem Chương 21).</li>
+											<li><strong><code>QUẢN LÝ PLUGIN</code> (<code>Rig &rarr; Quản lý Plugin...</code>):</strong> Thêm/bớt thư mục quét VST3 &amp; LV2 tùy chỉnh, bật hoặc tắt các plugin đã tìm thấy để plugin không mong muốn không xuất hiện trong bảng chọn, lọc theo <code>Tất cả / Đã bật / Đã tắt</code>, và chạy <code>Quét lại ngay</code> ngầm trong nền.</li>
+											<li><strong><code>QUÉT PLUGIN</code>:</strong> Quét các thư mục VST3 / LV2 (và AU trên macOS) mặc định và tùy chỉnh của bạn để tìm plugin mới cài.</li>
+											<li><strong><code>Định tuyến Bus</code>:</strong> Chọn các đầu ra stereo vật lý nào trên card âm thanh của bạn mang <strong>Bus chính FOH</strong> (Đầu ra <code>1+2</code>, <code>3+4</code>, <code>5+6</code> hay <code>7+8</code>), đầu ra nào mang <strong>Bus chính IEM</strong>, và đặt Kênh MIDI Mặc định toàn cục (<code>Omni</code> hoặc <code>Ch 1..16</code>).</li>
+											<li><strong><code>IEM CLICK TRACK</code> (Nút <code>Click</code> trên thanh trên cùng, cập nhật ở):</strong> Máy đếm nhịp tổng hợp không khóa, không cấp phát bộ nhớ, kèm đếm nhịp vào 1 ô nhịp / 2 ô nhịp, được trộn thẳng vào <strong>bus IEM</strong> (không bao giờ gửi ra FOH), với BPM (30&ndash;260), số phách mỗi ô nhịp, mức âm lượng và chế độ (<code>Liên tục</code>, <code>Count-In 1 ô nhịp</code>, <code>Count-In 2 ô nhịp</code>) đều điều chỉnh được. Từ, tempo Click và tắc ký được lưu theo từng bài hát và hiển thị ngay trên màn hình chính.</li>
+											<li><strong><code>Mở lại bài hát cuối: BẬT khi khởi động</code>:</strong> Công tắc trong phần Cấu hình (mặc định là BẬT) quyết định Fanfare tự mở lại bài hát trước đó lúc khởi động hay khởi động với rig trống.</li>
+											<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> Limiter bảo vệ ghép stereo không độ trễ trên cả hai bus FOH (<code>-0.3 dBFS</code>) và IEM (<code>-0.5 dBFS</code>), kèm giữ tắt tiếng NaN/Inf trong 64 sample để bảo vệ tai bạn và loa PA khỏi các plugin nghịch ngợm.</li>
+											<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> Gọi lại một Cảnh có tắt tiếng hoặc chuyển tông một Kênh sẽ cho các nốt đang giữ và đuôi sustain ngân tự nhiên tới hết, không bị cắt đột ngột. <strong>Shared Sustain (CC64)</strong> theo từng Kênh cho phép một pedal sustain giữ nốt xuyên suốt dàn nhiều keyboard.</li>
+											<li><strong><code>MAP LẠI BÀN PHÍM DỰ PHÒNG</code> (<code>Rig &rarr; Map lại bàn phím dự phòng...</code>):</strong> Ánh xạ lại toàn cục mọi MIDI đi vào, áp dụng trước khi bất kỳ bài hát, điểm split hay lệnh Học CC nào nhìn thấy MIDI. Cắm keyboard thuê hoặc keyboard dự phòng lên sân và ép kênh MIDI, chuyển tông toàn cục theo nửa cung (&plusmn;24), đảo cực pedal sustain, hay ánh xạ lại một CC duy nhất (ví dụ CC&nbsp;4 &rarr; CC&nbsp;11) mà không cần sửa bất kỳ tệp bài hát <code>.json</code> nào.</li>
+											<li><strong><code>Đặt lại Audio</code> (Thanh trạng thái dưới cùng &amp; Cài đặt):</strong> Đóng driver ASIO/WASAPI sạch sẽ (chờ 80&nbsp;ms cho đầu cuối USB ổn định), mở lại, và làm mới các cổng USB MIDI trong ~1 giây mà không cần rút dây.</li>
+											<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> Đặt thư mục Thư viện Âm thanh SF2/SFZ tùy chỉnh, tải gói khởi đầu 2-pack tuyển chọn ngầm với thanh tiến độ chạy trực tiếp, hoặc nhập các bank SoundFont cục bộ cho Quadra.</li>
+											<li><strong><code>CHẠY KIỂM TRA ÁP LỰC</code>:</strong> Tra tấn rig của bạn bằng loạt chuyển Cảnh dồn dập và tải DSP nhân tạo nặng nề, để bạn kiểm chứng kích thước bộ đệm ngay tại nhà thay vì khám ra trong đoạn solo guitar tối thứ Bảy.</li>
+																				<li><strong><code>NGÔN NGỮ / 22 NGÔN NGỮ TÍCH HỢP</code> (Thanh trên &amp; lần mở đầu):</strong> Tiếng Anh cùng <strong>22 ngôn ngữ giao diện</strong> chuyển trực tiếp không cần khởi động lại và <strong>16 tài liệu HTML bản địa hóa</strong> (<code>manual-&lt;lang&gt;.html</code>).</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Help &rarr; Stage Genie...</code>):</strong> Trợ lý dựa trên sổ tay hướng dẫn hỗ trợ cả 22 ngôn ngữ và tự liên kết đúng bản dịch (<code>help.html</code>).</li>
+									</ul>
+									</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+									<div class="container">
+										<h3>20b. Stage Setups &amp; Bí danh phần cứng</h3>
+										<p>Mở <strong><code>Rig &rarr; Cấu hình sân khấu...</code></strong> để tách các bài hát và kênh của bạn khỏi những cổng USB vật lý và card âm thanh cụ thể. Thay vì buộc cứng một bài hát vào cổng thô của OS như <code>2- Yamaha CK88-1</code>, hãy gán các Kênh vào <strong>Vai trò phần cứng</strong> logic (như <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> hay <code>Foot Pedal</code>) rồi ánh xạ các vai trò đó vào bất kỳ thiết bị nào đang cắm đêm nay (hoặc chuyển nhanh qua <strong><code>Rig &rarr; Switch stage setup</code></strong>).</p>
+										<ul>
+											<li><strong>Hỗ trợ rig nhiều thiết bị (tới 31 đầu vào MIDI):</strong> Kết hợp đồng thời nhiều keyboard, bàn điều khiển USB/Bluetooth (gồm template tích hợp sẵn cho <strong>M-VAVE SMK-25</strong> và <strong>M-VAVE SMC-Mixer</strong> cùng 76 controller khác), và bàn đạp expression.</li>
+											<li><strong><code>Học</code> một chạm &amp; Giám sát MIDI trực tiếp:</strong> Mở Stage Setups lúc thử âm, nhấp <code>Học</code> trên vai trò bất kỳ, rồi bấm một phím hoặc một núm trên thiết bị thật. Thanh giám sát MIDI trực tiếp xác nhận các sự kiện đi vào và sáng lên đúng hàng vai trò tương ứng theo thời gian thực.</li>
+											<li><strong>Điều chỉnh đầu vào theo từng thiết bị:</strong> Sửa phần cứng lệch nhau ngay từ đầu mà không đụng tới bài hát nào: áp dụng theo từng thiết bị <strong>Chuyển tông</strong> (theo dõi NoteOff an toàn, không kẹt nốt), <strong>Bộ lọc / ánh xạ lại kênh MIDI</strong>, <strong>Đường cong Velocity</strong>, và <strong>Đảo cực bàn đạp sustain</strong> (cứu cánh khi chiếc bàn đạp sustain thuê lại chạy ngược).</li>
+											<li><strong>Ghi nhớ card âm thanh &amp; định tuyến FOH/IEM:</strong> Mỗi Stage Setup có thể ghi nhớ <strong>driver ASIO</strong>, tần số lấy mẫu, kích thước bộ đệm, và <strong>các cặp kênh đầu ra FOH / IEM</strong>, để bạn đảo qua lại giữa card âm thanh để bàn tại nhà (như card âm thanh tích hợp của CK88) và card dạng rack (như Behringer UMC1820) chỉ với một cú nhấp.</li>
+											<li><strong>Ghi chú, mô tả &amp; dự phòng an toàn:</strong> Thêm ghi chú dàn dựng (dây cáp, kênh DI, sơ đồ sân khấu) và chọn trong năm thẻ rig trực quan. Nếu một vai trò đã ánh xạ bị bỏ trống trong một buổi diễn nào đó, Fanfare an toàn quay về chấp nhận mọi đầu vào MIDI và gắn huy hiệu lên Kênh, để bạn không bao giờ đứng im lặng trên sân khấu.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+									<div class="container">
+										<h3>21. Tối ưu hóa cỗ máy &amp; nhân CPU</h3>
+										<p>Các laptop Windows đời mới (nhất là Intel thế hệ 12-14 &amp; Core Ultra) có thói quen phá hoại âm thanh trực tiếp ngay cả khi đồng hồ CPU của bạn chỉ báo 12%. Màn hình <strong>Tối ưu hóa cỗ máy &amp; CPU</strong> của Fanfare đưa cho bạn bốn công tắc nói ngôn ngữ thường để bảo hạt nhân Windows ngoan ngoãn:</p>
+										<ol>
+											<li><strong>Gán nhân CPU (<code>Tự động: Chỉ dùng nhân hiệu năng cao</code> so với <code>Dùng tất cả nhân CPU</code>):</strong> Trên CPU lai (có cả nhân P và nhân E), ghim các luồng âm thanh thời gian thực và các luồng DSP làm việc riêng vào các nhân hiệu năng cao (nhân P), đồng thời đẩy đồ họa UI, stream từ đĩa, và nạp trước Bài hát ngầm sang các nhân tiết kiệm (nhân E) để việc mở bài hát trong nền không bao giờ gây tiếng tách trong âm thanh. <strong>Tự tinh chỉnh cho CPU không lai &amp; laptop nhỏ:</strong> Trên CPU không lai (không có nhân E) hoặc laptop nhỏ &le; 4 nhân (như i5/i7 mỏng nhẹ 4 nhân thế hệ 11), Fanfare tự động mặc định sang <code>Dùng tất cả nhân CPU</code> (trừ khi bạn chủ động lưu tùy chọn trong phần <code>Tinh chỉnh Engine</code>) để Windows tự do điều phối các luồng âm thanh né những việc nền bận rộn, thay vì nhốt chúng trên các nhân đã ghim.</li>
+											<li><strong>Cách ly CPU 0 (Khiên ngắt phần cứng):</strong> Windows chuyển gần như mọi ngắt phần cứng của bo mạch chủ (controller USB, card Wi-Fi, cảm biến ACPI pin) về nhân CPU 0. Bật <em>Cách ly CPU 0</em> sẽ sơ tán các luồng âm thanh thời gian thực của Fanfare khỏi nhân CPU 0 (và, từ, còn loại cả nhân Hyper-Thread anh em của nhân 0 khỏi các lát xử lý DSP đã ghim), để một đợt đột biến Wi-Fi hay thăm dò pin không bao giờ ngắt giữa chừng một bộ đệm âm thanh.</li>
+											<li><strong>Chặn Windows 11 hạ xung (EcoQoS):</strong> Ngăn Windows 11 lén lút nhét các luồng âm thanh của bạn vào "Chế độ tiết kiệm năng lượng" rồi cắt xung nhịp CPU xuống một nửa giữa các bài hát.</li>
+											<li><strong>Đường ống xử lý DSP (<code>Đa luồng song song</code> so với <code>Tuần tự</code>):</strong> Chế độ đa luồng phân bổ các Kênh đang hoạt động lên nhiều nhân P vật lý cùng lúc bằng chia sẻ công việc không khóa; chế độ Tuần tự xử lý các Kênh nối tiếp nhau trên một luồng duy nhất.</li>
+											<li><strong>Bộ giám sát nhiệt &amp; hạ xung firmware trên sân khấu (v1.60, hysteresis đã tinh chỉnh):</strong> Theo dõi liên tục nhiệt độ khối CPU và các mức kẹp xung nhịp của bo mạch chủ. Đã tinh chỉnh cho các laptop Intel/AMD turbo boost đời mới nên bỏ qua các cú vọt turbo đơn lẻ giữa hai lần thăm dò: thanh cảnh báo nhiệt chỉ chốt lại sau <strong>2 lần thăm dò liên tiếp &ge; <code>96&deg;C</code></strong> (hoặc vọt ngay lập tức &ge; <code>99&deg;C</code>) và tự xóa ở &le; <code>89&deg;C</code>.</li>
+										</ol>
+
+										<blockquote>
+											<span class="use-case-label">Quy tắc vàng trên sân khấu</span><br />
+											<strong>Luôn cắm adapter nguồn AC vào:</strong> Khi laptop Windows chạy bằng pin, bộ điều khiển nhúng trên bo mạch chủ sẽ hạ xung CPU tàn nhẫn và cho các hub USB ngủ đông, bất kể bạn bật cài đặt phần mềm nào. Fanfare sẽ cảnh báo nếu phát hiện đang chạy pin lúc khởi động. Luôn cắm điện lưới AC khi lên sân khấu!
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+									<div class="container">
+										<h3>22. Bộ giám sát Tài nguyên &amp; DSP theo từng Kênh</h3>
+										<span class="image fit"><img src="screenshots/vi/active_vst_windows.png" alt="Plugin VST3 đang hoạt động và giám sát hiệu năng" /><span class="img-caption">Resource Inspector: mọi plugin đang tải, cửa sổ và mức tiêu thụ CPU.</span></span>
+										<p>Nhấp vào số liệu <strong><code>CPU: %</code></strong> hoặc <strong><code>RAM: MB</code></strong> trên thanh telemetry phía trên bất cứ lúc nào để mở <strong>Bộ giám sát Tài nguyên &amp; DSP của Fanfare</strong>. Nó hiển thị bốn thẻ tóm tắt bộ nhớ/CPU trực tiếp ở hàng trên (<em>RAM tiến trình đang dùng</em>, <em>Bộ nhớ ảo đã cấp</em>, <em>Tổng tải DSP thời gian thực</em>, và <em>RAM hệ thống còn trống</em>) cùng một bảng chạy liên tục theo từng Kênh, cho thấy chính xác từng Kênh và từng mục Trả về Aux đang ngốn bao nhiêu phần trăm CPU DSP thời gian thực.</p>
+										<p>Một đặc thù đáng biết trước khi nó làm bạn giật mình: <em>Tổng tải DSP thời gian thực</em> là tổng tải riêng của mọi Kênh, và vì các Kênh được xử lý song song nên nó hoàn toàn có thể vượt 100% một cách chính đáng. Số liệu <code>CPU</code> trên thanh đầu mới là con số thực sự báo trước các cú rớt tiếng.</p>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Tìm ra plugin thủ phạm trước nhịp vào:</strong> Đồng hồ CPU của bạn đột ngột nhảy lên 65% trong khi bạn đang mở tám Kênh. Thay vì đoán xem plugin nào đang ăn sống bộ xử lý, nhấp <code>CPU:</code> trên thanh trên cùng. Bạn sẽ thấy ngay Kênh 2 (Rhodes) đang dùng 1.8% CPU, Kênh 3 (B3) dùng 3.2% CPU, còn Kênh 6 mang một cây synth hàng hiếm đang bật "Ultra 16x Oversampling" và một mình nó ngốn 48% CPU. Tắt tiếng Kênh 6 hoặc hạ oversampling của nó về 2x, và CPU của bạn tụt ngay về 10%.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+									<div class="container">
+										<h3>23. Rig Doctor: Chẩn đoán &amp; hồi phục các cấu hình bị bệnh</h3>
+										<p>Sớm muộn gì trên Windows, một nhà cung cấp VST3 bên thứ ba cũng sẽ tung bản cập nhật mà nghẹn trên blob bản âm đã lưu từ đời trước, một ký tự ổ đĩa sample bị đổi, hoặc một plugin mới thêm treo ngay trong bộ khởi tạo COM/QML của nó - và một tệp cấu hình bài hát (<code>.json</code>) tháng trước vẫn chạy tốt bỗng dưng nhất định không chịu Mở. Thay vì mất 24 Kênh đầy cần gạt, điểm split, ánh xạ CC, và các Cảnh, hãy mở <strong>Rig Doctor</strong>:</p>
+										<ul>
+											<li><strong>Cách mở Rig Doctor:</strong> Nhấp chuột phải vào bài hát bất kỳ trên thanh bên <strong><code>Bài hát</code></strong> bên trái và chọn <strong><code>Chẩn đoán &amp; sửa (Rig Doctor)...</code></strong>, chọn <strong><code>Công cụ &rarr; Rig Doctor...</code></strong> (hoặc <code>Tệp &rarr; Chẩn đoán &amp; sửa bài hát...</code>), hoặc nhấp <strong><code>RIG DOCTOR...</code></strong> ngay trên thông báo nổi Plugin Thiếu / Hết Thời Gian Chờ hoặc hộp thoại Mở Bài hát Thất Bại.</li>
+											<li><strong>Kiểm tra tĩnh tự động, so sánh <code>.bak</code> &amp; pháp y log:</strong> Ngay khi bạn mở một cấu hình, Rig Doctor thẩm định cấu trúc JSON, các blob trạng thái plugin Base64, đường dẫn VST3 đã cài trên đĩa, các tệp WAV/IR/MP3 bên ngoài, và các đường dẫn bị khóa phiên. Nếu một bản <code>&lt;song&gt;.json.bak</code> anh em tồn tại, Rig Doctor tự động so sánh mọi slot với bản sao lưu (tô sáng <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> hay <code>PATCH EDITED vs .bak</code>) và quét <code>OpenRig_log.txt</code> tìm các stall hoặc timeout gần đây liên quan tới bài hát đó - thường chỉ đích danh thủ phạm trước cả khi bạn kịp chạy một bài kiểm tra.</li>
+											<li><strong>Trình kiểm tra plugin chạy thử cách ly (<code>KIỂM TRA TẤT CẢ PLUGIN</code> / <code>KIỂM TRA MỤC CHỌN</code>):</strong> Khởi tạo từng VST3 một bằng đúng đường dẫn STA message-thread so với MTA worker-thread mà bộ mở bài hát trực tiếp dùng, áp dụng trạng thái bản âm Base64 đã lưu, chạy kiểm tra <code>prepareToPlay</code> + <code>processBlock</code> trong im lặng, rồi báo đúng thời gian mở tính bằng mili giây (<code>PASS (412 ms)</code>) hoặc phân loại lỗi (<code>PATCH FAULT &rarr; Reset Patch</code> so với <code>STALLED &rarr; Remove/Reset</code>). Đánh dấu <em>Gỡ rig đang biểu diễn trước khi kiểm tra</em> trước tiên khi soi các cấu hình Kontakt hay Omnisphere ngốn RAM.</li>
+											<li><strong>Thao tác ngoại khoa theo từng slot (không sát thương lan):</strong> Mỗi hàng plugin có bốn nút hành động không phá hủy:
+												<ul>
+													<li><strong><code>KEEP</code>:</strong> Giữ nguyên plugin và bản âm đã lưu.</li>
+													<li><strong><code>TẮT</code>:</strong> Giữ plugin và bản âm trong slot nhưng đặt <code>enabled = false</code> để lát nữa bạn tự bật lại bằng tay.</li>
+													<li><strong><code>ĐẶT LẠI</code>:</strong> Giữ plugin trong slot nhưng xóa blob bản âm Base64 hỏng để VST3 khởi động sạch sẽ về bản âm xuất xưởng, đồng thời vẫn giữ nguyên các cần gạt, điểm split, CC, và Cảnh của slot.</li>
+													<li><strong><code>BỎ</code>:</strong> Chỉ bỏ đúng mục plugin đó khỏi chuỗi, trong khi vẫn giữ nguyên Kênh, định tuyến bàn trộn, vùng phím, các ràng buộc CC, và mọi Cảnh.</li>
+												</ul>
+											</li>
+											<li><strong>Công cụ phục hồi một cú nhấp:</strong> Bật <strong><em>Buộc mở sạch (<code>freshBuild</code>)</em></strong> cho các bài hát nặng thích gỡ các instance cũ trước khi dựng, đánh dấu <strong><em>Xóa đường dẫn WAV/IR/MP3 thiếu</em></strong> để trút bỏ các tham chiếu tệp đã chết, nhấp <strong><code>XÓA KHÓA PHIÊN</code></strong> để thử lại plugin đã hết thời gian chờ trước đó trong phiên, hoặc dùng <strong><code>KHÔI PHỤC .BAK</code></strong> / <strong><code>LỊCH SỬ...</code></strong> để quay về một bản lưu trước đó. Khi đã sẵn sàng, chọn <strong><code>LƯU BẢN SAO...</code></strong>, <strong><code>SỬA &amp; LƯU</code></strong> (ghi nguyên tử sau khi sao lưu <code>.bak</code> và ghi một bản lưu vào Lịch sử phiên bản), hoặc <strong><code>SỬA &amp; MỞ NGAY</code></strong>.</li>
+											<li><strong>Bạn đồng hành dòng lệnh (<code>tools/rig_doctor.ps1</code>):</strong> Thích soi một thư mục đầy bài hát từ cửa sổ dòng lệnh trước khi mở Fanfare? Chạy <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> để in kê khai plugin đầy đủ, so sánh <code>.bak</code>, và quét log, hoặc truyền <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> để phục hồi các tệp ngay ngoài tuyến.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Hồi phục dàn dựng 13 plugin trong 45 giây:</strong> Bạn nhấp <em>Last Waltz</em> trong buổi tập và việc mở đứng lưng chừng giữa đường. Nhấp chuột phải vào bài hát trên thanh bên &rarr; <code>Chẩn đoán &amp; sửa (Rig Doctor)...</code>. Báo cáo pháp y lập tức chỉ thẳng vào <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (hoặc <code>KIỂM TRA TẤT CẢ PLUGIN</code> chỉ vào <code>Strip 7: PATCH FAULT</code>). Nhấp <code>ĐẶT LẠI</code> (hoặc <code>BỎ</code>) đúng hàng đó thôi, bấm <strong><code>SỬA &amp; MỞ NGAY</code></strong>, và cả 24 Kênh, điểm split, và Cảnh tràn lên bàn trộn tức khắc mà không phải dựng lại bất cứ thứ gì.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+									<div class="container">
+										<h3>24. Bình luận, Ý tưởng tính năng &amp; Tự tay làm</h3>
+										<p>Bạn có chuyện thời trên sân khấu, một bản báo lỗi, hay một ý tưởng tính năng có thể cứu tình buổi diễn tối thứ Bảy? Nhảy vào cuộc trò chuyện trên trang <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> của chúng tôi và cho chúng tôi biết bạn đang chơi gì và bạn cần gì.</p>
+										<blockquote>
+											<span class="use-case-label">Phương án tự tay làm</span><br />
+											<strong>Hack cho vừa rig của bạn với Google Antigravity:</strong> Vì Fanfare là C++ và JUCE open-source 100%, bạn không phải ngồi chờ một công ty phần mềm thương mại nào đó rộng lòng thêm một nút bấm cho cây keyboard hay dàn setup riêng của mình.<br /><br />
+											Clone repository, thả mã nguồn cùng các dependency cần thiết vào <strong>Google Antigravity</strong>, rồi bảo agent biết bạn muốn đổi gì. Dù bạn cần một scale harmonizer tùy chỉnh cho đúng một bài cover thập niên 80, một bắt tay MIDI controller chuyên dụng, hay một màn hình sân khấu riêng, bạn có thể dựng nên fork cá nhân hóa của mình trong một buổi chiều.
+										</blockquote>
+										<ul class="actions">
+											<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Tham gia GitHub Discussions</a></li>
+											<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Lấy mã nguồn</a></li>
+										</ul>
+									</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Trang chủ Fanfare</a></li><li><a href="blog/">Blog phát triển</a></li><li>Thiết kế: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

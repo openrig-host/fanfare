@@ -1,0 +1,4996 @@
+{
+  "de": {
+    "_native": "Deutsch",
+    "nav": {
+      "why": "Warum Fanfare",
+      "instruments": "Instrumente",
+      "listen": "Hörproben",
+      "stage": "Bühnen-Setups",
+      "screenshots": "Screenshots",
+      "plugins": "Plugins",
+      "manual": "Handbuch",
+      "genie": "Stage Genie",
+      "discuss": "Forum",
+      "download": "Download"
+    },
+    "hero": {
+      "badge": "NEU · V2.0.2",
+      "pillText": "22 Sprachen, Hairspray- & Quadra-Edit-Redesign, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Ein Live-Keyboard-Rig, gebaut wie ein <span class=\"hl\">Mischpult.</span>",
+      "sub": "Kostenloser Open-Source VST3 / VST2 / CLAP / LV2 / AU Host für Windows und macOS. Getrennte FOH- und IEM-Busse, knackfreies Song-Umschalten und fünf bühnenreife Instrumente direkt ab Werk.",
+      "ctaDownload": "Kostenlos laden (v2.0.2)",
+      "ctaListen": "Interne Sounds anhören",
+      "ctaManual": "Handbuch lesen",
+      "note": "Unter 20 MB Standalone-App · Dauerhaft kostenlos · Kein Konto nötig"
+    },
+    "specs": [
+      {
+        "k": "Preis",
+        "v": "Dauerhaft kostenlos (GPL v3)"
+      },
+      {
+        "k": "Interne Synths",
+        "v": "5 Instrumente + 2 Sound-Packs"
+      },
+      {
+        "k": "Plug-in-Formate",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Audio-Routing",
+        "v": "FOH + IEM + 4 Aux-Busse"
+      },
+      {
+        "k": "Sprachen",
+        "v": "23 UI-Sprachen + 17 Handbücher"
+      },
+      {
+        "k": "Größe",
+        "v": "~15 MB Standalone-App"
+      }
+    ],
+    "why": {
+      "eyebrow": "Warum Fanfare",
+      "h2": "Keine Node-Graphen. Kein Kabelsalat. Nur Kanäle, Busse und Masters.",
+      "lead": "Die meisten Live-Hosts begrüßen dich mit einem leeren Schaltplan. Fanfare denkt wie ein echtes Mischpult für arbeitende Musiker – mit sofortigem Zugriff auf FOH, IEM und deine Sounds.",
+      "cards": [
+        {
+          "tag": "01 · Bühnen-Architektur",
+          "h3": "Getrennte FOH- & IEM-Busse.",
+          "p": "Eigene Master-Fader, VU-Meter und IEM-Trim pro Kanal (-inf bis +6 dB) für deinen Monitormix, ohne den FOH-Sound zu verändern."
+        },
+        {
+          "tag": "02 · Unterbrechungsfrei",
+          "h3": "Atomares Vorladen im Hintergrund.",
+          "p": "Setlists laden den nächsten Song vor und schalten in unter einer Millisekunde um. Schlägt ein Plugin fehl, läuft dein Song weiter."
+        },
+        {
+          "tag": "03 · Sofort spielbar",
+          "h3": "Fünf starke interne Instrumente.",
+          "p": "Einheitlicher Fanfare-Sounds-Browser für Quadra, Doo-B B3, HotelBar EP, Hairspray und Poloshirt FM."
+        },
+        {
+          "tag": "04 · Hardware-Freiheit",
+          "h3": "Stage Setups & 78 CC-Vorlagen.",
+          "p": "Binde Songs an logische Rollen (@Main Keys, @Upper Keys) über bis zu 31 MIDI-Geräte inklusive Audio-Routing-Speicherung."
+        },
+        {
+          "tag": "05 · Bühnensicher",
+          "h3": "USB-Wiederherstellung im Live-Betrieb.",
+          "p": "Kabel gezogen? Einfach wieder einstecken. Panic killt Hänger sofort, und Rig Doctor repariert beschädigte Songs."
+        },
+        {
+          "tag": "06 · Frei & Offen",
+          "h3": "Keine Abos, keine Konten.",
+          "p": "Lesbare JSON-Songdateien mit automatischen Backups und Versionsverlauf unter GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Interne Instrumente",
+      "h2": "Fünf Bühnen-Instrumente, noch bevor du ein einziges VST lädst.",
+      "lead": "Alle Instrumente laufen nativ in Fanfare mit MIDI CC Learn und sofortigem Recall in Songs und Snapshots.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-Part SF2/SFZ-Rack · 36 Presets",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Schichte, splitte und stimme bis zu 4 SF2/SFZ-Parts gleichzeitig mit knackfreiem Crossfade, gebürstetem Metall-Edit-Modus und ziehbarem 3-Band RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-Tonewheel-Orgel & Dual Leslie",
+          "title": "Doo-B 91-Tonewheel-Orgel + Dual Leslie 122",
+          "desc": "Authentischer Tonewheel-Generator mit Key-Click, Percussion, AO-28-Röhrenvorstufe und Dual-Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & Room 200A Wurli",
+          "title": "HotelBar E-Piano (Room 73 & 200A)",
+          "desc": "Physikalisch modelliertes Rhodes und Wurlitzer mit Drive, Tremolo, Phaser, Chorus, Leslie und 12 Bühnen-Presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-stimmig Analog + Wavetable",
+          "title": "Hairspray 16-Voice Analog- & Wavetable-Polysynth",
+          "desc": "Kompaktes Redesign im Quadra-Stil mit Oszillator-Pan, 20 Wavetable-Bänken, pulsierendem LFO, Perform/Edit-Modi und ziehbarem 3-Band RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-stimmiger 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Fünf Yamaha-FM-Topologien (DX7, DX21/100, TX81Z, Dual) mit PLAY/EDIT-Ansicht und über 558 kategorisierten Presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Hörproben",
+      "h2": "Zwölf Demos. Null externe VSTs.",
+      "lead": "Jede Aufnahme wurde live über Fanfares internen 24-Bit FOH-WAV-Recorder ausschließlich mit den fünf internen Instrumenten erstellt."
+    },
+    "stage": {
+      "eyebrow1": "Neu in v2.0.2 · Fanfare Sounds & Praxis",
+      "h2_1": "Eine kuratierte Zentrale für alle fünf internen Instrumente.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Keyboards oder Interfaces tauschen, ohne einen Song anzufassen.",
+      "eyebrow3": "MIDI-Effekte",
+      "h2_3": "Skalen-Harmonie, Akkord-Trigger und Ripchord .rpc-Import."
+    },
+    "plugins": {
+      "eyebrow": "Eigene Plug-ins",
+      "h2": "Hoste die Plug-ins, die du schon besitzt – sicher.",
+      "lead": "Out-of-Process-Scanning mit Absturz-Quarantäne schützt deine Show vor fehlerhaften Plug-ins."
+    },
+    "gallery": {
+      "eyebrow": "Galerie",
+      "h2": "Jeder Bildschirm für dunkle Bühnen gemacht.",
+      "lead": "Klicke auf einen Tab für Mixer, DSP-Kanäle, Synths, Sound Library, Tablet HUD und Break DJ. Klicke ins Bild zum Vergrößern.",
+      "clickExpand": "ZUM VERGRÖSSERN KLICKEN",
+      "items": [
+        {
+          "tab": "Live-Konsole",
+          "caption": "Studio-Mischpult mit Scribble-Tape, 4 Aux-Returns, FOH/IEM VU-Metern, Snapshots-Leiste und FOH-Recorder."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Kuratiertes Stöbern durch alle fünf internen Instrumente an einem Ort."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4-Part-Rack-Ansicht mit Crossfade, beleuchteten VU-Metern und 36 Presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Kompakte Edit-Ansicht im gebürsteten Metall-Look mit 4-Part-Mixer, dualen Hüllkurven und 3-Band RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Kompaktes Quadra-Design mit Oszillator-Pan, pulsierendem LFO, Perform/Edit-Umschaltung und RTA POST 3-Band-EQ."
+        },
+        {
+          "tab": "Sound Library",
+          "caption": "Ein-Klick-Downloads im Hintergrund für freie Sound-Packs."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Bis zu 31 MIDI-Geräte logischen Rollen zuordnen inkl. Live-Monitor und Audio-Routing."
+        },
+        {
+          "tab": "Channel Strip DSP",
+          "caption": "Noise Gate, 10-Band-EQ mit Live-RTA-POST-Spektrum, Kompressor, Delay, LushReverb, Musette und IR-Loader."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, Arpeggiator, Octaver, Skalen-Harmonie, Akkord-Trigger und 2D-Velocity-Kurve."
+        },
+        {
+          "tab": "CC-Manager",
+          "caption": "Globale Controller-Profile, B3-Zugriegel-Inversion und Quick Learn."
+        },
+        {
+          "tab": "Break DJ Player",
+          "caption": "Dual-Deck-Pausenmusik im RAM mit Auto-Leveler, Auto-DJ und Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12-Slot-Pedalboard mit nativem NAM, TONE3000, Tuner und Szenen A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "VST3/VST2/CLAP/LV2/AU-Ordner verwalten mit Absturz-Quarantäne."
+        },
+        {
+          "tab": "Tablet Stage HUD",
+          "caption": "Touchscreen-Fernbedienung per Wi-Fi mit automatischer PDF-Chart-Spiegelung."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Download",
+      "h2Html": "Board anschließen und <span style=\"color:var(--accent);\">heute Abend spielen.</span>",
+      "lead": "Dauerhaft kostenlos unter GPL v3. Keine Konten, keine Abos, keine Dongles.",
+      "btnGithub": "v2.0.2 laden (GitHub)",
+      "btnMsi": "Windows-Installer (.msi)",
+      "btnStore": "Microsoft Store (Signiert)",
+      "btnManual": "Stage Survival Manual",
+      "meta": "KOSTENLOS · KEIN KONTO NÖTIG · VERSION 2.0.2",
+      "communityEyebrow": "Community & Feedback",
+      "communityH3": "Gemeinsam mit Live-Musikern entwickelt.",
+      "communityP": "Einen Bug entdeckt oder eine Idee für die Bühne? Nutze Hilfe → Feedback senden in Fanfare oder schreib in GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, keinen Cent zu wenig wert.",
+      "colProduct": "Produkt",
+      "colLearn": "Lernen",
+      "colCommunity": "Community",
+      "noCloud": "Keine Cloud · Kein Konto · Keine Telemetrie"
+    }
+  },
+  "es": {
+    "_native": "Español",
+    "nav": {
+      "why": "Por qué Fanfare",
+      "instruments": "Instrumentos",
+      "listen": "Demos",
+      "stage": "Stage Setups",
+      "screenshots": "Capturas",
+      "plugins": "Plugins",
+      "manual": "Manual",
+      "genie": "Stage Genie",
+      "discuss": "Debates",
+      "download": "Descargar"
+    },
+    "hero": {
+      "badge": "NUEVO · V2.0.2",
+      "pillText": "22 idiomas, rediseño de Hairspray y Quadra Edit, Stage Genie y EQ RTA DYN",
+      "titleHtml": "Un rig de teclado en vivo construido como una <span class=\"hl\">consola.</span>",
+      "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito y de código abierto para Windows y macOS. Buses FOH e IEM independientes, cambio de canciones sin cortes y cinco instrumentos integrados listos para el escenario.",
+      "ctaDownload": "Descargar gratis (v2.0.2)",
+      "ctaListen": "Escuchar sonidos integrados",
+      "ctaManual": "Leer manual",
+      "note": "Ejecutable independiente de menos de 20 MB · Gratis para siempre · Sin cuenta"
+    },
+    "specs": [
+      {
+        "k": "Precio",
+        "v": "Gratis para siempre (GPL v3)"
+      },
+      {
+        "k": "Sintes internos",
+        "v": "5 instrumentos + 2 packs"
+      },
+      {
+        "k": "Formatos plug-in",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Enrutamiento",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Idiomas",
+        "v": "23 UI + 17 manuales"
+      },
+      {
+        "k": "Tamaño",
+        "v": "~15 MB portátil"
+      }
+    ],
+    "why": {
+      "eyebrow": "Por qué Fanfare",
+      "h2": "Sin grafos de nodos. Sin lío de cables. Solo canales, buses y masters.",
+      "lead": "La mayoría de los hosts te reciben con un diagrama vacío. Fanfare funciona como una consola real para músicos de directo, con acceso directo a FOH, IEM y tus sonidos.",
+      "cards": [
+        {
+          "tag": "01 · Arquitectura de escenario",
+          "h3": "Buses FOH e IEM independientes.",
+          "p": "Faders maestros, vúmetros y trim IEM por canal (-inf a +6 dB) para oírte mejor sin alterar el sonido de sala."
+        },
+        {
+          "tag": "02 · Sin cortes",
+          "h3": "Carga atómica en segundo plano.",
+          "p": "Las listas precargan el siguiente tema y cambian en menos de un milisegundo. Si un plugin falla, el tema actual sigue sonando."
+        },
+        {
+          "tag": "03 · Listo para tocar",
+          "h3": "Cinco instrumentos serios incluidos.",
+          "p": "Navegador unificado Fanfare Sounds para Quadra, Doo-B B3, HotelBar EP, Hairspray y Poloshirt FM."
+        },
+        {
+          "tag": "04 · Libertad de hardware",
+          "h3": "Stage Setups y 78 mapas CC.",
+          "p": "Asigna canciones a roles lógicos (@Main Keys, @Upper Keys) con hasta 31 dispositivos MIDI."
+        },
+        {
+          "tag": "05 · Supervivencia en vivo",
+          "h3": "Recuperación USB a prueba de directo.",
+          "p": "¿Se soltó un cable? Vuelve a conectarlo. Panic corta notas colgadas y Rig Doctor repara canciones."
+        },
+        {
+          "tag": "06 · Libre y abierto",
+          "h3": "Sin suscripciones ni cuentas.",
+          "p": "Archivos JSON legibles con copias automáticas e historial de versiones bajo GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Instrumentos integrados",
+      "h2": "Cinco instrumentos de escenario antes de cargar un solo VST.",
+      "lead": "Todos funcionan de forma nativa con MIDI CC Learn y recuperación instantánea en canciones y escenas.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ de 4 partes · 36 presets",
+          "title": "Workstation Quadra de 4 partes",
+          "desc": "Combina, divide y afina hasta 4 partes SF2/SFZ con crossfade sin clics, chasis metálico cepillado y EQ RTA POST de 3 bandas arrastrable."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Órgano de 91 ruedas y Dual Leslie",
+          "title": "Órgano Doo-B + Dual Leslie 122",
+          "desc": "Generador tonewheel con clic de tecla, percusión, previo a válvulas AO-28 y Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Rhodes Room 73 y Wurli 200A",
+          "title": "Piano eléctrico HotelBar (Room 73 y 200A)",
+          "desc": "Modelado físico de Rhodes y Wurlitzer con drive, trémolo, phaser, chorus, Leslie y 12 presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "Analógico 16 voces + Wavetable",
+          "title": "Polisintetizador Hairspray",
+          "desc": "Rediseño compacto al estilo Quadra con pan por oscilador, 20 bancos wavetable, LFO pulsante, modos Perform/Edit y EQ RTA POST."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "FM 6-Op / 4-Op de 32 voces",
+          "title": "Sintetizador Poloshirt FM",
+          "desc": "Cinco topologías FM (DX7, DX21/100, TX81Z, Dual) con modos PLAY/EDIT y más de 558 presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Escucha",
+      "h2": "Doce demos. Cero VSTs externos.",
+      "lead": "Cada pista fue grabada en directo con el grabador FOH WAV de 24 bits usando únicamente los cinco instrumentos integrados."
+    },
+    "stage": {
+      "eyebrow1": "Nuevo en v2.0.2 · Fanfare Sounds",
+      "h2_1": "Una puerta curada para los cinco instrumentos internos.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Cambia de teclado o interfaz sin tocar una sola canción.",
+      "eyebrow3": "Efectos MIDI",
+      "h2_3": "Armonía de escala, disparo de acordes e importación Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Tus plugins",
+      "h2": "Carga los plugins que ya tienes, de forma segura.",
+      "lead": "El escaneo fuera de proceso con cuarentena protege tu show de plugins inestables."
+    },
+    "gallery": {
+      "eyebrow": "Galería",
+      "h2": "Cada pantalla pensada para escenarios oscuros.",
+      "lead": "Haz clic en una pestaña para explorar Fanfare y en cualquier imagen para ampliarla.",
+      "clickExpand": "CLIC PARA AMPLIAR",
+      "items": [
+        {
+          "tab": "Consola en vivo",
+          "caption": "Mezclador Studio con etiquetas, 4 retornos Aux, medidores FOH/IEM, escenas y grabador FOH."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Explora presets seleccionados de los cinco motores desde un único navegador."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Vista de rack de 4 partes con crossfade, vúmetros cálidos y 36 presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Edición en metal cepillado con mezclador de 4 partes, envolventes duales y EQ RTA POST de 3 bandas."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Diseño compacto estilo Quadra con pan por oscilador, LFO pulsante, Perform/Edit y EQ RTA POST."
+        },
+        {
+          "tab": "Biblioteca",
+          "caption": "Descargas en segundo plano con un clic para packs gratuitos seguros para uso comercial."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Asigna hasta 31 dispositivos MIDI a roles lógicos con monitor en vivo y enrutamiento de audio."
+        },
+        {
+          "tab": "DSP de canal",
+          "caption": "Puerta de ruido, EQ de 10 bandas con espectro RTA POST, compresor, delay, LushReverb, musette e IR."
+        },
+        {
+          "tab": "FX MIDI",
+          "caption": "Transposición, arpegiador, octavador, armonía de escala, acordes e importación .rpc."
+        },
+        {
+          "tab": "Gestor CC",
+          "caption": "Perfiles globales, inversión de tiradores B3 y Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Reproductor doble en RAM con nivelador automático, Auto-DJ y Beat-Sync."
+        },
+        {
+          "tab": "Pedalera",
+          "caption": "12 ranuras con NAM nativo, TONE3000, afinador y escenas A–D."
+        },
+        {
+          "tab": "Gestor Plugins",
+          "caption": "Carpetas VST3/VST2/CLAP/LV2/AU con búsqueda y cuarentena."
+        },
+        {
+          "tab": "HUD Tablet",
+          "caption": "Control táctil por Wi-Fi con espejo automático de partituras PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Descargar",
+      "h2Html": "Conecta tu teclado y <span style=\"color:var(--accent);\">toca esta noche.</span>",
+      "lead": "Gratis para siempre bajo GPL v3. Sin cuentas, sin suscripciones ni llaves USB.",
+      "btnGithub": "Descargar v2.0.2 (GitHub)",
+      "btnMsi": "Instalador Windows (.msi)",
+      "btnStore": "Microsoft Store (Firmado)",
+      "btnManual": "Manual de Supervivencia",
+      "meta": "DESCARGA GRATUITA · SIN CUENTA · VERSIÓN 2.0.2",
+      "communityEyebrow": "Comunidad y sugerencias",
+      "communityH3": "Construido junto a músicos en directo.",
+      "communityP": "¿Encontraste un fallo o tienes una idea? Usa Ayuda → Enviar sugerencia dentro de Fanfare o participa en GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Host en vivo gratuito y abierto para músicos reales.",
+      "colProduct": "Producto",
+      "colLearn": "Aprender",
+      "colCommunity": "Comunidad",
+      "noCloud": "Sin nube · Sin cuenta · Sin telemetría"
+    }
+  },
+  "fr": {
+    "_native": "Français",
+    "nav": {
+      "why": "Pourquoi Fanfare",
+      "instruments": "Instruments",
+      "listen": "Démos",
+      "stage": "Stage Setups",
+      "screenshots": "Captures",
+      "plugins": "Plugins",
+      "manual": "Manuel",
+      "genie": "Stage Genie",
+      "discuss": "Forum",
+      "download": "Télécharger"
+    },
+    "hero": {
+      "badge": "NOUVEAU · V2.0.2",
+      "pillText": "22 langues, refonte Hairspray & Quadra Edit, Stage Genie & EQ RTA DYN",
+      "titleHtml": "Un rig clavier de scène conçu comme une <span class=\"hl\">console.</span>",
+      "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de morceau sans coupure et cinq instruments intégrés prêts pour la scène.",
+      "ctaDownload": "Télécharger (v2.0.2)",
+      "ctaListen": "Écouter les sons intégrés",
+      "ctaManual": "Lire le manuel",
+      "note": "Exécutable autonome de moins de 20 Mo · Gratuit à vie · Sans compte"
+    },
+    "specs": [
+      {
+        "k": "Prix",
+        "v": "Gratuit à vie (GPL v3)"
+      },
+      {
+        "k": "Synthés intégrés",
+        "v": "5 instruments + 2 packs"
+      },
+      {
+        "k": "Formats plug-in",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Routage audio",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Langues",
+        "v": "23 UI + 17 manuels"
+      },
+      {
+        "k": "Empreinte",
+        "v": "~15 Mo autonome"
+      }
+    ],
+    "why": {
+      "eyebrow": "Pourquoi Fanfare",
+      "h2": "Pas de graphes de nœuds. Pas de spaghettis. Juste des tranches, bus et masters.",
+      "lead": "La plupart des hôtes affichent un câblage vide. Fanfare fonctionne comme une vraie console de scène pour musiciens en tournée.",
+      "cards": [
+        {
+          "tag": "01 · Architecture scène",
+          "h3": "Bus FOH et IEM indépendants.",
+          "p": "Faders master, vumètres et IEM Trim par piste (-inf à +6 dB) pour vos retours sans toucher à la façade."
+        },
+        {
+          "tag": "02 · Zéro coupure",
+          "h3": "Chargement atomique en arrière-plan.",
+          "p": "Les setlists préchargent le morceau suivant et basculent en moins d'une milliseconde."
+        },
+        {
+          "tag": "03 · Prêt à jouer",
+          "h3": "Cinq instruments intégrés sérieux.",
+          "p": "Navigateur unifié Fanfare Sounds pour Quadra, Doo-B B3, HotelBar EP, Hairspray et Poloshirt FM."
+        },
+        {
+          "tag": "04 · Liberté matérielle",
+          "h3": "Stage Setups & 78 cartes CC.",
+          "p": "Associez vos morceaux à des rôles logiques (@Main Keys, @Upper Keys) sur 31 appareils MIDI."
+        },
+        {
+          "tag": "05 · Survie sur scène",
+          "h3": "Reprise USB fiable en concert.",
+          "p": "Câble débranché ? Rebranchez et jouez. Panic coupe les notes bloquées et Rig Doctor répare les rigs."
+        },
+        {
+          "tag": "06 · Libre & ouvert",
+          "h3": "Sans abonnement, sans compte.",
+          "p": "Fichiers JSON lisibles avec sauvegardes automatiques et historique sous licence GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Instruments intégrés",
+      "h2": "Cinq instruments de scène avant même de charger un VST.",
+      "lead": "Entièrement natifs avec MIDI CC Learn et rappel instantané par morceau et snapshot.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ 4 parties · 36 presets",
+          "title": "Workstation Quadra 4 parties",
+          "desc": "Superposez, séparez et accordez 4 parties SF2/SFZ avec fondu enchaîné sans clic, châssis métal brossé et EQ RTA POST 3 bandes."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Orgue 91 roues & Dual Leslie",
+          "title": "Orgue Doo-B + Dual Leslie 122",
+          "desc": "Générateur tonewheel avec key-click, percussion, préampli lampe AO-28 et Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Rhodes Room 73 & Wurli 200A",
+          "title": "Piano électrique HotelBar",
+          "desc": "Modélisation physique Rhodes et Wurlitzer avec drive, trémolo, phaser, chorus, Leslie et 12 presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "Analogique 16 voix + Wavetable",
+          "title": "Polysynth Hairspray 16 voix",
+          "desc": "Refonte compacte assortie à Quadra avec pan par oscillateur, 20 banques wavetable, LFO pulsé, modes Perform/Edit et EQ RTA POST."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "FM 6-Op / 4-Op 32 voix",
+          "title": "Synthé Poloshirt FM",
+          "desc": "Cinq topologies FM (DX7, DX21/100, TX81Z, Dual) avec vues PLAY/EDIT et 558 presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Écouter",
+      "h2": "Douze démos. Zéro VST externe.",
+      "lead": "Chaque extrait a été enregistré en direct sur l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés."
+    },
+    "stage": {
+      "eyebrow1": "Nouveau dans v2.0.2 · Fanfare Sounds",
+      "h2_1": "Une porte d'entrée unique pour les cinq moteurs intégrés.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Changez de clavier ou d'interface sans modifier un seul morceau.",
+      "eyebrow3": "Effets MIDI",
+      "h2_3": "Harmonie de gamme, accords et import Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Vos plugins",
+      "h2": "Utilisez vos plugins existants en toute sécurité.",
+      "lead": "Le scan hors processus avec mise en quarantaine protège votre concert."
+    },
+    "gallery": {
+      "eyebrow": "Galerie",
+      "h2": "Chaque écran pensé pour les scènes sombres.",
+      "lead": "Cliquez sur un onglet pour explorer Fanfare et sur une image pour l'agrandir.",
+      "clickExpand": "CLIQUER POUR AGRANDIR",
+      "items": [
+        {
+          "tab": "Console live",
+          "caption": "Console Studio avec étiquettes, 4 retours Aux, vumètres FOH/IEM, snapshots et enregistreur."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Parcourez les sons des cinq moteurs dans un seul navigateur."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Vue rack 4 parties avec crossfade, vumètres rétroéclairés et 36 presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Édition métal brossé avec mixeur 4 parties, double enveloppe et EQ RTA POST 3 bandes."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Design compact style Quadra avec pan par oscillateur, LFO pulsé, Perform/Edit et EQ RTA POST."
+        },
+        {
+          "tab": "Banque de sons",
+          "caption": "Téléchargements en arrière-plan pour les packs gratuits libres de droits."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Associez jusqu'à 31 claviers/contrôleurs MIDI à des rôles logiques."
+        },
+        {
+          "tab": "DSP de tranche",
+          "caption": "Noise gate, EQ 10 bandes avec spectre RTA POST, compresseur, délai, LushReverb, musette et IR."
+        },
+        {
+          "tab": "FX MIDI",
+          "caption": "Transpose, arpégiateur, octaver, harmonie de gamme, accords et courbe de vélocité."
+        },
+        {
+          "tab": "Gestionnaire CC",
+          "caption": "Profils globaux, inversion tirettes B3 et Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Lecteur double platine en RAM avec Auto-Leveler, Auto-DJ et Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slots avec NAM natif, TONE3000, accordeur et scènes A–D."
+        },
+        {
+          "tab": "Gestionnaire Plugins",
+          "caption": "Dossiers VST3/VST2/CLAP/LV2/AU avec recherche et quarantaine."
+        },
+        {
+          "tab": "HUD Tablette",
+          "caption": "Contrôle tactile Wi-Fi avec affichage PDF automatique."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Télécharger",
+      "h2Html": "Branchez votre clavier et <span style=\"color:var(--accent);\">jouez ce soir.</span>",
+      "lead": "Gratuit à vie sous GPL v3. Sans compte, sans abonnement ni dongle.",
+      "btnGithub": "Télécharger v2.0.2 (GitHub)",
+      "btnMsi": "Installateur Windows (.msi)",
+      "btnStore": "Microsoft Store (Signé)",
+      "btnManual": "Manuel de survie",
+      "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.0.2",
+      "communityEyebrow": "Communauté & retours",
+      "communityH3": "Conçu avec des musiciens de scène.",
+      "communityP": "Une idée ou un souci ? Utilisez Aide → Envoyer un retour dans Fanfare ou GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Hôte de scène gratuit et open source pour musiciens.",
+      "colProduct": "Produit",
+      "colLearn": "Apprendre",
+      "colCommunity": "Communauté",
+      "noCloud": "Sans cloud · Sans compte · Sans télémétrie"
+    }
+  },
+  "it": {
+    "_native": "Italiano",
+    "nav": {
+      "why": "Perché Fanfare",
+      "instruments": "Strumenti",
+      "listen": "Demo",
+      "stage": "Stage Setups",
+      "screenshots": "Screenshot",
+      "plugins": "Plugin",
+      "manual": "Manuale",
+      "genie": "Stage Genie",
+      "discuss": "Discussioni",
+      "download": "Download"
+    },
+    "hero": {
+      "badge": "NUOVO · V2.0.2",
+      "pillText": "22 lingue, restyling Hairspray e Quadra Edit, Stage Genie e DYN RTA EQ",
+      "titleHtml": "Un rig per tastiere dal vivo costruito come un <span class=\"hl\">mixer.</span>",
+      "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito e open source per Windows e macOS. Bus FOH e IEM separati, cambi brano senza interruzioni e cinque strumenti nativi pronti per il palco.",
+      "ctaDownload": "Scarica gratis (v2.0.2)",
+      "ctaListen": "Ascolta i suoni interni",
+      "ctaManual": "Leggi il manuale",
+      "note": "Eseguibile autonomo sotto i 20 MB · Gratis per sempre · Nessun account"
+    },
+    "specs": [
+      {
+        "k": "Prezzo",
+        "v": "Gratis per sempre (GPL v3)"
+      },
+      {
+        "k": "Synth integrati",
+        "v": "5 strumenti + 2 pack"
+      },
+      {
+        "k": "Formati plug-in",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Routing audio",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Lingue",
+        "v": "23 UI + 17 manuali"
+      },
+      {
+        "k": "Peso",
+        "v": "~15 MB standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Perché Fanfare",
+      "h2": "Niente grafi a nodi. Niente grovigli. Solo canali, bus e master.",
+      "lead": "Fanfare funziona come un vero mixer da palco per musicisti professionisti, con controllo immediato su FOH, IEM e suoni.",
+      "cards": [
+        {
+          "tag": "01 · Architettura palco",
+          "h3": "Bus FOH e IEM indipendenti.",
+          "p": "Fader master separati, VU meter e IEM Trim per canale (-inf a +6 dB)."
+        },
+        {
+          "tag": "02 · Zero dropout",
+          "h3": "Caricamento atomico in background.",
+          "p": "Le scalette precaricano il brano successivo e commutano in meno di un millisecondo."
+        },
+        {
+          "tag": "03 · Pronto all'uso",
+          "h3": "Cinque strumenti nativi completi.",
+          "p": "Browser unificato Fanfare Sounds per Quadra, Doo-B B3, HotelBar EP, Hairspray e Poloshirt FM."
+        },
+        {
+          "tag": "04 · Libertà hardware",
+          "h3": "Stage Setups e 78 mappe CC.",
+          "p": "Collega i brani a ruoli logici (@Main Keys, @Upper Keys) fino a 31 dispositivi MIDI."
+        },
+        {
+          "tag": "05 · Sopravvivenza live",
+          "h3": "Recupero USB immediato.",
+          "p": "Cavo staccato? Ricollegalo e continua. Panic e Rig Doctor proteggono la serata."
+        },
+        {
+          "tag": "06 · Libero e aperto",
+          "h3": "Nessun abbonamento, nessun account.",
+          "p": "File JSON leggibili con backup automatici e cronologia versioni sotto GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Strumenti integrati",
+      "h2": "Cinque strumenti da palco ancora prima di caricare un VST.",
+      "lead": "Tutti nativi con MIDI CC Learn e richiamo istantaneo in brani e snapshot.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ 4 parti · 36 preset",
+          "title": "Workstation Quadra 4 parti",
+          "desc": "Sovrapponi, dividi e accorda fino a 4 parti SF2/SFZ con crossfade senza clic, telaio in metallo spazzolato ed EQ RTA POST a 3 bande."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Organo 91 ruote e Dual Leslie",
+          "title": "Organo Doo-B + Dual Leslie 122",
+          "desc": "Generatore tonewheel con key-click, percussioni, preamp valvolare AO-28 e Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Rhodes Room 73 e Wurli 200A",
+          "title": "Piano elettrico HotelBar",
+          "desc": "Modellazione fisica Rhodes e Wurlitzer con drive, tremolo, phaser, chorus, Leslie e 12 preset."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "Analogico 16 voci + Wavetable",
+          "title": "Polisintetizzatore Hairspray",
+          "desc": "Restyling compatto in stile Quadra con pan per oscillatore, 20 banchi wavetable, LFO pulsante, Perform/Edit ed EQ RTA POST."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "FM 6-Op / 4-Op a 32 voci",
+          "title": "Sintetizzatore Poloshirt FM",
+          "desc": "Cinque topologie FM (DX7, DX21/100, TX81Z, Dual) con modalità PLAY/EDIT e oltre 558 preset."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Ascolta",
+      "h2": "Dodici demo. Zero VST esterni.",
+      "lead": "Ogni clip è registrata dal vivo col registratore FOH WAV a 24 bit usando solo i cinque strumenti interni."
+    },
+    "stage": {
+      "eyebrow1": "Nuovo in v2.0.2 · Fanfare Sounds",
+      "h2_1": "Un'unica vetrina per tutti e cinque gli strumenti integrati.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Cambia tastiera o interfaccia senza toccare un solo brano.",
+      "eyebrow3": "Effetti MIDI",
+      "h2_3": "Armonia di scala, accordi e importazione Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "I tuoi plugin",
+      "h2": "Ospita i plugin che già possiedi in sicurezza.",
+      "lead": "Scansione esterna con quarantena anti-crash per proteggere lo show."
+    },
+    "gallery": {
+      "eyebrow": "Galleria",
+      "h2": "Ogni schermata progettata per palchi bui.",
+      "lead": "Seleziona una scheda per esplorare Fanfare e clicca sull'immagine per ingrandirla.",
+      "clickExpand": "CLICCA PER INGRANDIRE",
+      "items": [
+        {
+          "tab": "Console live",
+          "caption": "Mixer Studio con etichette, 4 ritorni Aux, VU meter FOH/IEM, snapshot e registratore."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Esplora i suoni di tutti e cinque i motori da un solo browser."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack 4 parti con crossfade, VU meter retroilluminati e 36 preset."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Vista in metallo spazzolato con mixer 4 parti, doppi inviluppi ed EQ RTA POST a 3 bande."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Design compatto stile Quadra con pan oscillatore, LFO pulsante, Perform/Edit ed EQ RTA POST."
+        },
+        {
+          "tab": "Libreria suoni",
+          "caption": "Download in background con un clic di sound pack gratuiti."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Fino a 31 controller MIDI assegnati a ruoli logici con monitor live."
+        },
+        {
+          "tab": "DSP canale",
+          "caption": "Noise gate, EQ 10 bande con spettro RTA POST, compressore, delay, LushReverb, musette e IR."
+        },
+        {
+          "tab": "FX MIDI",
+          "caption": "Transpose, arpeggiatore, octaver, armonia di scala, accordi e curva velocity."
+        },
+        {
+          "tab": "Gestore CC",
+          "caption": "Profili globali, inversione drawbar B3 e Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Doppio deck in RAM con Auto-Leveler, Auto-DJ e Beat-Sync."
+        },
+        {
+          "tab": "Pedaliera",
+          "caption": "12 slot con NAM nativo, TONE3000, accordatore e scene A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Cartelle VST3/VST2/CLAP/LV2/AU con ricerca e quarantena."
+        },
+        {
+          "tab": "HUD Tablet",
+          "caption": "Controllo touch Wi-Fi con mirroring automatico dei PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Download",
+      "h2Html": "Collega la tastiera e <span style=\"color:var(--accent);\">suona stasera.</span>",
+      "lead": "Gratis per sempre sotto GPL v3. Nessun account, nessun abbonamento.",
+      "btnGithub": "Scarica v2.0.2 (GitHub)",
+      "btnMsi": "Installer Windows (.msi)",
+      "btnStore": "Microsoft Store (Firmato)",
+      "btnManual": "Manuale da palco",
+      "meta": "DOWNLOAD GRATUITO · NESSUN ACCOUNT · VERSIONE 2.0.2",
+      "communityEyebrow": "Community e feedback",
+      "communityH3": "Costruito con musicisti dal vivo.",
+      "communityP": "Hai un'idea o un problema? Usa Aiuto → Invia feedback in Fanfare o GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Host live gratuito e open source per musicisti.",
+      "colProduct": "Prodotto",
+      "colLearn": "Impara",
+      "colCommunity": "Community",
+      "noCloud": "No cloud · No account · No telemetria"
+    }
+  },
+  "pt": {
+    "_native": "Português",
+    "nav": {
+      "why": "Por quê",
+      "instruments": "Instrumentos",
+      "listen": "Demos",
+      "stage": "Stage Setups",
+      "screenshots": "Capturas",
+      "plugins": "Plugins",
+      "manual": "Manual",
+      "genie": "Stage Genie",
+      "discuss": "Discussões",
+      "download": "Baixar"
+    },
+    "hero": {
+      "badge": "NOVO · V2.0.2",
+      "pillText": "22 idiomas, novo Hairspray e Quadra Edit, Stage Genie e EQ RTA DYN",
+      "titleHtml": "Um rig de teclado ao vivo feito como uma <span class=\"hl\">mesa.</span>",
+      "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito e de código aberto para Windows e macOS. Barramentos FOH e IEM independentes, troca de músicas sem cortes e cinco instrumentos integrados prontos para o palco.",
+      "ctaDownload": "Baixar grátis (v2.0.2)",
+      "ctaListen": "Ouvir sons integrados",
+      "ctaManual": "Ler manual",
+      "note": "Executável standalone abaixo de 20 MB · Grátis para sempre · Sem conta"
+    },
+    "specs": [
+      {
+        "k": "Preço",
+        "v": "Grátis para sempre (GPL v3)"
+      },
+      {
+        "k": "Sintes internos",
+        "v": "5 instrumentos + 2 packs"
+      },
+      {
+        "k": "Formatos plug-in",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Roteamento",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Idiomas",
+        "v": "23 UI + 17 manuais"
+      },
+      {
+        "k": "Tamanho",
+        "v": "~15 MB standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Por que Fanfare",
+      "h2": "Sem grafos de nós. Sem bagunça de cabos. Só canais, barramentos e masters.",
+      "lead": "Fanfare funciona como uma mesa real para músicos de palco, com acesso direto a FOH, IEM e seus timbres.",
+      "cards": [
+        {
+          "tag": "01 · Arquitetura de palco",
+          "h3": "Barramentos FOH e IEM separados.",
+          "p": "Faders master independentes, VU meters e IEM Trim por canal (-inf a +6 dB)."
+        },
+        {
+          "tag": "02 · Sem quedas",
+          "h3": "Carregamento atômico em segundo plano.",
+          "p": "Setlists pré-carregam a próxima música e trocam em menos de 1 ms."
+        },
+        {
+          "tag": "03 · Pronto para tocar",
+          "h3": "Cinco instrumentos internos completos.",
+          "p": "Navegador unificado Fanfare Sounds para Quadra, Doo-B B3, HotelBar EP, Hairspray e Poloshirt FM."
+        },
+        {
+          "tag": "04 · Liberdade de hardware",
+          "h3": "Stage Setups e 78 mapas CC.",
+          "p": "Vincule músicas a funções lógicas (@Main Keys, @Upper Keys) com até 31 dispositivos MIDI."
+        },
+        {
+          "tag": "05 · Sobrevivência ao vivo",
+          "h3": "Recuperação USB imediata.",
+          "p": "Cabo soltou? Reconecte e siga tocando. Panic e Rig Doctor garantem o show."
+        },
+        {
+          "tag": "06 · Livre e aberto",
+          "h3": "Sem assinaturas nem contas.",
+          "p": "Arquivos JSON legíveis com backups automáticos e histórico sob GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Instrumentos integrados",
+      "h2": "Cinco instrumentos de palco antes mesmo de abrir um VST.",
+      "lead": "Todos nativos com MIDI CC Learn e recall instantâneo em músicas e cenas.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ 4 partes · 36 presets",
+          "title": "Workstation Quadra 4 partes",
+          "desc": "Sobreponha, divida e afine 4 partes SF2/SFZ com crossfade sem cliques, metal escovado e EQ RTA POST de 3 bandas."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Órgão 91 rodas e Dual Leslie",
+          "title": "Órgão Doo-B + Dual Leslie 122",
+          "desc": "Gerador tonewheel com key-click, percussão, pré valvulado AO-28 e Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Rhodes Room 73 e Wurli 200A",
+          "title": "Piano elétrico HotelBar",
+          "desc": "Modelagem física Rhodes e Wurlitzer com drive, tremolo, phaser, chorus, Leslie e 12 presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "Analógico 16 vozes + Wavetable",
+          "title": "Polissintetizador Hairspray",
+          "desc": "Novo visual compacto estilo Quadra com pan por oscilador, 20 bancos wavetable, LFO pulsante, Perform/Edit e EQ RTA POST."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "FM 6-Op / 4-Op 32 vozes",
+          "title": "Sintetizador Poloshirt FM",
+          "desc": "Cinco topologias FM (DX7, DX21/100, TX81Z, Dual) com modos PLAY/EDIT e mais de 558 presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Ouça",
+      "h2": "Doze demos. Zero VSTs externos.",
+      "lead": "Gravado ao vivo no gravador FOH WAV 24 bits usando apenas os cinco instrumentos internos."
+    },
+    "stage": {
+      "eyebrow1": "Novo na v2.0.2 · Fanfare Sounds",
+      "h2_1": "Uma porta curada para todos os cinco instrumentos internos.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Troque de teclado ou interface sem mexer em nenhuma música.",
+      "eyebrow3": "Efeitos MIDI",
+      "h2_3": "Harmonia de escala, acordes e importação Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Seus plugins",
+      "h2": "Hospede os plugins que você já tem com segurança.",
+      "lead": "Escaneamento isolado com quarentena anti-crash protege seu show."
+    },
+    "gallery": {
+      "eyebrow": "Galeria",
+      "h2": "Cada tela pensada para palcos escuros.",
+      "lead": "Clique em uma aba para inspecionar e na imagem para ampliar.",
+      "clickExpand": "CLIQUE PARA AMPLIAR",
+      "items": [
+        {
+          "tab": "Console ao vivo",
+          "caption": "Mesa Studio com etiquetas, 4 retornos Aux, VU FOH/IEM, snapshots e gravador."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Navegue pelos timbres dos cinco motores em um só lugar."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack de 4 partes com crossfade, VU iluminado e 36 presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Edição em metal escovado com mixer 4 partes, envelopes duplos e EQ RTA POST de 3 bandas."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Visual compacto estilo Quadra com pan por oscilador, LFO pulsante, Perform/Edit e EQ RTA POST."
+        },
+        {
+          "tab": "Biblioteca",
+          "caption": "Downloads em segundo plano para pacotes gratuitos."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Até 31 controladores MIDI em funções lógicas com monitor ao vivo."
+        },
+        {
+          "tab": "DSP de canal",
+          "caption": "Noise gate, EQ 10 bandas com espectro RTA POST, compressor, delay, LushReverb, musette e IR."
+        },
+        {
+          "tab": "FX MIDI",
+          "caption": "Transpose, arpejador, octaver, harmonia de escala, acordes e curva de velocidade."
+        },
+        {
+          "tab": "Gestor CC",
+          "caption": "Perfis globais, inversão de drawbars B3 e Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Player duplo em RAM com Auto-Leveler, Auto-DJ e Beat-Sync."
+        },
+        {
+          "tab": "Pedaleira",
+          "caption": "12 slots com NAM nativo, TONE3000, afinador e cenas A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Pastas VST3/VST2/CLAP/LV2/AU com busca e quarentena."
+        },
+        {
+          "tab": "HUD Tablet",
+          "caption": "Controle touch via Wi-Fi com espelhamento automático de PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Download",
+      "h2Html": "Conecte seu teclado e <span style=\"color:var(--accent);\">toque hoje à noite.</span>",
+      "lead": "Grátis para sempre sob GPL v3. Sem contas, sem assinaturas.",
+      "btnGithub": "Baixar v2.0.2 (GitHub)",
+      "btnMsi": "Instalador Windows (.msi)",
+      "btnStore": "Microsoft Store (Assinado)",
+      "btnManual": "Manual de Palco",
+      "meta": "DOWNLOAD GRATUITO · SEM CONTA · VERSÃO 2.0.2",
+      "communityEyebrow": "Comunidade e feedback",
+      "communityH3": "Feito com músicos de palco.",
+      "communityP": "Achou um bug ou tem uma ideia? Use Ajuda → Enviar feedback no Fanfare ou GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Host ao vivo gratuito e aberto para músicos.",
+      "colProduct": "Produto",
+      "colLearn": "Aprender",
+      "colCommunity": "Comunidade",
+      "noCloud": "Sem nuvem · Sem conta · Sem telemetria"
+    }
+  },
+  "nl": {
+    "_native": "Nederlands",
+    "nav": {
+      "why": "Waarom Fanfare",
+      "instruments": "Instrumenten",
+      "listen": "Demo's",
+      "stage": "Stage Setups",
+      "screenshots": "Screenshots",
+      "plugins": "Plugins",
+      "manual": "Handleiding",
+      "genie": "Stage Genie",
+      "discuss": "Discussies",
+      "download": "Download"
+    },
+    "hero": {
+      "badge": "NIEUW · V2.0.2",
+      "pillText": "22 talen, Hairspray & Quadra Edit herontwerp, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Een live keyboard-rig gebouwd als een <span class=\"hl\">mengpaneel.</span>",
+      "sub": "Gratis, open-source VST3 / VST2 / CLAP / LV2 / AU host voor Windows en macOS. Aparte FOH- en IEM-bussen, naadloos wisselen van nummers en vijf ingebouwde podiuminstrumenten.",
+      "ctaDownload": "Gratis downloaden (v2.0.2)",
+      "ctaListen": "Beluister ingebouwde sounds",
+      "ctaManual": "Lees handleiding",
+      "note": "Minder dan 20 MB standalone · Altijd gratis · Geen account nodig"
+    },
+    "specs": [
+      {
+        "k": "Prijs",
+        "v": "Altijd gratis (GPL v3)"
+      },
+      {
+        "k": "Ingebouwde synths",
+        "v": "5 instrumenten + 2 packs"
+      },
+      {
+        "k": "Plug-in formaten",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Audio routing",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Talen",
+        "v": "23 UI + 17 handleidingen"
+      },
+      {
+        "k": "Grootte",
+        "v": "~15 MB standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Waarom Fanfare",
+      "h2": "Geen node-graphs. Geen kabelspaghetti. Gewoon strips, bussen en masters.",
+      "lead": "Fanfare werkt als een echt mengpaneel voor live muzikanten, met directe toegang tot FOH, IEM en je sounds.",
+      "cards": [
+        {
+          "tag": "01 · Podiumarchitectuur",
+          "h3": "Onafhankelijke FOH- en IEM-bussen.",
+          "p": "Eigen masterfaders, VU-meters en IEM Trim per strip (-inf tot +6 dB) zonder de zaalmix te raken."
+        },
+        {
+          "tag": "02 · Zonder haperingen",
+          "h3": "Atomair voorladen op de achtergrond.",
+          "p": "Setlists laden het volgende nummer voor en schakelen binnen een milliseconde."
+        },
+        {
+          "tag": "03 · Direct speelbaar",
+          "h3": "Vijf serieuze ingebouwde instrumenten.",
+          "p": "Fanfare Sounds browser voor Quadra, Doo-B B3, HotelBar EP, Hairspray en Poloshirt FM."
+        },
+        {
+          "tag": "04 · Hardware vrijheid",
+          "h3": "Stage Setups & 78 CC-mappen.",
+          "p": "Koppel nummers aan logische rollen (@Main Keys, @Upper Keys) met maximaal 31 MIDI-apparaten."
+        },
+        {
+          "tag": "05 · Podiumzeker",
+          "h3": "Snelle USB-herstel tijdens de gig.",
+          "p": "Kabel eruit? Plug terug en speel door. Panic en Rig Doctor redden de avond."
+        },
+        {
+          "tag": "06 · Vrij & open",
+          "h3": "Geen abonnementen, geen accounts.",
+          "p": "Leesbare JSON-bestanden met automatische back-ups en versiehistorie onder GPL v3."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Ingebouwde instrumenten",
+      "h2": "Vijf podiuminstrumenten nog voordat je één VST laadt.",
+      "lead": "Allemaal native met MIDI CC Learn en directe recall per song en snapshot.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-part SF2/SFZ rack · 36 presets",
+          "title": "Quadra 4-part Workstation",
+          "desc": "Layer, split en stem 4 SF2/SFZ-parts tegelijk met klikvrije crossfade, geborsteld metaal en versleepbare 3-bands RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-tonewheel orgel & Dual Leslie",
+          "title": "Doo-B orgel + Dual Leslie 122",
+          "desc": "Authentieke tonewheel-generator met key-click, percussie, AO-28 buizenvoorversterker en Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & Room 200A Wurli",
+          "title": "HotelBar E-Piano",
+          "desc": "Fysiek gemodelleerde Rhodes en Wurlitzer met drive, tremolo, phaser, chorus, Leslie en 12 presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-stems analoog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Compact Quadra-ontwerp met oscillator-pan, 20 wavetable-banken, pulserende LFO, Perform/Edit en RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-stems 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Vijf FM-topologieën (DX7, DX21/100, TX81Z, Dual) met PLAY/EDIT en 558+ presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Luister",
+      "h2": "Twaalf demo's. Nul externe VST's.",
+      "lead": "Live opgenomen met Fanfare's 24-bits FOH WAV-recorder met alleen de vijf ingebouwde instrumenten."
+    },
+    "stage": {
+      "eyebrow1": "Nieuw in v2.0.2 · Fanfare Sounds",
+      "h2_1": "Eén gecureerde ingang voor alle vijf ingebouwde instrumenten.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Wissel keyboards of interfaces zonder één nummer aan te passen.",
+      "eyebrow3": "MIDI-effecten",
+      "h2_3": "Toonladderharmonie, akkoordtrigger en Ripchord .rpc-import."
+    },
+    "plugins": {
+      "eyebrow": "Eigen plug-ins",
+      "h2": "Host je bestaande plug-ins veilig.",
+      "lead": "Out-of-process scanning met crash-quarantaine beschermt je show."
+    },
+    "gallery": {
+      "eyebrow": "Galerij",
+      "h2": "Elk scherm ontworpen voor donkere podia.",
+      "lead": "Klik op een tab om Fanfare te bekijken en op een afbeelding om te vergroten.",
+      "clickExpand": "KLIK OM TE VERGROTEN",
+      "items": [
+        {
+          "tab": "Live console",
+          "caption": "Studio mengpaneel met labels, 4 Aux-returns, FOH/IEM VU-meters, snapshots en recorder."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Blader door sounds van alle vijf engines in één browser."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4-part rack met crossfade, verlichte VU-meters en 36 presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Geborsteld metaal edit-scherm met 4-part mixer, dubbele envelopes en 3-bands RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Compact Quadra-ontwerp met oscillator-pan, pulserende LFO, Perform/Edit en RTA POST EQ."
+        },
+        {
+          "tab": "Sound Library",
+          "caption": "Achtergronddownloads met één klik voor gratis sound packs."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Tot 31 MIDI-apparaten op logische rollen met live monitor."
+        },
+        {
+          "tab": "Channel Strip DSP",
+          "caption": "Noise gate, 10-bands EQ met live RTA POST, compressor, delay, LushReverb, musette en IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggiator, octaver, harmonie, akkoordtrigger en velocity-curve."
+        },
+        {
+          "tab": "CC-manager",
+          "caption": "Globale profielen, B3 drawbar-inversie en Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Dubbel deck in RAM met Auto-Leveler, Auto-DJ en Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slots met native NAM, TONE3000, tuner en scenes A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "VST3/VST2/CLAP/LV2/AU-mappen met zoeken en quarantaine."
+        },
+        {
+          "tab": "Tablet Stage HUD",
+          "caption": "Touch-bediening via Wi-Fi met automatische PDF-spiegeling."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Download",
+      "h2Html": "Sluit je board aan en <span style=\"color:var(--accent);\">speel vanavond.</span>",
+      "lead": "Altijd gratis onder GPL v3. Geen accounts, geen abonnementen.",
+      "btnGithub": "Download v2.0.2 (GitHub)",
+      "btnMsi": "Windows Installer (.msi)",
+      "btnStore": "Microsoft Store (Gesigneerd)",
+      "btnManual": "Stage Survival Manual",
+      "meta": "GRATIS DOWNLOAD · GEEN ACCOUNT · VERSIE 2.0.2",
+      "communityEyebrow": "Community & feedback",
+      "communityH3": "Gebouwd met live muzikanten.",
+      "communityP": "Een bug of idee? Gebruik Help → Feedback sturen in Fanfare of GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Gratis open-source live host voor werkende muzikanten.",
+      "colProduct": "Product",
+      "colLearn": "Leren",
+      "colCommunity": "Community",
+      "noCloud": "Geen cloud · Geen account · Geen telemetrie"
+    }
+  },
+  "pl": {
+    "_native": "Polski",
+    "nav": {
+      "why": "Dlaczego",
+      "instruments": "Instrumenty",
+      "listen": "Dema",
+      "stage": "Stage Setups",
+      "screenshots": "Zrzuty",
+      "plugins": "Wtyczki",
+      "manual": "Instrukcja",
+      "genie": "Stage Genie",
+      "discuss": "Forum",
+      "download": "Pobierz"
+    },
+    "hero": {
+      "badge": "NOWOŚĆ · V2.0.2",
+      "pillText": "22 języki, nowy Hairspray i Quadra Edit, Stage Genie i DYN RTA EQ",
+      "titleHtml": "Rig klawiszowy zbudowany jak <span class=\"hl\">mikser.</span>",
+      "sub": "Darmowy host open-source VST3 / VST2 / CLAP / LV2 / AU dla Windows i macOS. Niezależne szyny FOH i IEM, płynna zmiana utworów i pięć wbudowanych instrumentów scenicznych.",
+      "ctaDownload": "Pobierz za darmo (v2.0.2)",
+      "ctaListen": "Posłuchaj brzmień",
+      "ctaManual": "Czytaj instrukcję",
+      "note": "Poniżej 20 MB · Zawsze za darmo · Bez konta"
+    },
+    "specs": [
+      {
+        "k": "Cena",
+        "v": "Za darmo na zawsze (GPL v3)"
+      },
+      {
+        "k": "Wbudowane synty",
+        "v": "5 instrumentów + 2 paczki"
+      },
+      {
+        "k": "Formaty",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Routing",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Języki",
+        "v": "23 UI + 17 instrukcji"
+      },
+      {
+        "k": "Rozmiar",
+        "v": "~15 MB standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Dlaczego Fanfare",
+      "h2": "Bez grafów węzłowych. Bez plątaniny kabli. Tylko kanały, szyny i sumy.",
+      "lead": "Fanfare działa jak prawdziwy mikser estradowy z bezpośrednim dostępem do FOH, IEM i brzmień.",
+      "cards": [
+        {
+          "tag": "01 · Architektura sceny",
+          "h3": "Niezależne szyny FOH i IEM.",
+          "p": "Osobne suwaki master, mierniki VU i IEM Trim na kanał (-inf do +6 dB)."
+        },
+        {
+          "tag": "02 · Zero przerw",
+          "h3": "Atomowe ładowanie w tle.",
+          "p": "Setlisty wstępnie ładują kolejny utwór i przełączają go w mniej niż milisekundę."
+        },
+        {
+          "tag": "03 · Gotowy do gry",
+          "h3": "Pięć wbudowanych instrumentów.",
+          "p": "Przeglądarka Fanfare Sounds dla Quadra, Doo-B B3, HotelBar EP, Hairspray i Poloshirt FM."
+        },
+        {
+          "tag": "04 · Swoboda sprzętu",
+          "h3": "Stage Setups i 78 map CC.",
+          "p": "Przypisz utwory do ról logicznych (@Main Keys, @Upper Keys) do 31 urządzeń MIDI."
+        },
+        {
+          "tag": "05 · Pewność na scenie",
+          "h3": "Szybkie odzyskiwanie USB.",
+          "p": "Wypięty kabel? Podepnij i graj. Panic i Rig Doctor chronią koncert."
+        },
+        {
+          "tag": "06 · Wolny i otwarty",
+          "h3": "Bez subskrypcji i kont.",
+          "p": "Czytelne pliki JSON z kopiami zapasowymi i historią wersji (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Wbudowane instrumenty",
+      "h2": "Pięć instrumentów scenicznych jeszcze przed załadowaniem VST.",
+      "lead": "Wszystkie działają natywnie z MIDI CC Learn i natychmiastowym przywołaniem.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ 4 partie · 36 presetów",
+          "title": "Workstation Quadra 4 partie",
+          "desc": "Łącz, dziel i strój 4 partie SF2/SFZ z płynnym przejściem, szczotkowanym metalem i 3-pasmowym EQ RTA POST."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Organy 91 kół i Dual Leslie",
+          "title": "Organy Doo-B + Dual Leslie 122",
+          "desc": "Generator tonewheel z klikiem, perkusją, preampem AO-28 i Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes i 200A Wurli",
+          "title": "Pianino elektryczne HotelBar",
+          "desc": "Modelowanie fizyczne Rhodes i Wurlitzer z drive, tremolo, phaserem, chorusem, Leslie i 12 presetami."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 głosów analog + wavetable",
+          "title": "Polisyntezator Hairspray",
+          "desc": "Kompaktowy wygląd Quadra z panoramą oscylatorów, 20 bankami wavetable, żywym LFO, Perform/Edit i EQ RTA POST."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 głosy 6-Op / 4-Op FM",
+          "title": "Syntezator Poloshirt FM",
+          "desc": "Pięć topologii FM (DX7, DX21/100, TX81Z, Dual) z trybami PLAY/EDIT i ponad 558 presetami."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Posłuchaj",
+      "h2": "Dwanaście dem. Zero zewnętrznych VST.",
+      "lead": "Nagrane na żywo przez wbudowany rejestrator FOH WAV 24-bit wyłącznie na pięciu instrumentach Fanfare."
+    },
+    "stage": {
+      "eyebrow1": "Nowość v2.0.2 · Fanfare Sounds",
+      "h2_1": "Jedna przeglądarka dla wszystkich pięciu instrumentów.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Zmieniaj klawiatury i interfejsy bez edycji utworów.",
+      "eyebrow3": "Efekty MIDI",
+      "h2_3": "Harmonia skali, akordy i import Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Twoje wtyczki",
+      "h2": "Bezpiecznie uruchamiaj własne wtyczki.",
+      "lead": "Skanowanie w osobnym procesie z kwarantanną chroni Twój koncert."
+    },
+    "gallery": {
+      "eyebrow": "Galeria",
+      "h2": "Każdy ekran stworzony pod ciemną scenę.",
+      "lead": "Wybierz zakładkę lub kliknij obraz, aby go powiększyć.",
+      "clickExpand": "KLIKNIJ, ABY POWIĘKSZYĆ",
+      "items": [
+        {
+          "tab": "Konsola live",
+          "caption": "Mikser Studio z opisami, 4 powrotami Aux, VU FOH/IEM, scenami i rejestratorem."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Przeglądaj wybrane brzmienia wszystkich pięciu silników."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack 4-częściowy z crossfade, podświetlanymi VU i 36 presetami."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Szczotkowany metal z mikserem 4 partii, podwójnymi obwiedniami i 3-pasmowym EQ RTA POST."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Kompaktowy styl Quadra z panoramą oscylatorów, żywym LFO, Perform/Edit i EQ RTA POST."
+        },
+        {
+          "tab": "Biblioteka",
+          "caption": "Pobieranie darmowych paczek brzmień jednym kliknięciem."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Do 31 urządzeń MIDI w rolach logicznych z monitorem na żywo."
+        },
+        {
+          "tab": "DSP kanału",
+          "caption": "Bramka szumów, 10-pasmowy EQ z RTA POST, kompresor, delay, LushReverb, musette i IR."
+        },
+        {
+          "tab": "FX MIDI",
+          "caption": "Transpozycja, arpeggiator, oktawer, harmonia skali, akordy i krzywa velocity."
+        },
+        {
+          "tab": "Menedżer CC",
+          "caption": "Globalne profile, odwrócenie drawbarów B3 i Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Podwójny deck w RAM z Auto-Levelerem, Auto-DJ i Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slotów z natywnym NAM, TONE3000, tunerem i scenami A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Foldery VST3/VST2/CLAP/LV2/AU z wyszukiwarką i kwarantanną."
+        },
+        {
+          "tab": "HUD Tablet",
+          "caption": "Dotykowe sterowanie Wi-Fi z automatycznym podglądem PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Pobierz",
+      "h2Html": "Podepnij klawiaturę i <span style=\"color:var(--accent);\">graj dziś wieczorem.</span>",
+      "lead": "Zawsze za darmo na licencji GPL v3. Bez kont i subskrypcji.",
+      "btnGithub": "Pobierz v2.0.2 (GitHub)",
+      "btnMsi": "Instalator Windows (.msi)",
+      "btnStore": "Microsoft Store (Podpisany)",
+      "btnManual": "Instrukcja sceniczna",
+      "meta": "DARMOWE POBIERANIE · BEZ KONTA · WERSJA 2.0.2",
+      "communityEyebrow": "Społeczność i uwagi",
+      "communityH3": "Tworzone z muzykami koncertowymi.",
+      "communityP": "Znalazłeś błąd lub masz pomysł? Użyj Pomoc → Wyślij opinię w Fanfare lub GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Darmowy host sceniczny open-source dla muzyków.",
+      "colProduct": "Produkt",
+      "colLearn": "Nauka",
+      "colCommunity": "Społeczność",
+      "noCloud": "Bez chmury · Bez konta · Bez telemetrii"
+    }
+  },
+  "hu": {
+    "_native": "Magyar",
+    "nav": {
+      "why": "Miért",
+      "instruments": "Hangszerek",
+      "listen": "Demók",
+      "stage": "Stage Setups",
+      "screenshots": "Képek",
+      "plugins": "Bővítmények",
+      "manual": "Kézikönyv",
+      "genie": "Stage Genie",
+      "discuss": "Fórum",
+      "download": "Letöltés"
+    },
+    "hero": {
+      "badge": "ÚJ · V2.0.2",
+      "pillText": "22 nyelv, új Hairspray és Quadra Edit, Stage Genie és DYN RTA EQ",
+      "titleHtml": "Élő billentyűs rig, mint egy valódi <span class=\"hl\">keverő.</span>",
+      "sub": "Ingyenes, nyílt forráskódú VST3 / VST2 / CLAP / LV2 / AU hoszt Windowsra és macOS-re. Külön FOH és IEM buszok, szaggatásmentes dalváltás és öt beépített színpadi hangszer.",
+      "ctaDownload": "Ingyenes letöltés (v2.0.2)",
+      "ctaListen": "Beépített hangok",
+      "ctaManual": "Kézikönyv",
+      "note": "20 MB alatt · Örökre ingyenes · Fiók nélkül"
+    },
+    "specs": [
+      {
+        "k": "Ár",
+        "v": "Örökre ingyenes (GPL v3)"
+      },
+      {
+        "k": "Beépített szintik",
+        "v": "5 hangszer + 2 csomag"
+      },
+      {
+        "k": "Formátumok",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Útvonalak",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Nyelvek",
+        "v": "23 UI + 17 kézikönyv"
+      },
+      {
+        "k": "Méret",
+        "v": "~15 MB önálló"
+      }
+    ],
+    "why": {
+      "eyebrow": "Miért a Fanfare",
+      "h2": "Nincs csomópont-gráf. Nincs kábelkáosz. Csak sávok, buszok és masterek.",
+      "lead": "A Fanfare egy igazi színpadi keverőként működik élő zenészek számára.",
+      "cards": [
+        {
+          "tag": "01 · Színpadi felépítés",
+          "h3": "Külön FOH és IEM buszok.",
+          "p": "Önálló master tolók, VU-mérők és csatornánkénti IEM Trim (-inf – +6 dB)."
+        },
+        {
+          "tag": "02 · Kihagyás nélkül",
+          "h3": "Atomi háttérbetöltés.",
+          "p": "A setlist előtölti a következő dalt és 1 ms alatt vált."
+        },
+        {
+          "tag": "03 · Azonnal használható",
+          "h3": "Öt komoly beépített hangszer.",
+          "p": "Egységes Fanfare Sounds böngésző a Quadra, Doo-B B3, HotelBar EP, Hairspray és Poloshirt FM hangokhoz."
+        },
+        {
+          "tag": "04 · Hardverszabadság",
+          "h3": "Stage Setups és 78 CC-térkép.",
+          "p": "Logikai szerepek (@Main Keys, @Upper Keys) akár 31 MIDI eszközhöz."
+        },
+        {
+          "tag": "05 · Színpadi biztonság",
+          "h3": "Azonnali USB-helyreállítás.",
+          "p": "Kihúzódott kábel? Dugd vissza és játssz tovább. Panic és Rig Doctor segít."
+        },
+        {
+          "tag": "06 · Szabad és nyílt",
+          "h3": "Nincs előfizetés, nincs fiók.",
+          "p": "Olvasható JSON fájlok automatikus mentéssel és verziótörténettel (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Beépített hangszerek",
+      "h2": "Öt színpadi hangszer még egyetlen VST betöltése előtt.",
+      "lead": "Minden hangszer natív MIDI CC Learn és azonnali preset-visszahívással működik.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4 részes SF2/SFZ rack · 36 preset",
+          "title": "Quadra 4 részes Workstation",
+          "desc": "Rétegezz és hangolj 4 SF2/SFZ részt kattanásmentes átmenettel, szálcsiszolt fém kinézettel és 3 sávos RTA POST EQ-val."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-tonewheel orgona és Dual Leslie",
+          "title": "Doo-B orgona + Dual Leslie 122",
+          "desc": "Tonewheel generátor key-clickkel, ütős hanggal, AO-28 előerősítővel és Dual Leslie 122/147/760-nal."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes és 200A Wurli",
+          "title": "HotelBar elektromos zongora",
+          "desc": "Fizikai modellezésű Rhodes és Wurlitzer drive-val, tremolóval, phaserrel, chorusszal és 12 presettel."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 hangos analóg + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Kompakt Quadra-stílusú dizájn oszcillátor-pannel, 20 wavetable bankkal, pulzáló LFO-val, Perform/Edit móddal és RTA POST EQ-val."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 hangos 6-Op / 4-Op FM",
+          "title": "Poloshirt FM szintetizátor",
+          "desc": "Öt FM-topológia (DX7, DX21/100, TX81Z, Dual) PLAY/EDIT nézettel és 558+ presettel."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Hallgasd meg",
+      "h2": "Tizenkét demó. Nulla külső VST.",
+      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag a öt beépített hangszerrel."
+    },
+    "stage": {
+      "eyebrow1": "Új a v2.0.2-ben · Fanfare Sounds",
+      "h2_1": "Egy közös böngésző mind az öt beépített hangszerhez.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Cserélj billentyűzetet vagy hangkártyát a dalok módosítása nélkül.",
+      "eyebrow3": "MIDI-effektek",
+      "h2_3": "Skálaharmónia, akkordindítás és Ripchord .rpc import."
+    },
+    "plugins": {
+      "eyebrow": "Saját bővítmények",
+      "h2": "Futtasd a meglévő pluginjeidet biztonságosan.",
+      "lead": "Külön folyamatban végzett szkennelés és karantén védi a koncertet."
+    },
+    "gallery": {
+      "eyebrow": "Galéria",
+      "h2": "Minden nézet sötét színpadokra tervezve.",
+      "lead": "Válassz fület vagy kattints a képre a nagyításhoz.",
+      "clickExpand": "KATTINTS A NAGYÍTÁSHOZ",
+      "items": [
+        {
+          "tab": "Élő konzol",
+          "caption": "Studio keverő címkékkel, 4 Aux returnnel, FOH/IEM VU-val, snapshotokkal és felvevővel."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Mind az öt beépített hangszer válogatott hangjai egy helyen."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4 részes rack crossfade-del, háttérvilágítású VU-val és 36 presettel."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Szálcsiszolt fém szerkesztő 4 részes keverővel, kettős burkológörbével és RTA POST EQ-val."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Kompakt Quadra dizájn oszcillátor-pannel, pulzáló LFO-val, Perform/Edit móddal és RTA POST EQ-val."
+        },
+        {
+          "tab": "Hangtár",
+          "caption": "Egykattintásos háttérletöltés ingyenes hangcsomagokhoz."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Akár 31 MIDI eszköz logikai szerepekhez rendelve élő monitorral."
+        },
+        {
+          "tab": "Csatorna DSP",
+          "caption": "Zajzár, 10 sávos EQ élő RTA POST-tal, kompresszor, delay, LushReverb, musette és IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transzponálás, arpeggiator, oktáver, skálaharmónia, akkordok és velocity-görbe."
+        },
+        {
+          "tab": "CC-kezelő",
+          "caption": "Globális profilok, B3 drawbar inverzió és Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Kétdeckes RAM-lejátszó Auto-Levelerrel, Auto-DJ-vel és Beat-Synccel."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slot natív NAM-mel, TONE3000-rel, hangolóval és A–D jelenetekkel."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "VST3/VST2/CLAP/LV2/AU mappák kereséssel és karanténnal."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Wi-Fi érintőképernyős vezérlő automatikus PDF-kottamegjelenítéssel."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Letöltés",
+      "h2Html": "Dugj be egy billentyűzetet és <span style=\"color:var(--accent);\">játssz ma este.</span>",
+      "lead": "Örökre ingyenes GPL v3 alatt. Nincs fiók, nincs előfizetés.",
+      "btnGithub": "v2.0.2 letöltése (GitHub)",
+      "btnMsi": "Windows telepítő (.msi)",
+      "btnStore": "Microsoft Store (Aláírt)",
+      "btnManual": "Színpadi kézikönyv",
+      "meta": "INGYENES LETÖLTÉS · FIÓK NÉLKÜL · 2.0.2-ES VERZIÓ",
+      "communityEyebrow": "Közösség és visszajelzés",
+      "communityH3": "Élő zenészekkel együtt fejlesztve.",
+      "communityP": "Hibát találtál vagy ötleted van? Használd a Súgó → Visszajelzés küldése menüt vagy a GitHub Discussions-t."
+    },
+    "footer": {
+      "tagline": "Ingyenes nyílt forráskódú élő hoszt zenészeknek.",
+      "colProduct": "Termék",
+      "colLearn": "Tanulás",
+      "colCommunity": "Közösség",
+      "noCloud": "Nincs felhő · Nincs fiók · Nincs telemetria"
+    }
+  },
+  "tr": {
+    "_native": "Türkçe",
+    "nav": {
+      "why": "Neden",
+      "instruments": "Enstrümanlar",
+      "listen": "Demolar",
+      "stage": "Stage Setups",
+      "screenshots": "Ekranlar",
+      "plugins": "Eklentiler",
+      "manual": "Kılavuz",
+      "genie": "Stage Genie",
+      "discuss": "Tartışma",
+      "download": "İndir"
+    },
+    "hero": {
+      "badge": "YENİ · V2.0.2",
+      "pillText": "22 dil, yeni Hairspray & Quadra Edit, Stage Genie ve DYN RTA EQ",
+      "titleHtml": "Gerçek bir <span class=\"hl\">mikser</span> gibi tasarlanmış canlı klavye sistemi.",
+      "sub": "Windows ve macOS için ücretsiz, açık kaynaklı VST3 / VST2 / CLAP / LV2 / AU ana uygulaması. Ayrı FOH ve IEM veriyolları, kesintisiz şarkı geçişi ve sahneye hazır beş yerleşik enstrüman.",
+      "ctaDownload": "Ücretsiz indir (v2.0.2)",
+      "ctaListen": "Dahili sesleri dinle",
+      "ctaManual": "Kılavuzu oku",
+      "note": "20 MB altı bağımsız uygulama · Sonsuza dek ücretsiz · Hesap gerekmez"
+    },
+    "specs": [
+      {
+        "k": "Fiyat",
+        "v": "Sonsuza dek ücretsiz (GPL v3)"
+      },
+      {
+        "k": "Dahili sentler",
+        "v": "5 enstrüman + 2 paket"
+      },
+      {
+        "k": "Eklenti biçimleri",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Ses yönlendirme",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Diller",
+        "v": "23 arayüz + 17 kılavuz"
+      },
+      {
+        "k": "Boyut",
+        "v": "~15 MB taşınabilir"
+      }
+    ],
+    "why": {
+      "eyebrow": "Neden Fanfare",
+      "h2": "Düğüm grafikleri yok. Kablo karmaşası yok. Sadece kanallar, veriyolları ve master.",
+      "lead": "Fanfare çalışan müzisyenler için gerçek bir sahne mikseri gibi çalışır.",
+      "cards": [
+        {
+          "tag": "01 · Sahne Mimarisi",
+          "h3": "Bağımsız FOH ve IEM veriyolları.",
+          "p": "Ayrı master faderlar, VU metreler ve kanal başına IEM Trim (-inf ile +6 dB)."
+        },
+        {
+          "tag": "02 · Kesintisiz Geçiş",
+          "h3": "Arka planda atomik yükleme.",
+          "p": "Setlistler sonraki şarkıyı önceden yükler ve bir milisaniyenin altında değiştirir."
+        },
+        {
+          "tag": "03 · Çalmaya Hazır",
+          "h3": "Beş güçlü yerleşik enstrüman.",
+          "p": "Quadra, Doo-B B3, HotelBar EP, Hairspray ve Poloshirt FM için tek Fanfare Sounds tarayıcısı."
+        },
+        {
+          "tag": "04 · Donanım Özgürlüğü",
+          "h3": "Stage Setups ve 78 CC haritası.",
+          "p": "31 MIDI cihazına kadar mantıksal rollerle (@Main Keys, @Upper Keys) çalışın."
+        },
+        {
+          "tag": "05 · Sahne Dayanıklılığı",
+          "h3": "Anında USB kurtarma.",
+          "p": "Kablo mu çıktı? Geri takın ve çalmaya devam edin. Panic ve Rig Doctor yanınızda."
+        },
+        {
+          "tag": "06 · Özgür ve Açık",
+          "h3": "Abonelik yok, hesap yok.",
+          "p": "Otomatik yedekli ve sürüm geçmişli okunabilir JSON dosyaları (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Dahili Enstrümanlar",
+      "h2": "Tek bir VST yüklemeden önce hazır beş sahne enstrümanı.",
+      "lead": "Tümü MIDI CC Learn ve anlık şarkı/snapshot geri çağırma desteğiyle yerel çalışır.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4 parçalı SF2/SFZ rack · 36 preset",
+          "title": "Quadra 4 Parçalı Workstation",
+          "desc": "Tıklamasız geçiş, fırçalanmış metal arayüz ve sürüklenebilir 3 bant RTA POST EQ ile 4 SF2/SFZ parça katmanlayın."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-tonewheel org ve Dual Leslie",
+          "title": "Doo-B Org + Dual Leslie 122",
+          "desc": "Key-click, perküsyon, AO-28 tüp preamp ve Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes ve 200A Wurli",
+          "title": "HotelBar Elektrik Piyano",
+          "desc": "Drive, tremolo, phaser, chorus, Leslie ve 12 preset ile fiziksel modelleme Rhodes & Wurlitzer."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 ses analog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Osilatör pan, 20 wavetable bankası, canlı LFO, Perform/Edit modları ve RTA POST EQ ile kompakt Quadra tasarımı."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 ses 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "PLAY/EDIT modları ve 558+ preset ile beş Yamaha FM topolojisi."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Dinle",
+      "h2": "On iki demo. Sıfır harici VST.",
+      "lead": "Fanfare'in dahili 24-bit FOH WAV kaydedicisiyle yalnızca beş dahili enstrümanla kaydedildi."
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 Yeniliği · Fanfare Sounds",
+      "h2_1": "Beş yerleşik enstrüman için tek küratörlü giriş.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Tek bir şarkıya dokunmadan klavye veya ses kartı değiştirin.",
+      "eyebrow3": "MIDI Efektleri",
+      "h2_3": "Gam armonisi, akor tetikleme ve Ripchord .rpc içe aktarma."
+    },
+    "plugins": {
+      "eyebrow": "Eklentileriniz",
+      "h2": "Sahip olduğunuz eklentileri güvenle çalıştırın.",
+      "lead": "İzole tarama ve çökme karantinası konserinizi korur."
+    },
+    "gallery": {
+      "eyebrow": "Galeri",
+      "h2": "Her ekran karanlık sahneler için tasarlandı.",
+      "lead": "Bir sekmeye tıklayın veya büyütmek için görsele tıklayın.",
+      "clickExpand": "BÜYÜTMEK İÇİN TIKLAYIN",
+      "items": [
+        {
+          "tab": "Canlı Konsol",
+          "caption": "Etiketli Studio mikser, 4 Aux return, FOH/IEM VU, snapshot ve kaydedici."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Beş motorun tüm seçilmiş seslerine tek yerden göz atın."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Crossfade, ışıklı VU ve 36 preset ile 4 parçalı rack."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Fırçalanmış metal 4 parçalı mikser, çift zarf ve 3 bant RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Osilatör pan, canlı LFO, Perform/Edit ve RTA POST EQ ile kompakt Quadra tasarımı."
+        },
+        {
+          "tab": "Ses Kütüphanesi",
+          "caption": "Ücretsiz ses paketleri için tek tık arka plan indirme."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Canlı monitörlü mantıksal rollere 31 MIDI cihazına kadar eşleme."
+        },
+        {
+          "tab": "Kanal DSP",
+          "caption": "Noise gate, canlı RTA POST'lu 10 bant EQ, kompresör, delay, LushReverb, musette ve IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpejatör, oktav, gam armonisi, akorlar ve velocity eğrisi."
+        },
+        {
+          "tab": "CC Yöneticisi",
+          "caption": "Genel profiller, B3 drawbar ters çevirme ve Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Auto-Leveler, Auto-DJ ve Beat-Sync özellikli çift RAM deck."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "Yerel NAM, TONE3000, akort cihazı ve A–D sahneli 12 slot."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Arama ve karantinalı VST3/VST2/CLAP/LV2/AU klasörleri."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Otomatik PDF yansıtmalı Wi-Fi dokunmatik uzaktan kumanda."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "İndir",
+      "h2Html": "Klavyenizi bağlayın ve <span style=\"color:var(--accent);\">bu gece çalın.</span>",
+      "lead": "GPL v3 altında sonsuza dek ücretsiz. Hesap yok, abonelik yok.",
+      "btnGithub": "v2.0.2 İndir (GitHub)",
+      "btnMsi": "Windows Yükleyici (.msi)",
+      "btnStore": "Microsoft Store (İmzalı)",
+      "btnManual": "Sahne Kılavuzu",
+      "meta": "ÜCRETSİZ İNDİR · HESAP GEREKMEZ · SÜRÜM 2.0.2",
+      "communityEyebrow": "Topluluk ve Geri Bildirim",
+      "communityH3": "Canlı müzisyenlerle birlikte geliştirildi.",
+      "communityP": "Bir hata veya fikriniz mi var? Fanfare içinde Yardım → Geri bildirim gönder seçeneğini veya GitHub Discussions'ı kullanın."
+    },
+    "footer": {
+      "tagline": "Çalışan müzisyenler için ücretsiz, açık kaynaklı canlı performans hostu.",
+      "colProduct": "Ürün",
+      "colLearn": "Öğren",
+      "colCommunity": "Topluluk",
+      "noCloud": "Bulut yok · Hesap yok · Telemetri yok"
+    }
+  },
+  "el": {
+    "_native": "Ελληνικά",
+    "nav": {
+      "why": "Γιατί Fanfare",
+      "instruments": "Όργανα",
+      "listen": "Ντέμο",
+      "stage": "Stage Setups",
+      "screenshots": "Εικόνες",
+      "plugins": "Plugins",
+      "manual": "Εγχειρίδιο",
+      "genie": "Stage Genie",
+      "discuss": "Συζητήσεις",
+      "download": "Λήψη"
+    },
+    "hero": {
+      "badge": "ΝΕΟ · V2.0.2",
+      "pillText": "22 γλώσσες, νέο Hairspray & Quadra Edit, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Ένα live rig πληκτροφόρων φτιαγμένο σαν <span class=\"hl\">κονσόλα μίξης.</span>",
+      "sub": "Δωρεάν open-source host VST3 / VST2 / CLAP / LV2 / AU για Windows και macOS. Ξεχωριστοί δίαυλοι FOH και IEM, απρόσκοπτη αλλαγή τραγουδιών και πέντε ενσωματωμένα όργανα σκηνής.",
+      "ctaDownload": "Δωρεάν λήψη (v2.0.2)",
+      "ctaListen": "Ακούστε τους ήχους",
+      "ctaManual": "Εγχειρίδιο",
+      "note": "Κάτω από 20 MB · Δωρεάν για πάντα · Χωρίς λογαριασμό"
+    },
+    "specs": [
+      {
+        "k": "Τιμή",
+        "v": "Δωρεάν για πάντα (GPL v3)"
+      },
+      {
+        "k": "Ενσωματωμένα",
+        "v": "5 όργανα + 2 πακέτα"
+      },
+      {
+        "k": "Μορφές",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Δρομολόγηση",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Γλώσσες",
+        "v": "23 UI + 17 εγχειρίδια"
+      },
+      {
+        "k": "Μέγεθος",
+        "v": "~15 MB standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Γιατί Fanfare",
+      "h2": "Χωρίς γραφήματα κόμβων. Χωρίς μπλεγμένα καλώδια. Μόνο κανάλια και δίαυλοι.",
+      "lead": "Το Fanfare λειτουργεί σαν πραγματική κονσόλα σκηνής για επαγγελματίες μουσικούς.",
+      "cards": [
+        {
+          "tag": "01 · Αρχιτεκτονική σκηνής",
+          "h3": "Ανεξάρτητα FOH & IEM.",
+          "p": "Ξεχωριστά master faders, VU meters και IEM Trim ανά κανάλι (-inf έως +6 dB)."
+        },
+        {
+          "tag": "02 · Μηδενικές διακοπές",
+          "h3": "Φόρτωση στο παρασκήνιο.",
+          "p": "Οι λίστες προφορτώνουν το επόμενο κομμάτι και αλλάζουν σε λιγότερο από 1 ms."
+        },
+        {
+          "tag": "03 · Έτοιμο για παίξιμο",
+          "h3": "Πέντε πλήρη ενσωματωμένα όργανα.",
+          "p": "Ενιαίος περιηγητής Fanfare Sounds για Quadra, Doo-B B3, HotelBar EP, Hairspray και Poloshirt FM."
+        },
+        {
+          "tag": "04 · Ελευθερία υλικού",
+          "h3": "Stage Setups & 78 χάρτες CC.",
+          "p": "Συνδέστε τραγούδια σε λογικούς ρόλους (@Main Keys, @Upper Keys) για έως 31 συσκευές MIDI."
+        },
+        {
+          "tag": "05 · Ασφάλεια σκηνής",
+          "h3": "Άμεση επαναφορά USB.",
+          "p": "Βγήκε το καλώδιο; Ξαναβάλτε το και συνεχίστε. Το Panic και το Rig Doctor προστατεύουν το live."
+        },
+        {
+          "tag": "06 · Ελεύθερο & ανοιχτό",
+          "h3": "Χωρίς συνδρομές ή λογαριασμούς.",
+          "p": "Αναγνώσιμα αρχεία JSON με αυτόματα αντίγραφα ασφαλείας (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Ενσωματωμένα όργανα",
+      "h2": "Πέντε όργανα σκηνής πριν φορτώσετε έστω ένα VST.",
+      "lead": "Όλα τρέχουν εγγενώς με MIDI CC Learn και άμεση ανάκληση.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Rack SF2/SFZ 4 μερών · 36 presets",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Συνδυάστε 4 μέρη SF2/SFZ με ομαλό crossfade, βουρτσισμένο μέταλλο και 3-band RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Όργανο 91 tonewheels & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "Γεννήτρια tonewheel με key-click, percussion, AO-28 preamp και Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "Φυσική μοντελοποίηση Rhodes και Wurlitzer με drive, tremolo, phaser, chorus, Leslie και 12 presets."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 φωνές αναλογικό + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Συμπαγής σχεδιασμός Quadra με pan ανά ταλαντωτή, 20 τράπεζες wavetable, παλλόμενο LFO, Perform/Edit και RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 φωνές 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Πέντε τοπολογίες FM με PLAY/EDIT και πάνω από 558 presets."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Ακούστε",
+      "h2": "Δώδεκα ντέμο. Μηδέν εξωτερικά VST.",
+      "lead": "Ηχογραφημένα ζωντανά με τον εγγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα."
+    },
+    "stage": {
+      "eyebrow1": "Νέο στο v2.0.2 · Fanfare Sounds",
+      "h2_1": "Μία ενιαία είσοδος για και τα πέντε όργανα.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Αλλάξτε πλήκτρα ή κάρτα ήχου χωρίς να αγγίξετε κανένα τραγούδι.",
+      "eyebrow3": "Εφέ MIDI",
+      "h2_3": "Αρμονία κλίμακας, συγχορδίες και εισαγωγή Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Τα plugins σας",
+      "h2": "Φιλοξενήστε τα plugins σας με ασφάλεια.",
+      "lead": "Απομονωμένη σάρωση με καραντίνα προστατεύει την εμφάνισή σας."
+    },
+    "gallery": {
+      "eyebrow": "Συλλογή",
+      "h2": "Κάθε οθόνη σχεδιασμένη για σκοτεινές σκηνές.",
+      "lead": "Πατήστε μια καρτέλα ή την εικόνα για μεγέθυνση.",
+      "clickExpand": "ΠΑΤΗΣΤΕ ΓΙΑ ΜΕΓΕΘΥΝΣΗ",
+      "items": [
+        {
+          "tab": "Κονσόλα Live",
+          "caption": "Μίκτης Studio με ετικέτες, 4 Aux returns, VU FOH/IEM, snapshots και εγγραφέα."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Περιηγηθείτε σε όλους τους επιλεγμένους ήχους των πέντε μηχανών."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack 4 μερών με crossfade, VU meters και 36 presets."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Βουρτσισμένο μέταλλο με μίκτη 4 μερών, διπλές περιβάλλουσες και 3-band RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Συμπαγές στυλ Quadra με pan ταλαντωτή, παλλόμενο LFO, Perform/Edit και RTA POST EQ."
+        },
+        {
+          "tab": "Βιβλιοθήκη",
+          "caption": "Λήψεις στο παρασκήνιο για δωρεάν sound packs."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Έως 31 συσκευές MIDI σε λογικούς ρόλους με ζωντανή παρακολούθηση."
+        },
+        {
+          "tab": "DSP καναλιού",
+          "caption": "Noise gate, 10-band EQ με RTA POST, compressor, delay, LushReverb, musette και IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggiator, octaver, αρμονία κλίμακας, συγχορδίες και velocity curve."
+        },
+        {
+          "tab": "Διαχειριστής CC",
+          "caption": "Προφίλ, αντιστροφή drawbars B3 και Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Διπλό deck στη RAM με Auto-Leveler, Auto-DJ και Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slots με NAM, TONE3000, χορδιστήρι και σκηνές A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Φάκελοι VST3/VST2/CLAP/LV2/AU με αναζήτηση και καραντίνα."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Ασύρματο χειριστήριο Wi-Fi με αυτόματη προβολή PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Λήψη",
+      "h2Html": "Συνδέστε τα πλήκτρα σας και <span style=\"color:var(--accent);\">παίξτε απόψε.</span>",
+      "lead": "Δωρεάν για πάντα υπό GPL v3. Χωρίς λογαριασμούς ή συνδρομές.",
+      "btnGithub": "Λήψη v2.0.2 (GitHub)",
+      "btnMsi": "Windows Installer (.msi)",
+      "btnStore": "Microsoft Store (Υπογεγραμμένο)",
+      "btnManual": "Εγχειρίδιο Σκηνής",
+      "meta": "ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.0.2",
+      "communityEyebrow": "Κοινότητα & σχόλια",
+      "communityH3": "Φτιαγμένο μαζί με μουσικούς σκηνής.",
+      "communityP": "Έχετε ιδέα ή πρόβλημα; Χρησιμοποιήστε Βοήθεια → Αποστολή σχολίων ή το GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Δωρεάν open-source live host για μουσικούς.",
+      "colProduct": "Προϊόν",
+      "colLearn": "Μάθηση",
+      "colCommunity": "Κοινότητα",
+      "noCloud": "Χωρίς cloud · Χωρίς λογαριασμό · Χωρίς τηλεμετρία"
+    }
+  },
+  "ru": {
+    "_native": "Русский",
+    "nav": {
+      "why": "Почему Fanfare",
+      "instruments": "Инструменты",
+      "listen": "Демо",
+      "stage": "Stage Setups",
+      "screenshots": "Скриншоты",
+      "plugins": "Плагины",
+      "manual": "Руководство",
+      "genie": "Stage Genie",
+      "discuss": "Форум",
+      "download": "Скачать"
+    },
+    "hero": {
+      "badge": "НОВОЕ · V2.0.2",
+      "pillText": "22 языка, редизайн Hairspray и Quadra Edit, Stage Genie и DYN RTA EQ",
+      "titleHtml": "Концертный клавишный сетап в виде <span class=\"hl\">микшера.</span>",
+      "sub": "Бесплатный open-source хост VST3 / VST2 / CLAP / LV2 / AU для Windows и macOS. Независимые шины FOH и IEM, переключение песен без обрывов и пять встроенных инструментов для сцены.",
+      "ctaDownload": "Скачать бесплатно (v2.0.2)",
+      "ctaListen": "Послушать звуки",
+      "ctaManual": "Руководство",
+      "note": "Менее 20 МБ · Бесплатно навсегда · Без аккаунта"
+    },
+    "specs": [
+      {
+        "k": "Цена",
+        "v": "Бесплатно навсегда (GPL v3)"
+      },
+      {
+        "k": "Встроенные синты",
+        "v": "5 инструментов + 2 пака"
+      },
+      {
+        "k": "Форматы плагинов",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Маршрутизация",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Языки",
+        "v": "23 UI + 17 руководств"
+      },
+      {
+        "k": "Размер",
+        "v": "~15 МБ standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Почему Fanfare",
+      "h2": "Никаких графов узлов. Никакой паутины проводов. Только каналы, шины и мастера.",
+      "lead": "Fanfare устроен как настоящий концертный пульт с быстрым доступом к FOH, IEM и пресетам.",
+      "cards": [
+        {
+          "tag": "01 · Архитектура сцены",
+          "h3": "Раздельные шины FOH и IEM.",
+          "p": "Отдельные мастер-фейдеры, индикаторы VU и триммер IEM на каждом канале (от -inf до +6 дБ)."
+        },
+        {
+          "tag": "02 · Без пауз",
+          "h3": "Атомарная предзагрузка в фоне.",
+          "p": "Сет-листы заранее готовят следующую песню и переключаются менее чем за миллисекунду."
+        },
+        {
+          "tag": "03 · Готово к игре",
+          "h3": "Пять встроенных инструментов.",
+          "p": "Единый браузер Fanfare Sounds для Quadra, Doo-B B3, HotelBar EP, Hairspray и Poloshirt FM."
+        },
+        {
+          "tag": "04 · Свобода железа",
+          "h3": "Stage Setups и 78 карт CC.",
+          "p": "Привязывайте песни к логическим ролям (@Main Keys, @Upper Keys) для 31 MIDI-устройства."
+        },
+        {
+          "tag": "05 · Надёжность на сцене",
+          "h3": "Быстрое восстановление USB.",
+          "p": "Выдернули кабель? Воткните обратно и играйте. Panic и Rig Doctor всегда под рукой."
+        },
+        {
+          "tag": "06 · Свободный код",
+          "h3": "Без подписок и аккаунтов.",
+          "p": "Читаемые JSON-файлы с резервными копиями и историей версий (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Встроенные инструменты",
+      "h2": "Пять сценических инструментов ещё до загрузки VST.",
+      "lead": "Все работают нативно с MIDI CC Learn и мгновенным вызовом в песнях и сценах.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Рэк SF2/SFZ на 4 части · 36 пресетов",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Наслаивайте и делите 4 части SF2/SFZ с плавным кроссфейдом, металлическим дизайном и 3-полосным RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-тоновое колесо и Dual Leslie",
+          "title": "Орган Doo-B + Dual Leslie 122",
+          "desc": "Генератор с кликом, перкуссией, ламповым преампом AO-28 и Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes и 200A Wurli",
+          "title": "Электропиано HotelBar",
+          "desc": "Физическое моделирование Rhodes и Wurlitzer с перегрузом, тремоло, фейзером, хорусом, Leslie и 12 пресетами."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 голосов аналог + wavetable",
+          "title": "Полисинтезатор Hairspray",
+          "desc": "Компактный дизайн в стиле Quadra с панорамой осцилляторов, 20 банками wavetable, живым LFO, Perform/Edit и RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 голоса 6-Op / 4-Op FM",
+          "title": "Синтезатор Poloshirt FM",
+          "desc": "Пять топологий FM (DX7, DX21/100, TX81Z, Dual) с режимами PLAY/EDIT и 558+ пресетами."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Послушайте",
+      "h2": "Двенадцать демо. Ноль внешних VST.",
+      "lead": "Записано вживую встроенным 24-битным FOH WAV-рекордером на пяти встроенных инструментах."
+    },
+    "stage": {
+      "eyebrow1": "Новое в v2.0.2 · Fanfare Sounds",
+      "h2_1": "Единый каталог для всех пяти встроенных инструментов.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Меняйте клавиши или карту без правки песен.",
+      "eyebrow3": "MIDI-эффекты",
+      "h2_3": "Гармонизация, аккорды и импорт Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Ваши плагины",
+      "h2": "Запускайте привычные плагины безопасно.",
+      "lead": "Сканирование в отдельном процессе с карантином защищает концерт."
+    },
+    "gallery": {
+      "eyebrow": "Галерея",
+      "h2": "Каждый экран для тёмной сцены.",
+      "lead": "Выберите вкладку или нажмите на картинку для увеличения.",
+      "clickExpand": "НАЖМИТЕ ДЛЯ УВЕЛИЧЕНИЯ",
+      "items": [
+        {
+          "tab": "Консоль",
+          "caption": "Пульт Studio с подписями, 4 Aux-возвратами, VU FOH/IEM, сценами и рекордером."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Отобранные пресеты всех пяти движков в одном окне."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Рэк из 4 частей с кроссфейдом, VU и 36 пресетами."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Металлический интерфейс с микшером 4 частей, огибающими и 3-полосным RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Компактный стиль Quadra с панорамой осцилляторов, живым LFO, Perform/Edit и RTA POST EQ."
+        },
+        {
+          "tab": "Библиотека",
+          "caption": "Фоновая загрузка бесплатных саунд-паков в один клик."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "До 31 MIDI-устройства на логических ролях с живым монитором."
+        },
+        {
+          "tab": "DSP канала",
+          "caption": "Шумодав, 10-полосный EQ с RTA POST, компрессор, дилей, LushReverb, мюзетт и IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Транспонирование, арпеджиатор, октавер, гармония, аккорды и кривая велосити."
+        },
+        {
+          "tab": "Менеджер CC",
+          "caption": "Глобальные профили, инверсия регистров B3 и Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Две деки в ОЗУ с автоуровнем, Auto-DJ и Beat-Sync."
+        },
+        {
+          "tab": "Педалборд",
+          "caption": "12 слотов с нативным NAM, TONE3000, тюнером и сценами A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Папки VST3/VST2/CLAP/LV2/AU с поиском и карантином."
+        },
+        {
+          "tab": "HUD Планшет",
+          "caption": "Сенсорное управление по Wi-Fi с показом PDF-нот."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Скачать",
+      "h2Html": "Подключайте клавиши и <span style=\"color:var(--accent);\">играйте сегодня.</span>",
+      "lead": "Бесплатно навсегда под GPL v3. Без аккаунтов и подписок.",
+      "btnGithub": "Скачать v2.0.2 (GitHub)",
+      "btnMsi": "Установщик Windows (.msi)",
+      "btnStore": "Microsoft Store (Подписан)",
+      "btnManual": "Руководство",
+      "meta": "БЕСПЛАТНО · БЕЗ АККАУНТА · ВЕРСИЯ 2.0.2",
+      "communityEyebrow": "Сообщество и отзывы",
+      "communityH3": "Создаётся вместе с живыми музыкантами.",
+      "communityP": "Нашли ошибку или есть идея? Откройте Справка → Отправить отзыв в Fanfare или GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Бесплатный open-source хост для живых выступлений.",
+      "colProduct": "Продукт",
+      "colLearn": "Обучение",
+      "colCommunity": "Сообщество",
+      "noCloud": "Без облака · Без аккаунта · Без телеметрии"
+    }
+  },
+  "uk": {
+    "_native": "Українська",
+    "nav": {
+      "why": "Чому Fanfare",
+      "instruments": "Інструменти",
+      "listen": "Демо",
+      "stage": "Stage Setups",
+      "screenshots": "Знімки",
+      "plugins": "Плагіни",
+      "manual": "Посібник",
+      "genie": "Stage Genie",
+      "discuss": "Форум",
+      "download": "Завантажити"
+    },
+    "hero": {
+      "badge": "НОВЕ · V2.0.2",
+      "pillText": "22 мови, редизайн Hairspray і Quadra Edit, Stage Genie і DYN RTA EQ",
+      "titleHtml": "Сценічний клавішний риг у вигляді <span class=\"hl\">мікшера.</span>",
+      "sub": "Безкоштовний open-source хост VST3 / VST2 / CLAP / LV2 / AU для Windows і macOS. Окремі шини FOH та IEM, безшовне перемикання пісень і п'ять вбудованих інструментів для сцени.",
+      "ctaDownload": "Завантажити (v2.0.2)",
+      "ctaListen": "Послухати звуки",
+      "ctaManual": "Посібник",
+      "note": "До 20 МБ · Безкоштовно назавжди · Без акаунту"
+    },
+    "specs": [
+      {
+        "k": "Ціна",
+        "v": "Безкоштовно назавжди (GPL v3)"
+      },
+      {
+        "k": "Вбудовані синти",
+        "v": "5 інструментів + 2 паки"
+      },
+      {
+        "k": "Формати плагінів",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Маршрутизація",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Мови",
+        "v": "23 UI + 17 посібників"
+      },
+      {
+        "k": "Розмір",
+        "v": "~15 МБ standalone"
+      }
+    ],
+    "why": {
+      "eyebrow": "Чому Fanfare",
+      "h2": "Без графів вузлів. Без клубка кабелів. Лише канали, шини й майстри.",
+      "lead": "Fanfare працює як справжній концертний пульт зі швидким доступом до FOH, IEM і звуків.",
+      "cards": [
+        {
+          "tag": "01 · Архітектура сцени",
+          "h3": "Окремі шини FOH і IEM.",
+          "p": "Незалежні майстер-фейдери, VU та IEM Trim на каналі (-inf до +6 дБ)."
+        },
+        {
+          "tag": "02 · Без пауз",
+          "h3": "Атомарне передзавантаження.",
+          "p": "Сет-листи готують наступну пісню у фоні та перемикаються менш ніж за 1 мс."
+        },
+        {
+          "tag": "03 · Готово до гри",
+          "h3": "П'ять вбудованих інструментів.",
+          "p": "Єдиний браузер Fanfare Sounds для Quadra, Doo-B B3, HotelBar EP, Hairspray і Poloshirt FM."
+        },
+        {
+          "tag": "04 · Свобода заліза",
+          "h3": "Stage Setups і 78 карт CC.",
+          "p": "Прив'язуйте пісні до логічних ролей (@Main Keys, @Upper Keys) для 31 MIDI-пристрою."
+        },
+        {
+          "tag": "05 · Надійність",
+          "h3": "Швидке відновлення USB.",
+          "p": "Випав кабель? Вставте назад і грайте. Panic і Rig Doctor рятують виступ."
+        },
+        {
+          "tag": "06 · Вільний код",
+          "h3": "Без підписок і акаунтів.",
+          "p": "Читабельні JSON-файли з бекапами та історією версій (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Вбудовані інструменти",
+      "h2": "П'ять сценічних інструментів ще до завантаження VST.",
+      "lead": "Усі працюють нативно з MIDI CC Learn і миттєвим викликом.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "Рек SF2/SFZ на 4 частини · 36 пресетів",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Поєднуйте й діліть 4 частини SF2/SFZ з плавним кросфейдом, металевим виглядом і 3-смуговим RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-тонове колесо і Dual Leslie",
+          "title": "Орган Doo-B + Dual Leslie 122",
+          "desc": "Генератор з кліком, перкусією, ламповим преампом AO-28 і Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes і 200A Wurli",
+          "title": "Електропіано HotelBar",
+          "desc": "Фізичне моделювання Rhodes і Wurlitzer з драйвом, тремоло, фейзером, хорусом, Leslie і 12 пресетами."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 голосів аналог + wavetable",
+          "title": "Полісинтезатор Hairspray",
+          "desc": "Компактний дизайн у стилі Quadra з панорамою осциляторів, 20 банками wavetable, живим LFO, Perform/Edit і RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 голоси 6-Op / 4-Op FM",
+          "title": "Синтезатор Poloshirt FM",
+          "desc": "П'ять топологій FM з режимами PLAY/EDIT і 558+ пресетами."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Послухайте",
+      "h2": "Дванадцять демо. Нуль зовнішніх VST.",
+      "lead": "Записано наживо вбудованим 24-бітним FOH WAV-рекордером на п'яти власних інструментах."
+    },
+    "stage": {
+      "eyebrow1": "Нове у v2.0.2 · Fanfare Sounds",
+      "h2_1": "Єдиний каталог для всіх п'яти вбудованих інструментів.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Змінюйте клавіші або карту без правки пісень.",
+      "eyebrow3": "MIDI-ефекти",
+      "h2_3": "Гармонізація, акорди та імпорт Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Ваші плагіни",
+      "h2": "Безпечно запускайте власні плагіни.",
+      "lead": "Ізольоване сканування з карантином захищає концерт."
+    },
+    "gallery": {
+      "eyebrow": "Галерея",
+      "h2": "Кожен екран для темної сцени.",
+      "lead": "Оберіть вкладку або натисніть на зображення для збільшення.",
+      "clickExpand": "НАТИСНІТЬ ДЛЯ ЗБІЛЬШЕННЯ",
+      "items": [
+        {
+          "tab": "Консоль",
+          "caption": "Мікшер Studio з підписами, 4 Aux-поверненнями, VU FOH/IEM, сценами і рекордером."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Добірка пресетів усіх п'яти рушіїв в одному вікні."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Рек із 4 частин із кросфейдом, VU та 36 пресетами."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Металевий інтерфейс із мікшером 4 частин, обвідними і 3-смуговим RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Компактний стиль Quadra з панорамою осциляторів, живим LFO, Perform/Edit і RTA POST EQ."
+        },
+        {
+          "tab": "Бібліотека",
+          "caption": "Фонове завантаження безкоштовних саунд-паків."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "До 31 MIDI-пристрою на логічних ролях із живим монітором."
+        },
+        {
+          "tab": "DSP каналу",
+          "caption": "Шумодав, 10-смуговий EQ з RTA POST, компресор, дилей, LushReverb, мюзетт та IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Транспонування, арпеджіатор, октавер, гармонія, акорди і крива велосіті."
+        },
+        {
+          "tab": "Менеджер CC",
+          "caption": "Глобальні профілі, інверсія регістрів B3 і Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Дві деки в ОЗП з авторівнем, Auto-DJ і Beat-Sync."
+        },
+        {
+          "tab": "Педалборд",
+          "caption": "12 слотів із нативним NAM, TONE3000, тюнером і сценами A–D."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Теки VST3/VST2/CLAP/LV2/AU із пошуком і карантином."
+        },
+        {
+          "tab": "HUD Планшет",
+          "caption": "Сенсорне керування по Wi-Fi із показом PDF."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Завантажити",
+      "h2Html": "Підключайте клавіші й <span style=\"color:var(--accent);\">грайте сьогодні.</span>",
+      "lead": "Безкоштовно назавжди під GPL v3. Без акаунтів і підписок.",
+      "btnGithub": "Завантажити v2.0.2 (GitHub)",
+      "btnMsi": "Інсталятор Windows (.msi)",
+      "btnStore": "Microsoft Store (Підписаний)",
+      "btnManual": "Посібник",
+      "meta": "БЕЗКОШТОВНО · БЕЗ АКАУНТУ · ВЕРСІЯ 2.0.2",
+      "communityEyebrow": "Спільнота і відгуки",
+      "communityH3": "Створюється разом із живими музикантами.",
+      "communityP": "Знайшли баг чи маєте ідею? Скористайтеся Довідка → Надіслати відгук або GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Безкоштовний open-source хост для живих виступів.",
+      "colProduct": "Продукт",
+      "colLearn": "Навчання",
+      "colCommunity": "Спільнота",
+      "noCloud": "Без хмари · Без акаунту · Без телеметрії"
+    }
+  },
+  "ja": {
+    "_native": "日本語",
+    "nav": {
+      "why": "特長",
+      "instruments": "内蔵音源",
+      "listen": "デモ",
+      "stage": "Stage Setups",
+      "screenshots": "画面",
+      "plugins": "プラグイン",
+      "manual": "マニュアル",
+      "genie": "Stage Genie",
+      "discuss": "議論",
+      "download": "ダウンロード"
+    },
+    "hero": {
+      "badge": "新着 · V2.0.2",
+      "pillText": "22言語対応、Hairspray & Quadra Edit刷新、Stage Genie、DYN RTA EQ",
+      "titleHtml": "まるで<span class=\"hl\">ミキサー</span>のようなライブ鍵盤リグ。",
+      "sub": "Windows / macOS対応の無料オープンソース VST3 / VST2 / CLAP / LV2 / AU ホスト。独立したFOH/IEMバス、音切れしない曲切替、5つの即戦力内蔵インストゥルメントを搭載。",
+      "ctaDownload": "無料ダウンロード (v2.0.2)",
+      "ctaListen": "内蔵音源を聴く",
+      "ctaManual": "マニュアル",
+      "note": "20 MB未満の単体アプリ · 永久無料 · アカウント不要"
+    },
+    "specs": [
+      {
+        "k": "価格",
+        "v": "永久無料 (GPL v3)"
+      },
+      {
+        "k": "内蔵音源",
+        "v": "5機種 + 2サウンドパック"
+      },
+      {
+        "k": "対応形式",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "ルーティング",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "対応言語",
+        "v": "UI 23言語 + マニュアル17言語"
+      },
+      {
+        "k": "サイズ",
+        "v": "約15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Fanfareが選ばれる理由",
+      "h2": "ノードグラフなし。配線地獄なし。必要なのはストリップとバスだけ。",
+      "lead": "本物のミキサーコンソールのように、FOH・IEM・音色にすぐ手が届きます。",
+      "cards": [
+        {
+          "tag": "01 · ステージ構成",
+          "h3": "独立したFOH / IEMバス。",
+          "p": "マスターフェーダー、VUメーター、チャンネル毎のIEMトリム(-inf〜+6dB)を分離。"
+        },
+        {
+          "tag": "02 · 音切れゼロ",
+          "h3": "バックグラウンド事前読込。",
+          "p": "セットリストが次の曲を先読みし、1ms未満で切り替えます。"
+        },
+        {
+          "tag": "03 · すぐ弾ける",
+          "h3": "5つの本格内蔵音源。",
+          "p": "Fanfare SoundsでQuadra、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FMを横断検索。"
+        },
+        {
+          "tag": "04 · 機材フリー",
+          "h3": "Stage Setups & 78種CCマップ。",
+          "p": "最大31台のMIDI機器を論理ロール(@Main Keysなど)で管理。"
+        },
+        {
+          "tag": "05 · 現場の安心感",
+          "h3": "USB復帰とPanic機能。",
+          "p": "ケーブルが抜けても差し直すだけ。Rig Doctorが破損ソングも修復。"
+        },
+        {
+          "tag": "06 · 自由でオープン",
+          "h3": "サブスクなし、登録なし。",
+          "p": "自動バックアップと履歴付きの読みやすいJSON形式(GPL v3)。"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "内蔵インストゥルメント",
+      "h2": "VSTを読み込む前に使える5つのステージ音源。",
+      "lead": "すべてMIDI CCラーンと曲・スナップショットの即時リコールに対応。",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4パートSF2/SFZ · 36プリセット",
+          "title": "Quadra 4パート・ワークステーション",
+          "desc": "クリックノイズのないクロスフェード、ヘアライン金属UI、ドラッグ操作可能な3バンドRTA POST EQを搭載。"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91トーンホイール & Dual Leslie",
+          "title": "Doo-B オルガン + Dual Leslie 122",
+          "desc": "キークリック、パーカッション、AO-28真空管プリアンプ、Dual Leslie 122/147/760を再現。"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar エレピ",
+          "desc": "物理モデリングによるRhodesとWurlitzer。Drive、トレモロ、フェイザー、Leslie、12プリセット。"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16ボイス アナログ+ウェーブテーブル",
+          "title": "Hairspray ポリシンセ",
+          "desc": "Quadra調のコンパクト設計。オシレーター別パン、20バンクWT、鼓動するLFO、Perform/Edit、RTA POST EQ。"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32ボイス 6-Op / 4-Op FM",
+          "title": "Poloshirt FM シンセ",
+          "desc": "5つのFM方式(DX7/DX21/TX81Z/Dual)、PLAY/EDIT切替、558+プリセット。"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "試聴",
+      "h2": "12曲のデモ。外部VSTゼロ。",
+      "lead": "内蔵5音源のみを使い、24bit FOH WAVレコーダーで生録音しました。"
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 新機能 · Fanfare Sounds",
+      "h2_1": "5つの内蔵音源を1つのブラウザで横断管理。",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "曲を書き換えずに鍵盤やIFを差し替え。",
+      "eyebrow3": "MIDIエフェクト",
+      "h2_3": "スケールハーモニー、コードトリガー、Ripchord .rpc読込。"
+    },
+    "plugins": {
+      "eyebrow": "お持ちのプラグイン",
+      "h2": "愛用プラグインを安全にホスト。",
+      "lead": "別プロセススキャンと隔離機能で本番のクラッシュを防止。"
+    },
+    "gallery": {
+      "eyebrow": "ギャラリー",
+      "h2": "暗いステージで見やすい全画面設計。",
+      "lead": "タブで切替、画像クリックで拡大表示。",
+      "clickExpand": "クリックで拡大",
+      "items": [
+        {
+          "tab": "ライブコンソール",
+          "caption": "4 Auxリターン、FOH/IEM VU、スナップショット、FOHレコーダー搭載。"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "5エンジンの厳選パッチを1画面でブラウズ。"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "クロスフェード対応4パートラックと36プリセット。"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "ヘアライン金属の4パートミキサー、2系統エンベロープ、3バンドRTA POST EQ。"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Quadra調コンパクトUI、オシレーターパン、ライブLFO、RTA POST EQ。"
+        },
+        {
+          "tab": "サウンドライブラリ",
+          "caption": "無料パックをワンクリックでバックグラウンドDL。"
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "最大31台のMIDI機器を論理ロールへ割当。"
+        },
+        {
+          "tab": "チャンネルDSP",
+          "caption": "ゲート、RTA POST付き10バンドEQ、コンプ、ディレイ、LushReverb、IR。"
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "トランスポーズ、アルペジオ、ハーモニー、コードトリガー、ベロシティ。"
+        },
+        {
+          "tab": "CCマネージャー",
+          "caption": "78テンプレート、B3ドローバー反転、Quick Learn。"
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "RAM常駐デュアルデッキ、オートレベラー、Auto-DJ。"
+        },
+        {
+          "tab": "ペダルボード",
+          "caption": "NAMネイティブ対応12スロット、TONE3000、チューナー。"
+        },
+        {
+          "tab": "プラグイン管理",
+          "caption": "VST3/VST2/CLAP/LV2/AUフォルダ管理と隔離。"
+        },
+        {
+          "tab": "タブレットHUD",
+          "caption": "Wi-Fiタッチ操作とPDF譜面ミラーリング。"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "ダウンロード",
+      "h2Html": "鍵盤を繋いで、<span style=\"color:var(--accent);\">今夜すぐ演奏しよう。</span>",
+      "lead": "GPL v3で永久無料。アカウントもサブスクも不要。",
+      "btnGithub": "v2.0.2をダウンロード (GitHub)",
+      "btnMsi": "Windows インストーラー (.msi)",
+      "btnStore": "Microsoft Store (署名済)",
+      "btnManual": "マニュアル",
+      "meta": "無料ダウンロード · 登録不要 · VERSION 2.0.2",
+      "communityEyebrow": "コミュニティ",
+      "communityH3": "ライブ演奏者と一緒に作っています。",
+      "communityP": "不具合や要望はアプリ内の「ヘルプ → フィードバック」またはGitHub Discussionsへ。"
+    },
+    "footer": {
+      "tagline": "ライブ演奏者のための無料オープンソース・ホスト。",
+      "colProduct": "製品",
+      "colLearn": "学ぶ",
+      "colCommunity": "コミュニティ",
+      "noCloud": "クラウドなし · 登録なし · 計測なし"
+    }
+  },
+  "ko": {
+    "_native": "한국어",
+    "nav": {
+      "why": "장점",
+      "instruments": "내장 악기",
+      "listen": "데모",
+      "stage": "Stage Setups",
+      "screenshots": "스크린샷",
+      "plugins": "플러그인",
+      "manual": "매뉴얼",
+      "genie": "Stage Genie",
+      "discuss": "토론",
+      "download": "다운로드"
+    },
+    "hero": {
+      "badge": "신규 · V2.0.2",
+      "pillText": "22개 언어 지원, Hairspray & Quadra Edit 개편, Stage Genie & DYN RTA EQ",
+      "titleHtml": "실제 <span class=\"hl\">믹서</span>처럼 만든 라이브 건반 호스트.",
+      "sub": "Windows와 macOS용 무료 오픈소스 VST3 / VST2 / CLAP / LV2 / AU 호스트. 독립된 FOH/IEM 버스, 끊김 없는 곡 전환, 바로 연주할 수 있는 5종의 내장 악기를 제공합니다.",
+      "ctaDownload": "무료 다운로드 (v2.0.2)",
+      "ctaListen": "내장 사운드 듣기",
+      "ctaManual": "매뉴얼 보기",
+      "note": "20 MB 미만 독립 실행 · 평생 무료 · 계정 불필요"
+    },
+    "specs": [
+      {
+        "k": "가격",
+        "v": "평생 무료 (GPL v3)"
+      },
+      {
+        "k": "내장 신스",
+        "v": "악기 5종 + 사운드팩 2종"
+      },
+      {
+        "k": "플러그인 형식",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "오디오 라우팅",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "언어",
+        "v": "UI 23개 + 매뉴얼 17개"
+      },
+      {
+        "k": "크기",
+        "v": "약 15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Fanfare를 쓰는 이유",
+      "h2": "노드 그래프 없음. 복잡한 배선 없음. 채널, 버스, 마스터만.",
+      "lead": "실제 무대 콘솔처럼 FOH, IEM, 사운드에 바로 접근할 수 있습니다.",
+      "cards": [
+        {
+          "tag": "01 · 무대 설계",
+          "h3": "독립된 FOH & IEM 버스.",
+          "p": "마스터 페이더, VU 미터, 채널별 IEM 트림(-inf ~ +6 dB) 분리."
+        },
+        {
+          "tag": "02 · 끊김 없음",
+          "h3": "백그라운드 사전 로딩.",
+          "p": "셋리스트가 다음 곡을 미리 불러와 1 ms 미만으로 전환합니다."
+        },
+        {
+          "tag": "03 · 즉시 연주",
+          "h3": "5종의 강력한 내장 악기.",
+          "p": "Fanfare Sounds에서 Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM을 한 번에 탐색."
+        },
+        {
+          "tag": "04 · 장비 자유",
+          "h3": "Stage Setups & 78 CC 맵.",
+          "p": "최대 31개 MIDI 장비를 논리 역할(@Main Keys 등)로 연결."
+        },
+        {
+          "tag": "05 · 무대 생존력",
+          "h3": "빠른 USB 복구.",
+          "p": "케이블이 빠져도 다시 꽂으면 즉시 복구. Panic과 Rig Doctor 탑재."
+        },
+        {
+          "tag": "06 · 자유 & 오픈",
+          "h3": "구독 없음, 계정 없음.",
+          "p": "자동 백업과 버전 기록이 지원되는 JSON 파일(GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "내장 악기",
+      "h2": "VST를 하나도 불러오기 전에 준비된 5가지 무대 악기.",
+      "lead": "모두 MIDI CC Learn과 곡/스냅샷 즉시 리콜을 지원합니다.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4파트 SF2/SFZ · 36 프리셋",
+          "title": "Quadra 4파트 워크스테이션",
+          "desc": "클릭 없는 크로스페이드, 브러시드 메탈 UI, 드래그 가능한 3밴드 RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91 톤휠 오르간 & Dual Leslie",
+          "title": "Doo-B 오르간 + Dual Leslie 122",
+          "desc": "키 클릭, 퍼커션, AO-28 튜브 프리앰프, Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar 일렉트릭 피아노",
+          "desc": "물리 모델링 Rhodes와 Wurlitzer. 드라이브, 트레몰로, 페이저, 레슬리, 12 프리셋."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16보이스 아날로그 + 웨이브테이블",
+          "title": "Hairspray 폴리신스",
+          "desc": "Quadra 스타일 컴팩트 개편. 오실레이터별 팬, 20 웨이브테이블 뱅크, 실시간 LFO, Perform/Edit, RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32보이스 6-Op / 4-Op FM",
+          "title": "Poloshirt FM 신디사이저",
+          "desc": "5가지 FM 토폴로지, PLAY/EDIT 모드, 558+ 프리셋."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "청취",
+      "h2": "12개의 데모. 외부 VST 제로.",
+      "lead": "내장 24비트 FOH WAV 레코더로 5가지 내장 악기만 사용해 라이브 녹음했습니다."
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 신기능 · Fanfare Sounds",
+      "h2_1": "5개 내장 악기를 한 곳에서 탐색하세요.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "곡을 수정하지 않고 건반과 인터페이스를 교체하세요.",
+      "eyebrow3": "MIDI 이펙트",
+      "h2_3": "스케일 하모니, 코드 트리거, Ripchord .rpc 가져오기."
+    },
+    "plugins": {
+      "eyebrow": "내 플러그인",
+      "h2": "보유 중인 플러그인을 안전하게 사용하세요.",
+      "lead": "독립 프로세스 스캔과 충돌 격리가 공연을 보호합니다."
+    },
+    "gallery": {
+      "eyebrow": "갤러리",
+      "h2": "어두운 무대에 맞춘 모든 화면.",
+      "lead": "탭을 눌러 전환하고 이미지를 클릭해 확대하세요.",
+      "clickExpand": "클릭하여 확대",
+      "items": [
+        {
+          "tab": "라이브 콘솔",
+          "caption": "라벨, 4 Aux 리턴, FOH/IEM VU, 스냅샷, FOH 레코더."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "5개 엔진의 엄선된 사운드를 한 화면에서."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "크로스페이드 4파트 랙과 36 프리셋."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "브러시드 메탈 4파트 믹서, 이중 엔벨로프, 3밴드 RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Quadra 스타일 오실레이터 팬, 라이브 LFO, Perform/Edit, RTA POST EQ."
+        },
+        {
+          "tab": "사운드 라이브러리",
+          "caption": "무료 사운드팩 원클릭 백그라운드 다운로드."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "최대 31개 MIDI 장비를 논리 역할에 매핑."
+        },
+        {
+          "tab": "채널 DSP",
+          "caption": "게이트, RTA POST 10밴드 EQ, 컴프레서, 딜레이, LushReverb, IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "트랜스포즈, 아르페지오, 하모니, 코드 트리거, 벨로시티 커브."
+        },
+        {
+          "tab": "CC 매니저",
+          "caption": "78개 템플릿, B3 드로우바 반전, Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "RAM 듀얼 덱, 오토 레벨러, Auto-DJ, Beat-Sync."
+        },
+        {
+          "tab": "페달보드",
+          "caption": "네이티브 NAM, TONE3000, 튜너 포함 12슬롯."
+        },
+        {
+          "tab": "플러그인 관리",
+          "caption": "VST3/VST2/CLAP/LV2/AU 폴더 관리와 격리."
+        },
+        {
+          "tab": "태블릿 HUD",
+          "caption": "Wi-Fi 터치 제어 및 PDF 악보 미러링."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "다운로드",
+      "h2Html": "건반을 연결하고 <span style=\"color:var(--accent);\">오늘 밤 연주하세요.</span>",
+      "lead": "GPL v3 평생 무료. 계정과 구독이 없습니다.",
+      "btnGithub": "v2.0.2 다운로드 (GitHub)",
+      "btnMsi": "Windows 설치 (.msi)",
+      "btnStore": "Microsoft Store (서명됨)",
+      "btnManual": "매뉴얼",
+      "meta": "무료 다운로드 · 계정 불필요 · VERSION 2.0.2",
+      "communityEyebrow": "커뮤니티",
+      "communityH3": "라이브 연주자들과 함께 만듭니다.",
+      "communityP": "버그나 아이디어가 있나요? 앱의 도움말 → 피드백 보내기 또는 GitHub Discussions를 이용하세요."
+    },
+    "footer": {
+      "tagline": "연주자를 위한 무료 오픈소스 라이브 호스트.",
+      "colProduct": "제품",
+      "colLearn": "학습",
+      "colCommunity": "커뮤니티",
+      "noCloud": "클라우드 없음 · 계정 없음 · 텔레메트리 없음"
+    }
+  },
+  "zh": {
+    "_native": "简体中文",
+    "nav": {
+      "why": "为何选择",
+      "instruments": "内置乐器",
+      "listen": "音频试听",
+      "stage": "舞台设置",
+      "screenshots": "界面截图",
+      "plugins": "插件",
+      "manual": "手册",
+      "genie": "Stage Genie",
+      "discuss": "讨论",
+      "download": "下载"
+    },
+    "hero": {
+      "badge": "新版 · V2.0.2",
+      "pillText": "22种语言、Hairspray 与 Quadra Edit 重设计、Stage Genie 及 DYN RTA EQ",
+      "titleHtml": "像真实<span class=\"hl\">调音台</span>一样的现场键盘宿主。",
+      "sub": "免费开源的 Windows 与 macOS VST3 / VST2 / CLAP / LV2 / AU 宿主。独立 FOH 与 IEM 总线、无爆音切歌以及五款开箱即用的内置舞台乐器。",
+      "ctaDownload": "免费下载 (v2.0.2)",
+      "ctaListen": "试听内置音色",
+      "ctaManual": "阅读手册",
+      "note": "独立程序小于 20 MB · 永久免费 · 无需账号"
+    },
+    "specs": [
+      {
+        "k": "价格",
+        "v": "永久免费 (GPL v3)"
+      },
+      {
+        "k": "内置合成器",
+        "v": "5款乐器 + 2套音色包"
+      },
+      {
+        "k": "插件格式",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "音频路由",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "语言",
+        "v": "23种界面 + 17本手册"
+      },
+      {
+        "k": "体积",
+        "v": "约 15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "为何选择 Fanfare",
+      "h2": "没有节点连线，没有虚拟线缆迷宫，只有通道、总线与主控。",
+      "lead": "像真正的现场调音台一样工作，让你专注演奏而非排查布线。",
+      "cards": [
+        {
+          "tag": "01 · 舞台架构",
+          "h3": "独立 FOH 与 IEM 总线。",
+          "p": "分开的主推子、VU 表与单通道 IEM Trim（-inf 至 +6 dB）。"
+        },
+        {
+          "tag": "02 · 零中断切歌",
+          "h3": "后台原子预加载。",
+          "p": "歌单自动在后台预加载下一首，毫秒内无缝切换。"
+        },
+        {
+          "tag": "03 · 开箱即演",
+          "h3": "五款高质量内置乐器。",
+          "p": "统一的 Fanfare Sounds 浏览器覆盖 Quadra、Doo-B B3、HotelBar EP、Hairspray 与 Poloshirt FM。"
+        },
+        {
+          "tag": "04 · 硬件自由",
+          "h3": "Stage Setups 与 78 套 CC 映射。",
+          "p": "最多 31 台 MIDI 设备绑定逻辑角色（如 @Main Keys）。"
+        },
+        {
+          "tag": "05 · 舞台容错",
+          "h3": "USB 热插拔快速恢复。",
+          "p": "演出中踢掉线？插回即可继续。内置 Panic 与 Rig Doctor。"
+        },
+        {
+          "tag": "06 · 自由开源",
+          "h3": "无订阅、无账号。",
+          "p": "可读 JSON 工程文件，自带自动备份与版本历史（GPL v3）。"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "内置乐器",
+      "h2": "在加载任何 VST 之前，五款舞台乐器已准备就绪。",
+      "lead": "全部原生运行，支持 MIDI CC 学习与歌曲/快照即时调用。",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4声部 SF2/SFZ · 36 预设",
+          "title": "Quadra 4声部工作站",
+          "desc": "支持无爆音交叉淡入淡出、拉丝金属编辑界面与可拖拽三段 RTA POST EQ。"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91 音轮风琴与双 Leslie",
+          "title": "Doo-B 风琴 + 双 Leslie 122",
+          "desc": "还原键击、打击音、AO-28 电子管前级与双 Leslie 122/147/760。"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes 与 200A Wurli",
+          "title": "HotelBar 电钢琴",
+          "desc": "物理建模 Rhodes 与 Wurlitzer，内置过载、颤音、移相、合唱、Leslie 与 12 预设。"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16复音模拟 + 波表",
+          "title": "Hairspray 复音合成器",
+          "desc": "紧凑 Quadra 风格重设计：独立振荡器声像、20 组波表、脉动 LFO、Perform/Edit 模式与 RTA POST EQ。"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32复音 6-Op / 4-Op FM",
+          "title": "Poloshirt FM 合成器",
+          "desc": "五种 FM 拓扑（DX7/DX21/TX81Z/Dual）、PLAY/EDIT 双视图与 558+ 预设。"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "试听",
+      "h2": "十二段演示，零外部 VST。",
+      "lead": "全部通过 Fanfare 内置 24 位 FOH WAV 录音机现场录制。"
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 新特性 · Fanfare Sounds",
+      "h2_1": "五款内置乐器的统一精选入口。",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "更换键盘或声卡，无需修改任何歌曲。",
+      "eyebrow3": "MIDI 效果",
+      "h2_3": "音阶和声、和弦触发与 Ripchord .rpc 导入。"
+    },
+    "plugins": {
+      "eyebrow": "自有插件",
+      "h2": "安全托管你已拥有的插件。",
+      "lead": "独立进程扫描与崩溃隔离保护你的演出。"
+    },
+    "gallery": {
+      "eyebrow": "界面截图",
+      "h2": "每个界面都为昏暗舞台而设计。",
+      "lead": "点击标签切换视图，点击图片放大查看。",
+      "clickExpand": "点击放大",
+      "items": [
+        {
+          "tab": "现场调音台",
+          "caption": "带标签、4路 Aux 返回、FOH/IEM VU 表、快照栏与录音机。"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "在一个窗口浏览五大引擎精选音色。"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4声部机架与 36 个预设，支持平滑切换。"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "拉丝金属 4声部混音条、双包络与三段 RTA POST EQ。"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "紧凑 Quadra 风格：振荡器声像、脉动 LFO、Perform/Edit 与 RTA POST EQ。"
+        },
+        {
+          "tab": "音色库",
+          "caption": "一键后台下载免费商用音色包。"
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "最多 31 台 MIDI 设备绑定逻辑角色并实时监控。"
+        },
+        {
+          "tab": "通道 DSP",
+          "caption": "噪声门、带 RTA POST 的 10 段 EQ、压缩、延迟、LushReverb 与 IR。"
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "移调、琶音、八度、音阶和声、和弦与力度曲线。"
+        },
+        {
+          "tab": "CC 管理",
+          "caption": "78 套模板、B3 拉杆反转与快速学习。"
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "内存双碟播放器，含自动电平、Auto-DJ 与节拍同步。"
+        },
+        {
+          "tab": "效果链",
+          "caption": "12 槽蛇形踏板链，原生支持 NAM、TONE3000 与调音表。"
+        },
+        {
+          "tab": "插件管理",
+          "caption": "VST3/VST2/CLAP/LV2/AU 目录管理与隔离。"
+        },
+        {
+          "tab": "平板 HUD",
+          "caption": "Wi-Fi 触控遥控与 PDF 乐谱自动镜像。"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "下载",
+      "h2Html": "插上键盘，<span style=\"color:var(--accent);\">今晚就上台。</span>",
+      "lead": "GPL v3 协议下永久免费。无账号、无订阅。",
+      "btnGithub": "下载 v2.0.2 (GitHub)",
+      "btnMsi": "Windows 安装包 (.msi)",
+      "btnStore": "Microsoft Store (已签名)",
+      "btnManual": "舞台生存手册",
+      "meta": "免费下载 · 无需账号 · VERSION 2.0.2",
+      "communityEyebrow": "社区与反馈",
+      "communityH3": "与现场乐手共同打造。",
+      "communityP": "遇到问题或有建议？请在软件内点击 帮助 → 发送反馈 或前往 GitHub Discussions。"
+    },
+    "footer": {
+      "tagline": "专为现场乐手打造的免费开源宿主。",
+      "colProduct": "产品",
+      "colLearn": "学习",
+      "colCommunity": "社区",
+      "noCloud": "无云端 · 无账号 · 无遥测"
+    }
+  },
+  "hi": {
+    "_native": "हिन्दी",
+    "nav": {
+      "why": "क्यों Fanfare",
+      "instruments": "इंस्ट्रूमेंट्स",
+      "listen": "डेमो",
+      "stage": "Stage Setups",
+      "screenshots": "स्क्रीनशॉट",
+      "plugins": "प्लगइन",
+      "manual": "मैनुअल",
+      "genie": "Stage Genie",
+      "discuss": "चर्चा",
+      "download": "डाउनलोड"
+    },
+    "hero": {
+      "badge": "नया · V2.0.2",
+      "pillText": "22 भाषाएँ, Hairspray और Quadra Edit नया डिज़ाइन, Stage Genie और DYN RTA EQ",
+      "titleHtml": "एक असली <span class=\"hl\">मिक्सर</span> जैसा लाइव कीबोर्ड रिग।",
+      "sub": "Windows और macOS के लिए मुफ़्त, ओपन-सोर्स VST3 / VST2 / CLAP / LV2 / AU होस्ट। अलग FOH और IEM बसें, बिना रुकावट गाने बदलना और पाँच तैयार इनबिल्ट इंस्ट्रूमेंट्स।",
+      "ctaDownload": "मुफ़्त डाउनलोड (v2.0.2)",
+      "ctaListen": "आवाज़ें सुनें",
+      "ctaManual": "मैनुअल पढ़ें",
+      "note": "20 MB से कम · हमेशा मुफ़्त · कोई खाता ज़रूरी नहीं"
+    },
+    "specs": [
+      {
+        "k": "कीमत",
+        "v": "हमेशा मुफ़्त (GPL v3)"
+      },
+      {
+        "k": "इनबिल्ट सिंथ",
+        "v": "5 इंस्ट्रूमेंट्स + 2 पैक"
+      },
+      {
+        "k": "फ़ॉर्मेट",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "राउटिंग",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "भाषाएँ",
+        "v": "23 UI + 17 मैनुअल"
+      },
+      {
+        "k": "आकार",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "क्यों Fanfare",
+      "h2": "कोई नोड ग्राफ़ नहीं। कोई तारों का जाल नहीं। सिर्फ़ चैनल, बस और मास्टर।",
+      "lead": "असली लाइव मिक्सर की तरह काम करता है ताकि आप सिर्फ़ संगीत पर ध्यान दे सकें।",
+      "cards": [
+        {
+          "tag": "01 · स्टेज डिज़ाइन",
+          "h3": "अलग FOH और IEM बसें।",
+          "p": "अलग मास्टर फ़ेडर, VU मीटर और हर चैनल पर IEM Trim (-inf से +6 dB)।"
+        },
+        {
+          "tag": "02 · बिना रुकावट",
+          "h3": "बैकग्राउंड प्रीलोडिंग।",
+          "p": "सेटलिस्ट अगला गाना पहले से लोड करती है और तुरंत स्विच करती है।"
+        },
+        {
+          "tag": "03 · तुरंत तैयार",
+          "h3": "पाँच इनबिल्ट इंस्ट्रूमेंट्स।",
+          "p": "Quadra, Doo-B B3, HotelBar EP, Hairspray और Poloshirt FM के लिए एक ही ब्राउज़र।"
+        },
+        {
+          "tag": "04 · हार्डवेयर आज़ादी",
+          "h3": "Stage Setups और 78 CC मैप।",
+          "p": "31 MIDI डिवाइस तक को लॉजिकल रोल (@Main Keys) से जोड़ें।"
+        },
+        {
+          "tag": "05 · स्टेज सुरक्षा",
+          "h3": "तुरंत USB रिकवरी।",
+          "p": "केबल निकल जाए तो दोबारा लगाएँ। Panic और Rig Doctor शो बचाते हैं।"
+        },
+        {
+          "tag": "06 · ओपन सोर्स",
+          "h3": "कोई सब्सक्रिप्शन नहीं।",
+          "p": "आसान JSON फ़ाइलें, ऑटो-बैकअप और वर्ज़न हिस्ट्री (GPL v3)।"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "इनबिल्ट इंस्ट्रूमेंट्स",
+      "h2": "कोई भी VST लोड करने से पहले तैयार पाँच स्टेज इंस्ट्रूमेंट्स।",
+      "lead": "सभी MIDI CC Learn और तेज़ रिकॉल के साथ नेटिव चलते हैं।",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-पार्ट SF2/SFZ · 36 प्रीसेट",
+          "title": "Quadra 4-पार्ट वर्कस्टेशन",
+          "desc": "बिना क्लिक क्रॉसफ़ेड, ब्रश्ड-मेटल UI और 3-बैंड RTA POST EQ।"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-टोनव्हील ऑर्गन और Dual Leslie",
+          "title": "Doo-B ऑर्गन + Dual Leslie 122",
+          "desc": "की-क्लिक, पर्कशन, AO-28 ट्यूब प्रीएम्प और Dual Leslie 122/147/760।"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes और 200A Wurli",
+          "title": "HotelBar इलेक्ट्रिक पियानो",
+          "desc": "फिज़िकल मॉडलिंग Rhodes और Wurlitzer — ड्राइव, ट्रेमोलो, फ़ेज़र, Leslie और 12 प्रीसेट।"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-वॉइस एनालॉग + वेवटेबल",
+          "title": "Hairspray पॉलिसिंथ",
+          "desc": "Quadra जैसा कॉम्पैक्ट डिज़ाइन: ऑसिलेटर पैन, 20 वेवटेबल बैंक, पल्सिंग LFO, Perform/Edit और RTA POST EQ।"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-वॉइस 6-Op / 4-Op FM",
+          "title": "Poloshirt FM सिंथेसाइज़र",
+          "desc": "5 FM टोपोलॉजी, PLAY/EDIT व्यू और 558+ प्रीसेट।"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "सुनें",
+      "h2": "बारह डेमो। शून्य बाहरी VST।",
+      "lead": "इनबिल्ट 24-बिट FOH WAV रिकॉर्डर से लाइव रिकॉर्ड किया गया।"
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 में नया · Fanfare Sounds",
+      "h2_1": "पाँचों इनबिल्ट इंस्ट्रूमेंट्स का एक ही ब्राउज़र।",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "बिना गाना बदले कीबोर्ड या ऑडियो इंटरफ़ेस बदलें।",
+      "eyebrow3": "MIDI इफेक्ट्स",
+      "h2_3": "स्केल हार्मनी, कॉर्ड ट्रिगर और Ripchord .rpc इम्पोर्ट।"
+    },
+    "plugins": {
+      "eyebrow": "आपके प्लगइन",
+      "h2": "अपने प्लगइन सुरक्षित रूप से चलाएँ।",
+      "lead": "अलग प्रोसेस स्कैनिंग और क्रैश क्वारंटाइन आपके शो को बचाते हैं।"
+    },
+    "gallery": {
+      "eyebrow": "गैलरी",
+      "h2": "हर स्क्रीन अंधेरे स्टेज के लिए बनाई गई है।",
+      "lead": "टैब बदलें या बड़ा देखने के लिए इमेज पर क्लिक करें।",
+      "clickExpand": "बड़ा देखने के लिए क्लिक करें",
+      "items": [
+        {
+          "tab": "लाइव कंसोल",
+          "caption": "4 Aux रिटर्न, FOH/IEM VU, स्नैपशॉट और रिकॉर्डर।"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "पाँचों इंजन के चुनिंदा पैच एक जगह।"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "क्रॉसफ़ेड वाला 4-पार्ट रैक और 36 प्रीसेट।"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "ब्रश्ड-मेटल 4-पार्ट मिक्सर, ड्यूल एनवेलप और 3-बैंड RTA POST EQ।"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "कॉम्पैक्ट Quadra स्टाइल: पैन, पल्सिंग LFO, Perform/Edit और RTA POST EQ।"
+        },
+        {
+          "tab": "साउंड लाइब्रेरी",
+          "caption": "मुफ़्त पैक एक क्लिक में बैकग्राउंड डाउनलोड करें।"
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "31 MIDI डिवाइस को लॉजिकल रोल से जोड़ें।"
+        },
+        {
+          "tab": "चैनल DSP",
+          "caption": "गेट, RTA POST 10-बैंड EQ, कंप्रेसर, डिले, LushReverb और IR।"
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "ट्रांसपोज़, आर्पेजिएटर, हार्मनी, कॉर्ड और वेलॉसिटी कर्व।"
+        },
+        {
+          "tab": "CC मैनेजर",
+          "caption": "78 टेम्प्लेट, B3 ड्रॉबार और Quick Learn।"
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "RAM में ड्यूल डेक, ऑटो-लेवलर, Auto-DJ और Beat-Sync।"
+        },
+        {
+          "tab": "पेडलबोर्ड",
+          "caption": "NAM, TONE3000 और ट्यूनर के साथ 12 स्लॉट।"
+        },
+        {
+          "tab": "प्लगइन मैनेजर",
+          "caption": "VST3/VST2/CLAP/LV2/AU फ़ोल्डर और क्वारंटाइन।"
+        },
+        {
+          "tab": "टैबलेट HUD",
+          "caption": "Wi-Fi टच रिमोट और PDF चार्ट मिरर।"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "डाउनलोड",
+      "h2Html": "कीबोर्ड जोड़ें और <span style=\"color:var(--accent);\">आज रात बजाएँ।</span>",
+      "lead": "GPL v3 के तहत हमेशा मुफ़्त। कोई खाता या सब्सक्रिप्शन नहीं।",
+      "btnGithub": "v2.0.2 डाउनलोड (GitHub)",
+      "btnMsi": "Windows इंस्टॉलर (.msi)",
+      "btnStore": "Microsoft Store (साइंड)",
+      "btnManual": "स्टेज मैनुअल",
+      "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.0.2",
+      "communityEyebrow": "कम्युनिटी और सुझाव",
+      "communityH3": "लाइव संगीतकारों के साथ बनाया गया।",
+      "communityP": "कोई समस्या या विचार है? Fanfare में सहायता → सुझाव भेजें या GitHub Discussions का उपयोग करें।"
+    },
+    "footer": {
+      "tagline": "लाइव संगीतकारों के लिए मुफ़्त ओपन-सोर्स होस्ट।",
+      "colProduct": "प्रोडक्ट",
+      "colLearn": "सीखें",
+      "colCommunity": "कम्युनिटी",
+      "noCloud": "नो क्लाउड · नो अकाउंट · नो टेलीमेट्री"
+    }
+  },
+  "pa": {
+    "_native": "ਪੰਜਾਬੀ",
+    "nav": {
+      "why": "ਕਿਉਂ Fanfare",
+      "instruments": "ਸਾਜ਼",
+      "listen": "ਡੈਮੋ",
+      "stage": "Stage Setups",
+      "screenshots": "ਤਸਵੀਰਾਂ",
+      "plugins": "ਪਲਗਇਨ",
+      "manual": "ਮੈਨੂਅਲ",
+      "genie": "Stage Genie",
+      "discuss": "ਚਰਚਾ",
+      "download": "ਡਾਊਨਲੋਡ"
+    },
+    "hero": {
+      "badge": "ਨਵਾਂ · V2.0.2",
+      "pillText": "22 ਭਾਸ਼ਾਵਾਂ, ਨਵਾਂ Hairspray ਤੇ Quadra Edit, Stage Genie ਅਤੇ DYN RTA EQ",
+      "titleHtml": "ਇੱਕ ਅਸਲੀ <span class=\"hl\">ਮਿਕਸਰ</span> ਵਰਗਾ ਲਾਈਵ ਕੀਬੋਰਡ ਰਿਗ।",
+      "sub": "Windows ਤੇ macOS ਲਈ ਮੁਫ਼ਤ, ਓਪਨ-ਸੋਰਸ VST3 / VST2 / CLAP / LV2 / AU ਹੋਸਟ। ਵੱਖਰੀਆਂ FOH ਤੇ IEM ਬੱਸਾਂ, ਬਿਨਾਂ ਰੁਕਾਵਟ ਗਾਣੇ ਬਦਲਣਾ ਅਤੇ ਪੰਜ ਤਿਆਰ ਅੰਦਰੂਨੀ ਸਾਜ਼।",
+      "ctaDownload": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ (v2.0.2)",
+      "ctaListen": "ਆਵਾਜ਼ਾਂ ਸੁਣੋ",
+      "ctaManual": "ਮੈਨੂਅਲ ਪੜ੍ਹੋ",
+      "note": "20 MB ਤੋਂ ਘੱਟ · ਹਮੇਸ਼ਾਂ ਮੁਫ਼ਤ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ"
+    },
+    "specs": [
+      {
+        "k": "ਕੀਮਤ",
+        "v": "ਹਮੇਸ਼ਾਂ ਮੁਫ਼ਤ (GPL v3)"
+      },
+      {
+        "k": "ਅੰਦਰੂਨੀ ਸਿੰਥ",
+        "v": "5 ਸਾਜ਼ + 2 ਪੈਕ"
+      },
+      {
+        "k": "ਫਾਰਮੈਟ",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "ਰਾਊਟਿੰਗ",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "ਭਾਸ਼ਾਵਾਂ",
+        "v": "23 UI + 17 ਮੈਨੂਅਲ"
+      },
+      {
+        "k": "ਆਕਾਰ",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "ਕਿਉਂ Fanfare",
+      "h2": "ਕੋਈ ਨੋਡ ਗ੍ਰਾਫ਼ ਨਹੀਂ। ਕੋਈ ਤਾਰਾਂ ਦੀ ਉਲਝਣ ਨਹੀਂ। ਸਿਰਫ਼ ਚੈਨਲ, ਬੱਸ ਤੇ ਮਾਸਟਰ।",
+      "lead": "ਅਸਲੀ ਲਾਈਵ ਮਿਕਸਰ ਵਾਂਗ ਕੰਮ ਕਰਦਾ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਸਿਰਫ਼ ਸੰਗੀਤ ਵਜਾ ਸਕੋ।",
+      "cards": [
+        {
+          "tag": "01 · ਸਟੇਜ ਢਾਂਚਾ",
+          "h3": "ਵੱਖਰੀਆਂ FOH ਤੇ IEM ਬੱਸਾਂ।",
+          "p": "ਵੱਖਰੇ ਮਾਸਟਰ ਫੇਡਰ, VU ਮੀਟਰ ਤੇ IEM Trim (-inf ਤੋਂ +6 dB)।"
+        },
+        {
+          "tag": "02 · ਬਿਨਾਂ ਰੁਕਾਵਟ",
+          "h3": "ਬੈਕਗ੍ਰਾਊਂਡ ਪ੍ਰੀਲੋਡ।",
+          "p": "ਸੈੱਟਲਿਸਟ ਅਗਲਾ ਗਾਣਾ ਪਹਿਲਾਂ ਹੀ ਲੋਡ ਕਰ ਲੈਂਦੀ ਹੈ।"
+        },
+        {
+          "tag": "03 · ਤੁਰੰਤ ਤਿਆਰ",
+          "h3": "ਪੰਜ ਅੰਦਰੂਨੀ ਸਾਜ਼।",
+          "p": "Quadra, Doo-B B3, HotelBar EP, Hairspray ਤੇ Poloshirt FM ਲਈ ਇੱਕੋ ਬ੍ਰਾਊਜ਼ਰ।"
+        },
+        {
+          "tag": "04 · ਹਾਰਡਵੇਅਰ ਆਜ਼ਾਦੀ",
+          "h3": "Stage Setups ਤੇ 78 CC ਮੈਪ।",
+          "p": "31 MIDI ਡਿਵਾਈਸ ਤੱਕ ਲੌਜੀਕਲ ਰੋਲ ਨਾਲ ਜੋੜੋ।"
+        },
+        {
+          "tag": "05 · ਸਟੇਜ ਸੁਰੱਖਿਆ",
+          "h3": "ਤੁਰੰਤ USB ਰਿਕਵਰੀ।",
+          "p": "ਕੇਬਲ ਨਿਕਲ ਜਾਵੇ ਤਾਂ ਵਾਪਸ ਲਾਓ। Panic ਤੇ Rig Doctor ਮਦਦ ਕਰਦੇ ਹਨ।"
+        },
+        {
+          "tag": "06 · ਓਪਨ ਸੋਰਸ",
+          "h3": "ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।",
+          "p": "ਸਾਫ਼ JSON ਫਾਈਲਾਂ, ਆਟੋ-ਬੈਕਅਪ ਤੇ ਵਰਜ਼ਨ ਹਿਸਟਰੀ (GPL v3)।"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "ਅੰਦਰੂਨੀ ਸਾਜ਼",
+      "h2": "ਕੋਈ ਵੀ VST ਲੋਡ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੰਜ ਤਿਆਰ ਸਟੇਜ ਸਾਜ਼।",
+      "lead": "ਸਾਰੇ MIDI CC Learn ਅਤੇ ਤੁਰੰਤ ਰੀਕਾਲ ਨਾਲ ਚੱਲਦੇ ਹਨ।",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-ਪਾਰਟ SF2/SFZ · 36 ਪ੍ਰੀਸੈੱਟ",
+          "title": "Quadra 4-ਪਾਰਟ ਵਰਕਸਟੇਸ਼ਨ",
+          "desc": "ਬਿਨਾਂ ਕਲਿੱਕ ਕਰਾਸਫੇਡ, ਬ੍ਰਸ਼ਡ-ਮੈਟਲ UI ਅਤੇ 3-ਬੈਂਡ RTA POST EQ।"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-ਟੋਨਵੀਲ ਆਰਗਨ ਤੇ Dual Leslie",
+          "title": "Doo-B ਆਰਗਨ + Dual Leslie 122",
+          "desc": "ਕੀ-ਕਲਿੱਕ, ਪਰਕਸ਼ਨ, AO-28 ਟਿਊਬ ਪ੍ਰੀਐਂਪ ਤੇ Dual Leslie 122/147/760।"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes ਤੇ 200A Wurli",
+          "title": "HotelBar ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ",
+          "desc": "ਡਰਾਈਵ, ਟ੍ਰੈਮੋਲੋ, ਫੇਜ਼ਰ, Leslie ਤੇ 12 ਪ੍ਰੀਸੈੱਟ।"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-ਵਾਇਸ ਐਨਾਲਾਗ + ਵੇਵਟੇਬਲ",
+          "title": "Hairspray ਪੌਲੀਸਿੰਥ",
+          "desc": "Quadra ਵਰਗਾ ਕੰਪੈਕਟ ਡਿਜ਼ਾਈਨ: ਪੈਨ, 20 ਵੇਵਟੇਬਲ ਬੈਂਕ, LFO, Perform/Edit ਤੇ RTA POST EQ।"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-ਵਾਇਸ 6-Op / 4-Op FM",
+          "title": "Poloshirt FM ਸਿੰਥ",
+          "desc": "5 FM ਮੋਡ, PLAY/EDIT ਤੇ 558+ ਪ੍ਰੀਸੈੱਟ।"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "ਸੁਣੋ",
+      "h2": "ਬਾਰਾਂ ਡੈਮੋ। ਕੋਈ ਬਾਹਰੀ VST ਨਹੀਂ।",
+      "lead": "ਅੰਦਰੂਨੀ 24-ਬਿੱਟ FOH WAV ਰਿਕਾਰਡਰ ਨਾਲ ਲਾਈਵ ਰਿਕਾਰਡ ਕੀਤਾ।"
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2 ਵਿੱਚ ਨਵਾਂ · Fanfare Sounds",
+      "h2_1": "ਪੰਜਾਂ ਸਾਜ਼ਾਂ ਲਈ ਇੱਕੋ ਬ੍ਰਾਊਜ਼ਰ।",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "ਗਾਣਾ ਬਦਲੇ ਬਿਨਾਂ ਕੀਬੋਰਡ ਜਾਂ ਇੰਟਰਫੇਸ ਬਦਲੋ।",
+      "eyebrow3": "MIDI ਇਫੈਕਟ",
+      "h2_3": "ਸਕੇਲ ਹਾਰਮਨੀ, ਕੋਰਡ ਟ੍ਰਿਗਰ ਤੇ Ripchord .rpc ਇੰਪੋਰਟ।"
+    },
+    "plugins": {
+      "eyebrow": "ਤੁਹਾਡੇ ਪਲਗਇਨ",
+      "h2": "ਆਪਣੇ ਪਲਗਇਨ ਸੁਰੱਖਿਅਤ ਚਲਾਓ।",
+      "lead": "ਵੱਖਰਾ ਸਕੈਨ ਤੇ ਕੁਆਰੰਟੀਨ ਤੁਹਾਡੇ ਸ਼ੋਅ ਨੂੰ ਬਚਾਉਂਦੇ ਹਨ।"
+    },
+    "gallery": {
+      "eyebrow": "ਗੈਲਰੀ",
+      "h2": "ਹਰੇਕ ਸਕ੍ਰੀਨ ਹਨੇਰੇ ਸਟੇਜ ਲਈ ਬਣੀ ਹੈ।",
+      "lead": "ਟੈਬ ਚੁਣੋ ਜਾਂ ਵੱਡਾ ਵੇਖਣ ਲਈ ਤਸਵੀਰ ਤੇ ਕਲਿੱਕ ਕਰੋ।",
+      "clickExpand": "ਵੱਡਾ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+      "items": [
+        {
+          "tab": "ਲਾਈਵ ਕੰਸੋਲ",
+          "caption": "4 Aux ਰਿਟਰਨ, FOH/IEM VU, ਸਨੈਪਸ਼ੌਟ ਤੇ ਰਿਕਾਰਡਰ।"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "ਪੰਜਾਂ ਇੰਜਣਾਂ ਦੇ ਚੁਣੇ ਹੋਏ ਪੈਚ ਇੱਕੋ ਥਾਂ।"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4-ਪਾਰਟ ਰੈਕ ਤੇ 36 ਪ੍ਰੀਸੈੱਟ।"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "ਬ੍ਰਸ਼ਡ-ਮੈਟਲ ਮਿਕਸਰ, ਦੋ ਐਨਵੈਲਪ ਤੇ 3-ਬੈਂਡ RTA POST EQ।"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "ਕੰਪੈਕਟ Quadra ਸਟਾਈਲ: ਪੈਨ, LFO, Perform/Edit ਤੇ RTA POST EQ।"
+        },
+        {
+          "tab": "ਲਾਇਬ੍ਰੇਰੀ",
+          "caption": "ਮੁਫ਼ਤ ਪੈਕ ਇੱਕ ਕਲਿੱਕ ਵਿੱਚ ਡਾਊਨਲੋਡ।"
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "31 MIDI ਡਿਵਾਈਸ ਲੌਜੀਕਲ ਰੋਲ ਨਾਲ।"
+        },
+        {
+          "tab": "ਚੈਨਲ DSP",
+          "caption": "ਗੇਟ, RTA POST 10-ਬੈਂਡ EQ, ਕੰਪ੍ਰੈਸਰ, ਡਿਲੇ, LushReverb ਤੇ IR।"
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "ਟ੍ਰਾਂਸਪੋਜ਼, ਆਰਪ, ਹਾਰਮਨੀ, ਕੋਰਡ ਤੇ ਵੈਲੋਸਿਟੀ।"
+        },
+        {
+          "tab": "CC ਮੈਨੇਜਰ",
+          "caption": "78 ਟੈਂਪਲੇਟ ਤੇ Quick Learn।"
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "RAM ਡਬਲ ਡੈੱਕ, ਆਟੋ-ਲੈਵਲਰ, Auto-DJ ਤੇ Beat-Sync।"
+        },
+        {
+          "tab": "ਪੈਡਲਬੋਰਡ",
+          "caption": "NAM, TONE3000 ਤੇ ਟਿਊਨਰ ਨਾਲ 12 ਸਲਾਟ।"
+        },
+        {
+          "tab": "ਪਲਗਇਨ ਮੈਨੇਜਰ",
+          "caption": "VST3/VST2/CLAP/LV2/AU ਫੋਲਡਰ ਤੇ ਕੁਆਰੰਟੀਨ।"
+        },
+        {
+          "tab": "ਟੈਬਲੈੱਟ HUD",
+          "caption": "Wi-Fi ਟੱਚ ਕੰਟਰੋਲ ਤੇ PDF ਚਾਰਟ ਮਿਰਰ।"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "ਡਾਊਨਲੋਡ",
+      "h2Html": "ਕੀਬੋਰਡ ਜੋੜੋ ਤੇ <span style=\"color:var(--accent);\">ਅੱਜ ਰਾਤ ਵਜਾਓ।</span>",
+      "lead": "GPL v3 ਹੇਠ ਹਮੇਸ਼ਾਂ ਮੁਫ਼ਤ। ਕੋਈ ਖਾਤਾ ਜਾਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।",
+      "btnGithub": "v2.0.2 ਡਾਊਨਲੋਡ (GitHub)",
+      "btnMsi": "Windows ਇੰਸਟਾਲਰ (.msi)",
+      "btnStore": "Microsoft Store",
+      "btnManual": "ਮੈਨੂਅਲ",
+      "meta": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · VERSION 2.0.2",
+      "communityEyebrow": "ਕਮਿਊਨਿਟੀ",
+      "communityH3": "ਲਾਈਵ ਸੰਗੀਤਕਾਰਾਂ ਨਾਲ ਬਣਾਇਆ।",
+      "communityP": "ਕੋਈ ਸੁਝਾਅ ਜਾਂ ਦਿੱਕਤ? ਮਦਦ → ਫੀਡਬੈਕ ਭੇਜੋ ਜਾਂ GitHub Discussions ਵਰਤੋ।"
+    },
+    "footer": {
+      "tagline": "ਲਾਈਵ ਸੰਗੀਤਕਾਰਾਂ ਲਈ ਮੁਫ਼ਤ ਓਪਨ-ਸੋਰਸ ਹੋਸਟ।",
+      "colProduct": "ਉਤਪਾਦ",
+      "colLearn": "ਸਿੱਖੋ",
+      "colCommunity": "ਕਮਿਊਨਿਟੀ",
+      "noCloud": "ਕੋਈ ਕਲਾਊਡ ਨਹੀਂ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · ਕੋਈ ਟੈਲੀਮੈਟਰੀ ਨਹੀਂ"
+    }
+  },
+  "th": {
+    "_native": "ไทย",
+    "nav": {
+      "why": "ทำไมต้อง Fanfare",
+      "instruments": "เครื่องดนตรี",
+      "listen": "เดโมเสียง",
+      "stage": "Stage Setups",
+      "screenshots": "ภาพหน้าจอ",
+      "plugins": "ปลั๊กอิน",
+      "manual": "คู่มือ",
+      "genie": "Stage Genie",
+      "discuss": "พูดคุย",
+      "download": "ดาวน์โหลด"
+    },
+    "hero": {
+      "badge": "ใหม่ · V2.0.2",
+      "pillText": "22 ภาษา, โฉมใหม่ Hairspray & Quadra Edit, Stage Genie และ DYN RTA EQ",
+      "titleHtml": "ริกคีย์บอร์ดสดที่สร้างเหมือน<span class=\"hl\">มิกเซอร์</span>จริง",
+      "sub": "โฮสต์ VST3 / VST2 / CLAP / LV2 / AU ฟรีและโอเพนซอร์สสำหรับ Windows และ macOS แยกบัส FOH และ IEM สลับเพลงไม่สะดุด พร้อมเครื่องดนตรีในตัว 5 ตัว",
+      "ctaDownload": "ดาวน์โหลดฟรี (v2.0.2)",
+      "ctaListen": "ฟังเสียงในตัว",
+      "ctaManual": "อ่านคู่มือ",
+      "note": "ไฟล์เดี่ยวต่ำกว่า 20 MB · ฟรีตลอดไป · ไม่ต้องสมัครบัญชี"
+    },
+    "specs": [
+      {
+        "k": "ราคา",
+        "v": "ฟรีตลอดไป (GPL v3)"
+      },
+      {
+        "k": "ซินธ์ในตัว",
+        "v": "5 เครื่อง + 2 แพ็ก"
+      },
+      {
+        "k": "รูปแบบปลั๊กอิน",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "การส่งเสียง",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "ภาษา",
+        "v": "UI 23 + คู่มือ 17"
+      },
+      {
+        "k": "ขนาด",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "ทำไมต้อง Fanfare",
+      "h2": "ไม่มีกราฟโหนด ไม่มีสายระโยงระยาง มีแค่ช่องสัญญาณ บัส และมาสเตอร์",
+      "lead": "ทำงานเหมือนมิกเซอร์เวทีจริง ให้คุณโฟกัสกับการเล่นดนตรี",
+      "cards": [
+        {
+          "tag": "01 · โครงสร้างเวที",
+          "h3": "แยกบัส FOH และ IEM",
+          "p": "เฟดเดอร์หลัก VU มิเตอร์ และ IEM Trim ต่อช่อง (-inf ถึง +6 dB)"
+        },
+        {
+          "tag": "02 · ไม่มีสะดุด",
+          "h3": "โหลดล่วงหน้าเบื้องหลัง",
+          "p": "เซ็ตลิสต์โหลดเพลงถัดไปไว้ก่อนและสลับได้ในเสี้ยววินาที"
+        },
+        {
+          "tag": "03 · พร้อมเล่นทันที",
+          "h3": "เครื่องดนตรีในตัว 5 ตัว",
+          "p": "Fanfare Sounds รวม Quadra, Doo-B B3, HotelBar EP, Hairspray และ Poloshirt FM"
+        },
+        {
+          "tag": "04 · อิสระฮาร์ดแวร์",
+          "h3": "Stage Setups และ 78 CC",
+          "p": "รองรับอุปกรณ์ MIDI สูงสุด 31 ตัวด้วยบทบาทเชิงตรรกะ"
+        },
+        {
+          "tag": "05 · ปลอดภัยบนเวที",
+          "h3": "กู้คืน USB ทันใจ",
+          "p": "สายหลุดก็เสียบกลับแล้วเล่นต่อ พร้อม Panic และ Rig Doctor"
+        },
+        {
+          "tag": "06 · ฟรีและเปิดกว้าง",
+          "h3": "ไม่มีค่ารายเดือน",
+          "p": "ไฟล์ JSON อ่านง่าย พร้อมสำรองข้อมูลอัตโนมัติ (GPL v3)"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "เครื่องดนตรีในตัว",
+      "h2": "5 เครื่องดนตรีพร้อมขึ้นเวทีก่อนโหลด VST สักตัว",
+      "lead": "ทั้งหมดรองรับ MIDI CC Learn และเรียกคืนค่าทันทีในเพลงและซีน",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-พาร์ต SF2/SFZ · 36 พรีเซ็ต",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "ครอสเฟดไร้เสียงคลิก UI โลหะขัด และ 3-Band RTA POST EQ"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "ออร์แกน 91 โทนวีล & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "คีย์คลิก เพอร์คัชชัน ปรีแอมป์ AO-28 และ Dual Leslie 122/147/760"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "โมเดลฟิสิกส์ Rhodes และ Wurlitzer พร้อมเอฟเฟกต์และ 12 พรีเซ็ต"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "แอนะล็อก 16 เสียง + เวฟเทเบิล",
+          "title": "Hairspray Polysynth",
+          "desc": "โฉมใหม่กะทัดรัดสไตล์ Quadra: แพนแยกออสซิลเลเตอร์ 20 แบงก์ WT LFO สด Perform/Edit และ RTA POST EQ"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "FM 32 เสียง 6-Op / 4-Op",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "5 โครงสร้าง FM พร้อม PLAY/EDIT และ 558+ พรีเซ็ต"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "ลองฟัง",
+      "h2": "12 เดโม ไม่ใช้ VST ภายนอกเลย",
+      "lead": "บันทึกสดด้วยเครื่องอัด FOH WAV 24 บิตในตัว"
+    },
+    "stage": {
+      "eyebrow1": "ใหม่ใน v2.0.2 · Fanfare Sounds",
+      "h2_1": "ศูนย์รวมเสียงของเครื่องดนตรีในตัวทั้ง 5",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "เปลี่ยนคีย์บอร์ดหรือออดิโออินเทอร์เฟซโดยไม่ต้องแก้เพลง",
+      "eyebrow3": "เอฟเฟกต์ MIDI",
+      "h2_3": "ฮาร์โมนีสเกล ทริกคอร์ด และนำเข้า Ripchord .rpc"
+    },
+    "plugins": {
+      "eyebrow": "ปลั๊กอินของคุณ",
+      "h2": "ใช้งานปลั๊กอินที่มีอยู่ได้อย่างปลอดภัย",
+      "lead": "สแกนแยกโปรเซสพร้อมกักกันเมื่อค้าง ปกป้องการแสดงสด"
+    },
+    "gallery": {
+      "eyebrow": "แกลเลอรี",
+      "h2": "ทุกหน้าจอออกแบบมาสำหรับเวทีมืด",
+      "lead": "เลือกแท็บหรือคลิกที่รูปเพื่อขยาย",
+      "clickExpand": "คลิกเพื่อขยาย",
+      "items": [
+        {
+          "tab": "คอนโซลสด",
+          "caption": "มิกเซอร์ Studio พร้อม 4 Aux, VU FOH/IEM, สแนปช็อต และเครื่องอัด"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "เลือกเสียงจากทั้ง 5 เอนจินในหน้าต่างเดียว"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "แร็ก 4 พาร์ตพร้อมครอสเฟดและ 36 พรีเซ็ต"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "ผิวโลหะขัด มิกเซอร์ 4 พาร์ต เอนเวลโลปคู่ และ RTA POST EQ"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "สไตล์ Quadra กะทัดรัด: แพน LFO สด Perform/Edit และ RTA POST EQ"
+        },
+        {
+          "tab": "คลังเสียง",
+          "caption": "ดาวน์โหลดแพ็กฟรีเบื้องหลังในคลิกเดียว"
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "เชื่อมต่อ MIDI สูงสุด 31 ตัวกับบทบาทเชิงตรรกะ"
+        },
+        {
+          "tab": "DSP ช่อง",
+          "caption": "เกต, EQ 10 แบนด์พร้อม RTA POST, คอมเพรสเซอร์, ดีเลย์, LushReverb และ IR"
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "ทรานสโพส, อาร์เปจจิเอเตอร์, ฮาร์โมนี, คอร์ด และเคิร์ฟเวโลซิตี"
+        },
+        {
+          "tab": "จัดการ CC",
+          "caption": "78 เทมเพลต กลับด้านดรอว์บาร์ B3 และ Quick Learn"
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "คู่เด็คใน RAM พร้อมออโต้เลเวล Auto-DJ และ Beat-Sync"
+        },
+        {
+          "tab": "เพดัลบอร์ด",
+          "caption": "12 สล็อตพร้อม NAM, TONE3000 และจูนเนอร์"
+        },
+        {
+          "tab": "จัดการปลั๊กอิน",
+          "caption": "โฟลเดอร์ VST3/VST2/CLAP/LV2/AU และกักกัน"
+        },
+        {
+          "tab": "แท็บเล็ต HUD",
+          "caption": "คุมผ่าน Wi-Fi พร้อมแสดงชาร์ต PDF อัตโนมัติ"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "ดาวน์โหลด",
+      "h2Html": "เสียบคีย์บอร์ดแล้ว<span style=\"color:var(--accent);\">ขึ้นเล่นคืนนี้เลย</span>",
+      "lead": "ฟรีตลอดไปภายใต้ GPL v3 ไม่มีบัญชี ไม่มีรายเดือน",
+      "btnGithub": "ดาวน์โหลด v2.0.2 (GitHub)",
+      "btnMsi": "ตัวติดตั้ง Windows (.msi)",
+      "btnStore": "Microsoft Store (ลงนามแล้ว)",
+      "btnManual": "คู่มือเวที",
+      "meta": "ดาวน์โหลดฟรี · ไม่ต้องใช้บัญชี · VERSION 2.0.2",
+      "communityEyebrow": "ชุมชนและข้อเสนอแนะ",
+      "communityH3": "สร้างร่วมกับนักดนตรีเวที",
+      "communityP": "พบปัญหาหรือมีไอเดีย? ใช้ ช่วย → ส่งข้อเสนอแนะ ในแอป หรือ GitHub Discussions"
+    },
+    "footer": {
+      "tagline": "โฮสต์เล่นสดฟรีและโอเพนซอร์สสำหรับนักดนตรี",
+      "colProduct": "ผลิตภัณฑ์",
+      "colLearn": "เรียนรู้",
+      "colCommunity": "ชุมชน",
+      "noCloud": "ไม่ใช้คลาวด์ · ไม่ต้องมีบัญชี · ไม่เก็บข้อมูล"
+    }
+  },
+  "vi": {
+    "_native": "Tiếng Việt",
+    "nav": {
+      "why": "Vì sao Fanfare",
+      "instruments": "Nhạc cụ",
+      "listen": "Demo",
+      "stage": "Stage Setups",
+      "screenshots": "Ảnh",
+      "plugins": "Plugin",
+      "manual": "Hướng dẫn",
+      "genie": "Stage Genie",
+      "discuss": "Thảo luận",
+      "download": "Tải về"
+    },
+    "hero": {
+      "badge": "MỚI · V2.0.2",
+      "pillText": "22 ngôn ngữ, thiết kế mới Hairspray & Quadra Edit, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Dàn phím diễn live được thiết kế như một <span class=\"hl\">bàn mixer.</span>",
+      "sub": "Host VST3 / VST2 / CLAP / LV2 / AU miễn phí mã nguồn mở cho Windows & macOS. Tách bus FOH và IEM, chuyển bài không ngắt quãng và 5 nhạc cụ tích hợp sẵn sàng lên sân khấu.",
+      "ctaDownload": "Tải miễn phí (v2.0.2)",
+      "ctaListen": "Nghe thử âm thanh",
+      "ctaManual": "Đọc hướng dẫn",
+      "note": "Dưới 20 MB · Miễn phí mãi mãi · Không cần tài khoản"
+    },
+    "specs": [
+      {
+        "k": "Giá",
+        "v": "Miễn phí mãi mãi (GPL v3)"
+      },
+      {
+        "k": "Synth tích hợp",
+        "v": "5 nhạc cụ + 2 gói âm"
+      },
+      {
+        "k": "Định dạng",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Định tuyến",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Ngôn ngữ",
+        "v": "23 UI + 17 hướng dẫn"
+      },
+      {
+        "k": "Dung lượng",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Vì sao chọn Fanfare",
+      "h2": "Không đồ thị node. Không rối dây. Chỉ có kênh, bus và master.",
+      "lead": "Hoạt động như một bàn mixer thực thụ để bạn tập trung chơi nhạc.",
+      "cards": [
+        {
+          "tag": "01 · Kiến trúc sân khấu",
+          "h3": "Bus FOH & IEM độc lập.",
+          "p": "Fader chính, VU và IEM Trim riêng từng kênh (-inf đến +6 dB)."
+        },
+        {
+          "tag": "02 · Không ngắt tiếng",
+          "h3": "Tải trước ngầm.",
+          "p": "Setlist chuẩn bị sẵn bài tiếp theo và chuyển trong dưới 1 ms."
+        },
+        {
+          "tag": "03 · Chơi ngay",
+          "h3": "5 nhạc cụ tích hợp chất lượng.",
+          "p": "Fanfare Sounds gom chung Quadra, Doo-B B3, HotelBar EP, Hairspray và Poloshirt FM."
+        },
+        {
+          "tag": "04 · Tự do phần cứng",
+          "h3": "Stage Setups & 78 bản đồ CC.",
+          "p": "Quản lý tới 31 thiết bị MIDI qua vai trò logic (@Main Keys)."
+        },
+        {
+          "tag": "05 · An toàn sân khấu",
+          "h3": "Phục hồi USB nhanh.",
+          "p": "Tuột dây? Cắm lại và chơi tiếp. Panic & Rig Doctor bảo vệ show."
+        },
+        {
+          "tag": "06 · Tự do & mở",
+          "h3": "Không thuê bao, không tài khoản.",
+          "p": "Tệp JSON dễ đọc kèm sao lưu tự động và lịch sử phiên bản (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Nhạc cụ tích hợp",
+      "h2": "5 nhạc cụ sân khấu sẵn sàng trước khi nạp bất kỳ VST nào.",
+      "lead": "Tất cả chạy gốc với MIDI CC Learn và gọi lại tức thì.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-part SF2/SFZ · 36 preset",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Crossfade mượt, vỏ kim loại xước và EQ RTA POST 3 băng kéo thả."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Organ 91 bánh xe & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "Key-click, percussion, preamp đèn AO-28 và Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "Mô phỏng vật lý Rhodes & Wurlitzer với drive, tremolo, phaser, Leslie và 12 preset."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16 tiếng analog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Gọn gàng chuẩn Quadra: pan từng oscillator, 20 ngân hàng wavetable, LFO nhịp sống, Perform/Edit & RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32 tiếng 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "5 cấu trúc FM, chế độ PLAY/EDIT và 558+ preset."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Nghe thử",
+      "h2": "12 bản demo. Không VST ngoài.",
+      "lead": "Thu live trực tiếp bằng bộ ghi FOH WAV 24-bit chỉ với 5 nhạc cụ tích hợp."
+    },
+    "stage": {
+      "eyebrow1": "Mới trong v2.0.2 · Fanfare Sounds",
+      "h2_1": "Một cửa chung cho cả 5 nhạc cụ tích hợp.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Đổi đàn hoặc audio interface mà không sửa một bài nào.",
+      "eyebrow3": "Hiệu ứng MIDI",
+      "h2_3": "Hòa âm thang âm, hợp âm và nhập Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Plugin của bạn",
+      "h2": "Chạy các plugin sẵn có một cách an toàn.",
+      "lead": "Quét tiến trình riêng kèm cách ly lỗi bảo vệ buổi diễn."
+    },
+    "gallery": {
+      "eyebrow": "Thư viện ảnh",
+      "h2": "Mọi màn hình đều dành cho sân khấu tối.",
+      "lead": "Chọn tab hoặc bấm vào ảnh để phóng to.",
+      "clickExpand": "BẤM ĐỂ PHÓNG TO",
+      "items": [
+        {
+          "tab": "Bàn mixer live",
+          "caption": "Mixer Studio với nhãn kênh, 4 Aux, VU FOH/IEM, snapshot và bộ ghi."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Duyệt âm thanh chọn lọc từ cả 5 engine ở một nơi."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack 4 phần với crossfade và 36 preset."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Kim loại xước, mixer 4 phần, bao kép và EQ RTA POST 3 băng."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Phong cách Quadra gọn gàng: pan, LFO sống, Perform/Edit và RTA POST EQ."
+        },
+        {
+          "tab": "Thư viện âm",
+          "caption": "Tải ngầm các gói âm miễn phí chỉ với một cú bấm."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Ánh xạ tối đa 31 thiết bị MIDI vào vai trò logic."
+        },
+        {
+          "tab": "DSP kênh",
+          "caption": "Gate, EQ 10 băng kèm RTA POST, nén, delay, LushReverb và IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggio, hòa âm, hợp âm và đường cong velocity."
+        },
+        {
+          "tab": "Quản lý CC",
+          "caption": "78 mẫu, đảo ngược drawbar B3 và Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "2 mâm RAM với tự cân bằng, Auto-DJ và Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 khe tích hợp NAM, TONE3000 và tuner."
+        },
+        {
+          "tab": "Quản lý plugin",
+          "caption": "Thư mục VST3/VST2/CLAP/LV2/AU kèm cách ly."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Điều khiển cảm ứng Wi-Fi và đồng bộ PDF tự động."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Tải về",
+      "h2Html": "Cắm đàn và <span style=\"color:var(--accent);\">diễn ngay tối nay.</span>",
+      "lead": "Miễn phí mãi mãi theo GPL v3. Không tài khoản, không thuê bao.",
+      "btnGithub": "Tải v2.0.2 (GitHub)",
+      "btnMsi": "Bộ cài Windows (.msi)",
+      "btnStore": "Microsoft Store (Đã ký)",
+      "btnManual": "Sổ tay sân khấu",
+      "meta": "TẢI MIỄN PHÍ · KHÔNG CẦN TÀI KHOẢN · PHIÊN BẢN 2.0.2",
+      "communityEyebrow": "Cộng đồng & Góp ý",
+      "communityH3": "Xây dựng cùng nghệ sĩ biểu diễn.",
+      "communityP": "Gặp lỗi hoặc có ý tưởng? Dùng Trợ giúp → Gửi góp ý trong Fanfare hoặc GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Host diễn live miễn phí mã nguồn mở cho nhạc công.",
+      "colProduct": "Sản phẩm",
+      "colLearn": "Học",
+      "colCommunity": "Cộng đồng",
+      "noCloud": "Không đám mây · Không tài khoản · Không theo dõi"
+    }
+  },
+  "id": {
+    "_native": "Bahasa Indonesia",
+    "nav": {
+      "why": "Mengapa",
+      "instruments": "Instrumen",
+      "listen": "Demo",
+      "stage": "Stage Setups",
+      "screenshots": "Tangkapan",
+      "plugins": "Plugin",
+      "manual": "Panduan",
+      "genie": "Stage Genie",
+      "discuss": "Diskusi",
+      "download": "Unduh"
+    },
+    "hero": {
+      "badge": "BARU · V2.0.2",
+      "pillText": "22 bahasa, desain baru Hairspray & Quadra Edit, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Rig keyboard panggung seperti <span class=\"hl\">mixer sungguhan.</span>",
+      "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratis dan open-source untuk Windows & macOS. Bus FOH & IEM terpisah, pindah lagu tanpa jeda, dan lima instrumen bawaan siap manggung.",
+      "ctaDownload": "Unduh gratis (v2.0.2)",
+      "ctaListen": "Dengarkan suara",
+      "ctaManual": "Baca panduan",
+      "note": "Di bawah 20 MB · Gratis selamanya · Tanpa akun"
+    },
+    "specs": [
+      {
+        "k": "Harga",
+        "v": "Gratis selamanya (GPL v3)"
+      },
+      {
+        "k": "Synth bawaan",
+        "v": "5 instrumen + 2 paket"
+      },
+      {
+        "k": "Format",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Rute audio",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Bahasa",
+        "v": "23 UI + 17 panduan"
+      },
+      {
+        "k": "Ukuran",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Mengapa Fanfare",
+      "h2": "Tanpa node graph. Tanpa kabel ruwet. Hanya channel, bus, dan master.",
+      "lead": "Bekerja seperti mixer panggung asli agar Anda fokus bermain musik.",
+      "cards": [
+        {
+          "tag": "01 · Arsitektur Panggung",
+          "h3": "Bus FOH & IEM terpisah.",
+          "p": "Fader master, VU meter, dan IEM Trim per strip (-inf hingga +6 dB)."
+        },
+        {
+          "tag": "02 · Tanpa Jeda",
+          "h3": "Muat awal di latar belakang.",
+          "p": "Setlist menyiapkan lagu berikutnya dan berpindah kurang dari 1 ms."
+        },
+        {
+          "tag": "03 · Siap Pakai",
+          "h3": "Lima instrumen bawaan.",
+          "p": "Fanfare Sounds menyatukan Quadra, Doo-B B3, HotelBar EP, Hairspray, dan Poloshirt FM."
+        },
+        {
+          "tag": "04 · Bebas Perangkat",
+          "h3": "Stage Setups & 78 peta CC.",
+          "p": "Hubungkan hingga 31 perangkat MIDI ke peran logis."
+        },
+        {
+          "tag": "05 · Aman di Panggung",
+          "h3": "Pemulihan USB cepat.",
+          "p": "Kabel lepas? Pasang lagi dan lanjut main. Panic & Rig Doctor siap membantu."
+        },
+        {
+          "tag": "06 · Bebas & Terbuka",
+          "h3": "Tanpa langganan, tanpa akun.",
+          "p": "File JSON mudah dibaca dengan cadangan otomatis (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Instrumen Bawaan",
+      "h2": "Lima instrumen panggung siap sebelum memuat satu pun VST.",
+      "lead": "Semua berjalan native dengan MIDI CC Learn dan recall instan.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-part SF2/SFZ · 36 preset",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Crossfade halus, desain logam sikat, dan 3-band RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Organ 91-tonewheel & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "Key-click, perkusi, preamp tabung AO-28, dan Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "Pemodelan fisik Rhodes & Wurlitzer dengan drive, tremolo, phaser, Leslie, dan 12 preset."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-suara analog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Desain ringkas gaya Quadra: pan per-osc, 20 bank wavetable, LFO hidup, Perform/Edit, & RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-suara 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Lima topologi FM, mode PLAY/EDIT, dan 558+ preset."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Dengarkan",
+      "h2": "Dua belas demo. Nol VST eksternal.",
+      "lead": "Direkam langsung dengan perekam FOH WAV 24-bit bawaan."
+    },
+    "stage": {
+      "eyebrow1": "Baru di v2.0.2 · Fanfare Sounds",
+      "h2_1": "Satu pintu untuk kelima instrumen bawaan.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Ganti keyboard atau interface tanpa mengedit lagu.",
+      "eyebrow3": "Efek MIDI",
+      "h2_3": "Harmoni tangga nada, pemicu akor, dan impor Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Plugin Anda",
+      "h2": "Jalankan plugin yang sudah Anda miliki dengan aman.",
+      "lead": "Pemindaian terpisah dan karantina crash melindungi pertunjukan Anda."
+    },
+    "gallery": {
+      "eyebrow": "Galeri",
+      "h2": "Setiap layar dirancang untuk panggung gelap.",
+      "lead": "Klik tab atau gambar untuk memperbesar.",
+      "clickExpand": "KLIK UNTUK PERBESAR",
+      "items": [
+        {
+          "tab": "Konsol Live",
+          "caption": "Mixer Studio dengan 4 Aux return, VU FOH/IEM, snapshot, dan perekam."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Jelajahi patch pilihan dari lima mesin di satu tempat."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rack 4 bagian dengan crossfade dan 36 preset."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Logam sikat, mixer 4 bagian, envelope ganda, dan RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Gaya ringkas Quadra: pan, LFO hidup, Perform/Edit, dan RTA POST EQ."
+        },
+        {
+          "tab": "Pustaka Suara",
+          "caption": "Unduh paket gratis di latar belakang dalam satu klik."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Hingga 31 perangkat MIDI pada peran logis."
+        },
+        {
+          "tab": "DSP Kanal",
+          "caption": "Gate, EQ 10-band dengan RTA POST, kompresor, delay, LushReverb, dan IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggio, harmoni, akor, dan kurva velocity."
+        },
+        {
+          "tab": "Manajer CC",
+          "caption": "78 templat, inversi drawbar B3, dan Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Dual deck di RAM dengan auto-leveler, Auto-DJ, dan Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slot dengan NAM native, TONE3000, dan tuner."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "Folder VST3/VST2/CLAP/LV2/AU dan karantina."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Kontrol sentuh Wi-Fi dengan tampilan PDF otomatis."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Unduh",
+      "h2Html": "Sambungkan keyboard dan <span style=\"color:var(--accent);\">main malam ini.</span>",
+      "lead": "Gratis selamanya di bawah GPL v3. Tanpa akun atau langganan.",
+      "btnGithub": "Unduh v2.0.2 (GitHub)",
+      "btnMsi": "Installer Windows (.msi)",
+      "btnStore": "Microsoft Store",
+      "btnManual": "Panduan Panggung",
+      "meta": "UNDUHAN GRATIS · TANPA AKUN · VERSI 2.0.2",
+      "communityEyebrow": "Komunitas & Masukan",
+      "communityH3": "Dibangun bersama musisi panggung.",
+      "communityP": "Menemukan bug atau ide? Gunakan Bantuan → Kirim masukan di Fanfare atau GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Host panggung gratis & open-source untuk musisi.",
+      "colProduct": "Produk",
+      "colLearn": "Belajar",
+      "colCommunity": "Komunitas",
+      "noCloud": "Tanpa cloud · Tanpa akun · Tanpa telemetri"
+    }
+  },
+  "ms": {
+    "_native": "Bahasa Melayu",
+    "nav": {
+      "why": "Mengapa",
+      "instruments": "Instrumen",
+      "listen": "Demo",
+      "stage": "Stage Setups",
+      "screenshots": "Tangkapan",
+      "plugins": "Plugin",
+      "manual": "Manual",
+      "genie": "Stage Genie",
+      "discuss": "Perbincangan",
+      "download": "Muat Turun"
+    },
+    "hero": {
+      "badge": "BAHARU · V2.0.2",
+      "pillText": "22 bahasa, reka bentuk baharu Hairspray & Quadra Edit, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Rig papan kekunci pentas seperti <span class=\"hl\">pengadun sebenar.</span>",
+      "sub": "Hos VST3 / VST2 / CLAP / LV2 / AU percuma dan sumber terbuka untuk Windows & macOS. Bas FOH & IEM berasingan, tukar lagu tanpa gangguan dan lima instrumen terbina dalam.",
+      "ctaDownload": "Muat turun percuma (v2.0.2)",
+      "ctaListen": "Dengar bunyi",
+      "ctaManual": "Baca manual",
+      "note": "Bawah 20 MB · Percuma selamanya · Tanpa akaun"
+    },
+    "specs": [
+      {
+        "k": "Harga",
+        "v": "Percuma selamanya (GPL v3)"
+      },
+      {
+        "k": "Synth terbina",
+        "v": "5 instrumen + 2 pek"
+      },
+      {
+        "k": "Format",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Haluan audio",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Bahasa",
+        "v": "23 UI + 17 manual"
+      },
+      {
+        "k": "Saiz",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Mengapa Fanfare",
+      "h2": "Tiada graf nod. Tiada kabel berselirat. Hanya saluran, bas dan master.",
+      "lead": "Berfungsi seperti pengadun pentas sebenar supaya anda fokus bermain muzik.",
+      "cards": [
+        {
+          "tag": "01 · Senibina Pentas",
+          "h3": "Bas FOH & IEM berasingan.",
+          "p": "Fader utama, VU dan IEM Trim setiap jalur (-inf hingga +6 dB)."
+        },
+        {
+          "tag": "02 · Tanpa Gangguan",
+          "h3": "Pramuat di latar belakang.",
+          "p": "Setlist menyediakan lagu seterusnya dan bertukar dalam kurang 1 ms."
+        },
+        {
+          "tag": "03 · Sedia Dimainkan",
+          "h3": "Lima instrumen terbina dalam.",
+          "p": "Fanfare Sounds menyatukan Quadra, Doo-B B3, HotelBar EP, Hairspray dan Poloshirt FM."
+        },
+        {
+          "tag": "04 · Kebebasan Perkakasan",
+          "h3": "Stage Setups & 78 peta CC.",
+          "p": "Sambung sehingga 31 peranti MIDI kepada peranan logik."
+        },
+        {
+          "tag": "05 · Selamat di Pentas",
+          "h3": "Pemulihan USB pantas.",
+          "p": "Kabel tercabut? Pasang semula dan terus bermain. Panic & Rig Doctor sedia."
+        },
+        {
+          "tag": "06 · Bebas & Terbuka",
+          "h3": "Tiada langganan, tiada akaun.",
+          "p": "Fail JSON mudah dibaca dengan sandaran automatik (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Instrumen Terbina",
+      "h2": "Lima instrumen pentas sebelum memuatkan satu pun VST.",
+      "lead": "Semuanya berjalan secara asli dengan MIDI CC Learn dan recall pantas.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-bahagian SF2/SFZ · 36 praset",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Crossfade halus, reka bentuk logam berus dan 3-jalur RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "Organ 91-tonewheel & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "Key-click, perkusi, preamp tiub AO-28 dan Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "Pemodelan fizikal Rhodes & Wurlitzer dengan drive, tremolo, phaser, Leslie dan 12 praset."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-suara analog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Reka bentuk padat gaya Quadra: pan, 20 bank wavetable, LFO hidup, Perform/Edit & RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-suara 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Lima topologi FM, mod PLAY/EDIT dan 558+ praset."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Dengar",
+      "h2": "Dua belas demo. Sifar VST luaran.",
+      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina."
+    },
+    "stage": {
+      "eyebrow1": "Baharu dalam v2.0.2 · Fanfare Sounds",
+      "h2_1": "Satu pintu untuk kesemua lima instrumen terbina.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Tukar papan kekunci atau antara muka tanpa mengedit lagu.",
+      "eyebrow3": "Kesan MIDI",
+      "h2_3": "Harmoni skala, pencetus kord dan import Ripchord .rpc."
+    },
+    "plugins": {
+      "eyebrow": "Plugin Anda",
+      "h2": "Jalankan plugin sedia ada dengan selamat.",
+      "lead": "Imbasan berasingan dan kuarantin melindungi persembahan anda."
+    },
+    "gallery": {
+      "eyebrow": "Galeri",
+      "h2": "Setiap skrin direka untuk pentas gelap.",
+      "lead": "Pilih tab atau klik gambar untuk membesarkan.",
+      "clickExpand": "KLIK UNTUK BESARKAN",
+      "items": [
+        {
+          "tab": "Konsol Langsung",
+          "caption": "Pengadun Studio dengan 4 Aux, VU FOH/IEM, snapshot dan perakam."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Terokai bunyi pilihan dari lima enjin di satu tempat."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "Rak 4 bahagian dengan crossfade dan 36 praset."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Logam berus, pengadun 4 bahagian, sampul berkembar dan RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Gaya padat Quadra: pan, LFO hidup, Perform/Edit dan RTA POST EQ."
+        },
+        {
+          "tab": "Pustaka Bunyi",
+          "caption": "Muat turun pek percuma di latar belakang."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Sehingga 31 peranti MIDI pada peranan logik."
+        },
+        {
+          "tab": "DSP Saluran",
+          "caption": "Gate, EQ 10-jalur dengan RTA POST, pemampat, delay, LushReverb dan IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggio, harmoni, kord dan lengkung velocity."
+        },
+        {
+          "tab": "Pengurus CC",
+          "caption": "78 templat, songsangan drawbar B3 dan Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Dwi dek dalam RAM dengan auto-leveler, Auto-DJ dan Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slot dengan NAM, TONE3000 dan penala."
+        },
+        {
+          "tab": "Pengurus Plugin",
+          "caption": "Folder VST3/VST2/CLAP/LV2/AU dan kuarantin."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Kawalan sentuh Wi-Fi dengan paparan PDF automatik."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Muat Turun",
+      "h2Html": "Sambung papan kekunci dan <span style=\"color:var(--accent);\">main malam ini.</span>",
+      "lead": "Percuma selamanya di bawah GPL v3. Tanpa akaun atau langganan.",
+      "btnGithub": "Muat turun v2.0.2 (GitHub)",
+      "btnMsi": "Pemasang Windows (.msi)",
+      "btnStore": "Microsoft Store",
+      "btnManual": "Manual Pentas",
+      "meta": "MUAT TURUN PERCUMA · TANPA AKAUN · VERSI 2.0.2",
+      "communityEyebrow": "Komuniti & Maklum Balas",
+      "communityH3": "Dibina bersama pemuzik pentas.",
+      "communityP": "Ada pepijat atau idea? Gunakan Bantuan → Hantar maklum balas atau GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Hos pentas percuma & sumber terbuka untuk pemuzik.",
+      "colProduct": "Produk",
+      "colLearn": "Belajar",
+      "colCommunity": "Komuniti",
+      "noCloud": "Tanpa awan · Tanpa akaun · Tanpa telemetri"
+    }
+  },
+  "tl": {
+    "_native": "Filipino",
+    "nav": {
+      "why": "Bakit Fanfare",
+      "instruments": "Mga Instrumento",
+      "listen": "Mga Demo",
+      "stage": "Stage Setups",
+      "screenshots": "Mga Larawan",
+      "plugins": "Mga Plugin",
+      "manual": "Manwal",
+      "genie": "Stage Genie",
+      "discuss": "Usapan",
+      "download": "I-download"
+    },
+    "hero": {
+      "badge": "BAGO · V2.0.2",
+      "pillText": "22 wika, bagong Hairspray & Quadra Edit, Stage Genie & DYN RTA EQ",
+      "titleHtml": "Isang live keyboard rig na ginawang parang <span class=\"hl\">mixer.</span>",
+      "sub": "Libreng open-source na VST3 / VST2 / CLAP / LV2 / AU host para sa Windows at macOS. Hiwalay na FOH at IEM bus, tuloy-tuloy na paglipat ng kanta, at limang built-in na instrumento para sa entablado.",
+      "ctaDownload": "I-download nang libre (v2.0.2)",
+      "ctaListen": "Pakinggan ang tunog",
+      "ctaManual": "Basahin ang manwal",
+      "note": "Wala pang 20 MB · Libre habambuhay · Walang account"
+    },
+    "specs": [
+      {
+        "k": "Presyo",
+        "v": "Libre habambuhay (GPL v3)"
+      },
+      {
+        "k": "Built-in synths",
+        "v": "5 instrumento + 2 pack"
+      },
+      {
+        "k": "Mga Format",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "Audio Routing",
+        "v": "FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "Mga Wika",
+        "v": "23 UI + 17 manwal"
+      },
+      {
+        "k": "Laki",
+        "v": "~15 MB"
+      }
+    ],
+    "why": {
+      "eyebrow": "Bakit Fanfare",
+      "h2": "Walang node graph. Walang magulong kable. Mga strip, bus, at master lang.",
+      "lead": "Parang totoong mixer sa entablado para makapag-focus ka sa pagtugtog.",
+      "cards": [
+        {
+          "tag": "01 · Disenyo sa Stage",
+          "h3": "Hiwalay na FOH at IEM bus.",
+          "p": "Sariling master fader, VU meter, at IEM Trim bawat strip (-inf hanggang +6 dB)."
+        },
+        {
+          "tag": "02 · Walang Putol",
+          "h3": "Preload sa background.",
+          "p": "Inihahanda ng setlist ang susunod na kanta at lumilipat nang wala pang 1 ms."
+        },
+        {
+          "tag": "03 · Handa Na",
+          "h3": "Limang built-in na instrumento.",
+          "p": "Pinag-isang Fanfare Sounds browser para sa Quadra, Doo-B B3, HotelBar EP, Hairspray, at Poloshirt FM."
+        },
+        {
+          "tag": "04 · Malaya sa Hardware",
+          "h3": "Stage Setups at 78 CC map.",
+          "p": "Ikabit ang hanggang 31 MIDI device sa mga logical role."
+        },
+        {
+          "tag": "05 · Ligtas sa Gig",
+          "h3": "Mabilis na USB recovery.",
+          "p": "Nahugot ang kable? Isaksak ulit at ituloy. Nariyan ang Panic at Rig Doctor."
+        },
+        {
+          "tag": "06 · Libre at Bukas",
+          "h3": "Walang subscription o account.",
+          "p": "Madaling basahin na JSON file na may auto-backup (GPL v3)."
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "Mga Built-in na Instrumento",
+      "h2": "Limang instrumento sa stage bago ka pa mag-load ng VST.",
+      "lead": "Lahat ay native na may MIDI CC Learn at mabilis na recall.",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-part SF2/SFZ · 36 preset",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "Walang-click na crossfade, brushed-metal UI, at 3-band RTA POST EQ."
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-tonewheel organ & Dual Leslie",
+          "title": "Doo-B Organ + Dual Leslie 122",
+          "desc": "Key-click, percussion, AO-28 tube preamp, at Dual Leslie 122/147/760."
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes & 200A Wurli",
+          "title": "HotelBar Electric Piano",
+          "desc": "Physical modeling na Rhodes at Wurlitzer na may drive, tremolo, phaser, Leslie, at 12 preset."
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-voice analog + wavetable",
+          "title": "Hairspray Polysynth",
+          "desc": "Siksik na disenyong Quadra: pan bawat osc, 20 wavetable bank, live LFO, Perform/Edit, at RTA POST EQ."
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-voice 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "Limang FM topology, PLAY/EDIT mode, at 558+ preset."
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "Pakinggan",
+      "h2": "Labindalawang demo. Walang external VST.",
+      "lead": "Live na na-record sa built-in na 24-bit FOH WAV recorder."
+    },
+    "stage": {
+      "eyebrow1": "Bago sa v2.0.2 · Fanfare Sounds",
+      "h2_1": "Isang tahanan para sa lahat ng limang built-in na instrumento.",
+      "eyebrow2": "Stage Setups",
+      "h2_2": "Magpalit ng keyboard o interface nang hindi binabago ang kanta.",
+      "eyebrow3": "MIDI Effects",
+      "h2_3": "Scale harmony, chord trigger, at Ripchord .rpc import."
+    },
+    "plugins": {
+      "eyebrow": "Iyong mga Plugin",
+      "h2": "Ligtas na gamitin ang sarili mong plugin.",
+      "lead": "Pinoprotektahan ng hiwalay na scan at crash quarantine ang tugtog mo."
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "h2": "Bawat screen ay ginawa para sa madilim na entablado.",
+      "lead": "Pumili ng tab o i-click ang larawan para palakihin.",
+      "clickExpand": "I-CLICK PARA PALAKIHIN",
+      "items": [
+        {
+          "tab": "Live Console",
+          "caption": "Studio mixer na may 4 Aux return, FOH/IEM VU, snapshots, at recorder."
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "Tingnan ang mga piling tunog mula sa limang engine sa iisang lugar."
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "4-part rack na may crossfade at 36 preset."
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "Brushed-metal mixer, dalawahang envelope, at 3-band RTA POST EQ."
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "Siksik na istilong Quadra: pan, live LFO, Perform/Edit, at RTA POST EQ."
+        },
+        {
+          "tab": "Sound Library",
+          "caption": "Isang-click na background download para sa libreng pack."
+        },
+        {
+          "tab": "Stage Setups",
+          "caption": "Hanggang 31 MIDI device sa mga logical role."
+        },
+        {
+          "tab": "Channel DSP",
+          "caption": "Gate, 10-band EQ na may RTA POST, compressor, delay, LushReverb, at IR."
+        },
+        {
+          "tab": "MIDI FX",
+          "caption": "Transpose, arpeggio, harmony, chord, at velocity curve."
+        },
+        {
+          "tab": "CC Manager",
+          "caption": "78 template, B3 drawbar inversion, at Quick Learn."
+        },
+        {
+          "tab": "Break DJ",
+          "caption": "Dual deck sa RAM na may auto-leveler, Auto-DJ, at Beat-Sync."
+        },
+        {
+          "tab": "Pedalboard",
+          "caption": "12 slot na may native NAM, TONE3000, at tuner."
+        },
+        {
+          "tab": "Plugin Manager",
+          "caption": "VST3/VST2/CLAP/LV2/AU folder at quarantine."
+        },
+        {
+          "tab": "Tablet HUD",
+          "caption": "Wi-Fi touch remote at awtomatikong PDF mirror."
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "I-download",
+      "h2Html": "Isaksak ang keyboard at <span style=\"color:var(--accent);\">tumugtog ngayong gabi.</span>",
+      "lead": "Libre habambuhay sa ilalim ng GPL v3. Walang account o subscription.",
+      "btnGithub": "I-download ang v2.0.2 (GitHub)",
+      "btnMsi": "Windows Installer (.msi)",
+      "btnStore": "Microsoft Store",
+      "btnManual": "Stage Manual",
+      "meta": "LIBRENG DOWNLOAD · WALANG ACCOUNT · VERSION 2.0.2",
+      "communityEyebrow": "Komunidad at Feedback",
+      "communityH3": "Ginagawa kasama ang mga live musician.",
+      "communityP": "May nakitang bug o ideya? Gamitin ang Tulong → Magpadala ng feedback o GitHub Discussions."
+    },
+    "footer": {
+      "tagline": "Libreng open-source na live host para sa mga musikero.",
+      "colProduct": "Produkto",
+      "colLearn": "Matuto",
+      "colCommunity": "Komunidad",
+      "noCloud": "Walang cloud · Walang account · Walang telemetry"
+    }
+  }
+}
