@@ -34,6 +34,7 @@
 #include "NoteRangeComponent.h"
 #include "IMidiNoteLearner.h"
 #include "LiveMidiMonitorState.h"
+#include "ManualScreenshotTour.h"
 #include "StageKeyboardDock.h"
 #include "FanfareConstants.h"
 #include "FanfareEngine.h"
@@ -129,6 +130,7 @@ public:
                              const Fanfare::SoundLibraryPatch &)>
   makeSoundLibraryLoadHandler();
   void onStartupSplashFinished();
+  void runManualScreenshotTour(const Fanfare::ManualScreenshotTour::Options &opts);
   bool liveMode = false;
   void setLiveMode(bool on);
   enum class TopBarMode { Setlist = 0, Snapshots = 1, Hidden = 2 };

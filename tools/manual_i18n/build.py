@@ -27,7 +27,15 @@ IMG_PLACEHOLDER_RE = re.compile(r"\[\[IMG_\d+\]\]")
 BASE_URL = "https://openrig-host.github.io/fanfare"
 
 
-def _restore_images(section_html: str, images: Dict[str, dict], img_alts: Dict[str, str]) -> str:
+IMG_SRC_RE = re.compile(r'src="([^"]+)"')
+
+
+def _restore_images(
+    section_html: str,
+    images: Dict[str, dict],
+    img_alts: Dict[str, str],
+    lang: str = "en",
+) -> str:
     def repl(match: re.Match) -> str:
         token = match.group(0)
         info = images.get(token)
@@ -36,6 +44,15 @@ def _restore_images(section_html: str, images: Dict[str, dict], img_alts: Dict[s
         alt = img_alts.get(token) or info.get("en_alt", "")
         alt_escaped = html.escape(alt, quote=True)
         attrs = info["attrs_no_alt"]
+        if lang != "en":
+            src_match = IMG_SRC_RE.search(attrs)
+            if src_match:
+                orig_src = src_match.group(1)
+                localized_rel = Path("screenshots") / lang / Path(orig_src).name
+                if (DOCS_DIR / localized_rel).is_file():
+                    attrs = IMG_SRC_RE.sub(
+                        f'src="{localized_rel.as_posix()}"', attrs, count=1
+                    )
         return f'<img {attrs} alt="{alt_escaped}" />'
 
     return IMG_PLACEHOLDER_RE.sub(repl, section_html)
@@ -170,7 +187,7 @@ def build_language(
             sec_html = (EN_DIR / ch["file"]).read_text(encoding="utf-8")
         else:
             raise FileNotFoundError(sec_path)
-        sec_html = _restore_images(sec_html, images, img_alts)
+        sec_html = _restore_images(sec_html, images, img_alts, lang=lang)
         out = out.replace(f"{{{{SECTION:{ch['id']}}}}}", sec_html.rstrip("\n"))
 
     # Sanity check: no unreplaced template markers
