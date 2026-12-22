@@ -2188,8 +2188,9 @@ void SoundLibraryBrowser::resized() {
         const int wCloud = narrowSidebar ? 112 : kViewToggleCloudWidth;
         const int wQueue = narrowSidebar ? 64 : kViewToggleQueueWidth;
         const int totalToggleWidth = wLocal + wCloud + wQueue;
-        auto toggleArea = barLeft.removeFromLeft(juce::jmin(barLeft.getWidth(), totalToggleWidth))
-                              .withSizeKeepingCentre(juce::jmin(barLeft.getWidth(), totalToggleWidth), kViewToggleHeight);
+        const int toggleW = juce::jmin(barLeft.getWidth(), totalToggleWidth);
+        auto toggleArea = barLeft.removeFromLeft(toggleW)
+                              .withSizeKeepingCentre(toggleW, kViewToggleHeight);
         viewToggleLocalBounds = toggleArea.removeFromLeft(wLocal);
         viewToggleCloudBounds = toggleArea.removeFromLeft(wCloud);
         viewToggleQueueBounds = toggleArea;

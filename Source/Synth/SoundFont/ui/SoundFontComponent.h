@@ -255,7 +255,9 @@ public:
         proc.layer(p).active.store(on, std::memory_order_release);
         if (!on)
           proc.layer(p).allSoundOff();
+        activePart = p;
         refreshMixerButtons();
+        refreshPartTargetButtons();
         repaint();
       };
       addAndMakeVisible(m.powerBtn);
@@ -278,9 +280,10 @@ public:
       };
       addAndMakeVisible(m.levelSlider);
 
-      m.levelLbl.setJustificationType(juce::Justification::centredLeft);
+      m.levelLbl.setJustificationType(juce::Justification::centredRight);
       m.levelLbl.setFont(BoutiqueLookAndFeel::monoFont(8.5f));
       m.levelLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      m.levelLbl.setInterceptsMouseClicks(false, false);
       addAndMakeVisible(m.levelLbl);
 
       m.panSlider.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
@@ -305,6 +308,7 @@ public:
       m.panLbl.setJustificationType(juce::Justification::centredLeft);
       m.panLbl.setFont(BoutiqueLookAndFeel::monoFont(8.5f));
       m.panLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      m.panLbl.setInterceptsMouseClicks(false, false);
       addAndMakeVisible(m.panLbl);
     }
 
@@ -331,11 +335,13 @@ public:
 
     auto setupModFader = [this](juce::Slider &s, juce::Label &l, double defVal,
                                 const juce::String &tip, std::function<void(float)> onChange) {
-      s.setSliderStyle(juce::Slider::LinearVertical);
+      s.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
       s.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
       s.setRange(0.0, 1.0, 0.005);
       s.setDoubleClickReturnValue(true, defVal);
       s.setColour(juce::Slider::backgroundColourId, ThemeManager::get(Theme::Role::border));
+      s.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(0xFFE8C882));
+      s.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xFF28313D));
       s.setColour(juce::Slider::trackColourId, juce::Colour(0xFFE8C882));
       s.setColour(juce::Slider::thumbColourId, juce::Colour(0xFFFFD88A));
       s.setLookAndFeel(&soundCartLnf);
@@ -568,15 +574,11 @@ public:
       configureControlRange(i);
 
       const juce::Colour accent = controlAccent(i);
-      if (isVerticalFader) {
-        ctrl.setColour(juce::Slider::backgroundColourId, ThemeManager::get(Theme::Role::border));
-        ctrl.setColour(juce::Slider::trackColourId, accent);
-        ctrl.setColour(juce::Slider::thumbColourId, accent.brighter(0.25f));
-      } else {
-        ctrl.setColour(juce::Slider::rotarySliderFillColourId, accent);
-        ctrl.setColour(juce::Slider::rotarySliderOutlineColourId, ThemeManager::get(Theme::Role::border));
-        ctrl.setColour(juce::Slider::thumbColourId, accent.brighter(0.25f));
-      }
+      ctrl.setColour(juce::Slider::backgroundColourId, ThemeManager::get(Theme::Role::border));
+      ctrl.setColour(juce::Slider::trackColourId, accent);
+      ctrl.setColour(juce::Slider::rotarySliderFillColourId, accent);
+      ctrl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xFF28313D));
+      ctrl.setColour(juce::Slider::thumbColourId, accent.brighter(0.25f));
 
       ctrl.setLookAndFeel(&soundCartLnf);
       ctrl.addMouseListener(this, false);
@@ -586,7 +588,9 @@ public:
         updateControlLabel(i);
         if (i < kFxControlStart && (i % 8) < 4) {
           const int p = i / 8;
-          if (!parts[(size_t)p].adsrBounds.isEmpty())
+          if (!adsrPanelBounds.isEmpty())
+            repaint(adsrPanelBounds);
+          else if (!parts[(size_t)p].adsrBounds.isEmpty())
             repaint(parts[(size_t)p].adsrBounds);
         } else if (i >= kEqControlStart && !eqCurveBounds.isEmpty()) {
           repaint(eqCurveBounds);
@@ -656,10 +660,12 @@ public:
       for (int s = 0; s < 4; ++s) {
         auto &sl = fxCtxSliders[(size_t)s];
         auto &lb = fxCtxLabels[(size_t)s];
-        sl.setSliderStyle(juce::Slider::LinearVertical);
+        sl.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
         sl.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
         sl.setRange(0.0, 1.0, 0.005);
         sl.setColour(juce::Slider::backgroundColourId, ThemeManager::get(Theme::Role::border));
+        sl.setColour(juce::Slider::rotarySliderFillColourId, partAccent(activePart));
+        sl.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xFF28313D));
         sl.setColour(juce::Slider::trackColourId, juce::Colour(0xFF4DB6AC));
         sl.setColour(juce::Slider::thumbColourId, juce::Colour(0xFF80CBC4));
         sl.setLookAndFeel(&soundCartLnf);
@@ -1019,12 +1025,23 @@ public:
       const auto col = partAccent(p);
       const bool on = proc.layer(p).active.load(std::memory_order_relaxed);
       const bool isTarget = (activePart == p);
-      g.setColour(juce::Colour(0xFF0E1217).withAlpha(on ? 0.95f : 0.55f));
-      g.fillRoundedRectangle(cb.toFloat(), 5.0f);
-      g.setColour(isTarget ? col.withAlpha(0.85f)
+      g.setColour(juce::Colour(0xFF0A0E14).withAlpha(on ? 0.88f : 0.62f));
+      g.fillRoundedRectangle(cb.toFloat(), 6.0f);
+      g.setColour(isTarget ? col.withAlpha(0.92f)
                            : (on ? col.withAlpha(0.32f)
-                                 : ThemeManager::get(Theme::Role::border).withAlpha(0.55f)));
-      g.drawRoundedRectangle(cb.toFloat().reduced(0.5f), 5.0f, isTarget ? 1.4f : 1.0f);
+                                 : juce::Colours::white.withAlpha(0.10f)));
+      g.drawRoundedRectangle(cb.toFloat().reduced(0.5f), 6.0f, isTarget ? 1.5f : 1.0f);
+
+      // Subtle sound/preset name right next to the Part ON/OFF pill
+      if (!mixer[p].patchNameBounds.isEmpty()) {
+        const auto pName = currentPresetDisplayForPart(p);
+        const bool isEmpty = pName.isEmpty() || pName.startsWithIgnoreCase("EMPTY");
+        g.setColour(isEmpty ? ThemeManager::get(Theme::Role::textDim).withAlpha(0.75f)
+                            : juce::Colour(0xFFE2E8F0));
+        g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.02f));
+        g.drawText(isEmpty ? TR("Empty - optional layer") : pName,
+                   mixer[p].patchNameBounds, juce::Justification::centredLeft, true);
+      }
 
       const auto &mb = mixer[p].meterBounds;
       if (!mb.isEmpty()) {
@@ -1050,7 +1067,7 @@ public:
       }
     }
 
-    // All 4 part bays simultaneously in a 2x2 Quad Grid (A/B top, C/D bottom)
+    // Focused Single-Part Hero Editor + 3 recessed dark-glass sub-panels (ADSR | Sliders | Filter & Tune Dials)
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       const auto &bayRect = parts[(size_t)p].bayBounds;
       if (bayRect.isEmpty())
@@ -1059,11 +1076,38 @@ public:
       const juce::Colour accent = partAccent(p);
       const bool isTarget = (activePart == p);
       const bool partEnabled = proc.layer(p).active.load(std::memory_order_relaxed);
-      g.setColour(juce::Colour(0xFF0E1217).withAlpha(partEnabled ? 0.95f : 0.55f));
-      g.fillRoundedRectangle(r, 6.0f);
-      g.setColour(isTarget ? accent.withAlpha(0.78f)
-                           : ThemeManager::get(Theme::Role::border).withAlpha(0.6f));
-      g.drawRoundedRectangle(r.reduced(0.5f), 6.0f, isTarget ? 1.4f : 1.0f);
+      g.setColour(juce::Colour(0xFF0B0F16).withAlpha(partEnabled ? 0.86f : 0.65f));
+      g.fillRoundedRectangle(r, 8.0f);
+      g.setColour(isTarget ? accent.withAlpha(0.85f)
+                           : juce::Colours::white.withAlpha(0.10f));
+      g.drawRoundedRectangle(r.reduced(0.5f), 8.0f, isTarget ? 1.5f : 1.0f);
+
+      auto drawRecessedBox = [&](const juce::Rectangle<int> &box) {
+        if (box.isEmpty())
+          return;
+        auto bf = box.toFloat();
+        g.setColour(juce::Colour(0xCC06090F));
+        g.fillRoundedRectangle(bf, 7.0f);
+        g.setColour(juce::Colours::white.withAlpha(0.08f));
+        g.drawRoundedRectangle(bf.reduced(0.5f), 7.0f, 1.0f);
+      };
+      drawRecessedBox(adsrPanelBounds);
+      drawRecessedBox(slidersPanelBounds);
+      drawRecessedBox(dialsPanelBounds);
+
+      // Live ADSR numeric readout top-right of the ADSR recessed box (matches mockup)
+      if (!adsrReadoutBounds.isEmpty()) {
+        const int base = p * 8;
+        const int aMs = juce::roundToInt(controlValue(base + 0) * 1000.0f);
+        const int dMs = juce::roundToInt(controlValue(base + 1) * 1000.0f);
+        const int sPct = juce::roundToInt(controlValue(base + 2) * 100.0f);
+        const int rMs = juce::roundToInt(controlValue(base + 3) * 1000.0f);
+        const juce::String summary = juce::String(aMs) + "ms / " + juce::String(dMs) + "ms / " +
+                                     juce::String(sPct) + "% / " + juce::String(rMs) + "ms";
+        g.setColour(juce::Colour(0xFF94A3B8));
+        g.setFont(BoutiqueLookAndFeel::monoFont(8.8f));
+        g.drawText(summary, adsrReadoutBounds, juce::Justification::centredRight, true);
+      }
 
       if (!parts[(size_t)p].adsrBounds.isEmpty()) {
         const int base = p * 8;
@@ -1080,13 +1124,13 @@ public:
       if (sec.bounds.isEmpty())
         continue;
       auto r = sec.bounds.toFloat();
-      g.setColour(juce::Colours::black.withAlpha(dark ? 0.24f : 0.06f));
-      g.fillRoundedRectangle(r, 6.0f);
-      g.setColour(ThemeManager::get(Theme::Role::border).withAlpha(0.55f));
-      g.drawRoundedRectangle(r.reduced(0.5f), 6.0f, 1.0f);
-      g.setColour(sec.accent.withAlpha(0.85f));
-      g.setFont(BoutiqueLookAndFeel::monoFont(9.0f));
-      g.drawText(sec.title, r.withHeight(14.0f).reduced(8, 0),
+      g.setColour(juce::Colour(0xCC090D14));
+      g.fillRoundedRectangle(r, 7.0f);
+      g.setColour(juce::Colours::white.withAlpha(0.09f));
+      g.drawRoundedRectangle(r.reduced(0.5f), 7.0f, 1.0f);
+      g.setColour(sec.accent.withAlpha(0.92f));
+      g.setFont(BoutiqueLookAndFeel::monoFont(9.0f, true));
+      g.drawText(sec.title, r.withHeight(16.0f).reduced(8, 1),
                  juce::Justification::centredLeft, false);
     }
 
@@ -1490,11 +1534,13 @@ public:
       mixer[p].cardBounds = card;
       auto inner = card.reduced(6, 4);
       auto topR = inner.removeFromTop(20);
-      mixer[p].powerBtn.setBounds(topR.removeFromLeft(46));
+      mixer[p].powerBtn.setBounds(topR.removeFromLeft(50));
       topR.removeFromLeft(5);
       mixer[p].meterBounds = topR.removeFromLeft(5).reduced(0, 2);
-      topR.removeFromLeft(5);
-      mixer[p].levelLbl.setBounds(topR);
+      topR.removeFromLeft(6);
+      mixer[p].levelLbl.setBounds(topR.removeFromRight(46));
+      topR.removeFromRight(4);
+      mixer[p].patchNameBounds = topR;
 
       inner.removeFromTop(3);
       auto panBlock = inner.removeFromRight(62);
@@ -1576,36 +1622,47 @@ public:
       ui.statusLbl.setBounds(botRow);
       inner.removeFromBottom(8);
 
-      // Main Studio Stage: [Big ADSR + AMP/FILTER pill] | [4 ADSR Vertical Sliders] | [3 Filter + 2 Tune Machined Dials]
-      const int adsrW = juce::jlimit(170, 270, (inner.getWidth() * 29) / 100);
-      auto adsrCol = inner.removeFromLeft(adsrW);
-      auto envTabRow = adsrCol.removeFromTop(20);
-      envAmpBtn.setVisible(true);
-      envFiltBtn.setVisible(true);
-      envAmpBtn.setBounds(envTabRow.removeFromLeft(48));
-      envTabRow.removeFromLeft(3);
-      envFiltBtn.setBounds(envTabRow.removeFromLeft(58));
-      adsrCol.removeFromTop(4);
-      const int adsrH = juce::jlimit(64, 134, adsrCol.getHeight() - 4);
-      ui.adsrBounds = adsrCol.withSizeKeepingCentre(adsrCol.getWidth(), adsrH);
-      inner.removeFromLeft(14);
+      // Main Studio Stage: 3 recessed dark-glass panels [ADSR + AMP/FILTER] | [4 ADSR Sliders] | [3 Filter + 2 Tune Dials]
+      const int panelGap = 10;
+      const int adsrW = juce::jlimit(190, 310, (inner.getWidth() * 32) / 100);
+      adsrPanelBounds = inner.removeFromLeft(adsrW);
+      inner.removeFromLeft(panelGap);
 
-      const int dialColW = juce::jlimit(200, 300, (inner.getWidth() * 46) / 100);
-      auto dialArea = inner.removeFromRight(dialColW);
-      inner.removeFromRight(14);
+      const int dialColW = juce::jlimit(220, 330, (inner.getWidth() * 54) / 100);
+      dialsPanelBounds = inner.removeFromRight(dialColW);
+      inner.removeFromRight(panelGap);
+      slidersPanelBounds = inner;
 
-      // ADSR (0..3) as crisp vertical sliders right beside the ADSR curve
+      {
+        auto adsrIn = adsrPanelBounds.reduced(10, 8);
+        auto envTabRow = adsrIn.removeFromTop(20);
+        envAmpBtn.setVisible(true);
+        envFiltBtn.setVisible(true);
+        envAmpBtn.setBounds(envTabRow.removeFromLeft(46));
+        envTabRow.removeFromLeft(3);
+        envFiltBtn.setBounds(envTabRow.removeFromLeft(56));
+        envTabRow.removeFromLeft(6);
+        adsrReadoutBounds = envTabRow;
+        adsrIn.removeFromTop(8);
+        ui.adsrBounds = adsrIn;
+      }
+
+      // ADSR (0..3) as crisp vertical sliders inside center recessed panel
       const juce::Colour envCol = editingFilterEnv ? juce::Colour(0xFF22D3EE) : partAccent(p);
       for (int k = 0; k < 4; ++k) {
         controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::LinearVertical);
         controls[(size_t)(p * 8 + k)].setColour(juce::Slider::trackColourId, envCol);
       }
-      layoutControlsInArea(inner, p * 8, 4, true);
+      layoutControlsInArea(slidersPanelBounds.reduced(8, 10), p * 8, 4, true);
 
-      // Top row (3 machined dials): CUTOFF | RESO | ENV AMT
-      // Bottom row (2 machined dials): COARSE | FINE
-      for (int k = 4; k < 8; ++k)
+      // Right recessed panel: Top row (3 machined dials) CUTOFF | RESO | ENV AMT; Bottom row (2) COARSE | FINE
+      for (int k = 4; k < 8; ++k) {
         controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
+        controls[(size_t)(p * 8 + k)].setColour(juce::Slider::rotarySliderFillColourId, partAccent(p));
+      }
+      filtEnvAmtDial.setColour(juce::Slider::rotarySliderFillColourId,
+                               editingFilterEnv ? juce::Colour(0xFF22D3EE) : partAccent(p));
+      auto dialArea = dialsPanelBounds.reduced(10, 8);
       const int dialRowH = (dialArea.getHeight() - 6) / 2;
       auto dialRow1 = dialArea.removeFromTop(dialRowH);
       dialArea.removeFromTop(6);
@@ -1617,7 +1674,7 @@ public:
       filtEnvAmtDial.setVisible(true);
       filtEnvAmtLbl.setVisible(true);
       filtEnvAmtLbl.setBounds(envAmtCell.removeFromBottom(15));
-      const int eSize = juce::jlimit(30, 54, juce::jmin(envAmtCell.getWidth() - 6, envAmtCell.getHeight() - 4));
+      const int eSize = juce::jlimit(34, 54, juce::jmin(envAmtCell.getWidth() - 6, envAmtCell.getHeight() - 2));
       filtEnvAmtDial.setBounds(envAmtCell.withSizeKeepingCentre(eSize, eSize));
 
       layoutControlsInArea(dialRow2, p * 8 + 6, 2, false);
@@ -1650,12 +1707,15 @@ public:
       auto rCol = modInner.removeFromLeft(colW);
       auto dCol = modInner.removeFromLeft(colW);
       auto mCol = modInner;
-      modRateLbl.setBounds(rCol.removeFromBottom(14));
-      modRateSlider.setBounds(rCol.withSizeKeepingCentre(22, juce::jmax(30, rCol.getHeight() - 1)));
-      modDepthLbl.setBounds(dCol.removeFromBottom(14));
-      modDepthSlider.setBounds(dCol.withSizeKeepingCentre(22, juce::jmax(30, dCol.getHeight() - 1)));
-      leslieMixLbl.setBounds(mCol.removeFromBottom(14));
-      leslieMixSlider.setBounds(mCol.withSizeKeepingCentre(22, juce::jmax(30, mCol.getHeight() - 1)));
+      modRateLbl.setBounds(rCol.removeFromBottom(15));
+      const int rSz = juce::jlimit(28, 46, juce::jmin(rCol.getWidth() - 4, rCol.getHeight() - 2));
+      modRateSlider.setBounds(rCol.withSizeKeepingCentre(rSz, rSz));
+      modDepthLbl.setBounds(dCol.removeFromBottom(15));
+      const int dSz = juce::jlimit(28, 46, juce::jmin(dCol.getWidth() - 4, dCol.getHeight() - 2));
+      modDepthSlider.setBounds(dCol.withSizeKeepingCentre(dSz, dSz));
+      leslieMixLbl.setBounds(mCol.removeFromBottom(15));
+      const int mSz = juce::jlimit(28, 46, juce::jmin(mCol.getWidth() - 4, mCol.getHeight() - 2));
+      leslieMixSlider.setBounds(mCol.withSizeKeepingCentre(mSz, mSz));
     }
     {
       auto fxInner = fxSectionBoxes[1].bounds.withTrimmedTop(15).reduced(6, 2);
@@ -1680,9 +1740,9 @@ public:
         fxCtxLabels[(size_t)s].setVisible(show);
         if (show) {
           auto col = fxInner.removeFromLeft(colW);
-          fxCtxLabels[(size_t)s].setBounds(col.removeFromBottom(14));
-          const int fw = juce::jmin(24, juce::jmax(18, col.getWidth() - 6));
-          fxCtxSliders[(size_t)s].setBounds(col.withSizeKeepingCentre(fw, juce::jmax(30, col.getHeight() - 1)));
+          fxCtxLabels[(size_t)s].setBounds(col.removeFromBottom(15));
+          const int ksz = juce::jlimit(28, 48, juce::jmin(col.getWidth() - 4, col.getHeight() - 2));
+          fxCtxSliders[(size_t)s].setBounds(col.withSizeKeepingCentre(ksz, ksz));
         }
       }
     }
@@ -1736,19 +1796,26 @@ private:
   }
 
   void refreshPartTargetButtons() {
+    const auto acc = partAccent(activePart);
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       const bool sel = (activePart == p);
       parts[(size_t)p].targetBtn.setButtonText(TR("PART").toUpperCase() + " " + partLetter(p));
       parts[(size_t)p].targetBtn.setColour(
           juce::TextButton::buttonColourId,
-          sel ? partAccent(p).darker(0.30f) : ThemeManager::get(Theme::Role::panel));
+          sel ? partAccent(p) : ThemeManager::get(Theme::Role::panel));
+      parts[(size_t)p].targetBtn.setColour(
+          juce::TextButton::textColourOffId,
+          sel ? juce::Colour(0xFF0A0E14) : ThemeManager::get(Theme::Role::text));
     }
     fxSectionBoxes[1].title = TR("PART").toUpperCase() + " " + partLetter(activePart) + " " + TR("FX (REV SHARED)").toUpperCase();
-    fxSectionBoxes[1].accent = partAccent(activePart);
+    fxSectionBoxes[1].accent = acc;
     fxSectionBoxes[2].title = TR("PART").toUpperCase() + " " + partLetter(activePart) + " " + TR("3-BAND EQ (DRAG POINTS)").toUpperCase();
-    fxSectionBoxes[2].accent = partAccent(activePart);
+    fxSectionBoxes[2].accent = acc;
+    for (int s = 0; s < 4; ++s)
+      fxCtxSliders[(size_t)s].setColour(juce::Slider::rotarySliderFillColourId, acc);
     refreshContextFxUi();
     for (int i = kEqControlStart; i < kTotalControls; ++i) {
+      controls[(size_t)i].setColour(juce::Slider::rotarySliderFillColourId, acc);
       controls[(size_t)i].setValue(controlValue(i), juce::dontSendNotification);
       updateControlLabel(i);
     }
@@ -1767,10 +1834,16 @@ private:
 
   void syncEnvTabUi() {
     const auto acc = partAccent(activePart);
+    envAmpBtn.setButtonText(TR("AMP").toUpperCase());
+    envFiltBtn.setButtonText(TR("FILTER").toUpperCase());
     envAmpBtn.setColour(juce::TextButton::buttonColourId,
-                        !editingFilterEnv ? acc.darker(0.15f) : ThemeManager::get(Theme::Role::panel));
+                        !editingFilterEnv ? acc : ThemeManager::get(Theme::Role::panel));
+    envAmpBtn.setColour(juce::TextButton::textColourOffId,
+                        !editingFilterEnv ? juce::Colour(0xFF0A0E14) : ThemeManager::get(Theme::Role::textDim));
     envFiltBtn.setColour(juce::TextButton::buttonColourId,
-                         editingFilterEnv ? juce::Colour(0xFF0E7490) : ThemeManager::get(Theme::Role::panel));
+                         editingFilterEnv ? juce::Colour(0xFF22D3EE) : ThemeManager::get(Theme::Role::panel));
+    envFiltBtn.setColour(juce::TextButton::textColourOffId,
+                         editingFilterEnv ? juce::Colour(0xFF0A0E14) : ThemeManager::get(Theme::Role::textDim));
     const int base = activePart * 8;
     for (int k = 0; k < 4; ++k) {
       controls[(size_t)(base + k)].setValue(controlValue(base + k), juce::dontSendNotification);
@@ -1923,11 +1996,14 @@ private:
   void refreshMixerButtons() {
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       const bool on = proc.layer(p).active.load(std::memory_order_relaxed);
-      const auto btnCol = on ? partAccent(p).darker(0.25f)
+      const auto btnCol = on ? partAccent(p)
                              : ThemeManager::get(Theme::Role::bypassed);
       mixer[p].powerBtn.setToggleState(on, juce::dontSendNotification);
       mixer[p].powerBtn.setButtonText(partLetter(p) + (on ? ":ON" : ":OFF"));
       mixer[p].powerBtn.setColour(juce::TextButton::buttonColourId, btnCol);
+      mixer[p].powerBtn.setColour(juce::TextButton::buttonOnColourId, btnCol);
+      mixer[p].powerBtn.setColour(juce::TextButton::textColourOnId, juce::Colour(0xFF0A0E14));
+      mixer[p].powerBtn.setColour(juce::TextButton::textColourOffId, ThemeManager::get(Theme::Role::textDim));
 
       perfBays[(size_t)p].powerBtn.setToggleState(on, juce::dontSendNotification);
       perfBays[(size_t)p].powerBtn.setButtonText(on ? "ON" : "OFF");
@@ -2128,6 +2204,20 @@ private:
 
   void mouseDown(const juce::MouseEvent &e) override {
     if (!e.mods.isPopupMenu()) {
+      if (editMode && e.eventComponent != this) {
+        for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+          if (e.eventComponent == &mixer[p].levelSlider ||
+              e.eventComponent == &mixer[p].panSlider ||
+              e.eventComponent == &mixer[p].powerBtn) {
+            if (activePart != p) {
+              activePart = p;
+              refreshPartTargetButtons();
+              repaint();
+            }
+            break;
+          }
+        }
+      }
       if (e.eventComponent == this) {
         const auto pos = e.getPosition();
         if (!editMode) {
@@ -3990,6 +4080,7 @@ private:
 
   juce::Rectangle<int> rackChassisBounds, realisticBadgeBounds, masterLedBounds, masterScopeBounds, nowPlayingBounds;
   juce::Rectangle<int> collapsedLibRailBounds;
+  juce::Rectangle<int> adsrPanelBounds, adsrReadoutBounds, slidersPanelBounds, dialsPanelBounds;
   Fanfare::QuadraLibraryDrawerBackdrop drawerBackdrop;
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelAngles{0.0f, 0.8f, 1.6f, 2.4f};
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelVel{0.0f, 0.0f, 0.0f, 0.0f};
@@ -4013,7 +4104,7 @@ private:
   bool isPoppedOut = false;
 
   struct PartMixerUi {
-    juce::Rectangle<int> cardBounds, meterBounds;
+    juce::Rectangle<int> cardBounds, meterBounds, patchNameBounds;
     float smoothedMeterLevel = 0.0f;
     juce::TextButton powerBtn;
     juce::Label levelLbl, panLbl;
