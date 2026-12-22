@@ -167,6 +167,21 @@
         "<strong>4-Oktaven-Akkord-Mapper:</strong> Nimm Voicings direkt vom Keyboard auf, fülle Dreiklänge/Septakkorde per Klick oder importiere Ripchord-<code>.rpc</code>-Presets.",
         "<strong>Skalen-Harmonie &amp; Bühnen-Presets:</strong> Automatische diatonische Terzen, Quinten, Sexten und Oktaven in jeder Tonart mit hängerfreiem Voice-Tracking.",
         "<strong>MIDI-Toolkit pro Strip:</strong> Tempo-synchroner Arpeggiator, Oktaver, Transpose (-48 bis +48 HT), interaktive 2D-Velocity-Kurve sowie Sustain/Mod/Pitch-Filter."
+      ],
+      "eyebrowDyn": "In jedem Strip integriert · Channel Strip DYN",
+      "h2Dyn": "Ein komplettes Mastering- & FX-Rack ohne Latenz in jedem einzelnen Kanal.",
+      "bulletsDyn": [
+        "<strong>10-Band-EQ mit Live-<code>RTA POST</code>-FFT:</strong> Chirurgische <code>Independent</code>-Kerben oder musikalisches <code>Curve Link</code>-Shaping mit Echtzeit-Spektrum direkt hinter den EQ-Reglern.",
+        "<strong>Studio-Dynamik &amp; Gate:</strong> Lock-freies Noise Gate und Kompressor mit 5 Presets und Live-Gain-Reduction-Anzeige für klaren Mix auf der Bühne.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo-, Ping-Pong-, Mono- und Tape-Warm-Delay mit Tap Tempo, LushReverb-Tank, Stereo-Chorus und Musette-Detuner.",
+        "<strong>6 interne IR-Räume + eigene WAV-Cabs &amp; 4 Aux-Sends:</strong> Synthetisierte Räume, Plates und 2x12-Röhrenbox ab Werk, plus <code>.wav</code>-IR-Loader und IEM-Trim pro Kanal."
+      ],
+      "eyebrowI18n": "Für Bühnen weltweit · 22 Sprachen",
+      "h2I18n": "Fanfare spricht die Sprache der Musik – und 22 weitere.",
+      "bulletsI18n": [
+        "<strong>Live-UI-Wechsel ohne Neustart:</strong> Schalte oben sofort zwischen Englisch und 22 integrierten Sprachen in Originalschrift um.",
+        "<strong>22 lokalisierte Stage Survival Manuals:</strong> Jedes übersetzte Handbuch spiegelt die exakten UI-Begriffe samt automatisierten Screenshots in derselben Sprache.",
+        "<strong>Stage Genie &amp; Website in 22 Sprachen:</strong> Stelle Fragen in deiner Sprache und spring direkt ins passende Kapitel deines Handbuchs."
       ]
     },
     "plugins": {
@@ -273,7 +288,9 @@
       "stageSetups": "STAGE SETUPS · HARDWARE-ALIASE & AUDIO-ROUTING",
       "midiFx": "MIDI-EFFEKTE · SKALEN-HARMONIE & AKKORD-TRIGGER",
       "plugins": "AUF DER BÜHNE GETESTET (DRITTANBIETER, NICHT ENTHALTEN)",
-      "verified": "GEPRÜFT"
+      "verified": "GEPRÜFT",
+      "dyn": "CHANNEL STRIP DYN · 10-BAND RTA POST EQ · 4 AUX-SENDS",
+      "i18n": "23 SPRACHEN · KLICKEN ZUR LIVE-VORSCHAU"
     }
   },
   "es": {
@@ -444,6 +461,21 @@
         "<strong>Mapeador visual de acordes de 4 octavas:</strong> Graba voicings desde tu teclado, rellena tríadas y séptimas o importa presets <code>.rpc</code> de Ripchord.",
         "<strong>Scale Harmony y presets de escenario:</strong> Terceras, quintas, sextas y octavas diatónicas automáticas en cualquier tonalidad sin notas colgadas.",
         "<strong>Kit MIDI por canal:</strong> Arpegiador sincronizado, octavador, transposición (-48 a +48 st), curva de velocidad 2D y filtros de Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Integrado en cada canal · Channel Strip DYN",
+      "h2Dyn": "Un rack completo de dinámica y efectos con latencia cero en cada canal.",
+      "bulletsDyn": [
+        "<strong>EQ de 10 bandas con FFT <code>RTA POST</code> en vivo:</strong> Cortes quirúrgicos <code>Independent</code> o curvas musicales <code>Curve Link</code> con espectro en tiempo real.",
+        "<strong>Dinámica de estudio y Gate:</strong> Noise Gate sin bloqueos y compresor con 5 presets y medidor de reducción de ganancia en vivo.",
+        "<strong>Delay, LushReverb, Chorus y Musette:</strong> Delay Stereo, Ping-Pong, Mono y Tape Warm con Tap Tempo, LushReverb, Chorus estéreo y Musette Detuner.",
+        "<strong>6 IRs integrados + cabinas WAV y 4 envíos Aux:</strong> Salas, plates y cabina 2x12 listos de serie, carga de <code>.wav</code> y ajuste IEM por canal."
+      ],
+      "eyebrowI18n": "Para escenarios de todo el mundo · 22 idiomas",
+      "h2I18n": "Fanfare habla el idioma de la música — y otros 22 más.",
+      "bulletsI18n": [
+        "<strong>Cambio de idioma en vivo sin reiniciar:</strong> Alterna entre inglés y 22 idiomas integrados desde la barra superior en escritura nativa.",
+        "<strong>22 manuales localizados:</strong> Cada manual HTML coincide exactamente con las etiquetas de la app e incluye capturas en ese idioma.",
+        "<strong>Stage Genie y web en 22 idiomas:</strong> Resuelve dudas en tu idioma con enlaces directos a tu manual localizado."
       ]
     },
     "plugins": {
@@ -550,7 +582,9 @@
       "stageSetups": "STAGE SETUPS · ALIAS DE HARDWARE Y RUTEO DE AUDIO",
       "midiFx": "EFECTOS MIDI · SCALE HARMONY Y CHORD TRIGGER",
       "plugins": "PROBADO EN ESCENARIO (TERCEROS, NO INCLUIDOS)",
-      "verified": "VERIFICADO"
+      "verified": "VERIFICADO",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 BANDAS RTA POST · 4 ENVÍOS AUX",
+      "i18n": "23 IDIOMAS · PULSA PARA PROBAR EL SITIO"
     }
   },
   "fr": {
@@ -721,6 +755,21 @@
         "<strong>Mappeur d'accords visuel 4 octaves :</strong> Enregistrez vos voicings au clavier, générez triades et 7es ou importez des presets Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony &amp; presets de scène :</strong> Tierces, quintes, sixtes et octaves diatoniques automatiques dans chaque tonalité sans notes bloquées.",
         "<strong>Boîte à outils MIDI par tranche :</strong> Arpégiateur synchronisé, octaveur, transposition (-48 à +48 st), courbe de vélocité 2D et filtres Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Intégré à chaque tranche · Channel Strip DYN",
+      "h2Dyn": "Un rack complet de dynamique et d'effets zéro latence sur chaque canal.",
+      "bulletsDyn": [
+        "<strong>EQ 10 bandes avec FFT <code>RTA POST</code> temps réel :</strong> Corrections précises <code>Independent</code> ou courbes <code>Curve Link</code> avec spectre en direct.",
+        "<strong>Dynamique studio &amp; Gate :</strong> Noise Gate sans blocage et compresseur 5 presets avec réduction de gain en direct.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette :</strong> Delay Stereo, Ping-Pong, Mono et Tape Warm avec Tap Tempo, LushReverb, Chorus stéréo et Musette Detuner.",
+        "<strong>6 IR intégrés + baffles WAV &amp; 4 départs Aux :</strong> Salles, plates et baffle 2x12 prêts à jouer, import <code>.wav</code> et trim IEM par tranche."
+      ],
+      "eyebrowI18n": "Pour toutes les scènes · 22 langues",
+      "h2I18n": "Fanfare parle la langue de la musique — et 22 autres.",
+      "bulletsI18n": [
+        "<strong>Changement de langue à chaud :</strong> Basculez sans redémarrage entre l'anglais et 22 langues intégrées en écriture native.",
+        "<strong>22 manuels localisés :</strong> Chaque manuel HTML reprend les libellés exacts de l'interface avec captures d'écran dans la même langue.",
+        "<strong>Stage Genie &amp; site en 22 langues :</strong> Posez vos questions dans votre langue et ouvrez directement le bon manuel."
       ]
     },
     "plugins": {
@@ -827,7 +876,9 @@
       "stageSetups": "STAGE SETUPS · ALIAS MATÉRIELS & ROUTAGE AUDIO",
       "midiFx": "EFFETS MIDI · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "TESTÉ SUR SCÈNE (TIERS, NON INCLUS)",
-      "verified": "VÉRIFIÉ"
+      "verified": "VÉRIFIÉ",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 BANDES RTA POST · 4 DÉPARTS AUX",
+      "i18n": "23 LANGUES · CLIQUEZ POUR TESTER LE SITE"
     }
   },
   "it": {
@@ -998,6 +1049,21 @@
         "<strong>Mapper accordi visivo a 4 ottave:</strong> Registra voicing dalla tastiera, riempi triadi e settime o importa preset Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony e preset da palco:</strong> Terze, quinte, seste e ottave diatoniche automatiche in qualsiasi tonalità senza note appese.",
         "<strong>Toolkit MIDI per strip:</strong> Arpeggiatore sincronizzato, octaver, trasposizione (-48/+48 st), curva di dinamica 2D e filtri Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Integrato in ogni strip · Channel Strip DYN",
+      "h2Dyn": "Un rack completo di dinamica ed effetti a latenza zero su ogni singolo canale.",
+      "bulletsDyn": [
+        "<strong>EQ a 10 bande con FFT <code>RTA POST</code> dal vivo:</strong> Tagli precisi <code>Independent</code> o curve musicali <code>Curve Link</code> con spettro in tempo reale.",
+        "<strong>Dinamica da studio e Gate:</strong> Noise Gate lock-free e compressore a 5 preset con riduzione di guadagno in tempo reale.",
+        "<strong>Delay, LushReverb, Chorus e Musette:</strong> Delay Stereo, Ping-Pong, Mono e Tape Warm con Tap Tempo, LushReverb, Chorus stereo e Musette Detuner.",
+        "<strong>6 IR integrati + cabinet WAV e 4 mandate Aux:</strong> Sale, plate e cabinet 2x12 pronti all'uso, caricamento <code>.wav</code> e IEM Trim per strip."
+      ],
+      "eyebrowI18n": "Per i palchi di tutto il mondo · 22 lingue",
+      "h2I18n": "Fanfare conosce la lingua della musica — e altre 22.",
+      "bulletsI18n": [
+        "<strong>Cambio lingua dal vivo senza riavvio:</strong> Passa subito dall'inglese a 22 lingue integrate con scritture native.",
+        "<strong>22 manuali localizzati:</strong> Ogni manuale HTML rispecchia le etichette reali dell'app con screenshot nella stessa lingua.",
+        "<strong>Stage Genie e sito in 22 lingue:</strong> Fai domande nella tua lingua e apri direttamente il manuale corrispondente."
       ]
     },
     "plugins": {
@@ -1104,7 +1170,9 @@
       "stageSetups": "STAGE SETUPS · ALIAS HARDWARE E ROUTING AUDIO",
       "midiFx": "EFFETTI MIDI · SCALE HARMONY E CHORD TRIGGER",
       "plugins": "CONFERMATO SUL PALCO (TERZE PARTI, NON INCLUSI)",
-      "verified": "VERIFICATO"
+      "verified": "VERIFICATO",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 BANDE RTA POST · 4 MANDATE AUX",
+      "i18n": "23 LINGUE · CLICCA PER CAMBIARE SITO"
     }
   },
   "pt": {
@@ -1275,6 +1343,21 @@
         "<strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.",
         "<strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Integrado em cada canal · Channel Strip DYN",
+      "h2Dyn": "Um rack completo de dinâmica e efeitos com latência zero em cada canal.",
+      "bulletsDyn": [
+        "<strong>EQ de 10 bandas com FFT <code>RTA POST</code> ao vivo:</strong> Cortes cirúrgicos <code>Independent</code> ou contorno musical <code>Curve Link</code> com espectro em tempo real.",
+        "<strong>Dinâmica de estúdio e Gate:</strong> Noise Gate sem travamentos e compressor com 5 presets e medição de redução de ganho ao vivo.",
+        "<strong>Delay, LushReverb, Chorus e Musette:</strong> Delay Stereo, Ping-Pong, Mono e Tape Warm com Tap Tempo, LushReverb, Chorus estéreo e Musette Detuner.",
+        "<strong>6 IRs integrados + gabinetes WAV e 4 envios Aux:</strong> Salas, plates e gabinete 2x12 prontos para uso, carga de <code>.wav</code> e IEM Trim por canal."
+      ],
+      "eyebrowI18n": "Para palcos no mundo todo · 22 idiomas",
+      "h2I18n": "O Fanfare conhece a língua da música — e mais 22.",
+      "bulletsI18n": [
+        "<strong>Troca de idioma ao vivo sem reiniciar:</strong> Alterne entre inglês e 22 idiomas incluídos direto na barra superior.",
+        "<strong>22 manuais localizados:</strong> Cada manual HTML reflete os rótulos exatos do app com capturas de tela no mesmo idioma.",
+        "<strong>Stage Genie e site em 22 idiomas:</strong> Tire dúvidas no seu idioma com links diretos para o manual correspondente."
       ]
     },
     "plugins": {
@@ -1381,7 +1464,9 @@
       "stageSetups": "STAGE SETUPS · APELIDOS DE HARDWARE E ROTEAMENTO",
       "midiFx": "EFEITOS MIDI · SCALE HARMONY E CHORD TRIGGER",
       "plugins": "CONFIRMADO NO PALCO (TERCEIROS, NÃO INCLUSOS)",
-      "verified": "VERIFICADO"
+      "verified": "VERIFICADO",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 BANDAS RTA POST · 4 ENVIOS AUX",
+      "i18n": "23 IDIOMAS · CLIQUE PARA TESTAR O SITE"
     }
   },
   "nl": {
@@ -1552,6 +1637,21 @@
         "<strong>Visuele 4-octaafs akkoordmapper:</strong> Neem voicings op vanaf je klavier, vul drieklanken/septiemen of importeer Ripchord-<code>.rpc</code>-presets.",
         "<strong>Scale Harmony &amp; podiumpresets:</strong> Automatische diatonische tertsen, kwinten, sexten en octaven in elke toonsoort zonder hangende noten.",
         "<strong>MIDI-toolkit per strip:</strong> Tempo-gesynchroniseerde arpeggiator, octaver, transpose (-48/+48 st), 2D-velocitycurve en Sustain/Mod/Pitch-filters."
+      ],
+      "eyebrowDyn": "In elke strip ingebouwd · Channel Strip DYN",
+      "h2Dyn": "Een compleet zero-latency mastering- & FX-rack op elk kanaal.",
+      "bulletsDyn": [
+        "<strong>10-bands EQ met live <code>RTA POST</code> FFT:</strong> Chirurgische <code>Independent</code>-notches of muzikale <code>Curve Link</code>-vorming met live spectrum.",
+        "<strong>Studiodichtheid &amp; Gate:</strong> Lock-free Noise Gate en compressor met 5 presets en live Gain Reduction-meter.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo, Ping-Pong, Mono en Tape Warm Delay met Tap Tempo, LushReverb, stereo Chorus en Musette Detuner.",
+        "<strong>6 ingebouwde IR-ruimtes + WAV-cabs &amp; 4 Aux-sends:</strong> Kamers, plates en 2x12-buizencab direct klaar, plus eigen <code>.wav</code>-IR's en IEM Trim per strip."
+      ],
+      "eyebrowI18n": "Voor elk podium ter wereld · 22 talen",
+      "h2I18n": "Fanfare spreekt de taal van muziek — en 22 andere.",
+      "bulletsI18n": [
+        "<strong>Direct live wisselen zonder herstart:</strong> Schakel vanuit de bovenbalk direct tussen Engels en 22 ingebouwde talen in eigen schrift.",
+        "<strong>22 vertaalde handleidingen:</strong> Elke HTML-handleiding sluit exact aan op de UI-labels met screenshots in diezelfde taal.",
+        "<strong>Stage Genie &amp; website in 22 talen:</strong> Stel vragen in je eigen taal en spring direct naar de juiste handleiding."
       ]
     },
     "plugins": {
@@ -1658,7 +1758,9 @@
       "stageSetups": "STAGE SETUPS · HARDWARE-ALIASSEN & AUDIO-ROUTING",
       "midiFx": "MIDI-EFFECTEN · SCALE HARMONY & AKKOORD-TRIGGER",
       "plugins": "GETEST OP HET PODIUM (DERDEN, NIET MEEGELEVERD)",
-      "verified": "GEVERIFIEERD"
+      "verified": "GEVERIFIEERD",
+      "dyn": "CHANNEL STRIP DYN · 10-BANDS RTA POST EQ · 4 AUX-SENDS",
+      "i18n": "23 TALEN · KLIK OM DE SITE TE BEKIJKEN"
     }
   },
   "pl": {
@@ -1829,6 +1931,21 @@
         "<strong>Wizualny mapper akordów (4 oktawy):</strong> Nagrywaj układy prosto z klawiatury, wypełniaj trójdźwięki/septymy lub importuj presety Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony i presety sceniczne:</strong> Automatyczne diatoniczne tercje, kwinty, seksty i oktawy w każdej tonacji bez zawieszonych nut.",
         "<strong>Narzędzia MIDI na pasek:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "W każdym pasku · Channel Strip DYN",
+      "h2Dyn": "Pełny rack dynamiki i efektów z zerową latencją na każdym kanale.",
+      "bulletsDyn": [
+        "<strong>10-pasmowy EQ z <code>RTA POST</code> FFT na żywo:</strong> Precyzyjne <code>Independent</code> lub muzyczny <code>Curve Link</code> z podglądem widma w czasie rzeczywistym.",
+        "<strong>Studyjna dynamika i bramka:</strong> Bramka szumów i kompresor z 5 presetami oraz miernikiem redukcji wzmocnienia na żywo.",
+        "<strong>Delay, LushReverb, Chorus i Musette:</strong> Delay Stereo, Ping-Pong, Mono i Tape Warm z Tap Tempo, LushReverb, Chorus stereo i Musette Detuner.",
+        "<strong>6 wbudowanych IR + kolumny WAV i 4 wysyłki Aux:</strong> Pomieszczenia, plate i kolumna 2x12 od razu gotowe, plus własne pliki <code>.wav</code> i IEM Trim."
+      ],
+      "eyebrowI18n": "Na sceny całego świata · 22 języki",
+      "h2I18n": "Fanfare zna język muzyki — i 22 inne.",
+      "bulletsI18n": [
+        "<strong>Zmiana języka na żywo bez restartu:</strong> Przełączaj między angielskim a 22 wbudowanymi językami prosto z górnego paska.",
+        "<strong>22 zlokalizowane podręczniki:</strong> Każdy podręcznik HTML odpowiada dokładnym nazwom z aplikacji wraz ze zrzutami ekranu w tym języku.",
+        "<strong>Stage Genie i strona w 22 językach:</strong> Zadawaj pytania po swojemu i przechodź wprost do odpowiedniego podręcznika."
       ]
     },
     "plugins": {
@@ -1935,7 +2052,9 @@
       "stageSetups": "STAGE SETUPS · ALIASY SPRZĘTU I ROUTING AUDIO",
       "midiFx": "EFEKTY MIDI · SCALE HARMONY I CHORD TRIGGER",
       "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, BEZ LICENCJI)",
-      "verified": "ZWERYFIKOWANO"
+      "verified": "ZWERYFIKOWANO",
+      "dyn": "CHANNEL STRIP DYN · 10-PASMOWY RTA POST EQ · 4 WYSYŁKI AUX",
+      "i18n": "23 JĘZYKI · KLIKNIJ, ABY ZMIENIĆ STRONĘ"
     }
   },
   "hu": {
@@ -2106,6 +2225,21 @@
         "<strong>4 oktávos vizuális akkord-mappoló:</strong> Rögzíts fogásokat a billentyűzetről, tölts ki hármasokat/szeptimeket vagy importálj Ripchord <code>.rpc</code> preseteket.",
         "<strong>Scale Harmony és színpadi presetek:</strong> Automatikus diatonikus tercek, kvintek, szextek és oktávok bármely hangnemben, beragadásmentesen.",
         "<strong>Sávonkénti MIDI eszköztár:</strong> Tempószinkron arpeggiator, oktáver, transzponáló (-48/+48 félhang), 2D velocity görbe és Sustain/Mod/Pitch szűrők."
+      ],
+      "eyebrowDyn": "Minden sávba beépítve · Channel Strip DYN",
+      "h2Dyn": "Teljes, nulla késleltetésű dinamika- és FX-rack minden egyes csatornán.",
+      "bulletsDyn": [
+        "<strong>10-sávos EQ élő <code>RTA POST</code> FFT-vel:</strong> Pontos <code>Independent</code> vágások vagy zenei <code>Curve Link</code> élő spektrummal a csúszkák mögött.",
+        "<strong>Stúdió dinamika és zajzár:</strong> Noise Gate és 5 presetes kompresszor élő Gain Reduction méréssel.",
+        "<strong>Delay, LushReverb, Chorus és Musette:</strong> Stereo, Ping-Pong, Mono és Tape Warm Delay Tap Tempóval, LushReverb, sztereó Chorus és Musette Detuner.",
+        "<strong>6 beépített IR tér + saját WAV ládák és 4 Aux küldés:</strong> Termek, plate és 2x12 csöves láda alapból, plusz <code>.wav</code> IR és sávonkénti IEM Trim."
+      ],
+      "eyebrowI18n": "Minden színpadra · 22 nyelv",
+      "h2I18n": "A Fanfare beszéli a zene nyelvét — és még 22 másikat.",
+      "bulletsI18n": [
+        "<strong>Azonnali nyelvválasztás újraindítás nélkül:</strong> Válts a felső sávból angol és 22 beépített nyelv között.",
+        "<strong>22 lokalizált kézikönyv:</strong> Minden HTML kézikönyv az alkalmazás pontos feliratait és az adott nyelvű képernyőképeket tartalmazza.",
+        "<strong>Stage Genie és weboldal 22 nyelven:</strong> Kérdezz a saját nyelveden és ugorj egyből a megfelelő kézikönyvre."
       ]
     },
     "plugins": {
@@ -2212,7 +2346,9 @@
       "stageSetups": "STAGE SETUPS · HARDVER-ALIASOK ÉS AUDIO-ROUTING",
       "midiFx": "MIDI EFFEKTEK · SCALE HARMONY ÉS CHORD TRIGGER",
       "plugins": "SZÍNPADON TESZTELVE (KÜLSŐ, NEM TARTOZÉK)",
-      "verified": "ELLENŐRIZVE"
+      "verified": "ELLENŐRIZVE",
+      "dyn": "CHANNEL STRIP DYN · 10-SÁVOS RTA POST EQ · 4 AUX KÜLDÉS",
+      "i18n": "23 NYELV · KATTINTS AZ ELŐNÉZETHEZ"
     }
   },
   "tr": {
@@ -2383,6 +2519,21 @@
         "<strong>4 oktavlık görsel akor eşleyici:</strong> Klavyeden akor kaydedin, üçlü/yedili doldurun veya Ripchord <code>.rpc</code> önayarlarını içe aktarın.",
         "<strong>Scale Harmony ve sahne önayarları:</strong> Her tonda otomatik diyatonik üçlü, beşli, altılı ve oktavlar, takılmayan ses takibiyle.",
         "<strong>Kanal bazlı MIDI araçları:</strong> Tempoya kilitli arpejatör, oktaver, transpoze (-48/+48 st), 2D velocity eğrisi ve Sustain/Mod/Pitch filtreleri."
+      ],
+      "eyebrowDyn": "Her kanalda dahili · Channel Strip DYN",
+      "h2Dyn": "Her tek kanalda sıfır gecikmeli tam mastering ve efekt rack'i.",
+      "bulletsDyn": [
+        "<strong>Canlı <code>RTA POST</code> FFT’li 10 Bant EQ:</strong> Hassas <code>Independent</code> kesimler veya müzikal <code>Curve Link</code> şekillendirme ve canlı spektrum.",
+        "<strong>Stüdyo Dinamikleri ve Gate:</strong> Kilitlenmesiz Noise Gate ve canlı kazanç azaltma göstergeli 5 önayarlı kompresör.",
+        "<strong>Delay, LushReverb, Chorus ve Musette:</strong> Tap Tempo’lu Stereo, Ping-Pong, Mono ve Tape Warm Delay, LushReverb, stereo Chorus ve Musette Detuner.",
+        "<strong>6 Dahili IR + Özel WAV Kabinler ve 4 Aux:</strong> Hazır odalar, plate’ler, 2x12 lambalı kabin, özel <code>.wav</code> IR ve kanal bazlı IEM Trim."
+      ],
+      "eyebrowI18n": "Dünyanın her sahnesi için · 22 dil",
+      "h2I18n": "Fanfare müziğin dilini bilir — ve 22 dil daha.",
+      "bulletsI18n": [
+        "<strong>Yeniden başlatmadan anlık dil değişimi:</strong> Üst çubuktan İngilizce ve 22 dahili dil arasında anında geçiş yapın.",
+        "<strong>22 yerelleştirilmiş kılavuz:</strong> Her HTML kılavuz uygulamadaki gerçek etiketlerle ve o dildeki ekran görüntüleriyle birebir eşleşir.",
+        "<strong>22 dilde Stage Genie ve web sitesi:</strong> Kendi dilinizde sorun ve doğrudan kendi kılavuzunuza atlayın."
       ]
     },
     "plugins": {
@@ -2489,7 +2640,9 @@
       "stageSetups": "STAGE SETUPS · DONANIM ROLLERİ VE SES YÖNLENDİRME",
       "midiFx": "MIDI EFEKTLERİ · SCALE HARMONY VE CHORD TRIGGER",
       "plugins": "SAHNEDE DOĞRULANDI (ÜÇÜNCÜ PARTİ, DAHİL DEĞİL)",
-      "verified": "DOĞRULANDI"
+      "verified": "DOĞRULANDI",
+      "dyn": "CHANNEL STRIP DYN · 10-BANT RTA POST EQ · 4 AUX GÖNDERİMİ",
+      "i18n": "23 DİL · SİTEYİ ÖNİZLEMEK İÇİN TIKLA"
     }
   },
   "el": {
@@ -2660,6 +2813,21 @@
         "<strong>Οπτικός χάρτης συγχορδιών 4 οκτάβων:</strong> Ηχογραφήστε voicings από το κλαβιέ ή εισάγετε presets Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony &amp; presets σκηνής:</strong> Αυτόματες διατονικές τρίτες, πέμπτες, έκτες και οκτάβες σε κάθε τονικότητα χωρίς κολλημένες νότες.",
         "<strong>Εργαλεία MIDI ανά κανάλι:</strong> Arpeggiator, octaver, transpose (-48 έως +48 ημιτόνια), 2D καμπύλη velocity και φίλτρα Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Σε κάθε κανάλι · Channel Strip DYN",
+      "h2Dyn": "Ένα πλήρες rack δυναμικών & εφέ μηδενικής καθυστέρησης σε κάθε κανάλι.",
+      "bulletsDyn": [
+        "<strong>EQ 10 ζωνών με ζωντανό <code>RTA POST</code> FFT:</strong> Χειρουργικές τομές <code>Independent</code> ή μουσικό <code>Curve Link</code> με ζωντανό φάσμα.",
+        "<strong>Δυναμικά στούντιο &amp; Gate:</strong> Noise Gate και Compressor 5 presets με ζωντανή ένδειξη Gain Reduction.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo, Ping-Pong, Mono &amp; Tape Warm Delay με Tap Tempo, LushReverb, Chorus και Musette Detuner.",
+        "<strong>6 ενσωματωμένα IR + καμπίνες WAV &amp; 4 Aux Sends:</strong> Χώροι, plates και καμπίνα 2x12 έτοιμα από το κουτί, συν <code>.wav</code> IR και IEM Trim."
+      ],
+      "eyebrowI18n": "Για σκηνές παντού · 22 γλώσσες",
+      "h2I18n": "Το Fanfare μιλά τη γλώσσα της μουσικής — και άλλες 22.",
+      "bulletsI18n": [
+        "<strong>Άμεση αλλαγή γλώσσας χωρίς επανεκκίνηση:</strong> Εναλλαγή μεταξύ Αγγλικών και 22 ενσωματωμένων γλωσσών από την επάνω μπάρα.",
+        "<strong>22 μεταφρασμένα εγχειρίδια:</strong> Κάθε εγχειρίδιο HTML αντιστοιχεί επακριβώς στις ετικέτες της εφαρμογής με στιγμιότυπα στην ίδια γλώσσα.",
+        "<strong>Stage Genie &amp; ιστοσελίδα σε 22 γλώσσες:</strong> Ρωτήστε στη γλώσσα σας και μεταβείτε απευθείας στο αντίστοιχο εγχειρίδιο."
       ]
     },
     "plugins": {
@@ -2766,7 +2934,9 @@
       "stageSetups": "STAGE SETUPS · ΡΟΛΟΙ ΥΛΙΚΟΥ & ΔΡΟΜΟΛΟΓΗΣΗ ΗΧΟΥ",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "ΔΟΚΙΜΑΣΜΕΝΑ ΣΕ ΣΚΗΝΗ (ΤΡΙΤΩΝ, ΔΕΝ ΠΕΡΙΛΑΜΒΑΝΟΝΤΑΙ)",
-      "verified": "ΕΠΑΛΗΘΕΥΜΕΝΑ"
+      "verified": "ΕΠΑΛΗΘΕΥΜΕΝΑ",
+      "dyn": "CHANNEL STRIP DYN · 10-BAND RTA POST EQ · 4 AUX SENDS",
+      "i18n": "23 ΓΛΩΣΣΕΣ · ΚΛΙΚ ΓΙΑ ΑΛΛΑΓΗ ΣΕΛΙΔΑΣ"
     }
   },
   "ru": {
@@ -2937,6 +3107,21 @@
         "<strong>Визуальный маппер аккордов (4 октавы):</strong> Записывайте аккорды прямо с клавиатуры, заполняйте трезвучия/септаккорды или импортируйте <code>.rpc</code> из Ripchord.",
         "<strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности без зависших нот.",
         "<strong>MIDI-набор на каждый канал:</strong> Арпеджиатор, октавер, транспонирование (-48…+48 пт), 2D-кривая velocity и фильтры Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "В каждом канале · Channel Strip DYN",
+      "h2Dyn": "Полноценный рэк мастеринга и эффектов с нулевой задержкой на каждом канале.",
+      "bulletsDyn": [
+        "<strong>10-полосный EQ с живым <code>RTA POST</code> FFT:</strong> Точечные вырезы <code>Independent</code> или музыкальная огибающая <code>Curve Link</code> со спектром в реальном времени.",
+        "<strong>Студийная динамика и гейт:</strong> Шумодав и компрессор с 5 пресетами и живым индикатором подавления сигнала.",
+        "<strong>Delay, LushReverb, Chorus и Musette:</strong> Stereo, Ping-Pong, Mono и Tape Warm Delay с Tap Tempo, LushReverb, стерео-хорус и Musette Detuner.",
+        "<strong>6 встроенных IR + кабинеты WAV и 4 Aux-посыла:</strong> Залы, плейты и ламповый кабинет 2x12 из коробки, загрузка <code>.wav</code> и IEM Trim."
+      ],
+      "eyebrowI18n": "Для сцен по всему миру · 22 языка",
+      "h2I18n": "Fanfare знает язык музыки — и ещё 22 других.",
+      "bulletsI18n": [
+        "<strong>Мгновенное переключение UI без перезапуска:</strong> Английский и 22 встроенных языка с родной письменностью прямо из верхней панели.",
+        "<strong>22 локализованных руководства:</strong> Каждое HTML-руководство точно совпадает с терминами интерфейса и включает скриншоты на этом языке.",
+        "<strong>Stage Genie и сайт на 22 языках:</strong> Задавайте вопросы на своём языке и переходите сразу к нужному руководству."
       ]
     },
     "plugins": {
@@ -3043,7 +3228,9 @@
       "stageSetups": "STAGE SETUPS · РОЛИ ОБОРУДОВАНИЯ И МАРШРУТИЗАЦИЯ",
       "midiFx": "MIDI-ЭФФЕКТЫ · SCALE HARMONY И CHORD TRIGGER",
       "plugins": "ПРОВЕРЕНО НА СЦЕНЕ (СТОРОННИЕ, НЕ В КОМПЛЕКТЕ)",
-      "verified": "ПРОВЕРЕНО"
+      "verified": "ПРОВЕРЕНО",
+      "dyn": "CHANNEL STRIP DYN · 10-ПОЛОСНЫЙ RTA POST EQ · 4 AUX-ПОСЫЛА",
+      "i18n": "23 ЯЗЫКА · НАЖМИТЕ ДЛЯ ПРЕДПРОСМОТРА САЙТА"
     }
   },
   "uk": {
@@ -3214,6 +3401,21 @@
         "<strong>Візуальний мапер акордів (4 октави):</strong> Записуйте акорди з клавіатури, заповнюйте тризвуки/септакорди або імпортуйте <code>.rpc</code> із Ripchord.",
         "<strong>Scale Harmony та сценічні пресети:</strong> Автоматичні діатонічні терції, квінти, сексти й октави в будь-якій тональності без завислих нот.",
         "<strong>MIDI-інструменти на канал:</strong> Арпеджіатор, октавер, транспонування (-48…+48 пт), 2D-крива velocity та фільтри Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "У кожному каналі · Channel Strip DYN",
+      "h2Dyn": "Повноцінний рек динаміки та ефектів із нульовою затримкою на кожному каналі.",
+      "bulletsDyn": [
+        "<strong>10-смуговий EQ із живим <code>RTA POST</code> FFT:</strong> Точні вирізи <code>Independent</code> або музичний <code>Curve Link</code> зі спектром у реальному часі.",
+        "<strong>Студійна динаміка й гейт:</strong> Шумодав і компресор із 5 пресетами та живим індикатором приглушення.",
+        "<strong>Delay, LushReverb, Chorus і Musette:</strong> Stereo, Ping-Pong, Mono та Tape Warm Delay із Tap Tempo, LushReverb, стерео-хорус і Musette Detuner.",
+        "<strong>6 вбудованих IR + кабінети WAV і 4 Aux-посили:</strong> Зали, плейти й ламповий кабінет 2x12 з коробки, власні <code>.wav</code> та IEM Trim."
+      ],
+      "eyebrowI18n": "Для сцен усього світу · 22 мови",
+      "h2I18n": "Fanfare знає мову музики — і ще 22 інших.",
+      "bulletsI18n": [
+        "<strong>Миттєве перемикання UI без перезапуску:</strong> Англійська та 22 вбудовані мови рідною писемністю просто з верхньої панелі.",
+        "<strong>22 локалізовані посібники:</strong> Кожен HTML-посібник точно відповідає написам інтерфейсу та містить скриншоти цією мовою.",
+        "<strong>Stage Genie та сайт 22 мовами:</strong> Ставте запитання своєю мовою й переходьте просто до свого посібника."
       ]
     },
     "plugins": {
@@ -3320,7 +3522,9 @@
       "stageSetups": "STAGE SETUPS · РОЛІ ОБЛАДНАННЯ ТА МАРШРУТИЗАЦІЯ",
       "midiFx": "MIDI-ЕФЕКТИ · SCALE HARMONY ТА CHORD TRIGGER",
       "plugins": "ПЕРЕВІРЕНО НА СЦЕНІ (СТОРОННІ, НЕ В КОМПЛЕКТІ)",
-      "verified": "ПЕРЕВІРЕНО"
+      "verified": "ПЕРЕВІРЕНО",
+      "dyn": "CHANNEL STRIP DYN · 10-СМУГОВИЙ RTA POST EQ · 4 AUX-ПОСИЛИ",
+      "i18n": "23 МОВИ · НАТИСНІТЬ ДЛЯ ПЕРЕГЛЯДУ САЙТУ"
     }
   },
   "ja": {
@@ -3491,6 +3695,21 @@
         "<strong>4 オクターブ視覚コードマッパー:</strong> 鍵盤からボイシングを直接録音、トライアド/セブンス自動生成、Ripchord <code>.rpc</code> インポートに対応。",
         "<strong>Scale Harmony &amp; ステージプリセット:</strong> 任意のキーで 3 度・5 度・6 度・オクターブを自動付加。音残り防止ボイス追跡付き。",
         "<strong>ストリップごとの MIDI ツール:</strong> テンポ同期アルペジエーター、オクターバー、移調 (-48〜+48)、2D ベロシティカーブ、CC フィルター。"
+      ],
+      "eyebrowDyn": "全ストリップ標準装備 · Channel Strip DYN",
+      "h2Dyn": "すべてのチャンネルにゼロレイテンシーのマスタリング＆FX ラックを内蔵。",
+      "bulletsDyn": [
+        "<strong>ライブ <code>RTA POST</code> FFT 付き 10 バンド EQ:</strong> ピンポイントな <code>Independent</code> と音楽的な <code>Curve Link</code> をリアルタイムスペクトラム上で直感操作。",
+        "<strong>スタジオ品質のダイナミクス &amp; ゲート:</strong> ロックフリーのノイズゲートと 5 プリセット・コンプレッサー（GR メーター付き）。",
+        "<strong>ディレイ、LushReverb、コーラス、ミュゼット:</strong> タップテンポ対応 4 モードディレイ、LushReverb、ステレオコーラス、ミュゼットデチューナー。",
+        "<strong>6 種の内蔵 IR + WAV キャビネット &amp; 4 AUX センド:</strong> ルーム・プレート・2x12 チューブキャビを標準搭載し、カスタム <code>.wav</code> と IEM トリムも完備。"
+      ],
+      "eyebrowI18n": "世界中のステージへ · 22 言語対応",
+      "h2I18n": "Fanfare は音楽の言葉を知っている — そしてさらに 22 言語も。",
+      "bulletsI18n": [
+        "<strong>再起動不要のライブ UI 言語切替:</strong> 上部バーから英語と 22 言語をネイティブ表記のまま瞬時に切り替え。",
+        "<strong>22 言語のステージサバイバルマニュアル:</strong> 各言語の UI ラベルと完全一致し、現地語スクリーンショットを自動掲載。",
+        "<strong>22 言語対応の Stage Genie &amp; 公式サイト:</strong> 母国語で質問して、そのまま対応マニュアルの該当章へジャンプ。"
       ]
     },
     "plugins": {
@@ -3597,7 +3816,9 @@
       "stageSetups": "STAGE SETUPS · ハードウェア割り当て & オーディオ配線",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "ステージ動作確認済み（サードパーティ製・別売）",
-      "verified": "検証済み"
+      "verified": "検証済み",
+      "dyn": "CHANNEL STRIP DYN · 10 バンド RTA POST EQ · 4 AUX センド",
+      "i18n": "23 言語 · クリックしてサイトを切替"
     }
   },
   "ko": {
@@ -3768,6 +3989,21 @@
         "<strong>4옥타브 비주얼 코드 매퍼:</strong> 건반에서 보이싱을 직접 녹음하거나 3화음/7화음을 채우고 Ripchord <code>.rpc</code> 프리셋을 불러옵니다.",
         "<strong>Scale Harmony &amp; 무대 프리셋:</strong> 모든 조성에서 3도·5도·6도·옥타브 자동 화음과 음 걸림 방지 보이스 추적.",
         "<strong>스트립별 MIDI 툴킷:</strong> 템포 동기 아르페지에이터, 옥타버, 이조(-48~+48), 2D 벨로시티 커브, Sustain/Mod/Pitch 필터."
+      ],
+      "eyebrowDyn": "모든 스트립 기본 탑재 · Channel Strip DYN",
+      "h2Dyn": "모든 채널마다 제로 레이턴시 마스터링 & FX 랙을 기본 내장.",
+      "bulletsDyn": [
+        "<strong>실시간 <code>RTA POST</code> FFT 10밴드 EQ:</strong> 정밀한 <code>Independent</code> 노치와 음악적인 <code>Curve Link</code>를 실시간 스펙트럼 위에서 조작.",
+        "<strong>스튜디오 다이내믹스 &amp; 게이트:</strong> 락프리 노이즈 게이트와 라이브 게인 리덕션 미터가 달린 5-프리셋 컴프레서.",
+        "<strong>딜레이, LushReverb, 코러스 &amp; 뮤제트:</strong> 탭 템포 지원 4모드 딜레이, LushReverb, 스테레오 코러스, 뮤제트 디튜너.",
+        "<strong>내장 IR 6종 + WAV 캐비닛 &amp; 4 AUX 센드:</strong> 룸·플레이트·2x12 진공관 캐비닛 기본 제공, 커스텀 <code>.wav</code> IR 및 스트립별 IEM 트림."
+      ],
+      "eyebrowI18n": "전 세계 무대를 위해 · 22개 언어",
+      "h2I18n": "Fanfare는 음악의 언어를 압니다 — 그리고 22개 언어도.",
+      "bulletsI18n": [
+        "<strong>재시작 없는 실시간 UI 언어 전환:</strong> 상단 바에서 영어와 22개 내장 언어를 원어 그대로 즉시 전환.",
+        "<strong>22개 현지화 매뉴얼:</strong> 모든 HTML 매뉴얼이 앱 UI 용어와 정확히 일치하며 해당 언어 스크린샷을 포함합니다.",
+        "<strong>22개 언어 Stage Genie &amp; 웹사이트:</strong> 모국어로 질문하고 해당 언어 매뉴얼로 바로 이동하세요."
       ]
     },
     "plugins": {
@@ -3874,7 +4110,9 @@
       "stageSetups": "STAGE SETUPS · 하드웨어 역할 및 오디오 라우팅",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "무대 검증 완료 (서드파티, 미포함)",
-      "verified": "검증됨"
+      "verified": "검증됨",
+      "dyn": "CHANNEL STRIP DYN · 10밴드 RTA POST EQ · 4 AUX 센드",
+      "i18n": "23개 언어 · 클릭해서 사이트 미리보기"
     }
   },
   "zh": {
@@ -4045,6 +4283,21 @@
         "<strong>四八度可视化和弦映射器：</strong> 直接从键盘录制多音和弦、一键填充三和弦/七和弦，或导入第三方 Ripchord <code>.rpc</code> 预设。",
         "<strong>音阶和声与舞台预设：</strong> 任意调性自动生成自然音阶三度、五度、六度与八度，带防粘音复音追踪。",
         "<strong>单通道 MIDI 工具箱：</strong> 速度同步琶音器、八度器、移调（-48 至 +48 半音）、2D 力度曲线以及延音/调制/弯音过滤器。"
+      ],
+      "eyebrowDyn": "每条通道内置 · Channel Strip DYN",
+      "h2Dyn": "每条通道自带零延迟母带级动态与效果机架。",
+      "bulletsDyn": [
+        "<strong>带实时 <code>RTA POST</code> FFT 频谱的 10 段均衡：</strong> 支持精准 <code>Independent</code> 陷波与乐感 <code>Curve Link</code> 联动，实时频谱直观呈现在曲线背后。",
+        "<strong>录音室动态与噪声门：</strong> 无锁噪声门与 5 预设压缩器，带实时增益衰减表，让人声、钢琴与伴奏稳稳贴合混音。",
+        "<strong>延迟、LushReverb、合唱与手风琴失谐：</strong> 支持 Tap Tempo 的四模式延迟、LushReverb 混响、立体声合唱与欧式 Musette 失谐器。",
+        "<strong>6 个内置 IR 空间 + 自定义 WAV 箱体与 4 路 Aux：</strong> 开箱即用的厅堂、板式与 2x12 电子管箱体，支持外部 <code>.wav</code> IR 与独立 IEM 微调。"
+      ],
+      "eyebrowI18n": "为世界各地的舞台而生 · 22 种语言",
+      "h2I18n": "Fanfare 懂音乐的语言——以及另外 22 种语言。",
+      "bulletsI18n": [
+        "<strong>无需重启实时热切换界面语言：</strong> 从顶部栏一键在英语与 22 种内置语言间切换，完整呈现各国原生文字。",
+        "<strong>22 份本地化舞台生存手册：</strong> 每份 HTML 手册与软件界面术语严格一致，并配有对应语言的自动化实机截图。",
+        "<strong>22 种语言的 Stage Genie 与官网：</strong> 用母语提问排查故障，直接跳转到对应语言的本地化手册。"
       ]
     },
     "plugins": {
@@ -4151,7 +4404,9 @@
       "stageSetups": "STAGE SETUPS · 硬件角色与音频路由快照",
       "midiFx": "MIDI 效果 · 音阶和声与和弦触发",
       "plugins": "舞台实测兼容（第三方插件，未随附）",
-      "verified": "已验证"
+      "verified": "已验证",
+      "dyn": "CHANNEL STRIP DYN · 10 段 RTA POST 均衡 · 4 路 AUX 发送",
+      "i18n": "23 种语言 · 点击即时切换预览"
     }
   },
   "hi": {
@@ -4322,6 +4577,21 @@
         "<strong>4-ऑक्टेव विज़ुअल कॉर्ड मैपर:</strong> कीबोर्ड से सीधे कॉर्ड रिकॉर्ड करें, ट्रायड/सेवंथ भरें या Ripchord <code>.rpc</code> प्रीसेट इम्पोर्ट करें।",
         "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप 3rd, 5th, 6th और ऑक्टेव हार्मनी बिना नोट अटके।",
         "<strong>हर स्ट्रिप के लिए MIDI टूलकिट:</strong> टेम्पो-लॉक्ड आर्पेजिएटर, ऑक्टेवर, ट्रांसपोज़ (-48 से +48), 2D वेलोसिटी कर्व और Sustain/Mod/Pitch फ़िल्टर।"
+      ],
+      "eyebrowDyn": "हर स्ट्रिप में इनबिल्ट · Channel Strip DYN",
+      "h2Dyn": "हर एक चैनल पर ज़ीरो-लेटेंसी मास्टरिंग और FX रैक।",
+      "bulletsDyn": [
+        "<strong>लाइव <code>RTA POST</code> FFT के साथ 10-बैंड EQ:</strong> सटीक <code>Independent</code> कट या संगीतमय <code>Curve Link</code> और लाइव स्पेक्ट्रम ओवरले।",
+        "<strong>स्टूडियो डायनेमिक्स व गेट:</strong> लॉक-फ्री नॉइज़ गेट और लाइव गेन रिडक्शन मीटर के साथ 5-प्रीसेट कंप्रेसर।",
+        "<strong>डिले, LushReverb, कोरस व म्यूज़ेट:</strong> टैप टेम्पो के साथ 4-मोड डिले, LushReverb, स्टीरियो कोरस और म्यूज़ेट डीट्यूनर।",
+        "<strong>6 इनबिल्ट IR स्पेस + कस्टम WAV कैब्स व 4 Aux:</strong> रूम, प्लेट और 2x12 ट्यूब कैब पहले से तैयार, साथ ही <code>.wav</code> IR और IEM ट्रिम।"
+      ],
+      "eyebrowI18n": "दुनिया भर के मंचों के लिए · 22 भाषाएँ",
+      "h2I18n": "Fanfare संगीत की भाषा जानता है — और 22 अन्य भाषाएँ भी।",
+      "bulletsI18n": [
+        "<strong>बिना रीस्टार्ट लाइव UI स्विच:</strong> टॉप बार से अंग्रेज़ी और 22 इनबिल्ट भाषाओं के बीच तुरंत बदलें।",
+        "<strong>22 स्थानीयकृत मैनुअल:</strong> हर HTML मैनुअल ऐप के सटीक लेबल और उसी भाषा के स्क्रीनशॉट के साथ आता है।",
+        "<strong>22 भाषाओं में Stage Genie व वेबसाइट:</strong> अपनी भाषा में सवाल पूछें और सीधे अपने मैनुअल पर जाएँ।"
       ]
     },
     "plugins": {
@@ -4428,7 +4698,9 @@
       "stageSetups": "STAGE SETUPS · हार्डवेयर रोल्स व ऑडियो रूटिंग",
       "midiFx": "MIDI इफेक्ट्स · SCALE HARMONY व CHORD TRIGGER",
       "plugins": "स्टेज पर जाँचे गए (थर्ड-पार्टी, शामिल नहीं)",
-      "verified": "सत्यापित"
+      "verified": "सत्यापित",
+      "dyn": "CHANNEL STRIP DYN · 10-बैंड RTA POST EQ · 4 AUX सेंड्स",
+      "i18n": "23 भाषाएँ · साइट बदलने के लिए क्लिक करें"
     }
   },
   "pa": {
@@ -4599,6 +4871,21 @@
         "<strong>4-ਔਕਟੇਵ ਵਿਜ਼ੂਅਲ ਕੋਰਡ ਮੈਪਰ:</strong> ਕੀਬੋਰਡ ਤੋਂ ਸਿੱਧੇ ਕੋਰਡ ਰਿਕਾਰਡ ਕਰੋ, ਟ੍ਰਾਇਡ/ਸੈਵੰਥ ਭਰੋ ਜਾਂ Ripchord <code>.rpc</code> ਪ੍ਰੀਸੈੱਟ ਇੰਪੋਰਟ ਕਰੋ।",
         "<strong>Scale Harmony ਤੇ ਸਟੇਜ ਪ੍ਰੀਸੈੱਟ:</strong> ਕਿਸੇ ਵੀ ਸਕੇਲ ਵਿੱਚ ਆਪਣੇ ਆਪ 3rd, 5th, 6th ਅਤੇ ਔਕਟੇਵ ਹਾਰਮਨੀ ਬਿਨਾਂ ਨੋਟ ਅਟਕੇ।",
         "<strong>ਹਰ ਸਟ੍ਰਿਪ ਲਈ MIDI ਟੂਲਕਿੱਟ:</strong> ਟੈਂਪੋ-ਲੌਕਡ ਆਰਪੇਜੀਏਟਰ, ਔਕਟੇਵਰ, ਟ੍ਰਾਂਸਪੋਜ਼ (-48 ਤੋਂ +48), 2D ਵੈਲੋਸਿਟੀ ਕਰਵ ਅਤੇ Sustain/Mod/Pitch ਫਿਲਟਰ।"
+      ],
+      "eyebrowDyn": "ਹਰ ਸਟ੍ਰਿਪ ਵਿੱਚ ਬਿਲਟ-ਇਨ · Channel Strip DYN",
+      "h2Dyn": "ਹਰ ਇੱਕ ਚੈਨਲ ਉੱਤੇ ਜ਼ੀਰੋ-ਲੇਟੈਂਸੀ ਮਾਸਟਰਿੰਗ ਅਤੇ FX ਰੈਕ।",
+      "bulletsDyn": [
+        "<strong>ਲਾਈਵ <code>RTA POST</code> FFT ਸਮੇਤ 10-ਬੈਂਡ EQ:</strong> ਸਟੀਕ <code>Independent</code> ਕੱਟ ਜਾਂ ਸੰਗੀਤਮਈ <code>Curve Link</code> ਅਤੇ ਲਾਈਵ ਸਪੈਕਟ੍ਰਮ ਓਵਰਲੇ।",
+        "<strong>ਸਟੂਡੀਓ ਡਾਇਨਾਮਿਕਸ ਤੇ ਗੇਟ:</strong> ਲੌਕ-ਫ੍ਰੀ ਨੌਇਜ਼ ਗੇਟ ਅਤੇ ਲਾਈਵ ਗੇਨ ਰਿਡਕਸ਼ਨ ਮੀਟਰ ਵਾਲਾ 5-ਪ੍ਰੀਸੈੱਟ ਕੰਪ੍ਰੈਸਰ।",
+        "<strong>ਡਿਲੇਅ, LushReverb, ਕੋਰਸ ਤੇ ਮਿਊਜ਼ੈੱਟ:</strong> ਟੈਪ ਟੈਂਪੋ ਵਾਲਾ 4-ਮੋਡ ਡਿਲੇਅ, LushReverb, ਸਟੀਰੀਓ ਕੋਰਸ ਅਤੇ ਮਿਊਜ਼ੈੱਟ ਡੀਟਿਊਨਰ।",
+        "<strong>6 ਬਿਲਟ-ਇਨ IR ਸਪੇਸ + ਕਸਟਮ WAV ਕੈਬ ਤੇ 4 Aux:</strong> ਰੂਮ, ਪਲੇਟ ਅਤੇ 2x12 ਟਿਊਬ ਕੈਬ ਤਿਆਰ, ਨਾਲ ਹੀ <code>.wav</code> IR ਅਤੇ IEM ਟ੍ਰਿਮ।"
+      ],
+      "eyebrowI18n": "ਦੁਨੀਆ ਭਰ ਦੇ ਮੰਚਾਂ ਲਈ · 22 ਭਾਸ਼ਾਵਾਂ",
+      "h2I18n": "Fanfare ਸੰਗੀਤ ਦੀ ਭਾਸ਼ਾ ਜਾਣਦਾ ਹੈ — ਅਤੇ 22 ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵੀ।",
+      "bulletsI18n": [
+        "<strong>ਬਿਨਾਂ ਰੀਸਟਾਰਟ ਲਾਈਵ UI ਬਦਲਾਅ:</strong> ਟੌਪ ਬਾਰ ਤੋਂ ਅੰਗਰੇਜ਼ੀ ਅਤੇ 22 ਬਿਲਟ-ਇਨ ਭਾਸ਼ਾਵਾਂ ਵਿਚਕਾਰ ਤੁਰੰਤ ਬਦਲੋ।",
+        "<strong>22 ਅਨੁਵਾਦਿਤ ਮੈਨੂਅਲ:</strong> ਹਰ HTML ਮੈਨੂਅਲ ਐਪ ਦੇ ਅਸਲੀ ਲੇਬਲਾਂ ਅਤੇ ਉਸੇ ਭਾਸ਼ਾ ਦੇ ਸਕ੍ਰੀਨਸ਼ੌਟਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।",
+        "<strong>22 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ Stage Genie ਤੇ ਵੈੱਬਸਾਈਟ:</strong> ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਸਵਾਲ ਪੁੱਛੋ ਅਤੇ ਸਿੱਧੇ ਆਪਣੇ ਮੈਨੂਅਲ ਉੱਤੇ ਜਾਓ।"
       ]
     },
     "plugins": {
@@ -4705,7 +4992,9 @@
       "stageSetups": "STAGE SETUPS · ਹਾਰਡਵੇਅਰ ਰੋਲ ਤੇ ਆਡੀਓ ਰੂਟਿੰਗ",
       "midiFx": "MIDI ਇਫੈਕਟਸ · SCALE HARMONY ਤੇ CHORD TRIGGER",
       "plugins": "ਸਟੇਜ ਉੱਤੇ ਪਰਖੇ ਗਏ (ਥਰਡ-ਪਾਰਟੀ, ਸ਼ਾਮਲ ਨਹੀਂ)",
-      "verified": "ਤਸਦੀਕਸ਼ੁਦਾ"
+      "verified": "ਤਸਦੀਕਸ਼ੁਦਾ",
+      "dyn": "CHANNEL STRIP DYN · 10-ਬੈਂਡ RTA POST EQ · 4 AUX ਸੈਂਡ",
+      "i18n": "23 ਭਾਸ਼ਾਵਾਂ · ਸਾਈਟ ਬਦਲਣ ਲਈ ਕਲਿੱਕ ਕਰੋ"
     }
   },
   "th": {
@@ -4876,6 +5165,21 @@
         "<strong>ตัวแมปคอร์ด 4 อ็อกเทฟแบบเห็นภาพ:</strong> บันทึกคอร์ดจากคีย์บอร์ด เติมไตรแอด/เซเวนท์ หรือนำเข้าพรีเซ็ต Ripchord <code>.rpc</code>",
         "<strong>Scale Harmony &amp; พรีเซ็ตเวที:</strong> ประสานคู่ 3, 5, 6 และอ็อกเทฟอัตโนมัติตามสเกลทุกคีย์โดยโน้ตไม่ค้าง",
         "<strong>ชุดเครื่องมือ MIDI ต่อแชนเนล:</strong> อาร์เพจจิเอเตอร์ซิงก์เทมโป อ็อกเทเวอร์ ทรานสโพส (-48 ถึง +48) เส้นโค้งเวโลซิตี 2D และตัวกรอง Sustain/Mod/Pitch"
+      ],
+      "eyebrowDyn": "มีในตัวทุกแชนเนล · Channel Strip DYN",
+      "h2Dyn": "แร็คมาสเตอริงและเอฟเฟกต์ไร้ความหน่วงครบชุดในทุกแชนเนล",
+      "bulletsDyn": [
+        "<strong>EQ 10 แบนด์พร้อมสเปกตรัม <code>RTA POST</code> แบบสด:</strong> ปรับแยก <code>Independent</code> หรือเชื่อมโค้ง <code>Curve Link</code> พร้อมกราฟ FFT ด้านหลัง",
+        "<strong>ไดนามิกส์สตูดิโอและเกต:</strong> Noise Gate ไร้การบล็อกและคอมเพรสเซอร์ 5 พรีเซ็ตพร้อมมิเตอร์ Gain Reduction สด",
+        "<strong>ดีเลย์, LushReverb, คอรัส และมิวเซ็ต:</strong> ดีเลย์ 4 โหมดพร้อม Tap Tempo, LushReverb, สเตอริโอคอรัส และ Musette Detuner",
+        "<strong>6 IR ในตัว + โหลดตู้ WAV และ 4 Aux Sends:</strong> ห้อง เพลต และตู้หลอด 2x12 พร้อมใช้งานทันที รองรับ <code>.wav</code> และ IEM Trim ต่อแชนเนล"
+      ],
+      "eyebrowI18n": "สำหรับเวทีทั่วโลก · 22 ภาษา",
+      "h2I18n": "Fanfare เข้าใจภาษาของดนตรี — และอีก 22 ภาษา",
+      "bulletsI18n": [
+        "<strong>สลับภาษา UI สดไม่ต้องรีสตาร์ท:</strong> เปลี่ยนระหว่างภาษาอังกฤษและ 22 ภาษาในตัวได้ทันทีจากแถบด้านบน",
+        "<strong>คู่มือแปลครบ 22 ภาษา:</strong> คู่มือ HTML ทุกภาษาตรงกับป้ายในแอปทุกคำ พร้อมภาพหน้าจอภาษานั้นๆ",
+        "<strong>Stage Genie และเว็บไซต์ 22 ภาษา:</strong> ถามปัญหาในภาษาของคุณแล้วลิงก์ตรงไปยังคู่มือภาษาเดียวกัน"
       ]
     },
     "plugins": {
@@ -4982,7 +5286,9 @@
       "stageSetups": "STAGE SETUPS · บทบาทฮาร์ดแวร์ & การกำหนดเส้นทางเสียง",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "ทดสอบจริงบนเวทีแล้ว (ปลั๊กอินภายนอก ไม่รวมในชุด)",
-      "verified": "ยืนยันแล้ว"
+      "verified": "ยืนยันแล้ว",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 แบนด์ RTA POST · 4 AUX SENDS",
+      "i18n": "23 ภาษา · คลิกเพื่อเปลี่ยนภาษาเว็บทันที"
     }
   },
   "vi": {
@@ -5153,6 +5459,21 @@
         "<strong>Bản đồ hợp âm trực quan 4 quãng tám:</strong> Ghi thế bấm trực tiếp từ đàn, điền nhanh hợp âm 3/7 hoặc nhập preset Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony &amp; preset sân khấu:</strong> Tự động hòa âm quãng 3, 5, 6 và quãng 8 theo giọng với cơ chế chống treo nốt.",
         "<strong>Bộ công cụ MIDI từng kênh:</strong> Arpeggiator đồng bộ tempo, octaver, dịch giọng (-48 đến +48), đường cong velocity 2D và bộ lọc Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Tích hợp trên từng kênh · Channel Strip DYN",
+      "h2Dyn": "Trọn bộ rack mastering và hiệu ứng không độ trễ trên mọi kênh.",
+      "bulletsDyn": [
+        "<strong>EQ 10 băng kèm phổ <code>RTA POST</code> trực tiếp:</strong> Cắt chi tiết <code>Independent</code> hoặc uốn cong mượt <code>Curve Link</code> với phổ FFT ngay sau đường EQ.",
+        "<strong>Dynamics phòng thu &amp; Gate:</strong> Noise Gate không khóa và Compressor 5 preset kèm đồng hồ giảm lợi trực tiếp.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 chế độ có Tap Tempo, LushReverb, Chorus stereo và Musette Detuner.",
+        "<strong>6 không gian IR tích hợp + tủ loa WAV &amp; 4 Aux Send:</strong> Phòng, plate và tủ đèn 2x12 sẵn sàng dùng ngay, kèm nạp <code>.wav</code> và IEM Trim từng kênh."
+      ],
+      "eyebrowI18n": "Cho sân khấu khắp thế giới · 22 ngôn ngữ",
+      "h2I18n": "Fanfare hiểu ngôn ngữ của âm nhạc — và 22 ngôn ngữ khác.",
+      "bulletsI18n": [
+        "<strong>Chuyển đổi giao diện trực tiếp không cần khởi động lại:</strong> Đổi ngay giữa tiếng Anh và 22 ngôn ngữ tích hợp ngay trên thanh trên cùng.",
+        "<strong>22 sổ tay hướng dẫn bản địa hóa:</strong> Mỗi tài liệu HTML khớp chính xác từng nhãn giao diện kèm ảnh chụp màn hình đúng ngôn ngữ đó.",
+        "<strong>Stage Genie &amp; trang web 22 ngôn ngữ:</strong> Đặt câu hỏi bằng ngôn ngữ của bạn và mở thẳng tài liệu tương ứng."
       ]
     },
     "plugins": {
@@ -5259,7 +5580,9 @@
       "stageSetups": "STAGE SETUPS · VAI TRÒ PHẦN CỨNG & ĐỊNH TUYẾN",
       "midiFx": "HIỆU ỨNG MIDI · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "ĐÃ KIỂM CHỨNG TRÊN SÂN KHẤU (BÊN THỨ BA)",
-      "verified": "ĐÃ XÁC MINH"
+      "verified": "ĐÃ XÁC MINH",
+      "dyn": "CHANNEL STRIP DYN · EQ 10 BĂNG RTA POST · 4 AUX SEND",
+      "i18n": "23 NGÔN NGỮ · NHẤN ĐỂ XEM TRANG WEB"
     }
   },
   "id": {
@@ -5430,6 +5753,21 @@
         "<strong>Pemeta akor visual 4 oktaf:</strong> Rekam voicing langsung dari keyboard, isi triad/ketujuh otomatis, atau impor preset Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony &amp; preset panggung:</strong> Harmoni terts, kuint, sekst, dan oktaf diatonis otomatis di tangga nada apa pun tanpa nada macet.",
         "<strong>Perangkat MIDI per strip:</strong> Arpeggiator sinkron tempo, oktaver, transpose (-48 hingga +48 st), kurva velocity 2D, dan filter Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Tertanam di setiap strip · Channel Strip DYN",
+      "h2Dyn": "Rak mastering & efek tanpa latensi lengkap di setiap kanal.",
+      "bulletsDyn": [
+        "<strong>EQ 10-Band dengan FFT <code>RTA POST</code> langsung:</strong> Potongan presisi <code>Independent</code> atau kontur musikal <code>Curve Link</code> dengan spektrum waktu nyata.",
+        "<strong>Dinamika Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Kompresor 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mode dengan Tap Tempo, LushReverb, Chorus stereo, dan Musette Detuner.",
+        "<strong>6 Ruang IR Bawaan + Kabinet WAV &amp; 4 Aux Send:</strong> Ruang, plate, dan kabinet tabung 2x12 siap pakai, plus impor <code>.wav</code> dan IEM Trim per strip."
+      ],
+      "eyebrowI18n": "Untuk panggung di mana saja · 22 bahasa",
+      "h2I18n": "Fanfare memahami bahasa musik — dan 22 bahasa lainnya.",
+      "bulletsI18n": [
+        "<strong>Ganti Bahasa UI Langsung Tanpa Restart:</strong> Beralih seketika antara Inggris dan 22 bahasa bawaan dari bilah atas.",
+        "<strong>22 Manual Lokal:</strong> Setiap manual HTML cocok persis dengan label aplikasi lengkap dengan tangkapan layar bahasa tersebut.",
+        "<strong>Stage Genie &amp; Situs Web 22 Bahasa:</strong> Tanyakan kendala dalam bahasa Anda dan langsung buka manual yang sesuai."
       ]
     },
     "plugins": {
@@ -5536,7 +5874,9 @@
       "stageSetups": "STAGE SETUPS · PERAN PERANGKAT & ROUTING AUDIO",
       "midiFx": "EFEK MIDI · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "TERUJI DI PANGGUNG (PIHAK KETIGA, TIDAK TERMASUK)",
-      "verified": "TERVERIFIKASI"
+      "verified": "TERVERIFIKASI",
+      "dyn": "CHANNEL STRIP DYN · EQ 10-BAND RTA POST · 4 AUX SEND",
+      "i18n": "23 BAHASA · KLIK UNTUK PRATINJAU SITUS"
     }
   },
   "ms": {
@@ -5707,6 +6047,21 @@
         "<strong>Pemeta kord visual 4 oktaf:</strong> Rakam voicing terus dari papan kekunci, isi triad/ketujuh atau import preset Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony &amp; preset pentas:</strong> Harmoni diatonik ketiga, kelima, keenam dan oktaf automatik dalam mana-mana nada tanpa nota tersangkut.",
         "<strong>Kit MIDI setiap jalur:</strong> Arpeggiator segerak tempo, oktaver, transposisi (-48 hingga +48 st), lengkung velositi 2D dan penapis Sustain/Mod/Pitch."
+      ],
+      "eyebrowDyn": "Terbina pada setiap jalur · Channel Strip DYN",
+      "h2Dyn": "Rak pemasteran & kesan sifar kependaman penuh pada setiap saluran.",
+      "bulletsDyn": [
+        "<strong>EQ 10-Jalur dengan FFT <code>RTA POST</code> langsung:</strong> Potongan tepat <code>Independent</code> atau lengkung <code>Curve Link</code> dengan spektrum masa nyata.",
+        "<strong>Dinamik Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Pemampat 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mod dengan Tap Tempo, LushReverb, Chorus stereo dan Musette Detuner.",
+        "<strong>6 Ruang IR Terbina + Kabinet WAV &amp; 4 Aux:</strong> Bilik, plate dan kabinet tiub 2x12 sedia digunakan, serta muat <code>.wav</code> dan IEM Trim setiap jalur."
+      ],
+      "eyebrowI18n": "Untuk pentas di seluruh dunia · 22 bahasa",
+      "h2I18n": "Fanfare memahami bahasa muzik — dan 22 bahasa lain.",
+      "bulletsI18n": [
+        "<strong>Tukar Bahasa UI Langsung Tanpa Mula Semula:</strong> Bertukar serta-merta antara Inggeris dan 22 bahasa terbina dari bar atas.",
+        "<strong>22 Manual Tempatan:</strong> Setiap manual HTML sepadan tepat dengan label aplikasi bersama tangkapan skrin bahasa itu.",
+        "<strong>Stage Genie &amp; Laman Web 22 Bahasa:</strong> Tanya soalan dalam bahasa anda dan terus ke manual yang sepadan."
       ]
     },
     "plugins": {
@@ -5813,7 +6168,9 @@
       "stageSetups": "STAGE SETUPS · PERANAN PERKAKASAN & PENGHALAAN AUDIO",
       "midiFx": "KESAN MIDI · SCALE HARMONY & CHORD TRIGGER",
       "plugins": "DISAHKAN DI PENTAS (PIHAK KETIGA, TIDAK DISERTAKAN)",
-      "verified": "DISAHKAN"
+      "verified": "DISAHKAN",
+      "dyn": "CHANNEL STRIP DYN · EQ 10-JALUR RTA POST · 4 HANTARAN AUX",
+      "i18n": "23 BAHASA · KLIK UNTUK PRATONTON LAMAN"
     }
   },
   "tl": {
@@ -5984,6 +6341,21 @@
         "<strong>4-Octave Visual Chord Mapper:</strong> Mag-record ng voicing mula sa keyboard, punan ng triad/7th, o mag-import ng Ripchord <code>.rpc</code> presets.",
         "<strong>Scale Harmony at Stage Presets:</strong> Awtomatikong diatonic 3rds, 5ths, 6ths, at octaves sa kahit anong key na walang sabit na nota.",
         "<strong>MIDI toolkit bawat strip:</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 hanggang +48 st), 2D Velocity Curve, at Sustain/Mod/Pitch filters."
+      ],
+      "eyebrowDyn": "Built-in sa bawat strip · Channel Strip DYN",
+      "h2Dyn": "Buong zero-latency mastering at FX rack sa bawat channel.",
+      "bulletsDyn": [
+        "<strong>10-Band EQ na may Live <code>RTA POST</code> FFT:</strong> Tumpak na <code>Independent</code> cuts o musikal na <code>Curve Link</code> na may real-time spectrum sa likod ng EQ.",
+        "<strong>Studio Dynamics at Gate:</strong> Lock-free Noise Gate at 5-preset Compressor na may live Gain Reduction meter.",
+        "<strong>Delay, LushReverb, Chorus at Musette:</strong> 4-mode Delay na may Tap Tempo, LushReverb, stereo Chorus, at Musette Detuner.",
+        "<strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga kwarto, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip."
+      ],
+      "eyebrowI18n": "Para sa mga stage sa buong mundo · 22 wika",
+      "h2I18n": "Alam ng Fanfare ang wika ng musika — at 22 iba pa.",
+      "bulletsI18n": [
+        "<strong>Instant Live UI Switching:</strong> Magpalit agad sa pagitan ng Ingles at 22 bundled na wika nang walang restart.",
+        "<strong>22 Localized Stage Survival Manuals:</strong> Tugma ang bawat HTML manual sa mga label ng app at may kasamang screenshots sa wikang iyon.",
+        "<strong>22-Language Stage Genie at Website:</strong> Magtanong sa sarili mong wika at dumiretso sa katugmang manual."
       ]
     },
     "plugins": {
@@ -6090,7 +6462,9 @@
       "stageSetups": "STAGE SETUPS · HARDWARE ROLES AT AUDIO ROUTING",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY AT CHORD TRIGGER",
       "plugins": "NASUBUKAN SA STAGE (THIRD-PARTY, HINDI KASAMA)",
-      "verified": "BERIPIKADO"
+      "verified": "BERIPIKADO",
+      "dyn": "CHANNEL STRIP DYN · 10-BAND RTA POST EQ · 4 AUX SENDS",
+      "i18n": "23 WIKA · I-CLICK PARA I-PREVIEW ANG SITE"
     }
   }
 }

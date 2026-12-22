@@ -738,6 +738,32 @@
 			color: var(--accent);
 			border: 1px solid var(--line);
 		}
+		.lang-showcase {
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			overflow: hidden;
+		}
+		.lang-cloud {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding: 22px;
+		}
+		.lang-chip {
+			padding: 7px 12px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			font-size: 13px;
+			color: var(--fg);
+			transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+		}
+		.lang-chip:hover, .lang-chip.active {
+			border-color: var(--accent);
+			background: rgba(78, 183, 255, 0.12);
+			color: var(--accent);
+		}
 
 		/* Screenshot Gallery Tabs */
 		.gallery-tabs {
@@ -1297,6 +1323,71 @@
 		<!-- Stage Setups & Scale Harmony -->
 		<section class="band" id="stage">
 			<div class="container">
+				<div class="split-feature reverse" style="margin-bottom:84px;">
+					<div class="app-frame">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.dyn">CHANNEL STRIP DYN &middot; 10-BAND RTA POST EQ &middot; 4 AUX SENDS</span>
+							<span class="frame-tag">ZERO LATENCY</span>
+						</div>
+						<img src="channel_strip_dsp.png" data-base-img="channel_strip_dsp.png" alt="Fanfare Channel Strip DYN with Noise Gate, 10-band RTA POST EQ, Compressor, Space/Mod, Delay/Echo, Musette Detuner, IR Loader, and 4 Aux Sends" data-lightbox="channel_strip_dsp.png" />
+					</div>
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrowDyn">Built Into Every Strip · Channel Strip DYN</div>
+						<h2 class="h2" data-i18n="stage.h2Dyn">A full zero-latency mastering &amp; FX rack on every single channel.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bulletsDyn.0"><strong>10-Band EQ with Live <code>RTA POST</code> FFT:</strong> Surgical <code>Independent</code> notches or musical <code>Curve Link</code> shaping, with a real-time post-EQ spectrum overlay right behind your EQ nodes.</li>
+							<li data-i18n-html="stage.bulletsDyn.1"><strong>Studio Dynamics &amp; Gate:</strong> Lock-free Noise Gate and 5-preset Compressor with live Gain Reduction metering so pianos, vocals, and tracks sit cleanly in the mix.</li>
+							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo, Ping-Pong, Mono, and Tape Warm Delay with Tap Tempo, figure-8 LushReverb tank, stereo Chorus, and European Musette Detuner.</li>
+							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 Built-In IR Spaces + Custom WAV Cabs &amp; 4 Aux Sends:</strong> Synthesized rooms, plates, and a 2x12 tube cab out of the box, plus custom <code>.wav</code> IRs, per-strip IEM Trim, and 4 Aux Sends.</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="split-feature" style="margin-bottom:84px;">
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Built For Stages Everywhere · 22 Languages</div>
+						<h2 class="h2" data-i18n="stage.h2I18n">Fanfare knows the language of music &mdash; and 22 others.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>Instant Live UI Hot-Switch:</strong> Flip between English and 22 bundled languages right from the top bar with zero restart &mdash; full native scripts from Deutsch, Espa&ntilde;ol, and Fran&ccedil;ais to &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#31616;&#20307;&#20013;&#25991;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#2602;&#2672;&#2588;&#2622;&#2604;&#2624;, and &#3652;&#3607;&#3618;.</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 Localized Stage Survival Manuals:</strong> Every translated HTML manual matches the exact UI terminology and includes automated screenshots captured in that language.</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>22-Language Stage Genie &amp; Promo Site:</strong> Ask troubleshooting questions in your own language and jump straight into the matching localized manual.</li>
+						</ul>
+					</div>
+					<div class="lang-showcase">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.i18n">23 LANGUAGES &middot; CLICK TO PREVIEW SITE</span>
+							<span class="frame-tag">LIVE SWITCH</span>
+						</div>
+						<div class="lang-cloud" id="lang-cloud">
+							<button type="button" class="lang-chip" data-pick-lang="en">English</button>
+							<button type="button" class="lang-chip" data-pick-lang="de">Deutsch</button>
+							<button type="button" class="lang-chip" data-pick-lang="es">Espa&#241;ol</button>
+							<button type="button" class="lang-chip" data-pick-lang="fr">Fran&#231;ais</button>
+							<button type="button" class="lang-chip" data-pick-lang="it">Italiano</button>
+							<button type="button" class="lang-chip" data-pick-lang="pt">Portugu&#234;s</button>
+							<button type="button" class="lang-chip" data-pick-lang="nl">Nederlands</button>
+							<button type="button" class="lang-chip" data-pick-lang="pl">Polski</button>
+							<button type="button" class="lang-chip" data-pick-lang="hu">Magyar</button>
+							<button type="button" class="lang-chip" data-pick-lang="tr">T&#252;rk&#231;e</button>
+							<button type="button" class="lang-chip" data-pick-lang="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button>
+							<button type="button" class="lang-chip" data-pick-lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ja">&#26085;&#26412;&#35486;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ko">&#54620;&#44397;&#50612;</button>
+							<button type="button" class="lang-chip" data-pick-lang="zh">&#31616;&#20307;&#20013;&#25991;</button>
+							<button type="button" class="lang-chip" data-pick-lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button>
+							<button type="button" class="lang-chip" data-pick-lang="pa">&#2602;&#2672;&#2588;&#2622;&#2604;&#2624;</button>
+							<button type="button" class="lang-chip" data-pick-lang="th">&#3652;&#3607;&#3618;</button>
+							<button type="button" class="lang-chip" data-pick-lang="vi">Ti&#7871;ng Vi&#7879;t</button>
+							<button type="button" class="lang-chip" data-pick-lang="id">Bahasa Indonesia</button>
+							<button type="button" class="lang-chip" data-pick-lang="ms">Bahasa Melayu</button>
+							<button type="button" class="lang-chip" data-pick-lang="tl">Filipino</button>
+						</div>
+					</div>
+				</div>
+
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
 						<div class="eyebrow" data-i18n="stage.eyebrow1">New in v2.0.2 · Fanfare Sounds &amp; Practice</div>
@@ -1814,6 +1905,9 @@
 			document.documentElement.lang = lang;
 			const select = document.getElementById("site-lang");
 			if (select && select.value !== lang) select.value = lang;
+			document.querySelectorAll(".lang-chip").forEach((c) => {
+				c.classList.toggle("active", c.dataset.pickLang === lang);
+			});
 
 			document.querySelectorAll("[data-i18n]").forEach((el) => {
 				if (lang === "en" || !pack) {
@@ -1882,6 +1976,13 @@
 				loadAndApplyLang(next);
 			});
 		}
+		document.querySelectorAll(".lang-chip").forEach((chip) => {
+			chip.addEventListener("click", () => {
+				const next = chip.dataset.pickLang;
+				try { localStorage.setItem("fanfare_site_lang", next); } catch (_) {}
+				loadAndApplyLang(next);
+			});
+		});
 
 		renderInstrument(0);
 		selectGallery(0);
