@@ -88,6 +88,9 @@ enum ParamId : int {
   eqMidFreq,
   eqHigh,
 
+  o1Pan,
+  o2Pan,
+
   kNumParams
 };
 
@@ -217,6 +220,9 @@ inline const std::array<ParamDef, kNumParams> &paramDefs() {
       {"eqMid",      "MID",    "EQ Mid Gain",        SecEq,      KindContinuous,-12.0f, 12.0f,    0.0f,   1.0f, 0.0f, 0.02f,  kUnassignedCC, nullptr,                "dB", false, true},
       {"eqMidFreq",  "FREQ",   "EQ Mid Frequency",   SecEq,      KindContinuous,200.0f,6000.0f,1000.0f,   0.35f,0.0f, 0.015f, kUnassignedCC, nullptr,                "Hz", false, false},
       {"eqHigh",     "HIGH",   "EQ High Shelf (5.5k)", SecEq,    KindContinuous,-12.0f, 12.0f,    0.0f,   1.0f, 0.0f, 0.02f,  kUnassignedCC, nullptr,                "dB", false, true},
+
+      {"o1Pan",      "PAN",    "OSC 1 Pan",          SecDco,     KindContinuous, -1.0f,  1.0f,    0.0f,   1.0f, 0.0f, 0.02f,  kUnassignedCC, nullptr,                "pan",false, true},
+      {"o2Pan",      "PAN",    "OSC 2 Pan",          SecDco,     KindContinuous, -1.0f,  1.0f,    0.0f,   1.0f, 0.0f, 0.02f,  kUnassignedCC, nullptr,                "pan",false, true},
   }};
   return defs;
 }
@@ -337,6 +343,14 @@ inline juce::String formatParamValue(const ParamDef &d, float v, bool detailed =
   if (unit == "dB") {
     const juce::String sign = v > 0.05f ? "+" : "";
     return sign + juce::String(v, 1) + (detailed ? " dB" : "dB");
+  }
+
+  if (unit == "pan") {
+    const int p = (int)std::lround(v * 100.0f);
+    if (std::abs(p) < 3)
+      return detailed ? "Pan:C" : "C";
+    const juce::String side = p < 0 ? ("L" + juce::String(-p)) : ("R" + juce::String(p));
+    return detailed ? ("Pan:" + side) : side;
   }
 
   return juce::String(v, detailed ? 2 : 1);

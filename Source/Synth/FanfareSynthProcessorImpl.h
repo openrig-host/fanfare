@@ -297,6 +297,9 @@ public:
     presetDirty.store(dirty, std::memory_order_relaxed);
   }
 
+  static constexpr int kRtaFftOrder = 9;
+  static constexpr int kRtaFftSize = 1 << kRtaFftOrder;
+
   float getOutputPeakL() const noexcept {
     return peakOutL.load(std::memory_order_relaxed);
   }
@@ -305,6 +308,34 @@ public:
   }
   int getActiveVoiceCount() const noexcept {
     return activeVoicesCount.load(std::memory_order_relaxed);
+  }
+  float getLastLfoValue() const noexcept {
+    return lastLfoValue.load(std::memory_order_relaxed);
+  }
+  float getLastLfoPhase() const noexcept {
+    return lastLfoPhase.load(std::memory_order_relaxed);
+  }
+  float getLiveAmpEnvLevel() const noexcept {
+    return liveAmpEnvLevel.load(std::memory_order_relaxed);
+  }
+  float getLiveFiltEnvLevel() const noexcept {
+    return liveFiltEnvLevel.load(std::memory_order_relaxed);
+  }
+  int getLiveAmpEnvStage() const noexcept {
+    return liveAmpEnvStage.load(std::memory_order_relaxed);
+  }
+  int getLiveFiltEnvStage() const noexcept {
+    return liveFiltEnvStage.load(std::memory_order_relaxed);
+  }
+  double getSampleRateHz() const noexcept {
+    return currentSampleRate;
+  }
+  void copyRtaSamples(float *dst) const noexcept {
+    if (dst == nullptr)
+      return;
+    const int wp = rtaWritePos.load(std::memory_order_acquire) & (kRtaFftSize - 1);
+    for (int i = 0; i < kRtaFftSize; ++i)
+      dst[i] = rtaRing[(size_t)((wp + i) & (kRtaFftSize - 1))];
   }
 
   // ===== UI-thread MIDI / Wheel injection ====================================
@@ -456,10 +487,29 @@ public:
     peakOutR.store(juce::jmax(blockPeakR, decayedR), std::memory_order_relaxed);
 
     int sounding = 0;
-    for (const auto &u : units)
-      if (u.active)
+    const FanfareSynth::SynthVoiceUnit *newestActive = nullptr;
+    for (const auto &u : units) {
+      if (u.active) {
         ++sounding;
+        if (newestActive == nullptr || u.startedTick > newestActive->startedTick)
+          newestActive = &u;
+      }
+    }
     activeVoicesCount.store(sounding, std::memory_order_relaxed);
+    lastLfoPhase.store((float)globalMod.lfoPhase, std::memory_order_relaxed);
+    if (numSamples > 0)
+      lastLfoValue.store(lfoScratch[(size_t)(numSamples - 1)], std::memory_order_relaxed);
+    if (newestActive != nullptr) {
+      liveAmpEnvLevel.store((float)newestActive->ampEnv.level, std::memory_order_relaxed);
+      liveFiltEnvLevel.store((float)newestActive->filtEnv.level, std::memory_order_relaxed);
+      liveAmpEnvStage.store((int)newestActive->ampEnv.stage, std::memory_order_relaxed);
+      liveFiltEnvStage.store((int)newestActive->filtEnv.stage, std::memory_order_relaxed);
+    } else {
+      liveAmpEnvLevel.store(0.0f, std::memory_order_relaxed);
+      liveFiltEnvLevel.store(0.0f, std::memory_order_relaxed);
+      liveAmpEnvStage.store(0, std::memory_order_relaxed);
+      liveFiltEnvStage.store(0, std::memory_order_relaxed);
+    }
 
     for (int ch = 0; ch < 2 && ch < buffer.getNumChannels(); ++ch)
       buffer.addFrom(ch, 0, synthBuffer, ch, 0, numSamples);
@@ -1000,6 +1050,21 @@ private:
     u.filtEnv.updateCoefficients();
 
     u.hpf.update(s[ParamId::hpfFreq], sr);
+    const float o1PanVal = s[ParamId::o1Pan];
+    const float o2PanVal = s[ParamId::o2Pan];
+    const bool stereoOscPan =
+        (std::abs(o1PanVal) > 0.005f) || (std::abs(o2PanVal) > 0.005f);
+    double o1PanL = 0.70710678, o1PanR = 0.70710678;
+    double o2PanL = 0.70710678, o2PanR = 0.70710678;
+    if (stereoOscPan) {
+      u.hpfR.update(s[ParamId::hpfFreq], sr);
+      const double a1 = ((double)o1PanVal * 0.5 + 0.5) * juce::MathConstants<double>::halfPi;
+      const double a2 = ((double)o2PanVal * 0.5 + 0.5) * juce::MathConstants<double>::halfPi;
+      o1PanL = std::cos(a1) * 1.41421356;
+      o1PanR = std::sin(a1) * 1.41421356;
+      o2PanL = std::cos(a2) * 1.41421356;
+      o2PanR = std::sin(a2) * 1.41421356;
+    }
 
     const int w1 = (int)std::lround(s[ParamId::o1Wave]);
     const int w2 = (int)std::lround(s[ParamId::o2Wave]);
@@ -1145,6 +1210,8 @@ private:
         std::pow(2.0, keyTrackOct + lfoFilterOct + vintageCutOct);
 
     u.ladder.setResonance((double)smoothedReso);
+    if (stereoOscPan)
+      u.ladderR.setResonance((double)smoothedReso);
 
     double ampEnvBuf[DspConfig::kControlRateStep];
     double gateEnvBuf[DspConfig::kControlRateStep];
@@ -1175,23 +1242,18 @@ private:
       }
       curG += gStep;
       u.ladder.setG(curG);
+      if (stereoOscPan)
+        u.ladderR.setG(curG);
 
       const auto dco1 = u.osc1.nextWithSub(dt1, w1, pulseWidth, subMode,
                                            computeSub, wtPos);
-      double mix = dco1.mainSample * (double)o1Gain +
-                   dco1.subSample * (double)subGain;
-
-      if (computeO2)
-        mix +=
-            u.osc2.nextMainOnly(dt2, w2, pulseWidth, wtPos) * (double)o2Gain;
-      if (computeNoise)
-        mix += u.noiseGen.next() * (double)noiseGain * 0.55;
+      const double o1Sig = dco1.mainSample * (double)o1Gain;
+      const double centerSig = dco1.subSample * (double)subGain +
+                               (computeNoise ? u.noiseGen.next() * (double)noiseGain * 0.55 : 0.0);
+      const double o2Sig =
+          computeO2 ? (u.osc2.nextMainOnly(dt2, w2, pulseWidth, wtPos) * (double)o2Gain) : 0.0;
 
       const double vcaEnv = useGateVca ? gateEnvBuf[i] : ampEnvBuf[i];
-
-      const double hpfOut = u.hpf.process(mix);
-      const double vcfOut = u.ladder.process(hpfOut, slope24);
-
       const double lfoNow =
           (double)lfoScratch[(size_t)(lfoOffset + i)] * lfoFade;
       const double tremolo = 1.0 - tremDepth * 0.5 * (1.0 - lfoNow);
@@ -1207,8 +1269,20 @@ private:
       const double totalAmp = vcaEnv * ampVelGain * tremolo * stealMul;
       u.lastOutputLevel = totalAmp;
 
-      outL[i] += (float)(vcfOut * totalAmp) * gainL;
-      outR[i] += (float)(vcfOut * totalAmp) * gainR;
+      if (!stereoOscPan) {
+        const double mix = o1Sig + o2Sig + centerSig;
+        const double hpfOut = u.hpf.process(mix);
+        const double vcfOut = u.ladder.process(hpfOut, slope24);
+        outL[i] += (float)(vcfOut * totalAmp) * gainL;
+        outR[i] += (float)(vcfOut * totalAmp) * gainR;
+      } else {
+        const double mixL = o1Sig * o1PanL + o2Sig * o2PanL + centerSig;
+        const double mixR = o1Sig * o1PanR + o2Sig * o2PanR + centerSig;
+        const double vcfL = u.ladder.process(u.hpf.process(mixL), slope24);
+        const double vcfR = u.ladderR.process(u.hpfR.process(mixR), slope24);
+        outL[i] += (float)(vcfL * totalAmp) * gainL;
+        outR[i] += (float)(vcfR * totalAmp) * gainR;
+      }
       u.ageSeconds += invSr;
       if (!u.active)
         break;
@@ -1237,11 +1311,15 @@ private:
                     s[ParamId::eqMidFreq], s[ParamId::eqHigh]);
     (void)sr;
 
+    int wp = rtaWritePos.load(std::memory_order_relaxed);
     for (int i = 0; i < numSamples; ++i) {
       const float vol = smoothers[SmVolume].next();
       L[i] = Dsp::fastTanhf(L[i]) * vol;
       R[i] = Dsp::fastTanhf(R[i]) * vol;
+      rtaRing[(size_t)(wp & (kRtaFftSize - 1))] = 0.5f * (L[i] + R[i]);
+      ++wp;
     }
+    rtaWritePos.store(wp & (kRtaFftSize - 1), std::memory_order_release);
   }
 
   // ===== Members =============================================================
@@ -1262,6 +1340,14 @@ private:
   std::atomic<float> peakOutL{0.0f};
   std::atomic<float> peakOutR{0.0f};
   std::atomic<int> activeVoicesCount{0};
+  std::atomic<float> lastLfoValue{0.0f};
+  std::atomic<float> lastLfoPhase{0.0f};
+  std::atomic<float> liveAmpEnvLevel{0.0f};
+  std::atomic<float> liveFiltEnvLevel{0.0f};
+  std::atomic<int> liveAmpEnvStage{0};
+  std::atomic<int> liveFiltEnvStage{0};
+  std::array<float, kRtaFftSize> rtaRing{};
+  std::atomic<int> rtaWritePos{0};
 
   std::atomic<bool> panicPending{false};
   juce::SpinLock uiMidiLock;
