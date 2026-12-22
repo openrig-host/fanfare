@@ -36,6 +36,7 @@ public:
             { "el", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC", false },
             { "es", "Espa\xC3\xB1ol",    false },
             { "fr", "Fran\xC3\xA7" "ais", false },
+            { "hi", "\xE0\xA4\xB9\xE0\xA4\xBF\xE0\xA4\xA8\xE0\xA5\x8D\xE0\xA4\xA6\xE0\xA5\x80", true },
             { "hu", "Magyar",            false },
             { "id", "Bahasa Indonesia",  false },
             { "it", "Italiano",          false },
@@ -43,9 +44,11 @@ public:
             { "ko", "\xED\x95\x9C\xEA\xB5\xAD\xEC\x96\xB4", true },
             { "ms", "Bahasa Melayu",     false },
             { "nl", "Nederlands",        false },
+            { "pa", "\xE0\xAA\xAA\xE0\xA9\x81\xE0\xAA\x82\xE0\xAA\x9C\xE0\xAA\xBE\xE0\xAA\xAC\xE0\xA9\x80", true },
             { "pl", "Polski",            false },
             { "pt", "Portugu\xC3\xAAs",  false },
             { "ru", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", true },
+            { "th", "\xE0\xB9\x84\xE0\xB8\x97\xE0\xB8\xA2", true },
             { "tl", "Filipino",          false },
             { "tr", "T\xC3\xBCrk\xC3\xA7" "e", false },
             { "uk", "\xD0\xA3\xD0\xBA\xD1\x80\xD0\xB0\xD1\x97\xD0\xBD\xD1\x81\xD1\x8C\xD0\xBA\xD0\xB0", true },
@@ -183,14 +186,22 @@ public:
         if (activeLang == "ja") return "Hiragino Sans";
         if (activeLang == "ko") return "Apple SD Gothic Neo";
         if (activeLang == "zh") return "PingFang SC";
+        if (activeLang == "th") return "Thonburi";
+        if (activeLang == "hi") return "Devanagari Sangam MN";
+        if (activeLang == "pa") return "Kohinoor Gurmukhi";
 #elif JUCE_WINDOWS
         if (activeLang == "ja") return "Yu Gothic UI";
         if (activeLang == "ko") return "Malgun Gothic";
         if (activeLang == "zh") return "Microsoft YaHei UI";
+        if (activeLang == "th") return "Leelawadee UI";
+        if (activeLang == "hi" || activeLang == "pa") return "Nirmala UI";
 #else
         if (activeLang == "ja") return "Noto Sans CJK JP";
         if (activeLang == "ko") return "Noto Sans CJK KR";
         if (activeLang == "zh") return "Noto Sans CJK SC";
+        if (activeLang == "th") return "Noto Sans Thai";
+        if (activeLang == "hi") return "Noto Sans Devanagari";
+        if (activeLang == "pa") return "Noto Sans Gurmukhi";
 #endif
         return {};
     }
