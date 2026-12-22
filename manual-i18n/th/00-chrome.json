@@ -1,9 +1,9 @@
 {
-  "meta_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
-  "meta_description": "คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare v2.0 Pre สำหรับ Windows และ macOS: Quadra 4-Part Workstation ในตัวพร้อม Sound Library ปลอดภัยเชิงพาณิชย์ 2 แพ็ก (พรีเซ็ตในเครื่อง 35 รายการ), Stage Setups จับคู่ชื่อฮาร์ดแวร์และเราต์ ASIO, Scale Harmony และ Chord Trigger (นำเข้า .rpc), ออร์แกน Fanfare B3 91-Tonewheel + Leslie คู่, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, รีเทิร์น Aux 4 ช่อง และ USB ฮอตพลักที่มือเบสดึงกี่ครั้งก็รอด",
-  "og_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": "คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows และ macOS: Quadra 4-Part Workstation ในตัวพร้อม Sound Library ปลอดภัยเชิงพาณิชย์ 2 แพ็ก (พรีเซ็ตในเครื่อง 35 รายการ), Stage Setups จับคู่ชื่อฮาร์ดแวร์และเราต์ ASIO, Scale Harmony และ Chord Trigger (นำเข้า .rpc), ออร์แกน Fanfare B3 91-Tonewheel + Leslie คู่, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, รีเทิร์น Aux 4 ช่อง และ USB ฮอตพลักที่มือเบสดึงกี่ครั้งก็รอด",
+  "og_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows: 27 บท ครอบคลุมออร์แกน Fanfare B3, ซินธ์ BLEEP-216 อนาล็อก/เวฟเทเบิล, CoplanDX FM, Rig Doctor และการปรับเอนจิน",
-  "header_title": "Fanfare v2.0 Pre",
+  "header_title": " Fanfare",
   "header_subtitle": "คู่มือเอาชีวิตรอดบนเวทีสำหรับ Windows และ macOS",
   "nav_filter_placeholder": "กรองหัวข้อ (เช่น Quadra, SF2, NAM, Pedalboard, HotelBar)...",
   "nav_items": [
@@ -30,7 +30,7 @@
     {
       "id": "usb-hotplug",
       "class": "",
-      "label": "5. USB ฮอตพลัก (v1.3+)"
+      "label": "5. USB ฮอตพลัก"
     },
     {
       "id": "strips",
@@ -45,7 +45,7 @@
     {
       "id": "pedalboard",
       "class": "",
-      "label": "7b. เพดัลบอร์ดเอฟเฟกต์ 12 เพดัล (v1.81)"
+      "label": "7b. เพดัลบอร์ดเอฟเฟกต์ 12 เพดัล"
     },
     {
       "id": "musette",
@@ -75,27 +75,27 @@
     {
       "id": "bleep-synth",
       "class": "",
-      "label": "12b. BLEEP-216 อนาล็อก + เวฟเทเบิล"
+      "label": "12b. Hairspray อนาล็อก + เวฟเทเบิล"
     },
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. CoplanDX FM และริกปี 1984"
+      "label": "12c. Poloshirt FM FM และริกปี 1984"
     },
     {
       "id": "b3-organ",
       "class": "",
-      "label": "12d. ออร์แกน Fanfare B3 (v1.7)"
+      "label": "12d. ออร์แกน Fanfare B3"
     },
     {
       "id": "hotelbar-ep",
       "class": "",
-      "label": "12e. เปียโนไฟฟ้า HotelBar (v1.8)"
+      "label": "12e. เปียโนไฟฟ้า HotelBar"
     },
     {
       "id": "quadra",
       "class": "",
-      "label": "12f. เวิร์กสเตชัน Quadra (v2.0)"
+      "label": "12f. เวิร์กสเตชัน Quadra"
     },
     {
       "id": "break-music",
@@ -140,7 +140,7 @@
     {
       "id": "stage-setups",
       "class": "",
-      "label": "20b. Stage Setups และนามแฝงฮาร์ดแวร์ (v2.0)"
+      "label": "20b. Stage Setups และนามแฝงฮาร์ดแวร์"
     },
     {
       "id": "engine-tuning",
@@ -164,56 +164,61 @@
     }
   ],
   "hero": {
-    "title": "คู่มือเอาชีวิตรอดบนเวที",
-    "intro_html": "ทุกอย่างที่ Fanfare ทำได้ และวิธีทำมัน - ตั้งแต่เสียบอุปกรณ์ยันเอ็นคอร์สุดท้าย 24 บท ไม่ต้องตกใจ ถ้าตอนนี้ยังไม่มีอะไรดังออกมาเลย กระโดดข้ามไปที่ <a href=\"#no-sound\">เช็กลิสต์ฉุกเฉินเมื่อไม่มีเสียง</a> ได้เลย",
+    "title": "คู่มือเอาตัวรอดบนเวที",
+    "intro_html": "ทุกอย่างที่ Fanfare ทำได้ ตั้งแต่เสียบปลั๊กจนจบเพลงอังกอร์ รองรับ 22 ภาษา UI พร้อมคู่มือแปลและ <a href=\"help.html\">Stage Genie</a> ถ้ายังไม่มีเสียง ให้ข้ามไปที่ <a href=\"#no-sound\">เช็กลิสต์ฉุกเฉิน</a> ทันที",
     "cards": [
       {
         "href": "workflow",
-        "title": "เริ่มที่นี่",
-        "desc_html": "บล็อกประกอบ, ได้เสียงครั้งแรกใน 10 นาที และเช็กลิสต์ฉุกเฉิน"
+        "title": "เริ่มต้นที่นี่",
+        "desc_html": "โครงสร้างบล็อก เสียงแรกใน 10 นาที และเช็กลิสต์ฉุกเฉิน"
       },
       {
         "href": "main-mixer",
         "title": "คอนโซลหลัก",
-        "desc_html": "ฟีเดอร์หลัก, บัส FOH &amp; IEM, เครื่องอัด FOH WAV 24-bit, PANIC และวิธีรอดจาก USB ถอดเสียบกลางคัน"
+        "desc_html": "มาสเตอร์เฟเดอร์ บัส FOH &amp; IEM เครื่องบันทึก WAV/FLAC/MP3 Panic และ USB hotplug"
       },
       {
         "href": "strips",
-        "title": "ช่องสัญญาณและ DSP",
-        "desc_html": "เชนของช่องสัญญาณ, EQ แบบ Curve-Link, ดีเลย์, IR, มิวเซ็ต และการแบ่งคีย์"
+        "title": "แชนเนล & DSP",
+        "desc_html": "เชน 4 สล็อต EQ Curve-Link &amp; <code>RTA POST</code> เพดัลบอร์ด 12 ก้อน (NAM) IR มิวเซ็ต และสปลิต"
       },
       {
         "href": "cc-assignments",
-        "title": "MIDI และ CC",
-        "desc_html": "การมอบหมาย CC, ดรอว์บาร์ B3, ทรานสโพส, Arp และออกเทฟเวอร์"
+        "title": "MIDI & CC",
+        "desc_html": "78 เทมเพลต CC ดรอว์บาร์ B3 Scale Harmony Chord Trigger (<code>.rpc</code>) อาร์ป และอ็อกเทเวอร์"
       },
       {
-        "href": "sampler",
-        "title": "ซินธ์, EP, B3 และเพลงพักวง",
-        "desc_html": "EP Rhodes &amp; Wurlitzer ของ HotelBar, ออร์แกน Fanfare B3 + Leslie 122, BLEEP-216 อนาล็อก + เวฟเทเบิล, CoplanDX FM, แซมเปลอร์และ DJ ช่วงพัก"
+        "href": "quadra",
+        "title": "เครื่องดนตรี & พักเบรก",
+        "desc_html": "Quadra 4 พาร์ต Fanfare Sounds Doo-B B3 HotelBar EP Hairspray Poloshirt FM แซมเพลอร์ และ break DJ"
       },
       {
         "href": "song-builder",
-        "title": "สร้างและเล่นสด",
-        "desc_html": "Song Builder, ซีน (ปุ่มลัด <code>1&ndash;9</code>), แคปซูล Next-Up, เซ็ตลิสต์และสมุดโน้ต"
+        "title": "จัดชุด & เล่นสด",
+        "desc_html": "Song Builder ซีน (<code>1&ndash;9</code>) Next-Up เซตลิสต์ โน้ต PDF บนแท็บเล็ต และ Gig Notepad"
       },
       {
-        "href": "web-remote",
-        "title": "รีโมตและการตั้งค่า",
-        "desc_html": "HUD เวทีบนแท็บเล็ต, การตั้งค่า, เส้นทางสัญญาณ และตัวตรวจทรัพยากร"
+        "href": "stage-setups",
+        "title": "Stage Setups & รีโมต",
+        "desc_html": "บทบาท MIDI (31 อุปกรณ์) การจับคู่ ASIO Tablet Stage HUD และตัวตรวจทรัพยากร"
+      },
+      {
+        "href": "settings",
+        "title": "ภาษา & Stage Genie",
+        "desc_html": "22 ภาษา UI สลับสด คู่มือ HTML แปลแล้ว ธีม และผู้ช่วย Stage Genie"
       },
       {
         "href": "rig-doctor",
-        "title": "Rig Doctor และเอนจิน",
-        "desc_html": "วินิจฉัยและซ่อมเซ็ตอัพที่มีปัญหา, ปรับแต่งคอร์ CPU และลงมือสร้างเอง"
+        "title": "Rig Doctor & เอ็นจิน",
+        "desc_html": "วิเคราะห์และซ่อมเซตอัป ปรับจูน CPU ไฮบริด ตัวกันความร้อน และโอเพนซอร์ส"
       }
     ]
   },
-  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">หน้าแรก Fanfare</a></li><li><a href=\"blog/\">บล็อกนักพัฒนา</a></li><li>ออกแบบ: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">หน้าแรก Fanfare</a></li><li><a href=\"blog/\">บล็อกนักพัฒนา</a></li><li>ออกแบบ: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
   "img_alts": {
-    "[[IMG_1]]": "คอนโซลสด Studio ของ Fanfare v1.82",
-    "[[IMG_2]]": "ตัวจัดการปลั๊กอิน Fanfare v1.82 - โฟลเดอร์สแกน VST3 และ LV2 แบบกำหนดเอง ช่องค้นหา และสวิตช์เปิด/ปิดใช้งาน",
-    "[[IMG_3]]": "คอนโซลหลัก Fanfare v1.82 ช่องสัญญาณแคบอ่านง่าย ปุ่ม E มิเตอร์ VU และเครื่องอัด FOH WAV",
+    "[[IMG_1]]": "คอนโซลสด Studio ของ Fanfare",
+    "[[IMG_2]]": "ตัวจัดการปลั๊กอิน Fanfare - โฟลเดอร์สแกน VST3 และ LV2 แบบกำหนดเอง ช่องค้นหา และสวิตช์เปิด/ปิดใช้งาน",
+    "[[IMG_3]]": "คอนโซลหลัก Fanfare ช่องสัญญาณแคบอ่านง่าย ปุ่ม E มิเตอร์ VU และเครื่องอัด FOH WAV",
     "[[IMG_4]]": "ฟีเดอร์ FOH และ IEM คู่สายพร้อมมิเตอร์ VU",
     "[[IMG_5]]": "แผง DSP ของช่องสัญญาณ",
     "[[IMG_6]]": "ตัวแก้ช่วงโน้ตแบบเลิร์นบนคีย์เปียโน",
@@ -221,13 +226,33 @@
     "[[IMG_8]]": "แถบ Pass All CC ในหน้าต่าง VST พร้อมปุ่ม Learn CC ของ HALion 7",
     "[[IMG_9]]": "แผงเอฟเฟกต์ MIDI",
     "[[IMG_10]]": "แซมเปลอร์ 8 แพดและตัวตัดต่อรูปคลื่น",
-    "[[IMG_11]]": "ซินธ์โพลีโฟนิกอนาล็อกและเวฟเทเบิล 16 โวยซ์ BLEEP-216 พร้อมพรีเซ็ต 96 รายการ",
-    "[[IMG_12]]": "ซินธ์ FM 16 โวยซ์ CoplanDX มีโหมดฮาร์ดแวร์ 5 แบบ พรีเซ็ตวินเทจ 558 รายการ และการเราต์แบบอัลกอริทึม",
+    "[[IMG_11]]": "ซินธ์โพลีโฟนิกอนาล็อกและเวฟเทเบิล 16 โวยซ์ Hairspray (BLEEP-216) พร้อมพรีเซ็ต 96 รายการ",
+    "[[IMG_12]]": "ซินธ์ FM 16 โวยซ์ Poloshirt FM (CoplanDX) มีโหมดฮาร์ดแวร์ 5 แบบ พรีเซ็ตวินเทจ 558 รายการ และการเราต์แบบอัลกอริทึม",
     "[[IMG_13]]": "เปียโนไฟฟ้า HotelBar - Room 73 Rhodes & Room 200A Wurlitzer",
     "[[IMG_14]]": "เครื่องเล่น DJ สองเด็คสำหรับเพลงพักวง",
     "[[IMG_15]]": "รางสแนปช็อตขอบขวาสุด ข้างมิเตอร์ Master FOH/IEM คลิกแทร็ก IEM และ PANIC",
     "[[IMG_16]]": "HUD เวทีบนแท็บเล็ตของ Fanfare ทำงานผ่าน Stage Wi-Fi SoftAP",
     "[[IMG_17]]": "ทัชมิกเซอร์มือถือของ Fanfare พร้อมฟีเดอร์ FOH และ IEM แบบคู่",
     "[[IMG_18]]": "ปลั๊กอิน VST3 ที่ใช้งานอยู่และการมอนิเตอร์ประสิทธิภาพ"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "คอนโซลเวทีเต็มรูปแบบ: 24 แชนเนล มาสเตอร์ FOH/IEM และแถบเซตลิสต์ที่แสดงตลอดเวลา",
+    "[[IMG_2]]": "Plugin Manager: สแกนโฟลเดอร์ ค้นหา และเปิด/ปิดปลั๊กอินได้โดยไม่ต้องออกจากโชว์",
+    "[[IMG_3]]": "ส่วนมาสเตอร์: เฟเดอร์ FOH และ IEM มิเตอร์ VU ปุ่ม Panic และเครื่องบันทึก WAV",
+    "[[IMG_4]]": "เฟเดอร์คู่ FOH/IEM พร้อมมิเตอร์ VU - สองค่าที่คุณต้องจับตาตลอดคืน",
+    "[[IMG_5]]": "Strip DSP: EQ ไดนามิกส์ และรีเวิร์บเซนด์แยกต่อแชนเนล",
+    "[[IMG_6]]": "Note Range Learn: กำหนดช่วงคีย์และจุดสปลิตของคีย์บอร์ดในครั้งเดียว",
+    "[[IMG_7]]": "CC Assignment Manager: 78 เทมเพลตครอบคลุมทุกแป้นเหยียบ ปุ่มหมุน และเฟเดอร์",
+    "[[IMG_8]]": "Pass All CC: ปล่อยให้ปลั๊กอินรับคอนโทรลเลอร์ทั้งหมดสำหรับ MIDI Learn ของตัวเอง",
+    "[[IMG_9]]": "MIDI Effects: ทรานสโพส อาร์เพจจิเอเตอร์ และ Scale Harmony ในแผงเดียว",
+    "[[IMG_10]]": "Splice Editor: หั่นแซมเปิลและแมปแต่ละชิ้นลงบน 8 แพด",
+    "[[IMG_11]]": "Hairspray: ออสซิลเลเตอร์แอนะล็อกพร้อมเวฟเทเบิล 96 พรีเซ็ตพร้อมขึ้นเวที",
+    "[[IMG_12]]": "Poloshirt FM: FM 32 เสียงพร้อม 5 โหมดฮาร์ดแวร์และ 558 พรีเซ็ตวินเทจ",
+    "[[IMG_13]]": "HotelBar EP: เสียง Room 73 Rhodes และ Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music: เครื่องเล่นสองเด็คสำหรับเพลงพักเบรกและสติงเกอร์",
+    "[[IMG_15]]": "Snapshots Rail: เรียกคืนมิกซ์ mute/solo และการกำหนดเส้นทางทันทีในแตะเดียว",
+    "[[IMG_16]]": "Tablet Stage HUD: ดูทั้งเซตลิสต์ได้ในพริบตาผ่าน Stage Wi-Fi",
+    "[[IMG_17]]": "Touch Mixer: คุมเฟเดอร์ มิวต์ และสแนปช็อตจากมือถือหรือแท็บเล็ต",
+    "[[IMG_18]]": "Resource Inspector: แสดงปลั๊กอินที่โหลดทั้งหมด หน้าต่าง และการใช้ CPU"
   }
 }

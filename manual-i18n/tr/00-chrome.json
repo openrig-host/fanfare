@@ -1,0 +1,258 @@
+{
+  "meta_title": "Fanfare: Sahne Hayatta Kalma Kılavuzu (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": "Windows & macOS için Fanfare Kullanım Kılavuzu & Sahne Hayatta Kalma Rehberi. Artık 22 arayüz dilinde (16 yerelleştirilmiş kılavuzla) ve Stage Genie ile. Dahili Fanfare Sounds tarayıcısı, Quadra 4-Part Workstation, Hairspray Analog/Wavetable, Poloshirt FM, Doo-B B3 Organ + Çift Leslie, HotelBar EP, 10 bantlı RTA POST EQ, Stage Setups donanım takma adları ve basçıya dayanıklı USB hotplug.",
+  "og_title": "Fanfare: Sahne Hayatta Kalma Kılavuzu (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "og_description": "22 arayüz dilinde (16 yerelleştirilmiş kılavuz) Fanfare kullanım kılavuzu ve sahne hayatta kalma rehberi; Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 Organ, HotelBar EP, Rig Doctor ve motor ayarını kapsar.",
+  "header_title": "Fanfare",
+  "header_subtitle": "Windows & macOS Sahne Hayatta Kalma Kılavuzu",
+  "nav_filter_placeholder": "Konuları filtrele (ör. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Yapı Taşı İş Akışı"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Hızlı Başlangıç: On Dakikada Gürültü"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Ses Yok Acil Durum Kontrol Listesi"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Ana Konsol & PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB Hotplug"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Şeritler, FOH & IEM Ayarı"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. Şerit DSP, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12 Pedallı FX Pedalboard"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Akordeon Musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Nota Aralığı & Bölmeler"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC'ler & B3 Drawbar'ları"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpoz, Arp & Akor/Harmoni"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8 Pad'li Sampler"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM & 1984 Rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 Organ"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar Elektrik Piyano"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra Workstation"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ Kabini (Break DJ Strip)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Şarkı Oluşturucu"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Sahneler (Anlık Görüntüler)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Sahne Kuyruğu & Ön Yükleme"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Çalma Listeleri & Library"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Gig Notepad & Akorlar"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Tablet HUD & Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Ayarlar & Yönlendirme"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups & Donanım Takma Adları"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Motor & CPU Ayarı"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Kaynak Denetçisi"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Kurulum Onarımı)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Geri Bildirim & Kendi Kurulumunu Yap"
+    }
+  ],
+  "hero": {
+    "title": "Sahne Hayatta Kalma Kılavuzu",
+    "intro_html": "Fanfare’in yapabildiği her şey - kabloyu takmaktan son bise kadar. 22 arayüz dili, yerelleştirilmiş kılavuzlar ve <a href=\"help.html\">Stage Genie</a> ile. Şu an hiç ses yoksa doğrudan <a href=\"#no-sound\">Ses Yok Acil Kontrol Listesine</a> atlayın.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Buradan Başla",
+        "desc_html": "Yapı taşları, on dakikada ilk ses ve acil durum kontrol listesi."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Konsol",
+        "desc_html": "Ana faderlar, FOH &amp; IEM veriyolları, WAV/FLAC/MP3 kaydedici, Panic ve USB hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Kanallar & DSP",
+        "desc_html": "4 yuvalı zincirler, Curve-Link &amp; <code>RTA POST</code> EQ, 12 pedallı FX board (NAM), IR, musette ve split."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "78 CC şablonu, B3 drawbarları, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp ve oktaver."
+      },
+      {
+        "href": "quadra",
+        "title": "Enstrümanlar & Ara",
+        "desc_html": "Quadra 4-part workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler ve break DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Kur & Çal",
+        "desc_html": "Song Builder, Sahneler (<code>1&ndash;9</code>), Next-Up, Setlistler, tablet PDF notaları ve Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups & Uzaktan",
+        "desc_html": "Mantıksal MIDI rolleri (31 cihaz), ASIO yönlendirme, Tablet Stage HUD ve Resource Inspector."
+      },
+      {
+        "href": "settings",
+        "title": "Diller & Stage Genie",
+        "desc_html": "22 arayüz dilinde anlık geçiş, yerelleştirilmiş HTML kılavuzları, temalar ve Stage Genie."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Motor",
+        "desc_html": "Bozuk kurulumları onar, hibrit CPU ayarı, termal koruma ve açık kaynak."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare Ana Sayfa</a></li><li><a href=\"help.html\">Stage Genie</a></li><li><a href=\"blog/\">Geliştirici Blogu</a></li><li>Tasarım: <a href=\"http://html5up.net\">HTML5 UP (Salt Okunur)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare Studio Canlı Konsolu",
+    "[[IMG_2]]": "Fanfare Eklenti Yöneticisi - özel VST3 ve LV2 tarama klasörleri, arama ve etkinleştir/devre dışı bırak düğmeleri",
+    "[[IMG_3]]": "Okunabilir dar şeritler, E düğmeleri, VU metreler ve FOH WAV Recorder ile Fanfare Ana Konsolu",
+    "[[IMG_4]]": "Çift FOH ve IEM fader'ları ve VU metreler",
+    "[[IMG_5]]": "Kanal şeridi DSP paneli",
+    "[[IMG_6]]": "Nota aralığı öğrenme piyano editörü",
+    "[[IMG_7]]": "CC Atama Yöneticisi",
+    "[[IMG_8]]": "HALion 7 Learn CC içeren VST Penceresi Tüm CC'leri Geçir çubuğu",
+    "[[IMG_9]]": "MIDI Efektleri paneli",
+    "[[IMG_10]]": "8 Pad'li Sampler ve Dalga Formu Birleştirme Editörü",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 96 önaylı 16 sesli polifonik analog ve wavetable sentezleyici",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 5 donanım modu, 558 vintage önay ve algoritma yönlendirmesi ile 32 sesli FM sentezleyici",
+    "[[IMG_13]]": "HotelBar Elektrik Piyano - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music Çift Güverteli DJ Oynatıcı",
+    "[[IMG_15]]": "Ana FOH/IEM metrelerin, IEM Click Track'in ve PANIC'in yanındaki en sağ Anlık Görüntüler rayı",
+    "[[IMG_16]]": "Stage Wi-Fi SoftAP üzerinde çalışan Fanfare Tablet Stage HUD",
+    "[[IMG_17]]": "Çift FOH ve IEM fader'lı Fanfare mobil Touch Mixer",
+    "[[IMG_18]]": "Aktif VST3 eklentileri ve performans izleme"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "Tam sahne konsolu: 24 kanal, FOH/IEM ana bölümü ve her zaman görünür setlist çubuğu.",
+    "[[IMG_2]]": "Plugin Manager: gösteriyi bölmeden klasör tarayın, arayın ve eklentileri açıp kapatın.",
+    "[[IMG_3]]": "Ana bölüm: FOH ve IEM faderları, VU metreler, Panic ve WAV kaydedici.",
+    "[[IMG_4]]": "VU metreli çift FOH/IEM faderları - bütün gece gözünüzün üzerinde olduğu iki değer.",
+    "[[IMG_5]]": "Strip DSP: kanal başına EQ, dinamikler ve reverb gönderimleri.",
+    "[[IMG_6]]": "Note Range Learn: klavye aralığını ve split noktalarını tek seferde eşleyin.",
+    "[[IMG_7]]": "CC Assignment Manager: her pedal, düğme ve fader için 78 şablon.",
+    "[[IMG_8]]": "Pass All CC: eklentinin kendi MIDI Learn işlevi için tüm denetleyicileri duymasını sağlayın.",
+    "[[IMG_9]]": "MIDI Effects: transpoze, arpejatör ve Scale Harmony tek panelde.",
+    "[[IMG_10]]": "Splice Editor: bir örneği bölün ve parçaları 8 pede atayın.",
+    "[[IMG_11]]": "Hairspray: analog osilatörler ve wavetable’lar, sahneye hazır 96 önayar.",
+    "[[IMG_12]]": "Poloshirt FM: 5 donanım modu ve 558 klasik önayarlı 32 sesli FM.",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes ve Room 200A Wurlitzer tınıları.",
+    "[[IMG_14]]": "Break Music: ara müzikleri ve efektler için çift deck oynatıcı.",
+    "[[IMG_15]]": "Snapshots Rail: tek dokunuşla anlık mute/solo miksleri ve yönlendirme çağrısı.",
+    "[[IMG_16]]": "Tablet Stage HUD: Stage Wi-Fi üzerinden tek bakışta tüm setlist.",
+    "[[IMG_17]]": "Touch Mixer: telefon veya tabletten fader, mute ve snapshot kontrolü.",
+    "[[IMG_18]]": "Resource Inspector: yüklü her eklenti, penceresi ve CPU maliyeti."
+  }
+}

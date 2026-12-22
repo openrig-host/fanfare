@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI エフェクト: トランスポーズ、アルペジエーター &amp; ハーモナイザー</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>任意のストリップの <code>MIDI</code> をクリックして、リアルタイム MIDI プロセッサーを開きます。この画面の処理はすべて、ストリップの音域スプリットフィルターの <em>後</em>、VST プラグイン (または外部 MIDI-OUT シンセ) の <em>前</em> で行われるため、ステージの近道が信じられないほど増えます:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>モジュール</th>
+													<th>働きと仕組み</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>トランスポーズ (<code>-48</code> から <code>+48 st</code>)</strong></td>
+													<td>入力ノートを半音単位で移動します (<em>このストリップのみ</em>)。音域スプリットの後で動作するため、音を 2 オクターブ上げたり別のキーに移調したりしても、物理キーボード上のスプリット位置が動くことはありません。</td>
+												</tr>
+												<tr>
+													<td><strong>アルペジエーター (<code>オン / オフ</code>)</strong></td>
+													<td>テンポ同期のパターンジェネレーター。正確な <code>BPM</code> (<code>1</code> から <code>999</code>、長押しで連続変化する <code>+/-</code> 微調整矢印付き)、<code>オクターブ上</code> (<code>0..4</code>)、<code>OCT -</code> (<code>0..4</code>)、スタッカート/レガートの <code>ゲート</code> 長 (<code>0.01..1.0</code>)、そして 4 つのパターンエンジン: <code>上へ</code>、<code>下降</code>、<code>上下</code> (Up/Down)、<code>ランダム</code> (Random)。</td>
+												</tr>
+												<tr>
+													<td><strong>オクターバー (<code>オクターブ上 / オクターブ下</code>)</strong></td>
+													<td>演奏するすべての音に、上 3 オクターブと下 3 オクターブまでを重ねます。参照カウント方式のノート追跡を使うため、オクターバーがすでに保持している音を手で弾いた場合も、一方のキーを離しただけで他方が早まって途切れることはありません。</td>
+												</tr>
+												<tr>
+													<td><strong>スケールハーモニー &amp; コードトリガー</strong></td>
+													<td><strong><code>CHORD MAP...</code></strong> をクリックして、インタラクティブな 4 オクターブのビジュアルハーモナイザー &amp; コードトリガーエディターを開きます。<strong>スケールハーモニー</strong> (任意のキー &amp; モードでダイアトニックの 3度/5度/6度/オクターブを自動生成)、<strong>カスタムコードトリガー</strong> (ライブの <strong>キーボードから録音</strong>、クイックフィルのトライアド/7th、またはサードパーティの <strong>Ripchord <code>.rpc</code></strong> プリセットファイルの取込で、任意の 1 キーに任意の複数音ボイシングを割り当て)、または内蔵の <code>AFRICA: PART 1</code>、<code>AFRICA: PART 2</code>、<code>PLAY IN C SPLIT</code> ステージプリセットを選べます。参照カウント方式のボイス追跡により、トリガーが重なっても音が鳴りっぱなしになることはありません。</td>
+												</tr>
+												<tr>
+													<td><strong><code>ハーモニーのルーティング先</code></strong></td>
+													<td>生成されたハーモニー/オクターブ音をコンソールを越えて <em>別の</em> ストリップへ送り、演奏したルート音は現在のストリップに残します。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 1 &middot; トランスポーズ</span><br />
+										<strong>毎曲すべて C で演奏 (「みんなのキー!」):</strong> 正直なところ、深夜 12:45 に D-flat メジャーのフラット 5 つを読むのが好きでギグのキーボーディストになった人なんていません。歌手がガラガラ声で目を覚まして「Valerie」を半音下げて E-flat にしてくれと言うからでもありません。<br /><br />
+										ストリップごとの <strong>トランスポーズ</strong> を使えば、セットリストのすべての曲を設定して、一晩中 <strong>C メジャー (「みんなのキー!」)</strong> で弾き通せます。曲が E-flat なら、トランスポーズを <code>+3 st</code> にして白鍵を叩きまくれば OK。曲が B なら <code>-1 半音</code> に設定。観客は気にしません! (ただし、次のコードを知るためにあなたの手を見ているベーシストは、完全に混乱するでしょう。)<br /><br />
+										<strong>スプリットボードのボーナス:</strong> 88 鍵盤を 4 つの小さなゾーンに分割すると、右上のホーンセクションはピッコロの音域に住み着き、トランペットが怒れる蚊のように聞こえる場所になってしまいます。そのストリップのトランスポーズを <code>-24 st</code> (2 オクターブ下) に下げると、キーボードの最上オクターブを弾くだけで、リッチで胸を揺らすバリトンとテナーのブラスがスイートスポットで鳴り響きます。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 2 &middot; アルペジエーター</span><br />
+										<strong>「Hungry Like the Wolf」と 1 本指の 80s シンセバブル:</strong> 「Hungry Like the Wolf」で Nick Rhodes の容赦ない 16 分音符の Roland Jupiter-8 パーコレーションを 4 分間ぶっ通しで手弾きしながら、コーラスのブラススタブとシンセストリングスも叩くなんて、手根管症候群へのレシピです。<br /><br />
+										代わりに、キーボードの最下部の 1 キー (たとえば <code>C2</code>) を独立したストリップゾーンにし、<strong>アルペジエーター</strong> を <code>オン</code> にして、<code>BPM</code> を <code>127.0</code> に合わせ、パターンを <code>ランダム</code> (<code>上下</code> でも可) に設定し、<code>オクターブ上: 2</code> と <code>0.35</code> 前後のタイトで弾む <code>ゲート</code> にします。左下の隅で 1 本指を押さえたまま (またはサステインペダルを踏み続け) れば、両手がアレンジの残りのために自由なまま、1982 年リオのクラシックなシンセバブルが一晩中決まります。この技は「Baba O'Riley」「Save a Prayer」、Stranger Things のシンセベッド、または静的なストリングパッドをリズミカルなディスコチョップに変えるのにも使えます。
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ステージユースケース 3 &middot; オクターバー &amp; ハーモナイザー</span><br />
+										<strong>モンスター 3 オクターブブラスと片手「Africa」:</strong> 1970 年代の Earth, Wind &amp; Fire のような巨大なホーンスタブや、6 オクターブのシネマティックなピアノオクターブヒットが必要なのに、左手はシンセベースを弾くのに忙しい? <strong>オクターバー</strong> を <code>オン</code> にして、<code>オクターブ上: 1</code> と <code>オクターブ下: 1</code> にしてください。2 本の指で弾く単音のブラスラインがすべて、自動的に 3 オクターブにわたって同時に鳴ります。<br /><br />
+										Toto の「Africa」では、<code>AFRICA: PART 1</code> (または <code>PLAY IN C SPLIT</code>) をオンにし、<strong>ハーモニーのルーティング先</strong> を設定して、ハーモニーボイスがストリップ 4 の Marimba/Brass ストリップに送られ、メインのシンセがストリップ 3 でリードを弾くようにし、ストリップ 4 の MIDI チャンネル (<code>CC</code> ウィンドウ内) を <code>なし (ルーティング済のみ)</code> に設定します。突然、右手 1 本で 1982 年の 4 人のセッションプレイヤーのように聞こえます。
+									</blockquote>
+								</div>

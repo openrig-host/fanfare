@@ -2,12 +2,13 @@
   "chunk": "25-web-remote.html",
   "id": "web-remote",
   "lang": "es",
-  "source_sha256": "7ecbb715e1dec0109b7f04d529eee33cceada699e17b88ac43754dadb81add84",
+  "source_sha256": "f6913b139768e7ad08ecda28397ea92c5a79c5fd9fa4f6c16b07cc6364def534",
   "model": "Mistral Vibe (in-session)",
   "machine": "Aspire14",
-  "updated_utc": "2026-12-21T15:14:02Z",
+  "updated_utc": "2026-12-22T19:31:15Z",
   "gate": "PASS",
   "qa": "PENDING",
   "gate_errors": [],
-  "gate_warnings": []
+  "gate_warnings": [],
+  "markup_sync": "image wrapper/class synced to 2026-12-22 source (markup only, prose unchanged)"
 }

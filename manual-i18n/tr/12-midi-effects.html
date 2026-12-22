@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI Efektleri: Transpoz, Arpej &amp; Harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Gerçek zamanlı MIDI işlemcisini açmak için herhangi bir şeritte <code>MIDI</code>'ye tıkla. Bu ekrandaki her şey şeridin Nota Aralığı bölme filtresinden <em>sonra</em> ve VST eklentilerinden (veya harici MIDI-OUT sentezleyicinden) <em>önce</em> gerçekleşir; bu da sahnede saçma sayıda kısayol açar:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modül</th>
+													<th>Ne Yapar &amp; Nasıl Çalışır</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpoz (<code>-48</code>'ten <code>+48 st</code>'ye)</strong></td>
+													<td>Gelen notaları <em>yalnızca bu şerit için</em> yarı ton olarak kaydırır. Nota Aralığı bölmesinden sonra çalıştığı için, bir sesi iki oktav yukarı veya başka bir tona transpoze ettiğinde fiziksel klavyedeki bölme noktaların asla hareket etmez.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpej (<code>ON / OFF</code>)</strong></td>
+													<td>Tam <code>BPM</code> (<code>1</code>'den <code>999</code>'a, basılı tutarak tekrarlayan <code>+/-</code> ince ayar oklarıyla), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), staccato/legato <code>GATE</code> süresi (<code>0.01..1.0</code>) ve dört desen motoru içeren tempo senkronlu desen üreteci: <code>UP</code>, <code>AŞAĞI</code>, <code>Y/A</code> (Up/Down) ve <code>RAST.</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktaver (<code>OKTAV YUKARI / AŞAĞI</code>)</strong></td>
+													<td>Çaldığın her notanın üstüne 3 oktava kadar ve altına 3 oktav yığar. Referans saymalı nota takibi kullanır, böylece elin Oktaver'ın zaten tuttuğu bir notayı çalarsa bir tuşu bırakmak diğerini erken boğmaz.</td>
+												</tr>
+												<tr>
+													<td><strong>Gam Uyumu &amp; Akor Tetikleyici</strong></td>
+													<td>Etkileşimli 4 oktavlı görsel harmonizer &amp; akor tetikleyici editörünü açmak için <strong><code>CHORD MAP...</code></strong>'e tıkla. <strong>Gam uyumu</strong>nu (herhangi bir ton ve modda otomatik diyatonik 3'lü/5'li/6'lı/oktavlar), <strong>Özel Akor Tetikleyici</strong>'yi (canlı <strong>Klavyeden Kayıt</strong>, Quick-Fill triad/7'li veya üçüncü taraf <strong>Ripchord <code>.rpc</code></strong> önayar dosyalarını içe aktararak herhangi bir tek tuşu herhangi bir çok notalı voicing'e eşle) veya yerleşik <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> ve <code>PLAY IN C SPLIT</code> sahne önayarlarını seç. Referans saymalı ses takibi, çakışan tetikleyicilerde bile sıfır takılı nota garanti eder.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMONİ HEDEFİ</code></strong></td>
+													<td>Üretilen harmoni/oktav notalarını çaldığın kök notayı mevcut şeritte tutarken konsol boyunca <em>farklı</em> bir şeride gönderir.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 1 &middot; Transpoz</span><br />
+										<strong>Her Şarkıyı C'de Çalmak ("Halkın Tonu!"):</strong> Bak, kimse gece 00:45'te D-bemol majörde beş bemol okumayı sevdiği için ya da solist kısık bir sesle uyanıp "Valerie"yi yarım ses E-bemole düşürmek istediği için gig çalan bir klavyeci olmadı.<br /><br />
+										Şerit başına <strong>Transpoz</strong> ile çalma listendeki her şarkıyı tüm gece <strong>C Majör'de (Halkın Tonu!)</strong> çalacak şekilde kurabilirsin. Şarkı E-bemol mü? Transpoz'u <code>+3 st</code>'ye ayarla ve beyaz tuşlara aban. Şarkı B mi? <code>-1 st</code>'ye ayarla. Seyirci umursamaz! (Ama bir sonraki akoru bilmek için ellerini izleyen bas gitarist tamamen döngüye girer.)<br /><br />
+										<strong>Bölmeli Klavye Bonusu:</strong> 88 tuşlu bir klavyeyi dört küçük bölgeye dilimlediğinde, sağ üst korna bölümün trompetlerin kızgın sivrisinekler gibi duyulduğu pikolo kaydında yaşamaya başlar. O şeridin Transpoz'unu <code>-24 st</code>'ye (iki oktav aşağı) düşür ve klavyendin üst oktavını çalmak zengin, göğüs sarsan bariton ve tenor brası tam tatlı noktalarında tetikler.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 2 &middot; Arpej</span><br />
+										<strong>"Hungry Like the Wolf" &amp; Tek Parmak 80'ler Synth Baloncukları:</strong> "Hungry Like the Wolf"ta Nick Rhodes'un amansız 16'lık Roland Jupiter-8 kaynamasını dört düz dakika boyunca elle çalmaya çalışırken aynı anda nakarat brass stab'larına ve synth strings'lere basmak karpal tünel tarifidir.<br /><br />
+										Bunun yerine klavyende tek bir alt tuşu (ör. <code>C2</code>) kendi şerit bölgesi olarak izole et, <strong>Arpej</strong>'i <code>ON</code> yap, <code>BPM</code>'i <code>127.0</code>'a ayarla, Deseni <code>OCT UP: 2</code> ve <code>0.35</code> civarında sıkı, zıplayan bir <code>GATE</code> ile <code>RAST.</code>'ye (veya <code>Y/A</code>) ayarla. Alt köşede bir parmağını basılı tut (veya bir sustain pedalına bas) ve klasik 1982 Rio synth baloncuğu tüm gece kilitlenir; her iki elin düzenlemenin geri kalanı için serbest kalır. Aynı numara "Baba O'Riley", "Save a Prayer", Stranger Things synth yatakları veya statik bir string pad'i ritmik bir disco chop'a dönüştürmek için işe yarar.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 3 &middot; Oktaver &amp; Harmonizer</span><br />
+										<strong>Canavar 3 Oktavlı Brass &amp; Tek Elle "Africa":</strong> Devasa bir 1970'ler Earth, Wind &amp; Fire korna stab'ına veya 6 oktavlık sinematik piyano oktav vuruşuna ihtiyacın var ama sol elin synth bas çalmakla mı meşgul? <strong>Oktaver</strong>'ı <code>OKTAV YUKARI: 1</code> ve <code>OKTAV AŞAĞI: 1</code> ile <code>ON</code> yap. İki parmakla çaldığın her tek notalı brass çizgisi otomatik olarak aynı anda üç oktavda birden ateşlenir.<br /><br />
+										Toto'nun "Africa"sı için <code>AFRICA: PART 1</code>'i (veya <code>PLAY IN C SPLIT</code>) aç, <strong>Route Harmony To</strong>'yu harmoni seslerinin Strip 4'teki Marimba/Brass şeridini beslemesi için ayarla; ana sentezleyicin Strip 3'te lead çalsın ve Strip 4'ün MIDI Kanalını (<code>CC</code> penceresinde) <code>Yok (Sadece Yönlendirilen)</code>'e ayarla. Bir anda tek bir sağ elle 1982'de dört stüdyo müzisyeni gibi duyulursun.
+									</blockquote>
+								</div>

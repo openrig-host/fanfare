@@ -1,9 +1,9 @@
 {
-  "meta_title": "Fanfare v2.0 Pre: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
-  "meta_description": "Windows & macOS 向けの Fanfare v2.0 Pre ユーザーマニュアル & ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス & ASIO ルーティング、スケールハーモニー & コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、BLEEP-216、CoplanDX FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。",
-  "og_title": "Fanfare v2.0 Pre: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
-  "og_description": "Windows 向け Fanfare ユーザーマニュアル & ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、BLEEP-216 アナログ/ウェーブテーブルシンセ、CoplanDX FM、Rig Doctor、エンジンチューニングを解説。",
-  "header_title": "Fanfare v2.0 Pre",
+  "meta_title": "Fanfare: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
+  "meta_description": "Windows & macOS 向けの Fanfare ユーザーマニュアル & ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス & ASIO ルーティング、スケールハーモニー & コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。",
+  "og_title": "Fanfare: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
+  "og_description": "Windows 向け Fanfare ユーザーマニュアル & ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM FM、Rig Doctor、エンジンチューニングを解説。",
+  "header_title": "Fanfare",
   "header_subtitle": "Windows & macOS ステージサバイバルマニュアル",
   "nav_filter_placeholder": "トピックを絞り込み (例: Quadra、SF2、NAM、ペダルボード、HotelBar)...",
   "nav_items": [
@@ -30,7 +30,7 @@
     {
       "id": "usb-hotplug",
       "class": "",
-      "label": "5. USB ホットプラグ (v1.3+)"
+      "label": "5. USB ホットプラグ"
     },
     {
       "id": "strips",
@@ -45,7 +45,7 @@
     {
       "id": "pedalboard",
       "class": "",
-      "label": "7b. 12ペダルFXペダルボード (v1.81)"
+      "label": "7b. 12ペダルFXペダルボード"
     },
     {
       "id": "musette",
@@ -75,27 +75,27 @@
     {
       "id": "bleep-synth",
       "class": "",
-      "label": "12b. BLEEP-216 アナログ + ウェーブテーブル"
+      "label": "12b. Hairspray アナログ + ウェーブテーブル"
     },
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. CoplanDX FMと1984リグ"
+      "label": "12c. Poloshirt FM FMと1984リグ"
     },
     {
       "id": "b3-organ",
       "class": "",
-      "label": "12d. Fanfare B3 オルガン (v1.7)"
+      "label": "12d. Fanfare B3 オルガン"
     },
     {
       "id": "hotelbar-ep",
       "class": "",
-      "label": "12e. HotelBar エレクトリックピアノ (v1.8)"
+      "label": "12e. HotelBar エレクトリックピアノ"
     },
     {
       "id": "quadra",
       "class": "",
-      "label": "12f. Quadra ワークステーション (v2.0)"
+      "label": "12f. Quadra ワークステーション"
     },
     {
       "id": "break-music",
@@ -140,7 +140,7 @@
     {
       "id": "stage-setups",
       "class": "",
-      "label": "20b. ステージセットアップ & ハードウェアエイリアス (v2.0)"
+      "label": "20b. ステージセットアップ & ハードウェアエイリアス"
     },
     {
       "id": "engine-tuning",
@@ -165,55 +165,60 @@
   ],
   "hero": {
     "title": "ステージサバイバルマニュアル",
-    "intro_html": "Fanfare ができること全部と、その手順を - 電源プラグを挿すところから最後のアンコールまで。全24章、パニックなし。もし今まったく音が出ていないなら、<a href=\"#no-sound\">音が出ないときの緊急チェックリスト</a>へ直行してください。",
+    "intro_html": "ケーブルを繋いでから最後のアンコールまで、Fanfare の全機能を解説。22 の UI 言語、各国語マニュアル、<a href=\"help.html\">Stage Genie</a> に対応。今すぐ音が出ないときは <a href=\"#no-sound\">無音トラブル緊急チェックリスト</a> へ直行してください。",
     "cards": [
       {
         "href": "workflow",
         "title": "ここから始める",
-        "desc_html": "積み木の考え方、10分で最初の音を出す手順、そして緊急チェックリスト。"
+        "desc_html": "基本構成、10 分で音を出す手順、緊急チェックリスト。"
       },
       {
         "href": "main-mixer",
-        "title": "コンソール",
-        "desc_html": "メインフェーダー、FOH &amp; IEM バス、24bit FOH WAV レコーダー、パニック、USB ホットプラグの生存術。"
+        "title": "メインコンソール",
+        "desc_html": "マスターフェーダー、FOH &amp; IEM バス、WAV/FLAC/MP3 レコーダー、Panic、USB ホットプラグ。"
       },
       {
         "href": "strips",
         "title": "ストリップ & DSP",
-        "desc_html": "ストリップのチェーン、Curve-Link EQ、ディレイ、IR、ミュゼット、ノートスプリット。"
+        "desc_html": "4 スロットチェーン、Curve-Link &amp; <code>RTA POST</code> EQ、12 ペダルボード (NAM)、IR、ミュゼット、スプリット。"
       },
       {
         "href": "cc-assignments",
         "title": "MIDI & CC",
-        "desc_html": "CC割り当て、B3ドローバー、トランスポーズ、アルペジオ、オクターバー。"
+        "desc_html": "78 種 CC テンプレート、B3 ドローバー、Scale Harmony、Chord Trigger (<code>.rpc</code>)、アルペジエーター、オクターバー。"
       },
       {
-        "href": "sampler",
-        "title": "シンセ、EP、B3、ブレイク",
-        "desc_html": "HotelBar Rhodes &amp; Wurlitzer エレピ、Fanfare B3 オルガン + Leslie 122、BLEEP-216 アナログ + ウェーブテーブル、CoplanDX FM、サンプラー &amp; ブレイクDJ。"
+        "href": "quadra",
+        "title": "内蔵音源 & ブレイク",
+        "desc_html": "Quadra 4 パート、Fanfare Sounds、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FM、サンプラー、ブレイク DJ。"
       },
       {
         "href": "song-builder",
-        "title": "組み立て & 本番",
-        "desc_html": "ソングビルダー、シーン (<code>1&ndash;9</code> ホットキー)、Next-Up カプセル、セットリスト &amp; ノートパッド。"
+        "title": "構築 & 本番運用",
+        "desc_html": "Song Builder、シーン (<code>1&ndash;9</code>)、Next-Up、セットリスト、タブレット PDF 譜面、Gig Notepad。"
       },
       {
-        "href": "web-remote",
-        "title": "リモート & 設定",
-        "desc_html": "タブレットのステージHUD、設定、ルーティング、リソースインスペクター。"
+        "href": "stage-setups",
+        "title": "Stage Setups & リモート",
+        "desc_html": "論理 MIDI ロール (最大 31 台)、ASIO ルーティング保存、Tablet Stage HUD、Resource Inspector。"
+      },
+      {
+        "href": "settings",
+        "title": "22 言語 & Stage Genie",
+        "desc_html": "再起動不要の 22 UI 言語切替、多言語 HTML マニュアル、テーマ、Stage Genie ヘルプ。"
       },
       {
         "href": "rig-doctor",
-        "title": "リグドクター & エンジン",
-        "desc_html": "絶不調セットアップの診断 &amp; 修復、CPUコアチューニング、そして自作。"
+        "title": "Rig Doctor & エンジン",
+        "desc_html": "不調リグの診断・修復、ハイブリッド CPU 最適化、サーマル監視、オープンソース改造。"
       }
     ]
   },
-  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Fanfare ホーム</a></li><li><a href=\"blog/\">開発ブログ</a></li><li>デザイン: <a href=\"http://html5up.net\">HTML5 UP (読み取り専用)</a></li>",
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare ホーム</a></li><li><a href=\"help.html\">Stage Genie</a></li><li><a href=\"blog/\">開発ブログ</a></li><li>Design: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
   "img_alts": {
-    "[[IMG_1]]": "Fanfare v1.82 スタジオライブコンソール",
-    "[[IMG_2]]": "Fanfare v1.82 プラグインマネージャー - カスタムVST3/LV2スキャンフォルダー、検索、有効/無効トグル",
-    "[[IMG_3]]": "見やすい細身ストリップ、Eボタン、VUメーター、FOH WAVレコーダーを備えた Fanfare v1.82 メインコンソール",
+    "[[IMG_1]]": "Fanfare スタジオライブコンソール",
+    "[[IMG_2]]": "Fanfare プラグインマネージャー - カスタムVST3/LV2スキャンフォルダー、検索、有効/無効トグル",
+    "[[IMG_3]]": "見やすい細身ストリップ、Eボタン、VUメーター、FOH WAVレコーダーを備えた Fanfare メインコンソール",
     "[[IMG_4]]": "FOHとIEMのデュアルフェーダーとVUメーター",
     "[[IMG_5]]": "チャンネルストリップDSPパネル",
     "[[IMG_6]]": "ノートレンジ学習用ピアノエディター",
@@ -221,13 +226,33 @@
     "[[IMG_8]]": "HALion 7 の Learn CC を表示した VSTウィンドウの Pass All CC バー",
     "[[IMG_9]]": "MIDIエフェクツパネル",
     "[[IMG_10]]": "8パッドサンプラーとウェーブフォーム・スプライスエディター",
-    "[[IMG_11]]": "BLEEP-216 16ボイス・ポリフォニック、アナログ+ウェーブテーブル・シンセ、プリセット96種",
-    "[[IMG_12]]": "CoplanDX 16ボイスFMシンセ、5ハードウェアモード、558ビンテージプリセット、アルゴリズムルーティング",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 16ボイス・ポリフォニック、アナログ+ウェーブテーブル・シンセ、プリセット96種",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 16ボイスFMシンセ、5ハードウェアモード、558ビンテージプリセット、アルゴリズムルーティング",
     "[[IMG_13]]": "HotelBar エレクトリックピアノ - Room 73 Rhodes & Room 200A Wurlitzer",
     "[[IMG_14]]": "ブレイクミュージック・デュアルデッキDJプレイヤー",
     "[[IMG_15]]": "マスターFOH/IEMメーターの右端にあるスナップショットレール、IEMクリックトラック、パニック",
     "[[IMG_16]]": "ステージWi-Fi SoftAP上で動く Fanfare タブレット・ステージHUD",
     "[[IMG_17]]": "FOH/IEMデュアルフェーダー付き Fanfare モバイル・タッチミキサー",
     "[[IMG_18]]": "稼働中のVST3プラグインとパフォーマンスモニタリング"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "フル構成のステージコンソール: 24 ストリップ、FOH/IEM マスター、常時表示セットリストバー。",
+    "[[IMG_2]]": "Plugin Manager: 本番を止めずにフォルダスキャン、検索、プラグイン有効/無効を切替。",
+    "[[IMG_3]]": "マスターセクション: FOH / IEM フェーダー、VU メーター、Panic、WAV レコーダー。",
+    "[[IMG_4]]": "VU メーター付きデュアル FOH/IEM フェーダー - 本番中ずっと目に入る 2 つの指標。",
+    "[[IMG_5]]": "Strip DSP: チャンネルごとの EQ、ダイナミクス、リバーブセンド。",
+    "[[IMG_6]]": "Note Range Learn: 鍵盤の音域とスプリットを一発でマッピング。",
+    "[[IMG_7]]": "CC Assignment Manager: ペダル・ノブ・フェーダーを網羅する 78 テンプレート。",
+    "[[IMG_8]]": "Pass All CC: プラグイン自身の MIDI Learn 用に全コントローラーを一時解放。",
+    "[[IMG_9]]": "MIDI Effects: 移調、アルペジエーター、Scale Harmony を 1 パネルに集約。",
+    "[[IMG_10]]": "Splice Editor: サンプルをスライスして 8 つのパッドへ割り当て。",
+    "[[IMG_11]]": "Hairspray: アナログ + ウェーブテーブル、即戦力の 96 プリセット搭載。",
+    "[[IMG_12]]": "Poloshirt FM: 5 種のハードウェアモードと 558 種のヴィンテージ音色を備える 32 音 FM。",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes と Room 200A Wurlitzer の物理モデリング。",
+    "[[IMG_14]]": "Break Music: 転換 BGM やジングル用のデュアルデッキプレイヤー。",
+    "[[IMG_15]]": "Snapshots Rail: ミュート・ソロ構成やルーティングをワンタップで瞬時リコール。",
+    "[[IMG_16]]": "Tablet Stage HUD: Stage Wi-Fi 経由でセット全体を一目で確認。",
+    "[[IMG_17]]": "Touch Mixer: スマホやタブレットからフェーダー、ミュート、スナップショットを操作。",
+    "[[IMG_18]]": "Resource Inspector: 読込済みプラグイン一覧、ウィンドウ、CPU 負荷を表示。"
   }
 }

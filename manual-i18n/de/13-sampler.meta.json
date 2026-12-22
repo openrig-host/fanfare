@@ -2,12 +2,13 @@
   "chunk": "13-sampler.html",
   "id": "sampler",
   "lang": "de",
-  "source_sha256": "ec0e165e1910c4bdc64a505edd9be57595ba215f16819b01177c639d4a77ef38",
+  "source_sha256": "99549c63b3bdf30bf3064cd92f0971346da4d59ec6b60223016a7cbeacc440c2",
   "model": "DeepSeek-Flash",
   "machine": "ASPIRE14",
-  "updated_utc": "2026-12-21T14:37:02Z",
+  "updated_utc": "2026-12-22T19:31:15Z",
   "gate": "PASS",
   "qa": "PENDING",
   "gate_errors": [],
-  "gate_warnings": []
+  "gate_warnings": [],
+  "markup_sync": "image wrapper/class synced to 2026-12-22 source (markup only, prose unchanged)"
 }

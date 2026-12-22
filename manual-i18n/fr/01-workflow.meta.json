@@ -2,12 +2,13 @@
   "chunk": "01-workflow.html",
   "id": "workflow",
   "lang": "fr",
-  "source_sha256": "24c103498cf968855e4a3783550086a591573d76f6b7f0bd172be9c47efc53a7",
+  "source_sha256": "85032bcc1cc6fb41250a7860bdc612ed140b19359895e013bad1cfdec1b66357",
   "model": "Mistral Vibe (in-session)",
   "machine": "Aspire14",
-  "updated_utc": "2026-12-21T14:49:09Z",
+  "updated_utc": "2026-12-22T19:31:15Z",
   "gate": "PASS",
   "qa": "PENDING",
   "gate_errors": [],
-  "gate_warnings": []
+  "gate_warnings": [],
+  "markup_sync": "image wrapper/class synced to 2026-12-22 source (markup only, prose unchanged)"
 }

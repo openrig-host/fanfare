@@ -1,0 +1,25 @@
+								<div class="container">
+									<h3>19. Tablet Stage HUD &amp; Wi-Fi SoftAP hotspot</h3>
+									<span class="image fit">[[IMG_16]]</span>
+									<p>Nyisd meg a <strong><code>Eszk. &rarr; Tablet távvezérlő...</code></strong> menüt (vagy kattints a <strong>Wi-Fi ikonra</strong> a bal Vertical Ribbon-on) a <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong> elindításához. A Fanfare egy nagy sebességű HTTP + WebSocket szervert ágyaz be a <code>8080</code> porton, amely bármely iPad-et, Android tabletet vagy telefont nulla telepítésű érintőképernyős Stage Companion-ná alakít:</p>
+									<ul>
+										<li><strong>Bal oszlop (Stage Wi-Fi SoftAP):</strong> Ne bízz a helyszín „Free_Bar_WiFi" routerében, amin 200 vendég streamel sportot. Kattints a <code>SZÍNPAD HOTSPOT INDÍTÁSA</code> gombra, hogy közvetlen, privát Wi-Fi hálózatot sugározz a laptopod Wi-Fi kártyájáról, majd olvasd be a felső QR kódot a tableted kamerájával a csatlakozáshoz.</li>
+										<li><strong>Jobb oszlop (Tablet Stage Companion):</strong> Olvasd be az alsó QR kódot (vagy nyisd meg a megjelenített <code>http://...</code> URL-t) az 5 füles Stage HUD elindításához a tablet böngészőjében:
+											<ol>
+												<li><strong>STAGE HUD:</strong> Óriási Prev/Next dal gombok, műsorlista-sáv zöld preload indikátorokkal, az aktív hangszerek listája, <strong>88 billentyűs vizuális zóna-térkép</strong>, gyors akkord-chart előnézet és élő szegmentált sztereó LED FOH/IEM VU-mérők.</li>
+												<li><strong>Dalok:</strong> Az egész dal-könyvtárad színkódolt érintős rácsa azonnali címke-szűréssel (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>KEDVENCEK</code>).</li>
+												<li><strong>Koncertjegyzet:</strong> Teljes képernyős élő akkord-chart &amp; dalszöveg-nézegető/szerkesztő azonnali kétirányú WebSocket szinkronnal vissza az asztali jegyzetfüzetbe.</li>
+												<li><strong>TOUCH MIXER:</strong> Multi-touch FOH faderek, sávonkénti IEM Trim faderek (<code>0.00x</code>-tól <code>2.00x</code>-ig, a FOH-hoz képest, <code>1.00x</code> egység), némító gombok és master faderek.</li>
+												<li><strong>BREAK / DJ:</strong> Távoli vezérlés a Break DJ sáv dupla dekjes lejátszójához, beleértve a YouTube MP3 letöltőt.</li>
+											</ol>
+										</li>
+										<li><strong>Színpadra edzett vezérlők:</strong> A Tablet HUD fejléc tartalmaz egy egyérintéses <strong><code>FÉNY</code></strong> / <strong><code>DARK</code></strong> skin-váltót napsütötte szabadtéri fesztivál-teraszokra tervezve, egy élő <strong><code>WS: ms</code></strong> WebSocket késleltetés-kijelzőt, hogy mindig tudd, egészséges-e a kapcsolatod, és egy őrzött <strong><code>PANIC &middot; HOLD</code></strong> gombot, amely szándékos 0.7 másodperces nyomva tartást igényel, hogy egy eltévedt hüvelykujj-söprés soha ne némítson el egy kitartott akkordot egy ballada közepén.</li>
+										<li><strong>USB Tethering tipp:</strong> Kábeles, interferencia-mentes megbízhatóságot akarsz Wi-Fi nélkül? Dugj egy USB kábelt a tabletedből a laptopodba, és kapcsold be az <em>USB Tethering</em> funkciót a tableten.</li>
+									</ul>
+									<span class="image right">[[IMG_17]]</span>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A laptop fedelének lecsukása a színpadon:</strong> Senki sem néz menőn, miközben egy világító táblázatot bámul egy laptop-állványon egy funky buli közepén. Parkold a laptopodat biztonságosan a rack-táskádba oldalra, tépőzáraz egy 10 hüvelykes tabletet a felső billentyűzeted kottatartójára, és vidd végig az egész estét (dalváltások, akkord-chartok, fader-utak és szünetzene) az érintőképernyős HUD-ról.
+									</blockquote>
+								</div>

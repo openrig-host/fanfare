@@ -6,10 +6,10 @@
 -->
 <html lang="zh">
 	<head>
-		<title>Fanfare v2.0 Pre：舞台生存手册（Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）</title>
+		<title> Fanfare：舞台生存手册（Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Fanfare v2.0 Pre 用户手册与舞台生存指南，适用于 Windows &amp; macOS。内置 Quadra 四部工作站，随附两套可商用音色库（35 个内置预设）、舞台配置的硬件别名与 ASIO 路由、音阶和声与和弦触发（.rpc 导入）、Fanfare B3 91 音轮风琴 + 双 Leslie、HotelBar 电钢琴、BLEEP-216、CoplanDX FM、Console Scribble Tape、4 路 Aux 返回，以及连贝斯手都搞不坏的 USB 热插拔。" />
+		<meta name="description" content=" Fanfare 用户手册与舞台生存指南，适用于 Windows &amp; macOS。内置 Quadra 四部工作站，随附两套可商用音色库（35 个内置预设）、舞台配置的硬件别名与 ASIO 路由、音阶和声与和弦触发（.rpc 导入）、Fanfare B3 91 音轮风琴 + 双 Leslie、HotelBar 电钢琴、BLEEP-216、CoplanDX FM、Console Scribble Tape、4 路 Aux 返回，以及连贝斯手都搞不坏的 USB 热插拔。" />
 		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
 		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
 		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
@@ -17,37 +17,45 @@
 		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
 		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
 		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
 		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
 		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
 		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
 		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
 		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
 		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
 		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
 		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
 		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
 		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
 		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
 		<meta property="og:site_name" content="Fanfare" />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Fanfare v2.0 Pre：舞台生存手册（Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）" />
+		<meta property="og:title" content=" Fanfare：舞台生存手册（Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 宿主）" />
 		<meta property="og:description" content="Fanfare 用户手册与舞台生存指南（Windows 篇）：27 个章节，涵盖 Fanfare B3 风琴、BLEEP-216 模拟/波表合成器、CoplanDX FM、设备诊断与引擎调优。" />
 		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="stylesheet" href="assets-readonly/css/main.css" />
 <style>
 			/* ============================================================
-			   Nota-style dark theme - matches the app's Studio palette
+			 Nota-style dark theme - matches the app's Studio palette
 			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
-			   brighter than the app palette for screen readability
+			 brighter than the app palette for screen readability
 			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
-			   base theme; single file, no build.
+			 base theme; single file, no build.
 			   ============================================================ */
 			:root {
-				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
-				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
-				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
-				--accent: #ffa02f; --on-accent: #1c1409;
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
 			}
 			html { scroll-behavior: smooth; }
 			body {
@@ -55,40 +63,96 @@
 				color: var(--body);
 			}
 			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
-			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
-			a:hover { color: #ffb964; }
-			::selection { background: rgba(255, 160, 47, 0.35); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
 			hr { border-bottom: solid 1px var(--border); }
 
-			/* ---- sidebar ---- */
+			/* ---- sidebar (compact studio layout) ---- */
 			#header {
 				background-color: var(--panel) !important;
 				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
 			}
 			#header > header h1 a { color: var(--text); border-bottom: none; }
-			#header > header p { color: var(--dim); }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
 			/* base paints the nav white/teal with !important at
 			   #header > nav ... specificity - rules must match it exactly */
-			#header > nav ul li { border-top-color: var(--border); }
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
 			#header > nav ul li a {
 				color: var(--dim) !important;
 				border-left: 3px solid transparent;
 				border-bottom: none;
-				border-radius: 0 4px 4px 0;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
 				transition: color 0.12s, background 0.12s, border-color 0.12s;
 			}
 			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
 			#header > nav ul li a.active {
 				color: var(--accent) !important;
 				border-left-color: var(--accent);
-				background: rgba(255, 160, 47, 0.08);
+				background: rgba(79, 172, 254, 0.10);
 			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
 			#header footer .icons a { color: var(--faint); border-bottom: none; }
 			#header footer .icons a:hover { color: var(--accent); }
 			#nav-filter {
 				background: var(--bg);
 				border: solid 1px var(--border);
 				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
 			}
 			#nav-filter::placeholder { color: var(--faint); }
 			#nav-filter:focus {
@@ -97,6 +161,69 @@
 				border-color: var(--accent);
 			}
 			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
 
 			/* ---- main column ---- */
 			#main {
@@ -145,8 +272,22 @@
 				color: var(--on-accent);
 			}
 			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
-			.image.fit { background: var(--panel); border: solid 1px var(--border); }
-			.image.right img { border: solid 1px var(--border); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
 			#wrapper { background: var(--bg); }
 			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
 			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
@@ -206,23 +347,6 @@
 			/* lightbox unchanged */
 			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
 			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
-		
-			#lang-switcher {
-				display: block;
-				width: 100%;
-				margin-top: 0.55em;
-				padding: 0.4em 0.6em;
-				background: var(--bg);
-				border: solid 1px var(--border);
-				border-radius: 4px;
-				color: var(--text);
-				font-size: 0.85em;
-				cursor: pointer;
-			}
-			#lang-switcher:focus {
-				outline: none;
-				border-color: var(--accent);
-			}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -230,11 +354,17 @@
 		<!-- Header (Right Sidebar in Read Only) -->
 			<section id="header">
 				<header>
-					<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
-					<h1 id="logo"><a href="#workflow">Fanfare v2.0 Pre</a></h1>
-					<p>Windows &amp; macOS 舞台生存手册</p>
-					<input type="text" id="nav-filter" placeholder="筛选主题（如 Quadra、SF2、NAM、效果器板、HotelBar）..." />
-					<select id="lang-switcher" aria-label="Language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-tl.html">Filipino</option><option value="manual-zh.html" selected>简体中文</option></select>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>Windows &amp; macOS 舞台生存手册</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="筛选主题（如 Quadra、SF2、NAM、效果器板、HotelBar）..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html" selected>简体中文</option></select></label>
+					</div>
 				</header>
 				<nav id="nav">
 					<ul>
@@ -242,20 +372,20 @@
 						<li><a href="#quick-start">2. 快速上手：十分钟出声</a></li>
 						<li><a href="#no-sound">3. 无声应急检查清单</a></li>
 						<li><a href="#main-mixer">4. 主控台与急停</a></li>
-						<li><a href="#usb-hotplug">5. USB 热插拔 (v1.3+)</a></li>
+						<li><a href="#usb-hotplug">5. USB 热插拔</a></li>
 						<li><a href="#strips">6. 通道条、FOH 与 IEM 微调</a></li>
 						<li><a href="#channel-strip-dsp">7. 通道条 DSP、LushReverb 与 IR</a></li>
-						<li><a href="#pedalboard">7b. 12 块 FX 效果器板 (v1.81)</a></li>
+						<li><a href="#pedalboard">7b. 12 块 FX 效果器板</a></li>
 						<li><a href="#musette">8. 手风琴 Musette</a></li>
 						<li><a href="#note-range">9. 音域与分区</a></li>
 						<li><a href="#cc-assignments">10. CC 与 B3 拉杆</a></li>
 						<li><a href="#midi-effects">11. 移调、琶音与和弦/和声</a></li>
 						<li><a href="#sampler">12. 8 垫采样器</a></li>
-						<li><a href="#bleep-synth">12b. BLEEP-216 模拟 + 波表</a></li>
-						<li><a href="#coplan-dx">12c. CoplanDX FM 与 1984 Rig</a></li>
-						<li><a href="#b3-organ">12d. Fanfare B3 风琴 (v1.7)</a></li>
-						<li><a href="#hotelbar-ep">12e. HotelBar 电钢琴 (v1.8)</a></li>
-						<li><a href="#quadra">12f. Quadra 工作站 (v2.0)</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray 模拟 + 波表</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM 与 1984 Rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 风琴</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar 电钢琴</a></li>
+						<li><a href="#quadra">12f. Quadra 工作站</a></li>
 						<li><a href="#break-music">13. DJ 台（Break DJ 通道条）</a></li>
 						<li><a href="#song-builder">14. 歌曲构建器</a></li>
 						<li><a href="#scenes">15. 场景（快照）</a></li>
@@ -264,7 +394,7 @@
 						<li><a href="#gig-notepad">18. 演出记事本与和弦</a></li>
 						<li><a href="#web-remote">19. 平板 HUD 与热点</a></li>
 						<li><a href="#settings">20. 设置与路由</a></li>
-						<li><a href="#stage-setups">20b. 舞台配置与硬件别名 (v2.0)</a></li>
+						<li><a href="#stage-setups">20b. 舞台配置与硬件别名</a></li>
 						<li><a href="#engine-tuning">21. 引擎与 CPU 调优</a></li>
 						<li><a href="#resource-inspector">22. 资源检查器</a></li>
 						<li><a href="#rig-doctor">23. 设备诊断（配置修复）</a></li>
@@ -288,23 +418,24 @@
 						<!-- Hero + chapter cards (Nota-style landing) -->
 						<div class="manual-hero container">
 							<h1>舞台生存手册</h1>
-							<p>Fanfare 的全部功能，以及具体用法 - 从插上电到最后一场返场。二十四个章节，零慌乱。如果此刻一点声音都没有，直接跳到<a href="#no-sound">无声应急检查清单</a>。</p>
+							<p>从插线到最后一首返场曲，掌握 Fanfare 的全部功能。内置 22 种界面语言、本地化手册及 <a href="help.html">Stage Genie</a> 助手。如果现场突然没声，请直接跳转<a href="#no-sound">无声应急清单</a>。</p>
 							<div class="manual-cards">
-								<a class="manual-card" href="#workflow"><h3>从这里开始 <span class="arrow">&rarr;</span></h3><p>积木式模块、十分钟首次出声，以及应急检查清单。</p></a>
-								<a class="manual-card" href="#main-mixer"><h3>主控台 <span class="arrow">&rarr;</span></h3><p>主推子、FOH &amp; IEM 总线、24-bit FOH WAV 录音器、急停按钮，以及 USB 热插拔自救。</p></a>
-								<a class="manual-card" href="#strips"><h3>通道条与 DSP <span class="arrow">&rarr;</span></h3><p>通道条链路、Curve-Link EQ、延迟、IR、Musette 与音域分区。</p></a>
-								<a class="manual-card" href="#cc-assignments"><h3>MIDI 与 CC <span class="arrow">&rarr;</span></h3><p>CC 映射、B3 拉杆、移调、琶音与八度器。</p></a>
-								<a class="manual-card" href="#sampler"><h3>合成器、电钢琴、B3 与中场休息音乐 <span class="arrow">&rarr;</span></h3><p>HotelBar Rhodes &amp; Wurlitzer 电钢琴、Fanfare B3 风琴 + Leslie 122、BLEEP-216 模拟 + 波表、CoplanDX FM、采样器与中场休息音乐 DJ。</p></a>
-								<a class="manual-card" href="#song-builder"><h3>构建与演出 <span class="arrow">&rarr;</span></h3><p>歌曲构建器、场景（<code>1&ndash;9</code> 热键）、下一首胶囊、歌单与记事本。</p></a>
-								<a class="manual-card" href="#web-remote"><h3>遥控与设置 <span class="arrow">&rarr;</span></h3><p>平板舞台 HUD、设置、路由与资源检查器。</p></a>
-								<a class="manual-card" href="#rig-doctor"><h3>设备诊断与引擎 <span class="arrow">&rarr;</span></h3><p>给生病的配置做诊断与修复、CPU 核心调优，以及自定义扩展。</p></a>
+								<a class="manual-card" href="#workflow"><h3>从这里开始 <span class="arrow">&rarr;</span></h3><p>积木式工作流、十分钟出声以及应急检查清单。</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>主调音台 <span class="arrow">&rarr;</span></h3><p>主推子、FOH 与 IEM 总线、WAV/FLAC/MP3 录音机、Panic 与 USB 热插拔恢复。</p></a>
+								<a class="manual-card" href="#strips"><h3>通道与 DSP <span class="arrow">&rarr;</span></h3><p>4 槽位串联、Curve-Link 与 <code>RTA POST</code> 均衡、12 效果器板 (NAM)、IR、手风琴失谐与键盘分区。</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI 与 CC <span class="arrow">&rarr;</span></h3><p>78 套 CC 模板、B3 拉杆、音阶和声、和弦触发 (<code>.rpc</code>)、琶音与八度器。</p></a>
+								<a class="manual-card" href="#quadra"><h3>内置乐器与中场 <span class="arrow">&rarr;</span></h3><p>Quadra 四声部工作站、Fanfare Sounds、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FM、采样器与 DJ 播放。</p></a>
+								<a class="manual-card" href="#song-builder"><h3>编排与演出 <span class="arrow">&rarr;</span></h3><p>Song Builder、场景 (<code>1&ndash;9</code>)、Next-Up 预载、曲目表、平板 PDF 乐谱与 Gig Notepad。</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>舞台配置与遥控 <span class="arrow">&rarr;</span></h3><p>逻辑 MIDI 角色（31 台设备）、ASIO 路由快照、平板 HUD 与资源监控。</p></a>
+								<a class="manual-card" href="#settings"><h3>多语言与 Stage Genie <span class="arrow">&rarr;</span></h3><p>22 种 UI 语言实时切换、本地化 HTML 手册、主题与 Stage Genie 问答。</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor 与引擎 <span class="arrow">&rarr;</span></h3><p>配置诊断修复、混合核心 CPU 调优、温控监测与开源定制。</p></a>
 							</div>
 						</div>
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
 								<div class="image main" data-position="center">
-									<img src="fanfare_v1_82_console.jpg" alt="Fanfare v1.82 录音室现场主控台" />
+									<span class="image fit"><img src="screenshots/zh/fanfare_v1_82_console.jpg" alt=" Fanfare 录音室现场主控台" /><span class="img-caption">完整舞台调音台：24 条通道、FOH/IEM 主控区以及常驻曲目表栏。</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -351,7 +482,7 @@
 									<h3>2. 快速上手：十分钟出声</h3>
 									<p>本手册后面的一切，都默认你已经有一套能出声的设备配置。下面这套流程，大约一杯咖啡的时间就能帮你搭好。请在自家厨房餐桌上完成这些，别留到试音现场。</p>
 									<ol>
-										<li><strong>先接上电源适配器。</strong> 没错，这就是第一步。笔记本靠电池跑时，会对音频时钟和 USB 集线器做出不可描述的事情，不管设置界面说得多好听（见第 21 章的黄金舞台法则）。macOS (v1.8+) 上，Fanfare 还会持有系统电源断言，防止窗口打开期间被 App Nap 和熄屏拖下水。</li>
+										<li><strong>先接上电源适配器。</strong> 没错，这就是第一步。笔记本靠电池跑时，会对音频时钟和 USB 集线器做出不可描述的事情，不管设置界面说得多好听（见第 21 章的黄金舞台法则）。macOS 上，Fanfare 还会持有系统电源断言，防止窗口打开期间被 App Nap 和熄屏拖下水。</li>
 										<li><strong>启动 Fanfare，配置音频与 MIDI。</strong> 开机后，<strong>欢迎界面</strong>会实时显示你的音频/MIDI 驱动状态、最近歌曲和一键设置入口（随时可通过 <code>帮助 &rarr; 欢迎界面...</code> 重新打开；设备配置调校到位后，也可以取消勾选<em>启动时显示</em>）。<strong>macOS 提示：</strong>首次启动时，macOS 可能会请求<strong>麦克风授权</strong>（CoreAudio 读取声卡输入 / <code>监听输入</code> 时需要），点<strong>允许</strong>即可，或启用 <strong>Fanfare</strong>（位置在 <em>系统设置 &rarr; 隐私与安全性 &rarr; 麦克风</em> 中）再重启。若 Gatekeeper 拦下未签名的 GitHub 构建版，请<strong>右键 <code>Fanfare.app</code> &rarr; 打开</strong>（或用 <em>隐私与安全性 &rarr; 仍要打开</em>）。接着打开 <code>设备配置 &rarr; 音频与 MIDI 设置...</code>（或点工具栏左下角的齿轮图标）：Windows 上选 <strong>ASIO</strong> 驱动（优先于 WASAPI），macOS 上选 <strong>CoreAudio</strong> 声卡；勾选音箱或 IEM 设备实际接上的输出通道；采样率与整套设备保持一致（44.1 或 48 kHz）；缓冲区先从 256 采样起步。想再往下压，回家慢慢试，同时留一只眼盯着 <code>XRUNS</code>。第一次为了 64 采样硬上试音现场，等着你的就是吉他手和他的新效果器板。</li>
 										<li><strong>在同一窗口启用你的 MIDI 键盘</strong>，然后只勾选你真正用得上的输入通道。有些控制器会暴露出多余的输入通道，返回的全是垃圾数据，而幽灵延音踏板就是这么来的。</li>
 										<li><strong>管理与扫描你的插件（VST3、VST2、CLAP、LV2 &amp; AU）</strong>，入口是 <code>设备配置 &rarr; 插件管理器...</code> 或 <code>设备配置 &rarr; 扫描插件</code>。在<strong>插件管理器</strong>里，你可以在系统默认目录之外添加自定义扫描文件夹，按名称/厂商/路径搜索，单独启用或停用某个插件，让杂七杂八的东西进不了现场选择器，还能随时触发一次后台重新扫描。Fanfare 在 Windows &amp; macOS 上托管 <strong>VST3</strong>、<strong>VST2</strong>、<strong>CLAP</strong> 和 <strong>LV2</strong> 插件（macOS 上还额外支持 <strong>AudioUnit / AU</strong>），并且在机器之间挪歌曲时，自动把 Windows 的 VST3 路径重映射到 macOS 上对应的安装位置。从 <strong>v1.89</strong> 起，插件扫描改在<strong>独立进程</strong>里运行并配有看门狗超时，任何加载时崩溃的插件都会被标记为<strong>已隔离</strong>，并在下次启动时自动停用，保证你的设备配置永远安全开机。</li>
@@ -359,7 +490,7 @@
 										<li><strong>点击通道条底部 <code>CC</code> 和 <code>动态</code> 旁边的 <code>...</code> 按钮</strong>（或右键该通道条），选择 <strong><code>保存通道条预设...</code></strong>，把它存成 <code>My Piano.orstrip</code>。文件会落进通道条预设文件夹（Windows 在 <code>%APPDATA%\Fanfare\strips</code>，macOS 在 <code>~/Library/Fanfare/strips</code>），从那一刻起，它就是一块乐高积木，歌曲构建器永远能把它咔哒一声按进任何一首歌。</li>
 										<li><strong>重复上一步，直到你有一架钢琴、一台风琴和一层喜欢的铺底。</strong> 然后打开 <code>文件 &rarr; 从音轨条构建乐曲...</code>（或点 <code>队列</code> 侧栏里的 <code>Build Song</code>），勾上它们的复选框，输入歌名，按下 <code>构建并载入歌曲</code>。恭喜，你现在是一位只有一台键盘的双键盘手。</li>
 									</ol>
-									<span class="image fit"><img src="plugin_manager_v1_82.png" alt="Fanfare v1.82 插件管理器 - 自定义 VST3 与 LV2 扫描文件夹、搜索与启用/停用开关" /></span>
+									<span class="image fit"><img src="screenshots/zh/plugin_manager_v1_82.png" alt=" Fanfare 插件管理器 - 自定义 VST3 与 LV2 扫描文件夹、搜索与启用/停用开关" /><span class="img-caption">Plugin Manager：无需离开演出即可扫描目录、搜索并开关插件。</span></span>
 									<blockquote>
 										<span class="use-case-label">真实舞台案例</span><br />
 										<strong>厨房餐桌法则：</strong>在家每花一分钟搭建并保存通道条，就少一分钟当着鼓手的面手忙脚乱。周二在厨房餐桌前花十分钟搭好设备配置，换来的是周五试音时十二秒建完一首歌，而十二秒换来的，是那把好椅子。
@@ -431,7 +562,7 @@
 							<section id="main-mixer">
 								<div class="container">
 									<h3>4. 主控台与急停</h3>
-									<span class="image fit"><img src="fanfare_v1_82_console.jpg" alt="Fanfare v1.82 主控台：清晰可读的窄通道条、E 按钮、VU 表与 FOH WAV 录音器" /></span>
+									<span class="image fit"><img src="screenshots/zh/fanfare_v1_82_console.jpg" alt=" Fanfare 主控台：清晰可读的窄通道条、E 按钮、VU 表与 FOH WAV 录音器" /><span class="img-caption">主控区：FOH 与 IEM 推子、VU 表、Panic 紧急静音与 WAV 录音机。</span></span>
 									<p>Fanfare 的 Studio 工作区把你那 24 条通道条的混音台框在正中：顶部是一条窄窄的<strong>菜单与歌曲栏</strong>（内含一个只走 IEM 的 <strong><code>节拍器</code></strong> 打点/进拍弹层），机架正上方是常驻并自动预加载的<strong>顶部歌单栏</strong>，左侧是可折叠的<strong>竖排工具栏</strong>，最右侧是固定不动的<strong>快照栏</strong>，底部则是一条实时<strong>遥测状态栏</strong>，沿底边排着一键 <strong><code>重置音频</code></strong> 按钮：</p>
 
 									<div class="table-wrapper">
@@ -446,6 +577,10 @@
 												<tr>
 													<td><strong>顶部菜单栏（<code>文件</code> &middot; <code>视图</code> &middot; <code>设备配置</code> &middot; <code>工具</code> &middot; <code>帮助</code>）</strong></td>
 													<td>让你一键直达歌曲与队列管理（<code>文件 &rarr; 从音轨条构建乐曲...</code>、<code>诊断与修复乐曲 (Rig Doctor)...</code>）、<strong><code>视图 &rarr; 主题</code></strong>（<code>Studio</code>、<code>Studio Scarlett</code>、<code>Studio Sapphire</code>、<code>Studio Jade</code>、<code>Studio Daylight</code>、<code>Front Panel Dark</code>、<code>Front Panel Bright</code>）、通道条宽度与舞台紧凑切换、<strong><code>设备配置 &rarr; 音频与 MIDI 设置...</code></strong> / <strong><code>控制器配置文件...</code></strong> / <strong><code>引擎与 CPU 调优...</code></strong>、<code>工具</code>（<strong><code>设备诊断...</code></strong>、演出记事本、资源检查器、平板遥控、MIDI 监视器，以及 <code>设置...</code>），还有 <code>帮助</code>（<code>F1</code> 打开用户手册、欢迎界面、快速上手）。</td>
+												</tr>
+												<tr>
+													<td><strong>顶部语言按钮 与 <code>Fanfare Sounds</code></strong></td>
+													<td>点击顶部栏的 <strong>Language</strong> 按钮即可无需重启在英语与 <strong>22 种内置语言</strong>间实时切换整个界面（首次启动也会弹出）。统一的 <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) 浏览器汇集全部五款内置乐器的精选音色，并带空槽保护，不会覆盖现有 VST 通道。</td>
 												</tr>
 												<tr>
 													<td><strong>居中的 <code>&lt; Song Name &gt;</code> 药丸、<code>Next-Up</code> 胶囊 &amp; 舞台时钟</strong></td>
@@ -493,9 +628,9 @@
 						<!-- 3. USB HOTPLUG -->
 							<section id="usb-hotplug">
 								<div class="container">
-									<h3>5. 舞台级 USB 热插拔与自动恢复 (v1.3)</h3>
+									<h3>5. 舞台级 USB 热插拔与自动恢复</h3>
 <p>在大多数 Windows DAW 里，只要 USB MIDI 控制器或 USB ASIO 音频接口掉线半秒，等着你的就是三选一：画面冻死；一个不重启软件就绝不重连的死 MIDI 端口；或者一记满电平白噪声的恐怖炸响。</p>
-									<p>Fanfare v1.3 会持续同时盯着你的 USB MIDI 端口和 ASIO/WASAPI 音频流：</p>
+									<p> Fanfare 会持续同时盯着你的 USB MIDI 端口和 ASIO/WASAPI 音频流：</p>
 									<ul>
 										<li><strong>USB MIDI 自动重绑：</strong>每秒，Fanfare 都会检查有没有新插上或刚断过电又通电的 USB MIDI 键盘。一旦某个键盘掉线，Fanfare 会立即自动发出 <code>急停</code> 以防卡音；你把它插回去的那一刻，Fanfare 就关掉失效的 Windows 句柄，实时重开端口。</li>
 										<li><strong>ASIO 音频自动恢复：</strong>如果音频接口消失，或它的硬件回调停顿超过 1.5 秒，Fanfare 会进入恢复模式（顶栏显示 <code>LAT: RECONNECT...</code>），并在 USB 总线稳定后，自动重新初始化你原本那套 ASIO 驱动、采样率、缓冲区大小和通道路由。</li>
@@ -512,7 +647,7 @@
 							<section id="strips">
 								<div class="container">
 									<h3>6. 通道条、FOH 与 IEM 微调</h3>
-									<p><span class="image right"><img src="vu_meters_detail.png" alt="双路 FOH 与 IEM 推子及 VU 表" /></span>Fanfare 起步干净，却能跟着你的歌一起长大，靠的是<strong>动态顺序通道条</strong>（最多 24 条主通道条，另有 2 条 Aux 返回通道条紧挨着主控区停靠）：</p>
+									<p><span class="image right"><img src="screenshots/zh/vu_meters_detail.png" alt="双路 FOH 与 IEM 推子及 VU 表" /><span class="img-caption">带 VU 表的双路 FOH/IEM 推子 - 整晚演出最需要紧盯的两个电平。</span></span>Fanfare 起步干净，却能跟着你的歌一起长大，靠的是<strong>动态顺序通道条</strong>（最多 24 条主通道条，另有 2 条 Aux 返回通道条紧挨着主控区停靠）：</p>
 									<ul>
 										<li><strong>1 号通道条（Monitor In）：</strong>专用的现场输入监听条，停靠在主通道条区最右端（尺标上标着 <code>M</code>）。既支持<strong>立体声对</strong>（如 <code>In 1+2 (Stereo)</code>），也支持<strong>单声道</strong>输入，底部各有独立的 <code>FOH</code> 和 <code>IEM</code> 总线按钮。</li>
 										<li><strong>动态乐器通道条（<code>+</code> &amp; <code>QUADRA</code>）：</strong>编曲越写越大时，点通道条工具栏里的 <code>+</code> 就能按顺序追加通道条；或点专属的 <strong><code>QUADRA</code></strong> 按钮，一键插入预先配好的 Quadra SF2/SFZ 工作站通道条。每条通道条挂着一组<strong>4 槽纵向插件链</strong>，任意槽可走<strong>串联</strong>，或<strong>并行效果混合（PAR）</strong>（右键插槽 &rarr; <code>并行效果混合（PAR）</code>，带 <code>P</code> 角标），也可以把滤波、移调后的 MIDI 转发给外接硬件合成器。</li>
@@ -520,16 +655,16 @@
 									</ul>
 									<p>每条通道条都接入 Fanfare 的双总线舞台架构，主扩和个人监听各管各的：</p>
 									<ul>
-										<li><strong>通道条主推子与 48 段微型 LED 电平表 (v2.0)：</strong>控制这条通道条的现场电平，按比例同时送往两条总线，并在推子轨道旁显示顺滑的<strong>48 段圆角微型 LED</strong> 立体声电平表（<code>40 Hz</code> 刷新，带子段平滑）。</li>
+										<li><strong>通道条主推子与 48 段微型 LED 电平表：</strong>控制这条通道条的现场电平，按比例同时送往两条总线，并在推子轨道旁显示顺滑的<strong>48 段圆角微型 LED</strong> 立体声电平表（<code>40 Hz</code> 刷新，带子段平滑）。</li>
 										<li><strong><code>FOH</code>（金色）与 <code>IEM</code>（青色）总线按钮：</strong>独立决定任意通道条进不进 FOH 主扩混音、进不进你自己的入耳监听混音（比如把节拍轨或人声参考只留在 <code>IEM</code> 里，或把碎拍垫乐只送到 <code>FOH</code>）。</li>
 										<li><strong>每条独立的 <code>IEM TRIM</code>（在 <code>动态</code> 里）：</strong>想让某条通道条在你耳机里比观众席更响或更轻？打开那条的 <code>动态</code>，把青色 <strong><code>IEM TRIM</code></strong> 旋钮从 <code>关</code>（<code>-inf</code>）拧到最高 <code>+6.0 dB</code>（相对该条的 IEM 推子；双击复位到 <code>0.0 dB</code>）。只要微调偏移在生效，该条的青色按钮就在混音台上直接挂出实时徽标（如 <code>IEM +3.5dB</code>、<code>IEM -6.0dB</code> 或 <code>IEM 关</code>）。</li>
 										<li><strong>主 <code>FOH</code> &amp; 主 <code>IEM</code> 推子（右侧停靠区，v2.0 更新）：</strong>全行程主推子，配上<strong>Quadra 风格的暖光背光模拟 VU 表</strong>、与之匹配的<strong>48 段圆角微型 LED 电平表</strong>，以及各自独立的 4 槽主控 VST/AU 插件链：一路给观众，一路给你耳朵。</li>
-										<li><strong>内置 FOH 主输出 WAV 录音器（<code>录音</code> &amp; <code>WAV</code>，v1.8）：</strong>就停在主控区最下方。点 <strong><code>录音</code></strong> 开始把现场<strong>主 FOH</strong> 输出直接录成无锁的 <strong>24-bit 立体声 WAV</strong> 文件（不占用音频线程，按钮变红并实时计时）。点 <strong><code>WAV</code></strong> 打开内置的<strong>录音管理与试听播放器</strong>：开录前先给每条录音命名，自选录音文件夹（macOS 默认 <code>~/Library/Fanfare/recordings</code>，Windows 默认 <code>%APPDATA%\Fanfare\recordings</code>），直接走 FOH &amp; IEM 用 Play/Pause/Stop/Scrub 试听任意录音或外部 WAV，还能 Rename、Save As、Delete 和 Reveal in Finder/Explorer。</li>
+										<li><strong>内置 FOH 主输出 WAV 录音器（<code>录音</code> &amp; <code>WAV</code>）：</strong>就停在主控区最下方。点 <strong><code>录音</code></strong> 开始把现场<strong>主 FOH</strong> 输出直接录成无锁的 <strong>24-bit 立体声 WAV</strong> 文件（不占用音频线程，按钮变红并实时计时）。点 <strong><code>WAV</code></strong> 打开内置的<strong>录音管理与试听播放器</strong>：开录前先给每条录音命名，自选录音文件夹（macOS 默认 <code>~/Library/Fanfare/recordings</code>，Windows 默认 <code>%APPDATA%\Fanfare\recordings</code>），直接走 FOH &amp; IEM 用 Play/Pause/Stop/Scrub 试听任意录音或外部 WAV，还能 Rename、Save As、Delete 和 Reveal in Finder/Explorer。</li>
 										<li><strong>输出路由选择器：</strong>任意通道条可路由到 <code>主 FOH/IEM</code>、直接出到硬件成对接口（<code>Direct: Out 1+2</code> 到 <code>7+8</code>，或单声道 <code>Out 1..8</code>），或 <strong>Subgroup to Strip</strong>（把音频送进任意更高编号的通道条，让那条通道条兼任子混音总线）。</li>
 										<li><strong><code>CC</code> &middot; <code>动态</code> &middot; <code>KEY</code> &middot; <code>...</code> 通道条操作行（或直接右键通道条）：</strong>CC 映射、通道条 DSP、键盘分区/音域弹层，一键直达；剩下的都收在 <code>...</code> 弹出菜单里：性能工具（<code>Quadra Workstation...</code>、<code>MIDI 效果（琶音器 / 和声器）...</code>、<code>8 垫采样器...</code>、<code>BLEEP-216 synth...</code>、<code>CoplanDX synth...</code>、<code>DJ Booth...</code>）和通道条工具（<code>保存通道条预设...</code>、<code>加载通道条预设...</code>、<code>重命名通道条...</code>、<code>通道条颜色...</code>）。什么都不藏着：通道条被限域或移调时 <code>KEY</code> 亮琥珀色；<code>...</code> 里任何工具在生效时，它同样亮琥珀色。</li>
-										<li><strong><code>双路</code> / <code>FOH</code> / <code>IEM</code> 推子目标切换 (v1.7.1)：</strong>每条推子正上方有个紧凑的三态按钮，决定大推子动的是 <code>双路</code>（FOH 和 IEM 一起动）、只动 <code>FOH</code>，还是只动 <code>IEM</code> - 不用第二条推子，任何通道条都能立刻独立摆平 FOH 与 IEM 的电平。</li>
-										<li><strong>Studio 通道条布局、内联 <code>LAYERS &middot; 1&ndash;4</code> 与聚焦展开 (v1.81)：</strong>每条 Studio 通道条有 4 个对齐的层槽（整张混音台的推子和 <code>0 dB</code> 齐平标记都保持水平），顶部有概要徽标，可点击的 <code>IN</code> / <code>OUT</code> 路由芯片（含立体声对与单声道硬件输入选项），有带可点击聚焦徽标的通道条编号铭牌，有齿轮（<code>&#9881;</code>）<strong>Channel Setup</strong> 抽屉（音源、输出目标、每层电平、启用开关，以及 <code>通道条</code> 或 <code>1&ndash;16</code> MIDI 通道），还有一条随进来 MIDI 音符闪烁的 0&ndash;127 实时键区条。点通道条编号或层，该条即加宽展开，露出内联 <code>增益</code>、可拖动的低/高键区把手、<code>Keyboard...</code> 分区/学习弹层、<code>Change...</code> / <code>加载...</code>，以及 <code>Edit L&lt;N&gt; GUI</code>。</li>
-										<li><strong>通道条尺标与键盘导航 (v1.7.1)：</strong>机架底部有一条数字尺标，高亮当前可见的通道条和聚焦通道条（点任意数字即可聚焦并滚动到位）。用 <code>&larr;</code>/<code>&rarr;</code> 轮换通道条焦点，<code>&uarr;</code>/<code>&darr;</code> 选择 <code>1&ndash;4</code> 层，<code>E</code> 打开所选层编辑器，<code>M</code> 静音/取消静音聚焦通道条，<code>S</code> 独奏/取消独奏，<code>Escape</code> 清除聚焦。</li>
+										<li><strong><code>双路</code> / <code>FOH</code> / <code>IEM</code> 推子目标切换：</strong>每条推子正上方有个紧凑的三态按钮，决定大推子动的是 <code>双路</code>（FOH 和 IEM 一起动）、只动 <code>FOH</code>，还是只动 <code>IEM</code> - 不用第二条推子，任何通道条都能立刻独立摆平 FOH 与 IEM 的电平。</li>
+										<li><strong>Studio 通道条布局、内联 <code>LAYERS &middot; 1&ndash;4</code> 与聚焦展开：</strong>每条 Studio 通道条有 4 个对齐的层槽（整张混音台的推子和 <code>0 dB</code> 齐平标记都保持水平），顶部有概要徽标，可点击的 <code>IN</code> / <code>OUT</code> 路由芯片（含立体声对与单声道硬件输入选项），有带可点击聚焦徽标的通道条编号铭牌，有齿轮（<code>&#9881;</code>）<strong>Channel Setup</strong> 抽屉（音源、输出目标、每层电平、启用开关，以及 <code>通道条</code> 或 <code>1&ndash;16</code> MIDI 通道），还有一条随进来 MIDI 音符闪烁的 0&ndash;127 实时键区条。点通道条编号或层，该条即加宽展开，露出内联 <code>增益</code>、可拖动的低/高键区把手、<code>Keyboard...</code> 分区/学习弹层、<code>Change...</code> / <code>加载...</code>，以及 <code>Edit L&lt;N&gt; GUI</code>。</li>
+										<li><strong>通道条尺标与键盘导航：</strong>机架底部有一条数字尺标，高亮当前可见的通道条和聚焦通道条（点任意数字即可聚焦并滚动到位）。用 <code>&larr;</code>/<code>&rarr;</code> 轮换通道条焦点，<code>&uarr;</code>/<code>&darr;</code> 选择 <code>1&ndash;4</code> 层，<code>E</code> 打开所选层编辑器，<code>M</code> 静音/取消静音聚焦通道条，<code>S</code> 独奏/取消独奏，<code>Escape</code> 清除聚焦。</li>
 										<li><strong>每条独立独奏：</strong>点任意通道条上 <code>静音</code> 旁边的 <code>S</code>（通道条折叠时它堆在 <code>M</code> 上方），其余通道条全部消音，只留这一条；再点一下释放。可以同时独奏多条。独奏某条担任子混目标的通道条时，整组照常出声；独奏组里的一员，整组也听得见。独奏期间所有通道条一直在跑，释放时瞬时恢复，不会吊住任何音符。独奏对<strong>FOH 和 IEM 同时生效，主 WAV 录音也算在内</strong>；直出硬件接口不受影响。独奏只是监听工具：从不随歌曲保存，每次载入歌曲必被清掉。</li>
 									</ul>
 									<p>每条通道条的 <code>动态</code> 面板里还有一个 <strong>IEM &amp; AUX SENDS</strong> 模块：<code>AUX 1</code> 和 <code>AUX 2</code> 两个发送旋钮，喂给机架右侧那两条 <strong>Aux 返回</strong>通道条。这两条返回默认折叠以节省横向空间（点 <code>+</code> 展开），展开后就是货真价实的完整通道条：往 <code>Aux 1 返回</code> 里挂一铺华丽的厅堂混响，每台键盘都送一点过去，整套设备共享同一个房间，而不必为二十个混响插件各烧一份 CPU。</p>
@@ -546,17 +681,17 @@
 							<section id="channel-strip-dsp">
 								<div class="container">
 									<h3>7. 通道条 DSP、LushReverb 与 IR</h3>
-									<span class="image fit"><img src="channel_strip_dsp.png" alt="通道条 DSP 面板" /></span>
+									<span class="image fit"><img src="screenshots/zh/channel_strip_dsp.png" alt="通道条 DSP 面板" /><span class="img-caption">Strip DSP：每条通道独立的均衡、动态与混响发送。</span></span>
 									<p>点击任意通道条底部的 <strong><code>动态</code></strong> 按钮（或右键点击通道条标题栏，选择 <strong>Open Channel Strip (EQ/Comp)...</strong>），即可打开该通道条内置的零延迟 DSP 控制台。这里的一切都是无锁、预分配、防 denormal 的，排在你的 4 个 VST 插槽之后运行，并且能在歌曲（<code>.json</code>）、场景和通道条预设（<code>.orstrip</code>）之间完整留存：</p>
 									<ul>
 										<li><strong>输入通道模式按钮（右上角）：</strong>在 <code>立体声</code>、<code>单声道 (L+R)</code>、<code>单声道 (左)</code> 和 <code>单声道 (右)</code> 之间循环切换。</li>
 										<li><strong>噪声门：</strong>不演奏时，把嘈杂的模拟输入或复古箱头模拟器的嘶嘶底噪直接消音。</li>
-										<li><strong>10 段图形 EQ（<code>独立</code> 和 <code>曲线联动</code> 两种模式，v1.41）：</strong>从 <code>31.25 Hz</code> 到 <code>16 kHz</code> 的经典倍频程频段（每段 &plusmn;12 dB），输入 <code>音量</code> 微调、输出 <code>增益</code> 微调，外加一键 <code>平直</code> 复位按钮（双击任意推子即可弹回 <code>0.0 dB</code>）。点击 <code>平直</code> 旁边的模式开关，可在 <strong><code>独立</code></strong>（每个频段严格各动各的，适合做外科手术式的房间嗡鸣陷波）和 <strong><code>曲线联动</code></strong>（拖动任意推子，相邻频段会按比例被一并带起，形成平滑、乐感十足的模拟味轮廓；拖动时按住 <code>Alt</code>，就能在不退出曲线联动的情况下单独移动一个频段）之间切换。</li>
+										<li><strong>10 段图形 EQ（<code>独立</code> 和 <code>曲线联动</code> 两种模式）：</strong>从 <code>31.25 Hz</code> 到 <code>16 kHz</code> 的经典倍频程频段（每段 &plusmn;12 dB），输入 <code>音量</code> 微调、输出 <code>增益</code> 微调，外加一键 <code>平直</code> 复位按钮（双击任意推子即可弹回 <code>0.0 dB</code>）。点击 <code>平直</code> 旁边的模式开关，可在 <strong><code>独立</code></strong>（每个频段严格各动各的，适合做外科手术式的房间嗡鸣陷波）和 <strong><code>曲线联动</code></strong>（拖动任意推子，相邻频段会按比例被一并带起，形成平滑、乐感十足的模拟味轮廓；拖动时按住 <code>Alt</code>，就能在不退出曲线联动的情况下单独移动一个频段）之间切换。 <strong><code>RTA POST</code>:</strong> 开启 EQ 曲线背后的实时 FFT 频谱叠加，一眼找出低频共振或刺耳高频。</li>
 										<li><strong>压缩器 + 增益衰减电平表：</strong>内含 5 个为舞台调校好的预设：<code>Manual</code>、<code>MP3 / Track Leveler</code>、<code>Vocal / Lead Focus</code>、<code>Punchy Drums</code> 和 <code>Brickwall Limiter</code>，带实时向下的增益衰减显示（最多 24 dB）与补偿增益。</li>
-										<li><strong>空间 / 调制 (LushReverb &amp; Chorus, v1.60)：</strong>内置立体声合唱，以及全新的 <strong>LushReverb</strong> 调制型 Dattorro / Griesinger（<code>Lexicon-224</code> 血统）8 字形坦克混响 - 带输入 HPF/LPF 调理、4 级 Schroeder 输入扩散、4 组正交 LFO 调制的坦克全通扩散器、1 极点高频阻尼的素数比延迟线，以及 14 路去相关的立体声输出抽头，尾音丰润又毫无金属味，完全不用加载外部混响 VST。</li>
-										<li><strong>延迟 / 回声 (v1.4)：</strong>支持节拍跟随的全立体声时间延迟模块，自带四种性格分明的舞台声型：<strong><code>立体声</code></strong>（真正的左右独立重复）、<strong><code>乒乓</code></strong>（宽阔的左右交替弹跳）、<strong><code>单声道</code></strong>（居中拍回的 slapback 短回声）和 <strong><code>磁带暖声</code></strong>（带模拟滤波的暖重复，轻微磁带饱和）。含一个实时 <strong><code>打拍定速</code></strong> 按钮、平滑无咔哒的 <code>TIME</code> 渐变（<code>10 ms</code> 到 <code>2.00 s</code>）、防失控的 <code>FEEDBACK</code>（<code>0%</code> 到 <code>92%</code>，带低切与软限幅）、<code>TONE (LPF)</code> 高频阻尼（<code>600 Hz</code> 到 <code>16 kHz</code>），以及保持干声恒定的 <code>混合</code> 法则，所以独奏中途打开回声，也绝不会压低你的干声主音音量。</li>
+										<li><strong>空间 / 调制 (LushReverb &amp; Chorus)：</strong>内置立体声合唱，以及全新的 <strong>LushReverb</strong> 调制型 Dattorro / Griesinger（<code>Lexicon-224</code> 血统）8 字形坦克混响 - 带输入 HPF/LPF 调理、4 级 Schroeder 输入扩散、4 组正交 LFO 调制的坦克全通扩散器、1 极点高频阻尼的素数比延迟线，以及 14 路去相关的立体声输出抽头，尾音丰润又毫无金属味，完全不用加载外部混响 VST。</li>
+										<li><strong>延迟 / 回声：</strong>支持节拍跟随的全立体声时间延迟模块，自带四种性格分明的舞台声型：<strong><code>立体声</code></strong>（真正的左右独立重复）、<strong><code>乒乓</code></strong>（宽阔的左右交替弹跳）、<strong><code>单声道</code></strong>（居中拍回的 slapback 短回声）和 <strong><code>磁带暖声</code></strong>（带模拟滤波的暖重复，轻微磁带饱和）。含一个实时 <strong><code>打拍定速</code></strong> 按钮、平滑无咔哒的 <code>TIME</code> 渐变（<code>10 ms</code> 到 <code>2.00 s</code>）、防失控的 <code>FEEDBACK</code>（<code>0%</code> 到 <code>92%</code>，带低切与软限幅）、<code>TONE (LPF)</code> 高频阻尼（<code>600 Hz</code> 到 <code>16 kHz</code>），以及保持干声恒定的 <code>混合</code> 法则，所以独奏中途打开回声，也绝不会压低你的干声主音音量。</li>
 										<li><strong>IEM &amp; Aux 发送：</strong>每条通道条独立的 <code>IEM 微调</code>（相对 FOH 从 <code>关</code> 到 <code>+6.0 dB</code>），外加 <code>AUX 1</code> 和 <code>AUX 2</code> 总线发送旋钮。</li>
-										<li><strong>脉冲响应（箱头 / 房间）+ 6 个内置声学空间 (v1.41)：</strong>直接从 <strong>6 个内置、物理合成的立体声脉冲响应</strong>里挑：全部按你的实际音频采样率用代码原生生成，零外部文件依赖：<code>Studio Wood Room (0.55s)</code>、<code>Warm Studio Chamber (1.05s)</code>、<code>Symphony Concert Hall (2.1s)</code>、<code>Stone Sanctuary (3.0s)</code>、<code>Vintage Studio Plate (1.5s)</code> 和 <code>2x12 Warm Tube Cab</code>。也可以点击 <code>加载 WAV</code>，从磁盘加载任意自定义的 <code>.wav</code> 吉他箱头、旋转喇叭或原声琴体脉冲响应，并用平滑的干湿 <code>混合</code> 控制。</li>
+										<li><strong>脉冲响应（箱头 / 房间）+ 6 个内置声学空间：</strong>直接从 <strong>6 个内置、物理合成的立体声脉冲响应</strong>里挑：全部按你的实际音频采样率用代码原生生成，零外部文件依赖：<code>Studio Wood Room (0.55s)</code>、<code>Warm Studio Chamber (1.05s)</code>、<code>Symphony Concert Hall (2.1s)</code>、<code>Stone Sanctuary (3.0s)</code>、<code>Vintage Studio Plate (1.5s)</code> 和 <code>2x12 Warm Tube Cab</code>。也可以点击 <code>加载 WAV</code>，从磁盘加载任意自定义的 <code>.wav</code> 吉他箱头、旋转喇叭或原声琴体脉冲响应，并用平滑的干湿 <code>混合</code> 控制。</li>
 									</ul>
 
 									<blockquote>
@@ -569,7 +704,7 @@
 						<!-- 7b. PEDALBOARD -->
 							<section id="pedalboard">
 								<div class="container">
-									<h3>7b. 内置 12 块踏板 FX 效果器板，原生 NAM &amp; TONE3000 (v1.811)</h3>
+									<h3>7b. 内置 12 块踏板 FX 效果器板，原生 NAM &amp; TONE3000</h3>
 									<p>想要一条很深的吉他、合成器或人声效果链，又不想把混音台堆乱、把通道条推子挤得对不齐？把 <strong><code>Pedalboard FX Chain (Built-in)</code></strong> 装进任意通道条的 4 个槽位之一（双击该槽位，或点槽位上的 <code>编辑</code>，就能打开那块 Pedaltrain 风格的精品单块板）。</p>
 									<ul>
 										<li><strong>12 个插槽，串联（<code>SER</code>）或并联（<code>PAR</code>）+ 原生 NAM 音箱采集：</strong>把已安装的 <strong>VST3 / AU</strong> 效果与 <strong>12 块内置零延迟的 Native &amp; DYN DSP 踏板</strong>混着编排：<code>NAM: Neural Amp Capture</code>（由 NeuralAmpModelerCore 驱动、直接加载 <code>.nam</code> 音箱/单块模型的原生方案）、<code>Tube Overdrive</code>、<code>6-Stage Phaser</code>、<code>Juno BBD Chorus</code>、<code>Leslie 122 Rotary</code>、<code>Optical Tremolo</code>、<code>Tape Ping-Pong Delay</code>、<code>Lush Hall Reverb</code>、<code>DYN: Noise Gate</code>、<code>DYN: 10-Band Warm/Scoop EQ</code>、<code>DYN: Optical Compressor</code>，以及 <code>DYN: Tube Cab / Space IR</code>（6 个内置空间/箱体 + 自定义 <code>.wav</code> IR）。</li>
@@ -593,7 +728,7 @@
 
 									<blockquote>
 										<span class="use-case-label">真实舞台案例</span><br />
-										<strong>从纽芬兰渔歌到法棍面包：</strong>本书作者为了往几首歌里加点料，弄来一台手风琴。尽管他弹得全城最烂，大家却偏偏喜欢那个声音。这台琴有两组簧片，微微失谐，自带一股“法国咖啡馆”的味道。后来他升级了台更好的，结果只有一组簧片。弹纽芬兰渔歌是挺酷，但就是唤不出法棍的联想。<br /><br />
+										<strong>从纽芬兰渔歌到法棍面包：</strong>应用的一位创作者为了在乐队演出时给几首歌加点料，弄来了一台手风琴。尽管他弹得全城最烂，大家却偏偏喜欢那个声音。这台琴有两组簧片，微微失谐，自带一股“法国咖啡馆”的味道。在观众对他手风琴琴技那份受之有愧的正反馈鼓舞下，他又买了台更好的，结果只有一组簧片。弹纽芬兰渔歌是挺酷，但就是唤不出法棍的联想。<br /><br />
 										于是<strong>Wide Musette 模式登场！</strong>它给单簧片手风琴音色加上恰到好处的颤摇，让你能凑近闻一下，再对贝斯手抛一句：<em>“Peugeot 可不是这么发音的……”</em>
 									</blockquote>
 								</div>
@@ -602,13 +737,13 @@
 						<!-- 7. NOTE RANGE -->
 							<section id="note-range">
 								<div class="container">
-									<h3>9. 音域、键盘分区与底部舞台键盘坞 (v1.89)</h3>
-									<span class="image fit"><img src="note_range_learn.png" alt="音域学习钢琴编辑器" /></span>
+									<h3>9. 音域、键盘分区与底部舞台键盘坞</h3>
+									<span class="image fit"><img src="screenshots/zh/note_range_learn.png" alt="音域学习钢琴编辑器" /><span class="img-caption">Note Range Learn：一次按键即可映射键盘音域与分区。</span></span>
 									<p>点击任意通道条上的 <code>KEY</code> 按钮（或音域读数，例如 <code>C-1 - G9 (Full)</code>），打开非模态的 128 键 <strong>钢琴音域弹窗</strong>：它覆盖 <strong>4 条链路层（1&ndash;4 号插槽）</strong>，琴键按真实原声钢琴的比例绘制。弹窗打开的瞬间，<strong>MIDI 学习自动进入待命</strong>：</p>
 									<ul>
 										<li><strong>在控制器上弹两个键：</strong>你敲下的第一个音，会把下限和上限一起定在这一个键上；再敲第二个音，音域就自动张开，罩住你弹过的最低键到最高键。</li>
 										<li><strong>或者用鼠标拖：</strong>在任意一层的钢琴键盘上按住拖动（或用底部的舞台键盘坞），直接把分区画出来。</li>
-										<li><strong>可最小化的底部舞台键盘坞 (v1.89)：</strong>在控制台底部停着一条完整的 128 键（<code>C-1&ndash;G9</code>）实时 MIDI 监听兼试听键盘：左边带调制区（实时的 <code>弯音</code>、<code>调制轮</code> 和 <code>延音</code> 指示灯），中间是可交互的 <code>L1&ndash;L4</code> 分层音域色带，带拖拽手柄，其 <code>学习</code> / <code>全音域</code> 按钮与音域弹窗双向同步；当 Doo-B Organ 通道条激活了预设键时，还会反向显示 <code>C1&ndash;B1</code> 的 <strong>预设键</strong>。</li>
+										<li><strong>可最小化的底部舞台键盘坞：</strong>在控制台底部停着一条完整的 128 键（<code>C-1&ndash;G9</code>）实时 MIDI 监听兼试听键盘：左边带调制区（实时的 <code>弯音</code>、<code>调制轮</code> 和 <code>延音</code> 指示灯），中间是可交互的 <code>L1&ndash;L4</code> 分层音域色带，带拖拽手柄，其 <code>学习</code> / <code>全音域</code> 按钮与音域弹窗双向同步；当 Doo-B Organ 通道条激活了预设键时，还会反向显示 <code>C1&ndash;B1</code> 的 <strong>预设键</strong>。</li>
 										<li>点击 <strong><code>完成</code></strong> 锁定设置，或点 <strong><code>重置</code></strong> 恢复 <code>C-1</code> 到 <code>G9</code> 的全范围（MIDI 音符 0 到 127）。</li>
 										<li><strong>移调条：</strong>在四个插槽下方，同一个弹窗里还有一条作用于整条通道条的 <code>移调</code> 滑块（-48 到 +48 半音），带 <code>-12 / -1 / 0 / +1 / +12</code> 快捷按钮和实时读数。它与 <code>MIDI effects</code> 对话框里的移调控件是同一个设置，两边永远保持同步。</li>
 									</ul>
@@ -624,7 +759,7 @@
 							<section id="cc-assignments">
 								<div class="container">
 									<h3>10. CC 与 B3 拉杆</h3>
-									<span class="image fit"><img src="cc_assignment_manager.png" alt="CC 映射管理器" /></span>
+									<span class="image right"><img src="screenshots/zh/cc_assignment_manager.png" alt="CC 映射管理器" /><span class="img-caption">CC Assignment Manager：78 套模板覆盖各类踏板、旋钮与推子。</span></span>
 									<p>点击任意通道条上的 <code>CC</code> 按钮（或长按它的 FOH/IEM/静音控件）即可打开<strong>CC 分配管理器</strong>。默认情况下，Fanfare 会刻意过滤掉未映射的 MIDI CC（<strong>CC 1 调制轮</strong>和 <strong>CC 64 延音</strong>除外），免得你在独奏中途不小心蹭到控制器旋钮，把合成器整个跑调。只有 CC 1、CC 64，以及你映射过或设为直通的 CC 才放得进来。</p>
 
 									<div class="table-wrapper">
@@ -645,8 +780,8 @@
 													<td>把硬件推子或按钮直接绑定到这条通道条的 <code>FOH CC</code>、<code>IEM CC</code> 或 <code>静音</code> 开关上，还能覆盖这条通道条的 <code>MIDI Ch</code>（<code>全局</code>、<code>全通道</code>、<code>无（仅已路由）</code> 或 <code>Ch 1..16</code>）。</td>
 												</tr>
 												<tr>
-													<td><strong>VST 窗口的 <code>CC 展开</code> 栏 &amp; <code>直通全部 CC</code> (v1.86)</strong></td>
-													<td>每个被托管的 VST3/AU 插件窗口顶部都有一条纤细的可折叠 <code>CC 展开</code> 栏（默认折叠成 16 px 高）。展开它就能切换 <strong><code>直通全部 CC</code></strong>，让插件临时收到所有进来的 CC（0&ndash;127），供它自带的 MIDI 学习功能使用；也可以点击 <strong><code>CC映射</code></strong>，直接跳进这条通道条的 CC 分配对话框。你关闭插件窗口时，<code>直通全部 CC</code> 会自动关掉，并恢复你的 CC 过滤。<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="VST 窗口的全部 CC 直通栏，与 HALion 7 的学习 CC" /></span></td>
+													<td><strong>VST 窗口的 <code>CC 展开</code> 栏 &amp; <code>直通全部 CC</code></strong></td>
+													<td>每个被托管的 VST3/AU 插件窗口顶部都有一条纤细的可折叠 <code>CC 展开</code> 栏（默认折叠成 16 px 高）。展开它就能切换 <strong><code>直通全部 CC</code></strong>，让插件临时收到所有进来的 CC（0&ndash;127），供它自带的 MIDI 学习功能使用；也可以点击 <strong><code>CC映射</code></strong>，直接跳进这条通道条的 CC 分配对话框。你关闭插件窗口时，<code>直通全部 CC</code> 会自动关掉，并恢复你的 CC 过滤。<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="VST 窗口的全部 CC 直通栏，与 HALion 7 的学习 CC" /><span class="img-caption">Pass All CC：临时放行全部控制器信号，方便插件内部 MIDI Learn。</span></span></td>
 												</tr>
 												<tr>
 													<td><strong><code>快速</code> 学习</strong></td>
@@ -690,7 +825,7 @@
 							<section id="midi-effects">
 								<div class="container">
 									<h3>11. 移调、琶音与和弦/和声</h3>
-									<span class="image fit"><img src="midi_effects_panel.png" alt="MIDI 效果面板" /></span>
+									<span class="image right"><img src="screenshots/zh/midi_effects_panel.png" alt="MIDI 效果面板" /><span class="img-caption">MIDI Effects：移调、琶音器与 Scale Harmony 集成于同一面板。</span></span>
 									<p>在任意通道条上点击 <code>MIDI</code>，即可打开它的实时 MIDI 处理器。这一页上发生的一切，都排在通道条的音域分区滤波<em>之后</em>、你的 VST 插件（或外部 MIDI 输出合成器）<em>之前</em>，由此解锁的舞台捷径多到离谱：</p>
 
 									<div class="table-wrapper">
@@ -715,7 +850,7 @@
 													<td>给你弹出的每个音符最多再叠上、下各 3 个八度。它用引用计数追踪音符，所以当你又弹到八度器已经按着的那个音时，松开其中一个键不会把另一个提前掐死。</td>
 												</tr>
 												<tr>
-													<td><strong>音阶和声 &amp; 和弦触发 (v2.0 Pre)</strong></td>
+													<td><strong>音阶和声 &amp; 和弦触发</strong></td>
 													<td>点击 <strong><code>CHORD MAP...</code></strong>，打开可交互的 4 八度可视化和声 &amp; 和弦触发编辑器。可选 <strong>音阶和声</strong>（在任何调、任何调式内自动铺顺阶的三度/五度/六度/八度）、<strong>自定义和弦触发</strong>（用 <strong>Record from Keyboard</strong> 实时录制、快速填充三和弦/七和弦，或导入第三方 <strong>Ripchord <code>.rpc</code></strong> 预设文件，把任意单键映射到任意多音排列），或直接用内置的舞台预设 <code>AFRICA: PART 1</code>、<code>AFRICA: PART 2</code> 和 <code>PLAY IN C SPLIT</code>。引用计数的声部追踪保证即使触发重叠也绝不出卡键。</td>
 												</tr>
 												<tr>
@@ -750,13 +885,13 @@
 						<!-- 10. SAMPLER -->
 							<section id="sampler">
 								<div class="container">
-									<h3>12. 8 垫单次与循环采样器 (更新至 v1.89)</h3>
-									<span class="image fit"><img src="sampler_splice_editor.png" alt="8 垫采样器与波形剪切编辑器" /></span>
+									<h3>12. 8 垫单次与循环采样器 (更新至)</h3>
+									<span class="image left"><img src="screenshots/zh/sampler_splice_editor.png" alt="8 垫采样器与波形剪切编辑器" /><span class="img-caption">Splice Editor：切分采样并将片段映射到 8 个打击垫。</span></span>
 									<p>每条通道条都内置一个 <strong>8 垫采样播放器</strong>（点击通道条上的 <code>采样</code>）。想触发一声音效或一段鼓 break，你根本不用去加载一个 900 MB 的 Kontakt 实例：</p>
 									<ul>
-										<li><strong>把音频拖到打击垫上，甚至直接拖到舞台键盘上 (v1.89)：</strong>把 <code>.wav</code>、<code>.aif</code>、<code>.aiff</code>、<code>.flac</code>、<code>.ogg</code> 或 <code>.mp3</code> 文件丢到 1&ndash;8 号打击垫；或者把一个垫上的角标（<code>P1&ndash;P8</code>）- 或从资源管理器/Finder 直接拖一个外部音频文件 - 放到底部 <strong>舞台键盘坞</strong> 的任意琴键上，当场定好它的触发键和根音（放下时按住 <strong><code>Shift</code></strong> 可扩展这个垫的键位范围）。</li>
-										<li><strong>长在琴键上的可拖拽垫手柄 (v1.89)：</strong>每个已映射的采样垫都会在舞台键盘上直接显示一枚 <code>P1&ndash;P8</code> 标识，带着醒目的<strong>左右缩放手柄</strong>（拉宽或收窄它的键位范围）和一个<strong>中间拖拽体</strong>（不用离开键盘视图，就能把垫挪到别的键上）。激活中的采样垫会自动绕过所分配琴键上分区层的音符闸门。</li>
-										<li><strong>清爽的键位映射控件 (v1.89)：</strong>每个垫都有自己的 <code>音量</code> 旋钮、可绑定的垫音量 MIDI CC、<code>单次 / 循环</code> 模式开关、<code>音高</code> 偏移（&plusmn;24 半音）、<code>根音</code>、可编辑的 <code>LOW</code> &ndash; <code>HIGH</code> 音符框，以及一键 <code>全音域</code> 复位按钮（与舞台键盘实时同步）。</li>
+										<li><strong>把音频拖到打击垫上，甚至直接拖到舞台键盘上：</strong>把 <code>.wav</code>、<code>.aif</code>、<code>.aiff</code>、<code>.flac</code>、<code>.ogg</code> 或 <code>.mp3</code> 文件丢到 1&ndash;8 号打击垫；或者把一个垫上的角标（<code>P1&ndash;P8</code>）- 或从资源管理器/Finder 直接拖一个外部音频文件 - 放到底部 <strong>舞台键盘坞</strong> 的任意琴键上，当场定好它的触发键和根音（放下时按住 <strong><code>Shift</code></strong> 可扩展这个垫的键位范围）。</li>
+										<li><strong>长在琴键上的可拖拽垫手柄：</strong>每个已映射的采样垫都会在舞台键盘上直接显示一枚 <code>P1&ndash;P8</code> 标识，带着醒目的<strong>左右缩放手柄</strong>（拉宽或收窄它的键位范围）和一个<strong>中间拖拽体</strong>（不用离开键盘视图，就能把垫挪到别的键上）。激活中的采样垫会自动绕过所分配琴键上分区层的音符闸门。</li>
+										<li><strong>清爽的键位映射控件：</strong>每个垫都有自己的 <code>音量</code> 旋钮、可绑定的垫音量 MIDI CC、<code>单次 / 循环</code> 模式开关、<code>音高</code> 偏移（&plusmn;24 半音）、<code>根音</code>、可编辑的 <code>LOW</code> &ndash; <code>HIGH</code> 音符框，以及一键 <code>全音域</code> 复位按钮（与舞台键盘实时同步）。</li>
 										<li><strong>一键 MIDI 学习（<code>L</code>）：</strong>点击任意垫上的 <code>L</code>，再在控制器上弹一个键，就把这个采样指派给那一个键（弹下两个键，则让它沿键位范围跨键变调铺开）。</li>
 										<li><strong>波形剪切编辑器（底部）：</strong>点击任意垫所在行，查看它的音频波形，拖动首/尾手柄，剪掉采样开头或结尾的死空气。</li>
 									</ul>
@@ -772,16 +907,17 @@
 						<!-- 12B. BLEEP-216 SYNTH -->
 							<section id="bleep-synth">
 								<div class="container">
-									<h3>12b. BLEEP-216 模拟 + 波表合成器 (v1.7)</h3>
-									<span class="image fit"><img src="bleep_216_synth.jpg" alt="BLEEP-216 16 复音模拟与波表合成器，含 96 个预设" /></span>
+									<h3>12b. Hairspray (BLEEP-216) 模拟 + 波表合成器</h3>
+									<span class="image fit"><img src="screenshots/zh/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 16 复音模拟与波表合成器，含 96 个预设" /><span class="img-caption">Hairspray：模拟振荡器加波表引擎，内置 96 个即插即用舞台音色。</span></span>
 									<p>Fanfare 的每条通道条都内置一台零依赖的 16 复音模拟 + 波表合成器：<strong>BLEEP-216</strong>。点击任意通道条上的 <strong><code>合成</code></strong> 按钮（或打开通道条的 <strong><code>...</code></strong> 菜单 &rarr; <strong><code>BLEEP-216 synth...</code></strong>），即可打开完整的合成器控制台。由于 BLEEP-216 原生跑在实时音频引擎内部，不依赖任何第三方 DLL，它即点即载，从不会在舞台上被许可证检查背刺，而且完整的音色状态就存在你的歌曲（<code>.json</code>）、场景和通道条（<code>.orstrip</code>）文件里：</p>
 									<ul>
-										<li><strong>双 PolyBLEP DCO + 20 库 64 帧波表引擎 (v1.7)：</strong><code>OSC 1</code> 和 <code>OSC 2</code> 既提供经典的带限模拟波形（<code>SAW</code>、<code>PUL</code>、<code>TRI</code>、<code>S+P</code>），也提供 <strong>20 个带 mipmap 的 64 帧波表库</strong>（<code>CHOIR</code>、<code>GLASS</code>、<code>VSAIR</code>、<code>SHIMR</code>、<code>CELST</code>、<code>TINE</code>、<code>DX EP</code>、<code>CLAV</code>、<code>BELL</code>、<code>STEEL</code>、<code>FMCLG</code>、<code>SYNC</code>、<code>FOLD</code>、<code>RESO</code>、<code>SUPER</code>、<code>SUBGR</code>、<code>ORGAN</code>、<code>REED</code>、<code>FLUTE</code>、<code>BRASS</code>），每库 7 层奈奎斯特安全的 mip 层级。选中波表后，<code>PWM / SHAPE</code> 滑块可在 <code>MAN</code>、<code>LFO</code>、<code>速率</code> 或 <code>ENV</code>（滤波/放大器包络）的驱动下，于全部 64 个变形帧上平滑扫动；再配上振荡器 2 的半音偏移（<code>&plusmn;24 st</code>）、精细失谐（<code>&plusmn;50 ct</code>）、副振荡器（<code>-1SQ</code>、<code>-2SQ</code>、<code>-2PL</code>）以及噪声。</li>
+										<li><strong>双 PolyBLEP DCO + 20 库 64 帧波表引擎：</strong><code>OSC 1</code> 和 <code>OSC 2</code> 既提供经典的带限模拟波形（<code>SAW</code>、<code>PUL</code>、<code>TRI</code>、<code>S+P</code>），也提供 <strong>20 个带 mipmap 的 64 帧波表库</strong>（<code>CHOIR</code>、<code>GLASS</code>、<code>VSAIR</code>、<code>SHIMR</code>、<code>CELST</code>、<code>TINE</code>、<code>DX EP</code>、<code>CLAV</code>、<code>BELL</code>、<code>STEEL</code>、<code>FMCLG</code>、<code>SYNC</code>、<code>FOLD</code>、<code>RESO</code>、<code>SUPER</code>、<code>SUBGR</code>、<code>ORGAN</code>、<code>REED</code>、<code>FLUTE</code>、<code>BRASS</code>），每库 7 层奈奎斯特安全的 mip 层级。选中波表后，<code>PWM / SHAPE</code> 滑块可在 <code>MAN</code>、<code>LFO</code>、<code>速率</code> 或 <code>ENV</code>（滤波/放大器包络）的驱动下，于全部 64 个变形帧上平滑扫动；再配上振荡器 2 的半音偏移（<code>&plusmn;24 st</code>）、精细失谐（<code>&plusmn;50 ct</code>）、副振荡器（<code>-1SQ</code>、<code>-2SQ</code>、<code>-2PL</code>）以及噪声。</li>
 										<li><strong>Juno 式高通滤波 &amp; 12/24 dB Cytomic SVF 滤波：</strong>前置的 <code>HPF</code> 滑块用来切掉铺垫里的浑浊低频、或给贝斯的冲击力再加一把劲；信号随后送进零延迟反馈的谐振低通滤波（<code>VCF</code>），可在温暖的 <code>12 dB</code> 与陡峭的 <code>24 dB</code> 斜率之间切换，支持正向/反向包络极性（<code>+</code> / <code>-</code>）、独立的滤波 ADSR（<code>FENV</code>）或共享的放大器 ADSR（<code>AENV</code>）、键盘跟踪（<code>KYBD</code>）和力度灵敏度（<code>VEL</code>）。</li>
 										<li><strong>声部分配、滑音、齐奏叠加 &amp; 模拟漂移：</strong>在 16 复音 <code>POLY</code>、重触发 <code>单声道</code> 和单触发 <code>LEG</code>（连奏）模式之间切换；启用 <code>PORTAMENTO</code>（<code>关</code>、<code>I</code> 恒定速率、<code>II</code> 仅连奏时滑音），以及最多 <strong>6 复音立体声齐奏叠加</strong>（<code>关</code>、<code>2</code>、<code>4</code>、<code>6</code>），可调 <code>DETUNE</code> 失谐与立体声 <code>WIDTH</code> 宽度，外加每个声部独立的模拟元件漂移 <code>DRIFT</code>。</li>
 										<li><strong>BBD 合唱、立体声延迟 &amp; LushReverb 混响罐：</strong>经典的斗链式 <strong>合唱</strong>（<code>关</code>、<code>I</code>、<code>II</code>、<code>I+II</code>，外加可自定义的 <code>CUST</code>）、跟速省心的立体声 <strong>延迟</strong>（<code>TIME</code>、<code>反馈</code>、<code>阻尼</code>、<code>混合</code>），以及 3 模式的 <strong>LushReverb</strong> 8 字形混响罐（<code>房间</code>、<code>大厅</code>、<code>板式</code>）。</li>
 										<li><strong>96 个内置舞台预设 + 用户预设库（<code>synth-presets/</code>）：</strong>出厂自带 <strong>96 个可直接上舞台的预设</strong>，分属 8 大类 - 包括 <strong>波表 &amp; 混合</strong>（<em>PPG 冰浪扫频</em>、<em>西海岸橡皮低音</em>、<em>硬同步独奏</em>、<em>击弦琴放克</em>、<em>甘美兰拨弦</em>、<em>FM 前卫铃音主音</em>、<em>酸性共振峰</em>、<em>空心单簧管主音</em>、<em>拉杆 &amp; 弦乐</em>、<em>超级锯齿颂歌</em>、<em>超低颗粒单音</em>）、<strong>80 年代标志音色</strong>、<strong>90 年代经典</strong>、<strong>Juno 传承</strong>、<strong>铺垫 &amp; 弦乐</strong>、<strong>主音 &amp; 独奏</strong>、<strong>贝斯</strong>，以及 <strong>琶音、键盘 &amp; 拨弦</strong>。点击 <strong><code>对比</code></strong> 把你调的音色与原始预设 A/B 对照，点击 <strong><code>保存</code></strong> 把你的 <code>.json</code> 预设写进 <code>synth-presets/</code>，或点 <strong><code>Keys</code></strong> 弹出内置的双八度屏幕键盘 + 音高/调制条。</li>
 										<li><strong>右键 MIDI 学习 &amp; 精确输入：</strong>拖动任何滑块或旋钮时按住 <code>Shift</code> 即可获得 <strong><code>微调 10x</code></strong> 精度；或右键任意参数，直接键入精确数值，或当场绑定一个实体 MIDI CC 控制器。</li>
+																			<li><strong> 全新设计 (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> 采用与 Quadra 相同的拉丝金属紧凑界面和旋钮推子，新增双振荡器独立声像、双包络曲线、带刻度 ADSR 推子、动态脉动 LFO 以及带 <strong><code>RTA POST</code> 频谱的 3 段 EQ</strong>。</li>
 									</ul>
 
 									<blockquote>
@@ -794,14 +930,15 @@
 						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
 							<section id="coplan-dx">
 								<div class="container">
-									<h3>12c. CoplanDX 内置 6/4 算子 FM 合成器与 1984 键盘 Rig (v1.60)</h3>
-									<span class="image fit"><img src="coplandx_fm_synth.jpg" alt="CoplanDX 16 复音 FM 合成器，含 5 种硬件模式、558 个复古预设与算法路由" /></span>
-									<p>与 <strong>BLEEP-216</strong> 并列，Fanfare v1.60 的每条通道条链槽都内置 <strong>CoplanDX</strong>（点击通道条上的 <strong><code>DX</code></strong>，或从 <code>1</code>、<code>2</code>、<code>3</code> 三个链槽任选其一选入 <strong><code>CoplanDX (Built-in)</code></strong>）。<strong>BLEEP-216</strong> 与 <strong>CoplanDX</strong> 合体，等于在可执行文件里直接给你一套马力全开的原生零 VST <strong>1984 键盘 Rig</strong>（Juno-106 + DX7/TX81Z/DX100）：</p>
+									<h3>12c. Poloshirt FM (CoplanDX) 内置 6/4 算子 FM 合成器与 1984 键盘 Rig</h3>
+									<span class="image fit"><img src="screenshots/zh/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 16 复音 FM 合成器，含 5 种硬件模式、558 个复古预设与算法路由" /><span class="img-caption">Poloshirt FM：32 复音 FM 合成器，含 5 种硬件模式与 558 个经典音色。</span></span>
+									<p>与 <strong>BLEEP-216</strong> 并列， Fanfare 的每条通道条链槽都内置 <strong>CoplanDX</strong>（点击通道条上的 <strong><code>DX</code></strong>，或从 <code>1</code>、<code>2</code>、<code>3</code> 三个链槽任选其一选入 <strong><code>CoplanDX (Built-in)</code></strong>）。<strong>BLEEP-216</strong> 与 <strong>CoplanDX</strong> 合体，等于在可执行文件里直接给你一套马力全开的原生零 VST <strong>1984 键盘 Rig</strong>（Juno-106 + DX7/TX81Z/DX100）：</p>
 									<ul>
 										<li><strong>五种可切换的 Yamaha FM 硬件拓扑：</strong>即席切换 <strong><code>DX7 (6 OP)</code></strong>（经典 6 算子、32 算法的相位调制，跑 Google 的 <code>msfa</code> 内核）、<strong><code>DX21 / DX100 (4 OP)</code></strong>（4 算子、8 算法）、<strong><code>TX81Z (4 OP)</code></strong>（13 算法 + 每算子 8 种多波形 <code>W1</code>&ndash;<code>W8</code>），以及 <strong><code>DUAL 2x4 OP</code></strong> 与 <strong><code>DUAL 2x6 OP</code></strong> 双引擎叠层模式。</li>
 										<li><strong>558 个分门别类的复古出厂预设 + 溯源标签：</strong>出厂自带 <strong>558 条原汁原味的出厂音色</strong>，取自原版 <strong>DX7</strong>（<code>ROM1A</code>&ndash;<code>ROM4B</code>）、<strong>DX100</strong> 与 <strong>TX81Z</strong> 的 ROM 音色组，按 11 个音乐类别编排（<em>钢琴与键盘</em>、<em>风琴</em>、<em>钟琴与槌击</em>、<em>弦乐与铺垫</em>、<em>铜管与木管</em>、<em>合成主音</em>、<em>贝斯</em>、<em>吉他与拨弦</em>、<em>人声与合唱</em>、<em>鼓与打击乐</em>、<em>音效与氛围</em>）。每个预设都挂着硬件溯源徽章（<code>[DX7]</code>、<code>[DX100]</code>、<code>[TX81Z]</code>），加载时自动按类别配好 BBD 合唱、立体声延迟与 LushReverb 参数。</li>
 										<li><strong>完整算子卡片、算法图、全局 LFO/PEG &amp; SysEx 导入：</strong>编辑 <code>OP1</code>&ndash;<code>OP6</code> 的包络速率（<code>R1</code>&ndash;<code>R4</code>）与电平（<code>L1</code>&ndash;<code>L4</code>）、输出电平（<code>OL</code>）、粗调/细调/失谐、固定频率模式（<code>Fix</code>）与 TX81Z 波形（<code>W1</code>&ndash;<code>W8</code>）；在算法 <code>1</code>&ndash;<code>32</code> 间逐级浏览，载波/调制路由图实时可视化；微调全局反馈（<code>FB</code>）、LFO 与音高包络（<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>）；点 <strong><code>Syx</code></strong> 导入任意复古 32 音色 <code>.syx</code> 卡带转储，或点 <strong><code>保存</code></strong> 把自定义 <code>.json</code> 预设写进 <code>fm-presets/</code>。</li>
 										<li><strong>4 插槽多合成器链叠加 &amp; 11 条混合“1984 Rig”通道条（<code>strips/</code>）：</strong>每条通道条有 4 个乐器链槽（<code>1</code>、<code>2</code>、<code>3</code>、<code>4</code>），各自独立的音域、电平与静音。你可以把 <strong>CoplanDX</strong> 放在 1 槽、<strong>BLEEP-216</strong> 放在 2 槽叠在同一条上；或打开左侧<strong>通道条</strong>侧栏，加载内置的 <strong>11 条双引擎 <code>.orstrip</code> 组合</strong>（<em>01 FM 钟音与长笛 Pad</em>、<em>02 FM 马林巴与梦境 Pad</em>、<em>03 太空颤音与微光 Pad</em>、<em>04 钟琴与恩雅式风铃</em>、<em>05 明亮钢片琴与 Juno 暖声</em>、<em>06 管钟与教堂</em>、<em>07 金属木琴与 PWM 空气感</em>、<em>08 颤音琴与双峰</em>、<em>09 木琴与空洞 Pad</em>、<em>10 太空风铃与怀旧长笛</em>，以及 <em>flute+fmxylo</em>）。</li>
+																			<li><strong>Poloshirt FM (原 CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> 新增 <strong>8 个现场宏控制</strong>、可视化算子条、可拖拽包络、可点击算法图，并全面支持全部 4 个通道槽位 (<code>1</code>–<code>4</code>)。</li>
 									</ul>
 
 									<blockquote>
@@ -815,14 +952,14 @@
 						<!-- 12D. FANFARE B3 ORGAN -->
 							<section id="b3-organ">
 								<div class="container">
-									<h3>12d. Fanfare B3 风琴：内置 91 音轮风琴与双 Leslie 122 / 147 / 760 (v1.86)</h3>
+									<h3>12d. Fanfare B3 风琴：内置 91 音轮风琴与双 Leslie 122 / 147 / 760</h3>
 									<p>每个通道条链槽都能加载 <strong>Fanfare B3 Organ</strong>（在任意链槽选 <strong><code>Fanfare B3 Organ (Built-in)</code></strong>，或从通道条的 <strong><code>...</code></strong> 菜单打开）。它装在一台照片级逼真的<strong>胡桃木纹与拉丝铜控制面板机身</strong>里，把从音轮到房间的完整信号链如实还原，全程零外部插件：</p>
 									<ul>
 										<li><strong>91 音轮发生器 &amp; 和声打击：</strong>地道的同步齿轮比与磁极片感抗波形、12 槽主轴微抖动、9 汇流条钯金触点错时键噪、发生器腔体串音（<code>LEAK</code>），以及经典的单次触发、扫描器后级和声打击（<code>Perc ON</code>、<code>柔和</code>、<code>快衰减</code>、<code>第三谐波</code>，且自动消除 <code>1'</code> 音）。</li>
 										<li><strong>LC 扫描颤音 / 合唱：</strong>带电感磁芯饱和的 8 级色散全通梯阵（<code>关</code>、<code>V1</code>&ndash;<code>V3</code>、<code>C1</code>&ndash;<code>C3</code>），可用复选框或旋转扫描拨盘控制，外加 <strong><code>V/C 颤动</code></strong> 深度滑条（出厂预设 <strong><code>vibe coda</code></strong> <code>888046666</code> 默认落在 <strong><code>C1</code></strong>、颤动深度 <code>0.22</code>）。</li>
-										<li><strong>AO-28 电子管前级 &amp; 音量踏板表情：</strong>4 倍过采样的非对称三极管 + 6550 推挽 + 变压器磁芯饱和，带信号门控的 120 Hz B+ 纹波；<code>驱动</code>、<code>音色   </code>、<code>CLICK</code>、<code>LEAK</code>、<code>VOLUME</code> 与 <code>音量踏板</code>（CC 11）出厂一律校准在 12 点钟位置。</li>
-										<li><strong>双异步 Leslie 122 / 147 / 760 开/闭箱体 (v1.86)：</strong>由一枚大黑 <strong><code>慢速 / 快速</code></strong> 摇杆开关加一支独立的 <strong><code>刹车</code></strong> 蝙蝠拨杆控制（调制轮 CC 1 和可选的 <code>CC64</code> 延音开关同样能驱动它）。三种旋转音箱模型任选 - <strong><code>122</code></strong>（温暖的 6550 电子管泛音与醇厚桦木腔）、<strong><code>147</code></strong>（有冲击力的摇滚/福音号头咆哮，默认）、<strong><code>760</code></strong>（快爬坡的晶体管舞台投射腔）- 并可在 <strong><code>封闭</code></strong>（双模式内部木质驻波腔共振与百叶反射）和 <strong><code>打开</code></strong>（后腔透气、背波梳状滤波、更宽扩散与木质房间耦合）之间切换，另有 <strong><code>展开</code></strong>、<strong><code>WARMTH</code></strong>、<strong><code>合唱</code></strong> 与 <strong><code>房间</code></strong>。</li>
-										<li><strong>可选的反向注册键（<code>预设键</code> + <code>设定</code>，v1.86）：</strong>默认关闭，73/88 键演奏者永远不会误碰。在 B3 面板顶部启用 <strong><code>预设键</code></strong> 后，最低八度（<code>C1&ndash;B1</code>，MIDI 24&ndash;35）就变成经典的 Hammond 反向配色自锁注册键（<code>C1</code> = 取消，<code>C#1&ndash;A#1</code> = 10 组可编程拉杆注册，<code>B1</code> = 恢复实时拉杆）。编程方法：点 <strong><code>设定</code></strong> 再按 MIDI 键盘上的注册键，或<strong>右键 / Shift+单击</strong>屏幕键盘上的反向键。12 个注册槽位全部直接存进每个 B3 预设。</li>
+										<li><strong>AO-28 电子管前级 &amp; 音量踏板表情：</strong>4 倍过采样的非对称三极管 + 6550 推挽 + 变压器磁芯饱和，带信号门控的 120 Hz B+ 纹波；<code>驱动</code>、<code>音色 </code>、<code>CLICK</code>、<code>LEAK</code>、<code>VOLUME</code> 与 <code>音量踏板</code>（CC 11）出厂一律校准在 12 点钟位置。</li>
+										<li><strong>双异步 Leslie 122 / 147 / 760 开/闭箱体：</strong>由一枚大黑 <strong><code>慢速 / 快速</code></strong> 摇杆开关加一支独立的 <strong><code>刹车</code></strong> 蝙蝠拨杆控制（调制轮 CC 1 和可选的 <code>CC64</code> 延音开关同样能驱动它）。三种旋转音箱模型任选 - <strong><code>122</code></strong>（温暖的 6550 电子管泛音与醇厚桦木腔）、<strong><code>147</code></strong>（有冲击力的摇滚/福音号头咆哮，默认）、<strong><code>760</code></strong>（快爬坡的晶体管舞台投射腔）- 并可在 <strong><code>封闭</code></strong>（双模式内部木质驻波腔共振与百叶反射）和 <strong><code>打开</code></strong>（后腔透气、背波梳状滤波、更宽扩散与木质房间耦合）之间切换，另有 <strong><code>展开</code></strong>、<strong><code>WARMTH</code></strong>、<strong><code>合唱</code></strong> 与 <strong><code>房间</code></strong>。</li>
+										<li><strong>可选的反向注册键（<code>预设键</code> + <code>设定</code>）：</strong>默认关闭，73/88 键演奏者永远不会误碰。在 B3 面板顶部启用 <strong><code>预设键</code></strong> 后，最低八度（<code>C1&ndash;B1</code>，MIDI 24&ndash;35）就变成经典的 Hammond 反向配色自锁注册键（<code>C1</code> = 取消，<code>C#1&ndash;A#1</code> = 10 组可编程拉杆注册，<code>B1</code> = 恢复实时拉杆）。编程方法：点 <strong><code>设定</code></strong> 再按 MIDI 键盘上的注册键，或<strong>右键 / Shift+单击</strong>屏幕键盘上的反向键。12 个注册槽位全部直接存进每个 B3 预设。</li>
 										<li><strong>机载录音室效果、重新调校的音色曲线 &amp; 外部 VST3 插入：</strong>内置 10 段录音室音色曲线、<code>Studio Wood Room</code> 卷积 IR、6 个效果旋钮（<code>EQ LOW</code>、<code>EQ MID</code>、<code>EQ HIGH</code>、<code>COMP</code>、<code>混响</code>，以及 301 ms 乒乓 <code>DELAY</code>），外加可选的 <code>SAT VST</code>（Leslie 之前）与 <code>LESLIE VST</code>（替换原生 Leslie 并自动转发调制轮）插入槽。</li>
 										<li><strong>硬件拉杆 CC 学习 &amp; <code>+12</code> 八度：</strong>点 <code>CC</code> 预设下拉框，选 <code>Auto (CK88+All)</code>、<code>CK88</code>、<code>Faders</code>、<code>Sound</code>、<code>Classic</code>，或 <strong><code>+ 学习 / 编辑拉杆映射...</code></strong>，即可保存命名的硬件拉杆映射，可选 <code>反转CC</code> 反向。还带 <code>+12</code> 升八度开关，以及可开关的 61 键瀑布式键盘（<code>KEYS</code>，默认关闭）。</li>
 									</ul>
@@ -832,15 +969,15 @@
 						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
 							<section id="hotelbar-ep">
 								<div class="container">
-									<h3>12e. HotelBar 电钢琴：Room 73 Rhodes 与 Room 200A Wurlitzer (v1.8)</h3>
-									<span class="image fit"><img src="hotelbar_ep.jpg" alt="HotelBar 电钢琴 - Room 73 Rhodes 与 Room 200A Wurlitzer" /></span>
+									<h3>12e. HotelBar 电钢琴：Room 73 Rhodes 与 Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/zh/hotelbar_ep.jpg" alt="HotelBar 电钢琴 - Room 73 Rhodes 与 Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP：Room 73 Rhodes 与 Room 200A Wurlitzer 电钢音色。</span></span>
 									<p>每条通道条的链式槽位都能加载 <strong>HotelBar 电钢琴</strong>（在任意通道条槽位选 <strong><code>HotelBar E-Piano (Built-in)</code></strong>，或从通道条的 <strong><code>...</code></strong> 菜单打开）。v1.8 里它被彻底翻新：两台纯物理建模的复古电钢琴，外加整套踏板/音箱效果，全程零外部插件：</p>
 									<ul>
 										<li><strong>Room 73（Fender Rhodes 物理建模）：</strong>对一端固支、一端自由且相位对齐的琴叉及其耦合音梁做建模，再经 <strong>2 倍过采样的 3D 磁偶极子 Faraday 拾音器</strong>拾音。轻弹时基音温暖澄澈如铃；发力砸键，琴叉会猛地掠过拾音器磁极，迸出地道的谐波嘶吼，配上天然的击叉衰减、木质键盘床的闷响、高音区玻璃质感的叮铃，以及软氯丁橡胶锤头的柔起音。</li>
 										<li><strong>Room 200A（Wurlitzer 200A 物理建模）：</strong>建模奇次谐波丰富的静电簧片与梳状拾音板：由力度门控的簧片嘶吼、G4 之上因簧片刚度而自然变甜的高音、干脆利落的止音释放，以及双 4&quot;&times;8&quot; 内置扬声器的调音。</li>
 										<li><strong>14 个带裙边的控制台旋钮 + 内置复古效果：</strong>
 											<ul>
-												<li><em>第 1 排（音色与手感）：</em><strong><code>音量</code></strong>、<strong><code>音色   </code></strong>、<strong><code>BARK</code></strong>（拾音器距离 / 簧片咬合感）、<strong><code>驱动</code></strong>（2 倍过采样的非对称电子管/功放破音：轻弹依旧干净，重击与和弦才炸开）、<strong><code>DECAY</code></strong>、<strong><code>VEL CURVE</code></strong>、<strong><code>WIDTH</code></strong>（键盘立体声像位 + 现场可调的 M/S 舞台宽度，从单声道一路拉到超宽立体声）。</li>
+												<li><em>第 1 排（音色与手感）：</em><strong><code>音量</code></strong>、<strong><code>音色 </code></strong>、<strong><code>BARK</code></strong>（拾音器距离 / 簧片咬合感）、<strong><code>驱动</code></strong>（2 倍过采样的非对称电子管/功放破音：轻弹依旧干净，重击与和弦才炸开）、<strong><code>DECAY</code></strong>、<strong><code>VEL CURVE</code></strong>、<strong><code>WIDTH</code></strong>（键盘立体声像位 + 现场可调的 M/S 舞台宽度，从单声道一路拉到超宽立体声）。</li>
 												<li><em>第 2 排（复古效果）：</em><strong><code>TREM RATE</code></strong> 与 <strong><code>TREM DEPTH</code></strong>（光电立体声自动摆像颤音，两台琴都有）、<strong><code>PHASER</code></strong>（6 级立体声正交模拟移相器）、<strong><code>合唱</code></strong>（顺滑连续的 Juno 式 BBD 合唱）、<strong><code>LESLIE</code></strong>（完整双旋转 Leslie 122 音箱：<code>0%</code> 关、<code>1&ndash;49%</code> 慢速 Chorale、<code>50&ndash;100%</code> 快速）、<strong><code>DELAY</code></strong>（磁带阻尼感的温暖立体声乒乓延迟）、<strong><code>房间</code></strong>（LushReverb 录音室房间）。</li>
 											</ul>
 										</li>
@@ -852,7 +989,7 @@
 						<!-- 12f. QUADRA WORKSTATION -->
 							<section id="quadra">
 								<div class="container">
-									<h3>12f. Quadra：4 部多音色 SF2 / SFZ 工作站 (v2.0)</h3>
+									<h3>12f. Quadra：4 部多音色 SF2 / SFZ 工作站</h3>
 									<p><strong>Quadra</strong> 是 Fanfare 内置的 4 部多音色 SF2 / SFZ 硬件风工作站，灵感来自 Roland JV/XV、Yamaha MOTIF 这类经典演出机架。点击专属的 <strong><code>QUADRA</code></strong> 通道条按钮（或在任意通道条的 <code>...</code> 菜单里打开 <code>Quadra Workstation...</code>），就能搭 4 层叠加、键盘分区、力度切换的铜管/弦乐/钢琴组合，全程不用加载任何第三方 VST。</p>
 									<ul>
 										<li><strong>双模式舞台界面（<code>Performance View</code> &amp; <code>Edit View</code>）：</strong>
@@ -873,7 +1010,7 @@
 							<section id="break-music">
 								<div class="container">
 									<h3>13. DJ 台（Break DJ 通道条）：双盘碎拍、自动电平与 Auto-DJ</h3>
-									<span class="image fit"><img src="break_music_player.png" alt="中场休息音乐双盘 DJ 播放器" /></span>
+									<span class="image fit"><img src="screenshots/zh/break_music_player.png" alt="中场休息音乐双盘 DJ 播放器" /><span class="img-caption">Break Music：双卡座中场音乐、过场音效与氛围铺底播放器。</span></span>
 									<p>你的碎拍通道条直通 Fanfare 的 <strong>DJ 台</strong>（双盘碎拍与伴奏乐播放器）。点击通道条上的 <code>MP3</code>（或在平板 HUD 上切到 <code>BREAK / DJ</code> 标签）即可打开。每首曲目（<code>MP3</code>、<code>WAV</code>、<code>AIFF</code>、<code>FLAC</code>、<code>OGG</code>）在加载时整首解码进 RAM，现场播放期间绝不碰硬盘，也不依赖舞台上的任何编解码器：</p>
 									<ul>
 										<li><strong>广播级自动电平器（<code>电平: ON</code>）+ 实时增益衰减表 &amp; <code>增益</code> 推子：</strong>右侧总线栏自带一条专属的立体声广播级曲目电平器（<code>电平: ON</code> / <code>电平: OFF</code>），正下方是一块实时琥珀/红色增益衰减表，外加总线输出 <code>增益</code> 推子（<code>0.00</code> 到 <code>1.50</code>）。安静的 1970 年代黑胶转录会被轻轻抬起，砖墙限流的现代流行混音则被自动驯服，一整晚碎拍音量都稳稳当当，完全不用碰调音台。</li>
@@ -915,8 +1052,8 @@
 						<!-- 13. SCENES -->
 							<section id="scenes">
 								<div class="container">
-									<h3>15. 快照栏（即时零延迟混音与路由调用，v1.73）</h3>
-									<span class="image fit" style="max-width: 406px; margin: 1.5em auto;"><img src="snapshots_rail.png" width="406" height="514" alt="最右侧的快照栏，紧邻主 FOH/IEM 表、IEM 节拍轨与急停按钮" /></span>
+									<h3>15. 快照栏（即时零延迟混音与路由调用）</h3>
+									<span class="image right"><img src="screenshots/zh/snapshots_rail.png" alt="最右侧的快照栏，紧邻主 FOH/IEM 表、IEM 节拍轨与急停按钮" /><span class="img-caption">Snapshots Rail：一键瞬时召回静音/独奏混音与路由快照。</span></span>
 									<p>钉在控制台<strong>最右侧边缘</strong>的，是一条固定不动、可折叠的 <strong>快照栏</strong>（<code>快照</code>，宽 84&nbsp;px，也可用 <code>&gt;</code> / <code>&lt;</code> 收成一条 22&nbsp;px 的小标签）。它与常驻的顶部歌单栏完全解耦。有了快照，你可以在开场时一次性加载好全部 VST，然后在曲中即刻换音色，全程不用重载任何插件或采样：</p>
 									<ul>
 										<li>通道条的静音 / 取消静音状态（以及开启 <code>STAGE COMPACT</code> 时的自动折叠状态）</li>
@@ -940,9 +1077,9 @@
 									<h3>16. 舞台队列与预加载</h3>
 									<p>顶部歌曲行与<strong>歌单</strong>侧栏显示的是同一个演出顺序。用 <code>+ 歌曲</code> 添加，把歌曲拖进侧栏，在侧栏里重新排序。点顶部行里的某首歌，即可跳到歌单中对应的那次出现。</p>
 									<ul>
-									    <li><strong>Next：</strong>箭头、Spacebar、下一首胶囊与平板遥控，走的都是同一个下一首条目。绿色表示歌曲已就绪。缺失的歌曲会留在列表里，方便你另选条目。走到末尾，Next 就停。</li>
-									    <li><strong>歌曲快捷块：</strong>十个编号方块是给点歌和常备曲目预留的直达歌曲。歌单负责排演出顺序，它们各自保持自己的绑定不变。旧的队列映射可以在歌单打开对话框里导入为歌单。</li>
-									    <li><strong>保存与重开：</strong>保存歌单即可复用它的顺序。重启后，Fanfare 会分别记住当前激活的歌单和你演到的位置。</li>
+									 <li><strong>Next：</strong>箭头、Spacebar、下一首胶囊与平板遥控，走的都是同一个下一首条目。绿色表示歌曲已就绪。缺失的歌曲会留在列表里，方便你另选条目。走到末尾，Next 就停。</li>
+									 <li><strong>歌曲快捷块：</strong>十个编号方块是给点歌和常备曲目预留的直达歌曲。歌单负责排演出顺序，它们各自保持自己的绑定不变。旧的队列映射可以在歌单打开对话框里导入为歌单。</li>
+									 <li><strong>保存与重开：</strong>保存歌单即可复用它的顺序。重启后，Fanfare 会分别记住当前激活的歌单和你演到的位置。</li>
 									</ul>
 								</div>
 							</section>
@@ -984,7 +1121,7 @@
 							<section id="web-remote">
 								<div class="container">
 									<h3>19. 平板舞台 HUD 与 Wi-Fi SoftAP 热点</h3>
-									<span class="image fit"><img src="tablet_stage_hud.png" alt="Fanfare 平板舞台 HUD，经舞台 Wi-Fi SoftAP 连接" /></span>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Fanfare 平板舞台 HUD，经舞台 Wi-Fi SoftAP 连接" /><span class="img-caption">Tablet Stage HUD：通过 Stage Wi-Fi 一览整场演出曲目。</span></span>
 									<p>打开 <strong><code>工具 &rarr; 平板遥控...</code></strong>（或点左侧纵向工具条上的 <strong>Wi-Fi 图标</strong>），启动 <strong>舞台遥控与 Wi-Fi 热点控制器</strong>。Fanfare 内置了一个高速 HTTP + WebSocket 服务器，挂在端口 <code>8080</code> 上，把任何 iPad、Android 平板或手机变成免安装的触屏舞台搭档：</p>
 									<ul>
 										<li><strong>左栏（舞台 Wi-Fi SoftAP）:</strong> 别指望场馆那个 “Free_Bar_WiFi” 路由器，200 号客人正挂着它看球赛。点 <code>启动舞台热点</code>，用笔记本自己的无线网卡直接广播一个私密 Wi-Fi 网络，再用平板摄像头扫顶部的二维码连进来。</li>
@@ -1000,7 +1137,7 @@
 										<li><strong>为舞台加固的设计:</strong> HUD 顶栏有一键 <strong><code>BRIGHT</code> / <code>DARK</code></strong> 皮肤切换（专为阳光直射的户外音乐节露台准备）、实时的 <strong><code>WS: ms</code></strong> WebSocket 延迟读数（链路健康一目了然），以及带保险措施的 <strong><code>PANIC &middot; HOLD</code></strong> 按钮：必须刻意按住 0.7 秒才生效，拇指随手一划绝不会在抒情歌唱到一半时把延音和弦掐灭。</li>
 										<li><strong>USB 网络共享小贴士:</strong> 想要有线、零干扰、还不走 Wi-Fi？拿 USB 线把平板接到笔记本上，在平板上开启<em>USB 网络共享</em>即可。</li>
 									</ul>
-									<span class="image fit" style="max-width: 340px; margin: 1.5em auto;"><img src="tablet_touch_mixer.png" alt="Fanfare 移动触控混音台，带双路 FOH 与 IEM 推子" /></span>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Fanfare 移动触控混音台，带双路 FOH 与 IEM 推子" /><span class="img-caption">Touch Mixer：在手机或平板上实时控制推子、静音与快照。</span></span>
 
 									<blockquote>
 										<span class="use-case-label">真实舞台案例</span><br />
@@ -1015,7 +1152,7 @@
 									<h3>20. 配置、主题、版本历史与压力测试</h3>
 									<p>打开 <strong><code>工具 &rarr; 设置...</code></strong>（或菜单栏的 <code>视图</code> / <code>设备配置</code>，或点击左侧工具条底部的<strong>齿轮图标</strong>）来配置 Fanfare：</p>
 									<ul>
-										<li><strong><code>界面缩放</code>、<code>文字大小</code> 与 <code>文字颜色</code> (v1.81):</strong> 为 32&Prime;/4K 大屏和高对比舞台灯光而设计。整个界面可在 <code>100%</code> 到 <code>150%</code> 之间缩放，用<strong>文字大小</strong>（<code>Normal</code> / <code>+12%</code> / <code>+22%</code>）提升可读性，还能从高对比<strong>文字颜色</strong>预设里挑一款，或用 <code>...</code> 取色器自定义任何颜色。</li>
+										<li><strong><code>界面缩放</code>、<code>文字大小</code> 与 <code>文字颜色</code>:</strong> 为 32&Prime;/4K 大屏和高对比舞台灯光而设计。整个界面可在 <code>100%</code> 到 <code>150%</code> 之间缩放，用<strong>文字大小</strong>（<code>Normal</code> / <code>+12%</code> / <code>+22%</code>）提升可读性，还能从高对比<strong>文字颜色</strong>预设里挑一款，或用 <code>...</code> 取色器自定义任何颜色。</li>
 										<li><strong><code>主题</code>（<code>视图 &rarr; 主题</code>）:</strong> 七套为舞台调校好的配色即时切换：五套扁平化 Studio 工作区 - <strong><code>Studio</code>（默认）</strong>（沉稳炭灰 + 暖琥珀）、<strong><code>Studio Scarlett</code></strong>（合成器编辑器的黑曜石 + 绯红）、<strong><code>Studio Sapphire</code></strong>（午夜板岩 + 冰蓝）、<strong><code>Studio Jade</code></strong>（暗林石墨 + 荧光薄荷）、<strong><code>Studio Daylight</code></strong>（明亮日光纸感）- 外加经典硬件风 <strong><code>Front Panel Dark</code></strong> 和户外强光可用的 <strong><code>Front Panel Bright</code></strong>。</li>
 										<li><strong><code>版本历史</code>（在曲库中对任意乐曲、Set 或通道条点右键）:</strong> 每次保存，Fanfare 都会在 <code>%APPDATA%\Fanfare\history\</code> 里滚动留档带时间戳的快照（外加 <code>.bak</code> 备份）。在曲库侧边栏右键任意条目，选 <strong><code>版本历史...</code></strong>，即可查看时间戳与大小，并一键恢复任何旧版本。</li>
 										<li><strong><code>AUDIO SETTINGS</code>:</strong> 选择 ASIO 驱动、激活的输入/输出声道、采样率（44.1 / 48 kHz）和缓冲大小，还能启用/禁用 MIDI 输入设备。</li>
@@ -1023,14 +1160,16 @@
 										<li><strong><code>插件管理器</code>（<code>设备配置 &rarr; 插件管理器...</code>）:</strong> 添加/移除自定义 VST3 与 LV2 扫描文件夹，启用或禁用已发现的插件（不想见的就从选择列表里彻底消失），按 <code>全部 / 已启用 / 已禁用</code> 过滤，还能触发后台 <code>立即重新扫描</code>。</li>
 										<li><strong><code>扫描插件</code>:</strong> 扫描默认与自定义的 VST3 / LV2（以及 macOS AU）目录，找出新装的插件。</li>
 										<li><strong><code>总线路由</code>:</strong> 指定音频接口上哪组物理输出承载 <strong>FOH 主总线</strong>（输出 <code>1+2</code>、<code>3+4</code>、<code>5+6</code> 或 <code>7+8</code>）、哪组承载 <strong>IEM 主总线</strong>，并设定全局默认 MIDI 通道（<code>全通道</code> 或 <code>Ch 1..16</code>）。</li>
-										<li><strong><code>IEM CLICK TRACK</code>（顶栏 <code>节拍器</code> 按钮，v1.89 更新）:</strong> 无锁、零分配的合成器节拍与 1/2 小节预备拍，严格只混入 <strong>IEM 总线</strong>（绝不发给 FOH），BPM（30&ndash;260）、每拍数、音量与模式（<code>连续</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>）均可调。自 v1.89 起，节拍器速度与拍号随每首歌保存，直接显示在主界面上。</li>
-										<li><strong><code>启动时重新打开上次乐曲</code> (v1.89):</strong> 配置页里的开关（默认开），决定 Fanfare 启动时自动重载上次的歌曲，还是干净地空机启动。</li>
-										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code> (v1.89):</strong> FOH（<code>-0.3 dBFS</code>）与 IEM（<code>-0.5 dBFS</code>）总线上的零延迟立体声联动安全限制器，外加 64 采样点的 NaN/Inf 静音拦截，替你的耳朵和 PA 音箱挡住发疯的插件。</li>
-										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code> (v1.89):</strong> 调用会静音或移调通道条的场景时，正在按住的音和延音尾巴会自然响完，不会被硬切。每通道条的 <strong>Shared Sustain (CC64)</strong> 让一只延音踏板在多键盘布局里跨机续音。</li>
+										<li><strong><code>IEM CLICK TRACK</code>（顶栏 <code>节拍器</code> 按钮，v1.89 更新）:</strong> 无锁、零分配的合成器节拍与 1/2 小节预备拍，严格只混入 <strong>IEM 总线</strong>（绝不发给 FOH），BPM（30&ndash;260）、每拍数、音量与模式（<code>连续</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>）均可调。自 起，节拍器速度与拍号随每首歌保存，直接显示在主界面上。</li>
+										<li><strong><code>启动时重新打开上次乐曲</code>:</strong> 配置页里的开关（默认开），决定 Fanfare 启动时自动重载上次的歌曲，还是干净地空机启动。</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> FOH（<code>-0.3 dBFS</code>）与 IEM（<code>-0.5 dBFS</code>）总线上的零延迟立体声联动安全限制器，外加 64 采样点的 NaN/Inf 静音拦截，替你的耳朵和 PA 音箱挡住发疯的插件。</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> 调用会静音或移调通道条的场景时，正在按住的音和延音尾巴会自然响完，不会被硬切。每通道条的 <strong>Shared Sustain (CC64)</strong> 让一只延音踏板在多键盘布局里跨机续音。</li>
 										<li><strong><code>BACKUP KEYBOARD REMAP</code>（<code>设备配置 &rarr; Backup Keyboard Map...</code>，v1.73):</strong> 全局 MIDI 入口重映射，在任何歌曲、分区或 CC 学习看到进来的 MIDI 之前先生效。舞台上临时换上租来的或备用的键盘，无需改动任何存好的 <code>.json</code> 歌曲文件，就能强制 MIDI 通道、全局半音移调（&plusmn;24）、延音踏板极性反转，或单条 CC 重映射（如 CC&nbsp;4 &rarr; CC&nbsp;11）。</li>
 										<li><strong><code>重置音频</code>（底部状态栏与设置页，v1.73):</strong> 干净地关闭再打开 ASIO/WASAPI 驱动（含 80&nbsp;ms 的 USB 端点沉降时间），并刷新 USB MIDI 端口，全程约 1 秒，一根线都不用拔。</li>
-										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code> (v2.0):</strong> 设置自定义 SF2/SFZ 音色库文件夹，带进度条地在后台下载策划好的 2 包入门合集，或为 Quadra 导入本地 SoundFont 库。</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> 设置自定义 SF2/SFZ 音色库文件夹，带进度条地在后台下载策划好的 2 包入门合集，或为 Quadra 导入本地 SoundFont 库。</li>
 										<li><strong><code>运行压力测试</code>:</strong> 用连环场景切换和重型合成 DSP 负载拷打你的整套装备，让你在家就把缓冲大小验明白，而不是周六晚上吉他 solo 时才现场开奖。</li>
+																			<li><strong><code>语言 / 22 种内置语言</code>（顶部栏与首次启动）：</strong> 内置英语及 <strong>22 种界面语言</strong>，无需重启实时热切换，并配有 <strong>16 份本地化 HTML 手册</strong>（<code>manual-&lt;lang&gt;.html</code>）。</li>
+										<li><strong><code>STAGE GENIE</code>（<code>Help &rarr; Stage Genie...</code>）：</strong> 基于官方手册的问答助手，支持全部 22 种语言并自动链接对应的本地化手册（<code>help.html</code>）。</li>
 									</ul>
 								</div>
 							</section>
@@ -1038,8 +1177,8 @@
 						<!-- 20b. STAGE SETUPS -->
 							<section id="stage-setups">
 								<div class="container">
-									<h3>20b. 舞台配置与硬件别名 (v2.0 Pre)</h3>
-									<p>打开 <strong><code>设备配置 &rarr; 舞台配置...</code></strong>，把你的乐曲和通道条从具体的 USB 口和音频接口上解绑。与其把一首歌硬绑在 <code>2- Yamaha CK88-1</code> 这种系统底层端口上，不如把通道条指派给逻辑 <strong>硬件角色</strong>（如 <code>Main 88</code>、<code>Top Synth</code>、<code>Fader Controller</code>、<code>Foot Pedal</code>），再把这些角色映射到今晚实际插上的设备上。</p>
+									<h3>20b. 舞台配置与硬件别名</h3>
+									<p>打开 <strong><code>设备配置 &rarr; 舞台配置...</code></strong>，把你的乐曲和通道条从具体的 USB 口和音频接口上解绑。与其把一首歌硬绑在 <code>2- Yamaha CK88-1</code> 这种系统底层端口上，不如把通道条指派给逻辑 <strong>硬件角色</strong>（如 <code>Main 88</code>、<code>Top Synth</code>、<code>Fader Controller</code>、<code>Foot Pedal</code>），再把这些角色映射到今晚实际插上的设备上（也可通过 <strong><code>Rig &rarr; Switch stage setup</code></strong> 快速切换）。</p>
 									<ul>
 										<li><strong>多设备支持（最多 31 路 MIDI 输入）:</strong> 同时接入多台键盘、USB/蓝牙控制面（内置 <strong>M-VAVE SMK-25</strong> 与 <strong>M-VAVE SMC-Mixer</strong> 模板，外加其他 76 款控制器）和表情踏板。</li>
 										<li><strong>一键 <code>学习</code> 与实时 MIDI 监视器:</strong> 试音时打开舞台配置，点任意角色的 <code>学习</code>，再按一下目标硬件上的任意键或旋钮即可绑定。实时 MIDI 监视条会确认收到的事件，并同步点亮对应角色行。</li>
@@ -1074,7 +1213,7 @@
 							<section id="resource-inspector">
 								<div class="container">
 									<h3>22. 逐通道条资源与 DSP 检查器</h3>
-									<span class="image fit"><img src="active_vst_windows.png" alt="活动中的 VST3 插件与性能监控" /></span>
+									<span class="image fit"><img src="screenshots/zh/active_vst_windows.png" alt="活动中的 VST3 插件与性能监控" /><span class="img-caption">Resource Inspector：查看每个已加载插件、窗口状态与 CPU 占用。</span></span>
 									<p>随时点击顶部遥测条里的 <strong><code>CPU: %</code></strong> 或 <strong><code>RAM: MB</code></strong> 读数，打开 <strong>Fanfare 资源与 DSP 检查器</strong>。顶部并排四张实时概览卡（<em>Process RAM Working Set</em>、<em>Virtual Commit Charge</em>、<em>Total Real-Time DSP Load</em>、<em>Free System RAM</em>），下面是一张实时逐通道条表格，精确列出每条通道条和每条 Aux 返回吃掉的实时 DSP CPU 百分比。</p>
 									<p>有个先知道就不会慌的小怪癖：<em>Total Real-Time DSP Load</em> 是各通道条单独负载的总和，而通道条是并行处理的，所以它合理地可能超过 100%。真正能预测爆音的数字，是顶栏那个 <code>CPU</code> 读数。</p>
 
@@ -1135,7 +1274,7 @@
 				<!-- Footer -->
 					<section id="footer">
 						<div class="container">
-							<ul class="copyright"><li>&copy; Fanfare v2.0 Pre</li><li><a href="index.html">Fanfare 首页</a></li><li><a href="blog/">开发博客</a></li><li>设计：<a href="http://html5up.net">HTML5 UP（仅供阅读）</a></li></ul>
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Fanfare 首页</a></li><li><a href="blog/">开发博客</a></li><li>设计：<a href="http://html5up.net">HTML5 UP（仅供阅读）</a></li></ul>
 						</div>
 					</section>
 
@@ -1181,7 +1320,7 @@
 				// Click-to-zoom lightbox on screenshots
 				const lightbox = document.getElementById('lightbox');
 				const lightboxImg = document.getElementById('lightbox-img');
-				document.querySelectorAll('.image.fit img, .image.right img').forEach(img => {
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
 					img.addEventListener('click', () => {
 						lightbox.style.display = 'block';
 						lightboxImg.src = img.src;

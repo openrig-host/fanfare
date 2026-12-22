@@ -1,0 +1,1429 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="ms">
+	<head>
+		<title> Fanfare: Buku Panduan Bertahan di Pentas (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows &amp; macOS)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Panduan pengguna &amp; panduan bertahan di pentas Fanfare untuk Windows &amp; macOS. Workstation 4-bahagian Quadra bawaan dengan Sound Library 2-pack selamat untuk komersial (35 preset bawaan), Stage Setups dengan hardware aliasing &amp; routing ASIO, Scale Harmony &amp; Chord Trigger (import .rpc), Fanfare B3 91-Tonewheel Organ + Leslie berganda, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, dan USB hotplug yang kebal dilanggar pemain bass." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content=" Fanfare: Buku Panduan Bertahan di Pentas (Host VST3 / VST2 / CLAP / LV2 / AU untuk Windows &amp; macOS)" />
+		<meta property="og:description" content="Panduan pengguna Fanfare dan panduan bertahan di pentas untuk Windows: 27 bab yang merangkumi Fanfare B3 Organ, synthesizer Analog/Wavetable BLEEP-216, CoplanDX FM, Rig Doctor, dan penalaan engine." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(79, 172, 254, 0.10);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>Buku Panduan Bertahan di Pentas untuk Windows &amp; macOS</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Tapis topik (cth. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html" selected>Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Aliran Kerja Blok Binaan</a></li>
+						<li><a href="#quick-start">2. Mula Pantas: Bunyi dalam Sepuluh Minit</a></li>
+						<li><a href="#no-sound">3. Senarai Semak Darurat Tanpa Bunyi</a></li>
+						<li><a href="#main-mixer">4. Konsol Utama &amp; Panic</a></li>
+						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
+						<li><a href="#strips">6. Strip, FOH &amp; Trim IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. Strip DSP, LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. Pedalboard FX 12 Pedal</a></li>
+						<li><a href="#musette">8. Musette Akordion</a></li>
+						<li><a href="#note-range">9. Rentang Nota &amp; Split</a></li>
+						<li><a href="#cc-assignments">10. CC &amp; Drawbar B3</a></li>
+						<li><a href="#midi-effects">11. Transpose, Arp &amp; Chord/Harmoni</a></li>
+						<li><a href="#sampler">12. Sampler 8 Pad</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; 1984 Rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 Organ</a></li>
+						<li><a href="#hotelbar-ep">12e. Piano Elektrik HotelBar</a></li>
+						<li><a href="#quadra">12f. Quadra Workstation</a></li>
+						<li><a href="#break-music">13. DJ Booth (Strip Break DJ)</a></li>
+						<li><a href="#song-builder">14. Song Builder</a></li>
+						<li><a href="#scenes">15. Scene (Snapshot)</a></li>
+						<li><a href="#stage-queue">16. Stage Queue &amp; Preload</a></li>
+						<li><a href="#setlists">17. Setlist &amp; Library</a></li>
+						<li><a href="#gig-notepad">18. Notepad Gig &amp; Chord</a></li>
+						<li><a href="#web-remote">19. HUD Tablet &amp; Hotspot</a></li>
+						<li><a href="#settings">20. Tetapan &amp; Routing</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups &amp; Alias Hardware</a></li>
+						<li><a href="#engine-tuning">21. Penalaan Engine &amp; CPU</a></li>
+						<li><a href="#resource-inspector">22. Resource Inspector</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (Pembaikan Setup)</a></li>
+						<li><a href="#community">24. Feedback &amp; Buat Sendiri</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Manual Ikhtiar Hidup Pentas</h1>
+							<p>Segala yang Fanfare boleh lakukan, dari sambung kabel hingga encore terakhir. Tersedia dalam 22 bahasa UI dengan manual terjemahan dan <a href="help.html">Stage Genie</a>. Jika tiada bunyi sekarang, terus ke <a href="#no-sound">Senarai Semak Kecemasan</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Mula Di Sini <span class="arrow">&rarr;</span></h3><p>Blok binaan, bunyi pertama dalam sepuluh minit dan senarai semak kecemasan.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>Konsol Utama <span class="arrow">&rarr;</span></h3><p>Fader induk, bas FOH &amp; IEM, perakam WAV/FLAC/MP3, Panic dan USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Jalur &amp; DSP <span class="arrow">&rarr;</span></h3><p>Rantaian 4-slot, EQ Curve-Link &amp; <code>RTA POST</code>, pedalboard 12 pedal (NAM), IR, musette dan split.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 templat CC, drawbar B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp dan oktaver.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Instrumen &amp; Rehat <span class="arrow">&rarr;</span></h3><p>Quadra 4-bahagian, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler dan break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Bina &amp; Main <span class="arrow">&rarr;</span></h3><p>Song Builder, Adegan (<code>1&ndash;9</code>), Next-Up, Senarai Lagu, carta PDF tablet dan Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Jauh <span class="arrow">&rarr;</span></h3><p>Peranan MIDI logik (31 peranti), tangkapan ASIO, Tablet Stage HUD dan Pemeriksa Sumber.</p></a>
+								<a class="manual-card" href="#settings"><h3>Bahasa &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 bahasa UI serta-merta, manual HTML tempatan, tema dan bantuan Stage Genie.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Enjin <span class="arrow">&rarr;</span></h3><p>Diagnosis &amp; baiki persediaan, penalaan CPU hibrid, pengawal haba dan sumber terbuka.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+									<div class="image main" data-position="center">
+										<span class="image fit"><img src="screenshots/ms/fanfare_v1_82_console.jpg" alt="Konsol Studio Live Fanfare" /><span class="img-caption">Konsol pentas penuh: 24 jalur, bahagian induk FOH/IEM dan bar senarai lagu sentiasa aktif.</span></span>
+									</div>
+									<div class="container">
+										<header class="major">
+											<h2>Selamat Datang di Fanfare. Jangan Panik.</h2>
+											<p>1. Aliran Kerja Blok Binaan: Strip &rarr; Lagu &rarr; Scene &rarr; Setlist</p>
+										</header>
+										<blockquote>
+											<span class="use-case-label">Kenapa Fanfare Wujud</span><br />
+											Fanfare pada asalnya dibina untuk penonton seramai seorang: pengarangnya sendiri, dibina terus daripada pengalaman gig-nya bermain dalam band folk-rock dan cover Kanada bahagian timur. Host VST Windows andalan lamanya, <strong>Brainspawn Forte</strong>, berhenti dibangunkan hampir satu dekad lalu, dan dia terlalu kedekut untuk membeli Mac semata-mata untuk menjalankan Apple MainStage. Jadi, dia bina Fanfare untuk mengisi kekosongan itu.
+										</blockquote>
+										<p>Kalau anda klik butang <code>Help</code> (atau <code>Help &rarr; User manual...</code>) semasa soundcheck kerana tiada satu pun yang berbunyi dan drummer sudah mula mengira, tarik nafas dulu. Bab yang sebenarnya anda cari ialah <a href="#no-sound">Senarai Semak Darurat Tanpa Bunyi</a> (Bab 3). Fanfare dibina untuk satu pekerjaan: memastikan pemain keyboard selamat melalui satu gig live tanpa satu kali pun dropout, nota tersangkut, atau salah tukar lagu. Tanpa kabel patch maya, dan tanpa rajah node spaghetti yang menuntut ijazah kejuruteraan elektrik pukul 11:30 malam di bar yang gelap.</p>
+										<p>Kebanyakan host plugin memaksa anda membina semula seluruh alam semesta dari sifar untuk setiap lagu, atau menyumbat 60 plugin ke dalam satu fail gergasi sehingga laptop anda rasa macam toaster. Fanfare menggunakan hierarki empat tahap yang ketat: anda membina instrumen kegemaran sekali sahaja, kemudian menyusunnya macam bata LEGO:</p>
+
+										<div class="row">
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 1: Strip (<code>.orstrip</code>)</h4>
+												<p><strong>Blok binaannya.</strong> Satu channel strip dengan maksimum 3 plugin VST3 bertindan, EQ 10 band, compressor, delay stereo/ping-pong/tape, trim IEM setiap strip, split nota, dan pemetaan MIDI CC (seperti drawbar B3 anda).</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 2: Lagu (<code>.json</code>)</h4>
+												<p><strong>Susunannya.</strong> Rak mixer 24 strip lengkap yang dipasang untuk satu lagu tertentu, plus kesan Master FOH/IEM dan chord chart khusus untuk lagu itu.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 3: Scene</h4>
+												<p><strong>Snapshotnya.</strong> Snapshot seketika tanpa latensi <em>di dalam</em> sebuah Lagu yang membalikkan mute strip, level fader, rentang nota, dan arpeggiator antara Verse, Chorus, dan Solo.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Tahap 4: Setlist (<code>.orset</code>)</h4>
+												<p><strong>Pentasnya.</strong> Senarai Lagu anda yang sudah tersusun untuk gig malam ini, dengan pramuat automatik di latar belakang untuk Lagu seterusnya sambil anda memainkan Lagu semasa.</p>
+											</div>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Kenapa Bina Bloknya Dulu?</strong> Katakanlah anda menghabiskan petang Selasa untuk menala strip Hammond B3 + Leslie paling padu, lengkap dengan kesemua sembilan drawbar yang dipetakan ke slider controller, pedal ekspresi pada CC 11, dan high-pass filter supaya anda tidak melanggar frekuensi pemain bass. Simpan strip itu sekali sahaja sebagai <code>Dirty B3.orstrip</code>.<br /><br />
+											Kemudian, bila-bila masa band anda menambah tiga lagu classic rock baharu pada petang Jumaat, anda tidak memetakan semula satu knob pun. Anda buka <strong>BUILD SONG</strong>, tandakan kotak di sebelah <code>Dirty B3</code>, tandakan <code>70s Rhodes</code>, tandakan <code>Oberheim Brass</code>, taip tajuk lagunya, dan tekan <strong>BUILD &amp; LOAD SONG</strong>. Dua belas saat kemudian, anda sudah sedia untuk gig.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+									<div class="container">
+										<h3>2. Mula Pantas: daripada Muat Turun ke Bunyi dalam Sepuluh Minit</h3>
+										<p>Semua bab lain dalam manual ini menganggap anda sudah ada rig yang jalan. Begini cara mendapatkannya dalam masa lebih kurang sama dengan menyeduh secangkir kopi. Lakukan ini di meja dapur, bukan semasa soundcheck.</p>
+										<ol>
+											<li><strong>Palamkan power brick-nya.</strong> Ya, paling awal. Laptop yang jalan atas bateri melakukan perkara tak senonoh pada audio clock dan USB hub, walau apa pun klaim skrin tetapan mana-mana (lihat Golden Stage Rule dalam Bab 21). Di macOS, Fanfare juga memegang system power assertion supaya App Nap dan sleep skrin tidak berlaku selagi aplikasi terbuka.</li>
+											<li><strong>Jalankan Fanfare dan atur Audio &amp; MIDI.</strong> Semasa permulaan, <strong>Welcome Screen</strong> memaparkan status driver Audio/MIDI anda secara live, Lagu Terkini, dan tindakan setup satu klik (buka semula bila-bila masa melalui <code>Help &rarr; Welcome screen...</code>, atau nyahsemak <em>Show on startup</em> setelah rig anda mula lumayan). <strong>Nota macOS:</strong> semasa dijalankan buat pertama kali, macOS mungkin meminta <strong>kebenaran Mikrofon</strong> (CoreAudio diperlukan untuk input audio interface / <code>Monitor In</code>) - klik <strong>Allow</strong>, atau aktifkan <strong>Fanfare</strong> dalam <em>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</em> kemudian jalankan semula. Kalau Gatekeeper menyekat build GitHub yang tidak ditandatangani, <strong>Klik kanan <code>Fanfare.app</code> &rarr; Open</strong> (atau guna <em>Privacy &amp; Security &rarr; Open Anyway</em>). Seterusnya, buka <code>Rig &rarr; Audio &amp; MIDI settings...</code> (atau klik Ikon Gear di kiri bawah rail), pilih driver <strong>ASIO</strong> di Windows (utamakan berbanding WASAPI) atau interface <strong>CoreAudio</strong> di macOS, aktifkan saluran output yang memang tersambung ke speaker atau rig IEM anda, samakan sample rate dengan peralatan lain anda (44.1 atau 48 kHz), dan mula dengan buffer 256 sample. Turunkan kemudian, di rumah, sambil satu mata memantau <code>XRUNS</code>. Mengejar 64 sample buat pertama kali tepat semasa soundcheck adalah cara anda berkenalan dengan pedalboard baharu si gitaris.</li>
+											<li><strong>Aktifkan keyboard MIDI anda</strong> dalam tetingkap yang sama, kemudian tandakan hanya saluran input yang benar-benar anda gunakan. Beberapa controller memunculkan saluran input tambahan yang menghantar balik data sampah, dan data sampah itulah punca pedal sustain hantu.</li>
+											<li><strong>Urus &amp; scan plugin anda (VST3, VST2, CLAP, LV2 &amp; AU)</strong> melalui <code>Rig &rarr; Plugin manager...</code> atau <code>Rig &rarr; Scan for plugins</code>. Dalam <strong>Plugin Manager</strong>, anda boleh menambah folder scan kustom selain default sistem, mencari mengikut nama/pengeluar/laluan, mengaktifkan atau menyahaktifkan plugin satu persatu supaya picker live anda tetap bersih, dan mencetus rescan latar belakang yang baharu bila-bila masa. Fanfare menjalankan plugin <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong>, dan <strong>LV2</strong> di Windows &amp; macOS (plus <strong>AudioUnit / AU</strong> di macOS) dan memetakan semula laluan VST3 Windows kepada padanannya yang terpasang di macOS secara automatik apabila lagu dipindah antara mesin. Mulai <strong>v1.89</strong>, plugin scanning berjalan <strong>out-of-process</strong> dengan timeout watchdog, dan plugin mana pun yang crash semasa loading <strong>dikuarantin</strong> secara automatik serta dinyahaktifkan pada pelancaran seterusnya, jadi rig anda sentiasa start dengan selamat.</li>
+											<li><strong>Bina strip pertama anda.</strong> Klik <code>+</code> pada strip yang masih terlipat untuk membentangkannya, kemudian klik salah satu daripada 4 slot layer untuk membuka <strong>Searchable Plugin Picker</strong> - terus taip untuk menapis, bertukar antara <code>All</code>, <code>Built-in</code> (<strong>Doo-B Organ</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>), dan <code>VST3 / LV2</code>, tapis ikut <strong>Manufacturer</strong>, klik <code>Browse .vst3...</code> untuk memuat fail plugin terus, atau klik <strong>Remove / Clear Slot</strong> (atau klik kanan mana-mana layer &rarr; <em>Remove / Clear layer</em>) untuk membongkarnya dengan bersih. Keempat-empat synth bawaan juga menyertakan butang <code>_</code> <strong>Minimize</strong> pada header (mengecilkan ke bar bawah yang kompak) dan toggle <strong>Opacity</strong> <code>100% / 82% / 65%</code> supaya anda tetap boleh mengawasi mixer.</li>
+											<li><strong>Klik butang <code>...</code> di sebelah <code>CC</code> dan <code>DYN</code> di bahagian bawah strip</strong> (atau klik kanan strip itu) kemudian pilih <strong><code>Save strip preset...</code></strong> untuk menyimpannya sebagai <code>My Piano.orstrip</code>. Ia mendarat dalam folder preset strip anda (<code>%APPDATA%\Fanfare\strips</code> di Windows, <code>~/Library/Fanfare/strips</code> di macOS), dan dari saat itu ia menjadi blok LEGO yang boleh disusun Song Builder ke dalam mana-mana lagu, selamanya.</li>
+											<li><strong>Ulang sehingga anda ada piano, organ, dan pad yang anda suka.</strong> Kemudian buka <code>File &rarr; Build song from strips...</code> (atau klik <code>Build Song</code> di sidebar <code>Queue</code>), tandakan kotaknya, taip nama lagu, dan tekan <code>BUILD &amp; LOAD SONG</code>. Tahniah: anda kini menjadi pemain dua keyboard dengan satu keyboard.</li>
+										</ol>
+										<span class="image fit"><img src="screenshots/ms/plugin_manager_v1_82.png" alt="Plugin Manager Fanfare - folder scan VST3 dan LV2 tersuai, carian, serta toggle aktif/nyahaktif" /><span class="img-caption">Plugin Manager: imbas folder, cari dan togol plugin tanpa meninggalkan persembahan.</span></span>
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Aturan Meja Dapur:</strong> Setiap minit yang digunakan untuk membina dan menyimpan strip di rumah ialah satu minit yang tidak digunakan untuk melakukannya di depan drummer. Sepuluh minit merakit rig di meja dapur pada hari Selasa membelikan anda pembinaan lagu dua belas saat semasa soundcheck hari Jumaat, dan itulah yang membelikan anda kerusi yang selesa.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+									<div class="container">
+										<h3>3. Senarai Semak Darurat semasa Tiada Bunyi</h3>
+										<p>Tiada bunyi keluar dan drummer mula mengira. Kerjakan senarai ini dari atas; urutannya disusun mengikut seberapa kerap setiap butir terbukti menjadi punca utama, dan nombor satu berlaku begitu kerap sehingga memalukan.</p>
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>#</th>
+														<th>Pemeriksaan</th>
+														<th>Penyelesaian</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>1</td>
+														<td><strong>Adakah strip dalam keadaan mute?</strong></td>
+														<td>Lagu dimuat dengan semua strip dalam keadaan mute demi keselamatan (jadi tiada yang meletup semasa loading), dan pertukaran <code>Scene</code> boleh sahaja memutekannya selepas itu. Lepaskan mute-nya kemudian sambung bermain.</td>
+													</tr>
+													<tr>
+														<td>2</td>
+														<td><strong>Adakah fader sudah di atas?</strong></td>
+														<td>Fader emas <code>FOH</code> untuk speaker utama, fader sian <code>IEM</code> untuk telinga anda. Periksa juga dropdown routing di bahagian bawah strip: kalau tertulis <code>Direct: Out 3+4</code> sedangkan speaker anda terpasang di output 1+2, piano anda malah muncul untuk ruang kosong.</td>
+													</tr>
+													<tr>
+														<td>3</td>
+														<td><strong>Channel MIDI tidak sepadan.</strong></td>
+														<td>Keyboard anda menghantar pada satu channel, manakala strip mendengar pada channel lain. Buka tetingkap <code>CC</code> milik strip dan tetapkan <code>MIDI Ch</code> ke <code>Omni</code> untuk cubaan. Bunyi muncul? Bererti memang soal channel; tetapkan semula dengan betul selepas itu.</td>
+													</tr>
+													<tr>
+														<td>4</td>
+														<td><strong>Julat Nota mengecut.</strong></td>
+														<td>Klik butang rentang pada strip. Kalau zon yang diserlahkan tinggal sekeping kecil sahaja daripada keyboard, tekan <code>RESET</code> untuk rentang penuh.</td>
+													</tr>
+													<tr>
+														<td>5</td>
+														<td><strong>Peranti audio atau channel salah.</strong></td>
+														<td>Buka <code>AUDIO SETTINGS</code> daripada ikon Gear: pastikan driver ASIO yang betul dipilih, dan channel output tempat speaker anda terpasang benar-benar aktif.</td>
+													</tr>
+													<tr>
+														<td>6</td>
+														<td><strong>Plugin gagal dimuat (atau lagu tersekat).</strong></td>
+														<td>Lihat slot milik strip: slot kosong bererti plugin gagal atau tiada. Jalankan <code>SCAN FOR PLUGINS</code> kemudian muat semula - atau klik <code>RIG DOCTOR...</code> pada banner amaran (atau <code>Tools &rarr; Rig doctor...</code>, <a href="#rig-doctor">Bab 23</a>) untuk mengasingkan dan membaiki patch yang rosak atau plugin yang tersekat.</td>
+													</tr>
+													<tr>
+														<td>7</td>
+														<td><strong>Tekan sahaja <code>PANIC</code>.</strong></td>
+														<td>Nota yang tersangkut, sustain yang melekat, controller yang tersekat: satu tekan <code>PANIC</code> (atau <code>P</code>) menyapu semua 16 channel dan mengembalikan keadaan bersih.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<blockquote>
+											<span class="use-case-label">Versi Pukul 11:30 Malam</span><br />
+											<strong>Mute. Fader. Channel. Range. Device. Slot. Panic.</strong> Tujuh pemeriksaan, tiga puluh saat, dan hampir sentiasa punca ada pada tiga pemeriksaan pertama. Kalau ketujuh-tujuhnya selamat, periksa sama ada speaker PA sudah dinyalakan. Ini pernah berlaku pada pemain yang lebih hebat daripada anda.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+									<div class="container">
+										<h3>4. Konsol Utama, Menu Bar &amp; Kerangka Studio</h3>
+										<span class="image fit"><img src="screenshots/ms/fanfare_v1_82_console.jpg" alt="Konsol Utama Fanfare dengan strip sempit yang mudah dibaca, butang E, VU meter, dan WAV Recorder FOH" /><span class="img-caption">Bahagian induk: fader FOH dan IEM, meter VU, Panic serta perakam WAV.</span></span>
+										<p>Ruang kerja Studio milik Fanfare membingkai konsol mixer 24 strip anda dengan <strong><code>Menu &amp; Song Bar</code></strong> ramping di bahagian atas (termasuk popover <strong><code>Click</code></strong> metronom/count-in khusus IEM), <strong><code>Top Setlist Bar</code></strong> kekal dengan pramuat automatik tepat di atas rak, <strong><code>Vertical Ribbon</code></strong> yang boleh dilipat di sisi kiri, <strong><code>Snapshots Rail</code></strong> yang menetap di hujung kanan, serta <strong><code>Telemetry Footer</code></strong> yang berjalan hidup dengan butang <strong><code>Reset Audio</code></strong> satu klik di sepanjang bahagian bawah:</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>Kawalan</th>
+														<th>Fungsinya</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong>Top Menu Bar (<code>File</code> &middot; <code>View</code> &middot; <code>Rig</code> &middot; <code>Tools</code> &middot; <code>Help</code>)</strong></td>
+														<td>Satu klik terus membuka pengurusan Song &amp; Queue (<code>File &rarr; Build song from strips...</code>, <code>Diagnose &amp; repair song (Rig Doctor)...</code>), <strong><code>View &rarr; Theme</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), suis <code>Strip Width</code> &amp; <code>Stage Compact</code>, <strong><code>Rig &rarr; Audio &amp; MIDI settings...</code></strong> / <strong><code>Controller profile...</code></strong> / <strong><code>Engine &amp; CPU tuning...</code></strong>, <code>Tools</code> (<strong><code>Rig doctor...</code></strong>, <code>Gig Notepad</code>, <code>Resource Inspector</code>, <code>Tablet Remote</code>, <code>MIDI Monitor</code>, dan <code>Settings...</code>), serta <code>Help</code> (<code>F1</code> <code>User Manual</code>, <code>Welcome Screen</code>, <code>Quick Start</code>).</td>
+													</tr>
+												<tr>
+													<td><strong>Butang Bahasa &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>Klik butang <strong>Language</strong> di bar atas untuk menukar keseluruhan antara muka secara langsung antara Inggeris dan <strong>22 bahasa terbina</strong> tanpa mula semula (turut dipaparkan semasa pelancaran pertama). Pelayar bersepadu <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) menghimpunkan patch kelima-lima instrumen dalaman dengan perlindungan slot kosong.</td>
+												</tr>
+													<tr>
+														<td><strong>Pil <code>&lt; Song Name &gt;</code> di Tengah, Kapsul <code>Next-Up</code> &amp; Jam Pentas</strong></td>
+														<td>Memaparkan Song yang sedang aktif tepat di tengah dengan panah maju/mundur langkah setlist (<code>&lt;</code> / <code>&gt;</code>), berpasangan dengan kapsul pramuat <strong><code>Next-Up</code></strong> yang boleh diklik: ia memantau proses pembinaan setlist di latar belakang dan menjalankan lagu seterusnya dalam satu klik. Di sebelahnya ada jam pentas berjalan persis di samping <code>Panic</code> supaya anda tidak pernah melepasi had masa pentas. Semasa <code>View &rarr; Clean slate for this song</code> ditandakan, memuat Song ini membongkar semua plugin terdahulu lebih dahulu alih-alih memakai semula instans plugin yang sepadan antara lagu.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Stage Compact</code> &amp; <code>Strip Width</code> (menu <code>View</code>)</strong></td>
+														<td><code>Stage compact</code> bawaannya <strong>OFF</strong> semasa dimuat supaya semua 24 strip kekal kelihatan (manakala <code>Aux 1 Return</code> dan <code>Aux 2 Return</code> bermula dalam keadaan terlipat kemas sebagai lajur ramping 28px di sebelah kanan; klik <code>+</code> pada mana-mana strip yang terlipat untuk membukanya). Semasa anda menyalakan <code>View &rarr; Stage compact</code> ke <strong>ON</strong>, strip yang di-mute melipat menjadi tab 28px dan semua strip kosong yang tak terguna menguncup menjadi satu petak <strong><code>+ ADD</code></strong> tepat di sebelah strip aktif terakhir anda. Pilih preset <code>View &rarr; Strip width</code> (atau gulir roda tetikus di atas kepala strip / tahan <code>Shift</code> + roda tetikus di mana sahaja untuk menggeser pandangan dengan halus merentasi rig yang lebar).</td>
+													</tr>
+													<tr>
+														<td><strong>Vertical Ribbon Kiri (Tool Rail)</strong></td>
+														<td>Rel ikon ramping di sepanjang tepi kiri: lima ikon paling atas menukar laci sidebar antara <strong><code>Songs</code></strong> (dan <code>Sets</code>), <strong><code>Strips</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Queue</code></strong>, dan <strong><code>MIDI Monitor</code></strong> (klik sekali lagi ikon yang sedang aktif untuk melipat laci). Di bawah garis pemisah ada pelancar satu klik untuk <strong><code>Gig Notepad</code></strong>, <strong><code>Resource Inspector</code></strong>, dan <strong><code>Tablet Remote</code></strong>, dengan <strong><code>Quick Start</code> (<code>?</code>)</strong> dan <strong><code>Settings</code> (Gear)</strong> menetap di bahagian bawah.</td>
+													</tr>
+	<tr>
+														<td><strong>Spacebar</strong></td>
+														<td>Melompat ke Song seterusnya dalam Setlist anda (diabaikan semasa anda sedang menaip dalam kotak teks).</td>
+													</tr>
+													<tr>
+														<td><strong>Telemetry Footer Bawah (<code>AUDIO</code> &middot; <code>Reset Audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+														<td>Bar status monospace interaktif yang berjalan di sepanjang tepi bawah. Memaparkan driver audio aktif, sample rate, dan buffer size anda (klik untuk membuka <code>Audio &amp; MIDI Settings</code>), kemudian terus disusul butang <strong><code>Reset Audio</code></strong> satu klik yang menutup dan membuka semula driver ASIO dengan bersih (kira-kira 1 saat, dengan jeda penenaman endpoint USB 80&nbsp;ms) kalau antara muka USB pernah mendrop output audio di tengah gig manakala MIDI tetap mengalir. <code>CPU</code> ialah anggaran callback audio real-time (menguning di atas 70% dan memerah di atas 90%): halakan kursor ke <code>CPU</code> untuk suhu pakej CPU semasa dan puncak sesi (dalam &deg;C), atau klik <code>CPU</code> / <code>RAM</code> untuk membuka <code>Per-Strip Resource Inspector</code>. <code>LAT</code> memaparkan latensi audio pergi-balik mengikut ambang warna (atau <code>RECONNECT...</code> kalau kabel USB anda sempat dicabut). <code>XRUNS</code> terbaca <code>gap/stall</code>: klik <code>XRUNS</code> bila-bila masa untuk menetapkan semula pembilang dan membuka log glitch bertanda masa.</td>
+													</tr>
+													<tr>
+														<td><strong>Badge Thermal &amp; Throttle Guard</strong></td>
+														<td>Sama sekali tersembunyi selagi laptop anda sihat. Kalau lampu pentas yang panas, ventilasi bawah yang tertutup, atau adaptor kuasa USB-C berwatt rendah membuat Windows atau firmware papan induk mengehadkan kelajuan clock CPU di bawah frekuensi asas (atau mencetus thermal throttling PROCHOT), badge amaran kuning-emas/merah muncul di telemetry footer bawah di sebelah <code>XRUNS</code> (dan di Tablet Stage HUD). Klik untuk melihat MHz efektif yang berjalan, suhu pakej, sebab throttle yang tepat, dan Stage Cooling Checklist ringkas.</td>
+													</tr>
+													<tr>
+														<td><strong>Pemeriksaan Versi Milestone (<code>UPDATE vX.Y</code>)</strong></td>
+														<td>Berjalan sekali semasa startup dalam thread latar belakang berprioriti paling rendah (setelah jeda 2 saat supaya inisialisasi ASIO tidak bersaing, dengan had masa ketat 3 saat yang gagal diam-diam semasa offline atau di Wi-Fi hotspot pentas). Ia tidak pernah memunculkan popup dan sengaja mengabaikan patch minor, kemudian hanya memaparkan pil <code>UPDATE vX.Y</code> yang senyap di sebelah jam pentas atas (plus <code>Help &rarr; Get the new release...</code>) apabila keluaran milestone major atau minor yang baharu terbit di GitHub.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Panic</code> (Butang Merah Kanan Atas, atau butang <code>P</code>)</strong></td>
+														<td>Butang Darurat Pentas. Menghantar MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers), dan CC 64 (lepas pedal sustain) ke semua 16 channel MIDI, termasuk synth hardware luaran melalui MIDI-OUT, dan mengosongkan semua buffer audio. Pelepasan sustain ini patut disebut khusus: kabel pedal yang separuh tertanggal daripada jaknya ialah punca paling biasa bagi "kenapa nota itu MASIH berbunyi" dalam kerja keyboard live.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>High C yang Tersangkut dalam Balada:</strong> anda sedang memainkan balada sunyi yang setetes jarum pun kedengaran jatuhnya. Seseorang tersandung kabel pedal sustain, atau modul synth vintage memutuskan bahawa pesan MIDI Note-Off hanyalah cadangan yang sopan. Tekan butang <code>PANIC</code> merah gergasi itu (atau ketuk <code>P</code> di keyboard laptop anda). Walaupun anda telah menapis controller MIDI di strip tersebut, Fanfare menembusi tapisan CC khusus untuk pesan Panic sehingga setiap VST dalaman dan modul rack hardware luaran terus senyap.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+									<div class="container">
+										<h3>5. USB Hotplug &amp; Pemulihan Automatik yang Tahan Pentas</h3>
+<p>Di kebanyakan DAW Windows, kalau satu controller USB MIDI atau audio interface USB ASIO hilang sambungan setengah saat sahaja, hadiahnya ialah skrin beku, port MIDI mati yang menolak sambung semula sehingga anda restart aplikasinya, atau letusan white noise skala penuh yang buat bulu roma merinding.</p>
+										<p> Fanfare memantau berterusan port USB MIDI anda sekali gus aliran audio ASIO/WASAPI anda:</p>
+										<ul>
+											<li><strong>Re-Binding USB MIDI Automatik:</strong> Setiap saat, Fanfare memeriksa keyboard USB MIDI yang baru dipalam atau baru di-power-cycle. Kalau satu keyboard hilang, Fanfare menembakkan <code>PANIC</code> automatik supaya tiada nota yang tergantung; begitu anda palam semula, Fanfare menutup handle Windows yang basi dan membuka semula portnya secara live.</li>
+											<li><strong>Pemulihan Audio ASIO Automatik:</strong> Kalau audio interface anda hilang atau hardware callbacks-nya tersekat lebih daripada 1.5 saat, Fanfare masuk ke mod pemulihan (memaparkan <code>LAT: RECONNECT...</code> di bar atas) dan menginisialisasi semula secara automatik driver ASIO persis anda, sample rate, saiz buffer, dan routing saluran begitu bus USB tenang semula.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Insiden Pemain Bass:</strong> Kalau pemain bass anda tidak sengaja menyentak kabel USB anda keluar daripada komputer di tengah lagu, jangan sentuh tetikus. Jangan restart Fanfare. Jangan buka Audio Settings pun. Palam sahaja semula kabel USB-nya, kira sampai tiga, sambung bermain, kemudian tersenyum ke arah pemain bass anda. Mungkin inilah update paling penting dalam sejarah Fanfare.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+									<div class="container">
+										<h3>6. Strip Kanal, Bus FOH/IEM &amp; <code>Trim</code> IEM per Strip</h3>
+										<p><span class="image right"><img src="screenshots/ms/vu_meters_detail.png" alt="Fader dan VU meter berganda FOH dan IEM" /><span class="img-caption">Fader berkembar FOH/IEM dengan meter VU - dua bacaan utama sepanjang malam.</span></span>Fanfare bermula dari keadaan kosong dan ikut membesar mengikut lagu anda melalui <strong>Strip Sekuensial Dinamis</strong> (hingga 24 strip kanal utama, ditambah 2 strip <code>Aux Return</code> yang bertengger di sebelah bahagian <code>Master</code>):</p>
+										<ul>
+											<li><strong>Strip 1 (<code>Monitor In</code>):</strong> Strip monitor masukan <code>audio</code> <code>live</code> yang dikhususkan, bertengger di hujung kanan barisan strip utama (berlabel <code>M</code> pada pembaris strip). Menyokong masukan <strong>pasangan <code>stereo</code></strong> (misalnya <code>In 1+2 (Stereo)</code>) ataupun masukan <strong><code>mono</code></strong>, dengan butang bus <code>FOH</code> dan <code>IEM</code> yang berasingan di bahagian bawah.</li>
+											<li><strong>Strip Instrumen Dinamis (<code>+</code> &amp; <code>QUADRA</code>):</strong> Klik <code>+</code> di <code>toolbar</code> strip untuk menambah strip secara berurutan seiring aransemen anda bertambah, atau klik butang strip <strong><code>QUADRA</code></strong> yang khusus untuk menyisipkan strip <code>Workstation</code> Quadra SF2/SFZ yang sudah terkonfigurasi dalam sekali klik. Setiap strip menampung <strong>rantai <code>plugin</code> vertikal 4 <code>slot</code></strong>, menjalankan <code>slot</code> mana pun dalam mod <strong><code>Series</code></strong> atau <strong><code>Parallel FX blend</code> (PAR)</strong> (klik kanan <code>slot</code> &rarr; <code>Parallel FX blend</code>, ditandai lencana <code>P</code>), ATAU meneruskan <code>MIDI</code> keluaran yang sudah ditapis atau ditranspose ke <code>synth</code> perkakasan luaran.</li>
+											<li><strong>Strip <code>DJ Booth</code> (<code>MP3</code>):</strong> Pemutar muzik istirahat dan <code>backing track</code> dua <code>deck</code> yang dikhususkan.</li>
+										</ul>
+										<p>Setiap strip masuk ke seni bina pentas dua bus milik Fanfare, dengan kawalan FOH dan monitor peribadi yang berasingan:</p>
+										<ul>
+											<li><strong><code>Fader</code> Strip Utama &amp; <code>Meter</code> Mikro-LED 48 Segmen:</strong> Mengawal <code>level</code> <code>live</code> strip, menghantarnya secara berkadaran ke kedua-dua bus sambil menampilkan <code>metering</code> <code>stereo</code> <strong>mikro-LED membulat 48 segmen</strong> (penyegaran <code>40 Hz</code> dengan penghalusan sub-segmen) tepat di sebelah laluan <code>fader</code>.</li>
+											<li><strong>Butang Bus <code>FOH</code> (Emas) &amp; <code>IEM</code> (Sian):</strong> Masukkan atau keluarkan strip mana pun daripada mix FOH dan daripada mix monitor peribadi (IEM) anda secara berasingan (misalnya, kekalkan <code>click track</code> atau rujukan vokal hanya di <code>IEM</code>, atau arahkan muzik istirahat hanya ke <code>FOH</code>).</li>
+											<li><strong><code>IEM TRIM</code> Setiap Strip (di dalam <code>DYN</code>):</strong> Mahu strip tertentu kedengaran lebih kuat atau lebih perlahan di telinga anda berbanding di FOH? Buka <code>DYN</code> pada strip itu dan pusingkan kenop sian <strong><code>IEM TRIM</code></strong> dari <code>OFF</code> (<code>-inf</code>) hingga <code>+6.0 dB</code>, relatif terhadap <code>fader</code> IEM strip tersebut (klik dua kali untuk kembali tepat ke <code>0.0 dB</code>). Setiap kali <code>offset</code> <code>trim</code> aktif, butang sian strip menampilkan lencana konsol <code>live</code> tepat di <code>mixer</code> (misalnya <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code>, atau <code>IEM OFF</code>).</li>
+											<li><strong><code>Fader</code> <code>Master</code> FOH &amp; <code>Master</code> IEM (<code>Dock</code> Kanan, dikemas kini pada):</strong> <code>Fader</code> master tarikan penuh yang berpasangan dengan <strong><code>meter</code> VU analog bergaya Quadra berlampu latar hangat</strong>, <strong><code>meter</code> mikro-LED membulat 48 segmen</strong> yang serasi, serta rantai VST/AU <code>Master</code> 4 <code>slot</code> yang berasingan untuk laluan FOH dan untuk telinga anda.</li>
+											<li><strong>Perakam WAV Keluaran Utama FOH Bawaan (<code>REC</code> &amp; <code>WAV</code>):</strong> Bertengger tepat di dasar bahagian <code>Master</code>. Klik <strong><code>REC</code></strong> untuk mula merakam keluaran <strong><code>Master</code> FOH</strong> anda secara <code>live</code> terus ke fail <strong>WAV <code>stereo</code> 24-bit</strong> tanpa <code>lock</code>, di luar <code>thread</code> <code>audio</code> (butangnya menyala merah dengan pemasa berjalan). Klik <strong><code>WAV</code></strong> untuk membuka <strong><code>Take Manager &amp; Audition Player</code></strong> bawaan: beri nama <code>take</code> sebelum merakam, pilih <code>folder</code> rakaman anda (bawaannya <code>~/Library/Fanfare/recordings</code> pada <code>macOS</code> atau <code>%APPDATA%\Fanfare\recordings</code> pada <code>Windows</code>), audisi mana-mana rakaman atau WAV luaran terus melalui FOH &amp; IEM dengan <code>Play/Pause/Stop/Scrub</code>, atau <code>Rename</code>, <code>Save As</code>, <code>Delete</code>, dan <code>Reveal in Finder/Explorer</code>.</li>
+											<li><strong>Pemilih <code>Routing</code> Keluaran:</strong> Alihkan strip mana pun ke <code>Main FOH/IEM</code>, terus keluar ke pasangan perkakasan (<code>Direct: Out 1+2</code> hingga <code>7+8</code> atau <code>mono</code> <code>Out 1..8</code>), atau <strong><code>Subgroup to Strip</code></strong> (mengarahkan <code>audio</code> ke strip bernombor lebih tinggi sehingga satu strip bertindak sebagai bus <code>submix</code>).</li>
+											<li><strong>Baris Aksi Strip <code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> (atau Klik Kanan Strip):</strong> Memberi akses sekali klik terus ke pemetaan CC, DSP strip, dan panel julat nota/<code>split</code> <code>keyboard</code>, manakala menu popup <code>...</code> mengumpulkan sisanya: alat prestasi (<code>Quadra Workstation...</code>, <code>MIDI effects (Arp / Harmonizer)...</code>, <code>8-pad sampler...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) dan utiliti strip (<code>Save strip preset...</code>, <code>Load strip preset...</code>, <code>Rename strip...</code>, <code>Strip colour...</code>). Tiada yang bersembunyi diam-diam: butang <code>KEY</code> menyala kuning keemasan ketika strip dibatasi julatnya atau ditranspose, dan <code>...</code> menyala kuning keemasan ketika salah satu alatnya aktif pada strip.</li>
+											<li><strong>Suis Sasaran <code>Fader</code> <code>BOTH</code> / <code>FOH</code> / <code>IEM</code>:</strong> Butang 3-keadaan yang ringkas tepat di atas <code>fader</code> setiap strip membolehkan anda memilih sama ada <code>fader</code> besar menggerakkan <code>BOTH</code> (FOH dan IEM bersama-sama), hanya <code>FOH</code>, atau hanya <code>IEM</code> - memberi anda kawalan <code>level</code> FOH vs. IEM yang berasingan seketika pada strip mana pun tanpa perlu <code>fader</code> kedua.</li>
+											<li><strong>Susun Atur Strip Studio, <code>LAYERS &middot; 1&ndash;4</code> <code>Inline</code> &amp; Perluasan Fokus:</strong> Setiap strip Studio menampilkan 4 <code>slot</code> <code>layer</code> yang sejajar (mengekalkan setiap <code>fader</code> strip dan penanda <code>unity</code> <code>0 dB</code> segaris di seluruh <code>mixer</code>), lencana ringkasan di puncaknya, <code>chip</code> penghalaan <code>IN</code> / <code>OUT</code> yang boleh diklik (dengan pilihan masukan pasangan <code>stereo</code> dan <code>mono</code> perkakasan), plat nama dengan lencana nombor strip yang boleh diklik untuk fokus, laci <strong><code>Channel Setup</code></strong> yang dibuka melalui ikon roda gigi (<code>&#9881;</code>) (<code>Source</code>, <code>Output Target</code>, <code>level</code> per <code>layer</code>, aktif/tidak, dan kanal <code>MIDI</code> <code>Strip</code> atau <code>1&ndash;16</code>), serta bar julat kekunci <code>0&ndash;127</code> yang berkelip setiap ada nota <code>MIDI</code> masuk. Mengklik nombor strip atau suatu <code>layer</code> melebarkan strip dan memunculkan <code>TRIM</code> <code>inline</code>, pegangan seret julat kekunci rendah/tinggi, popup <code>Keyboard...</code> untuk <code>split</code>/<code>learn</code>, <code>Change...</code> / <code>Load...</code>, dan <code>Edit L&lt;N&gt; GUI</code>.</li>
+											<li><strong>Pembaris Strip &amp; Navigasi <code>Keyboard</code>:</strong> Pembaris bernombor di sepanjang bawah rak menyerlahkan strip yang kelihatan dan strip yang sedang fokus (klik mana-mana angka untuk memfokuskan dan menskrol). Gunakan <code>&larr;</code>/<code>&rarr;</code> untuk berpindah fokus antara strip, <code>&uarr;</code>/<code>&darr;</code> untuk memilih <code>layer</code> <code>1&ndash;4</code>, <code>E</code> untuk membuka <code>editor</code> <code>layer</code> terpilih, <code>M</code> untuk membisukan/membatalkan bisu strip yang difokuskan, <code>S</code> untuk menyolo/melepaskan solo, dan <code>Escape</code> untuk memadam fokus.</li>
+											<li><strong>Solo Setiap Strip:</strong> Klik <code>S</code> di sebelah <code>MUTE</code> pada strip mana pun (bertindih di atas <code>M</code> pada strip yang terlipat) untuk membisukan semua strip lain selagi anda mendengar strip ini; klik lagi untuk melepaskannya. Beberapa strip boleh disolo serentak. Menyolo strip yang dijadikan sasaran <code>subgrup</code> oleh strip lain memberi laluan kepada keseluruhan grup, dan menyolo satu ahli tetap mengekalkan grupnya kedengaran. Setiap strip tetap berjalan selagi disolo, sehingga pelepasannya seketika dan tiada nota yang tergantung. Solo berlaku pada <strong>FOH dan IEM sekaligus, termasuk rakaman WAV utama</strong>; keluaran perkakasan langsung tidak terjejas. Solo adalah alat mendengar: ia tidak pernah tersimpan bersama <code>Song</code> dan dibersihkan setiap kali sebuah <code>Song</code> dimuatkan.</li>
+										</ul>
+										<p>Di dalam panel <code>DYN</code> setiap strip, modul <strong>IEM &amp; AUX SENDS</strong> turut menyediakan kenop hantar <code>AUX 1</code> dan <code>AUX 2</code> yang menuju ke dua strip <strong><code>Aux Return</code></strong> di sebelah kanan rak. Kedua-dua <code>return</code> ini asalnya terlipat untuk menjimatkan ruang mendatar (klik <code>+</code> untuk meluaskannya) dan sama-sama berfungsi sebagai strip kanal penuh: muatkan satu <code>hall reverb</code> yang lapang ke <code>AUX 1 RETURN</code>, hantar sedikit rasa dari setiap <code>keyboard</code> ke situ, dan keseluruhan <code>rig</code> anda berkongsi satu ruang yang padu tanpa membakar CPU untuk dua puluh <code>plugin</code> <code>reverb</code> berasingan.</p>
+										<p>Satu trik strip lagi: salah satu daripada empat <code>slot</code> rantai boleh dialihkan daripada menampung <code>plugin</code> menjadi sasaran <strong><code>MIDI OUT</code></strong> untuk port <code>MIDI</code> <code>synth</code> perkakasan, atau menjadi tempat <strong><code>12-Pedal FX Pedalboard</code></strong> yang penuh tanpa menaikkan tinggi strip. Julat nota, transpose, dan <code>arpeggiator</code> strip tetap berlaku sebelum nota-nada bertolak keluar, sehingga titik <code>split</code> anda dan zon <code>synth</code> satu jari bekerja identik pada bunyi perisian mahupun perkakasan.</p>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong><code>"More Me"</code> Tanpa Dipecat:</strong> Di tengah-tengah set kedua, gitaris memusingkan volum amp ke sebelas dan anda tidak lagi mendengar <code>comping</code> <code>Rhodes</code> anda, manakala <code>pad</code> <code>synth</code> <code>stereo</code> lebar anda menelan in-ear anda sendiri. Kalau anda memusingkan kenop volum utama di keyboard biasa, juruteknik FOH terus menurunkan <code>fader</code> anda di meja <code>mixing</code> dan membiarkannya di situ sepanjang baki malam. Di Fanfare, buka <code>DYN</code> pada strip <code>Rhodes</code> anda dan dorong <strong><code>IEM TRIM</code></strong> ke <code>+4.0 dB</code>, kemudian tarik <code>IEM TRIM</code> milik <code>pad</code> <code>synth</code> anda kembali ke <code>-5.0 dB</code>. Mix pentas anda terus terkunci fokus, butang strip menampilkan <code>IEM +4.0dB</code> dan <code>IEM -5.0dB</code> dalam sekali pandang, dan mix FOH tidak berganjak sepersepuluh desibel pun.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. DSP Strip (<code>Gate</code>, EQ <code>Curve-Link</code>, <code>Compressor</code>, <code>Delay</code>, <code>Space</code> &amp; IR Bawaan)</h3>
+									<span class="image fit"><img src="screenshots/ms/channel_strip_dsp.png" alt="Panel DSP channel strip" /><span class="img-caption">Strip DSP: EQ, dinamik dan hantaran reverb bagi setiap saluran.</span></span>
+									<p>Klik butang <strong><code>DYN</code></strong> di bahagian bawah strip mana pun (atau klik kanan judul strip lalu pilih <strong><code>Open Channel Strip (EQ/Comp)...</code></strong>) untuk membuka konsol DSP tanpa latensi milik strip tersebut. Semua yang ada di sini bebas lock, telah diperuntukkan di awal, dilindungi daripada denormal, berjalan selepas 4 slot VST anda, dan tersimpan sepenuhnya di semua Song (<code>.json</code>), Scene, serta preset Strip (<code>.orstrip</code>):</p>
+									<ul>
+										<li><strong>Butang Mod Saluran Input (Kanan Atas):</strong> Berputar di antara <code>STEREO</code>, <code>MONO (L+R)</code>, <code>MONO (LEFT)</code>, dan <code>MONO (RIGHT)</code>.</li>
+										<li><strong><code>Noise Gate</code>:</strong> Membisukan input analog yang bising atau desis amp-sim vintage ketika anda tidak sedang bermain.</li>
+										<li><strong>Graphic EQ 10-Band (Mod <code>INDEPENDENT</code> &amp; <code>CURVE LINK</code>):</strong> Band oktaf klasik dari <code>31.25 Hz</code> hingga <code>16 kHz</code> (&plusmn;12 dB per band), trim <code>VOL</code> untuk input, trim <code>GAIN</code> untuk output, dan butang reset <code>FLAT</code> sekali klik (klik dua kali slider mana pun untuk kembali ke <code>0.0 dB</code>). Klik suis mod di sebelah <code>FLAT</code> untuk berganti antara <strong><code>INDEPENDENT</code></strong> (setiap band benar-benar bergerak sendiri, untuk menekan dengung ruang secara presisi) dan <strong><code>CURVE LINK</code></strong> (menyeret satu slider akan menarik band-band bersebelahan secara berkadaran membentuk kontur ala analog yang halus dan musikal; tahan <code>Alt</code> sambil menyeret untuk menggerakkan satu band sahaja tanpa keluar dari Curve Link). <strong><code>RTA POST</code>:</strong> Aktifkan paparan spektrum FFT secara langsung di belakang jalur EQ untuk mengesan resonans atau bunyi tajam dengan segera.</li>
+										<li><strong><code>Compressor</code> + Meter Gain Reduction:</strong> Termasuk 5 preset yang sudah ditala untuk pentas: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code>, dan <code>Brickwall Limiter</code>, dengan metering Gain Reduction ke bawah secara langsung (hingga 24 dB) plus Makeup Gain.</li>
+										<li><strong>Space / Mod (LushReverb &amp; Chorus):</strong> Chorus stereo bawaan plus <strong>LushReverb</strong>, reverb tank angka-8 bermodulasi ala Dattorro / Griesinger (garis keturunan <code>Lexicon-224</code>): penapisan input HPF/LPF, difusi input Schroeder 4-tahap, empat difuser allpass tank yang dimodulasi LFO kuadratur, jalur delay berunsur nombor perdana dengan peredaman HF 1-pole, serta 14 tap output stereo yang saling tak berkorelasi untuk ekor reverb yang lebat dan bebas warna logam tanpa perlu memuat VST reverb luaran.</li>
+										<li><strong><code>Delay</code> / Echo:</strong> Modul delay tempo/masa stereo penuh dengan empat karakter suara pentas yang jelas berbeza: <strong><code>STEREO</code></strong> (repeat L/R sejati), <strong><code>PING-PONG</code></strong> (pantulan kiri-kanan bergantian yang lebar), <strong><code>MONO</code></strong> (slapback/echo di tengah), dan <strong><code>TAPE WARM</code></strong> (repeat hangat tersaring analog dengan saturasi tape yang lembut). Ada butang <strong><code>TAP TEMPO</code></strong> siap sedia, peralihan <code>TIME</code> yang halus tanpa bunyi klik (<code>10 ms</code> hingga <code>2.00 s</code>), <code>FEEDBACK</code> yang selamat daripada hilang kawalan (<code>0%</code> hingga <code>92%</code> dengan low-cut dan pembatasan lembut), peredaman high-cut pada <code>TONE (LPF)</code> (<code>600 Hz</code> hingga <code>16 kHz</code>), serta cara kerja <code>MIX</code> unity-dry sehingga menyalakan echo di tengah solo tidak pernah menjatuhkan volum lead dry anda.</li>
+										<li><strong>IEM &amp; Aux Send:</strong> <code>IEM TRIM</code> setiap strip (<code>OFF</code> hingga <code>+6.0 dB</code> relatif terhadap FOH) berdampingan dengan kenop send bus <code>AUX 1</code> dan <code>AUX 2</code>.</li>
+										<li><strong>Impulse Response (Cab / Room) + 6 Ruang Akustik Bawaan:</strong> Pilih daripada <strong>6 impulse response stereo sintesis-fizikal bawaan</strong> yang dijana terus di dalam kod pada sample rate audio anda yang sebenar, tanpa memerlukan satu pun fail luaran: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code>, dan <code>2x12 Warm Tube Cab</code>. Atau klik <code>LOAD WAV</code> untuk memuatkan impulse <code>.wav</code> cab gitar, horn rotary, atau badan akustik tersuai dari cakera, dengan kawalan dry/wet <code>MIX</code> yang halus.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+										<strong>Membetulkan DI "Hanya Telinga Kiri", Quack Piezo &amp; Echo Lead 80-an Seketika:</strong> Cucukkan instrumen akustik atau synth mono ke Input 1 pada interface stereo, dan suaranya hanya keluar dari speaker PA kiri; klik butang mod di kanan atas untuk berpindah dari <code>STEREO</code> ke <code>MONO (LEFT)</code> dan imejnya terus terpusat. Perlu menghangatkan piano pentas yang nyaring tanpa puncak EQ satu band yang menusuk? Balikkan EQ ke <code>CURVE LINK</code> dan dorong <code>250 Hz</code> naik +2.5 dB untuk shelf hangat yang lebar seketika. Ada patch organ yang kering masif atau gitar elektrik? Ambil <code>Room: Studio Wood Room (0.55s)</code> atau <code>Cab: 2x12 Warm Tube Cab</code> terus dari menu preset IR bawaan (atau masukkan <code>.wav</code> badan akustik kegemaran anda melalui <code>LOAD WAV</code>). Mahu patch Minimoog anda mekar menjadi solo arena di bahagian bridge? Aktifkan <strong>Delay / Echo</strong> dalam mod <code>PING-PONG</code> atau <code>TAPE WARM</code>, ketuk nada seperempat di <code>TAP TEMPO</code>, pusingkan <code>TONE</code> ke belakang ke <code>3.5 kHz</code>, lalu simpan terus ke Scene Solo anda.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+									<div class="container">
+										<h3>7b. <code>Pedalboard</code> FX 12 Pedal Bawaan, NAM Native &amp; TONE3000</h3>
+										<p>Perlu rantai kesan gitar, <code>synth</code>, atau vokal yang dalam tanpa mengacaukan <code>mixer</code> anda atau membuat <code>fader</code> strip hilang kesejajaran? Muatkan <strong><code>Pedalboard FX Chain (Built-in)</code></strong> ke salah satu daripada 4 <code>slot</code> strip (atau klik dua kali / klik <code>Edit</code> pada <code>slot</code> untuk membuka <code>pedalboard</code> butik bergaya Pedaltrain).</p>
+										<ul>
+											<li><strong>12 <code>Slot</code> dalam <code>Series</code> (Siri) atau <code>Parallel</code> (Selari) + <code>Capture</code> Amp NAM <code>Native</code>:</strong> Campurkan kesan <strong><code>VST3 / AU</code></strong> terpasang dengan <strong>12 <code>pedal</code> DSP <code>Native</code> &amp; DYN bawaan tanpa latensi</strong>: <code>NAM: Neural Amp Capture</code> (model amp/<code>pedal</code> <code>.nam</code> native yang digerakkan NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code>, dan <code>DYN: Tube Cab / Space IR</code> (6 ruang/kabinet bawaan + <code>IR</code> <code>.wav</code> tersuai).</li>
+											<li><strong>Browser TONE3000 (<code>TONE3000</code>):</strong> Cari, muat turun, dan muatkan <code>capture</code> amp <code>.nam</code> serta IR kabinet <code>.wav</code> terus dari TONE3000 (atau urus pustaka setempat <code>captures/</code> anda) tepat dari dalam <code>pedalboard</code>.</li>
+											<li><strong>Kawalan Footswitch MIDI, <code>Bypass</code> Tanpa Klik, <code>Trails</code> &amp; 4 <code>Scene</code> Tanpa Jeda (<code>A</code>&ndash;<code>D</code>):</strong> Klik kanan <code>stompbox</code> mana pun untuk <code>MIDI-Learn</code> <strong><code>Footswitch</code> (<code>ON</code>/<code>BYP</code>)</strong> atau <strong><code>Pedal</code> Ekspresi (<code>MIX</code>/<code>Drive</code> dengan <code>Soft Takeover</code>)</strong>, dan nyalakan <strong><code>Trails / Spillover</code></strong> pada <code>Delay</code> &amp; <code>Reverb</code>. Semua <code>pedal</code> memakai <code>crossfade</code> <code>bypass</code> tanpa klik 8 ms. Simpan dan panggil semula 4 <code>Scene</code> seketika (<code>A</code>&ndash;<code>D</code>) melalui klik, CC MIDI, atau <code>Program Change</code> <code>0&ndash;3</code>.</li>
+											<li><strong><code>Tuner</code> Gitar Kromatik Bawaan, <code>Meter</code> LED Stereo Bersegmen &amp; Susun Atur Fleksibel:</strong> Klik <strong><code>TUNER</code></strong> untuk bilah nada <code>strobe</code>/jarum masa nyata dengan pembisuan pentas <strong><code>MUTE</code></strong> (dan Tuner CC yang boleh dipetakan). Pantau <code>level</code> pada tangga LED stereo 14 segmen <strong><code>IN</code> / <code>OUT</code></strong>, luaskan ke tetingkap penuh dengan <strong><code>Max</code></strong>, dan uruskan <code>setup</code> anda ke dalam <code>folder</code> melalui <strong><code>Library...</code></strong>.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+									<div class="container">
+										<h3>8. Detuner Musette Akordion ("Wide Musette")</h3>
+										<p>Terletak di tengah bahagian bawah tetingkap Strip DSP, <strong>Accordion Musette Detuner</strong> memakai dua laluan delay pitch-shifting yang dimodulasi LFO kuadratur untuk mengubah patch akordion, organ, atau synth satu-reed yang kering menjadi register musette Eropah yang berkilau:</p>
+										<ul>
+											<li><strong><code>2-REED (MM)</code>:</strong> Detune basah klasik dua reed (satu reed kering + satu reed detune yang sedikit tajam).</li>
+											<li><strong><code>3-REED (MMM)</code>:</strong> Chorus tiga reed penuh ala Perancis/Itali (reed tengah kering + reed detune tajam dan datar yang simetris).</li>
+											<li><strong><code>WIDE</code> (42 ct):</strong> Mengunci kedalaman detune pada 42 cents untuk beat ensemble maksimum dan goyangan khas kafe jalanan.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Dari Lagu Ikan Newfoundland ke Baguette:</strong> Salah seorang pencipta aplikasi ini mendapatkan sebuah akordion untuk ditambah pada beberapa lagu semasa bermain bersama kumpulannya. Meski menjadi pemain akordion terburuk di bandarnya, orang ramai menyukai bunyinya. Akordionnya ada dua reed yang sedikit detune, menghadirkan rasa "kafe Perancis" yang hebat. Didorong oleh pujian yang sebenarnya tidak layak daripada penonton tentang permainan akordionnya, dia membeli yang lebih bagus, tetapi cuma satu reed. Hebat untuk lagu ikan Newfoundland, tapi tidak membangkitkan bayangan baguette.<br /><br />
+											Masuk <strong>Wide Musette Mode!</strong> Menambahkan warble secukupnya ke nota akordion satu reed, cukup untuk membuat anda mendengus, <em>"begitu BUKAN cara melafazkan Peugeot..."</em> ke arah pemain bass anda.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+									<div class="container">
+										<h3>9. Julat Nota, <code>Split</code> Keyboard &amp; Dok Keyboard Pentas Bawah</h3>
+										<span class="image fit"><img src="screenshots/ms/note_range_learn.png" alt="Editor piano learn rentang nota" /><span class="img-caption">Note Range Learn: petakan julat dan pisahan papan kekunci dalam satu laluan.</span></span>
+										<p>Klik butang <code>KEY</code> (atau <code>readout</code> Julat Nota, misalnya <code>C-1 - G9 (Full)</code>) pada strip mana pun untuk membuka <strong>Panel Julat <code>Piano</code></strong> 128 kekunci yang <code>non-modal</code> dan meliputi keseluruhan <strong>4 <code>layer</code> rantai (Soket 1&ndash;4)</strong> dengan kekunci <code>piano</code> berkadaran akustik sebenar. Begitu panel terbuka, <strong><code>MIDI Learn</code> diaktifkan secara automatik</strong>:</p>
+										<ul>
+											<li><strong>Mainkan dua kekunci pada kontroler anda:</strong> Nota pertama yang anda tekan menetapkan <code>Low</code> dan <code>High</code> kepada kekunci tunggal itu; nota kedua yang anda tekan meluaskan zon sehingga meliputi jarak antara kekunci terendah dan tertinggi yang anda mainkan.</li>
+											<li><strong>Atau seret dengan <code>mouse</code>:</strong> Klik dan seret merentas papan kekunci <code>layer</code> mana pun (atau pakai Dok Keyboard Pentas di bahagian bawah) untuk memasang <code>split</code> secara visual.</li>
+											<li><strong>Dok Keyboard Pentas Bawah yang Boleh Dikecilkan:</strong> Memasang <code>keyboard</code> monitor dan audisi <code>MIDI</code> <code>live</code> penuh 128 kekunci (<code>C-1&ndash;G9</code>) di dasar konsol, lengkap dengan lekukan modulasi di sebelah kiri (penunjuk <code>live</code> untuk <code>PB</code> <code>Pitch Bend</code>, <code>MW</code> <code>Mod Wheel</code>, dan <code>SUS</code> <code>Sustain</code>), pita julat <code>layer</code> <code>L1&ndash;L4</code> interaktif dengan pegangan seret serta butang <code>Learn</code>/<code>Full</code> yang disegerakkan dua hala dengan Panel Julat <code>Piano</code>, dan <strong>P-KEYS</strong> <code>C1&ndash;B1</code> yang dibalik ketika strip <code>Organ</code> Doo-B ada kekunci <code>preset</code> aktif.</li>
+											<li>Klik <strong><code>DONE</code></strong> untuk menguncinya, atau <strong><code>RESET</code></strong> untuk memulihkan julat penuh <code>C-1</code> hingga <code>G9</code> (nota <code>MIDI</code> 0 hingga 127).</li>
+											<li><strong>Bar Transpose:</strong> Di bawah empat soket, panel yang sama membawa slider <code>TRANSPOSE</code> merentas strip (-48 hingga +48 semiton) dengan butang pantas <code>-12 / -1 / 0 / +1 / +12</code> dan <code>readout</code> yang berjalan secara langsung. Ini tetapan yang sama dengan kawalan <code>Transpose</code> pada tetingkap <code>MIDI effects</code>, jadi kedua-duanya sentiasa segerak.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Frankensplit 4-Zon di Papan 88-Kekunci:</strong> anda hanya ada satu papan 88-kekunci di pentas, manakala aransemen menuntut <code>synth bass</code> di oktaf paling bawah, kord <code>Rhodes</code> di tengah, <code>brass</code> stab di kawasan mid atas, dan satu C#7 tinggi yang mencetuskan sampel gong. Daripada mengira dalam hati untuk mengingat sama ada <code>Middle C</code> itu nota <code>MIDI</code> 60 atau 48, klik butang Julat Nota pada setiap strip, ketuk kekunci terendah dan tertinggi zon itu pada <code>keyboard</code> fizikal anda, kemudian tekan <code>DONE</code>.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. Penugasan CC &amp; Drawbar Terbalik B3</h3>
+									<span class="image right"><img src="screenshots/ms/cc_assignment_manager.png" alt="Pengurus Penugasan CC" /><span class="img-caption">CC Assignment Manager: 78 templat meliputi setiap pedal, tombol dan fader.</span></span>
+									<p>Klik butang <code>CC</code> pada strip mana pun (atau tekan lama kawalan FOH/IEM/Mute-nya) untuk membuka <strong><code>CC Assignment Manager</code></strong>. Secara lalai, Fanfare memang sengaja menapis CC MIDI yang belum dipetakan (kecuali <strong>CC 1 Mod Wheel</strong> dan <strong>CC 64 Sustain</strong>) supaya sentuhan tidak sengaja pada kenop kontroler tidak merosakkan tuning synth anda di tengah solo. Hanya CC 1, CC 64, dan CC yang anda petakan atau benarkan lolos yang dibenarkan masuk.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Ciri</th>
+													<th>Cara Kerjanya</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controller Profile (<code>Profile</code> / <code>Edit...</code> atau <code>Rig &rarr; Controller profile...</code>)</strong></td>
+													<td>Tentukan CC kenop, slider, dan butang keyboard fizikal anda <em>sekali sahaja</em> (disimpan global di <code>%APPDATA%\Fanfare\controller_profile.json</code>, sudah diisi awal dengan nilai lalai Yamaha CK88). Klik <code>Edit...</code> untuk menyesuaikan peta hardware anda, atau klik <code>Profile</code> di dalam tetingkap CC strip mana pun untuk mendorong semua CC passthrough standard kontroler anda dalam satu klik.</td>
+												</tr>
+												<tr>
+													<td><strong>CC Fader &amp; Mute Strip</strong></td>
+													<td>Ikat slider atau butang hardware terus ke <code>FOH CC</code>, <code>IEM CC</code>, atau suis <code>Mute</code> strip ini, plus ganti <code>MIDI Ch</code> milik strip (<code>Global</code>, <code>Omni</code>, <code>None (Routed Only)</code>, atau <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Bar <code>&gt; CC</code> pada Tetingkap VST &amp; <code>Pass All CC</code></strong></td>
+													<td>Setiap tetingkap plugin VST3/AU yang di-host mempunyai bar <code>&gt; CC</code> ramping yang boleh dilipat di bahagian atas (asalnya terlipat hingga 16 px). Bentangkan untuk mengaktifkan <strong><code>Pass All CC</code></strong> supaya plugin sementara menerima semua CC masuk (0&ndash;127) untuk MIDI Learn internalnya sendiri, atau klik <strong><code>CC Map</code></strong> untuk terus melompat ke dialog CC Assignment strip ini. <code>Pass All CC</code> terpadam automatik dan memulihkan penapis CC anda ketika anda menutup tetingkap plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="Bar Pass All CC di VST Window dengan Learn CC HALion 7" /><span class="img-caption">Pass All CC: benarkan plugin menerima semua pengawal untuk MIDI Learn sendiri.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong>Learn <code>QUICK</code></strong></td>
+													<td>Cara terpantas memetakan apa sahaja sambil jalan: klik <code>QUICK</code>, goyangkan satu kenop di dalam tetingkap plugin VST anda, lalu goyangkan satu fader di keyboard MIDI anda (turutannya bebas). Fanfare mengikat kedua-duanya secara automatik.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Balik Arah)</strong></td>
+													<td>Membalik polariti CC sehingga menarik slider fizikal <em>ke bawah ke arah anda</em> malah menaikkan parameter dari <code>Min</code> ke <code>Max</code>, dan mendorongnya <em>ke atas menjauh dari anda</em> menurunkannya.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Mod Toggle Kunci)</strong></td>
+													<td>Menukar footswitch momentary atau drum pad menjadi suis kunci: tekan sekali untuk membalikkan parameter ke <code>Max</code>, tekan lagi untuk membalikkan semula ke <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Membiarkan satu CC lolos terus ke dalam plugin (dan secara opsyen memetakan semula nombornya). Klik <code>Profile</code> untuk mengaplikasikan semua CC passthrough yang tersenarai dalam Controller Profile global anda (seperti Mod Wheel, Expression, Sustain, Sostenuto, dan Soft Pedal) dalam satu klik.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Menugaskan satu butang CC untuk bergilir-gilir menentukan plugin mana (daripada dua plugin yang dimuatkan dalam strip) yang menerima nota MIDI, sambil mengekalkan kedua-duanya tetap hangat sehingga nota yang ditahan meluruh secara semula jadi tanpa terpotong.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI Input Per Strip &amp; <code>Accept sustain (CC64) from any keyboard</code></strong></td>
+													<td>Buka laci <strong>Channel Setup</strong> milik strip (<code>...</code> &rarr; <code>Channel Setup</code>) untuk memilih sama ada strip mendengar <code>All MIDI Inputs</code> atau hanya keyboard tertentu. Secara lalai, sustain (CC 64) mengikut keyboard yang ditugaskan ke strip, sehingga pedal piano di papan bawah tidak akan mencemari lead synth di papan atas. Tandakan <strong><code>Accept sustain (CC64) from any keyboard</code></strong> pada strip pad atau strings papan atas jika anda hanya mencucuk satu pedal sustain ke papan bawah tetapi mahu pedal itu juga menahan nota di papan atas (nota tetap terasing ketat setiap keyboard). Bila-bila masa beberapa pedal sustain memasuki strip yang sama, Fanfare menggabungkannya dengan OR sehingga mengangkat satu pedal tidak pernah menjatuhkan kord yang ditahan oleh pedal lain.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+										<strong>Mengeluarkan Semua Drawbar (Benar-Benar Harfiah):</strong> Kenapa butang <strong><code>INV</code> (Balik Arah)</strong> ada? Kerana drawbar Hammond B3.<br /><br />
+										Pada kontroler MIDI standard, mendorong slider <em>menjauh</em> daripada anda menghantar <code>127</code> (maksimum), dan menariknya <em>mendekat</em> ke anda menghantar <code>0</code> (minimum). Di organ Hammond sebenar, drawbar bekerja persis sebaliknya: mendorongnya masuk (menjauh daripada anda) bermaksud <code>0</code> (bisu), dan <strong>menariknya keluar ke arah anda</strong> membuat organ mengaum di <code>8</code> (volum penuh). Dari situlah asal ungkapan <em>"pulling out all the stops."</em><br /><br />
+										Jika anda memetakan 9 slider MIDI anda ke plugin B3 tanpa <code>INV</code>, ingatan otot anda akan terbalik sepenuhnya sepanjang malam: Anda menarik slider mendekat untuk chorus gospel yang besar, dan organ menghilang entah ke mana. Klik <strong><code>INV</code></strong> pada 9 pemetaan drawbar anda, dan menarik slider fizikal anda ke bawah ke arah anda akan menarik drawbar maya keluar, persis seperti yang diinginkan Laurens Hammond pada 1935.<br /><br />
+										<strong>Contoh Tambahan (Footswitch Kelajuan Leslie):</strong> Ada footswitch momentary atau butang kontroler yang hanya menghantar <code>127</code> selagi kaki anda benar-benar menahannya? Aktifkan <strong><code>TOG</code></strong> pada pemetaan Leslie Fast/Slow anda sehingga satu ketukan mengunci rotor di <code>Fast</code>, dan ketukan kedua mengembalikannya ke <code>Slow</code>.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. Kesan MIDI: Transpose, Arpeggiator &amp; Harmonizer</h3>
+									<span class="image right"><img src="screenshots/ms/midi_effects_panel.png" alt="Panel Kesan MIDI" /><span class="img-caption">MIDI Effects: transposisi, arpeggiator dan Scale Harmony dalam satu panel.</span></span>
+									<p>Klik <code>MIDI</code> pada mana-mana strip untuk membuka pemproses MIDI masa nyata miliknya. Semua yang ada pada skrin ini berlaku <em>selepas</em> penapis split Note Range strip dan <em>sebelum</em> plugin VST anda (atau synth MIDI-OUT luaran), dan itu membuka pintu kepada pelbagai jalan pintas pentas yang jumlahnya tidak masuk akal:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modul</th>
+													<th>Fungsinya &amp; Cara Kerjanya</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> hingga <code>+48 st</code>)</strong></td>
+													<td>Mengalihkan nota masuk dalam unit semiton untuk <em>strip ini sahaja</em>. Kerana modul ini berjalan selepas split Note Range, titik split anda pada <code>keyboard</code> fizikal tidak pernah beralih apabila anda mentranspose bunyi naik dua oktaf atau ke kunci yang lain.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Penjana pola segerak tempo dengan <code>BPM</code> yang jitu (<code>1</code> hingga <code>999</code> dengan anak panah <code>+/-</code> yang berulang apabila ditahan), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), panjang <code>GATE</code> staccato/legato (<code>0.01..1.0</code>), serta empat enjin pola: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (naik/turun), dan <code>RND</code> (rawak).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Menambahkan hingga 3 oktaf di atas dan 3 oktaf di bawah setiap nota yang anda mainkan. Menggunakan penjejakan nota berasaskan reference-counting sehingga jika tangan anda memainkan nota yang sudah ditahan Octaver, melepaskan satu kekunci tidak akan memotong nota yang satunya sebelum waktunya.</td>
+												</tr>
+												<tr>
+													<td><strong>Scale Harmony &amp; Chord Trigger</strong></td>
+													<td>Klik <strong><code>CHORD MAP...</code></strong> untuk membuka editor harmonizer &amp; chord trigger visual 4-oktaf yang interaktif. Pilih <strong>Scale Harmony</strong> (interval diatonik 3/5/6/oktaf automatik dalam kunci &amp; mod apa sahaja), <strong>Custom Chord Trigger</strong> (petakan mana-mana satu kekunci kepada mana-mana voicing berbilang nota melalui <strong>Record from Keyboard</strong> terus, Quick-Fill triad/7th, atau import fail preset <strong>Ripchord <code>.rpc</code></strong> pihak ketiga), atau preset pentas kilang <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, dan <code>PLAY IN C SPLIT</code>. Penjejakan suara berasaskan reference-counting menjamin sifar nota tersangkut malah pada trigger yang saling bertindih.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Menghantar nota harmoni/oktaf yang dijana merentas konsol menuju strip yang <em>berlainan</em>, sementara nota akar yang anda mainkan kekal pada strip semasa.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Pentas 1 &middot; Transpose</span><br />
+										<strong>Mainkan Setiap Lagu dalam C ("Kunci Rakyat!"):</strong> Jujur sahaja, tidak ada sesiapa yang jadi pemain keyboard pentas kerana suka membaca lima mol dalam D-flat major pukul 12:45 pagi, atau kerana penyanyi bangun dengan tekak serak dan mahu menurunkan "Valerie" sebanyak satu semiton ke E-flat.<br /><br />
+										Dengan <strong>Transpose</strong> setiap strip, anda boleh menyediakan setiap lagu dalam setlist supaya anda bermain dalam <strong>C Major (Kunci Rakyat!)</strong> sepanjang malam. Lagunya dalam E-flat? Setkan Transpose ke <code>+3 st</code> dan hantam sahaja kekunci putihnya. Lagunya dalam B? Setkan ke <code>-1 st</code>. Penonton tidak akan kisah! (Walaupun pemain bass yang memerhati tangan anda untuk tahu kord seterusnya akan jadi keliru sepenuhnya.)<br /><br />
+										<strong>Bonus Papan Belah:</strong> Apabila anda membelahkan papan 88-kekunci menjadi empat zon kecil, seksi horn kanan atas anda berakhir tinggal dalam register pikolo, tempat trumpet kedengaran seperti nyamuk yang marah. Turunkan Transpose strip itu ke <code>-24 st</code> (dua oktaf ke bawah), dan memainkan oktaf teratas <code>keyboard</code> anda akan mencetuskan brass bariton dan tenor yang kaya dan menggetarkan dada, tepat di titik termanisnya.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Pentas 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" &amp; Gelembung Synth 80-an Satu Jari:</strong> Mencuba memainkan pola 16th-note Roland Jupiter-8 ala Nick Rhodes di "Hungry Like the Wolf" dengan tangan sepanjang empat minit penuh, sambil turut menghentam stab brass chorus dan synth strings, adalah resepi untuk cedera carpal tunnel.<br /><br />
+										Sebagai gantinya, asingkan satu kekunci bawah pada <code>keyboard</code> anda (katakan <code>C2</code>) menjadi zon strip tersendiri, nyalakan <strong>Arpeggiator</strong> ke <code>ON</code>, laraskan <code>BPM</code> ke <code>127.0</code>, setkan <code>Pattern</code> ke <code>RND</code> (atau <code>U/D</code>) dengan <code>OCT UP: 2</code> dan <code>GATE</code> yang ketat serta memantul di sekitar <code>0.35</code>. Tahan satu jari di penjuru bawah (atau pijak pedal sustain), dan gelembung synth Rio klasik 1982 terkunci sepanjang malam sementara kedua-dua tangan anda tetap bebas untuk baki gubahan. Trik yang sama berkesan untuk "Baba O'Riley," "Save a Prayer," synth bed Stranger Things, atau menukar string pad statis menjadi potongan disco yang berirama.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Pentas 3 &middot; Octaver &amp; Harmonizer</span><br />
+										<strong>Brass 3-Oktaf Monster &amp; "Africa" Satu Tangan:</strong> Perlukan stab horn Earth, Wind &amp; Fire tahun 1970-an yang dahsyat, atau hit oktaf piano sinematik sepanjang 6 oktaf, tetapi tangan kiri anda sedang sibuk memainkan synth bass? Nyalakan <strong>Octaver</strong> ke <code>ON</code> dengan <code>OCTAVES UP: 1</code> dan <code>OCTAVES DOWN: 1</code>. Setiap garis brass satu nota yang anda mainkan dengan dua jari secara automatik meledak dalam tiga oktaf sekaligus.<br /><br />
+										Untuk "Africa" milik Toto, nyalakan <code>AFRICA: PART 1</code> (atau <code>PLAY IN C SPLIT</code>), laraskan <strong>Route Harmony To</strong> supaya suara harmoni mengisi strip Marimba/Brass anda di Strip 4 sementara synth utama anda memainkan lead di Strip 3, kemudian setkan saluran MIDI Strip 4 (dalam tetingkap <code>CC</code>) ke <code>None (Routed Only)</code>. Tiba-tiba anda kedengaran seperti empat pemuzik session tahun 1982 yang hanya menggunakan satu tangan kanan.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. <code>Sampler</code> 8-Pad <code>One-Shot</code> &amp; <code>Loop</code> (Dikemas kini dalam)</h3>
+									<span class="image left"><img src="screenshots/ms/sampler_splice_editor.png" alt="Sampler 8 Pad dan Editor Splice Waveform" /><span class="img-caption">Splice Editor: potong sampel dan petakan bahagiannya ke 8 pad.</span></span>
+									<p>Setiap strip sudah membawa <strong>Pemain Sampel 8-Pad</strong> terbina dalam (klik <code>SMP</code> pada strip). Anda tidak perlu memuatkan <code>instance</code> <code>Kontakt</code> sebesar 900 MB hanya untuk memainkan satu kesan bunyi atau <code>drum break</code>:</p>
+									<ul>
+										<li><strong>Seret &amp; letakkan fail audio ke pad atau terus ke <code>Stage Keyboard Dock</code>:</strong> Letakkan fail <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code>, atau <code>.mp3</code> ke Pad 1&ndash;8, atau seret lencana pad (<code>P1&ndash;P8</code>) - atau fail audio luaran terus daripada <code>Explorer/Finder</code> - turun ke mana-mana kekunci pada <strong><code>Stage Keyboard Dock</code></strong> di bahagian bawah untuk menetapkan kekunci pencetus dan nota <code>root</code>-nya di tempat (tahan <strong><code>Shift</code></strong> semasa melepaskan untuk meluaskan julat kekunci pad).</li>
+										<li><strong>Pemegang pad di atas kekunci yang boleh diseret:</strong> Setiap pad <code>sampler</code> yang sudah dipetakan menunjukkan penanda <code>P1&ndash;P8</code> terus pada <code>Stage Keyboard</code> dengan <strong>pemegang ubah saiz kiri/kanan</strong> yang kelihatan untuk meregangkan atau menyempitkan julat kekuncinya, serta <strong>badan seret di tengah</strong> untuk memindahkan pad ke kekunci lain tanpa keluar dari paparan <code>keyboard</code>. Pad <code>sampler</code> yang aktif secara automatik mem-<code>bypass</code> gerbang nota <code>split-layer</code> pada kekunci yang menjadi tugasnya.</li>
+										<li><strong>Kawalan peta kekunci yang kemas:</strong> Setiap pad ada kenop <code>Volume</code> sendiri, binding CC MIDI untuk volum pad, suis mod <code>1-SHOT / LOOP</code>, offset <code>Pitch</code> (&plusmn;24 semiton), nota <code>Root</code>, kotak nota <code>LOW</code> &ndash; <code>HIGH</code> yang boleh disunting, dan butang set semula julat <code>FULL</code> sekali klik (segerak terus dengan <code>Stage Keyboard</code>).</li>
+										<li><strong><code>MIDI Learn</code> sekali klik (<code>L</code>):</strong> Klik <code>L</code> pada mana-mana pad kemudian tekan satu kekunci pada <code>controller</code> anda untuk memetakan sampel itu ke satu kekunci (atau tekan dua kekunci untuk merentangkan <code>pitch</code>-nya merentas satu julat).</li>
+										<li><strong><code>Waveform Splice Editor</code> (di bahagian bawah):</strong> Klik mana-mana baris pad untuk melihat <code>waveform</code> audionya, kemudian seret pemegang awal/akhir untuk memangkas ruang senyap di hadapan atau di belakang sampel.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+										<strong>"Beds Are Burning" milik Midnight Oil:</strong> anda sedang bermain dalam sebuah <code>band</code> cover. Anda membawakan "Beds Are Burning" dari Midnight Oil. <code>Band</code> meletakkan kepercayaan pada anda - ditambah selera ritma anda yang sedikit tidak konvensional - untuk memainkan <code>break</code> perkusi yang besar menjelang <code>Chorus 1</code> dan <code>Chorus 2</code>.<br /><br />
+										Ambil sampel daripada rakannya, jatuhkan fail <code>WAV</code> ke pad, gunakan pemegang <code>Waveform Splice Editor</code> di bahagian bawah untuk mengasingkan setiap hentakan <code>drum</code> satu demi satu tepat pada transiennya, klik <code>L</code> untuk memetakannya ke kekunci-kekunci bersebelahan pada <code>keyboard</code> anda, dan anda akan berasa seperti dewa.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): <code>Synthesizer</code> <code>Analog</code> &amp; <code>Wavetable</code> 16-Suara Terbina Dalam</h3>
+									<span class="image fit"><img src="screenshots/ms/bleep_216_synth.jpg" alt="Synthesizer polifonik 16 suara analog dan wavetable Hairspray (BLEEP-216) dengan 96 preset" /><span class="img-caption">Hairspray: pengayun analog serta wavetable, 96 preset sedia pentas.</span></span>
+									<p>Setiap <code>channel strip</code> dalam Fanfare membawa <code>synthesizer</code> <code>analog</code> + <code>wavetable</code> 16-suara terbina dalam yang berdiri sendiri tanpa sebarang dependensi: <strong>BLEEP-216</strong>. Klik butang <strong><code>SYN</code></strong> pada mana-mana strip (atau buka menu strip <strong><code>...</code></strong> &rarr; <strong><code>BLEEP-216 synth...</code></strong>) untuk membuka konsol synth penuh. Kerana BLEEP-216 berjalan secara native di dalam enjin <code>audio</code> <code>real-time</code> tanpa sebarang DLL pihak ketiga, ia dimuat serta-merta, tidak pernah gagal semakan lesen di pentas, dan menyimpan keseluruhan status <code>patch</code>-nya di dalam fail Song (<code>.json</code>), Scene, dan Strip (<code>.orstrip</code>) anda:</p>
+									<ul>
+										<li><strong>DCO PolyBLEP kembar + enjin <code>wavetable</code> 20-<code>bank</code> 64-<code>frame</code>:</strong> Kedua-dua <code>OSC 1</code> dan <code>OSC 2</code> menawarkan bentuk <code>analog</code> klasik yang <code>band-limited</code> (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) bersebelahan dengan <strong>20 bank <code>wavetable</code> ber-mipmap 64 <code>frame</code></strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) dengan 7 aras mip yang selamat untuk <code>Nyquist</code>. Apabila sebuah <code>wavetable</code> dipilih, <code>slider</code> <code>PWM / SHAPE</code> menyapu dengan lancar merentas keseluruhan 64 <code>frame</code> yang berubah bentuk melalui <code>MAN</code>, <code>LFO</code>, <code>RATE</code>, atau <code>ENV</code> (<code>envelope</code> Filter/Amp), berpasangan dengan offset semiton Osc 2 (<code>&plusmn;24 st</code>), <code>detune</code> halus (<code>&plusmn;50 ct</code>), <code>Sub-Oscillator</code> (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>), dan <code>Noise</code>.</li>
+										<li><strong>Penapis <code>high-pass</code> gaya Juno &amp; Penapis SVF Cytomic 12/24 dB:</strong> <code>Slider</code> pra-penapis <code>HPF</code> untuk membuang lumpur daripada pad atau mengangkat dentuman bass, kemudian masuk ke penapis <code>low-pass</code> resonan ber-<code>zero-delay feedback</code> (<code>VCF</code>) yang boleh dipilih antara cerun <code>12 dB</code> yang hangat dan <code>24 dB</code> yang tajam, polariti <code>envelope</code> normal/terbalik (<code>+</code> / <code>-</code>), ADSR penapis khusus (<code>FENV</code>) atau ADSR Amp yang dikongsi bersama (<code>AENV</code>), <code>tracking</code> <code>keyboard</code> (<code>KYBD</code>), dan sensitiviti <code>velocity</code> (<code>VEL</code>).</li>
+										<li><strong>Penugasan Suara, <code>Portamento</code>, <code>Unison</code> Stack &amp; <code>Drift</code> Analog:</strong> Bertukar antara mod <code>POLY</code> 16 suara, <code>MONO</code> dengan <code>retrigger</code>, atau <code>LEG</code> (<code>legato</code>) pencetus tunggal; aktifkan <code>PORTAMENTO</code> (<code>OFF</code>, <code>I</code> kadar malar, <code>II</code> hanya <code>legato</code>) dan <strong>Uni Stereo hingga 6 suara</strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) dengan <code>DETUNE</code> yang boleh dilaras dan <code>WIDTH</code> stereo, ditambah <code>DRIFT</code> komponen analog setiap suara.</li>
+										<li><strong><code>Chorus</code> BBD, <code>Delay</code> Stereo &amp; Tangki <code>LushReverb</code>:</strong> <strong><code>Chorus</code></strong> <code>bucket-brigade</code> klasik (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code>, dan <code>CUST</code> yang boleh diubah suai), <strong><code>Delay</code></strong> stereo yang mesra tempo (<code>TIME</code>, <code>FDBK</code>, <code>DAMP</code>, <code>MIX</code>), dan tangki <code>figure-8</code> <strong><code>LushReverb</code></strong> 3 mod (<code>ROOM</code>, <code>HALL</code>, <code>PLATE</code>).</li>
+										<li><strong>96 Preset Pentas Kilang + Bank Preset Pengguna (<code>synth-presets/</code>):</strong> Sudah mengandungi <strong>96 preset sedia pentas</strong> dalam 8 kategori - termasuk <strong><code>Wavetable &amp; Hybrid</code></strong> (<code>PPG Ice Sweeper</code>, <code>West-Coast Rubber Bass</code>, <code>Hard Sync Solo</code>, <code>Clavinet Funk</code>, <code>Gamelan Pluck</code>, <code>FM Prog Bell Lead</code>, <code>Resonant Acid Formant</code>, <code>Hollow Clarinet Lead</code>, <code>Drawbar &amp; Strings</code>, <code>Super-Saw Anthem</code>, <code>Sub Grit Mono</code>), <strong><code>80s Icons</code></strong>, <strong><code>90s Classics</code></strong>, <strong><code>Juno Heritage</code></strong>, <strong><code>Pads &amp; Strings</code></strong>, <strong><code>Leads &amp; Solos</code></strong>, <strong><code>Basses</code></strong>, dan <strong><code>Arp, Keys &amp; Plucks</code></strong>. Klik <strong><code>Compare</code></strong> untuk A/B hasil ubah suai anda melawan <code>patch</code> yang tersimpan, <strong><code>Save</code></strong> untuk menulis preset <code>.json</code> ciptaan anda sendiri ke <code>synth-presets/</code>, atau <strong><code>Keys</code></strong> untuk membuka <code>keyboard</code> pada skrin bersaiz 2 oktaf terbina dalam + strip <code>Pitch</code>/<code>Mod</code>.</li>
+										<li><strong>Klik-Kanan <code>MIDI Learn</code> &amp; Input Presisi:</strong> Tahan <code>Shift</code> semasa menyeret mana-mana <code>slider</code> atau kenop untuk ketepatan <strong><code>FINE 10x</code></strong>, atau klik kanan mana-mana parameter untuk menaip nilai tepat atau mengikat <code>controller</code> CC MIDI fizikal di tempat.</li>
+																			<li><strong>Reka bentuk semula (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> Antara muka logam berus padat berkongsi kawalan Quadra, pan setiap pengayun, graf sampul berkembar, fader ADSR bertanda, LFO berdenyut dan <strong>EQ 3-jalur dengan <code>RTA POST</code></strong>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+										<strong>Set cover 80-an serta-merta dengan masa muat <code>plugin</code> sifar:</strong> Seseorang menjerit <code>Jump</code>, <code>The Final Countdown</code>, atau <code>Take On Me</code> secara dadakan di hujung Set 3. Daripada menunggu pustaka sampel 4 GB mengalir daripada <code>disk</code>, klik <code>SYN</code> pada strip kosong, pilih <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong>, atau <strong><code>004 Final Countdown</code></strong> daripada senarai <code>patch</code> pada LCD, dan terus mainkan dengan bengkak RAM sifar dan tindak balas di bawah satu milisaat.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): <code>Synthesizer</code> FM 6-Op / 4-Op Terbina Dalam &amp; Rig <code>Keyboard</code> 1984</h3>
+									<span class="image fit"><img src="screenshots/ms/coplandx_fm_synth.jpg" alt="Synthesizer FM 16 suara Poloshirt FM (CoplanDX) dengan 5 mod hardware, 558 preset vintage, dan routing algoritma" /><span class="img-caption">Poloshirt FM: FM 32-suara dengan 5 mod perkakasan dan 558 preset vintaj.</span></span>
+									<p>Bersama <strong>BLEEP-216</strong>, setiap slot <code>chain</code> channel strip dalam Fanfare turut membawa <strong>CoplanDX</strong> (klik <strong><code>DX</code></strong> pada strip atau pilih <strong><code>CoplanDX (Built-in)</code></strong> pada salah satu daripada tiga slot <code>chain</code> <code>1</code>, <code>2</code>, atau <code>3</code>). Bersama-sama, <strong>BLEEP-216</strong> dan <strong>CoplanDX</strong> memberi anda <strong>Rig <code>Keyboard</code> 1984</strong> yang bertenaga penuh, native, tanpa-VST (Juno-106 + DX7/TX81Z/DX100) terus di dalam programnya:</p>
+									<ul>
+										<li><strong>Lima Topologi Perkakasan FM Yamaha yang Boleh Dipilih:</strong> Bertukar terus antara <strong><code>DX7 (6 OP)</code></strong> (6-<code>operator</code> klasik, modulasi fasa 32-algoritma yang ditenagai kernel <code>msfa</code> milik Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4-<code>operator</code>, 8 algoritma), <strong><code>TX81Z (4 OP)</code></strong> (13 algoritma + 8 multi-<code>waveform</code> <code>W1</code>&ndash;<code>W8</code> setiap <code>operator</code>), <strong><code>DUAL 2x4 OP</code></strong>, dan mod berlapis <strong><code>DUAL 2x6 OP</code></strong>.</li>
+										<li><strong>558 Preset <code>Vintage</code> Kilang Berkategori + Label Asal-Usul:</strong> Sudah mengandungi <strong>558 suara kilang autentik</strong> daripada bank ROM asli <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong>, dan <strong>TX81Z</strong>, tersusun dalam 11 kategori muzikal (<code>Piano &amp; Keys</code>, <code>Organs</code>, <code>Bells &amp; Mallets</code>, <code>Strings &amp; Pads</code>, <code>Brass &amp; Winds</code>, <code>Synth Leads</code>, <code>Bass</code>, <code>Guitars &amp; Plucks</code>, <code>Voices &amp; Choir</code>, <code>Drums &amp; Percussion</code>, dan <code>SFX &amp; Atmospheres</code>). Setiap preset menunjukkan label asal-usul perkakasannya (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) dan dimuatkan bersama tetapan Chorus BBD, Delay Stereo, dan LushReverb yang disesuaikan mengikut kategori.</li>
+										<li><strong>Kad <code>Operator</code> Lengkap, Diagram Algoritma, LFO/PEG Global &amp; Import <code>SysEx</code>:</strong> Sunting kadar <code>envelope</code> <code>OP1</code>&ndash;<code>OP6</code> (<code>R1</code>&ndash;<code>R4</code>) dan aras (<code>L1</code>&ndash;<code>L4</code>), aras keluaran (<code>OL</code>), <code>tuning</code> kasar/halus/<code>detune</code>, mod frekuensi-tetap (<code>Fix</code>), dan <code>waveform</code> TX81Z (<code>W1</code>&ndash;<code>W8</code>); layari Algoritma <code>1</code>&ndash;<code>32</code> dengan diagram <code>routing</code> <code>carrier</code>/<code>modulator</code> yang hidup; laras Umpan Balik (<code>FB</code>), LFO, dan <code>Envelope</code> Pitch (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>) global; klik <strong><code>Syx</code></strong> untuk mengimport <code>dump</code> kartrij <code>.syx</code> 32-suara <code>vintage</code> mana sahaja; atau klik <strong><code>Save</code></strong> untuk menyimpan <code>patch</code> <code>.json</code> tersuai ke <code>fm-presets/</code>.</li>
+										<li><strong>Penumpukan <code>Chain</code> Multi-Synth 4-Slot &amp; 11 Strip Hybrid &ldquo;1984 Rig&rdquo; (<code>strips/</code>):</strong> Setiap channel strip ada 4 slot <code>chain</code> instrumen (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) dengan julat kekunci, aras, dan mute yang berasingan. Anda boleh menumpuk <strong>CoplanDX</strong> di Slot 1 dan <strong>BLEEP-216</strong> di Slot 2 pada strip yang sama - atau buka <code>sidebar</code> <strong>Strips</strong> di sebelah kiri untuk memuatkan salah satu daripada <strong>11 kombinasi <code>.orstrip</code> dua-enjin yang disertakan</strong> (<code>01 FM Bell &amp; Flute Pad</code>, <code>02 FM Marimba &amp; Dream Pad</code>, <code>03 Space Vibe &amp; Shimmer Pad</code>, <code>04 Glocken &amp; Enya Chime</code>, <code>05 Brite Celeste &amp; Juno Warmth</code>, <code>06 Tubular Bells &amp; Cathedral</code>, <code>07 Metalimba &amp; PWM Air</code>, <code>08 Great Vibes &amp; Twin Peaks</code>, <code>09 Xylophone &amp; Hollow Pad</code>, <code>10 Space Chime &amp; Nostalgia Flute</code>, dan <code>flute+fmxylo</code>).</li>
+																			<li><strong>Poloshirt FM (dahulu CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> Kini dengan <strong>8 makro langsung</strong>, jalur operator visual, sampul boleh seret, rajah algoritma boleh klik dan sokongan pada 4 slot rantaian (<code>1</code>–<code>4</code>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+										<strong><code>Layer</code> 1984 Klasik (Serangan <code>Mallet</code> FM + Ekor Pad Analog yang Hangat):</strong> Pada tahun 1984, pemain <code>keyboard</code> studio dan jelajah merangkai sebuah Yamaha DX7 ke Roland Juno-106 atau Jupiter-8 melalui MIDI kerana sintesis FM tepat untuk transien bel/marimba yang cerah dan perkusif, sementara DCO <code>analog</code> + chorus BBD menguasai <code>sustain</code> yang hangat dan bernafas.<br /><br />
+										Muatkan <strong><code>01 FM Bell &amp; Flute Pad</code></strong> atau <strong><code>04 Glocken &amp; Enya Chime</code></strong> daripada <code>sidebar</code> <strong>Strips</strong> ke satu channel strip: setiap nota memancarkan denting <code>mallet</code> DX7/TX81Z yang renyah tepat pada serangan awal kemudian melebur dengan mulus menjadi pad flute atau PWM BLEEP-216 yang lapang, dikawal satu <code>fader</code>, satu butang <code>mute</code>, dan sifar VST luaran.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: Organ 91-<code>Tonewheel</code> Terbina Dalam &amp; Leslie 122 / 147 / 760 Ganda</h3>
+									<p>Setiap slot <code>chain</code> channel strip boleh memuatkan <strong>Fanfare B3 Organ</strong> (pilih <strong><code>Fanfare B3 Organ (Built-in)</code></strong> daripada mana-mana slot strip, atau buka daripada menu strip <strong><code>...</code></strong>). Terbenam dalam konsol fotorealistis berurat kayu <code>walnut</code> &amp; gangsa disikat, organ ini memodelkan rantai isyarat lengkap dari <code>tonewheel</code> hingga ke ruangan tanpa sebarang <code>plugin</code> luaran:</p>
+									<ul>
+										<li><strong><code>Generator</code> 91-<code>Tonewheel</code> &amp; Perkusi Harmonik:</strong> Nisbah gigi segerak autentik dengan <code>waveform</code> <code>reluctance</code> daripada <code>pole-piece</code> magnetik, <code>micro-flutter</code> gandar 12-bin, klik kekunci khas <code>stagger</code> kontak <code>palladium</code> 9-<code>busbar</code>, <code>crosstalk</code> petak penjana (<code>LEAK</code>), serta Harmonic Percussion pencetus tunggal pasca-<code>scanner</code> klasik (<code>Perc ON</code>, <code>Soft</code>, <code>Fast decay</code>, <code>3RD harm</code> dengan pembatalan <code>1'</code> automatik).</li>
+										<li><strong><code>Vibrato</code> / <code>Chorus</code> <code>Scanner</code> LC:</strong> Tangga <code>allpass</code> dispersif 8 peringkat dengan pensaturan teras induktor (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>) yang dikawal melalui kotak tanda atau kenop <code>Scanner</code> yang diputar, ditambah <code>slider</code> kedalaman <strong><code>V/C WARBLE</code></strong> (lalai <strong><code>C1</code></strong> dan <code>warble</code> <code>0.22</code> pada preset kilang <strong><code>vibe coda</code></strong> <code>888046666</code>).</li>
+										<li><strong><code>Preamp</code> Tabung AO-28 &amp; Ekspresi <code>Swell</code>:</strong> <code>Triode</code> asimetri <code>4x-oversampled</code> + <code>push-pull</code> 6550 + pensaturan teras transformer dengan riak B+ 120 Hz yang dikawal isyarat dan kedudukan lalai pukul 12 yang dikalibrasi untuk <code>DRIVE</code>, <code>TONE</code>, <code>CLICK</code>, <code>LEAK</code>, <code>VOLUME</code>, dan <code>SWELL</code> (CC 11).</li>
+										<li><strong>Leslie 122 / 147 / 760 Asinkron Ganda &amp; Kabinet Terbuka/Tertutup:</strong> Dikawal suis <code>rocker</code> hitam besar <strong><code>SLOW / FAST</code></strong> ditambah tuas <strong><code>Brake</code></strong> berasingan (turut digerakkan Mod Wheel CC 1 dan suis <code>sustain</code> <code>CC64</code> pilihan). Pilih antara tiga model kabinet putar yang berlainan - <strong><code>122</code></strong> (karakter tabung 6550 yang hangat &amp; kayu <code>birch</code> yang lembut), <strong><code>147</code></strong> (geraman <code>horn</code> yang menusuk khas <code>rock/gospel</code>, lalai), dan <strong><code>760</code></strong> (unjuran pentas <code>solid-state</code> yang menanjak pantas) - kemudian bertukar antara <strong><code>CLOSED</code></strong> (resonan rongga gelombang-berdiri kayu dalaman dua-mod &amp; pantulan jela) dan <strong><code>OPEN</code></strong> (ruang belakang berventilasi, <code>comb</code> gelombang belakang, serakan lebih luas &amp; lekatan kayu-ruangan), bersebelahan dengan <strong><code>SPREAD</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong>, dan <strong><code>ROOM</code></strong>.</li>
+										<li><strong>Kekunci Registrasi Terbalik Opt-In (<code>P-KEYS</code> + <code>SET</code>):</strong> Dimatikan secara lalai supaya pemain 73/88 kekunci tidak pernah menyentuhnya secara tidak sengaja. Aktifkan <strong><code>P-KEYS</code></strong> pada header B3 untuk menukar oktaf paling bawah (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) menjadi kekunci registrasi latch warna-terbalik khas Hammond (<code>C1</code> = Batal, <code>C#1&ndash;A#1</code> = 10 registrasi <code>drawbar</code> yang boleh diprogram, <code>B1</code> = memulihkan <code>Live Drawbars</code>). Programkan mana-mana kekunci dengan mengklik <strong><code>SET</code></strong> kemudian menekan satu kekunci registrasi pada <code>keyboard</code> MIDI anda, atau dengan <strong>klik kanan / Shift+klik</strong> satu kekunci terbalik pada papan kekunci di skrin. Keseluruhan 12 slot registrasi tersimpan terus di dalam setiap preset B3.</li>
+										<li><strong>FX Studio Onboard, Kurva <code>Voicing</code> yang Dituning Semula &amp; Insert VST3 Luaran:</strong> Kurva <code>voicing</code> studio <code>10-band</code> terbina dalam, IR konvolusi <code>Studio Wood Room</code>, 6 kenop FX (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>REVERB</code>, dan <code>DELAY</code> <code>Ping-Pong</code> 301 ms), ditambah slot <code>insert</code> pilihan <code>SAT VST</code> (pra-Leslie) dan <code>LESLIE VST</code> (menggantikan Leslie native dengan penerusan Mod Wheel automatik).</li>
+										<li><strong>Learn CC <code>Drawbar</code> Perkakasan &amp; Oktaf <code>+12</code>:</strong> Klik menu pilihan profil <code>CC</code> untuk memilih <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code>, atau <strong><code>+ Learn / Edit Drawbar Map...</code></strong> untuk menyimpan peta <code>drawbar</code> perkakasan yang diberi nama dengan penyongsangan <code>INV CC</code> pilihan. Termasuk suis oktaf-atas <code>+12</code> dan papan kekunci <code>waterfall</code> 61 kekunci yang boleh diaktifkan (<code>KEYS</code>, OFF secara lalai).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. <code>Piano</code> Elektrik HotelBar: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/ms/hotelbar_ep.jpg" alt="Piano Elektrik HotelBar - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: tona Room 73 Rhodes dan Room 200A Wurlitzer.</span></span>
+									<p>Setiap slot <code>chain</code> channel strip boleh memuatkan <strong>HotelBar Electric Piano</strong> (pilih <strong><code>HotelBar E-Piano (Built-in)</code></strong> daripada mana-mana slot strip, atau buka daripada menu strip <strong><code>...</code></strong>). Dioverhaul sepenuhnya dalam, HotelBar menghadirkan dua <code>piano</code> elektrik <code>vintage</code> hasil pemodelan fizikal ditambah satu rangkaian FX <code>pedalboard</code>/<code>amp</code> lengkap tanpa sebarang <code>plugin</code> luaran:</p>
+									<ul>
+										<li><strong>Room 73 (Pemodelan Fizikal Fender Rhodes):</strong> Memodelkan <code>tine</code> jepit-bebas yang sefasa dan <code>tonebar</code> yang terkopel, masuk ke <strong><code>pickup</code> Faraday dipol magnetik 3D dengan oversampling 2x</strong>. Permainan lembut menghasilkan nada dasar yang hangat dan jernih seperti loceng; dimainkan dengan kuat, <code>tine</code> melesat melepasi kutub <code>pickup</code> untuk geraman harmonik yang autentik, berpasangan dengan peluruhan <code>tine</code> yang dipukul secara semula jadi, hantaman <code>keybed</code> kayu, denting loceng di daerah atas yang berkilau, dan serangan palu <code>neoprene</code> yang lembut.</li>
+										<li><strong>Room 200A (Pemodelan Fizikal Wurlitzer 200A):</strong> Memodelkan <code>reed</code> elektrostatik harmonik-ganjil &amp; <code>pickup</code> <code>comb</code> dengan geraman <code>reed</code> ber-gerbang <code>velocity</code>, kemanisan daerah atas daripada kekakuan <code>reed</code> di atas G4, pelepasan <code>damper</code> yang sigap, dan <code>voicing</code> pembesar suara terbina dalam kembar 4&quot;&times;8&quot;.</li>
+										<li><strong>14 Kawalan Konsol Berkolar &amp; FX <code>Vintage</code> Onboard:</strong>
+											<ul>
+												<li><em>Baris 1 (Nada &amp; Rasa):</em> <strong><code>VOLUME</code></strong>, <strong><code>TONE</code></strong>, <strong><code>BARK</code></strong> (kedekatan <code>pickup</code> / gigitan <code>reed</code>), <strong><code>DRIVE</code></strong> (pecahan tabung/<code>amp</code> asimetri <code>2x-oversampled</code> yang kekal bersih pada nota lembut dan mengaum pada <code>velocity</code> serta kord yang kuat), <strong><code>DECAY</code></strong>, <strong><code>VEL CURVE</code></strong>, dan <strong><code>WIDTH</code></strong> (pan stereo <code>keyboard</code> + lebar pentas stereo Mid/Side yang terus, dari mono hingga stereo lebar).</li>
+												<li><em>Baris 2 (FX <code>Vintage</code>):</em> <strong><code>TREM RATE</code></strong> &amp; <strong><code>TREM DEPTH</code></strong> (<code>tremolo</code> <code>auto-pan</code> stereo optik di Rhodes &amp; Wurli), <strong><code>PHASER</code></strong> (<code>phaser</code> analog stereo kuadratur 6 peringkat), <strong><code>CHORUS</code></strong> (<code>chorus</code> BBD gaya Juno yang lancar dan berterusan), <strong><code>LESLIE</code></strong> (<code>speaker</code> putar Leslie 122 dua-<code>rotor</code> penuh: <code>0%</code> Mati, <code>1&ndash;49%</code> <code>Chorale</code> Lambat, <code>50&ndash;100%</code> Cepat), <strong><code>DELAY</code></strong> (<code>delay</code> <code>ping-pong</code> stereo yang di-redam ala pita), dan <strong><code>ROOM</code></strong> (ruang studio LushReverb).</li>
+											</ul>
+										</li>
+										<li><strong>12 Preset Kilang Sedia Pentas + Preset Pengguna:</strong> Sudah mengandungi <code>Mark II Ballad</code>, <code>Mark I Stage</code>, <code>Suitcase Trem</code>, <code>70s Phaser EP</code>, <code>Leslie Lounge</code>, <code>Bark City</code>, <code>Cranked Twin</code>, <code>Dyno EP</code>, <code>Wurli Clean</code>, <code>Wurli Bark</code>, <code>Wurli Leslie</code>, dan <code>Wurli Tremolo</code>, ditambah penyimpanan preset pengguna serta-merta.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: <code>Workstation</code> SF2 / SFZ 4-Bahagian Multi-<code>Timbral</code></h3>
+									<p><strong>Quadra</strong> ialah <code>workstation</code> SF2 / SFZ multi-<code>timbral</code> 4-bahagian bergaya perkakasan terbina dalam Fanfare, diilhamkan oleh rak pentas klasik seperti Roland JV/XV dan Yamaha MOTIF. Klik butang strip <strong><code>QUADRA</code></strong> yang khusus (atau buka <code>Quadra Workstation...</code> dari menu <code>...</code> mana-mana strip) untuk membina tindanan 4-<code>layer</code>, <code>split</code> <code>keyboard</code>, dan kombinasi <code>brass</code>/string/<code>piano</code> yang bertukar melalui <code>velocity</code> tanpa memuatkan satu pun VST pihak ketiga.</p>
+									<ul>
+										<li><strong>Antara Muka Pentas Dua-Mod (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong><code>Performance View</code>:</strong> Memaparkan rak perkakasan 4-bay yang bersih (<code>Part</code> A&ndash;D), masing-masing dengan osiloskop <code>waveform</code> langsung, meter VU analog berlampu latar yang hangat, bar preset yang boleh diklik, <code>slider</code> <code>VOL</code> setiap <code>Part</code> (ditarik sampai mentok ke bawah akan memaparkan <code>VOL OFF</code> dan memute dengan bersih), <code>slider</code> <code>TUNE</code> klik-untuk-taip, serta meter LED + osiloskop keluaran <code>master</code>. Klik <code>INIT SOUND</code> di header untuk mengembalikan keempat-empat <code>Part</code> kepada keadaan bersih.</li>
+												<li><strong><code>Edit View</code> (Grid 2&times;2):</strong> Memaparkan keempat-empat <code>Part</code> sekaligus dalam grid 2&times;2 dengan graf <code>envelope</code> <code>ATTACK / DECAY / SUSTAIN / RELEASE</code> yang boleh diseret, <code>CUTOFF</code> / <code>RESO</code> filter, <code>slider</code> tuning <code>SEMI</code>, <code>FINE</code>, dan <code>OCT</code> yang lebih panjang dengan klik-untuk-taip (klik paparan nombor di bawah mana-mana <code>slider</code> tuning untuk menaip nilai yang tepat), butang <code>INIT</code> setiap <code>Part</code>, dan meter puncak menegak yang terus tepat di sebelah suis kuasa setiap <code>Part</code> A&ndash;D supaya anda boleh mengimbangi level tanpa bolak-balik ke <code>Performance View</code>.</li>
+											</ul>
+										</li>
+										<li><strong>Learn Julat Kekunci Bukan-Modal &amp; <code>Velocity</code> Setiap <code>Part</code>:</strong> Klik <code>L:</code> atau <code>H:</code> pada mana-mana <code>Part</code> kemudian mainkan satu kekunci pada <code>controller</code> MIDI anda atau <code>Stage Keyboard Dock</code> di bahagian bawah untuk menetapkan titik <code>split</code> serta-merta tanpa popup modal. Setiap <code>Part</code> juga mempunyai <strong>Kurva <code>Velocity</code></strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) dan <strong>Sensitiviti <code>Velocity</code></strong> (<code>0&ndash;100%</code>) sendiri.</li>
+										<li><strong>Pustaka Bunyi 2-Pakej Selamat-Komersial &amp; Pemilih Berkumpulan yang Bersepadu:</strong> Semasa pertama kali dijalankan, <code>wizard onboarding</code> Fanfare meminta anda memilih folder <code>Sound Library</code> kemudian memuat turun dua pakej bunyi tanpa yuran yang selamat untuk kegunaan komersial (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, jumlah ~2&nbsp;GB) di latar belakang dengan <strong>bar kemajuan yang berjalan secara langsung</strong> tepat di bar status utama. Sudah termasuk <code>Chateau Grand</code>, <code>Salamander C5</code> 6-<code>layer</code>, <code>jRhodes3d</code>, <code>B3/Pipe Organs</code>, string/<code>brass</code>/wind/timpani <code>No Budget Orchestra</code>, akordeon &amp; synth string <code>GeneralUser GS</code>, serta gitar/bass sedia-<code>amp</code>. Apabila kedua-dua pakej terpasang, menu preset Quadra secara automatik menggabungkannya menjadi <strong><code>All Core Sounds (Grouped by Type)</code></strong> supaya anda boleh memilih merentas kedua-dua pustaka tanpa menukar bank. Berminat dengan perkakasan <code>vintage</code>? Aktifkan <strong><code>Show Vintage Roland S-Series Disks (Experimental)</code></strong> dari menu folder pustaka untuk melayari arkib pustaka disket Roland S-330/S-550.</li>
+										<li><strong>FX Studio Bersama &amp; EQ <code>3-Band</code> Interaktif:</strong> Bentukkan keempat-empat <code>Part</code> melalui <code>Mod FX</code> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), <code>Juno Chorus</code> yang lapang, <code>Stereo Delay</code>, <code>Reverb</code> yang halus, dan <code>3-Band Sweepable EQ</code> dengan nod lengkung yang boleh diseret.</li>
+										<li><strong>35 <code>User Patches</code> Sedia Ada &amp; Recall CC Penuh:</strong> Buka laci <strong><code>User Patches</code></strong> 2-lajur untuk memuat preset atau menyimpan milik anda sendiri dengan <code>Update Existing</code> atau <code>Save as New</code> di bawah mana-mana kategori. Fanfare 2.0 Pre sudah mengandungi <strong>35 <code>User Patches</code> awal yang telah di-<code>voicing</code> dengan tangan dan sedia guna</strong> (daripada <code>Fanfare Grand (Chateau Piano)</code>, <code>Amped Rhodes</code>, dan <code>Don't Stop Believing - 2 Pianos + Chorus</code> sehingga <code>String Orchestra - 4 pt</code>, <code>Big Band Horn Section</code>, <code>Oktoberfest: Tuba and Accordions</code>, dan <code>Blade Runner Analog Pad</code>). Kesemua 62 parameter Quadra boleh di-<code>MIDI Learn</code> (mengaktifkan <code>Learn</code> secara automatik mem-<code>bypass</code> <code>firewall</code> CC), 30 kawalan terekspos dalam <code>CC Assignment Manager</code> dengan penjejakan <code>fader</code> langsung, dan setiap tetapan dipanggil semula merentas <code>User Patches</code>, Preset Strip, Song, dan <code>Setup</code>.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+									<div class="container">
+										<h3>13. DJ Booth (Strip Break DJ): Muzik Break Dual-Deck, Auto-Leveler &amp; Auto-DJ</h3>
+										<span class="image fit"><img src="screenshots/ms/break_music_player.png" alt="Pemain DJ Dual-Deck Break Music" /><span class="img-caption">Break Music: pemain dwi-dek untuk lagu rehat dan stinger pentas.</span></span>
+										<p>Strip break anda terhubung terus ke <strong>DJ Booth</strong> milik Fanfare (pemutar muzik break &amp; backing track dua deck). Klik <code>MP3</code> pada strip (atau buka tab <code>BREAK / DJ</code> dalam Tablet HUD anda) untuk membukanya. Setiap track (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) didekod sepenuhnya ke dalam RAM semasa dimuatkan, supaya main live di atas pentas tidak pernah menyentuh hard drive atau codec anda:</p>
+										<ul>
+											<li><strong>Auto-Leveler Broadcast (<code>LEVEL: ON</code>) + Meter Gain Reduction Live &amp; Fader <code>GAIN</code>:</strong> Lajur master di sebelah kanan memaparkan leveler track broadcast stereo khusus (<code>LEVEL: ON</code> / <code>LEVEL: OFF</code>) yang berpasangan dengan meter Gain Reduction amber/merah yang bergerak secara live tepat di bawahnya, serta fader <code>GAIN</code> output master (<code>0.00</code> hingga <code>1.50</code>). Pindahan vinil tahun 1970-an yang perlahan diangkat dengan lembut dan mix pop moden yang brickwalled dijinakkan secara automatik, supaya volume muzik break kekal stabil sepanjang malam tanpa perlu menyentuh mixer.</li>
+											<li><strong>6 Bank Playlist Preset (<code>1: HITS</code> hingga <code>6: BREAK</code>):</strong> Enam butang segera di bahagian atas (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Klik kiri mana-mana bank untuk memuat dan terus memainkan; klik kanan untuk menetapkan folder muzik dalam disk atau menukar nama bank.</li>
+											<li><strong>Dual Deck (<code>DECK A</code> &amp; <code>DECK B</code>), Pemangkasan Cue &amp; Tempo Lock:</strong> Butang <code>LOAD A...</code> / <code>LOAD B...</code> yang berasingan, playhead yang boleh digesar dengan pemasa masa berjalan, jumlah, dan kiraan menurun (contohnya <code>00:46 / 03:15 (-02:28)</code>), analisis BPM &amp; downbeat automatik di latar belakang, penanda cue <code>SET IN</code> / <code>SET OUT</code> / <code>CLR</code> yang tidak merosakkan (langkau basa-basi intro yang panjang atau picu transisi lebih awal), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (main, jeda, berhenti), dan tempo lock manual <code>SYNC TO B</code> / <code>SYNC TO A</code>.</li>
+											<li><strong>Crossfader Equal-Power, Kurva <code>XFADE</code>, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> Seret crossfader secara manual atau klik <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> untuk anjakan automatik yang lancar, dan klik <code>XFADE</code> untuk menukar panjang transisi (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Aktifkan <code>AUTO-DJ: ON</code> supaya crossfade berjalan sendiri tanpa jeda senyap apabila sesebuah track mencapai titik Cue-Out, aktifkan <code>BEAT-SYNC: ON</code> untuk menyamakan tempo dan mengkuantisasi downbeat merentas transisi, serta beralih antara <code>MODE: VINYL (CLEAN)</code> (resampling studio tanpa artefak) dan <code>MODE: KEY-LOCK</code> (peregangan masa WSOLA yang mengekalkan pitch).</li>
+											<li><strong><code>SMART ARRANGE</code>:</strong> Menyusun playlist anda secara automatik mengikut <em>Smooth BPM Ramp (Low &rarr; High or High &rarr; Low)</em>, <em>Minimal Tempo Step (Smooth Flow)</em>, atau <em>Energy Wave (Build &amp; Peak)</em>, atau memangkas senarai supaya muat tepat dengan break set <em>30, 45, atau 60 minit</em>.</li>
+											<li><strong>YouTube 192k MP3 Grabber (<code>GRAB YOUTUBE</code>):</strong> Ada ahli rombongan pengantin yang meminta lagu yang anda belum pernah dengar lima minit sebelum mereka masuk? Klik <code>GRAB YOUTUBE</code>, tampal URL YouTube-nya, dan Fanfare akan memuat turun dan menukarkannya kepada MP3 192 kbps terus ke folder tujuan dan playlist anda.</li>
+											<li><strong>Toolbar Playlist &amp; <code>EXPORT</code> Pustaka SQLite:</strong> Seret fail/folder terus ke dalam senarai (atau klik <code>ADD FILES...</code> / <code>ADD FOLDER...</code>), susun semula dengan <code>^ UP</code> / <code>V DN</code> (atau <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Delete</code> untuk memadam), hantar mana-mana baris terpilih ke <code>TO DECK A</code> atau <code>TO DECK B</code>, <code>SAVE...</code> / <code>LOAD...</code> playlist, dan klik <code>EXPORT</code> untuk backup atau mengeksport pangkalan data track/BPM/cue SQLite kekal anda ke <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (dengan cue points)</strong>, atau <strong>snapshot SQLite <code>.db</code></strong> (plus import metadata dari CSV).</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Bertahan Melalui Break Set 20 Minit Tanpa Notifikasi Telefon atau Lompatan Volume:</strong> Jika anda menyambungkan telefon ke mixer untuk muzik break, ada empat perkara yang pasti berlaku: bunyi notifikasi mesej teks akan meraung melalui PA pada 110 dB, iklan YouTube tentang pemotong rumput berputar muncul tepat selepas sesebuah ballad, track Fleetwood Mac yang perlahan tenggelam oleh bualan bar tepat sebelum sesebuah remix EDM moden mencabut alis semua orang, atau anda berjalan ke bar dan Bluetooth anda terputus. Dengan strip Break DJ, playlist anda berjalan di dalam Fanfare dari RAM dengan <code>LEVEL: ON</code> yang menjaga setiap lagu pada volume stabil untuk dinner mahupun dance, di-route ke FOH (dan dimute dalam IEM anda kalau mahu tenang), semasa anda melangkau track atau mengurus volume dari tablet anda di seberang ruangan.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+									<div class="container">
+										<h3>14. Song Builder</h3>
+										<p>Klik <strong><code>Build Song</code></strong> di bar header paling atas (atau pilih <code>File &rarr; Build song from strips...</code>, atau klik <em>Build Song from Strips</em> di Welcome screen semasa permulaan) untuk membuka overlay <strong>Song Builder</strong>. Ia mengimbas folder preset <code>.orstrip</code> anda yang tersimpan dan menyajikannya sebagai checklist:</p>
+										<ol>
+											<li>Tandakan kotak di sebelah Strip yang anda mahu dalam Lagu baharu (maksimum 24 strip).</li>
+											<li>Urus nombor <code>CC:</code> volume lalai untuk setiap strip yang ditandakan (lalainya CC 7).</li>
+											<li>Taip <strong>Nama Lagu</strong> (contohnya <code>Superstition</code> atau <code>Rosanna</code>).</li>
+											<li>Jika mahu, tandakan <strong>Pre-assign Consecutive MIDI Channels</strong> (menugaskan Ch 1, Ch 2, Ch 3... kepada setiap strip) dan/atau <strong>Clean Slate Load</strong>.</li>
+											<li>Klik <strong><code>BUILD &amp; LOAD SONG</code></strong>. Fanfare menulis fail Lagu <code>.json</code> baharu ke library Songs anda dan terus memuatnya ke dalam mixer, dengan semua strip dimulakan dalam keadaan mute secara selamat supaya tiada apa-apa yang meletup secara tiba-tiba.</li>
+										</ol>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Soundcheck Audible 30 Saat:</strong> Semasa soundcheck, bandleader mengumumkan perubahan rancangan: "Malam ini kita main lagu Stevie Wonder itu." Daripada menyeret plugin satu per satu, klik <code>BUILD SONG</code>, tandakan <code>Clavinet Wah</code>, <code>Moog Bass</code>, dan <code>Rhodes Mk1</code>, beri nama <code>Stevie Clav</code>, kemudian tekan <code>BUILD &amp; LOAD SONG</code>. Main betul-betul macam Stevie memang belum disokong lagi, tapi ia sudah masuk senarai untuk keluaran akan datang.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+									<div class="container">
+										<h3>15. Bar <code>Snapshot</code> (Panggil Semula Mix &amp; <code>Routing</code> Seketika Tanpa Latensi)</h3>
+										<span class="image right"><img src="screenshots/ms/snapshots_rail.png" alt="Snapshots Rail di hujung kanan, di sebelah meter Master FOH/IEM, Click Track IEM, dan Panic" /><span class="img-caption">Snapshots Rail: panggil semula campuran mute/solo dan penghalaan dengan satu ketikan.</span></span>
+										<p>Bertengger di sepanjang <strong>tepi paling kanan</strong> konsol ada <strong>Bar <code>Snapshot</code></strong> yang kekal di tempat dan boleh dilipat (<code>SNAPS</code>, selebar 84&nbsp;px atau dilipat menjadi tab 22&nbsp;px melalui <code>&gt;</code> / <code>&lt;</code>). Sepenuhnya berasingan dari Bar Setlist Teratas (<code>Top Setlist Bar</code>) yang kekal, <code>Snapshot</code> membolehkan anda memuat semua VST sekali sahaja di awal set kemudian menukar suara seketika di tengah lagu tanpa pernah memuat semula <code>plugin</code> atau sampel:</p>
+										<ul>
+											<li>Keadaan <code>Mute</code>/<code>Unmute</code> strip (dan keadaan <code>auto-collapse</code> apabila <code>STAGE COMPACT</code> menyala)</li>
+											<li><code>Level</code> <code>fader</code> FOH &amp; IEM strip, penghalaan bus, <code>offset</code> <code>IEM TRIM</code> setiap strip, dan hantaran Aux</li>
+											<li><code>Split</code> Julat Nota, tetapan Transpos, tugasan CC setiap strip (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), dan penimpaan saluran <code>MIDI</code></li>
+											<li>Tetapan DSP strip (<code>EQ</code>, <code>Gate</code>, <code>Compressor</code>, <code>Stereo/Ping-Pong/Tape Delay</code>, <code>Reverb</code>, <code>Chorus</code>, <code>Musette</code>)</li>
+											<li>Keadaan <code>Arpeggiator</code>, <code>Harmonizer</code>, dan <code>Sampler</code></li>
+										</ul>
+										<p><strong>Penggantian <code>Live</code> yang Selamat (Tanpa Penimpaan Tak Sengaja, Nada Ditahan Kekal Berdenting):</strong> Klik <strong><code>+</code></strong> di dasar bar untuk menangkap rak semasa sebagai <code>Snapshot</code> baharu yang boleh diberi warna, dan klik <strong><code>UPD</code></strong> (atau klik kanan petak &rarr; <em><code>Update from Current</code></em>) hanya apabila anda memang sengaja mahu menimpa sesebuah <code>Snapshot</code> - menggesar <code>fader</code> secara <code>live</code> tidak pernah merosakkan <code>Snapshot</code> tersimpan anda semasa anda berpindah. Semasa berpindah antara <code>Snapshot</code> yang hanya menukar bisu, <code>level</code>, atau DSP, Fanfare melangkau panik <code>MIDI</code> global supaya kord yang ditahan dan ekor <code>sustain</code> berdenting lancar (panik <code>MIDI</code> hanya menyala jika julat kekunci, transpose, atau saluran <code>MIDI</code> sesebuah strip berubah). Klik kanan mana-mana petak <code>Snapshot</code> untuk <strong><code>Update from Current</code></strong>, <strong><code>Rename</code></strong> (label pentas ringkas ~8 aksara), memilih <strong><code>Color</code></strong> (9 warna pentas), <strong><code>Assign MIDI Trigger (Learn)...</code></strong>, atau <strong><code>Delete</code></strong>. Butang nombor <strong><code>1</code>&ndash;<code>9</code></strong> pada <code>laptop</code> memanggil <code>Snapshot</code> 1&ndash;9 serta-merta.</p>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong><code>Piano</code> <code>Verse</code> &rarr; <code>Synth Brass</code> <code>Chorus</code> &rarr; <code>Solo</code> <code>Bridge</code>:</strong> Jangan sesekali memuat dua <code>Song</code> berasingan untuk <code>Verse</code> dan <code>Chorus</code> lagu yang sama. Letakkan <code>Piano</code> anda di Strip 2, <code>Synth Brass</code> anda di Strip 3, dan <code>Minimoog Lead</code> anda di Strip 4 di dalam <em>satu</em> <code>Song</code>. Di <strong><code>Scene</code> 1 (<code>"VERSE"</code>)</strong>, lepaskan <code>mute</code> Strip 2 (<code>Piano</code>) dan bisukan Strip 3 &amp; 4. Klik <code>+ SCENE</code>, tukar namanya kepada <strong><code>"CHORUS"</code></strong>, kemudian lepaskan <code>mute</code> Strip 3 (<code>Brass</code>). Klik <code>+ SCENE</code>, tukar namanya kepada <strong><code>"SOLO"</code></strong>, kemudian lepaskan <code>mute</code> Strip 4 (<code>Moog</code>). Kerana ketiga-tiga <code>plugin</code> sudah berada dalam RAM di dalam <code>Song</code> yang sama, peralihan antara <code>Verse</code>, <code>Chorus</code>, dan <code>Solo</code> hanya mengambil <strong>0.0 milisaat</strong> dan tidak pernah memotong ekor <code>reverb</code> yang sedang berdenting.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+									<div class="container">
+										<h3>16. Setlist, Song Shortcuts &amp; Pramuat</h3>
+										<p>Baris lagu paling atas dan sidebar <strong>Setlist</strong> memaparkan urutan acara yang sama. Tambah lagu dengan <code>+ Song</code>, seret lagu ke dalam sidebar, kemudian susun semula urutannya di sana. Klik sesebuah lagu di baris atas untuk melompat ke kemunculannya dalam set.</p>
+										<ul>
+										 <li><strong>Next:</strong> Anak panah, Spacebar, kapsul Next, dan tablet semuanya menggunakan entri seterusnya yang sama. Hijau bermakna lagu sudah sedia. Lagu yang hilang kekal kelihatan supaya anda boleh memilih entri lain. Di penghujung set, Next berhenti.</li>
+										 <li><strong>Song Shortcuts:</strong> Sepuluh petak bernombor itu ialah lagu akses terus untuk request dan repertoar rutin. Tugasan mereka kekal berasingan, manakala setlist mencatat urutan acara. Anda boleh mengimport peta queue lama sebagai setlist dari dialog buka Setlist.</li>
+										 <li><strong>Simpan dan buka semula:</strong> Simpan setlist untuk guna semula urutannya. Fanfare mengingati setlist aktif dan kedudukan anda secara berasingan semasa anda menjalankan semula aplikasi.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+									<div class="container">
+										<h3>17. Sidebar Vertical Ribbon (<code>Songs</code>, <code>Strips</code>, <code>Setlist</code>, <code>Queue</code> &amp; <code>MIDI Monitor</code>)</h3>
+										<p>Di sepanjang tepi kiri konsol, <strong>Vertical Ribbon</strong> menukar laci sidebar antara lima alat pentas yang memberi fokus pada satu tugas (klik semula ikon yang sedang aktif atau klik butang rel di bawah untuk melipat laci):</p>
+										<ul>
+											<li><strong><code>Songs</code> (+ <code>Sets</code>):</strong> Telusuri, cari, tandai kegemaran, dan kemas lagu. Klik dua kali sesebuah lagu untuk membukanya tanpa mengubah urutan setlist.</li>
+											<li><strong><code>Strips</code>:</strong> Telusuri blok binaan <code>.orstrip</code> milik anda. Seret dan lepas mana-mana strip dari tab ini terus ke salah satu daripada 24 strip mixer untuk memuatnya.</li>
+											<li><strong><code>Setlist</code>:</strong> Susun semula acara malam ini, tambah Song yang sedang berjalan, padam lagu, atau mundur-maju merentas setlist dengan pramuat automatik di latar belakang.</li>
+											<li><strong>Song Shortcuts:</strong> Sepuluh petak lagu akses terus, plus simpan dan muat untuk peta shortcut.</li>
+											<li><strong><code>MIDI Monitor</code>:</strong> Aliran input MIDI yang bergulir secara langsung tepat di sebelah rak, jadi anda boleh memastikan dengan tepat saluran, not, atau nombor CC apa yang sedang dihantar oleh controller atau footswitch anda tanpa membuka tetingkap modal.</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+									<div class="container">
+										<h3>18. Gig Notepad &amp; Lencana Chord Pentas</h3>
+										<p>Klik <strong><code>NOTEPAD</code></strong> di bar atas (atau tekan <code>Ctrl+N</code>) untuk membuka <strong>Gig Notepad</strong>. Catatan disimpan terus di dalam fail <code>.json</code> Song yang sedang aktif dan disegerak secara live melalui WebSocket ke Tablet Stage HUD anda:</p>
+										<ul>
+											<li><strong>Beberapa Tab per Song:</strong> Buat tab untuk <code>Chords</code>, <code>Lyrics</code>, atau <code>Patch Cues</code> menggunakan butang <code>+ TAB</code> dan <code>TABS</code>.</li>
+											<li><strong><code>LIVE LOCKED</code> vs Mod Edit:</strong> Semasa <code>LIVE LOCKED</code> aktif, notepad memaparkan chart anda dalam paparan pentas berkontras tinggi dan mengelakkan pengetikan yang tidak sengaja. Klik <code>LIVE LOCKED</code> untuk membuka kunci editor dan toolbar format.</li>
+											<li><strong>Lencana Chord Automatik &amp; Tag Warna:</strong> Bungkus mana-mana chord dalam tanda kurung siku seperti <code>[C#m7]</code>, <code>[F#7alt]</code>, atau <code>[G/B]</code> dan Fanfare akan memaparkannya sebagai pil <strong>Chord Badge</strong> biru bercahaya. Guna butang warna atau tag seperti <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code>, atau <code>**Bold**</code>.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Mengingati Modulasi Bridge yang Hanya anda Mainkan Dua Kali Setahun:</strong> anda hafal 95% lagunya di luar kepala, kecuali bridge pelik sepanjang 5 bar sebelum solo gitar yang memodulasi naik satu minor third, dan fakta bahawa penyanyi sentiasa melangkau bait ketiga semasa majlis perkahwinan. Letakkan <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> dan <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> dalam Gig Notepad. Setiap kali Song itu dimuatkan, chart anda muncul secara automatik di laptop anda dan pada tablet iPad/Android yang terletak di stand partitur anda.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+									<div class="container">
+										<h3>19. Tablet Stage HUD &amp; Hotspot SoftAP Wi-Fi</h3>
+										<span class="image fit"><img src="tablet_stage_hud.png" alt="Stage HUD tablet Fanfare berjalan melalui Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: keseluruhan set sepintas lalu melalui Stage Wi-Fi.</span></span>
+										<p>Buka <strong><code>Tools &rarr; Tablet remote...</code></strong> (atau klik <strong>ikon Wi-Fi</strong> pada Vertical Ribbon di kiri) untuk melancarkan <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong>. Fanfare menyematkan server HTTP + WebSocket berkelajuan tinggi pada port <code>8080</code> yang mengubah iPad, tablet Android, atau telefon apa sahaja menjadi Stage Companion skrin sentuh tanpa pemasangan:</p>
+										<ul>
+											<li><strong>Lajur Kiri (Stage Wi-Fi SoftAP):</strong> Jangan serahkan segalanya pada router "Free_Bar_WiFi" milik venue yang dipakai 200 tetamu streaming sukan di atasnya. Klik <code>START STAGE HOTSPOT</code> untuk menyiarkan rangkaian Wi-Fi peribadi yang terus keluar dari kad Wi-Fi laptop anda, kemudian imbas kod QR di atas dengan kamera tablet anda untuk menyertai.</li>
+											<li><strong>Lajur Kanan (Tablet Stage Companion):</strong> Imbas kod QR di bawah (atau buka URL <code>http://...</code> yang dipaparkan) untuk melancarkan Stage HUD 5 tab dalam browser tablet anda:
+												<ol>
+													<li><strong>STAGE HUD:</strong> Butang lagu Prev/Next gergasi, strip setlist dengan penunjuk pramuat hijau, senarai instrumen aktif, <strong>88-Key Visual Zone Map</strong>, pratonton pantas chord chart, dan meter VU FOH/IEM stereo LED bersegmen yang bergerak secara live.</li>
+													<li><strong>SONGS:</strong> Grid sentuh berkod warna untuk seluruh pustaka Song anda dengan penapisan tag seketika (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORITES</code>).</li>
+													<li><strong>GIG NOTEPAD:</strong> Pemapar/editor chord chart &amp; lirik live skrin penuh dengan penyegerakan WebSocket dua hala yang seketika kembali ke Notepad desktop.</li>
+													<li><strong>TOUCH MIXER:</strong> Fader FOH multi-sentuh, fader IEM Trim setiap strip (<code>0.00x</code> hingga <code>2.00x</code> relatif kepada FOH, <code>1.00x</code> unity), butang Mute, dan fader Master.</li>
+													<li><strong>BREAK / DJ:</strong> Kawalan jarak jauh untuk pemutar Dual-Deck milik strip Break DJ, termasuk YouTube MP3 grabber.</li>
+												</ol>
+											</li>
+											<li><strong>Kawalan yang Dikeraskan untuk Pentas:</strong> Header Tablet HUD menyertakan suis skin <strong><code>BRIGHT</code> / <code>DARK</code></strong> sekali sentuh yang dibina untuk teres festival terbuka yang terik matahari, readout latensi WebSocket <strong><code>WS: ms</code></strong> yang berjalan secara live supaya anda sentiasa tahu sambungan anda sihat, dan butang <strong><code>PANIC &middot; HOLD</code></strong> yang terlindung, yang menuntut tekan-dan-tahan 0.7 saat yang memang disengaja supaya usapan ibu jari yang tidak sengaja tidak pernah memute chord yang ditahan di tengah ballad.</li>
+											<li><strong>Tips USB Tethering:</strong> Mahu kebolehpercayaan kabel tanpa gangguan, tanpa Wi-Fi? Cucuk kabel USB dari tablet anda ke laptop dan aktifkan <em>USB Tethering</em> pada tablet.</li>
+										</ul>
+										<span class="image right"><img src="tablet_touch_mixer.png" alt="Touch Mixer mudah alih Fanfare dengan fader berganda FOH dan IEM" /><span class="img-caption">Touch Mixer: fader, bisu dan snapshot dari telefon atau tablet.</span></span>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Menutup Laptop di Pentas:</strong> Tiada siapa yang nampak keren sambil memandang spreadsheet menyala di atas laptop stand di tengah gig funk. Parkirkan laptop anda dengan selamat dalam rack bag di tepi, lekatkan tablet 10 inci dengan Velcro ke music rest keyboard atas anda, dan jalankan seluruh malam (tukar lagu, chord chart, pergerakan fader, dan muzik break) dari HUD skrin sentuh.
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+									<div class="container">
+
+										<h3>20. Konfigurasi, Tema, Sejarah Versi &amp; Ujian Tekanan</h3>
+
+										<p>Buka <strong><code>Tools &rarr; Settings...</code></strong> (atau <code>View</code> / <code>Rig</code> di Menu Bar, atau klik <strong>ikon Gear</strong> di bahagian bawah rail kiri) untuk mengkonfigurasi Fanfare:</p>
+
+										<ul>
+
+											<li><strong><code>UI SCALE</code>, <code>TEXT SIZE</code> &amp; <code>TEXT COLOR</code>:</strong> Direka untuk skrin 32&Prime;/4K bersaiz besar dan pencahayaan pentas berkontras tinggi. Skala keseluruhan antara muka daripada <code>100%</code> kepada <code>150%</code>, tingkatkan kebolehbacaan teks dengan <strong>Text Size</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>), dan pilih daripada preset <strong>Text Color</strong> berkontras tinggi atau warna tersuai mana-mana melalui pemilih warna <code>...</code>.</li>
+
+											<li><strong><code>THEME</code> (<code>View &rarr; Theme</code>):</strong> Bertukar seketika antara tujuh palet yang ditala untuk pentas: lima workspace Studio yang flat - <strong><code>Studio</code> (Default)</strong> (charcoal tenang + amber hangat), <strong><code>Studio Scarlett</code></strong> (obsidian editor synth + merah crimson), <strong><code>Studio Sapphire</code></strong> (slate tengah malam + biru es), <strong><code>Studio Jade</code></strong> (grafit hutan gelap + mint fosfor), dan <strong><code>Studio Daylight</code></strong> (kertas studio cerah yang flat) - plus <strong><code>Front Panel Dark</code></strong> perkakasan klasik dan <strong><code>Front Panel Bright</code></strong> untuk cahaya matahari luar ruangan.</li>
+
+											<li><strong><code>VERSION HISTORY</code> (Klik Kanan Song, Set atau Strip mana-mana dalam Library):</strong> Setiap kali anda menyimpan, Fanfare menyimpan snapshot bertanda masa yang bergilir dalam <code>%APPDATA%\Fanfare\history\</code> (plus backup <code>.bak</code>). Klik kanan mana-mana item dalam Sidebar Library dan pilih <strong><code>Version history...</code></strong> untuk menyemak masa dan saiznya serta memulihkan versi terdahulu mana-mana dalam satu klik.</li>
+
+											<li><strong><code>AUDIO SETTINGS</code>:</strong> Pilih driver ASIO, saluran input/output yang aktif, sample rate (44.1 / 48 kHz) dan buffer size, plus aktifkan/nyahaktifkan peranti input MIDI.</li>
+
+											<li><strong><code>ENGINE &amp; CPU TUNING</code>:</strong> Membuka tetapan afiniti CPU hibrid dan Perisai Gangguan Perkakasan (lihat Bab 21).</li>
+
+											<li><strong><code>PLUGIN MANAGER</code> (<code>Rig &rarr; Plugin manager...</code>):</strong> Tambah/padam folder pengimbasan VST3 &amp; LV2 tersuai, aktifkan atau nyahaktifkan plugin yang ditemui supaya plugin yang tidak diingini kekal tersembunyi daripada picker, tapis mengikut <code>All / Enabled / Disabled</code>, dan picu <code>Rescan Now</code> di latar belakang.</li>
+
+											<li><strong><code>SCAN FOR PLUGINS</code>:</strong> Mengimbas direktori VST3 / LV2 (dan AU macOS) lalai dan tersuai anda untuk plugin yang baru dipasang.</li>
+
+											<li><strong><code>BUS ROUTING</code>:</strong> Pilih output stereo fizikal mana pada audio interface anda yang membawa <strong>FOH Master Bus</strong> (Output <code>1+2</code>, <code>3+4</code>, <code>5+6</code> atau <code>7+8</code>), mana yang membawa <strong>IEM Master Bus</strong>, dan tetapkan Global Default MIDI Channel anda (<code>Omni</code> atau <code>Ch 1..16</code>).</li>
+
+											<li><strong><code>IEM CLICK TRACK</code> (Butang <code>Click</code> di Bar Atas, dikemas kini pada):</strong> Metronome sintetis bebas-kunci tanpa peruntukan memori dan count-in 1 bar / 2 bar yang dicampur secara ketat hanya ke <strong>bus IEM</strong> (tidak pernah dihantar ke FOH), dengan BPM yang boleh diatur (30&ndash;260), beat per bar, level dan mod (<code>Continuous</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>). Bermula, tempo Click dan time signature disimpan per lagu dan dipaparkan terus pada skrin utama.</li>
+
+											<li><strong><code>REOPEN LAST SONG ON STARTUP</code>:</strong> Suis dalam Configuration (ON secara lalai) yang mengawal sama ada Fanfare secara automatik memuatkan semula lagu terakhir anda ketika dilancarkan atau boot ke rig kosong.</li>
+
+											<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> Safety limiter stereo-linked tanpa latensi pada kedua-dua bus FOH (<code>-0.3 dBFS</code>) dan IEM (<code>-0.5 dBFS</code>) dengan tahan mute NaN/Inf selama 64 sampel untuk melindungi telinga dan speaker PA daripada plugin yang nakal.</li>
+
+											<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> Memanggil semula sebuah scene yang membisukan atau mentranspose sebuah strip membiarkan nota yang sedang ditahan dan ekor sustainnya berbunyi keluar secara semula jadi tanpa dipotong mendadak. <strong>Shared Sustain (CC64)</strong> per strip membolehkan satu pedal sustain menahan nota merentas setup multi-keyboard.</li>
+
+											<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>Rig &rarr; Backup Keyboard Map...</code>):</strong> Remap masukan MIDI global yang digunakan sebelum mana-mana lagu, split atau pembelajaran CC melihat MIDI yang masuk. Palamkan keyboard sewa atau backup di pentas dan paksa saluran MIDI, transpose semitone global (&plusmn;24), pembalikan polariti pedal sustain, atau satu remap CC tunggal (contohnya CC&nbsp;4 &rarr; CC&nbsp;11) tanpa menyunting satu fail lagu <code>.json</code> tersimpan pun.</li>
+
+											<li><strong><code>RESET AUDIO</code> (Status Bar Bawah &amp; Tetapan):</strong> Menutup driver ASIO/WASAPI dengan bersih (dengan settle endpoint USB selama 80&nbsp;ms), membukanya semula dan menyegarkan port USB MIDI dalam kira-kira 1 saat tanpa mencabut kabel.</li>
+
+											<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> Atur folder Sound Library SF2/SFZ tersuai anda, muat turun bundle starter 2-pack terpilih di latar belakang dengan progress bar live, atau import bank SoundFont tempatan untuk Quadra.</li>
+
+											<li><strong><code>RUN STRESS TEST</code>:</strong> Menguji ketahanan rig anda secara ekstrem dengan melepaskan perubahan scene berturut-turut dan beban DSP sintetis yang berat, supaya anda boleh mengesahkan buffer size di rumah dan bukannya mengetahuinya semasa solo gitar pada malam Sabtu.</li>
+
+																				<li><strong><code>BAHASA / 22 BAHASA TERBINA</code> (Bar atas &amp; mula pertama):</strong> Inggeris bersama <strong>22 bahasa UI</strong> dengan pertukaran langsung tanpa mula semula dan <strong>16 manual HTML tempatan</strong> (<code>manual-&lt;lang&gt;.html</code>).</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Help &rarr; Stage Genie...</code>):</strong> Pembantu berasaskan manual dalam 22 bahasa yang memaut secara automatik ke manual terjemahan (<code>help.html</code>).</li>
+									</ul>
+
+									</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+									<div class="container">
+
+										<h3>20b. Stage Setups &amp; Alias Perkakasan (Pra)</h3>
+
+										<p>Buka <strong><code>Rig &rarr; Stage Setups...</code></strong> untuk membebaskan lagu dan channel strip anda daripada port USB fizikal dan audio interface tertentu. Daripada mengikat satu lagu kepada port OS mentah seperti <code>2- Yamaha CK88-1</code>, tetapkan strip anda kepada <strong>Hardware Roles</strong> yang logik (seperti <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> atau <code>Foot Pedal</code>) dan petakan peranan itu kepada perkakasan fizikal mana-mana yang dicucuk malam ini (atau tukar pantas melalui <strong><code>Rig &rarr; Switch stage setup</code></strong>).</p>
+
+										<ul>
+
+											<li><strong>Sokongan Rig Multi-Peranti (Sehingga 31 Input MIDI):</strong> Gabungkan beberapa keyboard, control surface USB/Bluetooth (termasuk template lalai untuk <strong>M-VAVE SMK-25</strong> dan <strong>M-VAVE SMC-Mixer</strong> bersebelahan dengan 76 controller lain), dan pedal ekspresi secara serentak.</li>
+
+											<li><strong><code>Learn</code> Sekali Sentuh &amp; Monitor MIDI Live:</strong> Buka Stage Setups semasa soundcheck, klik <code>Learn</code> pada mana-mana peranan, dan ketuk satu kekunci atau satu kenop pada perkakasan fizikal. Bar monitor MIDI yang berjalan live mengesahkan event yang masuk dan menyalakan baris peranan yang sepadan secara real time.</li>
+
+											<li><strong>Pengkondisian Input Setiap Peranti:</strong> Betulkan perkakasan yang tidak sepadan secara global tanpa menyentuh satu lagu pun: gunakan <strong>Transpose</strong> setiap peranti (dengan penjejakan NoteOff yang selamat daripada note tersangkut), <strong>MIDI Channel Filter / Remap</strong>, <strong>Velocity Curve</strong> dan <strong>Sustain Pedal Polarity Inversion</strong> (penyelamat ketika pedal sustain sewa berfungsi terbalik).</li>
+
+											<li><strong>Capture Routing Audio Interface &amp; FOH/IEM:</strong> Setiap Stage Setup boleh menyimpan snapshot <strong>driver ASIO</strong>, sample rate, buffer size dan <strong>pasangan saluran output FOH / IEM</strong> anda, supaya anda boleh bertukar antara audio interface meja rumah (seperti CK88 onboard) dan interface rack (seperti Behringer UMC1820) dalam satu klik.</li>
+
+											<li><strong>Catatan, Deskripsi &amp; Fallback yang Selamat:</strong> Tambah catatan setup (kabel, saluran DI, stage plot) dan pilih daripada lima kad rig visual. Jika satu peranan yang dipetakan tidak ditugaskan pada gig tertentu, Fanfare dengan selamat kembali kepada menerima semua input MIDI dan menandakan strip itu, supaya anda tidak pernah dibiarkan senyap di pentas.</li>
+
+										</ul>
+
+									</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+									<div class="container">
+
+										<h3>21. Pengoptimuman Engine &amp; Core CPU</h3>
+
+										<p>Laptop Windows moden (terutama Intel Gen 12-14 &amp; Core Ultra) ada tabiat mensabotaj audio live walaupun meter CPU anda menunjukkan 12%. Skrin <strong>Engine &amp; CPU Optimization</strong> milik Fanfare memberi anda empat suis berbahasa mudah yang menjinakkan kernel Windows:</p>
+
+										<ol>
+
+											<li><strong>Penugasan Core CPU (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> Pada CPU hibrid (yang ada P-core sekali gus E-core), thread audio real-time dan worker DSP disematkan secara eksklusif kepada core Performance yang laju (P-core), manakala grafik UI, streaming disk dan pramuat Song di latar belakang diarahkan kepada core Efficiency (E-core) supaya pemuatan lagu di latar belakang tidak pernah menyebabkan klik audio. <strong>Auto-Tuning Non-Hybrid &amp; Laptop Kecil:</strong> Pada CPU bukan hibrid (tanpa E-core) atau laptop kecil dengan <code>&le; 4</code> core (seperti thin-and-light quad-core i5/i7 Gen 11), Fanfare secara automatik memakai default <code>Use All Cores</code> (kecuali anda secara eksplisit menyimpan preferensi dalam Engine Tuning) supaya Windows bebas menjadualkan thread audio mengelilingi kerja latar belakang yang sibuk, berbanding mengurungnya di core yang disematkan.</li>
+
+											<li><strong>Shelter CPU 0 (Perisai Gangguan Perkakasan):</strong> Windows mengarahkan hampir semua gangguan perkakasan motherboard (controller USB, penyesuai Wi-Fi, sensor ACPI bateri) ke CPU Core 0. Mengaktifkan <em>Shelter CPU 0</em> mengeluarkan thread audio real-time Fanfare keluar dari Core 0 (dan, bermula, juga mengeluarkan kembar Hyper-Thread Core 0 daripada irisan worker DSP yang disematkan) supaya lonjakan polling Wi-Fi atau bateri tidak pernah mengganggu satu buffer audio pun.</li>
+
+											<li><strong>Cegah Power Throttling Windows 11 (EcoQoS):</strong> Menghalang Windows 11 daripada senyap-senyap memasukkan thread audio anda ke dalam "Efficiency Mode" dan memotong kelajuan clock CPU anda kepada separuh di sela-sela lagu.</li>
+
+											<li><strong>Pipeline Pemprosesan DSP (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> Mod selari mengedarkan strip yang aktif kepada beberapa core P fizikal secara serentak menggunakan work-sharing bebas-kunci; mod berurutan memproses strip satu demi satu pada satu thread.</li>
+
+											<li><strong>Monitor Termal &amp; Throttle Firmware Pentas (Histeresis Hasil Penalaan):</strong> Memantau secara berterusan suhu pakej CPU dan penjepitan clock motherboard. Ditala untuk laptop Intel/AMD moden yang gemar turbo-boost supaya lonjakan turbo satu-poll yang singkat diabaikan: banner amaran termal hanya terkunci selepas <strong>2 poll berturut-turut &ge; <code>96&deg;C</code></strong> (atau lonjakan seketika &ge; <code>99&deg;C</code>) dan hilang secara automatik pada &le; <code>89&deg;C</code>.</li>
+
+										</ol>
+
+
+
+										<blockquote>
+
+											<span class="use-case-label">Peraturan Emas Pentas</span><br />
+
+											<strong>Selalu Palamkan Penyesuai AC anda:</strong> Ketika sebuah laptop Windows berjalan dengan kuasa bateri, embedded controller motherboard secara agresif men-throttle kelajuan clock CPU dan membiaskan hub USB, apa pun tetapan perisian yang anda aktifkan. Fanfare akan memberi amaran kepada anda jika mengesan operasi bateri ketika permulaan. Selalu palamkan bekalan elektrik AC di pentas!
+
+										</blockquote>
+
+									</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+									<div class="container">
+
+										<h3>22. Inspector Resource &amp; DSP Per-Strip</h3>
+
+										<span class="image fit"><img src="screenshots/ms/active_vst_windows.png" alt="Plugin VST3 aktif dan pemantauan prestasi" /><span class="img-caption">Resource Inspector: setiap plugin dimuatkan, tetingkapnya dan kos CPU.</span></span>
+
+										<p>Klik indikator <strong><code>CPU: %</code></strong> atau <strong><code>RAM: MB</code></strong> di telemetry bar atas bila-bila masa untuk membuka <strong>Fanfare Resource &amp; DSP Inspector</strong>. Ia memaparkan empat kad ringkasan memori/CPU yang berjalan live di bahagian atas (<em>RAM Kerja Proses</em>, <em>Komit Maya</em>, <em>Jumlah Beban DSP Real-Time</em> dan <em>RAM Sistem Bebas</em>) beserta jadual per-strip yang berjalan berterusan dan menunjukkan dengan tepat berapa peratus CPU DSP real-time yang sedang digunakan setiap strip dan Aux Return.</p>
+
+										<p>Satu keanehan yang anda patut tahu sebelum ia membuat anda panik: <em>Jumlah Beban DSP Real-Time</em> ialah hasil tambah beban seluruh strip, dan kerana strip diproses secara selari, angkanya memang boleh melebihi 100% secara sah. Indikator <code>CPU</code> di header itulah angka yang benar-benar meramalkan dropout.</p>
+
+
+
+										<blockquote>
+
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+
+											<strong>Menemui Plugin Punca Sebelum Ketukan Pertama:</strong> Meter CPU anda tiba-tiba melonjak ke 65% sedangkan anda memuatkan lapan strip. Daripada menebak-nebak plugin mana yang melahap pemproses anda, klik <code>CPU:</code> di bar atas. Anda seketika akan melihat Strip 2 (Rhodes) memakan 1.8% CPU, Strip 3 (B3) memakan 3.2% CPU, dan Strip 6 membawa synthesizer boutique dengan "Ultra 16x Oversampling" yang memakan 48% CPU dengan sendirinya. Mute Strip 6 atau turunkan oversamplingnya ke 2x, dan CPU anda terus turun semula ke 10%.
+
+										</blockquote>
+
+									</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+									<div class="container">
+
+										<h3>23. Rig Doctor: Mendiagnosis &amp; Merehabilitasi Setup yang Sakit</h3>
+
+										<p>Lambat laun di Windows, vendor VST3 pihak ketiga mengeluarkan kemas kini yang tersedak pada blob patch tersimpan dari masa lampau, huruf drive sampel berubah, atau plugin yang baru ditambah tergantung dalam inisialisasi COM/QMLnya - dan sebuah setup Song (<code>.json</code>) yang bulan lalu masih berjalan tiba-tiba enggan dimuatkan. Daripada kehilangan 24 strip yang mengandungi fader, key split, pemetaan CC dan scene, buka <strong>Rig Doctor</strong>:</p>
+
+										<ul>
+
+											<li><strong>Cara Membuka Rig Doctor:</strong> Klik kanan mana-mana lagu di sidebar <strong><code>Songs</code></strong> kiri dan pilih <strong><code>Diagnose &amp; repair (Rig Doctor)...</code></strong>, pilih <strong><code>Tools &rarr; Rig doctor...</code></strong> (atau <code>File &rarr; Diagnose &amp; repair song...</code>), atau klik <strong><code>RIG DOCTOR...</code></strong> terus pada toast Missing / Timed-Out Plugins atau dialog Song Load Failed.</li>
+
+											<li><strong>Semakan Statis Automatik, Diff <code>.bak</code> &amp; Forensik Log:</strong> Sebaik sahaja anda membuka sebuah setup, Rig Doctor mengesahkan skema JSONnya, blob status plugin Base64, path VST3 yang dipasang pada disk, fail media WAV/IR/MP3 luaran dan path yang dikunci sesi. Jika ada kembaran <code>&lt;song&gt;.json.bak</code>, Rig Doctor secara automatik mem-diff setiap slot terhadap backup (menyerlahkan <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> atau <code>PATCH EDITED vs .bak</code>) dan mengimbas <code>OpenRig_log.txt</code> untuk stall atau timeout baru-baru ini yang melibatkan lagu itu - biasanya sudah menyebutkan punca yang tepat sebelum anda malah menjalankan satu ujian pun.</li>
+
+											<li><strong>Plugin Tester Dry-Run Berasingan (<code>TEST ALL PLUGINS</code> / <code>TEST SELECTED</code>):</strong> Menghidupkan setiap VST3 satu demi satu menggunakan laluan STA message-thread vs. MTA worker-thread yang sama tepat dengan pemuat lagu live, menggunakan status patch Base64 tersimpannya, menjalankan semakan <code>prepareToPlay</code> + <code>processBlock</code> yang senyap, kemudian melaporkan masa muat tepat dalam milisaat (<code>PASS (412 ms)</code>) atau mengelaskan kegagalannya (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). Tandakan <em>Unload active live rig before testing</em> dahulu ketika menyemak setup Kontakt atau Omnisphere yang berat dalam RAM.</li>
+
+											<li><strong>Tindakan Per-Slot Berbentuk Pembedahan (Sifar Kerosakan Sampingan):</strong> Setiap baris plugin ada empat butang tindakan yang tidak merosakkan:
+
+												<ul>
+
+													<li><strong><code>KEEP</code>:</strong> Biar plugin dan patch tersimpannya tidak disentuh.</li>
+
+													<li><strong><code>OFF</code>:</strong> Biar plugin dan patch kekal di slot, tetapi set <code>enabled = false</code> supaya anda boleh aktifkannya semula secara manual kemudian.</li>
+
+													<li><strong><code>RESET</code>:</strong> Biar plugin kekal di slot, tetapi kosongkan blob patch Base64nya yang rosak supaya VST3nya boot bersih ke patch init kilangnya sambil mengekalkan fader, split, CC dan scene milik slot itu.</li>
+
+													<li><strong><code>REMOVE</code>:</strong> Padam hanya entri plugin itu daripada chain sambil mengekalkan strip, routing mixer, key range, binding CC dan setiap Scene kekal utuh.</li>
+
+												</ul>
+
+											</li>
+
+											<li><strong>Alat Pemulihan Sekali Klik:</strong> Hidupkan <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> untuk lagu-lagu berat yang lebih suka membongkar instance lama sebelum membina, tandakan <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> untuk menanggalkan rujukan media yang mati, klik <strong><code>CLEAR SESSION LOCKS</code></strong> untuk mencuba semula plugin yang timeout lebih awal dalam sesi, atau gunakan <strong><code>RESTORE .BAK</code></strong> / <strong><code>HISTORY...</code></strong> untuk kembali kepada snapshot terdahulu. Apabila sudah sedia, pilih <strong><code>SAVE COPY...</code></strong>, <strong><code>REPAIR &amp; SAVE</code></strong> (menulis secara atomik selepas membackup <code>.bak</code> dan merekodkan snapshot Version History) atau <strong><code>REPAIR &amp; LOAD NOW</code></strong>.</li>
+
+											<li><strong>Pendamping Baris Arahan (<code>tools/rig_doctor.ps1</code>):</strong> Lebih suka menyemak folder yang mengandungi lagu dari terminal sebelum membuka Fanfare? Jalankan <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> untuk mencetak inventori plugin penuh, diff <code>.bak</code> dan pengimbasan log, atau berikan <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> untuk merehabilitasi fail secara luar talian.</li>
+
+										</ul>
+
+
+
+										<blockquote>
+
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+
+											<strong>Merehabilitasi Setup Band 13 Plugin dalam 45 Saat:</strong> anda klik <em>Last Waltz</em> ketika rehearsal dan pemuatannya tersekat di tengah jalan. Klik kanan lagu di sidebar &rarr; <code>Diagnose &amp; repair (Rig Doctor)...</code>. Laporan forensiknya terus menandakan <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (atau <code>TEST ALL PLUGINS</code> menandakan <code>Strip 7: PATCH FAULT</code>). Klik <code>RESET</code> (atau <code>REMOVE</code>) hanya pada baris itu, tekan <strong><code>REPAIR &amp; LOAD NOW</code></strong>, dan seluruh 24 strip, split serta scene dimuatkan terus ke konsol tanpa membina semula apa-apa.
+
+										</blockquote>
+
+									</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+									<div class="container">
+
+										<h3>24. Komen, Idea Ciri &amp; Membina Sendiri</h3>
+
+										<p>Ada kisah perang pentas, laporan bug atau idea ciri yang boleh menyelamatkan malam Sabtu anda? Sertai perbualan di halaman <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> kami dan beritahu kami apa yang anda mainkan dan apa yang anda perlukan.</p>
+
+										<blockquote>
+
+											<span class="use-case-label">Pendekatan Buat Sendiri</span><br />
+
+											<strong>Ubah Suai Ikut Selera agar Sesuai dengan Rig anda menggunakan Google Antigravity:</strong> Kerana Fanfare 100% open-source C++ dan JUCE, anda tidak perlu berdoa sampai bila-bila masa agar sebuah syarikat perisian komersial suatu hari nanti menambahkan satu butang untuk keyboard atau setup band anda yang spesifik.<br /><br />
+
+											Klon repositori itu, masukkan kod sumber dan kebergantungan yang diperlukan ke dalam <strong>Google Antigravity</strong>, kemudian beritahu agent itu apa yang anda mahu ubah. Sama ada anda perlukan skala harmonizer tersuai untuk satu lagu cover 80s sahaja, handshake MIDI controller yang khusus, atau paparan pentas tersuai, anda boleh membina fork peribadi anda sendiri dalam satu petang.
+
+										</blockquote>
+
+										<ul class="actions">
+
+											<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Sertai GitHub Discussions</a></li>
+
+											<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Ambil Kod Sumbernya</a></li>
+
+										</ul>
+
+									</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Laman Utama Fanfare</a></li><li><a href="blog/">Blog Dev</a></li><li>Reka Bentuk: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

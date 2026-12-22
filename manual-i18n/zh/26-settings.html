@@ -2,7 +2,7 @@
 									<h3>20. 配置、主题、版本历史与压力测试</h3>
 									<p>打开 <strong><code>工具 &rarr; 设置...</code></strong>（或菜单栏的 <code>视图</code> / <code>设备配置</code>，或点击左侧工具条底部的<strong>齿轮图标</strong>）来配置 Fanfare：</p>
 									<ul>
-										<li><strong><code>界面缩放</code>、<code>文字大小</code> 与 <code>文字颜色</code> (v1.81):</strong> 为 32&Prime;/4K 大屏和高对比舞台灯光而设计。整个界面可在 <code>100%</code> 到 <code>150%</code> 之间缩放，用<strong>文字大小</strong>（<code>Normal</code> / <code>+12%</code> / <code>+22%</code>）提升可读性，还能从高对比<strong>文字颜色</strong>预设里挑一款，或用 <code>...</code> 取色器自定义任何颜色。</li>
+										<li><strong><code>界面缩放</code>、<code>文字大小</code> 与 <code>文字颜色</code>:</strong> 为 32&Prime;/4K 大屏和高对比舞台灯光而设计。整个界面可在 <code>100%</code> 到 <code>150%</code> 之间缩放，用<strong>文字大小</strong>（<code>Normal</code> / <code>+12%</code> / <code>+22%</code>）提升可读性，还能从高对比<strong>文字颜色</strong>预设里挑一款，或用 <code>...</code> 取色器自定义任何颜色。</li>
 										<li><strong><code>主题</code>（<code>视图 &rarr; 主题</code>）:</strong> 七套为舞台调校好的配色即时切换：五套扁平化 Studio 工作区 - <strong><code>Studio</code>（默认）</strong>（沉稳炭灰 + 暖琥珀）、<strong><code>Studio Scarlett</code></strong>（合成器编辑器的黑曜石 + 绯红）、<strong><code>Studio Sapphire</code></strong>（午夜板岩 + 冰蓝）、<strong><code>Studio Jade</code></strong>（暗林石墨 + 荧光薄荷）、<strong><code>Studio Daylight</code></strong>（明亮日光纸感）- 外加经典硬件风 <strong><code>Front Panel Dark</code></strong> 和户外强光可用的 <strong><code>Front Panel Bright</code></strong>。</li>
 										<li><strong><code>版本历史</code>（在曲库中对任意乐曲、Set 或通道条点右键）:</strong> 每次保存，Fanfare 都会在 <code>%APPDATA%\Fanfare\history\</code> 里滚动留档带时间戳的快照（外加 <code>.bak</code> 备份）。在曲库侧边栏右键任意条目，选 <strong><code>版本历史...</code></strong>，即可查看时间戳与大小，并一键恢复任何旧版本。</li>
 										<li><strong><code>AUDIO SETTINGS</code>:</strong> 选择 ASIO 驱动、激活的输入/输出声道、采样率（44.1 / 48 kHz）和缓冲大小，还能启用/禁用 MIDI 输入设备。</li>
@@ -10,13 +10,15 @@
 										<li><strong><code>插件管理器</code>（<code>设备配置 &rarr; 插件管理器...</code>）:</strong> 添加/移除自定义 VST3 与 LV2 扫描文件夹，启用或禁用已发现的插件（不想见的就从选择列表里彻底消失），按 <code>全部 / 已启用 / 已禁用</code> 过滤，还能触发后台 <code>立即重新扫描</code>。</li>
 										<li><strong><code>扫描插件</code>:</strong> 扫描默认与自定义的 VST3 / LV2（以及 macOS AU）目录，找出新装的插件。</li>
 										<li><strong><code>总线路由</code>:</strong> 指定音频接口上哪组物理输出承载 <strong>FOH 主总线</strong>（输出 <code>1+2</code>、<code>3+4</code>、<code>5+6</code> 或 <code>7+8</code>）、哪组承载 <strong>IEM 主总线</strong>，并设定全局默认 MIDI 通道（<code>全通道</code> 或 <code>Ch 1..16</code>）。</li>
-										<li><strong><code>IEM CLICK TRACK</code>（顶栏 <code>节拍器</code> 按钮，v1.89 更新）:</strong> 无锁、零分配的合成器节拍与 1/2 小节预备拍，严格只混入 <strong>IEM 总线</strong>（绝不发给 FOH），BPM（30&ndash;260）、每拍数、音量与模式（<code>连续</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>）均可调。自 v1.89 起，节拍器速度与拍号随每首歌保存，直接显示在主界面上。</li>
-										<li><strong><code>启动时重新打开上次乐曲</code> (v1.89):</strong> 配置页里的开关（默认开），决定 Fanfare 启动时自动重载上次的歌曲，还是干净地空机启动。</li>
-										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code> (v1.89):</strong> FOH（<code>-0.3 dBFS</code>）与 IEM（<code>-0.5 dBFS</code>）总线上的零延迟立体声联动安全限制器，外加 64 采样点的 NaN/Inf 静音拦截，替你的耳朵和 PA 音箱挡住发疯的插件。</li>
-										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code> (v1.89):</strong> 调用会静音或移调通道条的场景时，正在按住的音和延音尾巴会自然响完，不会被硬切。每通道条的 <strong>Shared Sustain (CC64)</strong> 让一只延音踏板在多键盘布局里跨机续音。</li>
+										<li><strong><code>IEM CLICK TRACK</code>（顶栏 <code>节拍器</code> 按钮，v1.89 更新）:</strong> 无锁、零分配的合成器节拍与 1/2 小节预备拍，严格只混入 <strong>IEM 总线</strong>（绝不发给 FOH），BPM（30&ndash;260）、每拍数、音量与模式（<code>连续</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>）均可调。自 起，节拍器速度与拍号随每首歌保存，直接显示在主界面上。</li>
+										<li><strong><code>启动时重新打开上次乐曲</code>:</strong> 配置页里的开关（默认开），决定 Fanfare 启动时自动重载上次的歌曲，还是干净地空机启动。</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> FOH（<code>-0.3 dBFS</code>）与 IEM（<code>-0.5 dBFS</code>）总线上的零延迟立体声联动安全限制器，外加 64 采样点的 NaN/Inf 静音拦截，替你的耳朵和 PA 音箱挡住发疯的插件。</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> 调用会静音或移调通道条的场景时，正在按住的音和延音尾巴会自然响完，不会被硬切。每通道条的 <strong>Shared Sustain (CC64)</strong> 让一只延音踏板在多键盘布局里跨机续音。</li>
 										<li><strong><code>BACKUP KEYBOARD REMAP</code>（<code>设备配置 &rarr; Backup Keyboard Map...</code>，v1.73):</strong> 全局 MIDI 入口重映射，在任何歌曲、分区或 CC 学习看到进来的 MIDI 之前先生效。舞台上临时换上租来的或备用的键盘，无需改动任何存好的 <code>.json</code> 歌曲文件，就能强制 MIDI 通道、全局半音移调（&plusmn;24）、延音踏板极性反转，或单条 CC 重映射（如 CC&nbsp;4 &rarr; CC&nbsp;11）。</li>
 										<li><strong><code>重置音频</code>（底部状态栏与设置页，v1.73):</strong> 干净地关闭再打开 ASIO/WASAPI 驱动（含 80&nbsp;ms 的 USB 端点沉降时间），并刷新 USB MIDI 端口，全程约 1 秒，一根线都不用拔。</li>
-										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code> (v2.0):</strong> 设置自定义 SF2/SFZ 音色库文件夹，带进度条地在后台下载策划好的 2 包入门合集，或为 Quadra 导入本地 SoundFont 库。</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> 设置自定义 SF2/SFZ 音色库文件夹，带进度条地在后台下载策划好的 2 包入门合集，或为 Quadra 导入本地 SoundFont 库。</li>
 										<li><strong><code>运行压力测试</code>:</strong> 用连环场景切换和重型合成 DSP 负载拷打你的整套装备，让你在家就把缓冲大小验明白，而不是周六晚上吉他 solo 时才现场开奖。</li>
+																			<li><strong><code>语言 / 22 种内置语言</code>（顶部栏与首次启动）：</strong> 内置英语及 <strong>22 种界面语言</strong>，无需重启实时热切换，并配有 <strong>16 份本地化 HTML 手册</strong>（<code>manual-&lt;lang&gt;.html</code>）。</li>
+										<li><strong><code>STAGE GENIE</code>（<code>Help &rarr; Stage Genie...</code>）：</strong> 基于官方手册的问答助手，支持全部 22 种语言并自动链接对应的本地化手册（<code>help.html</code>）。</li>
 									</ul>
 								</div>

@@ -1,9 +1,9 @@
 {
-  "meta_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
-  "meta_description": "Fanfare v2.0 Pre User's Manual & Stage Survival Guide para sa Windows & macOS. May built-in Quadra 4-Part Workstation na may 2-pack commercial-safe Sound Library (35 bundled presets), Stage Setups hardware aliasing & ASIO routing, Scale Harmony & Chord Trigger (.rpc import), Fanfare B3 91-Tonewheel Organ + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, at bass-player-proof USB hotplugging.",
-  "og_title": "Fanfare v2.0 Pre: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": " Fanfare User's Manual & Stage Survival Guide para sa Windows & macOS. May built-in Quadra 4-Part Workstation na may 2-pack commercial-safe Sound Library (35 bundled presets), Stage Setups hardware aliasing & ASIO routing, Scale Harmony & Chord Trigger (.rpc import), Fanfare B3 91-Tonewheel Organ + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, at bass-player-proof USB hotplugging.",
+  "og_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "Ang user's manual at stage survival guide ng Fanfare para sa Windows: 27 chapters tungkol sa Fanfare B3 Organ, BLEEP-216 Analog/Wavetable Synth, CoplanDX FM, Rig Doctor, at engine tuning.",
-  "header_title": "Fanfare v2.0 Pre",
+  "header_title": " Fanfare",
   "header_subtitle": "Ang Windows at macOS Stage Survival Manual",
   "nav_filter_placeholder": "I-filter ang mga topic (hal. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
   "nav_items": [
@@ -30,7 +30,7 @@
     {
       "id": "usb-hotplug",
       "class": "",
-      "label": "5. USB Hotplug (v1.3+)"
+      "label": "5. USB Hotplug"
     },
     {
       "id": "strips",
@@ -45,7 +45,7 @@
     {
       "id": "pedalboard",
       "class": "",
-      "label": "7b. 12-Pedal FX Pedalboard (v1.81)"
+      "label": "7b. 12-Pedal FX Pedalboard"
     },
     {
       "id": "musette",
@@ -75,27 +75,27 @@
     {
       "id": "bleep-synth",
       "class": "",
-      "label": "12b. BLEEP-216 Analog + Wavetable"
+      "label": "12b. Hairspray Analog + Wavetable"
     },
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. CoplanDX FM at 1984 Rig"
+      "label": "12c. Poloshirt FM FM at 1984 Rig"
     },
     {
       "id": "b3-organ",
       "class": "",
-      "label": "12d. Fanfare B3 Organ (v1.7)"
+      "label": "12d. Fanfare B3 Organ"
     },
     {
       "id": "hotelbar-ep",
       "class": "",
-      "label": "12e. HotelBar Electric Piano (v1.8)"
+      "label": "12e. HotelBar Electric Piano"
     },
     {
       "id": "quadra",
       "class": "",
-      "label": "12f. Quadra Workstation (v2.0)"
+      "label": "12f. Quadra Workstation"
     },
     {
       "id": "break-music",
@@ -140,7 +140,7 @@
     {
       "id": "stage-setups",
       "class": "",
-      "label": "20b. Stage Setups at Hardware Aliases (v2.0)"
+      "label": "20b. Stage Setups at Hardware Aliases"
     },
     {
       "id": "engine-tuning",
@@ -164,56 +164,61 @@
     }
   ],
   "hero": {
-    "title": "Stage Survival Manual",
-    "intro_html": "Lahat ng kayang gawin ng Fanfare, at kung paano ito gawin - mula sa pag-saksak hanggang sa huling encore. Dalawampu't apat na kabanata, walang panic. Kung walang lumalabas na tunog ngayon, diretso na sa <a href=\"#no-sound\">Emergency Checklist Kapag Walang Tunog</a>.",
+    "title": "Gabay sa Stage Survival",
+    "intro_html": "Lahat ng kaya ng Fanfare mula pag-plug hanggang sa huling encore. Available sa 22 wika ng UI na may localized manuals at <a href=\"help.html\">Stage Genie</a>. Kung walang tunog ngayon, tumalon agad sa <a href=\"#no-sound\">No-Sound Emergency Checklist</a>.",
     "cards": [
       {
         "href": "workflow",
-        "title": "Simulan Dito",
-        "desc_html": "Mga bloke, unang tunog sa sampung minuto, at ang emergency checklist."
+        "title": "Magsimula Dito",
+        "desc_html": "Mga building block, unang tunog sa sampung minuto, at emergency checklist."
       },
       {
         "href": "main-mixer",
         "title": "Ang Console",
-        "desc_html": "Main faders, FOH &amp; IEM buses, 24-bit FOH WAV Recorder, Panic, at USB hotplug survival."
+        "desc_html": "Main faders, FOH &amp; IEM buses, WAV/FLAC/MP3 Recorder, Panic, at USB hotplug."
       },
       {
         "href": "strips",
-        "title": "Strips at DSP",
-        "desc_html": "Mga strip chain, Curve-Link EQ, delay, IRs, musette at note splits."
+        "title": "Strips & DSP",
+        "desc_html": "4-slot chains, Curve-Link &amp; <code>RTA POST</code> EQ, 12-pedal board (NAM), IRs, musette, at note splits."
       },
       {
         "href": "cc-assignments",
-        "title": "MIDI at Mga CC",
-        "desc_html": "Mga CC assignment, B3 drawbars, transpose, arp at octaver."
+        "title": "MIDI & CCs",
+        "desc_html": "78 CC templates, B3 drawbars, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp, at octaver."
       },
       {
-        "href": "sampler",
-        "title": "Synths, EP, B3 at Breaks",
-        "desc_html": "HotelBar Rhodes &amp; Wurlitzer EP, Fanfare B3 Organ + Leslie 122, BLEEP-216 Analog + Wavetable, CoplanDX FM, sampler &amp; break DJ."
+        "href": "quadra",
+        "title": "Mga Instrumento & Breaks",
+        "desc_html": "Quadra 4-part workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler, at break DJ."
       },
       {
         "href": "song-builder",
-        "title": "Build at Perform",
-        "desc_html": "Song Builder, Scenes (mga hotkey na <code>1&ndash;9</code>), Next-Up capsule, Setlists &amp; Notepad."
+        "title": "Buuin & Tugtugin",
+        "desc_html": "Song Builder, Scenes (<code>1&ndash;9</code>), Next-Up, Setlists, Tablet PDF charts, at Gig Notepad."
       },
       {
-        "href": "web-remote",
-        "title": "Remote at Settings",
-        "desc_html": "Tablet Stage HUD, settings, routing at ang Resource Inspector."
+        "href": "stage-setups",
+        "title": "Stage Setups & Remote",
+        "desc_html": "Logical MIDI roles (31 devices), ASIO routing capture, Tablet Stage HUD, at Resource Inspector."
+      },
+      {
+        "href": "settings",
+        "title": "Mga Wika & Stage Genie",
+        "desc_html": "22 UI languages na live switching, localized HTML manuals, themes, at Stage Genie help."
       },
       {
         "href": "rig-doctor",
-        "title": "Rig Doctor at Engine",
-        "desc_html": "Diagnosis at pag-aayos ng sirang setup, CPU core tuning, at roll-your-own."
+        "title": "Rig Doctor & Engine",
+        "desc_html": "Ayusin ang sirang setup, hybrid CPU tuning, thermal guard, at open source."
       }
     ]
   },
-  "footer_html": "<li>&copy; Fanfare v2.0 Pre</li><li><a href=\"index.html\">Home ng Fanfare</a></li><li><a href=\"blog/\">Dev Blog</a></li><li>Disenyo: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Home ng Fanfare</a></li><li><a href=\"blog/\">Dev Blog</a></li><li>Disenyo: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
   "img_alts": {
-    "[[IMG_1]]": "Fanfare v1.82 Studio Live Console",
-    "[[IMG_2]]": "Fanfare v1.82 Plugin Manager - custom na VST3 at LV2 scan folders, search, at mga enable/disable toggle",
-    "[[IMG_3]]": "Fanfare v1.82 Main Console na may malilinaw na makitid na strips, mga E button, VU meters, at FOH WAV Recorder",
+    "[[IMG_1]]": " Fanfare Studio Live Console",
+    "[[IMG_2]]": " Fanfare Plugin Manager - custom na VST3 at LV2 scan folders, search, at mga enable/disable toggle",
+    "[[IMG_3]]": " Fanfare Main Console na may malilinaw na makitid na strips, mga E button, VU meters, at FOH WAV Recorder",
     "[[IMG_4]]": "Dual na FOH at IEM faders at VU meters",
     "[[IMG_5]]": "Panel ng DSP ng channel strip",
     "[[IMG_6]]": "Piano editor para sa pag-learn ng note range",
@@ -221,13 +226,33 @@
     "[[IMG_8]]": "Bar ng Pass All CC sa VST Window na may HALion 7 Learn CC",
     "[[IMG_9]]": "Panel ng MIDI Effects",
     "[[IMG_10]]": "8-Pad Sampler at Waveform Splice Editor",
-    "[[IMG_11]]": "BLEEP-216 16-voice polyphonic analog at wavetable synthesizer na may 96 presets",
-    "[[IMG_12]]": "CoplanDX 16-voice FM synthesizer na may 5 hardware modes, 558 vintage presets, at algorithm routing",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 16-voice polyphonic analog at wavetable synthesizer na may 96 presets",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 16-voice FM synthesizer na may 5 hardware modes, 558 vintage presets, at algorithm routing",
     "[[IMG_13]]": "HotelBar Electric Piano - Room 73 Rhodes & Room 200A Wurlitzer",
     "[[IMG_14]]": "Break Music Dual-Deck DJ Player",
     "[[IMG_15]]": "Snapshots Rail sa dulong kanan, katabi ng Master FOH/IEM meters, IEM Click Track, at Panic",
     "[[IMG_16]]": "Fanfare Tablet Stage HUD na tumatakbo sa Stage Wi-Fi SoftAP",
     "[[IMG_17]]": "Fanfare mobile Touch Mixer na may dual FOH at IEM faders",
     "[[IMG_18]]": "Mga aktibong VST3 plugin at performance monitoring"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "Buong stage console: 24 strips, master FOH/IEM section, at laging nakikitang setlist bar.",
+    "[[IMG_2]]": "Plugin Manager: mag-scan ng folder, maghanap, at mag-toggle ng plugin nang hindi umaalis sa show.",
+    "[[IMG_3]]": "Master section: FOH at IEM faders, VU meters, Panic, at ang WAV recorder.",
+    "[[IMG_4]]": "Dual FOH/IEM faders na may VU meters - ang dalawang numerong binabantayan mo buong gabi.",
+    "[[IMG_5]]": "Strip DSP: EQ, dynamics, at reverb sends bawat channel.",
+    "[[IMG_6]]": "Note Range Learn: i-map ang range at splits ng keyboard sa isang pasa lang.",
+    "[[IMG_7]]": "CC Assignment Manager: 78 templates para sa bawat pedal, knob, at fader.",
+    "[[IMG_8]]": "Pass All CC: hayaang marinig ng plugin ang lahat ng controller para sa sarili nitong MIDI Learn.",
+    "[[IMG_9]]": "MIDI Effects: transpose, arpeggiator, at Scale Harmony sa isang panel.",
+    "[[IMG_10]]": "Splice Editor: hatiin ang sample at i-map ang mga piraso sa 8 pads.",
+    "[[IMG_11]]": "Hairspray: analog oscillators plus wavetables, 96 presets na handa sa gig.",
+    "[[IMG_12]]": "Poloshirt FM: 32-voice FM na may 5 hardware modes at 558 vintage presets.",
+    "[[IMG_13]]": "HotelBar EP: tunog ng Room 73 Rhodes at Room 200A Wurlitzer.",
+    "[[IMG_14]]": "Break Music: dual-deck player para sa walk-on songs at break beds.",
+    "[[IMG_15]]": "Snapshots Rail: instant mute-solo mixes at routing recall sa isang tap.",
+    "[[IMG_16]]": "Tablet Stage HUD: buong setlist sa isang tingin sa Stage Wi-Fi.",
+    "[[IMG_17]]": "Touch Mixer: faders, mutes, at snapshots mula sa phone o tablet.",
+    "[[IMG_18]]": "Resource Inspector: bawat naka-load na plugin, window nito, at gamit sa CPU."
   }
 }

@@ -1,0 +1,13 @@
+{
+  "chunk": "05-usb-hotplug.html",
+  "id": "usb-hotplug",
+  "lang": "hu",
+  "source_sha256": "33a692193dd7c8035cae65e2e292688b279e0f98fefdd0b4a1cae119dbfca399",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:31:58Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

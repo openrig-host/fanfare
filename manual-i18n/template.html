@@ -21,17 +21,17 @@
 		<link rel="stylesheet" href="assets-readonly/css/main.css" />
 <style>
 			/* ============================================================
-			   Nota-style dark theme - matches the app's Studio palette
+			 Nota-style dark theme - matches the app's Studio palette
 			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
-			   brighter than the app palette for screen readability
+			 brighter than the app palette for screen readability
 			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
-			   base theme; single file, no build.
+			 base theme; single file, no build.
 			   ============================================================ */
 			:root {
-				--bg: #1e1e1e; --panel: #252525; --panel-alt: #2b2b2b;
-				--raised: #343434; --border: #3a3a3a; --border-strong: #4b4b4b;
-				--text: #f2f2f2; --body: #dedede; --dim: #bfbfbf; --faint: #8f8f8f;
-				--accent: #ffa02f; --on-accent: #1c1409;
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
 			}
 			html { scroll-behavior: smooth; }
 			body {
@@ -39,40 +39,96 @@
 				color: var(--body);
 			}
 			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
-			a { color: var(--accent); border-bottom-color: rgba(255, 160, 47, 0.35); }
-			a:hover { color: #ffb964; }
-			::selection { background: rgba(255, 160, 47, 0.35); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
 			hr { border-bottom: solid 1px var(--border); }
 
-			/* ---- sidebar ---- */
+			/* ---- sidebar (compact studio layout) ---- */
 			#header {
 				background-color: var(--panel) !important;
 				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
 			}
 			#header > header h1 a { color: var(--text); border-bottom: none; }
-			#header > header p { color: var(--dim); }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
 			/* base paints the nav white/teal with !important at
 			   #header > nav ... specificity - rules must match it exactly */
-			#header > nav ul li { border-top-color: var(--border); }
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
 			#header > nav ul li a {
 				color: var(--dim) !important;
 				border-left: 3px solid transparent;
 				border-bottom: none;
-				border-radius: 0 4px 4px 0;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
 				transition: color 0.12s, background 0.12s, border-color 0.12s;
 			}
 			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
 			#header > nav ul li a.active {
 				color: var(--accent) !important;
 				border-left-color: var(--accent);
-				background: rgba(255, 160, 47, 0.08);
+				background: rgba(79, 172, 254, 0.10);
 			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
 			#header footer .icons a { color: var(--faint); border-bottom: none; }
 			#header footer .icons a:hover { color: var(--accent); }
 			#nav-filter {
 				background: var(--bg);
 				border: solid 1px var(--border);
 				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
 			}
 			#nav-filter::placeholder { color: var(--faint); }
 			#nav-filter:focus {
@@ -81,6 +137,69 @@
 				border-color: var(--accent);
 			}
 			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
 
 			/* ---- main column ---- */
 			#main {
@@ -129,8 +248,22 @@
 				color: var(--on-accent);
 			}
 			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
-			.image.fit { background: var(--panel); border: solid 1px var(--border); }
-			.image.right img { border: solid 1px var(--border); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
 			#wrapper { background: var(--bg); }
 			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
 			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
@@ -190,23 +323,6 @@
 			/* lightbox unchanged */
 			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
 			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
-		
-			#lang-switcher {
-				display: block;
-				width: 100%;
-				margin-top: 0.55em;
-				padding: 0.4em 0.6em;
-				background: var(--bg);
-				border: solid 1px var(--border);
-				border-radius: 4px;
-				color: var(--text);
-				font-size: 0.85em;
-				cursor: pointer;
-			}
-			#lang-switcher:focus {
-				outline: none;
-				border-color: var(--accent);
-			}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -214,11 +330,17 @@
 		<!-- Header (Right Sidebar in Read Only) -->
 			<section id="header">
 				<header>
-					<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
-					<h1 id="logo"><a href="#workflow">{{HEADER_TITLE}}</a></h1>
-					<p>{{HEADER_SUBTITLE}}</p>
-					<input type="text" id="nav-filter" placeholder="{{NAV_FILTER_PLACEHOLDER}}" />
-					{{LANG_SWITCHER}}
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">{{HEADER_TITLE}}</a></h1>
+							<p>{{HEADER_SUBTITLE}}</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="{{NAV_FILTER_PLACEHOLDER}}" />
+						{{LANG_SWITCHER}}
+					</div>
 				</header>
 				<nav id="nav">
 					<ul>
@@ -450,7 +572,7 @@
 				// Click-to-zoom lightbox on screenshots
 				const lightbox = document.getElementById('lightbox');
 				const lightboxImg = document.getElementById('lightbox-img');
-				document.querySelectorAll('.image.fit img, .image.right img').forEach(img => {
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
 					img.addEventListener('click', () => {
 						lightbox.style.display = 'block';
 						lightboxImg.src = img.src;

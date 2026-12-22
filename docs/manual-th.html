@@ -1,0 +1,1338 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="th">
+	<head>
+		<title> Fanfare: Stage Survival Manual (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows และ macOS: Quadra 4-Part Workstation ในตัวพร้อม Sound Library ปลอดภัยเชิงพาณิชย์ 2 แพ็ก (พรีเซ็ตในเครื่อง 35 รายการ), Stage Setups จับคู่ชื่อฮาร์ดแวร์และเราต์ ASIO, Scale Harmony และ Chord Trigger (นำเข้า .rpc), ออร์แกน Fanfare B3 91-Tonewheel + Leslie คู่, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, รีเทิร์น Aux 4 ช่อง และ USB ฮอตพลักที่มือเบสดึงกี่ครั้งก็รอด" />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content=" Fanfare: Stage Survival Manual (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)" />
+		<meta property="og:description" content="คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows: 27 บท ครอบคลุมออร์แกน Fanfare B3, ซินธ์ BLEEP-216 อนาล็อก/เวฟเทเบิล, CoplanDX FM, Rig Doctor และการปรับเอนจิน" />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(79, 172, 254, 0.10);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow"> Fanfare</a></h1>
+							<p>คู่มือเอาชีวิตรอดบนเวทีสำหรับ Windows และ macOS</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="กรองหัวข้อ (เช่น Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html" selected>ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. เวิร์กโฟลว์แบบบล็อกต่อกัน</a></li>
+						<li><a href="#quick-start">2. เริ่มด่วน: ได้เสียงใน 10 นาที</a></li>
+						<li><a href="#no-sound">3. เช็กลิสต์ฉุกเฉินเมื่อไม่มีเสียง</a></li>
+						<li><a href="#main-mixer">4. คอนโซลหลักและ PANIC</a></li>
+						<li><a href="#usb-hotplug">5. USB ฮอตพลัก</a></li>
+						<li><a href="#strips">6. ช่องสัญญาณ, ทริม FOH และ IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. DSP ช่องสัญญาณ, LushReverb และ IR</a></li>
+						<li><a href="#pedalboard">7b. เพดัลบอร์ดเอฟเฟกต์ 12 เพดัล</a></li>
+						<li><a href="#musette">8. มิวเซ็ตอะคอร์เดียน</a></li>
+						<li><a href="#note-range">9. ช่วงโน้ตและการแบ่งคีย์</a></li>
+						<li><a href="#cc-assignments">10. CC และดรอว์บาร์ B3</a></li>
+						<li><a href="#midi-effects">11. ทรานสโพส, Arp และคอร์ด/ฮาร์โมนี</a></li>
+						<li><a href="#sampler">12. แซมเปลอร์ 8 แพด</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray อนาล็อก + เวฟเทเบิล</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM FM และริกปี 1984</a></li>
+						<li><a href="#b3-organ">12d. ออร์แกน Fanfare B3</a></li>
+						<li><a href="#hotelbar-ep">12e. เปียโนไฟฟ้า HotelBar</a></li>
+						<li><a href="#quadra">12f. เวิร์กสเตชัน Quadra</a></li>
+						<li><a href="#break-music">13. DJ บูธ (ช่อง DJ ช่วงพัก)</a></li>
+						<li><a href="#song-builder">14. Song Builder</a></li>
+						<li><a href="#scenes">15. ซีน (สแนปช็อต)</a></li>
+						<li><a href="#stage-queue">16. Stage Queue และการโหลดล่วงหน้า</a></li>
+						<li><a href="#setlists">17. เซ็ตลิสต์และไลบรารี</a></li>
+						<li><a href="#gig-notepad">18. สมุดโน้ตและคอร์ด</a></li>
+						<li><a href="#web-remote">19. HUD แท็บเล็ตและฮอตสปอต</a></li>
+						<li><a href="#settings">20. การตั้งค่าและเส้นทางสัญญาณ</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups และนามแฝงฮาร์ดแวร์</a></li>
+						<li><a href="#engine-tuning">21. การปรับเอนจินและ CPU</a></li>
+						<li><a href="#resource-inspector">22. ตัวตรวจทรัพยากร</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (ซ่อมเซ็ตอัพ)</a></li>
+						<li><a href="#community">24. ข้อเสนอแนะและสร้างริกเอง</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>คู่มือเอาตัวรอดบนเวที</h1>
+							<p>ทุกอย่างที่ Fanfare ทำได้ ตั้งแต่เสียบปลั๊กจนจบเพลงอังกอร์ รองรับ 22 ภาษา UI พร้อมคู่มือแปลและ <a href="help.html">Stage Genie</a> ถ้ายังไม่มีเสียง ให้ข้ามไปที่ <a href="#no-sound">เช็กลิสต์ฉุกเฉิน</a> ทันที</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>เริ่มต้นที่นี่ <span class="arrow">&rarr;</span></h3><p>โครงสร้างบล็อก เสียงแรกใน 10 นาที และเช็กลิสต์ฉุกเฉิน</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>คอนโซลหลัก <span class="arrow">&rarr;</span></h3><p>มาสเตอร์เฟเดอร์ บัส FOH &amp; IEM เครื่องบันทึก WAV/FLAC/MP3 Panic และ USB hotplug</p></a>
+								<a class="manual-card" href="#strips"><h3>แชนเนล &amp; DSP <span class="arrow">&rarr;</span></h3><p>เชน 4 สล็อต EQ Curve-Link &amp; <code>RTA POST</code> เพดัลบอร์ด 12 ก้อน (NAM) IR มิวเซ็ต และสปลิต</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 เทมเพลต CC ดรอว์บาร์ B3 Scale Harmony Chord Trigger (<code>.rpc</code>) อาร์ป และอ็อกเทเวอร์</p></a>
+								<a class="manual-card" href="#quadra"><h3>เครื่องดนตรี &amp; พักเบรก <span class="arrow">&rarr;</span></h3><p>Quadra 4 พาร์ต Fanfare Sounds Doo-B B3 HotelBar EP Hairspray Poloshirt FM แซมเพลอร์ และ break DJ</p></a>
+								<a class="manual-card" href="#song-builder"><h3>จัดชุด &amp; เล่นสด <span class="arrow">&rarr;</span></h3><p>Song Builder ซีน (<code>1&ndash;9</code>) Next-Up เซตลิสต์ โน้ต PDF บนแท็บเล็ต และ Gig Notepad</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; รีโมต <span class="arrow">&rarr;</span></h3><p>บทบาท MIDI (31 อุปกรณ์) การจับคู่ ASIO Tablet Stage HUD และตัวตรวจทรัพยากร</p></a>
+								<a class="manual-card" href="#settings"><h3>ภาษา &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 ภาษา UI สลับสด คู่มือ HTML แปลแล้ว ธีม และผู้ช่วย Stage Genie</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; เอ็นจิน <span class="arrow">&rarr;</span></h3><p>วิเคราะห์และซ่อมเซตอัป ปรับจูน CPU ไฮบริด ตัวกันความร้อน และโอเพนซอร์ส</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/th/fanfare_v1_82_console.jpg" alt="คอนโซลสด Studio ของ Fanfare" /><span class="img-caption">คอนโซลเวทีเต็มรูปแบบ: 24 แชนเนล มาสเตอร์ FOH/IEM และแถบเซตลิสต์ที่แสดงตลอดเวลา</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>ยินดีต้อนรับสู่ Fanfare อย่าเพิ่งตกใจ</h2>
+										<p>1. เวิร์กโฟลว์แบบบล็อกต่อกัน: ช่องสัญญาณ &rarr; เพลง &rarr; ซีน &rarr; เซ็ตลิสต์</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">ทำไม Fanfare จึงต้องเกิดขึ้น</span><br />
+										Fanfare เริ่มต้นมาจากผู้ฟังคนเดียวคือผู้เขียนเอง สร้างขึ้นโดยตรงจากงานเล่นสดกับวงโฟล์กร็อกและวงคัฟเวอร์แถบตะวันออกของแคนาดา โฮสต์ VST บน Windows คู่ใจตัวเก่าที่เขาไว้ใจ คือ <strong>Brainspawn Forte</strong> เลิกพัฒนาไปเกือบสิบปีแล้ว และเขาก็ขี้เหนียวเกินจะซื้อ Mac มาไว้รัน Apple MainStage โดยเฉพาะ เขาจึงสร้าง Fanfare ขึ้นมาอุดช่องว่างนั้นเสียเอง
+									</blockquote>
+									<p>ถ้าคุณเพิ่งกดปุ่ม <code>ช่วย</code> (หรือ <code>ช่วย &rarr; คู่มือผู้ใช้...</code>) ระหว่างซาวด์เช็กเพราะยังไม่มีเสียงออกมาสักนิดแล้วมือกลองก็เริ่มนับเข้าแล้ว หายใจเข้าลึก ๆ ก่อน บทที่คุณต้องการจริง ๆ คือ <a href="#no-sound">เช็กลิสต์ฉุกเฉินเมื่อไม่มีเสียง</a> (บทที่ 3) Fanfare ถูกสร้างมาเพื่องานเดียว: พามือคีย์บอร์ดผ่านงานเล่นสดโดยไม่มีเสียงหลุด ไม่มีโน้ตค้าง และไม่มีการสลับเพลงพลาดเลยแม้แต่ครั้งเดียว ไม่มีสายแพตช์เสมือน และไม่มีกราฟโหนดพันกันเป็นบะหมี่ที่ต้องใช้ปริญญาวิศวะไฟฟ้าถึงจะแก้ออกตอนสามทุ่มครึ่งในผับมืด ๆ</p>
+									<p>โฮสต์ปลั๊กอินส่วนใหญ่บังคับให้คุณสร้างจักรวาลทั้งใบใหม่ตั้งแต่ศูนย์ทุกครั้งที่เปลี่ยนเพลง หรือไม่ก็ยัดปลั๊กอิน 60 ตัวลงไฟล์ยักษ์ไฟล์เดียวจนโน้ตบุ๊กเริ่มมีกลิ่นเหมือนเตาปิ้งขนมปัง Fanfare ใช้ลำดับชั้น 4 ระดับอย่างเคร่งครัด คุณสร้างเครื่องดนตรีที่ชอบเพียงครั้งเดียวแล้วประกอบเข้าด้วยกันเหมือนบล็อกเลโก้:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>ระดับ 1: ช่องสัญญาณ (<code>.orstrip</code>)</h4>
+											<p><strong>บล็อกพื้นฐาน.</strong> ช่องสัญญาณเดี่ยวที่ซ้อน VST3 ได้สูงสุด 3 ตัว, EQ 10 แถบ, คอมเพรสเซอร์, ดีเลย์แบบสเตอริโอ/ปิงปอง/เทป, ทริม IEM รายช่อง, การแบ่งคีย์ และการมอบหมาย MIDI CC (เหมือนดรอว์บาร์ B3 ของคุณ)</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>ระดับ 2: เพลง (<code>.json</code>)</h4>
+											<p><strong>บทเรียบเรียง.</strong> แร็คมิกเซอร์ครบ 24 ช่องสัญญาณที่ประกอบไว้สำหรับเพลงใดเพลงหนึ่งโดยเฉพาะ บวกกับเอฟเฟกต์ Master FOH/IEM และชาร์ตคอร์ดประจำเพลงนั้น</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>ระดับ 3: ซีน</h4>
+											<p><strong>ภาพตัดฉับพลัน.</strong> สแนปช็อตทันทีที่หน่วงเป็นศูนย์ <em>ภายใน</em> เพลง สลับมิวต์ของช่อง ระดับฟีเดอร์ ช่วงโน้ต และอาร์เปจจิเอเตอร์ ระหว่างเวิร์ส คอรัส และโซโล</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>ระดับ 4: เซ็ตลิสต์ (<code>.orset</code>)</h4>
+											<p><strong>ทั้งโชว์.</strong> รายการเพลงที่เรียงลำดับไว้สำหรับงานเล่นคืนนี้ พร้อมการโหลดเพลงถัดไปเบื้องหลังอัตโนมัติระหว่างที่คุณเล่นเพลงปัจจุบันอยู่</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>ทำไมต้องสร้างบล็อกก่อน?</strong> ลองนึกภาพว่าคุณใช้บ่ายวันอังคารปรับแต่งช่องสัญญาณ Hammond B3 + Leslie สุดยอดในแบบฉบับของคุณ ครบทั้งดรอว์บาร์ทั้งเก้าแมปกับสไลเดอร์ของคอนโทรลเลอร์ เพดัลเอ็กซ์เพรสชันอยู่ที่ CC 11 และฟิลเตอร์ตัดความถี่ต่ำออก เพื่อไม่ให้ไปทับความถี่ของมือเบส บันทึกช่องนี้เก็บไว้ครั้งเดียวเป็น <code>Dirty B3.orstrip</code><br /><br />
+										แล้วพอวงเพิ่มเพลงคลาสสิกร็อกใหม่มาสามเพลงตอนบ่ายวันศุกร์ คุณไม่ต้องแมปปุ่มหมุนสักตัวใหม่เลย เปิด <strong>BUILD SONG</strong> ติ๊กถูกหน้า <code>Dirty B3</code> ติ๊ก <code>70s Rhodes</code> ติ๊ก <code>Oberheim Brass</code> พิมพ์ชื่อเพลง แล้วกด <strong>สร้างและโหลดเพลง</strong> พร้อมขึ้นเวทีในสิบสองวินาที
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. เริ่มด่วน: จากดาวน์โหลดสู่เสียงในสิบนาที</h3>
+									<p>ทุกอย่างที่เหลือในคู่มือนี้สมมติว่าคุณมีริกที่ใช้งานได้แล้ว นี่คือวิธีสร้างมันภายในเวลาประมาณชงกาแฟหนึ่งแก้ว ทำที่โต๊ะครัวบ้าน ไม่ใช่ตอนซาวด์เช็ก</p>
+									<ol>
+										<li><strong>เสียบอะแดปเตอร์ก่อน</strong> ใช่ ก่อนอื่นเลย โน้ตบุ๊กที่วิ่งบนแบตเตอรี่จะทำอะไรต่ำต้อยกับคล็อกเสียงและ USB ฮับ ไม่ว่าหน้าจอตั้งค่าไหนจะอ้างว่าไม่เป็นไร (ดูกฎทองของเวทีในบทที่ 21) บน macOS Fanfare ยังคงสถานะพลังงานระดับระบบไว้ เพื่อกัน App Nap และหน้าจอหลับขณะเปิดโปรแกรมอยู่ด้วย</li>
+										<li><strong>เปิด Fanfare แล้วตั้งค่าเสียง &amp; MIDI</strong> ตอนเริ่มโปรแกรม <strong>หน้าต้อนรับ</strong>จะแสดงสถานะไดรเวอร์เสียง/MIDI แบบสด ๆ เพลงล่าสุด และปุ่มตั้งค่าคลิกเดียว (เรียกกลับมาดูได้ทุกเมื่อผ่าน <code>ช่วย &rarr; หน้าต้อนรับ...</code> หรือเอาติ๊กที่ <em>แสดงตอนเริ่ม</em> ออกเมื่อริกของคุณนิ่งพอแล้วก็ได้) <strong>หมายเหตุ macOS:</strong> ตอนเปิดครั้งแรก macOS อาจขอ <strong>สิทธิ์การเข้าถึงไมโครโฟน</strong> (CoreAudio ต้องใช้สำหรับอินพุตของอินเทอร์เฟซเสียง / <code>มอนิเตอร์</code>) - กด <strong>อนุญาต</strong> หรือเปิดใช้ <strong>Fanfare</strong> ภายใต้ <em>การตั้งค่าระบบ &rarr; ความเป็นส่วนตัว &amp; ความปลอดภัย &rarr; ไมโครโฟน</em> แล้วเปิดโปรแกรมใหม่ ถ้า Gatekeeper บล็อกบิลด์จาก GitHub ที่ไม่ได้เซ็นลายเซ็น ให้ <strong>คลิกขวา <code>Fanfare.app</code> &rarr; เปิด</strong> (หรือใช้ <em>ความเป็นส่วนตัว &amp; ความปลอดภัย &rarr; เปิดอยู่ดี</em>) จากนั้นเปิด <code>ริก &rarr; ตั้งค่าเสียงและ MIDI...</code> (หรือคลิกไอคอนรูปเฟืองที่มุมซ้ายล่างของราง) เลือกไดรเวอร์ <strong>ASIO</strong> บน Windows (เลือกก่อน WASAPI เสมอ) หรืออินเทอร์เฟซ <strong>CoreAudio</strong> บน macOS เปิดช่องเอาต์พุตที่ลำโพงหรือริก IEM ของคุณเสียบอยู่จริง ตั้งอัตราซำเปิลให้ตรงกับอุปกรณ์ชิ้นอื่นที่เหลือ (44.1 หรือ 48 kHz) แล้วเริ่มที่บัฟเฟอร์ 256 แซมเปิล ค่อยลดลงทีหลังตอนอยู่บ้าน โดยแอบชำเล็ง <code>XRUNS</code> ไว้ด้วยหนึ่ง การออกล่าค่า 64 แซมเปิลครั้งแรกในชีวิตตอนซาวด์เช็กคือวิธีทำความรู้จักเพดัลบอร์ดตัวใหม่ของมือกีตาร์</li>
+										<li><strong>เปิดใช้คีย์บอร์ด MIDI ของคุณ</strong>ในหน้าต่างเดียวกัน แล้วติ๊กเฉพาะช่องอินพุตที่คุณใช้จริง คอนโทรลเลอร์บางตัวมีช่องอินพุตพ่วงที่ส่งข้อมูลขยะมาด้วย และข้อมูลขยะนี่แหละคือต้นเหตุของเพดัลซัสเทนผี</li>
+										<li><strong>จัดการ &amp; สแกนปลั๊กอินของคุณ (VST3, VST2, CLAP, LV2 &amp; AU)</strong> ผ่าน <code>ริก &rarr; จัดปลั๊กอิน...</code> หรือ <code>ริก &rarr; สแกนหาปลั๊กอิน</code> ในหน้า<strong>จัดการปลั๊กอิน</strong> คุณเพิ่มโฟลเดอร์สแกนแบบกำหนดเองเคียงข้างค่าเริ่มต้นของระบบได้ ค้นหาตามชื่อ/ผู้ผลิต/พาธ เปิดหรือปิดปลั๊กอินรายตัวเพื่อไม่ให้ของรกท่วมหน้าเลือกปลั๊กอินตอนไลฟ์ และสั่งสแกนซ้ำเบื้องหลังใหม่ได้ทุกเมื่อ Fanfare รองรับปลั๊กอิน <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> และ <strong>LV2</strong> บนทั้ง Windows &amp; macOS (รวม <strong>AudioUnit / AU</strong> บน macOS) และจะจับคู่พาธ VST3 ของ Windows กับพาธที่ติดตั้งบน macOS ให้อัตโนมัติเมื่อย้ายเพลงระหว่างเครื่อง ตั้งแต่ <strong>v1.89</strong> การสแกนปลั๊กอินทำงาน<strong>แยกโปรเซส</strong>พร้อมวอตช์ด็อกจับหมดเวลา ปลั๊กอินที่พังระหว่างโหลดจะถูก<strong>กักกัน</strong>และปิดใช้ตั้งแต่ครั้งเปิดถัดไป เพื่อให้ริกของคุณเริ่มต้นได้อย่างปลอดภัยเสมอ</li>
+										<li><strong>สร้างช่องสัญญาณแรกของคุณ</strong> คลิก <code>+</code> ที่ช่องสัญญาณยุบตัวใดก็ได้เพื่อขยาย แล้วคลิกสล็อตเลเยอร์ 4 ช่องใดก็ได้เพื่อเปิด<strong>หน้าเลือกปลั๊กอินแบบค้นหาได้</strong> - พิมพ์เพื่อกรองผลได้ทันที สลับระหว่าง <code>ทุก</code>, <code>ในตัว</code> (<strong>ออร์แกน Doo-B</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>เพดัลบอร์ด</strong>) และ <code>VST3 / LV2</code> กรองตาม<strong>ผู้ผลิต</strong> คลิก <code>เรียกดู .vst3...</code> เพื่อโหลดไฟล์ปลั๊กอินตรง ๆ หรือคลิก <strong>เคลียร์สล็อต</strong> (หรือคลิกขวาที่เลเยอร์ใดก็ได้ &rarr; <em>ลบ/ล้างเลเยอร์</em>) เพื่อถอดออกอย่างสะอาดเอี่ยม ซินธ์ในตัวทั้ง 4 ตัวยังมีปุ่ม <code>_</code> <strong>ย่อ</strong>ในส่วนหัว (ย่อลงไปเก็บเป็นแถบล่างกระชับ) และปุ่มสลับ<strong>ความทึบ</strong> <code>100% / 82% / 65%</code> เพื่อให้คุณเหลือบมิกเซอร์ได้ตลอด</li>
+										<li><strong>คลิกปุ่ม <code>...</code> ข้าง <code>CC</code> และ <code>DYN</code> ที่ท้ายช่องสัญญาณ</strong> (หรือคลิกขวาที่ช่องสัญญาณ) แล้วเลือก <strong><code>เซฟพรีเซ็ตช่อง...</code></strong> เพื่อเก็บมันไว้เป็น <code>My Piano.orstrip</code> มันจะไปอยู่ในโฟลเดอร์พรีเซ็ตช่องสัญญาณของคุณ (<code>%APPDATA%\Fanfare\strips</code> บน Windows, <code>~/Library/Fanfare/strips</code> บน macOS) และตั้งแต่วินาทีนั้นมันคือบล็อกเลโก้ชิ้นหนึ่งที่ Song Builder หยิบไปต่อเป็นเพลงไหนก็ได้ ตลอดไป</li>
+										<li><strong>ทำซ้ำจนได้เปียโนที่ชอบ ออร์แกนที่ชอบ และแพดที่ชอบมาสักชุด</strong> แล้วเปิด <code>File &rarr; สร้างเพลงจากช่อง...</code> (หรือคลิก <code>Build Song</code> ในแถบข้าง <code>คิว</code>) ติ๊กถูกให้ครบ พิมพ์ชื่อเพลง แล้วกด <code>สร้างและโหลดเพลง</code> ยินดีด้วย: ตอนนี้คุณเป็นมือสองคีย์บอร์ดที่ถือคีย์บอร์ดแค่ตัวเดียวแล้ว</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/th/plugin_manager_v1_82.png" alt="ตัวจัดการปลั๊กอิน Fanfare - โฟลเดอร์สแกน VST3 และ LV2 แบบกำหนดเอง ช่องค้นหา และสวิตช์เปิด/ปิดใช้งาน" /><span class="img-caption">Plugin Manager: สแกนโฟลเดอร์ ค้นหา และเปิด/ปิดปลั๊กอินได้โดยไม่ต้องออกจากโชว์</span></span>
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>กฎโต๊ะครัว:</strong> ทุกนาทีที่ใช้สร้างและบันทึกช่องสัญญาณที่บ้าน คือนาทีที่ไม่ต้องไปทำมันตรงหน้ามือกลอง สิบนาทีที่ต่อริกบนโต๊ะครัววันอังคาร แลกมาเป็นการประกอบเพลงสิบสองวินาทีในซาวด์เช็กวันศุกร์ และนั่นแหละที่ซื้อเก้าอี้ตัวดีให้คุณ
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. เช็กลิสต์ฉุกเฉินเมื่อไม่มีเสียง</h3>
+									<p>ไม่มีเสียงออกมาเลยสักนิดแล้วมือกลองก็กำลังนับอยู่ ไล่เช็กจากบนลงล่างตามลำดับ รายการนี้เรียงตามความถี่ที่แต่ละข้อกลายเป็นตัวร้าย และข้อที่หนึ่งพบบ่อยจนน่าอาย</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>สิ่งที่ต้องเช็ก</th>
+													<th>วิธีแก้</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>ช่องสัญญาณถูกมิวต์อยู่หรือเปล่า?</strong></td>
+													<td>เพลงจะโหลดมาโดยมิวต์ทุกช่องสัญญาณไว้ก่อนอย่างปลอดภัย (เพื่อไม่มีอะไรระเบิดใส่หูตอนโหลด) และการเปลี่ยนซีนก็อาจเข้ามามิวต์มันทีหลังได้ ปลดมิวต์แล้วไปต่อ</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>ฟีเดอร์ขึ้นหรือยัง?</strong></td>
+													<td>ฟีเดอร์สีทอง <code>FOH</code> สำหรับหน้าบ้าน ฟีเดอร์สีฟ้า <code>IEM</code> สำหรับหูของคุณเอง อ่านดรอปดาวน์เราต์ที่ท้ายช่องสัญญาณด้วย: ถ้ามันบอก <code>ตรง: Out 3+4</code> แต่ลำโพงคุณต่ออยู่ที่เอาต์พุต 1+2 แปลว่าเปียโนของคุณกำลังเล่นให้ห้องว่างฟัง</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>แชนเนล MIDI ไม่ตรงกัน</strong></td>
+													<td>คีย์บอร์ดของคุณส่งที่แชนเนลหนึ่ง แต่ช่องสัญญาณกำลังฟังอยู่ที่อีกแชนเนล เปิดหน้าต่าง <code>CC</code> ของช่องแล้วลองตั้ง <code>MIDI Ch</code> เป็น <code>Omni</code> เป็นการทดสอบ มีเสียงโผล่มา? แปลว่าตัวร้ายคือแชนเนลนี่แหละ ตั้งค่าให้ถูกต้องทีหลังได้</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>ช่วงโน้ตยุบเหลือนิดเดียว</strong></td>
+													<td>คลิกปุ่มช่วงบนช่องสัญญาณ ถ้าโซนที่ไฮไลต์ไว้เหลือแค่เศษเส้นผมบนคีย์บอร์ด กด <code>รีเซ็ต</code> เพื่อกลับไปที่ช่วงเต็ม</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>อุปกรณ์เสียงหรือช่องสัญญาณผิด</strong></td>
+													<td>เปิด <code>AUDIO SETTINGS</code> จากไอคอนรูปเฟือง: ไดรเวอร์ ASIO ต้องเป็นตัวที่ถูกต้อง และช่องเอาต์พุตที่ลำโพงต่ออยู่ต้องถูกเปิดใช้จริง</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>ปลั๊กอินไม่โหลด (หรือเพลงค้าง)</strong></td>
+													<td>มองสล็อตของช่องสัญญาณ: สล็อตว่างแปลว่าปลั๊กอินพังหรือหายไป สั่ง <code>สแกนปลั๊กอิน</code> แล้วโหลดใหม่ - หรือคลิก <code>Rig Doctor...</code> บนแถบเตือน (หรือ <code>ทูลส์ &rarr; Rig Doctor...</code>, <a href="#rig-doctor">บทที่ 23</a>) เพื่อแยกโรคและซ่อมแพตช์ที่เสียหรือปลั๊กอินที่ค้าง</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>กด <code>PANIC</code> ซะเลย</strong></td>
+													<td>โน้ตค้าง ซัสเทนค้าง คอนโทรลเลอร์อาการติดขัด: กด <code>PANIC</code> (หรือ <code>P</code>) เพียงหนึ่งครั้ง มันจะกวาดทุกแชนเนลทั้ง 16 แล้วคืนสนามว่างให้คุณ</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">ฉบับสามทุ่มครึ่ง</span><br />
+										<strong>มิวต์ ฟีเดอร์ แชนเนล ช่วงโน้ต อุปกรณ์ สล็อต PANIC</strong> เจ็ดข้อ ใช้เวลาสามสิบวินาที และแทบจะเป็นสามข้อแรกเสมอ ถ้าเจ็ดข้อผ่านรอดสะอาด ๆ ลองดูซิว่าลำโพง PA เปิดอยู่หรือเปล่า เรื่องแบบนี้เคยเกิดกับมือที่เก่งกว่าคุณมาแล้ว
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. คอนโซลหลัก, แถบเมนู &amp; โครงหน้า Studio</h3>
+									<span class="image fit"><img src="screenshots/th/fanfare_v1_82_console.jpg" alt="คอนโซลหลัก Fanfare ช่องสัญญาณแคบอ่านง่าย ปุ่ม E มิเตอร์ VU และเครื่องอัด FOH WAV" /><span class="img-caption">ส่วนมาสเตอร์: เฟเดอร์ FOH และ IEM มิเตอร์ VU ปุ่ม Panic และเครื่องบันทึก WAV</span></span>
+									<p>พื้นที่ทำงาน Studio ของ Fanfare ครอบคอนโซลมิกเซอร์ 24 ช่องสัญญาณของคุณไว้ด้วย <strong>แถบเมนู &amp; เพลง</strong> บาง ๆ ด้านบน (รวมป๊อปโอเวอร์เมโทรนอม/นับเข้า <strong><code>คลิก</code></strong> ซึ่งมีไว้สำหรับสาย IEM โดยเฉพาะ), <strong>แถบเซ็ตลิสต์ด้านบน</strong> ที่อยู่ประจำเหนือแร็คและโหลดล่วงหน้าให้เองตลอด, <strong>ริบบินแนวตั้ง</strong> ด้านซ้ายที่ยุบเก็บได้, <strong>รางสแนปช็อต</strong> ปักหมุดนิ่ง ๆ ไว้ขอบขวาสุด และ <strong>ฟุตเตอร์วัดสถานะ</strong> สด ๆ เรียงตามแนวล่างพร้อมปุ่ม <strong><code>รีเซ็ต</code></strong> คลิกเดียว:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>ตัวควบคุม</th>
+													<th>มันทำอะไร</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>แถบเมนูด้านบน (<code>File</code> &middot; <code>วิว</code> &middot; <code>ริก</code> &middot; <code>ทูลส์</code> &middot; <code>ช่วย</code>)</strong></td>
+													<td>เข้าถึงการจัดการเพลง &amp; คิวได้ทันที (<code>File &rarr; สร้างเพลงจากช่อง...</code>, <code>วินิจฉัยและซ่อมเพลง (Rig Doctor)...</code>), <strong><code>วิว &rarr; ธีม</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), สวิตช์ขนาดช่อง &amp; โหมดกระชับ, <strong><code>ริก &rarr; ตั้งค่าเสียงและ MIDI...</code></strong> / <strong><code>โปรไฟล์ตัวควบคุม...</code></strong> / <strong><code>ปรับเอนจินและ CPU...</code></strong>, เมนู <code>ทูลส์</code> (<strong><code>Rig Doctor...</code></strong>, สมุดโน้ต, ตัวตรวจทรัพยากร, รีโมตแท็บเล็ต, MIDI มอนิเตอร์ และ <code>ตั้งค่า...</code>) และ <code>ช่วย</code> (คู่มือผู้ใช้ <code>F1</code>, หน้าต้อนรับ, เริ่มด่วน)</td>
+												</tr>
+												<tr>
+													<td><strong>ปุ่มภาษาด้านบน และ <code>Fanfare Sounds</code></strong></td>
+													<td>คลิกปุ่ม <strong>Language</strong> บนแถบด้านบนเพื่อสลับภาษาทั้งแอปทันทีระหว่างภาษาอังกฤษและ <strong>22 ภาษาที่ติดตั้งมา</strong> โดยไม่ต้องรีสตาร์ท (แสดงตอนเปิดครั้งแรกด้วย) และใช้เบราว์เซอร์ <strong>Fanfare Sounds</strong> (Quadra, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM) รวมแพตช์จากเครื่องดนตรีในตัวทั้ง 5 ชิ้นพร้อมระบบป้องกันสล็อตว่าง</td>
+												</tr>
+												<tr>
+													<td><strong>เม็ด <code>&lt; Song Name &gt;</code> ตรงกลาง แคปซูล <code>Next-Up</code> &amp; นาฬิกาเวที</strong></td>
+													<td>แสดงเพลงที่กำลังเล่นไว้กลางจอเด่น ๆ พร้อมลูกศรย้ายขั้นเซ็ตลิสต์ย้อนหน้า/ถัดไป (<code>&lt;</code> / <code>&gt;</code>) จับคู่กับแคปซูลโหลดล่วงหน้า <strong><code>Next-Up</code></strong> ที่คลิกได้ คอยสะท้อนความคืบหน้าการประกอบเซ็ตลิสต์เบื้องหลังและยิงเพลงถัดไปให้ในคลิกเดียว บวกกับนาฬิกาเวทีสด ๆ วางไว้ข้าง <code>PANIC</code> เพื่อไม่ให้คุณเล่นล้นเวลาที่ตกลงไว้กับทาง เมื่อติ๊ก <code>วิว &rarr; เริ่มใหม่สำหรับเพลงนี้</code> ไว้ การโหลดเพลงนี้จะยกเลิกโหลดปลั๊กอินเก่าทั้งหมดก่อน แทนที่จะแชร์อินสแตนซ์ปลั๊กอินที่ตรงกันข้ามเพลง</td>
+												</tr>
+												<tr>
+													<td><strong><code>โหมดกระชับ</code> &amp; <code>ขนาดช่อง</code> (เมนู <code>วิว</code>)</strong></td>
+													<td><code>โหมดกระชับ</code> จะเริ่มต้นเป็น <strong>OFF</strong> ตอนโหลด เพื่อให้เห็นครบทั้ง 24 ช่องสัญญาณ (โดย <code>รีเทิร์น Aux 1</code> กับ <code>รีเทิร์น Aux 2</code> เริ่มต้นยุบเรียบร้อยเป็นคอลัมน์บาง 28px ริมขวา; คลิก <code>+</code> ที่ช่องสัญญาณยุบตัวใดก็ได้เพื่อขยาย) พอสลับ <code>วิว &rarr; โหมดกระชับ</code> เป็น <strong>เปิด</strong> ช่องสัญญาณที่มิวต์จะพับลงเหลือแท็บสูง 28px และช่องเปล่าที่ไม่ได้ใช้จะยุบรวมกันเป็นไทล์ <strong><code>+ เพิ่ม</code></strong> เดียวอยู่ข้างช่องที่ใช้ล่าสุดของคุณ เลือกพรีเซ็ต <code>วิว &rarr; ขนาดช่อง</code> (หรือหมุนล้อเมาส์บนหัวช่องสัญญาณ / กด <code>Shift</code> ค้างแล้วหมุนล้อเมาส์ที่ไหนก็ได้ เพื่อแพนข้ามริกกว้าง ๆ อย่างลื่นไหล)</td>
+												</tr>
+												<tr>
+													<td><strong>ริบบินแนวตั้งด้านซ้าย (แถบเครื่องมือ)</strong></td>
+													<td>รางไอคอนบาง ๆ เลียบขอบซ้ายลงไป: ไอคอนห้าตัวด้านบนสลับลิ้นชักแถบข้างระหว่าง <strong><code>เพลง</code></strong> (และ <code>Sets</code>), <strong><code>ช่อง</code></strong>, <strong><code>เซ็ตลิสต์</code></strong>, <strong><code>คิว</code></strong> และ <strong><code>MIDI มอนิเตอร์</code></strong> (คลิกไอคอนที่ใช้งานอยู่ซ้ำอีกทีเพื่อยุบลิ้นชัก) ใต้เส้นแบ่งมีปุ่มเปิดคลิกเดียวของ <strong>สมุดโน้ต</strong>, <strong>ตัวตรวจทรัพยากร</strong> และ <strong>รีโมตแท็บเล็ต</strong> โดยมี <strong>เริ่มด่วน (<code>?</code>)</strong> และ <strong>การตั้งค่า (รูปเฟือง)</strong> ปักหมุดไว้ท้ายสุด</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>เลื่อนไปเพลงถัดไปในเซ็ตลิสต์ของคุณ (จะถูกละเว้นตอนที่คุณกำลังพิมพ์อยู่ในช่องข้อความ)</td>
+												</tr>
+												<tr>
+													<td><strong>ฟุตเตอร์วัดสถานะด้านล่าง (<code>AUDIO</code> &middot; <code>รีเซ็ต</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>แถบสถานะโมโนสเปซแบบโต้ตอบสด ๆ เลียบขอบล่างยาวไป แสดงไดรเวอร์เสียงที่ใช้งาน อัตราซำเปิล และขนาดบัฟเฟอร์ (คลิกเพื่อเปิดตั้งค่าเสียงและ MIDI) ต่อด้วยปุ่ม <strong><code>รีเซ็ต</code></strong> คลิกเดียวทันที ที่จะปิดและเปิดไดรเวอร์ ASIO ใหม่อย่างสะอาด (ประมาณ 1 วินาที พร้อมเว้นจังหวะปลายทาง USB 80&nbsp;ms) สำหรับกรณีที่อินเทอร์เฟซ USB เมียงทิ้งเอาต์พุตเสียงกลางงานไปเฉย ๆ ทั้งที่ MIDI ยังไหลอยู่ <code>CPU</code> คืองบเวลาของ audio callback แบบเรียลไทม์ (ขึ้นสีอำพันเมื่อเกิน 70% และสีแดงเมื่อเกิน 90%): เอาเมาส์ชี้ <code>CPU</code> เพื่อดูอุณหภูมิแพ็กเกจ CPU แบบสด ๆ ทั้งค่าปัจจุบันและพีคของเซสชัน (หน่วย &deg;C) หรือคลิก <code>CPU</code> / <code>RAM</code> เพื่อเปิดตัวตรวจทรัพยากรรายช่องสัญญาณ <code>LAT</code> แสดงเวลาหน่วงเสียงไป-กลับตามเกณฑ์สี (หรือ <code>RECONNECT...</code> ถ้าสาย USB ของคุณโดนดึงหลุดไป) <code>XRUNS</code> อ่านค่า <code>gap/stall</code>: คลิก <code>XRUNS</code> เมื่อไหร่ก็ได้ เพื่อรีเซ็ตตัวนับและเปิดบันทึกจังหวะที่พังพร้อมประทับเวลา</td>
+												</tr>
+												<tr>
+													<td><strong>ป้ายเฝ้าระวังความร้อน &amp; การลดสปีด</strong></td>
+													<td>ซ่อนตัวหายฉับพลันเมื่อโน้ตบุ๊กของคุณแข็งแรงดี ถ้าไฟเวทีร้อน ๆ ช่องระบายอากาศใต้เครื่องโดนปิด หรืออะแดปเตอร์ USB-C กำลังต่ำทำให้ Windows หรือเฟิร์มแวร์เมนบอร์ดล็อกความเร็วสัญญาณนาฬิกา CPU ไว้ต่ำกว่าความเร็วฐาน (หรือเด้ง PROCHOT ลดสปีดด้วยความร้อน) ป้ายเตือนสีอำพัน/สีแดงจะโผล่มาในฟุตเตอร์วัดสถานะด้านล่างข้าง <code>XRUNS</code> (และบน HUD เวทีของแท็บเล็ตด้วย) คลิกที่มันเพื่อดู MHz ที่ใช้ได้จริงแบบสด ๆ อุณหภูมิแพ็กเกจ เหตุผลการลดสปีดแบบเป๊ะ ๆ และเช็กลิสต์ระบายความร้อนฉบับขึ้นเวทีแบบเร่งด่วน</td>
+												</tr>
+												<tr>
+													<td><strong>การตรวจเวอร์ชันไมล์สโตน (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>ทำงานครั้งเดียวตอนเปิดโปรแกรม บนเธรดเบื้องหลังที่มีลำดับความสำคัญต่ำสุด (เริ่มหลังให้ระบบนิ่ง 2 วินาที เพื่อให้ ASIO อินิตได้โดยไม่มีใครแย่งทรัพยากร พร้อมไทม์เอาต์เข้มงวด 3 วินาทีที่ยอมแพ้อย่างเงียบ ๆ เมื่อออฟไลน์หรืออยู่บน Wi-Fi ฮอตสปอตเวที) ไม่มีป๊อปอัปเด้งหน้าเด็ดขาด และตั้งใจมองข้ามแพตช์ย่อย ๆ จะโผล่เม็ด <code>UPDATE vX.Y</code> เงียบ ๆ ข้างนาฬิกาเวทีด้านบน (พร้อม <code>ช่วย &rarr; Get the new release...</code>) เฉพาะเมื่อมีรีลีสไมล์สโตนระดับ major หรือ minor ตัวใหม่ลง GitHub เท่านั้น</td>
+												</tr>
+												<tr>
+													<td><strong><code>PANIC</code> (ปุ่มสีแดงบนขวา หรือปุ่ม <code>P</code>)</strong></td>
+													<td>ปุ่มฉุกเฉินประจำเวที ส่ง MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers) และ CC 64 (ปล่อยเพดัลซัสเทน) ออกทุกแชนเนล MIDI ทั้ง 16 รวมถึงซินธ์ฮาร์ดแวร์ภายนอกทาง MIDI-OUT พร้อมล้างบัฟเฟอร์เสียงให้หมดทุกใบ ส่วนการปล่อยซัสเทนนี่ต้องพูดถึงเป็นพิเศษ: สายเพดัลที่หลุดครึ่งเดียวออกจากแจ็คคือสาเหตุอันดับหนึ่งของคำถาม "ทำไมโน้ตนั้นยังดังคาอยู่เนี่ย" ในงานเล่นคีย์บอร์ดสด</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>โน้ตดีสูงที่ค้างคากลางเพลงช้า:</strong> คุณกำลังเล่นบัลลาดที่เงียบจนได้ยินเสียงหายใจ มีใครสักคนสะดุดสายเพดัลซัสเทน หรือโมดูลซินธ์วินเทจตัวใดตัวหนึ่งตัดสินใจว่าข้อความ MIDI Note-Off เป็นแค่คำขออย่างสุภาพเท่านั้น กดปุ่ม <code>PANIC</code> สีแดงตัวยักษ์นั้น (หรือแตะ <code>P</code> บนคีย์บอร์ดโน้ตบุ๊ก) แม้คุณจะกรอง MIDI controller ออกจากช่องสัญญาณนั้นไปแล้ว Fanfare ก็จะบายพาสฟิลเตอร์ CC เฉพาะข้อความ Panic เพื่อให้ทุก VST ภายในและทุกโมดูลแร็คฮาร์ดแวร์ภายนอกเงียบสนิททันที
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. USB ฮอตพลักที่ลุยเวทีได้ &amp; กู้คืนอัตโนมัติ</h3>
+<p>ใน DAW บน Windows ส่วนใหญ่ ถ้าคอนโทรลเลอร์ USB MIDI หรืออินเทอร์เฟซเสียง USB ASIO หลุดการเชื่อมต่อไปแค่ครึ่งวินาที คุณจะได้รับรางวัลเป็นหน้าจอค้าง พอร์ต MIDI ตายสนิทที่ดื้อไม่ยอมเชื่อมต่อใหม่จนกว่าจะปิดเปิดโปรแกรมใหม่ หรือไม่ก็เสียงสีขาวเต็มระดับที่พุ่งใส่หูแบบหัวใจวาย</p>
+									<p> Fanfare จับตาทั้งพอร์ต USB MIDI และสตรีมเสียง ASIO/WASAPI ของคุณตลอดเวลา:</p>
+									<ul>
+										<li><strong>ผูกคีย์บอร์ด USB MIDI ใหม่อัตโนมัติ:</strong> ทุก ๆ วินาที Fanfare จะตรวจหาคีย์บอร์ด USB MIDI ที่เพิ่งเสียบเข้ามาหรือเพิ่งวนรอบพลังงานใหม่ ถ้าคีย์บอร์ดหายไป Fanfare จะยิง <code>PANIC</code> อัตโนมัติเพื่อกันโน้ตค้าง และทันทีที่คุณเสียบกลับเข้ามา Fanfare จะปิดแฮนเดิล Windows ตัวเก่าที่ตายแล้วทิ้ง แล้วเปิดพอร์ตใหม่ให้ทันทีแบบสด ๆ</li>
+										<li><strong>กู้คืนเสียง ASIO อัตโนมัติ:</strong> ถ้าอินเทอร์เฟซเสียงของคุณหายไปหรือฮาร์ดแวร์ callback ค้างเกิน 1.5 วินาที Fanfare จะเข้าสู่โหมดกู้คืน (แสดง <code>LAT: RECONNECT...</code> บนแถบด้านบน) แล้วอินิตไดรเวอร์ ASIO ตัวเดิมเป๊ะ ๆ ของคุณ พร้อมอัตราซำเปิล ขนาดบัฟเฟอร์ และการเราต์แชนเนล กลับมาเหมือนเดิมอัตโนมัติทันทีที่บัส USB นิ่ง</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>อุบัติการณ์มือเบส:</strong> ตอนที่มือเบสของคุณหักสาย USB ออกจากคอมพิวเตอร์กลางเพลงโดยไม่ตั้งใจ อย่าแตะเมาส์ อย่ารีสตาร์ต Fanfare อย่าเพิ่งเปิดหน้าตั้งค่าเสียงด้วยซ้ำ เสียบสาย USB กลับเข้าไป นับหนึ่งสองสาม กลับไปเล่นต่อ แล้วยิ้มให้มือเบสสักหนึ่ง บางทีอาจเป็นอัปเดตสำคัญที่สุดครั้งเดียวในประวัติศาสตร์ Fanfare ก็ได้
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+									<div class="container">
+										<h3>6. ช่องสัญญาณ บัส FOH/IEM &amp; IEM ทริมรายช่อง</h3>
+										<p><span class="image right"><img src="screenshots/th/vu_meters_detail.png" alt="ฟีเดอร์ FOH และ IEM คู่สายพร้อมมิเตอร์ VU" /><span class="img-caption">เฟเดอร์คู่ FOH/IEM พร้อมมิเตอร์ VU - สองค่าที่คุณต้องจับตาตลอดคืน</span></span>Fanfare เริ่มจากความว่างเปล่าแล้วขยายตามเพลงของคุณด้วย<strong>ช่องสัญญาณแบบไล่ลำดับไดนามิก</strong> (ช่องสัญญาณหลักได้มากถึง 24 ช่อง บวกอีก 2 ช่องรีเทิร์น Aux ที่วางเรียงข้างส่วนมาสเตอร์):</p>
+										<ul>
+											<li><strong>ช่อง 1 (มอนิเตอร์):</strong> ช่องมอนิเตอร์สำหรับอินพุตเสียงสดโดยเฉพาะ วางจอดไว้ปลายขวาสุดของช่องสัญญาณหลัก (ติดป้าย <code>M</code> บนแถบตัวเลขช่อง) รองรับทั้ง<strong>คู่สเตอริโอ</strong> (เช่น <code>In 1+2 (Stereo)</code>) และอินพุต<strong>โมโน</strong> พร้อมปุ่มบัส <code>FOH</code> กับ <code>IEM</code> แยกอิสระอยู่ด้านล่าง</li>
+											<li><strong>ช่องเครื่องดนตรีแบบไดนามิก (<code>+</code> &amp; <code>QUADRA</code>):</strong> กด <code>+</code> บนแถบเครื่องมือของช่องเพื่อเพิ่มช่องต่อเนื่องไปตามที่อาร์เรนจ์โตขึ้น หรือกดปุ่มช่อง <strong><code>QUADRA</code></strong>โดยเฉพาะ เพื่อแทรกช่อง Quadra SF2/SFZ Workstation ที่ตั้งค่ามาพร้อมในคลิกเดียว ทุกช่องบรรจุ<strong>เชนปลั๊กอินแนวตั้ง 4 สล็อต</strong> จะรันสล็อตไหนแบบ<strong>อนุกรม</strong> หรือแบบ<strong>ผสม FX ขนาน (PAR)</strong> (คลิกขวาที่สล็อต &rarr; <code>ผสม FX ขนาน</code> จะมีป้าย <code>P</code> กำกับ) หรือจะส่ง MIDI ที่กรอง/ทรานสโพสแล้วออกไปยังซินธ์ฮาร์ดแวร์ภายนอกก็ได้</li>
+											<li><strong>ช่อง DJ Booth (<code>MP3</code>):</strong> เครื่องเล่นเด็คคู่โดยเฉพาะสำหรับเพลงพักและแบ็กกิ้งแทร็ก</li>
+										</ul>
+										<p>ทุกช่องป้อนเข้าสถาปัตยกรรมบัสคู่บนเวทีของ Fanfare โดยคุมเสียงหน้าบ้านกับมอนิเตอร์ส่วนตัวได้อิสระจากกัน:</p>
+										<ul>
+											<li><strong>ฟีเดอร์ช่องหลัก &amp; มิเตอร์ไมโคร-LED 48 ช่วง:</strong> คุมเลเวลสดของช่อง ส่งสัดส่วนออกไปทั้งสองบัส พร้อมฉายมิเตอร์สเตอริโอ<strong>ไมโคร-LED โค้งมน 48 ช่วง</strong>ที่ลื่นไหล (<code>40 Hz</code> รีเฟรชพร้อมการเกลี่ยระดับย่อยช่วง) อยู่ข้างรางฟีเดอร์พอดี</li>
+											<li><strong>ปุ่มบัส <code>FOH</code> (ทอง) &amp; <code>IEM</code> (ฟ้าอมเขียว):</strong> ใส่ช่องไหนเข้ามิกซ์หน้าบ้านหรือถอดออก พร้อมกับมิกซ์อินเอียร์ส่วนตัวของคุณ แยกกันได้อิสระ (เช่น เก็บคลิกแทร็กหรือเสียงอ้างอิงวอคอลไว้เฉพาะ <code>IEM</code> หรือส่งเพลงพักออกเฉพาะ <code>FOH</code>)</li>
+											<li><strong><code>IEM ทริม</code>รายช่อง (อยู่ใน <code>DYN</code>):</strong> อยากให้ช่องไหนดังขึ้นหรือเบาลงในหูคุณโดยเสียงหน้าบ้านไม่ขยับ? เปิด <code>DYN</code> ที่ช่องนั้นแล้วหมุนปุ่ม<strong><code>IEM ทริม</code></strong>สีฟ้าอมเขียว จาก <code>OFF</code> (<code>-inf</code>) ถึง <code>+6.0 dB</code> เทียบกับฟีเดอร์ IEM ของช่อง (ดับเบิลคลิกเพื่อสแนปกลับมาที่ <code>0.0 dB</code>) ทุกครั้งที่ค่าทริมคลาดจากศูนย์ ปุ่มสีฟ้าอมเขียวของช่องจะฉายป้ายสถานะขึ้นบนมิกเซอร์ทันที (เช่น <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> หรือ <code>IEM OFF</code>)</li>
+											<li><strong>ฟีเดอร์มาสเตอร์ <code>FOH</code> &amp; มาสเตอร์ <code>IEM</code> (จอดฝั่งขวา อัปเดตใน):</strong> ฟีเดอร์มาสเตอร์ยาวเต็มช่วง จับคู่กับ<strong>มิเตอร์ VU แอนะล็อกไฟส่องอุ่นๆ สไตล์ Quadra</strong> <strong>มิเตอร์ไมโคร-LED โค้งมน 48 ช่วง</strong>ที่เข้าชุดกัน และเชน VST/AU มาสเตอร์ 4 สล็อตแยกอิสระ สำหรับเสียงหน้าบ้านกับหูของคุณ</li>
+											<li><strong>เครื่องอัด WAV เอาต์พุตหลัก FOH ในตัว (<code>REC</code> &amp; <code>WAV</code>):</strong> จอดอยู่ล่างสุดของส่วนมาสเตอร์พอดี กด <strong><code>REC</code></strong>เพื่อเริ่มอัดเอาต์พุต<strong>มาสเตอร์ FOH</strong>สดๆ ลง<strong>ไฟล์ WAV สเตอริโอ 24-bit</strong>แบบไร้ล็อก นอกเทรดเสียง (ปุ่มจะเรืองแดงพร้อมจับเวลาแบบสด) กด <strong><code>WAV</code></strong>เพื่อเปิด<strong>ตัวจัดการเทค &amp; เครื่องเล่นฟังทดลอง</strong>ในตัว: ตั้งชื่อเทคก่อนอัด เลือกโฟลเดอร์สำหรับไฟล์ที่อัด (ค่าเริ่มต้น <code>~/Library/Fanfare/recordings</code> บน macOS หรือ <code>%APPDATA%\Fanfare\recordings</code> บน Windows) ฟังทดลองไฟล์ที่อัดหรือ WAV ภายนอกเข้า FOH &amp; IEM ตรงๆ ด้วย Play/Pause/Stop/Scrub หรือจะเปลี่ยนชื่อ บันทึกเป็น ลบ และเปิดดูใน Finder/Explorer ก็ได้</li>
+											<li><strong>ตัวเลือกเส้นทางเอาต์พุต:</strong> ส่งช่องไหนก็ได้ไปยัง <code>FOH/IEM หลัก</code> ออกตรงไปยังคู่เอาต์พุตฮาร์ดแวร์ (<code>ตรง: Out 1+2</code> ไปจนถึง <code>7+8</code> หรือโมโน <code>Out 1..8</code>) หรือ<strong>ซับกรุ๊ปไปยังช่อง</strong> (ส่งเสียงเข้าช่องที่เลขสูงกว่า เพื่อให้ช่องนั้นทำหน้าที่บัสซับมิกซ์)</li>
+											<li><strong>แถวปุ่มลัดช่อง <code>CC</code> &middot; <code>DYN</code> &middot; <code>คีย์</code> &middot; <code>...</code> (หรือคลิกขวาที่ช่อง):</strong> เข้าถึงการแมป CC, DSP ช่องสัญญาณ และคอลเอาต์สแปลิตคีย์บอร์ด/ช่วงโน้ตได้ทันทีในคลิกเดียว ส่วนเมนูป๊อปอัป <code>...</code> รวมที่เหลือไว้ให้: เครื่องมือสำหรับโชว์ (<code>Quadra Workstation...</code>, <code>เอฟเฟกต์ MIDI (Arp / Harmonizer)...</code>, <code>แซมเปลอร์ 8 แพด...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) และเครื่องมือดูแลช่อง (<code>เซฟพรีเซ็ตช่อง...</code>, <code>โหลดพรีเซ็ตช่อง...</code>, <code>เปลี่ยนชื่อ...</code>, <code>สีช่อง...</code>) ไม่มีอะไรซุกเงียบๆ: ปุ่ม <code>คีย์</code> จะขึ้นสีอำพันเมื่อช่องถูกจำกัดช่วงหรือทรานสโพสอยู่ และ <code>...</code> จะขึ้นสีอำพันเมื่อเครื่องมือใดของมันทำงานอยู่ในช่อง</li>
+											<li><strong>สวิตช์เป้าหมายฟีเดอร์ <code>คู่</code> / <code>FOH</code> / <code>IEM</code>:</strong> ปุ่ม 3 สถานะกระชับอยู่เหนือฟีเดอร์ของแต่ละช่อง เลือกได้ว่าฟีเดอร์ใหญ่จะขยับ <code>คู่</code> (หน้าบ้านกับ IEM พร้อมกัน) <code>FOH</code> เฉพาะฝั่ง หรือ <code>IEM</code> เฉพาะฝั่ง - คุมเลเวลหน้าบ้านกับ IEM แยกขาดบนช่องไหนก็ได้ทันที โดยไม่ต้องเพิ่มฟีเดอร์ที่สอง</li>
+											<li><strong>เลย์เอาต์ช่องสตูดิโอ พร้อม <code>เลเยอร์ &middot; 1&ndash;4</code>ในบรรทัด &amp; การขยายโฟกัส:</strong> ช่องสตูดิโอแต่ละช่องมีสล็อตเลเยอร์ 4 ช่องที่วางแนวตรงกัน (ทำให้ฟีเดอร์ทุกช่องและจุด <code>0 dB</code>ระดับเดิมตามกันทั้งมิกเซอร์) มีป้ายสรุปด้านบน ชิปเลือกเส้นทาง <code>IN</code> / <code>OUT</code>คลิกได้ (มีทางเลือกอินพุตฮาร์ดแวร์แบบคู่สเตอริโอและโมโน) แผ่นชื่อพร้อมป้ายเลขช่องคลิกโฟกัสได้ ลิ้นชัก <strong>Channel Setup</strong>แบบรูปเฟือง (<code>&#9881;</code>) (แหล่งสัญญาณ ปลายทางเอาต์พุต เลเวลรายเลเยอร์ เปิดใช้ และช่องสัญญาณ MIDI แบบ <code>สตริป</code> หรือ <code>1&ndash;16</code>) และแถบช่วงคีย์ 0&ndash;127 แบบสดที่กะพริบทุกครั้งที่โน้ต MIDI ไหลเข้า คลิกเลขช่องหรือเลเยอร์แล้วช่องจะกางกว้างขึ้น เผย <code>ทริม</code>ในบรรทัด จุดจับช่วงคีย์ล่าง/บนที่ลากได้ ป๊อปอัปสแปลิต/เลิร์น <code>Keyboard...</code>, <code>Change...</code> / <code>โหลด...</code> และ <code>แก้ L&lt;N&gt; GUI</code></li>
+											<li><strong>แถบตัวเลขช่อง &amp; การนำทางด้วยคีย์บอร์ด:</strong> แถบตัวเลขตามขอบล่างของแร็คไฮไลต์ช่องที่มองเห็นและช่องที่โฟกัสอยู่ (คลิกเลขไหนก็ได้เพื่อโฟกัสและเลื่อนไปหา) ใช้ <code>&larr;</code>/<code>&rarr;</code> วนย้ายโฟกัสระหว่างช่อง <code>&uarr;</code>/<code>&darr;</code> เลือกเลเยอร์ <code>1&ndash;4</code> <code>E</code> เปิดเอดิเตอร์เลเยอร์ที่เลือก <code>M</code> มิวต์/ปลดมิวต์ช่องที่โฟกัส <code>S</code> โซโล่/เลิกโซโล่ และ <code>Escape</code> เคลียร์โฟกัส</li>
+											<li><strong>โซโล่รายช่อง:</strong> กด <code>S</code> ข้าง <code>มิวต์</code>บนช่องไหนก็ได้ (ซ้อนอยู่เหนือ <code>M</code> เมื่อช่องยุบอยู่) เพื่อปิดเสียงช่องอื่นทั้งหมดขณะที่คุณฟังช่องนั้น กดซ้ำเพื่อปล่อย โซโล่พร้อมกันได้หลายช่อง ถ้าโซโล่ช่องที่ช่องอื่นซับกรุ๊ปเข้ามา ทั้งกรุ๊ปจะผ่านเข้ามาด้วย และถ้าโซโล่สมาชิกสักตัวของกรุ๊ป กรุ๊ปนั้นก็ยังดังอยู่ ทุกช่องยังเล่นต่อไปขณะโซโล่ ปล่อยเมื่อไรก็ทันทีและไม่มีโน้ตค้าง โซโล่มีผลกับ<strong>หน้าบ้านและ IEM พร้อมกัน รวมถึงการอัด WAV หลัก</strong> ส่วนเอาต์พุตฮาร์ดแวร์ตรงไม่ได้รับผล โซโล่เป็นเครื่องมือสำหรับฟังเท่านั้น: ไม่เคยถูกเซฟลงเพลง และจะถูกเคลียร์ทุกครั้งที่โหลดเพลง</li>
+										</ul>
+										<p>ในแผง <code>DYN</code>ของทุกช่อง โมดูล<strong>ส่ง IEM &amp; AUX</strong>ยังให้ปุ่มหมุนส่ง <code>AUX 1</code> กับ <code>AUX 2</code> ป้อนเข้าสองช่อง<strong>รีเทิร์น Aux</strong>ทางขวาของแร็คด้วย ช่องรีเทิร์นพวกนี้เริ่มต้นยุบไว้เพื่อประหยัดพื้นที่แนวนอน (กด <code>+</code> เพื่อกางออก) แต่ทำหน้าที่เป็นช่องสัญญาณเต็มรูปแบบในตัวเอง: โหลดรีเวิร์บห้องใหญ่หนึกๆ สักตัวลง <code>รีเทิร์น Aux 1</code> ส่งรสชาติของคีย์บอร์ดทุกตัวเข้าไปนิดๆ แล้วทั้งริกของคุณจะแชร์ห้องเดียวกันอย่างกลมกลืน โดยไม่ต้องเผา CPU ไปกับปลั๊กอินรีเวิร์บแยกกันยี่สิบตัว</p>
+										<p>อีกเทคนิคของช่องหนึ่งอย่าง: สล็อตเชนทั้งสี่เปลี่ยนจากการรองรับปลั๊กอิน ไปเป็นปลายทาง <strong>MIDI OUT</strong>สำหรับพอร์ต MIDI ของซินธ์ฮาร์ดแวร์ หรือไปรองรับ<strong>เพดัลบอร์ด FX 12 เพดัล</strong>เต็มรูปแบบได้ โดยไม่ขยับความสูงของช่อง ช่วงโน้ต การทรานสโพส และอาร์เปจจิเอเตอร์ของช่องยังทำงานก่อนที่โน้ตจะออกจากอาคารเสมอ จุดสแปลิตและเสียงซินธ์นิ้วเดียวของคุณจึงเวิร์กเหมือนกันเป๊ะ ทั้งบนวอยซ์ซอฟต์แวร์และฮาร์ดแวร์</p>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>เสียงตัวเองให้ได้ โดยไม่โดนไล่ออกจากวง:</strong> กลางเซ็ตที่สอง มิตาลิสต์บิดแอมป์ขึ้นไปที่สิบเอ็ด คุณแทบไม่ได้ยินคอร์ด Rhodes ของตัวเองแล้ว ขณะที่แพดซินธ์สเตอริโอกว้างๆ ของคุณกลบหูตัวเองเต็มไปหมด ถ้าคุณหมุนวอลุ่มหลักบนคีย์บอร์ดธรรมดาขึ้น คนคุมเสียงหน้าบ้านจะดึงฟีเดอร์ของคุณลงที่โต๊ะมิกซ์ทันทีแล้วปล่อยค้างไว้ทั้งคืน ใน Fanfare ให้เปิด <code>DYN</code>ที่ช่อง Rhodes ของคุณ ดัน<strong><code>IEM ทริม</code></strong>ขึ้นไป <code>+4.0 dB</code> แล้วดึง <code>IEM ทริม</code> ของแพดซินธ์กลับลง <code>-5.0 dB</code> มิกซ์บนเวทีของคุณจะล็อกเข้าโฟกัสทันที ปุ่มของช่องโชว์ <code>IEM +4.0dB</code> กับ <code>IEM -5.0dB</code> เห็นกันตาเปล่า และมิกซ์หน้าบ้านไม่ขยับแม้แต่หนึ่งในสิบเดซิเบล
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+									<div class="container">
+										<h3>7. DSP ช่องสัญญาณ (นอยส์เกต, EQ เชื่อมเคอร์ฟ, คอมเพรสเซอร์, ดีเลย์, สเปซ &amp; IR ในตัว)</h3>
+										<span class="image fit"><img src="screenshots/th/channel_strip_dsp.png" alt="แผง DSP ของช่องสัญญาณ" /><span class="img-caption">Strip DSP: EQ ไดนามิกส์ และรีเวิร์บเซนด์แยกต่อแชนเนล</span></span>
+										<p>กดปุ่ม <strong><code>DYN</code></strong>ด้านล่างของช่องไหนก็ได้ (หรือคลิกขวาที่หัวช่องแล้วเลือก <strong>Open Channel Strip (EQ/Comp)...</strong>) เพื่อเปิดคอนโซล DSP แบบศูนย์เลเทนซีในตัวของช่องนั้น ทุกอย่างในนี้เป็นแบบไร้ล็อก จองหน่วยความจำไว้ล่วงหน้า กันดีนอร์มัล ทำงานต่อท้ายสล็อต VST ทั้งสี่ของคุณ และถูกเก็บไว้ครบถ้วนทั้งข้ามเพลง (<code>.json</code>) ซีน และพรีเซ็ตช่อง (<code>.orstrip</code>):</p>
+										<ul>
+											<li><strong>ปุ่มโหมดช่องอินพุต (บนขวา):</strong> วนสลับระหว่าง <code>สเตอริโอ</code>, <code>โมโน (L+R)</code>, <code>โมโน (ซ้าย)</code> และ <code>โมโน (ขวา)</code></li>
+											<li><strong>นอยส์เกต:</strong> ปิดเสียงรบกวนของอินพุตแอนะล็อกที่เบ้อ หรือเสียงซ่าของแอมป์ซิมวินเทจ เวลาคุณไม่ได้เล่น</li>
+											<li><strong>กราฟิก EQ 10 แบนด์ (โหมด <code>อิสระ</code> &amp; <code>เชื่อมเคอร์ฟ</code>):</strong> แบนด์ออกเทฟคลาสสิกตั้งแต่ <code>31.25 Hz</code> ถึง <code>16 kHz</code> (&plusmn;12 dB ต่อแบนด์) ทริมอินพุต <code>VOL</code> ทริมเอาต์พุต <code>เกน</code> และปุ่มรีเซ็ต <code>แบน</code>คลิกเดียว (ดับเบิลคลิกสไลเดอร์ไหนก็ได้ให้สแนปกลับมาที่ <code>0.0 dB</code>) กดสวิตช์โหมดข้าง <code>แบน</code>เพื่อสลับระหว่าง <strong><code>อิสระ</code></strong> (แบนด์แต่ละตัวขยับเป็นอิสระเด็ดขาด สำหรับเจาะตัดยับเสียงก้องของห้องอย่างแม่นยำ) กับ <strong><code>เชื่อมเคอร์ฟ</code></strong> (ลากสไลเดอร์ตัวไหนก็ได้ แล้วแบนด์รอบข้างจะถูกดึงตามสัดส่วนให้เป็นโครงเสียงนุ่มลึกแบบอนาล็อก กด <code>Alt</code> ค้างไว้ขณะลากเพื่อขยับแบนด์เดียวแบบอิสระโดยไม่ต้องออกจากโหมดเชื่อมเคอร์ฟ) <strong><code>RTA POST</code>:</strong> เปิดสเปกตรัม FFT แบบเรียลไทม์ด้านหลังแถบ EQ เพื่อสังเกตเสียงก้องหรือแหลมบาดหูได้ทันที</li>
+											<li><strong>คอมเพรสเซอร์ + มิเตอร์เกนรีดักชัน:</strong> มีพรีเซ็ตสำหรับเวที 5 แบบ: <code>ตั้งเอง</code>, <code>ปรับระดับ MP3</code>, <code>เน้นเสียงร้อง/ลีด</code>, <code>กลองปัง</code> และ <code>Brickwall Limiter</code> พร้อมมิเตอร์เกนรีดักชันแบบดันลงแบบสด (ได้ถึง 24 dB) และเกนชดเชย</li>
+											<li><strong>Space / Mod (LushReverb &amp; คอรัส):</strong> คอรัสสเตอริโอในตัว และ<strong>LushReverb</strong>ตัวใหม่ รีเวิร์บแท็กทรงเลข 8 แบบมอดูเลตสายพันธุ์ Dattorro / Griesinger (<code>Lexicon-224</code>) พร้อมคอนดิชันนิ่งอินพุต HPF/LPF, การกระจายอินพุตแบบ Schroeder 4 สเตจ, ดิฟฟิวเซอร์ allpass ในแท็ก 4 ตัวที่ถูก LFO ควอดราเจอร์มอดูเลต, ไลน์ดีเลย์อัตราส่วนเฉพาะพร้อมแดมป์ HF ขั้วเดียว และทีปเอาต์พุตสเตอริโอดีคอรีเลต 14 จุด ให้หางเสียงหนึกๆ ไร้กลิ่นเมทัลลิก โดยไม่ต้องโหลดปลั๊กอินรีเวิร์บภายนอก</li>
+											<li><strong>ดีเลย์ / เอคโค:</strong> โมดูลดีเลย์ตามจังหวะ/เวลาแบบสเตอริโอเต็มรูปแบบ พร้อมโวยซ์บนเวทีที่ต่างกันชัดเจน 4 แบบ: <strong><code>สเตอริโอ</code></strong> (รีพีต L/R ของจริง), <strong><code>พิงปอง</code></strong> (เด้งสลับซ้ายขวากว้างๆ), <strong><code>โมโน</code></strong> (สแลปแบ็ก/เอคโคกึ่งกลาง) และ <strong><code>เทปอุ่น</code></strong> (รีพีตกรองอนาล็อกอุ่นๆ พร้อมซาตูเรชันเทปเบาๆ) มีปุ่ม <strong><code>แท็บเทมโป</code></strong>แบบสด, <code>เวลา</code>เลื่อนลื่นไร้คลิก (<code>10 ms</code> ถึง <code>2.00 s</code>), <code>ฟีดแบ็ก</code>ที่ปลอดภัยจากการวิ่งหนี (<code>0%</code> ถึง <code>92%</code> พร้อม low-cut และลิมิตเนียมๆ), <code>โทน (LPF)</code>แดมป์ตัดเสียงแหลม (<code>600 Hz</code> ถึง <code>16 kHz</code>) และกฎ <code>มิกซ์</code>ที่คงเสียงดรายไว้ระดับเดิม เปิดเอคโคกลางโซโล่เมื่อไร เสียงลีดดรายของคุณจึงไม่หาย</li>
+											<li><strong>ส่ง IEM &amp; AUX:</strong> <code>IEM ทริม</code>รายช่อง (<code>OFF</code> ถึง <code>+6.0 dB</code> เทียบกับ FOH) เคียงข้างปุ่มหมุนส่งบัส <code>AUX 1</code> กับ <code>AUX 2</code></li>
+											<li><strong>อิมพัลส์เรสปอนส์ (Cab / Room) + 6 สเปซอะคูสติกในตัว:</strong> เลือกจาก<strong>อิมพัลส์เรสปอนส์สเตอริโอสังเคราะห์เชิงฟิสิกส์ 6 ตัว</strong>ที่สร้างขึ้นในโค้ดตามอัตราซำเปิลเสียงจริงของคุณ ไม่ต้องใช้ไฟล์ภายนอกเลย: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> และ <code>2x12 Warm Tube Cab</code> หรือกด <code>โหลด WAV</code>เพื่อโหลดอิมพัลส์กีตาร์แคบ ฮอร์นโรตารี่ หรือบอดี้เครื่องดนตรีแบบ <code>.wav</code>ของคุณเองจากดิสก์ พร้อมปุ่ม <code>มิกซ์</code>คุมดราย/เวทลื่นๆ</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>แก้ DI หูซ้ายเท่านั้น เสียงควั่กพีเอโซ &amp; เอคโคลีดยุค 80 แบบทันใจ:</strong> ต่อเครื่องดนตรีอะคูสติกหรือซินธ์โมโนเข้าอินพุต 1 ของอินเทอร์เฟซสเตอริโอแล้วเสียงออกแต่ลำโพง PA ซ้ายข้างเดียว ให้กดปุ่มโหมดบนขวา สลับจาก <code>สเตอริโอ</code>เป็น <code>โมโน (ซ้าย)</code> ภาพเสียงก็กลับมาอยู่กึ่งกลางทันที อยากอุ่นเปียโนเวทีเสียงกระด้างโดยไม่ให้ EQ แบนด์เดียวแหลมเผาะ? สลับ EQ เป็น <code>เชื่อมเคอร์ฟ</code>แล้วดัน <code>250 Hz</code>ขึ้น +2.5 dB ได้ชั้นเสียงอุ่นกว้างๆ ทันใจ แพตช์ออร์แกนหรือกีตาร์ไฟฟ้าแล้งเสียงจนต้องประมาณนี้? เลือก <code>Room: Studio Wood Room (0.55s)</code> หรือ <code>Cab: 2x12 Warm Tube Cab</code>จากเมนูพรีเซ็ต IR ในตัวได้เลย (หรือเทไฟล์ <code>.wav</code>บอดี้เครื่องดนตรีโปรดของคุณลงไปด้วย <code>โหลด WAV</code>) อยากให้แพตช์ Minimoog บานเป็นโซโล่สนามใหญ่ตอนท่อนบริดจ์? เปิด <strong>ดีเลย์ / เอคโค</strong>โหมด <code>พิงปอง</code>หรือ <code>เทปอุ่น</code> แท็กโน้ตตัวดำบน <code>แท็บเทมโป</code> หมุน <code>โทน</code>ถอยลงมาที่ <code>3.5 kHz</code> แล้วเซฟตรงเข้าซีนโซโล่ของคุณ
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+									<div class="container">
+										<h3>7b. เพดัลบอร์ด FX 12 เพดัลในตัว NAM เนทีฟ &amp; TONE3000</h3>
+										<p>อยากได้เชนเอฟเฟกต์กีตาร์ ซินธ์ หรือวอคอลที่ลึกซึ้ง โดยไม่ให้มิกซ์เซอร์รกตาและไม่ดันฟีเดอร์ของช่องให้เลื่อนพร่าเมื่อ? โหลด <strong><code>Pedalboard FX Chain (Built-in)</code></strong>ลงสล็อตไหนก็ได้ใน 4 สล็อตของช่อง (หรือดับเบิลคลิก / กด <code>แก้</code>ที่สล็อต เพื่อเปิดเพดัลบอร์ดบูทีกสไตล์ Pedaltrain)</p>
+										<ul>
+											<li><strong>12 สล็อตแบบอนุกรม (<code>SER</code>) หรือขนาน (<code>PAR</code>) + แคปเจอร์แอมป์ NAM เนทีฟ:</strong> ผสมเอฟเฟกต์<strong>VST3 / AU</strong>ที่ติดตั้งไว้เข้ากับ<strong>เพดัล DSP แบบ Native &amp; DYN ไร้เลเทนซีในตัว 12 ตัว</strong>: <code>NAM: Neural Amp Capture</code> (โมเดลแอมป์/เพดัล <code>.nam</code>เนทีฟขับเคลื่อนด้วย NeuralAmpModelerCore), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> และ <code>DYN: Tube Cab / Space IR</code> (สเปซ/แคบในตัว 6 แบบ + IR <code>.wav</code>ของคุณเอง)</li>
+											<li><strong>เบราว์เซอร์ TONE3000 (<code>TONE3000</code>):</strong> ค้นหา ดาวน์โหลด และโหลดแคปเจอร์แอมป์ <code>.nam</code> กับ IR แคบ <code>.wav</code>จาก TONE3000 ตรงๆ (หรือจัดการคลัง <code>captures/</code>ในเครื่องของคุณ) ได้ในเพดัลบอร์ดนี่แหละ</li>
+											<li><strong>คุมด้วยฟลอร์บอร์ด MIDI, บายพาสไร้คลิก, เสียงค้าง &amp; 4 ซีนต่อเนื่องไร้รอยต่อ (<code>A</code>&ndash;<code>D</code>):</strong> คลิกขวาที่เพดัลสตอมป์บ็อกซ์ตัวไหนก็ได้ เพื่อ MIDI-เลิร์น<strong>ฟุตสวิตช์ (<code>เปิด</code>/<code>BYP</code>)</strong>หรือ<strong>เพดัลเอ็กซ์เพรสชัน (<code>มิกซ์</code>/ไดรฟ์ พร้อมซอฟต์โอเวอร์เทก)</strong> และสลับ<strong>เสียงค้าง (Trails / Spillover)</strong>ของดีเลย์ &amp; รีเวิร์บ เพดัลทุกตัวใช้ครอสเฟดบายพาสไร้คลิก 8 ms เซฟและเรียกซีนฉับพลัน 4 ซีน (<code>A</code>&ndash;<code>D</code>) ได้ด้วยคลิก, MIDI CC หรือโปรแกรมเชนจ์ <code>0&ndash;3</code></li>
+											<li><strong>ตัวตูนกีตาร์โครมาติกในตัว, มิเตอร์ LED สเตอริโอแบบแบ่งช่วง &amp; เลย์เอาต์ยืดหยุ่น:</strong> กด <strong><code>จูน</code></strong>เพื่อดูแถบพิตช์สโตรบ/เข็มแบบเรียลไทม์ พร้อม <strong><code>มิวต์</code></strong>ปิดเสียงบนเวที (และ CC ของตัวจูนแมปได้) มอนิเตอร์เลเวลบนบันได LED สเตอริโอ 14 ช่วงแบบ <strong><code>IN</code> / <code>OUT</code></strong> ขยายเต็มหน้าต่างด้วย <strong><code>ขยาย</code></strong> และจัดระเบียบเซ็ตอัพเป็นโฟลเดอร์ผ่าน <strong><code>คลัง...</code></strong></li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+									<div class="container">
+										<h3>8. ตัวดีทูนมิวเซ็ตแอคคอร์เดียน ("มิวเซ็ตกว้าง")</h3>
+										<p><strong>Accordion Musette Detuner</strong>อยู่กึ่งกลางด้านล่างของหน้าต่าง DSP ช่องสัญญาณ ใช้ไลน์ดีเลย์ชิฟต์พิตช์คู่ที่ถูก LFO ควอดราเจอร์มอดูเลต เปลี่ยนแอคคอร์เดียนลิ้นเดียว ออร์แกน หรือแพตช์ซินธ์ที่แล้งๆ ให้กลายเป็นเรจิสเตอร์มิวเซ็ตยุโรปที่สั่นระริก:</p>
+										<ul>
+											<li><strong><code>2-ลิ้น (MM)</code>:</strong> ดีทูนเปียกสองลิ้นคลาสสิก (ลิ้นดรายหนึ่ง + ลิ้นดีทูนสูงหนึ่ง)</li>
+											<li><strong><code>3-ลิ้น (MMM)</code>:</strong> คอรัสสามลิ้นฝรั่งเศส/อิตาลีเต็มรูปแบบ (ลิ้นกลางดราย + ลิ้นดีทูนสูงและต่ำวางสมมาตรกัน)</li>
+											<li><strong><code>กว้าง</code> (42 ct):</strong> ล็อกความลึกดีทูนไว้ที่ 42 เซนต์ เพื่อบีตประสานเสียงสุดขีดและอาการสั่นแบบร้านกาแฟริมทาง</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>จากเพลงชาวประมงนิวฟาวน์แลนด์ สู่บาแก็ต:</strong> หนึ่งในผู้สร้างแอปได้แอคคอร์เดียนมาใส่ในบางเพลงตอนเล่นกับวงของเขา ทั้งที่เป็นมือแอคคอร์เดียนที่แย่ที่สุดในเมือง ผู้คนก็ชอบเสียงของมัน แอคคอร์เดียนของเขามีสองลิ้น ดีทูนกันนิดๆ ให้ฟีล "คาเฟ่ฝรั่งเศส" สุดๆ ด้วยกำลังใจจากเสียงชมเกินจริงของผู้ชมที่มีต่อการเล่นแอคคอร์เดียนของเขา เขาเลยซื้อตัวที่ดีกว่าเดิม แต่มันดันมีลิ้นเดียว เท่ดีสำหรับเพลงชาวประมงนิวฟาวน์แลนด์ แต่ไม่ได้หอมกลิ่นบาแก็ตอะไรเลย<br /><br />
+											แล้ว<strong>โหมดมิวเซ็ตกว้าง</strong>ก็ปรากฏตัว! เติมอาการสั่นพอดีๆ ให้เสียงแอคคอร์เดียนลิ้นเดียว จนคุณเบ้ปากพูดใส่มือเบสได้ว่า <em>"ออกเสียงเปอโยต์แบบนั้นมันผิด..."</em>
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+									<div class="container">
+										<h3>9. ช่วงโน้ต การสแปลิตคีย์บอร์ด &amp; ด็อกคีย์บอร์ดเวทีด้านล่าง</h3>
+										<span class="image fit"><img src="screenshots/th/note_range_learn.png" alt="ตัวแก้ช่วงโน้ตแบบเลิร์นบนคีย์เปียโน" /><span class="img-caption">Note Range Learn: กำหนดช่วงคีย์และจุดสปลิตของคีย์บอร์ดในครั้งเดียว</span></span>
+										<p>กดปุ่ม <code>คีย์</code>(หรือแถบแสดงช่วงโน้ต เช่น <code>C-1 - G9 (เต็ม)</code>) บนช่องไหนก็ได้ เพื่อเปิด<strong>Piano Range Callout</strong>คีย์ 128 คีย์แบบไม่ล็อกโหมด ที่ครอบคลุม<strong>เลเยอร์เชนทั้ง 4 (ซ็อกเก็ต 1&ndash;4)</strong>ด้วยคีย์เปียโนสัดส่วนอะคูสติกจริง ทันทีที่คอลเอาต์เปิดขึ้น <strong>MIDI เลิร์นจะอาร์มพร้อมให้อัตโนมัติ</strong>:</p>
+										<ul>
+											<li><strong>เล่นสองคีย์บนคอนโทรลเลอร์ของคุณ:</strong> โน้ตแรกที่คุณกดจะตั้งทั้ง Low และ High ไว้ที่คีย์เดียวกันนั้น โน้ตที่สองจะขยายโซนให้ครอบคลุมระหว่างคีย์ต่ำสุดกับคีย์สูงสุดที่เล่นไป</li>
+											<li><strong>หรือลากด้วยเมาส์:</strong> คลิกแล้วลากบนคีย์เปียโนของเลเยอร์ไหนก็ได้ (หรือใช้ด็อกคีย์บอร์ดเวทีด้านล่าง) เพื่อตั้งจุดสแปลิตด้วยสายตา</li>
+											<li><strong>ด็อกคีย์บอร์ดเวทีด้านล่างที่ย่อได้:</strong> จอดมอนิเตอร์ MIDI สดพร้อมคีย์บอร์ดทดลองเสียงครบ 128 คีย์ (<code>C-1&ndash;G9</code>) ไว้ล่างคอนโซล พร้อมบ่อมอดูเลชันด้านซ้าย (ไฟบอกสถานะแบบสด <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel และ <code>SUS</code> Sustain), ริบบอนช่วงเลเยอร์ <code>L1&ndash;L4</code>ที่โต้ตอบได้ มีจุดจับลากพร้อมปุ่ม <code>เลิร์น</code>/<code>เต็ม</code>ซิงก์สองทางกับคอลเอาต์ช่วงโน้ต และ<strong>P-KEYS</strong>ช่วง <code>C1&ndash;B1</code>ที่กลับด้าน เมื่อช่อง Doo-B Organ เปิดพรีเซ็ตคีย์อยู่</li>
+											<li>กด <strong><code>เสร็จ</code></strong>เพื่อล็อกค่านี้ไว้ หรือ <strong><code>รีเซ็ต</code></strong>เพื่อคืนช่วงเต็ม <code>C-1</code> ถึง <code>G9</code> (MIDI โน้ต 0 ถึง 127)</li>
+											<li><strong>แถบทรานสโพส:</strong> ใต้ซ็อกเก็ตทั้งสี่ คอลเอาต์เดียวกันนี้มีสไลเดอร์ <code>ทรานสโพส</code>ระดับช่อง (-48 ถึง +48 ครึ่งเสียง) พร้อมปุ่มด่วน <code>-12 / -1 / 0 / +1 / +12</code> และแถบแสดงค่าแบบสด ค่านี้คือค่าเดียวกับคอนโทรลทรานสโพสในไดอะล็อก <code>เอฟเฟกต์ MIDI</code> ทั้งสองจึงซิงก์กันเสมอ</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>แฟรงเกินสแปลิต 4 โซนบนคีย์ 88 คีย์:</strong> คุณมีคีย์บอร์ด 88 คีย์บนเวทีตัวเดียว แต่อาร์เรนจ์ต้องการเบสซินธ์ในออกเทฟล่าง คอร์ด Rhodes ตรงกลาง สแตบแบรสช่วงบนกลาง และ C#7 ตัวเดียวสูงๆ ที่กระตุ้นซำเปิลกอง แทนที่จะนั่งคิดเลขในหัวเวียนกันว่า Middle C คือ MIDI โน้ต 60 หรือ 48 ให้กดปุ่มช่วงโน้ตที่แต่ละช่อง แตะคีย์ต่ำสุดกับคีย์สูงสุดของโซนนั้นบนคีย์บอร์ดจริงของคุณ แล้วกด <code>เสร็จ</code>
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+									<div class="container">
+										<h3>10. การมอบหมาย CC &amp; ดรอว์บาร์กลับด้านของ B3</h3>
+										<span class="image right"><img src="screenshots/th/cc_assignment_manager.png" alt="ตัวจัดการมอบหมาย CC" /><span class="img-caption">CC Assignment Manager: 78 เทมเพลตครอบคลุมทุกแป้นเหยียบ ปุ่มหมุน และเฟเดอร์</span></span>
+										<p>กดปุ่ม <code>CC</code>บนช่องไหนก็ได้ (หรือกดค้างไว้ที่คอนโทรล FOH/IEM/มิวต์ของช่อง) เพื่อเปิด<strong>ตัวจัดการมอบหมาย CC</strong> ค่าเริ่มต้น Fanfare กรอง MIDI CC ที่ยังไม่ได้แมปออกโดยตั้งใจ (ยกเว้น<strong>CC 1 Mod Wheel</strong> กับ<strong>CC 64 ซัสเทน</strong>) เพื่อไม่ให้มือลั่นไปโดนปุ่มหมุนบนคอนโทรลเลอร์แล้วเพี้ยนซินธ์กลางโซโล่ ของที่จะยอมให้เข้ามีแค่ CC 1, CC 64 และ CC ที่คุณแมปหรือผ่านเข้ามาเท่านั้น</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>ฟีเจอร์</th>
+														<th>วิธีทำงาน</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong>โปรไฟล์คอนโทรลเลอร์ (<code>Profile</code> / <code>แก้ไข...</code> หรือ <code>ริก &rarr; โปรไฟล์ตัวควบคุม...</code>)</strong></td>
+														<td>กำหนด CC ของปุ่มหมุน สไลเดอร์ และปุ่มบนคีย์บอร์ดจริงของคุณแบบ<em>ครั้งเดียวเท่านั้น</em> (เก็บไว้ระดับส่วนกลางใน <code>%APPDATA%\Fanfare\controller_profile.json</code> พร้อมค่าเริ่มต้น Yamaha CK88 ให้มาก่อนแล้ว) กด <code>แก้ไข...</code>เพื่อปรับแมปฮาร์ดแวร์ของคุณเอง หรือกด <code>Profile</code>ในหน้าต่าง CC ของช่องไหนก็ได้ เพื่อดัน CC พาสธรูมาตรฐานของคอนโทรลเลอร์เข้าในคลิกเดียว</td>
+													</tr>
+													<tr>
+														<td><strong>CC ฟีเดอร์ &amp; มิวต์ของช่อง</strong></td>
+														<td>ผูกสไลเดอร์หรือปุ่มฮาร์ดแวร์เข้ากับ <code>FOH CC</code>, <code>IEM CC</code> หรือสวิตช์ <code>มิวต์</code>ของช่องนี้ตรงๆ พร้อมทับค่า <code>MIDI Ch</code>ของช่องได้ด้วย (<code>ทั่วไป</code>, <code>Omni</code>, <code>ไม่มี (เฉพาะเราต์)</code> หรือ <code>Ch 1..16</code>)</td>
+													</tr>
+													<tr>
+														<td><strong>แถบ <code>&gt; CC</code>ในหน้าต่าง VST &amp; <code>ผ่านทุก CC</code></strong></td>
+														<td>หน้าต่างปลั๊กอิน VST3/AU ที่โฮสต์ไว้ทุกตัวมีแถบ <code>&gt; CC</code>บางๆ ยุบได้ตรงด้านบน (เริ่มต้นยุบเหลือ 16 px) กางออกแล้วสลับ<strong><code>ผ่านทุก CC</code></strong>เพื่อให้ปลั๊กอินรับ CC ที่ไหลเข้ามาได้หมดชั่วคราว (0&ndash;127) สำหรับ MIDI เลิร์นภายในของมันเอง หรือกด<strong><code>แมป CC</code></strong>เพื่อกระโดดตรงเข้าไดอะล็อกมอบหมาย CC ของช่องนี้ <code>ผ่านทุก CC</code>จะปิดกลับเองอัตโนมัติและคืนตัวกรอง CC ของคุณเมื่อคุณปิดหน้าต่างปลั๊กอิน<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="แถบ Pass All CC ในหน้าต่าง VST พร้อมปุ่ม Learn CC ของ HALion 7" /><span class="img-caption">Pass All CC: ปล่อยให้ปลั๊กอินรับคอนโทรลเลอร์ทั้งหมดสำหรับ MIDI Learn ของตัวเอง</span></span></td>
+													</tr>
+													<tr>
+														<td><strong>เลิร์นแบบ <code>เร็ว</code></strong></td>
+														<td>วิธีแมปอะไรก็ได้กลางอากาศที่เร็วที่สุด: กด <code>เร็ว</code> บิดปุ่มหมุนสักตัวในหน้าต่างปลั๊กอิน VST แล้วขยับฟีเดอร์บนคีย์บอร์ด MIDI (สลับลำดับไหนก่อนก็ได้) Fanfare ผูกให้เองอัตโนมัติ</td>
+													</tr>
+													<tr>
+														<td><strong><code>INV</code> (กลับขั้ว)</strong></td>
+														<td>กลับขั้วของ CC ให้ดึงสไลเดอร์จริง<em>ลงมาหาตัว</em>แล้วค่าพารามิเตอร์เพิ่มขึ้นจาก <code>Min</code> ไป <code>Max</code> ส่วนการดัน<em>ออกไปจากตัว</em>ค่าจะลดลงแทน</td>
+													</tr>
+													<tr>
+														<td><strong><code>TOG</code> (โหมดสลับแบบแลตช์)</strong></td>
+														<td>เปลี่ยนฟุตสวิตช์แบบกดค้างหรือแพดกลอง ให้กลายเป็นสวิตช์ล็อกค้าง: กดหนึ่งครั้งพารามิเตอร์พุ่งไป <code>Max</code> กดซ้ำก็ตกกลับมา <code>Min</code></td>
+													</tr>
+													<tr>
+														<td><strong><code>ผ่าน: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+														<td>ยอมให้ CC ผ่านเข้าปลั๊กอินได้โดยตรง (และเลขหน้า CC เดิมใหม่ได้ถ้าต้องการ) กด <code>Profile</code>แล้ว CC พาสธรูทั้งหมดที่นิยามไว้ในโปรไฟล์คอนโทรลเลอร์ระดับส่วนกลางของคุณ (อย่าง Mod Wheel, เอกซ์เพรสชัน, ซัสเทน, Sostenuto และ Soft Pedal) จะถูกใช้ทันทีในคลิกเดียว</td>
+													</tr>
+													<tr>
+														<td><strong><code>สลับ: [ปลั๊กอิน A] [ปลั๊กอิน B]</code></strong></td>
+														<td>ตั้งปุ่ม CC หนึ่งตัวให้สลับดูว่าปลั๊กอินสองตัวที่โหลดไว้ในช่อง ตัวไหนจะรับ MIDI โน้ต โดยอุ่นทั้งคู่ไว้เสมอ โน้ตที่กุมไว้จึงเลือนหายตามธรรมชาติโดยไม่โดนตัด</td>
+													</tr>
+													<tr>
+														<td><strong>อินพุต MIDI รายช่อง &amp; <code>รับซัสเทน (CC64) จากคีย์บอร์ดใดก็ได้</code></strong></td>
+														<td>เปิดลิ้นชัก <strong>Channel Setup</strong>ของช่อง (<code>...</code> &rarr; <code>Channel Setup</code>) เพื่อเลือกว่าช่องจะฟัง <code>MIDI ทั้งหมด</code>หรือเฉพาะคีย์บอร์ดที่ระบุ ค่าเริ่มต้น ซัสเทน (CC 64) จะตามคีย์บอร์ดที่ช่องผูกไว้ เหยียบเพดัลเปียโนบนบอร์ดล่างจึงไม่เปื้อนไปโดนเสียงลีดซินธ์บนบอร์ดบน ติ๊ก<strong><code>รับซัสเทน (CC64) จากคีย์บอร์ดใดก็ได้</code></strong>บนช่องแพดหรือสตริงส์ของบอร์ดบน ถ้าคุณต่อเพดัลซัสเทนไว้ที่บอร์ดล่างตัวเดียวแต่อยากให้มันกุมโน้ตบนบอร์ดบนด้วย (โน้ตยังแยกขาดตามคีย์บอร์ดเหมือนเดิม) เมื่อไรที่มีเพดัลซัสเทนหลายตัวป้อนเข้าช่องเดียวกัน Fanfare จะ OR-รวมกันให้ ยกเพดัลตัวใดตัวหนึ่งขึ้นจึงไม่มีวันทำคอร์ดที่อีกเพดัลกุมอยู่หล่น</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>ดึงสต็อปออกให้ครบทุกอัน (ตามตัวอักษรเลย):</strong> ทำไมต้องมีปุ่ม <strong><code>INV</code> (กลับขั้ว)</strong>? เพราะดรอว์บาร์ของ Hammond B3 ไง<br /><br />
+											บนคอนโทรลเลอร์ MIDI มาตรฐาน การดันสไลเดอร์<em>ออกจากตัว</em>จะส่ง <code>127</code> (สูงสุด) และการดึง<em>เข้ามาหาตัว</em>จะส่ง <code>0</code> (ต่ำสุด) บนออร์แกน Hammond จริง ดรอว์บาร์ทำงานตรงข้ามโดยเป๊ะ: ดันเข้าไป (ออกจากตัว) คือ <code>0</code> (เงียบ) และ<strong>ดึงออกมาหาตัว</strong>ออร์แกนจะคำรามเต็มที่ <code>8</code> (วอลุ่มเต็ม) วลี <em>"pulling out all the stops"</em> ในภาษาอังกฤษก็มาจากตรงนี้แหละ<br /><br />
+											ถ้าแมปสไลเดอร์ MIDI ทั้ง 9 ตัวเข้าปลั๊กอิน B3 โดยไม่เปิด <code>INV</code> กล้ามเนื้อจำของคุณจะพาให้ปั่นป่วนทั้งคืน: ดึงสไลเดอร์เข้าหาตัวเพื่อคอรัสกอสเปลอันยิ่งใหญ่ แล้วออร์แกนก็ละลายหายไปกลางอากาศ กด <strong><code>INV</code></strong>ที่แมปดรอว์บาร์ทั้ง 9 ของคุณ แล้วการดึงสไลเดอร์จริงลงมาหาตัวจะดึงดรอว์บาร์เสมือนออกมา ดังใจ Laurens Hammond ที่ตั้งใจไว้ตั้งแต่ปี 1935<br /><br />
+											<strong>โบนัส (ฟุตสวิตช์ความเร็ว Leslie):</strong> มีฟุตสวิตช์แบบกดค้างหรือปุ่มคอนโทรลเลอร์ที่ส่ง <code>127</code>เฉพาะตอนที่เท้ายังกดค้างอยู่ไหม? เปิด <strong><code>TOG</code></strong>ที่แมป Leslie Fast/Slow ของคุณ แตะสวิตช์หนึ่งครั้งโรเตอร์ก็ล็อกค้างที่ Fast แตะซ้ำก็กลับมา Slow
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. เอฟเฟกต์ MIDI: ทรานสโพส, อาร์เปจจิเอเตอร์ &amp; ฮาร์โมไนเซอร์</h3>
+									<span class="image right"><img src="screenshots/th/midi_effects_panel.png" alt="แผงเอฟเฟกต์ MIDI" /><span class="img-caption">MIDI Effects: ทรานสโพส อาร์เพจจิเอเตอร์ และ Scale Harmony ในแผงเดียว</span></span>
+									<p>คลิก <code>MIDI</code> บนช่องสัญญาณใดก็ได้เพื่อเปิดโปรเซสเซอร์ MIDI เรียลไทม์ของช่องนั้น ทุกอย่างบนหน้าจอนี้ทำงาน<em>หลัง</em>ฟิลเตอร์แบ่งช่วงโน้ตของช่องสัญญาณ และ<em>ก่อน</em>ปลั๊กอิน VST ของคุณ (หรือซินธ์ MIDI-OUT ภายนอก) ซึ่งเปิดทางลัดบนเวทีให้เหลือเฟือ:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>โมดูล</th>
+													<th>ทำอะไร &amp; ทำงานอย่างไร</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>ทรานสโพส (<code>-48</code> ถึง <code>+48 st</code>)</strong></td>
+													<td>เลื่อนโน้ตที่เข้ามาเป็นหน่วยเซมิโทน <em>สำหรับช่องสัญญาณนี้เท่านั้น</em> เพราะมันทำงานหลังการแบ่งช่วงโน้ต จุดแบ่งบนคีย์บอร์ดจริงของคุณจึงไม่ขยับเลย แม้คุณจะทรานสโพสเสียงขึ้นสองออกเทฟหรือย้ายไปคีย์อื่น</td>
+												</tr>
+												<tr>
+													<td><strong>อาร์เปจจิเอเตอร์ (<code>เปิด / OFF</code>)</strong></td>
+													<td>เจนเนอเรเตอร์แพทเทิร์นซิงก์เทมโป ด้วย <code>BPM</code> แม่นยำ (<code>1</code> ถึง <code>999</code> กดค้างที่ลูกศร <code>+/-</code> เพื่อไล่ค่าต่อเนื่อง), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), ความยาว <code>GATE</code> แบบสตัคคาโต/เลกาโต (<code>0.01..1.0</code>) และเอนจินแพทเทิร์น 4 แบบ: <code>UP</code>, <code>ลง</code>, <code>ขึ้น/ลง</code> และ <code>สุ่ม</code></td>
+												</tr>
+												<tr>
+													<td><strong>ออกทาเวอร์ (<code>ออกเทฟบน / ล่าง</code>)</strong></td>
+													<td>ซ้อนโน้ตได้สูงสุด 3 ออกเทฟเหนือและ 3 ออกเทฟใต้ทุกโน้ตที่คุณเล่น ใช้การติดตามโน้ตแบบนับอ้างอิง ถ้ามือคุณกดโน้ตที่ออกทาเวอร์กำลังถืออยู่ซ้ำ การปล่อยคีย์เดียวจะไม่ตัดอีกโน้ตก่อนเวลา</td>
+												</tr>
+												<tr>
+													<td><strong>ฮาร์โมนีสเกล &amp; ทริกเกอร์คอร์ด</strong></td>
+													<td>คลิก <strong><code>CHORD MAP...</code></strong> เพื่อเปิดเอดิเตอร์ฮาร์โมไนเซอร์ภาพ 4 ออกเทฟ &amp; ทริกเกอร์คอร์ดแบบอินเทอร์แอกทีฟ เลือกได้ทั้ง <strong>ฮาร์โมนีสเกล</strong> (คอร์ดสามชั้น/ห้าชั้น/หกชั้น/ออกเทฟแบบไดอะโทนิกอัตโนมัติในคีย์ &amp; โหมดใดก็ได้), <strong>ทริกเกอร์คอร์ดกำหนดเอง</strong> (ผูกคีย์เดียวกับเวอยซิ่งหลายโน้ตผ่านการ<strong>อัดจากคีย์บอร์ด</strong>สด ๆ, Quick-Fill ไตรแอด/เซเวนธ์ หรือการนำเข้าไฟล์พรีเซ็ต <strong>Ripchord <code>.rpc</code></strong> ของบุคคลที่สาม) หรือพรีเซ็ตเวทีในตัว <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> และ <code>PLAY IN C SPLIT</code> การติดตามโวยซ์แบบนับอ้างอิงรับประกันว่าไม่มีโน้ตค้าง แม้ทริกเกอร์จะทับซ้อนกัน</td>
+												</tr>
+												<tr>
+													<td><strong><code>ส่งฮาร์โมนีไปที่</code></strong></td>
+													<td>ส่งโน้ตฮาร์โมนี/ออกเทฟที่สร้างขึ้นข้ามคอนโซลไปยังช่องสัญญาณ<em>อื่น</em> โดยโน้ตหลักที่คุณเล่นยังคงอยู่บนช่องสัญญาณเดิม</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที 1 &middot; ทรานสโพส</span><br />
+										<strong>เล่นทุกเพลงในคีย์ C ("คีย์ประชาชน!"):</strong> ว่าแต่อย่างนี้ ไม่มีใครเลือกเป็นคีย์บอร์ดิสต์รับจ้างเพราะหลงใลอ่านแฟลต 5 ตัวใน D-flat major ตอน 12:45 AM หรือเพราะนักร้องตื่นมาเจ็บคอแล้วอยากให้ "Valerie" ลดลงครึ่งเสียงไปที่ E-flat<br /><br />
+										ด้วย <strong>ทรานสโพส</strong>รายช่องสัญญาณ คุณตั้งทุกเพลงในเซ็ตลิสต์ให้เล่น <strong>C Major (คีย์ประชาชน!)</strong> ได้ทั้งคืน เพลงอยู่ใน E-flat? ตั้งทรานสโพสเป็น <code>+3 st</code> แล้วกระแทกแต่ปุ่มขาว เพลงอยู่ใน B? ตั้งเป็น <code>-1 st</code> ผู้ชมไม่สนใจหรอก! (แต่มือเบสที่เพ่งดูมือคุณเพื่อกะคอร์ดถัดไปจะงงเป็นวงแน่นอน)<br /><br />
+										<strong>โบนัสสำหรับบอร์ดแบ่งโซน:</strong> พอคุณผ่าบอร์ด 88 คีย์ออกเป็นสี่โซนเล็ก แถวแบรสปลายขวาบนจะไปอยู่ในเรจิสเตอร์สูงเท่าพิคคอโล ที่ซึ่งทรัมเป็ตฟังดูเหมือนยุงโกรธ ลดทรานสโพสของช่องสัญญาณนั้นลง <code>-24 st</code> (ลงสองออกเทฟ) แล้วการเล่นออกเทฟบนสุดของคีย์บอร์ดจะปล่อยเสียงแบรสแบริโทนและเทเนอร์ที่หนาทะลุอก ตรงเข้าจุดที่ดีที่สุดของมันพอดี
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที 2 &middot; อาร์เปจจิเอเตอร์</span><br />
+										<strong>"Hungry Like the Wolf" &amp; บับเบิลซินธ์ยุค 80s นิ้วเดียว:</strong> การออกแรงเล่นเปิลก์ ๆ โน้ต 16 ของ Roland Jupiter-8 แบบที่ Nick Rhodes ทำใน "Hungry Like the Wolf" ด้วยมือเปล่าสี่นาทีเต็ม ไปพร้อมกับเหวี่ยงคอร์ดแบรสตอนคอรัสและเสียงสายซินธ์ คือสูตรนำไปสู่อาการดึงเส้นข้อมือโดยตรง<br /><br />
+										งั้นแยกคีย์ล่างสักตัวบนคีย์บอร์ด (สมมุติ <code>C2</code>) ออกเป็นโซนช่องสัญญาณของตัวเอง เปิด<strong>อาร์เปจจิเอเตอร์</strong>เป็น <code>เปิด</code> ตั้ง <code>BPM</code> ที่ <code>127.0</code> ตั้งแพทเทิร์นเป็น <code>สุ่ม</code> (หรือ <code>ขึ้น/ลง</code>) ด้วย <code>OCT UP: 2</code> และ <code>GATE</code> กระชับเด้งดึ๋งราว <code>0.35</code> กดนิ้วเดียวไว้ที่มุมล่าง (หรือเหยียบเพดัลซัสเทน) แล้วบับเบิลซินธ์ริโอคลาสสิกปี 1982 ก็ล็อกอยู่ทั้งคืน สองมือของคุณว่างไว้ทำส่วนอื่นของเรียบเรียงได้เต็มที่ เทคนิคเดียวกันนี้ใช้กับ "Baba O'Riley", "Save a Prayer", เบดซินธ์ Stranger Things หรือการเปลี่ยนแพดสายนิ่ง ๆ ให้เป็นดิสโก้ชอปที่มีจังหวะได้หมด
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที 3 &middot; ออกทาเวอร์ &amp; ฮาร์โมไนเซอร์</span><br />
+										<strong>แบรส 3 ออกเทฟแน่น ๆ &amp; "Africa" มือเดียว:</strong> ต้องการคอร์ดแตรแนว Earth, Wind &amp; Fire ยุค 70 ที่แน่นเอี๊ยด หรือเปียโนยกออกเทฟแบบหนัง 6 ออกเทฟ แต่มือซ้ายกำลังยุ่งเล่นเบสซินธ์อยู่? เปิด<strong>ออกทาเวอร์</strong>เป็น <code>เปิด</code> ด้วย <code>ออกเทฟบน: 1</code> และ <code>ออกเทฟล่าง: 1</code> แล้วทุกไลน์แบรสโน้ตเดียวที่คุณเล่นด้วยสองนิ้วจะยิงครบสามออกเทฟพร้อมกันอัตโนมัติ<br /><br />
+										สำหรับ "Africa" ของ Toto ให้เปิด <code>AFRICA: PART 1</code> (หรือ <code>PLAY IN C SPLIT</code>) ตั้ง<strong>ส่งฮาร์โมนีไปที่</strong>ให้โวยซ์ฮาร์โมนีไหลไปเลี้ยงช่องสัญญาณ Marimba/Brass บนช่อง 4 ขณะที่ซินธ์หลักของคุณเล่นลีดอยู่บนช่อง 3 จากนั้นตั้งแชนเนล MIDI ของช่อง 4 (ในหน้าต่าง <code>CC</code>) เป็น <code>ไม่มี (เฉพาะเราต์)</code> เผลอ ๆ เสียงของคุณก็เหมือนมีมือเซสชันสี่คนยุค 1982 โดยใช้มือขวาแค่ข้างเดียว
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. แซมเปลอร์ 8 แพด แบบ 1-ช็อต &amp; ลูป (อัปเดตใน)</h3>
+									<span class="image left"><img src="screenshots/th/sampler_splice_editor.png" alt="แซมเปลอร์ 8 แพดและตัวตัดต่อรูปคลื่น" /><span class="img-caption">Splice Editor: หั่นแซมเปิลและแมปแต่ละชิ้นลงบน 8 แพด</span></span>
+									<p>ทุกช่องสัญญาณมี <strong>เพลเยอร์ซำเปิล 8 แพด</strong> ในตัว (คลิก <code>SMP</code> บนช่องสัญญาณ) คุณไม่จำเป็นต้องโหลด Kontakt 900 MB แค่เพื่อยิงเอฟเฟกต์เสียงหรือเบรกกลองสักครั้ง:</p>
+									<ul>
+										<li><strong>ลาก &amp; วางไฟล์เสียงลงแพด หรือลงคีย์บอร์ดเวทีตรง ๆ:</strong> วางไฟล์ <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> หรือ <code>.mp3</code> ลงบนแพด 1&ndash;8 หรือลากป้ายแพด (<code>P1&ndash;P8</code>) - หรือไฟล์เสียงภายนอกสักไฟล์ตรงจาก Explorer/Finder - ลงไปบนคีย์ใดก็ได้ของ <strong>โด๊กคีย์บอร์ดเวทีด้านล่าง</strong> เพื่อกำหนดคีย์ทริกเกอร์และโน้ตหลักให้มันทันที (กด <strong><code>Shift</code></strong> ค้างไว้ขณะวางเพื่อขยายช่วงคีย์ของแพด)</li>
+										<li><strong>จับยึดแพดบนคีย์ที่ลากได้:</strong> แพดแซมเปลอร์ที่ผูกไว้ทุกแพดจะแสดงป้าย <code>P1&ndash;P8</code> บนคีย์บอร์ดเวทีพร้อม <strong>จับยึดขยาย/หดด้านซ้ายขวา</strong> สำหรับยืดหรือบีบช่วงคีย์ และ <strong>ตัวลากตรงกลาง</strong> สำหรับย้ายแพดไปคีย์อื่นโดยไม่ต้องออกจากมุมมองคีย์บอร์ด แพดแซมเปลอร์ที่แอคทีฟจะบายพาสเกตแบ่งเลเยอร์ของโน้ตบนคีย์ที่ตัวเองครองโดยอัตโนมัติ</li>
+										<li><strong>คอนโทรลแมปคีย์ที่เรียบร้อย:</strong> แพดแต่ละแพดมีปุ่มหมุน <code>วอลุ่ม</code> เป็นของตัวเอง, การผูก MIDI CC สำหรับวอลุ่มแพด, สวิตช์โหมด <code>1-ช็อต / ลูป</code>, ออฟเซ็ต <code>พิตช์</code> (&plusmn;24 เซมิโทน), โน้ต <code>ฐาน</code>, กล่องโน้ต <code>ต่ำ</code> &ndash; <code>สูง</code> ที่แก้ได้ และปุ่มรีเซ็ตช่วง <code>เต็ม</code> คลิกเดียว (ซิงก์สดกับคีย์บอร์ดเวที)</li>
+										<li><strong>MIDI เลิร์นคลิกเดียว (<code>L</code>):</strong> คลิก <code>L</code> บนแพดใดก็ได้แล้วกดคีย์บนคอนโทรลเลอร์ของคุณ เพื่อผูกซำเปิลนั้นกับคีย์เดียว (หรือกดสองคีย์เพื่อกระจายพิตช์ข้ามช่วงกว้าง)</li>
+										<li><strong>ตัวตัดต่อรูปคลื่น (ด้านล่าง):</strong> คลิกแถวแพดใดก็ได้เพื่อดูรูปคลื่นเสียงของมัน แล้วลากจับยึดหัว/ท้าย เพื่อตัดเสียงเงียบส่วนหัวหรือหางออกจากซำเปิล</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>"Beds Are Burning" ของ Midnight Oil:</strong> คุณอยู่ในวงคัฟเวอร์ เล่นเพลง "Beds Are Burning" ของ Midnight Oil แล้วทั้งวงมอบหมายให้คุณและอารมณ์จังหวะสุดแปลกของคุณเล่นเบรกเพอร์คัชชันหนัก ๆ ที่พาเข้าสู่คอรัส 1 และคอรัส 2<br /><br />
+										แซมเพลงจากแผ่น วาง WAV ลงบนแพด ใช้จับยึดของตัวตัดต่อรูปคลื่นด้านล่างแยกเสียงตีกลองแต่ละครั้งให้ตรงทรานสิเอนต์เป๊ะ ๆ คลิก <code>L</code> เพื่อแมปไปที่คีย์ติดกันบนคีย์บอร์ดของคุณ แล้วคุณก็เท่เหมือนพระเจ้า
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): ซินธ์อนาล็อก &amp; วอฟเวเทเบิล 16 โวยซ์ในตัว</h3>
+									<span class="image fit"><img src="screenshots/th/bleep_216_synth.jpg" alt="ซินธ์โพลีโฟนิกอนาล็อกและเวฟเทเบิล 16 โวยซ์ Hairspray (BLEEP-216) พร้อมพรีเซ็ต 96 รายการ" /><span class="img-caption">Hairspray: ออสซิลเลเตอร์แอนะล็อกพร้อมเวฟเทเบิล 96 พรีเซ็ตพร้อมขึ้นเวที</span></span>
+									<p>ทุกช่องสัญญาณใน Fanfare มีซินธ์อนาล็อก + วอฟเวเทเบิล 16 โวยซ์ในตัวที่ไม่ต้องพึ่งใคร: <strong>BLEEP-216</strong> คลิกปุ่ม <strong><code>SYN</code></strong> บนช่องสัญญาณใดก็ได้ (หรือเปิดเมนู <strong><code>...</code></strong> ของช่องสัญญาณ &rarr; <strong><code>BLEEP-216 synth...</code></strong>) เพื่อเปิดคอนโซลซินธ์เต็มรูปแบบ เพราะ BLEEP-216 รันเนทีฟในเอนจินเสียงเรียลไทม์โดยไม่มี DLL ของคนอื่นเจือปน มันโหลดปุ๊บพร้อมปั๊บ ไม่มีวันตรวจไลเซนส์พังกลางเวที และเซฟสเตตแพตช์ทั้งหมดไว้ในไฟล์เพลง (<code>.json</code>), ซีน และช่องสัญญาณ (<code>.orstrip</code>) ของคุณ:</p>
+									<ul>
+										<li><strong>DCO PolyBLEP คู่ + เอนจินวอฟเวเทเบิล 20 แบงก์ 64 เฟรม:</strong> <code>OSC 1</code> และ <code>OSC 2</code> ให้รูปคลื่นอนาล็อกแบบจำกัดแบนด์คลาสสิก (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) ควงกับ <strong>แบงก์วอฟเวเทเบิลแบบ mip 64 เฟรม 20 แบงก์</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) พร้อมระดับ mip ที่ปลอดภัยต่อ Nyquist 7 ระดับ เมื่อเลือกวอฟเวเทเบิลแล้ว สไลเดอร์ <code>PWM / SHAPE</code> จะกวาดผ่านเฟรมมอร์ฟครบทั้ง 64 ได้อย่างลื่นไหล ผ่าน <code>แมนนวล</code>, <code>LFO</code>, <code>อัตรา</code> หรือ <code>ENV</code> (เอนเวลอป Filter/Amp) ควงกับออฟเซ็ตเซมิโทนของ Osc 2 (<code>&plusmn;24 st</code>), ดีจูนละเอียด (<code>&plusmn;50 ct</code>), ซับออสซิลเลเตอร์ (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) และ Noise</li>
+										<li><strong>ฟิลเตอร์ High-Pass สไตล์ Juno &amp; ฟิลเตอร์ SVF 12/24 dB สไตล์ Cytomic:</strong> สไลเดอร์ <code>HPF</code> ก่อนฟิลเตอร์สำหรับกำจัดโคลนออกจากแพดหรือเสริมหน้าอกเบส ป้อนเข้าสู่ฟิลเตอร์ low-pass รีโซแนนต์แบบ zero-delay feedback (<code>VCF</code>) ที่สลับได้ระหว่างลาดอุ่น <code>12 dB</code> กับลาดชัน <code>24 dB</code>, ขั้วเอนเวลอปปกติ/กลับด้าน (<code>+</code> / <code>-</code>), Filter ADSR เฉพาะตัว (<code>FENV</code>) หรือ Amp ADSR ใช้ร่วม (<code>AENV</code>), การตามคีย์บอร์ด (<code>KYBD</code>) และความไวเวลโลซิตี (<code>VEL</code>)</li>
+										<li><strong>การมอบหมายโวยซ์, พอร์ตาเมนโต, สแตกยูนิซอน &amp; ดริฟท์อนาล็อก:</strong> สลับได้ระหว่าง <code>โพลี</code> 16 โวยซ์, <code>โมโน</code> แบบรีทริกเกอร์ หรือ <code>เลกาโต</code> แบบทริกเกอร์เดียว; เปิด <code>พอร์ตาเมนโต</code> (<code>OFF</code>, <code>I</code> อัตราคงที่, <code>II</code> เฉพาะเลกาโต) และ <strong>สแตกยูนิซอนสเตอริโอสูงสุด 6 โวยซ์</strong> (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) พร้อม <code>ดีจูน</code> และ <code>ความกว้าง</code> สเตอริโอที่ปรับได้ อีกทั้ง <code>ดริฟท์</code> ของคอมโพเนนต์อนาล็อกรายโวยซ์</li>
+										<li><strong>คอรัส BBD, ดีเลย์สเตอริโอ &amp; ถัง LushReverb:</strong> <strong>คอรัส</strong>บักเกตบริเกดคลาสสิก (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code> และ <code>กำหนดเอง</code> ที่ปรับเองได้), <strong>ดีเลย์</strong>สเตอริโอที่เข้ากับเทมโป (<code>เวลา</code>, <code>ฟีดแบ็ก</code>, <code>หน่วง</code>, <code>มิกซ์</code>) และ <strong>LushReverb</strong> ถังรีเวิร์บรูปเลข 8 แบบ 3 โหมด (<code>ห้อง</code>, <code>HALL</code>, <code>PLATE</code>)</li>
+										<li><strong>พรีเซ็ตเวทีในตัว 96 รายการ + คลังพรีเซ็ตผู้ใช้ (<code>synth-presets/</code>):</strong> มาพร้อม <strong>พรีเซ็ตพร้อมขึ้นเวที 96 รายการ</strong> ใน 8 หมวด - รวม <strong>Wavetable &amp; ไฮบริด</strong> (<code>PPG Ice Sweeper</code>, <code>West-Coast Rubber Bass</code>, <code>Hard Sync Solo</code>, <code>Clavinet Funk</code>, <code>Gamelan Pluck</code>, <code>FM Prog Bell Lead</code>, <code>Resonant Acid Formant</code>, <code>Hollow Clarinet Lead</code>, <code>Drawbar &amp; Strings</code>, <code>Super-Saw Anthem</code>, <code>Sub Grit Mono</code>), <strong>ไอคอนยุค 80s</strong>, <strong>คลาสสิกยุค 90s</strong>, <strong>มรดก Juno</strong>, <strong>แพดและเครื่องสาย</strong>, <strong>ลีด &amp; โซโล</strong>, <strong>เบส</strong> และ <strong>อาร์ป คีย์ &amp; พลัค</strong> คลิก <strong><code>เทียบ</code></strong> เพื่อ A/B งานแก้ของคุณกับแพตช์ที่เซฟไว้ <strong><code>เซฟ</code></strong> เพื่อเขียนพรีเซ็ต <code>.json</code> ของคุณเองลง <code>synth-presets/</code> หรือ <strong><code>คีย์</code></strong> เพื่อดึงคีย์บอร์ดบนหน้าจอ 2 ออกเทฟในตัว + แถบ Pitch/Mod ขึ้นมา</li>
+										<li><strong>คลิกขวา MIDI เลิร์น &amp; ใส่ค่าแม่นยำ:</strong> กด <code>Shift</code> ค้างไว้ขณะลากสไลเดอร์หรือปุ่มหมุนใดก็ได้ เพื่อความละเอียดระดับ <strong><code>ละเอียด</code></strong> หรือคลิกขวาที่พารามิเตอร์ใดก็ได้เพื่อพิมพ์ค่าที่แม่นยำหรือผูกคอนโทรลเลอร์ MIDI CC จริงทันที</li>
+																			<li><strong>ดีไซน์ใหม่ (Hairspray <code>PERFORM</code> / <code>EDIT</code>):</strong> อินเทอร์เฟซโลหะขัดเงาขนาดกะทัดรัดที่ใช้คอนโทรลแบบเดียวกับ Quadra แยก pan ต่อออสซิลเลเตอร์ กราฟ envelope คู่ เฟเดอร์ ADSR มีขีด LFO กระพริบตามจังหวะ และ <strong>3-band EQ พร้อม <code>RTA POST</code></strong></li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>เซ็ตคัฟเวอร์ยุค 80s ได้ทันที ไม่มีเวลาโหลดปลั๊กอิน:</strong> มีคนตะโกนขอ <em>Jump</em>, <em>The Final Countdown</em> หรือ <em>Take On Me</em> แบบทันควันท้ายเซ็ต 3 แทนที่จะนั่งรอไลบรารีซำเปิล 4 GB สตรีมออกจากดิสก์ คลิก <code>SYN</code> บนช่องสัญญาณว่าง เลือก <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> หรือ <strong><code>004 Final Countdown</code></strong> จากเบราว์เซอร์แพตช์ LCD แล้วเล่นได้ทันที โดย RAM ไม่บวมและตอบสนองเร็วใต้มิลลิวินาที
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): ซินธ์ FM 6-Op / 4-Op ในตัว &amp; ริกคีย์บอร์ด 1984</h3>
+									<span class="image fit"><img src="screenshots/th/coplandx_fm_synth.jpg" alt="ซินธ์ FM 16 โวยซ์ Poloshirt FM (CoplanDX) มีโหมดฮาร์ดแวร์ 5 แบบ พรีเซ็ตวินเทจ 558 รายการ และการเราต์แบบอัลกอริทึม" /><span class="img-caption">Poloshirt FM: FM 32 เสียงพร้อม 5 โหมดฮาร์ดแวร์และ 558 พรีเซ็ตวินเทจ</span></span>
+									<p>ควงกับ <strong>BLEEP-216</strong> ทุกสล็อตช่องสัญญาณใน Fanfare มี <strong>CoplanDX</strong> ให้ด้วย (คลิก <strong><code>DX</code></strong> บนช่องสัญญาณ หรือเลือก <strong><code>CoplanDX (Built-in)</code></strong> จากสล็อตเชนทั้งสาม <code>1</code>, <code>2</code> หรือ <code>3</code>) เมื่อรวมกัน <strong>BLEEP-216</strong> กับ <strong>CoplanDX</strong> ให้ <strong>ริกคีย์บอร์ด 1984</strong> (Juno-106 + DX7/TX81Z/DX100) แบบเนทีฟพลังล้น ไม่ต้องพึ่ง VST อยู่ในไฟล์โปรแกรมเดียว:</p>
+									<ul>
+										<li><strong>โทโพโลยีฮาร์ดแวร์ FM ของ Yamaha ที่เลือกได้ 5 แบบ:</strong> สลับสด ๆ ระหว่าง <strong><code>DX7 (6 OP)</code></strong> (6-operator คลาสสิก, phase modulation 32 อัลกอริทึมขับเคลื่อนด้วยเคอร์เนล <code>msfa</code> ของ Google), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4-operator, 8 อัลกอริทึม), <strong><code>TX81Z (4 OP)</code></strong> (13 อัลกอริทึม + มัลติรูปคลื่น <code>W1</code>&ndash;<code>W8</code> 8 แบบต่อออปเปอเรเตอร์), <strong><code>DUAL 2x4 OP</code></strong> และโหมดซ้อนเลเยอร์ <strong><code>DUAL 2x6 OP</code></strong></li>
+										<li><strong>พรีเซ็ตฟองดรีวินเทจแบ่งหมวด 558 รายการ + ป้ายบอกที่มา:</strong> มาพร้อม <strong>โวยซ์ฟองดรีแท้ 558 รายการ</strong>จากแบงก์ ROM ต้นฉบับของ <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> และ <strong>TX81Z</strong> จัดเรียงเป็น 11 หมวดเพลง (<em>เปียโนและคีย์</em>, <em>ออร์แกน</em>, <em>เบลล์ &amp; มาลเลท</em>, <em>เครื่องสาย &amp; แพด</em>, <em>แบรส &amp; ลม</em>, <em>ลีดซินธ์</em>, <em>เบส</em>, <em>กีตาร์ &amp; ดีด</em>, <em>โวยซ์ &amp; คอรัส</em>, <em>กลองและเครื่องกระทบ</em> และ <em>SFX และเสียงบรรยากาศ</em>) พรีเซ็ตทุกตัวแสดงป้ายบอกที่มาฮาร์ดแวร์ (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) และโหลดมาพร้อมค่า BBD Chorus, Stereo Delay และ LushReverb ที่จูนไว้ตามหมวดของมัน</li>
+										<li><strong>การ์ดออปเปอเรเตอร์ครบทุกตัว, แผนภาพอัลกอริทึม, Global LFO/PEG &amp; นำเข้า SysEx:</strong> แก้เรตเอนเวลอป (<code>R1</code>&ndash;<code>R4</code>) และเลเวล (<code>L1</code>&ndash;<code>L4</code>) ของ <code>OP1</code>&ndash;<code>OP6</code>, เลเวลเอาต์พุต (<code>OL</code>), การตูน coarse/fine/detune, โหมดความถี่คงที่ (<code>Fix</code>) และรูปคลื่น TX81Z (<code>W1</code>&ndash;<code>W8</code>); เดินไล่อัลกอริทึม <code>1</code>&ndash;<code>32</code> พร้อมแผนภาพเส้นทาง carrier/modulator ที่เห็นสด ๆ; ปรับ Global Feedback (<code>FB</code>), LFO และ Pitch Envelope (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); คลิก <strong><code>Syx</code></strong> เพื่อนำเข้าแครตริจ <code>.syx</code> 32 โวยซ์วินเทจสักตัว หรือคลิก <strong><code>เซฟ</code></strong> เพื่อเก็บแพตช์ <code>.json</code> กำหนดเองไว้ใน <code>fm-presets/</code></li>
+										<li><strong>การซ้อนเชนมัลติซินธ์ 4 สล็อต &amp; ช่องสัญญาณไฮบริด &ldquo;1984 Rig&rdquo; 11 แบบ (<code>strips/</code>):</strong> ช่องสัญญาณทุกช่องมีสล็อตเชนเครื่องดนตรี 4 สล็อต (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) ที่มีช่วงคีย์ เลเวล และมิวต์เป็นอิสระจากกัน คุณซ้อน <strong>CoplanDX</strong> ไว้สล็อต 1 กับ <strong>BLEEP-216</strong> สล็อต 2 บนช่องสัญญาณเดียวกันได้ - หรือเปิดแถบข้าง <strong>ช่อง</strong>ด้านซ้าย เพื่อโหลด <strong>คอมโบดูอัลเอนจิน <code>.orstrip</code> ที่แถมมาให้ 11 แบบ</strong> (<code>01 FM Bell &amp; Flute Pad</code>, <code>02 FM Marimba &amp; Dream Pad</code>, <code>03 Space Vibe &amp; Shimmer Pad</code>, <code>04 Glocken &amp; Enya Chime</code>, <code>05 Brite Celeste &amp; Juno Warmth</code>, <code>06 Tubular Bells &amp; Cathedral</code>, <code>07 Metalimba &amp; PWM Air</code>, <code>08 Great Vibes &amp; Twin Peaks</code>, <code>09 Xylophone &amp; Hollow Pad</code>, <code>10 Space Chime &amp; Nostalgia Flute</code> และ <code>flute+fmxylo</code>)</li>
+																			<li><strong>Poloshirt FM (เดิมชื่อ CoplanDX) – <code>PLAY</code> / <code>EDIT</code>:</strong> มาพร้อม <strong>8 มาโครเล่นสด</strong> แถบโอเปอเรเตอร์แบบเห็นภาพ กราฟ envelope ลากปรับได้ แผนภาพอัลกอริทึมคลิกได้ และรองรับครบ 4 สล็อต (<code>1</code>–<code>4</code>)</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>เลเยอร์ 1984 คลาสสิก (แอ็กมาลเลท FM + หางแพดอนาล็อกอุ่น ๆ):</strong> ในปี 1984 มือคีย์บอร์ดสายสตูดิโอและสายทัวร์ต่อ DX7 ของ Yamaha เข้ากับ Juno-106 หรือ Jupiter-8 ของ Roland ด้วยสาย MIDI เพราะ FM synthesis เก็บทรานสิเอนต์เบลล์/มาริมบาที่แหลมใสได้เป๊ะ ขณะที่ DCO อนาล็อก + คอรัส BBD เป็นเจ้าของซัสเทนอุ่น ๆ ที่หายใจรู้เรื่อง<br /><br />
+										โหลด <strong><code>01 FM Bell &amp; Flute Pad</code></strong> หรือ <strong><code>04 Glocken &amp; Enya Chime</code></strong> จากแถบข้าง <strong>ช่อง</strong>ลงบนช่องสัญญาณเดียว: โน้ตทุกตัวยิงเสียงมาลเลท DX7/TX81Z ที่คมกริบตอนแอ็ก แล้วหลอมละลายลงสู่เสียงฟลูตหรือแพด PWM ของ BLEEP-216 อย่างเนียนตา ควบคุมด้วยฟีเดอร์เดียว ปุ่มมิวต์เดียว และ VST ภายนอกศูนย์ตัว
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: ออร์แกนโทนวีล 91 ปุ่มในตัว &amp; ดูอัล Leslie 122 / 147 / 760</h3>
+									<p>ทุกสล็อตเชนช่องสัญญาณโหลด <strong>Fanfare B3 Organ</strong> ได้ (เลือก <strong><code>Fanfare B3 Organ (Built-in)</code></strong> จากสล็อตช่องสัญญาณใดก็ได้ หรือเปิดจากเมนู <strong><code>...</code></strong> ของช่องสัญญาณ) ตัวเครื่องอยู่ใน <strong>คอนโซลลายไม้วอลนัท &amp; บรอนซ์ขัดมัน</strong> สมจริงสายตาเต็มร้อย และจำลองสายสัญญาณตั้งแต่โทนวีลจนถึงห้องครบทั้งสาย โดยไม่ต้องพึ่งปลั๊กอินภายนอกเลย:</p>
+									<ul>
+										<li><strong>เจนเนอเรเตอร์โทนวีล 91 ปุ่ม &amp; ฮาร์มอนิกเปอร์คัชชัน:</strong> อัตราทดเฟือซิงโครนัสแท้จริงพร้อมรูปคลื่นรีลัคแทนซ์ของโพลพีซแม่เหล็ก, ไมโครฟลัตเตอร์เพลา 12 ช่วง, คีย์คลิกจากคอนแทกต์พาลลาเดียมบนบัสบาร์ 9 เส้นที่เหลื่อมกัน, ครอสทอล์กห้องเจนเนอเรเตอร์ (<code>LEAK</code>) และฮาร์มอนิกเปอร์คัชชันคลาสสิกแบบทริกเกอร์เดียวหลังสแกนเนอร์ (<code>Perc ON</code>, <code>เบา</code>, <code>ดีเคย์เร็ว</code>, <code>ฮาร์ม 3</code> พร้อมการตัด <code>1'</code> อัตโนมัติ)</li>
+										<li><strong>LC Scanner Vibrato / คอรัส:</strong> แลดเดอร์ออลพาสแบบกระจายเฟส 8 สเตจพร้อมอิ่มตัวแกนอินดักเตอร์ (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>) ควบคุมด้วยช่องทำเครื่องหมายหรือปุ่มหมุน Scanner บวกกับสไลเดอร์ความลึก <strong><code>V/C วอร์เบิล</code></strong> (ค่าเริ่มต้นอยู่ที่ <strong><code>C1</code></strong> และวอร์เบิล <code>0.22</code> บนพรีเซ็ตฟองดรี <strong><code>vibe coda</code></strong> <code>888046666</code>)</li>
+										<li><strong>พรีแอมป์หลอด AO-28 &amp; สเวลเอ็กซ์เพรสชัน:</strong> ไทรโอดแบบอสมมาตร oversample 4x + พุชพูล 6550 + อิ่มตัวแกนหม้อแปลง พร้อมริปเปิล B+ 120 Hz ที่เปิดปิดตามสัญญาณ และค่าเริ่มต้นที่จูนไว้ตรงตำแหน่ง 12 นาฬิกาสำหรับ <code>ไดรฟ์</code>, <code>โทน </code>, <code>คลิก</code>, <code>LEAK</code>, <code>วอลุ่ม</code> และ <code>สเวล</code> (CC 11)</li>
+										<li><strong>ดูอัล Leslie 122 / 147 / 760 แบบอะซิงโครนัส &amp; ตู้เปิด/ปิด:</strong> ควบคุมด้วยสวิตช์ร็อกเกอร์สีดำใหญ่ <strong><code>ช้า / เร็ว</code></strong> บวกสวิตช์ก้าน <strong><code>เบรก</code></strong> ที่แยกออกมาต่างหาก (ถูกขับด้วย Mod Wheel CC 1 และสวิตช์ซัสเทน <code>CC64</code> แบบเลือกใช้ได้ด้วย) เลือกโมเดลตู้หมุนที่ต่างกันชัดเจนสามแบบ - <strong><code>122</code></strong> (บลูมหลอด 6550 อุ่น ๆ &amp; ไม้เบิร์ชนุ่มลึก), <strong><code>147</code></strong> (เสียงแตรร็อก/กอสเปลที่แรงเดือด, ค่าเริ่มต้น) และ <strong><code>760</code></strong> (โปรเจกชันเวทีโซลิดสเตตที่ไต่เร็ว) - และสลับระหว่าง <strong><code>ปิด</code></strong> (เรโซแนนซ์โพรงคลื่นยืนภายในไม้แบบดูอัลโหมด &amp; การสะท้อนซี่พัด) กับ <strong><code>เปิด</code></strong> (ห้องหลังระบายอากาศ, คอมบ์คลื่นย้อน, กระจายเสียงกว้างขึ้น &amp; เชื่อมโยงกับไม้และห้อง) ควงกับ <strong><code>กระจาย</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>คอรัส</code></strong> และ <strong><code>ห้อง</code></strong></li>
+										<li><strong>คีย์ลงทะเบียนกลับด้านแบบเปิดใช้เอง (<code>P-KEYS</code> + <code>SET</code>):</strong> ปิดไว้ตามค่าเริ่มต้น เพื่อไม่ให้นักเล่น 73/88 คีย์โดนมันเข้าไปโดยบังเอิญ เปิด <strong><code>P-KEYS</code></strong> ในส่วนหัว B3 เพื่อเปลี่ยนออกเทฟล่าง (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) ให้เป็นคีย์ลงทะเบียนแบบแลตช์สีสลับ สไตล์ Hammond คลาสสิก (<code>C1</code> = ยกเลิก, <code>C#1&ndash;A#1</code> = การลงทะเบียนดรอว์บาร์ที่ตั้งโปรแกรมได้ 10 ชุด, <code>B1</code> = กลับสู่ดรอว์บาร์สด) ตั้งโปรแกรมคีย์ใดก็ได้โดยคลิก <strong><code>SET</code></strong> แล้วกดคีย์ลงทะเบียนบนคีย์บอร์ด MIDI ของคุณ หรือโดย <strong>คลิกขวา / Shift+คลิก</strong>ที่คีย์กลับด้านบนแป้นบนหน้าจอ สล็อตลงทะเบียนทั้ง 12 เซฟตรงเข้าไปในพรีเซ็ต B3 แต่ละตัว</li>
+										<li><strong>สตูดิโอ FX ในตัว, เคอร์ฟเวอย์ซิงจูนใหม่ &amp; ช่องเสียบ VST3 ภายนอก:</strong> เคอร์ฟเวอย์ซิงสตูดิโอ 10 แบนด์ในตัว, IR คอนโวลูชัน <code>Studio Wood Room</code>, ปุ่ม FX 6 ปุ่ม (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>รีเวิร์บ</code> และ <code>ดีเลย์</code>พิงปอง 301 ms) บวกสล็อตเสียบ <code>SAT VST</code> (ก่อน Leslie) และ <code>LESLIE VST</code> (แทนที่ Leslie เนทีฟพร้อมส่ง Mod Wheel ต่อออกไปอัตโนมัติ) ที่เลือกใช้ได้</li>
+										<li><strong>ดรอว์บาร์ฮาร์ดแวร์ CC เลิร์น &amp; ออกเทฟ <code>+12</code>:</strong> คลิกดรอปดาวน์โปรไฟล์ <code>CC</code> เพื่อเลือก <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> หรือ <strong><code>+ เลิร์น/แก้แผนที่ดรอว์บาร์...</code></strong> เพื่อเซฟแผนที่ดรอว์บาร์ฮาร์ดแวร์แบบมีชื่อ พร้อมการกลับด้าน <code>INV CC</code> แบบเลือกได้ มีสวิตช์ยกออกเทฟ <code>+12</code> และแป้นวอเตอร์ฟอล 61 คีย์ที่สลับเปิดปิดได้ (<code>คีย์</code>, ปิดอยู่ตามค่าเริ่มต้น)</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Electric Piano: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/th/hotelbar_ep.jpg" alt="เปียโนไฟฟ้า HotelBar - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: เสียง Room 73 Rhodes และ Room 200A Wurlitzer</span></span>
+									<p>ทุกสล็อตเชนช่องสัญญาณโหลด <strong>HotelBar Electric Piano</strong> ได้ (เลือก <strong><code>HotelBar E-Piano (Built-in)</code></strong> จากสล็อตช่องสัญญาณใดก็ได้ หรือเปิดจากเมนู <strong><code>...</code></strong> ของช่องสัญญาณ) โอเวอร์ฮอลใหม่หมดจดใน HotelBar ส่งมอบเปียโนไฟฟ้าวินเทจจำลองทางฟิสิกส์สองรุ่น พร้อมชุด FX เพดัลบอร์ด/แอมป์เต็มรูปแบบ โดยไม่ต้องพึ่งปลั๊กอินภายนอก:</p>
+									<ul>
+										<li><strong>Room 73 (โมเดลฟิสิกส์ Fender Rhodes):</strong> จำลองทินแบบ clamped-free ที่อยู่ในเฟสพร้อมกัน และโทนบาร์ที่คู่กระชับกัน ป้อนเข้าสู่ <strong>ปิกอัป Faraday ไดโพลแม่เหล็ก 3 มิติ oversample 2x</strong> เล่นเบา ๆ จะได้ฟันดาเมนทัลอุ่น ๆ ใสราวกระดิ่ง กดหนักเมื่อไรทินจะพุ่งเลยขั้วปิกอัป ได้เสียงเห่าฮาร์มอนิกแท้ ๆ ควงกับดีเคย์ทินที่ถูกตีแล้วก็ฟอดลงธรรมชาติ เสียงทุบคีย์เบดไม้ทุ้ม ๆ, เสียงกระดิ่งโซนบนแวววาว และแอ็กค้อนนีโอพรีนที่นุ่มเงียบ</li>
+										<li><strong>Room 200A (โมเดลฟิสิกส์ Wurlitzer 200A):</strong> จำลองลิ้นอิเล็กโทรสตาติกแฮร์มอนิกคี่ &amp; ปิกอัปหวี พร้อมเสียงเห่าลิ้นที่เปิดเกตด้วยเวลโลซิตี ความหวานของโซนสูงจากความแข็งของลิ้นเหนือ G4, ดามเปอร์ที่ปล่อยคล่องมือ และโวยซิ่งลำโพงในตัวคู่ขนาด 4&quot;&times;8&quot;</li>
+										<li><strong>คอนโทรลขอบคอนโซล 14 ปุ่ม &amp; Vintage FX ในตัว:</strong>
+											<ul>
+												<li><em>แถว 1 (โทน &amp; ฟีล):</em> <strong><code>วอลุ่ม</code></strong>, <strong><code>โทน </code></strong>, <strong><code>เสียงเห่า</code></strong> (ระยะใกล้ปิกอัป / การกัดของลิ้น), <strong><code>ไดรฟ์</code></strong> (หลอด/แอมป์แตกแบบอสมมาตร oversample 2x ที่ยังสะอาดตอนเล่นเบา แล้วคำรามเต็มปอดตอนเวลโลซิตีหนักและตอนคอร์ด), <strong><code>ดีเคย์</code></strong>, <strong><code>เส้นโค้งเวลโลซิตี</code></strong> และ <strong><code>ความกว้าง</code></strong> (แพนสเตอริโอของคีย์บอร์ด + ความกว้างเวทีสเตอริโอ Mid/Side แบบสด ๆ ตั้งแต่โมโนจนถึงสเตอริโอกว้าง)</li>
+												<li><em>แถว 2 (Vintage FX):</em> <strong><code>อัตราเทรม</code></strong> &amp; <strong><code>ความลึกเทรม</code></strong> (เทรโมโลออปติคัลสเตอริโอแพนอัตโนมัติ ใช้ได้ทั้ง Rhodes &amp; Wurli), <strong><code>เฟสเซอร์</code></strong> (เฟสเซอร์อนาล็อก quadrature สเตอริโอ 6 สเตจ), <strong><code>คอรัส</code></strong> (คอรัส BBD สไตล์ Juno ที่ลื่นต่อเนื่อง), <strong><code>LESLIE</code></strong> (ลำโพงหมุน Leslie 122 ดูอัลโรเตอร์เต็มรูปแบบ: <code>0%</code> ปิด, <code>1&ndash;49%</code> ช้าแบบ Chorale, <code>50&ndash;100%</code> เร็ว), <strong><code>ดีเลย์</code></strong> (ดีเลย์ ping-pong สเตอริโอที่หน่วงแบบเทปอุ่น ๆ) และ <strong><code>ห้อง</code></strong> (ห้องสตูดิโอ LushReverb)</li>
+											</ul>
+										</li>
+										<li><strong>พรีเซ็ตฟองดรีพร้อมขึ้นเวที 12 รายการ + พรีเซ็ตผู้ใช้:</strong> มาพร้อม <code>Mark II Ballad</code>, <code>Mark I Stage</code>, <code>Suitcase Trem</code>, <code>70s Phaser EP</code>, <code>Leslie Lounge</code>, <code>Bark City</code>, <code>Cranked Twin</code>, <code>Dyno EP</code>, <code>Wurli Clean</code>, <code>Wurli Bark</code>, <code>Wurli Leslie</code> และ <code>Wurli Tremolo</code> บวกการเซฟพรีเซ็ตผู้ใช้ได้ทันที</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: เวิร์กสเตชัน SF2 / SFZ แบบ 4 พาร์ตมัลติทิมเบรล</h3>
+									<p><strong>Quadra</strong> คือเวิร์กสเตชัน SF2 / SFZ สไตล์ฮาร์ดแวร์แบบ 4 พาร์ตมัลติทิมเบรลที่มาในตัวของ Fanfare ได้แรงบันดาลใจจากแร็็กออกงานคลาสสิกอย่าง Roland JV/XV และ Yamaha MOTIF คลิกปุ่ม <strong><code>QUADRA</code></strong> บนช่องสัญญาณ (หรือเปิด <code>Quadra Workstation...</code> จากเมนู <code>...</code> ของช่องสัญญาณใดก็ได้) เพื่อสร้างสแต็ก 4 เลเยอร์ สปลิตคีย์บอร์ด และคอมโบบราส/สตริง/เปียโนที่สลับด้วยแรงดนไม้ โดยไม่ต้องโหลด VST ภายนอกสักตัว</p>
+									<ul>
+										<li><strong>อินเทอร์เฟซเวทีสองโหมด (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> แสดงแร็็กฮาร์ดแวร์ 4 เบย์สะอาดตา (พาร์ต A&ndash;D) แต่ละพาร์ตมีสโคปคลื่นแบบสด มิเตอร์ VU แบคไลต์สีอุ่น แถบพรีเซ็ตคลิกได้ สไลเดอร์ <code>VOL</code> รายพาร์ต (ดึงลงสุดจะขึ้น <code>VOL OFF</code> และมิวต์อย่างสะอาด) สไลเดอร์ <code>TUNE</code> แบบคลิกพิมพ์ค่าได้ และมิเตอร์ LED เอาต์พุตมาสเตอร์ + สโคป คลิก <code>INIT SOUND</code> ในส่วนหัวเพื่อรีเซ็ตทั้ง 4 พาร์ตกลับสู่จุดเริ่มต้นสะอาด ๆ</li>
+												<li><strong>Edit View (กริดควอด 2&times;2):</strong> แสดงทั้ง 4 พาร์ตพร้อมกันในกริด 2&times;2 พร้อมกราฟเอนเวลอป <code>แอตแทก / ดีเคย์ / ซัสเทน / รีลีส</code> ที่ลากได้ ฟิลเตอร์ <code>คัตออฟ</code> / <code>เรโซ</code> สไลเดอร์ตั้งค่า <code>เซมิโทน</code>, <code>ละเอียด</code> และ <code>OCT</code> แบบคลิกพิมพ์ที่ยาวขึ้น (คลิกตัวเลขใต้สไลเดอร์ตั้งค่าใดก็ได้เพื่อพิมพ์ค่าที่แม่นยำ) ปุ่ม <code>INIT</code> รายพาร์ต และมิเตอร์พีกแนวตั้งแบบสดอยู่ข้าง ๆ สวิตช์เปิด-ปิดพาร์ต A&ndash;D ทุกตัว ให้คุณบาลานซ์ระดับได้โดยไม่ต้องสลับกลับไปมุมมองเล่นสด</li>
+											</ul>
+										</li>
+										<li><strong>เลิร์นช่วงคีย์แบบไม่บล็อกโหมด &amp; เวโลซิตีรายพาร์ต:</strong> คลิก <code>L:</code> หรือ <code>H:</code> บนพาร์ตใดก็ได้ แล้วกดคีย์บนคีย์บอร์ด MIDI ของคุณหรือบน <strong>แถบคีย์บอร์ดเวที</strong>ด้านล่าง เพื่อตั้งจุดสปลิตได้ทันทีโดยไม่มีป๊อปอัปบล็อกการทำงาน แต่ละพาร์ตยังมี <strong>เคอร์ฟเวโลซิตี</strong> (<code>LIN</code>, <code>เบา</code>, <code>HARD</code>, <code>FIX</code>) และ <strong>ความไวเวโลซิตี</strong> (<code>0&ndash;100%</code>) เป็นของตัวเองด้วย</li>
+										<li><strong>คลังเสียง 2 แพ็กที่ใช้เชิงพาณิชย์ได้ &amp; ตัวเลือกแบบจัดกลุ่ม:</strong> ตอนเปิดโปรแกรมครั้งแรก ตัวช่วยเริ่มต้นจะให้คุณเลือกโฟลเดอร์คลังเสียง แล้วดาวน์โหลดแพ็กเสียงฟรีที่ใช้เชิงพาณิชย์ได้สองแพ็ก (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong> รวม ~2&nbsp;GB) เป็นเบื้องหลังพร้อม <strong>แถบความคืบหน้าแบบสด</strong> ในแถบสถานะหลักเลย มาพร้อมกับ Chateau Grand, Salamander C5 แบบ 6 เลเยอร์, jRhodes3d, ออร์แกน B3/ไปป์, สตริง/บราส/วินด์/ทิมปานีจาก No Budget Orchestra, แอคคอร์เดียน &amp; เครื่องสายซินธ์จาก GeneralUser GS และกีตาร์/เบสที่พร้อมต่อแอมป์ เมื่อติดตั้งครบทั้งสองแพ็ก เมนูพรีเซ็ตจะรวมสองคลังเข้าด้วยกันอัตโนมัติเป็น <strong><code>เสียงหลักทั้งหมด (จัดกลุ่ม)</code></strong> เลือกข้ามคลังได้โดยไม่ต้องสลับแบงก์ อยากลองฮาร์ดแวร์วินเทจ? เปิด <strong><code>แสดงดิสก์ Roland S-Series รุ่นเก่า (ทดลอง)</code></strong> จากเมนูของโฟลเดอร์คลัง เพื่อเรียกดูคลังแผ่นฟลอปปี้ Roland S-330/S-550 ที่เก็บถาวรไว้</li>
+										<li><strong>FX สตูดิโอแชร์ร่วม &amp; EQ 3 แถบแบบโต้ตอบ:</strong> ปรับแต่งทั้ง 4 พาร์ตผ่าน <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), <strong>คอรัส Juno</strong> นุ่มลึก, <strong>ดีเลย์สเตอริโอ</strong>, <strong>รีเวิร์บ</strong> ม้วนนุ่ม และ <strong>EQ 3 แถบกวาดความถี่ได้</strong> พร้อมจุดโค้งที่ลากจัดการได้</li>
+										<li><strong>แพตช์ผู้ใช้ในตัว 35 แพตช์ &amp; เรียกคืน CC ได้ครบ:</strong> เปิดลิ้นชัก <strong>แพตช์ผู้ใช้</strong> แบบ 2 คอลัมน์ เพื่อโหลดพรีเซ็ตหรือบันทึกแพตช์ของคุณเองด้วย <code>Update Existing</code> หรือ <code>Save as New</code> ในหมวดหมู่ใดก็ได้ Fanfare 2.0 Pre มาพร้อม <strong>แพตช์ผู้ใช้เริ่มต้นที่จับคู่เสียงด้วยมือ 35 แพตช์</strong> ใช้ได้ทันทีเปิดกล่อง (จาก <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> และ <em>Don't Stop Believing - เปียโน 2 ตัว + คอรัส</em> ไปจนถึง <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: ทูบา + แอคคอร์เดียน</em> และ <em>แพดอนาล็อกสไตล์ Blade Runner</em>) พารามิเตอร์ Quadra ทั้ง 62 ตัวจับคู่ MIDI แบบเลิร์นได้ทั้งหมด (การอาร์มโหมดเลิร์นจะบายพาสไฟร์วอลล์ CC ให้อัตโนมัติ) คอนโทรล 30 ตัวถูกเปิดให้แมปในตัวจัดการการมอบหมาย CC พร้อมติดตามฟีเดอร์แบบสด และทุกการตั้งค่าเรียกคืนได้ข้ามแพตช์ผู้ใช้ พรีเซ็ตช่องสัญญาณ เพลง และเซ็ตอัพ</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. บูธ DJ (ช่อง Break DJ): เพลงพักเด็คคู่ ปรับระดับอัตโนมัติ &amp; Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/th/break_music_player.png" alt="เครื่องเล่น DJ สองเด็คสำหรับเพลงพักวง" /><span class="img-caption">Break Music: เครื่องเล่นสองเด็คสำหรับเพลงพักเบรกและสติงเกอร์</span></span>
+									<p>ช่องพักของคุณต่อตรงเข้ากับ <strong>บูธ DJ</strong> ของ Fanfare (เครื่องเล่นเพลงพัก &amp; แบ็กกิ้งแทร็กแบบเด็คคู่) คลิก <code>MP3</code> บนช่อง (หรือสลับไปที่แท็บ <code>BREAK / DJ</code> บน HUD ของแท็บเล็ต) เพื่อเปิดใช้ ทุกเทร็ก (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) จะถูกถอดรหัสลง RAM ครบทั้งไฟล์ตอนโหลด การเล่นสดบนเวทีจึงไม่แตะฮาร์ดดิสก์หรือโคเดกของคุณอีกเลย:</p>
+									<ul>
+										<li><strong>ตัวปรับระดับแบบ Broadcast อัตโนมัติ (<code>ระดับ: ON</code>) + มิเตอร์ Gain Reduction แบบสด &amp; ฟีเดอร์ <code>เกน</code>:</strong> คอลัมน์มาสเตอร์ฝั่งขวามีตัวปรับระดับเทร็กสเตอริโอโดยเฉพาะ (<code>ระดับ: ON</code> / <code>ระดับ: OFF</code>) คู่กับมิเตอร์ Gain Reduction สีส้มอมแดงแบบสดที่อยู่ด้านล่างตรง ๆ และฟีเดอร์ <code>เกน</code> เอาต์พุตมาสเตอร์ (<code>0.00</code> ถึง <code>1.50</code>) ไวนิลยุค 1970s ที่เสียงเบาจะถูกดันขึ้นอย่างนุ่มนวล ส่วนป๊อปสมัยใหม่ที่อัดทับจนแน่นก็ถูกปรามลงให้อัตโนมัติ วอลุ่มเพลงพักจึงคงที่ได้ทั้งคืนโดยไม่ต้องแตะมิกเซอร์</li>
+										<li><strong>แบงก์เพลย์ลิสต์พรีเซ็ต 6 แบงก์ (<code>1: HITS</code> ถึง <code>6: BREAK</code>):</strong> ปุ่มด่วน 6 ปุ่มเรียงกันด้านบน (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>) คลิกซ้ายที่แบงก์ใดก็โหลดและเล่นทันที คลิกขวาเพื่อกำหนดโฟลเดอร์เพลงบนดิสก์หรือเปลี่ยนชื่อแบงก์</li>
+										<li><strong>เด็คคู่ (<code>เด็ค A</code> &amp; <code>เด็ค B</code>), ตัดจุดคิว &amp; ล็อกเทมโป:</strong> ปุ่ม <code>โหลด A...</code> / <code>โหลด B...</code> เป็นอิสระต่อกัน หัวเล่นที่ลากเลื่อนได้พร้อมตัวเวลาที่ผ่านไป เวลารวม และเวลานับถอยหลัง (เช่น <code>00:46 / 03:15 (-02:28)</code>) วิเคราะห์ BPM &amp; จังหวะแรกของบาร์ในเบื้องหลังอัตโนมัติ จุดคิวแบบไม่แก้ไฟล์ต้นฉบับ <code>ตั้งจุดเข้า</code> / <code>ตั้งจุดออก</code> / <code>CLR</code> (ข้ามบทพูดยาว ๆ ต้นเพลง หรือยิงการเปลี่ยนท่อนก่อนเวลา), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (เล่น หยุดชั่วคราว หยุด) และล็อกเทมโปด้วยมือด้วย <code>ซิงก์ B</code> / <code>ซิงก์ A</code></li>
+										<li><strong>ครอสเฟดเดอร์ Equal-Power, ครอสเฟด <code>XFADE</code>, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> ลากครอสเฟดเดอร์ด้วยมือ หรือคลิก <code>&lt;&lt; เฟด A</code> / <code>เฟด B &gt;&gt;</code> เพื่อให้ไหลไปเองอย่างนุ่มนวล และคลิก <code>XFADE</code> เพื่อวนเลือกความยาวการเปลี่ยนท่อน (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>) เปิด <code>AUTO-DJ: เปิด</code> เพื่อครอสเฟดอัตโนมัติไม่มีช่วงเงียบเมื่อเทร็กใดถึงจุด Cue-Out เปิด <code>ซิงก์จังหวะ: เปิด</code> เพื่อจับเทมโปให้ตรงกันและควอนไทซ์จังหวะแรกของบาร์ในทุกการเปลี่ยนท่อน และสลับระหว่าง <code>โหมด: ไวนิล (สะอาด)</code> (รีแซมเปิลระดับสตูดิโอไม่มีสัญญาณรบกวน) กับ <code>โหมด: คีย์ล็อก</code> (ยืดเวลาแบบ WSOLA โดยคงพิทช์เดิม)</li>
+										<li><strong><code>จัดฉลาด</code>:</strong> จัดลำดับเพลย์ลิสต์ของคุณให้อัตโนมัติด้วยแบบ <em>Smooth BPM Ramp (ต่ำ &rarr; สูง หรือ สูง &rarr; ต่ำ)</em>, <em>Minimal Tempo Step (ไหลลื่นต่อเนื่อง)</em>, <em>Energy Wave (สร้าง &amp; พีค)</em> หรือตัดลิสต์ให้พอดีช่วงพักเป๊ะ <em>30, 45 หรือ 60 นาที</em></li>
+										<li><strong>ตัวดึง MP3 192k จาก YouTube (<code>ดึงจาก YouTube</code>):</strong> คนในงานแต่งขอเพลงที่คุณไม่เคยได้ยินชื่อมาก่อน ห้านาทีก่อนเขาจะเดินเข้า? คลิก <code>ดึงจาก YouTube</code> วาง URL ของ YouTube แล้ว Fanfare จะดาวน์โหลดและแปลงเป็น MP3 192 kbps ลงโฟลเดอร์ปลายทางและเพลย์ลิสต์ของคุณทันที</li>
+										<li><strong>แถบเครื่องมือเพลย์ลิสต์ &amp; ส่งออกคลัง SQLite (<code>ส่งออก</code>):</strong> ลากไฟล์/โฟลเดอร์มาวางในลิสต์ได้เลย (หรือคลิก <code>เพิ่มไฟล์...</code> / <code>ใส่โฟลเดอร์...</code>) จัดลำดับใหม่ด้วย <code>^ UP</code> / <code>V DN</code> (หรือ <code>Alt+Up</code> / <code>Alt+Down</code>, <code>ลบ</code>เพื่อถอดออก) ส่งแถวที่เลือกไป <code>ไปเด็ค A</code> หรือ <code>ไปเด็ค B</code>, <code>เซฟ...</code> / <code>โหลด...</code> เพลย์ลิสต์ และคลิก <code>ส่งออก</code> เพื่อสำรองหรือส่งออกฐานข้อมูลเทร็ก/BPM/จุดคิวถาวร SQLite ของคุณเป็น <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (มีจุดคิว)</strong> หรือ <strong>สแนปช็อต SQLite <code>.db</code></strong> (พร้อมนำเข้าข้อมูลเมตาจาก CSV ด้วย)</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>รอดช่วงพัก 20 นาทีโดยไม่มีแจ้งเตือนจากมือถือหรือวอลุ่มกระโดด:</strong> ถ้าคุณต่อมือถือเข้ามิกเซอร์เพื่อเล่นเพลงพัก มีสี่อย่างที่จะเกิดขึ้นแน่นอน: เสียงติ๊กข้อความระเบิดผ่าน PA ที่ 110 dB, โฆษณา YouTube ขายเครื่องตัดหญ้าโผล่ต่อจากเพลงช้าพอดี, เทร็กเบา ๆ ของ Fleetwood Mac จมปลักอยู่ใต้เสียงอึกทึกของบาร์ก่อนที่รีมิกซ์ EDM สมัยใหม่จะดึงคิ้วทุกคนขึ้นพร้อมกัน, หรือคุณเดินไปที่บาร์แล้วบลูทูธหลุดพอดี ด้วยช่อง Break DJ เพลย์ลิสต์ของคุณวิ่งอยู่ใน Fanfare จาก RAM โดย <code>ระดับ: ON</code> คุมทุกเพลงไว้ที่วอลุ่มอาหารค่ำหรือปาร์ตี้ที่นิ่งเสมอ ส่งออกไปทาง FOH (และมิวต์ใน IEM ของคุณถ้าอยากได้ความเงียบสงบ) ขณะที่คุณข้ามเทร็กหรือลากวอลุ่มจากแท็บเล็ตอีกฟากของห้องได้เลย
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. ตัวสร้างเพลง</h3>
+									<p>คลิก <strong><code>Build Song</code></strong> บนแถบหัวด้านบน (หรือเลือก <code>File &rarr; สร้างเพลงจากช่อง...</code> หรือคลิก <em>Build Song from Strips</em> บนหน้าต้อนรับตอนเปิดโปรแกรม) เพื่อเปิดหน้า <strong>ตัวสร้างเพลง</strong> มันจะสแกนโฟลเดอร์พรีเซ็ต <code>.orstrip</code> ที่คุณบันทึกไว้ แล้วแสดงเป็นเช็คลิสต์:</p>
+									<ol>
+										<li>ติ๊กช่องหน้าช่องสัญญาณที่คุณต้องการในเพลงใหม่ (ได้สูงสุด 24 ช่อง)</li>
+										<li>ตั้งเลข <code>CC:</code> วอลุ่มเริ่มต้นของแต่ละช่องที่ติ๊กไว้ (ค่าเริ่มต้นคือ CC 7)</li>
+										<li>พิมพ์ <strong>ชื่อเพลง</strong> (เช่น <code>Superstition</code> หรือ <code>Rosanna</code>)</li>
+										<li>ถ้าต้องการ ติ๊ก <strong>กำหนดช่อง MIDI เรียงกันล่วงหน้า</strong> (จัด Ch 1, Ch 2, Ch 3... ให้แต่ละช่อง) และ/หรือ <strong>โหลดเริ่มใหม่</strong></li>
+										<li>คลิก <strong><code>สร้างและโหลดเพลง</code></strong> Fanfare จะเขียนไฟล์เพลง <code>.json</code> ใหม่ลงคลังเพลงของคุณ แล้วโหลดขึ้นมิกเซอร์ทันที โดยทุกช่องถูกเตรียมเป็นมิวต์อย่างปลอดภัย เพื่อไม่มีอะไรดังสนั่นโดยไม่หวัง</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>สั่งเปลี่ยนเซ็ตกลางซาวน์เช็คใน 30 วินาที:</strong> หัวหน้าวงสั่งด่วนตอนซาวน์เช็ค: "คืนนี้เล่นเพลงของ Stevie Wonder นะ" แทนที่จะลากปลั๊กอินทีละตัว คลิก <code>BUILD SONG</code> ติ๊ก <code>Clavinet Wah</code>, <code>Moog Bass</code> และ <code>Rhodes Mk1</code> ตั้งชื่อว่า <code>Stevie Clav</code> แล้วกด <code>สร้างและโหลดเพลง</code> ส่วนการจะเล่นแบบ Stevie ได้ขึ้นมาจริง ๆ นั้นยังไม่รองรับ แต่ได้ติดไว้ในรุ่นถัดไปแล้ว
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. รางสแนปช็อต (เรียกคืนมิกซ์ &amp; เส้นสายแบบทันทีไม่มีหน่วง)</h3>
+									<span class="image right"><img src="screenshots/th/snapshots_rail.png" alt="รางสแนปช็อตขอบขวาสุด ข้างมิเตอร์ Master FOH/IEM คลิกแทร็ก IEM และ PANIC" /><span class="img-caption">Snapshots Rail: เรียกคืนมิกซ์ mute/solo และการกำหนดเส้นทางทันทีในแตะเดียว</span></span>
+									<p>ตรึงไว้ตาม <strong>ขอบขวาสุด</strong> ของคอนโซล คือ <strong>รางสแนปช็อต</strong> แบบอยู่กับที่และยุบได้ (<code>สแนป</code> กว้าง 84&nbsp;px หรือยุบเป็นแท็บ 22&nbsp;px ด้วย <code>&gt;</code> / <code>&lt;</code>) มันแยกขาดจากแถบเซ็ตลิสต์ด้านบนที่อยู่ถาวรโดยสิ้นเชิง สแนปช็อตให้คุณโหลด VST ทั้งหมดครั้งเดียวตอนต้นเซ็ต แล้วสลับเสียงกลางเพลงได้ทันที โดยไม่ต้องรีโหลดปลั๊กอินหรือซำเปิลอีกเลย:</p>
+									<ul>
+										<li>สถานะมิวต์/ยกเลิกมิวต์ของช่องสัญญาณ (และสถานะยุบอัตโนมัติเมื่อ <code>STAGE COMPACT</code> เปิดอยู่)</li>
+										<li>ระดับฟีเดอร์ FOH &amp; IEM ของช่องสัญญาณ เส้นสายบัส ออฟเซ็ต <code>IEM ทริม</code> รายช่อง และ Aux send</li>
+										<li>สปลิตช่วงโน้ต การตั้งค่าทรานสโพส การมอบหมาย CC รายช่อง (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) และการบังคับช่อง MIDI</li>
+										<li>การตั้งค่า DSP ของช่องสัญญาณ (EQ, เกต, คอมเพรสเซอร์, ดีเลย์สเตอริโอ/ปิงปอง/เทป, รีเวิร์บ, คอรัส, มิวเซตต์)</li>
+										<li>สถานะอาร์เปจจิเอเตอร์ ฮาร์โมไนเซอร์ และซามเพลอร์</li>
+									</ul>
+									<p><strong>สลับสดอย่างปลอดภัย (ไม่มีเขียนทับโดยบังเอิญ โน้ตค้างดังต่อเนื่อง):</strong> คลิก <strong><code>+</code></strong> ด้านล่างของราง เพื่อจับแร็็กปัจจุบันของคุณเป็นสแนปช็อตใหม่พร้อมเลือกสีได้ และคลิก <strong><code>UPD</code></strong> (หรือคลิกขวาที่ไทล์ &rarr; <em>อัปเดตจากปัจจุบัน</em>) เมื่อคุณตั้งใจจะเขียนทับสแนปช็อตเท่านั้น - การดันฟีเดอร์เล่น ๆ กลางงานไม่เปลี่ยนสแนปช็อตที่บันทึกไว้เมื่อคุณสลับออกไป เมื่อสลับระหว่างสแนปช็อตที่เปลี่ยนแค่มิวต์ ระดับ หรือ DSP Fanfare จะข้าม MIDI panic ทั้งระบบ เสียงคอร์ดค้างและหางซัสเทนจึงดังต่อเนื่องลื่น ๆ (MIDI panic จะยิงก็ต่อเมื่อช่วงคีย์ ทรานสโพส หรือช่อง MIDI ของช่องสัญญาณเปลี่ยนเท่านั้น) คลิกขวาที่ไทล์สแนปช็อตใดก็ได้เพื่อ <strong>อัปเดตจากปัจจุบัน</strong>, <strong>เปลี่ยนชื่อ</strong> (ป้ายเวทีกระชับ ~8 ตัวอักษร), เลือก <strong>สี</strong> (9 สีเวที), <strong>กำหนดทริก MIDI (เลิร์น)...</strong> หรือ <strong>ลบ</strong> ปุ่ม <strong><code>1</code>&ndash;<code>9</code></strong> บนโน้ตบุ๊กเรียกสแนปช็อต 1&ndash;9 ได้ตรงไปตรงมา</p>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>เปียโนท่อนร้อง &rarr; บราสซินธ์ท่อนฮุด &rarr; โซโล่ท่อนบริดจ์:</strong> อย่าโหลดสองเพลงแยกกันสำหรับท่อนร้องกับท่อนฮุดของเพลงเดียวกันเด็ดขาด วางเปียโนของคุณไว้ช่องที่ 2 บราสซินธ์ไว้ช่องที่ 3 และมินิมู๊กลีดไว้ช่องที่ 4 ภายใน <em>เพลงเดียว</em> ใน <strong>ซีน 1 ("VERSE")</strong> ยกเลิกมิวต์ช่องที่ 2 (เปียโน) และมิวต์ช่องที่ 3 &amp; 4 คลิก <code>+ SCENE</code> เปลี่ยนชื่อเป็น <strong>"CHORUS"</strong> แล้วยกเลิกมิวต์ช่องที่ 3 (บราส) คลิก <code>+ SCENE</code> เปลี่ยนชื่อเป็น <strong>"SOLO"</strong> แล้วยกเลิกมิวต์ช่องที่ 4 (Moog) เพราะปลั๊กอินทั้งสามตัวนั่งรออยู่ใน RAM ของเพลงเดียวกันแล้ว การสลับระหว่างท่อนร้อง ท่อนฮุด และโซโล่จึงใช้เวลา <strong>0.0 มิลลิวินาที</strong> และไม่มีวันตัดหางรีเวิร์บที่ยังค้างอยู่
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. เซ็ตลิสต์ ทางลัดเพลง &amp; การพรีโหลด</h3>
+									<p>แถวเพลงด้านบนและแถบข้าง <strong>เซ็ตลิสต์</strong> แสดงลำดับการเล่นเดียวกัน เพิ่มเพลงด้วย <code>+ เพลง</code> ลากเพลงเข้าไปในแถบข้าง แล้วจัดลำดับใหม่ที่นั่น คลิกเพลงในแถวด้านบนเพื่อกระโดดไปยังรอบนั้น ๆ ของเซ็ต</p>
+									<ul>
+									 <li><strong>ถัดไป:</strong> ลูกศร ปุ่ม Spacebar แคปซูลถัดไป และแท็บเล็ต ล้วนใช้รายการถัดไปตัวเดียวกัน สีเขียวคือเพลงพร้อมเล่นแล้ว เพลงที่หาไม่เจอจะยังแสดงอยู่เพื่อให้คุณเลือกรายการอื่นแทนได้ เมื่อถึงจบเซ็ต ถัดไปจะหยุดเอง</li>
+									 <li><strong>ทางลัดเพลง:</strong> ไทล์ตัวเลขสิบช่องคือเพลงเข้าถึงตรงสำหรับคำขอและเพลงประจำวง พวกมันเก็บการผูกของตัวเองไว้ ขณะที่เซ็ตลิสต์ตามลำดับการเล่น คุณนำเข้าคิวแมปเก่ามาเป็นเซ็ตลิสต์ได้จากไดอะล็อกเปิดของเซ็ตลิสต์</li>
+									 <li><strong>บันทึกและเปิดซ้ำ:</strong> บันทึกเซ็ตลิสต์เพื่อใช้ลำดับนี้ซ้ำ Fanfare จะจำเซ็ตลิสต์ที่ใช้งานอยู่และตำแหน่งที่คุณเล่นถึงแยกจากกันเมื่อคุณเปิดใหม่</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. แถบริบบินแนวตั้ง (เพลง ช่องสัญญาณ เซ็ตลิสต์ คิว &amp; มอนิเตอร์ MIDI)</h3>
+									<p>ตามขอบซ้ายของคอนโซล <strong>ริบบินแนวตั้ง</strong> จะสลับลิ้นชักแถบข้างไปมาระหว่างเครื่องมือเวทีที่โฟกัส 5 อย่าง (คลิกไอคอนที่ใช้งานอยู่ซ้ำ หรือคลิกปุ่มรางด้านล่างเพื่อยุบลิ้นชัก):</p>
+									<ul>
+										<li><strong><code>เพลง</code> (+ <code>Sets</code>):</strong> เรียกดู ค้นหา ติดรายการโปรด และจัดระเบียบเพลง ดับเบิลคลิกเพลงเพื่อเปิดโดยไม่แตะลำดับเซ็ตลิสต์</li>
+										<li><strong><code>ช่อง</code>:</strong> เรียกดูชิ้นส่วน <code>.orstrip</code> ของคุณ ลากช่องสัญญาณจากแท็บนี้ไปวางบนช่องไหนก็ได้ใน 24 ช่องของมิกเซอร์เพื่อโหลดทันที</li>
+										<li><strong><code>เซ็ตลิสต์</code>:</strong> จัดลำดับโชว์คืนนี้ใหม่ เพิ่มเพลงปัจจุบัน ถอดเพลงออก หรือไล่เซ็ตลิสต์ทีละเพลงพร้อมพรีโหลดเบื้องหลังอัตโนมัติ</li>
+										<li><strong>ทางลัดเพลง:</strong> ไทล์เพลงเข้าถึงตรงสิบช่อง พร้อมบันทึกและโหลดคิวแมปของทางลัด</li>
+										<li><strong><code>MIDI มอนิเตอร์</code>:</strong> ฟีดขาเข้า MIDI ไหลสด ๆ อยู่ข้างแร็็กพอดี ให้คุณตรวจยืนยันได้ชัดเจนว่าคอนโทรลเลอร์หรือเพดัลเท้าของคุณกำลังส่งช่องไหน โน้ตไหน หรือเลข CC ตัวไหน โดยไม่ต้องเปิดหน้าต่างโมดัล</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. สมุดโน้ต Gig &amp; ป้ายคอร์ดเวที</h3>
+									<p>คลิก <strong><code>NOTEPAD</code></strong> บนแถบด้านบน (หรือกด <code>Ctrl+N</code>) เพื่อเปิด <strong>สมุดโน้ต Gig</strong> โน้ตถูกบันทึกลงในไฟล์ <code>.json</code> ของเพลงปัจจุบันโดยตรง และซิงก์สดผ่าน WebSocket ไปยัง Stage HUD บนแท็บเล็ตของคุณ:</p>
+									<ul>
+										<li><strong>หลายแท็บต่อเพลง:</strong> สร้างแท็บสำหรับ <code>คอร์ด</code>, <code>เนื้อ</code> หรือ <code>Patch Cues</code> ด้วยปุ่ม <code>+ แท็บ</code> และ <code>TABS</code></li>
+										<li><strong><code>LIVE LOCKED</code> กับโหมดแก้ไข:</strong> เมื่อ <code>LIVE LOCKED</code> ทำงานอยู่ สมุดโน้ตจะวาดคอร์ดชาร์ตของคุณเป็นมุมมองเวทีคอนทราสต์สูง และกันพิมพ์โดนบังเอิญ คลิก <code>LIVE LOCKED</code> เพื่อปลดล็อกตัวแก้ไขและแถบเครื่องมือจัดรูปแบบ</li>
+										<li><strong>ป้ายคอร์ดอัตโนมัติ &amp; แท็กสี:</strong> ครอบคอร์ดใดก็ได้ด้วยวงเล็บเหลี่ยมอย่าง <code>[C#m7]</code>, <code>[F#7alt]</code> หรือ <code>[G/B]</code> แล้ว Fanfare จะวาดมันเป็น <strong>ป้ายคอร์ด</strong>สีน้ำเงินเรืองแสงรูปเม็ดยา ใช้ปุ่มสีหรือแท็กอย่าง <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code> หรือ <code>**Bold**</code></li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>จำมอดูเลชั่นท่อนบริดจ์ที่แสดงปีละสองครั้ง:</strong> คุณเล่นเพลงนี้ได้ 95% ของมันจากความจำ ยกเว้นท่อนบริดจ์ 5 บาร์ก่อนโซโล่กีตาร์ที่มอดูเลตขึ้น 3 เซมิโทน (minor third) และข้อเท็จจริงที่ว่านักร้องมักข้ามเวิร์สที่สามในงานแต่งเสมอ ใส่ <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> และ <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> ไว้ในสมุดโน้ต Gig ทุกครั้งที่เพลงนี้ถูกโหลด คอร์ดชาร์ตของคุณจะโผล่มาเองทั้งบนโน้ตบุ๊กและบนแท็บเล็ต iPad/Android ที่วางอยู่บนขาตั้งตัวโน้ต
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Stage HUD บนแท็บเล็ต &amp; ฮอตสปอต Wi-Fi แบบ SoftAP</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="HUD เวทีบนแท็บเล็ตของ Fanfare ทำงานผ่าน Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: ดูทั้งเซตลิสต์ได้ในพริบตาผ่าน Stage Wi-Fi</span></span>
+									<p>เปิด <strong><code>ทูลส์ &rarr; รีโมตแท็บเล็ต...</code></strong> (หรือคลิกไอคอน <strong>Wi-Fi</strong> บนริบบินแนวตั้งด้านซ้าย) เพื่อเรียก <strong>ตัวควบคุมรีโมตเวที &amp; ฮอตสปอต Wi-Fi</strong> Fanfare ฝังเซิร์ฟเวอร์ HTTP + WebSocket ความเร็วสูงบนพอร์ต <code>8080</code> ที่เปลี่ยน iPad, แท็บเล็ต Android หรือมือถือเครื่องไหนก็ได้ให้เป็นผู้ช่วยเวทีหน้าจอสัมผัสโดยไม่ต้องติดตั้งอะไรเลย:</p>
+									<ul>
+										<li><strong>คอลัมน์ซ้าย (Wi-Fi เวทีแบบ SoftAP):</strong> อย่าไว้ใจเราเตอร์ "Free_Bar_WiFi" ของที่จัดงาน ที่มีแขก 200 คนกำลังสตรีมกีฬากันอยู่ คลิก <code>เริ่มฮอตสปอตเวที</code> เพื่อกระจาย Wi-Fi ส่วนตัวต่อตรงจากการ์ด Wi-Fi ของโน้ตบุ๊กคุณเลย จากนั้นสแกน QR โค้ดด้านบนด้วยกล้องของแท็บเล็ตเพื่อเข้าร่วม</li>
+										<li><strong>คอลัมน์ขวา (ผู้ช่วยเวทีบนแท็บเล็ต):</strong> สแกน QR โค้ดด้านล่าง (หรือเปิด URL <code>http://...</code> ที่แสดงอยู่) เพื่อเรียก Stage HUD 5 แท็บในเบราว์เซอร์ของแท็บเล็ต:
+											<ol>
+												<li><strong>STAGE HUD:</strong> ปุ่มเพลงก่อนหน้า/ถัดไปแบบยักษ์ แถบเซ็ตลิสต์พร้อมไอคอนพรีโหลดสีเขียว รายชื่อเครื่องดนตรีที่เปิดใช้อยู่ <strong>แผนที่โซนภาพคีย์ 88 คีย์</strong> พรีวิวคอร์ดชาร์ตด่วน และมิเตอร์ VU LED สเตอริโอแบบแบ่งส่วน FOH/IEM แบบสด</li>
+												<li><strong>SONGS:</strong> กริดสัมผัสจัดสีของคลังเพลงทั้งหมดของคุณ กรองตามแท็กได้ทันที (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>รายการโปรด</code>)</li>
+												<li><strong>GIG NOTEPAD:</strong> ชาร์ตคอร์ด &amp; ตัวดู/แก้เนื้อเพลงเต็มจอแบบสด ซิงก์สองทางผ่าน WebSocket กลับไปที่สมุดโน้ตบนเดสก์ท็อปทันที</li>
+												<li><strong>TOUCH MIXER:</strong> ฟีเดอร์ FOH มัลติทัช ฟีเดอร์ทริม IEM รายช่อง (<code>0.00x</code> ถึง <code>2.00x</code> สัมพัทธ์กับ FOH, <code>1.00x</code> คือยูนิตี้) ปุ่มมิวต์ และฟีเดอร์มาสเตอร์</li>
+												<li><strong>BREAK / DJ:</strong> รีโมตควบคุมเครื่องเล่นเด็คคู่ของช่อง Break DJ รวมถึงตัวดึง MP3 จาก YouTube</li>
+											</ol>
+										</li>
+										<li><strong>คอนโทรลที่ผ่านสมรภูมิเวที:</strong> หัว HUD ของแท็บเล็ตมีสวิตช์สลับธีม <strong><code>สว่าง</code> / <code>DARK</code></strong> แบบแตะเดียว ทำมาสำหรับลานเทศกาลกลางแจ้งแดดจ้า มีค่าหน่วง WebSocket <strong><code>WS: ms</code></strong> แบบสดเพื่อให้คุณรู้เสมอว่าลิงก์ยังแข็งแรง และปุ่ม <strong><code>PANIC &middot; HOLD</code></strong> แบบกันพลาด ที่ต้องกดค้างอย่างตั้งใจ 0.7 วินาที นิ้วโผล่มาสไลด์เฉียด ๆ ก็เลยไม่มีทางปิดคอร์ดที่ค้างอยู่กลางเพลงช้า</li>
+										<li><strong>ทิป USB Tethering:</strong> อยากได้ความน่าเชื่อถือแบบมีสาย ไม่มีสัญญาณรบกวน โดยไม่ใช้ Wi-Fi? เสียบสาย USB จากแท็บเล็ตเข้าโน้ตบุ๊ก แล้วเปิด <em>USB Tethering</em> บนแท็บเล็ต</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="ทัชมิกเซอร์มือถือของ Fanfare พร้อมฟีเดอร์ FOH และ IEM แบบคู่" /><span class="img-caption">Touch Mixer: คุมเฟเดอร์ มิวต์ และสแนปช็อตจากมือถือหรือแท็บเล็ต</span></span>
+
+									<blockquote>
+										<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+										<strong>ปิดฝาโน้ตบุ๊กบนเวที:</strong> ไม่มีใครดูเท่ด้วยการจ้องสเปรดชีตเรืองแสงบนขาตั้งโน้ตบุ๊กกลางงานฟังก์หรอก เก็บโน้ตบุ๊กไว้ในกระเป๋าแร็็กข้างเวทีอย่างปลอดภัย ติดเวลโครแท็บเล็ต 10 นิ้วไว้ที่ขอบวางตัวโน้ตของคีย์บอร์ดตัวบน แล้วคุมทั้งคืน (เปลี่ยนเพลง คอร์ดชาร์ต ลากฟีเดอร์ และเพลงพัก) จาก HUD หน้าจอสัมผัสเพียงเครื่องเดียว
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+									<div class="container">
+										<h3>20. การตั้งค่า ธีม ประวัติเวอร์ชัน &amp; การทดสอบความเครียด</h3>
+										<p>เปิด <strong><code>ทูลส์ &rarr; ตั้งค่า...</code></strong> (หรือ <code>วิว</code> / <code>ริก</code> บนแถบเมนู หรือคลิก <strong>ไอคอนเกียร์</strong> ด้านล่างของแถบข้างซ้าย) เพื่อตั้งค่า Fanfare:</p>
+										<ul>
+											<li><strong><code>สเกล UI</code>, <code>ขนาดอักษร</code> &amp; <code>สีอักษร</code>:</strong> ออกแบบมาสำหรับจอ 32&Prime;/4K ใหญ่ ๆ และแสงบนเวทีแบบตัดกันสูง ปรับสเกลทั้งหน้าจอได้จาก <code>100%</code> ถึง <code>150%</code> เพิ่มความอ่านง่ายของตัวอักษรด้วย <strong>ขนาดอักษร</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) และเลือกชุดสีตัวอักษรแบบตัดกันสูงจาก <strong>สีอักษร</strong> หรือหยิบสีใดก็ได้ที่ต้องการผ่านตัวเลือกสี <code>...</code></li>
+											<li><strong><code>ธีม</code> (<code>วิว &rarr; ธีม</code>):</strong> สลับพาเลตต์ที่จูนมาเพื่อเวทีได้ทันที 7 แบบ: พื้นที่ทำงานสตูดิโอแบบแบน 5 แบบ - <strong><code>Studio</code> (ค่าเริ่มต้น)</strong> (ถ่านสีสงบ + อำพันอบอุ่น), <strong><code>Studio Scarlett</code></strong> (ดำสนิทสไตล์เอดิเตอร์ซินธ์ + แดงเลือดหมู), <strong><code>Studio Sapphire</code></strong> (สลาตยามค่ำ + ฟ้าน้ำแข็ง), <strong><code>Studio Jade</code></strong> (กราไฟต์ป่าดิบ + มินต์ฟอสเฟอร์) และ <strong><code>Studio Daylight</code></strong> (กระดาษสตูดิโอสว่างแบบแบน) - บวกลุคฮาร์ดแวร์คลาสสิก <strong><code>Front Panel Dark</code></strong> และ <strong><code>Front Panel Bright</code></strong> สำหรับตะวันฉานกลางแจ้ง</li>
+											<li><strong><code>ประวัติเวอร์ชัน</code> (คลิกขวาที่เพลง เซ็ต หรือช่องสัญญาณใดก็ได้ในคลัง):</strong> ทุกครั้งที่กดบันทึก Fanfare จะเก็บสแนปช็อตประทับเวลาแบบหมุนเวียนไว้ใน <code>%APPDATA%\Fanfare\history\</code> (บวกไฟล์สำรอง <code>.bak</code>) คลิกขวาที่รายการใดก็ได้ในแถบข้างคลัง แล้วเลือก <strong><code>ประวัติเวอร์ชัน...</code></strong> เพื่อดูประทับเวลากับขนาดไฟล์ และกู้คืนเวอร์ชันก่อนหน้าได้ในคลิกเดียว</li>
+											<li><strong><code>ตั้งค่าเสียงและ MIDI</code>:</strong> เลือกไดรเวอร์ ASIO ช่องเสียงเข้า/ออกที่ใช้งาน อัตราซำเปิล (44.1 / 48 kHz) และขนาดบัฟเฟอร์ พร้อมเปิด/ปิดอุปกรณ์เข้า MIDI</li>
+											<li><strong><code>ปรับเอนจินและ CPU</code>:</strong> เปิดหน้าตั้งค่าการกำหนดคอร์ CPU แบบไฮบริด และโล่กันอินเทอร์รัปต์ฮาร์ดแวร์ (ดูบทที่ 21)</li>
+											<li><strong><code>จัดการปลั๊กอิน</code> (<code>ริก &rarr; จัดปลั๊กอิน...</code>):</strong> เพิ่ม/ลบโฟลเดอร์สแกน VST3 &amp; LV2 แบบกำหนดเอง เปิดใช้หรือปิดใช้ปลั๊กอินที่สแกนเจอ เพื่อซ่อนปลั๊กอินที่ไม่ต้องการไว้จากตัวเลือก กรองตาม <code>ทุก / เปิดใช้ / ปิดใช้</code> และสั่ง <code>สแกนใหม่</code> ในพื้นหลังได้</li>
+											<li><strong><code>สแกนปลั๊กอิน</code>:</strong> สแกนไดเรกทอรี VST3 / LV2 (และ AU บน macOS) เริ่มต้นและโฟลเดอร์ที่กำหนดเอง เพื่อหาปลั๊กอินที่เพิ่งติดตั้ง</li>
+											<li><strong><code>เส้นทางบัส</code>:</strong> เลือกว่าเอาต์พุตสเตอริโอคู่ไหนบนอินเทอร์เฟซเสียงจะรับ <strong>บัสหลัก FOH</strong> (เอาต์พุต <code>1+2</code>, <code>3+4</code>, <code>5+6</code> หรือ <code>7+8</code>) คู่ไหนรับ <strong>บัสหลัก IEM</strong> และตั้งช่อง MIDI เริ่มต้นของทั้งระบบ (<code>Omni</code> หรือ <code>Ch 1..16</code>)</li>
+											<li><strong><code>IEM CLICK TRACK</code> (ปุ่ม <code>คลิก</code> บนแถบบน อัปเดตใน):</strong> เมโทรนอมสังเคราะห์แบบ lock-free ไม่กินทรัพยากรเพิ่ม พร้อมนับเข้า 1 บาร์ / 2 บาร์ ที่มิกซ์ลง <strong>บัส IEM</strong> อย่างเคร่งครัด (ไม่เคยหลุดไปที่ FOH) ปรับ BPM ได้ (30&ndash;260) จำนวนจังหวะต่อบาร์ ระดับเสียง และโหมด (<code>ต่อเนื่อง</code>, <code>นับเข้า 1 บาร์</code>, <code>นับเข้า 2 บาร์</code>) ตั้งแต่ เทมโปและอัตราจังหวะของคลิกจะถูกบันทึกแยกตามเพลง และแสดงให้เห็นตรงหน้าจอหลักเลย</li>
+											<li><strong><code>เปิดเพลงล่าสุดตอนเริ่ม</code>:</strong> สวิตช์ในหน้าการตั้งค่า (เปิดอยู่โดยค่าเริ่มต้น) กำหนดว่า Fanfare จะโหลดเพลงล่าสุดให้อัตโนมัติตอนเปิดโปรแกรม หรือเริ่มด้วยริกเปล่า</li>
+											<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> ลิมิเตอร์กันเสียงพังแบบสเตอริโอลิงก์ ไร้เลเทนซี บนทั้งบัส FOH (<code>-0.3 dBFS</code>) และ IEM (<code>-0.5 dBFS</code>) พร้อมมิวต์ค้างแบบ NaN/Inf 64 ซำเปิล เพื่อปกป้องหูกับลำโพง PA จากปลั๊กอินที่ป่วนปี๋</li>
+											<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> การเรียกซีนที่มิวต์หรือทรานสโพสช่องสัญญาณ จะปล่อยให้โน้ตที่ยังกดค้างและหางซัสเทนดังออกมาอย่างเป็นธรรมชาติ ไม่ตัดเสียงอย่างกระชาก ส่วน <strong>ซัสเทนร่วม (CC64)</strong> รายช่อง ให้เพดัลซัสเทนหนึ่งตัวถือโน้ตข้ามคีย์บอร์ดหลายตัวได้</li>
+											<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>ริก &rarr; Backup Keyboard Map...</code>):</strong> แผนที่รับ MIDI ระดับทั้งระบบ ทำงานก่อนที่เพลง สปลิต หรือการเลิร์น CC ใด ๆ จะเห็น MIDI ที่เข้ามา เสียบคีย์บอร์ดเช่าหรือคีย์บอร์ดสำรองบนเวที แล้วบังคับช่อง MIDI ทรานสโพสเซมิโทนทั้งระบบ (&plusmn;24) กลับขั้วเพดัลซัสเทน หรือรีแมป CC จุดเดียว (เช่น CC&nbsp;4 &rarr; CC&nbsp;11) โดยไม่ต้องแก้ไฟล์เพลง <code>.json</code> ที่บันทึกไว้สักบรรทัด</li>
+											<li><strong><code>รีเซ็ต</code> (แถบสถานะด้านล่าง &amp; การตั้งค่า):</strong> ปิดไดรเวอร์ ASIO/WASAPI อย่างสะอาด (มีเวลาพักให้ปลายทาง USB นิ่ง 80&nbsp;ms) เปิดกลับมาใหม่ และรีเฟรชพอร์ต USB MIDI ได้ในราว 1 วินาที โดยไม่ต้องถอดสาย</li>
+											<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> ตั้งโฟลเดอร์คลังเสียง SF2/SFZ แบบกำหนดเอง ดาวน์โหลดแพ็กเริ่มต้น 2-Pack ที่คัดสรรไว้ในพื้นหลังพร้อมแถบความคืบหน้าแบบสด ๆ หรือนำเข้าแบงก์ SoundFont จากเครื่องให้ Quadra</li>
+											<li><strong><code>เริ่มทดสอบความเครียด</code>:</strong> ทรมานริกของคุณด้วยการสลับซีนรัว ๆ และโหลด DSP จำลองหนัก ๆ เพื่อให้คุณเช็กขนาดบัฟเฟอร์ที่บ้านได้ แทนที่จะไปรู้ตัวตอนโซโล่กีตาร์คืนวันเสาร์</li>
+																				<li><strong><code>ภาษา / 22 ภาษาในตัว</code> (แถบด้านบนและเปิดครั้งแรก):</strong> ภาษาอังกฤษบวก <strong>22 ภาษา UI</strong> สลับได้ทันทีไม่ต้องรีสตาร์ท พร้อม <strong>คู่มือ HTML แปลแล้ว 16 ภาษา</strong> (<code>manual-&lt;lang&gt;.html</code>)</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Help &rarr; Stage Genie...</code>):</strong> ผู้ช่วยตอบคำถามจากคู่มือรองรับทั้ง 22 ภาษาและลิงก์ไปยังคู่มือภาษาที่ตรงกันอัตโนมัติ (<code>help.html</code>)</li>
+									</ul>
+									</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+									<div class="container">
+										<h3>20b. เซ็ตอัพเวที &amp; ชื่อแฝงฮาร์ดแวร์</h3>
+										<p>เปิด <strong><code>ริก &rarr; เซ็ตอัพเวที...</code></strong> เพื่อแยกเพลงและช่องสัญญาณของคุณออกจากพอร์ต USB กับอินเทอร์เฟซเสียงตัวใดตัวหนึ่งเป็น ๆ กัน แทนที่จะผูกเพลงตายตัวกับพอร์ต OS ดิบ ๆ อย่าง <code>2- Yamaha CK88-1</code> ให้ผูกช่องสัญญาณของคุณไว้กับ <strong>บทบาทฮาร์ดแวร์</strong> แบบลอจิคัล (อย่าง <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> หรือ <code>Foot Pedal</code>) แล้วค่อยแมปบทบาทเหล่านั้นเข้ากับเครื่องจริงที่เสียบอยู่คืนนั้น (หรือสลับด่วนได้ทาง <strong><code>Rig &rarr; Switch stage setup</code></strong>)</p>
+										<ul>
+											<li><strong>รองรับริกหลายเครื่อง (อินพุต MIDI สูงสุด 31 ช่อง):</strong> ใช้คีย์บอร์ดหลายตัว พื้นผิวควบคุม USB/บลูทูธ (มีเทมเพลตในตัวสำหรับ <strong>M-VAVE SMK-25</strong> และ <strong>M-VAVE SMC-Mixer</strong> เทียบกับคอนโทรลเลอร์อื่นอีก 76 ตัว) และเพดัลเอ็กซ์เพรสชันพร้อมกันได้ทั้งหมด</li>
+											<li><strong><code>เลิร์น</code> แตะเดียว &amp; มอนิเตอร์ MIDI สด:</strong> เปิดเซ็ตอัพเวทีตอนซาวน์เช็ก คลิก <code>เลิร์น</code> ที่บทบาทใดก็ได้ แล้วแตะคีย์หรือปุ่มหมุนเพียงจุดเดียวบนฮาร์ดแวร์จริง แถบมอนิเตอร์ MIDI สดจะยืนยันอีเวนต์ที่เข้ามา พร้อมขึ้นไฟที่แถวบทบาทที่ตรงกันทันที</li>
+											<li><strong>การปรับแต่งอินพุตรายอุปกรณ์:</strong> แก้ฮาร์ดแวร์ที่ไม่ตรงกันให้เป็นเอกภาพทั้งระบบ โดยไม่ต้องแตะเพลงสักเพลง: ใส่ <strong>ทรานสโพส</strong> รายอุปกรณ์ (ติดตาม NoteOff แบบกันโน้ตค้าง), <strong>ตัวกรอง / รีแมปช่อง MIDI</strong>, <strong>เคอร์ฟเวโลซิตี</strong> และ <strong>กลับขั้วเพดัลซัสเทน</strong> (ช่วยชีวิตสุด ๆ เวลาเพดัลซัสเทนที่เช่ามาทำงานกลับด้าน)</li>
+											<li><strong>จับค่าอินเทอร์เฟซเสียง &amp; เส้นทาง FOH/IEM:</strong> แต่ละเซ็ตอัพเวทีสแนปช็อต <strong>ไดรเวอร์ ASIO</strong> อัตราซำเปิล ขนาดบัฟเฟอร์ และ <strong>คู่ช่องเอาต์พุต FOH / IEM</strong> ของคุณได้ ให้สลับจากเดสก์ที่บ้าน (อย่างออนบอร์ด CK88) ไปเป็นอินเทอร์เฟซแร็ค (อย่าง Behringer UMC1820) ได้ในคลิกเดียว</li>
+											<li><strong>โน้ต คำอธิบาย &amp; ทางกลับฉุกเฉิน:</strong> ใส่โน้ตเซ็ตอัพ (สาย ช่อง DI ผังเวที) และเลือกการ์ดริกภาพได้ 5 แบบ ถ้าบทบาทที่แมปไว้ยังไม่ได้ผูกกับเครื่องจริงในงานนั้น ๆ Fanfare จะสำรองอย่างปลอดภัยด้วยการรับอินพุต MIDI เข้าทั้งหมด พร้อมติดป้ายเตือนไว้ที่ช่องสัญญาณ เพื่อไม่ให้คุณเงียบสนิทหายบนเวที</li>
+										</ul>
+									</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+									<div class="container">
+										<h3>21. การเพิ่มประสิทธิภาพเอนจิน &amp; คอร์ CPU</h3>
+										<p>โน้ตบุ๊ก Windows ยุคใหม่ (โดยเฉพาะ Intel เจน 12-14 &amp; Core Ultra) มีนิสัยแอบแซบเสียงสด ทั้งที่มิเตอร์ CPU ของคุณยังชี้แค่ 12% หน้าจอ <strong>การเพิ่มประสิทธิภาพเอนจินและ CPU</strong> ของ Fanfare มีสวิตช์ภาษาคน 4 ตัว ไว้ปราบเคอร์เนล Windows:</p>
+										<ol>
+											<li><strong>การจัดสรรคอร์ CPU (<code>อัตโนมัติ: เฉพาะคอร์ประสิทธิภาพสูง</code> vs <code>ใช้ทุกคอร์</code>):</strong> บน CPU ไฮบริด (ที่มีทั้ง P-core และ E-core) จะตรึงเธรดเสียงเรียลไทม์กับเวิร์กเกอร์ DSP ไว้ที่คอร์ประสิทธิภาพสูง (P-core) อย่างเด็ดขาด ส่วนกราฟิก UI การสตรีมจากดิสก์ และการพรีโหลดเพลงในพื้นหลัง จะถูกเบี่ยงไปที่คอร์ประหยัดพลังงาน (E-core) เพื่อไม่ให้การโหลดเพลงในพื้นหลังทำเสียงคลิกเด้ง <strong>v1.7.1 ปรับอัตโนมัติสำหรับ CPU ไม่ไฮบริด &amp; โน้ตบุ๊กเล็ก:</strong> บน CPU ที่ไม่ไฮบริด (ไม่มี E-core) หรือโน้ตบุ๊ก <code>&le; 4</code> คอร์ (อย่าง i5/i7 ควอดคอร์เจน 11 บางเบา) Fanfare จะค่าเริ่มต้นเป็น <code>ใช้ทุกคอร์</code> ให้เอง (เว้นแต่คุณเคยบันทึกค่าไว้ที่หน้าปรับเอนจินและ CPU) เพื่อให้ Windows จัดคิวเธรดเสียงหนีงานพื้นหลังที่แออัดได้อย่างอิสระ ไม่ต้องตองอยู่บนคอร์ที่ตรึงไว้แต่เพียงไหน</li>
+											<li><strong>ปกป้อง CPU 0 (โล่อินเทอร์รัปต์ฮาร์ดแวร์):</strong> Windows เดินสายอินเทอร์รัปต์ฮาร์ดแวร์จากเมนบอร์ดเกือบทั้งหมด (คอนโทรลเลอร์ USB, ตัวรับ Wi-Fi, เซ็นเซอร์แบต ACPI) ไปกองที่คอร์ CPU 0 เปิด <em>ปกป้อง CPU 0</em> แล้วเธรดเสียงเรียลไทม์ของ Fanfare จะย้ายออกจากคอร์ 0 (และตั้งแต่ ยังกันไฮเปอร์เธรดคู่ของคอร์ 0 ออกจากส่วนแบ่งเวิร์กเกอร์ DSP ที่ตรึงไว้ด้วย) เพื่อไม่ให้สไปก์ Wi-Fi หรือการตรวจแบตรบกวนบัฟเฟอร์เสียงเลย</li>
+											<li><strong>ป้องกัน Windows 11 ลดสปีดซีพียู (EcoQoS):</strong> หยุดไม่ให้ Windows 11 แอบทุ่มเธรดเสียงของคุณเข้า "โหมด Efficiency" แล้วหั่นความเร็ว CPU ลงครึ่งหนึ่งยามรอระหว่างเพลง</li>
+											<li><strong>ไปป์ไลน์ประมวลผล DSP (<code>มัลติเธรดขนาน</code> vs <code>ประมวลผลเรียงเดี่ยว</code>):</strong> โหมดขนานจะกระจายช่องสัญญาณที่ทำงานอยู่ลงคอร์ P จริงหลายคอร์พร้อมกันด้วยการแบ่งงานแบบ lock-free ส่วนโหมดเรียงเดี่ยวจะประมวลผลช่องทีละตัวบนเธรดเดียว</li>
+											<li><strong>มอนิเตอร์ความร้อนเวที &amp; ทรอตลิงฟรีมแวร์ (จูนฮิสเทรีซิสสำหรับ):</strong> เฝ้าดูอุณหภูมิแพ็กเกจ CPU และการกุมคล็กของเมนบอร์ดตลอดเวลา จูนมาให้เข้ากับ Intel/AMD ยุคเทอร์โบบูสต์ โดยสไปก์เทอร์โบจากการตรวจครั้งเดียวจะถูกมองข้าม: แบนเนอร์เตือนความร้อนจะติดขึ้นก็ต่อเมื่อ<strong>ตรวจได้ &ge; <code>96&deg;C</code> ติดกัน 2 ครั้ง</strong> (หรือสไปก์ถึง &ge; <code>99&deg;C</code> ทันที) และล้างเองเมื่อกลับมาที่ &le; <code>89&deg;C</code></li>
+										</ol>
+
+										<blockquote>
+											<span class="use-case-label">กฎเวทีข้อทอง</span><br />
+											<strong>เสียบแปลงไฟบ้านทุกครั้งที่ได้:</strong> เมื่อโน้ตบุ๊ก Windows วิ่งด้วยแบตเตอรี่ ตัวควบคุมฝังของเมนบอร์ดจะหน่วงความเร็ว CPU อย่างรุนแรง และจับฮับ USB ให้เผลอหลับ ไม่ว่าคุณจะเปิดตั้งค่าซอฟต์แวร์ไว้แค่ไหน Fanfare จะเตือนคุณทันทีที่เจอว่ากำลังวิ่งด้วยแบตตอนเปิดโปรแกรม ขึ้นเวทีเมื่อไหร่ก็เสียบไฟบ้านให้สนิท!
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+									<div class="container">
+										<h3>22. ตัวตรวจทรัพยากร &amp; DSP รายช่องสัญญาณ</h3>
+										<span class="image fit"><img src="screenshots/th/active_vst_windows.png" alt="ปลั๊กอิน VST3 ที่ใช้งานอยู่และการมอนิเตอร์ประสิทธิภาพ" /><span class="img-caption">Resource Inspector: แสดงปลั๊กอินที่โหลดทั้งหมด หน้าต่าง และการใช้ CPU</span></span>
+										<p>คลิกค่า <strong><code>CPU: %</code></strong> หรือ <strong><code>RAM: MB</code></strong> บนแถบทีเมเทรียด้านบนเมื่อไหร่ก็ได้ เพื่อเปิด <strong>ตัวตรวจทรัพยากร &amp; DSP ของ Fanfare</strong> มันจะแสดงการ์ดสรุปหน่วยความจำ/CPU แบบสด 4 ใบเรียงกันด้านบน (<em>RAM ของโปรเซส (WS)</em>, <em>หน่วยความจำเสมือนที่จอง</em>, <em>โหลด DSP รวม</em> และ <em>RAM ระบบที่ว่าง</em>) พร้อมตารางรายช่องแบบสด บอกให้ชัดเจนว่าช่องสัญญาณและรีเทิร์น Aux แต่ละตัวกิน CPU DSP เรียลไทม์ไปเท่าไร</p>
+										<p>มีความแปลกหนึ่งอย่างที่ควรรู้ก่อนที่มันจะทำให้คุณตกใจ: <em>โหลด DSP รวม</em> คือผลรวมของโหลดรายช่องทั้งหมด และเพราะช่องถูกประมวลผลแบบขนาน มันเกิน 100% ได้ถูกต้องตามกฎหมาย ค่า <code>CPU</code> บนหัวแถบต่างหากที่บอกการหลุดบล็อกได้จริง</p>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>หาผู้ร้ายตัวฉุยให้เจอก่อนจังหวะแรก:</strong> มิเตอร์ CPU ของคุณพุ่งเป็น 65% แบบกึก ทั้งที่โหลดช่องไว้แค่ 8 ช่อง แทนที่จะเดามั่วว่าปลั๊กอินไหนกำลังกินซีพียูคุณทั้งตัว ให้คลิก <code>CPU:</code> ที่แถบบน คุณจะเห็นทันทีว่าช่องสัญญาณ 2 (Rhodes) กิน 1.8% CPU ช่องสัญญาณ 3 (B3) กิน 3.2% CPU และช่องสัญญาณ 6 มีซินธ์บูทีคที่เปิด "Ultra 16x Oversampling" ไว้กิน 48% CPU แบบโสดเดี่ยวลอย มิวต์ช่องสัญญาณ 6 หรือสลับโอเวอร์ซำเพลิงของมันเป็น 2x เท่านั้น CPU ก็กลับมานอนอยู่ที่ 10% เหมือนเดิม
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+									<div class="container">
+										<h3>23. Rig Doctor: วินิจฉัย &amp; ฟื้นฟูเซ็ตอัพที่ป่วย</h3>
+										<p>สักวันหนึ่งบน Windows เวนเดอร์ VST3 บุคคลที่สามจะปล่อยอัปเดตที่สำลัก blob แพตช์เก่าที่บันทึกไว้ ตัวอักษรไดรฟ์ซำเปิลเปลี่ยนไป หรือปลั๊กอินที่เพิ่งเสียบเข้ามาใหม่ค้างในตัวเริ่ม COM/QML ของมันเอง แล้วเซ็ตอัพเพลง (<code>.json</code>) ที่เมื่อเดือนก่อนยังโหลดได้ปุ๊บปิ๊บ ก็ไม่ยอมโหลดอีกเลย แทนที่จะเสียฟีเดอร์ 24 ช่อง คีย์สปลิต การแมป CC และซีนไปทั้งชุด ให้เปิด <strong>Rig Doctor</strong>:</p>
+										<ul>
+											<li><strong>วิธีเปิด Rig Doctor:</strong> คลิกขวาที่เพลงใดก็ได้ในแถบข้าง <strong><code>เพลง</code></strong> แล้วเลือก <strong><code>วินิจฉัยและซ่อม (Rig Doctor)...</code></strong> เลือก <strong><code>ทูลส์ &rarr; Rig doctor...</code></strong> (หรือ <code>ไฟล์ &rarr; วินิจฉัยและซ่อมเพลง...</code>) หรือคลิก <strong><code>Rig Doctor...</code></strong> ตรง ๆ บนทอสต์ปลั๊กอินหาย / หมดเวลา หรือกล่องเตือนโหลดเพลงไม่สำเร็จ</li>
+											<li><strong>ตรวจสถิติอัตโนมัติ เทียบ <code>.bak</code> &amp; สืบค้นล็อก:</strong> ทันทีที่เปิดเซ็ตอัพ Rig Doctor จะตรวจโครงสร้าง JSON, blob สถานะปลั๊กอิน Base64, พาธ VST3 ที่ติดตั้งบนดิสก์, ไฟล์มีเดีย WAV/IR/MP3 ภายนอก และพาธที่ถูกล็อกเซสชันไว้ ถ้ามีไฟล์ <code>&lt;song&gt;.json.bak</code> อยู่ข้าง ๆ Rig Doctor จะเทียบทุกสล็อตกับไฟล์สำรองให้อัตโนมัติ (ชี้ <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> หรือ <code>PATCH EDITED vs .bak</code>) และค้น <code>OpenRig_log.txt</code> หาสตอลล์หรือการหมดเวลาล่าสุดที่เกี่ยวกับเพลงนั้น ซึ่งมักจะระบุผู้ร้ายตัวฉุยได้ก่อนที่คุณจะทันได้รันทดสอบเสียอีก</li>
+											<li><strong>ตัวทดสอบปลั๊กอินแบบโดดเดี่ยว (<code>ทดสอบทุกปลั๊กอิน</code> / <code>ทดสอบที่เลือก</code>):</strong> สร้างอินสแตนซ์ VST3 แต่ละตัวทีละตัว โดยใช้พาธเธรดข้อความ STA เทียบเธรดเวิร์กเกอร์ MTA เหมือนตัวโหลดเพลงสดเป๊ะ ๆ ใส่สถานะแพตช์ Base64 ที่บันทึกไว้ รันเช็กเงียบ ๆ ด้วย <code>prepareToPlay</code> + <code>processBlock</code> แล้วรายงานเวลาโหลดเป็นมิลลิวินาทีเป๊ะ ๆ (<code>ผ่าน (412 ms)</code>) หรือจัดประเภทความพังให้ (<code>PATCH FAULT &rarr; Reset Patch</code> เทียบกับ <code>STALLED &rarr; Remove/Reset</code>) ติ๊ก <em>ถอดมิกเซอร์สดก่อนทดสอบ</em> ก่อนเมื่อส่องเซ็ตอัพที่กิน RAM อย่าง Kontakt หรือ Omnisphere</li>
+											<li><strong>ลงมือรายสล็อตแบบผ่าตัด (แผลเล็กสุดที่จะเป็นได้):</strong> ทุกแถวปลั๊กอินมีปุ่มลงมือที่ไม่ทำลายอะไร 4 ปุ่ม:
+												<ul>
+													<li><strong><code>KEEP</code>:</strong> ปล่อยปลั๊กอินกับแพตช์ที่บันทึกไว้ตามเดิมไว้ทั้งคู่</li>
+													<li><strong><code>OFF</code>:</strong> คงปลั๊กอินกับแพตช์ไว้ในสล็อต แต่ตั้ง <code>enabled = false</code> ไว้ให้คุณกลับมาเปิดใช้เองทีหลังได้</li>
+													<li><strong><code>รีเซ็ต</code>:</strong> คงปลั๊กอินไว้ในสล็อต แต่ล้าง blob แพตช์ Base64 ที่เสียทิ้ง ให้ VST3 บูตสะอาด ๆ กลับไปที่พรีเซ็ต Init จากโรงงาน โดยยังคงฟีเดอร์ สปลิต CC และซีนของสล็อตเอาไว้ครบ</li>
+													<li><strong><code>เอาออก</code>:</strong> ถอดเฉพาะรายการปลั๊กอินนี้ออกจากสาย โดยยังคงช่องสัญญาณ เส้นทางมิกเซอร์ คีย์เรนจ์ การผูก CC และทุกซีนไว้ครบถ้วน</li>
+												</ul>
+											</li>
+											<li><strong>เครื่องมือกู้คืนคลิกเดียว:</strong> สลับ <strong><em>บังคับโหลดเริ่มใหม่ (<code>freshBuild</code>)</em></strong> สำหรับเพลงหนัก ๆ ที่ชอบถอดของเก่าออกก่อนประกอบใหม่ ติ๊ก <strong><em>ล้างพาธ WAV/IR/MP3 ที่หายไป</em></strong> เพื่อเก็บกวาดการอ้างอิงมีเดียตาย คลิก <strong><code>ล้างล็อกเซสชัน</code></strong> เพื่อลองปลั๊กอินที่หมดเวลาไปก่อนหน้าในเซสชันนี้อีกครั้ง หรือใช้ <strong><code>กู้คืน .BAK</code></strong> / <strong><code>ประวัติ...</code></strong> เพื่อย้อนกลับไปสแนปช็อตก่อนหน้า พร้อมแล้วให้เลือก <strong><code>เซฟสำเนา...</code></strong>, <strong><code>ซ่อม &amp; บันทึก</code></strong> (เขียนแบบอะตอมมิก หลังสำรอง <code>.bak</code> และจดสแนปช็อตประวัติเวอร์ชันไว้เรียบร้อย) หรือ <strong><code>ซ่อม &amp; โหลดเลย</code></strong></li>
+											<li><strong>ผองชี้บรรทัดคำสั่ง (<code>tools/rig_doctor.ps1</code>):</strong> อยากส่องโฟลเดอร์เพลงจากเทอร์มินัลก่อนจะเปิด Fanfare? รัน <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> เพื่อปริ้นทะเบียนปลั๊กอินทั้งหมด เทียบ <code>.bak</code> และสแกนล็อก หรือส่ง <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> เพื่อฟื้นฟูไฟล์แบบออฟไลน์</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">ตัวอย่างการใช้งานจริงบนเวที</span><br />
+											<strong>ฟื้นฟูเซ็ตอัพวงดนตรี 13 ปลั๊กอินใน 45 วินาที:</strong> คุณคลิก <em>Last Waltz</em> ตอนซ้อม แล้วการโหลดติดขัดค้างไปครึ่งทาง คลิกขวาที่เพลงในแถบข้าง &rarr; <code>วินิจฉัยและซ่อม (Rig Doctor)...</code> รายงานนิติวิทยาศาสตร์จะชี้ <code>+NEW vs .bak &rarr; Strip 16: Raum</code> ให้ออกมาทันที (หรือ <code>ทดสอบทุกปลั๊กอิน</code> จะชี้ <code>Strip 7: PATCH FAULT</code>) คลิก <code>รีเซ็ต</code> (หรือ <code>เอาออก</code>) เฉพาะแถวนั้นแม่ กด <strong><code>ซ่อม &amp; โหลดเลย</code></strong> แล้วช่องสัญญาณ 24 ช่อง สปลิต และซีนทั้งหมดจะโหลดขึ้นคอนโซลตรง ๆ โดยไม่ต้องประกอบอะไรใหม่เลย
+										</blockquote>
+									</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+									<div class="container">
+										<h3>24. คอมเมนต์ ไอเดียฟีเจอร์ &amp; ลงมือทำเองทั้งก้อน</h3>
+										<p>มีเรื่องเล่าสงครามบนเวที รายงานบั๊ก หรือไอเดียฟีเจอร์ที่จะช่วยชีวิตคุณไว้ได้คืนวันเสาร์ไหม? กระโดดลงมาคุยกันในหน้า <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> ของเรา แล้วบอกเราหน่อยว่าคุณเล่นอะไร และต้องการอะไร</p>
+										<blockquote>
+											<span class="use-case-label">แนวทางลงมือทำเองทั้งก้อน</span><br />
+											<strong>แก้มันให้ลงกับริกของคุณด้วย Google Antigravity:</strong> เพราะ Fanfare เป็น open-source C++ และ JUCE 100% คุณไม่ต้องมานั่งขอไหว้ว่าบริษัทซอฟต์แวร์เชิงพาณิชย์จะยอมใส่ปุ่มสำหรับคีย์บอร์ดหรือวงดนตรีแบบของคุณสักที<br /><br />
+											โคลนรีโป ทิ้งซอร์สโค้ดและดีเพนเดนซีที่ต้องใช้ลงใน <strong>Google Antigravity</strong> แล้วบอกเอเจนต์ว่าอยากให้แก้อะไร ไม่ว่าจะเป็นสเกลฮาร์โมไนเซอร์แบบกำหนดเองสำหรับเพลงคัฟเวอร์ยุค 80s เพียงเพลงเดียว เทคนิคจับมือกับคอนโทรลเลอร์ MIDI แบบเฉพาะตัว หรือจอแสดงผลบนเวทีแบบสั่งตัดเย็บเอง คุณมีฟอร์กส่วนตัวสำเร็จได้ภายในหนึ่งบ่าย
+										</blockquote>
+										<ul class="actions">
+											<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">ร่วมวงคุยที่ GitHub Discussions</a></li>
+											<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">รับซอร์สโค้ดฟรี</a></li>
+										</ul>
+									</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">หน้าแรก Fanfare</a></li><li><a href="blog/">บล็อกนักพัฒนา</a></li><li>ออกแบบ: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

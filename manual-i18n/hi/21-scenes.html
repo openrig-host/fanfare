@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. स्नैपशॉट रेल (इंस्टेंट ज़ीरो-लेटेंसी मिक्स &amp; रूटिंग रिकॉल)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>कंसोल के <strong>सबसे दाहिने किनारे</strong> पर स्थिर, कोलैप्स होने वाली <strong>स्नैपशॉट रेल</strong> लगी है (<code>स्नैप</code>, 84&nbsp;px चौड़ी या <code>&gt;</code> / <code>&lt;</code> से 22&nbsp;px टैब में कोलैप्स होने वाली)। स्थायी Top Setlist Bar से पूरी तरह अलग, Snapshots आपको सेट की शुरुआत में ही सारे VSTs एक बार लोड करने देती है और गाने के बीच में बिना कोई प्लगइन या सैंपल दोबारा लोड किए आवाज़ तुरंत बदलने देती है:</p>
+									<ul>
+										<li>चैनल Mute / Unmute अवस्थाएँ (और <code>STAGE COMPACT</code> चालू होने पर ऑटो-कोलैप्स अवस्थाएँ)</li>
+										<li>चैनल FOH &amp; IEM फ़ेडर लेवल, बस रूटिंग, प्रति-चैनल <code>IEM ट्रिम</code> ऑफ़सेट, और Aux सेंड</li>
+										<li>Note Range स्प्लिट, Transpose सेटिंग, प्रति-चैनल CC असाइनमेंट (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), और MIDI चैनल ओवरराइड</li>
+										<li>चैनल DSP सेटिंग (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer, और Sampler अवस्थाएँ</li>
+									</ul>
+									<p><strong>सुरक्षित लाइव स्विचिंग (कोई आकस्मिक ओवरराइट नहीं, होल्ड किए नोट गूँजते रहते हैं):</strong> अपने मौजूदा रैक को नए रंग-टैग करने योग्य Snapshot के रूप में कैप्चर करने के लिए रेल के नीचे <strong><code>+</code></strong> पर क्लिक करें, और <strong><code>UPD</code></strong> (या किसी टाइल पर राइट-क्लिक &rarr; <em>वर्तमान से अपडेट करें</em>) तभी क्लिक करें जब आप जानबूझकर Snapshot ओवरराइट करना चाहें - लाइव फ़ेडर हल्का सा हिलाने से स्विच करते समय आपका सेव किया Snapshot कभी खराब नहीं होता। जब उन Snapshots के बीच स्विच करते हैं जो सिर्फ़ म्यूट, लेवल, या DSP बदलते हैं, Fanfare ग्लोबल MIDI panic छोड़ देता है ताकि होल्ड किए कॉर्ड और सस्टेन टेल स्मूद गूँजें (MIDI panic तभी फ़ायर होता है जब किसी चैनल की की रेंज, ट्रांसपोज़, या MIDI चैनल बदला हो)। किसी भी Snapshot टाइल पर राइट-क्लिक करके <strong>वर्तमान से अपडेट करें</strong>, <strong>नाम बदलें</strong> (कॉम्पैक्ट ~8-अक्षर के स्टेज लेबल), <strong>रंग</strong> चुनें (9 स्टेज रंग), <strong>MIDI ट्रिगर असाइन करें (सीखें)...</strong>, या <strong>हटाएँ</strong>। लैपटॉप की <strong><code>1</code>&ndash;<code>9</code></strong> सीधे Snapshots 1&ndash;9 रिकॉल करती हैं।</p>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>वर्स पियानो &rarr; कोरस सिंथ ब्रास &rarr; ब्रिज सोलो:</strong> एक ही ट्यून के वर्स और कोरस के लिए कभी दो अलग Songs लोड न करें। अपना Piano चैनल 2 पर, Synth Brass चैनल 3 पर, और Minimoog Lead चैनल 4 पर <em>एक</em> ही Song के अंदर रखें। <strong>Scene 1 ("VERSE")</strong> में चैनल 2 (Piano) अनम्यूट करें और चैनल 3 &amp; 4 म्यूट करें। <code>+ SCENE</code> पर क्लिक करें, उसका नाम <strong>"CHORUS"</strong> रखें, और चैनल 3 (Brass) अनम्यूट करें। <code>+ SCENE</code> पर क्लिक करें, नाम <strong>"SOLO"</strong> रखें, और चैनल 4 (Moog) अनम्यूट करें। क्योंकि तीनों प्लगइन एक ही Song के अंदर पहले से RAM में बैठे हैं, वर्स, कोरस, और सोलो के बीच स्विच करने में <strong>0.0 मिलीसेकंड</strong> लगते हैं और होल्ड किए रिवर्ब टेल कभी कटते नहीं।
+									</blockquote>
+								</div>

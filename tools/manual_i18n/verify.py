@@ -95,7 +95,7 @@ def _prose_words(raw_html: str) -> List[str]:
     plain = re.sub(r"<[^>]+>", " ", no_code)
     plain = IMG_PLACEHOLDER_RE.sub(" ", plain)
     plain = html.unescape(plain)
-    return [w.lower() for w in re.findall(r"[A-Za-z]{4,}", plain)]
+    return [w.lower() for w in re.findall(r"[A-Za-z]{4,}|[^\x00-\x7f\W\d_]{2,}", plain)]
 
 
 def _extract_key_classes(raw_html: str) -> Dict[str, int]:
@@ -158,6 +158,13 @@ def verify_chrome(en_path: Path, tr_path: Path, lang: str) -> Tuple[List[str], L
     missing_alts = sorted(en_alts - tr_alts)
     if missing_alts:
         warnings.append(f"W_MISSING_IMG_ALTS: {missing_alts[:5]} ({len(missing_alts)} total)")
+
+    # Check image caption keys
+    en_caps = set(en.get("img_captions", {}).keys())
+    tr_caps = set(tr.get("img_captions", {}).keys()) if isinstance(tr.get("img_captions"), dict) else set()
+    missing_caps = sorted(en_caps - tr_caps)
+    if missing_caps:
+        warnings.append(f"W_MISSING_IMG_CAPTIONS: {missing_caps[:5]} ({len(missing_caps)} total)")
 
     # Check em dashes across serialized chrome
     raw_tr = json.dumps(tr, ensure_ascii=False)

@@ -1,0 +1,1336 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="hi">
+	<head>
+		<title>Fanfare: स्टेज सर्वाइवल मैनुअल (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU होस्ट)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Windows और macOS के लिए Fanfare यूज़र मैनुअल और स्टेज सर्वाइवल गाइड। अब 22 UI भाषाओं में (16 स्थानीयकृत मैनुअल के साथ) और Stage Genie के साथ। इनबिल्ट Fanfare Sounds ब्राउज़र, Quadra 4-Part Workstation, Hairspray Analog/Wavetable, Poloshirt FM, Doo-B B3 Organ + Dual Leslie, HotelBar EP, 10-बैंड RTA POST EQ, Stage Setups हार्डवेयर एलियासिंग, और बेस-प्लेयर-प्रूफ़ USB हॉटप्लगिंग।" />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare: स्टेज सर्वाइवल मैनुअल (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU होस्ट)" />
+		<meta property="og:description" content="22 UI भाषाओं में Fanfare यूज़र मैनुअल और स्टेज सर्वाइवल गाइड (16 स्थानीयकृत मैनुअल), जिसमें Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 Organ, HotelBar EP, Rig Doctor और इंजन ट्यूनिंग शामिल हैं।" />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(79, 172, 254, 0.10);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">Fanfare</a></h1>
+							<p>Windows और macOS स्टेज सर्वाइवल मैनुअल</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="विषय फ़िल्टर करें (जैसे Quadra, SF2, NAM, पेडलबोर्ड, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html" selected>हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. बिल्डिंग-ब्लॉक वर्कफ़्लो</a></li>
+						<li><a href="#quick-start">2. क्विक स्टार्ट: दस मिनट में आवाज़</a></li>
+						<li><a href="#no-sound">3. नो-साउंड इमरजेंसी चेकलिस्ट</a></li>
+						<li><a href="#main-mixer">4. मेन कंसोल और पैनिक</a></li>
+						<li><a href="#usb-hotplug">5. USB हॉटप्लग</a></li>
+						<li><a href="#strips">6. चैनल, FOH और IEM ट्रिम</a></li>
+						<li><a href="#channel-strip-dsp">7. चैनल DSP, LushReverb और IR</a></li>
+						<li><a href="#pedalboard">7b. 12-पेडल FX पेडलबोर्ड</a></li>
+						<li><a href="#musette">8. अकॉर्डियन मुसेट</a></li>
+						<li><a href="#note-range">9. नोट रेंज और स्प्लिट</a></li>
+						<li><a href="#cc-assignments">10. CC और B3 ड्रॉबार</a></li>
+						<li><a href="#midi-effects">11. ट्रांसपोज़, अर्प और कॉर्ड/हार्मनी</a></li>
+						<li><a href="#sampler">12. 8-पैड सैंपलर</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM और 1984 रिग</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 ऑर्गन</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar इलेक्ट्रिक पियानो</a></li>
+						<li><a href="#quadra">12f. Quadra वर्कस्टेशन</a></li>
+						<li><a href="#break-music">13. DJ बूथ (Break DJ चैनल)</a></li>
+						<li><a href="#song-builder">14. सॉन्ग बिल्डर</a></li>
+						<li><a href="#scenes">15. सीन (स्नैपशॉट)</a></li>
+						<li><a href="#stage-queue">16. स्टेज क्यू और प्रीलोड</a></li>
+						<li><a href="#setlists">17. सेटलिस्ट और लाइब्रेरी</a></li>
+						<li><a href="#gig-notepad">18. गिग नोटपैड और कॉर्ड</a></li>
+						<li><a href="#web-remote">19. टैबलेट HUD और हॉटस्पॉट</a></li>
+						<li><a href="#settings">20. सेटिंग्स और राउटिंग</a></li>
+						<li><a href="#stage-setups">20b. स्टेज सेटअप और हार्डवेयर एलियास</a></li>
+						<li><a href="#engine-tuning">21. इंजन और CPU ट्यूनिंग</a></li>
+						<li><a href="#resource-inspector">22. रिसोर्स इंस्पेक्टर</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (सेटअप रिपेयर)</a></li>
+						<li><a href="#community">24. फ़ीडबैक और अपना खुद का बनाएँ</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>स्टेज सर्वाइवल मैनुअल</h1>
+							<p>Fanfare जो कुछ कर सकता है, सब यहाँ है - प्लग लगाने से लेकर आखिरी एनकोर तक। 22 UI भाषाओं में अनुवादित मैनुअल और <a href="help.html">Stage Genie</a> के साथ उपलब्ध। अगर अभी कोई आवाज़ नहीं आ रही, तो सीधे <a href="#no-sound">नो-साउंड इमरजेंसी चेकलिस्ट</a> पर जाएँ।</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>यहाँ से शुरू करें <span class="arrow">&rarr;</span></h3><p>बिल्डिंग ब्लॉक्स, दस मिनट में पहली आवाज़ और इमरजेंसी चेकलिस्ट।</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>कंसोल <span class="arrow">&rarr;</span></h3><p>मेन फेडर्स, FOH व IEM बसें, WAV/FLAC/MP3 रिकॉर्डर, Panic और USB हॉटप्लग।</p></a>
+								<a class="manual-card" href="#strips"><h3>स्ट्रिप्स व DSP <span class="arrow">&rarr;</span></h3><p>4-स्लॉट चेन, Curve-Link व <code>RTA POST</code> EQ, 12-पेडल बोर्ड (NAM), IR, म्यूज़ेट और स्प्लिट्स।</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI व CC <span class="arrow">&rarr;</span></h3><p>78 CC टेम्पलेट, B3 ड्रॉबार, Scale Harmony, Chord Trigger (<code>.rpc</code>), आर्प और ऑक्टेवर।</p></a>
+								<a class="manual-card" href="#quadra"><h3>इंस्ट्रूमेंट्स व ब्रेक <span class="arrow">&rarr;</span></h3><p>Quadra 4-पार्ट वर्कस्टेशन, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, सैंपलर और ब्रेक DJ।</p></a>
+								<a class="manual-card" href="#song-builder"><h3>बनाएँ व बजाएँ <span class="arrow">&rarr;</span></h3><p>Song Builder, सीन्स (<code>1&ndash;9</code>), Next-Up, सेटलिस्ट्स, टैबलेट PDF चार्ट और Gig Notepad।</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups व रिमोट <span class="arrow">&rarr;</span></h3><p>लॉजिकल MIDI रोल्स (31 डिवाइस), ASIO रूटिंग, Tablet Stage HUD और Resource Inspector।</p></a>
+								<a class="manual-card" href="#settings"><h3>भाषाएँ व Stage Genie <span class="arrow">&rarr;</span></h3><p>22 UI भाषाओं में लाइव स्विच, अनुवादित HTML मैनुअल, थीम्स और Stage Genie मदद।</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor व इंजन <span class="arrow">&rarr;</span></h3><p>खराब सेटअप ठीक करें, हाइब्रिड CPU ट्यूनिंग, थर्मल गार्ड और ओपन-सोर्स कस्टमाइज़ेशन।</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/hi/fanfare_v1_82_console.jpg" alt="Fanfare स्टूडियो लाइव कंसोल" /><span class="img-caption">पूरा स्टेज कंसोल: 24 स्ट्रिप्स, मास्टर FOH/IEM सेक्शन और हमेशा दिखने वाला सेटलिस्ट बार।</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare में आपका स्वागत है। घबराएँ नहीं।</h2>
+										<p>1. बिल्डिंग-ब्लॉक वर्कफ़्लो: चैनल &rarr; गाने &rarr; सीन &rarr; सेटलिस्ट</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Fanfare क्यों बना</span><br />
+										Fanfare मूल रूप से एक ही श्रोता के लिए बनाया गया था: खुद लेखक, जो पूर्वी कनाडाई फ़ोक-रॉक और कवर बैंड में गिग खेलते हुए अपनी ज़रूरतों के हिसाब से इसे गढ़ा। उसका भरोसेमंद पुराना पसंदीदा Windows VST होस्ट, <strong>Brainspawn Forte</strong>, करीब एक दशक पहले बंद हो गया, और वह सिर्फ Apple MainStage चलाने के लिए Mac खरीदने जितना अमीर नहीं था। तो उसने उस खाली जगह को भरने के लिए Fanfare बना दिया।
+									</blockquote>
+									<p>अगर साउंडचेक के दौरान कुछ भी आवाज़ नहीं कर रहा था और ड्रमर पहले से ही गिनती शुरू कर चुका था, तो आपने घबराकर <code>मदद</code> बटन (या <code>मदद &rarr; यूज़र मैनुअल...</code>) दबा दिया, तो एक साँस लें। जो अध्याय आपको वास्तव में चाहिए वह है <a href="#no-sound">नो-साउंड इमरजेंसी चेकलिस्ट</a> (अध्याय 3)। Fanfare एक ही काम के लिए बना है: कीबोर्ड प्लेयर्स को बिना एक भी ड्रॉपआउट, अटके नोट या गड़बड़ गाने के स्विच के लाइव गिग पार कराना। न वर्चुअल पैच कॉर्ड, न स्पेगेटी जैसे नोड ग्राफ़ जिन्हें आधी रात को अँधेरे बार में समझने के लिए इलेक्ट्रिकल इंजीनियरिंग की डिग्री चाहिए।</p>
+									<p>ज़्यादातर प्लगइन होस्ट आपको हर धुन के लिए अपनी पूरी दुनिया नए सिरे से बनाने पर मजबूर करते हैं, या एक ही विशाल फ़ाइल में 60 प्लगइन ठूँस देते हैं जब तक आपका लैपटॉप टोस्टर जैसा गर्म न हो जाए। Fanfare एक सख्त चार-स्तरीय पदानुक्रम इस्तेमाल करता है, जहाँ आप अपने पसंदीदा इंस्ट्रूमेंट एक बार बनाते हैं और उन्हें LEGO ईंटों की तरह जोड़ते हैं:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>स्तर 1: चैनल (<code>.orstrip</code>)</h4>
+											<p><strong>ईंट।</strong> एक एकल चैनल स्ट्रिप जिसमें 3 तक स्टैक्ड VST3 प्लगइन, 10-बैंड EQ, कंप्रेसर, स्टीरियो/पिंग-पॉंग/टेप डिले, प्रति-चैनल IEM ट्रिम, नोट स्प्लिट, और MIDI CC मैपिंग (जैसे आपके B3 ड्रॉबार) होते हैं।</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>स्तर 2: गाना (<code>.json</code>)</h4>
+											<p><strong>अरेंजमेंट।</strong> किसी खास धुन के लिए तैयार पूरा 24-चैनल मिक्सर रैक, साथ में मास्टर FOH/IEM इफ़ेक्ट और गाने के हिसाब से कॉर्ड चार्ट।</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>स्तर 3: सीन</h4>
+											<p><strong>स्नैपशॉट।</strong> गाने के <em>अंदर</em> तुरंत, ज़ीरो-लेटेंसी स्नैपशॉट जो वर्स, कोरस और सोलो के बीच चैनल म्यूट, फ़ेडर लेवल, नोट रेंज और आर्पेजिएटर पलट देते हैं।</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>स्तर 4: सेटलिस्ट (<code>.orset</code>)</h4>
+											<p><strong>शो।</strong> आज रात के गिग के लिए आपके गानों की क्रमबद्ध सूची, जिसमें वर्तमान गाना बजते समय अगले गाने की स्वचालित बैकग्राउंड प्रीलोडिंग होती है।</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>पहले ईंटें क्यों बनाएँ?</strong> मान लीजिए आप मंगलवार की दोपहर अपनी ultimate Hammond B3 + Leslie चैनल सेट करने में बिताते हैं, जिसमें सभी नौ ड्रॉबार आपके कंट्रोलर स्लाइडर से मैप हों, CC 11 पर एक्सप्रेशन पेडल हो, और एक हाई-पास फ़िल्टर हो ताकि आप बेस प्लेयर की फ़्रीक्वेंसी पर पैर न रखें। उस चैनल को एक बार <code>Dirty B3.orstrip</code> के रूप में सहेज लें।<br /><br />
+										अब, जब आपका बैंड शुक्रवार दोपहर तीन नए क्लासिक रॉक गाने जोड़ता है, तो आपको एक भी नॉब दोबारा मैप नहीं करनी पड़ती। आप <strong>गाना बनाएँ</strong> खोलते हैं, <code>Dirty B3</code> के बगल वाला बॉक्स चेक करते हैं, <code>70s Rhodes</code> चेक करते हैं, <code>Oberheim Brass</code> चेक करते हैं, गाने का शीर्षक टाइप करते हैं, और <strong>गाना बनाकर लोड करें</strong> दबाते हैं। बारह सेकंड में आप गिग के लिए तैयार हैं।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. क्विक स्टार्ट: डाउनलोड से आवाज़ तक, दस मिनट में</h3>
+									<p>इस मैनुअल की बाकी सारी बातें मानकर चलती हैं कि आपके पास काम करता रिग है। यहाँ बताया है कि कॉफ़ी बनने जितनी देर में एक रिग कैसे पाएँ। यह काम रसोई की मेज़ पर करें, साउंडचेक पर नहीं।</p>
+									<ol>
+										<li><strong>पावर ब्रिक प्लग इन करें।</strong> हाँ, सबसे पहले। बैटरी पर चल रहे लैपटॉप ऑडियो क्लॉक और USB हब के साथ अकथनीय हरकतें करते हैं, चाहे कोई भी सेटिंग्स स्क्रीन कुछ भी दावा करे (अध्याय 21 का गोल्डन स्टेज नियम देखें)। macOS पर, Fanfare खुला रहने के दौरान App Nap और डिस्प्ले स्लीप रोकने के लिए सिस्टम पावर असर्शन भी रखता है।</li>
+										<li><strong>Fanfare लॉन्च करें और ऑडियो और MIDI सेट करें।</strong> स्टार्टअप पर, <strong>वेलकम स्क्रीन</strong> आपका लाइव ऑडियो/MIDI ड्राइवर स्टेटस, हाल के गाने, और एक-क्लिक सेटअप क्रियाएँ दिखाती है (इसे कभी भी <code>मदद &rarr; वेलकम स्क्रीन...</code> से दोबारा खोलें, या एक बार रिग सेट हो जाने पर <em>शुरू में दिखाएँ</em> का टिक हटा दें)। <strong>macOS नोट:</strong> पहली बार लॉन्च पर, macOS <strong>माइक्रॉफ़ोन अनुमति</strong> माँग सकता है (CoreAudio को ऑडियो इंटरफ़ेस इनपुट / <code>मॉनिटर इन</code> के लिए ज़रूरी) - <strong>अनुमति दें</strong> पर क्लिक करें, या <em>सिस्टम सेटिंग्स &rarr; प्राइवेसी और सिक्योरिटी &rarr; माइक्रॉफ़ोन</em> में <strong>Fanfare</strong> को सक्षम करें और दोबारा लॉन्च करें। अगर Gatekeeper किसी अनसाइन्ड GitHub बिल्ड को रोक दे, तो <strong>राइट-क्लिक <code>Fanfare.app</code> &rarr; खोलें</strong> (या <em>प्राइवेसी और सिक्योरिटी &rarr; फिर भी खोलें</em> इस्तेमाल करें)। इसके बाद, <code>रिग &rarr; ऑडियो और MIDI सेटिंग्स...</code> खोलें (या रेल के नीचे-बाईं ओर गियर आइकन पर क्लिक करें), Windows पर अपना <strong>ASIO</strong> ड्राइवर चुनें (WASAPI से बेहतर) या macOS पर <strong>CoreAudio</strong> इंटरफ़ेस, उन आउटपुट चैनल को सक्षम करें जिनमें आपके स्पीकर या IEM रिग वास्तव में प्लग हैं, सैंपल रेट अपने बाकी गियर से मिलाएँ (44.1 या 48 kHz), और 256-सैंपल बफ़र से शुरू करें। बाद में, घर पर, <code>XRUNS</code> पर नज़र रखते हुए इसे कम करें। पहली बार साउंडचेक पर ही 64 सैंपल के पीछे भागना ही वह तरीका है जिससे आपकी मुलाकात गिटार प्लेयर के नए पेडलबोर्ड से होती है।</li>
+										<li><strong>उसी विंडो में अपना MIDI कीबोर्ड सक्षम करें</strong>, फिर सिर्फ उन इनपुट चैनल पर टिक करें जिनका आप वास्तव में इस्तेमाल करते हैं। कुछ कंट्रोलर अतिरिक्त इनपुट चैनल उजागर करते हैं जो कचरा डेटा लौटाते हैं, और कचरा डेटा ही भूतिया सस्टेन पेडल की वजह बनता है।</li>
+										<li><strong>अपने प्लगइन प्रबंधित और स्कैन करें (VST3, VST2, CLAP, LV2 और AU)</strong> <code>रिग &rarr; प्लगइन मैनेजर...</code> या <code>रिग &rarr; प्लगइन स्कैन करें</code> से। <strong>प्लगइन मैनेजर</strong> में, आप अपने सिस्टम डिफ़ॉल्ट के साथ कस्टम स्कैन फ़ोल्डर जोड़ सकते हैं, नाम/निर्माता/पथ से खोज सकते हैं, अलग-अलग प्लगइन सक्षम या अक्षम कर सकते हैं ताकि आपका लाइव पिकर साफ़ रहे, और कभी भी ताज़ा बैकग्राउंड रीसैन शुरू कर सकते हैं। Fanfare Windows और macOS पर <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> और <strong>LV2</strong> प्लगइन होस्ट करता है (macOS पर <strong>AudioUnit / AU</strong> भी) और मशीनों के बीच गाने ले जाते समय Windows VST3 पथों को उनके इंस्टॉल macOS समकक्षों से स्वचालित रूप से रीमैप करता है। प्लगइन स्कैनिंग <strong>आउट-ऑफ़-प्रोसेस</strong> चलती है वॉचडॉग टाइमआउट के साथ, और लोडिंग के दौरान क्रैश होने वाला कोई भी प्लगइन स्वचालित रूप से <strong>क्वारंटीन</strong> होकर अगली लॉन्च पर अक्षम हो जाता है, ताकि आपका रिग हमेशा सुरक्षित शुरू हो।</li>
+										<li><strong>अपना पहला चैनल बनाएँ।</strong> किसी भी सिकुड़े चैनल पर <code>+</code> क्लिक करके उसे खोलें, फिर <strong>खोज योग्य प्लगइन पिकर</strong> खोलने के लिए 4 लेयर स्लॉट में से किसी पर क्लिक करें - तुरंत फ़िल्टर करने के लिए टाइप करें, <code>सभी</code>, <code>इनबिल्ट</code> (<strong>Doo-B ऑर्गन</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>पेडलबोर्ड</strong>), और <code>VST3 / LV2</code> के बीच स्विच करें, <strong>निर्माता</strong> से फ़िल्टर करें, प्लगइन फ़ाइल सीधे लोड करने के लिए <code>Browse .vst3...</code> क्लिक करें, या उसे साफ़ तरीके से अनलोड करने के लिए <strong>स्लॉट खाली करें</strong> क्लिक करें (या किसी भी लेयर पर राइट-क्लिक &rarr; <em>लेयर हटाएँ / खाली करें</em>)। सभी 4 इनबिल्ट सिंथ में हेडर <code>_</code> <strong>मिनिमाइज़</strong> बटन (कॉम्पैक्ट बॉटम बार में डॉक होता है) और <code>100% / 82% / 65%</code> <strong>अपारदर्शिता</strong> टॉगल भी होता है ताकि आप मिक्सर पर नज़र रख सकें।</li>
+										<li><strong>स्ट्रिप के नीचे <code>CC</code> और <code>DYN</code> के बगल वाले <code>...</code> बटन पर क्लिक करें</strong> (या स्ट्रिप पर राइट-क्लिक करें) और <strong><code>प्रीसेट सहेजें...</code></strong> चुनें ताकि इसे <code>My Piano.orstrip</code> के रूप में सहेजा जा सके। यह आपके स्ट्रिप प्रीसेट फ़ोल्डर में पहुँचता है (<code>%APPDATA%\Fanfare\strips</code> Windows पर, <code>~/Library/Fanfare/strips</code> macOS पर), और उस क्षण से यह एक LEGO ईंट बन जाता है जिसे सॉन्ग बिल्डर किसी भी गाने में हमेशा के लिए फिट कर सकता है।</li>
+										<li><strong>तब तक दोहराएँ जब तक आपके पास एक पियानो, एक ऑर्गन और एक पैड न हो जो आपको पसंद हो।</strong> फिर <code>फ़ाइल &rarr; चैनल से गाना बनाएँ...</code> खोलें (या <code>क्यू</code> साइडबार में <code>गाना बनाएँ</code> पर क्लिक करें), उनके बॉक्स पर टिक करें, गाने का नाम टाइप करें, और <code>गाना बनाकर लोड करें</code> दबाएँ। बधाई हो: अब आप एक कीबोर्ड के साथ दो-कीबोर्ड प्लेयर हैं।</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/hi/plugin_manager_v1_82.png" alt="Fanfare प्लगइन मैनेजर - कस्टम VST3 और LV2 स्कैन फ़ोल्डर, खोज, और सक्षम/अक्षम टॉगल" /><span class="img-caption">Plugin Manager: शो छोड़े बिना फ़ोल्डर स्कैन करें, खोजें और प्लगइन टॉगल करें।</span></span>
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>रसोई की मेज़ का नियम:</strong> घर पर चैनल बनाने और सहेजने में बिताया हर मिनट वह मिनट है जो आप किसी ड्रमर के सामने यह करते हुए नहीं बिताते। मंगलवार की रसोई-मेज़ पर दस मिनट का रिग निर्माण आपको शुक्रवार के साउंडचेक पर बारह सेकंड का गाना निर्माण दिलाता है, और वह आपको अच्छी कुर्सी दिलाता है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. नो-साउंड इमरजेंसी चेकलिस्ट</h3>
+									<p>कुछ भी आवाज़ नहीं आ रही और ड्रमर गिनती गिन रहा है। इस सूची को ऊपर से नीचे तक देखें; यह इस हिसाब से क्रमबद्ध है कि हर आइटम कितनी बार दोषी निकलता है, और नंबर एक शर्मनाक रूप से आम है।</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>जाँच</th>
+													<th>उपाय</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>क्या चैनल म्यूट है?</strong></td>
+													<td>गाने हर चैनल को सुरक्षित रूप से म्यूट करके लोड होते हैं (ताकि लोड होते समय कुछ भी तेज़ न बजे), और सीन बदलने से वह बाद में म्यूट हो गया हो सकता है। अनम्यूट करें और आगे बढ़ें।</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>क्या फ़ेडर ऊपर हैं?</strong></td>
+													<td>हॉल के लिए सुनहरा <code>FOH</code> फ़ेडर, आपके कानों के लिए सियान <code>IEM</code> फ़ेडर। चैनल के नीचे का राउटिंग ड्रॉपडाउन भी पढ़ें: अगर उसमें <code>Direct: Out 3+4</code> लिखा है लेकिन आपके स्पीकर आउटपुट 1+2 पर हैं, तो आपका पियानो खाली कमरे में बज रहा है।</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI चैनल मेल नहीं खाता।</strong></td>
+													<td>आपका कीबोर्ड एक चैनल पर ट्रांसमिट करता है; चैनल किसी और पर सुन रहा है। चैनल की <code>CC</code> विंडो खोलें और परीक्षण के तौर पर <code>MIDI Ch</code> को <code>Omni</code> पर सेट करें। आवाज़ आई? तो वही चैनल था; बाद में इसे ठीक से सेट करें।</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>नोट रेंज सिकुड़ गई।</strong></td>
+													<td>चैनल पर रेंज बटन क्लिक करें। अगर हाइलाइट किया गया क्षेत्र कीबोर्ड का एक छोटा-सा टुकड़ा है, तो पूरी रेंज के लिए <code>रीसेट</code> दबाएँ।</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>गलत ऑडियो डिवाइस या चैनल।</strong></td>
+													<td>गियर आइकन से <code>ऑडियो सेटिंग्स</code> खोलें: सही ASIO ड्राइवर चुना हुआ हो, और जिन आउटपुट चैनल पर आपके स्पीकर हैं वे वास्तव में सक्षम हों।</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>प्लगइन लोड नहीं हुआ (या कोई गाना अटक गया)।</strong></td>
+													<td>चैनल के स्लॉट देखें: खाली स्लॉट का मतलब है प्लगइन फ़ेल हुआ या गायब है। <code>प्लगइन स्कैन करें</code> चलाएँ और दोबारा लोड करें - या चेतावनी बैनर पर <code>RIG DOCTOR...</code> क्लिक करें (या <code>टूल्स &rarr; Rig doctor...</code>, <a href="#rig-doctor">अध्याय 23</a>) ताकि टूटा पैच या अटका प्लगइन अलग करके ठीक किया जा सके।</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>फिर भी <code>PANIC</code> दबाएँ।</strong></td>
+													<td>अटके नोट, अटका सस्टेन, फँसे कंट्रोलर: <code>PANIC</code> (या <code>P</code>) का एक दबाव सभी 16 चैनल साफ़ कर देता है और आपको साफ़ स्लेट देता है।</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">रात 11:30 वाला संस्करण</span><br />
+										<strong>म्यूट। फ़ेडर। चैनल। रेंज। डिवाइस। स्लॉट। पैनिक।</strong> सात जाँच, तीस सेकंड, और लगभग हमेशा पहले तीन में से ही एक होता है। अगर सातों साफ़ निकलें, तो जाँच लें कि PA स्पीकर चालू हैं या नहीं। यह आपसे बेहतर प्लेयर्स के साथ भी हो चुका है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. मेन कंसोल, मेनू बार और स्टूडियो शेल</h3>
+									<span class="image fit"><img src="screenshots/hi/fanfare_v1_82_console.jpg" alt="पठनीय संकीर्ण चैनलों, E बटन, VU मीटर और FOH WAV रिकॉर्डर के साथ Fanfare मेन कंसोल" /><span class="img-caption">मास्टर सेक्शन: FOH व IEM फेडर, VU मीटर, Panic और WAV रिकॉर्डर।</span></span>
+									<p>Fanfare का स्टूडियो वर्कस्पेस आपके 24-चैनल मिक्सर कंसोल को एक पतले टॉप <strong>मेनू और सॉन्ग बार</strong> (जिसमें IEM-केवल <strong><code>Click</code></strong> मेट्रोनोम/काउंट-इन पॉपओवर शामिल है), रैक के ठीक ऊपर एक स्थायी ऑटो-प्रीलोडिंग <strong>टॉप सेटलिस्ट बार</strong>, एक सिमटने योग्य बायाँ <strong>वर्टिकल रिबन</strong>, एक स्थिर फ़ार-राइट <strong>स्नैपशॉट रेल</strong>, और नीचे की ओर एक-क्लिक <strong><code>रीसेट करें</code></strong> बटन वाला लाइव <strong>टेलीमेट्री फ़ूटर</strong> से घेरता है:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>कंट्रोल</th>
+													<th>यह क्या करता है</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>टॉप मेनू बार (<code>फ़ाइल</code> &middot; <code>व्यू</code> &middot; <code>रिग</code> &middot; <code>टूल्स</code> &middot; <code>मदद</code>)</strong></td>
+													<td>गाना और क्यू प्रबंधन तक तुरंत पहुँच देता है (<code>फ़ाइल &rarr; चैनल से गाना बनाएँ...</code>, <code>गाना जाँच व ठीक (Rig Doctor)...</code>), <strong><code>व्यू &rarr; थीम</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), चैनल चौड़ाई और स्टेज कॉम्पैक्ट टॉगल, <strong><code>रिग &rarr; स्टेज सेटअप...</code></strong> / <strong><code>स्टेज सेटअप बदलें</code></strong> / <strong><code>ऑडियो और MIDI सेटिंग्स...</code></strong> / <strong><code>कंट्रोलर प्रोफाइल...</code></strong> / <strong><code>इंजन और CPU ट्यूनिंग...</code></strong>, <code>टूल्स</code> (<strong><code>Rig doctor...</code></strong>, गिग नोटपैड, रिसोर्स इंस्पेक्टर, टैबलेट रिमोट, MIDI मॉनिटर, और <code>सेटिंग्स...</code>), और <code>मदद</code> (<code>F1</code> यूज़र मैनुअल, <strong><code>Stage Genie...</code></strong>, वेलकम स्क्रीन, क्विक स्टार्ट)।</td>
+												</tr>
+												<tr>
+													<td><strong>टॉप-बार भाषा बटन और <code>Fanfare साउंड्स</code></strong></td>
+													<td>टॉप बार में कॉम्पैक्ट <strong>भाषा</strong> बटन क्लिक करके पूरे Fanfare UI को अंग्रेज़ी और <strong>22 बंडल भाषाओं</strong> के बीच बिना रीस्टार्ट के तुरंत बदलें (पहली लॉन्च पर भी ऑफ़र किया जाता है)। एकीकृत <strong>Fanfare साउंड्स</strong> ब्राउज़र से सभी पाँच ऑनबोर्ड इंस्ट्रूमेंट (Quadra, Doo-B B3, HotelBar EP, Hairspray, और Poloshirt FM) पर क्यूरेटेड पैच एक ही वर्गीकृत व्यू से आज़माएँ, खाली-स्लॉट सुरक्षा के साथ ताकि मौजूदा VST चैनल कभी ओवरराइट न हों।</td>
+												</tr>
+												<tr>
+													<td><strong>केंद्रित <code>&lt; Song Name &gt;</code> पिल, <code>Next-Up</code> कैप्सूल और स्टेज घड़ी</strong></td>
+													<td>सक्रिय गाना पिछले/अगले सेटलिस्ट स्टेप तीरों (<code>&lt;</code> / <code>&gt;</code>) के साथ सामने और केंद्र में दिखाता है, साथ में क्लिक करने योग्य <strong><code>Next-Up</code></strong> प्रीलोड कैप्सूल जो बैकग्राउंड सेटलिस्ट बिल्ड प्रगति को दर्शाता है और एक क्लिक में अगला गाना चलाता है, साथ में <code>PANIC</code> के ठीक बगल में लाइव स्टेज घड़ी ताकि आप कभी कर्फ़्यू पार न करें। जब <code>व्यू &rarr; इस गाने के लिए नया आरंभ</code> पर टिक हो, तो इस गाने को लोड करने पर पहले सभी पुराने प्लगइन अनलोड होते हैं, गानों के बीच मिलते-जुलते प्लगइन इंस्टेंस दोबारा इस्तेमाल नहीं होते।</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> और <code>चैनल चौड़ाई</code> (<code>व्यू</code> मेनू)</strong></td>
+													<td><code>Stage compact</code> लोड पर डिफ़ॉल्ट रूप से <strong>ऑफ</strong> रहता है ताकि सभी 24 चैनल दिखते रहें (जबकि <code>Aux 1 रिटर्न</code> और <code>Aux 2 रिटर्न</code> दाईं ओर साफ़-सुथरे सिकुड़े 28px कॉलम के रूप में शुरू होते हैं; किसी भी सिकुड़े चैनल को खोलने के लिए उस पर <code>+</code> क्लिक करें)। जब आप <code>व्यू &rarr; Stage compact</code> को <strong>ऑन</strong> करते हैं, म्यूट चैनल 28px टैब में सिमट जाते हैं और सभी अप्रयुक्त खाली चैनल आपके आख़िरी सक्रिय चैनल के ठीक बगल एक एकल <strong><code>+ जोड़ें</code></strong> टाइल में सिमट जाते हैं। <code>व्यू &rarr; चैनल चौड़ाई</code> प्रीसेट चुनें (या चौड़े रिग पर आसानी से पैन करने के लिए चैनल हेडर पर माउसव्हील घुमाएँ / कहीं भी <code>Shift</code> + माउसव्हील दबाए रखें)।</td>
+												</tr>
+												<tr>
+													<td><strong>बायाँ वर्टिकल रिबन (टूल रेल)</strong></td>
+													<td>बाएँ किनारे पर एक पतली आइकन रेल: ऊपर के पाँच आइकन साइडबार ड्रॉअर को <strong><code>गाने</code></strong> (और <code>Sets</code>), <strong><code>चैनल</code></strong>, <strong><code>सेटलिस्ट</code></strong>, <strong><code>क्यू</code></strong>, और <strong><code>MIDI मॉनिटर</code></strong> के बीच स्विच करते हैं (ड्रॉअर सिमटने के लिए सक्रिय आइकन दोबारा क्लिक करें)। डिवाइडर के नीचे <strong>गिग नोटपैड</strong>, <strong>रिसोर्स इंस्पेक्टर</strong>, और <strong>टैबलेट रिमोट</strong> के लिए एक-क्लिक लॉन्चर हैं, नीचे <strong>क्विक स्टार्ट (<code>?</code>)</strong> और <strong>सेटिंग्स (गियर)</strong> टिके हैं।</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>आपकी सेटलिस्ट में अगले गाने पर जाता है (जब आप टेक्स्ट बॉक्स में टाइप कर रहे हों तो अनदेखा किया जाता है)।</td>
+												</tr>
+												<tr>
+													<td><strong>बॉटम टेलीमेट्री फ़ूटर (<code>AUDIO</code> &middot; <code>रीसेट करें</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>नीचे के किनारे पर लाइव इंटरैक्टिव मोनोस्पेस स्टेटस बार। आपका सक्रिय ऑडियो ड्राइवर, सैंपल रेट और बफ़र साइज़ दिखाता है (क्लिक करके ऑडियो और MIDI सेटिंग्स खोलें), उसके ठीक बाद एक-क्लिक <strong><code>रीसेट करें</code></strong> बटन जो ASIO ड्राइवर को साफ़ तरीके से बंद और दोबारा खोलता है (~1s, 80&nbsp;ms USB एंडपॉइंट सेटल के साथ) अगर गिग के बीच कभी USB इंटरफ़ेस चुपचाप ऑडियो आउटपुट गिरा दे जबकि MIDI चलता रहे। <code>CPU</code> रियल-टाइम ऑडियो-कॉलबैक बजट है (70% से ऊपर एम्बर और 90% से ऊपर लाल): लाइव और सेशन-पीक CPU पैकेज तापमान (डिग्री C में) के लिए <code>CPU</code> पर hover करें, या प्रति-चैनल रिसोर्स इंस्पेक्टर खोलने के लिए <code>CPU</code> / <code>RAM</code> क्लिक करें। <code>LAT</code> रंग-थ्रेशोल्ड वाली राउंड-ट्रिप ऑडियो लेटेंसी दिखाता है (या <code>RECONNECT...</code> अगर आपका USB केबल खींच लिया गया हो)। <code>XRUNS</code> <code>gap/stall</code> पढ़ता है: काउंटर रीसेट करने और टाइमस्टैम्पेड ग्लिच लॉग खोलने के लिए कभी भी <code>XRUNS</code> क्लिक करें।</td>
+												</tr>
+												<tr>
+													<td><strong>थर्मल और थ्रॉटल गार्ड बैज</strong></td>
+													<td>आपका लैपटॉप स्वस्थ हो तो पूरी तरह छिपा रहता है। अगर तेज़ स्टेज लाइट, ब्लॉक हुए नीचे के वेंट, या कम-वाट का USB-C पावर अडैप्टर Windows या मदरबोर्ड फ़र्मवेयर को CPU क्लॉक स्पीड बेस फ़्रीक्वेंसी से नीचे क्लैम्प करने पर मजबूर करे (या PROCHOT थर्मल थ्रॉटलिंग ट्रिप करे), तो बॉटम टेलीमेट्री फ़ूटर में <code>XRUNS</code> के बगल (और टैबलेट स्टेज HUD पर) एक एम्बर/लाल चेतावनी बैज दिखता है। लाइव प्रभावी MHz, पैकेज तापमान, सटीक थ्रॉटल कारण, और त्वरित स्टेज कूलिंग चेकलिस्ट देखने के लिए इसे क्लिक करें।</td>
+												</tr>
+												<tr>
+													<td><strong>माइलस्टोन वर्ज़न जाँच (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>स्टार्टअप पर एक बार सबसे कम-प्राथमिकता बैकग्राउंड थ्रेड पर चलती है (2-सेकंड सेटल के बाद ताकि ASIO init को ज़ीरो प्रतिस्पर्धा मिले, सख्त 3-सेकंड टाइमआउट के साथ जो ऑफ़लाइन या स्टेज हॉटस्पॉट Wi-Fi पर चुपचाप फ़ेल हो जाता है)। यह कभी पॉपअप नहीं दिखाता और जानबूझकर छोटे पॉइंट पैच अनदेखा करता है, GitHub पर नया मेजर या माइनर माइलस्टोन रिलीज़ प्रकाशित होने पर ही टॉप स्टेज घड़ी के बगल एक शांत <code>UPDATE vX.Y</code> पिल दिखाता है (साथ में <code>मदद &rarr; नया रिलीज़ पाएँ...</code>)।</td>
+												</tr>
+												<tr>
+													<td><strong><code>PANIC</code> (टॉप-राइट लाल बटन, या <code>P</code> कुंजी)</strong></td>
+													<td>स्टेज इमरजेंसी बटन। सभी 16 MIDI चैनल पर MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers), और CC 64 (सस्टेन पेडल रिलीज़) भेजता है, बाहरी MIDI-OUT हार्डवेयर सिंथ सहित, और हर ऑडियो बफ़र फ़्लश करता है। सस्टेन रिलीज़ का ज़िक्र ज़रूरी है: जैक से आधा-निकला पेडल केबल लाइव कीबोर्ड काम में "वह नोट अभी भी क्यों बज रहा है" का सबसे आम कारण है।</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>बैलड में अटका हाई C:</strong> आप एक दम शांत बैलड बजा रहे हैं। कोई सस्टेन पेडल केबल पर पैर रख देता है, या कोई विंटेज सिंथ मॉड्यूल तय कर लेता है कि MIDI Note-Off संदेश महज़ एक विनम्र सुझाव हैं। विशाल लाल <code>PANIC</code> बटन दबाएँ (या अपने लैपटॉप कीबोर्ड पर <code>P</code> टैप करें)। भले ही आपने उस चैनल पर MIDI कंट्रोलर फ़िल्टर कर रखे हों, Fanfare पैनिक संदेशों के लिए विशेष रूप से CC फ़िल्टर बाईपास करता है ताकि हर आंतरिक VST और बाहरी हार्डवेयर रैक मॉड्यूल तुरंत चुप हो जाए।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. स्टेज-प्रूफ़ USB हॉटप्लग और ऑटो-रिकवरी</h3>
+<p>ज़्यादातर Windows DAW में, अगर USB MIDI कंट्रोलर या USB ASIO ऑडियो इंटरफ़ेस का कनेक्शन आधे सेकंड के लिए भी टूटे, तो इनाम मिलता है एक जमा हुआ स्क्रीन, एक मरा MIDI पोर्ट जो ऐप रीस्टार्ट करने तक दोबारा कनेक्ट होने से इनकार करे, या फुल-स्केल सफ़ेद शोर का डराने वाला धमाका।</p>
+									<p>Fanfare आपके USB MIDI पोर्ट और आपके ASIO/WASAPI ऑडियो स्ट्रीम दोनों पर लगातार नज़र रखता है:</p>
+									<ul>
+										<li><strong>स्वचालित USB MIDI री-बाइंडिंग:</strong> हर सेकंड, Fanfare नए जुड़े या पावर-साइकिल हुए USB MIDI कीबोर्ड की जाँच करता है। अगर कोई कीबोर्ड छूट जाए, तो Fanfare अटके नोट रोकने के लिए स्वचालित <code>PANIC</code> चलाता है; जैसे ही आप उसे वापस प्लग करते हैं, Fanfare पुराना Windows हैंडल बंद करके पोर्ट को लाइव दोबारा खोल देता है।</li>
+										<li><strong>स्वचालित ASIO ऑडियो रिकवरी:</strong> अगर आपका ऑडियो इंटरफ़ेस गायब हो जाए या उसके हार्डवेयर कॉलबैक 1.5 सेकंड से ज़्यादा अटक जाएँ, तो Fanfare रिकवरी मोड में जाता है (टॉप बार में <code>LAT: RECONNECT...</code> दिखाते हुए) और USB बस के सेटल होते ही आपके सटीक ASIO ड्राइवर, सैंपल रेट, बफ़र साइज़ और चैनल राउटिंग को स्वचालित रूप से री-इनिशियलाइज़ करता है।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>बेस प्लेयर कांड:</strong> जब आपका बेस प्लेयर गाने के बीच गलती से USB केबल कंप्यूटर से खींच निकाले, तो माउस को हाथ न लगाएँ। Fanfare रीस्टार्ट न करें। ऑडियो सेटिंग्स भी न खोलें। बस USB केबल वापस लगाएँ, तीन तक गिनें, बजाना जारी रखें, और अपने बेस प्लेयर पर मुस्कराएँ। संभवतः Fanfare के इतिहास का सबसे महत्वपूर्ण एकल अपडेट।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. चैनल स्ट्रिप, FOH/IEM बस और प्रति-चैनल IEM ट्रिम</h3>
+									<p><span class="image right"><img src="screenshots/hi/vu_meters_detail.png" alt="डुअल FOH और IEM फ़ेडर और VU मीटर" /><span class="img-caption">VU मीटर के साथ डुअल FOH/IEM फेडर - वे दो रीडिंग जिन पर पूरी रात नज़र रहती है।</span></span>Fanfare साफ़ शुरू होता है और <strong>डायनामिक सीक्वेंशियल स्ट्रिप</strong> के साथ आपके गाने के हिसाब से बढ़ता है (24 तक मुख्य चैनल स्ट्रिप, प्लस मास्टर सेक्शन के बगल डॉक की हुई 2 Aux रिटर्न स्ट्रिप):</p>
+									<ul>
+										<li><strong>स्ट्रिप 1 (मॉनिटर इन):</strong> मुख्य स्ट्रिप के दाएँ सिरे पर डॉक की हुई समर्पित लाइव ऑडियो इनपुट मॉनिटर स्ट्रिप (स्ट्रिप रूलर पर <code>M</code> लेबल)। <strong>स्टीरियो पेयर</strong> (जैसे <code>In 1+2 (Stereo)</code>) और <strong>मोनो</strong> दोनों इनपुट सपोर्ट करती है, नीचे स्वतंत्र <code>FOH</code> और <code>IEM</code> बस बटन के साथ।</li>
+										<li><strong>डायनामिक इंस्ट्रूमेंट स्ट्रिप (<code>+</code> और <code>QUADRA</code>):</strong> अरेंजमेंट बढ़ने पर स्ट्रिप को क्रम से जोड़ने के लिए स्ट्रिप टूलबार में <code>+</code> क्लिक करें, या एक क्लिक में प्री-कॉन्फ़िगर्ड Quadra SF2/SFZ वर्कस्टेशन स्ट्रिप डालने के लिए समर्पित <strong><code>QUADRA</code></strong> स्ट्रिप बटन क्लिक करें। हर स्ट्रिप एक <strong>4-स्लॉट वर्टिकल प्लगइन चेन</strong> होस्ट करती है, जो किसी भी स्लॉट को <strong>सीरीज़</strong> या <strong>समांतर FX ब्लेंड (PAR)</strong> में चलाती है (स्लॉट पर राइट-क्लिक &rarr; <code>समांतर FX ब्लेंड</code>, <code>P</code> बैज से चिह्नित), या फ़िल्टर्ड/ट्रांसपोज़्ड MIDI आउट को बाहरी हार्डवेयर सिंथ को फ़ॉरवर्ड करती है।</li>
+										<li><strong>DJ बूथ स्ट्रिप (<code>MP3</code>):</strong> समर्पित डुअल-डेक ब्रेक म्यूज़िक और बैकिंग ट्रैक प्लेयर।</li>
+									</ul>
+									<p>हर स्ट्रिप Fanfare के डुअल-बस स्टेज आर्किटेक्चर को स्वतंत्र फ्रंट ऑफ़ हाउस और व्यक्तिगत मॉनिटर कंट्रोल के साथ फ़ीड करती है:</p>
+									<ul>
+										<li><strong>मुख्य स्ट्रिप फ़ेडर और 48-सेगमेंट माइक्रो-LED मीटर:</strong> स्ट्रिप का लाइव लेवल नियंत्रित करता है, दोनों बस को आनुपातिक रूप से भेजते हुए, फ़ेडर ट्रैक के ठीक बगल स्मूद <strong>48-सेगमेंट गोल माइक्रो-LED</strong> स्टीरियो मीटरिंग दिखाता है (<code>40 Hz</code> रिफ़्रेश सब-सेगमेंट स्मूदिंग के साथ)।</li>
+										<li><strong><code>FOH</code> (सुनहरा) और <code>IEM</code> (सियान) बस बटन:</strong> किसी भी स्ट्रिप को फ्रंट ऑफ़ हाउस मिक्स और आपके व्यक्तिगत इन-ईयर मॉनिटर मिक्स से स्वतंत्र रूप से जोड़ें या हटाएँ (जैसे, क्लिक ट्रैक या वोकल रेफ़रेंस को सिर्फ <code>IEM</code> में रखें, या ब्रेक म्यूज़िक को सिर्फ <code>FOH</code> पर रूट करें)।</li>
+										<li><strong>प्रति-स्ट्रिप <code>IEM ट्रिम</code> (<code>DYN</code> में):</strong> क्या आपको किसी खास स्ट्रिप की आवाज़ हॉल से ज़्यादा या कम अपने कानों में चाहिए? उस स्ट्रिप पर <code>DYN</code> खोलें और सियान <strong><code>IEM ट्रिम</code></strong> नॉब को स्ट्रिप के IEM फ़ेडर के सापेक्ष <code>ऑफ</code> (<code>-inf</code>) से <code>+6.0 dB</code> तक घुमाएँ (<code>0.0 dB</code> पर वापस स्नैप करने के लिए डबल-क्लिक करें)। जब भी ट्रिम ऑफ़सेट सक्रिय हो, स्ट्रिप का सियान बटन मिक्सर पर ही लाइव कंसोल बैज दिखाता है (जैसे <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code>, या <code>IEM ऑफ़</code>)।</li>
+										<li><strong>मास्टर <code>FOH</code> और मास्टर <code>IEM</code> फ़ेडर (राइट डॉक):</strong> <strong>Quadra-शैली के गर्म बैकलिट एनालॉग VU मीटर</strong>, मेल खाते <strong>48-सेगमेंट गोल माइक्रो-LED मीटर</strong>, और हॉल फ़ीड तथा आपके कानों के लिए स्वतंत्र 4-स्लॉट मास्टर VST/AU चेन के साथ फ़ुल-थ्रो मास्टर फ़ेडर।</li>
+										<li><strong>इन-बिल्ट FOH मेन आउटपुट WAV रिकॉर्डर (<code>REC</code> और <code>WAV</code>):</strong> मास्टर सेक्शन के बिल्कुल नीचे डॉक। अपना लाइव <strong>मास्टर FOH</strong> आउटपुट सीधे ऑडियो थ्रेड से हटकर लॉक-फ़्री <strong>24-बिट स्टीरियो WAV</strong> फ़ाइल में कैप्चर करना शुरू करने के लिए <strong><code>REC</code></strong> क्लिक करें (बटन लाइव बीते समय के टाइमर के साथ लाल चमकता है)। इन-बिल्ट <strong>टेक मैनेजर और ऑडिशन प्लेयर</strong> खोलने के लिए <strong><code>WAV</code></strong> क्लिक करें: रिकॉर्डिंग से पहले टेक को नाम दें, अपना रिकॉर्डिंग फ़ोल्डर चुनें (macOS पर डिफ़ॉल्ट <code>~/Library/Fanfare/recordings</code> या Windows पर <code>%APPDATA%\Fanfare\recordings</code>), Play/Pause/Stop/Scrub के साथ किसी भी रिकॉर्डिंग या बाहरी WAV को सीधे FOH और IEM के माध्यम से आज़माएँ, या नाम बदलें, इस रूप में सहेजें, हटाएँ, और Finder/Explorer में दिखाएँ।</li>
+										<li><strong>आउटपुट राउटिंग सेलेक्टर:</strong> किसी भी स्ट्रिप को <code>मेन FOH/IEM</code>, सीधे हार्डवेयर पेयर पर (<code>Direct: Out 1+2</code> से <code>7+8</code> तक या मोनो <code>Out 1..8</code>), या <strong>स्ट्रिप को सबग्रुप</strong> करें (ऑडियो को किसी भी ऊँची-संख्या वाली स्ट्रिप में रूट करें ताकि एक स्ट्रिप सबमिक्स बस की तरह काम करे)।</li>
+										<li><strong><code>CC</code> &middot; <code>DYN</code> &middot; <code>KEY</code> &middot; <code>...</code> स्ट्रिप एक्शन रो (या स्ट्रिप पर राइट-क्लिक):</strong> CC मैपिंग, स्ट्रिप DSP, और कीबोर्ड स्प्लिट/नोट-रेंज कैलआउट तक तुरंत एक-क्लिक पहुँच देता है, जबकि <code>...</code> पॉपअप मेनू बाकी को समूहित करता है: परफ़ॉर्मेंस टूल (<code>Quadra वर्कस्टेशन...</code>, <code>MIDI इफ़ेक्ट (आर्प / हार्मोनाइज़र)...</code>, <code>8-पैड सैंपलर...</code>, <code>BLEEP-216 सिंथ...</code>, <code>CoplanDX सिंथ...</code>, <code>DJ बूथ...</code>) और स्ट्रिप यूटिलिटी (<code>प्रीसेट सहेजें...</code>, <code>प्रीसेट लोड करें...</code>, <code>नाम बदलें...</code>, <code>चैनल का रंग...</code>)। कुछ भी चुपचाप नहीं छिपता: जब स्ट्रिप रेंज-लिमिटेड या ट्रांसपोज़्ड हो तो <code>KEY</code> बटन एम्बर जलता है, और जब उसके किसी टूल स्ट्रिप पर सक्रिय हो तो <code>...</code> एम्बर जलता है।</li>
+										<li><strong><code>दोनों</code> / <code>FOH</code> / <code>IEM</code> फ़ेडर-टारगेट टॉगल:</strong> हर स्ट्रिप फ़ेडर के ठीक ऊपर एक कॉम्पैक्ट 3-स्टेट बटन आपको यह स्विच करने देता है कि बड़ा फ़ेडर <code>दोनों</code> FOH और IEM को साथ हिलाए, सिर्फ <code>FOH</code>, या सिर्फ <code>IEM</code> - किसी भी स्ट्रिप पर दूसरा फ़ेडर चाहिए बिना तुरंत स्वतंत्र FOH बनाम IEM लेवल कंट्रोल देता है।</li>
+										<li><strong>स्टूडियो स्ट्रिप लेआउट, इनलाइन <code>लेयर &middot; 1&ndash;4</code> और फ़ोकस एक्सपैंशन:</strong> हर स्टूडियो स्ट्रिप में 4 संरेखित लेयर स्लॉट होते हैं (पूरे मिक्सर में हर स्ट्रिप फ़ेडर और <code>0 dB</code> यूनिटी मार्कर लेवल बराबर रखते हुए), एक टॉप समरी बैज, क्लिक करने योग्य <code>IN</code> / <code>OUT</code> राउटिंग चिप (स्टीरियो पेयर और मोनो हार्डवेयर इनपुट विकल्पों के साथ), क्लिक करने योग्य स्ट्रिप-नंबर फ़ोकस बैज वाली नेमप्लेट, गियर (<code>&#9881;</code>) <strong>चैनल सेटअप</strong> ड्रॉअर (सोर्स, आउटपुट टारगेट, प्रति-लेयर लेवल, सक्षम, और <code>चैनल</code> या <code>1&ndash;16</code> MIDI चैनल), और आने वाले MIDI नोट पर चमकने वाली लाइव 0&ndash;127 की-रेंज बार। स्ट्रिप नंबर या लेयर क्लिक करने पर स्ट्रिप चौड़ी होती है और इनलाइन <code>गेन</code>, ड्रैग करने योग्य लो/हाई की-रेंज हैंडल, <code>कीबोर्ड...</code> स्प्लिट/लर्न पॉपअप, <code>बदलें...</code> / <code>लोड करें...</code>, और <code>एडिट L&lt;N&gt; GUI</code> दिखते हैं।</li>
+										<li><strong>स्ट्रिप रूलर और कीबोर्ड नेविगेशन:</strong> रैक के नीचे एक नंबर वाली रूलर दिखाई देने वाली स्ट्रिप और फ़ोकस की हुई स्ट्रिप को हाइलाइट करती है (फ़ोकस और स्क्रॉल करने के लिए कोई भी नंबर क्लिक करें)। स्ट्रिप फ़ोकस चक्र करने के लिए <code>&larr;</code>/<code>&rarr;</code>, लेयर <code>1&ndash;4</code> चुनने के लिए <code>&uarr;</code>/<code>&darr;</code>, चुने लेयर एडिटर खोलने के लिए <code>E</code>, फ़ोकस स्ट्रिप म्यूट/अनम्यूट करने के लिए <code>M</code>, उसे सोलो/अन-सोलो करने के लिए <code>S</code>, और फ़ोकस हटाने के लिए <code>Escape</code> इस्तेमाल करें।</li>
+										<li><strong>प्रति-स्ट्रिप सोलो:</strong> उस एक को सुनते समय बाकी हर स्ट्रिप चुप करने के लिए किसी भी स्ट्रिप पर <code>MUTE</code> के बगल <code>S</code> क्लिक करें (सिकुड़ी स्ट्रिप पर <code>M</code> के ऊपर स्टैक्ड); छोड़ने के लिए दोबारा क्लिक करें। एक साथ कई स्ट्रिप सोलो की जा सकती हैं। जिस स्ट्रिप से बाकी सबग्रुप हैं उसे सोलो करने पर पूरा समूह सुनाई देता है, और एक सदस्य को सोलो करने पर उसका समूह सुनाई देता रहता है। सोलो होते समय हर स्ट्रिप चलती रहती है, इसलिए छोड़ना तुरंत होता है और कोई नोट अटकता नहीं। सोलो <strong>FOH और IEM दोनों पर लागू होता है, मुख्य WAV रिकॉर्डिंग सहित</strong>; सीधे हार्डवेयर आउटपुट प्रभावित नहीं होते। सोलो एक सुनने का टूल है: यह गाने के साथ कभी सहेजा नहीं जाता और गाना लोड होते ही साफ़ हो जाता है।</li>
+									</ul>
+									<p>हर स्ट्रिप के <code>DYN</code> पैनल के अंदर, <strong>IEM और AUX सेंड</strong> मॉड्यूल आपको रैक के दाईं ओर दो <strong>Aux रिटर्न</strong> स्ट्रिप को फ़ीड करने वाले <code>AUX 1</code> और <code>AUX 2</code> सेंड नॉब भी देता है। वे क्षैतिज जगह बचाने के लिए सिकुड़े शुरू होते हैं (उन्हें खोलने के लिए <code>+</code> क्लिक करें) और अपने आप में पूर्ण चैनल स्ट्रिप की तरह काम करते हैं: <code>AUX 1 रिटर्न</code> में एक बढ़िया हॉल रिवर्ब लोड करें, हर कीबोर्ड का थोड़ा सा स्वाद उसे भेजें, और आपका पूरा रिग बीस अलग रिवर्ब प्लगइन पर CPU जलाए बिना एक साझा कमरा बाँटता है।</p>
+									<p>एक और स्ट्रिप ट्रिक: चार चेन स्लॉट में से किसी को भी प्लगइन होस्ट करने से बदलकर हार्डवेयर सिंथ के MIDI पोर्ट के लिए <strong>MIDI OUT</strong> डेस्टिनेशन की तरह काम करने पर लगाया जा सकता है, या स्ट्रिप की ऊँचाई बढ़ाए बिना पूर्ण <strong>12-पेडल FX पेडलबोर्ड</strong> होस्ट करने पर। नोट स्ट्रिप से बाहर निकलने से पहले स्ट्रिप की नोट रेंज, ट्रांसपोज़ और आर्पेजिएटर सभी अभी भी लागू होते हैं, इसलिए आपके स्प्लिट पॉइंट और वन-फ़िंगर सिंथ बबल सॉफ़्टवेयर और हार्डवेयर दोनों आवाज़ों पर एक जैसे काम करते हैं।</p>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>"मेरी आवाज़ ज़्यादा" बिना निकाले जाने के:</strong> दूसरे सेट के बीच में, गिटार प्लेयर अपने एम्प को ग्यारह तक बढ़ा देता है और आप अपने Rhodes कॉम्पिंग सुन नहीं पाते, जबकि आपका चौड़ा स्टीरियो सिंथ पैड आपके अपने इन-ईयर निगल रहा होता है। अगर आप नियमित कीबोर्ड पर अपना मेन वॉल्यूम नॉब बढ़ाएँ, तो फ्रंट ऑफ़ हाउस इंजीनियर तुरंत मिक्सिंग डेस्क पर आपका फ़ेडर नीचे खींच देता है और बाकी रात वहीं छोड़ देता है। Fanfare में, अपने Rhodes स्ट्रिप पर <code>DYN</code> खोलें और <strong><code>IEM ट्रिम</code></strong> को <code>+4.0 dB</code> पर हल्का सा बढ़ाएँ, फिर अपने सिंथ पैड का <code>IEM ट्रिम</code> <code>-5.0 dB</code> पर वापस खींचें। आपका स्टेज मिक्स तुरंत फ़ोकस में लॉक हो जाता है, स्ट्रिप बटन एक नज़र में <code>IEM +4.0dB</code> और <code>IEM -5.0dB</code> दिखाते हैं, और फ्रंट ऑफ़ हाउस मिक्स एक दशांश डेसिबल भी नहीं हिलता।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. स्ट्रिप DSP (गेट, कर्व-लिंक EQ, कंप्रेसर, डिले, स्पेस और इन-बिल्ट IR)</h3>
+									<span class="image fit"><img src="screenshots/hi/channel_strip_dsp.png" alt="चैनल DSP पैनल" /><span class="img-caption">Strip DSP: हर चैनल पर EQ, डायनेमिक्स और रिवर्ब सेंड्स।</span></span>
+									<p>किसी भी स्ट्रिप के नीचे <strong><code>DYN</code></strong> बटन क्लिक करें (या स्ट्रिप हेडर पर राइट-क्लिक करके <strong>चैनल स्ट्रिप खोलें (EQ/Comp)...</strong> चुनें) ताकि उस स्ट्रिप का इन-बिल्ट ज़ीरो-लेटेंसी DSP कंसोल खुले। यहाँ सब कुछ लॉक-फ़्री, प्री-अलोकेटेड, डिनॉर्मल-प्रोटेक्टेड है, आपके 4 VST स्लॉट के बाद चलता है, और गानों (<code>.json</code>), सीन, और स्ट्रिप प्रीसेट (<code>.orstrip</code>) में पूरी तरह बना रहता है:</p>
+									<ul>
+										<li><strong>इनपुट चैनल मोड बटन (टॉप राइट):</strong> <code>स्टेरियो</code>, <code>मोनो (L+R)</code>, <code>मोनो (बायाँ)</code>, और <code>मोनो (दायाँ)</code> के बीच चक्र करता है।</li>
+										<li><strong>नॉइज़ गेट:</strong> जब आप नहीं बजा रहे हों तो शोर वाले एनालॉग इनपुट या विंटेज एम्प-सिम हिस चुप कर देता है।</li>
+										<li><strong>10-बैंड ग्राफ़िक EQ (<code>स्वतंत्र</code>, <code>कर्व लिंक</code> और <code>RTA POST</code> FFT):</strong> <code>31.25 Hz</code> से <code>16 kHz</code> तक क्लासिक ऑक्टेव बैंड (&plusmn;12 dB प्रति बैंड), इनपुट <code>वॉल</code> ट्रिम, आउटपुट <code>गेन</code> ट्रिम, और एक-क्लिक <code>फ्लैट</code> रीसेट बटन (<code>0.0 dB</code> पर वापस स्नैप करने के लिए किसी भी स्लाइडर पर डबल-क्लिक करें)। लाइव पोस्ट-EQ FFT स्पेक्ट्रम ओवरले के लिए EQ ग्राफ़ के अंदर <strong><code>RTA POST</code></strong> टॉगल करें, जो आपके EQ नोड के ठीक पीछे दिखे ताकि आप एक नज़र में गूँजती स्टेज रेज़ोनेंस या कठोर हाई स्पॉट कर सकें। <strong><code>स्वतंत्र</code></strong> (हर बैंड सख्ती से अपने आप हिलता है, सर्जिकल रूम-रिंग नॉच के लिए) और <strong><code>कर्व लिंक</code></strong> (किसी भी स्लाइडर को खींचने पर आस-पास के बैंड आनुपातिक रूप से एक स्मूद, मधुर एनालॉग-शैली कंटूर में खिंच आते हैं; कर्व लिंक छोड़े बिना एक एकल बैंड स्वतंत्र रूप से हिलाने के लिए खींचते समय <code>Alt</code> दबाए रखें) के बीच स्विच करने के लिए <code>फ्लैट</code> के बगल मोड टॉगल क्लिक करें।</li>
+										<li><strong>कंप्रेसर + गेन रिडक्शन मीटर:</strong> 5 स्टेज-ट्यून प्रीसेट शामिल: <code>मैनुअल</code>, <code>MP3 / ट्रैक लेवलर</code>, <code>वोकल / लीड फ़ोकस</code>, <code>पंची ड्रम्स</code>, और <code>ब्रिकवॉल लिमिटर</code>, लाइव डाउनवर्ड गेन रिडक्शन मीटरिंग (24 dB तक) और मेकअप गेन के साथ।</li>
+										<li><strong>स्पेस / मॉड (LushReverb और कोरस):</strong> इन-बिल्ट स्टीरियो कोरस और नया <strong>LushReverb</strong> मॉड्यूलेटेड Dattorro / Griesinger (<code>Lexicon-224</code> वंश) फ़िगर-8 टैंक रिवर्बरेटर - इनपुट HPF/LPF कंडीशनिंग, 4-स्टेज Schroeder इनपुट डिफ़्यूज़़न, 4 क्वाड्रेचर-LFO-मॉड्यूलेटेड टैंक ऑलपास डिफ़्यूज़र, 1-पोल HF डैम्पिंग वाली प्राइम-रेशियो डिले लाइन, और 14 डिकोरिलेटेड स्टीरियो आउटपुट टैप के साथ, बाहरी रिवर्ब VST लोड किए बिना रसीली, धात्विक-रहित टेल के लिए।</li>
+										<li><strong>डिले / इको:</strong> चार अलग स्टेज आवाज़ों वाला पूर्ण स्टीरियो टेम्पो/टाइम डिले मॉड्यूल: <strong><code>स्टेरियो</code></strong> (सच्चे L/R रिपीट), <strong><code>पिंग-पॉंग</code></strong> (चौड़ा वैकल्पिक बायाँ-दायाँ उछाल), <strong><code>मोनो</code></strong> (केंद्रित स्लैपबैक/इको), और <strong><code>टेप वॉर्म</code></strong> (हल्के टेप सैचुरेशन के साथ गर्म एनालॉग-फ़िल्टर्ड रिपीट)। लाइव <strong><code>टैप टेम्पो</code></strong> बटन, स्मूद क्लिक-फ़्री <code>समय</code> स्लूइंग (<code>10 ms</code> से <code>2.00 s</code>), रनअवे-सेफ़ <code>फ़ीडबैक</code> (<code>0%</code> से <code>92%</code> लो-कट और सॉफ़्ट लिमिटिंग के साथ), <code>टोन (LPF)</code> हाई-कट डैम्पिंग (<code>600 Hz</code> से <code>16 kHz</code>), और यूनिटी-ड्राई <code>मिक्स</code> लॉ शामिल है ताकि सोलो के बीच इको चालू करने पर आपकी ड्राई लीड वॉल्यूम कभी न गिरे।</li>
+										<li><strong>IEM और Aux सेंड:</strong> <code>AUX 1</code> और <code>AUX 2</code> बस सेंड नॉब के साथ प्रति-स्ट्रिप <code>IEM ट्रिम</code> (FOH के सापेक्ष <code>ऑफ</code> से <code>+6.0 dB</code> तक)।</li>
+										<li><strong>इम्पल्स रिस्पॉन्स (कैब / रूम) + 6 इन-बिल्ट अकूस्टिक स्पेस:</strong> <strong>6 इन-बिल्ट भौतिक रूप से संश्लेषित स्टीरियो इम्पल्स रिस्पॉन्स</strong> में से चुनें, जो आपके सटीक ऑडियो सैंपल रेट पर मूल रूप से इन-कोड जेनरेट होते हैं और किसी बाहरी फ़ाइल की ज़रूरत नहीं: <code>स्टूडियो वुड रूम (0.55s)</code>, <code>वार्म स्टूडियो चैंबर (1.05s)</code>, <code>सिम्फ़नी कॉन्सर्ट हॉल (2.1s)</code>, <code>स्टोन सैंक्चुअरी (3.0s)</code>, <code>विंटेज स्टूडियो प्लेट (1.5s)</code>, और <code>2x12 वार्म ट्यूब कैब</code>। या डिस्क से कोई भी कस्टम <code>.wav</code> गिटार कैब, रोटरी हॉर्न, या अकूस्टिक बॉडी इम्पल्स लोड करने के लिए <code>WAV लोड करें</code> क्लिक करें, स्मूद ड्राई/वेट <code>मिक्स</code> कंट्रोल के साथ।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>"सिर्फ बाएँ कान" DI, पीज़ो क्वैक और तुरंत 80s लीड इको ठीक करना:</strong> किसी अकूस्टिक इंस्ट्रूमेंट या मोनो सिंथ को स्टीरियो इंटरफ़ेस के इनपुट 1 में प्लग करें और वह सिर्फ बाएँ PA स्पीकर से निकलेगा; तुरंत केंद्रित इमेज के लिए टॉप-राइट मोड बटन क्लिक करके <code>स्टेरियो</code> से <code>मोनो (बायाँ)</code> पर स्विच करें। नुकीले सिंगल-बैंड EQ पीक बिना किसी भंगुर स्टेज पियानो को गर्म करना है? EQ को <code>कर्व लिंक</code> में पलटें और तुरंत चौड़ी गर्म शेल्फ़ के लिए <code>250 Hz</code> को +2.5 dB ऊपर करें। कोई हड्डी-सूखा ऑर्गन या इलेक्ट्रिक गिटार पैच है? इन-बिल्ट IR प्रीसेट मेनू से सीधे <code>रूम: स्टूडियो वुड रूम (0.55s)</code> या <code>कैब: 2x12 वार्म ट्यूब कैब</code> चुनें (या <code>WAV लोड करें</code> से अपना पसंदीदा अकूस्टिक बॉडी <code>.wav</code> डालें)। क्या आपका Minimoog पैच ब्रिज पर एरीना सोलो में खिलना चाहिए? <strong>डिले / इको</strong> को <code>पिंग-पॉंग</code> या <code>टेप वॉर्म</code> मोड में सक्षम करें, <code>टैप टेम्पो</code> पर क्वार्टर नोट टैप करें, <code>टोन</code> को <code>3.5 kHz</code> तक वापस घुमाएँ, और इसे सीधे अपने सोलो सीन में सहेजें।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. इन-बिल्ट 12-पेडल FX पेडलबोर्ड, नेटिव NAM और TONE3000</h3>
+									<p>बिना अपने मिक्सर को भरें या स्ट्रिप फ़ेडर को संरेखण से बाहर किए गहरे गिटार, सिंथ, या वोकल इफ़ेक्ट चेन चाहिए? किसी स्ट्रिप के 4 स्लॉट में से किसी में <strong><code>पेडलबोर्ड FX चेन (इन-बिल्ट)</code></strong> लोड करें (या Pedaltrain-शैली बुटीक पेडलबोर्ड खोलने के लिए स्लॉट पर डबल-क्लिक / <code>एडिट</code> क्लिक करें)।</p>
+									<ul>
+										<li><strong>सीरीज़ (<code>SER</code>) या पैरेलल (<code>PAR</code>) में 12 स्लॉट + नेटिव NAM एम्प कैप्चर:</strong> इंस्टॉल <strong>VST3 / AU</strong> इफ़ेक्ट को <strong>12 इन-बिल्ट ज़ीरो-लेटेंसी नेटिव और DYN DSP पेडल</strong> के साथ मिलाएँ: <code>NAM: न्यूरल एम्प कैप्चर</code> (NeuralAmpModelerCore से चलने वाले नेटिव <code>.nam</code> एम्प/पेडल मॉडल), <code>ट्यूब ओवरड्राइव</code>, <code>6-स्टेज फ़ेज़र</code>, <code>Juno BBD कोरस</code>, <code>Leslie 122 रोटरी</code>, <code>ऑप्टिकल ट्रेमोलो</code>, <code>टेप पिंग-पॉंग डिले</code>, <code>लश हॉल रिवर्ब</code>, <code>DYN: नॉइज़ गेट</code>, <code>DYN: 10-बैंड वार्म/स्कूप EQ</code>, <code>DYN: ऑप्टिकल कंप्रेसर</code>, और <code>DYN: ट्यूब कैब / स्पेस IR</code> (6 इन-बिल्ट स्पेस/कैब + कस्टम <code>.wav</code> IR)।</li>
+										<li><strong>TONE3000 ब्राउज़र (<code>TONE3000</code>):</strong> पेडलबोर्ड के अंदर ही TONE3000 से सीधे <code>.nam</code> एम्प कैप्चर और <code>.wav</code> कैब IR खोजें, डाउनलोड करें और लोड करें (या अपनी लोकल <code>captures/</code> लाइब्रेरी प्रबंधित करें)।</li>
+										<li><strong>MIDI फ़्लोरबोर्ड कंट्रोल, क्लिकलेस बाईपास, ट्रेल्स और 4 गैपलेस सीन (<code>A</code>&ndash;<code>D</code>):</strong> किसी भी स्टॉम्पबॉक्स पर राइट-क्लिक करके उसके <strong>फ़ुटस्विच (<code>ऑन</code>/<code>BYP</code>)</strong> या <strong>एक्सप्रेशन पेडल (<code>मिक्स</code>/ड्राइव सॉफ़्ट टेकओवर के साथ)</strong> को MIDI-लर्न करें और डिले तथा रिवर्ब पर <strong>ट्रेल्स / स्पिलोवर</strong> टॉगल करें। सभी पेडल 8 ms क्लिकलेस बाईपास क्रॉसफ़ेड इस्तेमाल करते हैं। क्लिक, MIDI CC, या प्रोग्राम चेंज <code>0&ndash;3</code> से 4 तुरंत सीन (<code>A</code>&ndash;<code>D</code>) सहेजें और याद करें।</li>
+										<li><strong>इन-बिल्ट क्रोमैटिक गिटार ट्यूनर, सेगमेंटेड स्टीरियो LED मीटर और लचीला लेआउट:</strong> रियल-टाइम स्ट्रोब/नीडल पिच बार के लिए <strong><code>ट्यूनर</code></strong> क्लिक करें, <strong><code>म्यूट</code></strong> स्टेज साइलेंसिंग के साथ (और मैप करने योग्य ट्यूनर CC)। 14-सेगमेंट स्टीरियो <strong><code>IN</code> / <code>OUT</code> LED लैडर</strong> पर लेवल मॉनिटर करें, <strong><code>मैक्स</code></strong> से पूरी विंडो में विस्तार करें, और <strong><code>लाइब...</code></strong> से फ़ोल्डर में सेटअप व्यवस्थित करें।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. अकॉर्डियन मुसेट डिट्यूनर ("वाइड मुसेट")</h3>
+									<p>स्ट्रिप DSP विंडो के नीचे केंद्र में स्थित, <strong>अकॉर्डियन मुसेट डिट्यूनर</strong> क्वाड्रेचर LFO से मॉड्यूलेट की गई दोहरी पिच-शिफ़्टिंग डिले लाइन इस्तेमाल करता है ताकि सूखे सिंगल-रीड अकॉर्डियन, ऑर्गन, या सिंथ पैच को चमकते यूरोपीय मुसेट रजिस्टर में बदला जा सके:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> क्लासिक दो-रीड वेट डिट्यून (एक ड्राई रीड + एक शार्प डिट्यून की हुई रीड)।</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> पूर्ण फ़्रेंच/इटालियन तीन-रीड कोरस (ड्राई सेंटर रीड + सममित शार्प और फ़्लैट डिट्यून की हुई रीड)।</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> अधिकतम एन्सेम्बल बीट और स्ट्रीट-कैफ़े डगमगाहट के लिए डिट्यून गहराई को 42 सेंट पर लॉक करता है।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>न्यूफ़ाउंडलैंड की मछली धुनों से बैगेट तक:</strong> ऐप के निर्माताओं में से एक को अपने बैंड में बजते समय कुछ गानों में जोड़ने के लिए एक अकॉर्डियन मिला। अपने शहर का सबसे घटिया अकॉर्डियन प्लेयर होने के बावजूद, लोगों को आवाज़ पसंद आई। उसके अकॉर्डियन में दो रीड थीं, हल्की डिट्यून की हुई, जिससे एक कूल "फ़्रेंच कैफ़े" एहसास मिलता था। अपने अकॉर्डियन वादन पर दर्शकों से मिले बिना कमाए सकारात्मक प्रोत्साहन से उत्साहित होकर, उसने एक बेहतर अकॉर्डियन खरीदा, लेकिन उसमें सिर्फ एक रीड थी। न्यूफ़ाउंडलैंड की मछली धुनों के लिए कूल, लेकिन बैगेट का एहसास नहीं दिलाती थी।<br /><br />
+										आइए <strong>वाइड मुसेट मोड!</strong> सिंगल-रीड अकॉर्डियन टोन में बस इतना कांपन जोड़ता है कि आप अपने बेस प्लेयर से कह सकें, <em>"Peugeot का उच्चारण ऐसे नहीं होता..."</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. नोट रेंज, कीबोर्ड स्प्लिट और बॉटम स्टेज कीबोर्ड डॉक</h3>
+									<span class="image fit"><img src="screenshots/hi/note_range_learn.png" alt="नोट रेंज लर्न पियानो एडिटर" /><span class="img-caption">Note Range Learn: एक ही बार में कीबोर्ड की रेंज और स्प्लिट सेट करें।</span></span>
+									<p>किसी भी स्ट्रिप पर <code>KEY</code> बटन (या नोट रेंज रीडआउट, जैसे <code>C-1 - G9 (पूरा)</code>) क्लिक करें ताकि असली अकूस्टिक-अनुपात वाली पियानो कुंजियों के साथ सभी <strong>4 चेन लेयर (सॉकेट 1&ndash;4)</strong> को कवर करने वाला नॉन-मोडल 128-की <strong>पियानो रेंज कैलआउट</strong> खुले। कैलआउट खुलते ही, <strong>MIDI लर्न स्वचालित रूप से आर्म हो जाता है</strong>:</p>
+									<ul>
+										<li><strong>अपने कंट्रोलर पर दो कुंजियाँ बजाएँ:</strong> आप जो पहली नोट मारते हैं वह लो और हाई दोनों को उसी एकल कुंजी पर सेट करता है; जो दूसरी नोट आप मारते हैं वह ज़ोन को आपकी सबसे निचली और सबसे ऊँची बजाई कुंजियों के बीच फैला देता है।</li>
+										<li><strong>या माउस से खींचें:</strong> स्प्लिट को आँखों से सेट करने के लिए किसी भी लेयर के पियानो कीबोर्ड पर क्लिक करके खींचें (या बॉटम स्टेज कीबोर्ड डॉक इस्तेमाल करें)।</li>
+										<li><strong>सिमटने योग्य बॉटम स्टेज कीबोर्ड डॉक:</strong> कंसोल के नीचे एक पूर्ण 128-की (<code>C-1&ndash;G9</code>) लाइव MIDI मॉनिटर और ऑडिशन कीबोर्ड डॉक करता है, बाईं मॉडुलेशन वेल (लाइव <code>PB</code> पिच बेंड, <code>MW</code> मॉड व्हील, और <code>SUS</code> सस्टेन इंडिकेटर), ड्रैग हैंडल वाले इंटरैक्टिव <code>L1&ndash;L4</code> लेयर रेंज रिबन और नोट रेंज कैलआउट के साथ द्विदिशीय रूप से सिंक <code>लर्न</code>/<code>पूरा</code> बटन, और जब Doo-B Organ स्ट्रिप पर प्रीसेट कुंजियाँ सक्रिय हों तो उलटे <code>C1&ndash;B1</code> <strong>P-KEYS</strong> के साथ पूरा।</li>
+										<li>उसे लॉक करने के लिए <strong><code>पूर्ण</code></strong> क्लिक करें, या पूरी <code>C-1</code> से <code>G9</code> रेंज (MIDI नोट 0 से 127) बहाल करने के लिए <strong><code>रीसेट</code></strong> क्लिक करें।</li>
+										<li><strong>ट्रांसपोज़ बार:</strong> चार सॉकेट के नीचे, वही कैलआउट एक स्ट्रिप-व्यापी <code>ट्रांसपोज़</code> स्लाइडर (-48 से +48 सेमीटोन) रखता है जिसमें <code>-12 / -1 / 0 / +1 / +12</code> क्विक बटन और लाइव रीडआउट होता है। यह <code>MIDI इफेक्ट्स</code> डायलॉग के ट्रांसपोज़ कंट्रोल की ही सेटिंग है, इसलिए दोनों सिंक में रहते हैं।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>4-ज़ोन 88-की फ़्रेंकेनस्प्लिट:</strong> आपके पास स्टेज पर एक 88-की बोर्ड है और अरेंजमेंट में नीचे के ऑक्टेव में सिंथ बास, बीच में Rhodes कॉर्ड, ऊपरी-मध्य में ब्रास स्टैब, और एक एकल हाई C#7 चाहिए जो गॉन्ग सैंपल ट्रिगर करे। यह याद रखने के लिए मानसिक गणित करने के बजाय कि मिडल C MIDI नोट 60 है या 48, हर स्ट्रिप पर नोट रेंज बटन क्लिक करें, अपने भौतिक कीबोर्ड पर उस ज़ोन की सबसे निचली और सबसे ऊँची कुंजी टैप करें, और <code>पूर्ण</code> दबाएँ।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. CC असाइनमेंट और B3 इन्वर्स ड्रॉबार</h3>
+									<span class="image right"><img src="screenshots/hi/cc_assignment_manager.png" alt="CC असाइनमेंट मैनेजर" /><span class="img-caption">CC Assignment Manager: हर पेडल, नॉब और फेडर के लिए 78 टेम्पलेट।</span></span>
+									<p>किसी भी स्ट्रिप पर <code>CC</code> बटन क्लिक करें (या उसके FOH/IEM/म्यूट कंट्रोल को लंबे समय तक दबाएँ) ताकि <strong>CC असाइनमेंट मैनेजर</strong> खुले। डिफ़ॉल्ट रूप से, Fanfare जानबूझकर अनमैप्ड MIDI CC को फ़िल्टर करता है (<strong>CC 1 मॉड व्हील</strong> और <strong>CC 64 सस्टेन</strong> को छोड़कर) ताकि कंट्रोलर नॉब का गलती से छू जाना सोलो के बीच आपके सिंथ को डिट्यून न कर दे। सिर्फ CC 1, CC 64, और वे CC जो आप मैप या पासथ्रू करते हैं, अंदर आने दिए जाते हैं।</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>फ़ीचर</th>
+													<th>यह कैसे काम करता है</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>कंट्रोलर प्रोफाइल (<code>Profile</code> / <code>एडिट...</code> या <code>रिग &rarr; कंट्रोलर प्रोफाइल...</code>)</strong></td>
+													<td>अपने भौतिक कीबोर्ड के नॉब, स्लाइडर और बटन के CC <em>एक बार</em> परिभाषित करें (<code>%APPDATA%\Fanfare\controller_profile.json</code> में ग्लोबल रूप से सहेजे जाते हैं, Yamaha CK88 डिफ़ॉल्ट से प्री-सीडेड)। अपना हार्डवेयर मैप कस्टमाइज़ करने के लिए <code>एडिट...</code> क्लिक करें, या अपने कंट्रोलर के मानक पासथ्रू CC एक क्लिक में आगे बढ़ाने के लिए किसी भी स्ट्रिप की CC विंडो के अंदर <code>Profile</code> क्लिक करें।</td>
+												</tr>
+												<tr>
+													<td><strong>स्ट्रिप फ़ेडर और म्यूट CC</strong></td>
+													<td>हार्डवेयर स्लाइडर या बटन को सीधे इस स्ट्रिप के <code>FOH CC</code>, <code>IEM CC</code>, या <code>म्यूट</code> टॉगल से बाँधें, साथ में स्ट्रिप के <code>MIDI Ch</code> को ओवरराइड करें (<code>ग्लोबल</code>, <code>Omni</code>, <code>कोई नहीं (केवल राउटेड)</code>, या <code>Ch 1..16</code>)।</td>
+												</tr>
+												<tr>
+													<td><strong>VST विंडो <code>&gt; CC</code> बार और <code>सभी CC पास</code></strong></td>
+													<td>हर होस्टेड VST3/AU प्लगइन विंडो के टॉप पर एक पतला सिमटने योग्य <code>&gt; CC</code> बार होता है (16 px में सिकुड़ा शुरू होता है)। इसे फैलाएँ ताकि <strong><code>सभी CC पास</code></strong> टॉगल हो सके और प्लगइन अपने आंतरिक MIDI लर्न के लिए सभी आने वाले CC (0&ndash;127) अस्थायी रूप से प्राप्त कर सके, या इस स्ट्रिप के CC असाइनमेंट डायलॉग में सीधे जाने के लिए <strong><code>CC मैप</code></strong> क्लिक करें। प्लगइन विंडो बंद करते ही <code>सभी CC पास</code> स्वचालित रूप से वापस ऑफ़ हो जाता है और आपका CC फ़िल्टर बहाल हो जाता है।<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="HALion 7 Learn CC के साथ VST विंडो Pass All CC बार" /><span class="img-caption">Pass All CC: प्लगइन को उसके अपने MIDI Learn के लिए हर कंट्रोलर सुनने दें।</span></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>क्विक</code> लर्न</strong></td>
+													<td>चलते-फिरते कुछ भी मैप करने का सबसे तेज़ तरीका: <code>क्विक</code> क्लिक करें, अपनी VST प्लगइन विंडो के अंदर एक नॉब हिलाएँ, और अपने MIDI कीबोर्ड पर एक फ़ेडर हिलाएँ (किसी भी क्रम में)। Fanfare उन्हें स्वचालित रूप से बाँध देता है।</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (दिशा उल्टाएँ)</strong></td>
+													<td>CC पोलारिटी उलट देता है ताकि भौतिक स्लाइडर को <em>अपनी ओर नीचे</em> खींचने पर पैरामीटर <code>मिन</code> से <code>मैक्स</code> तक बढ़े, और उसे <em>आपसे दूर ऊपर</em> धकेलने पर घटे।</td>
+												</tr>
+												<tr>
+													<td><strong><code>टॉगल</code> (लैचिंग टॉगल मोड)</strong></td>
+													<td>एक मोमेंटरी फ़ुटस्विच या ड्रम पैड को लैचिंग स्विच में बदल देता है: पैरामीटर को <code>मैक्स</code> पर पलटने के लिए एक बार दबाएँ, वापस <code>मिन</code> पर पलटने के लिए दोबारा दबाएँ।</td>
+												</tr>
+												<tr>
+													<td><strong><code>पास: [इन] &gt; [आउट]</code> और <code>Profile</code></strong></td>
+													<td>किसी CC को सीधे प्लगइन में जाने देता है (और वैकल्पिक रूप से उसकी संख्या रीमैप करता है)। <code>Profile</code> क्लिक करने पर आपके ग्लोबल कंट्रोलर प्रोफाइल में परिभाषित सभी पासथ्रू CC (जैसे मॉड व्हील, एक्सप्रेशन, सस्टेन, सोस्टेनुटो, और सॉफ़्ट पेडल) एक ही क्लिक में लागू हो जाते हैं।</td>
+												</tr>
+												<tr>
+													<td><strong><code>स्वैप: [प्लगइन A] [प्लगइन B]</code></strong></td>
+													<td>एक CC बटन को यह बदलने के लिए असाइन करता है कि स्ट्रिप पर लोड दो प्लगइन में से किसे MIDI नोट मिलें, जबकि दोनों को गर्म रखा जाता है ताकि पकड़े नोट स्वाभाविक रूप से decay हों और कट न जाएँ।</td>
+												</tr>
+												<tr>
+													<td><strong>प्रति-स्ट्रिप MIDI इनपुट और <code>किसी भी कीबोर्ड से सस्टेन (CC64) स्वीकारें</code></strong></td>
+													<td>यह चुनने के लिए कि स्ट्रिप <code>सभी MIDI इनपुट</code> सुने या सिर्फ खास कीबोर्ड, एक स्ट्रिप का <strong>चैनल सेटअप</strong> ड्रॉअर खोलें (<code>...</code> &rarr; <code>चैनल सेटअप</code>)। डिफ़ॉल्ट रूप से, सस्टेन (CC 64) स्ट्रिप के असाइन कीबोर्ड का पालन करता है ताकि नीचे के बोर्ड पर पियानो पैडल करने से ऊपर के बोर्ड का सिंथ लीड धब्बा न बने। अगर आप अपना एकमात्र सस्टेन पेडल नीचे के बोर्ड में लगाते हैं और चाहते हैं कि वह ऊपर के बोर्ड पर भी नोट पकड़े रखे, तो ऊपर-बोर्ड पैड या स्ट्रिंग्स स्ट्रिप पर <strong><code>किसी भी कीबोर्ड से सस्टेन (CC64) स्वीकारें</code></strong> पर टिक करें (नोट हर कीबोर्ड के लिए सख्ती से अलग रहते हैं)। जब भी कई सस्टेन पेडल एक ही स्ट्रिप को फ़ीड करते हैं, Fanfare उन्हें OR-merge करता है ताकि एक पेडल उठाने से दूसरे का पकड़ा कॉर्ड कभी न गिरे।</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>सारे स्टॉप बाहर खींचना (शाब्दिक रूप से):</strong> <strong><code>INV</code> (इन्वर्ट)</strong> बटन क्यों मौजूद है? Hammond B3 ड्रॉबार की वजह से।<br /><br />
+										एक मानक MIDI कंट्रोलर पर, स्लाइडर को <em>आपसे दूर</em> धकेलने पर <code>127</code> (अधिकतम) जाता है, और उसे <em>अपनी ओर</em> खींचने पर <code>0</code> (न्यूनतम)। एक असली Hammond ऑर्गन पर, ड्रॉबार ठीक उलटे तरीके से काम करते हैं: उन्हें अंदर धकेलना (आपसे दूर) <code>0</code> (चुप) है, और <strong>उन्हें अपनी ओर बाहर खींचना</strong> ऑर्गन को <code>8</code> (पूरी वॉल्यूम) पर दहाड़ने देता है। इसी से मुहावरा बना <em>"सारे स्टॉप बाहर खींचना।"</em><br /><br />
+										अगर आप अपने 9 MIDI स्लाइडर को बिना <code>INV</code> के B3 प्लगइन पर मैप करें, तो आपकी मसल मेमोरी पूरी रात पूरी तरह उलटी रहेगी: आप बड़े गॉस्पेल कोरस के लिए स्लाइडर अपनी ओर खींचेंगे और ऑर्गन हवा में गायब हो जाएगा। अपनी 9 ड्रॉबार मैपिंग पर <strong><code>INV</code></strong> क्लिक करें, और अपने भौतिक स्लाइडर नीचे अपनी ओर खींचने पर वर्चुअल ड्रॉबार बाहर निकलेंगे, ठीक वैसे जैसे Laurens Hammond ने 1935 में चाहा था।<br /><br />
+										<strong>बोनस उपयोग मामला (Leslie स्पीड फ़ुटस्विच):</strong> क्या आपके पास ऐसा मोमेंटरी फ़ुटस्विच या कंट्रोलर बटन है जो सिर्फ तब <code>127</code> भेजता है जब आपका पैर उसे सक्रिय रूप से दबाए रखे? अपनी Leslie Fast/Slow मैपिंग पर <strong><code>टॉगल</code></strong> सक्षम करें ताकि स्विच एक बार टैप करने पर रोटर Fast पर लैच हो जाए, और दोबारा टैप करने पर वापस Slow पर आ जाए।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI इफ़ेक्ट: ट्रांसपोज़, आर्पेजिएटर और हार्मोनाइज़र</h3>
+									<span class="image right"><img src="screenshots/hi/midi_effects_panel.png" alt="MIDI इफ़ेक्ट पैनल" /><span class="img-caption">MIDI Effects: एक ही पैनल में ट्रांसपोज़, आर्पेजिएटर और Scale Harmony।</span></span>
+									<p>इसका रियल-टाइम MIDI प्रोसेसर खोलने के लिए किसी भी स्ट्रिप पर <code>MIDI</code> क्लिक करें। इस स्क्रीन पर सब कुछ स्ट्रिप के नोट रेंज स्प्लिट फ़िल्टर के <em>बाद</em> और आपके VST प्लगइन (या बाहरी MIDI-OUT सिंथ) से <em>पहले</em> होता है, जो स्टेज शॉर्टकट की बेतुकी संख्या खोल देता है:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>मॉड्यूल</th>
+													<th>यह क्या करता है और कैसे काम करता है</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>ट्रांसपोज़ (<code>-48</code> से <code>+48 st</code>)</strong></td>
+													<td>आने वाले नोट को सेमीटोन में <em>सिर्फ इस स्ट्रिप के लिए</em> शिफ्ट करता है। चूँकि यह नोट रेंज स्प्लिट के बाद चलता है, किसी आवाज़ को दो ऑक्टेव ऊपर या किसी और की में ट्रांसपोज़ करने पर आपके भौतिक कीबोर्ड के स्प्लिट पॉइंट कभी नहीं हिलते।</td>
+												</tr>
+												<tr>
+													<td><strong>आर्पेजिएटर (<code>ऑन / ऑफ</code>)</strong></td>
+													<td>सटीक <code>BPM</code> (<code>1</code> से <code>999</code> होल्ड-टू-रिपीट <code>+/-</code> नज तीर के साथ) वाला टेम्पो-सिंक पैटर्न जनरेटर, <code>ऑक्ट +</code> (<code>0..4</code>), <code>ऑक्ट -</code> (<code>0..4</code>), स्टैकाटो/लेगाटो <code>गेट</code> लंबाई (<code>0.01..1.0</code>), और चार पैटर्न इंजन: <code>↑</code>, <code>नीचे</code>, <code>ऊ/नी</code> (ऊपर/नीचे), और <code>रैंड</code> (रैंडम)।</td>
+												</tr>
+												<tr>
+													<td><strong>ऑक्टेवर (<code>ऑक्टेव ऊपर / नीचे</code>)</strong></td>
+													<td>आपके बजाए हर नोट के ऊपर 3 ऑक्टेव तक और नीचे 3 ऑक्टेव तक स्टैक करता है। रेफ़रेंस-काउंटेड नोट ट्रैकिंग इस्तेमाल करता है ताकि अगर आपका हाथ कोई ऐसा नोट बजाए जिसे ऑक्टेवर पहले से पकड़े हुए है, तो एक कुंजी छोड़ने से दूसरा समय से पहले न रुके।</td>
+												</tr>
+												<tr>
+													<td><strong>स्केल हार्मनी और कॉर्ड ट्रिगर</strong></td>
+													<td>इंटरैक्टिव 4-ऑक्टेव विज़ुअल हार्मोनाइज़र और कॉर्ड-ट्रिगर एडिटर खोलने के लिए <strong><code>कॉर्ड मैप...</code></strong> क्लिक करें। <strong>स्केल हार्मनी</strong> (किसी भी की और मोड में स्वचालित डायटोनिक 3rds/5ths/6ths/ऑक्टेव), <strong>कस्टम कॉर्ड ट्रिगर</strong> (लाइव <strong>कीबोर्ड से रिकॉर्ड</strong>, क्विक-फ़िल ट्रायड/7ths, या तीसरे-पक्ष के <strong>Ripchord <code>.rpc</code></strong> प्रीसेट फ़ाइल इम्पोर्ट करके किसी भी एकल कुंजी को किसी भी मल्टी-नोट वॉइसिंग पर मैप करें), या इन-बिल्ट <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, और <code>PLAY IN C SPLIT</code> स्टेज प्रीसेट चुनें। रेफ़रेंस-काउंटेड वॉइस ट्रैकिंग ओवरलैपिंग ट्रिगर पर भी ज़ीरो अटके नोट की गारंटी देती है।</td>
+												</tr>
+												<tr>
+													<td><strong><code>हार्मनी रूट करें</code></strong></td>
+													<td>जेनरेट हुए हार्मनी/ऑक्टेव नोट को कंसोल के पार एक <em>दूसरी</em> स्ट्रिप में भेजता है जबकि आपका बजाया रूट नोट वर्तमान स्ट्रिप पर बना रहता है।</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">स्टेज उपयोग मामला 1 &middot; ट्रांसपोज़</span><br />
+										<strong>हर गाना C में बजाना ("जनता की की!"):</strong> सुनिए, कोई भी गिगिंग कीबोर्ड प्लेयर इसलिए नहीं बना क्योंकि उसे रात 12:45 बजे D-फ्लैट मेजर में पाँच फ़्लैट पढ़ना पसंद है, या क्योंकि सिंगर खराश भरे गले के साथ उठा और "Valerie" को आधा स्टेप नीचे E-फ्लैट में लाना चाहता है।<br /><br />
+										प्रति-स्ट्रिप <strong>ट्रांसपोज़</strong> के साथ, आप अपनी सेटलिस्ट का हर एकल गाना इस तरह सेट कर सकते हैं कि पूरी रात <strong>C मेजर (जनता की की!)</strong> में बजाएँ। गाना E-फ्लैट में है? ट्रांसपोज़ को <code>+3 st</code> पर सेट करें और सफ़ेद कुंजियों पर जमकर बजाएँ। गाना B में है? इसे <code>-1 st</code> पर सेट करें। दर्शकों को फ़र्क नहीं पड़ेगा! (हालाँकि अगला कॉर्ड जानने के लिए आपके हाथ देख रहे बेस प्लेयर का दिमाग़ पूरी तरह चकरा जाएगा।)<br /><br />
+										<strong>स्प्लिट-बोर्ड बोनस:</strong> जब आप 88-की बोर्ड को चार छोटे ज़ोन में काटते हैं, तो आपका ऊपरी-दाएँ हॉर्न सेक्शन पिकोलो रजिस्टर में रहने लगता है जहाँ ट्रम्पेट नाराज़ मच्छरों जैसे सुनाई देते हैं। उस स्ट्रिप का ट्रांसपोज़ <code>-24 st</code> (दो ऑक्टेव नीचे) कर दें, और आपके कीबोर्ड का शीर्ष ऑक्टेव बजाने पर रिच, छाती हिलाने वाला बैरिटोन और टेनर ब्रास उनकी स्वीट स्पॉट में ट्रिगर होता है।
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">स्टेज उपयोग मामला 2 &middot; आर्पेजिएटर</span><br />
+										<strong>"Hungry Like the Wolf" और वन-फ़िंगर 80s सिंथ बबल:</strong> "Hungry Like the Wolf" पर Nick Rhodes की अथक 16th-नोट Roland Jupiter-8 परकोलेशन को चार सीधे मिनट तक हाथ से बजाने की कोशिश, साथ में कोरस ब्रास स्टैब और सिंथ स्ट्रिंग्स भी मारना, कार्पल टनल की रेसिपी है।<br /><br />
+										इसके बजाय, अपने कीबोर्ड पर एक एकल निचली कुंजी (मान लीजिए <code>C2</code>) को उसके अपने स्ट्रिप ज़ोन के रूप में अलग करें, <strong>आर्पेजिएटर</strong> <code>ऑन</code> करें, <code>BPM</code> को <code>127.0</code> पर डायल करें, पैटर्न को <code>रैंड</code> (या <code>ऊ/नी</code>) पर सेट करें <code>ऑक्ट +: 2</code> के साथ और <code>0.35</code> के आसपास एक टाइट, उछलता <code>गेट</code>। नीचे के कोने में एक उँगली दबाए रखें (या सस्टेन पेडल टैप करें) और क्लासिक 1982 Rio सिंथ बबल पूरी रात लॉक रहता है जबकि आपके दोनों हाथ अरेंजमेंट के बाकी हिस्से के लिए आज़ाद रहते हैं। यही ट्रिक "Baba O'Riley," "Save a Prayer," Stranger Things सिंथ बेड, या स्थिर स्ट्रिंग पैड को लयबद्ध डिस्को चॉप में बदलने पर काम करती है।
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">स्टेज उपयोग मामला 3 &middot; ऑक्टेवर और हार्मोनाइज़र</span><br />
+										<strong>मॉन्स्टर 3-ऑक्टेव ब्रास और वन-हैंड "Africa":</strong> विशाल 1970s Earth, Wind और Fire हॉर्न स्टैब या 6-ऑक्टेव सिनेमैटिक पियानो ऑक्टेव हिट चाहिए, लेकिन आपका बायाँ हाथ सिंथ बास बजाने में व्यस्त है? <strong>ऑक्टेवर</strong> को <code>ऑक्टेव ऊपर: 1</code> और <code>ऑक्टेव नीचे: 1</code> के साथ <code>ऑन</code> करें। दो उँगलियों से बजाई हर एकल-नोट ब्रास लाइन अपने आप एक साथ तीन ऑक्टेव में फ़ायर होती है।<br /><br />
+										Toto के "Africa" के लिए, <code>AFRICA: PART 1</code> (या <code>PLAY IN C SPLIT</code>) चालू करें, <strong>हार्मनी रूट करें</strong> सेट करें ताकि हार्मनी वॉइस स्ट्रिप 4 पर आपके Marimba/Brass स्ट्रिप को फ़ीड करें जबकि आपका मेन सिंथ स्ट्रिप 3 पर लीड बजाए, और स्ट्रिप 4 का MIDI चैनल (<code>CC</code> विंडो में) <code>कोई नहीं (केवल राउटेड)</code> पर सेट करें। अचानक आप एक दाएँ हाथ से 1982 के चार सेशन प्लेयर जैसे सुनाई देते हैं।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8-पैड वन-शॉट और लूप सैंपलर</h3>
+									<span class="image left"><img src="screenshots/hi/sampler_splice_editor.png" alt="8-पैड सैंपलर और वेवफ़ॉर्म स्प्लाइस एडिटर" /><span class="img-caption">Splice Editor: सैंपल काटें और टुकड़ों को 8 पैड्स पर मैप करें।</span></span>
+									<p>हर स्ट्रिप में इन-बिल्ट <strong>8-पैड सैंपल प्लेयर</strong> शामिल है (स्ट्रिप पर <code>सैंप</code> क्लिक करें)। सिर्फ एक साउंड इफ़ेक्ट या ड्रम ब्रेक चलाने के लिए 900 MB का Kontakt इंस्टेंस लोड करने की ज़रूरत नहीं:</p>
+									<ul>
+										<li><strong>ऑडियो को पैड पर या सीधे स्टेज कीबोर्ड पर ड्रैग और ड्रॉप करें:</strong> <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code>, या <code>.mp3</code> फ़ाइलें पैड 1&ndash;8 पर ड्रॉप करें, या पैड बैज (<code>P1&ndash;P8</code>) - या Explorer/Finder से सीधे बाहरी ऑडियो फ़ाइल - को बॉटम <strong>स्टेज कीबोर्ड डॉक</strong> की किसी भी कुंजी पर खींचें ताकि उसकी ट्रिगर कुंजी और रूट नोट वहीं असाइन हो जाएँ (पैड की की रेंज बढ़ाने के लिए ड्रॉप करते समय <strong><code>Shift</code></strong> दबाए रखें)।</li>
+										<li><strong>ड्रैग करने योग्य ऑन-की पैड हैंडल:</strong> हर मैप्ड सैंपलर पैड स्टेज कीबोर्ड पर ही <code>P1&ndash;P8</code> इंडिकेटर रेंडर करता है जिसमें उसकी की रेंज खींचने या सँकरी करने के लिए दिखाई देने वाले <strong>बाएँ/दाएँ रिसाइज़ हैंडल</strong> और कीबोर्ड व्यू छोड़े बिना पैड को दूसरी कुंजी पर ले जाने के लिए <strong>केंद्र ड्रैग बॉडी</strong> होता है। सक्रिय सैंपलर पैड अपनी असाइन की गई कुंजियों पर स्प्लिट-लेयर नोट गेट स्वचालित रूप से बाईपास कर देते हैं।</li>
+										<li><strong>साफ़ की मैप कंट्रोल:</strong> हर पैड का अपना <code>वॉल्यूम</code> नॉब, पैड वॉल्यूम के लिए MIDI CC बाइंड, <code>1-शॉट / लूप</code> मोड टॉगल, <code>पिच</code> ऑफ़सेट (&plusmn;24 सेमीटोन), <code>रूट</code> नोट, संपादन योग्य <code>लो</code> &ndash; <code>हाई</code> नोट बॉक्स, और एक-क्लिक <code>पूरा</code> रेंज रीसेट बटन (स्टेज कीबोर्ड के साथ लाइव सिंक) होता है।</li>
+										<li><strong>वन-क्लिक MIDI लर्न (<code>L</code>):</strong> किसी भी पैड पर <code>L</code> क्लिक करें और उस सैंपल को एकल कुंजी पर असाइन करने के लिए अपने कंट्रोलर पर एक कुंजी मारें (या रेंज में पिच-स्ट्रेच करने के लिए दो कुंजियाँ मारें)।</li>
+										<li><strong>वेवफ़ॉर्म स्प्लाइस एडिटर (नीचे):</strong> उसका ऑडियो वेवफ़ॉर्म देखने के लिए किसी भी पैड रो पर क्लिक करें और सैंपल के आगे या पीछे से मृत हवा ट्रिम करने के लिए शुरू/अंत हैंडल खींचें।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>Midnight Oil का "Beds Are Burning":</strong> आप एक कवर बैंड में हैं। आप Midnight Oil का "Beds Are Burning" करते हैं। बैंड आपको और आपकी सनकी लय-बोध को कोरस 1 और कोरस 2 में जाने वाले विशाल पर्कशन ब्रेक बजाने का भरोसा सौंप रहा है।<br /><br />
+										रिकॉर्ड को सैंपल करें, WAV को पैड में ड्रॉप करें, हर अलग ड्रम हिट को ट्रांसिएंट पर ही अलग करने के लिए नीचे वेवफ़ॉर्म स्प्लाइस एडिटर हैंडल इस्तेमाल करें, उन्हें अपने कीबोर्ड की आस-पास की कुंजियों पर मैप करने के लिए <code>L</code> क्लिक करें, और आप देवता जैसे हो जाएँगे।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): इन-बिल्ट 16-वॉइस एनालॉग और वेवटेबल सिंथेसाइज़र</h3>
+									<span class="image fit"><img src="screenshots/hi/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 16-वॉइस पॉलीफ़ोनिक एनालॉग और वेवटेबल सिंथेसाइज़र, 96 प्रीसेट के साथ" /><span class="img-caption">Hairspray: एनालॉग ऑसिलेटर व वेवटेबल, गिग के लिए तैयार 96 प्रीसेट।</span></span>
+									<p>Fanfare की हर चैनल स्ट्रिप में इन-बिल्ट, ज़ीरो-डिपेंडेंसी 16-वॉइस एनालॉग + वेवटेबल सिंथेसाइज़र शामिल है: <strong>Hairspray</strong> (पहले कोडनेम <code>BLEEP-216</code>)। रिडिज़ाइन किया कॉम्पैक्ट <strong><code>परफ़ॉर्म</code></strong> / <strong><code>एडिट</code></strong> ब्रश्ड-मेटल सिंथ कंसोल खोलने के लिए किसी भी स्ट्रिप पर <strong><code>सिंथ</code></strong> बटन क्लिक करें (या स्ट्रिप <strong><code>...</code></strong> मेनू &rarr; <strong><code>Hairspray सिंथ...</code></strong> खोलें), जो Quadra के हार्डवेयर कंट्रोल से मेल खाता है। चूँकि Hairspray रियल-टाइम ऑडियो इंजन के अंदर नेटिव रूप से चलता है और ज़ीरो थर्ड-पार्टी DLL इस्तेमाल करता है, यह तुरंत लोड होता है, स्टेज पर कभी लाइसेंस जाँच फ़ेल नहीं करता, और अपनी पूरी पैच स्टेट आपके गाने (<code>.json</code>), सीन, और स्ट्रिप (<code>.orstrip</code>) फ़ाइलों के अंदर सहेजता है:</p>
+									<ul>
+										<li><strong>डुअल PolyBLEP DCO + प्रति-ऑसिलेटर पैन + 20-बैंक 64-फ़्रेम वेवटेबल इंजन:</strong> <code>OSC 1</code> और <code>OSC 2</code> दोनों <strong>20 मिपमैप्ड 64-फ़्रेम वेवटेबल बैंक</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>रेज़ो</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ऑर्गन</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) के साथ क्लासिक बैंड-लिमिटेड एनालॉग शेप (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) ऑफ़र करते हैं, 7 Nyquist-सेफ़ मिप लेवल के साथ। हर ऑसिलेटर का अपना <strong>लेवल स्लाइडर और पैन नॉब</strong> होता है, प्लस <code>MAN</code>, <code>LFO</code>, या <code>एनव</code> से सभी 64 फ़्रेम पर स्वीप किया <code>PWM / MORPH</code>, Osc 2 सेमीटोन ऑफ़सेट (<code>&plusmn;24 st</code>), फ़ाइन डिट्यून (<code>&plusmn;50 ct</code>), सब-ऑसिलेटर (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>), और नॉइज़।</li>
+										<li><strong>Juno-शैली हाई-पास फ़िल्टर, 12/24 dB Cytomic SVF फ़िल्टर और डुअल एनवेलप:</strong> प्री-फ़िल्टर <code>HPF</code> स्लाइडर एक ज़ीरो-डिले फ़ीडबैक रेज़ोनेंट लो-पास फ़िल्टर (<code>VCF</code>) को फ़ीड करता है जो गर्म <code>12 dB</code> और तीखे <code>24 dB</code> स्लोप के बीच स्विच होता है, सामान्य/उल्टा एनवेलप पोलारिटी (<code>+</code> / <code>-</code>), समर्पित फ़िल्टर ADSR (<code>FENV</code>) या साझा Amp ADSR (<code>AENV</code>), इंटरैक्टिव एनवेलप ग्राफ़ (ठोस = सक्रिय, टूटी रेखा = दूसरा एनवेलप), टिक किए वर्टिकल ADSR फ़ेडर, कीबोर्ड ट्रैकिंग (<code>कीबोर्ड</code>), और वेलोसिटी सेंसिटिविटी (<code>वेल</code>)।</li>
+										<li><strong>वॉइस असाइन, पोर्टामेंटो, यूजन स्टैक, एनालॉग ड्रिफ़्ट और पल्सिंग LFO:</strong> 16-वॉइस <code>पॉली</code>, रिट्रिगर <code>मोनो</code>, या सिंगल-ट्रिगर <code>लेग</code> (लेगाटो) मोड के बीच स्विच करें; ग्लाइड/पोर्टामेंटो और समायोज्य <code>डिट्यून</code> तथा प्रति-वॉइस एनालॉग कंपोनेंट <code>ड्रिफ़्ट</code> के साथ <strong>6-वॉइस स्टीरियो यूजन स्टैक</strong> (<code>ऑफ़</code>, <code>2</code>, <code>4</code>, <code>6</code>) तक लगाएँ; लाइव पल्सिंग <strong>LFO</strong> (<code>TRI</code>, <code>SQR</code>, <code>S&amp;H</code>, <code>SIN</code>, <code>फ़्री</code>/<code>KEY</code> सिंक) से मॉडुलेशन आकार दें।</li>
+										<li><strong>BBD कोरस, स्टीरियो डिले, LushReverb टैंक और <code>RTA POST</code> 3-बैंड EQ:</strong> टैब्ड स्टेज FX सेक्शन जिसमें क्लासिक बकेट-ब्रिगेड <strong>कोरस</strong> (<code>ऑफ़</code>, <code>I</code>, <code>II</code>, <code>I+II</code>, और <code>CUST</code>), स्टीरियो <strong>डिले</strong> (<code>समय</code>, <code>फ़ीडबैक</code>, <code>डैम्प</code>, <code>मिक्स</code>), और 3-मोड <strong>LushReverb</strong> फ़िगर-8 टैंक (<code>रूम</code>, <code>हॉल</code>, <code>प्लेट</code>) है, Quadra के ड्रैग करने योग्य <strong>लाइव <code>RTA POST</code> FFT एनालाइज़र वाले 3-बैंड EQ</strong> के साथ जोड़ा हुआ।</li>
+										<li><strong>96 इन-बिल्ट स्टेज प्रीसेट + यूज़र प्रीसेट बैंक (<code>synth-presets/</code>):</strong> 8 श्रेणियों में <strong>96 स्टेज-तैयार प्रीसेट</strong> के साथ आता है - जिनमें <strong>वेवटेबल और हाइब्रिड</strong> (<em>PPG आइस स्वीपर</em>, <em>वेस्ट-कोस्ट रबर बास</em>, <em>हार्ड सिंक सोलो</em>, <em>क्लैविनेट फ़ंक</em>, <em>गमेलन प्लक</em>, <em>FM प्रोग बेल लीड</em>, <em>रेज़ोनेंट एसिड फ़ॉर्मेंट</em>, <em>होलो क्लैरिनेट लीड</em>, <em>ड्रॉबार और स्ट्रिंग्स</em>, <em>सुपर-सॉ एंथम</em>, <em>सब ग्रिट मोनो</em>), <strong>80s आइकॉन</strong>, <strong>90s क्लासिक्स</strong>, <strong>Juno हेरिटेज</strong>, <strong>पैड और स्ट्रिंग्स</strong>, <strong>लीड और सोलो</strong>, <strong>बास</strong>, और <strong>आर्प, कीज़ और प्लक्स</strong> शामिल हैं। सहेजे पैच के खिलाफ अपने ट्वीक A/B करने के लिए <strong><code>तुलना</code></strong> क्लिक करें, अपने <code>.json</code> प्रीसेट <code>synth-presets/</code> में लिखने के लिए <strong><code>सेव</code></strong>, या इन-बिल्ट 2-ऑक्टेव ऑनस्क्रीन कीबोर्ड + पिच/मॉड स्ट्रिप खोलने के लिए <strong><code>कीज़</code></strong> क्लिक करें।</li>
+										<li><strong>राइट-क्लिक MIDI लर्न और प्रिसिज़न एंट्री:</strong> <strong><code>फ़ाइन 10x</code></strong> प्रिसिज़न के लिए किसी भी स्लाइडर या नॉब को खींचते समय <code>Shift</code> दबाए रखें, या सटीक मान टाइप करने या वहीं भौतिक MIDI CC कंट्रोलर बाँधने के लिए किसी भी पैरामीटर पर राइट-क्लिक करें।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>ज़ीरो प्लगइन लोड टाइम के साथ तुरंत 80s कवर सेट:</strong> सेट 3 के अंत में कोई अचानक फ़रमाइश करता है <em>Jump</em>, <em>The Final Countdown</em>, या <em>Take On Me</em> पुकारता है। डिस्क से स्ट्रीम होने वाली 4 GB सैंपल लाइब्रेरी का इंतज़ार करने के बजाय, खाली स्ट्रिप पर <code>सिंथ</code> क्लिक करें, LCD पैच ब्राउज़र से <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong>, या <strong><code>004 Final Countdown</code></strong> चुनें, और ज़ीरो RAM ब्लोट तथा सब-मिलीसेकंड रिस्पॉन्स के साथ तुरंत बजाएँ।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): इन-बिल्ट 6-Op / 4-Op FM सिंथेसाइज़र और 1984 कीबोर्ड रिग</h3>
+									<span class="image fit"><img src="screenshots/hi/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 32-वॉइस FM सिंथेसाइज़र, 5 हार्डवेयर मोड, 558 विंटेज प्रीसेट और एल्गोरिदम राउटिंग के साथ" /><span class="img-caption">Poloshirt FM: 5 हार्डवेयर मोड और 558 विंटेज प्रीसेट के साथ 32-वॉइस FM।</span></span>
+									<p><strong>Hairspray</strong> के साथ, Fanfare की हर चैनल स्ट्रिप स्लॉट में <strong>Poloshirt FM</strong> शामिल है (पहले कोडनेम <code>CoplanDX</code>; स्ट्रिप पर <strong><code>DX</code></strong> क्लिक करें या 4 चेन स्लॉट <code>1</code>&ndash;<code>4</code> में से किसी से <strong><code>Poloshirt FM (इन-बिल्ट)</code></strong> चुनें)। रिडिज़ाइन किया <strong><code>प्ले</code></strong> / <strong><code>एडिट</code></strong> इंटरफ़ेस आपको श्रेणियों, खोज, और एक गहरे ऑपरेटर एडिटर (ड्रैग करने योग्य लेवल बार वाली विज़ुअल ऑपरेटर स्ट्रिप, ड्रैग करने योग्य एनवेलप, और क्लिक करने योग्य एल्गोरिदम डायग्राम) के साथ <strong>8 लाइव स्टेज मैक्रो</strong> के साथ तेज़ स्टेज ब्राउज़िंग देता है। साथ में, <strong>Hairspray</strong> और <strong>Poloshirt FM</strong> executable के अंदर ही एक नेटिव, ज़ीरो-VST <strong>1984 कीबोर्ड रिग</strong> (Juno-106 + DX7/TX81Z/DX100) बनाते हैं:</p>
+									<ul>
+										<li><strong>पाँच चुनिंदा Yamaha FM हार्डवेयर टोपोलॉजी:</strong> <strong><code>DX7 (6 OP)</code></strong> (Google के <code>msfa</code> कर्नेल से चलने वाला क्लासिक 6-ऑपरेटर, 32-एल्गोरिदम फ़ेज़ मॉड्यूलेशन), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4-ऑपरेटर, 8 एल्गोरिदम), <strong><code>TX81Z (4 OP)</code></strong> (13 एल्गोरिदम + प्रति ऑपरेटर 8 मल्टी-वेवफ़ॉर्म <code>W1</code>&ndash;<code>W8</code>), <strong><code>DUAL 2x4 OP</code></strong>, और <strong><code>DUAL 2x6 OP</code></strong> लेयर्ड मोड के बीच चलते-फिरते स्विच करें।</li>
+										<li><strong>558 वर्गीकृत विंटेज फ़ैक्टरी प्रीसेट + प्रोविनन्स टैग:</strong> मूल <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong>, और <strong>TX81Z</strong> ROM बैंक से <strong>558 प्रामाणिक फ़ैक्टरी वॉइस</strong> के साथ आता है, 11 संगीत श्रेणियों में व्यवस्थित (<em>पियानो और कीज़</em>, <em>ऑर्गन</em>, <em>बेल और मैलेट</em>, <em>स्ट्रिंग्स और पैड</em>, <em>ब्रास और विंड</em>, <em>सिंथ लीड</em>, <em>बास</em>, <em>गिटार और प्लक्स</em>, <em>वॉइस और कोरस</em>, <em>ड्रम और पर्कशन</em>, और <em>SFX और एटमॉस्फ़ियर</em>)। हर प्रीसेट अपना हार्डवेयर प्रोविनन्स बैज (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) दिखाता है और श्रेणी के हिसाब से BBD कोरस, स्टीरियो डिले, और LushReverb सेटिंग के साथ लोड होता है।</li>
+										<li><strong>पूर्ण ऑपरेटर कार्ड, एल्गोरिदम डायग्राम, ग्लोबल LFO/PEG और SysEx इम्पोर्ट:</strong> <code>OP1</code>&ndash;<code>OP6</code> एनवेलप रेट (<code>R1</code>&ndash;<code>R4</code>) और लेवल (<code>L1</code>&ndash;<code>L4</code>), आउटपुट लेवल (<code>OL</code>), मोटी/फ़ाइन/डिट्यून ट्यूनिंग, फ़िक्स्ड-फ़्रीक्वेंसी मोड (<code>Fix</code>), और TX81Z वेवफ़ॉर्म (<code>W1</code>&ndash;<code>W8</code>) एडिट करें; लाइव विज़ुअल कैरियर/मॉड्यूलेटर राउटिंग डायग्राम के साथ एल्गोरिदम <code>1</code>&ndash;<code>32</code> में कदम रखें; ग्लोबल फ़ीडबैक (<code>FB</code>), LFO, और पिच एनवेलप (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>) ट्वीक करें; किसी भी विंटेज 32-वॉइस <code>.syx</code> कार्ट्रिज डम्प इम्पोर्ट करने के लिए <strong><code>Syx</code></strong> क्लिक करें; या कस्टम <code>.json</code> पैच <code>fm-presets/</code> में सहेजने के लिए <strong><code>सेव</code></strong> क्लिक करें।</li>
+										<li><strong>4-स्लॉट मल्टी-सिंथ चेन स्टैकिंग और 11 हाइब्रिड &ldquo;1984 रिग&rdquo; स्ट्रिप (<code>strips/</code>):</strong> हर चैनल स्ट्रिप में स्वतंत्र की रेंज, लेवल और म्यूट वाले 4 इंस्ट्रूमेंट चेन स्लॉट (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) होते हैं। आप एक ही स्ट्रिप पर स्लॉट 1 में <strong>CoplanDX</strong> और स्लॉट 2 में <strong>BLEEP-216</strong> स्टैक कर सकते हैं - या शामिल 11 डुअल-इंजन <code>.orstrip</code> कॉम्बो में से कोई लोड करने के लिए बायाँ <strong>चैनल</strong> साइडबार खोलें (<em>01 FM बेल और फ़्लूट पैड</em>, <em>02 FM मैरिम्बा और ड्रीम पैड</em>, <em>03 स्पेस वाइब और शिमर पैड</em>, <em>04 ग्लॉकेन और एन्या चाइम</em>, <em>05 ब्राइट सेलेस्टे और जूनो वॉर्म्थ</em>, <em>06 ट्यूबलर बेल और कैथेड्रल</em>, <em>07 मेटलिम्बा और PWM एयर</em>, <em>08 ग्रेट वाइब्स और ट्विन पीक्स</em>, <em>09 ज़ाइलोफ़ोन और हॉलो पैड</em>, <em>10 स्पेस चाइम और नॉस्टैल्जिया फ़्लूट</em>, और <em>flute+fmxylo</em>)।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग का मामला</span><br />
+										<strong>क्लासिक 1984 लेयर (FM मैलेट अटैक + गर्म एनालॉग पैड टेल):</strong> 1984 में, स्टूडियो और टूरिंग कीबोर्डिस्ट Yamaha DX7 को Roland Juno-106 या Jupiter-8 से MIDI-चेन करते थे क्योंकि FM सिंथेसिस काँच जैसे, पर्कसिव बेल/मैरिम्बा ट्रांसिएंट बखूबी पकड़ता है जबकि एनालॉग DCO + BBD कोरस गर्म, साँस लेती सस्टेन के मालिक होते हैं।<br /><br />
+										<strong>चैनल</strong> साइडबार से <strong><code>01 FM Bell &amp; Flute Pad</code></strong> या <strong><code>04 Glocken &amp; Enya Chime</code></strong> को एकल चैनल स्ट्रिप पर लोड करें: हर नोट अटैक पर एक कुरकुरा DX7/TX81Z मैलेट चाइम फ़ायर करता है जो एक फ़ेडर, एक म्यूट बटन, और ज़ीरो बाहरी VST के नियंत्रण में सहजता से रसीले BLEEP-216 फ़्लूट या PWM पैड में पिघल जाता है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: बिल्ट-इन 91-टोनव्हील ऑर्गन &amp; डुअल Leslie 122 / 147 / 760</h3>
+									<p>हर चैनल स्ट्रिप चेन स्लॉट में <strong>Fanfare B3 Organ</strong> लोड हो सकता है (किसी भी स्ट्रिप स्लॉट से <strong><code>Fanfare B3 Organ (Built-in)</code></strong> चुनें, या स्ट्रिप के <strong><code>...</code></strong> मेनू से खोलें)। असली फोटोरियलिस्टिक <strong>अखरोट की लकड़ी के ग्रेन और ब्रश्ड-ब्रॉन्ज़ कंसोल</strong> में बना यह ऑर्गन, बिना किसी बाहरी प्लगइन के, टोनव्हील-से-रूम तक की पूरी सिग्नल चेन को मॉडल करता है:</p>
+									<ul>
+										<li><strong>91-टोनव्हील जनरेटर &amp; हार्मोनिक पर्कशन:</strong> चुंबकीय पोल-पीस रिलक्टेंस वेवफॉर्म वाले प्रामाणिक सिंक्रोनस गियर रेशियो, 12-बिन शाफ्ट माइक्रो-फ्लटर, 9-बसबार पैलेडियम कॉन्टैक्ट स्टैगर की-क्लिक, जनरेटर कंपार्टमेंट क्रॉसटॉक (<code>LEAK</code>), और क्लासिक सिंगल-ट्रिगर पोस्ट-स्कैनर हार्मोनिक पर्कशन (<code>Perc ON</code>, <code>सॉफ़्ट</code>, <code>तेज़ डिके</code>, ऑटोमैटिक <code>1'</code> कैंसल के साथ <code>3RD हार्म</code>)।</li>
+										<li><strong>LC स्कैनर वाइब्रेटो / कोरस:</strong> इंडक्टर-कोर सैचुरेशन वाली 8-स्टेज डिस्पर्सिव ऑलपास लैडर (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>), जिसे चेकबॉक्स या रोटरी स्कैनर डायल से नियंत्रित किया जाता है, साथ में <strong><code>V/C कंपन</code></strong> डेप्थ स्लाइडर (फ़ैक्टरी <strong><code>vibe coda</code></strong> <code>888046666</code> प्रीसेट पर डिफ़ॉल्ट <strong><code>C1</code></strong> और <code>0.22</code> वार्बल)।</li>
+										<li><strong>AO-28 ट्यूब प्रीएम्प &amp; स्वेल एक्सप्रेशन:</strong> सिग्नल-गेटेड 120 Hz B+ रिपल के साथ 4x-ओवर्सैम्पल्ड एसिमेट्रिक ट्रायोड + 6550 पुश-पुल + ट्रांसफॉर्मर कोर सैचुरेशन, और <code>ड्राइव</code>, <code>टोन</code>, <code>CLICK</code>, <code>LEAK</code>, <code>वॉल्यूम</code> तथा <code>स्वेल</code> (CC 11) के लिए कैलिब्रेटेड 12 o'clock डिफ़ॉल्ट।</li>
+										<li><strong>डुअल एसिंक्रोनस Leslie 122 / 147 / 760 &amp; ओपन/क्लोज़्ड कैबिनेट:</strong> एक बड़े काले <strong><code>धीमा / तेज़</code></strong> रॉकर स्विच और अलग <strong><code>ब्रेक</code></strong> बैट टॉगल से नियंत्रित (Mod Wheel CC 1 और वैकल्पिक <code>CC64</code> सस्टेन स्विच से भी चलता है)। तीन अलग रोटरी कैबिनेट मॉडल में से चुनें - <strong><code>122</code></strong> (गर्म 6550 ट्यूब ब्लूम &amp; मुलायम बर्च लकड़ी), <strong><code>147</code></strong> (पंची रॉक/गॉस्पेल हॉर्न बार्क, डिफ़ॉल्ट), और <strong><code>760</code></strong> (तेज़ी से बढ़ने वाला सॉलिड-स्टेट स्टेज प्रोजेक्शन) - और <strong><code>बंद</code></strong> (डुअल-मोड इंटरनल वुड स्टैंडिंग-वेव कैविटी रेज़ोनेंस &amp; लूवर रिफ्लेक्शन) और <strong><code>खोलें</code></strong> (वेंटेड रियर चैंबर, बैक-वेव कॉम्ब, चौड़ी डिस्पर्शन &amp; वुड-रूम कपलिंग) के बीच स्विच करें, साथ में <strong><code>स्प्रेड</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>कोरस</code></strong>, और <strong><code>रूम</code></strong>।</li>
+										<li><strong>ऑप्ट-इन इन्वर्टेड रजिस्ट्रेशन कीज़ (<code>P-KEYS</code> + <code>सेट</code>):</strong> डिफ़ॉल्ट रूप से बंद, ताकि 73/88-की वाले खिलाड़ी गलती से भी उन्हें न दबाएँ। B3 हेडर में <strong><code>P-KEYS</code></strong> चालू करें ताकि निचला ऑक्टेव (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) क्लासिक Hammond रिवर्स-कलर लैचिंग रजिस्ट्रेशन कीज़ बन जाए (<code>C1</code> = कैंसल, <code>C#1&ndash;A#1</code> = 10 प्रोग्रामेबल ड्रॉबार रजिस्ट्रेशन, <code>B1</code> = लाइव ड्रॉबार बहाल करें)। किसी भी की को <strong><code>सेट</code></strong> पर क्लिक करके और अपने MIDI कीबोर्ड पर रजिस्ट्रेशन की दबाकर, या ऑनस्क्रीन मैनुअल पर इन्वर्टेड की को <strong>राइट-क्लिक / Shift+click</strong> करके प्रोग्राम करें। सभी 12 रजिस्ट्रेशन स्लॉट सीधे हर B3 प्रीसेट के अंदर सेव होते हैं।</li>
+										<li><strong>ऑनबोर्ड स्टूडियो FX, रीट्यून्ड वॉइसिंग कर्व &amp; बाहरी VST3 इंसर्ट:</strong> बिल्ट-इन 10-बैंड स्टूडियो वॉइसिंग कर्व, <code>Studio Wood Room</code> कन्वोल्यूशन IR, 6 FX नॉब (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>रिवर्ब</code>, और 301 ms पिंग-पोंग <code>डिले</code>), साथ में वैकल्पिक <code>SAT VST</code> (प्री-Leslie) और <code>LESLIE VST</code> (नेटिव Leslie की जगह, ऑटोमैटिक Mod Wheel फॉरवर्डिंग के साथ) इंसर्ट स्लॉट।</li>
+										<li><strong>हार्डवेयर ड्रॉबार CC लर्न &amp; <code>+12</code> ऑक्टेव:</strong> <code>CC</code> प्रोफ़ाइल ड्रॉपडाउन पर क्लिक करके <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code>, या <strong><code>+ ड्रॉबार मैप सीखें / एडिट करें...</code></strong> चुनें, ताकि वैकल्पिक <code>INV CC</code> इन्वर्शन के साथ नाम वाले हार्डवेयर ड्रॉबार मैप सेव किए जा सकें। इसमें <code>+12</code> ऑक्टेव-अप स्विच और टॉगल करने योग्य 61-की वॉटरफॉल मैनुअल (<code>कीज़</code>, डिफ़ॉल्ट रूप से ऑफ) भी शामिल है।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar इलेक्ट्रिक पियानो: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/hi/hotelbar_ep.jpg" alt="HotelBar इलेक्ट्रिक पियानो - Room 73 Rhodes और Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: Room 73 Rhodes और Room 200A Wurlitzer की ध्वनियाँ।</span></span>
+									<p>हर चैनल स्ट्रिप चेन स्लॉट में <strong>HotelBar Electric Piano</strong> लोड हो सकता है (किसी भी स्ट्रिप स्लॉट से <strong><code>HotelBar E-Piano (Built-in)</code></strong> चुनें, या स्ट्रिप के <strong><code>...</code></strong> मेनू से खोलें)। HotelBar दो फिजिकली मॉडल्ड विंटेज इलेक्ट्रिक पियानो और पूरा पेडलबोर्ड/एम्प FX सूट देता है, वह भी बिना किसी बाहरी प्लगइन के:</p>
+									<ul>
+										<li><strong>Room 73 (Fender Rhodes फिजिकल मॉडल):</strong> यह फेज़-अलाइन्ड क्लैम्प्ड-फ्री टाइन और कपल्ड टोनबार को मॉडल करता है, जो <strong>2x-ओवर्सैम्पल्ड 3D मैग्नेटिक डाइपोल फैराडे पिकअप</strong> को सिग्नल देती है। हल्के हाथ से बजाने पर गर्म, बेल-सा साफ़ फंडामेंटल निकलता है; ज़ोर लगाकर बजाने पर टाइन पिकअप पोल के पार निकल जाती है और प्रामाणिक हार्मोनिक बार्क देती है, साथ में नैचुरल स्ट्रक-टाइन डिके, लकड़ी के कीबेड की ठक, ऊपरी रजिस्टर की काँच जैसी बेल पिंग, और सॉफ्ट नियोप्रीन हैमर अटैक।</li>
+										<li><strong>Room 200A (Wurlitzer 200A फिजिकल मॉडल):</strong> यह ऑड-हार्मोनिक इलेक्ट्रोस्टैटिक रीड &amp; कॉम्ब पिकअप को मॉडल करता है, जिसमें वेलॉसिटी-गेटेड रीड बार्क, G4 के ऊपर रीड-स्टिफनेस वाली ऊपरी रजिस्टर की मिठास, स्नैपी डैम्पर रिलीज़, और डुअल 4&quot;&times;8&quot; बिल्ट-इन स्पीकर वॉइसिंग शामिल है।</li>
+										<li><strong>14 स्कर्टेड कंसोल कंट्रोल &amp; ऑनबोर्ड विंटेज FX:</strong>
+											<ul>
+												<li><em>रो 1 (टोन &amp; फील):</em> <strong><code>वॉल्यूम</code></strong>, <strong><code>टोन</code></strong>, <strong><code>खुरदुरापन</code></strong> (पिकअप प्रॉक्सिमिटी / रीड बाइट), <strong><code>ड्राइव</code></strong> (2x-ओवर्सैम्पल्ड एसिमेट्रिक ट्यूब/एम्प ब्रेकअप, जो सॉफ्ट नोट्स पर साफ़ रहता है और हार्ड वेलॉसिटी व कॉर्ड्स पर गरजता है), <strong><code>डिके</code></strong>, <strong><code>वेल कर्व</code></strong>, और <strong><code>चौड़ाई</code></strong> (कीबोर्ड स्टीरियो पैन + लाइव Mid/Side स्टीरियो स्टेज चौड़ाई, मोनो से वाइड स्टीरियो तक)।</li>
+												<li><em>रो 2 (विंटेज FX):</em> <strong><code>ट्रेम दर</code></strong> &amp; <strong><code>ट्रेम गहराई</code></strong> (Rhodes &amp; Wurli दोनों पर ऑप्टिकल स्टीरियो ऑटो-पैन ट्रेमोलो), <strong><code>फेज़र</code></strong> (6-स्टेज स्टीरियो क्वाड्रेचर एनालॉग फेज़र), <strong><code>कोरस</code></strong> (स्मूद कंटीन्यूअस Juno-स्टाइल BBD कोरस), <strong><code>LESLIE</code></strong> (फुल डुअल-रोटर Leslie 122 रोटरी स्पीकर: <code>0%</code> ऑफ, <code>1&ndash;49%</code> धीमा कोरल, <code>50&ndash;100%</code> तेज़), <strong><code>डिले</code></strong> (गर्म टेप-डैम्प्ड स्टीरियो पिंग-पोंग डिले), और <strong><code>रूम</code></strong> (LushReverb स्टूडियो रूम)।</li>
+											</ul>
+										</li>
+										<li><strong>12 स्टेज-रेडी फ़ैक्टरी प्रीसेट + यूज़र प्रीसेट:</strong> <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em>, और <em>Wurli Tremolo</em> के साथ आता है, साथ में तुरंत यूज़र प्रीसेट सेव करने की सुविधा।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4-पार्ट मल्टी-टिम्ब्रल SF2 / SFZ वर्कस्टेशन</h3>
+									<p><strong>Quadra</strong> Fanfare की बिल्ट-इन 4-पार्ट मल्टी-टिम्ब्रल SF2 / SFZ हार्डवेयर-स्टाइल वर्कस्टेशन है, जो Roland JV/XV और Yamaha MOTIF जैसे क्लासिक गिगिंग रैक से प्रेरित है। 4-लेयर स्टैक, कीबोर्ड स्प्लिट, और वेलॉसिटी-स्विच्ड ब्रास/स्ट्रिंग/पियानो कॉम्बिनेशन बनाने के लिए डेडिकेटेड <strong><code>QUADRA</code></strong> स्ट्रिप बटन पर क्लिक करें (या किसी भी स्ट्रिप के <code>...</code> मेनू से <code>Quadra Workstation...</code> खोलें), वह भी बिना एक भी थर्ड-पार्टी VST लोड किए।</p>
+									<ul>
+										<li><strong>डुअल-मोड स्टेज इंटरफ़ेस (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> एक साफ़ 4-बे हार्डवेयर रैक दिखाता है (Parts A&ndash;D), हर पार्ट के साथ लाइव वेवफ़ॉर्म स्कोप, गर्म बैकलिट एनालॉग VU मीटर, क्लिक करने योग्य प्रीसेट बार, प्रति-पार्ट <code>वॉल</code> स्लाइडर (पूरी तरह नीचे खींचने पर <code>वॉल ऑफ़</code> दिखता है और साफ़ म्यूट हो जाता है), क्लिक-टू-टाइप <code>TUNE</code> स्लाइडर, और मास्टर आउटपुट LED मीटर + स्कोप। सभी 4 पार्ट्स को साफ़ स्लेट पर रीसेट करने के लिए हेडर में <code>सब इनिट</code> पर क्लिक करें।</li>
+												<li><strong>Edit View (2&times;2 Quad Grid):</strong> सभी 4 पार्ट्स को एक साथ 2&times;2 ग्रिड में दिखाता है, जिसमें ड्रैग करने योग्य <code>अटैक / डिके / सस्टेन / रिलीज़</code> एन्वेलप ग्राफ़, फ़िल्टर <code>कटऑफ</code> / <code>रेज़ो</code>, लंबे क्लिक-टू-टाइप <code>सेमी</code>, <code>फ़ाइन</code>, और <code>OCT</code> ट्यूनिंग स्लाइडर (सटीक मान टाइप करने के लिए किसी भी ट्यूनिंग स्लाइडर के नीचे संख्यात्मक रीडआउट पर क्लिक करें), प्रति-पार्ट <code>इनिट</code> बटन, और हर Part A&ndash;D पावर टॉगल के ठीक बगल में लाइव वर्टिकल पीक मीटर शामिल हैं, ताकि आप Performance View पर वापस जाए बिना लेवल संतुलित कर सकें।</li>
+											</ul>
+										</li>
+										<li><strong>नॉन-मोडल की रेंज लर्न &amp; प्रति-पार्ट वेलॉसिटी:</strong> किसी भी पार्ट पर <code>L:</code> या <code>H:</code> पर क्लिक करें और स्प्लिट पॉइंट तुरंत सेट करने के लिए अपने MIDI कंट्रोलर या नीचे के <strong>Stage Keyboard Dock</strong> पर एक की बजाएँ, वह भी बिना मोडल पॉपअप के। हर पार्ट के पास अपनी <strong>Velocity Curve</strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) और <strong>Velocity Sensitivity</strong> (<code>0&ndash;100%</code>) भी होती है।</li>
+										<li><strong>कमर्शियल-सेफ़ 2-पैक साउंड लाइब्रेरी &amp; यूनिफ़ाइड ग्रुप्ड पिकर:</strong> पहली बार चलाने पर, Fanfare का ऑनबोर्डिंग विज़ार्ड आपको साउंड लाइब्रेरी फ़ोल्डर चुनने और दो मुफ़्त, कमर्शियल-सेफ़ साउंड पैक (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, कुल ~2&nbsp;GB) बैकग्राउंड में डाउनलोड करने देता है, साथ में मेन स्टेटस बार में ही <strong>लाइव प्रोग्रेस बार</strong>। इसमें Chateau Grand, 6-लेयर Salamander C5, jRhodes3d, B3/Pipe Organs, No Budget Orchestra के स्ट्रिंग्स/ब्रास/विंड्स/टिम्पैनी, GeneralUser GS के अकॉर्डियन &amp; सिंथ स्ट्रिंग्स, और एम्प-रेडी गिटार/बास लोडेड हैं। जब दोनों पैक इंस्टॉल हो जाएँ, Quadra का प्रीसेट मेनू उन्हें अपने आप <strong><code>सभी कोर साउंड (प्रकार अनुसार)</code></strong> में मिला देता है, ताकि आप बैंक बदले बिना दोनों लाइब्रेरी से चुन सकें। विंटेज हार्डवेयर के बारे में जानने की उत्सुकता है? आर्काइव की गई Roland S-330/S-550 फ़्लॉपी लाइब्रेरी ब्राउज़ करने के लिए लाइब्रेरी फ़ोल्डर मेनू से <strong><code>विंटेज Roland S-Series डिस्क दिखाएँ (प्रयोगात्मक)</code></strong> चालू करें।</li>
+										<li><strong>शेयर्ड स्टूडियो FX &amp; इंटरैक्टिव 3-बैंड EQ:</strong> सभी 4 पार्ट्स को <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), रसीले <strong>Juno कोरस</strong>, <strong>स्टीरियो डिले</strong>, स्मूद <strong>रिवर्ब</strong>, और ड्रैग करने योग्य कर्व नोड्स वाले <strong>3-बैंड स्वीपेबल EQ</strong> से शेप करें।</li>
+										<li><strong>35 बंड्ल्ड यूज़र पैच &amp; फुल CC रिकॉल:</strong> प्रीसेट लोड करने या अपने खुद के सेव करने के लिए 2-कॉलम <strong>यूज़र पैच</strong> ड्रॉअर खोलें, किसी भी कैटेगरी में <code>Update Existing</code> या <code>Save as New</code> के साथ। Fanfare 2.0 Pre के साथ <strong>35 हाथ से वॉइस किए गए स्टार्टर यूज़र पैच</strong> बॉक्स से निकालते ही तैयार मिलते हैं (<em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em>, और <em>Don't Stop Believing - 2 Pianos + Chorus</em> से लेकर <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em>, और <em>Blade Runner Analog Pad</em> तक)। सभी 62 Quadra पैरामीटर MIDI-Learnable हैं (Learn आर्म करते ही CC फ़ायरवॉल अपने आप बाईपास हो जाती है), 30 कंट्रोल CC Assignment Manager में लाइव फ़ेडर ट्रैकिंग के साथ एक्सपोज़ होते हैं, और हर सेटिंग User Patches, Strip Presets, Songs, और Setups में रिकॉल होती है।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (ब्रेक DJ स्ट्रिप): डुअल-डेक ब्रेक म्यूज़िक, ऑटो-लेवलर &amp; ऑटो-DJ</h3>
+									<span class="image fit"><img src="screenshots/hi/break_music_player.png" alt="Break Music डुअल-डेक DJ प्लेयर" /><span class="img-caption">Break Music: ब्रेक गानों और स्टिंगर्स के लिए डुअल-डेक प्लेयर।</span></span>
+									<p>आपका ब्रेक स्ट्रिप Fanfare के <strong>DJ Booth</strong> से हार्डवायर्ड है (डुअल-डेक ब्रेक म्यूज़िक &amp; बैकिंग ट्रैक प्लेयर)। इसे खोलने के लिए स्ट्रिप पर <code>MP3</code> पर क्लिक करें (या अपने Tablet HUD पर <code>BREAK / DJ</code> टैब पर स्विच करें)। हर ट्रैक (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) लोड होते ही पूरी तरह RAM में डिकोड हो जाता है, ताकि स्टेज पर लाइव प्लेबैक आपकी हार्ड ड्राइव या कोडेक को कभी न छुए:</p>
+									<ul>
+										<li><strong>ब्रॉडकास्ट ऑटो-लेवलर (<code>लेवल: चालू</code>) + लाइव गेन रिडक्शन मीटर &amp; <code>गेन</code> फ़ेडर:</strong> दाहिने हाथ के मास्टर कॉलम में एक डेडिकेटेड स्टीरियो ब्रॉडकास्ट ट्रैक लेवलर (<code>लेवल: चालू</code> / <code>लेवल: ऑफ</code>) है, जिसके ठीक नीचे लाइव एम्बर/लाल गेन रिडक्शन मीटर और मास्टर आउटपुट <code>गेन</code> फ़ेडर (<code>0.00</code> से <code>1.50</code>) जुड़ा है। शांत 1970s के विनाइल ट्रांसफ़र धीरे से ऊपर उठाए जाते हैं और ब्रिकवॉल्ड मॉडर्न पॉप मिक्स अपने आप काबू में आते हैं, जिससे मिक्सर छुए बिना पूरी रात ब्रेक-म्यूज़िक का वॉल्यूम स्थिर रहता है।</li>
+										<li><strong>6 प्रीसेट प्लेलिस्ट बैंक (<code>1: HITS</code> से <code>6: BREAK</code> तक):</strong> ऊपर छह इंस्टेंट बटन (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>)। किसी भी बैंक को लोड करके तुरंत बजाना शुरू करने के लिए लेफ्ट-क्लिक करें; डिस्क पर म्यूज़िक फ़ोल्डर असाइन करने या बैंक का नाम बदलने के लिए राइट-क्लिक करें।</li>
+										<li><strong>डुअल डेक (<code>DECK A</code> &amp; <code>DECK B</code>), क्यू ट्रिमिंग &amp; टेम्पो लॉक:</strong> स्वतंत्र <code>लोड A...</code> / <code>लोड B...</code> बटन, स्क्रब करने योग्य प्लेहेड बीते, कुल, और काउंटडाउन टाइमर के साथ (जैसे, <code>00:46 / 03:15 (-02:28)</code>), ऑटोमैटिक बैकग्राउंड BPM &amp; डाउनबीट एनालिसिस, नॉन-डिस्ट्रक्टिव <code>इन पॉइंट सेट</code> / <code>आउट पॉइंट सेट</code> / <code>CLR</code> क्यू मार्कर (लंबी इंट्रो बातचीत स्किप करें या जल्दी ट्रांज़िशन ट्रिगर करें), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (प्ले, पॉज़, स्टॉप), और मैनुअल <code>B से सिंक</code> / <code>A से सिंक</code> टेम्पो लॉक।</li>
+										<li><strong>इक्वल-पावर क्रॉसफ़ेडर, <code>XFADE</code> कर्व, <code>ऑटो-DJ</code> &amp; <code>बीट-सिंक</code>:</strong> स्मूद ऑटोमैटिक ग्लाइड के लिए क्रॉसफ़ेडर को मैन्युअल खींचें या <code>&lt;&lt; फेड A</code> / <code>फेड B &gt;&gt;</code> पर क्लिक करें, और ट्रांज़िशन लंबाई बदलने के लिए <code>XFADE</code> पर क्लिक करें (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>)। जब कोई ट्रैक अपना Cue-Out पॉइंट छूए तो ज़ीरो-डेड-एयर ऑटोमैटिक क्रॉसफ़ेड के लिए <code>ऑटो-DJ: चालू</code> चालू करें, ट्रांज़िशन में टेम्पो मिलाने और डाउनबीट क्वांटाइज़ करने के लिए <code>बीट-सिंक: चालू</code> चालू करें, और <code>मोड: विनाइल (क्लीन)</code> (आर्टिफ़ैक्ट-फ़्री स्टूडियो रिसैम्पलिंग) और <code>मोड: की-लॉक</code> (पिच-प्रिज़र्विंग WSOLA टाइम स्ट्रेचिंग) के बीच टॉगल करें।</li>
+										<li><strong><code>स्मार्ट क्रम</code>:</strong> आपकी प्लेलिस्ट को <em>स्मूद BPM रैंप (Low &rarr; High या High &rarr; Low)</em>, <em>मिनिमल टेम्पो स्टेप (स्मूद फ़्लो)</em>, <em>एनर्जी वेव (बिल्ड &amp; पीक)</em> से अपने आप क्रम में लगाता है, या लिस्ट को बिल्कुल सटीक <em>30, 45, या 60-मिनट</em> के सेट ब्रेक में फ़िट करने के लिए छोटा करता है।</li>
+										<li><strong>YouTube 192k MP3 ग्रैबर (<code>YOUTUBE से लाएँ</code>):</strong> शादी की पार्टी में कोई आपके प्रवेश से पाँच मिनट पहले ऐसा गाना माँग बैठे जो आपने कभी सुना ही नहीं? <code>YOUTUBE से लाएँ</code> पर क्लिक करें, YouTube URL पेस्ट करें, और Fanfare उसे डाउनलोड करके 192 kbps MP3 में बदलकर सीधे आपके डेस्टिनेशन फ़ोल्डर और प्लेलिस्ट में डाल देता है।</li>
+										<li><strong>प्लेलिस्ट टूलबार &amp; SQLite लाइब्रेरी <code>निर्यात</code>:</strong> फ़ाइलें/फ़ोल्डर सीधे लिस्ट में खींचें (या <code>फ़ाइलें...</code> / <code>फ़ोल्डर...</code> पर क्लिक करें), <code>^ ऊपर</code> / <code>↓</code> से क्रम बदलें (या <code>Alt+Up</code> / <code>Alt+Down</code>, हटाने के लिए <code>हटाएँ</code>), किसी भी चुनी गई पंक्ति को <code>डेक A पर</code> या <code>डेक B पर</code> भेजें, <code>सहे...</code> / <code>लोड करें...</code> से प्लेलिस्ट सेव/लोड करें, और अपने स्थायी SQLite ट्रैक/BPM/क्यू डेटाबेस का बैकअप लेने या निर्यात करने के लिए <code>निर्यात</code> पर क्लिक करें - <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>एक्सटेंडेड M3U (क्यू पॉइंट्स के साथ)</strong>, या <strong>SQLite <code>.db</code> स्नैपशॉट</strong> में (साथ में CSV से मेटाडेटा इंपोर्ट)।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>फ़ोन नोटिफ़िकेशन या वॉल्यूम जंप के बिना 20-मिनट का सेट ब्रेक कैसे निकालें:</strong> अगर आप ब्रेक म्यूज़िक के लिए अपना फ़ोन मिक्सर में लगाते हैं, तो चार चीज़ें तय हैं: 110 dB पर PA से टेक्स्ट मैसेज की धिंग गूँजेगी, बैलेड के ठीक बाद लॉनमूवर का YouTube एड चलेगा, कोई शांत Fleetwood Mac ट्रैक बार की बातचीत में खो जाएगा, ठीक उससे पहले कि कोई मॉडर्न EDM रीमिक्स सबकी भौहें उड़ा दे, या आप बार तक जाएँगे और आपका Bluetooth डिस्कनेक्ट हो जाएगा। Break DJ स्ट्रिप के साथ, आपकी प्लेलिस्ट Fanfare के अंदर RAM से चलती है, <code>लेवल: चालू</code> हर गाने को स्थिर डिनर-या-डांस वॉल्यूम पर रखता है, FOH पर रूट होता है (और अगर आपको शांति चाहिए तो आपके IEMs में म्यूट), जबकि आप कमरे के पार से अपने टैबलेट से ट्रैक स्किप करते हैं या वॉल्यूम संभालते हैं।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Song Builder</h3>
+									<p>टॉप हेडर बार में <strong><code>Build Song</code></strong> पर क्लिक करें (या <code>File &rarr; चैनल से गाना बनाएँ...</code> चुनें, या Startup Welcome स्क्रीन पर <em>चैनल से गाना बनाएँ</em> पर क्लिक करें) ताकि <strong>गाना बिल्डर</strong> ओवरले खुले। यह आपके सेव किए <code>.orstrip</code> प्रीसेट फ़ोल्डर को स्कैन करता है और उन्हें चेकलिस्ट के रूप में दिखाता है:</p>
+									<ol>
+										<li>अपने नए Song में चाहिए वो चैनल के बगल वाले बॉक्स चेक करें (24 चैनल तक)।</li>
+										<li>हर चेक किए गए चैनल के लिए डिफ़ॉल्ट वॉल्यूम <code>CC:</code> नंबर सेट करें (डिफ़ॉल्ट CC 7)।</li>
+										<li><strong>गाने का नाम</strong> टाइप करें (जैसे, <code>Superstition</code> या <code>Rosanna</code>)।</li>
+										<li>चाहें तो <strong>क्रमवार MIDI चैनल असाइन करें</strong> (हर चैनल को Ch 1, Ch 2, Ch 3... असाइन करता है) और/या <strong>क्लीन स्लेट लोड</strong> पर टिक करें।</li>
+										<li><strong><code>गाना बनाकर लोड करें</code></strong> पर क्लिक करें। Fanfare नई <code>.json</code> Song फ़ाइल आपकी Songs लाइब्रेरी में लिखता है और तुरंत मिक्सर पर लोड कर देता है, सभी चैनल सुरक्षित रूप से म्यूट इनिशियलाइज़ होते हैं ताकि कुछ भी अचानक न गूँजे।</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>साउंडचेक पर 30 सेकंड में बदला प्लान:</strong> बैंडलीडर साउंडचेक पर अचानक एलान करता है: "आज रात वो Stevie Wonder वाला ट्यून बजाते हैं।" प्लगइन एक-एक करके खींचने के बजाय <code>BUILD SONG</code> पर क्लिक करें, <code>Clavinet Wah</code>, <code>Moog Bass</code>, और <code>Rhodes Mk1</code> पर टिक करें, नाम <code>Stevie Clav</code> रखें, और <code>गाना बनाकर लोड करें</code> दबाएँ। सचमुच Stevie जैसा बजा पाना अभी सपोर्टेड नहीं है, लेकिन आने वाले रिलीज़ के लिए planned है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. स्नैपशॉट रेल (इंस्टेंट ज़ीरो-लेटेंसी मिक्स &amp; रूटिंग रिकॉल)</h3>
+									<span class="image right"><img src="screenshots/hi/snapshots_rail.png" alt="मास्टर FOH/IEM मीटर, IEM क्लिक ट्रैक और पैनिक के बगल में फ़ार-राइट स्नैपशॉट रेल" /><span class="img-caption">Snapshots Rail: एक टैप में तुरंत म्यूट-सोलो मिक्स और रूटिंग रिकॉल।</span></span>
+									<p>कंसोल के <strong>सबसे दाहिने किनारे</strong> पर स्थिर, कोलैप्स होने वाली <strong>स्नैपशॉट रेल</strong> लगी है (<code>स्नैप</code>, 84&nbsp;px चौड़ी या <code>&gt;</code> / <code>&lt;</code> से 22&nbsp;px टैब में कोलैप्स होने वाली)। स्थायी Top Setlist Bar से पूरी तरह अलग, Snapshots आपको सेट की शुरुआत में ही सारे VSTs एक बार लोड करने देती है और गाने के बीच में बिना कोई प्लगइन या सैंपल दोबारा लोड किए आवाज़ तुरंत बदलने देती है:</p>
+									<ul>
+										<li>चैनल Mute / Unmute अवस्थाएँ (और <code>STAGE COMPACT</code> चालू होने पर ऑटो-कोलैप्स अवस्थाएँ)</li>
+										<li>चैनल FOH &amp; IEM फ़ेडर लेवल, बस रूटिंग, प्रति-चैनल <code>IEM ट्रिम</code> ऑफ़सेट, और Aux सेंड</li>
+										<li>Note Range स्प्लिट, Transpose सेटिंग, प्रति-चैनल CC असाइनमेंट (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), और MIDI चैनल ओवरराइड</li>
+										<li>चैनल DSP सेटिंग (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer, और Sampler अवस्थाएँ</li>
+									</ul>
+									<p><strong>सुरक्षित लाइव स्विचिंग (कोई आकस्मिक ओवरराइट नहीं, होल्ड किए नोट गूँजते रहते हैं):</strong> अपने मौजूदा रैक को नए रंग-टैग करने योग्य Snapshot के रूप में कैप्चर करने के लिए रेल के नीचे <strong><code>+</code></strong> पर क्लिक करें, और <strong><code>UPD</code></strong> (या किसी टाइल पर राइट-क्लिक &rarr; <em>वर्तमान से अपडेट करें</em>) तभी क्लिक करें जब आप जानबूझकर Snapshot ओवरराइट करना चाहें - लाइव फ़ेडर हल्का सा हिलाने से स्विच करते समय आपका सेव किया Snapshot कभी खराब नहीं होता। जब उन Snapshots के बीच स्विच करते हैं जो सिर्फ़ म्यूट, लेवल, या DSP बदलते हैं, Fanfare ग्लोबल MIDI panic छोड़ देता है ताकि होल्ड किए कॉर्ड और सस्टेन टेल स्मूद गूँजें (MIDI panic तभी फ़ायर होता है जब किसी चैनल की की रेंज, ट्रांसपोज़, या MIDI चैनल बदला हो)। किसी भी Snapshot टाइल पर राइट-क्लिक करके <strong>वर्तमान से अपडेट करें</strong>, <strong>नाम बदलें</strong> (कॉम्पैक्ट ~8-अक्षर के स्टेज लेबल), <strong>रंग</strong> चुनें (9 स्टेज रंग), <strong>MIDI ट्रिगर असाइन करें (सीखें)...</strong>, या <strong>हटाएँ</strong>। लैपटॉप की <strong><code>1</code>&ndash;<code>9</code></strong> सीधे Snapshots 1&ndash;9 रिकॉल करती हैं।</p>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>वर्स पियानो &rarr; कोरस सिंथ ब्रास &rarr; ब्रिज सोलो:</strong> एक ही ट्यून के वर्स और कोरस के लिए कभी दो अलग Songs लोड न करें। अपना Piano चैनल 2 पर, Synth Brass चैनल 3 पर, और Minimoog Lead चैनल 4 पर <em>एक</em> ही Song के अंदर रखें। <strong>Scene 1 ("VERSE")</strong> में चैनल 2 (Piano) अनम्यूट करें और चैनल 3 &amp; 4 म्यूट करें। <code>+ SCENE</code> पर क्लिक करें, उसका नाम <strong>"CHORUS"</strong> रखें, और चैनल 3 (Brass) अनम्यूट करें। <code>+ SCENE</code> पर क्लिक करें, नाम <strong>"SOLO"</strong> रखें, और चैनल 4 (Moog) अनम्यूट करें। क्योंकि तीनों प्लगइन एक ही Song के अंदर पहले से RAM में बैठे हैं, वर्स, कोरस, और सोलो के बीच स्विच करने में <strong>0.0 मिलीसेकंड</strong> लगते हैं और होल्ड किए रिवर्ब टेल कभी कटते नहीं।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. सेटलिस्ट, Song शॉर्टकट &amp; प्रीलोडिंग</h3>
+									<p>ऊपर की सॉन्ग रो और <strong>सेटलिस्ट</strong> साइडबार एक ही चलती क्रम दिखाते हैं। <code>+ गाना</code> से गाने जोड़ें, गानों को साइडबार में खींचें, और वहाँ उनका क्रम बदलें। ऊपर की रो में किसी गाने पर क्लिक करके सेट में उस जगह पर जाएँ।</p>
+									<ul>
+									 <li><strong>अगला:</strong> तीर, Spacebar, Next कैप्सूल, और टैबलेट सभी एक ही अगले एंट्री का उपयोग करते हैं। हरा मतलब गाना तैयार है। गायब गाना दिखाई देता रहता है ताकि आप दूसरी एंट्री चुन सकें। अंत में Next रुक जाता है।</li>
+									 <li><strong>Song शॉर्टकट:</strong> दस नंबर वाली टाइल अनुरोध और नियमित रिपर्टوار के लिए डायरेक्ट-एक्सेस गाने हैं। सेटलिस्ट चलती क्रम ट्रैक करते समय भी वे अपने असाइनमेंट रखती हैं। आप Setlist ओपन डायलॉग से पुराना क्यू मैप सेटलिस्ट के रूप में इंपोर्ट कर सकते हैं।</li>
+									 <li><strong>सेव और दोबारा खोलें:</strong> क्रम दोबारा उपयोग करने के लिए सेटलिस्ट सेव करें। रीस्टार्ट करने पर Fanfare सक्रिय सेटलिस्ट और आपकी जगह अलग-अलग याद रखता है।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. वर्टिकल रिबन साइडबार (गाने, चैनल, सेटलिस्ट, क्यू &amp; MIDI मॉनिटर)</h3>
+									<p>कंसोल के बाएँ किनारे पर, <strong>वर्टिकल रिबन</strong> साइडबार ड्रॉअर को पाँच केंद्रित स्टेज टूल के बीच स्विच करता है (ड्रॉअर कोलैप्स करने के लिए सक्रिय आइकन पर फिर क्लिक करें या नीचे के रेल बटन पर क्लिक करें):</p>
+									<ul>
+										<li><strong><code>गाने</code> (+ <code>Sets</code>):</strong> गाने ब्राउज़, खोजें, पसंदीदा करें, और व्यवस्थित करें। सेटलिस्ट क्रम बदले बिना गाना खोलने के लिए डबल-क्लिक करें।</li>
+										<li><strong><code>चैनल</code>:</strong> अपने <code>.orstrip</code> बिल्डिंग ब्लॉक ब्राउज़ करें। इस टैब से कोई भी चैनल सीधे 24 मिक्सर चैनल में से किसी पर भी खींचकर छोड़ें ताकि वह लोड हो जाए।</li>
+										<li><strong><code>सेटलिस्ट</code>:</strong> आज रात के शो का क्रम बदलें, मौजूदा Song जोड़ें, गाने हटाएँ, या ऑटोमैटिक बैकग्राउंड प्रीलोडिंग के साथ सेटलिस्ट में कदम-दर-कदम चलें।</li>
+										<li><strong>Song शॉर्टकट:</strong> दस डायरेक्ट-एक्सेस सॉन्ग टाइल, साथ में शॉर्टकट मैप के लिए सेव और लोड।</li>
+										<li><strong><code>MIDI मॉनिटर</code>:</strong> रैक के ठीक बगल में लाइव स्क्रॉलिंग MIDI इनपुट फ़ीड, ताकि आप मोडल खोले बिना ठीक-ठीक देख सकें कि आपका कंट्रोलर या फ़ुटस्विच कौन सा चैनल, नोट, या CC नंबर ट्रांसमिट कर रहा है।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. गिग नोटपैड &amp; स्टेज कॉर्ड बैज</h3>
+									<p>टॉप बार में <strong><code>NOTEPAD</code></strong> पर क्लिक करें (या <code>Ctrl+N</code> दबाएँ) ताकि <strong>गिग नोटपैड</strong> खुले। नोट सीधे मौजूदा Song की <code>.json</code> फ़ाइल के अंदर सेव होते हैं और WebSockets पर आपके Tablet Stage HUD से लाइव सिंक होते हैं:</p>
+									<ul>
+										<li><strong>प्रति Song कई टैब:</strong> <code>+ टैब</code> और <code>TABS</code> बटन का उपयोग करके <code>कॉर्ड</code>, <code>बोल</code>, या <code>Patch Cues</code> के लिए टैब बनाएँ।</li>
+										<li><strong><code>LIVE LOCKED</code> बनाम एडिट मोड:</strong> जब <code>LIVE LOCKED</code> सक्रिय हो, नोटपैड आपका चार्ट हाई-कंट्रास्ट स्टेज व्यू में दिखाता है और आकस्मिक टाइपिंग रोकता है। एडिटर और फ़ॉर्मेटिंग टूलबार अनलॉक करने के लिए <code>LIVE LOCKED</code> पर क्लिक करें।</li>
+										<li><strong>ऑटोमैटिक कॉर्ड बैज &amp; रंग टैग:</strong> किसी भी कॉर्ड को <code>[C#m7]</code>, <code>[F#7alt]</code>, या <code>[G/B]</code> जैसे ब्रैकेट में लपेटें और Fanfare उसे चमकते नीले <strong>Chord Badge</strong> पिल के रूप में रेंडर करता है। रंग बटन या <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code>, या <code>**Bold**</code> जैसे टैग उपयोग करें।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>साल में सिर्फ़ दो बार बजने वाला ब्रिज मॉड्यूलेशन याद रखना:</strong> आपको गाना 95% ज़ुबानी याद है, सिवाय गिटार सोलो से पहले उस अजीब 5-बार ब्रिज के जो माइनर थर्ड ऊपर मॉड्यूलेट करता है, और इस बात के कि सिंगर शादियों में हमेशा तीसरा वर्स स्किप करता है। गिग नोटपैड में <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> और <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> डालें। वह Song हर बार लोड होने पर, आपका चार्ट अपने आप आपके लैपटॉप और म्यूज़िक स्टैंड पर रखे iPad/Android टैबलेट दोनों पर दिखाई देता है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. टैबलेट स्टेज HUD &amp; Wi-Fi SoftAP हॉटस्पॉट</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Stage Wi-Fi SoftAP पर चल रहा Fanfare टैबलेट स्टेज HUD" /><span class="img-caption">Tablet Stage HUD: Stage Wi-Fi पर एक नज़र में पूरा सेट।</span></span>
+									<p><strong><code>टूल्स &rarr; टैबलेट रिमोट...</code></strong> खोलें (या बाएँ Vertical Ribbon पर <strong>Wi-Fi icon</strong> पर क्लिक करें) ताकि <strong>स्टेज रिमोट &amp; Wi-Fi हॉटस्पॉट कंट्रोलर</strong> लॉन्च हो। Fanfare पोर्ट <code>8080</code> पर हाई-स्पीड HTTP + WebSocket सर्वर एम्बेड करता है, जो किसी भी iPad, Android टैबलेट, या फ़ोन को ज़ीरो-इंस्टॉल टचस्क्रीन Stage Companion बना देता है:</p>
+									<ul>
+										<li><strong>बाएँ कॉलम (Stage Wi-Fi SoftAP):</strong> 200 ग्राहकों के स्पोर्ट्स स्ट्रीमिंग वाले वेन्यू के "Free_Bar_WiFi" राउटर पर भरोसा न करें। अपने लैपटॉप के Wi-Fi कार्ड से सीधे, प्राइवेट Wi-Fi नेटवर्क ब्रॉडकास्ट करने के लिए <code>स्टेज हॉटस्पॉट चालू करें</code> पर क्लिक करें, फिर उसमें जुड़ने के लिए अपने टैबलेट कैमरे से ऊपर का QR कोड स्कैन करें।</li>
+										<li><strong>दाहिने कॉलम (टैबलेट Stage Companion):</strong> अपने टैबलेट ब्राउज़र में 5-टैब वाला Stage HUD लॉन्च करने के लिए नीचे का QR कोड स्कैन करें (या दिखाया गया <code>http://...</code> URL खोलें):
+											<ol>
+												<li><strong>STAGE HUD:</strong> बड़े Prev/Next सॉन्ग बटन, हरे प्रीलोड इंडिकेटर वाली सेटलिस्ट स्ट्रिप, सक्रिय इंस्ट्रूमेंट लिस्ट, <strong>88-Key Visual Zone Map</strong>, त्वरित कॉर्ड चार्ट प्रीव्यू, और लाइव सेगमेंटेड स्टीरियो LED FOH/IEM VU मीटर।</li>
+												<li><strong>SONGS:</strong> आपकी पूरी Song लाइब्रेरी का रंग-कोडेड टच ग्रिड, तुरंत टैग फ़िल्टरिंग के साथ (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>पसंदीदा</code>)।</li>
+												<li><strong>GIG NOTEPAD:</strong> फुल-स्क्रीन लाइव कॉर्ड चार्ट &amp; लिरिक व्यूअर/एडिटर, डेस्कटॉप Notepad से तुरंत दो-तरफ़ा WebSocket सिंक के साथ।</li>
+												<li><strong>TOUCH MIXER:</strong> मल्टी-टच FOH फ़ेडर, प्रति-चैनल IEM Trim फ़ेडर (<code>0.00x</code> से <code>2.00x</code> FOH के सापेक्ष, <code>1.00x</code> यूनिटी), Mute बटन, और Master फ़ेडर।</li>
+												<li><strong>BREAK / DJ:</strong> Break DJ स्ट्रिप के Dual-Deck प्लेयर का रिमोट कंट्रोल, YouTube MP3 ग्रैबर सहित।</li>
+											</ol>
+										</li>
+										<li><strong>स्टेज-हार्डन्ड कंट्रोल:</strong> Tablet HUD हेडर में धूप वाले आउटडोर फ़ेस्टिवल पैटियो के लिए बना वन-टैप <strong><code>चमक</code> / <code>DARK</code></strong> स्किन टॉगल, लाइव <strong><code>WS: ms</code></strong> WebSocket लेटेंसी रीडआउट ताकि आपको हमेशा पता रहे कि आपका लिंक स्वस्थ है, और गार्डेड <strong><code>PANIC &middot; HOLD</code></strong> बटन शामिल है, जिसके लिए जानबूझकर 0.7-सेकंड दबाकर रखना ज़रूरी है ताकि भटका अंगूठा स्वाइप बैलेड के बीच में सस्टेन्ड कॉर्ड कभी चुप न करा दे।</li>
+										<li><strong>USB Tethering टिप:</strong> Wi-Fi के बिना वायर्ड, इंटरफ़ेरेंस-फ़्री भरोसे चाहिए? अपने टैबलेट से लैपटॉप तक USB केबल लगाएँ और टैबलेट पर <em>USB Tethering</em> चालू करें।</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="डुअल FOH और IEM फ़ेडर के साथ Fanfare मोबाइल टच मिक्सर" /><span class="img-caption">Touch Mixer: फ़ोन या टैबलेट से फेडर, म्यूट और स्नैपशॉट कंट्रोल।</span></span>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>स्टेज पर लैपटॉप का ढक्कन बंद करना:</strong> फ़ंक गिग के बीच में लैपटॉप स्टैंड पर चमकती स्प्रेडशीट घूरते हुए कोई कूल नहीं दिखता। अपना लैपटॉप साइड में रैक बैग में सुरक्षित रख दें, अपने टॉप कीबोर्ड के म्यूज़िक रेस्ट पर 10-इंच टैबलेट वेल्क्रो से चिपका दें, और पूरी रात (सॉन्ग स्विच, कॉर्ड चार्ट, फ़ेडर राइड, और ब्रेक म्यूज़िक) टचस्क्रीन HUD से चलाएँ।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. कॉन्फ़िगरेशन, थीम, वर्ज़न इतिहास &amp; स्ट्रेस टेस्ट</h3>
+									<p>Fanfare कॉन्फ़िगर करने के लिए <strong><code>टूल्स &rarr; सेटिंग्स...</code></strong> खोलें (या Menu Bar में <code>व्यू</code> / <code>रिग</code>, या बाएँ रेल के नीचे <strong>Gear Icon</strong> पर क्लिक करें):</p>
+									<ul>
+										<li><strong><code>UI स्केल</code>, <code>टेक्स्ट आकार</code> &amp; <code>टेक्स्ट रंग</code>:</strong> बड़े 32&Prime;/4K डिस्प्ले और हाई-कंट्रास्ट स्टेज लाइटिंग के लिए डिज़ाइन किया गया। पूरे इंटरफ़ेस को <code>100%</code> से <code>150%</code> तक स्केल करें, <strong>Text Size</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) से टेक्स्ट पढ़ने की क्षमता बढ़ाएँ, और हाई-कंट्रास्ट <strong>Text Color</strong> प्रीसेट या <code>...</code> कलर पिकर से कोई भी कस्टम रंग चुनें।</li>
+										<li><strong><code>थीम</code> (<code>व्यू &rarr; थीम</code>):</strong> सात स्टेज-ट्यून्ड पैलेट के बीच तुरंत स्विच करें: पाँच फ़्लैट Studio वर्कस्पेस - <strong><code>Studio</code> (Default)</strong> (शांत चारकोल + गर्म एम्बर), <strong><code>Studio Scarlett</code></strong> (सिंथ-एडिटर ऑब्सिडियन + क्रिमसन लाल), <strong><code>Studio Sapphire</code></strong> (मिडनाइट स्लेट + आइस ब्लू), <strong><code>Studio Jade</code></strong> (डार्क फ़ॉरेस्ट ग्रेफ़ाइट + फ़ॉस्फ़ोर मिंट), और <strong><code>Studio Daylight</code></strong> (फ़्लैट लाइट स्टूडियो पेपर) - साथ में क्लासिक हार्डवेयर <strong><code>Front Panel Dark</code></strong> और आउटडोर-सनलाइट <strong><code>Front Panel Bright</code></strong>।</li>
+										<li><strong><code>वर्ज़न इतिहास</code> (Library में किसी भी Song, Set, या Strip पर राइट-क्लिक):</strong> हर बार सेव करने पर, Fanfare <code>%APPDATA%\\Fanfare\\history\\</code> में रोटेटिंग टाइमस्टैम्प्ड स्नैपशॉट रखता है (साथ में <code>.bak</code> बैकअप)। Library Sidebar में किसी भी आइटम पर राइट-क्लिक करें और टाइमस्टैम्प व साइज़ देखने और किसी भी पिछली वर्ज़न को एक क्लिक में रिस्टोर करने के लिए <strong><code>वर्सन हिस्ट्री...</code></strong> चुनें।</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> अपना ASIO ड्राइवर, सक्रिय इनपुट/आउटपुट चैनल, सैंपल रेट (44.1 / 48 kHz), और बफ़र साइज़ चुनें, साथ में MIDI इनपुट डिवाइस चालू/बंद करें।</li>
+										<li><strong><code>इंजन और CPU ट्यूनिंग</code>:</strong> हाइब्रिड CPU affinity और हार्डवेयर इंटरप्ट शील्ड सेटिंग खोलता है (अध्याय 21 देखें)।</li>
+										<li><strong><code>प्लगइन मैनेजर</code> (<code>रिग &rarr; प्लगइन मैनेजर...</code>):</strong> कस्टम VST3 &amp; LV2 स्कैन फ़ोल्डर जोड़ें/हटाएँ, खोजे गए प्लगइन चालू या बंद करें ताकि अनचाहे प्लगइन पिकर से छिपे रहें, <code>सभी / ऑन / ऑफ़</code> से फ़िल्टर करें, और बैकग्राउंड <code>फिर स्कैन</code> ट्रिगर करें।</li>
+										<li><strong><code>प्लगइन स्कैन करें</code>:</strong> नए इंस्टॉल किए प्लगइन के लिए आपकी डिफ़ॉल्ट और कस्टम VST3 / LV2 (और macOS AU) डायरेक्टरी स्कैन करता है।</li>
+										<li><strong><code>बस रूटिंग</code>:</strong> चुनें कि आपके ऑडियो इंटरफ़ेस के कौन से फ़िज़िकल स्टीरियो आउटपुट <strong>FOH Master Bus</strong> (आउटपुट <code>1+2</code>, <code>3+4</code>, <code>5+6</code>, या <code>7+8</code>) ले जाते हैं, कौन से <strong>IEM Master Bus</strong> ले जाते हैं, और अपना Global Default MIDI Channel (<code>Omni</code> या <code>Ch 1..16</code>) सेट करें।</li>
+										<li><strong><code>IEM CLICK TRACK</code> (टॉप-बार <code>Click</code> बटन):</strong> लॉक-फ़्री, ज़ीरो-एलोकेशन सिंथेसाइज़्ड मेट्रोनोम और 1-बार / 2-बार काउंट-इन, जो सख्ती से <strong>IEM bus</strong> में मिक्स होता है (कभी FOH पर नहीं भेजा जाता), एडजस्टेबल BPM (30&ndash;260), प्रति-बार बीट, लेवल, और मोड (<code>निरंतर</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>) के साथ। क्लिक टेम्पो और टाइम सिग्नेचर प्रति गाना सेव होते हैं और मेन स्क्रीन पर ही दिखते हैं।</li>
+										<li><strong><code>स्टार्टअप पर पिछला गाना खोलें</code>:</strong> Configuration में टॉगल (डिफ़ॉल्ट रूप से ON) जो नियंत्रित करता है कि Fanfare लॉन्च पर आपका पिछला गाना अपने आप रिलोड करे या खाली रिग पर बूट करे।</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> दोनों FOH (<code>-0.3 dBFS</code>) और IEM (<code>-0.5 dBFS</code>) बस पर ज़ीरो-लेटेंसी स्टीरियो-लिंक्ड सेफ़्टी लिमिटर, 64-सैंपल NaN/Inf म्यूट होल्ड के साथ ताकि कान और PA स्पीकर बदमिजाज़ प्लगइन से बचें।</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> किसी चैनल को म्यूट या ट्रांसपोज़ करने वाले सीन को रिकॉल करने पर वर्तमान में होल्ड किए नोट और सस्टेन टेल बिना अचानक कटे प्राकृतिक रूप से गूँजते रहते हैं। प्रति-चैनल <strong>Shared Sustain (CC64)</strong> एक सस्टेन पेडल को मल्टी-कीबोर्ड सेटअप में नोट होल्ड करने देता है।</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>रिग &rarr; Backup Keyboard Map...</code>):</strong> ग्लोबल MIDI ingress रीमैप, जो कोई भी गाना, स्प्लिट, या CC लर्न आने वाले MIDI को देखने से पहले लागू होता है। स्टेज पर किराये का या बैकअप कीबोर्ड लगाएँ और MIDI चैनल, ग्लोबल सेमीटोन ट्रांसपोज़ (&plusmn;24), सस्टेन पेडल पोलैरिटी इन्वर्शन, या सिंगल CC रीमैप (जैसे CC&nbsp;4 &rarr; CC&nbsp;11) फ़ोर्स करें, वह भी बिना किसी सेव किए <code>.json</code> सॉन्ग फ़ाइल को एडिट किए।</li>
+										<li><strong><code>रीसेट करें</code> (बॉटम स्टेटस बार &amp; Settings):</strong> ASIO/WASAPI ड्राइवर को साफ़ तरीके से बंद करता है (80&nbsp;ms USB एंडपॉइंट सेटल के साथ), दोबारा खोलता है, और ~1 सेकंड में USB MIDI पोर्ट रिफ़्रेश करता है, वह भी बिना केबल निकाले।</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> अपना कस्टम SF2/SFZ Sound Library फ़ोल्डर सेट करें, क्यूरेटेड 2-पैक स्टार्टर बंडल बैकग्राउंड में लाइव प्रोग्रेस बार के साथ डाउनलोड करें, या Quadra के लिए लोकल SoundFont बैंक इंपोर्ट करें।</li>
+										<li><strong><code>LANGUAGE / 22 BUNDLED LANGUAGES</code> (टॉप-बार Language बटन &amp; First-Run Picker):</strong> Fanfare English के साथ <strong>22 बंड्ल्ड UI भाषाएँ</strong> (<code>de, es, fr, it, pt, nl, pl, hu, tr, el, ru, uk, ja, ko, zh, hi, pa, th, vi, id, ms, tl</code>) के साथ आता है, नेटिव स्क्रिप्ट लेबल और इंस्टेंट लाइव UI हॉट-रीलोड के साथ (रीस्टार्ट की ज़रूरत नहीं)। फर्स्ट-रन लॉन्च ऑनबोर्डिंग विज़ार्ड से पहले Language Picker दिखाते हैं। <strong>16 पूरे लोकलाइज़्ड HTML मैनुअल</strong> (<code>manual-&lt;lang&gt;.html</code>) UI टर्मिनोलॉजी से अपने आप मेल खाते हैं।</li>
+										<li><strong><code>STAGE GENIE</code> (<code>मदद &rarr; Stage Genie...</code>):</strong> Fanfare के Stage Survival Manual और नॉलेज बेस से सीधे बना ग्राउन्डेड ट्रबलशूटिंग असिस्टेंट। English और सभी 22 भाषाएँ सपोर्ट करता है, उपलब्ध होने पर मैचिंग लोकलाइज़्ड मैनुअल (<code>manual-&lt;lang&gt;.html</code>) से ऑटो-लिंक करता है, और वेब पर <code>help.html</code> पर खुलता है।</li>
+										<li><strong><code>स्ट्रेस टेस्ट चलाएँ</code>:</strong> तेज़ सीन बदलाव और भारी सिंथेटिक DSP लोड दागकर आपके रिग का टॉर्चर-टेस्ट करता है, ताकि आप घर पर ही अपना बफ़र साइज़ जाँच सकें, बजाय इसके कि शनिवार रात के गिटार सोलो के दौरान पता चले।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. स्टेज सेटअप &amp; हार्डवेयर उपनाम</h3>
+									<p><strong><code>रिग &rarr; स्टेज सेटअप...</code></strong> खोलें (या <strong><code>रिग &rarr; स्टेज सेटअप बदलें</code></strong> से सेव किए रिग के बीच सीधे जाएँ) ताकि आपके गाने और चैनल स्ट्रिप विशिष्ट फ़िज़िकल USB पोर्ट और ऑडियो इंटरफ़ेस से अलग हो जाएँ। गाने को <code>2- Yamaha CK88-1</code> जैसे रॉ OS पोर्ट से हार्ड-वायर करने के बजाय, अपने चैनल को लॉजिकल <strong>Hardware Roles</strong> (<code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code>, या <code>Foot Pedal</code> जैसे) में असाइन करें और उन रोल को आज रात जो भी फ़िज़िकल गियर लगा हो उससे मैप करें।</p>
+									<ul>
+										<li><strong>मल्टी-डिवाइस रिग सपोर्ट (31 MIDI इनपुट तक):</strong> कई कीबोर्ड, USB/Bluetooth कंट्रोल सर्फ़ेस (<strong>M-VAVE SMK-25</strong> और <strong>M-VAVE SMC-Mixer</strong> के बिल्ट-इन टेम्प्लेट सहित, 76 अन्य कंट्रोलर के साथ), और एक्सप्रेशन पेडल एक साथ मिलाएँ।</li>
+										<li><strong>वन-टैप <code>लर्न</code> &amp; लाइव MIDI मॉनिटर:</strong> साउंडचेक के दौरान Stage Setups खोलें, किसी भी रोल पर <code>लर्न</code> पर क्लिक करें, और फ़िज़िकल हार्डवेयर पर एक की या नॉब दबाएँ। लाइव MIDI मॉनिटर बार आने वाले इवेंट की पुष्टि करता है और मैचिंग रोल रो को रियल टाइम में जलाता है।</li>
+										<li><strong>प्रति-डिवाइस इनपुट कंडीशनिंग:</strong> बिना किसी गाने को छुए बेमेल हार्डवेयर को ग्लोबल ठीक करें: प्रति-डिवाइस <strong>ट्रांसपोज़</strong> (स्टक-नोट-सेफ़ NoteOff ट्रैकिंग के साथ), <strong>MIDI Channel Filter / Remap</strong>, <strong>Velocity Curve</strong>, और <strong>Sustain Pedal Polarity Inversion</strong> लगाएँ (किराये का सस्टेन पेडल उल्टा काम करे तो जान बचाने वाला)।</li>
+										<li><strong>ऑडियो इंटरफ़ेस &amp; FOH/IEM रूटिंग कैप्चर:</strong> हर Stage Setup आपके <strong>ASIO ड्राइवर</strong>, सैंपल रेट, बफ़र साइज़, और <strong>FOH / IEM आउटपुट चैनल पेयर</strong> का स्नैपशॉट ले सकता है, जिससे आप होम डेस्क इंटरफ़ेस (जैसे ऑनबोर्ड CK88) और रैक इंटरफ़ेस (जैसे Behringer UMC1820) के बीच एक क्लिक में स्विच कर सकें।</li>
+										<li><strong>नोट, विवरण &amp; फ़ेल-सेफ़ फ़ॉलबैक:</strong> सेटअप नोट जोड़ें (केबल, DI चैनल, स्टेज प्लॉट) और पाँच विज़ुअल रिग कार्ड में से चुनें। अगर किसी गिग पर मैप किया रोल अनअसाइन हो, Fanfare सुरक्षित रूप से सभी MIDI इनपुट स्वीकार करने पर फ़ॉलबैक करता है और स्ट्रिप पर बैज लगा देता है ताकि आप स्टेज पर कभी चुप न रहें।</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. इंजन &amp; CPU कोर ऑप्टिमाइज़ेशन</h3>
+									<p>आधुनिक Windows लैपटॉप (खासकर 12th-14th Gen Intel &amp; Core Ultra) में आदत होती है कि CPU मीटर 12% कहे तब भी लाइव ऑडियो को सबोटाज करें। Fanfare का <strong>इंजन और CPU अनुकूलन</strong> स्क्रीन आपको चार सीधे-सादे स्विच देता है जो Windows कर्नेल को काबू में रखते हैं:</p>
+									<ol>
+										<li><strong>CPU कोर असाइनमेंट (<code>Auto: Fast Performance Cores Only</code> बनाम <code>Use All Cores</code>):</strong> हाइब्रिड CPU (P-cores और E-cores दोनों वाले) पर, रियल-टाइम ऑडियो और DSP वर्कर थ्रेड सिर्फ़ तेज़ Performance कोर (P-cores) पर पिन करता है, जबकि UI ग्राफ़िक्स, डिस्क स्ट्रीमिंग, और बैकग्राउंड Song प्रीलोडिंग को Efficiency कोर (E-cores) पर मोड़ता है ताकि बैकग्राउंड सॉन्ग लोड कभी ऑडियो क्लिक न करे। <strong>नॉन-हाइब्रिड &amp; छोटे-लैपटॉप ऑटो-ट्यूनिंग:</strong> नॉन-हाइब्रिड CPU (E-cores नहीं) या छोटे <code>&le; 4</code>-कोर लैपटॉप (जैसे 11th-Gen क्वाड-कोर i5/i7 थिन-एंड-लाइट) पर, Fanfare अपने आप <code>Use All Cores</code> डिफ़ॉल्ट करता है (जब तक आप Engine Tuning में स्पष्ट रूप से प्रेफ़रेंस सेव न करें) ताकि Windows व्यस्त बैकग्राउंड काम के आसपास ऑडियो थ्रेड स्वतंत्र रूप से शेड्यूल कर सके, बजाय उन्हें पिन किए कोर पर फँसाने के।</li>
+										<li><strong>Shelter CPU 0 (हार्डवेयर इंटरप्ट शील्ड):</strong> Windows लगभग सभी मदरबोर्ड हार्डवेयर इंटरप्ट (USB कंट्रोलर, Wi-Fi एडेप्टर, बैटरी ACPI सेंसर) CPU Core 0 पर रूट करता है। <em>Shelter CPU 0</em> चालू करने से Fanfare के रियल-टाइम ऑडियो थ्रेड Core 0 से हट जाते हैं (और Core 0 के Hyper-Thread भाई को पिन किए DSP वर्कर स्लाइस से भी बाहर रखते हैं) ताकि Wi-Fi या बैटरी पोलिंग स्पाइक कभी ऑडियो बफ़र को इंटरप्ट न करे।</li>
+										<li><strong>Windows 11 पावर थ्रॉटलिंग रोकें (EcoQoS):</strong> Windows 11 को आपके ऑडियो थ्रेड चुपके से "Efficiency Mode" में डालने और गानों के बीच आपकी CPU क्लॉक स्पीड आधी करने से रोकता है।</li>
+										<li><strong>DSP प्रोसेसिंग पाइपलाइन (<code>Parallel Multi-Threading</code> बनाम <code>Sequential Inline</code>):</strong> Parallel मोड लॉक-फ़्री वर्क-शेयरिंग से सक्रिय चैनल एक साथ कई फ़िज़िकल P-cores पर बाँटता है; Sequential मोड चैनल एक-एक करके सिंगल थ्रेड पर प्रोसेस करता है।</li>
+										<li><strong>स्टेज थर्मल &amp; फ़र्मवेयर थ्रॉटल मॉनिटर:</strong> CPU पैकेज तापमान और मदरबोर्ड क्लॉक क्लैम्प लगातार मॉनिटर करता है। आधुनिक टर्बो-बूस्टिंग Intel/AMD लैपटॉप के लिए ट्यून्ड ताकि छोटे सिंगल-पोल टर्बो स्पाइक नज़रअंदाज़ हों: थर्मल चेतावनी बैनर सिर्फ़ <strong>2 लगातार पोल &ge; <code>96&deg;C</code></strong> के बाद (या तुरंत स्पाइक &ge; <code>99&deg;C</code>) लैच होता है और &le; <code>89&deg;C</code> पर अपने आप साफ़ हो जाता है।</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">सुनहरा स्टेज नियम</span><br />
+										<strong>हमेशा अपना AC पावर ब्रिक प्लग में लगाएँ:</strong> जब Windows लैपटॉप बैटरी पावर पर चलता है, मदरबोर्ड का एम्बेडेड कंट्रोलर CPU क्लॉक स्पीड आक्रमकता से थ्रॉटल करता है और USB हब सुलाता है, चाहे आप कोई भी सॉफ़्टवेयर सेटिंग चालू करें। Fanfare स्टार्टअप पर बैटरी ऑपरेशन पकड़ ले तो आपको चेतावनी देगा। स्टेज पर हमेशा AC mains पावर में प्लग करें!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. प्रति-चैनल रिसोर्स &amp; DSP इंसपेक्टर</h3>
+									<span class="image fit"><img src="screenshots/hi/active_vst_windows.png" alt="सक्रिय VST3 प्लगइन और परफ़ॉर्मेंस मॉनिटरिंग" /><span class="img-caption">Resource Inspector: हर लोड किया प्लगइन, उसकी विंडो और CPU खपत।</span></span>
+									<p>टॉप टेलीमेट्री बार में <strong><code>CPU: %</code></strong> या <strong><code>RAM: MB</code></strong> रीडआउट पर कभी भी क्लिक करें ताकि <strong>Fanfare रिसोर्स &amp; DSP इंसपेक्टर</strong> खुले। यह ऊपर चार लाइव मेमोरी/CPU सारांश कार्ड (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, और <em>Free System RAM</em>) और एक लाइव प्रति-चैनल टेबल दिखाता है जो ठीक-ठीक बताता है कि हर चैनल और Aux Return कितना रियल-टाइम DSP CPU प्रतिशत खा रहा है।</p>
+									<p>एक अजीब बात जो अलार्म बजने से पहले जान लेनी चाहिए: <em>Total Real-Time DSP Load</em> हर चैनल के अलग लोड का योग है, और क्योंकि चैनल पैरेलल में प्रोसेस होते हैं, यह वैध रूप से 100% से ज़्यादा हो सकता है। हेडर का <code>CPU</code> रीडआउट वह नंबर है जो वास्तव में ड्रॉपआउट की भविष्यवाणी करता है।</p>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>डाउनबीट से पहले कसूरवार प्लगइन ढूँढना:</strong> आपका CPU मीटर अचानक 65% पर पहुँच जाता है और आपके पास आठ चैनल लोडेड हैं। यह अंदाज़ा लगाने के बजाय कि कौन सा प्लगइन आपका प्रोसेसर ज़िंदा खा रहा है, टॉप बार में <code>CPU:</code> पर क्लिक करें। आपको तुरंत दिखेगा कि Strip 2 (Rhodes) 1.8% CPU उपयोग कर रहा है, Strip 3 (B3) 3.2% CPU उपयोग कर रहा है, और Strip 6 में "Ultra 16x Oversampling" चालू वाला एक बुटीक सिंथेसाइज़र अकेले 48% CPU खा रहा है। Strip 6 म्यूट करें या उसका ओवरसैम्पलिंग 2x पर स्विच करें, और आपका CPU तुरंत वापस 10% पर आ जाता है।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor: बीमार सेटअप की जाँच &amp; पुनर्वास</h3>
+									<p>Windows पर देर-सवेर, कोई थर्ड-पार्टी VST3 विक्रेता ऐसा अपडेट भेजता है जो पुराने सेव किए पैच ब्लॉब पर अटक जाता है, सैंपल ड्राइव का लेटर बदल जाता है, या नया जोड़ा प्लगइन अपने COM/QML इनिशियलाइज़र के अंदर हैंग हो जाता है - और पिछले महीने चला हुआ Song सेटअप (<code>.json</code>) अचानक लोड होने से इनकार कर देता है। 24 चैनल के फ़ेडर, की स्प्लिट, CC मैपिंग, और सीन खोने के बजाय <strong>Rig Doctor</strong> खोलें:</p>
+									<ul>
+										<li><strong>Rig Doctor कैसे खोलें:</strong> बाएँ <strong><code>गाने</code></strong> साइडबार में किसी भी गाने पर राइट-क्लिक करें और <strong><code>जाँचें और ठीक करें (Rig Doctor)...</code></strong> चुनें, <strong><code>टूल्स &rarr; Rig doctor...</code></strong> चुनें (या <code>File &rarr; Diagnose &amp; repair song...</code>), या Missing / Timed-Out Plugins टोस्ट या Song Load Failed डायलॉग पर सीधे <strong><code>RIG DOCTOR...</code></strong> पर क्लिक करें।</li>
+										<li><strong>ऑटोमैटिक स्टैटिक चेक, <code>.bak</code> डिफ़ &amp; लॉग फ़ॉरेंसिक्स:</strong> जैसे ही आप सेटअप खोलते हैं, Rig Doctor उसका JSON स्कीमा, Base64 प्लगइन स्टेट ब्लॉब, डिस्क पर इंस्टॉल VST3 पाथ, बाहरी WAV/IR/MP3 मीडिया फ़ाइल, और सेशन-लॉक्ड पाथ जाँचता है। अगर सिबलिंग <code>&lt;song&gt;.json.bak</code> मौजूद हो, Rig Doctor हर स्लॉट का बैकअप से अपने आप डिफ़ करता है (<code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code>, या <code>PATCH EDITED vs .bak</code> हाइलाइट करते हुए) और उस गाने से जुड़े हाल के स्टॉल या टाइमआउट के लिए <code>OpenRig_log.txt</code> स्कैन करता है - आमतौर पर टेस्ट चलाने से पहले ही सटीक कसूरवार का नाम बता देता है।</li>
+										<li><strong>आइसोलेटेड ड्राई-रन प्लगइन टेस्टर (<code>सभी प्लगइन जाँचें</code> / <code>चयनित टेस्ट</code>):</strong> हर VST3 को एक-एक करके लाइव सॉन्ग लोडर वाले ही STA मैसेज-थ्रेड बनाम MTA वर्कर-थ्रेड पाथ से इंस्टैंशिएट करता है, उसका सेव किया Base64 पैच स्टेट लगाता है, साइलेंट <code>prepareToPlay</code> + <code>processBlock</code> चेक चलाता है, और मिलीसेकंड में सटीक लोड टाइम (<code>PASS (412 ms)</code>) रिपोर्ट करता है या फ़ेलियर वर्गीकृत करता है (<code>PATCH FAULT &rarr; Reset Patch</code> बनाम <code>STALLED &rarr; Remove/Reset</code>)। RAM-भारी Kontakt या Omnisphere सेटअप जाँचते समय पहले <em>Unload active live rig before testing</em> पर टिक करें।</li>
+										<li><strong>सर्जिकल प्रति-स्लॉट एक्शन (ज़ीरो कोलैटरल डैमेज):</strong> हर प्लगइन रो में चार नॉन-डिस्ट्रक्टिव एक्शन बटन हैं:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> प्लगइन और उसका सेव किया पैच जस का तस छोड़ दें।</li>
+												<li><strong><code>OFF</code>:</strong> प्लगइन और पैच स्लॉट में रखें, लेकिन <code>enabled = false</code> सेट करें ताकि आप बाद में मैन्युअल दोबारा चालू कर सकें।</li>
+												<li><strong><code>रीसेट</code>:</strong> प्लगइन स्लॉट में रखें, लेकिन उसका करप्ट Base64 पैच ब्लॉब साफ़ करें ताकि VST3 साफ़ तरीके से अपने फ़ैक्टरी इनिट पैच पर बूट करे, साथ में स्लॉट के फ़ेडर, स्प्लिट, CC, और सीन सुरक्षित रहें।</li>
+												<li><strong><code>हटाएँ</code>:</strong> चेन से सिर्फ़ वह प्लगइन एंट्री हटाएँ, साथ में स्ट्रिप, मिक्सर रूटिंग, की रेंज, CC बाइंडिंग, और हर Scene जस की तस रखें।</li>
+											</ul>
+										</li>
+										<li><strong>वन-क्लिक रिकवरी टूल:</strong> भारी गानों के लिए <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> टॉगल करें, जो बनाने से पहले पुरानी इंस्टैंस अनलोड करना पसंद करते हैं, डेड मीडिया रेफ़रेंस हटाने के लिए <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> पर टिक करें, सत्र में पहले टाइमआउट हुए प्लगइन को दोबारा कोशिश करने के लिए <strong><code>सेशन लॉक मिटाएँ</code></strong> पर क्लिक करें, या पिछले स्नैपशॉट पर रोल बैक करने के लिए <strong><code>.BAK लौटाएँ</code></strong> / <strong><code>इतिहास...</code></strong> उपयोग करें। तैयार होने पर <strong><code>कॉपी सहेजें...</code></strong>, <strong><code>मरम्मत व सहेजें</code></strong> (<code>.bak</code> का बैकअप लेने और Version History स्नैपशॉट रिकॉर्ड करने के बाद एटॉमिकली लिखता है), या <strong><code>मरम्मत व लोड करें</code></strong> चुनें।</li>
+										<li><strong>कमांड-लाइन साथी (<code>tools/rig_doctor.ps1</code>):</strong> Fanfare खोलने से पहले टर्मिनल से गानों का फ़ोल्डर जाँचना पसंद करते हैं? पूरी प्लगइन इन्वेंट्री, <code>.bak</code> डिफ़, और लॉग स्कैन प्रिंट करने के लिए <code>powershell -ExecutionPolicy Bypass -File tools\\rig_doctor.ps1 \"MySong.json\"</code> चलाएँ, या फ़ाइलें ऑफ़लाइन पुनर्वासित करने के लिए <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> पास करें।</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>45 सेकंड में 13-प्लगइन बैंड सेटअप का पुनर्वास:</strong> आप रिहर्सल में <em>Last Waltz</em> पर क्लिक करते हैं और लोड बीच में अटक जाता है। साइडबार में गाने पर राइट-क्लिक &rarr; <code>जाँचें और ठीक करें (Rig Doctor)...</code>। फ़ॉरेंसिक रिपोर्ट तुरंत <code>+NEW vs .bak &rarr; Strip 16: Raum</code> फ़्लैग करती है (या <code>सभी प्लगइन जाँचें</code> <code>Strip 7: PATCH FAULT</code> फ़्लैग करता है)। सिर्फ़ उस रो पर <code>रीसेट</code> (या <code>हटाएँ</code>) क्लिक करें, <strong><code>मरम्मत व लोड करें</code></strong> दबाएँ, और सभी 24 चैनल, स्प्लिट, और सीन बिना कुछ दोबारा बनाए सीधे कंसोल पर लोड हो जाते हैं।
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. टिप्पणियाँ, फ़ीचर आइडिया &amp; अपना खुद का बनाना</h3>
+									<p>कोई स्टेज वॉर स्टोरी, बग रिपोर्ट, या ऐसा फ़ीचर आइडिया जो शनिवार रात आपकी जान बचाए? हमारी <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> पेज पर बातचीत में शामिल हों और बताएँ कि आप क्या बजा रहे हैं और आपको क्या चाहिए।</p>
+									<blockquote>
+										<span class="use-case-label">अपना खुद का बनाने का तरीका</span><br />
+										<strong>Google Antigravity से अपने रिग के हिसाब से हैक करें:</strong> क्योंकि Fanfare 100% ओपन-सोर्स C++ और JUCE है, आपको किसी कमर्शियल सॉफ़्टवेयर कंपनी के आपकी ख़ास कीबोर्ड या बैंड सेटअप के लिए बटन जोड़ने की कामना करते बैठे रहने की ज़रूरत नहीं।<br /><br />
+										रिपॉज़िटरी क्लोन करें, सोर्स कोड और ज़रूरी डिपेंडेंसी <strong>Google Antigravity</strong> में डालें, और एजेंट को बताएँ कि आप क्या बदलना चाहते हैं। चाहे आपको एक 80s कवर ट्यून के लिए कस्टम हार्मोनाइज़र स्केल चाहिए, स्पेशलाइज़्ड MIDI कंट्रोलर हैंडशेक, या कस्टम स्टेज डिस्प्ले, आप एक दोपहर में अपना खुद का पर्सनलाइज़्ड फ़ोर्क बना सकते हैं।
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">GitHub Discussions से जुड़ें</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">सोर्स कोड पाएँ</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Fanfare होम</a></li><li><a href="help.html">Stage Genie</a></li><li><a href="blog/">डेव ब्लॉग</a></li><li>डिज़ाइन: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

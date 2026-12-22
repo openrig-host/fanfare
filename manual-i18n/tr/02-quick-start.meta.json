@@ -1,0 +1,13 @@
+{
+  "chunk": "02-quick-start.html",
+  "id": "quick-start",
+  "lang": "tr",
+  "source_sha256": "d7085d11d305b9b7aacc6fe3584c0b7672b702456a43df5a43150501587e6f12",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:34:20Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

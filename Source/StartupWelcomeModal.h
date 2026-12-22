@@ -502,34 +502,49 @@ private:
     }
 
     void paintWhatsNew(juce::Graphics& g, juce::Rectangle<int> area, const Theme& t) const {
-        struct Bullet { const char* title; const char* detail; };
+        struct Bullet { const char* titleId; const char* title; const char* detailId; const char* detail; };
         static constexpr Bullet kItems[] = {
-            {"Fanfare Sounds, Poloshirt FM Overhaul & Gig Notepad Practice (v2.0.1)",
+            {"whatsnew:v202_title",
+             "22 Languages, Hairspray & Quadra Edit Redesign, and DYN RTA EQ (v2.0.2)",
+             "whatsnew:v202_detail",
+             "Full UI & manual localization across 22 languages, compact Quadra-matched Hairspray Polysynth redesign (per-osc pan, pulsing LFO, draggable RTA POST 3-band EQ, Perform/Edit modes), Quadra Edit v2 brushed-metal overhaul, and upgraded DYN 10-band RTA EQ."},
+            {nullptr,
+             "Fanfare Sounds, Poloshirt FM Overhaul & Gig Notepad Practice (v2.0.1)",
+             nullptr,
              "Unified Fanfare Sounds browser across all 5 built-in engines, Quadra seamless background staging + click-free crossfade (36 patches incl. Fantasia Quadra Pad), Poloshirt FM PLAY/EDIT redesign, live MP3 strip labels, Gig Notepad PDF Night Mode + A-B Loop + Key-Lock slow-down + Tablet HUD PDF mirror, 5-format FOH recorder, and Sparkle macOS updates (#15, thanks to scottanious!)."},
-            {"Quadra 4-Part Workstation, Stage Setups & Scale Harmony (v2.0 Pre)",
+            {nullptr,
+             "Quadra 4-Part Workstation, Stage Setups & Scale Harmony (v2.0 Pre)",
+             nullptr,
              "Quadra 4-part SF2/SFZ workstation with ~2 GB commercial-safe Sound Library & 35 starter patches, Stage Setups (logical hardware aliases + sustain/transpose), Scale Harmony & Ripchord .rpc Chord Trigger, Studio Sapphire theme, scribble tape labels, signed & notarized macOS Universal build."},
-            {"Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
+            {nullptr,
+             "Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
+             nullptr,
              "Per-strip multi-select MIDI input device routing, right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager, and Pass All CC auto-retain."},
-            {"HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
+            {nullptr,
+             "HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
+             nullptr,
              "HALion 7 reliable loading, B3 Leslie 122/147/760 + Open/Closed cabinet resonance, slim VST Pass All CC bar, plus macOS Click MIDI Learn (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5), thanks to scottanious!"},
-            {"Backing Track Engine, MIDI Clock/Feedback & PDF Charts (v1.85)",
-             "Stage-safe Backing Track Engine (Auto-Stop, split FOH/IEM routing, transpose, count-in, markers), MIDI Clock In/Out, Bidirectional MIDI Feedback, Gig Notepad PDF Chart Viewer (#16), Velocity Curve, and 75+ controller CC templates."},
         };
 
         int y = area.getY();
         for (const auto& item : kItems) {
+            const juce::String titleStr = item.titleId != nullptr
+                ? TR_ID(item.titleId, item.title) : juce::String(item.title);
+            const juce::String detailStr = item.detailId != nullptr
+                ? TR_ID(item.detailId, item.detail) : juce::String(item.detail);
+
             g.setColour(t.accent);
             g.fillEllipse((float)area.getX(), (float)y + 6.0f, 5.0f, 5.0f);
 
             g.setColour(t.text);
             g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
-            g.drawText(item.title, area.getX() + 12, y, area.getWidth() - 12, 16,
+            g.drawText(titleStr, area.getX() + 12, y, area.getWidth() - 12, 16,
                        juce::Justification::centredLeft, true);
             y += 17;
 
             g.setColour(t.textDim);
             g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
-            g.drawFittedText(item.detail, area.getX() + 12, y, area.getWidth() - 12, 28,
+            g.drawFittedText(detailStr, area.getX() + 12, y, area.getWidth() - 12, 28,
                              juce::Justification::topLeft, 2);
             y += 30;
         }

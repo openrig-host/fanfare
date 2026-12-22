@@ -239,6 +239,18 @@ void ConfigModalOverlay::refreshInfo() {
     infoLabel.setText(actions.getInfo(), juce::dontSendNotification);
 }
 
+void ConfigModalOverlay::refreshDynamicText() {
+  // Composite strings (TR() fragments concatenated with dynamic values such
+  // as the version string) cannot round-trip through
+  // refreshComponentTreeI18n's resolveToEnglish lookup, so rebuild them from
+  // the current language here and drop the cached English source so the
+  // generic tree walk re-derives it from the fresh text on the next switch.
+  refreshInfo();
+  aboutBtn.setButtonText(TR("ABOUT FANFARE") + " (v" OPENRIG_VERSION_STRING ")");
+  infoLabel.getProperties().remove("_i18nOrigText");
+  aboutBtn.getProperties().remove("_i18nOrigText");
+}
+
 void ConfigModalOverlay::paint(juce::Graphics &g) {
   Fanfare::ModalFrame::paintOverlayScrimAndPanel(
       g, getLocalBounds(), getLocalBounds(), TR("CONFIGURATION"), 38);

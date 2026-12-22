@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. Színpadi-biztos USB hotplug és automatikus helyreállás</h3>
+<p>A legtöbb Windows DAW-ban, ha egy USB MIDI kontroller vagy USB ASIO audio interface fél másodpercre elveszíti a kapcsolatot, jutalmul egy befagyott képernyőt, egy halott MIDI portot kapsz, amely nem hajlandó újracsatlakozni az alkalmazás újraindításáig, vagy egy rémítő, teljes kivezérlésű fehérzaj-robbanást.</p>
+									<p>A Fanfare folyamatosan figyeli mind az USB MIDI portjaidat, mind az ASIO/WASAPI audio streamedet:</p>
+									<ul>
+										<li><strong>Automatikus USB MIDI újrakötés:</strong> A Fanfare másodpercenként ellenőrzi az újonnan csatlakoztatott vagy áramtalanított USB MIDI billentyűzeteket. Ha egy billentyűzet kiesik, a Fanfare automatikus <code>PÁNIK</code>-ot küld a beragadt hangok megelőzésére; amint visszadugod, a Fanfare lezárja az elavult Windows handle-t, és élőben újra megnyitja a portot.</li>
+										<li><strong>Automatikus ASIO audio helyreállás:</strong> Ha az audio interface-ed eltűnik, vagy a hardveres callback-jei 1.5 másodpercnél tovább akadnak, a Fanfare helyreállítási módba lép (a felső sávban <code>LAT: RECONNECT...</code>-et mutatva), és amint az USB busz leülepszik, automatikusan újrainicializálja a pontos ASIO drivert, mintavételezési frekvenciát, buffer méretet és csatorna-útválasztást.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A basszusgitáros-incidens:</strong> Amikor a basszusgitárosod véletlenül kirántja az USB kábelt a gépből a szám közepén, ne nyúlj az egérhez. Ne indítsd újra a Fanfare-t. Még az audio beállításokat se nyisd meg. Csak dugd vissza az USB kábelt, számolj háromig, menj vissza a játékhoz, és mosolyogj a basszusgitárosodra. Valószínűleg a legfontosabb egyetlen frissítés a Fanfare történetében.
+									</blockquote>
+								</div>

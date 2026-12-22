@@ -1,7 +1,7 @@
 								<div class="container">
-									<h3>5. 舞台级 USB 热插拔与自动恢复 (v1.3)</h3>
+									<h3>5. 舞台级 USB 热插拔与自动恢复</h3>
 <p>在大多数 Windows DAW 里，只要 USB MIDI 控制器或 USB ASIO 音频接口掉线半秒，等着你的就是三选一：画面冻死；一个不重启软件就绝不重连的死 MIDI 端口；或者一记满电平白噪声的恐怖炸响。</p>
-									<p>Fanfare v1.3 会持续同时盯着你的 USB MIDI 端口和 ASIO/WASAPI 音频流：</p>
+									<p> Fanfare 会持续同时盯着你的 USB MIDI 端口和 ASIO/WASAPI 音频流：</p>
 									<ul>
 										<li><strong>USB MIDI 自动重绑：</strong>每秒，Fanfare 都会检查有没有新插上或刚断过电又通电的 USB MIDI 键盘。一旦某个键盘掉线，Fanfare 会立即自动发出 <code>急停</code> 以防卡音；你把它插回去的那一刻，Fanfare 就关掉失效的 Windows 句柄，实时重开端口。</li>
 										<li><strong>ASIO 音频自动恢复：</strong>如果音频接口消失，或它的硬件回调停顿超过 1.5 秒，Fanfare 会进入恢复模式（顶栏显示 <code>LAT: RECONNECT...</code>），并在 USB 总线稳定后，自动重新初始化你原本那套 ASIO 驱动、采样率、缓冲区大小和通道路由。</li>

@@ -24,6 +24,7 @@ public:
 
   explicit ConfigModalOverlay(Actions a);
   void refreshInfo();
+  void refreshDynamicText();
   void updateStressTestButtonState();
   void paint(juce::Graphics &g) override;
   void resized() override;

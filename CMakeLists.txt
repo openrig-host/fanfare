@@ -278,6 +278,8 @@ set(FANFARE_SHARED_SOURCES
     Source/MainComponent_Windows.cpp
     Source/MainComponent_RigOps.cpp
     Source/MainComponent_Screenshots.cpp
+    Source/MainComponent_QA.cpp
+    Source/QA/OfflineProbes.cpp
     Source/RackSlotComponent.cpp
     Source/BoutiqueLookAndFeel.cpp
     Source/ConfigModalOverlay.cpp

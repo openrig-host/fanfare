@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Üdv a Fanfare-ben. Ne ess pánikba.</h2>
+										<p>1. Az építőkocka-munkafolyamat: Sávok &rarr; Dalok &rarr; Jelenetek &rarr; Műsorlisták</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Miért létezik a Fanfare</span><br />
+										A Fanfare eredetileg egyetlen közönségnek készült: a szerzőnek, aki kelet-kanadai folk-rock és feldolgozás-zenekarokban koncertezett, és közvetlenül azok köré építette. Megbízható régi kedvenc Windows VST hostja, a <strong>Brainspawn Forte</strong>, közel egy évtizede megszűnt, és ő túl fukar volt ahhoz, hogy csak az Apple MainStage miatt Macet vegyen. Így hát megépítette a Fanfare-t, hogy betömje a űrt.
+									</blockquote>
+									<p>Ha a hangpróba közben a <code>SÚGÓ</code> gombra kattintottál (vagy a <code>SÚGÓ &rarr; Felhasználói kézikönyv...</code> menüre), mert semmi nem szól, és a dobos már számol, vegyél egy mély lélegzetet. Az a fejezet, amire tényleg szükséged van: <a href="#no-sound">A nincs-hang vészhelyzeti ellenőrlista</a> (3. fejezet). A Fanfare-t egyetlen feladatra építették: hogy a billentyűsök végigjátsszanak egy élő koncertet egyetlen kiesés, beragadt hang vagy elbaltázott dalváltás nélkül. Nincsenek virtuális patch kábelek, és nincsenek spagetti csomópont-gráfok, amelyekhez villamosmérnöki diploma kell este fél 12-kor egy sötét bárban.</p>
+									<p>A legtöbb plugin host arra kényszerít, hogy minden egyes számhoz nulláról építsd újra az egész univerzumodat, vagy hogy 60 plugint zsúfolj egyetlen óriási fájlba, amíg a laptopod pirítószagú nem lesz. A Fanfare szigorú négyszintű hierarchiát használ, ahol a kedvenc hangszereidet egyszer megépíted, és aztán LEGO kockákhoz hasonlóan összepattintod őket:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>1. szint: Sáv (<code>.orstrip</code>)</h4>
+											<p><strong>A kocka.</strong> Egyetlen csatornasáv legfeljebb 3 egymásra rakott VST3 pluginnal, 10 sávos EQ-val, kompresszorral, sztereó/ping-pong/szalag delay-jel, sávonkénti IEM szinttel, hang splittel és MIDI CC hozzárendelésekkel (mint a B3 drawbarjaid).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>2. szint: Dal (<code>.json</code>)</h4>
+											<p><strong>Az elrendezés.</strong> Egy teljes 24 sávos keverőrack, egy adott számhoz összeállítva, plusz Master FOH/IEM effektek és dal-specifikus akkordtáblázatok.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>3. szint: Jelenet</h4>
+											<p><strong>A pillanatkép.</strong> Azonnali, nulla késleltetésű pillanatképek <em>egy Dalon belül</em>, amelyek a sávnémításokat, fader szinteket, hangterjedelmeket és arpeggiatorokat váltják a versszak, refrén és szóló között.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>4. szint: Műsorlista (<code>.orset</code>)</h4>
+											<p><strong>Az előadás.</strong> A dalaik rendezett listája a mai esti koncertre, a következő dal automatikus háttérben történő előbetöltésével, miközben az aktuálisat játszod.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Miért építs először kockákat?</strong> Tegyük fel, hogy kedd délutánt azzal töltöd, hogy bekonfigurálod a végső Hammond B3 + Leslie sávot, mind a kilenc drawbarral a kontroller csúszkáihoz rendelve, expressziós pedállal a CC 11-en, és egy magasvágó szűrővel, hogy ne lépj a basszusgitáros frekvenciáira. Mentsd el ezt a sávot egyszer <code>Dirty B3.orstrip</code> néven.<br /><br />
+										Mostantól, amikor a zenekarod péntek délután három új klasszikus rock számmal bővül, egyetlen gombot sem kell újra hozzárendelned. Megnyitod a <strong>DAL ÉPÍTÉSE</strong> menüt, bepipálod a <code>Dirty B3</code> melletti négyzetet, bepipálod a <code>70s Rhodes</code>-t, bepipálod az <code>Oberheim Brass</code>-t, beírod a dal címét, és rányomsz a <strong>DAL ÉPÍTÉSE &amp; BETÖLTÉSE</strong> gombra. Tizenkét másodperc alatt koncertkész vagy.
+									</blockquote>
+								</div>

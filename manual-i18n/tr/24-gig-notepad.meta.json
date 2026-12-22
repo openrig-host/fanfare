@@ -1,0 +1,13 @@
+{
+  "chunk": "24-gig-notepad.html",
+  "id": "gig-notepad",
+  "lang": "tr",
+  "source_sha256": "2b073dce5a3c18122f9de71feb3e5533476b99bbbdcf63b6b5fb3ae1c544494e",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:40:51Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

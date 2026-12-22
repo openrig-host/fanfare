@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Şerit Başına Kaynak &amp; DSP Inspector</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Üst telemetri çubuğundaki <strong><code>CPU: %</code></strong> veya <strong><code>RAM: MB</code></strong> göstergesine herhangi bir anda tıklayarak <strong>Fanfare Resource &amp; DSP Inspector</strong> uygulamasını açın. Üst boyunca dört canlı bellek/CPU özet kartı (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> ve <em>Free System RAM</em>) ve her şeridin ile Aux Return'ün tam olarak ne kadar gerçek zamanlı DSP CPU yüzdesi tükettiğini gösteren canlı bir şerit başına tablo görüntüler.</p>
+									<p>Sizi alarma geçirmeden önce bilinmesi gereken bir tuhaflık: <em>Total Real-Time DSP Load</em>, her şeridin bireysel yükünün toplamıdır ve şeritler paralel işlendiği için meşru olarak %100'ü aşabilir. Başlıktaki <code>CPU</code> göstergesi, kesilmeleri gerçekten öngören sayıdır.</p>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Downbeat'ten Önce Suçlu Eklentiyi Bulmak:</strong> CPU metreniz aniden %65'e fırlar ve sekiz şerit yüklüdür. Hangi eklentinin işlemcinizi canlı canlı yediğini tahmin etmek yerine üst çubuktaki <code>CPU:</code> düğmesine tıklayın. 2. Şeridin (Rhodes) %1.8 CPU, 3. Şeridin (B3) %3.2 CPU kullandığını ve 6. Şeritte "Ultra 16x Oversampling" açık olan bir butik sintetizörün tek başına %48 CPU yediğini hemen görürsünüz. 6. Şeridi sessize alın veya oversampling değerini 2x yapın; CPU'nuz hemen %10'a geri düşer.
+									</blockquote>
+								</div>

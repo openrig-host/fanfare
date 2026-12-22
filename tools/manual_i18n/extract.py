@@ -26,25 +26,10 @@ from common import (
 IMG_TAG_RE = re.compile(r"<img\b([^>]*?)/?>", flags=re.IGNORECASE | re.DOTALL)
 ALT_ATTR_RE = re.compile(r'\balt="([^"]*)"', flags=re.IGNORECASE)
 VERIFY_COMMENT_RE = re.compile(r"\s*<!--\s*VERIFY\([^)]*\):.*?-->\s*", flags=re.DOTALL)
-
-LANG_SWITCHER_CSS = """
-			#lang-switcher {
-				display: block;
-				width: 100%;
-				margin-top: 0.55em;
-				padding: 0.4em 0.6em;
-				background: var(--bg);
-				border: solid 1px var(--border);
-				border-radius: 4px;
-				color: var(--text);
-				font-size: 0.85em;
-				cursor: pointer;
-			}
-			#lang-switcher:focus {
-				outline: none;
-				border-color: var(--accent);
-			}
-"""
+IMG_CAPTION_RE = re.compile(
+    r'(\[\[IMG_\d+\]\])\s*<span\s+class="img-caption">(.*?)</span>',
+    flags=re.DOTALL,
+)
 
 
 def _extract_img_placeholders(
@@ -72,6 +57,21 @@ def _extract_img_placeholders(
     return IMG_TAG_RE.sub(repl, section_html)
 
 
+def _extract_img_captions(section_html: str, img_captions: Dict[str, str]) -> str:
+    """Move <span class="img-caption"> text into chrome img_captions, keyed by image token.
+
+    Captions live in the chrome (like img_alts) so they are translatable per language
+    and editing a caption never changes a section chunk's sha256.
+    """
+
+    def repl(match: re.Match) -> str:
+        token = match.group(1)
+        img_captions[token] = html.unescape(match.group(2)).strip()
+        return token
+
+    return IMG_CAPTION_RE.sub(repl, section_html)
+
+
 def _word_count(text: str) -> int:
     plain = re.sub(r"<[^>]+>", " ", text)
     plain = re.sub(r"\[\[IMG_\d+\]\]", " ", plain)
@@ -95,6 +95,7 @@ def extract_manual(source_path: Path) -> dict:
     chrome: Dict[str, object] = {}
     images: Dict[str, dict] = {}
     img_alts: Dict[str, str] = {}
+    img_captions: Dict[str, str] = {}
     template = raw
 
     # 1. <html lang="en">
@@ -137,9 +138,6 @@ def extract_manual(source_path: Path) -> dict:
     if n != 1:
         raise RuntimeError("Could not locate canonical link in manual.html")
 
-    # Inject language switcher CSS right before </style>
-    template = template.replace("</style>", LANG_SWITCHER_CSS + "\t\t</style>", 1)
-
     # 3. Sidebar header title, subtitle, nav-filter placeholder + language switcher slot
     sub_capture(
         r'<h1\s+id="logo"><a\s+href="#workflow">(.*?)</a></h1>',
@@ -163,9 +161,19 @@ def extract_manual(source_path: Path) -> dict:
         + m_filter.group(1)
         + "{{NAV_FILTER_PLACEHOLDER}}"
         + m_filter.group(3)
-        + "\n\t\t\t\t\t{{LANG_SWITCHER}}"
         + template[m_filter.end() :]
     )
+    # Replace the hand-written language switcher with the build-time slot so the
+    # generated template contains exactly one switcher (build.py renders it dynamically).
+    template, n = re.subn(
+        r'<label\s+class="lang-row".*?</label>',
+        "{{LANG_SWITCHER}}",
+        template,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if n != 1:
+        raise RuntimeError("Could not locate the hand-written .lang-row switcher in manual.html")
 
     # 4. Sidebar <nav id="nav"><ul> ... </ul></nav>
     m_nav = re.search(r'(<nav\s+id="nav">\s*<ul>)(.*?)(</ul>\s*</nav>)', template, flags=re.DOTALL)
@@ -245,6 +253,8 @@ def extract_manual(source_path: Path) -> dict:
         inner = VERIFY_COMMENT_RE.sub("\n", inner)
         # Replace <img> tags with [[IMG_N]]
         inner = _extract_img_placeholders(inner, images, img_alts)
+        # Move caption spans into chrome img_captions (keeps section sha stable)
+        inner = _extract_img_captions(inner, img_captions)
         inner_clean = _dedent_section(inner)
 
         filename = f"{sec_index:02d}-{sec_id}.html"
@@ -275,8 +285,9 @@ def extract_manual(source_path: Path) -> dict:
     chrome["footer_html"] = m_foot.group(2).strip()
     template = template[: m_foot.start(2)] + "{{FOOTER_HTML}}" + template[m_foot.end(2) :]
 
-    # Attach image alts to chrome so alt text is translatable alongside UI chrome
+    # Attach image alts and captions to chrome so they are translatable alongside UI chrome
     chrome["img_alts"] = img_alts
+    chrome["img_captions"] = img_captions
 
     # Write 00-chrome.json and prepend to chunks
     chrome_path = EN_DIR / "00-chrome.json"

@@ -1669,6 +1669,8 @@ void MainComponent::showFirstRunLanguagePicker() {
 }
 
 void MainComponent::refreshLocalizedUi() {
+  nextUpLabel.getProperties().remove("_i18nOrigText");
+  preloadStatusLabel.getProperties().remove("_i18nOrigText");
   refreshComponentTreeI18n(*this);
   for (int i = 0; i < juce::TopLevelWindow::getNumTopLevelWindows(); ++i) {
     if (auto* w = juce::TopLevelWindow::getTopLevelWindow(i))
@@ -1684,12 +1686,17 @@ void MainComponent::refreshLocalizedUi() {
       setupNameLabel.getProperties().contains("_i18nOrigText")) {
     setupNameLabel.setText(TR("No song loaded"), juce::dontSendNotification);
   }
+  updatePreloadStatus();
+  nextUpLabel.getProperties().remove("_i18nOrigText");
+  preloadStatusLabel.getProperties().remove("_i18nOrigText");
   for (auto* r : rackSlotComponents) {
     if (r != nullptr)
       r->repaint();
   }
   menuItemsChanged();
   langSwitchBtn.repaint();
+  if (configOverlay != nullptr)
+    configOverlay->refreshDynamicText();
   resized();
   repaint();
 }

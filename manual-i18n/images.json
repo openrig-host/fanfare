@@ -1,15 +1,15 @@
 {
   "[[IMG_1]]": {
     "attrs_no_alt": "src=\"fanfare_v1_82_console.jpg\"",
-    "en_alt": "Fanfare v1.82 Studio Live Console"
+    "en_alt": "Fanfare Studio Live Console"
   },
   "[[IMG_2]]": {
     "attrs_no_alt": "src=\"plugin_manager_v1_82.png\"",
-    "en_alt": "Fanfare v1.82 Plugin Manager - custom VST3 and LV2 scan folders, search, and enable/disable toggles"
+    "en_alt": "Fanfare Plugin Manager - custom VST3 and LV2 scan folders, search, and enable/disable toggles"
   },
   "[[IMG_3]]": {
     "attrs_no_alt": "src=\"fanfare_v1_82_console.jpg\"",
-    "en_alt": "Fanfare v1.82 Main Console with readable narrow strips, E buttons, VU meters, and FOH WAV Recorder"
+    "en_alt": "Fanfare Main Console with readable narrow strips, E buttons, VU meters, and FOH WAV Recorder"
   },
   "[[IMG_4]]": {
     "attrs_no_alt": "src=\"vu_meters_detail.png\"",
@@ -41,11 +41,11 @@
   },
   "[[IMG_11]]": {
     "attrs_no_alt": "src=\"bleep_216_synth.jpg\"",
-    "en_alt": "BLEEP-216 16-voice polyphonic analog and wavetable synthesizer with 96 presets"
+    "en_alt": "Hairspray (BLEEP-216) 16-voice polyphonic analog and wavetable synthesizer with 96 presets"
   },
   "[[IMG_12]]": {
     "attrs_no_alt": "src=\"coplandx_fm_synth.jpg\"",
-    "en_alt": "CoplanDX 16-voice FM synthesizer with 5 hardware modes, 558 vintage presets, and algorithm routing"
+    "en_alt": "Poloshirt FM (CoplanDX) 32-voice FM synthesizer with 5 hardware modes, 558 vintage presets, and algorithm routing"
   },
   "[[IMG_13]]": {
     "attrs_no_alt": "src=\"hotelbar_ep.jpg\"",
@@ -56,7 +56,7 @@
     "en_alt": "Break Music Dual-Deck DJ Player"
   },
   "[[IMG_15]]": {
-    "attrs_no_alt": "src=\"snapshots_rail.png\" width=\"406\" height=\"514\"",
+    "attrs_no_alt": "src=\"snapshots_rail.png\"",
     "en_alt": "Far-right Snapshots Rail beside Master FOH/IEM meters, IEM Click Track, and Panic"
   },
   "[[IMG_16]]": {

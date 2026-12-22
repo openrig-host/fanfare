@@ -258,6 +258,19 @@ public:
         return tr(enFallbackUtf8);
     }
 
+    // Exact byId lookup with English fallback. Never consults the byEn map, so
+    // web HUD strings served over /api/i18n stay consistent with their own
+    // catalog entries instead of picking up unrelated desktop translations of
+    // the same English word.
+    juce::String trIdExact(const char* id, const char* enFallbackUtf8) const {
+        if (activeLang != "en" && id && *id && !byId.empty()) {
+            auto it = byId.find(id);
+            if (it != byId.end() && it->second.isNotEmpty())
+                return it->second;
+        }
+        return enFallbackUtf8 ? juce::String::fromUTF8(enFallbackUtf8) : juce::String();
+    }
+
     // Optional external override directory for tests or custom installations
     void setSearchDirectoryOverride(const juce::File& dir) {
         searchDirOverride = dir;

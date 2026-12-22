@@ -4,6 +4,7 @@
 #include "MainComponent.h"
 #include "ManualScreenshotTour.h"
 #include "OutOfProcessPluginScanner.h"
+#include "QA/QaCommandLine.h"
 #include "RigLibrary.h"
 #include "Version.h"
 #include <JuceHeader.h>
@@ -39,7 +40,8 @@ public:
   bool moreThanOneInstanceAllowed() override {
     const auto cmd = getCommandLineParameters();
     return Fanfare::OutOfProcessPluginScanner::isWorkerCommandLine(cmd) ||
-           Fanfare::ManualScreenshotTour::isScreenshotCommandLine(cmd);
+           Fanfare::ManualScreenshotTour::isScreenshotCommandLine(cmd) ||
+           Fanfare::QA::isQaCommandLine(cmd);
   }
 
   void initialise(const juce::String &commandLine) override {
@@ -100,6 +102,22 @@ public:
           juce::MessageManager::callAsync([safeMc, screenshotOpts] {
             if (safeMc != nullptr)
               safeMc->runManualScreenshotTour(screenshotOpts);
+          });
+        }
+      }
+      appInitialised = true;
+      return;
+    }
+
+    const auto qaOpts = Fanfare::QA::parseQaCommandLine(commandLine);
+    if (qaOpts.enabled) {
+      mainWindow.reset(new MainWindow(getApplicationName() + " v" + getApplicationVersion()));
+      if (mainWindow != nullptr) {
+        if (auto *mc = dynamic_cast<MainComponent *>(mainWindow->getContentComponent())) {
+          juce::Component::SafePointer<MainComponent> safeMc(mc);
+          juce::MessageManager::callAsync([safeMc, qaOpts] {
+            if (safeMc != nullptr)
+              safeMc->runQASuite(qaOpts.reportFile);
           });
         }
       }

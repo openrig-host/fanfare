@@ -1,0 +1,258 @@
+{
+  "meta_title": "Fanfare: Посібник з виживання на сцені (хост Windows & macOS VST3 / VST2 / CLAP / LV2 / AU)",
+  "meta_description": "Посібник користувача Fanfare та гід з виживання на сцені для Windows & macOS. Тепер 22 мови інтерфейсу (з 16 локалізованими посібниками) та Stage Genie. Вбудований браузер Fanfare Sounds, робоча станція Quadra на 4 партії, Hairspray Analog/Wavetable, Poloshirt FM, орган Doo-B B3 + подвійний Leslie, HotelBar EP, 10-смуговий RTA POST EQ, апаратне аліасування Stage Setups і захист USB hotplug від бас-гітаристів.",
+  "og_title": "Fanfare: Посібник з виживання на сцені (хост Windows & macOS VST3 / VST2 / CLAP / LV2 / AU)",
+  "og_description": "Посібник користувача Fanfare та гід з виживання на сцені 22 мовами інтерфейсу (16 локалізованих посібників), що охоплює Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, орган Doo-B B3, HotelBar EP, Rig Doctor і налаштування двигуна.",
+  "header_title": "Fanfare",
+  "header_subtitle": "Посібник з виживання на сцені для Windows & macOS",
+  "nav_filter_placeholder": "Фільтр тем (напр. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Робочий процес з блоків"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Швидкий старт: шум за десять хвилин"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Аварійний чек-лист «немає звуку»"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Головний пульт і PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB Hotplug"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Канали, FOH і підрізка IEM"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. DSP каналу, LushReverb і IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Педалборд FX на 12 педалей"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Акордеон Musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Діапазон нот і спліти"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC та регістри B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Транспозиція, Arp і акорди/гармонія"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Семплер на 8 падів"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM і ріг 1984"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Орган Fanfare B3"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Електропіано HotelBar"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Робоча станція Quadra"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ-кабіна (DJ-канал Break)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. Конструктор пісень"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Сцени (знімки)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Черга сцени та попереднє завантаження"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Сет-листи та бібліотека"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Нотатки гігу та акорди"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Планшетний HUD і хотспот"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Налаштування та маршрутизація"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Сценічні схеми та апаратні аліаси"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Налаштування двигуна та CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Інспектор ресурсів"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (ремонт схеми)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Відгуки та власна збірка"
+    }
+  ],
+  "hero": {
+    "title": "Посібник із виживання на сцені",
+    "intro_html": "Усе, що вміє Fanfare - від підключення до останнього бісу. Доступно 22 мовами інтерфейсу з перекладеними посібниками та <a href=\"help.html\">Stage Genie</a>. Якщо зараз немає звуку, переходьте одразу до <a href=\"#no-sound\">аварійного чек-листа</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Почніть тут",
+        "desc_html": "Базові блоки, перший звук за десять хвилин і аварійний чек-лист."
+      },
+      {
+        "href": "main-mixer",
+        "title": "Консоль",
+        "desc_html": "Майстер-фейдери, шини FOH та IEM, рекордер WAV/FLAC/MP3, Panic і USB hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Канали та DSP",
+        "desc_html": "Ланцюги на 4 слоти, EQ Curve-Link та <code>RTA POST</code>, педалборд на 12 педалей (NAM), IR, мюзет і спліти."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI та CC",
+        "desc_html": "78 шаблонів CC, регістри B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп та октавер."
+      },
+      {
+        "href": "quadra",
+        "title": "Інструменти й паузи",
+        "desc_html": "Quadra (4 партії), Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, семплер і break DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Збірка та виступ",
+        "desc_html": "Song Builder, Сцени (<code>1&ndash;9</code>), Next-Up, сетлисти, PDF-ноти на планшеті та Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups і пульт",
+        "desc_html": "Логічні ролі MIDI (31 пристрій), знімок ASIO, Tablet Stage HUD та інспектор ресурсів."
+      },
+      {
+        "href": "settings",
+        "title": "Мови та Stage Genie",
+        "desc_html": "22 мови UI на льоту, локалізовані HTML-посібники, теми й допомога Stage Genie."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor і рушій",
+        "desc_html": "Діагностика й ремонт сетапів, гібридне налаштування CPU, термозахист і open source."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Головна Fanfare</a></li><li><a href=\"help.html\">Stage Genie</a></li><li><a href=\"blog/\">Блог розробників</a></li><li>Дизайн: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Жива студійна консоль Fanfare",
+    "[[IMG_2]]": "Менеджер плагінів Fanfare - власні папки сканування VST3 і LV2, пошук і перемикачі ввімкнення/вимкнення",
+    "[[IMG_3]]": "Головна консоль Fanfare з читабельними вузькими каналами, кнопками E, VU-метрами та WAV-рекордером FOH",
+    "[[IMG_4]]": "Подвійні фейдери FOH і IEM та VU-метри",
+    "[[IMG_5]]": "Панель DSP каналу",
+    "[[IMG_6]]": "Редактор-піаніно для вивчення діапазону нот",
+    "[[IMG_7]]": "Менеджер призначень CC",
+    "[[IMG_8]]": "Смуга VST Window Pass All CC з HALion 7 Learn CC",
+    "[[IMG_9]]": "Панель MIDI-ефектів",
+    "[[IMG_10]]": "Семплер на 8 падів і редактор сплайсингу хвиль",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) - 16-голосний поліфонічний аналоговий і хвильовий синтезатор із 96 пресетами",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) - 32-голосний FM-синтезатор із 5 апаратними режимами, 558 вінтажними пресетами та маршрутизацією алгоритмів",
+    "[[IMG_13]]": "Електропіано HotelBar - Room 73 Rhodes і Room 200A Wurlitzer",
+    "[[IMG_14]]": "Двохдековий DJ-програвач Break Music",
+    "[[IMG_15]]": "Крайня права рейка знімків біля головних метрів FOH/IEM, клік-треку IEM і Panic",
+    "[[IMG_16]]": "Планшетний Stage HUD Fanfare, що працює через Stage Wi-Fi SoftAP",
+    "[[IMG_17]]": "Мобільний Touch Mixer Fanfare з подвійними фейдерами FOH і IEM",
+    "[[IMG_18]]": "Активні плагіни VST3 і моніторинг продуктивності"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "Повна сценічна консоль: 24 канали, майстер-секція FOH/IEM і постійна панель сетлиста.",
+    "[[IMG_2]]": "Plugin Manager: сканування тек, пошук і перемикання плагінів без зупинки концерту.",
+    "[[IMG_3]]": "Майстер-секція: фейдери FOH та IEM, VU-метри, Panic і WAV-рекордер.",
+    "[[IMG_4]]": "Подвійні фейдери FOH/IEM із VU-метрами - два показники, за якими ви стежите весь вечір.",
+    "[[IMG_5]]": "Strip DSP: еквалайзер, динаміка та посили реверберації на кожному каналі.",
+    "[[IMG_6]]": "Note Range Learn: налаштуйте діапазон і спліти клавіатури за один прохід.",
+    "[[IMG_7]]": "CC Assignment Manager: 78 шаблонів для кожної педалі, ручки й фейдера.",
+    "[[IMG_8]]": "Pass All CC: пропустіть усі контролери до плагіна для його власного MIDI Learn.",
+    "[[IMG_9]]": "MIDI Effects: транспонування, арпеджіатор і Scale Harmony в одній панелі.",
+    "[[IMG_10]]": "Splice Editor: наріжте семпл і розподіліть фрагменти по 8 педах.",
+    "[[IMG_11]]": "Hairspray: аналогові осцилятори та хвильові таблиці, 96 готових пресетів.",
+    "[[IMG_12]]": "Poloshirt FM: 32-голосний FM із 5 апаратними режимами та 558 вінтажними пресетами.",
+    "[[IMG_13]]": "HotelBar EP: тембри Room 73 Rhodes і Room 200A Wurlitzer.",
+    "[[IMG_14]]": "Break Music: дводековий плеєр для музики в перервах і відбивок.",
+    "[[IMG_15]]": "Snapshots Rail: миттєве викликання міксів mute/solo та маршрутизації одним дотиком.",
+    "[[IMG_16]]": "Tablet Stage HUD: увесь сетлист як на долоні через Stage Wi-Fi.",
+    "[[IMG_17]]": "Touch Mixer: фейдери, м’юти та снепшоти зі смартфона чи планшета.",
+    "[[IMG_18]]": "Resource Inspector: кожен завантажений плагін, його вікно та навантаження на CPU."
+  }
+}

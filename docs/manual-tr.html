@@ -1,0 +1,1336 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="tr">
+	<head>
+		<title>Fanfare: Sahne Hayatta Kalma Kılavuzu (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Windows &amp; macOS için Fanfare Kullanım Kılavuzu &amp; Sahne Hayatta Kalma Rehberi. Artık 22 arayüz dilinde (16 yerelleştirilmiş kılavuzla) ve Stage Genie ile. Dahili Fanfare Sounds tarayıcısı, Quadra 4-Part Workstation, Hairspray Analog/Wavetable, Poloshirt FM, Doo-B B3 Organ + Çift Leslie, HotelBar EP, 10 bantlı RTA POST EQ, Stage Setups donanım takma adları ve basçıya dayanıklı USB hotplug." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare: Sahne Hayatta Kalma Kılavuzu (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)" />
+		<meta property="og:description" content="22 arayüz dilinde (16 yerelleştirilmiş kılavuz) Fanfare kullanım kılavuzu ve sahne hayatta kalma rehberi; Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 Organ, HotelBar EP, Rig Doctor ve motor ayarını kapsar." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(79, 172, 254, 0.10);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">Fanfare</a></h1>
+							<p>Windows &amp; macOS Sahne Hayatta Kalma Kılavuzu</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Konuları filtrele (ör. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html" selected>Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Yapı Taşı İş Akışı</a></li>
+						<li><a href="#quick-start">2. Hızlı Başlangıç: On Dakikada Gürültü</a></li>
+						<li><a href="#no-sound">3. Ses Yok Acil Durum Kontrol Listesi</a></li>
+						<li><a href="#main-mixer">4. Ana Konsol &amp; PANIC</a></li>
+						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
+						<li><a href="#strips">6. Şeritler, FOH &amp; IEM Ayarı</a></li>
+						<li><a href="#channel-strip-dsp">7. Şerit DSP, LushReverb &amp; IR</a></li>
+						<li><a href="#pedalboard">7b. 12 Pedallı FX Pedalboard</a></li>
+						<li><a href="#musette">8. Akordeon Musette</a></li>
+						<li><a href="#note-range">9. Nota Aralığı &amp; Bölmeler</a></li>
+						<li><a href="#cc-assignments">10. CC&#x27;ler &amp; B3 Drawbar&#x27;ları</a></li>
+						<li><a href="#midi-effects">11. Transpoz, Arp &amp; Akor/Harmoni</a></li>
+						<li><a href="#sampler">12. 8 Pad&#x27;li Sampler</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM &amp; 1984 Rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 Organ</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar Elektrik Piyano</a></li>
+						<li><a href="#quadra">12f. Quadra Workstation</a></li>
+						<li><a href="#break-music">13. DJ Kabini (Break DJ Strip)</a></li>
+						<li><a href="#song-builder">14. Şarkı Oluşturucu</a></li>
+						<li><a href="#scenes">15. Sahneler (Anlık Görüntüler)</a></li>
+						<li><a href="#stage-queue">16. Sahne Kuyruğu &amp; Ön Yükleme</a></li>
+						<li><a href="#setlists">17. Çalma Listeleri &amp; Library</a></li>
+						<li><a href="#gig-notepad">18. Gig Notepad &amp; Akorlar</a></li>
+						<li><a href="#web-remote">19. Tablet HUD &amp; Hotspot</a></li>
+						<li><a href="#settings">20. Ayarlar &amp; Yönlendirme</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups &amp; Donanım Takma Adları</a></li>
+						<li><a href="#engine-tuning">21. Motor &amp; CPU Ayarı</a></li>
+						<li><a href="#resource-inspector">22. Kaynak Denetçisi</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (Kurulum Onarımı)</a></li>
+						<li><a href="#community">24. Geri Bildirim &amp; Kendi Kurulumunu Yap</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Sahne Hayatta Kalma Kılavuzu</h1>
+							<p>Fanfare’in yapabildiği her şey - kabloyu takmaktan son bise kadar. 22 arayüz dili, yerelleştirilmiş kılavuzlar ve <a href="help.html">Stage Genie</a> ile. Şu an hiç ses yoksa doğrudan <a href="#no-sound">Ses Yok Acil Kontrol Listesine</a> atlayın.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Buradan Başla <span class="arrow">&rarr;</span></h3><p>Yapı taşları, on dakikada ilk ses ve acil durum kontrol listesi.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>Konsol <span class="arrow">&rarr;</span></h3><p>Ana faderlar, FOH &amp; IEM veriyolları, WAV/FLAC/MP3 kaydedici, Panic ve USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Kanallar &amp; DSP <span class="arrow">&rarr;</span></h3><p>4 yuvalı zincirler, Curve-Link &amp; <code>RTA POST</code> EQ, 12 pedallı FX board (NAM), IR, musette ve split.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 CC şablonu, B3 drawbarları, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp ve oktaver.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Enstrümanlar &amp; Ara <span class="arrow">&rarr;</span></h3><p>Quadra 4-part workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler ve break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Kur &amp; Çal <span class="arrow">&rarr;</span></h3><p>Song Builder, Sahneler (<code>1&ndash;9</code>), Next-Up, Setlistler, tablet PDF notaları ve Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Uzaktan <span class="arrow">&rarr;</span></h3><p>Mantıksal MIDI rolleri (31 cihaz), ASIO yönlendirme, Tablet Stage HUD ve Resource Inspector.</p></a>
+								<a class="manual-card" href="#settings"><h3>Diller &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 arayüz dilinde anlık geçiş, yerelleştirilmiş HTML kılavuzları, temalar ve Stage Genie.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Motor <span class="arrow">&rarr;</span></h3><p>Bozuk kurulumları onar, hibrit CPU ayarı, termal koruma ve açık kaynak.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/tr/fanfare_v1_82_console.jpg" alt="Fanfare Studio Canlı Konsolu" /><span class="img-caption">Tam sahne konsolu: 24 kanal, FOH/IEM ana bölümü ve her zaman görünür setlist çubuğu.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare'e hoş geldiniz. Panik yok.</h2>
+										<p>1. Yapı Taşı İş Akışı: Şeritler &rarr; Şarkılar &rarr; Sahneler &rarr; Çalma Listeleri</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Fanfare Neden Var</span><br />
+										Fanfare aslında tek bir seyirci için yaratıldı: yazarın kendisi. Doğu Kanada folk-rock ve cover gruplarındaki gig'leri etrafında, doğrudan onların üzerine kuruldu. Güvenilir eski gözde Windows VST host'u <strong>Brainspawn Forte</strong>, neredeyse on yıl önce üretimden kalktı ve Apple MainStage çalıştırmak için sırf bir Mac almaya kıyamayacak kadar cimriydi. O da Fanfare'i bu boşluğu doldurmak için yazdı.
+									</blockquote>
+									<p>Eğer soundcheck sırasında hiçbir şey ses çıkarmadığı ve davulcu çoktan saymaya başladığı için bir <code>Yardım</code> düğmesine (ya da <code>Yardım &rarr; Kullanım kılavuzu...</code>) tıkladıysan, bir nefes al. Asıl istediğin bölüm <a href="#no-sound">Ses Yok Acil Durum Kontrol Listesi</a> (Bölüm 3). Fanfare tek bir iş için üretildi: klavye çalanları canlı bir gig boyunca tek bir kesinti, takılı kalmış nota veya tökezleyen bir şarkı geçişi olmadan sahneden sağ çıkarmak. Sanal patch kabloları yok, karanlık bir barda gece 23:30'da elektrik mühendisliği diploması gerektiren spagetti düğüm grafikleri de yok.</p>
+									<p>Çoğu eklenti host'u her parça için tüm evrenini sıfırdan yeniden kurmaya zorlar, ya da dizüstü bilgisayarın tost makinesi gibi kokana kadar 60 eklentiyi tek bir dev dosyaya tıkmaya. Fanfare, en sevdiğin enstrümanları bir kez kurup LEGO tuğlaları gibi birbirine geçireceğin katı dört seviyeli bir hiyerarşi kullanır:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 1: Şerit (<code>.orstrip</code>)</h4>
+											<p><strong>Tuğla.</strong> Üst üste 3 VST3 eklentisi, 10 bantlı EQ, kompresör, stereo/ping-pong/tape delay, şerit başına IEM ayarı, nota bölme ve MIDI CC eşlemeleri (B3 drawbar'ların gibi) içeren tek bir kanal şeridi.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 2: Şarkı (<code>.json</code>)</h4>
+											<p><strong>Düzenleme.</strong> Belirli bir parça için kurulmuş eksiksiz 24 şeritli mikser rafı, artı Master FOH/IEM efektleri ve şarkıya özel akor çizelgeleri.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 3: Sahne</h4>
+											<p><strong>Anlık Görüntü.</strong> Bir Şarkı <em>içinde</em> şerit sessize almalarını, fader seviyelerini, nota aralıklarını ve arpejleri kıta, nakarat ve solo arasında anında, sıfır gecikmeli değiştiren anlık görüntüler.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 4: Çalma Listesi (<code>.orset</code>)</h4>
+											<p><strong>Gösteri.</strong> Bu geceki gig için sıralı Şarkı listen; mevcut şarkıyı çalarken bir sonraki Şarkının otomatik arka plan ön yüklemesiyle birlikte.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Neden Önce Tuğla Kurulur?</strong> Salı öğleden sonranı, dokuz drawbar'ın tamamı kontrolcü sürgülerine eşlenmiş, expression pedal CC 11'de ve basçının frekanslarına basmaman için bir high-pass filtre ile nihai Hammond B3 + Leslie şeridini ayarlayarak geçirdiğini düşün. Bu şeridi bir kez <code>Dirty B3.orstrip</code> olarak kaydet.<br /><br />
+										Şimdi, grubun cuma öğleden sonra üç yeni klasik rock parçası eklediğinde tek bir düğmeyi bile yeniden eşleştirmezsin. <strong>ŞARKI OLUŞTUR</strong>'u açarsın, <code>Dirty B3</code> yanındaki kutuyu işaretlersin, <code>70s Rhodes</code>'i işaretlersin, <code>Oberheim Brass</code>'ı işaretlersin, şarkı adını yazarsın ve <strong>ŞARKI OLUŞTUR &amp; YÜKLE</strong>'ye basarsın. On iki saniyede gig'e hazırsın.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Hızlı Başlangıç: İndirmeden Gürültüye On Dakikada</h3>
+									<p>Bu kılavuzdaki her şey sende çalışan bir rig olduğunu varsayar. Bunu bir kahve demlemek kadar sürede nasıl edineceğini burada anlatıyoruz. Bunu mutfak masasında yap, soundcheck'te değil.</p>
+									<ol>
+										<li><strong>Güç adaptörünü tak.</strong> Evet, önce onu. Pille çalışan dizüstü bilgisayarlar ses saatlerine ve USB hub'lara, herhangi bir ayarlar ekranı ne iddia ederse etsin, anlatılmaz şeyler yapar (Bölüm 21'deki Altın Sahne Kuralı'na bak). macOS'te Fanfare ayrıca açıkken App Nap'i ve ekran uykusunu önlemek için bir sistem güç bildirimi tutar.</li>
+										<li><strong>Fanfare'i başlat ve Ses &amp; MIDI'yi yapılandır.</strong> Başlangıçta <strong>Hoş Geldiniz Ekranı</strong> canlı Ses/MIDI sürücü durumunu, Son Şarkıları ve tek tıklamayla kurulum eylemlerini gösterir (istediğin zaman <code>Yardım &rarr; Hoş geldiniz ekranı...</code> ile yeniden açabilirsin, ya da rig'in ayarlandıktan sonra <em>Başlangıçta göster</em> işaretini kaldır). <strong>macOS notu:</strong> ilk açılışta macOS <strong>Mikrofon yetkisi</strong> isteyebilir (CoreAudio'nın ses arabirimi girişleri / <code>Monitör Girişi</code> için gerekir) - <strong>İzin Ver</strong>'e tıkla, ya da <em>Sistem Ayarları &rarr; Gizlilik ve Güvenlik &rarr; Mikrofon</em> altında <strong>Fanfare</strong>'i etkinleştir ve yeniden başlat. Gatekeeper imzasız bir GitHub derlemesini engellerse, <strong>Sağ tık <code>Fanfare.app</code> &rarr; Aç</strong> (ya da <em>Gizlilik ve Güvenlik &rarr; Yine de Aç</em> kullan). Ardından <code>Rig &rarr; Ses &amp; MIDI ayarları...</code>'i aç (ya da ray'ın sol altındaki Dişli Simgesine tıkla), Windows'ta <strong>ASIO</strong> sürücünü seç (WASAPI'ye tercih et) ya da macOS'te <strong>CoreAudio</strong> arabirimini seç, hoparlörlerinin veya IEM rig'inin gerçekten takılı olduğu çıkış kanallarını etkinleştir, örnekleme hızını diğer donanımınla eşleşecek şekilde ayarla (44.1 veya 48 kHz) ve 256 örneklik bir tamponla başla. Sonra evde, <code>XRUNS</code>'a bir göz atarak düşürürsün. Soundcheck'te ilk kez 64 örnek peşinde koşmak, gitaristin yeni pedalboarduyla tanışmana neden olur.</li>
+										<li><strong>MIDI klavyeni etkinleştir</strong> aynı pencerede, sonra gerçekten kullandığın giriş kanallarını işaretle. Bazı kontrolcüler çöp veri döndüren ekstra giriş kanalları sunar ve çöp veri hayalet sustain pedallarının oluşma biçimidir.</li>
+										<li><strong>Eklentilerini yönet &amp; tara (VST3, VST2, CLAP, LV2 &amp; AU)</strong> <code>Rig &rarr; Eklenti Yöneticisi...</code> veya <code>Rig &rarr; Eklentileri tara</code> ile. <strong>Eklenti Yöneticisi</strong>'nde sistem varsayılanlarının yanında özel tarama klasörleri ekleyebilir, ada/üreticiye/yola göre arayabilir, dağınıklığın canlı seçicinden uzak kalması için tek tek eklentileri etkinleştirip devre dışı bırakabilir ve istediğin zaman yeni bir arka plan taraması başlatabilirsin. Fanfare Windows &amp; macOS'te <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> ve <strong>LV2</strong> eklentilerini barındırır (macOS'te ayrıca <strong>AudioUnit / AU</strong>) ve şarkıları makineler arasında taşırken Windows VST3 yollarını kurulu macOS karşılıklarına otomatik olarak yeniden eşler. Eklenti taraması bir bekçi zaman aşımıyla <strong>işlem dışı</strong> çalışır ve yükleme sırasında çöken herhangi bir eklenti otomatik olarak <strong>KARANTİNA</strong>'ya alınır ve bir sonraki açılışta devre dışı bırakılır, böylece rig'in her zaman güvenli başlar.</li>
+										<li><strong>İlk şeridini kur.</strong> Daraltılmış herhangi bir şeritte <code>+</code>'ya tıklayarak aç, sonra <strong>Aranabilir Eklenti Seçici</strong>'yi açmak için 4 katman yuvasından herhangi birine tıkla - anında filtrelemek için yaz, <code>Tümü</code>, <code>Dahili</code> (<strong>Doo-B Organ</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedalboard</strong>) ve <code>VST3 / LV2</code> arasında geçiş yap, <strong>Üretici</strong>'ye göre filtrele, bir eklenti dosyasını doğrudan yüklemek için <code>Browse .vst3...</code>'e tıkla, ya da temiz şekilde kaldırmak için <strong>Slotu Kaldır / Temizle</strong>'ye tıkla (veya herhangi bir katmana sağ tık &rarr; <em>Katmanı Kaldır / Temizle</em>). 4 dahili sentezleyicinin tümü ayrıca bir başlık <code>_</code> <strong>Simge Durumuna Küçült</strong> düğmesi (kompakt bir alt çubuğa yerleşir) ve mikseri gözlemlemeye devam edebilmen için <code>100% / 82% / 65%</code> <strong>Opaklık</strong> anahtarı içerir.</li>
+										<li><strong>Şeridin altındaki <code>CC</code> ve <code>DYN</code> yanındaki <code>...</code> düğmesine tıkla</strong> (veya şeride sağ tıkla) ve <code>My Piano.orstrip</code> olarak saklamak için <strong><code>Şerit önayarı kaydet...</code></strong>'i seç. Şerit önayarları klasörüne iner (Windows'ta <code>%APPDATA%\Fanfare\strips</code>, macOS'te <code>~/Library/Fanfare/strips</code>) ve o andan itibaren Şarkı Oluşturucu'nun herhangi bir şarkıya geçirebileceği bir LEGO tuğlasıdır, sonsuza dek.</li>
+										<li><strong>Beğendiğin bir piyano, bir organ ve bir pad olana kadar tekrarla.</strong> Sonra <code>Dosya &rarr; Şeritlerden şarkı oluştur...</code>'i aç (veya <code>Kuyruk</code> kenar çubuğunda <code>Şarkı Oluştur</code>'a tıkla), kutularını işaretle, bir şarkı adı yaz ve <code>ŞARKI OLUŞTUR &amp; YÜKLE</code>'ye bas. Tebrikler: artık tek klavyeyle iki klavye çalan bir müzisyensin.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/tr/plugin_manager_v1_82.png" alt="Fanfare Eklenti Yöneticisi - özel VST3 ve LV2 tarama klasörleri, arama ve etkinleştir/devre dışı bırak düğmeleri" /><span class="img-caption">Plugin Manager: gösteriyi bölmeden klasör tarayın, arayın ve eklentileri açıp kapatın.</span></span>
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Mutfak Masası Kuralı:</strong> Evde şerit kurup kaydetmek için harcanan her dakika, bir davulcunun önünde bunu yapmaya harcanmayan bir dakikadır. Salı günü mutfak masasında on dakikalık rig kurma, sana cuma soundcheck'inde on iki saniyelik bir şarkı kurma kazandırır ve o da sana iyi sandalyeyi kazandırır.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. Ses Yok Acil Durum Kontrol Listesi</h3>
+									<p>Hiçbir şey gelmiyor ve davulcu sayıyor. Listeyi yukarıdan aşağıya işle; her maddenin suçlu çıkma sıklığına göre sıralanmıştır ve bir numara utandırıcı derecede yaygındır.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Kontrol</th>
+													<th>Çözüm</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Şerit sessizde mi?</strong></td>
+													<td>Şarkılar her şerit güvenli şekilde sessizde yüklenir (böylece yükleme anında hiçbir şey patlamaz) ve bir Sahne değişikliği o zamandan beri sessize almış olabilir. Sessizi kaldır ve geç.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Fader'lar yukarıda mı?</strong></td>
+													<td>Ev için altın <code>FOH</code> fader'ı, kulakların için camgöbeği <code>IEM</code> fader'ı. Ayrıca şeridin altındaki yönlendirme açılır menüsünü oku: <code>Direct: Out 3+4</code> yazıyorsa ama hoparlörlerin 1+2 çıkışlarındaysa, piyanon boş bir odaya çalıyor demektir.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI kanal uyuşmazlığı.</strong></td>
+													<td>Klavyen bir kanaldan iletir; şerit başka bir kanalı dinler. Şeridin <code>CC</code> penceresini aç ve test olarak <code>MIDI Ch</code>'i <code>Omni</code>'ye ayarla. Ses geldi mi? Kanalmış; sonra düzgün şekilde ayarla.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Nota Aralığı daralmış.</strong></td>
+													<td>Şeritteki aralık düğmesine tıkla. Vurgulanan bölge klavyenin küçük bir dilimiyse, tam aralık için <code>SIFIRLA</code>'ya bas.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Yanlış ses aygıtı veya kanallar.</strong></td>
+													<td>Dişli Simgesinden <code>AUDIO SETTINGS</code>'i aç: doğru ASIO sürücüsü seçili ve hoparlörlerinin bağlı olduğu çıkış kanalları gerçekten etkin.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Eklenti yüklenmedi (veya bir Şarkı takıldı).</strong></td>
+													<td>Şeridin yuvalarına bak: boş bir yuva eklentinin başarısız olduğu veya eksik olduğu anlamına gelir. <code>EKLENTİLERİ TARA</code>'yı çalıştır ve yeniden yükle - veya bozuk bir patch'i ya da takılmış bir eklentiyi izole edip onarmak için uyarı banner'ındaki <code>RIG DOCTOR...</code>'a tıkla (ya da <code>Araçlar &rarr; Rig doctor...</code>, <a href="#rig-doctor">Bölüm 23</a>).</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Yine de <code>PANIC</code>'e bas.</strong></td>
+													<td>Takılı notalar, takılı sustain, sıkışmış kontrolcüler: <code>PANIC</code>'e (veya <code>P</code>'ye) bir basış tüm 16 kanalı süpürür ve sana temiz bir sayfa verir.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Gece 23:30 Sürümü</span><br />
+										<strong>Sessiz. Fader'lar. Kanal. Aralık. Aygıt. Yuva. Panik.</strong> Yedi kontrol, otuz saniye ve neredeyse her zaman ilk üçünden biridir. Yedisi de temiz çıkarsa, PA hoparlörlerinin açık olup olmadığına bak. Senden daha iyi çalanların başına geldi.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Ana Konsol, Menü Çubuğu &amp; Studio Kabuğu</h3>
+									<span class="image fit"><img src="screenshots/tr/fanfare_v1_82_console.jpg" alt="Okunabilir dar şeritler, E düğmeleri, VU metreler ve FOH WAV Recorder ile Fanfare Ana Konsolu" /><span class="img-caption">Ana bölüm: FOH ve IEM faderları, VU metreler, Panic ve WAV kaydedici.</span></span>
+									<p>Fanfare'in Studio çalışma alanı, 24 şeritli mikser konsolunu şu unsurlarla çerçeveler: ince bir üst <strong>Menü &amp; Şarkı Çubuğu</strong> (yalnızca IEM <strong><code>Tık</code></strong> metronom/sayım açılır penceresi dahil), rafın hemen üzerinde kalıcı otomatik ön yüklemeli bir <strong>Üst Çalma Listesi Çubuğu</strong>, daraltılabilir sol <strong>Dikey Ribbon</strong>, sağ en tarafta sabit bir <strong>Anlık Görüntüler Rayı</strong> ve alt boyunca tek tıklamayla <strong><code>Sesi Sıfırla</code></strong> düğmesi içeren canlı bir <strong>Telemetri Altbilgisi</strong>:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Kontrol</th>
+													<th>Ne Yapar</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Üst Menü Çubuğu (<code>Dosya</code> &middot; <code>Görünüm</code> &middot; <code>Rig</code> &middot; <code>Araçlar</code> &middot; <code>Yardım</code>)</strong></td>
+													<td>Şarkı &amp; Kuyruk yönetimine anında erişim sağlar (<code>Dosya &rarr; Şeritlerden şarkı oluştur...</code>, <code>Şarkıyı teşhis et ve onar (Rig Doctor)...</code>), <strong><code>Görünüm &rarr; Tema</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), Şerit Genişliği &amp; Stage Compact anahtarları, <strong><code>Rig &rarr; Stage Setups...</code></strong> / <strong><code>Sahne kurulumuna geç</code></strong> / <strong><code>Ses &amp; MIDI ayarları...</code></strong> / <strong><code>Kontrolör profili...</code></strong> / <strong><code>Motor &amp; CPU ayarı...</code></strong>, <code>Araçlar</code> (<strong><code>Rig doctor...</code></strong>, Gig Notepad, Kaynak Denetçisi, Tablet Remote, MIDI Monitörü ve <code>Ayarlar...</code>), ve <code>Yardım</code> (<code>F1</code> Kullanım Kılavuzu, <strong><code>Stage Genie...</code></strong>, Hoş Geldiniz Ekranı, Hızlı Başlangıç).</td>
+												</tr>
+												<tr>
+													<td><strong>Üst Çubuk Dil Düğmesi &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>Üst çubuktaki kompakt <strong>Dil</strong> düğmesine tıklayarak tüm Fanfare arayüzünü İngilizce ve <strong>22 yerleşik dil</strong> arasında yeniden başlatma gerektirmeden anında değiştir (ilk açılışta da sunulur). Beş yerleşik enstrümandaki (Quadra, Doo-B B3, HotelBar EP, Hairspray ve Poloshirt FM) özenle seçilmiş patch'leri tek bir kategorize görünümden dinlemek için birleşik <strong>Fanfare Sounds</strong> tarayıcısını kullan; boş yuva güvenliği sayesinde mevcut VST şeritlerinin üzerine asla yazılmaz.</td>
+												</tr>
+												<tr>
+													<td><strong>Ortalanmış <code>&lt; Şarkı Adı &gt;</code> Hapı, <code>Next-Up</code> Kapsülü &amp; Sahne Saati</strong></td>
+													<td>Etkin Şarkıyı önceki/sonraki çalma listesi adım oklarıyla (<code>&lt;</code> / <code>&gt;</code>) ön ve merkezde gösterir; arka plan çalma listesi kurulum ilerlemesini yansıtan ve bir sonraki şarkıyı tek tıklamayla ateşleyen tıklanabilir bir <strong><code>Next-Up</code></strong> ön yükleme kapsülüyle eşleşir, ayrıca sokağa çıkma yasağını asla geçirmemen için <code>PANIC</code>'in hemen yanında canlı bir sahne saati bulunur. <code>Görünüm &rarr; Bu şarkı için temiz başlangıç</code> işaretliyken, bu Şarkının yüklenmesi şarkılar arasında eşleşen eklenti örneklerini yeniden kullanmak yerine önce tüm önceki eklentileri kaldırır.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Şerit genişliği</code> (<code>Görünüm</code> Menüsü)</strong></td>
+													<td><code>Stage compact</code> yüklemede varsayılan olarak <strong>KAPALI</strong>'dır, böylece 24 şeridin tümü görünür kalır (<code>Aux 1 Dönüş</code> ve <code>Aux 2 Dönüş</code> ise sağda düzenli şekilde daraltılmış 28px sütunlar olarak başlar; daraltılmış herhangi bir şeritte <code>+</code>'ya tıklayarak aç). <code>Görünüm &rarr; Stage compact</code>'i <strong>AÇIK</strong> konuma getirdiğinde, sessiz şeritler 28px sekmelere katlanır ve kullanılmayan tüm boş şeritler son aktif şeridinin hemen yanındaki tek bir <strong><code>+ EKLE</code></strong> karoya dönüşür. Bir <code>Görünüm &rarr; Şerit genişliği</code> önayarı seç (veya geniş rig'lerde sorunsuz gezinmek için şerit başlıkları üzerinde fare tekerleğini çevir / herhangi bir yerde <code>Shift</code> + fare tekerleği basılı tut).</td>
+												</tr>
+												<tr>
+													<td><strong>Sol Dikey Ribbon (Araç Rayı)</strong></td>
+													<td>Sol kenar boyunca ince bir simge rayı: en üstteki beş simge kenar çubuğu çekmecesini <strong><code>Şarkılar</code></strong> (ve <code>Sets</code>), <strong><code>Şeritler</code></strong>, <strong><code>Çalma Listesi</code></strong>, <strong><code>Kuyruk</code></strong> ve <strong><code>MIDI Monitörü</code></strong> arasında değiştirir (çekmeceyi daraltmak için aktif simgeye tekrar tıkla). Ayırıcının altında <strong>Gig Notepad</strong>, <strong>Kaynak Denetçisi</strong> ve <strong>Tablet Remote</strong> için tek tıklamayla başlatıcılar bulunur; altta <strong>Hızlı Başlangıç (<code>?</code>)</strong> ve <strong>Ayarlar (Dişli)</strong> sabitlenmiştir.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Çalma Listendeki bir sonraki Şarkıya geçer (bir metin kutusuna yazarken yok sayılır).</td>
+												</tr>
+												<tr>
+													<td><strong>Alt Telemetri Altbilgisi (<code>AUDIO</code> &middot; <code>Sesi Sıfırla</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Alt kenar boyunca canlı etkileşimli tek aralıklı durum çubuğu. Etkin ses sürücünü, örnekleme hızını ve tampon boyutunu gösterir (tıklamak Ses &amp; MIDI Ayarları'nı açar), ardından gig ortasında bir USB arabirimi MIDI akmaya devam ederken ses çıkışını sessizce düşürürse ASIO sürücüsünü temiz şekilde kapatıp yeniden açan (80&nbsp;ms USB uç nokta yerleşmesiyle ~1s) tek tıklamalık bir <strong><code>Sesi Sıfırla</code></strong> düğmesi gelir. <code>CPU</code> gerçek zamanlı ses geriçağırım bütçesidir (%70 üzerinde kehribar, %90 üzerinde kırmızı renk alır): canlı ve oturum zirvesi CPU paket sıcaklığını (&deg;C cinsinden) görmek için <code>CPU</code>'nun üzerine gel, ya da Şerit Başına Kaynak Denetçisi'ni açmak için <code>CPU</code> / <code>RAM</code>'e tıkla. <code>LAT</code> renk eşikli gidiş-dönüş ses gecikmesini gösterir (ya da USB kablon çekildiyse <code>RECONNECT...</code>). <code>XRUNS</code> <code>gap/stall</code> değerini okur: sayacı sıfırlamak ve zaman damgalı hata günlüğünü açmak için istediğin zaman <code>XRUNS</code>'a tıkla.</td>
+												</tr>
+												<tr>
+													<td><strong>Termal &amp; Kısma Koruma Rozeti</strong></td>
+													<td>Dizüstü bilgisayarın sağlıklıyken tamamen gizli kalır. Sıcak sahne ışıkları, tıkalı alt havalandırma delikleri veya düşük watt'lı bir USB-C güç adaptörü Windows'un veya anakart belleniminin CPU saat hızlarını temel frekansın altına kısmasına (veya PROCHOT termal kısmasını tetiklemesine) neden olursa, alt telemetri altbilgisinde <code>XRUNS</code>'un yanında (ve Tablet Stage HUD'de) kehribar/kırmızı bir uyarı rozeti belirir. Canlı etkin MHz'i, paket sıcaklığını, tam kısma nedenini ve hızlı bir Sahne Soğutma Kontrol Listesi'ni görmek için tıkla.</td>
+												</tr>
+												<tr>
+													<td><strong>Milestone Sürüm Kontrolü (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>En düşük öncelikli bir arka plan iş parçacığında başlangıçta bir kez çalışır (ASIO başlatmasının hiç rekabeti olmaması için 2 saniyelik bir yerleşmeden sonra, çevrimdışıyken veya sahne hotspot Wi-Fi'sindeyken sessizce başarısız olan katı bir 3 saniyelik zaman aşımıyla). Asla açılır pencere göstermez ve küçük nokta yamalarını bilinçli olarak yok sayar; yalnızca GitHub'da yeni bir büyük veya küçük milestone sürümü yayınlandığında üst sahne saatinin yanında sessiz bir <code>UPDATE vX.Y</code> hapı (artı <code>Yardım &rarr; Yeni sürümü al...</code>) gösterir.</td>
+												</tr>
+												<tr>
+													<td><strong><code>PANIC</code> (Sağ Üst Kırmızı Düğme veya <code>P</code> tuşu)</strong></td>
+													<td>Sahne Acil Durum Düğmesi. Harici MIDI-OUT donanım sentezleyicileri dahil tüm 16 MIDI kanalında MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers) ve CC 64 (sustain pedal bırakma) gönderir ve her ses tamponunu boşaltır. Sustain bırakma bahsetmeye değer: jakından yarı çıkmış bir pedal kablosu, canlı klavye işlerinde "bu nota HÂLÂ neden çalıyor" sorusunun en yaygın nedenidir.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Balad'daki Takılı Kalmış Yüksek C:</strong> İğne düşse duyulacak bir balad çalıyorsun. Biri sustain pedal kablosuna takılır, ya da vintage bir sentez modülü MIDI Note-Off mesajlarının sadece nazik bir öneri olduğuna karar verir. Dev kırmızı <code>PANIC</code> düğmesine bas (veya dizüstü klavyende <code>P</code>'ye dokun). O şeritteki MIDI kontrolcülerini filtrelemiş olsan bile, Fanfare Panic mesajları için CC filtresini özellikle atlar, böylece her dahili VST ve harici donanım raf modülü anında susar.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Sahneye Dayanıklı USB Hotplug &amp; Otomatik Kurtarma</h3>
+<p>Çoğu Windows DAW'ında, bir USB MIDI kontrolcüsü veya USB ASIO ses arabirimi yarım saniyeliğine bağlantıyı kaybederse, seni donmuş bir ekran, yeniden başlatana kadar yeniden bağlanmayı reddeden ölü bir MIDI portu veya korkunç bir tam ölçekli beyaz gürültü patlaması ödüllendirir.</p>
+									<p>Fanfare hem USB MIDI portlarını hem de ASIO/WASAPI ses akışını sürekli izler:</p>
+									<ul>
+										<li><strong>Otomatik USB MIDI Yeniden Bağlama:</strong> Fanfare her saniye yeni bağlanan veya gücü kesilip açılan USB MIDI klavyelerini kontrol eder. Bir klavye düşerse, Fanfare takılı kalmış notaları önlemek için otomatik bir <code>PANIC</code> ateşler; geri taktığın anda Fanfare bayat Windows handle'ını kapatır ve portu canlı olarak yeniden açar.</li>
+										<li><strong>Otomatik ASIO Ses Kurtarma:</strong> Ses arabirimin kaybolur veya donanım geriçağırımları 1.5 saniyeden uzun durursa, Fanfare kurtarma moduna girer (üst çubukta <code>LAT: RECONNECT...</code> gösterir) ve USB veriyolu yerleşir yerleşmez tam ASIO sürücünü, örnekleme hızını, tampon boyutunu ve kanal yönlendirmeni otomatik olarak yeniden başlatır.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Bas Gitarist Olayı:</strong> Bas gitaristin şarkı ortasında USB kablonu yanlışlıkla bilgisayardan söktüğünde fareye dokunma. Fanfare'i yeniden başlatma. Ses Ayarları'nı bile açma. Sadece USB kablosunu geri tak, üçe kadar say, çalmaya dön ve bas gitaristine gülümse. Fanfare tarihindeki muhtemelen en önemli tek güncelleme.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. Kanal Şeritleri, FOH/IEM Hatları &amp; Şerit Başına IEM Ayarı</h3>
+									<p><span class="image right"><img src="screenshots/tr/vu_meters_detail.png" alt="Çift FOH ve IEM fader&#x27;ları ve VU metreler" /><span class="img-caption">VU metreli çift FOH/IEM faderları - bütün gece gözünüzün üzerinde olduğu iki değer.</span></span>Fanfare temiz başlar ve <strong>Dinamik Sıralı Şeritler</strong> ile şarkınla birlikte ölçeklenir (24'e kadar ana Kanal Şeridi, artı Master bölümünün yanında yerleşik 2 Aux Return şeridi):</p>
+									<ul>
+										<li><strong>Şerit 1 (Monitör Girişi):</strong> Ana şeritlerin sağ ucuna yerleşik (şerit cetvelinde <code>M</code> ile etiketlenmiş) özel canlı ses girişi monitör şeridi. Hem <strong>stereo çiftleri</strong> (ör. <code>In 1+2 (Stereo)</code>) hem de <strong>mono</strong> girişleri destekler; altta bağımsız <code>FOH</code> ve <code>IEM</code> hat düğmeleriyle.</li>
+										<li><strong>Dinamik Enstrüman Şeritleri (<code>+</code> &amp; <code>QUADRA</code>):</strong> Düzenlemen büyüdükçe şerit araç çubuğundaki <code>+</code>'ya tıklayarak şeritleri sıralı ekle, ya da tek tıklamayla önceden yapılandırılmış bir Quadra SF2/SFZ Workstation şeridi eklemek için özel <strong><code>QUADRA</code></strong> şerit düğmesine tıkla. Her şerit, herhangi bir yuvayı <strong>Series</strong> (seri) veya <strong>Paralel FX karışımı (PAR)</strong> modunda çalıştıran (yuva sağ tık &rarr; <code>Paralel FX karışımı</code>, <code>P</code> rozetiyle işaretli) ya da filtrelenmiş/transpoze edilmiş MIDI'yi harici bir donanım sentezleyiciye ileten <strong>4 yuvalı dikey eklenti zinciri</strong> barındırır.</li>
+										<li><strong>DJ Kabini Şeridi (<code>MP3</code>):</strong> Özel çift güverteli break music ve backing track oynatıcı.</li>
+									</ul>
+									<p>Her şerit, bağımsız Front of House ve kişisel monitör kontrolüyle Fanfare'in çift hatlı sahne mimarisini besler:</p>
+									<ul>
+										<li><strong>Ana Şerit Fader'ı &amp; 48 Segmentli Mikro-LED Metreler:</strong> Şeridin canlı seviyesini kontrol eder, fader yolunun hemen yanında akıcı <strong>48 segmentli yuvarlatılmış mikro-LED</strong> stereo ölçümü (<code>40 Hz</code> yenileme, alt segment yumuşatmasıyla) gösterirken her iki hatta orantılı gönderim yapar.</li>
+										<li><strong><code>FOH</code> (Altın) &amp; <code>IEM</code> (Camgöbeği) Hat Düğmeleri:</strong> Herhangi bir şeridi Front of House miksi ve kişisel In-Ear Monitor miksinden bağımsız olarak ata veya kaldır (ör. bir click parçasını veya vokal referansını yalnızca <code>IEM</code>'de tut, ya da break music'i yalnızca <code>FOH</code>'a yönlendir).</li>
+										<li><strong>Şerit Başına <code>IEM AYAR</code> (<code>DYN</code> içinde):</strong> Belirli bir şeridi evdekinden daha yüksek veya daha kısık duymak mı istiyorsun? O şeritte <code>DYN</code>'i aç ve camgöbeği <strong><code>IEM AYAR</code></strong> düğmesini şeridin IEM fader'ına göre <code>OFF</code> (<code>-inf</code>) ile <code>+6.0 dB</code> arasında çevir (çift tıklayarak <code>0.0 dB</code>'e geri yapıştır). Bir trim ofseti aktif olduğunda, şeridin camgöbeği düğmesi mikserin üzerinde canlı bir konsol rozeti gösterir (<code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> veya <code>IEM OFF</code> gibi).</li>
+										<li><strong>Master <code>FOH</code> &amp; Master <code>IEM</code> Fader'ları (Sağ Yuva):</strong> Ev yayını ve kulakların için <strong>Quadra tarzı sıcak arkadan aydınlatmalı analog VU metrelerle</strong>, eşleşen <strong>48 segmentli yuvarlatılmış mikro-LED metrelerle</strong> ve bağımsız 4 yuvalı Master VST/AU zincirleriyle eşleştirilmiş tam stroklu master fader'lar.</li>
+										<li><strong>Yerleşik FOH Ana Çıkış WAV Kaydedici (<code>REC</code> &amp; <code>WAV</code>):</strong> Master bölümünün tam altına yerleşik. Canlı <strong>Master FOH</strong> çıkışını ses iş parçacığından bağımsız, kilitsiz bir <strong>24-bit stereo WAV</strong> dosyasına doğrudan yakalamaya başlamak için <strong><code>REC</code></strong>'e tıkla (düğme canlı geçen süre sayacıyla kırmızı yanar). Yerleşik <strong>Take Manager &amp; Audition Player</strong>'ı açmak için <strong><code>WAV</code></strong>'a tıkla: kayıt öncesi take'lere ad ver, kayıt klasörünü seç (macOS'te varsayılan <code>~/Library/Fanfare/recordings</code>, Windows'ta <code>%APPDATA%\Fanfare\recordings</code>), herhangi bir kaydı veya harici WAV'ı Play/Pause/Stop/Scrub ile doğrudan FOH &amp; IEM üzerinden dinle, ya da Yeniden Adlandır, Farklı Kaydet, Sil ve Finder/Explorer'da Göster.</li>
+										<li><strong>Çıkış Yönlendirme Seçici:</strong> Herhangi bir şeridi <code>Ana FOH/IEM</code>'e, doğrudan donanım çiftlerine (<code>Direct: Out 1+2</code>'den <code>7+8</code>'e veya mono <code>Out 1..8</code>), ya da <strong>Strip'e alt grup</strong> olarak yönlendir (sesi daha yüksek numaralı herhangi bir şeride yönlendirerek bir şeridin alt miks hattı gibi davranmasını sağla).</li>
+										<li><strong><code>CC</code> &middot; <code>DYN</code> &middot; <code>TUŞ</code> &middot; <code>...</code> Şerit Eylem Satırı (veya Şeride Sağ Tık):</strong> CC eşlemelerine, Şerit DSP'ye ve klavye bölmeleri/nota aralığı çağrısına anında tek tıklamayla erişim sağlar; <code>...</code> açılır menüsü geri kalanı gruplar: Performans araçları (<code>Quadra Workstation...</code>, <code>MIDI efektleri (Arp / Harmonizer)...</code>, <code>8 pad'li sampler...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) ve Şerit yardımcı programları (<code>Şerit önayarı kaydet...</code>, <code>şerit önayarını yükle...</code>, <code>Şeridi Adlandır...</code>, <code>Şerit rengi...</code>). Hiçbir şey sessizce gizlenmez: <code>TUŞ</code> düğmesi şerit aralık sınırlıyken veya transpozeyken kehribar yanar ve <code>...</code> araçlarından herhangi biri şeritte aktifken kehribar yanar.</li>
+										<li><strong><code>İKİSİ</code> / <code>FOH</code> / <code>IEM</code> Fader Hedef Anahtarı:</strong> Her şerit fader'ının hemen üzerindeki kompakt 3 durumlu bir düğme, büyük fader'ın <code>İKİSİ</code> FOH ve IEM'i birlikte mi, yalnızca <code>FOH</code>'u mu, yalnızca <code>IEM</code>'i mi hareket ettireceğini değiştirmeni sağlar - ikinci bir fader'a ihtiyaç duymadan herhangi bir şeritte anında bağımsız FOH ve IEM seviye kontrolü sunar.</li>
+										<li><strong>Studio Şerit Düzeni, Satır İçi <code>KATMANLAR &middot; 1&ndash;4</code> &amp; Odak Genişletme:</strong> Her Studio şeridi 4 hizalı katman yuvası (tüm mikser boyunca her şerit fader'ını ve <code>0 dB</code> birim işaretleyici seviyesini korur), bir üst özet rozeti, tıklanabilir <code>IN</code> / <code>OUT</code> yönlendirme çipleri (stereo çift ve mono donanım girişi seçenekleriyle), tıklanabilir şerit numarası odak rozetli bir isim plakası, bir dişli (<code>&#9881;</code>) <strong>Kanal Kurulumu</strong> çekmecesi (Kaynak, Çıkış Hedefi, katman başına seviye, etkinleştirme ve <code>Strip</code> veya <code>1&ndash;16</code> MIDI kanalı) ve gelen MIDI notalarında yanıp sönen canlı bir 0&ndash;127 tuş aralığı çubuğu içerir. Bir şerit numarasına veya katmana tıklamak şeridi genişletir ve satır içi <code>TRIM</code>, sürüklenebilir düşük/yüksek tuş aralığı tutamaçları, <code>Keyboard...</code> bölme/öğrenme açılır penceresi, <code>Change...</code> / <code>Yükle...</code> ve <code>Edit L&lt;N&gt; GUI</code> öğelerini açığa çıkarır.</li>
+										<li><strong>Şerit Cetveli &amp; Klavye Gezinmesi:</strong> Rafın altındaki numaralı bir cetvel görünür şeritleri ve odaklı şeridi vurgular (odaklamak ve kaydırmak için herhangi bir numaraya tıkla). Şerit odağını döngülemek için <code>&larr;</code>/<code>&rarr;</code>, <code>1&ndash;4</code> katmanlarını seçmek için <code>&uarr;</code>/<code>&darr;</code>, seçili katman editörünü açmak için <code>E</code>, odaklı şeridi sessize almak/içmek için <code>M</code>, solo yapmak/solodan çıkmak için <code>S</code> ve odağı temizlemek için <code>Escape</code> kullan.</li>
+										<li><strong>Şerit Başına Solo:</strong> Diğer tüm şeritleri susturup yalnızca onu dinlerken herhangi bir şeritte <code>MUTE</code>'un yanındaki <code>S</code>'ye tıkla (daraltılmış bir şeritte <code>M</code>'nin üstünde yığılmış halde); bırakmak için tekrar tıkla. Birden fazla şerit aynı anda solo yapılabilir. Diğerlerinin alt gruplandığı bir şeridi solo yapmak tüm grubu geçirir ve bir üyeyi solo yapmak grubunu duyulabilir tutar. Her şerit solo durumundayken çalışmaya devam eder, bu yüzden bırakmak anlıktır ve hiçbir nota takılmaz. Solo <strong>FOH ve IEM için birlikte, ana WAV kaydı dahil</strong> geçerlidir; doğrudan donanım çıkışları etkilenmez. Solo bir dinleme aracıdır: Şarkıyla birlikte asla kaydedilmez ve bir Şarkı yüklendiğinde her zaman temizlenir.</li>
+									</ul>
+									<p>Her şeridin <code>DYN</code> panelinin içinde, <strong>IEM VE AUX GÖNDERİMLERİ</strong> modülü de rafın sağındaki iki <strong>Aux Dönüşü</strong> şeridini besleyen <code>AUX 1</code> ve <code>AUX 2</code> gönderim düğmeleri sunar. Bu dönüşler yatay yerden tasarruf etmek için daraltılmış başlar (<code>+</code>'ya tıklayarak aç) ve kendi başlarına tam kanal şeritleri gibi davranır: <code>AUX 1 RETURN</code>'e lush bir hall reverb yükle, her klavyeden bir tutam ona gönder ve tüm rig'in yirmi ayrı reverb eklentisi için CPU yakmadan tek bir uyumlu oda paylaşsın.</p>
+									<p>Bir şerit numarası daha: dört zincir yuvasından herhangi biri bir eklenti barındırmaktan, bir donanım sentezleyicinin MIDI portu için <strong>MIDI OUT</strong> hedefi gibi davranmaya veya şerit yüksekliğini artırmadan tam bir <strong>12 Pedallı FX Pedalboard</strong> barındırmaya geçirilebilir. Şeridin nota aralığı, transpozları ve arpeji, notalar binayı terk etmeden önce hâlâ uygulanır, böylece bölme noktaların ve tek parmakla sentez baloncukların yazılım ve donanım seslerinde aynı şekilde çalışır.</p>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Kapı Dışarı Edilmeden "Daha Fazla Ben":</strong> İkinci setin ortasında gitarist amfisini on bire kadar açar ve Rhodes akorlarını artık duyamazsın, geniş stereo sentez pad'in ise kendi in-ear'lerini yutmaktadır. Normal bir klavyede ana ses düğmesini açarsan, Front of House mühendisi mikser masasında fader'ını hemen aşağı çeker ve gecenin geri kalanında orada bırakır. Fanfare'de Rhodes şeridinde <code>DYN</code>'i aç ve <strong><code>IEM AYAR</code></strong>'ı <code>+4.0 dB</code>'e doğru it, sonra synth pad'inin <code>IEM AYAR</code>'ını <code>-5.0 dB</code>'e geri çek. Sahne miksin tam odaklanır, şerit düğmeleri bir bakışta <code>IEM +4.0dB</code> ve <code>IEM -5.0dB</code> gösterir ve Front of House miksi bir desibelin onda biri kadar bile kımıldamaz.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. Şerit DSP (Gate, Curve-Link EQ, Kompresör, Delay, Space &amp; Yerleşik IR'ler)</h3>
+									<span class="image fit"><img src="screenshots/tr/channel_strip_dsp.png" alt="Kanal şeridi DSP paneli" /><span class="img-caption">Strip DSP: kanal başına EQ, dinamikler ve reverb gönderimleri.</span></span>
+									<p>Herhangi bir şeridin altındaki <strong><code>DYN</code></strong> düğmesine tıkla (veya bir şerit başlığına sağ tıklayıp <strong>Kanal Şeridini Aç (EQ/Comp)...</strong>'i seç) o şerit için yerleşik sıfır gecikmeli DSP konsolunu aç. Buradaki her şey kilitsiz, önceden tahsis edilmiş, denormal korumalı, 4 VST yuvanın ardından çalışır ve Şarkılar (<code>.json</code>), Sahneler ve Şerit önayarları (<code>.orstrip</code>) arasında tamamen kalıcıdır:</p>
+									<ul>
+										<li><strong>Giriş Kanal Modu Düğmesi (Sağ Üst):</strong> <code>STEREO</code>, <code>MONO (L+R)</code>, <code>MONO (SOL)</code> ve <code>MONO (SAĞ)</code> arasında döngü yapar.</li>
+										<li><strong>Gürültü Kapısı (Noise Gate):</strong> Çalmadığın zaman gürültülü analog girişleri veya vintage amfi simülasyonu tıslamasını susturur.</li>
+										<li><strong>10 Bantlı Grafik EQ (<code>BAĞIMSIZ</code>, <code>EĞRİ BAĞLA</code> &amp; <code>RTA POST</code> FFT):</strong> <code>31.25 Hz</code>'ten <code>16 kHz</code>'e klasik oktav bantları (&plusmn;12 dB bant başına), giriş <code>VOL</code> trimi, çıkış <code>GAIN</code> trimi ve tek tıklamayla <code>DÜZ</code> sıfırlama düğmesi (herhangi bir sürgüyü çift tıklayarak <code>0.0 dB</code>'e geri yapıştır). EQ grafiğinin içinde <strong><code>RTA POST</code></strong>'u aç/kapa; EQ düğümlerinin hemen arkasında canlı EQ sonrası FFT spektrum katmanı belirir, böylece sahne rezonansının boom'larını veya sert tizleri bir bakışta fark edersin. <code>DÜZ</code>'ün yanındaki mod anahtarına tıklayarak <strong><code>BAĞIMSIZ</code></strong> (her bant cerrahi oda çınlaması çentikleri için kesinlikle kendi başına hareket eder) ve <strong><code>EĞRİ BAĞLA</code></strong> (herhangi bir sürgüyü sürüklemek bitişik bantları orantılı olarak yumuşak, müzikal analog tarzı bir kontura çeker; Curve Link'ten çıkmadan tek bir bandı bağımsız hareket ettirmek için sürüklerken <code>Alt</code> basılı tut) arasında geçiş yap.</li>
+										<li><strong>Kompresör + Kazanç Azaltma Metre:</strong> 5 sahne ayarı önayarı içerir: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code> ve <code>Brickwall Limiter</code>; canlı aşağı yönlü Kazanç Azaltma ölçümü (24 dB'ye kadar) ve Makeup Gain ile.</li>
+										<li><strong>Space / Mod (LushReverb &amp; Chorus):</strong> Yerleşik stereo chorus ve yeni <strong>LushReverb</strong> modüle Dattorro / Griesinger (<code>Lexicon-224</code> soyundan) sekiz rakamı tank reverberatörü - giriş HPF/LPF koşullandırma, 4 kademeli Schroeder giriş difüzyonu, 4 kadran-LFO modüle tank allpass difüzörü, 1 kutuplu HF sönümlü asal oranlı gecikme hatları ve harici bir reverb VST yüklemeden lush, metalik olmayan kuyruklar için 14 dekorele stereo çıkış ucu içerir.</li>
+										<li><strong>GECİKME / YANKI:</strong> Dört farklı sahne karakteri içeren tam stereo tempo/zaman gecikme modülü: <strong><code>STEREO</code></strong> (gerçek L/R tekrarları), <strong><code>PING-PONG</code></strong> (geniş alternatif sol-sağ sekme), <strong><code>MONO</code></strong> (ortalanmış slapback/eko) ve <strong><code>TAPE WARM</code></strong> (nazik bant satürasyonlu sıcak analog filtreli tekrarlar). Canlı bir <strong><code>TEMPO VUR</code></strong> düğmesi, yumuşak tıklamasız <code>SÜRE</code> kaydırması (<code>10 ms</code>'ten <code>2.00 s</code>'ye), kaçak güvenli <code>GERİ BESLEME</code> (düşük kesim ve yumuşak sınırlamayla <code>0%</code>'ten <code>92%</code>'ye), <code>TON (LPF)</code> yüksek kesim sönümleme (<code>600 Hz</code>'ten <code>16 kHz</code>'e) ve birim kuru <code>KARIŞIM</code> yasası içerir, böylece solo ortasında bir eko açmak kuru lead sesini asla düşürmez.</li>
+										<li><strong>IEM &amp; Aux Gönderimleri:</strong> <code>AUX 1</code> ve <code>AUX 2</code> hat gönderim düğmeleriyle birlikte şerit başına <code>IEM AYAR</code> (FOH'a göre <code>OFF</code>'ten <code>+6.0 dB</code>'e).</li>
+										<li><strong>Darbe Yanıtı (Cab / Room) + 6 Yerleşik Akustik Alan:</strong> Harici dosya gerekmeden tam ses örnekleme hızında kod içinde yerel olarak üretilen <strong>6 yerleşik fiziksel olarak sentezlenmiş stereo darbe yanıtından</strong> seç: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> ve <code>2x12 Warm Tube Cab</code>. Ya da diskten herhangi bir özel <code>.wav</code> gitar kabini, rotary horn veya akustik gövde darbesi yüklemek için <code>WAV YÜKLE</code>'ye tıkla; yumuşak kuru/yaş <code>KARIŞIM</code> kontrolüyle.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>"Yalnızca Sol Kulak" DI, Piezo Vıği ve Anında 80'ler Lead Ekosunu Düzeltmek:</strong> Akustik bir enstrümanı veya mono sentezleyiciyi stereo bir arabirimin Giriş 1'ine takarsan yalnızca sol PA hoparlöründen çıkar; anında ortalanmış bir görüntü için sağ üst mod düğmesine tıklayarak <code>STEREO</code>'dan <code>MONO (SOL)</code>'e geç. Sivri tek bant EQ tepeleri olmadan kırılgan bir sahne piyanosunu ısıtmak mı istiyorsun? EQ'yu <code>EĞRİ BAĞLA</code>'ya çevir ve anında geniş sıcak bir raf için <code>250 Hz</code>'i +2.5 dB yukarı it. Kemik kuru bir organ veya elektro gitar patch'in mi var? Yerleşik IR önayar menüsünden doğrudan <code>Room: Studio Wood Room (0.55s)</code> veya <code>Cab: 2x12 Warm Tube Cab</code> seç (ya da <code>WAV YÜKLE</code> ile favori akustik gövde <code>.wav</code>'ını bırak). Minimoog patch'inin köprüde bir arena solosuna açmasını mı istiyorsun? <strong>GECİKME / YANKI</strong>'yı <code>PING-PONG</code> veya <code>TAPE WARM</code> modunda etkinleştir, <code>TEMPO VUR</code>'da çeyrek notalara vur, <code>TON</code>'u <code>3.5 kHz</code>'e geri çek ve doğrudan Solo Sahnen'e kaydet.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. Yerleşik 12 Pedallı FX Pedalboard, Native NAM &amp; TONE3000</h3>
+									<p>Mikserini dağıtmadan veya şerit fader'larını hizadan çıkarmadan derin bir gitar, sentezleyici veya vokal efekt zincirine mi ihtiyacın var? Herhangi bir şeridin 4 yuvasından birine <strong><code>Pedalboard FX Chain (Built-in)</code></strong>'i yükle (veya Pedaltrain tarzı butik pedalboard'u açmak için yuvada çift tıkla / <code>Düzenle</code>'ye tıkla).</p>
+									<ul>
+										<li><strong>Seri (<code>SER</code>) veya Paralel (<code>PAR</code>) 12 Yuva + Native NAM Amfi Yakalamaları:</strong> Kurulu <strong>VST3 / AU</strong> efektlerini <strong>12 yerleşik sıfır gecikmeli Native &amp; DYN DSP pedalıyla</strong> karıştır: <code>NAM: Neural Amp Capture</code> (NeuralAmpModelerCore tarafından desteklenen yerel <code>.nam</code> amfi/pedal modelleri), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> ve <code>DYN: Tube Cab / Space IR</code> (6 yerleşik alan/kabin + özel <code>.wav</code> IR'leri).</li>
+										<li><strong>TONE3000 Tarayıcısı (<code>TONE3000</code>):</strong> Doğrudan Pedalboard'un içinden TONE3000'den <code>.nam</code> amfi yakalamalarını ve <code>.wav</code> kabin IR'lerini ara, indir ve yükle (veya yerel <code>captures/</code> kütüphaneni yönet).</li>
+										<li><strong>MIDI Floorboard Kontrolü, Tıklamasız Bypass, Trails &amp; 4 Kesintisiz Sahne (<code>A</code>&ndash;<code>D</code>):</strong> Herhangi bir stompbox'a sağ tıklayarak <strong>Footswitch'ini (<code>ON</code>/<code>BYP</code>)</strong> veya <strong>Expression Pedal'ını (<code>KARIŞIM</code>/Drive, Soft Takeover ile)</strong> MIDI-Learn et ve Delay &amp; Reverb'de <strong>Trails / Spillover</strong>'ı aç/kapa. Tüm pedallar 8 ms tıklamasız bypass çapraz geçişi kullanır. Tıklama, MIDI CC veya Program Change <code>0&ndash;3</code> ile 4 anlık Sahneyi (<code>A</code>&ndash;<code>D</code>) kaydet ve geri çağır.</li>
+										<li><strong>Yerleşik Kromatik Gitar Akort Aleti, Segmentli Stereo LED Metreler &amp; Esnek Düzen:</strong> Gerçek zamanlı bir strobe/iğne perde çubuğu için <strong><code>AKORT</code></strong>'a tıkla; <strong><code>MUTE</code></strong> sahne susturması (ve eşlenebilir Tuner CC) içerir. 14 segmentli stereo <strong><code>IN</code> / <code>OUT</code> LED merdivenlerinde</strong> seviyeleri izle, <strong><code>Büyüt</code></strong> ile tam pencereye genişlet ve kurulumları <strong><code>Library...</code></strong> ile klasörlerde düzenle.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Akordeon Musette Detuner ("Geniş Musette")</h3>
+									<p>Şerit DSP penceresinin alt ortasında bulunan <strong>Akordeon Musette Detuner</strong>, kuru tek kamışlı bir akordeon, organ veya sentez patch'ini ışıltılı bir Avrupa musette kaydına dönüştürmek için kadran LFO'larıyla modüle edilmiş çift perde kaydırmalı gecikme hatları kullanır:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> Klasik iki kamışlı ıslak detune (bir kuru kamış + bir tiz detune edilmiş kamış).</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> Tam Fransız/İtalyan üç kamışlı chorus (kuru orta kamış + simetrik tiz ve pes detune edilmiş kamışlar).</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> Detune derinliğini maksimum ensemble vuruşu ve sokak kafesi yalpalaması için 42 cent'e kilitler.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Newfoundland Balık Ezgilerinden Bagetlere:</strong> Uygulamanın yaratıcılarından biri, grubunda çalarken bazı şarkılara eklemek için bir akordeon edindi. Şehrindeki en kötü akordeon çalan kişi olmasına rağmen insanlar sesi beğendi. Akordeonu iki kamışlıydı, hafifçe detune edilmişti ve hoş bir "Fransız kafe" havası veriyordu. Seyircilerin akordeon çalmasına dair hak etmediği olumlu pekiştirmesiyle cesaretlenerek daha iyi bir akordeon aldı, ama o tek kamışlıydı. Newfoundland balık ezgileri için havalı, ama baget çağırmıyordu.<br /><br />
+										Sahneye <strong>Geniş Musette Modu</strong> giriyor! Tek kamışlı bir akordeon tonuna, bas gitaristine <em>"Peugeot'yu öyle telaffuz etmezler..."</em> diye fısıldamanı sağlayacak kadar vlır vlır ekler.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. Nota Aralığı, Klavye Bölmeleri &amp; Alt Sahne Klavye Yuvası</h3>
+									<span class="image fit"><img src="screenshots/tr/note_range_learn.png" alt="Nota aralığı öğrenme piyano editörü" /><span class="img-caption">Note Range Learn: klavye aralığını ve split noktalarını tek seferde eşleyin.</span></span>
+									<p>Gerçek akustik oranlı piyano tuşlarıyla tüm <strong>4 zincir katmanını (Soketler 1&ndash;4)</strong> kapsayan kalıcı olmayan 128 tuşlu <strong>Piano Range Callout</strong>'u açmak için herhangi bir şeritteki <code>TUŞ</code> düğmesine (veya Nota Aralığı göstergesine, ör. <code>C-1 - G9 (TAM)</code>) tıkla. Çağrı açıldığı anda <strong>MIDI Learn otomatik olarak hazırlanır</strong>:</p>
+									<ul>
+										<li><strong>Kontrolcünde iki tuşa bas:</strong> Vurduğun ilk nota hem Low hem High değerini o tek tuşa ayarlar; vurduğun ikinci nota bölgeyi en düşük ve en yüksek çaldığın tuşlar arasına genişletir.</li>
+										<li><strong>Ya da fareyle sürükle:</strong> Bölmeyi görsel olarak ayarlamak için herhangi bir katmanın piyano klavyesi üzerinde tıkla ve sürükle (veya alt Sahne Klavye Yuvasını kullan).</li>
+										<li><strong>Küçültülebilir Alt Sahne Klavye Yuvası:</strong> Konsolun altına tam 128 tuşlu (<code>C-1&ndash;G9</code>) canlı bir MIDI monitörü ve deneme klavyesi yerleştirir; sol modülasyon kuyusu (canlı <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel ve <code>SUS</code> Sustain göstergeleri), sürükleme tutamaçlı etkileşimli <code>L1&ndash;L4</code> katman aralığı şeritleri ve Nota Aralığı çağrısıyla çift yönlü senkron <code>ÖĞREN</code>/<code>TAM</code> düğmeleri, ayrıca bir Doo-B Organ şeridinde önayar tuşları aktifken ters <code>C1&ndash;B1</code> <strong>P-KEYS</strong> ile birlikte.</li>
+										<li>Kaydetmek için <strong><code>BİTTİ</code></strong>'ye tıkla, ya da tam <code>C-1</code>'den <code>G9</code>'a aralığını geri yüklemek için <strong><code>SIFIRLA</code></strong>'ya tıkla (MIDI notaları 0 ile 127).</li>
+										<li><strong>Transpoz çubuğu:</strong> Dört soketin altında, aynı çağrı şerit genelinde bir <code>TRANSPOZ</code> sürgüsü (-48 ile +48 yarı ton) taşır; <code>-12 / -1 / 0 / +1 / +12</code> hızlı düğmeleri ve canlı bir göstergiyle. Bu, <code>MIDI EFEKTLERİ</code> iletişim kutusundaki Transpose kontrolüyle aynı ayardır, bu yüzden ikisi senkron kalır.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>4 Bölgeli 88 Tuşlu Frankensplit:</strong> Sahnesinde tek bir 88 tuşlu klavyen var ve düzenleme alt oktavda synth bas, ortada Rhodes akorları, üst-ortada brass stabs ve bir gong örneğini tetikleyen tek bir yüksek C#7 istiyor. Orta C'nin MIDI notası 60 mı 48 mi olduğunu hatırlamak için zihinsel matematik yapmak yerine, her şeritteki Nota Aralığı düğmesine tıkla, fiziksel klavyende o bölgenin en düşük ve en yüksek tuşuna bas ve <code>BİTTİ</code>'ye vur.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. CC Atamaları &amp; B3 Ters Drawbar'lar</h3>
+									<span class="image right"><img src="screenshots/tr/cc_assignment_manager.png" alt="CC Atama Yöneticisi" /><span class="img-caption">CC Assignment Manager: her pedal, düğme ve fader için 78 şablon.</span></span>
+									<p>Herhangi bir şeritteki <code>CC</code> düğmesine tıkla (veya FOH/IEM/Mute kontrollerine uzun bas) <strong>CC ATAMA YÖNETİCİSİ</strong>'ni aç. Varsayılan olarak Fanfare, eşlenmemiş MIDI CC'leri bilinçli olarak filtreler (<strong>CC 1 Mod Wheel</strong> ve <strong>CC 64 Sustain</strong> hariç), böylece bir kontrolcü düğmesine yanlışlıkla dokunmak solo ortasında sentezleyicinin akordunu bozmaz. Yalnızca CC 1, CC 64 ve eşlediğin veya geçirdiğin CC'lere izin verilir.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Özellik</th>
+													<th>Nasıl Çalışır</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Kontrolör Profili (<code>Profile</code> / <code>Düzenle...</code> veya <code>Rig &rarr; Kontrolör profili...</code>)</strong></td>
+													<td>Fiziksel klavyendeki düğmelerin, sürgülerin ve butonların CC'lerini <em>bir kez</em> tanımla (<code>%APPDATA%\Fanfare\controller_profile.json</code> içinde genel olarak saklanır, Yamaha CK88 varsayılanlarıyla önceden doldurulmuş). Donanım eşlemeni özelleştirmek için <code>Düzenle...</code>'ye tıkla, ya da kontrolcünün standart passthrough CC'lerini tek tıklamayla göndermek için herhangi bir şeridin CC penceresi içinde <code>Profile</code>'e tıkla.</td>
+												</tr>
+												<tr>
+													<td><strong>Şerit Fader &amp; Mute CC'leri</strong></td>
+													<td>Donanım sürgülerini veya düğmelerini doğrudan bu şeridin <code>FOH CC</code>, <code>IEM CC</code> veya <code>Mute</code> anahtarına bağla; ayrıca şeridin <code>MIDI Ch</code>'ini geçersiz kıl (<code>Genel</code>, <code>Omni</code>, <code>Yok (Sadece Yönlendirilen)</code> veya <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST Penceresi <code>&gt; CC</code> Çubuğu &amp; <code>Tüm CC'leri geçir</code></strong></td>
+													<td>Barındırılan her VST3/AU eklenti penceresi üstte ince daraltılabilir bir <code>&gt; CC</code> çubuğu içerir (16 px'e daraltılmış başlar). Eklentinin kendi dahili MIDI Learn'i için gelen tüm CC'leri (0&ndash;127) geçici olarak alabilmesi amacıyla <strong><code>Tüm CC'leri geçir</code></strong>'i aç/kapa üzere genişlet, ya da doğrudan bu şeridin CC Atama iletişim kutusuna gitmek için <strong><code>CC Map</code></strong>'e tıkla. <code>Tüm CC'leri geçir</code> eklenti penceresini kapattığında otomatik olarak kapanır ve CC filtreni geri yükler.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="HALion 7 Learn CC içeren VST Penceresi Tüm CC&#x27;leri Geçir çubuğu" /><span class="img-caption">Pass All CC: eklentinin kendi MIDI Learn işlevi için tüm denetleyicileri duymasını sağlayın.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>QUICK</code> Learn</strong></td>
+													<td>Uçuşta herhangi bir şeyi eşlemenin en hızlı yolu: <code>QUICK</code>'e tıkla, VST eklenti pencerende bir düğmeyi oynat ve MIDI klavyende bir fader'ı oynat (hangi sırada olursa olsun). Fanfare onları otomatik olarak bağlar.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Yönü Ters Çevir)</strong></td>
+													<td>CC polaritesini tersine çevirir, böylece fiziksel bir sürgüyü <em>kendine doğru aşağı</em> çekmek parametreyi <code>Min</code>'den <code>Max</code>'e yükseltir, <em>senden uzağa yukarı</em> itmek ise düşürür.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Mandallı Anahtar Modu)</strong></td>
+													<td>Anlık bir footswitch'i veya davul pad'ini mandallı bir anahtara dönüştürür: parametreyi <code>Max</code>'e çevirmek için bir kez bas, <code>Min</code>'e geri çevirmek için tekrar bas.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Bir CC'nin doğrudan eklentiye geçmesine izin verir (ve isteğe bağlı olarak numarasını yeniden eşler). <code>Profile</code>'e tıklamak genel Kontrolör Profilinde tanımlı tüm passthrough CC'lerini (Mod Wheel, Expression, Sustain, Sostenuto ve Soft Pedal gibi) tek tıklamayla uygular.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Şeritteki iki yüklü eklentiden hangisinin MIDI notaları alacağını değiştirmek için tek bir CC düğmesi atar; her ikisini de sıcak tutarak basılı notaların kesilmeden doğal şekilde sönmesini sağlar.</td>
+												</tr>
+												<tr>
+													<td><strong>Şerit Başına MIDI Girişi &amp; <code>Herhangi bir klavyeden sustain (CC64) kabul et</code></strong></td>
+													<td>Şeridin <code>Tüm MIDI Girişleri</code>'ni mi yoksa yalnızca belirli klavyeleri mi dinleyeceğini seçmek için bir şeridin <strong>Channel Setup</strong> çekmecesini aç (<code>...</code> &rarr; <code>Channel Setup</code>). Varsayılan olarak sustain (CC 64) şeridin atanmış klavye(leri)sini takip eder, böylece alt klavyede piyano pedalı çalmak üst klavyedeki bir synth lead'i bulandırmaz. Alt klavyene yalnızca bir sustain pedalı takıyorsan ve üst klavyedeki notaları da tutsun istiyorsan, üst klavye pad veya strings şeridinde <strong><code>Herhangi bir klavyeden sustain (CC64) kabul et</code></strong>'i işaretle (notalar klavye başına kesinlikle izole kalır). Birden fazla sustain pedalı aynı şeridi beslediğinde, Fanfare onları OR-birleştirir, böylece bir pedalı kaldırmak başka bir pedalın tuttuğu bir akoru asla düşürmez.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Tüm Stopları Çekmek (Kelimenin Tam Anlamıyla):</strong> <strong><code>INV</code> (Ters)</strong> düğmesi neden var? Hammond B3 drawbar'ları yüzünden.<br /><br />
+										Standart bir MIDI kontrolcüsünde bir sürgüyü <em>senden uzağa</em> itmek <code>127</code> (maksimum) gönderir, <em>kendine doğru</em> çekmek <code>0</code> (minimum) gönderir. Gerçek bir Hammond organda drawbar'lar tam tersi çalışır: içeri itmek (senden uzağa) <code>0</code>'dır (sessiz), ve <strong>kendine doğru dışarı çekmek</strong> organı <code>8</code>'de (tam ses) kükretir. <em>"Tüm stopları çekme"</em> deyimi buradan gelir.<br /><br />
+										9 MIDI sürgünü <code>INV</code> olmadan bir B3 eklentisine eşlersen, kas hafızan bütün gece tamamen ters olacak: büyük gospel korosu için sürgüleri kendine doğru çekeceksin ve organ ince havaya karışacak. 9 drawbar eşlemen üzerinde <strong><code>INV</code></strong>'e tıkla; fiziksel sürgüleri kendine doğru aşağı çekmek sanal drawbar'ları dışarı çeker, tıpkı Laurens Hammond'un 1935'te istediği gibi.<br /><br />
+										<strong>Bonus Kullanım Örneği (Leslie Hız Footswitch'i):</strong> Ayağın aktif olarak basılı tuttuğu sürece yalnızca <code>127</code> gönderen anlık bir footswitch'in veya kontrolcü düğmen mi var? Anahtara bir kez dokununca rotoru Fast'e mandallayan, tekrar dokununca Slow'a geri düşüren <strong><code>TOG</code></strong>'u Leslie Fast/Slow eşlemende etkinleştir.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI Efektleri: Transpoz, Arpej &amp; Harmonizer</h3>
+									<span class="image right"><img src="screenshots/tr/midi_effects_panel.png" alt="MIDI Efektleri paneli" /><span class="img-caption">MIDI Effects: transpoze, arpejatör ve Scale Harmony tek panelde.</span></span>
+									<p>Gerçek zamanlı MIDI işlemcisini açmak için herhangi bir şeritte <code>MIDI</code>'ye tıkla. Bu ekrandaki her şey şeridin Nota Aralığı bölme filtresinden <em>sonra</em> ve VST eklentilerinden (veya harici MIDI-OUT sentezleyicinden) <em>önce</em> gerçekleşir; bu da sahnede saçma sayıda kısayol açar:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modül</th>
+													<th>Ne Yapar &amp; Nasıl Çalışır</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpoz (<code>-48</code>'ten <code>+48 st</code>'ye)</strong></td>
+													<td>Gelen notaları <em>yalnızca bu şerit için</em> yarı ton olarak kaydırır. Nota Aralığı bölmesinden sonra çalıştığı için, bir sesi iki oktav yukarı veya başka bir tona transpoze ettiğinde fiziksel klavyedeki bölme noktaların asla hareket etmez.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpej (<code>ON / OFF</code>)</strong></td>
+													<td>Tam <code>BPM</code> (<code>1</code>'den <code>999</code>'a, basılı tutarak tekrarlayan <code>+/-</code> ince ayar oklarıyla), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), staccato/legato <code>GATE</code> süresi (<code>0.01..1.0</code>) ve dört desen motoru içeren tempo senkronlu desen üreteci: <code>UP</code>, <code>AŞAĞI</code>, <code>Y/A</code> (Up/Down) ve <code>RAST.</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktaver (<code>OKTAV YUKARI / AŞAĞI</code>)</strong></td>
+													<td>Çaldığın her notanın üstüne 3 oktava kadar ve altına 3 oktav yığar. Referans saymalı nota takibi kullanır, böylece elin Oktaver'ın zaten tuttuğu bir notayı çalarsa bir tuşu bırakmak diğerini erken boğmaz.</td>
+												</tr>
+												<tr>
+													<td><strong>Gam Uyumu &amp; Akor Tetikleyici</strong></td>
+													<td>Etkileşimli 4 oktavlı görsel harmonizer &amp; akor tetikleyici editörünü açmak için <strong><code>CHORD MAP...</code></strong>'e tıkla. <strong>Gam uyumu</strong>nu (herhangi bir ton ve modda otomatik diyatonik 3'lü/5'li/6'lı/oktavlar), <strong>Özel Akor Tetikleyici</strong>'yi (canlı <strong>Klavyeden Kayıt</strong>, Quick-Fill triad/7'li veya üçüncü taraf <strong>Ripchord <code>.rpc</code></strong> önayar dosyalarını içe aktararak herhangi bir tek tuşu herhangi bir çok notalı voicing'e eşle) veya yerleşik <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> ve <code>PLAY IN C SPLIT</code> sahne önayarlarını seç. Referans saymalı ses takibi, çakışan tetikleyicilerde bile sıfır takılı nota garanti eder.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMONİ HEDEFİ</code></strong></td>
+													<td>Üretilen harmoni/oktav notalarını çaldığın kök notayı mevcut şeritte tutarken konsol boyunca <em>farklı</em> bir şeride gönderir.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 1 &middot; Transpoz</span><br />
+										<strong>Her Şarkıyı C'de Çalmak ("Halkın Tonu!"):</strong> Bak, kimse gece 00:45'te D-bemol majörde beş bemol okumayı sevdiği için ya da solist kısık bir sesle uyanıp "Valerie"yi yarım ses E-bemole düşürmek istediği için gig çalan bir klavyeci olmadı.<br /><br />
+										Şerit başına <strong>Transpoz</strong> ile çalma listendeki her şarkıyı tüm gece <strong>C Majör'de (Halkın Tonu!)</strong> çalacak şekilde kurabilirsin. Şarkı E-bemol mü? Transpoz'u <code>+3 st</code>'ye ayarla ve beyaz tuşlara aban. Şarkı B mi? <code>-1 st</code>'ye ayarla. Seyirci umursamaz! (Ama bir sonraki akoru bilmek için ellerini izleyen bas gitarist tamamen döngüye girer.)<br /><br />
+										<strong>Bölmeli Klavye Bonusu:</strong> 88 tuşlu bir klavyeyi dört küçük bölgeye dilimlediğinde, sağ üst korna bölümün trompetlerin kızgın sivrisinekler gibi duyulduğu pikolo kaydında yaşamaya başlar. O şeridin Transpoz'unu <code>-24 st</code>'ye (iki oktav aşağı) düşür ve klavyendin üst oktavını çalmak zengin, göğüs sarsan bariton ve tenor brası tam tatlı noktalarında tetikler.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 2 &middot; Arpej</span><br />
+										<strong>"Hungry Like the Wolf" &amp; Tek Parmak 80'ler Synth Baloncukları:</strong> "Hungry Like the Wolf"ta Nick Rhodes'un amansız 16'lık Roland Jupiter-8 kaynamasını dört düz dakika boyunca elle çalmaya çalışırken aynı anda nakarat brass stab'larına ve synth strings'lere basmak karpal tünel tarifidir.<br /><br />
+										Bunun yerine klavyende tek bir alt tuşu (ör. <code>C2</code>) kendi şerit bölgesi olarak izole et, <strong>Arpej</strong>'i <code>ON</code> yap, <code>BPM</code>'i <code>127.0</code>'a ayarla, Deseni <code>OCT UP: 2</code> ve <code>0.35</code> civarında sıkı, zıplayan bir <code>GATE</code> ile <code>RAST.</code>'ye (veya <code>Y/A</code>) ayarla. Alt köşede bir parmağını basılı tut (veya bir sustain pedalına bas) ve klasik 1982 Rio synth baloncuğu tüm gece kilitlenir; her iki elin düzenlemenin geri kalanı için serbest kalır. Aynı numara "Baba O'Riley", "Save a Prayer", Stranger Things synth yatakları veya statik bir string pad'i ritmik bir disco chop'a dönüştürmek için işe yarar.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Sahne Kullanım Örneği 3 &middot; Oktaver &amp; Harmonizer</span><br />
+										<strong>Canavar 3 Oktavlı Brass &amp; Tek Elle "Africa":</strong> Devasa bir 1970'ler Earth, Wind &amp; Fire korna stab'ına veya 6 oktavlık sinematik piyano oktav vuruşuna ihtiyacın var ama sol elin synth bas çalmakla mı meşgul? <strong>Oktaver</strong>'ı <code>OKTAV YUKARI: 1</code> ve <code>OKTAV AŞAĞI: 1</code> ile <code>ON</code> yap. İki parmakla çaldığın her tek notalı brass çizgisi otomatik olarak aynı anda üç oktavda birden ateşlenir.<br /><br />
+										Toto'nun "Africa"sı için <code>AFRICA: PART 1</code>'i (veya <code>PLAY IN C SPLIT</code>) aç, <strong>Route Harmony To</strong>'yu harmoni seslerinin Strip 4'teki Marimba/Brass şeridini beslemesi için ayarla; ana sentezleyicin Strip 3'te lead çalsın ve Strip 4'ün MIDI Kanalını (<code>CC</code> penceresinde) <code>Yok (Sadece Yönlendirilen)</code>'e ayarla. Bir anda tek bir sağ elle 1982'de dört stüdyo müzisyeni gibi duyulursun.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8 Pad'li One-Shot &amp; Loop Sampler</h3>
+									<span class="image left"><img src="screenshots/tr/sampler_splice_editor.png" alt="8 Pad&#x27;li Sampler ve Dalga Formu Birleştirme Editörü" /><span class="img-caption">Splice Editor: bir örneği bölün ve parçaları 8 pede atayın.</span></span>
+									<p>Her şerit yerleşik bir <strong>8 Pad'li Sample Player</strong> içerir (şeritte <code>SMP</code>'ye tıkla). Bir ses efekti veya davul break'i ateşlemek için 900 MB'lık bir Kontakt örneği yüklemene gerek yok:</p>
+									<ul>
+										<li><strong>Sesleri Pad'lere veya Doğrudan Sahne Klavyesine Sürükle &amp; Bırak:</strong> <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> veya <code>.mp3</code> dosyalarını Pad 1&ndash;8 üzerine bırak, ya da bir pad rozetini (<code>P1&ndash;P8</code>) - veya Explorer/Finder'dan doğrudan harici bir ses dosyasını - tetik tuşunu ve kök notasını anında atamak için alt <strong>Sahne Klavye Yuvası</strong>'nın herhangi bir tuşunun üzerine sürükle (pad'in tuş aralığını genişletmek için bırakırken <strong><code>Shift</code></strong> basılı tut).</li>
+										<li><strong>Sürüklenebilir Tuş Üzeri Pad Tutamaçları:</strong> Eşlenmiş her sampler pad'i Sahne Klavyesi üzerinde <code>P1&ndash;P8</code> göstergesi oluşturur; tuş aralığını uzatmak veya daraltmak için görünür <strong>sol/sağ yeniden boyutlandırma tutamaçları</strong> ve pad'i klavye görünümünden çıkmadan farklı bir tuşa taşımak için <strong>orta sürükleme gövdesi</strong> ile. Aktif sampler pad'leri atanmış tuşlarındaki bölme katmanı nota kapılarını otomatik olarak atlar.</li>
+										<li><strong>Temiz Tuş Haritası Kontrolleri:</strong> Her pad'in kendi <code>Ses Seviyesi</code> düğmesi, pad sesi için MIDI CC bağı, <code>1-SHOT / DÖNGÜ</code> mod anahtarı, <code>PERDE</code> ofseti (&plusmn;24 yarı ton), <code>KÖK</code> nota, düzenlenebilir <code>BAS</code> &ndash; <code>TİZ</code> nota kutuları ve tek tıklamayla <code>TAM</code> aralık sıfırlama düğmesi vardır (Sahne Klavyesiyle canlı senkron).</li>
+										<li><strong>Tek Tıklamayla MIDI Learn (<code>L</code>):</strong> Herhangi bir pad'de <code>L</code>'ye tıkla ve örneği tek bir tuşa atamak için kontrolcünde bir tuşa bas (veya bir aralık boyunca perde-uzatmak için iki tuşa bas).</li>
+										<li><strong>Dalga Formu Birleştirme Editörü (Alt):</strong> Ses dalga formunu görmek için herhangi bir pad satırına tıkla ve örneğin önünden veya arkasından ölü havayı kırpmak için başlangıç/bitiş tutamaçlarını sürükle.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Midnight Oil'in "Beds Are Burning"i:</strong> Bir cover grubundasın. Midnight Oil'in "Beds Are Burning"ini çalıyorsun. Grup, Chorus 1 ve Chorus 2'ye giden dev perküsyon break'lerini çalmak için sana ve kaprisli ritim anlayışına güveniyor.<br /><br />
+										Kaydı örnekle, WAV'ı pad'lere bırak, her bireysel davul vuruşunu tam transient üzerinde izole etmek için alttaki Dalga Formu Birleştirme Editörü tutamaçlarını kullan, onları klavyendeki bitişik tuşlara eşlemek için <code>L</code>'ye tıkla ve bir tanrı gibi olacaksın.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): Yerleşik 16 Sesli Analog &amp; Wavetable Sentezleyici</h3>
+									<span class="image fit"><img src="screenshots/tr/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 96 önaylı 16 sesli polifonik analog ve wavetable sentezleyici" /><span class="img-caption">Hairspray: analog osilatörler ve wavetable’lar, sahneye hazır 96 önayar.</span></span>
+									<p>Fanfare'deki her kanal şeridi yerleşik, bağımlılıksız bir 16 sesli analog + wavetable sentezleyici içerir: <strong>Hairspray</strong> (eski kod adı <code>BLEEP-216</code>). Yeniden tasarlanmış kompakt <strong><code>PERFORM</code> / <code>EDIT</code></strong> fırçalanmış metal sentez konsolunu (Quadra'nın donanım kontrolleriyle eşleşen) açmak için herhangi bir şeritteki <strong><code>SYN</code></strong> düğmesine tıkla (veya şerit <strong><code>...</code></strong> menüsünü aç &rarr; <strong><code>Hairspray synth...</code></strong>). Hairspray gerçek zamanlı ses motorunun içinde yerel olarak, sıfır üçüncü taraf DLL ile çalıştığı için anında yüklenir, sahnede asla lisans kontrolüne takılmaz ve tam patch durumunu Şarkın (<code>.json</code>), Sahne ve Şerit (<code>.orstrip</code>) dosyalarının içinde kaydeder:</p>
+									<ul>
+										<li><strong>Çift PolyBLEP DCO + Osilatör Başına Pan + 20 Bankalı 64 Kareli Wavetable Motoru:</strong> Hem <code>OSC 1</code> hem <code>OSC 2</code>, <strong>20 mipmap'li 64 kareli wavetable bankası</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) yanında klasik bant sınırlı analog şekiller (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) sunar; 7 Nyquist güvenli mip seviyesiyle. Her osilatörün kendi <strong>Seviye sürgüsü ve Pan düğmesi</strong> vardır; ayrıca <code>MAN</code>, <code>LFO</code> veya <code>ZARF</code> ile tüm 64 kare boyunca taranan <code>PWM / MORPH</code>, Osc 2 yarı ton ofseti (<code>&plusmn;24 st</code>), ince detune (<code>&plusmn;50 ct</code>), Sub-Oscillator (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) ve Noise.</li>
+										<li><strong>Juno Tarzı High-Pass Filtre, 12/24 dB Cytomic SVF Filtre &amp; Çift Zarf:</strong> Ön filtre <code>HPF</code> sürgüsü, sıcak <code>12 dB</code> ve dik <code>24 dB</code> eğimleri arasında geçiş yapılabilen sıfır gecikmeli geri beslemeli rezonanslı alçak geçiren filtreyi (<code>VCF</code>) besler; normal/ters zarf polaritesi (<code>+</code> / <code>-</code>), özel Filtre ADSR (<code>FENV</code>) veya paylaşılan Amp ADSR (<code>AENV</code>), etkileşimli zarf grafiği (dolu = aktif, kesikli = diğer zarf), tikli dikey ADSR fader'ları, klavye takibi (<code>KLAV</code>) ve hız hassasiyeti (<code>HIZ</code>).</li>
+										<li><strong>Ses Atama, Portamento, Unison Yığını, Analog Drift &amp; Vuruşlu LFO:</strong> 16 sesli <code>POLİ</code>, yeniden tetiklemeli <code>MONO</code> veya tek tetiklemeli <code>LEG</code> (legato) modları arasında geçiş yap; ayarlanabilir <code>AKORT SAPMA</code> ve ses başına analog bileşen <code>KAYMA</code> ile glide/portamento ve <strong>6 sesli Stereo Unison Yığını</strong>'na (<code>OFF</code>, <code>2</code>, <code>4</code>, <code>6</code>) kadar devreye al; modülasyonu canlı vuruşlu bir <strong>LFO</strong> ile şekillendir (<code>TRI</code>, <code>SQR</code>, <code>S&amp;H</code>, <code>SIN</code>, <code>SERBEST</code>/<code>TUŞ</code> senkron).</li>
+										<li><strong>BBD Chorus, Stereo Delay, LushReverb Tank &amp; <code>RTA POST</code> 3 Bantlı EQ:</strong> Klasik bucket-brigade <strong>Chorus</strong> (<code>OFF</code>, <code>I</code>, <code>II</code>, <code>I+II</code> ve <code>ÖZEL</code>), stereo <strong>GECİKME</strong> (<code>SÜRE</code>, <code>FDBK</code>, <code>DAMP</code>, <code>KARIŞIM</code>) ve 3 modlu <strong>LushReverb</strong> sekiz rakamı tank (<code>ROOM</code>, <code>HALL</code>, <code>PLATE</code>) barındıran sekmeli Stage FX bölümü; Quadra'nın sürüklenabilir <strong>canlı <code>RTA POST</code> FFT analizörlü 3 bantlı EQ'suyla</strong> eşleştirilmiş.</li>
+										<li><strong>96 Yerleşik Sahne Önayarı + Kullanıcı Önayar Bankası (<code>synth-presets/</code>):</strong> 8 kategoride <strong>96 sahneye hazır önayla</strong> birlikte gelir - <strong>Wavetable &amp; Hybrid</strong> (<em>PPG Ice Sweeper</em>, <em>West-Coast Rubber Bass</em>, <em>Hard Sync Solo</em>, <em>Clavinet Funk</em>, <em>Gamelan Pluck</em>, <em>FM Prog Bell Lead</em>, <em>Resonant Acid Formant</em>, <em>Hollow Clarinet Lead</em>, <em>Drawbar &amp; Strings</em>, <em>Super-Saw Anthem</em>, <em>Sub Grit Mono</em>), <strong>80s Icons</strong>, <strong>90s Classics</strong>, <strong>Juno Heritage</strong>, <strong>Pad ve Yaylılar</strong>, <strong>Leads &amp; Solos</strong>, <strong>Basses</strong> ve <strong>Arp, Keys &amp; Plucks</strong> dahil. Düzeltmelerini kaydedilmiş patch'e karşı A/B yapmak için <strong><code>KIYASLA</code></strong>'ya, kendi <code>.json</code> önayarlarını <code>synth-presets/</code>'e yazmak için <strong><code>Kaydet</code></strong>'e veya yerleşik 2 oktavlı ekran klavyesi + Pitch/Mod şeritlerini açmak için <strong><code>TUŞLAR</code></strong>'a tıkla.</li>
+										<li><strong>Sağ Tık MIDI Learn &amp; Hassas Giriş:</strong> <strong><code>İNCE 10x</code></strong> hassasiyet için herhangi bir sürgü veya düğmeyi sürüklerken <code>Shift</code> basılı tut, ya da tam bir değer yazmak veya o anda fiziksel bir MIDI CC kontrolcüsü bağlamak için herhangi bir parametreye sağ tıkla.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Sıfır Eklenti Yükleme Süreli Anında 80'ler Cover Seti:</strong> Biri Set 3'ün sonunda bir anons olarak <em>Jump</em>, <em>The Final Countdown</em> veya <em>Take On Me</em> çağırır. 4 GB'lık bir örnek kütüphanesinin diskten akmasını beklemek yerine, boş bir şeritte <code>SYN</code>'e tıkla, LCD patch tarayıcısından <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> veya <strong><code>004 Final Countdown</code></strong>'u seç ve sıfır RAM şişkinliği ve milisaniye altı tepkiyle hemen çal.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): Yerleşik 6-Op / 4-Op FM Sentezleyici &amp; 1984 Klavye Rig'i</h3>
+									<span class="image fit"><img src="screenshots/tr/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 5 donanım modu, 558 vintage önay ve algoritma yönlendirmesi ile 32 sesli FM sentezleyici" /><span class="img-caption">Poloshirt FM: 5 donanım modu ve 558 klasik önayarlı 32 sesli FM.</span></span>
+									<p><strong>Hairspray</strong>'in yanında, Fanfare'deki her kanal şeridi yuvası <strong>Poloshirt FM</strong> içerir (eski kod adı <code>CoplanDX</code>; şeritte <strong><code>DX</code></strong>'e tıkla veya 4 zincir yuvasından herhangi birinden <strong><code>Poloshirt FM (Built-in)</code></strong>'i seç <code>1</code>&ndash;<code>4</code>). Yeniden tasarlanmış <strong><code>OYNAT</code> / <code>EDIT</code></strong> arayüzü, derin bir operatör editörü (sürüklenebilir seviye çubuklu görsel operatör şeritleri, sürüklenebilir zarflar ve tıklanabilir bir algoritma diyagramı) yanında kategoriler, arama ve <strong>8 canlı sahne makrosu</strong> ile hızlı sahne taraması sunar. Birlikte <strong>Hairspray</strong> ve <strong>Poloshirt FM</strong>, çalıştırılabilir dosyanın içinde yerel, sıfır VST'li bir <strong>1984 Klavye Rig'i</strong> (Juno-106 + DX7/TX81Z/DX100) oluşturur:</p>
+									<ul>
+										<li><strong>Beş Seçilebilir Yamaha FM Donanım Topolojisi:</strong> <strong><code>DX7 (6 OP)</code></strong> (Google'ın <code>msfa</code> çekirdeğiyle çalışan klasik 6 operatörlü, 32 algoritmalı faz modülasyonu), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4 operatör, 8 algoritma), <strong><code>TX81Z (4 OP)</code></strong> (13 algoritma + operatör başına 8 çoklu dalga formu <code>W1</code>&ndash;<code>W8</code>), <strong><code>DUAL 2x4 OP</code></strong> ve <strong><code>DUAL 2x6 OP</code></strong> katmanlı modları arasında anında geçiş yap.</li>
+										<li><strong>558 Kategorize Vintage Fabrika Önayarı + Kaynak Etiketleri:</strong> Orijinal <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> ve <strong>TX81Z</strong> ROM bankalarından <strong>558 otantik fabrika sesiyle</strong> birlikte gelir; 11 müzikal kategoride düzenlenmiştir (<em>Piano &amp; Keys</em>, <em>Organs</em>, <em>Bells &amp; Mallets</em>, <em>Strings &amp; Pads</em>, <em>Brass &amp; Winds</em>, <em>Synth Leads</em>, <em>Bass</em>, <em>Guitars &amp; Plucks</em>, <em>Voices &amp; Choir</em>, <em>Drums &amp; Percussion</em> ve <em>SFX &amp; Atmospheres</em>). Her önayar donanım kaynak rozetini (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>) gösterir ve kategoriye özel BBD Chorus, Stereo Delay ve LushReverb ayarlarıyla yüklenir.</li>
+										<li><strong>Tam Operatör Kartları, Algoritma Diyagramı, Global LFO/PEG &amp; SysEx İçe Aktarma:</strong> <code>OP1</code>&ndash;<code>OP6</code> zarf hızlarını (<code>R1</code>&ndash;<code>R4</code>) ve seviyelerini (<code>L1</code>&ndash;<code>L4</code>), çıkış seviyesini (<code>OL</code>), kaba/ince/detune akordunu, sabit frekans modunu (<code>Fix</code>) ve TX81Z dalga formlarını (<code>W1</code>&ndash;<code>W8</code>) düzenle; canlı görsel taşıyıcı/modülatör yönlendirme diyagramıyla Algoritmalar <code>1</code>&ndash;<code>32</code> arasında adım adım gez; Global Feedback (<code>FB</code>), LFO ve Pitch Envelope'u (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>) ince ayarla; herhangi bir vintage 32 sesli <code>.syx</code> kartuş dökümünü içe aktarmak için <strong><code>Syx</code></strong>'e tıkla; veya özel <code>.json</code> patch'leri <code>fm-presets/</code>'te saklamak için <strong><code>Kaydet</code></strong>'e tıkla.</li>
+										<li><strong>4 Yuvalı Multi-Synth Zincir Yığma &amp; 11 Hybrid &ldquo;1984 Rig&rdquo; Şeridi (<code>strips/</code>):</strong> Her kanal şeridinin bağımsız tuş aralıkları, seviyeleri ve sessizleri olan 4 enstrüman zincir yuvası vardır (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>). Aynı şeritte <strong>CoplanDX</strong>'i Yuva 1'e ve <strong>BLEEP-216</strong>'yı Yuva 2'ye yığabilirsin - veya dahil edilen <strong>11 çift motorlu <code>.orstrip</code> kombinasyonundan</strong> herhangi birini yüklemek için sol <strong>Şeritler</strong> kenar çubuğunu aç (<em>01 FM Bell &amp; Flute Pad</em>, <em>02 FM Marimba &amp; Dream Pad</em>, <em>03 Space Vibe &amp; Shimmer Pad</em>, <em>04 Glocken &amp; Enya Chime</em>, <em>05 Brite Celeste &amp; Juno Warmth</em>, <em>06 Tubular Bells &amp; Cathedral</em>, <em>07 Metalimba &amp; PWM Air</em>, <em>08 Great Vibes &amp; Twin Peaks</em>, <em>09 Xylophone &amp; Hollow Pad</em>, <em>10 Space Chime &amp; Nostalgia Flute</em> ve <em>flute+fmxylo</em>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Klasik 1984 Katmanı (FM Mallet Atağı + Sıcak Analog Pad Kuyruğu):</strong> 1984'te stüdyo ve turne klavyecileri, FM sentezi cam gibi, vuruşlu çan/marimba transient'lerini mükemmelleştirirken analog DCO'lar + BBD chorus sıcak, nefes alan sustain'e sahip olduğu için bir Yamaha DX7'yi bir Roland Juno-106 veya Jupiter-8'e MIDI ile zincirlediler.<br /><br />
+										<strong>Şeritler</strong> kenar çubuğundan tek bir kanal şeridine <strong><code>01 FM Bell &amp; Flute Pad</code></strong> veya <strong><code>04 Glocken &amp; Enya Chime</code></strong> yükle: her nota, atakta keskin bir DX7/TX81Z mallet çınlaması ateşler ve bu, tek bir fader, tek bir mute düğmesi ve sıfır harici VST ile kontrol edilen lush bir BLEEP-216 flüt veya PWM pad'ine kesintisiz erir.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: Dahili 91 Ton Tekerlekli Organ &amp; Çift Leslie 122 / 147 / 760</h3>
+									<p>Her kanal şeridi zincir slotu <strong>Fanfare B3 Organ</strong> yükleyebilir (herhangi bir şerit slotundan <strong><code>Fanfare B3 Organ (Built-in)</code></strong> seçeneğini seçin ya da şeridin <strong><code>...</code></strong> menüsünden açın). Gerçek, fotogerçekçi bir <strong>ceviz ahşap damarı &amp; fırçalanmış bronz konsol</strong> içine yerleştirilen bu motor, ton tekerleğinden odaya uzanan eksiksiz sinyal zincirini sıfır harici eklentiyle modeller:</p>
+									<ul>
+										<li><strong>91 Ton Tekerlekli Üreteç &amp; Harmonik Perküsyon:</strong> Manyetik kutup parçası relüktans dalga biçimleriyle otantik senkron dişli oranları, 12 bölmeli şaft mikro titremesi, 9 baralı paladyum kontak kademeli tuş tıkırtısı, üreteç bölmesi diyafonisi (<code>LEAK</code>) ve klasik tek tetiklemeli tarayıcı sonrası Harmonik Perküsyon (<code>Perc ON</code>, <code>Yumuşak</code>, <code>Hızlı sönüm</code>, otomatik <code>1'</code> iptalli <code>3RD HARM</code>).</li>
+										<li><strong>LC Tarayıcı Vibrato / Chorus:</strong> Endüktör çekirdeği doygunluklu 8 kademeli dağıtıcı allpass merdiveni (<code>OFF</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>), onay kutuları ya da döner Scanner kadranıyla kontrol edilir; ayrıca bir <strong><code>V/C WARBLE</code></strong> derinlik kaydırıcısı bulunur (varsayılanı <strong><code>C1</code></strong> ve <code>0.22</code> warble, fabrikasyon <strong><code>vibe coda</code></strong> <code>888046666</code> presetinde).</li>
+										<li><strong>AO-28 Lambalı Preamp &amp; Swell Ekspresyonu:</strong> Sinyal kapılı 120 Hz B+ dalgalanması ve <code>DRIVE</code>, <code>TON</code>, <code>Tık</code>, <code>LEAK</code>, <code>Ses Seviyesi</code> ile <code>SWELL</code> (CC 11) için kalibre edilmiş saat 12 yönü varsayılanlarına sahip 4x oversample'lı asimetrik triyot + 6550 push-pull + transformatör çekirdek doygunluğu.</li>
+										<li><strong>Çift Asenkron Leslie 122 / 147 / 760 &amp; Açık/Kapalı Kabinler:</strong> Büyük siyah bir <strong><code>YAVAŞ / HIZLI</code></strong> rocker anahtarı ve ayrı bir <strong><code>Fren</code></strong> bat toggle ile kontrol edilir (ayrıca Mod Wheel CC 1 ve isteğe bağlı <code>CC64</code> sustain anahtarıyla da sürülür). Üç farklı döner kabin modeli arasından seçim yapın - <strong><code>122</code></strong> (sıcak 6550 lamba çiçeklenmesi &amp; yumuşak huş ağacı), <strong><code>147</code></strong> (vurgulu rock/gospel korna hırıltısı, varsayılan) ve <strong><code>760</code></strong> (hızlı rampalı solid-state sahne projektörü) - ve <strong><code>KAPALI</code></strong> (çift modlu iç ahşap duran dalga boşluk rezonansı &amp; louvre yansımaları) ile <strong><code>AÇ</code></strong> (havalandırmalı arka hazne, arka dalga tarağı, daha geniş dağılım &amp; ahşap-oda kuplajı) arasında geçiş yapın; bunların yanında <strong><code>YAYILIM</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong> ve <strong><code>ROOM</code></strong> bulunur.</li>
+										<li><strong>Katılımlı Ters Kayıt Tuşları (<code>P-KEYS</code> + <code>SET</code>):</strong> 73/88 tuşlu çalarlar yanlışlıkla basmasın diye varsayılan olarak devre dışıdır. Alt oktavı (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) klasik Hammond ters renkli kilitlenen kayıt tuşlarına (<code>C1</code> = İptal, <code>C#1&ndash;A#1</code> = 10 programlanabilir drawbar kaydı, <code>B1</code> = Live Drawbar'ları geri yükle) dönüştürmek için B3 başlığında <strong><code>P-KEYS</code></strong> seçeneğini etkinleştirin. Herhangi bir tuşu, <strong><code>SET</code></strong> düğmesine tıklayıp MIDI klavyenizde bir kayıt tuşuna basarak ya da ekrandaki manuel üzerinde ters bir tuşa <strong>sağ tıklayarak / Shift+tıklayarak</strong> programlayın. 12 kayıt slotunun tümü doğrudan her B3 presetinin içine kaydedilir.</li>
+										<li><strong>Yerleşik Stüdyo FX, Yeniden Akortlanmış Voicing Eğrisi &amp; Harici VST3 Insert'leri:</strong> Dahili 10 bantlı stüdyo voicing eğrisi, <code>Studio Wood Room</code> konvolüsyon IR, 6 FX düğmesi (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>REVERB</code> ve 301 ms Ping-Pong <code>GECİKME</code>), ayrıca isteğe bağlı <code>SAT VST</code> (Leslie öncesi) ve <code>LESLIE VST</code> (yerel Leslie'nin yerini otomatik Mod Wheel yönlendirmeyle alan) insert slotları.</li>
+										<li><strong>Donanım Drawbar CC Learn &amp; <code>+12</code> Oktav:</strong> Adlandırılmış donanım drawbar haritalarını isteğe bağlı <code>INV CC</code> ters çevirmeyle kaydetmek için <code>CC</code> profil açılır menüsüne tıklayıp <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> ya da <strong><code>+ Drawbar Eşlemesini Öğren/Düzenle...</code></strong> seçeneğini belirleyin. Bir <code>+12</code> oktav yukarı anahtarı ve açılıp kapatılabilen 61 tuşlu waterfall manuel (<code>TUŞLAR</code>, varsayılan olarak OFF) içerir.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar Electric Piano: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/tr/hotelbar_ep.jpg" alt="HotelBar Elektrik Piyano - Room 73 Rhodes &amp; Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: Room 73 Rhodes ve Room 200A Wurlitzer tınıları.</span></span>
+									<p>Her kanal şeridi zincir slotu <strong>HotelBar Electric Piano</strong> yükleyebilir (herhangi bir şerit slotundan <strong><code>HotelBar E-Piano (Built-in)</code></strong> seçeneğini seçin ya da şeridin <strong><code>...</code></strong> menüsünden açın). HotelBar, sıfır harici eklentiyle iki fiziksel modellenmiş vintage elektrikli piyano ve tam bir pedalboard/amp FX paketi sunar:</p>
+									<ul>
+										<li><strong>Room 73 (Fender Rhodes Fiziksel Modeli):</strong> Faz hizalı, kelepçeli-serbest bir tine ve kuplajlı tonebar'ı modelleyerek <strong>2x oversample'lı 3D manyetik dipol Faraday pickup</strong>ını besler. Yumuşak çalım sıcak, çan netliğinde bir temel frekans üretir; güçlü bastırmak tine'ı pickup kutbunun ötesine taşıyarak otantik harmonik hırıltı yaratır; buna doğal vuruşlu tine sönümü, ahşap tuş yatağı kütlemesi, cam gibi üst register çan ping'i ve yumuşak bir neopren çekiç atağı eşlik eder.</li>
+										<li><strong>Room 200A (Wurlitzer 200A Fiziksel Modeli):</strong> Hız kapılı reed hırıltısı, G4 üzerinde reed sertlikli üst register tatlılığı, çıtır damper bırakması ve çift 4&quot;&times;8&quot; dahili hoparlör voicing'iyle tek harmonikli elektrostatik reed &amp; tarak pickup'ını modeller.</li>
+										<li><strong>14 Etekli Konsol Kontrolü &amp; Yerleşik Vintage FX:</strong>
+											<ul>
+												<li><em>1. Satır (Ton &amp; Hissiyat):</em> <strong><code>Ses Seviyesi</code></strong>, <strong><code>TON</code></strong>, <strong><code>HIRILTI</code></strong> (pickup yakınlığı / reed ısırığı), <strong><code>DRIVE</code></strong> (yumuşak notalarda temiz kalan, sert velocity'lerde ve akorlarda kükreyen 2x oversample'lı asimetrik lamba/amp kırılması), <strong><code>SÖNÜM</code></strong>, <strong><code>HIZ EĞRİSİ</code></strong> ve <strong><code>GENİŞLİK</code></strong> (klavye stereo pan + mono'dan geniş stereo'ya canlı Mid/Side stereo sahne genişliği).</li>
+												<li><em>2. Satır (Vintage FX):</em> <strong><code>TREM HIZI</code></strong> &amp; <strong><code>TREM ŞİDDETİ</code></strong> (hem Rhodes &amp; Wurli'de optik stereo auto-pan tremolo), <strong><code>FAZER</code></strong> (6 kademeli stereo quadrature analog fazer), <strong><code>CHORUS</code></strong> (pürüzsüz sürekli Juno tarzı BBD chorus), <strong><code>LESLIE</code></strong> (tam çift rotorlu Leslie 122 döner hoparlör: <code>0%</code> Kapalı, <code>1&ndash;49%</code> Yavaş Chorale, <code>50&ndash;100%</code> Hızlı), <strong><code>GECİKME</code></strong> (sıcak bant sönümlü stereo ping-pong delay) ve <strong><code>ROOM</code></strong> (LushReverb stüdyo odası).</li>
+											</ul>
+										</li>
+										<li><strong>12 Sahneye Hazır Fabrikasyon Preset + Kullanıcı Presetleri:</strong> <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em> ve <em>Wurli Tremolo</em> ile birlikte gelir; ayrıca anında kullanıcı preseti kaydetme olanağı.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4 Bölümlü Multi-Timbral SF2 / SFZ Workstation</h3>
+									<p><strong>Quadra</strong>, Roland JV/XV ve Yamaha MOTIF gibi klasik konser raflarından esinlenen, Fanfare'in dahili 4 bölümlü multi-timbral SF2 / SFZ donanım tarzı workstation'ıdır. Ayrılmış <strong><code>QUADRA</code></strong> şerit düğmesine tıklayın (veya herhangi bir şeridin <code>...</code> menüsünden <code>Quadra Workstation...</code> açın); tek bir üçüncü taraf VST yüklemeden 4 katmanlı yığınlar, klavye split'leri ve velocity ile değişen brass/string/piano kombinasyonları kurun.</p>
+									<ul>
+										<li><strong>Çift Modlu Sahne Arayüzü (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> Temiz bir 4 yuvalı donanım rafı (Parts A&ndash;D) gösterir; her bölümde canlı dalga biçimi scope'u, sıcak arkadan aydınlatmalı analog VU metre, tıklanabilir preset çubuğu, bölüm başına <code>VOL</code> kaydırıcısı (sonuna kadar çekilince <code>VOL OFF</code> gösterir ve temizce sessize alır), tıklatarak yazılan <code>TUNE</code> kaydırıcısı ve bir master çıkış LED metre + scope bulunur. 4 bölümün tümünü temiz bir sayfa gibi sıfırlamak için başlıkta <code>INIT SOUND</code> düğmesine tıklayın.</li>
+												<li><strong>Edit View (2&times;2 Quad Grid):</strong> 4 bölümün tümünü aynı anda 2&times;2 ızgarada gösterir; sürüklenebilir <code>ATAK / SÖNÜM / Sustain / BIRAK</code> zarf grafikleri, filtre <code>KESME</code> / <code>REZONANS</code>, daha uzun tıklatarak yazılan <code>YARIM</code>, <code>İNCE</code> ve <code>OCT</code> akort kaydırıcıları (herhangi bir akort kaydırıcısının altındaki sayısal göstergeye tıklayıp kesin bir değer yazın), bölüm başına <code>INIT</code> düğmesi ve her Part A&ndash;D güç anahtarının hemen yanında canlı dikey peak metreler bulunur; böylece Performance View'e dönmeden seviyeleri dengeleyebilirsiniz.</li>
+											</ul>
+										</li>
+										<li><strong>Modal Olmayan Tuş Aralığı Learn &amp; Bölüm Başına Velocity:</strong> Herhangi bir bölümde <code>L:</code> veya <code>H:</code> düğmesine tıklayıp MIDI kontrolcünüzde ya da alttaki <strong>Stage Keyboard Dock</strong> üzerinde bir tuşa basarak split noktalarını modal açılır pencereler olmadan anında ayarlayın. Her bölümün ayrıca kendi <strong>Velocity Curve</strong> (<code>LIN</code>, <code>SOFT</code>, <code>HARD</code>, <code>FIX</code>) ve <strong>Velocity Sensitivity</strong> (<code>0&ndash;100%</code>) ayarı vardır.</li>
+										<li><strong>Ticari Açıdan Güvenli 2 Paketlik Ses Kütüphanesi &amp; Birleşik Gruplu Seçici:</strong> İlk çalıştırmada Fanfare'in kurulum sihirbazı bir Sound Library klasörü seçmenize ve iki ücretsiz, ticari açıdan güvenli ses paketini (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, toplam ~2&nbsp;GB) ana durum çubuğunun tam içinde <strong>canlı bir ilerleme çubuğu</strong> ile arka planda indirmenize olanak tanır. Chateau Grand, 6 katmanlı Salamander C5, jRhodes3d, B3/Pipe Organs, No Budget Orchestra strings/brass/winds/timpani, GeneralUser GS akordeonlar &amp; synth string'ler ve amp'e hazır gitarlar/baslarla yüklü gelir. İki paket de kurulduğunda Quadra'nın preset menüsü bunları otomatik olarak <strong><code>Tüm Temel Sesler (Türe Göre Gruplu)</code></strong> altında birleştirir; böylece bank değiştirmeden her iki kütüphane arasından seçim yapabilirsiniz. Vintage donanım meraklısı mısınız? Arşivlenmiş Roland S-330/S-550 disket kütüphanelerine göz atmak için kütüphane klasörü menüsünden <strong><code>Vintage Roland S-Series Disklerini Göster (Deneysel)</code></strong> seçeneğini etkinleştirin.</li>
+										<li><strong>Ortak Stüdyo FX &amp; Etkileşimli 3 Bantlı EQ:</strong> 4 bölümün tümünü <strong>Mod FX</strong> (<code>OFF</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), bol <strong>Juno Chorus</strong>, <strong>Stereo Delay</strong>, pürüzsüz <strong>Reverb</strong> ve sürüklenebilir eğri düğümlü <strong>3-Band Sweepable EQ</strong> üzerinden şekillendirin.</li>
+										<li><strong>35 Paketlenmiş User Patch &amp; Tam CC Recall:</strong> Preset yüklemek veya herhangi bir kategori altında <code>Update Existing</code> ya da <code>Save as New</code> ile kendi preset'inizi kaydetmek için 2 sütunlu <strong>User Patches</strong> çekmecesini açın. Fanfare 2.0 Pre, kutudan çıktığı haliyle hazır <strong>35 elle voicing'lenmiş başlangıç User Patch</strong> ile gelir (<em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> ve <em>Don't Stop Believing - 2 Pianos + Chorus</em>'ten <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em> ve <em>Blade Runner Analog Pad</em>'e kadar). 62 Quadra parametresinin tümü MIDI-Learn edilebilir (Learn'i kurmak CC firewall'unu otomatik olarak atlatır), 30 kontrol CC Assignment Manager'da canlı fader takibiyle sunulur ve her ayar User Patches, Strip Presets, Songs ve Setups arasında geri çağrılır.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (Break DJ Şeridi): Çift Deck Break Müziği, Oto-Seviyeleyici &amp; Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/tr/break_music_player.png" alt="Break Music Çift Güverteli DJ Oynatıcı" /><span class="img-caption">Break Music: ara müzikleri ve efektler için çift deck oynatıcı.</span></span>
+									<p>Break şeridiniz Fanfare'in <strong>DJ Booth</strong>'una kablolu bağlıdır (çift deck break müziği &amp; backing track çalar). Açmak için şeritte <code>MP3</code> düğmesine tıklayın (veya Tablet HUD'inizde <code>BREAK / DJ</code> sekmesine geçin). Her parça (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) yüklendiğinde tamamen RAM'e çözülür; böylece canlı çalma sahnede asla sabit diskinize veya kodeke dokunmaz:</p>
+									<ul>
+										<li><strong>Broadcast Oto-Seviyeleyici (<code>Seviye: ON</code>) + Canlı Gain Reduction Metre &amp; <code>GAIN</code> Fader:</strong> Sağ el master sütununda, doğrudan altında canlı amber/kırmızı Gain Reduction metre bulunan ve bir master çıkış <code>GAIN</code> fader'ıyla (<code>0.00</code> - <code>1.50</code>) eşlenen özel bir stereo broadcast parça seviyeleyici (<code>Seviye: ON</code> / <code>LEVEL: OFF</code>) bulunur. Sessiz 1970'ler vinil aktarımları nazikçe yükseltilir, brickwall'lanmış modern pop miksleri otomatik olarak evcilleştirilir; miksere dokunmadan break müziği ses seviyesini tüm gece sabit tutar.</li>
+										<li><strong>6 Preset Çalma Listesi Bankası (<code>1: HITS</code> - <code>6: BREAK</code>):</strong> Üst boyunca altı anında düğme (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Herhangi bir bankaya sol tıklayarak anında yükleyin ve çalmaya başlayın; diskte bir müzik klasörü atamak veya bankayı yeniden adlandırmak için sağ tıklayın.</li>
+										<li><strong>Çift Deck'ler (<code>DECK A</code> &amp; <code>DECK B</code>), Cue Kırpma &amp; Tempo Kilidi:</strong> Bağımsız <code>YÜKLE A...</code> / <code>YÜKLE B...</code> düğmeleri, geçen, toplam ve geri sayım zamanlayıcıları içeren sürüklenebilir oynatma kafaları (örn. <code>00:46 / 03:15 (-02:28)</code>), otomatik arka plan BPM &amp; downbeat analizi, yıkıcı olmayan <code>GİRİŞ</code> / <code>ÇIKIŞ</code> / <code>CLR</code> cue işaretçileri (uzun intro sohbetlerini atlayın veya erken geçişleri tetikleyin), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (çal, duraklat, durdur) ve manuel <code>B'YE BAĞLA</code> / <code>A'YA BAĞLA</code> tempo kilidi.</li>
+										<li><strong>Equal-Power Crossfader, <code>XFADE</code> Eğrileri, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> Crossfader'ı elle sürükleyin veya yumuşak otomatik kaymalar için <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> düğmesine tıklayın; geçiş uzunluklarını döngülemek için <code>XFADE</code> düğmesine tıklayın (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Bir parça Cue-Out noktasına ulaştığında sıfır ölü hava ile otomatik crossfade için <code>OTO-DJ: AÇIK</code> seçeneğini etkinleştirin, geçişler arasında tempoları eşleştirmek ve downbeat'leri quantize etmek için <code>RİTİM SENKRON: AÇIK</code> seçeneğini etkinleştirin ve <code>MOD: VİNİL (TEMİZ)</code> (artifaktsız stüdyo resampling) ile <code>MOD: TON KİLİDİ</code> (perde koruyucu WSOLA zaman esnetme) arasında geçiş yapın.</li>
+										<li><strong><code>AKILLI DÜZENLE</code>:</strong> Çalma listenizi <em>Yumuşak BPM Rampası (Düşük &rarr; Yüksek veya Yüksek &rarr; Düşük)</em>, <em>Minimal Tempo Adımı (Pürüzsüz Akış)</em>, <em>Enerji Dalgası (Build &amp; Peak)</em> seçeneklerine göre otomatik olarak sıralar veya listeyi tam bir <em>30, 45 veya 60 dakikalık</em> set arasına sığacak şekilde kırpar.</li>
+										<li><strong>YouTube 192k MP3 Yakalayıcı (<code>YOUTUBE'U AL</code>):</strong> Düğün ekibinden biri içeriye girmeden beş dakika önce daha önce hiç duymadığınız bir şarkı mı istedi? <code>YOUTUBE'U AL</code> düğmesine tıklayın, YouTube URL'sini yapıştırın; Fanfare indirip 192 kbps MP3'e dönüştürerek doğrudan hedef klasörünüze ve çalma listenize eklesin.</li>
+										<li><strong>Çalma Listesi Araç Çubuğu &amp; SQLite Kütüphanesi <code>EXPORT</code>:</strong> Dosyaları/klasörleri doğrudan listeye sürükleyin (veya <code>Dosya Ekle...</code> / <code>Klasör Ekle...</code> düğmesine tıklayın), <code>^ UP</code> / <code>v DN</code> ile yeniden sıralayın (veya <code>Alt+Up</code> / <code>Alt+Down</code>, silmek için <code>Sil</code>), seçili herhangi bir satırı <code>DECK A'YA</code> veya <code>DECK B'YE</code> gönderin, <code>Kaydet...</code> / <code>Yükle...</code> ile çalma listelerini kaydedin veya yükleyin ve kalıcı SQLite parça/BPM/cue veritabanınızı yedeklemek ya da <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (cue noktalarıyla)</strong> veya <strong>SQLite <code>.db</code> anlık görüntüsü</strong> biçiminde dışa aktarmak için <code>EXPORT</code> düğmesine tıklayın (ayrıca CSV'den meta veri içe aktarma).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Telefon Bildirimleri veya Ses Sıçramaları Olmadan 20 Dakikalık Set Arasını Atlatmak:</strong> Break müziği için telefonunuzu miksere takarsanız dört şey garantidir: bir SMS bildirim sesi PA'dan 110 dB ile patlar, çim biçme makineleri için bir YouTube reklamı tam bir ballad'ın ardından çalar, sessiz bir Fleetwood Mac parçası modern bir EDM remix herkesin kaşlarını havaya kaldırmadan hemen önce bar sohbetinin altında kaybolur ya da bara yürürsünüz ve Bluetooth'unuz bağlantıyı keser. Break DJ şeridiyle çalma listeniz Fanfare içinde RAM'den çalışır; <code>Seviye: ON</code> her şarkıyı sabit bir yemek-ya-da-dans ses seviyesinde tutar, FOH'a yönlendirilir (huzur ve sessizlik istiyorsanız IEM'lerinizde sessize alınır), siz de parçaları atlar veya ses seviyesini odanın öbür ucundaki tabletinizden sürersiniz.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. Song Builder</h3>
+									<p>Üst başlık çubuğundaki <strong><code>Build Song</code></strong> düğmesine tıklayın (veya <code>File &rarr; Şeritlerden şarkı oluştur...</code> seçin ya da Başlangıç karşılama ekranında <em>Şeritlerden Şarkı Oluştur</em> düğmesine tıklayın) ve <strong>Song Builder</strong> katmanını açın. Kayıtlı <code>.orstrip</code> preset klasörünüzü tarar ve bunları bir kontrol listesi olarak sunar:</p>
+									<ol>
+										<li>Yeni Şarkınızda istediğiniz Şeritlerin yanındaki kutuları işaretleyin (en fazla 24 şerit).</li>
+										<li>İşaretli her şerit için varsayılan ses seviyesi <code>CC:</code> numarasını ayarlayın (varsayılan CC 7).</li>
+										<li>Bir <strong>ŞARKI ADI</strong> yazın (örn. <code>Superstition</code> veya <code>Rosanna</code>).</li>
+										<li>İsteğe bağlı olarak <strong>Önceden Ardışık MIDI Kanalları Ata</strong> (her şeride Ch 1, Ch 2, Ch 3... atar) ve/veya <strong>Temiz Başlangıç Yüklemesi</strong> seçeneklerini işaretleyin.</li>
+										<li><strong><code>ŞARKI OLUŞTUR &amp; YÜKLE</code></strong> düğmesine tıklayın. Fanfare yeni <code>.json</code> Şarkı dosyasını Şarkılar kütüphanenize yazar ve tüm şeritler güvenli şekilde sessiz başlatılmış olarak mikser üzerine anında yükler; böylece hiçbir şey beklenmedik biçimde patlamaz.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>30 Saniyelik Soundcheck Audible'ı:</strong> Grup lideri soundcheck'te bir audible çağırır: "Bu gece o Stevie Wonder parçasını çalalım." Eklentileri tek tek sürükleyip bırakmak yerine <code>BUILD SONG</code> düğmesine tıklayın, <code>Clavinet Wah</code>, <code>Moog Bass</code> ve <code>Rhodes Mk1</code> seçeneklerini işaretleyin, <code>Stevie Clav</code> adını verin ve <code>ŞARKI OLUŞTUR &amp; YÜKLE</code> düğmesine basın. Stevie gibi çalmayı başarmak henüz desteklenmiyor, ancak gelecek bir sürüme planlandı.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Snapshots Rail (Anında Sıfır Gecikmeli Mix &amp; Routing Geri Çağırma)</h3>
+									<span class="image right"><img src="screenshots/tr/snapshots_rail.png" alt="Ana FOH/IEM metrelerin, IEM Click Track&#x27;in ve PANIC&#x27;in yanındaki en sağ Anlık Görüntüler rayı" /><span class="img-caption">Snapshots Rail: tek dokunuşla anlık mute/solo miksleri ve yönlendirme çağrısı.</span></span>
+									<p>Konsolun <strong>en sağ kenarı</strong> boyunca sabit, daraltılabilir <strong>Snapshots Rail</strong> bulunur (<code>SNAPS</code>, 84&nbsp;px genişliğinde veya <code>&gt;</code> / <code>&lt;</code> ile 22&nbsp;px'lik bir sekmeye daraltılabilir). Kalıcı Üst Çalma Listesi Çubuğundan tamamen bağımsız olan Snapshots, tüm VST'lerinizi set başında bir kez yüklemenizi ve şarkı ortasında bir eklentiyi veya sample'ı asla yeniden yüklemeden sesleri anında değiştirmenizi sağlar:</p>
+									<ul>
+										<li>Şerit Mute / Unmute durumları (<code>STAGE COMPACT</code> açıkken otomatik daralma durumları dahil)</li>
+										<li>Şerit FOH &amp; IEM fader seviyeleri, bus routing, şerit başına <code>IEM AYAR</code> ofsetleri ve Aux send'leri</li>
+										<li>Note Range split'leri, Transpose ayarları, şerit başına CC atamaları (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) ve MIDI kanal geçersiz kılmaları</li>
+										<li>Şerit DSP ayarları (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer ve Sampler durumları</li>
+									</ul>
+									<p><strong>Güvenli Canlı Geçiş (Kazara Üzerine Yazma Yok, Basılı Notlar Çınlamaya Devam Eder):</strong> Mevcut rack'inizi yeni, renk etiketli bir Snapshot olarak yakalamak için rayın altındaki <strong><code>+</code></strong> düğmesine tıklayın; bir Snapshot'ın üzerine yalnızca bilerek yazmak istediğinizde <strong><code>UPD</code></strong> düğmesine tıklayın (veya bir karoya sağ tıklayıp &rarr; <em>Geçerli Durumdan Güncelle</em> deyin) - canlıyken bir fader'ı itmek, uzaklaştığınızda kayıtlı Snapshot'ınızı asla bozmaz. Yalnızca mute, seviye veya DSP değiştiren Snapshot'lar arasında geçiş yaparken Fanfare global MIDI panic'i atlar; böylece basılı akorlar ve sustain kuyrukları pürüzsüz çınlar (MIDI panic yalnızca bir şeridin tuş aralığı, transpose veya MIDI kanalı değiştiyse devreye girer). Herhangi bir Snapshot karosuna sağ tıklayarak <strong>Geçerli Durumdan Güncelle</strong>, <strong>YENİDEN ADLANDIR</strong> (kompakt ~8 karakterlik sahne etiketleri), <strong>Color</strong> seçin (9 sahne rengi), <strong>MIDI Tetiği Ata (Öğren)...</strong> veya <strong>Sil</strong> deyin. Dizüstü tuşları <strong><code>1</code>&ndash;<code>9</code></strong> Snapshot 1&ndash;9'u doğrudan geri çağırır.</p>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Verse Piyano &rarr; Chorus Synth Brass &rarr; Bridge Solo:</strong> Aynı parçanın Verse ve Chorus bölümleri için asla iki ayrı Şarkı yüklemeyin. Piyano'nuzu 2. Şeride, Synth Brass'ınızı 3. Şeride ve Minimoog Lead'inizi 4. Şeride <em>tek</em> bir Şarkı içine koyun. <strong>Scene 1 ("VERSE")</strong> içinde 2. Şeridin (Piyano) sesini açın ve 3 &amp; 4. Şeritleri sessize alın. <code>+ SCENE</code> düğmesine tıklayın, <strong>"CHORUS"</strong> adını verin ve 3. Şeridin (Brass) sesini açın. <code>+ SCENE</code> düğmesine tıklayın, <strong>"SOLO"</strong> adını verin ve 4. Şeridin (Moog) sesini açın. Üç eklenti de zaten aynı Şarkı içinde RAM'de oturduğu için Verse, Chorus ve Solo arasında geçiş <strong>0.0 milisaniye</strong> sürer ve basılı reverb kuyruklarını asla kesmez.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Çalma Listesi, Şarkı Kısayolları &amp; Ön Yükleme</h3>
+									<p>Üst şarkı satırı ve <strong>Çalma Listesi</strong> kenar çubuğu aynı çalma sırasını gösterir. <code>+ Şarkı</code> ile şarkı ekleyin, şarkıları kenar çubuğuna sürükleyin ve orada yeniden sıralayın. Üst satırdaki bir şarkıya tıklayarak sette o kayda atlayın.</p>
+									<ul>
+									 <li><strong>Sonraki:</strong> Ok, Spacebar, Next kapsülü ve tablet aynı sonraki kaydı kullanır. Yeşil, şarkının hazır olduğu anlamına gelir. Eksik bir şarkı görünür kalır; böylece başka bir kayıt seçebilirsiniz. Sonda Next durur.</li>
+									 <li><strong>Şarkı Kısayolları:</strong> Numaralı on karo, istekler ve düzenli repertuvar için doğrudan erişimli şarkılardır. Çalma listesi çalma sırasını izlerken kendi atamalarını korurlar. Çalma Listesi aç iletişim kutusundan eski bir kuyruk haritasını çalma listesi olarak içe aktarabilirsiniz.</li>
+									 <li><strong>Kaydet ve yeniden aç:</strong> Sırasını yeniden kullanmak için çalma listesini kaydedin. Fanfare yeniden başlattığınızda etkin çalma listesini ve konumunuzu ayrı ayrı hatırlar.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. Dikey Ribbon Kenar Çubuğu (Şarkılar, Şeritler, Çalma Listesi, Kuyruk &amp; MIDI Monitörü)</h3>
+									<p>Konsolun sol kenarı boyunca <strong>Vertical Ribbon</strong>, kenar çubuğu çekmecesini beş odaklı sahne aracı arasında değiştirir (etkin simgeye tekrar tıklayın veya çekmeceyi daraltmak için alt ray düğmesine tıklayın):</p>
+									<ul>
+										<li><strong><code>Şarkılar</code> (+ <code>Sets</code>):</strong> Şarkılara göz atın, arayın, favorileyin ve düzenleyin. Çalma listesi sırasını değiştirmeden açmak için bir şarkıya çift tıklayın.</li>
+										<li><strong><code>Şeritler</code>:</strong> <code>.orstrip</code> yapı taşlarınıza göz atın. Yüklemek için bu sekmedeki herhangi bir şeridi doğrudan 24 mikser şeridinden herhangi birinin üzerine sürükleyip bırakın.</li>
+										<li><strong><code>Çalma Listesi</code>:</strong> Bu gecenin gösterisini yeniden sıralayın, geçerli Şarkıyı ekleyin, şarkıları kaldırın veya otomatik arka plan ön yüklemesiyle çalma listesinde adım adım ilerleyin.</li>
+										<li><strong>Şarkı Kısayolları:</strong> On doğrudan erişimli şarkı karosu; ayrıca kısayol haritaları için kaydetme ve yükleme.</li>
+										<li><strong><code>MIDI monitörü</code>:</strong> Rack'in hemen yanında canlı kayan MIDI giriş akışı; böylece kontrolcünüzün veya footswitch'inizin tam olarak hangi kanalı, notayı veya CC numarasını ilettiğini modal açmadan doğrulayabilirsiniz.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Gig Notepad &amp; Sahne Akor Rozetleri</h3>
+									<p>Üst çubuktaki <strong><code>NOTEPAD</code></strong> düğmesine tıklayın (veya <code>Ctrl+N</code> tuşlarına basın) ve <strong>Gig Notepad</strong>'i açın. Notlar doğrudan geçerli Şarkının <code>.json</code> dosyasının içine kaydedilir ve WebSockets üzerinden Tablet Stage HUD'inize canlı olarak eşitlenir:</p>
+									<ul>
+										<li><strong>Şarkı Başına Birden Çok Sekme:</strong> <code>+ Sekme</code> ve <code>TABS</code> düğmelerini kullanarak <code>Akorlar</code>, <code>Sözler</code> veya <code>Patch Cues</code> için sekmeler oluşturun.</li>
+										<li><strong><code>LIVE LOCKED</code> vs Düzenleme Modu:</strong> <code>LIVE LOCKED</code> etkinken not defteri çizelgenizi yüksek kontrastlı sahne görünümünde işler ve kazara yazmayı engeller. Düzenleyicinin ve biçimlendirme araç çubuğunun kilidini açmak için <code>LIVE LOCKED</code> düğmesine tıklayın.</li>
+										<li><strong>Otomatik Akor Rozetleri &amp; Renk Etiketleri:</strong> Herhangi bir akoru <code>[C#m7]</code>, <code>[F#7alt]</code> veya <code>[G/B]</code> gibi köşeli parantezlere alın; Fanfare bunu ışıltılı mavi bir <strong>Chord Badge</strong> hapı olarak işler. <code>[blue]Verse 1[/blue]</code>, <code>[green]Chorus[/green]</code>, <code>[yellow]Solo in E[/yellow]</code>, <code>[red]STOP ON 4![/red]</code> veya <code>**Bold**</code> gibi renk düğmeleri veya etiketler kullanın.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Yılda Yalnızca İki Kez Çaldığınız Bridge Modülasyonunu Hatırlamak:</strong> Şarkının %95'ini ezbere bilirsiniz; tek istisna, gitar solosundan önceki o tuhaf, bir minör üçlü yukarı modüle olan 5 ölçülük bridge ve şarkıcının düğünlerde her zaman üçüncü verse'ü atladığı gerçeğidir. Gig Notepad'e <code>[red]WATCH SINGER - SKIPS VERSE 3![/red]</code> ve <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> yazın. Bu Şarkı her yüklendiğinde çizelgeniz hem dizüstünüzde hem de nota sehpanızda duran iPad/Android tabletinizde otomatik olarak belirir.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Tablet Stage HUD &amp; Wi-Fi SoftAP Hotspot</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Stage Wi-Fi SoftAP üzerinde çalışan Fanfare Tablet Stage HUD" /><span class="img-caption">Tablet Stage HUD: Stage Wi-Fi üzerinden tek bakışta tüm setlist.</span></span>
+									<p><strong><code>Araçlar &rarr; Tablet uzaktan erişim...</code></strong> öğesini açın (veya soldaki Vertical Ribbon üzerindeki <strong>Wi-Fi simgesine</strong> tıklayın) ve <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong> uygulamasını başlatın. Fanfare, herhangi bir iPad, Android tablet veya telefonu kurulum gerektirmeyen dokunmatik ekranlı bir Stage Companion'a dönüştüren, <code>8080</code> portunda yüksek hızlı bir HTTP + WebSocket sunucusu gömer:</p>
+									<ul>
+										<li><strong>Sol Sütun (Stage Wi-Fi SoftAP):</strong> Mekanın 200 müşterinin spor yayınları izlediği "Free_Bar_WiFi" yönlendiricisine güvenmeyin. Dizüstünüzün Wi-Fi kartından doğrudan, özel bir Wi-Fi ağı yayınlamak için <code>SAHNE HOTSPOT BAŞLAT</code> düğmesine tıklayın, sonra ağa katılmak için üst QR kodunu tablet kameranızla tarayın.</li>
+										<li><strong>Sağ Sütun (Tablet Stage Companion):</strong> Tablet tarayıcınızda 5 sekmeli Stage HUD'i başlatmak için alt QR kodunu tarayın (veya gösterilen <code>http://...</code> URL'sini açın):
+											<ol>
+												<li><strong>STAGE HUD:</strong> Dev Prev/Next şarkı düğmeleri, yeşil ön yükleme göstergeli çalma listesi şeridi, etkin enstrümanlar listesi, <strong>88 Tuşlu Görsel Bölge Haritası</strong>, hızlı akor çizelgesi önizlemesi ve canlı bölümlü stereo LED FOH/IEM VU metreler.</li>
+												<li><strong>SONGS:</strong> Anında etiket filtrelemeli (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORİLER</code>) tüm Şarkı kütüphanenizin renk kodlu dokunmatik ızgarası.</li>
+												<li><strong>GIG NOTEPAD:</strong> Masaüstü Notepad'e anında çift yönlü WebSocket eşitlemeli tam ekran canlı akor çizelgesi &amp; söz görüntüleyici/düzenleyici.</li>
+												<li><strong>TOUCH MIXER:</strong> Çoklu dokunmatik FOH fader'ları, şerit başına IEM Trim fader'ları (FOH'a göre <code>0.00x</code> - <code>2.00x</code>, <code>1.00x</code> birim), Mute düğmeleri ve Master fader'ları.</li>
+												<li><strong>BREAK / DJ:</strong> YouTube MP3 yakalayıcı dahil, Break DJ şeridinin Dual-Deck çaları için uzaktan kontrol.</li>
+											</ol>
+										</li>
+										<li><strong>Sahneye Dayanıklı Kontroller:</strong> Tablet HUD başlığı, güneşli açık hava festival patoları için üretilmiş tek dokunuşla <strong><code>PARLAK</code> / <code>DARK</code></strong> tema anahtarı, bağlantınızın sağlıklı olduğunu her zaman bilmeniz için canlı <strong><code>WS: ms</code></strong> WebSocket gecikme göstergesi ve yanlış bir başparmak kaydırmasının bir ballad'ın ortasında basılı bir akoru asla susturmaması için kasıtlı 0.7 saniyelik basılı tutma gerektiren korumalı bir <strong><code>PANIC &middot; HOLD</code></strong> düğmesi içerir.</li>
+										<li><strong>USB Tethering İpucu:</strong> Wi-Fi olmadan kablolu, parazitsiz güvenilirlik mi istiyorsunuz? Tabletinizden dizüstünüze bir USB kablosu takın ve tablette <em>USB Tethering</em> seçeneğini etkinleştirin.</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Çift FOH ve IEM fader&#x27;lı Fanfare mobil Touch Mixer" /><span class="img-caption">Touch Mixer: telefon veya tabletten fader, mute ve snapshot kontrolü.</span></span>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Sahnede Dizüstü Kapağını Kapatmak:</strong> Bir funk konserinin ortasında dizüstü standında ışıltılı bir elektronik tabloya bakarak kimse havalı görünmez. Dizüstünüzü güvenli bir şekilde yan taraftaki rack çantanıza park edin, 10 inçlik bir tableti üst klavyenizin nota rafına Velcro ile yapıştırın ve tüm geceyi (şarkı geçişleri, akor çizelgeleri, fader sürüşleri ve break müziği) dokunmatik ekran HUD üzerinden yönetin.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. Yapılandırma, Temalar, Sürüm Geçmişi &amp; Stres Testi</h3>
+									<p>Fanfare'i yapılandırmak için <strong><code>Araçlar &rarr; Ayarlar...</code></strong> öğesini açın (veya Menü Çubuğundaki <code>View</code> / <code>Rig</code> ya da sol rayın altındaki <strong>Dişli Simge</strong> düğmesine tıklayın):</p>
+									<ul>
+										<li><strong><code>UI ÖLÇEĞİ</code>, <code>YAZI BOYUTU</code> &amp; <code>METİN RENGİ</code>:</strong> Büyük 32&Prime;/4K ekranlar ve yüksek kontrastlı sahne aydınlatması için tasarlandı. Tüm arayüzü <code>100%</code> ile <code>150%</code> arasında ölçekleyin, <strong>YAZI BOYUTU</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) ile metin okunabilirliğini artırın ve yüksek kontrastlı <strong>METİN RENGİ</strong> presetleri arasından veya <code>...</code> renk seçici aracılığıyla herhangi bir özel renk seçin.</li>
+										<li><strong><code>TEMA</code> (<code>View &rarr; Tema</code>):</strong> Yedi sahne ayarı yapılmış palet arasında anında geçiş yapın: beş düz Studio çalışma alanı - <strong><code>Studio</code> (Varsayılan)</strong> (sakin kömür + sıcak amber), <strong><code>Studio Scarlett</code></strong> (synth editörü obsidyen + koyu kırmızı), <strong><code>Studio Sapphire</code></strong> (gece yarısı arduvaz + buz mavisi), <strong><code>Studio Jade</code></strong> (koyu orman grafiti + fosfor nane) ve <strong><code>Studio Daylight</code></strong> (düz açık stüdyo kağıdı) - ayrıca klasik donanım <strong><code>Front Panel Dark</code></strong> ve açık hava güneş ışığı <strong><code>Front Panel Bright</code></strong>.</li>
+										<li><strong><code>VERSION HISTORY</code> (Kütüphanedeki herhangi bir Şarkı, Set veya Şeride Sağ Tıklayın):</strong> Her kaydettiğinizde Fanfare, <code>%APPDATA%\Fanfare\history\</code> içinde dönen zaman damgalı anlık görüntüler (ayrıca <code>.bak</code> yedekleri) tutar. Kütüphane Kenar Çubuğundaki herhangi bir öğeye sağ tıklayın ve zaman damgalarını ve boyutları inceleyip önceki herhangi bir sürümü tek tıkla geri yüklemek için <strong><code>Sürüm geçmişi...</code></strong> seçeneğini belirleyin.</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> ASIO sürücünüzü, etkin giriş/çıkış kanallarını, örnekleme hızını (44.1 / 48 kHz) ve buffer boyutunu seçin; ayrıca MIDI giriş cihazlarını etkinleştirin veya devre dışı bırakın.</li>
+										<li><strong><code>Motor &amp; CPU ayarı</code>:</strong> Hibrit CPU affinity ve donanım kesmesi kalkanı ayarlarını açar (bkz. Bölüm 21).</li>
+										<li><strong><code>EKLENTİ YÖNETİCİSİ</code> (<code>Rig &rarr; Eklenti Yöneticisi...</code>):</strong> Özel VST3 &amp; LV2 tarama klasörleri ekleyin veya kaldırın, istenmeyen eklentiler seçicide gizli kalsın diye bulunan eklentileri etkinleştirin veya devre dışı bırakın, <code>Tümü / ETKİN / DEVRE DIŞI</code> filtresini kullanın ve arka planda <code>Şimdi Tara</code> tetikleyin.</li>
+										<li><strong><code>EKLENTİLERİ TARA</code>:</strong> Yeni kurulan eklentiler için varsayılan ve özel VST3 / LV2 (ve macOS AU) dizinlerinizi tarar.</li>
+										<li><strong><code>Veriyolu yönl.</code>:</strong> Ses arayüzünüzdeki hangi fiziksel stereo çıkışların <strong>FOH Master Bus</strong> (Çıkışlar <code>1+2</code>, <code>3+4</code>, <code>5+6</code> veya <code>7+8</code>), hangilerinin <strong>IEM Master Bus</strong> taşıyacağını seçin ve Genel Varsayılan MIDI Kanalınızı (<code>Omni</code> veya <code>Ch 1..16</code>) ayarlayın.</li>
+										<li><strong><code>IEM CLICK TRACK</code> (Üst Çubuk <code>Tık</code> Düğmesi):</strong> Kilitsiz, sıfır tahsisli sentezlenmiş metronom ve 1 ölçülük / 2 ölçülük sayım, kesinlikle <strong>IEM bus</strong> içine karıştırılır (asla FOH'a gönderilmez); ayarlanabilir BPM (30&ndash;260), ölçü başına vuruş, seviye ve mod (<code>Sürekli</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>) ile. Click temposu ve zaman imzası şarkı başına kaydedilir ve doğrudan ana ekranda gösterilir.</li>
+										<li><strong><code>Açılışta son şarkıyı yeniden aç</code>:</strong> Fanfare'in başlatıldığında önceki şarkınızı otomatik olarak yeniden yükleyip yüklemeyeceğini veya boş bir rig ile açılıp açılmayacağını kontrol eden Yapılandırma anahtarı (varsayılan olarak ON).</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> Hem FOH (<code>-0.3 dBFS</code>) hem de IEM (<code>-0.5 dBFS</code>) bus'larında, yaramaz eklentilerden kulakları ve PA hoparlörlerini korumak için 64 örneklik NaN/Inf mute tutmalı, sıfır gecikmeli stereo bağlı güvenlik limiter'ı.</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> Bir şeridi sessize alan veya transpose eden bir scene'i geri çağırmak, o anda basılı notaların ve sustain kuyruklarının ani kesilmeler olmadan doğal şekilde çınlamasını sağlar. Şerit başına <strong>Shared Sustain (CC64)</strong>, tek bir sustain pedalının çok klavyeli kurulumlarda notaları basılı tutmasını sağlar.</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>Rig &rarr; Backup Keyboard Map...</code>):</strong> Herhangi bir şarkı, split veya CC learn gelen MIDI'yi görmeden önce uygulanan global MIDI ingress remap. Sahneye kiralık veya yedek bir klavye takın ve tek bir kayıtlı <code>.json</code> şarkı dosyasını bile düzenlemeden MIDI kanalını, global yarım ton transpose (&plusmn;24), sustain pedalı polarite ters çevirme veya tek bir CC remap (örn. CC&nbsp;4 &rarr; CC&nbsp;11) zorlayın.</li>
+										<li><strong><code>Sesi Sıfırla</code> (Alt Durum Çubuğu &amp; Ayarlar):</strong> ASIO/WASAPI sürücüsünü temizce kapatır (80&nbsp;ms USB uç nokta yerleşmesiyle), yeniden açar ve kablo çekmeden ~1 saniyede USB MIDI portlarını yeniler.</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> Özel SF2/SFZ Sound Library klasörünüzü ayarlayın, küratörlü 2'li başlangıç paketini canlı bir ilerleme çubuğuyla arka planda indirin veya Quadra için yerel SoundFont bankalarını içe aktarın.</li>
+										<li><strong><code>LANGUAGE / 22 BUNDLED LANGUAGES</code> (Üst Çubuk Dil Düğmesi &amp; İlk Çalıştırma Seçici):</strong> Fanfare, İngilizce artı <strong>22 paketlenmiş UI dili</strong> (<code>de, es, fr, it, pt, nl, pl, hu, tr, el, ru, uk, ja, ko, zh, hi, pa, th, vi, id, ms, tl</code>) ile gelir; yerel yazı sistemi etiketleri ve anında canlı UI hot-reload (yeniden başlatma gerekmez) sunar. İlk çalıştırmalar, kurulum sihirbazından önce Dil Seçiciyi gösterir. <strong>16 eksiksiz yerelleştirilmiş HTML kılavuzu</strong> (<code>manual-&lt;lang&gt;.html</code>) UI terminolojisiyle otomatik olarak eşleşir.</li>
+										<li><strong><code>STAGE GENIE</code> (<code>Yardım &rarr; Stage Genie...</code>):</strong> Doğrudan Fanfare'in Stage Survival Manual'inden ve bilgi tabanından oluşturulmuş, temelli bir sorun giderme asistanı. İngilizceyi ve 22 dilin tümünü destekler, mevcut olduğunda eşleşen yerelleştirilmiş kılavuza (<code>manual-&lt;lang&gt;.html</code>) otomatik bağlanır ve web'de <code>help.html</code> adresinde açılır.</li>
+										<li><strong><code>STRES TESTİ BAŞLAT</code>:</strong> Hızlı scene değişimleri ve ağır sentetik DSP yükü ateşleyerek rig'inize işkence testi yapar; böylece buffer boyutunuzu cumartesi gecesi gitar solosu sırasında öğrenmek yerine evde doğrulayabilirsiniz.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. Stage Setups &amp; Donanım Takma Adları</h3>
+									<p>Şarkılarınızı ve kanal şeritlerinizi belirli fiziksel USB portlarından ve ses arayüzlerinden ayırmak için <strong><code>Rig &rarr; Stage Setups...</code></strong> öğesini açın (veya <strong><code>Rig &rarr; Sahne kurulumuna geç</code></strong> ile kayıtlı rig'ler arasında doğrudan geçiş yapın). Bir şarkıyı <code>2- Yamaha CK88-1</code> gibi ham bir OS portuna sabit kablolamak yerine şeritlerinizi mantıksal <strong>Hardware Roles</strong> öğelerine (<code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> veya <code>Foot Pedal</code> gibi) atayın ve bu rolleri bu gece takılı olan herhangi bir fiziksel donanıma eşleyin.</p>
+									<ul>
+										<li><strong>Çok Cihazlı Rig Desteği (31 MIDI Girişine Kadar):</strong> Birden çok klavyeyi, USB/Bluetooth kontrol yüzeylerini (<strong>M-VAVE SMK-25</strong> ve <strong>M-VAVE SMC-Mixer</strong> için yerleşik şablonlar dahil, 76 diğer kontrolcüyle birlikte) ve ekspresyon pedallarını aynı anda birleştirin.</li>
+										<li><strong>Tek Dokunuşla <code>Öğren</code> &amp; Canlı MIDI Monitörü:</strong> Soundcheck sırasında Stage Setups'ı açın, herhangi bir rolde <code>Öğren</code> düğmesine tıklayın ve fiziksel donanım üzerinde tek bir tuşa veya düğmeye basın. Canlı MIDI monitör çubuğu gelen olayları doğrular ve eşleşen rol satırını gerçek zamanlı olarak yakar.</li>
+										<li><strong>Cihaz Başına Giriş Koşullandırma:</strong> Tek bir şarkıya dokunmadan uyumsuz donanımı global olarak düzeltin: cihaz başına <strong>Transpose</strong> (takılı nota güvenli NoteOff takibiyle), <strong>MIDI Channel Filter / Remap</strong>, <strong>Velocity Curve</strong> ve <strong>Sustain Pedal Polarity Inversion</strong> uygulayın (kiralık bir sustain pedalı ters çalıştığında hayat kurtarır).</li>
+										<li><strong>Ses Arayüzü &amp; FOH/IEM Routing Yakalama:</strong> Her Stage Setup, <strong>ASIO sürücünüzün</strong>, örnekleme hızının, buffer boyutunun ve <strong>FOH / IEM çıkış kanal çiftlerinin</strong> anlık görüntüsünü alabilir; böylece ev masaüstü arayüzü (yerleşik bir CK88 gibi) ile rack arayüzü (Behringer UMC1820 gibi) arasında tek tıkla geçiş yapabilirsiniz.</li>
+										<li><strong>Notlar, Açıklamalar &amp; Güvenli Yedek:</strong> Kurulum notları (kablolar, DI kanalları, sahne planları) ekleyin ve beş görsel rig kartından birini seçin. Eşlenen bir rol belirli bir konserde atanmamışsa Fanfare güvenle tüm MIDI girişlerini kabul etmeye geri döner ve şeridi rozetler; böylece sahnede asla sessiz kalmazsınız.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. Motor &amp; CPU Çekirdek Optimizasyonu</h3>
+									<p>Modern Windows dizüstüler (özellikle 12.-14. Nesil Intel &amp; Core Ultra), CPU metreniz %12 dese bile canlı sesi sabote etme alışkanlığına sahiptir. Fanfare'in <strong>MOTOR VE CPU OPTİMİZASYONU</strong> ekranı, Windows çekirdeğini evcilleştiren, herkesin anlayacağı dört basit anahtar sunar:</p>
+									<ol>
+										<li><strong>CPU Çekirdek Atama (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> Hibrit CPU'larda (hem P-çekirdekleri hem E-çekirdekleri olan), gerçek zamanlı ses ve DSP işçi thread'lerini yalnızca hızlı Performans çekirdeklerine (P-çekirdekleri) sabitler; UI grafiklerini, disk akışını ve arka plan Şarkı ön yüklemesini Verimlilik çekirdeklerine (E-çekirdekleri) yönlendirir; böylece arka planda yapılan bir şarkı yüklemesi asla ses kliki yaratmaz. <strong>Hibrit Olmayan &amp; Küçük Dizüstü Otomatik Ayarı:</strong> Hibrit olmayan CPU'larda (E-çekirdeği yok) veya küçük <code>&le; 4</code> çekirdekli dizüstülerde (11. Nesil dört çekirdekli i5/i7 ince-hafifler gibi), Fanfare otomatik olarak <code>Use All Cores</code> varsayılanını kullanır (Engine Tuning içinde açıkça bir tercih kaydetmediğiniz sürece); böylece Windows ses thread'lerini meşgul arka plan işleri etrafında serbestçe zamanlayabilir, onları sabitlenmiş çekirdeklere hapsetmek yerine.</li>
+										<li><strong>Shelter CPU 0 (Donanım Kesmesi Kalkanı):</strong> Windows, anakart donanım kesmelerinin (USB kontrolcüleri, Wi-Fi adaptörleri, pil ACPI sensörleri) neredeyse tümünü CPU Çekirdek 0'a yönlendirir. <em>Shelter CPU 0</em> seçeneğini etkinleştirmek Fanfare'in gerçek zamanlı ses thread'lerini Çekirdek 0'dan tahliye eder (ayrıca Çekirdek 0'ın Hyper-Thread kardeşini sabitlenmiş DSP işçi dilimlerinden çıkarır); böylece bir Wi-Fi veya pil yoklama sıçraması asla bir ses buffer'ını kesmez.</li>
+										<li><strong>Windows 11 Güç Kısmasını Önleme (EcoQoS):</strong> Windows 11'in ses thread'lerinizi gizlice "Efficiency Mode" moduna almasını ve şarkılar arasında CPU saat hızınızı yarıya düşürmesini durdurur.</li>
+										<li><strong>DSP İşleme Hattı (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> Paralel mod, etkin şeritleri kilitsiz iş paylaşımıyla aynı anda birden çok fiziksel P-çekirdeğine dağıtır; Sıralı mod şeritleri tek bir thread üzerinde peş peşe işler.</li>
+										<li><strong>Sahne Termal &amp; Firmware Kısma Monitörü:</strong> CPU paketi sıcaklığını ve anakart saat kısmalarını sürekli izler. Modern turbo boost yapan Intel/AMD dizüstüler için ayarlanmıştır; böylece kısa tek yoklama turbo sıçramaları yok sayılır: termal uyarı banner'ı yalnızca <strong>2 ardışık yoklama &ge; <code>96&deg;C</code></strong> sonrasında (veya anlık bir sıçrama &ge; <code>99&deg;C</code>) kilitlenir ve &le; <code>89&deg;C</code> değerinde otomatik olarak temizlenir.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Altın Sahne Kuralı</span><br />
+										<strong>AC Güç Adaptörünüzü Her Zaman Takın:</strong> Bir Windows dizüstü pil gücünde çalıştığında, anakartın gömülü kontrolcüsü hangi yazılım ayarlarını etkinleştirirseniz etkinleştirin CPU saat hızlarını agresif şekilde kısar ve USB hub'larını uykuya alır. Fanfare, başlangıçta pil ile çalıştığını algılarsa sizi uyarır. Sahnede her zaman AC şebeke gücüne takın!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. Şerit Başına Kaynak &amp; DSP Inspector</h3>
+									<span class="image fit"><img src="screenshots/tr/active_vst_windows.png" alt="Aktif VST3 eklentileri ve performans izleme" /><span class="img-caption">Resource Inspector: yüklü her eklenti, penceresi ve CPU maliyeti.</span></span>
+									<p>Üst telemetri çubuğundaki <strong><code>CPU: %</code></strong> veya <strong><code>RAM: MB</code></strong> göstergesine herhangi bir anda tıklayarak <strong>Fanfare Resource &amp; DSP Inspector</strong> uygulamasını açın. Üst boyunca dört canlı bellek/CPU özet kartı (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> ve <em>Free System RAM</em>) ve her şeridin ile Aux Return'ün tam olarak ne kadar gerçek zamanlı DSP CPU yüzdesi tükettiğini gösteren canlı bir şerit başına tablo görüntüler.</p>
+									<p>Sizi alarma geçirmeden önce bilinmesi gereken bir tuhaflık: <em>Total Real-Time DSP Load</em>, her şeridin bireysel yükünün toplamıdır ve şeritler paralel işlendiği için meşru olarak %100'ü aşabilir. Başlıktaki <code>CPU</code> göstergesi, kesilmeleri gerçekten öngören sayıdır.</p>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Downbeat'ten Önce Suçlu Eklentiyi Bulmak:</strong> CPU metreniz aniden %65'e fırlar ve sekiz şerit yüklüdür. Hangi eklentinin işlemcinizi canlı canlı yediğini tahmin etmek yerine üst çubuktaki <code>CPU:</code> düğmesine tıklayın. 2. Şeridin (Rhodes) %1.8 CPU, 3. Şeridin (B3) %3.2 CPU kullandığını ve 6. Şeritte "Ultra 16x Oversampling" açık olan bir butik sintetizörün tek başına %48 CPU yediğini hemen görürsünüz. 6. Şeridi sessize alın veya oversampling değerini 2x yapın; CPU'nuz hemen %10'a geri düşer.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor: Hasta Kurulumları Teşhis Etme &amp; Rehabilite Etme</h3>
+									<p>Windows'ta er ya da geç, üçüncü taraf bir VST3 satıcısı eski bir kayıtlı patch blob'una takılan bir güncelleme yayınlar, bir sample sürücü harfi değişir veya yeni eklenen bir eklenti COM/QML başlatıcısı içinde takılır - ve geçen ay çalışan bir Şarkı kurulumu (<code>.json</code>) aniden yüklemeyi reddeder. 24 şeritlik fader'ları, tuş split'lerini, CC eşlemelerini ve scene'leri kaybetmek yerine <strong>Rig Doctor</strong> uygulamasını açın:</p>
+									<ul>
+										<li><strong>Rig Doctor Nasıl Açılır:</strong> Soldaki <strong><code>Şarkılar</code></strong> kenar çubuğunda herhangi bir şarkıya sağ tıklayın ve <strong><code>Teşhis &amp; onarım (Rig Doctor)...</code></strong> seçeneğini belirleyin, <strong><code>Araçlar &rarr; Rig doctor...</code></strong> seçin (veya <code>File &rarr; Diagnose &amp; repair song...</code>), ya da Missing / Timed-Out Plugins bildirimi veya Song Load Failed iletişim kutusu üzerinde doğrudan <strong><code>RIG DOCTOR...</code></strong> düğmesine tıklayın.</li>
+										<li><strong>Otomatik Statik Kontrol, <code>.bak</code> Diff &amp; Log Adli İncelemesi:</strong> Bir kurulum açtığınız anda Rig Doctor, JSON şemasını, Base64 eklenti durum blob'larını, diskteki kurulu VST3 yollarını, harici WAV/IR/MP3 medya dosyalarını ve oturum kilitli yolları doğrular. Kardeş bir <code>&lt;song&gt;.json.bak</code> dosyası varsa Rig Doctor her slotu yedekle otomatik olarak karşılaştırır (<code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> veya <code>PATCH EDITED vs .bak</code> vurgularıyla) ve <code>OpenRig_log.txt</code> dosyasını o şarkıyla ilgili yakın zamanlı takılmalar veya zaman aşımları için tarar - genellikle bir test bile çalıştırmadan önce tam suçluyu adlandırır.</li>
+										<li><strong>İzole Kuru Çalıştırma Eklenti Testçisi (<code>TÜM EKLENTİLERİ DENE</code> / <code>SEÇİLENİ DENE</code>):</strong> Her VST3'ü, canlı şarkı yükleyiciyle tamamen aynı STA mesaj-thread'i vs. MTA işçi-thread'i yolunu kullanarak tek tek örneklendirir, kayıtlı Base64 patch durumunu uygular, sessiz bir <code>prepareToPlay</code> + <code>processBlock</code> kontrolü çalıştırır ve milisaniye cinsinden tam yükleme süresini (<code>PASS (412 ms)</code>) raporlar veya hatayı sınıflandırır (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). RAM ağırlıklı Kontakt veya Omnisphere kurulumlarını yoklarken önce <em>Test etmeden önce etkin canlı rig'i kaldır</em> seçeneğini işaretleyin.</li>
+										<li><strong>Slot Başına Cerrahi Eylemler (Sıfır Yan Hasar):</strong> Her eklenti satırında dört yıkıcı olmayan eylem düğmesi bulunur:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> Eklentiyi ve kayıtlı patch'ini olduğu gibi bırakın.</li>
+												<li><strong><code>OFF</code>:</strong> Eklentiyi ve patch'i slotta tutun, ancak <code>enabled = false</code> ayarlayın; böylece daha sonra elle yeniden etkinleştirebilirsiniz.</li>
+												<li><strong><code>SIFIRLA</code>:</strong> Eklentiyi slotta tutun, ancak bozuk Base64 patch blob'unu temizleyin; böylece VST3, slotun fader'larını, split'lerini, CC'lerini ve scene'lerini koruyarak fabrika init patch'ine temizce önyüklenir.</li>
+												<li><strong><code>KALDIR</code>:</strong> Şeridi, mikser routing'ini, tuş aralığını, CC bağlamalarını ve her Scene'i koruyarak yalnızca o eklenti girdisini zincirden kaldırın.</li>
+											</ul>
+										</li>
+										<li><strong>Tek Tıkla Kurtarma Araçları:</strong> Önce eski örnekleri kaldırıp sonra kurmayı tercih eden ağır şarkılar için <strong><em>Temiz Başlangıç yüklemesini zorla (<code>freshBuild</code>)</em></strong> anahtarını açın, ölü medya referanslarını ayıklamak için <strong><em>Eksik WAV/IR/MP3 yollarını temizle</em></strong> seçeneğini işaretleyin, oturumun önceki bölümünde zaman aşımına uğramış bir eklentiyi yeniden denemek için <strong><code>CLR SESSION LOCKS</code></strong> düğmesine tıklayın veya önceki bir anlık görüntüye geri dönmek için <strong><code>.BAK'I GERİ YÜKLE</code></strong> / <strong><code>GEÇMİŞ...</code></strong> kullanın. Hazır olduğunuzda <strong><code>KOPYA KAYDET...</code></strong>, <strong><code>ONAR &amp; KAYDET</code></strong> (<code>.bak</code> yedeği aldıktan ve bir Sürüm Geçmişi anlık görüntüsü kaydettikten sonra atomik yazar) veya <strong><code>ONAR &amp; ŞİMDİ YÜKLE</code></strong> seçeneklerini belirleyin.</li>
+										<li><strong>Komut Satırı Yardımcısı (<code>tools/rig_doctor.ps1</code>):</strong> Fanfare'i açmadan önce bir şarkı klasörünü terminalden incelemeyi mi tercih edersiniz? <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> komutunu çalıştırarak tam bir eklenti envanteri, <code>.bak</code> diff ve log taraması yazdırın veya dosyaları çevrimdışı rehabilite etmek için <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> parametrelerini geçin.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>13 Eklentili Bir Grup Kurulumunu 45 Saniyede Rehabilite Etmek:</strong> Provada <em>Last Waltz</em> şarkısına tıklarsınız ve yükleme yarıda takılır. Kenar çubuğundaki şarkıya sağ tıklayın &rarr; <code>Teşhis &amp; onarım (Rig Doctor)...</code>. Adli rapor anında <code>+NEW vs .bak &rarr; Strip 16: Raum</code> işaretler (veya <code>TÜM EKLENTİLERİ DENE</code> <code>Strip 7: PATCH FAULT</code> işaretler). Yalnızca o satırda <code>SIFIRLA</code> (veya <code>KALDIR</code>) düğmesine tıklayın, <strong><code>ONAR &amp; ŞİMDİ YÜKLE</code></strong> düğmesine basın; 24 şeridin, split'in ve scene'in tümü hiçbir şeyi yeniden kurmadan doğrudan konsola yüklenir.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. Yorumlar, Özellik Fikirleri &amp; Kendi Çözümünüzü Üretmek</h3>
+									<p>Bir sahne savaş hikayeniz, bir hata raporunuz veya cumartesi gecesi hayatınızı kurtaracak bir özellik fikriniz mi var? <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> sayfamızdaki sohbete katılın; ne çaldığınızı ve neye ihtiyacınız olduğunu bize bildirin.</p>
+									<blockquote>
+										<span class="use-case-label">Kendi Çözümünü Üretme Yaklaşımı</span><br />
+										<strong>Google Antigravity ile Rig'inize Uydurmak İçin Hack'leyin:</strong> Fanfare %100 açık kaynak C++ ve JUCE olduğu için, ticari bir yazılım şirketinin belirli klavyeniz veya grup kurulumunuz için bir düğme eklemesini dileyerek beklemenize gerek yok.<br /><br />
+										Depoyu klonlayın, kaynak kodunu ve gerekli bağımlılıkları <strong>Google Antigravity</strong> içine bırakın ve aracıya neyi değiştirmek istediğinizi söyleyin. Tek bir 80'ler cover parçası için özel bir harmonizer skalası, özel bir MIDI kontrolcü el sıkışması veya özel bir sahne ekranı gerekirse, kendi kişiselleştirilmiş fork'unuzu bir öğleden sonra kurabilirsiniz.
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">GitHub Discussions'a Katıl</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">Kaynak Kodunu Al</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Fanfare Ana Sayfa</a></li><li><a href="help.html">Stage Genie</a></li><li><a href="blog/">Geliştirici Blogu</a></li><li>Tasarım: <a href="http://html5up.net">HTML5 UP (Salt Okunur)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>

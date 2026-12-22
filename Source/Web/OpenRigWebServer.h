@@ -160,6 +160,7 @@ private:
 
     // REST API Handlers
     juce::var buildStatusJson();
+    juce::var buildI18nJson();
     juce::var buildScenesJson();
     juce::var buildSetlistJson();
     juce::var buildSongsLibraryJson();

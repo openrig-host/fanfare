@@ -77,3 +77,7 @@ Source/FanfareBisectFlags.h
 installer/.tools/
 installer/output/
 installer/stage*/
+
+# Local QA output
+qa-report.json
+tools/qa-baseline.json

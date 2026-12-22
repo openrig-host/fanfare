@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Snapshots Rail (azonnali, nulla késleltetésű mix &amp; routing-visszahívás)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>A konzol <strong>legtávolabbi jobb szélén</strong> rögzítve ül az álló, összecsukható <strong>Snapshots Rail</strong> (<code>SNAP</code>, 84&nbsp;px széles, vagy egy 22&nbsp;px fülre csukható a <code>&gt;</code> / <code>&lt;</code> gombokkal). Teljesen független az állandó felső műsorlista-sávtól, a Snapshots lehetővé teszi, hogy az összes VST-det egyszer betöltsd a szett elején, és a dal közepén azonnal hangszínt válts anélkül, hogy valaha újratöltenél egy plugint vagy sample-t:</p>
+									<ul>
+										<li>Sáv némítás / némítás-feloldás állapotok (és automatikus összecsukási állapotok, amikor a <code>STAGE COMPACT</code> be van kapcsolva)</li>
+										<li>Sáv FOH &amp; IEM fader-szintek, busz-útvonalak, sávonkénti <code>IEM SZINT</code> eltolások és Aux küldések</li>
+										<li>Note Range splitek, Transpose beállítások, sávonkénti CC kiosztások (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) és MIDI csatorna-felülírások</li>
+										<li>Sáv DSP beállítások (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer és Sampler állapotok</li>
+									</ul>
+									<p><strong>Biztonságos élő váltás (nincs véletlen felülírás, a fogott hangok tovább csengenek):</strong> Kattints a <strong><code>+</code></strong> gombra a sín alján, hogy a jelenlegi rack-et új, színnel címkézhető Snapshot-ként rögzítsd, és kattints a <strong><code>FRISS</code></strong> gombra (vagy jobb kattintás egy csempére &rarr; <em>Frissítés jelenlegiből</em>) csak akkor, ha szándékosan felül akarsz írni egy Snapshot-ot - egy fader élő tologatása soha nem rontja el a mentett Snapshot-odat váltáskor. Amikor olyan Snapshot-ok között váltasz, amelyek csak némításokat, szinteket vagy DSP-t változtatnak, a Fanfare kihagyja a globális MIDI panic-ot, így a fogott akkordok és sustain-lecsengések simán tovább szólnak (MIDI panic csak akkor sül el, ha egy sáv billentyűtartománya, transzponálása vagy MIDI csatornája megváltozott). Kattints jobb gombbal bármelyik Snapshot csempére a <strong>Frissítés jelenlegiből</strong>, <strong>ÁTNEVEZ</strong> (kompakt, ~8 karakteres színpadi címkék), <strong>Color</strong> (9 színpadi szín) kiválasztása, <strong>MIDI trigger hozzárendelése (Learn)...</strong> vagy <strong>Törlés</strong> műveletekhez. A laptop <strong><code>1</code>&ndash;<code>9</code></strong> billentyűi közvetlenül előhívják a Snapshot 1&ndash;9-et.</p>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Versszak-zongora &rarr; refrén synth brass &rarr; bridge-szóló:</strong> Soha ne tölts be két külön dalt ugyanannak a számnak a versszakához és refrénjéhez. Tedd a zongorádat a 2. sávra, a synth brass-t a 3. sávra, a Minimoog lead-et pedig a 4. sávra <em>egy</em> dalon belül. Az <strong>1. jelenet („VERSZAK")</strong> állapotban némítás feloldása a 2. sávon (zongora), a 3. &amp; 4. sáv némítása. Kattints a <code>+ SCENE</code> gombra, nevezd át <strong>„REFRÉN"</strong>-re, és oldd fel a némítást a 3. sávon (brass). Kattints a <code>+ SCENE</code> gombra, nevezd át <strong>„SZÓLÓ"</strong>-ra, és oldd fel a némítást a 4. sávon (Moog). Mivel mind a három plugin már a RAM-ban ül ugyanabban a dalban, a versszak, refrén és szóló közötti váltás <strong>0.0 milliszekundumot</strong> vesz igénybe, és soha nem vágja el a fogott visszhang-lecsengéseket.
+									</blockquote>
+								</div>

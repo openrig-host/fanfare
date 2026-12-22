@@ -1,0 +1,13 @@
+{
+  "chunk": "27-stage-setups.html",
+  "id": "stage-setups",
+  "lang": "uk",
+  "source_sha256": "8800ceb4bf7b0cd8ebac331dff88ea9cbd958b73c2bdbbb939ceabd0350b9bc2",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:32:10Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

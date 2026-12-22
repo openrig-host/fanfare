@@ -1,7 +1,7 @@
 								<div class="container">
-									<h3>5. Hotplug USB à l'épreuve de la scène &amp; auto-récupération (v1.3)</h3>
+									<h3>5. Hotplug USB à l'épreuve de la scène &amp; auto-récupération</h3>
 <p>Dans la plupart des DAW Windows, si un contrôleur MIDI USB ou une interface audio ASIO USB perd la connexion ne serait-ce qu'une demi-seconde, tu es récompensé par un écran figé, un port MIDI mort qui refuse de se reconnecter tant que tu n'as pas redémarré l'appli, ou une terrible décharge de bruit blanc à pleine échelle.</p>
-									<p>Fanfare v1.3 surveille en continu tes ports MIDI USB et ton flux audio ASIO/WASAPI :</p>
+									<p> Fanfare surveille en continu tes ports MIDI USB et ton flux audio ASIO/WASAPI :</p>
 									<ul>
 										<li><strong>Ré-association MIDI USB automatique :</strong> chaque seconde, Fanfare vérifie les claviers MIDI USB nouvellement connectés ou redémarrés électriquement. Si un clavier décroche, Fanfare déclenche un <code>STOP</code> automatique pour éviter les notes coincées ; dès que tu le rebranches, Fanfare ferme l'ancien handle Windows et rouvre le port à chaud.</li>
 										<li><strong>Récupération audio ASIO automatique :</strong> si ton interface audio disparaît ou si ses callbacks matériel se bloquent plus de 1.5 seconde, Fanfare passe en mode récupération (affichant <code>LAT: RECONNECT...</code> dans la barre du haut) et réinitialise automatiquement ton pilote ASIO exact, ta fréquence d'échantillonnage, ta taille de buffer et ton routage de canaux dès que le bus USB se stabilise.</li>

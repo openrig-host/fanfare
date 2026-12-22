@@ -131,6 +131,7 @@ public:
   makeSoundLibraryLoadHandler();
   void onStartupSplashFinished();
   void runManualScreenshotTour(const Fanfare::ManualScreenshotTour::Options &opts);
+  void runQASuite(const juce::File &reportFile);
   bool liveMode = false;
   void setLiveMode(bool on);
   enum class TopBarMode { Setlist = 0, Snapshots = 1, Hidden = 2 };

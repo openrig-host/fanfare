@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI effektek: transzponálás, arpeggiator és harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Kattints a <code>MIDI</code> gombra bármely sávon a valós idejű MIDI processzorának megnyitásához. Ezen a képernyőn minden a sáv hangterjedelem-split szűrője <em>után</em> és a VST pluginjaid (vagy külső MIDI-OUT szinti) <em>előtt</em> történik, ami abszurd számú színpadi rövidutat nyit meg:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modul</th>
+													<th>Mit csinál és hogyan működik</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transzponálás (<code>-48</code>-tól <code>+48 st</code>-ig)</strong></td>
+													<td>A bejövő hangokat félhangokkal tolja el <em>csak ennél a sávnál</em>. Mivel a hangterjedelem-split után fut, a fizikai billentyűzeteden lévő split pontjaid soha nem mozdulnak, amikor egy hangot két oktávval feljebb vagy más hangnembe transzponálsz.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>BE / KI</code>)</strong></td>
+													<td>Tempóra szinkronizált minta-generátor pontos <code>BPM</code>-mel (<code>1</code>-től <code>999</code>-ig, lenyomva tartva ismétlődő <code>+/-</code> léptető nyilakkal), <code>OKT FEL</code> (<code>0..4</code>), <code>OKT LE</code> (<code>0..4</code>), staccato/legato <code>GATE</code> hossz (<code>0.01..1.0</code>) és négy minta-motor: <code>FEL</code>, <code>LE</code>, <code>F/L</code> (fel/le) és <code>VÉL</code> (véletlen).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktávező (<code>OKTÁVOK FEL / LE</code>)</strong></td>
+													<td>Legfeljebb 3 oktávval feljebb és 3 oktávval lejjebb rétegezi minden leütött hangodat. Referencia-számlálós hangkövetést használ, így ha a kezed olyan hangot üt le, amelyet az oktávező már fog, egy billentyű felengedése nem fojtja el idő előtt a másikat.</td>
+												</tr>
+												<tr>
+													<td><strong>Skálaharmónia és akkord-trigger</strong></td>
+													<td>Kattints a <strong><code>AKKORD TÉRKÉP...</code></strong> gombra az interaktív, 4 oktávos vizuális harmonizer és akkord-trigger szerkesztő megnyitásához. Válaszd a <strong>Skálaharmónia</strong> lehetőséget (automatikus diatonikus terc/kvint/szext/oktáv harmóniák bármely hangnemben és módban), az <strong>Egyéni akkord-trigger</strong> lehetőséget (bármely egyetlen billentyű leképezése bármely többhangú voicingra élő <strong>felvétel billentyűzetről</strong>, gyors-kitöltés hármashangzatokkal/szeptimekkel vagy harmadik féltől származó <strong>Ripchord <code>.rpc</code></strong> preset fájlok importálásával), vagy a beépített <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> és <code>PLAY IN C SPLIT</code> színpadi preseteket. A referencia-számlálós hangkövetés nulla beragadt hangot garantál még átfedő triggerek esetén is.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMÓNIA IRÁNYA</code></strong></td>
+													<td>A generált harmónia/oktáv hangokat a konzolon keresztül egy <em>másik</em> sávba küldi, miközben a leütött alaphangod a jelenlegi sávon marad.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 1 &middot; Transzponálás</span><br />
+										<strong>Minden szám C-ben játszva („A nép hangneme!"):</strong> Nézd, senki nem azért lett koncertező billentyűs, mert imád öt bé-t olvasni Desz-dúrban éjjel negyed egykor, vagy mert az énekes rekedt torokkal ébredt, és fél hanggal lejjebb, Esz-be akarja vinni a „Valerie"-t.<br /><br />
+										A sávonkénti <strong>transzponálással</strong> minden egyes számot beállíthatsz a műsorlistádon úgy, hogy egész este <strong>C-dúrban (a nép hangnemében!)</strong> játssz. A szám Esz-ben van? Állítsd a transzponálást <code>+3 st</code>-re, és püföld a fehér billentyűket. A szám H-ban van? Állítsd <code>-1 st</code>-re. A közönséget nem fogja érdekelni! (Bár a basszusgitáros, aki a kezeidet figyeli, hogy tudja a következő akkordot, teljesen kiakad.)<br /><br />
+										<strong>Split-deszka bónusz:</strong> Amikor egy 88 billentyűs deszkát négy kis zónára szeletelsz, a jobb felső rézfúvós szekciód a pikkkoló regiszterben köt ki, ahol a trombiták mérges szúnyogként szólnak. Vidd le annak a sávnak a transzponálását <code>-24 st</code>-re (két oktávval lejjebb), és a billentyűzeted felső oktávjának játékával dús, mellkas-reszkettő bariton és tenor rézfúvósok szólalnak meg éppen a kedvenc tartományukban.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 2 &middot; Arpeggiator</span><br />
+										<strong>„Hungry Like the Wolf" és egyujjas 80-as évekbeli szinti-buborékok:</strong> Négy teljes percen át kézzel játszani Nick Rhodes könyörtelen tizenhatodos Roland Jupiter-8 perkolációját a „Hungry Like the Wolf"-ban, miközben a refrén rézfúvós stabbjeit és szinti vonósait is ütöd, biztos recept a kéztőalagút-szindrómára.<br /><br />
+										Helyette izolálj egyetlen alsó billentyűt a billentyűzeteden (mondjuk <code>C2</code>-t) saját sávzónaként, kapcsold be az <strong>arpeggiator</strong>t <code>BE</code>-re, állítsd a <code>BPM</code>-et <code>127.0</code>-ra, a mintát <code>VÉL</code>-re (vagy <code>F/L</code>-re) <code>OKT FEL: 2</code>-vel és egy feszes, pattogós <code>GATE</code>-tel <code>0.35</code> körül. Tarts lent egy ujjat a bal alsó sarokban (vagy taposs egy sustain pedált), és a klasszikus 1982-es Rio szinti-buborék egész este bevált, miközben mindkét kezed szabad marad az elrendezés többi részéhez. Ugyanez a trükk működik a „Baba O'Riley"-hoz, a „Save a Prayer"-höz, Stranger Things szinti ágyakhoz, vagy egy statikus vonós pad ritmikus diszkó-vágásokká alakításához.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 3 &middot; Oktávező és harmonizer</span><br />
+										<strong>Szörny 3 oktávos rézfúvósok és egykezes „Africa":</strong> Kell egy masszív 1970-es évekbeli Earth, Wind &amp; Fire rézfúvós stab vagy egy 6 oktávos filmes zongora-oktáv ütés, de a bal kezed szinti basszust játszik? Kapcsold be az <strong>oktávező</strong>t <code>BE</code>-re <code>OKTÁVOK FEL: 1</code> és <code>OKTÁVOK LE: 1</code> beállítással. Minden egyes hangos rézfúvós vonal, amit két ujjal játszol, automatikusan egyszerre három oktávon szólal meg.<br /><br />
+										A Toto „Africa"-jához kapcsold be az <code>AFRICA: PART 1</code> presetet (vagy a <code>PLAY IN C SPLIT</code>-et), állítsd a <strong>harmónia irányát</strong> úgy, hogy a harmóniaszólamok a 4. sávon lévő Marimba/Réz sávodat táplálják, miközben a fő szintid a szólót játssza a 3. sávon, és állítsd a 4. sáv MIDI csatornáját (a <code>CC</code> ablakban) <code>Nincs (Csak továbbított)</code>-ra. Hirtelen úgy szólsz, mint négy stúdiózenész 1982-ben, egyetlen jobb kézzel.
+									</blockquote>
+								</div>

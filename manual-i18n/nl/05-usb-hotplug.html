@@ -1,7 +1,7 @@
 								<div class="container">
-									<h3>5. Podiumproof USB-hetplug &amp; auto-herstel (v1.3)</h3>
+									<h3>5. Podiumproof USB-hetplug &amp; auto-herstel</h3>
 <p>In de meeste Windows-DAW's verliest een USB-MIDI-controller of USB-ASIO-audio-interface een halve seconde het contact, en de beloning is een bevroren scherm, een dode MIDI-poort die zich pas na een herstart van de app weer wil melden, of een angstaanjagende salvo witte ruis op volle sterkte.</p>
-									<p>Fanfare v1.3 houdt zowel je USB-MIDI-poorten als je ASIO/WASAPI-audiostream continu in de gaten:</p>
+									<p> Fanfare houdt zowel je USB-MIDI-poorten als je ASIO/WASAPI-audiostream continu in de gaten:</p>
 									<ul>
 										<li><strong>Automatische USB-MIDI-re-binding:</strong> Elke seconde checkt Fanfare op net aangesloten of herstarte USB-MIDI-keyboards. Valt er een weg, dan vuurt Fanfare automatisch een <code>Alles uit</code> af, zodat geen enkele noot blijft plakken; op het moment dat je hem weer insteekt, sluit Fanfare het verouderde Windows-handle en opent de poort meteen opnieuw.</li>
 										<li><strong>Automatisch ASIO-audioherstel:</strong> Verdwijnt je audio-interface, of blijven zijn hardware-callbacks langer dan 1,5 seconde hangen, dan schakelt Fanfare naar herstelmodus (in de balk bovenaan verschijnt dan <code>LAT: RECONNECT...</code>) en initialiseert exact jouw ASIO-driver, samplerate, buffergrootte en kanaalroutering, zodra de USB-bus is bekomen.</li>

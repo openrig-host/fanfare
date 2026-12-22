@@ -34,6 +34,7 @@ def _restore_images(
     section_html: str,
     images: Dict[str, dict],
     img_alts: Dict[str, str],
+    img_captions: Dict[str, str],
     lang: str = "en",
 ) -> str:
     def repl(match: re.Match) -> str:
@@ -53,7 +54,11 @@ def _restore_images(
                     attrs = IMG_SRC_RE.sub(
                         f'src="{localized_rel.as_posix()}"', attrs, count=1
                     )
-        return f'<img {attrs} alt="{alt_escaped}" />'
+        out = f'<img {attrs} alt="{alt_escaped}" />'
+        caption = img_captions.get(token) or ""
+        if caption:
+            out += f'<span class="img-caption">{html.escape(caption)}</span>'
+        return out
 
     return IMG_PLACEHOLDER_RE.sub(repl, section_html)
 
@@ -108,15 +113,25 @@ def _render_lang_switcher(current_lang: str, built_langs: List[str], lang_names:
     options = []
     all_codes = ["en"] + sorted(c for c in built_langs if c != "en")
     for code in all_codes:
+        if code != "en" and code != current_lang and not (DOCS_DIR / f"manual-{code}.html").is_file():
+            continue
         href = "manual.html" if code == "en" else f"manual-{code}.html"
         label = "English" if code == "en" else lang_names.get(code, code)
         sel = " selected" if code == current_lang else ""
         options.append(f'<option value="{href}"{sel}>{html.escape(label)}</option>')
     opts_html = "".join(options)
     return (
-        '<select id="lang-switcher" aria-label="Language" '
+        '<label class="lang-row" for="lang-switcher">'
+        '<span class="lang-label">'
+        '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+        '</svg>'
+        '<span>Language</span>'
+        '</span>'
+        '<select id="lang-switcher" aria-label="Change language" '
         'onchange="if(this.value) window.location.href=this.value;">'
         f"{opts_html}</select>"
+        '</label>'
     )
 
 
@@ -158,6 +173,8 @@ def build_language(
     chrome = read_json(chrome_path) if chrome_path.exists() else en_chrome
     img_alts = dict(en_chrome.get("img_alts", {}))
     img_alts.update(chrome.get("img_alts", {}))
+    img_captions = dict(en_chrome.get("img_captions", {}))
+    img_captions.update(chrome.get("img_captions", {}))
 
     out = template
     out = out.replace("{{LANG}}", lang)
@@ -187,7 +204,7 @@ def build_language(
             sec_html = (EN_DIR / ch["file"]).read_text(encoding="utf-8")
         else:
             raise FileNotFoundError(sec_path)
-        sec_html = _restore_images(sec_html, images, img_alts, lang=lang)
+        sec_html = _restore_images(sec_html, images, img_alts, img_captions, lang=lang)
         out = out.replace(f"{{{{SECTION:{ch['id']}}}}}", sec_html.rstrip("\n"))
 
     # Sanity check: no unreplaced template markers

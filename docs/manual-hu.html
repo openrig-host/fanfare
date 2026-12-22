@@ -1,0 +1,1336 @@
+<!DOCTYPE HTML>
+<!--
+	Read Only by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="hu">
+	<head>
+		<title>Fanfare: Színpadi túlélési kézikönyv (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU host)</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Fanfare felhasználói kézikönyv és színpadi túlélési útmutató Windows &amp; macOS rendszerre. Most már 22 felületnyelven (16 lokalizált kézikönyvvel) és Stage Genie-vel. Beépített Fanfare Sounds böngésző, Quadra 4-Part Workstation, Hairspray Analog/Wavetable, Poloshirt FM, Doo-B B3 Organ + Dual Leslie, HotelBar EP, 10 sávos RTA POST EQ, Stage Setups hardver-aliasozás, és basszusgitáros-biztos USB hotplug." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+		<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+		<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+		<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+		<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+		<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+		<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+		<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+		<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+		<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+		<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+		<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+		<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+		<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+		<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+		<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+		<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+		<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+		<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+		<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+		<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Fanfare: Színpadi túlélési kézikönyv (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU host)" />
+		<meta property="og:description" content="A Fanfare felhasználói kézikönyve és színpadi túlélési útmutatója 22 felületnyelven (16 lokalizált kézikönyv), a Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 Organ, HotelBar EP, Rig Doctor és a motorhangolás témáival." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="assets-readonly/css/main.css" />
+<style>
+			/* ============================================================
+			 Nota-style dark theme - matches the app's Studio palette
+			   (bg #1E1E1E, panel #252525, accent #FFA02F). Text ramp is
+			 brighter than the app palette for screen readability
+			   (body #DEDEDE ~12.9:1 on bg). Overrides the Read Only
+			 base theme; single file, no build.
+			   ============================================================ */
+			:root {
+				--bg: #11151c; --panel: #171d26; --panel-alt: #1e2632;
+				--raised: #253040; --border: #2e3a4c; --border-strong: #3c4b62;
+				--text: #e8edf3; --body: #d3dbe6; --dim: #92a0b3; --faint: #5f6d80;
+				--accent: #4facfe; --on-accent: #09131f;
+			}
+			html { scroll-behavior: smooth; }
+			body {
+				background-color: var(--bg) !important;
+				color: var(--body);
+			}
+			h1, h2, h3, h4, h5, h6, strong, b { color: var(--text); }
+			a { color: var(--accent); border-bottom-color: rgba(79, 172, 254, 0.35); }
+			a:hover { color: #73bfff; }
+			::selection { background: rgba(79, 172, 254, 0.35); }
+			hr { border-bottom: solid 1px var(--border); }
+
+			/* ---- sidebar (compact studio layout) ---- */
+			#header {
+				background-color: var(--panel) !important;
+				border-right: 1px solid var(--border);
+				width: 19.5em !important;
+			}
+			#header > header {
+				padding: 1.05em 1.05em 0.7em 1.05em !important;
+				display: flex;
+				flex-direction: column;
+				gap: 0.42em;
+				text-align: left !important;
+			}
+			#header > header .brand-row {
+				display: flex;
+				align-items: center;
+				gap: 0.65em;
+			}
+			#header > header .image.avatar {
+				width: 2.35em !important;
+				height: 2.35em !important;
+				margin: 0 !important;
+				flex-shrink: 0;
+			}
+			#header > header .image.avatar img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			#header > header h1 {
+				margin: 0 !important;
+				font-size: 1.15em !important;
+				line-height: 1.15 !important;
+				text-align: left !important;
+			}
+			#header > header h1 a { color: var(--text); border-bottom: none; }
+			#header > header p {
+				color: var(--dim);
+				margin: 0.1em 0 0 0 !important;
+				font-size: 0.72em !important;
+				line-height: 1.25 !important;
+				font-style: normal !important;
+				text-align: left !important;
+			}
+			#header > header .sidebar-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				margin-top: 0.25em;
+			}
+			#header > nav {
+				padding: 0 0 0.5em 0 !important;
+			}
+			/* base paints the nav white/teal with !important at
+			   #header > nav ... specificity - rules must match it exactly */
+			#header > nav ul { margin: 0 !important; }
+			#header > nav ul li { border-top-color: rgba(255, 255, 255, 0.05) !important; }
+			#header > nav ul li a {
+				color: var(--dim) !important;
+				border-left: 3px solid transparent;
+				border-bottom: none;
+				border-radius: 0 3px 3px 0;
+				padding: 0.28em 0.9em !important;
+				font-size: 0.8em !important;
+				line-height: 1.32 !important;
+				text-align: left !important;
+				transition: color 0.12s, background 0.12s, border-color 0.12s;
+			}
+			#header > nav ul li a:hover { color: var(--text) !important; background: rgba(255, 255, 255, 0.04); }
+			#header > nav ul li a.active {
+				color: var(--accent) !important;
+				border-left-color: var(--accent);
+				background: rgba(79, 172, 254, 0.10);
+			}
+			#header > footer { padding: 0.5em 1em 0.75em 1em !important; }
+			#header footer .icons a { color: var(--faint); border-bottom: none; }
+			#header footer .icons a:hover { color: var(--accent); }
+			#nav-filter {
+				background: var(--bg);
+				border: solid 1px var(--border);
+				color: var(--text);
+				height: 2.05em !important;
+				padding: 0 0.6em !important;
+				font-size: 0.8em !important;
+				margin: 0 !important;
+			}
+			#nav-filter::placeholder { color: var(--faint); }
+			#nav-filter:focus {
+				background: var(--bg);
+				color: var(--text);
+				border-color: var(--accent);
+			}
+			#nav-filter:focus::placeholder { color: var(--faint); }
+			.lang-row {
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				width: 100%;
+				height: 2.15em;
+				padding: 0 0.45em 0 0.55em;
+				background: var(--bg);
+				border: solid 1px var(--border);
+				border-radius: 4px;
+				margin: 0;
+			}
+			.lang-row:focus-within {
+				border-color: var(--accent);
+			}
+			.lang-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35em;
+				font-size: 0.68em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--dim);
+				white-space: nowrap;
+				flex-shrink: 0;
+			}
+			.lang-label svg {
+				color: var(--accent);
+				flex-shrink: 0;
+			}
+			#lang-switcher {
+				flex: 1 1 auto !important;
+				width: auto !important;
+				min-width: 0 !important;
+				height: 100% !important;
+				margin: 0 !important;
+				padding: 0 1.35em 0 0.25em !important;
+				background-color: transparent !important;
+				background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%) !important;
+				background-position: calc(100% - 0.55em) 52%, calc(100% - 0.25em) 52% !important;
+				background-size: 0.32em 0.32em, 0.32em 0.32em !important;
+				background-repeat: no-repeat !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--text) !important;
+				font-size: 0.8em !important;
+				font-weight: 500 !important;
+				line-height: 1.2 !important;
+				text-align: right !important;
+				appearance: none !important;
+				-webkit-appearance: none !important;
+				cursor: pointer;
+			}
+			#lang-switcher:focus {
+				outline: none !important;
+				border: 0 !important;
+			}
+			#lang-switcher option {
+				background: var(--panel);
+				color: var(--text);
+			}
+
+			/* ---- main column ---- */
+			#main {
+				background: var(--bg) !important;
+				box-shadow: none !important;
+				border-radius: 0 !important;
+				border-left: 1px solid var(--border);
+			}
+			#main > section > .container { color: var(--body); }
+			#main > section { border-bottom: 1px solid var(--border); }
+			header.major h2, header.major { color: var(--text); }
+			header.major:after { background-color: var(--accent) !important; }
+			p, li { color: var(--body); }
+			blockquote {
+				background: var(--panel);
+				border-left: solid 3px var(--accent);
+				color: var(--body);
+				border-radius: 0 6px 6px 0;
+			}
+			blockquote strong { color: var(--text); }
+			code {
+				background: var(--panel-alt);
+				border: 1px solid var(--border);
+				color: var(--accent);
+				border-radius: 3px;
+				padding: 0.08em 0.35em;
+			}
+			pre { background: var(--panel-alt); border: 1px solid var(--border); }
+			pre code { border: none; background: transparent; }
+			table th, table td { border-color: var(--border); color: var(--body); }
+			table thead { color: var(--text); border-bottom-color: var(--border); }
+			table tfoot { border-top-color: var(--border); }
+			table tbody tr { border-color: var(--border); }
+			table tbody tr:nth-child(2n + 1) { background-color: rgba(255, 255, 255, 0.02); }
+			#main > section { border-top-color: var(--bg); }
+			table tbody tr:nth-child(2n) { background: var(--panel); }
+			.button, button, input[type="submit"] {
+				background: var(--raised) !important;
+				color: var(--text) !important;
+				box-shadow: none !important;
+				border: 1px solid var(--border) !important;
+			}
+			.button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+			.use-case-label {
+				background: var(--accent);
+				color: var(--on-accent);
+			}
+			.image.main { border-bottom: solid 4px var(--panel-alt); background: var(--panel); }
+			.image.fit, .image.left, .image.right {
+				background: var(--panel);
+				border: solid 1px var(--border);
+				border-radius: 8px;
+				padding: 0.7em;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+			.image.fit img, .image.left img, .image.right img { border-radius: 4px; }
+			.img-caption {
+				display: block;
+				margin-top: 0.55em;
+				font-size: 0.78em;
+				line-height: 1.4;
+				color: var(--dim);
+				text-align: center;
+			}
+			#wrapper { background: var(--bg); }
+			/* footer hangs off #wrapper, not #main - plain #footer selectors only */
+			#footer { color: var(--faint); background: var(--panel); border-top: 1px solid var(--border); }
+			#footer .icons a { color: var(--faint); border-bottom: none; }
+			#footer .icons a:hover { color: var(--accent); }
+
+			/* ---- hero + card grid (Nota landing style) ---- */
+			.manual-hero { padding: 2.5em 0 2em; margin-bottom: 2em; }
+			.manual-hero h1 {
+				font-size: 2.5em;
+				letter-spacing: -0.01em;
+				margin: 0 0 0.35em;
+			}
+			.manual-hero > p {
+				color: var(--dim);
+				font-size: 1.08em;
+				line-height: 1.6em;
+				max-width: 42em;
+				margin: 0;
+			}
+			.manual-cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+				gap: 14px;
+				margin-top: 2.2em;
+			}
+			a.manual-card {
+				display: block;
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.05em 1.15em;
+				text-decoration: none;
+				transition: border-color 0.15s, transform 0.15s;
+			}
+			a.manual-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			a.manual-card h3 {
+				display: flex;
+				align-items: baseline;
+				margin: 0 0 0.35em;
+				font-size: 1em;
+			}
+			a.manual-card h3 .arrow { margin-left: auto; color: var(--accent); }
+			a.manual-card p {
+				margin: 0;
+				color: var(--dim);
+				font-size: 0.87em;
+				line-height: 1.5em;
+			}
+			@media screen and (max-width: 736px) {
+				.manual-hero h1 { font-size: 1.9em; }
+			}
+
+			/* lightbox unchanged */
+			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
+			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header (Right Sidebar in Read Only) -->
+			<section id="header">
+				<header>
+					<div class="brand-row">
+						<span class="image avatar"><img src="Fanfare_Icon.png" alt="Fanfare" /></span>
+						<div>
+							<h1 id="logo"><a href="#workflow">Fanfare</a></h1>
+							<p>A Windows &amp; macOS színpadi túlélési kézikönyv</p>
+						</div>
+					</div>
+					<div class="sidebar-controls">
+						<input type="text" id="nav-filter" placeholder="Témák szűrése (pl. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html" selected>Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+					</div>
+				</header>
+				<nav id="nav">
+					<ul>
+						<li><a href="#workflow" class="active">1. Építőkocka-munkafolyamat</a></li>
+						<li><a href="#quick-start">2. Gyors kezdés: zaj tíz perc alatt</a></li>
+						<li><a href="#no-sound">3. Nincs hang? Vészhelyzeti ellenőrlista</a></li>
+						<li><a href="#main-mixer">4. Főkonzol és pánik</a></li>
+						<li><a href="#usb-hotplug">5. USB hotplug</a></li>
+						<li><a href="#strips">6. Sávok, FOH és IEM szint</a></li>
+						<li><a href="#channel-strip-dsp">7. Sáv DSP, LushReverb és IR</a></li>
+						<li><a href="#pedalboard">7b. 12 pedálos FX pedálbord</a></li>
+						<li><a href="#musette">8. Harmonika musette</a></li>
+						<li><a href="#note-range">9. Hangterjedelem és splittek</a></li>
+						<li><a href="#cc-assignments">10. CC-k és B3 drawbarok</a></li>
+						<li><a href="#midi-effects">11. Transzponálás, arp és akkord/harmónia</a></li>
+						<li><a href="#sampler">12. 8 pades sampler</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray analóg + wavetable</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM és az 1984-es rig</a></li>
+						<li><a href="#b3-organ">12d. Fanfare B3 orgona</a></li>
+						<li><a href="#hotelbar-ep">12e. HotelBar elektromos zongora</a></li>
+						<li><a href="#quadra">12f. Quadra munkaállomás</a></li>
+						<li><a href="#break-music">13. DJ fülke (Break DJ sáv)</a></li>
+						<li><a href="#song-builder">14. A dalépítő</a></li>
+						<li><a href="#scenes">15. Jelenetek (pillanatképek)</a></li>
+						<li><a href="#stage-queue">16. Színpadi sor és előbetöltés</a></li>
+						<li><a href="#setlists">17. Műsorlisták és könyvtár</a></li>
+						<li><a href="#gig-notepad">18. Koncertjegyzet és akkordok</a></li>
+						<li><a href="#web-remote">19. Tablet HUD és hotspot</a></li>
+						<li><a href="#settings">20. Beállítások és útválasztás</a></li>
+						<li><a href="#stage-setups">20b. Stage Setups és hardver-aliasok</a></li>
+						<li><a href="#engine-tuning">21. Motor- és CPU-hangolás</a></li>
+						<li><a href="#resource-inspector">22. Erőforrás-figyelő</a></li>
+						<li><a href="#rig-doctor">23. Rig Doctor (beállítás-javítás)</a></li>
+						<li><a href="#community">24. Visszajelzés és saját megoldások</a></li>
+					</ul>
+				</nav>
+				<footer>
+					<ul class="icons">
+						<li><a href="index.html" class="icon solid fa-broadcast-tower" title="Tablet Stage HUD"><span class="label">Stage HUD</span></a></li>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="icon brands fa-github" title="GitHub"><span class="label">Github</span></a></li>
+					</ul>
+				</footer>
+			</section>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Hero + chapter cards (Nota-style landing) -->
+						<div class="manual-hero container">
+							<h1>Színpadi Túlélő Kézikönyv</h1>
+							<p>Minden, amit a Fanfare tud - a bedugástól az utolsó ráadásig. 22 kezelőfelületi nyelven, fordított kézikönyvekkel és <a href="help.html">Stage Genie</a> segítséggel. Ha most nincs hang, ugorj rögtön a <a href="#no-sound">Nincs hang vészlistához</a>.</p>
+							<div class="manual-cards">
+								<a class="manual-card" href="#workflow"><h3>Kezdd Itt <span class="arrow">&rarr;</span></h3><p>Építőkockák, első hang tíz perc alatt és a vészhelyzeti ellenőrzőlista.</p></a>
+								<a class="manual-card" href="#main-mixer"><h3>A Konzol <span class="arrow">&rarr;</span></h3><p>Master faderek, FOH &amp; IEM buszok, WAV/FLAC/MP3 felvevő, Panic és USB hotplug.</p></a>
+								<a class="manual-card" href="#strips"><h3>Sávok &amp; DSP <span class="arrow">&rarr;</span></h3><p>4-slotos láncok, Curve-Link &amp; <code>RTA POST</code> EQ, 12 pedálos FX board (NAM), IR-ek, musette és split.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 CC sablon, B3 húzóregiszterek, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp és oktáver.</p></a>
+								<a class="manual-card" href="#quadra"><h3>Hangszerek &amp; Szünet <span class="arrow">&rarr;</span></h3><p>Quadra 4-részes workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler és break DJ.</p></a>
+								<a class="manual-card" href="#song-builder"><h3>Építs &amp; Játssz <span class="arrow">&rarr;</span></h3><p>Song Builder, Jelenetek (<code>1&ndash;9</code>), Next-Up, Setlistek, tablet PDF kották és Gig Notepad.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Távoli <span class="arrow">&rarr;</span></h3><p>Logikai MIDI szerepek (31 eszköz), ASIO routing, Tablet Stage HUD és Resource Inspector.</p></a>
+								<a class="manual-card" href="#settings"><h3>Nyelvek &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 UI nyelv élő váltással, fordított HTML kézikönyvek, témák és Stage Genie súgó.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Motor <span class="arrow">&rarr;</span></h3><p>Hibás setupok javítása, hibrid CPU hangolás, hővédelem és nyílt forráskód.</p></a>
+							</div>
+						</div>
+
+						<!-- 1. WORKFLOW -->
+							<section id="workflow">
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/hu/fanfare_v1_82_console.jpg" alt="Fanfare Studio élő konzol" /><span class="img-caption">A teljes színpadi konzol: 24 sáv, FOH/IEM master szekció és állandó setlist sáv.</span></span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Üdv a Fanfare-ben. Ne ess pánikba.</h2>
+										<p>1. Az építőkocka-munkafolyamat: Sávok &rarr; Dalok &rarr; Jelenetek &rarr; Műsorlisták</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Miért létezik a Fanfare</span><br />
+										A Fanfare eredetileg egyetlen közönségnek készült: a szerzőnek, aki kelet-kanadai folk-rock és feldolgozás-zenekarokban koncertezett, és közvetlenül azok köré építette. Megbízható régi kedvenc Windows VST hostja, a <strong>Brainspawn Forte</strong>, közel egy évtizede megszűnt, és ő túl fukar volt ahhoz, hogy csak az Apple MainStage miatt Macet vegyen. Így hát megépítette a Fanfare-t, hogy betömje a űrt.
+									</blockquote>
+									<p>Ha a hangpróba közben a <code>SÚGÓ</code> gombra kattintottál (vagy a <code>SÚGÓ &rarr; Felhasználói kézikönyv...</code> menüre), mert semmi nem szól, és a dobos már számol, vegyél egy mély lélegzetet. Az a fejezet, amire tényleg szükséged van: <a href="#no-sound">A nincs-hang vészhelyzeti ellenőrlista</a> (3. fejezet). A Fanfare-t egyetlen feladatra építették: hogy a billentyűsök végigjátsszanak egy élő koncertet egyetlen kiesés, beragadt hang vagy elbaltázott dalváltás nélkül. Nincsenek virtuális patch kábelek, és nincsenek spagetti csomópont-gráfok, amelyekhez villamosmérnöki diploma kell este fél 12-kor egy sötét bárban.</p>
+									<p>A legtöbb plugin host arra kényszerít, hogy minden egyes számhoz nulláról építsd újra az egész univerzumodat, vagy hogy 60 plugint zsúfolj egyetlen óriási fájlba, amíg a laptopod pirítószagú nem lesz. A Fanfare szigorú négyszintű hierarchiát használ, ahol a kedvenc hangszereidet egyszer megépíted, és aztán LEGO kockákhoz hasonlóan összepattintod őket:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>1. szint: Sáv (<code>.orstrip</code>)</h4>
+											<p><strong>A kocka.</strong> Egyetlen csatornasáv legfeljebb 3 egymásra rakott VST3 pluginnal, 10 sávos EQ-val, kompresszorral, sztereó/ping-pong/szalag delay-jel, sávonkénti IEM szinttel, hang splittel és MIDI CC hozzárendelésekkel (mint a B3 drawbarjaid).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>2. szint: Dal (<code>.json</code>)</h4>
+											<p><strong>Az elrendezés.</strong> Egy teljes 24 sávos keverőrack, egy adott számhoz összeállítva, plusz Master FOH/IEM effektek és dal-specifikus akkordtáblázatok.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>3. szint: Jelenet</h4>
+											<p><strong>A pillanatkép.</strong> Azonnali, nulla késleltetésű pillanatképek <em>egy Dalon belül</em>, amelyek a sávnémításokat, fader szinteket, hangterjedelmeket és arpeggiatorokat váltják a versszak, refrén és szóló között.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>4. szint: Műsorlista (<code>.orset</code>)</h4>
+											<p><strong>Az előadás.</strong> A dalaik rendezett listája a mai esti koncertre, a következő dal automatikus háttérben történő előbetöltésével, miközben az aktuálisat játszod.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Miért építs először kockákat?</strong> Tegyük fel, hogy kedd délutánt azzal töltöd, hogy bekonfigurálod a végső Hammond B3 + Leslie sávot, mind a kilenc drawbarral a kontroller csúszkáihoz rendelve, expressziós pedállal a CC 11-en, és egy magasvágó szűrővel, hogy ne lépj a basszusgitáros frekvenciáira. Mentsd el ezt a sávot egyszer <code>Dirty B3.orstrip</code> néven.<br /><br />
+										Mostantól, amikor a zenekarod péntek délután három új klasszikus rock számmal bővül, egyetlen gombot sem kell újra hozzárendelned. Megnyitod a <strong>DAL ÉPÍTÉSE</strong> menüt, bepipálod a <code>Dirty B3</code> melletti négyzetet, bepipálod a <code>70s Rhodes</code>-t, bepipálod az <code>Oberheim Brass</code>-t, beírod a dal címét, és rányomsz a <strong>DAL ÉPÍTÉSE &amp; BETÖLTÉSE</strong> gombra. Tizenkét másodperc alatt koncertkész vagy.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. QUICK START -->
+							<section id="quick-start">
+								<div class="container">
+									<h3>2. Gyors kezdés: a letöltéstől a zajig tíz perc alatt</h3>
+									<p>A kézikönyv többi része feltételezi, hogy van egy működő riged. Így szerezhetsz egyet nagyjából annyi idő alatt, amennyi egy kávé lefőzéséhez kell. Ezt a konyhaasztalnál csináld, ne a hangpróbán.</p>
+									<ol>
+										<li><strong>Dugd be a tápegységet.</strong> Igen, először azt. Az akkuról futó laptopok kimondhatatlan dolgokat művelnek az audio órajelekkel és az USB hubokkal, bármit is állítson bármelyik beállítási képernyő (lásd a Színpadi Aranyszabályt a 21. fejezetben). macOS-en a Fanfare rendszer-szintű energiaigényt is tart, hogy megakadályozza az App Nap-et és a kijelző alvását, amíg nyitva van.</li>
+										<li><strong>Indítsd el a Fanfare-t és állítsd be az Audió &amp; MIDI-t.</strong> Induláskor a <strong>Üdvözlőképernyő</strong> megmutatja az élő Audió/MIDI driver állapotot, a legutóbbi dalokat és az egykattintásos beállítási műveleteket (bármikor újra megnyithatod a <code>SÚGÓ &rarr; Üdvözlőképernyő...</code> menün keresztül, vagy vedd ki a pipát az <em>Induláskor mutassa</em> mellől, ha a riged már be van állítva). <strong>macOS megjegyzés:</strong> első indításkor a macOS kérhet <strong>Mikrofon-engedélyt</strong> (a CoreAudio megköveteli az audio interface bemenetekhez / <code>Monitor be</code>) - kattints az <strong>Engedélyezés</strong>re, vagy engedélyezd a <strong>Fanfare</strong>-t a <em>Rendszerbeállítások &rarr; Adatvédelem és biztonság &rarr; Mikrofon</em> alatt, és indítsd újra. Ha a Gatekeeper letilt egy aláíratlan GitHub buildet, <strong>jobb klikk a <code>Fanfare.app</code>-ra &rarr; Megnyitás</strong> (vagy használd az <em>Adatvédelem és biztonság &rarr; Megnyitás mindenképpen</em> lehetőséget). Ezután nyisd meg a <code>Rig &rarr; Audió- és MIDI-beállítások...</code> menüt (vagy kattints a fogaskerék ikonra a sín bal alsó sarkában), válaszd ki az <strong>ASIO</strong> drivert Windows-on (részesítsd előnyben a WASAPI-vel szemben) vagy a <strong>CoreAudio</strong> interface-t macOS-en, engedélyezd azokat a kimeneti csatornákat, ahová a hangfalaid vagy az IEM riged ténylegesen be van dugva, állítsd a mintavételezési frekvenciát a többi cuccodhoz (44.1 vagy 48 kHz), és kezdj 256 mintás bufferrel. Később, otthon, csökkentsd, miközben az egyik szemed az <code>XRUNS</code>-on tartod. Ha először a hangpróbán hajtasz 64 mintára, így ismerkedsz meg a gitáros új pedálbordjával.</li>
+										<li><strong>Engedélyezd a MIDI billentyűzetedet</strong> ugyanebben az ablakban, aztán csak azokat a bemeneti csatornákat pipáld be, amiket tényleg használsz. Egyes kontrollerek extra bemeneti csatornákat is kínálnak, amelyek szemétadatokat adnak vissza, és a szemétadat így okoz fantom sustain pedálokat.</li>
+										<li><strong>Kezeld és keresd meg a pluginjaidat (VST3, VST2, CLAP, LV2 &amp; AU)</strong> a <code>Rig &rarr; Plugin-kezelő...</code> vagy a <code>Rig &rarr; Pluginok keresése</code> menün keresztül. A <strong>Plugin-kezelőben</strong> egyéni keresési mappákat adhatsz a rendszer alapértelmezettjei mellé, név/gyártó/útvonal szerint kereshetsz, egyes pluginokat engedélyezhetsz vagy tilthatsz, hogy a rendetlenség kimaradjon az élő választódból, és bármikor elindíthatsz egy friss háttér-újrakeresést. A Fanfare <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> és <strong>LV2</strong> pluginokat hostol Windows &amp; macOS-en (plusz <strong>AudioUnit / AU</strong> macOS-en), és automatikusan újra leképezi a Windows VST3 útvonalakat a telepített macOS megfelelőikre, amikor dalokat mozgatsz gépek között. A plugin-keresés <strong>folyamaton kívül</strong> fut, watchdog időtúllépéssel, és minden plugin, amely betöltés közben összeomlik, automatikusan <strong>karanténba kerül</strong>, és a következő indításkor le lesz tiltva, így a riged mindig biztonságosan indul.</li>
+										<li><strong>Építsd meg az első sávodat.</strong> Kattints a <code>+</code>-ra bármely összecsukott sávon a kinyitásához, aztán kattints bármelyik a 4 réteghely közül a <strong>Kereshető plugin-választó</strong> megnyitásához - gépelj az azonnali szűréshez, válts a <code>Mind</code>, <code>Beépített</code> (<strong>Doo-B Orgona</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>Pedálbord</strong>) és <code>VST3 / LV2</code> között, szűrj <strong>Gyártó</strong> szerint, kattints a <code>.vst3 tallózása...</code> gombra egy pluginfájl közvetlen betöltéséhez, vagy kattints a <strong>Slot ürítése</strong> gombra (vagy jobb klikk bármely rétegre &rarr; <em>Réteg eltávolítása / ürítése</em>) a tiszta eltávolításhoz. Mind a 4 beépített szinti tartalmaz egy fejléc <code>_</code> <strong>Kicsinyítés</strong> gombot (egy kompakt alsó sávra dokkol) és egy <code>100% / 82% / 65%</code> <strong>Átlátszóság</strong> kapcsolót, hogy szemmel tarthasd a keverőt.</li>
+										<li><strong>Kattints a <code>...</code> gombra a sáv alján a <code>CC</code> és <code>DYN</code> mellett</strong> (vagy jobb klikk a sávra), és válaszd a <strong><code>Csatorna preset mentése...</code></strong> lehetőséget, hogy <code>My Piano.orstrip</code> néven elmentsd. A sáv preset mappádba kerül (<code>%APPDATA%\Fanfare\strips</code> Windows-on, <code>~/Library/Fanfare/strips</code> macOS-en), és attól a pillanattól kezdve egy LEGO kocka, amit a dalépítő bármelyik dalba örökre be tud pattintani.</li>
+										<li><strong>Ismételd, amíg van egy zongorád, egy orgonád és egy paded, amit szeretsz.</strong> Aztán nyisd meg a <code>Fájl &rarr; Dal építése sávokból...</code> menüt (vagy kattints a <code>Dal építése</code> gombra a <code>Sor</code> oldalsávban), pipáld be a négyzeteiket, írj be egy dalnevet, és nyomj a <code>DAL ÉPÍTÉSE &amp; BETÖLTÉSE</code> gombra. Gratulálunk: mostantól kétbillentyűs játékos vagy egy billentyűzettel.</li>
+									</ol>
+									<span class="image fit"><img src="screenshots/hu/plugin_manager_v1_82.png" alt="Fanfare Plugin-kezelő - egyéni VST3 és LV2 keresési mappák, keresés, és be/ki kapcsolók" /><span class="img-caption">Plugin Manager: mappák szkennelése, keresés és pluginek kapcsolása a műsor megszakítása nélkül.</span></span>
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A konyhaasztal szabály:</strong> Minden otthon, sávok építésére és mentésére fordított perc egy perc, amit nem egy dobos előtt kell eltöltened vele. Tíz perc konyhaasztalos rig-építés kedden megvesz neked egy tizenkét másodperces dal-építést a pénteki hangpróbán, és az megveszi neked a jó széket.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. NO-SOUND CHECKLIST -->
+							<section id="no-sound">
+								<div class="container">
+									<h3>3. A nincs-hang vészhelyzeti ellenőrlista</h3>
+									<p>Semmi nem jön ki, és a dobos számol. Haladj végig a listán felülről lefelé; aszerint van sorrendbe állítva, hogy melyik tétel milyen gyakran bizonyul a tettesnek, és az első számú kínosan gyakori.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Ellenőrzés</th>
+													<th>A javítás</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Némítva van a sáv?</strong></td>
+													<td>A dalok minden sávval biztonságosan némítva töltődnek be (hogy betöltéskor semmi ne robbanjon), és egy jelenetváltás azóta elnémíthatta. Vedd le a némítást, és menj tovább.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Fel vannak húzva a faderek?</strong></td>
+													<td>Aranyszínű <code>FOH</code> fader a teremnek, cián <code>IEM</code> fader a füleidnek. Olvasd el a sáv alján a routing legördülőt is: ha az <code>Direct: Out 3+4</code>-et mutatja, de a hangfalaid az 1+2 kimeneteken vannak, a zongorád egy üres teremnek játszik.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI csatorna-eltérés.</strong></td>
+													<td>A billentyűzeted az egyik csatornán ad, a sáv a másikon figyel. Nyisd meg a sáv <code>CC</code> ablakát, és tesztként állítsd a <code>MIDI Ch</code>-t <code>Omni</code>-ra. Megjött a hang? A csatorna volt; utána állítsd be rendesen.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>A hangterjedelem összecsukódott.</strong></td>
+													<td>Kattints a sávon a terjedelem gombra. Ha a kiemelt zóna csak egy apró szelet a billentyűzetből, nyomj <code>VISSZAÁLL</code>-t a teljes terjedelemhez.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Rossz audio eszköz vagy csatornák.</strong></td>
+													<td>Nyisd meg az <code>AUDIÓ BEÁLLÍTÁSOK</code>-at a fogaskerék ikonból: a helyes ASIO driver legyen kiválasztva, és azok a kimeneti csatornák, amelyeken a hangfalaid vannak, ténylegesen engedélyezve.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>A plugin nem töltődött be (vagy egy dal megakadt).</strong></td>
+													<td>Nézd meg a sáv helyeit: egy üres hely azt jelenti, hogy a plugin meghibásodott vagy hiányzik. Futtasd a <code>PLUGINOK KERESÉSE</code>-t, és töltsd újra - vagy kattints a <code>RIG DOCTOR...</code>-ra a figyelmeztető szalagon (vagy <code>Eszk. &rarr; Rig doctor...</code>, <a href="#rig-doctor">23. fejezet</a>), hogy izoláld és megjavítsd a hibás patch-et vagy a megakadt plugint.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Azért nyomj <code>PÁNIK</code>-ot.</strong></td>
+													<td>Beragadt hangok, beragadt sustain, beszorult kontrollerek: egyetlen <code>PÁNIK</code> (vagy <code>P</code>) lenyomás végigsöpör mind a 16 csatornán, és tiszta lapot ad.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Az este fél 12-es változat</span><br />
+										<strong>Némítás. Faderek. Csatorna. Terjedelem. Eszköz. Hely. Pánik.</strong> Hét ellenőrzés, harminc másodperc, és szinte mindig az első három valamelyike. Ha mind a hét tiszta, nézd meg, be vannak-e kapcsolva a PA hangfalak. Jobb játékosokkal is megtörtént már, mint veled.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 2. MAIN MIXER -->
+							<section id="main-mixer">
+								<div class="container">
+									<h3>4. Főkonzol, menüsor és Studio shell</h3>
+									<span class="image fit"><img src="screenshots/hu/fanfare_v1_82_console.jpg" alt="Fanfare főkonzol olvasható keskeny sávokkal, E gombokkal, VU mérőkkel és FOH WAV felvevővel" /><span class="img-caption">Master szekció: FOH és IEM faderek, VU mérők, Panic és a WAV felvevő.</span></span>
+									<p>A Fanfare Studio munkaterülete a 24 sávos keverőkonzolodat egy keskeny felső <strong>Menü &amp; Dal sávval</strong> keretezi (benne egy csak IEM-es <strong><code>Klikk</code></strong> metronóm/beuszámláló popoverrel), egy állandóan automatikusan előbetöltő <strong>felső műsorlista sávval</strong> közvetlenül a rack fölött, egy összecsukható bal oldali <strong>függőleges szalaggal</strong>, egy rögzített jobb szélső <strong>pillanatkép-sínnel</strong>, és egy élő <strong>telemetria lábléccel</strong> egy egykattintásos <strong><code>Hang visszaáll</code></strong> gombbal az alján:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Vezérlő</th>
+													<th>Mit csinál</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Felső menüsor (<code>Fájl</code> &middot; <code>Nézet</code> &middot; <code>Rig</code> &middot; <code>Eszk.</code> &middot; <code>SÚGÓ</code>)</strong></td>
+													<td>Azonnali hozzáférést ad a dal- és sor-kezeléshez (<code>Fájl &rarr; Dal építése sávokból...</code>, <code>Dal diagnosztikája és javítása (Rig Doctor)...</code>), a <strong><code>Nézet &rarr; Téma</code></strong> menünek (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), a sávszélesség és Stage Compact kapcsolóknak, a <strong><code>Rig &rarr; Stage Setups...</code></strong> / <strong><code>Stage Setup váltása</code></strong> / <strong><code>Audió- és MIDI-beállítások...</code></strong> / <strong><code>Kontrollerprofil...</code></strong> / <strong><code>Motor- és CPU-hangolás...</code></strong> menüpontoknak, az <code>Eszk.</code> menünek (<strong><code>Rig doctor...</code></strong>, Koncertjegyzet, Erőforrás-figyelő, Tablet Remote, MIDI monitor és <code>Beállítások...</code>), valamint a <code>SÚGÓ</code> menünek (<code>F1</code> felhasználói kézikönyv, <strong><code>Stage Genie...</code></strong>, Üdvözlőképernyő, Gyors kezdés).</td>
+												</tr>
+												<tr>
+													<td><strong>Felső sáv nyelvgombja &amp; <code>Fanfare Hangok</code></strong></td>
+													<td>Kattints a kompakt <strong>Nyelv</strong> gombra a felső sávban, hogy az egész Fanfare felületet azonnal, újraindítás nélkül átváltsd angol és a <strong>22 mellékelt nyelv</strong> között (első indításkor is felkínálja). Használd az egységes <strong>Fanfare Hangok</strong> böngészőt, hogy egyetlen kategorizált nézetből hallgass meg kurátort patch-eket mind az öt beépített hangszerből (Quadra, Doo-B B3, HotelBar EP, Hairspray és Poloshirt FM), üres-hely biztonsággal, így a meglévő VST sávok soha nem íródnak felül.</td>
+												</tr>
+												<tr>
+													<td><strong>Középső <code>&lt; Dal címe &gt;</code> pilula, <code>Next-Up</code> kapszula és színpadi óra</strong></td>
+													<td>Az aktív dalt elöl és középen mutatja, előző/következő műsorlista-lépés nyilakkal (<code>&lt;</code> / <code>&gt;</code>), párosítva egy kattintható <strong><code>Next-Up</code></strong> előbetöltő kapszulával, amely tükrözi a háttérben futó műsorlista-építés folyamatát, és egy kattintással elindítja a következő dalt, plusz egy élő színpadi óra közvetlenül a <code>Pánik</code> mellett, hogy soha ne csússz ki a takarodóból. Ha a <code>Nézet &rarr; Tiszta lap ehhez a dalhoz</code> be van pipálva, ennek a dalnak a betöltése először kiürít minden korábbi plugint, ahelyett hogy a dalok között egyező plugin-példányokat használna újra.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Sávszélesség</code> (<code>Nézet</code> menü)</strong></td>
+													<td>A <code>Stage compact</code> betöltéskor alapértelmezetten <strong>KI</strong>, így mind a 24 sáv látható marad (miközben az <code>Aux 1 visszatérő</code> és <code>Aux 2 visszatérő</code> szépen összecsukva indulnak, karcsú 28px-es oszlopokként jobbra; kattints a <code>+</code>-ra bármely összecsukott sávon a kinyitásához). Amikor a <code>Nézet &rarr; Stage compact</code> kapcsolót <strong>BE</strong> állítod, a némított sávok 28px-es fülekké csukódnak, és az összes használatlan üres sáv egyetlen <strong><code>+ HOZZÁAD</code></strong> csempévé húzódik össze közvetlenül az utolsó aktív sávod mellé. Válassz egy <code>Nézet &rarr; Sávszélesség</code> előbeállítást (vagy görgesd az egérkereket a sávfejlécek fölött / tartsd lenyomva a <code>Shift</code>-et + egérkerék bárhol a sima vízszintes görgetéshez széles rigeken).</td>
+												</tr>
+												<tr>
+													<td><strong>Bal oldali függőleges szalag (eszközsín)</strong></td>
+													<td>Egy karcsú ikonsor a bal szélen: a felső öt ikon az oldalsó fiókot váltja <strong><code>Dalok</code></strong> (és <code>Sets</code>), <strong><code>Sávok</code></strong>, <strong><code>Műsorlista</code></strong>, <strong><code>Sor</code></strong> és <strong><code>MIDI monitor</code></strong> között (kattints újra az aktív ikonra a fiók összecsukásához). Az elválasztó alatt egykattintásos indítók ülnek a <strong>Koncertjegyzet</strong>hez, az <strong>Erőforrás-figyelő</strong>höz és a <strong>Tablet Remote</strong>-hoz, alul rögzítve pedig a <strong>Gyors kezdés (<code>?</code>)</strong> és a <strong>Beállítások (fogaskerék)</strong>.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>A műsorlistád következő dalára lép (amikor egy szövegmezőben gépelsz, figyelmen kívül marad).</td>
+												</tr>
+												<tr>
+													<td><strong>Alsó telemetria lábléc (<code>AUDIO</code> &middot; <code>Hang visszaáll</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Élő, interaktív, monospace állapotsor az alsó szélen. Megjeleníti az aktív audio drivert, a mintavételezési frekvenciát és a buffer méretet (kattintásra megnyílik az Audió- és MIDI-beállítások), közvetlenül utána egy egykattintásos <strong><code>Hang visszaáll</code></strong> gomb, amely tisztán bezárja és újra megnyitja az ASIO drivert (~1s, 80&nbsp;ms USB endpoint leülepedéssel), ha egy USB interface valaha csendben eldobja az audio kimenetet a koncert közepén, miközben a MIDI tovább folyik. A <code>CPU</code> a valós idejű audio-callback keret (70% fölött borostyánra, 90% fölött pirosra színeződik): vidd a <code>CPU</code> fölé az egérrel az élő és a munkamenet-csúcs CPU csomaghőmérsékletért (&deg;C-ban), vagy kattints a <code>CPU</code> / <code>RAM</code> elemre a sávonkénti Erőforrás-figyelő megnyitásához. A <code>LAT</code> színküszöbös oda-vissza audio késleltetést mutat (vagy <code>RECONNECT...</code>-et, ha kirántották az USB kábelt). Az <code>XRUNS</code> <code>gap/stall</code> értéket mutat: kattints az <code>XRUNS</code>-ra bármikor a számláló nullázásához és az időbélyeges hibanapló megnyitásához.</td>
+												</tr>
+												<tr>
+													<td><strong>Hő- és fojtásvédő jelvény</strong></td>
+													<td>Teljesen rejtve marad, amíg a laptopod egészséges. Ha a forró színpadi lámpák, eltakart alsó szellőzőnyílások vagy egy gyenge teljesítményű USB-C tápegység arra kényszerítik a Windows-t vagy az alaplap firmware-ét, hogy a CPU órajelét az alapfrekvencia alá szorítsa (vagy PROCHOT hőfojtást aktiváljon), egy borostyán/piros figyelmeztető jelvény jelenik meg az alsó telemetria láblécben az <code>XRUNS</code> mellett (és a Tablet Stage HUD-on). Kattints rá az élő effektív MHz, a csomaghőmérséklet, a pontos fojtási ok és egy gyors színpadi hűtési ellenőrlista megtekintéséhez.</td>
+												</tr>
+												<tr>
+													<td><strong>Mérföldkő-verzióellenőrzés (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Egyszer fut induláskor, egy legalacsonyabb prioritású háttérszálon (2 másodperces leülepedés után, hogy az ASIO init-nek nulla versenytársa legyen, szigorú 3 másodperces időtúllépéssel, amely offline vagy színpadi hotspot Wi-Fi esetén csendben elbukik). Soha nem mutat felugró ablakokat, és szándékosan figyelmen kívül hagyja a kisebb pontjavításokat; egy visszafogott <code>UPDATE vX.Y</code> pilula jelenik meg a felső színpadi óra mellett (plusz <code>SÚGÓ &rarr; Új kiadás letöltése...</code>) csak akkor, amikor új fő- vagy almérföldkő-kiadás publikálódik a GitHub-on.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pánik</code> (jobb felső piros gomb, vagy <code>P</code> billentyű)</strong></td>
+													<td>A színpadi vészgomb. MIDI CC 123-at (All Notes Off), CC 120-at (All Sound Off), CC 121-et (Reset All Controllers) és CC 64-et (sustain pedál felengedés) küld mind a 16 MIDI csatornán, beleértve a külső MIDI-OUT hardver szintiket is, és kiürít minden audio buffert. A sustain felengedés megér egy említést: a félig kihúzott pedálkábel a leggyakoribb „miért szól még mindig az a hang" ok az élő billentyűs munkában.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A beragadt magas C a balladában:</strong> Egy cseppet sem zajos balladát játszol. Valaki átbukik a sustain pedál kábelén, vagy egy vintage szintimodul úgy dönt, hogy a MIDI Note-Off üzenetek csupán udvarias javaslatok. Nyomj a hatalmas piros <code>PÁNIK</code> gombra (vagy üss <code>P</code>-t a laptop billentyűzetén). Még ha ki is szűrted a MIDI kontrollereket azon a sávon, a Fanfare kifejezetten a pániküzenetekhez megkerüli a CC szűrőt, így minden belső VST és külső hardver rack modul azonnal elhallgat.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 3. USB HOTPLUG -->
+							<section id="usb-hotplug">
+								<div class="container">
+									<h3>5. Színpadi-biztos USB hotplug és automatikus helyreállás</h3>
+<p>A legtöbb Windows DAW-ban, ha egy USB MIDI kontroller vagy USB ASIO audio interface fél másodpercre elveszíti a kapcsolatot, jutalmul egy befagyott képernyőt, egy halott MIDI portot kapsz, amely nem hajlandó újracsatlakozni az alkalmazás újraindításáig, vagy egy rémítő, teljes kivezérlésű fehérzaj-robbanást.</p>
+									<p>A Fanfare folyamatosan figyeli mind az USB MIDI portjaidat, mind az ASIO/WASAPI audio streamedet:</p>
+									<ul>
+										<li><strong>Automatikus USB MIDI újrakötés:</strong> A Fanfare másodpercenként ellenőrzi az újonnan csatlakoztatott vagy áramtalanított USB MIDI billentyűzeteket. Ha egy billentyűzet kiesik, a Fanfare automatikus <code>PÁNIK</code>-ot küld a beragadt hangok megelőzésére; amint visszadugod, a Fanfare lezárja az elavult Windows handle-t, és élőben újra megnyitja a portot.</li>
+										<li><strong>Automatikus ASIO audio helyreállás:</strong> Ha az audio interface-ed eltűnik, vagy a hardveres callback-jei 1.5 másodpercnél tovább akadnak, a Fanfare helyreállítási módba lép (a felső sávban <code>LAT: RECONNECT...</code>-et mutatva), és amint az USB busz leülepszik, automatikusan újrainicializálja a pontos ASIO drivert, mintavételezési frekvenciát, buffer méretet és csatorna-útválasztást.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A basszusgitáros-incidens:</strong> Amikor a basszusgitárosod véletlenül kirántja az USB kábelt a gépből a szám közepén, ne nyúlj az egérhez. Ne indítsd újra a Fanfare-t. Még az audio beállításokat se nyisd meg. Csak dugd vissza az USB kábelt, számolj háromig, menj vissza a játékhoz, és mosolyogj a basszusgitárosodra. Valószínűleg a legfontosabb egyetlen frissítés a Fanfare történetében.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 4. STRIPS -->
+							<section id="strips">
+								<div class="container">
+									<h3>6. Csatornasávok, FOH/IEM buszok és sávonkénti IEM szint</h3>
+									<p><span class="image right"><img src="screenshots/hu/vu_meters_detail.png" alt="Dupla FOH és IEM faderek és VU mérők" /><span class="img-caption">Kettős FOH/IEM faderek VU mérőkkel - a két érték, amit egész este figyelsz.</span></span>A Fanfare tisztán indul, és a daloddal együtt skálázódik a <strong>dinamikus szekvenciális sávokkal</strong> (legfeljebb 24 fő csatornasáv, plusz 2 Aux visszatérő sáv dokkolva a Master szekció mellé):</p>
+									<ul>
+										<li><strong>1. sáv (Monitor be):</strong> Dedikált élő audio bemenet-monitor sáv dokkolva a fő sávok jobb végére (a sávvonalzón <code>M</code> jelöléssel). Támogatja a <strong>sztereó párokat</strong> (pl. <code>In 1+2 (Stereo)</code>) és a <strong>mono</strong> bemeneteket is, alul független <code>FOH</code> és <code>IEM</code> busz gombokkal.</li>
+										<li><strong>Dinamikus hangszer-sávok (<code>+</code> &amp; <code>QUADRA</code>):</strong> Kattints a <code>+</code>-ra a sáv eszköztárában, hogy egymás után sávokat adj hozzá, ahogy az elrendezésed nő, vagy kattints a dedikált <strong><code>QUADRA</code></strong> sáv gombra, hogy egy kattintással beszúrj egy előre konfigurált Quadra SF2/SFZ munkaállomás-sávot. Minden sáv egy <strong>4 helyes függőleges plugin-láncot</strong> hostol, bármely helyet <strong>sorosan</strong> vagy <strong>párhuzamos FX keveréssel (PAR)</strong> futtatva (jobb klikk a helyre &rarr; <code>Párhuzamos FX keverés</code>, <code>P</code> jelvénnyel jelölve), VAGY szűrt/transzponált MIDI-t továbbítva egy külső hardver szinti felé.</li>
+										<li><strong>DJ fülke sáv (<code>MP3</code>):</strong> Dedikált dupladeckes break zene és backing track lejátszó.</li>
+									</ul>
+									<p>Minden sáv a Fanfare kétbuszos színpadi architektúráját táplálja, független Front of House és személyes monitor vezérléssel:</p>
+									<ul>
+										<li><strong>Fő sáv fader és 48 szegmenses micro-LED mérők:</strong> A sáv élő szintjét vezérli, arányosan küldve mindkét buszra, miközben sima <strong>48 szegmenses kerekített micro-LED</strong> sztereó mérést mutat (<code>40 Hz</code> frissítés alszegmens-simítással) közvetlenül a fader pálya mellett.</li>
+										<li><strong><code>FOH</code> (arany) és <code>IEM</code> (cián) busz gombok:</strong> Bármely sávot függetlenül hozzárendelhetsz vagy eltávolíthatsz a Front of House mixből és a személyes In-Ear monitor mixedből (pl. tarts egy klikk tracket vagy ének-referenciát csak <code>IEM</code>-ben, vagy irányíts break zenét csak <code>FOH</code>-ba).</li>
+										<li><strong>Sávonkénti <code>IEM SZINT</code> (a <code>DYN</code>-ben):</strong> Egy adott sáv hangosabban vagy halkabban kell a füledben, mint a teremben? Nyisd meg a <code>DYN</code>-t azon a sávon, és tekerd a cián <strong><code>IEM SZINT</code></strong> gombot <code>KI</code> (<code>-inf</code>)-től <code>+6.0 dB</code>-ig a sáv IEM faderjéhez képest (dupla kattintás visszapattint <code>0.0 dB</code>-re). Amikor egy trim offset aktív, a sáv cián gombja élő konzol-jelvényt mutat közvetlenül a keverőn (mint <code>IEM +3.5dB</code>, <code>IEM -6.0dB</code> vagy <code>IEM KI</code>).</li>
+										<li><strong>Master <code>FOH</code> és Master <code>IEM</code> faderek (jobb dokk):</strong> Teljes lökethosszú master faderek <strong>Quadra-stílusú meleg háttérvilágítású analóg VU mérőkkel</strong>, hozzájuk illő <strong>48 szegmenses kerekített micro-LED mérőkkel</strong>, és független 4 helyes Master VST/AU láncokkal a terem és a füleid számára.</li>
+										<li><strong>Beépített FOH fő kimenet WAV felvevő (<code>FELVÉTEL</code> &amp; <code>WAV</code>):</strong> Közvetlenül a Master szekció aljára dokkolva. Kattints a <strong><code>FELVÉTEL</code></strong> gombra, hogy elkezdd rögzíteni az élő <strong>Master FOH</strong> kimenetet közvetlenül egy lock-free <strong>24 bites sztereó WAV</strong> fájlba az audio szálon kívül (a gomb pirosan világít élő eltelt-idő mérővel). Kattints a <strong><code>WAV</code></strong> gombra a beépített <strong>Take-kezelő és meghallgató lejátszó</strong> megnyitásához: nevezd el a take-eket felvétel előtt, válaszd ki a felvételek mappáját (alapértelmezetten <code>~/Library/Fanfare/recordings</code> macOS-en vagy <code>%APPDATA%\Fanfare\recordings</code> Windows-on), hallgass meg bármely felvételt vagy külső WAV-ot közvetlenül FOH &amp; IEM-en keresztül Play/Pause/Stop/Scrub vezérléssel, vagy nevezd át, mentsd másként, töröld, és jelenítsd meg Finderben/Explorerben.</li>
+										<li><strong>Kimeneti útválasztó:</strong> Irányíts bármely sávot <code>Fő FOH/IEM</code>-re, közvetlenül ki hardver párokra (<code>Direct: Out 1+2</code>-től <code>7+8</code>-ig vagy mono <code>Out 1..8</code>), vagy <strong>alcsoport sávra</strong> (audio irányítása bármely magasabb sorszámú sávba, hogy az egyik sáv submix buszként működjön).</li>
+										<li><strong><code>CC</code> &middot; <code>DYN</code> &middot; <code>BILL</code> &middot; <code>...</code> sáv műveletsor (vagy jobb klikk a sávra):</strong> Azonnali egykattintásos hozzáférést ad a CC hozzárendelésekhez, a sáv DSP-hez és a billentyűzet-split/hangterjedelem kiíráshoz, miközben a <code>...</code> popup menü a többit csoportosítja: teljesítmény-eszközök (<code>Quadra Workstation...</code>, <code>MIDI effektek (Arp / Harmonizer)...</code>, <code>8-pades sampler...</code>, <code>BLEEP-216 synth...</code>, <code>CoplanDX synth...</code>, <code>DJ Booth...</code>) és sáv segédprogramok (<code>Csatorna preset mentése...</code>, <code>Csatorna preset betöltése...</code>, <code>Csatorna átnevezése...</code>, <code>Sáv színe...</code>). Semmi nem bújik el csendben: a <code>BILL</code> gomb borostyánra világít, amikor a sáv terjedelem-korlátozott vagy transzponált, és a <code>...</code> borostyánra világít, amikor bármelyik eszköze aktív a sávon.</li>
+										<li><strong><code>MIND.</code> / <code>FOH</code> / <code>IEM</code> fader-cél kapcsoló:</strong> Egy kompakt 3 állású gomb közvetlenül minden sávfader fölött, amellyel átválthatsz, hogy a nagy fader <code>MIND.</code> FOH-t és IEM-et együtt mozgat, csak <code>FOH</code>-t, vagy csak <code>IEM</code>-et - azonnali független FOH vs. IEM szintvezérlést adva bármely sávon második fader nélkül.</li>
+										<li><strong>Studio sáv-elrendezés, inline <code>RÉTEGEK &middot; 1&ndash;4</code> és fókusz-kibontás:</strong> Minden Studio sáv 4 igazított réteghellyel rendelkezik (megtartva minden sávfader és a <code>0 dB</code> egységjelző szintjét az egész keverőn), egy felső összegző jelvénnyel, kattintható <code>IN</code> / <code>OUT</code> útválasztó chipekkel (sztereó pár és mono hardver bemeneti opciókkal), egy névtáblával kattintható sávszám-fókusz jelvénnyel, egy fogaskerék (<code>&#9881;</code>) <strong>Csatorna-beállítás</strong> fiókkal (Forrás, kimeneti cél, rétegenkénti szint, engedélyezés és <code>Sáv</code> vagy <code>1&ndash;16</code> MIDI csatorna), és egy élő 0&ndash;127 billentyűtartomány-sávval, amely a bejövő MIDI hangokra felvillan. Egy sávszámra vagy rétegre kattintva a sáv kiszélesedik, és inline megjelenik a <code>TRIM</code>, húzható alsó/felső billentyűtartomány-fogantyúk, a <code>Billentyűzet...</code> split/tanulás popup, a <code>Csere...</code> / <code>Lista betölt...</code> és az <code>Edit L&lt;N&gt; GUI</code>.</li>
+										<li><strong>Sávvonalzó és billentyűzetes navigáció:</strong> Egy számozott vonalzó a rack alján kiemeli a látható sávokat és a fókuszált sávot (kattints bármely számra a fókuszáláshoz és görgetéshez). Használd a <code>&larr;</code>/<code>&rarr;</code> billentyűket a sávfókusz körbeváltásához, <code>&uarr;</code>/<code>&darr;</code>-t a <code>1&ndash;4</code> rétegek kiválasztásához, <code>E</code>-t a kiválasztott rétegszerkesztő megnyitásához, <code>M</code>-et a fókuszált sáv némításához/feloldásához, <code>S</code>-t a szólózásához/szóló feloldásához, és <code>Escape</code>-t a fókusz törléséhez.</li>
+										<li><strong>Sávonkénti szóló:</strong> Kattints az <code>S</code>-re a <code>NÉMÍTÁS</code> mellett bármely sávon (összecsukott sávon az <code>M</code> fölé rakva), hogy elhallgattasd az összes többi sávot, amíg azt az egyet hallgatod; kattints újra a feloldáshoz. Több sáv is szólózható egyszerre. Egy olyan sáv szólózása, amelyhez mások alcsoportosítva vannak, az egész csoportot átengedi, és egy tag szólózása hallhatóvá tartja a csoportját. Minden sáv tovább fut szólózás közben is, így a feloldás azonnali, és nem ragadnak be hangok. A szóló a <strong>FOH-ra és IEM-re együtt vonatkozik, beleértve a fő WAV felvételt</strong>; a közvetlen hardver kimeneteket nem érinti. A szóló egy hallgatási eszköz: soha nem mentődik el a dallal, és minden dalbetöltéskor törlődik.</li>
+									</ul>
+									<p>Minden sáv <code>DYN</code> paneljén belül az <strong>IEM ÉS AUX KÜLDÉSEK</strong> modul <code>AUX 1</code> és <code>AUX 2</code> küldő gombokat is ad, amelyek a rack jobb oldalán lévő két <strong>Aux visszatérő</strong> sávot táplálják. Ezek a visszatérők összecsukva indulnak a vízszintes hely spórolása érdekében (kattints a <code>+</code>-ra a kinyitásukhoz), és teljes értékű csatornasávként működnek: tölts be egy dús hall reverbet az <code>AUX 1 VISSZATÉRŐ</code>-be, küldj belőle egy csipetnyit minden billentyűzetből, és az egész riged egy összefüggő teret oszt meg anélkül, hogy húsz külön reverb pluginon égetnéd a CPU-t.</p>
+									<p>Még egy sávtrükk: a négy lánchely bármelyike átváltható plugin-hostolásról arra, hogy egy hardver szinti MIDI portjának <strong>MIDI OUT</strong> céljaként működjön, vagy egy teljes <strong>12 pedálos FX pedálbordot</strong> hostoljon a sáv magasságának növelése nélkül. A sáv hangterjedelme, transzponálásai és arpeggiatora továbbra is érvényesülnek, mielőtt a hangok elhagyják az épületet, így a split pontjaid és az egyujjas szinti-buborékjaid ugyanúgy működnek szoftveres és hardveres hangokon is.</p>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>„Több belőlem" kirúgás nélkül:</strong> A második szett közepén a gitáros feltekeri az erősítőjét tizenegyesre, és már nem hallod a Rhodes kompádat, miközben a széles sztereó szinti paded lenyeli a saját in-earjeidet. Ha egy hagyományos billentyűzeten feltekered a fő hangerőgombot, a Front of House hangmérnök azonnal lehúzza a faderedet a keverőpultnál, és ott is hagyja az este hátralévő részére. A Fanfare-ben nyisd ki a <code>DYN</code>-t a Rhodes sávodon, és állítsd a <strong><code>IEM SZINT</code></strong>-et <code>+4.0 dB</code>-re, aztán húzd vissza a szinti paded <code>IEM SZINT</code>-jét <code>-5.0 dB</code>-re. A színpadi mixed azonnal fókuszba kerül, a sáv gombok egy pillantással mutatják az <code>IEM +4.0dB</code>-t és az <code>IEM -5.0dB</code>-t, és a Front of House mix egy tizeddecibellel sem mozdul.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 5. CHANNEL STRIP DSP -->
+							<section id="channel-strip-dsp">
+								<div class="container">
+									<h3>7. Sáv DSP (Gate, Curve-Link EQ, kompresszor, Delay, Space és beépített IR-k)</h3>
+									<span class="image fit"><img src="screenshots/hu/channel_strip_dsp.png" alt="Csatornasáv DSP panel" /><span class="img-caption">Strip DSP: EQ, dinamika és reverb küldések csatornánként.</span></span>
+									<p>Kattints a <strong><code>DYN</code></strong> gombra bármely sáv alján (vagy jobb klikk a sávfejlécre, és válaszd a <strong>Csatornasáv megnyitása (EQ/Comp)...</strong> lehetőséget) a sáv beépített, nulla késleltetésű DSP konzoljának megnyitásához. Itt minden lock-free, előre allokált, denormal-védett, a 4 VST helyed után fut, és teljesen megmarad a dalok (<code>.json</code>), jelenetek és sáv presetek (<code>.orstrip</code>) között:</p>
+									<ul>
+										<li><strong>Bemeneti csatorna mód gomb (jobb felső):</strong> Körbevált a <code>SZTEREÓ</code>, <code>MONO (BAL+JOBB)</code>, <code>MONO (BAL)</code> és <code>MONO (JOBB)</code> között.</li>
+										<li><strong>Zajzár:</strong> Elnémítja a zajos analóg bemeneteket vagy a vintage erősítő-szimulátor sistergését, amikor nem játszol.</li>
+										<li><strong>10 sávos grafikus EQ (<code>FÜGGETLEN</code>, <code>GÖRBE LINK</code> és <code>RTA POST</code> FFT):</strong> Klasszikus oktávsávok <code>31.25 Hz</code>-től <code>16 kHz</code>-ig (&plusmn;12 dB sávonként), bemeneti <code>VOL</code> trim, kimeneti <code>GAIN</code> trim és egy egykattintásos <code>FLAT</code> visszaállító gomb (dupla kattintás bármely csúszkán visszapattint <code>0.0 dB</code>-re). Kapcsold be a <strong><code>RTA POST</code></strong>-ot az EQ grafikonon belül egy élő post-EQ FFT spektrum rétegért közvetlenül az EQ csomópontjaid mögé, hogy egy pillantással észrevedd a dübörgő színpadi rezonanciát vagy a durva magasságokat. Kattints a módkapcsolóra a <code>FLAT</code> mellett a <strong><code>FÜGGETLEN</code></strong> (minden sáv szigorúan magától mozog a sebészi teremcsengés-bevágásokhoz) és a <strong><code>GÖRBE LINK</code></strong> (bármely csúszka húzása arányosan magával húzza a szomszédos sávokat egy sima, zenei analóg-stílusú kontúrba; tartsd lenyomva az <code>Alt</code>-ot húzás közben, hogy egyetlen sávot függetlenül mozgass a Curve Link elhagyása nélkül) közötti váltáshoz.</li>
+										<li><strong>Kompresszor + Gain Reduction mérő:</strong> 5 színpadra hangolt presetet tartalmaz: <code>Manual</code>, <code>MP3 / Track Leveler</code>, <code>Vocal / Lead Focus</code>, <code>Punchy Drums</code> és <code>Brickwall Limiter</code>, élő lefelé mutató Gain Reduction méréssel (legfeljebb 24 dB) és Makeup Gain-nel.</li>
+										<li><strong>Tér / Mod (LushReverb és Chorus):</strong> Beépített sztereó chorus és az új <strong>LushReverb</strong> modulált Dattorro / Griesinger (<code>Lexicon-224</code> leszármazás) figure-8 tank reverberátor - bemeneti HPF/LPF kondicionálással, 4 fokozatú Schroeder bemeneti diffúzióval, 4 kvadrát-LFO-modulált tank allpass diffúzorral, prím-arányú késleltetési vonalakkal 1-pólusú HF csillapítással és 14 dekorrelált sztereó kimeneti leágazással a dús, fémmentes lecsengésekért külső reverb VST betöltése nélkül.</li>
+										<li><strong>Késleltetés / visszhang:</strong> Teljes sztereó tempó/idő delay modul négy különböző színpadi hangszínnel: <strong><code>SZTEREÓ</code></strong> (valódi L/R ismétlések), <strong><code>PING-PONG</code></strong> (széles, váltakozó bal-jobb pattogás), <strong><code>MONO</code></strong> (középre zárt slapback/visszhang) és <strong><code>MELEG SZALAG</code></strong> (meleg, analóg-szűrt ismétlések lágy szalag-szaturációval). Élő <strong><code>TAP TEMPÓ</code></strong> gombot, sima kattogásmentes <code>IDŐ</code> slew-elést (<code>10 ms</code>-tól <code>2.00 s</code>-ig), elszabadulás-biztos <code>VISSZACS.</code>-t (<code>0%</code>-tól <code>92%</code>-ig mélyvágással és lágy limitálással), <code>SZÍN (LPF)</code> magasvágó csillapítást (<code>600 Hz</code>-től <code>16 kHz</code>-ig) és egység-dry <code>MIX</code> törvényt tartalmaz, így egy visszhang bekapcsolása a szóló közepén soha nem ejti el a dry szóló hangerődet.</li>
+										<li><strong>IEM és Aux küldések:</strong> Sávonkénti <code>IEM SZINT</code> (<code>KI</code>-től <code>+6.0 dB</code>-ig az FOH-hoz képest) az <code>AUX 1</code> és <code>AUX 2</code> busz küldő gombok mellett.</li>
+										<li><strong>Impulzusválasz (Cab / Room) + 6 beépített akusztikus tér:</strong> Válassz a <strong>6 beépített, fizikailag szintetizált sztereó impulzusválasz</strong> közül, amelyek natívan, kódban generálódnak a pontos audio mintavételezési frekvenciádon, nulla külső fájl szükségletével: <code>Studio Wood Room (0.55s)</code>, <code>Warm Studio Chamber (1.05s)</code>, <code>Symphony Concert Hall (2.1s)</code>, <code>Stone Sanctuary (3.0s)</code>, <code>Vintage Studio Plate (1.5s)</code> és <code>2x12 Warm Tube Cab</code>. Vagy kattints a <code>WAV BETÖLT</code> gombra bármely egyéni <code>.wav</code> gitár cab, rotary horn vagy akusztikus test impulzus lemezről történő betöltéséhez, sima dry/wet <code>MIX</code> vezérléssel.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A „csak a bal fül" DI, a piezo nyikorgás és az azonnali 80-as évekbeli szóló-visszhang javítása:</strong> Dugj egy akusztikus hangszert vagy mono szintit egy sztereó interface 1. bemenetébe, és csak a bal PA hangszóróból jön ki; kattints a jobb felső mód gombra a <code>SZTEREÓ</code>-ról <code>MONO (BAL)</code>-ra váltáshoz egy azonnali középre zárt kép érdekében. Fel kell melegíteni egy rideg színpadi zongorát tüskés egysávos EQ csúcsok nélkül? Kapcsold az EQ-t <code>GÖRBE LINK</code>-be, és tolj a <code>250 Hz</code>-en +2.5 dB-t egy azonnali széles meleg polcért. Csontszáraz orgona vagy elektromos gitár patched van? Válaszd a <code>Room: Studio Wood Room (0.55s)</code> vagy <code>Cab: 2x12 Warm Tube Cab</code> lehetőséget közvetlenül a beépített IR preset menüből (vagy dobj be egy kedvenc akusztikus test <code>.wav</code>-ot a <code>WAV BETÖLT</code>-tel). Szeretnéd, hogy a Minimoog patched aréna-szólóvá virágozzon a bridge-en? Kapcsold be a <strong>késleltetés / visszhang</strong>ot <code>PING-PONG</code> vagy <code>MELEG SZALAG</code> módban, üss negyedeket a <code>TAP TEMPÓ</code>-n, tekerd vissza a <code>TÓNUS</code>-t <code>3.5 kHz</code>-re, és mentsd egyenesen a szóló jelenetedbe.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7b. PEDALBOARD -->
+							<section id="pedalboard">
+								<div class="container">
+									<h3>7b. Beépített 12 pedálos FX pedálbord, natív NAM és TONE3000</h3>
+									<p>Kell egy mély gitár-, szinti- vagy ének-effektlánc anélkül, hogy összezavarnád a keverőt, vagy eltolnád a sávfadereket? Töltsd be a <strong><code>Pedálbord FX lánc (beépített)</code></strong> lehetőséget a sáv bármelyik 4 helyére (vagy dupla kattintás / kattints a <code>Szerk</code> gombra a helyen a Pedaltrain-stílusú butik pedálbord megnyitásához).</p>
+									<ul>
+										<li><strong>12 hely sorosan (<code>SER</code>) vagy párhuzamosan (<code>PAR</code>) + natív NAM erősítő-felvételek:</strong> Keverj telepített <strong>VST3 / AU</strong> effekteket <strong>12 beépített, nulla késleltetésű natív és DYN DSP pedállal</strong>: <code>NAM: Neural Amp Capture</code> (natív <code>.nam</code> erősítő/pedál modellek, a NeuralAmpModelerCore hajtja), <code>Tube Overdrive</code>, <code>6-Stage Phaser</code>, <code>Juno BBD Chorus</code>, <code>Leslie 122 Rotary</code>, <code>Optical Tremolo</code>, <code>Tape Ping-Pong Delay</code>, <code>Lush Hall Reverb</code>, <code>DYN: Noise Gate</code>, <code>DYN: 10-Band Warm/Scoop EQ</code>, <code>DYN: Optical Compressor</code> és <code>DYN: Tube Cab / Space IR</code> (6 beépített tér/cab + egyéni <code>.wav</code> IR-k).</li>
+										<li><strong>TONE3000 böngésző (<code>TONE3000</code>):</strong> Keress, tölts le és tölts be <code>.nam</code> erősítő-felvételeket és <code>.wav</code> cab IR-kat közvetlenül a TONE3000-ről (vagy kezeld a helyi <code>captures/</code> könyvtárat) egyenesen a pedálbordon belül.</li>
+										<li><strong>MIDI floorboard vezérlés, kattogásmentes bypass, Trails és 4 hézagmentes jelenet (<code>A</code>&ndash;<code>D</code>):</strong> Jobb klikk bármely stompboxra a <strong>lábkapcsoló (<code>BE</code>/<code>BYP</code>)</strong> vagy <strong>expressziós pedál (<code>MIX</code>/Drive Soft Takeover-rel)</strong> MIDI-Learnnel történő megtanításához, és kapcsold a <strong>Trails / Spillover</strong> funkciót Delay és Reverb esetében. Minden pedál 8 ms-os kattogásmentes bypass crossfade-et használ. Ments el és hívj elő 4 azonnali jelenetet (<code>A</code>&ndash;<code>D</code>) kattintással, MIDI CC-vel vagy Program Change <code>0&ndash;3</code>-mal.</li>
+										<li><strong>Beépített kromatikus gitárhangoló, szegmentált sztereó LED mérők és rugalmas elrendezés:</strong> Kattints a <strong><code>HANGOLÓ</code></strong> gombra egy valós idejű strobe/tű hangmagasság-sávért <strong><code>NÉMÍTÁS</code></strong> színpadi elnémítással (és hozzárendelhető Tuner CC-vel). Figyeld a szinteket a 14 szegmenses sztereó <strong><code>IN</code> / <code>OUT</code> LED létrákon</strong>, teljes ablakra nagyíts a <strong><code>MAX</code></strong> gombbal, és szervezz beállításokat mappákba a <strong><code>Könyvtár...</code></strong> segítségével.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 6. MUSETTE -->
+							<section id="musette">
+								<div class="container">
+									<h3>8. Harmonika musette detuner („Wide Musette")</h3>
+									<p>A sáv DSP ablak aljának közepén található <strong>harmonika musette detuner</strong> két, kvadrát LFO-kkal modulált hangmagasság-eltoló késleltetési vonalat használ, hogy egy száraz, egy nyelvű harmonika-, orgona- vagy szinti patchből csillogó európai musette regisztert varázsoljon:</p>
+									<ul>
+										<li><strong><code>2-REED (MM)</code>:</strong> Klasszikus kétnyelvű nedves detune (egy száraz nyelv + egy élesre detunelt nyelv).</li>
+										<li><strong><code>3-REED (MMM)</code>:</strong> Teljes francia/olasz háromnyelvű chorus (száraz középső nyelv + szimmetrikus éles és mély detunelt nyelvek).</li>
+										<li><strong><code>WIDE</code> (42 ct):</strong> A detune mélységét 42 centen rögzíti a maximális együttes-lebegéshez és utcai kávéházi nyávogáshoz.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Új-fundlandi halászdaloktól a bagettekig:</strong> Az alkalmazás egyik készítője harmonikát szerzett, hogy hozzáadjon néhány számhoz, miközben a zenekarában játszott. Annak ellenére, hogy a városa legrosszabb harmonikása volt, az embereknek tetszett a hangzás. A harmonikájának két nyelve volt, kissé elhangolva, ami egy menő „francia kávéház" érzést adott. A közönség meg nem érdemelt pozitív visszajelzései a harmonikajátékáról arra ösztönözték, hogy vegyen egy jobbat, de annak csak egy nyelve volt. Menő új-fundlandi halászdalokhoz, de bagetteket nem idézett.<br /><br />
+										Íme a <strong>Wide Musette mód!</strong> Éppen elég nyávogást ad egy egy nyelvű harmonika hanghoz, hogy odasúghass a basszusgitárosod fülébe: <em>„Szóval ezt NEM így ejtik ki: Peugeot..."</em>
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 7. NOTE RANGE -->
+							<section id="note-range">
+								<div class="container">
+									<h3>9. Hangterjedelem, billentyűzet-splittek és alsó színpadi billentyűzet-dokk</h3>
+									<span class="image fit"><img src="screenshots/hu/note_range_learn.png" alt="Hangterjedelem-tanuló zongora szerkesztő" /><span class="img-caption">Note Range Learn: billentyűzet-tartomány és splitek beállítása egy mozdulattal.</span></span>
+									<p>Kattints a <code>BILL</code> gombra (vagy a hangterjedelem-kiírásra, pl. <code>C-1 - G9 (Teljes)</code>) bármely sávon a nem modális, 128 billentyűs <strong>zongora-terjedelem kiírás</strong> megnyitásához, amely mind a <strong>4 lánc réteget (1&ndash;4. foglalat)</strong> lefedi valódi akusztikus arányú zongorabilentyűkkel. Amint a kiírás megnyílik, a <strong>MIDI Learn automatikusan élesedik</strong>:</p>
+									<ul>
+										<li><strong>Üss le két billentyűt a kontrollereden:</strong> Az első leütött hang a mély és magas határt is arra az egy billentyűre állítja; a második leütött hang kiterjeszti a zónát a legalacsonyabb és legmagasabb leütött billentyűid közé.</li>
+										<li><strong>Vagy húzd az egérrel:</strong> Kattints és húzz végig bármely réteg zongorabillentyűzetén (vagy használd az alsó Stage Keyboard dokkot) a split vizuális beállításához.</li>
+										<li><strong>Kicsinyíthető alsó színpadi billentyűzet-dokk:</strong> Egy teljes 128 billentyűs (<code>C-1&ndash;G9</code>) élő MIDI monitor és meghallgató billentyűzetet dokkol a konzol aljára, bal oldali modulációs mélyedéssel (élő <code>PB</code> Pitch Bend, <code>MW</code> Mod Wheel és <code>SUS</code> Sustain jelzőkkel), interaktív <code>L1&ndash;L4</code> réteg-terjedelem szalagokkal húzófogantyúkkal és <code>Tanulás</code>/<code>Teljes</code> gombokkal, amelyek kétirányban szinkronizáltak a hangterjedelem-kiírással, és fordított <code>C1&ndash;B1</code> <strong>P-KEYS</strong>-szel, amikor egy Doo-B orgona sávon preset billentyűk aktívak.</li>
+										<li>Kattints a <strong><code>KÉSZ</code></strong> gombra a rögzítéshez, vagy a <strong><code>VISSZAÁLL</code></strong> gombra a teljes <code>C-1</code>-től <code>G9</code>-ig terjedő tartomány visszaállításához (MIDI hangok 0-tól 127-ig).</li>
+										<li><strong>Transzponáló sáv:</strong> A négy foglalat alatt ugyanez a kiírás egy sávszintű <code>TRANSZPON.</code> csúszkát hordoz (-48-tól +48 félhangig) <code>-12 / -1 / 0 / +1 / +12</code> gyorsgombokkal és élő kiírással. Ez ugyanaz a beállítás, mint a transzponáló vezérlő a <code>MIDI effektek</code> dialógusban, így mindkettő szinkronban marad.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A 4 zónás, 88 billentyűs Frankensplit:</strong> Egy 88 billentyűs deszkád van a színpadon, és az elrendezés szinti basszust kér az alsó oktávba, Rhodes akkordokat középre, rézfúvós stabbokat a felső-középbe, és egyetlen magas C#7-et, amely egy gong sample-t indít. A fejszámolás helyett, hogy emlékezz, a középső C a 60-as vagy a 48-as MIDI hang-e, kattints a hangterjedelem gombra minden sávon, üsd le az adott zóna legalacsonyabb és legmagasabb billentyűjét a fizikai billentyűzeteden, és nyomj <code>KÉSZ</code>-t.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 8. CC ASSIGNMENTS -->
+							<section id="cc-assignments">
+								<div class="container">
+									<h3>10. CC-hozzárendelések és B3 inverz drawbarok</h3>
+									<span class="image right"><img src="screenshots/hu/cc_assignment_manager.png" alt="CC-hozzárendelés kezelő" /><span class="img-caption">CC Assignment Manager: 78 sablon minden pedálhoz, tekerőhöz és faderhez.</span></span>
+									<p>Kattints a <code>CC</code> gombra bármely sávon (vagy tartsd lenyomva az FOH/IEM/némítás vezérlőit) a <strong>CC-hozzárendelés kezelő</strong> megnyitásához. Alapértelmezetten a Fanfare szándékosan kiszűri a leképezetlen MIDI CC-ket (kivéve a <strong>CC 1 Mod Wheel</strong> és <strong>CC 64 Sustain</strong>), hogy egy véletlen érintés a kontroller egyik gombjához ne hangolja el a szintidet a szóló közepén. Csak a CC 1, a CC 64 és az áltad leképezett vagy átengedett CC-k jutnak be.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Funkció</th>
+													<th>Hogyan működik</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Kontrollerprofil (<code>Profil</code> / <code>Szerk...</code> vagy <code>Rig &rarr; Kontrollerprofil...</code>)</strong></td>
+													<td>Definiáld a fizikai billentyűzeted gombjainak, csúszkáinak és kapcsolóinak CC-it <em>egyszer</em> (globálisan tárolva a <code>%APPDATA%\Fanfare\controller_profile.json</code> fájlban, Yamaha CK88 alapértelmezésekkel előfeltöltve). Kattints a <code>Szerk...</code> gombra a hardveres leképezésed testreszabásához, vagy kattints a <code>Profil</code> gombra bármely sáv CC ablakán belül, hogy egy kattintással betold a kontrollered szabványos átengedett CC-it.</td>
+												</tr>
+												<tr>
+													<td><strong>Sáv fader és némítás CC-k</strong></td>
+													<td>Köss hardveres csúszkákat vagy gombokat közvetlenül ennek a sávnak a <code>FOH CC</code>, <code>IEM CC</code> vagy <code>Némítás</code> kapcsolójához, plusz írd felül a sáv <code>MIDI Ch</code> beállítását (<code>Globális</code>, <code>Omni</code>, <code>Nincs (Csak továbbított)</code> vagy <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST ablak <code>&gt; CC</code> sáv és <code>CC átengedése</code></strong></td>
+													<td>Minden hostolt VST3/AU plugin ablak tartalmaz egy karcsú, összecsukható <code>&gt; CC</code> sávot a tetején (16 px-re összecsukva indul). Nyisd ki a <strong><code>CC átengedése</code></strong> kapcsolásához, hogy a plugin átmenetileg minden bejövő CC-t (0&ndash;127) megkaphasson a saját belső MIDI Learnjéhez, vagy kattints a <strong><code>CC-kiosztás</code></strong> gombra, hogy egyenesen ennek a sávnak a CC-hozzárendelési dialógusába ugorj. A <code>CC átengedése</code> automatikusan visszakapcsol és visszaállítja a CC szűrődet, amikor bezárod a plugin ablakot.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;"><img src="vst_pass_all_cc.jpg" alt="VST ablak CC átengedése sáv HALion 7 Learn CC-vel" /><span class="img-caption">Pass All CC: engedd, hogy a plugin minden kontrollert lásson a saját MIDI Learnjéhez.</span></span></td>
+												</tr>
+												<tr>
+													<td><strong><code>GYORS</code> tanulás</strong></td>
+													<td>A leggyorsabb módszer bárminek menet közbeni leképezésére: kattints a <code>GYORS</code> gombra, mozgass meg egy gombot a VST plugin ablakodon belül, és mozgass meg egy fadert a MIDI billentyűzeteden (bármilyen sorrendben). A Fanfare automatikusan összeköti őket.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (irány invertálása)</strong></td>
+													<td>Megfordítja a CC polaritást, így egy fizikai csúszka <em>lefelé, magad felé</em> húzása <code>Min</code>-ről <code>MAX</code>-ra növeli a paramétert, <em>felfelé, tőled távol</em> tolása pedig csökkenti.</td>
+												</tr>
+												<tr>
+													<td><strong><code>VÁLT</code> (reteszelő kapcsoló mód)</strong></td>
+													<td>Egy pillanatnyi lábkapcsolót vagy dobpodot reteszelő kapcsolóvá alakít: egyszer megnyomva a paraméter <code>MAX</code>-ra vált, újra megnyomva vissza <code>Min</code>-re.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Átengedés: [be] &gt; [ki]</code> és <code>Profil</code></strong></td>
+													<td>Lehetővé teszi, hogy egy CC közvetlenül a pluginba jusson (és opcionálisan újraszámozza). A <code>Profil</code> gombra kattintva egyetlen kattintással alkalmazod az összes átengedett CC-t, amelyet a globális kontrollerprofilod definiál (mint Mod Wheel, Expression, Sustain, Sostenuto és Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Csere: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Egy CC gombot rendel hozzá, amely váltogatja, hogy a sávon betöltött két plugin közül melyik kapja a MIDI hangokat, miközben mindkettőt melegen tartja, hogy a fogott hangok természetesen csengjenek le levágás nélkül.</td>
+												</tr>
+												<tr>
+													<td><strong>Sávonkénti MIDI bemenet és <code>Sustain (CC64) elfogadása bármely billentyűzetről</code></strong></td>
+													<td>Nyisd meg egy sáv <strong>Csatorna-beállítás</strong> fiókját (<code>...</code> &rarr; <code>Csatorna-beállítás</code>), hogy kiválaszd, a sáv a <code>Minden MIDI be</code> bemenetet vagy csak bizonyos billentyűzeteket hallgassa. Alapértelmezetten a sustain (CC 64) a sávhoz rendelt billentyűzet(eke)t követi, így az alsó deszkán pedálozott zongora nem maszatolja el egy felső deszkán lévő szinti szólót. Pipáld be a <strong><code>Sustain (CC64) elfogadása bármely billentyűzetről</code></strong> lehetőséget egy felső deszkás pad vagy vonós sávon, ha csak egy sustain pedált dugsz az alsó deszkádba, és azt szeretnéd, hogy a felső deszkán is fogja a hangokat (a hangok billentyűzetenként szigorúan izoláltak maradnak). Amikor több sustain pedál táplálja ugyanazt a sávot, a Fanfare OR-kapcsolattal egyesíti őket, így egyik pedál felengedése soha nem ejt el egy másik által fogott akkordot.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Minden regiszter kihúzása (szó szerint):</strong> Miért létezik a <strong><code>INV</code> (invertálás)</strong> gomb? A Hammond B3 drawbarok miatt.<br /><br />
+										Egy szabványos MIDI kontrollerben a csúszka <em>tőled távol</em> tolása <code>127</code>-et (maximum) küld, a <em>magad felé</em> húzása <code>0</code>-t (minimum). Egy igazi Hammond orgonán a drawbarok pontosan fordítva működnek: betolásuk (tőled távol) <code>0</code> (néma), és <strong>kihúzásuk magad felé</strong> <code>8</code>-on (teljes hangerő) bömbölteti az orgonát. Innen a kifejezés: <em>„minden regiszter kihúzása".</em><br /><br />
+										Ha a 9 MIDI csúszkádat <code>INV</code> nélkül képezed le egy B3 pluginra, az izommemóriád egész este teljesen fordítva lesz: magad felé húzod a csúszkákat a nagy gospel refrénhez, és az orgona eltűnik a semmibe. Kattints a <strong><code>INV</code></strong> gombra a 9 drawbar-hozzárendeléseden, és a fizikai csúszkák lefelé, magad felé húzása kihúzza a virtuális drawbarokat, pont ahogy Laurens Hammond 1935-ben megálmodta.<br /><br />
+										<strong>Bónusz használati eset (Leslie sebesség lábkapcsoló):</strong> Van egy pillanatnyi lábkapcsolód vagy kontroller gombod, amely csak <code>127</code>-et küld, amíg a lábad aktívan lenyomva tartja? Kapcsold be a <strong><code>VÁLT</code></strong> funkciót a Leslie Fast/Slow hozzárendeléseden, hogy egy érintés reteszelje a rotort Fast állásba, egy újabb érintés pedig visszaváltsa Slow-ra.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 9. MIDI EFFECTS -->
+							<section id="midi-effects">
+								<div class="container">
+									<h3>11. MIDI effektek: transzponálás, arpeggiator és harmonizer</h3>
+									<span class="image right"><img src="screenshots/hu/midi_effects_panel.png" alt="MIDI effektek panel" /><span class="img-caption">MIDI Effects: transzponáló, arpeggiator és Scale Harmony egy panelen.</span></span>
+									<p>Kattints a <code>MIDI</code> gombra bármely sávon a valós idejű MIDI processzorának megnyitásához. Ezen a képernyőn minden a sáv hangterjedelem-split szűrője <em>után</em> és a VST pluginjaid (vagy külső MIDI-OUT szinti) <em>előtt</em> történik, ami abszurd számú színpadi rövidutat nyit meg:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modul</th>
+													<th>Mit csinál és hogyan működik</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transzponálás (<code>-48</code>-tól <code>+48 st</code>-ig)</strong></td>
+													<td>A bejövő hangokat félhangokkal tolja el <em>csak ennél a sávnál</em>. Mivel a hangterjedelem-split után fut, a fizikai billentyűzeteden lévő split pontjaid soha nem mozdulnak, amikor egy hangot két oktávval feljebb vagy más hangnembe transzponálsz.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>BE / KI</code>)</strong></td>
+													<td>Tempóra szinkronizált minta-generátor pontos <code>BPM</code>-mel (<code>1</code>-től <code>999</code>-ig, lenyomva tartva ismétlődő <code>+/-</code> léptető nyilakkal), <code>OKT FEL</code> (<code>0..4</code>), <code>OKT LE</code> (<code>0..4</code>), staccato/legato <code>GATE</code> hossz (<code>0.01..1.0</code>) és négy minta-motor: <code>FEL</code>, <code>LE</code>, <code>F/L</code> (fel/le) és <code>VÉL</code> (véletlen).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktávező (<code>OKTÁVOK FEL / LE</code>)</strong></td>
+													<td>Legfeljebb 3 oktávval feljebb és 3 oktávval lejjebb rétegezi minden leütött hangodat. Referencia-számlálós hangkövetést használ, így ha a kezed olyan hangot üt le, amelyet az oktávező már fog, egy billentyű felengedése nem fojtja el idő előtt a másikat.</td>
+												</tr>
+												<tr>
+													<td><strong>Skálaharmónia és akkord-trigger</strong></td>
+													<td>Kattints a <strong><code>AKKORD TÉRKÉP...</code></strong> gombra az interaktív, 4 oktávos vizuális harmonizer és akkord-trigger szerkesztő megnyitásához. Válaszd a <strong>Skálaharmónia</strong> lehetőséget (automatikus diatonikus terc/kvint/szext/oktáv harmóniák bármely hangnemben és módban), az <strong>Egyéni akkord-trigger</strong> lehetőséget (bármely egyetlen billentyű leképezése bármely többhangú voicingra élő <strong>felvétel billentyűzetről</strong>, gyors-kitöltés hármashangzatokkal/szeptimekkel vagy harmadik féltől származó <strong>Ripchord <code>.rpc</code></strong> preset fájlok importálásával), vagy a beépített <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> és <code>PLAY IN C SPLIT</code> színpadi preseteket. A referencia-számlálós hangkövetés nulla beragadt hangot garantál még átfedő triggerek esetén is.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMÓNIA IRÁNYA</code></strong></td>
+													<td>A generált harmónia/oktáv hangokat a konzolon keresztül egy <em>másik</em> sávba küldi, miközben a leütött alaphangod a jelenlegi sávon marad.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 1 &middot; Transzponálás</span><br />
+										<strong>Minden szám C-ben játszva („A nép hangneme!"):</strong> Nézd, senki nem azért lett koncertező billentyűs, mert imád öt bé-t olvasni Desz-dúrban éjjel negyed egykor, vagy mert az énekes rekedt torokkal ébredt, és fél hanggal lejjebb, Esz-be akarja vinni a „Valerie"-t.<br /><br />
+										A sávonkénti <strong>transzponálással</strong> minden egyes számot beállíthatsz a műsorlistádon úgy, hogy egész este <strong>C-dúrban (a nép hangnemében!)</strong> játssz. A szám Esz-ben van? Állítsd a transzponálást <code>+3 st</code>-re, és püföld a fehér billentyűket. A szám H-ban van? Állítsd <code>-1 st</code>-re. A közönséget nem fogja érdekelni! (Bár a basszusgitáros, aki a kezeidet figyeli, hogy tudja a következő akkordot, teljesen kiakad.)<br /><br />
+										<strong>Split-deszka bónusz:</strong> Amikor egy 88 billentyűs deszkát négy kis zónára szeletelsz, a jobb felső rézfúvós szekciód a pikkkoló regiszterben köt ki, ahol a trombiták mérges szúnyogként szólnak. Vidd le annak a sávnak a transzponálását <code>-24 st</code>-re (két oktávval lejjebb), és a billentyűzeted felső oktávjának játékával dús, mellkas-reszkettő bariton és tenor rézfúvósok szólalnak meg éppen a kedvenc tartományukban.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 2 &middot; Arpeggiator</span><br />
+										<strong>„Hungry Like the Wolf" és egyujjas 80-as évekbeli szinti-buborékok:</strong> Négy teljes percen át kézzel játszani Nick Rhodes könyörtelen tizenhatodos Roland Jupiter-8 perkolációját a „Hungry Like the Wolf"-ban, miközben a refrén rézfúvós stabbjeit és szinti vonósait is ütöd, biztos recept a kéztőalagút-szindrómára.<br /><br />
+										Helyette izolálj egyetlen alsó billentyűt a billentyűzeteden (mondjuk <code>C2</code>-t) saját sávzónaként, kapcsold be az <strong>arpeggiator</strong>t <code>BE</code>-re, állítsd a <code>BPM</code>-et <code>127.0</code>-ra, a mintát <code>VÉL</code>-re (vagy <code>F/L</code>-re) <code>OKT FEL: 2</code>-vel és egy feszes, pattogós <code>GATE</code>-tel <code>0.35</code> körül. Tarts lent egy ujjat a bal alsó sarokban (vagy taposs egy sustain pedált), és a klasszikus 1982-es Rio szinti-buborék egész este bevált, miközben mindkét kezed szabad marad az elrendezés többi részéhez. Ugyanez a trükk működik a „Baba O'Riley"-hoz, a „Save a Prayer"-höz, Stranger Things szinti ágyakhoz, vagy egy statikus vonós pad ritmikus diszkó-vágásokká alakításához.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Színpadi használati eset 3 &middot; Oktávező és harmonizer</span><br />
+										<strong>Szörny 3 oktávos rézfúvósok és egykezes „Africa":</strong> Kell egy masszív 1970-es évekbeli Earth, Wind &amp; Fire rézfúvós stab vagy egy 6 oktávos filmes zongora-oktáv ütés, de a bal kezed szinti basszust játszik? Kapcsold be az <strong>oktávező</strong>t <code>BE</code>-re <code>OKTÁVOK FEL: 1</code> és <code>OKTÁVOK LE: 1</code> beállítással. Minden egyes hangos rézfúvós vonal, amit két ujjal játszol, automatikusan egyszerre három oktávon szólal meg.<br /><br />
+										A Toto „Africa"-jához kapcsold be az <code>AFRICA: PART 1</code> presetet (vagy a <code>PLAY IN C SPLIT</code>-et), állítsd a <strong>harmónia irányát</strong> úgy, hogy a harmóniaszólamok a 4. sávon lévő Marimba/Réz sávodat táplálják, miközben a fő szintid a szólót játssza a 3. sávon, és állítsd a 4. sáv MIDI csatornáját (a <code>CC</code> ablakban) <code>Nincs (Csak továbbított)</code>-ra. Hirtelen úgy szólsz, mint négy stúdiózenész 1982-ben, egyetlen jobb kézzel.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 10. SAMPLER -->
+							<section id="sampler">
+								<div class="container">
+									<h3>12. 8 pades egyszeri és ciklus sampler</h3>
+									<span class="image left"><img src="screenshots/hu/sampler_splice_editor.png" alt="8 pades sampler és hullámforma-vágó szerkesztő" /><span class="img-caption">Splice Editor: szeletelj fel egy mintát és rendeld a darabokat a 8 padhoz.</span></span>
+									<p>Minden sáv tartalmaz egy beépített <strong>8 pades sample lejátszót</strong> (kattints az <code>SMP</code> gombra a sávon). Nem kell betöltened egy 900 MB-os Kontakt példányt csak azért, hogy elsüss egy hangeffektet vagy egy dob breaket:</p>
+									<ul>
+										<li><strong>Audio húzása és ejtése padekre vagy közvetlenül a színpadi billentyűzetre:</strong> Ejts <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> vagy <code>.mp3</code> fájlokat az 1&ndash;8. padekre, vagy húzz egy pad jelvényt (<code>P1&ndash;P8</code>) - vagy egy külső audio fájlt közvetlenül az Explorerből/Finderből - az alsó <strong>Stage Keyboard dokk</strong> bármely billentyűjére, hogy a helyszínen hozzárendeld a trigger billentyűt és az alaphangot (tartsd lenyomva a <strong><code>Shift</code></strong>-et ejtés közben a pad billentyűtartományának kiterjesztéséhez).</li>
+										<li><strong>Húzható, billentyűn lévő pad fogantyúk:</strong> Minden leképezett sampler pad egy <code>P1&ndash;P8</code> jelzőt rajzol ki közvetlenül a színpadi billentyűzetre, látható <strong>bal/jobb átméretező fogantyúkkal</strong> a billentyűtartomány nyújtásához vagy szűkítéséhez, és egy <strong>középső húzótesttel</strong>, amellyel a padet másik billentyűre viheted a billentyűzetnézet elhagyása nélkül. Az aktív sampler padek automatikusan megkerülik a split-réteg hangkapukat a hozzárendelt billentyűiken.</li>
+										<li><strong>Tiszta billentyűtérkép-vezérlők:</strong> Minden padnek saját <code>Hangerő</code> gombja, MIDI CC kötése a pad hangerejéhez, <code>EGYSZERI / CIKLUS</code> módkapcsolója, <code>HANGM.</code> offsetje (&plusmn;24 félhang), <code>ALAP</code> hangja, szerkeszthető <code>MÉLY</code> &ndash; <code>MAGAS</code> hang mezői és egy egykattintásos <code>TELJES</code> tartomány-visszaállító gombja van (élőben szinkronizálva a színpadi billentyűzettel).</li>
+										<li><strong>Egykattintásos MIDI Learn (<code>L</code>):</strong> Kattints az <code>L</code> gombra bármely paden, és üss le egy billentyűt a kontrollereden, hogy a sample-t egyetlen billentyűhöz rendeld (vagy üss le két billentyűt a hangmagasság nyújtásához egy tartományon).</li>
+										<li><strong>Hullámforma-vágó szerkesztő (alul):</strong> Kattints bármely pad sorra a hanghullámformájának megtekintéséhez, és húzd a kezdő/végző fogantyúkat a holt levegő levágásához a sample elejéről vagy végéről.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A Midnight Oil „Beds Are Burning" száma:</strong> Cover zenekarban játszol. Eljátsszátok a Midnight Oil „Beds Are Burning" számát. A zenekar rád és a szeszélyes ritmusérzékedre bízza a hatalmas perkussziós breakeket az 1. és 2. refrénbe menet.<br /><br />
+										Samplerd fel a lemezt, dobd a WAV-ot a padekre, használd az alul lévő hullámforma-vágó szerkesztő fogantyúit, hogy minden egyes dobütést pontosan a tranziensen izolálj, kattints az <code>L</code> gombra, hogy a szomszédos billentyűkhöz rendeld őket a billentyűzeteden, és olyan leszel, mint egy isten.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12B. BLEEP-216 SYNTH -->
+							<section id="bleep-synth">
+								<div class="container">
+									<h3>12b. Hairspray (BLEEP-216): beépített 16 szólamos analóg és wavetable szintetizátor</h3>
+									<span class="image fit"><img src="screenshots/hu/bleep_216_synth.jpg" alt="Hairspray (BLEEP-216) 16 szólamos polifon analóg és wavetable szintetizátor 96 presettel" /><span class="img-caption">Hairspray: analóg oszcillátorok és wavetable-ök, 96 színpadra kész preset.</span></span>
+									<p>Minden csatornasáv a Fanfare-ben tartalmaz egy beépített, nulla függőségű, 16 szólamos analóg + wavetable szintetizátort: a <strong>Hairspray</strong>-t (korábban <code>BLEEP-216</code> kódnéven). Kattints a <strong><code>SYN</code></strong> gombra bármely sávon (vagy nyisd meg a sáv <strong><code>...</code></strong> menüjét &rarr; <strong><code>Hairspray synth...</code></strong>) az újragondolt, kompakt <strong><code>PERFORM</code> / <code>SZERK</code></strong> keféltfém szintikonzol megnyitásához, amely a Quadra hardveres vezérlőihez illeszkedik. Mivel a Hairspray natívan fut a valós idejű audio motoron belül, nulla harmadik féltől származó DLL-lel, azonnal betölt, soha nem bukik el licencellenőrzést a színpadon, és teljes patch állapotát a dalod (<code>.json</code>), jelenet és sáv (<code>.orstrip</code>) fájljaidban menti:</p>
+									<ul>
+										<li><strong>Dupla PolyBLEP DCO-k + oszcillátoronkénti Pan + 20 bankos, 64 képkockás wavetable motor:</strong> Az <code>OSC 1</code> és <code>OSC 2</code> is klasszikus, sávkorlátozott analóg hullámformákat kínál (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) <strong>20 mipmap-elt, 64 képkockás wavetable bank</strong> mellett (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) 7 Nyquist-biztos mip szinttel. Minden oszcillátornak saját <strong>Level csúszkája és Pan gombja</strong> van, plusz <code>PWM / MORPH</code> végigsepri mind a 64 képkockát <code>KÉZI</code>, <code>LFO</code> vagy <code>BURK</code> vezérléssel, Osc 2 félhang-eltolás (<code>&plusmn;24 st</code>), finom detune (<code>&plusmn;50 ct</code>), szub-oszcillátor (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) és zaj.</li>
+										<li><strong>Juno-stílusú magasvágó szűrő, 12/24 dB-es Cytomic SVF szűrő és dupla burkológörbék:</strong> A pre-filter <code>HPF</code> csúszka egy nulla késleltetésű visszacsatolású rezonáns mélyvágó szűrőt (<code>VCF</code>) táplál, amely meleg <code>12 dB</code> és meredek <code>24 dB</code> meredekség között kapcsolható, normál/invertált burkolópolaritással (<code>+</code> / <code>-</code>), dedikált szűrő ADSR-rel (<code>FENV</code>) vagy megosztott erősítő ADSR-rel (<code>AENV</code>), interaktív burkológörbe-grafikon (teli = aktív, szaggatott = a másik burkoló), skálázott függőleges ADSR faderek, billentyűzetkövetés (<code>BILL</code>) és sebességérzékenység (<code>DIN</code>).</li>
+										<li><strong>Hangkiosztás, portamento, unison stack, analóg drift és pulzáló LFO:</strong> Váltás 16 szólamos <code>POLI</code>, újratriggerelő <code>MONO</code> vagy egyes triggerelő <code>LEG</code> (legato) módok között; glide/portamento és akár <strong>6 szólamos sztereó unison stack</strong> bekapcsolása (<code>KI</code>, <code>2</code>, <code>4</code>, <code>6</code>) állítható <code>ELHANG.</code>-gel és szólamonkénti analóg komponens <code>DRIFT</code>-tel; moduláció formálása élő pulzáló <strong>LFO</strong>-val (<code>TRI</code>, <code>SQR</code>, <code>S&amp;H</code>, <code>SIN</code>, <code>SZABAD</code>/<code>BILL</code> szinkron).</li>
+										<li><strong>BBD Chorus, sztereó Delay, LushReverb tank és <code>RTA POST</code> 3 sávos EQ:</strong> Füles Stage FX szekció, amely klasszikus bucket-brigade <strong>Chorus</strong>t (<code>KI</code>, <code>I</code>, <code>II</code>, <code>I+II</code> és <code>EGYÉNI</code>), sztereó <strong>Delay</strong>t (<code>IDŐ</code>, <code>FDBK</code>, <code>CSILL.</code>, <code>MIX</code>) és egy 3 módú <strong>LushReverb</strong> figure-8 tankot (<code>TÉR</code>, <code>HALL</code>, <code>PLATE</code>) rejt, párosítva a Quadra húzható <strong>3 sávos EQ-jával, élő <code>RTA POST</code> FFT analizátorral</strong>.</li>
+										<li><strong>96 beépített színpadi preset + felhasználói preset bank (<code>synth-presets/</code>):</strong> <strong>96 színpadkész presettel</strong> érkezik 8 kategóriában - köztük <strong>Wavetable és hibrid</strong> (<em>PPG Ice Sweeper</em>, <em>West-Coast Rubber Bass</em>, <em>Hard Sync Solo</em>, <em>Clavinet Funk</em>, <em>Gamelan Pluck</em>, <em>FM Prog Bell Lead</em>, <em>Resonant Acid Formant</em>, <em>Hollow Clarinet Lead</em>, <em>Drawbar &amp; Strings</em>, <em>Super-Saw Anthem</em>, <em>Sub Grit Mono</em>), <strong>80-as ikonok</strong>, <strong>90-es klasszikusok</strong>, <strong>Juno örökség</strong>, <strong>Padek és vonósok</strong>, <strong>Leadek és szólók</strong>, <strong>Basszusok</strong> és <strong>Arp, billentyűk és pengetések</strong>. Kattints az <strong><code>A/B</code></strong> gombra, hogy a módosításaidat a mentett patch-hez képest A/B-zz, a <strong><code>MENT</code></strong> gombra, hogy saját <code>.json</code> presetjeidet a <code>synth-presets/</code> mappába írd, vagy a <strong><code>BILLENTYŰK</code></strong> gombra, hogy elővarázsold a beépített 2 oktávos képernyőbillentyűzetet + Pitch/Mod csíkokat.</li>
+										<li><strong>Jobb klikkes MIDI Learn és precíziós bevitel:</strong> Tartsd lenyomva a <code>Shift</code>-et bármely csúszka vagy gomb húzása közben <strong><code>FINOM 10x</code></strong> pontosságért, vagy jobb klikk bármely paraméterre egy pontos érték begépeléséhez vagy egy fizikai MIDI CC kontroller helybeni hozzákötéséhez.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Azonnali 80-as évekbeli cover szett nulla plugin betöltési idővel:</strong> Valaki bemondja a <em>Jump</em>-öt, a <em>The Final Countdown</em>-t vagy a <em>Take On Me</em>-t a 3. szett végén. Ahelyett, hogy egy 4 GB-os sample könyvtár lemezről streamelésére várnál, kattints a <code>SYN</code> gombra egy üres sávon, válassz a <strong><code>002 Jump 1984 Brass</code></strong>, <strong><code>003 Take On Me Riff</code></strong> vagy <strong><code>004 Final Countdown</code></strong> presetek közül az LCD patch böngészőből, és azonnal játssz nulla RAM-puffadással és ezredmásodperc alatti válaszidővel.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12C. COPLANDX FM SYNTH & 1984 RIG -->
+							<section id="coplan-dx">
+								<div class="container">
+									<h3>12c. Poloshirt FM (CoplanDX): beépített 6-op / 4-op FM szintetizátor és az 1984-es billentyűzet-rig</h3>
+									<span class="image fit"><img src="screenshots/hu/coplandx_fm_synth.jpg" alt="Poloshirt FM (CoplanDX) 32 szólamos FM szintetizátor 5 hardver móddal, 558 vintage presettel és algoritmus-útválasztással" /><span class="img-caption">Poloshirt FM: 32 hangú FM 5 hardver móddal és 558 vintage presettel.</span></span>
+									<p>A <strong>Hairspray</strong> mellett a Fanfare minden csatornasáv-helye tartalmazza a <strong>Poloshirt FM</strong>-et (korábban <code>CoplanDX</code> kódnéven; kattints a <strong><code>DX</code></strong> gombra a sávon, vagy válaszd a <strong><code>Poloshirt FM (beépített)</code></strong> lehetőséget bármelyik a 4 lánchely közül: <code>1</code>&ndash;<code>4</code>). Az újragondolt <strong><code>LEJÁTSZ</code> / <code>SZERK</code></strong> felület gyors színpadi böngészést ad kategóriákkal, kereséssel és <strong>8 élő színpadi makróval</strong> egy mély operátor-szerkesztő mellett (vizualizált operátorsávok húzható szintcsíkokkal, húzható burkológörbékkel és kattintható algoritmus-diagrammal). A <strong>Hairspray</strong> és a <strong>Poloshirt FM</strong> együtt egy natív, nulla VST-s <strong>1984 Keyboard Rig</strong>-et alkot (Juno-106 + DX7/TX81Z/DX100) közvetlenül a futtatható fájlon belül:</p>
+									<ul>
+										<li><strong>Öt választható Yamaha FM hardver-topológia:</strong> Váltás menet közben a <strong><code>DX7 (6 OP)</code></strong> (klasszikus 6 operátoros, 32 algoritmusos fázismoduláció, a Google <code>msfa</code> kernelje hajtja), <strong><code>DX21 / DX100 (4 OP)</code></strong> (4 operátoros, 8 algoritmus), <strong><code>TX81Z (4 OP)</code></strong> (13 algoritmus + 8 multi-hullámforma <code>W1</code>&ndash;<code>W8</code> operátoronként), <strong><code>DUAL 2x4 OP</code></strong> és <strong><code>DUAL 2x6 OP</code></strong> rétegezett módok között.</li>
+										<li><strong>558 kategorizált vintage gyári preset + proveniencia-címkék:</strong> <strong>558 autentikus gyári hanggal</strong> érkezik az eredeti <strong>DX7</strong> (<code>ROM1A</code>&ndash;<code>ROM4B</code>), <strong>DX100</strong> és <strong>TX81Z</strong> ROM bankokból, 11 zenei kategóriába szervezve (<em>Zongora és billentyűk</em>, <em>Orgonák</em>, <em>Harangok és malletek</em>, <em>Vonósok és padek</em>, <em>Réz- és fafúvósok</em>, <em>Szinti leadek</em>, <em>Basszus</em>, <em>Gitárok és pengetések</em>, <em>Hangok és kórus</em>, <em>Dobok és perkusszió</em> és <em>SFX és atmoszférák</em>). Minden preset megjeleníti a hardveres proveniencia-jelvényt (<code>[DX7]</code>, <code>[DX100]</code>, <code>[TX81Z]</code>), és kategóriára szabott BBD Chorus, sztereó Delay és LushReverb beállításokkal töltődik.</li>
+										<li><strong>Teljes operátorkártyák, algoritmus-diagram, globális LFO/PEG és SysEx import:</strong> Szerkeszd az <code>OP1</code>&ndash;<code>OP6</code> burkoló-rátáit (<code>R1</code>&ndash;<code>R4</code>) és szintjeit (<code>L1</code>&ndash;<code>L4</code>), a kimeneti szintet (<code>OL</code>), a durva/finom/detune hangolást, a fix frekvenciás módot (<code>Fix</code>) és a TX81Z hullámformákat (<code>W1</code>&ndash;<code>W8</code>); lépegess az <code>1</code>&ndash;<code>32</code> algoritmusokon élő vizuális vivő/modulátor útválasztási diagrammal; finomhangold a globális visszacsatolást (<code>FB</code>), az LFO-t és a hangmagasság-burkológörbét (<code>PR1</code>&ndash;<code>PR4</code> / <code>PL1</code>&ndash;<code>PL4</code>); kattints a <strong><code>Syx</code></strong> gombra bármely vintage 32 szólamos <code>.syx</code> cartridge dump importálásához; vagy kattints a <strong><code>MENT</code></strong> gombra egyéni <code>.json</code> patchek <code>fm-presets/</code> mappában tárolásához.</li>
+										<li><strong>4 helyes multi-szinti lánc-egymásra rakás és 11 hibrid &ldquo;1984 Rig&rdquo; sáv (<code>strips/</code>):</strong> Minden csatornasávnak 4 hangszer-lánchelye van (<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>) független billentyűtartományokkal, szintekkel és némításokkal. Egymásra rakhatod a <strong>CoplanDX</strong>-et az 1. helyre és a <strong>BLEEP-216</strong>-ot a 2. helyre ugyanazon a sávon - vagy nyisd meg a bal oldali <strong>Sávok</strong> oldalsávot, hogy betöltsd bármelyik a <strong>11 mellékelt, kétmotoros <code>.orstrip</code> kombináció</strong> közül (<em>01 FM Bell &amp; Flute Pad</em>, <em>02 FM Marimba &amp; Dream Pad</em>, <em>03 Space Vibe &amp; Shimmer Pad</em>, <em>04 Glocken &amp; Enya Chime</em>, <em>05 Brite Celeste &amp; Juno Warmth</em>, <em>06 Tubular Bells &amp; Cathedral</em>, <em>07 Metalimba &amp; PWM Air</em>, <em>08 Great Vibes &amp; Twin Peaks</em>, <em>09 Xylophone &amp; Hollow Pad</em>, <em>10 Space Chime &amp; Nostalgia Flute</em> és <em>flute+fmxylo</em>).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A klasszikus 1984-es réteg (FM mallet attack + meleg analóg pad lecsengés):</strong> 1984-ben a stúdió- és turnébillentyűsök MIDI-láncba fűztek egy Yamaha DX7-et egy Roland Juno-106-hoz vagy Jupiter-8-hoz, mert az FM szintézis üveges, perkusszív harang/marimba tranzienseteket szögez le, míg az analóg DCO-k + BBD chorus a meleg, lélegző sustainé a főszerep.<br /><br />
+										Töltsd be a <strong><code>01 FM Bell &amp; Flute Pad</code></strong> vagy <strong><code>04 Glocken &amp; Enya Chime</code></strong> kombinációt a <strong>Sávok</strong> oldalsávból egyetlen csatornasávra: minden hang egy ropogós DX7/TX81Z mallet csengést süt el az attacken, amely zökkenőmentesen beleolvad egy dús BLEEP-216 fuvola vagy PWM padbe, egy faderrel, egy némítás gombbal és nulla külső VST-vel vezérelve.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12D. FANFARE B3 ORGAN -->
+							<section id="b3-organ">
+								<div class="container">
+									<h3>12d. Fanfare B3 Organ: beépített 91 hangkerekes orgona &amp; dupla Leslie 122 / 147 / 760</h3>
+									<p>Minden csatornasáv lánc-slotjába betölthető a <strong>Fanfare B3 Organ</strong> (válaszd a <strong><code>Fanfare B3 Organ (Beépített)</code></strong> elemet bármelyik sáv slotjából, vagy nyisd meg a sáv <strong><code>...</code></strong> menüjéből). Egy valódi, fotorealisztikus <strong>diófa-erezetű &amp; csiszolt bronz konzolba</strong> építve a teljes hangkerék-től-a-szobáig jelláncot modellezi nulla külső pluginnel:</p>
+									<ul>
+										<li><strong>91 hangkerekes generátor &amp; harmonikus perkusszió:</strong> Hiteles szinkron hajtásáttételek mágneses pólus-relüktanciás hullámformákkal, 12 rekeszes tengely-mikrovibráció, 9 gyűjtősínes palládium-érintkezős, lépcsőzetes billentyűkattintás, generátorrekesz-áthallás (<code>LEAK</code>) és klasszikus single-trigger utószkenneres harmonikus perkusszió (<code>Perc ON</code>, <code>Lágy</code>, <code>Gyors decay</code>, <code>3. harm.</code> automatikus <code>1'</code> visszavonással).</li>
+										<li><strong>LC szkenner vibrato / chorus:</strong> 8 fokozatú diszperzív allpass-létra induktor-mag telítéssel (<code>KI</code>, <code>V1</code>&ndash;<code>V3</code>, <code>C1</code>&ndash;<code>C3</code>), jelölőnégyzetekkel vagy a forgó Scanner tárcsával vezérelve, plusz egy <strong><code>V/C LEBEGÉS</code></strong> mélységcsúszka (alapértelmezetten <strong><code>C1</code></strong> és <code>0.22</code> lebegés a gyári <strong><code>vibe coda</code></strong> <code>888046666</code> preseten).</li>
+										<li><strong>AO-28 csöves előerősítő &amp; swell-expresszió:</strong> 4x-es túlmintavételezésű aszimmetrikus trióda + 6550 push-pull + transzformátor-mag telítés jelkapus 120 Hz B+ ripple-lel és kalibrált 12 órás alapértékekkel a <code>DRIVE</code>, <code>TÓNUS</code>, <code>Klikk</code>, <code>LEAK</code>, <code>Hangerő</code> és <code>SWELL</code> (CC 11) szabályzókhoz.</li>
+										<li><strong>Dupla aszinkron Leslie 122 / 147 / 760 &amp; nyitott/zárt kabinetek:</strong> Egy nagy fekete <strong><code>LASSÚ / FAST</code></strong> billenőkapcsoló vezérli, plusz egy külön <strong><code>Fék</code></strong> bat-kapcsoló (a Mod Wheel CC 1 és az opcionális <code>CC64</code> sustain-kapcsoló is meghajtja). Válassz a három különböző forgókabinet-modell közül - <strong><code>122</code></strong> (meleg 6550 csöves virágzás &amp; lágy nyírfa), <strong><code>147</code></strong> (ütős rock/gospel kürt-karcosság, alapértelmezett) és <strong><code>760</code></strong> (gyorsan felpörgő solid-state színpadi kivetítés) -, és válts a <strong><code>ZÁRT</code></strong> (kétüzemű belső fa állóhullám-üregrezonancia &amp; lamella-visszaverődések) és a <strong><code>MEGNYIT</code></strong> (szellőztetett hátsó kamra, hát-hullám fésű, szélesebb diszperzió &amp; fa-szoba csatolás) között, a <strong><code>SZÓRÁS</code></strong>, <strong><code>WARMTH</code></strong>, <strong><code>CHORUS</code></strong> és <strong><code>TÉR</code></strong> mellett.</li>
+										<li><strong>Opt-in inverz regisztrációs billentyűk (<code>P-KEYS</code> + <code>SET</code>):</strong> Alapértelmezetten letiltva, hogy a 73/88 billentyűs játékosok soha ne találják el őket véletlenül. Kapcsold be a <strong><code>P-KEYS</code></strong> funkciót a B3 fejlécben, hogy az alsó oktáv (<code>C1&ndash;B1</code>, MIDI 24&ndash;35) klasszikus Hammond fordított színű, reteszelő regisztrációs billentyűkké váljon (<code>C1</code> = törlés, <code>C#1&ndash;A#1</code> = 10 programozható drawbar-regisztráció, <code>B1</code> = az élő drawbarok visszaállítása). Bármelyik billentyűt programozhatod a <strong><code>SET</code></strong> gombra kattintva, majd egy regisztrációs billentyű lenyomásával a MIDI billentyűzeteden, vagy egy inverz billentyű <strong>jobb gombbal / Shift+kattintással</strong> történő megnyomásával a képernyős manuálon. Mind a 12 regisztrációs slot közvetlenül az egyes B3 presetekbe mentődik.</li>
+										<li><strong>Beépített stúdió FX, újrahangolt voicing-görbe &amp; külső VST3 insert-ek:</strong> Beépített 10 sávos stúdió voicing-görbe, <code>Studio Wood Room</code> konvolúciós IR, 6 FX gomb (<code>EQ LOW</code>, <code>EQ MID</code>, <code>EQ HIGH</code>, <code>COMP</code>, <code>VISSZHANG</code> és 301 ms ping-pong <code>KÉSLELT.</code>), plusz opcionális <code>SAT VST</code> (Leslie előtti) és <code>LESLIE VST</code> (a natív Leslie-t váltja ki automatikus Mod Wheel továbbítással) insert-slotok.</li>
+										<li><strong>Hardveres drawbar CC learn &amp; <code>+12</code> oktáv:</strong> Kattints a <code>CC</code> profil legördülő menüre, és válaszd a <code>Auto (CK88+All)</code>, <code>CK88</code>, <code>Faders</code>, <code>Sound</code>, <code>Classic</code> vagy a <strong><code>+ Drawbar-térkép tanulás / szerkesztés...</code></strong> lehetőséget, hogy elnevezett hardveres drawbar-térképeket ments opcionális <code>INV CC</code> invertálással. Tartalmaz egy <code>+12</code> oktáv-felfelé kapcsolót és egy ki/bekapcsolható 61 billentyűs waterfall manuált (<code>BILLENTYŰK</code>, alapértelmezetten kikapcsolva).</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12E. HOTELBAR ELECTRIC PIANO -->
+							<section id="hotelbar-ep">
+								<div class="container">
+									<h3>12e. HotelBar elektromos zongora: Room 73 Rhodes &amp; Room 200A Wurlitzer</h3>
+									<span class="image fit"><img src="screenshots/hu/hotelbar_ep.jpg" alt="HotelBar elektromos zongora - Room 73 Rhodes és Room 200A Wurlitzer" /><span class="img-caption">HotelBar EP: Room 73 Rhodes és Room 200A Wurlitzer hangzások.</span></span>
+									<p>Minden csatornasáv lánc-slotjába betölthető a <strong>HotelBar Electric Piano</strong> (válaszd a <strong><code>HotelBar E-Piano (Beépített)</code></strong> elemet bármelyik sáv slotjából, vagy nyisd meg a sáv <strong><code>...</code></strong> menüjéből). A HotelBar két fizikailag modellezett vintage elektromos zongorát és egy teljes pedálboard/erősítő FX csomagot ad nulla külső pluginnel:</p>
+									<ul>
+										<li><strong>Room 73 (Fender Rhodes fizikai modell):</strong> Egy fázisba igazított, befogott-szabad hangvillát és csatolt hangrudat modellez, amely egy <strong>2x-es túlmintavételezésű 3D mágneses dipólus Faraday hangszedőt</strong> táplál. A lágy játék meleg, harangtiszta alaphangot ad; ha beleütsz, a hangvilla túllendül a hangszedő pólusán az autentikus harmonikus karcosságért, természetes leütött-villa lecsengéssel, fa billentyűágy-döccenéssel, üveges felső-regiszter harangpinggel és lágy neoprén kalapácstámadással párosítva.</li>
+										<li><strong>Room 200A (Wurlitzer 200A fizikai modell):</strong> A páratlan harmonikusú elektrosztatikus nád &amp; fésű hangszedőt modellezi sebességkapus nád-karcossággal, nád-merevségből fakadó felső-regiszter édességgel G4 fölött, pattogós csappantyú-elengedéssel és dupla 4&quot;&times;8&quot; beépített hangszóró voicinggal.</li>
+										<li><strong>14 szoknyás konzolvezérlő &amp; beépített vintage FX:</strong>
+											<ul>
+												<li><em>1. sor (Tónus &amp; érzet):</em> <strong><code>Hangerő</code></strong>, <strong><code>TÓNUS</code></strong>, <strong><code>KARCOSS.</code></strong> (hangszedő-közelség / nád-harapás), <strong><code>DRIVE</code></strong> (2x-es túlmintavételezésű aszimmetrikus cső/erősítő torzítás, amely lágy hangoknál tiszta marad, kemény sebességeknél és akkordoknál pedig bömböl), <strong><code>LECSENGÉS</code></strong>, <strong><code>VEL GÖRBE</code></strong> és <strong><code>SZÉLESS.</code></strong> (billentyűzet sztereó pán + élő Mid/Side sztereó színpadszélesség mono-tól széles sztereóig).</li>
+												<li><em>2. sor (Vintage FX):</em> <strong><code>TREM SEB</code></strong> &amp; <strong><code>TREM MÉLYSÉG</code></strong> (optikai sztereó auto-pan tremolo Rhodes &amp; Wurli hangon is), <strong><code>FÁZISTOLÓ</code></strong> (6 fokozatú sztereó kvadratura analóg phaser), <strong><code>CHORUS</code></strong> (lágy, folyamatos Juno-stílusú BBD chorus), <strong><code>LESLIE</code></strong> (teljes dupla rotoros Leslie 122 forgó hangszóró: <code>0%</code> ki, <code>1&ndash;49%</code> lassú Chorale, <code>50&ndash;100%</code> gyors), <strong><code>KÉSLELT.</code></strong> (meleg, szalaggal csillapított sztereó ping-pong delay) és <strong><code>TÉR</code></strong> (LushReverb stúdió szoba).</li>
+											</ul>
+										</li>
+										<li><strong>12 színpadkész gyári preset + felhasználói presetek:</strong> A csomag tartalmazza a <em>Mark II Ballad</em>, <em>Mark I Stage</em>, <em>Suitcase Trem</em>, <em>70s Phaser EP</em>, <em>Leslie Lounge</em>, <em>Bark City</em>, <em>Cranked Twin</em>, <em>Dyno EP</em>, <em>Wurli Clean</em>, <em>Wurli Bark</em>, <em>Wurli Leslie</em> és <em>Wurli Tremolo</em> preseteket, plusz azonnali felhasználói preset mentést.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 12f. QUADRA WORKSTATION -->
+							<section id="quadra">
+								<div class="container">
+									<h3>12f. Quadra: 4 szólamú multi-timbrális SF2 / SFZ munkaállomás</h3>
+									<p>A <strong>Quadra</strong> a Fanfare beépített 4 szólamú multi-timbrális SF2 / SFZ hardver-stílusú munkaállomása, klasszikus koncertező rackek, például a Roland JV/XV és a Yamaha MOTIF ihlette. Kattints a dedikált <strong><code>QUADRA</code></strong> sáv gombra (vagy nyisd meg a <code>Quadra Workstation...</code> elemet bármelyik sáv <code>...</code> menüjéből), hogy 4 rétegű stack-eket, billentyűzet-spliteket és sebességváltós rézfúvós/vonós/zongora kombinációkat építs egyetlen harmadik féltől származó VST betöltése nélkül.</p>
+									<ul>
+										<li><strong>Kétüzemű színpadi felület (<code>Performance View</code> &amp; <code>Edit View</code>):</strong>
+											<ul>
+												<li><strong>Performance View:</strong> Egy tiszta 4 rekeszes hardver-rack-et mutat (Parts A&ndash;D), mindegyik élő hullámforma-scope-pal, meleg háttérvilágítású analóg VU-mérővel, kattintható preset-sávval, szólamonkénti <code>VOL</code> csúszkával (teljesen lehúzva <code>VOL KI</code> feliratot mutat és tisztán némít), kattintással gépelhető <code>TUNE</code> csúszkával, valamint master kimeneti LED-mérővel + scope-pal. Kattints a <code>INIT HANG</code> gombra a fejlécben, hogy mind a 4 szólamot tiszta lappal indítsd.</li>
+												<li><strong>Edit View (2&times;2 Quad rács):</strong> Mind a 4 szólamot egyszerre mutatja egy 2&times;2 rácsban, húzható <code>FELFUTÁS / LECSENGÉS / Sustain / LECSENG.</code> burkológörbe-gráfokkal, <code>VÁGÁSI FREK.</code> / <code>REZON.</code> szűrővel, hosszabb kattintással gépelhető <code>FÉLH.</code>, <code>FINOM</code> és <code>OCT</code> hangolócsúszkákkal (bármelyik hangolócsúszka alatti számkijelzőre kattintva pontos értéket gépelhetsz), szólamonkénti <code>INIT</code> gombbal és élő függőleges csúcsmérőkkel közvetlenül minden Part A&ndash;D tápkapcsolója mellett, hogy a szinteket a Performance View-ba való visszaváltás nélkül kiegyensúlyozhasd.</li>
+											</ul>
+										</li>
+										<li><strong>Nem modális billentyűtartomány-tanulás &amp; szólamonkénti sebesség:</strong> Kattints a <code>L:</code> vagy <code>H:</code> elemre bármelyik szólamnál, és játssz le egy billentyűt a MIDI vezérlődön vagy az alsó <strong>Stage Keyboard Dock</strong>-on, hogy azonnal beállítsd a splitpontokat modális felugró ablakok nélkül. Minden szólamnak saját <strong>sebességgörbéje</strong> (<code>LIN</code>, <code>Lágy</code>, <code>HARD</code>, <code>FIX</code>) és <strong>sebességérzékenysége</strong> (<code>0&ndash;100%</code>) is van.</li>
+										<li><strong>Kereskedelmi szempontból biztonságos 2-csomagos hangkönyvtár &amp; egységes csoportosított választó:</strong> Az első indításkor a Fanfare onboarding varázslója lehetővé teszi, hogy válassz egy Sound Library mappát, és a háttérben letölts két ingyenes, kereskedelmileg biztonságos hangcsomagot (<strong><code>Fanfare Core v1.0</code></strong> + <strong><code>Fanfare Orchestra &amp; Guitars v1.0</code></strong>, összesen ~2&nbsp;GB) egy <strong>élő folyamatjelző sávval</strong> közvetlenül a fő státuszsorban. Chateau Grand-dal, 6 rétegű Salamander C5-tel, jRhodes3d-vel, B3/Pipe Organs-szal, No Budget Orchestra vonósokkal/rézfúvósokkal/fafúvósokkal/üstdobbal, GeneralUser GS harmonikákkal &amp; szintetizátor-vonósokkal és erősítő-kész gitárokkal/basszusgitárokkal töltődik fel. Amikor mindkét csomag telepítve van, a Quadra preset menüje automatikusan egyesíti őket a <strong><code>Minden alaphang (típus szerint)</code></strong> nézetbe, hogy bankok közötti lapozgatás nélkül válogathass mindkét könyvtárból. Kíváncsi a vintage hardverekre? Kapcsold be a <strong><code>Vintage Roland S-Series lemezek mutatása (kísérleti)</code></strong> opciót a könyvtármappa menüjéből, hogy archivált Roland S-330/S-550 floppy könyvtárakat böngészhess.</li>
+										<li><strong>Közös stúdió FX &amp; interaktív 3 sávos EQ:</strong> Mind a 4 szólamot formálhatod a <strong>Mod FX</strong> (<code>KI</code>, <code>Stereo Suitcase Tremolo</code>, <code>Dual-Rotor Leslie 122</code>), a dús <strong>Juno Chorus</strong>, a <strong>Stereo Delay</strong>, a lágy <strong>VISSZHANG</strong> és egy <strong>3 sávos, söpörhető EQ</strong> segítségével, húzható görbepontokkal.</li>
+										<li><strong>35 mellékelt felhasználói patch &amp; teljes CC visszahívás:</strong> Nyisd meg a 2 oszlopos <strong>SAJÁT PATCHEK</strong> fiókot presetek betöltéséhez vagy saját mentéséhez <code>Update Existing</code> vagy <code>Save as New</code> alatt bármelyik kategóriában. A Fanfare 2.0 Pre <strong>35 kézzel hangolt starter felhasználói patchet</strong> tartalmaz, dobozból kivéve azonnal használhatóan (a <em>Fanfare Grand (Chateau Piano)</em>, <em>Amped Rhodes</em> és <em>Don't Stop Believing - 2 Pianos + Chorus</em> presettektől a <em>String Orchestra - 4 pt</em>, <em>Big Band Horn Section</em>, <em>Oktoberfest: Tuba and Accordions</em> és <em>Blade Runner Analog Pad</em> presetekig). Mind a 62 Quadra paraméter MIDI-tanulható (a Learn élesítése automatikusan megkerüli a CC tűzfalat), 30 vezérlő érhető el a CC Assignment Managerben élő fader-követéssel, és minden beállítás visszahívódik a felhasználói patchek, sáv-presetek, dalok és setupok között.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 11. BREAK MUSIC -->
+							<section id="break-music">
+								<div class="container">
+									<h3>13. DJ Booth (a Break DJ sáv): dupla dekjes szünetzene, auto-leveler &amp; Auto-DJ</h3>
+									<span class="image fit"><img src="screenshots/hu/break_music_player.png" alt="Break Music dupladeckes DJ lejátszó" /><span class="img-caption">Break Music: kétdeckes lejátszó szünetzenékhez és bejátszásokhoz.</span></span>
+									<p>A szünet sávod fixen a Fanfare <strong>DJ Booth</strong> moduljára van huzalozva (dupla dekjes szünetzene &amp; backing track lejátszó). Kattints a <code>MP3</code> gombra a sávon (vagy válts a <code>BREAK / DJ</code> fülre a tablet HUD-on) a megnyitásához. Minden szám (<code>MP3</code>, <code>WAV</code>, <code>AIFF</code>, <code>FLAC</code>, <code>OGG</code>) teljesen RAM-ba dekódolódik betöltéskor, így az élő lejátszás a színpadon soha nem éri el a merevlemezt vagy a kodeket:</p>
+									<ul>
+										<li><strong>Broadcast auto-leveler (<code>Szint: BE</code>) + élő gain-redukció mérő &amp; <code>GAIN</code> fader:</strong> A jobb oldali master oszlop egy dedikált sztereó broadcast szintkiegyenlítőt tartalmaz (<code>Szint: BE</code> / <code>Szint: KI</code>), közvetlenül alatta egy élő borostyán/piros gain-redukció mérővel és egy master kimeneti <code>GAIN</code> faderrel (<code>0.00</code>-tól <code>1.50</code>-ig). A halk 1970-es évekbeli vinyl-átiratok finoman feljebb emelkednek, a téglafalazott modern pop mixek pedig automatikusan megzabolázódnak, így a szünetzene hangereje egész este stabil marad a keverő érintése nélkül.</li>
+										<li><strong>6 preset lejátszási lista bank (<code>1: HITS</code>-től <code>6: BREAK</code>-ig):</strong> Hat azonnali gomb a tetején (<em>Hits, Oldies, Dinner, Dance, Party, Break</em>). Bal kattintás bármelyik bankra azonnal betölti és elindítja a lejátszást; jobb kattintással zene mappát rendelhetsz hozzá a lemezről, vagy átnevezheted a bankot.</li>
+										<li><strong>Dupla dekk (<code>DECK A</code> &amp; <code>DECK B</code>), cue-vágás &amp; tempó-zár:</strong> Független <code>BETÖLT A...</code> / <code>BETÖLT B...</code> gombok, húzható lejátszásfejek eltelt, teljes és visszaszámláló időzítőkkel (pl. <code>00:46 / 03:15 (-02:28)</code>), automatikus háttér BPM &amp; downbeat elemzés, nem destruktív <code>BEPONT</code> / <code>KIPONT</code> / <code>TÖRÖL</code> cue-jelölők (hosszú intro-beszédek kihagyása vagy korai átmenetek indítása), <code>&#9658;</code> / <code>&#10074;&#10074;</code> / <code>&#9632;</code> (lejátszás, szünet, stop) és kézi <code>SZINKRON B</code> / <code>SZINKRON A</code> tempó-zár.</li>
+										<li><strong>Egyenlő teljesítményű crossfader, <code>XFADE</code> görbék, <code>AUTO-DJ</code> &amp; <code>BEAT-SYNC</code>:</strong> Húzd a crossfadert kézzel, vagy kattints a <code>&lt;&lt; FADE A</code> / <code>FADE B &gt;&gt;</code> gombra a sima automatikus átúszásokért, és kattints az <code>XFADE</code> gombra az átmeneti hosszak körbejáratásához (<code>CUT</code>, <code>2s</code>, <code>4s</code>, <code>6s</code>, <code>8s</code>). Kapcsold be az <code>AUTO-DJ: BE</code> funkciót a nulla holt levegőjű automatikus crossfadekhez, amikor egy szám eléri a Cue-Out pontját, kapcsold be az <code>ÜTEMSZINK: BE</code> funkciót a tempók egyeztetéséhez és a downbeat-ek kvantálásához az átmenetek során, és válts a <code>MÓD: VINIL (TISZTA)</code> (artefaktum-mentes stúdió resampling) és a <code>MÓD: HANGMAGASSÁG-ZÁR</code> (hangmagasság-megőrző WSOLA time stretching) között.</li>
+										<li><strong><code>OKOS RENDEZÉS</code>:</strong> Automatikusan sorba rendezi a lejátszási listádat <em>Smooth BPM Ramp (Low &rarr; High or High &rarr; Low)</em>, <em>Minimális tempólépés (Lágy átmenet)</em>, <em>Energy Wave (Build &amp; Peak)</em> szerint, vagy a listát pontos <em>30, 45 vagy 60 perces</em> szünetre igazítja.</li>
+										<li><strong>YouTube 192k MP3 letöltő (<code>YOUTUBE LETÖLTÉSE</code>):</strong> Valaki a lagziban olyan számot kér, amit még sosem hallottál, öt perccel a bevonulásuk előtt? Kattints a <code>YOUTUBE LETÖLTÉSE</code> gombra, illeszd be a YouTube URL-t, és a Fanfare letölti és 192 kbps MP3-má konvertálja közvetlenül a célmappádba és a lejátszási listádba.</li>
+										<li><strong>Lejátszási lista eszköztár &amp; SQLite könyvtár <code>EXPORT</code>:</strong> Húzz fájlokat/mappákat közvetlenül a listába (vagy kattints a <code>Fájlok...</code> / <code>Mappa hozzáadása...</code> gombra), rendezd át <code>^ Fel</code> / <code>v Le</code> billentyűkkel (vagy <code>Alt+Up</code> / <code>Alt+Down</code>, <code>Törlés</code> a törléshez), küldj bármelyik kijelölt sort <code>DECK A-RA</code> vagy <code>DECK B-RE</code> dekkre, ments vagy tölts be lejátszási listákat <code>Mentés...</code> / <code>Lista betölt...</code> paranccsal, és kattints az <code>EXPORT</code> gombra, hogy biztonsági mentést készíts vagy exportáld a tartós SQLite szám/BPM/cue adatbázisodat <strong>CSV (Excel)</strong>, <strong>JSON</strong>, <strong>Extended M3U (cue pontokkal)</strong> vagy <strong>SQLite <code>.db</code> pillanatkép</strong> formátumba (plusz metaadat-import CSV-ből).</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A 20 perces szett-szünet túlélése telefonértesítések és hangerő-ugrálás nélkül:</strong> Ha a telefonodat a keverőre dugod a szünetzenéhez, négy dolog garantáltan megtörténik: egy sms-értesítés 110 dB-vel végigrobban a PA-n, egy fűnyíró-reklám jön le a YouTube-ról közvetlenül egy ballada után, egy halk Fleetwood Mac szám eltűnik a bárzaj alatt, éppen mielőtt egy modern EDM remix mindenkinek letépi a szemöldökét, vagy odasétálsz a bárhoz és a Bluetooth-od lekapcsolódik. A Break DJ sávval a lejátszási listád a Fanfare-ben fut RAM-ból, a <code>Szint: BE</code> minden számot stabil vacsora-vagy-tánc hangerőn tart, FOH-ra van irányítva (és némítva a IEM-eidben, ha nyugodtan akarsz maradni), miközben a terem másik végéből a tabletedről lépsz a számok között vagy állítod a hangerőt.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 12. SONG BUILDER -->
+							<section id="song-builder">
+								<div class="container">
+									<h3>14. A Song Builder</h3>
+									<p>Kattints a <strong><code>Build Song</code></strong> gombra a felső fejlécsorban (vagy válaszd a <code>Fájl &rarr; Dal építése sávokból...</code> menüt, vagy kattints a <em>Build Song from Strips</em> elemre az indítási üdvözlőképernyőn) a <strong>Song Builder</strong> overlay megnyitásához. Beolvassa a mentett <code>.orstrip</code> preset mappádat, és ellenőrzőlistaként mutatja őket:</p>
+									<ol>
+										<li>Jelöld be a négyzeteket a kívánt sávok mellett az új dalodhoz (legfeljebb 24 sáv).</li>
+										<li>Állítsd be az alapértelmezett hangerő <code>CC:</code> számot minden bejelölt sávhoz (alapértelmezés: CC 7).</li>
+										<li>Gépeld be a <strong>DAL CÍME</strong> mezőt (pl. <code>Superstition</code> vagy <code>Rosanna</code>).</li>
+										<li>Opcionálisan pipáld be a <strong>MIDI csatornák soros kiosztása</strong> opciót (Ch 1, Ch 2, Ch 3... kiosztása minden sávhoz) és/vagy a <strong>Tiszta lap betöltés</strong> opciót.</li>
+										<li>Kattints a <strong><code>DAL ÉPÍTÉSE &amp; BETÖLTÉSE</code></strong> gombra. A Fanfare kiírja az új <code>.json</code> dalfájlt a dalok könyvtárába, és azonnal betölti a keverőre, minden sávval biztonságosan némítva inicializálva, hogy semmi ne robbanjon váratlanul.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A 30 másodperces hangpróba-bejelentés:</strong> A zenekarvezető bejelentést tesz a hangpróbán: „Ma este azt a Stevie Wonder számot játsszuk." A pluginek egyenkénti húzgálása helyett kattints a <code>BUILD SONG</code> gombra, pipáld ki a <code>Clavinet Wah</code>, <code>Moog Bass</code> és <code>Rhodes Mk1</code> elemeket, nevezd el <code>Stevie Clav</code>-nek, és nyomd meg a <code>DAL ÉPÍTÉSE &amp; BETÖLTÉSE</code> gombot. Azt, hogy tényleg úgy tudj játszani, mint Stevie, egyelőre nem támogatjuk, de egy későbbi kiadásra tervezzük.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 13. SCENES -->
+							<section id="scenes">
+								<div class="container">
+									<h3>15. Snapshots Rail (azonnali, nulla késleltetésű mix &amp; routing-visszahívás)</h3>
+									<span class="image right"><img src="screenshots/hu/snapshots_rail.png" alt="Jobb szélső pillanatkép-sín a Master FOH/IEM mérők, IEM klikk track és Pánik mellett" /><span class="img-caption">Snapshots Rail: azonnali mute/solo mixek és routing előhívás egy érintéssel.</span></span>
+									<p>A konzol <strong>legtávolabbi jobb szélén</strong> rögzítve ül az álló, összecsukható <strong>Snapshots Rail</strong> (<code>SNAP</code>, 84&nbsp;px széles, vagy egy 22&nbsp;px fülre csukható a <code>&gt;</code> / <code>&lt;</code> gombokkal). Teljesen független az állandó felső műsorlista-sávtól, a Snapshots lehetővé teszi, hogy az összes VST-det egyszer betöltsd a szett elején, és a dal közepén azonnal hangszínt válts anélkül, hogy valaha újratöltenél egy plugint vagy sample-t:</p>
+									<ul>
+										<li>Sáv némítás / némítás-feloldás állapotok (és automatikus összecsukási állapotok, amikor a <code>STAGE COMPACT</code> be van kapcsolva)</li>
+										<li>Sáv FOH &amp; IEM fader-szintek, busz-útvonalak, sávonkénti <code>IEM SZINT</code> eltolások és Aux küldések</li>
+										<li>Note Range splitek, Transpose beállítások, sávonkénti CC kiosztások (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) és MIDI csatorna-felülírások</li>
+										<li>Sáv DSP beállítások (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer és Sampler állapotok</li>
+									</ul>
+									<p><strong>Biztonságos élő váltás (nincs véletlen felülírás, a fogott hangok tovább csengenek):</strong> Kattints a <strong><code>+</code></strong> gombra a sín alján, hogy a jelenlegi rack-et új, színnel címkézhető Snapshot-ként rögzítsd, és kattints a <strong><code>FRISS</code></strong> gombra (vagy jobb kattintás egy csempére &rarr; <em>Frissítés jelenlegiből</em>) csak akkor, ha szándékosan felül akarsz írni egy Snapshot-ot - egy fader élő tologatása soha nem rontja el a mentett Snapshot-odat váltáskor. Amikor olyan Snapshot-ok között váltasz, amelyek csak némításokat, szinteket vagy DSP-t változtatnak, a Fanfare kihagyja a globális MIDI panic-ot, így a fogott akkordok és sustain-lecsengések simán tovább szólnak (MIDI panic csak akkor sül el, ha egy sáv billentyűtartománya, transzponálása vagy MIDI csatornája megváltozott). Kattints jobb gombbal bármelyik Snapshot csempére a <strong>Frissítés jelenlegiből</strong>, <strong>ÁTNEVEZ</strong> (kompakt, ~8 karakteres színpadi címkék), <strong>Color</strong> (9 színpadi szín) kiválasztása, <strong>MIDI trigger hozzárendelése (Learn)...</strong> vagy <strong>Törlés</strong> műveletekhez. A laptop <strong><code>1</code>&ndash;<code>9</code></strong> billentyűi közvetlenül előhívják a Snapshot 1&ndash;9-et.</p>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Versszak-zongora &rarr; refrén synth brass &rarr; bridge-szóló:</strong> Soha ne tölts be két külön dalt ugyanannak a számnak a versszakához és refrénjéhez. Tedd a zongorádat a 2. sávra, a synth brass-t a 3. sávra, a Minimoog lead-et pedig a 4. sávra <em>egy</em> dalon belül. Az <strong>1. jelenet („VERSZAK")</strong> állapotban némítás feloldása a 2. sávon (zongora), a 3. &amp; 4. sáv némítása. Kattints a <code>+ SCENE</code> gombra, nevezd át <strong>„REFRÉN"</strong>-re, és oldd fel a némítást a 3. sávon (brass). Kattints a <code>+ SCENE</code> gombra, nevezd át <strong>„SZÓLÓ"</strong>-ra, és oldd fel a némítást a 4. sávon (Moog). Mivel mind a három plugin már a RAM-ban ül ugyanabban a dalban, a versszak, refrén és szóló közötti váltás <strong>0.0 milliszekundumot</strong> vesz igénybe, és soha nem vágja el a fogott visszhang-lecsengéseket.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 14. STAGE QUEUE -->
+							<section id="stage-queue">
+								<div class="container">
+									<h3>16. Műsorlista, dal-parancsikonok &amp; előbetöltés</h3>
+									<p>A felső dalsor és a <strong>Műsorlista</strong> oldalsáv ugyanazt a futó sorrendet mutatja. Adj hozzá dalokat a <code>+ Dal</code> gombbal, húzd a dalokat az oldalsávba, és ott rendezd át őket. Kattints egy dalra a felső sorban, hogy a szettben ahhoz az előforduláshoz ugorj.</p>
+									<ul>
+									 <li><strong>Következő:</strong> A nyíl, a Spacebar, a Következő kapszula és a tablet mind ugyanazt a következő bejegyzést használják. A zöld azt jelenti, hogy a dal kész. Egy hiányzó dal látható marad, hogy másik bejegyzést választhass. A végén a Következő megáll.</li>
+									 <li><strong>Dal-parancsikonok:</strong> A tíz számozott csempe közvetlen elérésű dalok kérésekhez és a rendszeres repertoárhoz. Megtartják a saját kiosztásaikat, miközben a műsorlista a futó sorrendet követi. Egy régi queue-térképet műsorlistaként importálhatsz a Műsorlista megnyitási párbeszédablakából.</li>
+									 <li><strong>Mentés és újranyitás:</strong> Mentsd el a műsorlistát a sorrend újrafelhasználásához. A Fanfare külön megjegyzi az aktív műsorlistát és a helyedet, amikor újraindítasz.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 15. SETLISTS & LIBRARY -->
+							<section id="setlists">
+								<div class="container">
+									<h3>17. A függőleges szalag oldalsáv (Dalok, Sávok, Műsorlista, Queue &amp; MIDI monitor)</h3>
+									<p>A konzol bal széle mentén a <strong>Vertical Ribbon</strong> öt fókuszált színpadi eszköz között váltja az oldalsáv fiókját (kattints újra az aktív ikonra, vagy a alsó sín gombjára a fiók összecsukásához):</p>
+									<ul>
+										<li><strong><code>Dalok</code> (+ <code>Sets</code>):</strong> Dalok böngészése, keresése, kedvencezése és rendszerezése. Dupla kattintás egy dalra megnyitja a műsorlista sorrendjének megváltoztatása nélkül.</li>
+										<li><strong><code>Sávok</code>:</strong> Böngészd a <code>.orstrip</code> építőköveidet. Húzz és ejts bármelyik sávot erről a fülről közvetlenül a 24 keverősáv bármelyikére a betöltéshez.</li>
+										<li><strong><code>Műsorlista</code>:</strong> A mai esti show sorrendjének átrendezése, az aktuális dal hozzáadása, dalok eltávolítása vagy a műsorlista léptetése automatikus háttér-előbetöltéssel.</li>
+										<li><strong>Dal-parancsikonok:</strong> Tíz közvetlen elérésű dal-csempe, plusz mentés és betöltés a parancsikon-térképekhez.</li>
+										<li><strong><code>MIDI monitor</code>:</strong> Élő, görgethető MIDI bemeneti feed közvetlenül a rack mellett, hogy pontosan ellenőrizhesd, melyik csatornát, hangot vagy CC számot adja a vezérlőd vagy a lábkapcsolód modális ablak nyitása nélkül.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 16. GIG NOTEPAD -->
+							<section id="gig-notepad">
+								<div class="container">
+									<h3>18. Koncertjegyzet &amp; színpadi akkord-jelvények</h3>
+									<p>Kattints a <strong><code>NOTEPAD</code></strong> gombra a felső sorban (vagy nyomd meg a <code>Ctrl+N</code> billentyűkombinációt) a <strong>Koncertjegyzet</strong> megnyitásához. A jegyzetek közvetlenül az aktuális dal <code>.json</code> fájljába mentődnek, és élőben szinkronizálnak WebSocket-en keresztül a tablet Stage HUD-jára:</p>
+									<ul>
+										<li><strong>Több lap dalonként:</strong> Hozz létre lapokat <code>Akkordok</code>, <code>Szöveg</code> vagy <code>Patch Cues</code> számára a <code>+ Lap</code> és <code>TABS</code> gombokkal.</li>
+										<li><strong><code>LIVE LOCKED</code> vs szerkesztő mód:</strong> Amikor a <code>LIVE LOCKED</code> aktív, a jegyzetfüzet nagy kontrasztú színpadi nézetben rendereli a chart-odat, és megakadályozza a véletlen gépelést. Kattints a <code>LIVE LOCKED</code> elemre a szerkesztő és a formázó eszköztár feloldásához.</li>
+										<li><strong>Automatikus akkord-jelvények &amp; színcímkék:</strong> Tegyél bármelyik akkordot szögletes zárójelbe, például <code>[C#m7]</code>, <code>[F#7alt]</code> vagy <code>[G/B]</code>, és a Fanfare világító kék <strong>akkord-jelvény</strong> pirulaként rendereli. Használj színgombokat vagy címkéket, például <code>[blue]1. versszak[/blue]</code>, <code>[green]Refrén[/green]</code>, <code>[yellow]Szóló E-ben[/yellow]</code>, <code>[red]ÁLLJ MEG A 4-NÉL![/red]</code> vagy <code>**Bold**</code>.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Az évente csak kétszer játszott bridge-moduláció megjegyzése:</strong> A szám 95%-át fejből tudod, kivéve azt a furcsa 5 ütemes bridge-et a gitárszóló előtt, ami egy kis tercet modulál felfelé, és azt a tényt, hogy az énekes lagziban mindig kihagyja a 3. versszakot. Írd be a <code>[red]FIGYELJ AZ ÉNEKESRE - KIHAGYJA A 3. VERSSZAKOT![/red]</code> és a <code>[Ebmaj7] [Ab13] [Dbmaj9]</code> akkordokat a koncertjegyzetbe. Amikor ez a dal betöltődik, a chart-od automatikusan megjelenik a laptopodon és a kottatartódon ülő iPad/Android tableteden is.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 17. WEB REMOTE -->
+							<section id="web-remote">
+								<div class="container">
+									<h3>19. Tablet Stage HUD &amp; Wi-Fi SoftAP hotspot</h3>
+									<span class="image fit"><img src="tablet_stage_hud.png" alt="Fanfare tablet Stage HUD Stage Wi-Fi SoftAP felett futva" /><span class="img-caption">Tablet Stage HUD: az egész műsor egy pillantásra Stage Wi-Fi-n keresztül.</span></span>
+									<p>Nyisd meg a <strong><code>Eszk. &rarr; Tablet távvezérlő...</code></strong> menüt (vagy kattints a <strong>Wi-Fi ikonra</strong> a bal Vertical Ribbon-on) a <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong> elindításához. A Fanfare egy nagy sebességű HTTP + WebSocket szervert ágyaz be a <code>8080</code> porton, amely bármely iPad-et, Android tabletet vagy telefont nulla telepítésű érintőképernyős Stage Companion-ná alakít:</p>
+									<ul>
+										<li><strong>Bal oszlop (Stage Wi-Fi SoftAP):</strong> Ne bízz a helyszín „Free_Bar_WiFi" routerében, amin 200 vendég streamel sportot. Kattints a <code>SZÍNPAD HOTSPOT INDÍTÁSA</code> gombra, hogy közvetlen, privát Wi-Fi hálózatot sugározz a laptopod Wi-Fi kártyájáról, majd olvasd be a felső QR kódot a tableted kamerájával a csatlakozáshoz.</li>
+										<li><strong>Jobb oszlop (Tablet Stage Companion):</strong> Olvasd be az alsó QR kódot (vagy nyisd meg a megjelenített <code>http://...</code> URL-t) az 5 füles Stage HUD elindításához a tablet böngészőjében:
+											<ol>
+												<li><strong>STAGE HUD:</strong> Óriási Prev/Next dal gombok, műsorlista-sáv zöld preload indikátorokkal, az aktív hangszerek listája, <strong>88 billentyűs vizuális zóna-térkép</strong>, gyors akkord-chart előnézet és élő szegmentált sztereó LED FOH/IEM VU-mérők.</li>
+												<li><strong>Dalok:</strong> Az egész dal-könyvtárad színkódolt érintős rácsa azonnali címke-szűréssel (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>KEDVENCEK</code>).</li>
+												<li><strong>Koncertjegyzet:</strong> Teljes képernyős élő akkord-chart &amp; dalszöveg-nézegető/szerkesztő azonnali kétirányú WebSocket szinkronnal vissza az asztali jegyzetfüzetbe.</li>
+												<li><strong>TOUCH MIXER:</strong> Multi-touch FOH faderek, sávonkénti IEM Trim faderek (<code>0.00x</code>-tól <code>2.00x</code>-ig, a FOH-hoz képest, <code>1.00x</code> egység), némító gombok és master faderek.</li>
+												<li><strong>BREAK / DJ:</strong> Távoli vezérlés a Break DJ sáv dupla dekjes lejátszójához, beleértve a YouTube MP3 letöltőt.</li>
+											</ol>
+										</li>
+										<li><strong>Színpadra edzett vezérlők:</strong> A Tablet HUD fejléc tartalmaz egy egyérintéses <strong><code>FÉNY</code></strong> / <strong><code>DARK</code></strong> skin-váltót napsütötte szabadtéri fesztivál-teraszokra tervezve, egy élő <strong><code>WS: ms</code></strong> WebSocket késleltetés-kijelzőt, hogy mindig tudd, egészséges-e a kapcsolatod, és egy őrzött <strong><code>PANIC &middot; HOLD</code></strong> gombot, amely szándékos 0.7 másodperces nyomva tartást igényel, hogy egy eltévedt hüvelykujj-söprés soha ne némítson el egy kitartott akkordot egy ballada közepén.</li>
+										<li><strong>USB Tethering tipp:</strong> Kábeles, interferencia-mentes megbízhatóságot akarsz Wi-Fi nélkül? Dugj egy USB kábelt a tabletedből a laptopodba, és kapcsold be az <em>USB Tethering</em> funkciót a tableten.</li>
+									</ul>
+									<span class="image right"><img src="tablet_touch_mixer.png" alt="Fanfare mobil érintőkeverő dupla FOH és IEM faderekkel" /><span class="img-caption">Touch Mixer: faderek, némítások és pillanatképek telefonról vagy tabletről.</span></span>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A laptop fedelének lecsukása a színpadon:</strong> Senki sem néz menőn, miközben egy világító táblázatot bámul egy laptop-állványon egy funky buli közepén. Parkold a laptopodat biztonságosan a rack-táskádba oldalra, tépőzáraz egy 10 hüvelykes tabletet a felső billentyűzeted kottatartójára, és vidd végig az egész estét (dalváltások, akkord-chartok, fader-utak és szünetzene) az érintőképernyős HUD-ról.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 18. SETTINGS -->
+							<section id="settings">
+								<div class="container">
+									<h3>20. Konfiguráció, témák, verzióelőzmények &amp; stressz teszt</h3>
+									<p>Nyisd meg a <strong><code>Eszk. &rarr; Beállítások...</code></strong> menüt (vagy a <code>Nézet</code> / <code>Rig</code> menüt a menüsorban, vagy kattints a <strong>fogaskerék ikonra</strong> a bal sín alján) a Fanfare konfigurálásához:</p>
+									<ul>
+										<li><strong><code>UI MÉRET</code>, <code>BETŰMÉRET</code> &amp; <code>SZÖVEGSZÍN</code>:</strong> Nagy 32&Prime;/4K kijelzőkre és nagy kontrasztú színpadi világításra tervezve. Méretezd az egész felületet <code>100%</code>-ról <code>150%</code>-re, javítsd a szöveg olvashatóságát a <strong>BETŰMÉRET</strong> beállítással (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>), és válassz a nagy kontrasztú <strong>SZÖVEGSZÍN</strong> presetek közül vagy bármilyen egyéni színt a <code>...</code> színválasztón keresztül.</li>
+										<li><strong><code>TÉMA</code> (<code>Nézet &rarr; Téma</code>):</strong> Azonnali váltás hét színpadra hangolt paletta között: öt lapos Studio munkaterület - <strong><code>Studio</code></strong> (alapértelmezett) (nyugodt antracit + meleg borostyán), <strong><code>Studio Scarlett</code></strong> (szintetizátor-szerkesztő obszidián + kárminpiros), <strong><code>Studio Sapphire</code></strong> (éjféli pala + jégkék), <strong><code>Studio Jade</code></strong> (sötét erdő grafit + foszformenta) és <strong><code>Studio Daylight</code></strong> (lapos világos stúdiópapír) - plusz a klasszikus hardveres <strong><code>Front Panel Dark</code></strong> és a szabadtéri napsütéses <strong><code>Front Panel Bright</code></strong>.</li>
+										<li><strong><code>Verzióelőzmények</code> (jobb kattintás bármelyik dalra, setre vagy sávra a könyvtárban):</strong> Minden mentéskor a Fanfare forgó, időbélyeges pillanatképeket tart a <code>%APPDATA%\Fanfare\history\</code> mappában (plusz <code>.bak</code> biztonsági mentéseket). Kattints jobb gombbal bármelyik elemre a könyvtár oldalsávban, és válaszd a <strong><code>Verzióelőzmények...</code></strong> elemet az időbélyegek és méretek megtekintéséhez, valamint bármelyik korábbi verzió egy kattintással történő visszaállításához.</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> Válaszd ki az ASIO driveredet, az aktív bemeneti/kimeneti csatornákat, a mintavételezési frekvenciát (44.1 / 48 kHz) és a pufferméretet, plusz kapcsold be vagy ki a MIDI bemeneti eszközöket.</li>
+										<li><strong><code>Motor- és CPU-hangolás</code>:</strong> Megnyitja a hibrid CPU-affinitás és a hardveres megszakítás-pajzs beállításait (lásd a 21. fejezetet).</li>
+										<li><strong><code>PLUGIN-KEZELŐ</code> (<code>Rig &rarr; Plugin-kezelő...</code>):</strong> Egyéni VST3 &amp; LV2 keresési mappák hozzáadása/eltávolítása, a felismert pluginok engedélyezése vagy letiltása, hogy a nem kívánt pluginok rejtve maradjanak a választóból, szűrés <code>Mind / Bekapcs. / Kikapcs.</code> szerint, és háttérben futó <code>Újraolvas most</code> indítása.</li>
+										<li><strong><code>PLUGINOK KERESÉSE</code>:</strong> Az alapértelmezett és egyéni VST3 / LV2 (és macOS AU) könyvtárakat vizsgálja át az újonnan telepített pluginok után.</li>
+										<li><strong><code>Buszútvonalak</code>:</strong> Válaszd ki, hogy az audio interfészed mely fizikai sztereó kimenetei viszik a <strong>FOH master busz</strong>t (kimenetek <code>1+2</code>, <code>3+4</code>, <code>5+6</code> vagy <code>7+8</code>), melyek viszik az <strong>IEM master busz</strong>t, és állítsd be a globális alapértelmezett MIDI csatornát (<code>Omni</code> vagy <code>Ch 1..16</code>).</li>
+										<li><strong><code>IEM CLICK TRACK</code> (felső sori <code>Klikk</code> gomb):</strong> Zár-mentes, nulla allokációjú szintetizált metronóm és 1 ütemes / 2 ütemes beüsés, szigorúan az <strong>IEM busz</strong>ra keverve (soha nem megy FOH-ra), állítható BPM-mel (30&ndash;260), ütemmutatóval, hangerővel és móddal (<code>Folyamatos</code>, <code>Count-In 1 Bar</code>, <code>Count-In 2 Bars</code>). A kattintás tempója és ütemmutatója dalonként mentődik, és közvetlenül a főképernyőn jelenik meg.</li>
+										<li><strong><code>Utolsó dal újranyitása indításkor (BE)</code>:</strong> Kapcsoló a konfigurációban (alapértelmezetten BE), amely szabályozza, hogy a Fanfare automatikusan újratölti-e az előző dalodat indításkor, vagy üres rack-kel indul.</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> Nulla késleltetésű, sztereóban összekapcsolt biztonsági limiter mind a FOH (<code>-0.3 dBFS</code>), mind az IEM (<code>-0.5 dBFS</code>) buszokon, 64 mintás NaN/Inf némítási tartással, hogy megvédje a füleket és a PA hangszórókat a rosszul viselkedő pluginoktól.</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> Egy olyan jelenet előhívása, amely némít vagy transzponál egy sávot, lehetővé teszi, hogy a jelenleg fogott hangok és sustain-lecsengések természetesen tovább szóljanak hirtelen levágás nélkül. A sávonkénti <strong>közös sustain (CC64)</strong> lehetővé teszi, hogy egy sustain pedál hangokat tartson meg több billentyűzetes setupokban.</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>Rig &rarr; Backup Keyboard Map...</code>):</strong> Globális MIDI bemeneti át térképezés, amely bármely dal, split vagy CC learn elé alkalmazódik a bejövő MIDI-n. Dugj be egy kölcsön- vagy tartalék billentyűzetet a színpadon, és kényszeríts ki MIDI csatornát, globális félhang-transzponálást (&plusmn;24), sustain pedál polaritás-invertálást vagy egyetlen CC át térképezést (pl. CC&nbsp;4 &rarr; CC&nbsp;11) anélkül, hogy egyetlen mentett <code>.json</code> dalfájlt szerkesztenél.</li>
+										<li><strong><code>Audió vissza.</code> (alsó státuszsor &amp; beállítások):</strong> Tisztán bezárja az ASIO/WASAPI drivert (80&nbsp;ms USB végpont-leállással), újra megnyitja, és ~1 másodperc alatt frissíti az USB MIDI portokat kábelek kihúzása nélkül.</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> Állítsd be az egyéni SF2/SFZ Sound Library mappádat, töltsd le a kurált 2-csomagos starter csomagot a háttérben, élő folyamatjelző sávval, vagy importálj helyi SoundFont bankokat a Quadra számára.</li>
+										<li><strong><code>LANGUAGE / 22 BUNDLED LANGUAGES</code> (felső sori nyelvi gomb &amp; első indítási választó):</strong> A Fanfare az angol mellett <strong>22 beépített UI nyelvvel</strong> érkezik (<code>de, es, fr, it, pt, nl, pl, hu, tr, el, ru, uk, ja, ko, zh, hi, pa, th, vi, id, ms, tl</code>) natív írásrendszerű címkékkel és azonnali élő UI-újratöltéssel (újraindítás nélkül). Az első indítás a nyelv választót mutatja az onboarding varázsló előtt. <strong>16 teljes lokalizált HTML kézikönyv</strong> (<code>manual-&lt;lang&gt;.html</code>) automatikusan illeszkedik a UI terminológiához.</li>
+										<li><strong><code>STAGE GENIE</code> (<code>SÚGÓ &rarr; Stage Genie...</code>):</strong> A Fanfare Stage Survival Manualjából és tudásbázisából épített, megalapozott hibaelhárítási asszisztens. Támogatja az angolt és mind a 22 nyelvet, automatikusan linkel a megfelelő lokalizált kézikönyvre (<code>manual-&lt;lang&gt;.html</code>), amikor elérhető, és a weben <code>help.html</code>-en nyílik.</li>
+										<li><strong><code>TERHELÉSI TESZT FUTTATÁSA</code>:</strong> Kínozd meg a rack-edet gyors jelenetváltások és nehéz szintetikus DSP-terhelés tüzelésével, hogy otthon ellenőrizhesd a pufferméretedet, ne a szombat esti gitárszóló közben derüljön ki.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 20b. STAGE SETUPS -->
+							<section id="stage-setups">
+								<div class="container">
+									<h3>20b. Stage Setups &amp; hardver-aliasok</h3>
+									<p>Nyisd meg a <strong><code>Rig &rarr; Stage Setups...</code></strong> menüt (vagy ugorj közvetlenül a mentett rig-ek között a <strong><code>Rig &rarr; Stage Setup váltása</code></strong> menün keresztül), hogy elválaszd a dalaidat és csatornasávjaidat a konkrét fizikai USB portoktól és audio interfészektől. Ahelyett, hogy egy dalt egy nyers OS porthoz, például <code>2- Yamaha CK88-1</code>-hez drótoznál fixen, rendeld a sávjaidat logikai <strong>hardver-szerepkörökhöz</strong> (például <code>Main 88</code>, <code>Top Synth</code>, <code>Fader Controller</code> vagy <code>Foot Pedal</code>), és képezd le ezeket a szerepköröket arra a fizikai felszerelésre, ami ma este be van dugva.</p>
+									<ul>
+										<li><strong>Többeszközös rig-támogatás (legfeljebb 31 MIDI bemenet):</strong> Kombinálj több billentyűzetet, USB/Bluetooth vezérlőfelületeket (beleértve a beépített sablonokat a <strong>M-VAVE SMK-25</strong> és <strong>M-VAVE SMC-Mixer</strong> mellé, 76 másik vezérlő mellett) és expressziós pedálokat egyszerre.</li>
+										<li><strong>One-Tap <code>Tanulás</code> &amp; élő MIDI monitor:</strong> Nyisd meg a Stage Setups-ot hangpróba közben, kattints a <code>Tanulás</code> gombra bármelyik szerepkörnél, és érints meg egyetlen billentyűt vagy gombot a fizikai hardveren. Az élő MIDI monitor sáv megerősíti a bejövő eseményeket, és valós időben kigyújtja a megfelelő szerepkör-sort.</li>
+										<li><strong>Eszközönkénti bemeneti kondicionálás:</strong> Javítsd a hardver-eltéréseket globálisan anélkül, hogy egyetlen dalhoz nyúlnál: alkalmazz eszközönkénti <strong>TRANSZPON.</strong> beállítást (beragadt hang ellen biztonságos NoteOff-követéssel), <strong>MIDI csatorna-szűrő / át térképezést</strong>, <strong>sebességgörbét</strong> és <strong>sustain pedál polaritás-invertálást</strong> (életmentő, amikor egy kölcsön sustain pedál fordítva működik).</li>
+										<li><strong>Audio interfész &amp; FOH/IEM routing-rögzítés:</strong> Minden Stage Setup pillanatképet készíthet az <strong>ASIO driver</strong>edről, a mintavételezési frekvenciáról, a pufferméretről és a <strong>FOH / IEM kimeneti csatornapárokról</strong>, lehetővé téve, hogy egy kattintással válts egy otthoni asztali interfész (például egy beépített CK88) és egy rack-interfész (például egy Behringer UMC1820) között.</li>
+										<li><strong>Jegyzetek, leírások &amp; fail-safe tartalék:</strong> Adj setup-jegyzeteket (kábelek, DI csatornák, színpadrajzok), és válassz az öt vizuális rig-kártya közül. Ha egy leképezett szerepkör nincs kiosztva egy adott bulin, a Fanfare biztonságosan visszaáll az összes MIDI bemenet elfogadására, és jelvénnyel jelöli a sávot, így soha nem maradsz néma a színpadon.</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- 19. ENGINE TUNING -->
+							<section id="engine-tuning">
+								<div class="container">
+									<h3>21. Motor- és CPU-mag optimalizálás</h3>
+									<p>A modern Windows laptopoknak (különösen a 12.-14. generációs Intel &amp; Core Ultra gépeknek) az a rossz szokásuk, hogy élő audiót szabotálnak, még akkor is, amikor a CPU-mérőd 12%-ot mutat. A Fanfare <strong>MOTOR ÉS CPU OPTIMALIZÁLÁS</strong> képernyője négy érthető nyelvű kapcsolót ad, amelyek megzabolázzák a Windows kernelt:</p>
+									<ol>
+										<li><strong>CPU-mag kiosztás (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> Hibrid CPU-knál (P-magokkal és E-magokkal is) a valós idejű audio és DSP worker-szálakat kizárólag a gyors Performance-magokhoz (P-magok) rögzíti, miközben a UI-grafikát, a lemez-streamelést és a háttér dal-előbetöltést az Efficiency-magokra (E-magok) tereli, így egy háttér dalbetöltés soha nem okoz audio kattantást. <strong>Nem hibrid &amp; kis-laptop automatikus hangolás:</strong> Nem hibrid CPU-knál (nincs E-mag) vagy kis, <code>&le; 4</code> magos laptopoknál (például 11. generációs négymagos i5/i7 vékony és könnyű gépek) a Fanfare automatikusan <code>Use All Cores</code> alapértelmezést használ (hacsak nem mentettél el kifejezett preferenciát az Engine Tuningban), hogy a Windows szabadon ütemezhesse az audio-szálakat a foglalt háttér-munkák körül, ahelyett hogy rögzített magokra zárná őket.</li>
+										<li><strong>Shelter CPU 0 (hardveres megszakítás-pajzs):</strong> A Windows szinte az összes alaplapi hardver-megszakítást (USB-vezérlők, Wi-Fi adapterek, akkumulátor ACPI-szenzorok) a CPU 0 magra irányítja. A <em>Shelter CPU 0</em> bekapcsolása kiköltözteti a Fanfare valós idejű audio-szálait a 0. magról (és a 0. mag Hyper-Thread-testvérét is kizárja a rögzített DSP worker-szeletekből), így egy Wi-Fi vagy akkumulátor-lekérdezési csúcs soha nem szakít meg egy audio puffert.</li>
+										<li><strong>Windows 11 energia-visszafogás megelőzése (EcoQoS):</strong> Megakadályozza, hogy a Windows 11 titokban „Efficiency Mode”-ba tegye az audio-szálaidat, és a számok között felére csökkentse a CPU órajelét.</li>
+										<li><strong>DSP-feldolgozási pipeline (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> A párhuzamos mód egyszerre több fizikai P-mag között osztja szét az aktív sávokat zár-mentes munkamegosztással; a szekvenciális mód egyetlen szálon, egymás után dolgozza fel a sávokat.</li>
+										<li><strong>Színpadi hő- &amp; firmware-visszafogás monitor:</strong> Folyamatosan figyeli a CPU-csomag hőmérsékletét és az alaplapi órajel-korlátokat. Modern turbo-boostos Intel/AMD laptopokra hangolva, hogy a rövid, egyenkénti lekérdezésű turbo-csúcsokat figyelmen kívül hagyja: a hőmérsékleti figyelmeztető banner csak <strong>2 egymást követő lekérdezés &ge; <code>96&deg;C</code></strong> után rögzül (vagy azonnali &ge; <code>99&deg;C</code> csúcsnál), és automatikusan törlődik &le; <code>89&deg;C</code> alatt.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">Aranyszabály a színpadon</span><br />
+										<strong>Mindig dugd be a hálózati adaptert:</strong> Amikor egy Windows laptop akkumulátorról megy, az alaplap beágyazott vezérlője agresszíven visszafogja a CPU órajelét és altatja az USB hubokat, bármilyen szoftveres beállítást is kapcsolsz be. A Fanfare figyelmeztet, ha indításkor akkumulátoros működést érzékel. A színpadon mindig hálózati áramra csatlakozz!
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 20. RESOURCE INSPECTOR -->
+							<section id="resource-inspector">
+								<div class="container">
+									<h3>22. Sávonkénti erőforrás &amp; DSP inspector</h3>
+									<span class="image fit"><img src="screenshots/hu/active_vst_windows.png" alt="Aktív VST3 pluginok és teljesítményfigyelés" /><span class="img-caption">Resource Inspector: minden betöltött plugin, ablaka és CPU-terhelése.</span></span>
+									<p>Kattints a <strong><code>CPU: %</code></strong> vagy <strong><code>RAM: MB</code></strong> kijelzőre a felső telemetriai sorban bármikor a <strong>Fanfare Resource &amp; DSP Inspector</strong> megnyitásához. Négy élő memória/CPU összesítő kártyát mutat a tetején (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> és <em>SZABAD RENDSZER RAM</em>), valamint egy élő sávonkénti táblázatot, amely pontosan megmutatja, mennyi valós idejű DSP CPU-százalékot fogyaszt minden sáv és Aux Return.</p>
+									<p>Egy furcsaság, amit érdemes tudni, mielőtt megriasztana: a <em>Total Real-Time DSP Load</em> az egyes sávok terhelésének összege, és mivel a sávok párhuzamosan feldolgozódnak, jogosan meghaladhatja a 100%-ot. A fejléc <code>CPU</code> kijelzője az a szám, amely ténylegesen előrejelzi a kieséseket.</p>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A tettes plugin megtalálása a downbeat előtt:</strong> A CPU-mérőd hirtelen 65%-ra ugrik, és nyolc sáv van betöltve. Ahelyett hogy találgatnád, melyik plugin eszi meg élve a processzorodat, kattints a <code>CPU:</code> elemre a felső sorban. Azonnal látni fogod, hogy a 2. sáv (Rhodes) 1.8% CPU-t használ, a 3. sáv (B3) 3.2% CPU-t, a 6. sávban pedig egy boutique szintetizátor „Ultra 16x Oversampling” bekapcsolva önmagában 48% CPU-t eszik. Némítsd a 6. sávot, vagy kapcsold az oversamplingjét 2x-re, és a CPU-d azonnal visszaesik 10%-ra.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 23. RIG DOCTOR -->
+							<section id="rig-doctor">
+								<div class="container">
+									<h3>23. Rig Doctor: beteg setupok diagnosztizálása &amp; rehabilitálása</h3>
+									<p>Előbb-utóbb Windows alatt egy harmadik féltől származó VST3-gyártó olyan frissítést ad ki, amely megakad egy régebbi mentett patch blob-on, megváltozik egy sample-meghajtó betűjele, vagy egy újonnan hozzáadott plugin beleragad a COM/QML inicializálójába - és egy dal-setup (<code>.json</code>), ami múlt hónapban még működött, hirtelen nem hajlandó betöltődni. Ahelyett hogy elveszítenél 24 sávnyi fadert, billentyű-splitet, CC-leképzést és jelenetet, nyisd meg a <strong>Rig Doctor</strong>t:</p>
+									<ul>
+										<li><strong>A Rig Doctor megnyitása:</strong> Kattints jobb gombbal bármelyik dalra a bal <strong><code>Dalok</code></strong> oldalsávban, és válaszd a <strong><code>Diagnosztika és javítás (Rig Doctor)...</code></strong> elemet, válaszd a <strong><code>Eszk. &rarr; Rig doctor...</code></strong> menüt (vagy a <code>Fájl &rarr; Diagnose &amp; repair song...</code> menüt), vagy kattints közvetlenül a <strong><code>RIG DOCTOR...</code></strong> gombra a hiányzó / időtúllépett pluginok értesítésén vagy a dalbetöltés-sikertelen párbeszédablakon.</li>
+										<li><strong>Automatikus statikus ellenőrzés, <code>.bak</code> diff &amp; log-forenzika:</strong> Abban a pillanatban, amikor megnyitsz egy setupot, a Rig Doctor validálja a JSON-sémáját, a Base64 plugin-állapot blobokat, a lemezen telepített VST3-útvonalakat, a külső WAV/IR/MP3 médiafájlokat és a session-zárolt útvonalakat. Ha létezik egy testvér <code>&lt;song&gt;.json.bak</code> fájl, a Rig Doctor automatikusan összeveti minden slotot a biztonsági mentéssel (kiemelve a <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> vagy <code>PATCH EDITED vs .bak</code> eltéréseket), és átvizsgálja az <code>OpenRig_log.txt</code> fájlt a dalhoz kapcsolódó recent elakadások vagy időtúllépések után - általában megnevezi a pontos tettest, még mielőtt egyáltalán tesztet futtatnál.</li>
+										<li><strong>Izolált dry-run plugin-tesztelő (<code>MINDEN PLUGIN TESZT</code> / <code>KIJELÖLT TESZTELÉSE</code>):</strong> Minden VST3-t egyenként példányosít pontosan ugyanazon a STA üzenet-szál vs. MTA worker-szál útvonalon, mint az élő dalbetöltő, alkalmazza a mentett Base64 patch-állapotát, lefuttat egy néma <code>prepareToPlay</code> + <code>processBlock</code> ellenőrzést, és milliszekundumban pontos betöltési időt jelent (<code>PASS (412 ms)</code>), vagy osztályozza a hibát (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). Először pipáld be az <em>Unload active live rig before testing</em> opciót, amikor RAM-igényes Kontakt vagy Omnisphere setupokat vizsgálsz.</li>
+										<li><strong>Sebészeti pontosságú slot-onkénti műveletek (nulla járulékos kár):</strong> Minden plugin-sornak négy nem destruktív műveleti gombja van:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> Hagyd a plugint és a mentett patchét érintetlenül.</li>
+												<li><strong><code>KI</code>:</strong> Tartsd meg a plugint és a patchét a slotban, de állítsd <code>enabled = false</code> értékre, hogy később kézzel újra engedélyezhesd.</li>
+												<li><strong><code>VISSZAÁLL</code>:</strong> Tartsd meg a plugint a slotban, de töröld a korrupt Base64 patch-blobját, hogy a VST3 tisztán induljon a gyári init patchére, miközben megőrzi a slot fadereit, splitjeit, CC-it és jeleneteit.</li>
+												<li><strong><code>ELTÁVOLÍT</code>:</strong> Csak azt a plugin-bejegyzést távolítsd el a láncból, miközben megtartod a sávot, a mixer routingot, a billentyűtartományt, a CC-kötéseket és minden jelenetet.</li>
+											</ul>
+										</li>
+										<li><strong>Egy kattintásos helyreállító eszközök:</strong> Kapcsold be a <strong><em>Tiszta lap betöltés erőltetése (<code>freshBuild</code>)</em></strong> opciót a nehéz dalokhoz, amelyek a régi példányok kirakását részesítik előnyben építés előtt, pipáld be a <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> opciót a halott média-hivatkozások eltávolításához, kattints a <strong><code>KIHAGYÁSOK ÜRÍTÉSE</code></strong> gombra egy korábban időtúllépett plugin újrapróbálásához, vagy használd a <strong><code>VISSZAÁLL .BAK</code></strong> / <strong><code>VERZIÓK...</code></strong> elemeket egy korábbi pillanatképhez való visszaguruláshoz. Amikor kész vagy, válaszd a <strong><code>MÁSOLAT MENT...</code></strong>, <strong><code>JAVÍTÁS &amp; MENTÉS</code></strong> (atomian ír, miután <code>.bak</code> biztonsági mentést készített és egy verzióelőzmény-pillanatképet rögzített) vagy <strong><code>JAVÍT &amp; BETÖLT MOST</code></strong> elemet.</li>
+										<li><strong>Parancssori társ (<code>tools/rig_doctor.ps1</code>):</strong> Inkább egy dalokat tartalmazó mappát vizsgálnál terminálból a Fanfare megnyitása előtt? Futtasd a <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> parancsot egy teljes plugin-leltár, <code>.bak</code> diff és log-vizsgálat kiírásához, vagy add meg a <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> kapcsolókat a fájlok offline rehabilitálásához.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Egy 13 plugines zenekari setup rehabilitálása 45 másodperc alatt:</strong> A próbán rákattintasz a <em>Last Waltz</em> dalra, és a betöltés félúton megakad. Kattints jobb gombbal a dalra az oldalsávban &rarr; <code>Diagnosztika és javítás (Rig Doctor)...</code>. A forenzikai jelentés azonnal megjelöli a <code>+NEW vs .bak &rarr; Strip 16: Raum</code> elemet (vagy a <code>MINDEN PLUGIN TESZT</code> a <code>Strip 7: PATCH FAULT</code> elemet jelöli). Kattints a <code>VISSZAÁLL</code> (vagy <code>ELTÁVOLÍT</code>) gombra csak azon a soron, nyomd meg a <strong><code>JAVÍT &amp; BETÖLT MOST</code></strong> gombot, és mind a 24 sáv, split és jelenet egyenesen a konzolra töltődik anélkül, hogy bármit újraépítenél.
+									</blockquote>
+								</div>
+							</section>
+
+						<!-- 24. COMMUNITY & ROLL YOUR OWN -->
+							<section id="community">
+								<div class="container">
+									<h3>24. Hozzászólások, feature-ötletek &amp; csináld magad</h3>
+									<p>Van egy színpadi háborús történeted, egy hibajelentésed vagy egy olyan feature-ötleted, ami szombat este megmentené a bőrödet? Szállj be a beszélgetésbe a <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener"><strong>GitHub Discussions</strong></a> oldalunkon, és írd meg, min játszol és mire van szükséged.</p>
+									<blockquote>
+										<span class="use-case-label">A csináld-magad megközelítés</span><br />
+										<strong>Hackeld a rigedhez igazítva a Google Antigravity-vel:</strong> Mivel a Fanfare 100% open-source C++ és JUCE, nem kell arra várnod, hogy egy kereskedelmi szoftvercég gombot adjon a konkrét billentyűzetedhez vagy zenekari setupodhoz.<br /><br />
+										Klónozd a repository-t, dobd be a forráskódot és a szükséges függőségeket a <strong>Google Antigravity</strong>-be, és mondd meg az agentnek, mit akarsz megváltoztatni. Akár egy egyedi harmonizer-skálára van szükséged egyetlen 80-as évekbeli feldolgozáshoz, egy speciális MIDI controller handshake-re vagy egy egyéni színpadi kijelzőre, egy délután alatt megépítheted a saját, személyre szabott fork-odat.
+									</blockquote>
+									<ul class="actions">
+										<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" class="button primary icon solid fa-comments">Csatlakozz a GitHub Discussions-höz</a></li>
+										<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener" class="button icon brands fa-github">A forráskód megszerzése</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</div>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="container">
+							<ul class="copyright"><li>&copy; Fanfare</li><li><a href="index.html">Fanfare kezdőlap</a></li><li><a href="help.html">Stage Genie</a></li><li><a href="blog/">Fejlesztői blog</a></li><li>Design: <a href="http://html5up.net">HTML5 UP (Read Only)</a></li></ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Lightbox -->
+			<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+				<img class="lightbox-content" id="lightbox-img" alt="Enlarged screenshot" />
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets-readonly/js/jquery.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrollex.min.js"></script>
+			<script src="assets-readonly/js/jquery.scrolly.min.js"></script>
+			<script src="assets-readonly/js/browser.min.js"></script>
+			<script src="assets-readonly/js/breakpoints.min.js"></script>
+			<script src="assets-readonly/js/util.js"></script>
+			<script src="assets-readonly/js/main.js"></script>
+			<script>
+				// Live filter for chapters & sidebar links
+				(function() {
+					const filterInput = document.getElementById('nav-filter');
+					const navItems = Array.from(document.querySelectorAll('#nav ul li'));
+					const sections = Array.from(document.querySelectorAll('#main > section'));
+					if (!filterInput) return;
+
+					filterInput.addEventListener('input', () => {
+						const q = filterInput.value.trim().toLowerCase();
+						sections.forEach(sec => {
+							const match = !q || sec.innerText.toLowerCase().includes(q);
+							sec.style.display = match ? '' : 'none';
+						});
+						navItems.forEach(li => {
+							const a = li.querySelector('a');
+							const targetId = a ? a.getAttribute('href').replace('#', '') : '';
+							const targetSec = document.getElementById(targetId);
+							const match = !q || (a && a.innerText.toLowerCase().includes(q)) || (targetSec && targetSec.style.display !== 'none');
+							li.style.display = match ? '' : 'none';
+						});
+					});
+				})();
+
+				// Click-to-zoom lightbox on screenshots
+				const lightbox = document.getElementById('lightbox');
+				const lightboxImg = document.getElementById('lightbox-img');
+				document.querySelectorAll('.image.fit img, .image.right img, .image.left img').forEach(img => {
+					img.addEventListener('click', () => {
+						lightbox.style.display = 'block';
+						lightboxImg.src = img.src;
+					});
+				});
+				function closeLightbox() {
+					lightbox.style.display = 'none';
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeLightbox();
+				});
+			</script>
+
+	</body>
+</html>
