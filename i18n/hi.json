@@ -23,13 +23,14 @@
         "12",
         "13",
         "14",
-        "15"
+        "15",
+        "16"
       ],
       "missing": []
     },
     "counts": {
       "source": 1250,
-      "translated": 1787,
+      "translated": 1810,
       "passThrough": 53,
       "fragments": 122
     },
@@ -49,7 +50,7 @@
         "accepted": 0,
         "open": 0,
         "recheck": 0,
-        "notChecked": 1734,
+        "notChecked": 1757,
         "round": 0
       },
       "nativeSpeaker": "none: acceptance is the round-trip check (Dave, 2026-12-20)",
@@ -1654,6 +1655,29 @@
     "DOWN": "नीचे",
     "U/D": "ऊ/नी",
     "RND": "रैंड",
-    "LRN": "लर्न"
+    "LRN": "लर्न",
+    "Recent songs": "हाल के गाने",
+    "What's New": "नया क्या है",
+    "Documentation": "दस्तावेज़",
+    "Version": "संस्करण",
+    "Stage Engine": "स्टेज इंजन",
+    "plug-ins": "प्लगइन",
+    "LOAD SONG NOW": "गाना अभी लोड करें",
+    "This slot already has an instrument. Pick an empty slot, or clear this one first.": "इस स्लॉट में पहले से इंस्ट्रूमेंट है. खाली स्लॉट चुनें, या पहले इसे साफ़ करें.",
+    "Select any User Patch from the library on the right, or click a tape deck above to load a sound.": "दाईं ओर लाइब्रेरी से कोई भी यूज़र पैच चुनें, या आवाज़ लोड करने के लिए ऊपर टेप डेक पर क्लिक करें.",
+    "Active FX:": "सक्रिय FX:",
+    "MODE: VINYL (CLEAN)": "मोड: विनाइल (क्लीन)",
+    "MODE: KEY-LOCK": "मोड: की-लॉक",
+    "Tracks": "ट्रैक",
+    "IEM TRIM": "IEM ट्रिम",
+    "Size": "साइज़",
+    "Mix": "मिक्स",
+    "VCF Cutoff": "VCF कटऑफ़",
+    "Apply": "लागू करें",
+    "Top bar": "टॉप बार",
+    "More Snapshots": "और स्नैपशॉट",
+    "Capture current strip state as a new Snapshot": "मौजूदा चैनल स्थिति को नए स्नैपशॉट के रूप में कैप्चर करें",
+    "Overwrite active Snapshot with current strip state": "सक्रिय स्नैपशॉट को मौजूदा चैनल स्थिति से ओवरराइट करें",
+    "Empty - optional layer": "खाली - वैकल्पिक लेयर"
   }
 }
