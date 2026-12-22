@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Maligayang pagdating sa Fanfare. Huwag ma-panic.</h2>
+										<p>1. Ang Workflow ng mga Bloke: <code>Strips</code> &rarr; <code>Songs</code> &rarr; <code>Scenes</code> &rarr; <code>Setlists</code></p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Bakit Umiiral ang Fanfare</span><br />
+										Ginawa ang Fanfare para sa audience na isang tao lamang: ang mismong author, at binuo ito nang diretso sa mga gig niya sa mga Eastern Canadian folk-rock at cover bands. Ang matagal na niyang pinagkakatiwalaang Windows VST host, ang <strong>Brainspawn Forte</strong>, ay natigil na halos isang dekada na ang nakalipas, at sobrang kuripot niya para bumili ng Mac para lang makapag-tugtog ng Apple MainStage. Kaya ginawa niya ang Fanfare para punan ang bakanteng iyon.
+									</blockquote>
+									<p>Kung na-click mo ang <code>Help</code> (o <code>Help &rarr; User manual...</code>) sa gitna ng soundcheck dahil walang lumalabas na tunog at nagbibilang na ang drummer para magsimula, huminga muna nang malalim. Ang chapter na talagang kailangan mo ay ang <a href="#no-sound">Emergency Checklist Kapag Walang Tunog</a> (Kabanata 3). Ginawa ang Fanfare para sa isang misyon: iligtas ang mga keyboard player sa buong live gig nang walang kahit isang dropout, baradong nota, o sablay na paglipat ng kanta. Walang virtual na patch cords, at walang spaghetti node graphs na kailangan mo pang pag-aralan ng electrical engineering alas-11:30 ng gabi sa madilim na bar.</p>
+									<p>Karamihan sa mga plugin host ay pinipilit kang buuin muli ang buong sansinukbo mo mula sa scratch para sa bawat kanta, o isiksikin ang 60 plugins sa isang higanteng file hanggang sa amoy toaster na ang laptop mo. Ang Fanfare ay gumagamit ng mahigpit na apat na antas: gagawa ka ng mga paborito mong instruments nang isang beses, tapos pinapatong-patong mo na lang sila na parang LEGO bricks:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 1: <code>Strip</code> (<code>.orstrip</code>)</h4>
+											<p><strong>Ang Bloke.</strong> Isang channel strip na may hanggang 3 nakasupat na VST3 plugins, 10-band EQ, compressor, stereo/ping-pong/tape delay, per-strip IEM trim, note split, at MIDI CC mappings (tulad ng mga drawbar ng B3 mo).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 2: <code>Song</code> (<code>.json</code>)</h4>
+											<p><strong>Ang Arrangement.</strong> Kumpletong 24-strip mixer rack na binuo para sa isang partikular na kanta, kasama ang Master FOH/IEM effects at mga chord chart na para sa kantang iyon.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 3: <code>Scene</code></h4>
+											<p><strong>Ang Snapshot.</strong> Mga instant, walang-latency na snapshot <em>sa loob</em> ng <code>Song</code> na nagpapalit ng strip mutes, fader levels, note ranges, at arpeggiators sa pagitan ng Verse, Chorus, at Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Antas 4: <code>Setlist</code> (<code>.orset</code>)</h4>
+											<p><strong>Ang Show.</strong> Ang nakahanay na listahan ng mga <code>Song</code> mo para sa gig ngayong gabi, na may automatic na background preload ng susunod na <code>Song</code> habang tinutugtog mo ang kasalukuyan.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Bakit Mga Bloke Muna?</strong> Halimbawa, ginugol mo ang buong hapon ng Martes sa pag-dial sa pinaka-perpektong <code>Hammond B3 + Leslie</code> na strip, kumpleto sa lahat ng siyam na drawbar na naka-map sa mga slider ng controller mo, expression pedal sa CC 11, at high-pass filter para hindi mo matapakan ang mga frequency ng bass player mo. I-save ang strip na iyon nang isang beses bilang <code>Dirty B3.orstrip</code>.<br /><br />
+										Ngayon, tuwing magdaragdag ang banda mo ng tatlong bagong classic rock na kanta sa hapon ng Biyernes, hindi mo na kailangang i-re-map kahit isang knob. Buksan mo ang <strong><code>BUILD SONG</code></strong>, i-tick ang checkbox sa tabi ng <code>Dirty B3</code>, i-tick ang <code>70s Rhodes</code>, i-tick ang <code>Oberheim Brass</code>, i-type ang pamagat ng kanta, saka pindutin ang <strong><code>BUILD &amp; LOAD SONG</code></strong>. Sa labindalawang segundo, gig-ready ka na.
+									</blockquote>
+								</div>

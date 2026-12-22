@@ -3842,6 +3842,199 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   reparsed.slots[0].chain[0].fromSounds,
               "Fanfare Sounds: fromSounds tag round-trips through RigSerializer");
     }
+
+    // Persistent channel strips (exp/sears-wish-book, live session lock)
+    {
+        FanfareEngine eng;
+        eng.prepareToPlay(256, 48000.0);
+        auto* s0 = eng.getSlot(0);
+        auto* s1 = eng.getSlot(1);
+        check(s0 != nullptr && s1 != nullptr && !s0->isPersistent() && !s1->isPersistent(),
+              "Persistent strips: slots default to unpinned");
+
+        s0->setName("Core Piano");
+        s0->setChannelLevel(0.91f);
+        s0->setMidiChannelOverride(2);
+        s0->setBypass(false);
+        s0->setSoloed(true);
+        s0->setPersistent(true);
+        s0->setChainSlotSynth(0, true);
+        s0->getChainSlotSettings(0).enabled.store(true);
+        check(eng.isSlotPersistent(0) && !eng.isSlotPersistent(1),
+              "Persistent strips: engine reports pinned state accurately");
+
+        s1->setName("Song A Pad");
+        s1->setChannelLevel(0.45f);
+        s1->setPersistent(false);
+
+        // Option A: live session lock must NOT pollute song JSON files
+        const juce::var saved = juce::JSON::parse(eng.exportRigToJson());
+        auto* savedChans = saved.getProperty("channels", juce::var()).getArray();
+        check(savedChans != nullptr && savedChans->size() >= 2 &&
+                  !savedChans->getReference(0).hasProperty("persistent") &&
+                  !savedChans->getReference(1).hasProperty("persistent"),
+              "Persistent strips: exportRigToJson does not pollute song JSON with persistent flags");
+
+        // Switch to a different rig with new data on both slots
+        auto makeChan = [](const juce::String& name, double level, int midiCh, bool pinned) {
+            auto* o = new juce::DynamicObject();
+            o->setProperty("name", name);
+            o->setProperty("level", level);
+            o->setProperty("midiChannel", midiCh);
+            o->setProperty("persistent", pinned);
+            return juce::var(o);
+        };
+        juce::Array<juce::var> nextChans;
+        nextChans.add(makeChan("Overwrite Attempt", 0.12, 7, false));
+        nextChans.add(makeChan("Song B Lead", 0.77, 3, true));
+        auto* nextRig = new juce::DynamicObject();
+        nextRig->setProperty("channels", nextChans);
+        eng.applyRig(juce::var(nextRig));
+
+        check(s0->getName() == "Core Piano" &&
+                  std::abs(s0->getFohLevel() - 0.91f) < 0.01f &&
+                  s0->getMidiChannelOverride() == 2 &&
+                  s0->isPersistent() &&
+                  !s0->isSoloed() &&
+                  s0->isChainSlotSynth(0),
+              "Persistent strips: applyRig leaves pinned slot untouched and clears stale solo");
+        check(s1->getName() == "Song B Lead" &&
+                  std::abs(s1->getFohLevel() - 0.77f) < 0.01f &&
+                  !s1->isPersistent(),
+              "Persistent strips: unpinned slot updates normally without ratcheting persistent from song JSON");
+
+        // Snapshots (loadScene) must skip pinned slots while updating unpinned slots
+        eng.resetScenesToDefault();
+        s0->setBypass(false);
+        s0->setChannelLevel(0.91f);
+        s1->setBypass(false);
+        s1->setChannelLevel(0.77f);
+        eng.saveCurrentStateToScene(0);
+        // Temporarily unpin to capture a scene that mutes slot 0 and slot 1
+        s0->setPersistent(false);
+        s0->setBypass(true);
+        s0->setChannelLevel(0.10f);
+        s1->setBypass(true);
+        s1->setChannelLevel(0.15f);
+        eng.createNewScene("Muted Scene");
+        int curSceneIdx = 0;
+        const int mutedSceneIdx = (int)eng.getSceneNamesSnapshot(curSceneIdx).size() - 1;
+        // Restore slot 0 as pinned & live, then recall "Muted Scene"
+        s0->setPersistent(true);
+        s0->setBypass(false);
+        s0->setChannelLevel(0.91f);
+        s1->setBypass(false);
+        s1->setChannelLevel(0.77f);
+        eng.loadScene(mutedSceneIdx);
+        check(!s0->isBypassed() && std::abs(s0->getFohLevel() - 0.91f) < 0.01f &&
+                  s1->isBypassed() && std::abs(s1->getFohLevel() - 0.15f) < 0.01f,
+              "Persistent strips: loadScene skips pinned slot while updating unpinned slot");
+
+        // Audio-thread spillover test: pinned slot keeps sounding through applyRig()
+        // despite songSwitchPanicTriggered and the 2s postLoadFadeRemaining window.
+        s0->setMidiChannelOverride(0); // Omni
+        s0->setFohEnabled(true);
+        s0->setBypass(false);
+        s0->setChannelLevel(0.9f);
+        s1->setBypass(true);
+        eng.prepareToPlay(256, 48000.0);
+
+        juce::AudioBuffer<float> inBuf(2, 256);
+        inBuf.clear();
+        const float* inPtrs[2] = { inBuf.getReadPointer(0), inBuf.getReadPointer(1) };
+        juce::AudioBuffer<float> outBuf(4, 256);
+        auto renderBlock = [&](juce::MidiBuffer& mb) -> float {
+            outBuf.clear();
+            float* outPtrs[4] = { outBuf.getWritePointer(0), outBuf.getWritePointer(1),
+                                  outBuf.getWritePointer(2), outBuf.getWritePointer(3) };
+            eng.processAudio(inPtrs, 2, outPtrs, 4, 256, mb);
+            return juce::jmax(outBuf.getMagnitude(0, 0, 256), outBuf.getMagnitude(1, 0, 256));
+        };
+
+        // Flush any pending unbypass panic from the scene-capture setup above,
+        // then play a held note on pinned slot 0 and let its attack settle.
+        juce::MidiBuffer emptyMidi;
+        renderBlock(emptyMidi);
+        juce::MidiBuffer noteOn;
+        noteOn.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)110), 0);
+        renderBlock(noteOn);
+        float prePeak = 0.0f;
+        for (int b = 0; b < 4; ++b)
+            prePeak = juce::jmax(prePeak, renderBlock(emptyMidi));
+        check(prePeak > 1e-4f,
+              "Persistent strips (audio): pinned synth strip renders audible note before song switch");
+
+        // Trigger a full song switch (arms songSwitchPanic + 2s postLoadFade)
+        auto* switchRig = new juce::DynamicObject();
+        switchRig->setProperty("channels", juce::Array<juce::var>());
+        eng.applyRig(juce::var(switchRig));
+
+        // Immediately render inside the 1.5s hard-mute window with NO new Note-On
+        float duringSwitchPeak = 0.0f;
+        for (int b = 0; b < 4; ++b)
+            duringSwitchPeak = juce::jmax(duringSwitchPeak, renderBlock(emptyMidi));
+        check(duringSwitchPeak > 1e-4f && s0->getName() == "Core Piano" &&
+                  s0->isChainSlotSynth(0) && s0->getPatchRemain().isNoteTracked(60),
+              "Persistent strips (audio): pinned note rings uninterrupted through applyRig panic & post-load mute");
+
+        // Manual emergency Panic must STILL kill held notes on pinned strips
+        eng.triggerPanic();
+        float postManualPanicPeak = 0.0f;
+        for (int b = 0; b < 40; ++b)
+            postManualPanicPeak = renderBlock(emptyMidi);
+        check(!s0->getPatchRemain().isNoteTracked(60) && postManualPanicPeak < duringSwitchPeak * 0.25f,
+              "Persistent strips (audio): manual triggerPanic() still kills held notes on pinned strip");
+
+        // clearAllRacks() preserves pinned slots; clearAllRacks(true) clears them
+        eng.clearAllRacks();
+        check(s0->isChainSlotSynth(0),
+              "Persistent strips: clearAllRacks() preserves pinned slot chain");
+        eng.clearAllRacks(true);
+        check(!s0->isChainSlotSynth(0),
+              "Persistent strips: clearAllRacks(true) force-clears pinned slot chain");
+    }
+
+    // ---- Bidirectional CC feedback for mapped parameters (Discussion #20) ---
+    {
+        check(RackSlot::ccValueFromParamValue(0.0f, 0.0f, 1.0f, false, false) == 0 &&
+                  RackSlot::ccValueFromParamValue(1.0f, 0.0f, 1.0f, false, false) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.5f, 0.0f, 1.0f, false, false) == 64,
+              "CC feedback: linear 0..1 param scales to 0/64/127");
+        check(RackSlot::ccValueFromParamValue(0.2f, 0.2f, 0.8f, false, false) == 0 &&
+                  RackSlot::ccValueFromParamValue(0.5f, 0.2f, 0.8f, false, false) == 64 &&
+                  RackSlot::ccValueFromParamValue(0.8f, 0.2f, 0.8f, false, false) == 127,
+              "CC feedback: sub-range [0.2, 0.8] inverse-scales cleanly");
+        check(RackSlot::ccValueFromParamValue(0.25f, 0.0f, 1.0f, true, false) == 95 &&
+                  RackSlot::ccValueFromParamValue(1.0f, 0.0f, 1.0f, true, false) == 0,
+              "CC feedback: inverted mapping flips outgoing CC value");
+        check(RackSlot::ccValueFromParamValue(0.9f, 0.0f, 1.0f, false, true) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.1f, 0.0f, 1.0f, false, true) == 0 &&
+                  RackSlot::ccValueFromParamValue(0.9f, 0.0f, 1.0f, true, true) == 0,
+              "CC feedback: toggle mode emits 0/127 respecting invert");
+        check(RackSlot::ccValueFromParamValue(0.5f, 0.5f, 0.5f, false, false) == 127 &&
+                  RackSlot::ccValueFromParamValue(0.4f, 0.5f, 0.5f, false, false) == 0,
+              "CC feedback: degenerate min==max range avoids divide-by-zero");
+
+        auto fbSlot = std::make_unique<RackSlot>("Feedback Test");
+        fbSlot->setChainSlotEp(0, true);
+        fbSlot->applyBuiltinParameter(0, 1, 0.75f); // HotelBar EP Tone
+        float readBack = 0.0f;
+        check(fbSlot->tryReadBuiltinParameter(0, 1, readBack) &&
+                  std::abs(readBack - 0.75f) < 1.0e-3f,
+              "CC feedback: tryReadBuiltinParameter matches applyBuiltinParameter (EP Tone)");
+
+        fbSlot->mapCCToParameter(74, 0, "", 1, 0.0f, 1.0f, false, false);
+        std::vector<std::pair<int, int>> out;
+        fbSlot->collectMappedFeedbackCCs(out);
+        check(out.size() == 1 && out[0].first == 74 && out[0].second == 95,
+              "CC feedback: collectMappedFeedbackCCs emits CC 74=95 for EP Tone 0.75");
+
+        fbSlot->setCCInvert(74, true);
+        out.clear();
+        fbSlot->collectMappedFeedbackCCs(out);
+        check(out.size() == 1 && out[0].first == 74 && out[0].second == 32,
+              "CC feedback: inverted mapped parameter emits CC 74=32");
+    }
 }
 
 // Runs one real catalog transfer end to end (HTTP, SHA-256 gate, install).

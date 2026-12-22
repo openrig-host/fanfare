@@ -1,0 +1,24 @@
+								<div class="container">
+									<h3>20. 設定、テーマ、バージョン履歴 &amp; ストレステスト</h3>
+									<p><strong><code>ツール &rarr; 設定...</code></strong> を開きます (メニューバーの <code>表示</code> / <code>リグ</code> からでもOK、左レール最下部の <strong>ギアアイコン</strong>をクリックでもOK)。ここで Fanfare を好みに設定します:</p>
+									<ul>
+										<li><strong><code>UI スケール</code>、<code>文字サイズ</code> &amp; <code>文字色</code>:</strong> 大型 32&Prime;/4K ディスプレイと、ステージのハイコントラスト照明向けに設計されました。UI 全体を <code>100%</code>〜<code>150%</code> に拡大縮小、<strong>文字サイズ</strong> (<code>Normal</code> / <code>+12%</code> / <code>+22%</code>) で視認性アップ、ハイコントラストの<strong>文字色</strong>プリセット、または <code>...</code> のカラーピッカーで任意のカスタムカラーを選べます。</li>
+										<li><strong><code>テーマ</code> (<code>表示 &rarr; テーマ</code>):</strong> ステージ調整済みの7パレットへ即座に切替。フラットな Studio ワークスペースが5種 - <strong><code>Studio</code> (デフォルト)</strong> (落ち着いたチャコール + 温かいアンバー)、<strong><code>Studio Scarlett</code></strong> (シンセエディター風のオブシディアン + クリムゾンレッド)、<strong><code>Studio Sapphire</code></strong> (ミッドナイトスレート + アイスブルー)、<strong><code>Studio Jade</code></strong> (ダークフォレストグラファイト + ホスファーミント)、<strong><code>Studio Daylight</code></strong> (フラットな明るいペーパー調) - さらに クラシックなハードウェア風 <strong><code>Front Panel Dark</code></strong> と、屋外直射日光用の <strong><code>Front Panel Bright</code></strong>。</li>
+										<li><strong><code>VERSION HISTORY</code> (ライブラリ内のソング、セット、ストリップを右クリック):</strong> 保存のたびに、Fanfare は <code>%APPDATA%\Fanfare\history\</code> にタイムスタンプ付きスナップショットを循環保存 (<code>.bak</code> バックアップも併設)。ライブラリサイドバーで項目を右クリックして <strong><code>バージョン履歴...</code></strong> を選べば、タイムスタンプとサイズを確認し、過去バージョンをワンクリックで復元できます。</li>
+										<li><strong><code>AUDIO SETTINGS</code>:</strong> ASIO ドライバー、使用中の入出力チャンネル、サンプルレートの選択 (44.1 / 48 kHz) とバッファーサイズ設定、さらに MIDI 入力デバイスの有効/無効まで。</li>
+										<li><strong><code>エンジンと CPU チューニング</code>:</strong> ハイブリッド CPU アフィニティとハードウェア割り込みシールドの設定画面を開きます (第21章参照)。</li>
+										<li><strong><code>プラグインマネージャー</code> (<code>リグ &rarr; プラグインマネージャー...</code>):</strong> カスタムの VST3 &amp; LV2 スキャンフォルダーの追加/削除、検出済みプラグインの有効化/無効化で、使いたくないプラグインをピッカーから非表示に。フィルタは <code>すべて / 有効 / 無効</code>、背景で <code>今すぐ再スキャン</code> の実行も可能。</li>
+										<li><strong><code>プラグインをスキャン</code>:</strong> デフォルトとカスタムの VST3 / LV2 (macOS では AU) ディレクトリを走査して、新規インストール済みプラグインを検出します。</li>
+										<li><strong><code>バスルーティング</code>:</strong> オーディオインターフェースのどの物理ステレオ出力を <strong>FOH マスターバス</strong> (出力 <code>1+2</code>、<code>3+4</code>、<code>5+6</code>、<code>7+8</code>) に、どれを <strong>IEM マスターバス</strong>に載せるかを選択し、グローバルデフォルトの MIDI チャンネル (<code>オムニ</code> または <code>Ch 1..16</code>) も設定します。</li>
+										<li><strong><code>IEM CLICK TRACK</code> (トップバーの <code>クリック</code> ボタン、v1.89 で更新):</strong> ロックフリー・ゼロアロケーションの合成メトロノームと1小節/2小節のカウントイン。ミックスは厳密に <strong>IEM バス</strong> のみ (FOH には絶対に送りません)。BPM (30&ndash;260)、拍数、レベル、モード (<code>連続</code>、<code>Count-In 1 Bar</code>、<code>Count-In 2 Bars</code>) を調整可能。v1.89 以降、クリックのテンポと拍子はソング単位で保存され、メイン画面にも表示されます。</li>
+										<li><strong><code>起動時に前回のソングを再度開く</code>:</strong> 設定画面でのトグル (デフォルトはオン)。Fanfare 起動時に前回のソングを自動読込するか、空のリグで起動するかを決定します。</li>
+										<li><strong><code>MASTER OUTPUT BRICKWALL LIMITER &amp; NaN GUARD</code>:</strong> FOH (<code>-0.3 dBFS</code>) と IEM (<code>-0.5 dBFS</code>) の両バスに、ゼロレイテンシーのステレオ連動セーフティリミッターを搭載。64サンプルの NaN/Inf ミュートホールドで、暴走プラグインから耳と PA スピーカーを守ります。</li>
+										<li><strong><code>SCENE PATCH REMAIN &amp; SHARED SUSTAIN</code>:</strong> ミュートやトランスポーズを含むシーンを呼び出しても、押弦中のノートとサステインテールは自然に鳴り終わるまで残り、ブツ切りされません。ストリップ単位の <strong>Shared Sustain (CC64)</strong> を使えば、複数のキーボード構成でも1本のサステインペダルで全ストリップのノートをホールドできます。</li>
+										<li><strong><code>BACKUP KEYBOARD REMAP</code> (<code>リグ &rarr; Backup Keyboard Map...</code>、v1.73):</strong> ソング、スプリット、CC 学習が MIDI を目にするより前段で適用される、グローバルな MIDI 入力リマップ。ステージで借り物のキーボードや予備キーボードを繋いだら、MIDI チャンネル強制、グローバル半音トランスポーズ (&plusmn;24)、サステインペダルの極性反転、単一 CC のリマップ (例: CC&nbsp;4 &rarr; CC&nbsp;11) を、保存済み <code>.json</code> を1つも編集せずに実行できます。</li>
+										<li><strong><code>オーディオリセット</code> (下部ステータスバー &amp; 設定、v1.73):</strong> ASIO/WASAPI ドライバーをクリーンに閉じて (USB エンドポイントのセトルに 80&nbsp;ms) 開き直し、ケーブルを抜き差しすることなく約1秒で USB MIDI ポートも更新します。</li>
+										<li><strong><code>QUADRA &amp; SOUND LIBRARY</code>:</strong> カスタムの SF2/SFZ サウンドライブラリフォルダーの設定、厳選2パックスターターバンドルの背景ダウンロード (ライブ進捗バー付き)、ローカル SoundFont バンクの Quadra 向けインポート。</li>
+										<li><strong><code>ストレステストを実行</code>:</strong> シーン切替の連発とヘビーな擬似 DSP ロードでリグを拷問テストし、土曜夜のギターソロ中に発見する前に、自宅でバッファーサイズを検証できるようにします。</li>
+																			<li><strong><code>言語 / 22 対応言語</code>（上部バーと初回起動時）:</strong> 英語に加えて <strong>22 の UI 言語</strong> を収録し、再起動なしで即座にライブ切替できます。UI 用語と揃えた <strong>22 言語の HTML マニュアル</strong>（<code>manual-&lt;lang&gt;.html</code>）も付属します。</li>
+										<li><strong><code>STAGE GENIE</code>（<code>Help &rarr; Stage Genie...</code>）:</strong> ステージサバイバルマニュアルに基づいた質問応答アシスタント。全 22 言語に対応し、選択中の言語のローカルマニュアルへ自動でリンクします（Web 版は <code>help.html</code>）。</li>
+									</ul>
+								</div>

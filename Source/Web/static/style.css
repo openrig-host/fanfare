@@ -1797,3 +1797,15 @@ body.chart-fullscreen .notepad-body {
   .vertical-meters-sidebar { width: 64px; flex-basis: 64px; }
   .telemetry-pills .wake-lock-pill { display: none; }
 }
+
+/* ==========================================================================
+   Tall-script locales (Devanagari, Gurmukhi, Thai, Vietnamese) need extra
+   line-height so ascenders and diacritics are not clipped in compact HUD
+   rows. app.js sets <html lang="..."> from GET /api/i18n.
+   ========================================================================== */
+html[lang="hi"] body,
+html[lang="pa"] body,
+html[lang="th"] body,
+html[lang="vi"] body {
+  line-height: 1.55;
+}

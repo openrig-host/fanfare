@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../I18n.h"
 #include <map>
 #include <utility>
 #include <vector>
@@ -25,20 +26,20 @@ public:
       offset += 12;
     }
 
-    octDownBtn.setButtonText("OCT -");
-    octDownBtn.setTooltip("Shift keyboard down an octave (Left Arrow)");
+    octDownBtn.setButtonText(TR_ID("button:4136aeab", "OCT -"));
+    octDownBtn.setTooltip(TR_ID("tooltip:06def09a", "Shift keyboard down an octave (Left Arrow)"));
     octDownBtn.onClick = [this] { shiftOctave(-12); };
     addAndMakeVisible(octDownBtn);
 
-    octUpBtn.setButtonText("OCT +");
-    octUpBtn.setTooltip("Shift keyboard up an octave (Right Arrow)");
+    octUpBtn.setButtonText(TR_ID("button:c7c1e6d5", "OCT +"));
+    octUpBtn.setTooltip(TR_ID("tooltip:dc7db748", "Shift keyboard up an octave (Right Arrow)"));
     octUpBtn.onClick = [this] { shiftOctave(12); };
     addAndMakeVisible(octUpBtn);
 
     panicBtn.setButtonText("ALL OFF");
     panicBtn.setColour(juce::TextButton::buttonColourId,
                        ThemeManager::get(Theme::Role::danger).darker(0.35f));
-    panicBtn.setTooltip("Silence all active synth voices");
+    panicBtn.setTooltip(TR_ID("tooltip:14a37b73", "Silence all active synth voices"));
     panicBtn.onClick = [this] {
       releaseAll();
       proc.setUiModWheel(0.0f);

@@ -1,0 +1,74 @@
+{
+  "[[IMG_1]]": {
+    "attrs_no_alt": "src=\"fanfare_v1_82_console.jpg\"",
+    "en_alt": "Fanfare Studio Live Console"
+  },
+  "[[IMG_2]]": {
+    "attrs_no_alt": "src=\"plugin_manager_v1_82.png\"",
+    "en_alt": "Fanfare Plugin Manager - custom VST3 and LV2 scan folders, search, and enable/disable toggles"
+  },
+  "[[IMG_3]]": {
+    "attrs_no_alt": "src=\"fanfare_v1_82_console.jpg\"",
+    "en_alt": "Fanfare Main Console with readable narrow strips, E buttons, VU meters, and FOH WAV Recorder"
+  },
+  "[[IMG_4]]": {
+    "attrs_no_alt": "src=\"vu_meters_detail.png\"",
+    "en_alt": "Dual FOH and IEM faders and VU meters"
+  },
+  "[[IMG_5]]": {
+    "attrs_no_alt": "src=\"channel_strip_dsp.png\"",
+    "en_alt": "Channel strip DSP panel"
+  },
+  "[[IMG_6]]": {
+    "attrs_no_alt": "src=\"note_range_learn.png\"",
+    "en_alt": "Note range learn piano editor"
+  },
+  "[[IMG_7]]": {
+    "attrs_no_alt": "src=\"cc_assignment_manager.png\"",
+    "en_alt": "CC Assignment Manager"
+  },
+  "[[IMG_8]]": {
+    "attrs_no_alt": "src=\"vst_pass_all_cc.jpg\"",
+    "en_alt": "VST Window Pass All CC Bar with HALion 7 Learn CC"
+  },
+  "[[IMG_9]]": {
+    "attrs_no_alt": "src=\"midi_effects_panel.png\"",
+    "en_alt": "MIDI Effects panel"
+  },
+  "[[IMG_10]]": {
+    "attrs_no_alt": "src=\"sampler_splice_editor.png\"",
+    "en_alt": "8-Pad Sampler and Waveform Splice Editor"
+  },
+  "[[IMG_11]]": {
+    "attrs_no_alt": "src=\"bleep_216_synth.jpg\"",
+    "en_alt": "Hairspray (BLEEP-216) 16-voice polyphonic analog and wavetable synthesizer with 96 presets"
+  },
+  "[[IMG_12]]": {
+    "attrs_no_alt": "src=\"coplandx_fm_synth.jpg\"",
+    "en_alt": "Poloshirt FM (CoplanDX) 32-voice FM synthesizer with 5 hardware modes, 558 vintage presets, and algorithm routing"
+  },
+  "[[IMG_13]]": {
+    "attrs_no_alt": "src=\"hotelbar_ep.jpg\"",
+    "en_alt": "HotelBar Electric Piano - Room 73 Rhodes & Room 200A Wurlitzer"
+  },
+  "[[IMG_14]]": {
+    "attrs_no_alt": "src=\"break_music_player.png\"",
+    "en_alt": "Break Music Dual-Deck DJ Player"
+  },
+  "[[IMG_15]]": {
+    "attrs_no_alt": "src=\"snapshots_rail.png\"",
+    "en_alt": "Far-right Snapshots Rail beside Master FOH/IEM meters, IEM Click Track, and Panic"
+  },
+  "[[IMG_16]]": {
+    "attrs_no_alt": "src=\"tablet_stage_hud.png\"",
+    "en_alt": "Fanfare Tablet Stage HUD running over Stage Wi-Fi SoftAP"
+  },
+  "[[IMG_17]]": {
+    "attrs_no_alt": "src=\"tablet_touch_mixer.png\"",
+    "en_alt": "Fanfare mobile Touch Mixer with dual FOH and IEM faders"
+  },
+  "[[IMG_18]]": {
+    "attrs_no_alt": "src=\"active_vst_windows.png\"",
+    "en_alt": "Active VST3 plugins and performance monitoring"
+  }
+}

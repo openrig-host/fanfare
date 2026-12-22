@@ -1,0 +1,13 @@
+{
+  "chunk": "28-engine-tuning.html",
+  "id": "engine-tuning",
+  "lang": "tr",
+  "source_sha256": "0698b5a91daca58c4b6d8e20b66ce63b7c6174f47f90946e42b4ae87827254d1",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:40:51Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

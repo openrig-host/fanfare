@@ -1,0 +1,13 @@
+{
+  "chunk": "23-setlists.html",
+  "id": "setlists",
+  "lang": "ja",
+  "source_sha256": "a02d85e91ddfbdfe4ed53816c712139064d3660bed340afe5d25e7eb1f65bae8",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:47:02Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

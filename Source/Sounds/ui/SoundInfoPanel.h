@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../I18n.h"
 #include <functional>
 #include "../../BoutiqueLookAndFeel.h"
 #include "../../ButtonRoles.h"
@@ -12,7 +13,7 @@ namespace Fanfare::Sounds::Ui {
 class SoundInfoPanel : public juce::Component {
 public:
   SoundInfoPanel() {
-    editBtn.setButtonText("EDIT SOUND");
+    editBtn.setButtonText(TR_ID("button:4a5d75c1", "EDIT SOUND"));
     setButtonRole(editBtn, ButtonRole::Primary);
     editBtn.setEnabled(false);
     editBtn.onClick = [this] {
@@ -21,7 +22,7 @@ public:
     };
     addAndMakeVisible(editBtn);
 
-    downloadBtn.setButtonText("Open Sound Library...");
+    downloadBtn.setButtonText(TR_ID("button:6d7f64ce", "Open Sound Library..."));
     setButtonRole(downloadBtn, ButtonRole::Foh);
     downloadBtn.setVisible(false);
     downloadBtn.onClick = [this] {
@@ -44,7 +45,7 @@ public:
     hasEntry = (entry != nullptr);
     if (entry != nullptr) {
       selectedEntry = *entry;
-      editBtn.setButtonText("EDIT IN " + juce::String(engineShortBadge(entry->engine)));
+      editBtn.setButtonText(TR_ID("button:6a910614", "EDIT IN ") + juce::String(engineShortBadge(entry->engine)));
       downloadBtn.setVisible(entry->needsDownload);
     } else {
       editBtn.setButtonText("EDIT SOUND");
@@ -113,7 +114,7 @@ public:
     if (!hasEntry) {
       g.setColour(t.textDim);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
-      g.drawFittedText("Pick any sound on the left to load and audition it immediately.",
+      g.drawFittedText(TR_ID("snd:pick_hint", "Pick any sound on the left to load and audition it immediately."),
                        area.removeFromTop(64), juce::Justification::topLeft, 3);
     } else {
       g.setColour(t.text);
@@ -148,7 +149,7 @@ public:
       area.removeFromTop(8);
       g.setColour(t.textFaint);
       g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
-      g.drawText("Engine: " + juce::String(engineLabel(selectedEntry.engine)),
+      g.drawText(TR_ID("drawtext:c2820e6c", "Engine: ") + juce::String(engineLabel(selectedEntry.engine)),
                  area.removeFromTop(18), juce::Justification::centredLeft, true);
     }
 

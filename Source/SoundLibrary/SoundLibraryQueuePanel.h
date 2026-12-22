@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "SoundLibrary/SoundLibraryDownloader.h"
 #include "SoundLibrary/SoundLibraryStore.h"
@@ -174,11 +175,11 @@ private:
                 auto box = getLocalBounds().reduced(24, 36);
                 g.setColour(dim);
                 g.setFont(BoutiqueLookAndFeel::uiFont(15.0f, true));
-                g.drawText("No active or recent downloads", box.removeFromTop(24),
+                g.drawText(TR_ID("drawtext:e54c5441", "No active or recent downloads"), box.removeFromTop(24),
                            juce::Justification::centred, false);
                 g.setColour(faint);
                 g.setFont(BoutiqueLookAndFeel::uiFont(12.0f));
-                g.drawText("Open Get More Sounds to queue SoundFont banks for offline use.",
+                g.drawText(TR_ID("drawtext:1e4c2c7b", "Open Get More Sounds to queue SoundFont banks for offline use."),
                            box.removeFromTop(20), juce::Justification::centred, false);
                 return;
             }

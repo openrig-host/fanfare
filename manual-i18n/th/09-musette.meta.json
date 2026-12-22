@@ -1,0 +1,13 @@
+{
+  "chunk": "09-musette.html",
+  "id": "musette",
+  "lang": "th",
+  "source_sha256": "a28231ef37f674a73b789eac649d692bc9fcfd29a78c57a53eace636b8b5d144",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:05:30Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

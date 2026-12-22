@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. USB Hotplug na Stage-Proof &amp; Auto-Recovery</h3>
+								<p>Sa karamihan ng Windows DAWs, kapag nawalan ng connection nang kalahating segundo ang USB MIDI controller mo o USB ASIO audio interface, ang gantimpala sa iyo ay isang frozen screen, isang patay na MIDI port na ayaw mag-reconnect hanggang mag-restart ka ng app, o isang nakakatakot na pagsabog ng full-scale white noise.</p>
+									<p>Ang Fanfare ay walang tigil na nagbabantay sa mga USB MIDI port mo at sa ASIO/WASAPI audio stream mo:</p>
+									<ul>
+										<li><strong>Automatic na USB MIDI Re-Binding:</strong> Bawat segundo, sinusuri ng Fanfare kung may bagong nakakonekta o bagong nag-power-cycle na USB MIDI keyboard. Kapag nawala ang keyboard, nagpapadala agad ang Fanfare ng automatic na <code>PANIC</code> para maiwasan ang mga baradong nota; sa sandaling naisaksak mo ulit ito, isinasara ng Fanfare ang lumang Windows handle at binubuksan agad ang port nang live.</li>
+										<li><strong>Automatic na ASIO Audio Recovery:</strong> Kapag nawala ang audio interface mo o nag-stall ang hardware callbacks nito nang lampas 1.5 segundo, pumapasok ang Fanfare sa recovery mode (may nakasabit na <code>LAT: RECONNECT...</code> sa top bar) at muling isinasagawa nang awtomatiko ang eksaktong ASIO driver mo, sample rate, buffer size, at channel routing sa sandaling maayos na muli ang USB bus.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+										<strong>Ang Bass Player Incident:</strong> Kapag aksidenteng ginuyod ng bass player mo ang USB cable mo palabas ng computer sa gitna ng kanta, huwag galawin ang mouse. Huwag i-restart ang Fanfare. Huwag na ring buksan ang Audio Settings. Isaksak lang ulit ang USB cable, bilang hanggang tatlo, bumalik sa pagtugtog, tapos ngiti sa bass player mo. Marahil na nga ito ang pinakamahalagang update sa buong kasaysayan ng Fanfare.
+									</blockquote>
+								</div>

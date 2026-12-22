@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <array>
 #include <atomic>
 
@@ -307,7 +308,7 @@ public:
         hintLabel.setFont(BoutiqueLookAndFeel::uiFont(12.5f));
 
         addAndMakeVisible(templateLabel);
-        templateLabel.setText("Pick your manufacturer, then your keyboard:",
+        templateLabel.setText(TR_ID("label:f476d44a", "Pick your manufacturer, then your keyboard:"),
                               juce::dontSendNotification);
         templateLabel.setColour(juce::Label::textColourId,
                                 ThemeManager::get(Theme::Role::textDim));
@@ -354,7 +355,7 @@ public:
         }
 
         addAndMakeVisible(suggestBtn);
-        suggestBtn.setButtonText("Request...");
+        suggestBtn.setButtonText(TR_ID("button:3ca9cdf0", "Request..."));
         Fanfare::setButtonRole(suggestBtn, Fanfare::ButtonRole::Subtle);
         suggestBtn.setTooltip(
             "Keyboard not in the list? Tell the developer (sends maker/model "
@@ -362,7 +363,7 @@ public:
         suggestBtn.onClick = [this] { showSuggestDialog(); };
 
         addAndMakeVisible(saveTemplateBtn);
-        saveTemplateBtn.setButtonText("Save as template...");
+        saveTemplateBtn.setButtonText(TR_ID("button:ac98ae4d", "Save as template..."));
         Fanfare::setButtonRole(saveTemplateBtn, Fanfare::ButtonRole::Standard);
         saveTemplateBtn.setTooltip(
             "Save your learned controls as a reusable template in the "
@@ -374,7 +375,7 @@ public:
         list.setRowHeight(30);
         list.setColour(juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
 
-        addBtn.setButtonText("+ Add control");
+        addBtn.setButtonText(TR_ID("button:fa7bc22b", "+ Add control"));
         setButtonRole(addBtn, ButtonRole::Subtle);
         addBtn.onClick = [this] {
             working.push_back({"Control " + juce::String((int)working.size() + 1), -1});
@@ -383,7 +384,7 @@ public:
         };
         addAndMakeVisible(addBtn);
 
-        saveBtn.setButtonText("Save");
+        saveBtn.setButtonText(TR_ID("button:ab16927f", "Save"));
         setButtonRole(saveBtn, ButtonRole::Primary);
         saveBtn.setToggleState(true, juce::dontSendNotification);
         saveBtn.onClick = [this] {
@@ -406,7 +407,7 @@ public:
         };
         addAndMakeVisible(saveBtn);
 
-        cancelBtn.setButtonText("Cancel");
+        cancelBtn.setButtonText(TR_ID("button:a05c7705", "Cancel"));
         setButtonRole(cancelBtn, ButtonRole::Subtle);
         cancelBtn.onClick = [this] { close(); };
         addAndMakeVisible(cancelBtn);
@@ -418,7 +419,7 @@ public:
 
     void paint(juce::Graphics& g) override {
         ModalFrame::paintOverlayScrimAndPanel(g, getLocalBounds(), panelBounds(),
-                                              "Controller profile", 44);
+                                              TR("Controller profile"), 44);
     }
 
     void resized() override {
@@ -486,7 +487,7 @@ private:
             addAndMakeVisible(learnBtn);
             addAndMakeVisible(removeBtn);
             setButtonRole(removeBtn, ButtonRole::Subtle);
-            removeBtn.setTooltip("Remove this control");
+            removeBtn.setTooltip(TR_ID("tooltip:85bfc668", "Remove this control"));
             nameEd.onTextChange = [this] {
                 if (valid()) owner.working[(size_t)index].name = nameEd.getText();
             };
@@ -507,7 +508,7 @@ private:
             ccEd.setText(c.cc >= 0 ? juce::String(c.cc) : juce::String(), juce::dontSendNotification);
             const bool armed = owner.learningIndex == index;
             learnBtn.setToggleState(armed, juce::dontSendNotification);
-            learnBtn.setButtonText(armed ? "Move it..." : "Learn");
+            learnBtn.setButtonText(armed ? "Move it..." : TR_ID("chrome:learn", "Learn"));
         }
         void resized() override {
             auto b = getLocalBounds().reduced(2, 3);

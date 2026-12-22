@@ -75,7 +75,28 @@ with real shaping tools.
     Doo-B Organ, HotelBar EP, Poloshirt FM, and Hairspray, and rename the
     backing-track player to **Mixtape** (keeping the `MP3` strip button).
 
-## 3. Done: per-strip solo (v1.85)
+## 3. Next up: Master MIDI Clock & Tempo Sync (separate core branch)
+
+**The idea:** make Fanfare the rock-solid tempo authority on stage — driving external delay pedals, loopers, drum machines, and internal synths/FX from one jitter-free master clock, controlled cleanly from the top-bar click console.
+
+- **Planned (Phase 1 — Master Clock Engine, separate PR touching core):**
+  - Replace bursty `sendBlockOfMessagesNow` dispatch with JUCE's background high-priority MIDI scheduler (`startBackgroundThread` + `sendBlockOfMessages`) with automatic audio-output latency lead + user ms offset so external gear (Strymon, Boss, loopers) locks cleanly to the perceived downbeat.
+  - Full transport (`Start 0xFA`, `Stop 0xFC`, `Continue 0xFB`) decoupled from the audible IEM click, plus Stop Hygiene (`All Notes Off` on clock-enabled ports on Stop, Panic, and Song Change).
+  - Per-port MIDI Out clock filtering (send clock to pedals/loopers while blocking controller keyboards), persisted in `AppSettings`.
+  - Median-filtered 6-tap Tap Tempo with outlier rejection, auto-reset, hold-to-reset, and MIDI footswitch Learn, in an extracted `ClickClockPopover.h` + `MasterClockEngine.h` with `click-and-clock.md` contract & CTest coverage.
+- **Planned (Phase 2 — Internal Synth, Delay & Arp Tempo Sync):**
+  - Sync Hairspray LFO/Delay, Quadra Delay/Mod, Channel Strip Delay, and MIDI Arpeggiator to the Master Clock with musical note divisions (`1/1`..`1/16T`, `1/8D`, etc.), defaulting to `Free` for 100% preset compatibility.
+- **Planned (Phase 3 — Optional):** per-song 2-section tempo maps (e.g. Verse/Chorus or Half-Time bridge) and MTC quarter-frame output.
+
+## 4. Next up: Stage Setup / Stage Manager Promotion & Overhaul
+
+**The idea:** Stage Setups (`StageSetupModal`) is one of Fanfare's strongest live-rig features (logical hardware roles, keyboard conditioning, sustain/transpose remapping across venues), but it is currently buried in a menu and underused.
+
+- **Planned:**
+  - Promote Stage Manager to a **first-class icon button on the left tool rail** so players see and reach it immediately alongside Songs, Setlists, Queue, and Settings.
+  - Deepen its live-rig functionality (faster hardware-role switching between home studio, rehearsal, and gig rigs, clearer active-setup indicator on the console, and tighter integration with song/strip routing).
+
+## 5. Done: per-strip solo (v1.85)
 
 Shipped in v1.85 (`ebf4bfa`). An `S` beside `MUTE` on every strip. Only bus
 sums are gated, so release is instant. Group rules follow the audible path.

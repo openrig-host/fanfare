@@ -1,0 +1,13 @@
+{
+  "chunk": "30-rig-doctor.html",
+  "id": "rig-doctor",
+  "lang": "pl",
+  "source_sha256": "601ac2ed20ea6f7be32f4df7142f421402c35c3f948881021d6280e3bda94580",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-21T15:47:43Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

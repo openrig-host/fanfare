@@ -92,6 +92,8 @@ public:
         if (auto *chans = rig.getProperty("channels", juce::var()).getArray()) {
             int n = std::min((int)chans->size(), engine.getNumSlots());
             for (int i = 0; i < n; ++i) {
+                if (engine.isSlotPersistent(i))
+                    continue;
                 auto cv = chans->getReference(i);
                 if (auto *chain = cv.getProperty("chain", juce::var()).getArray()) {
                     for (int p = 0; p < (int)chain->size() && p < 3; ++p) {

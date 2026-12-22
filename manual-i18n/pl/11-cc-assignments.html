@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. Przypisania CC i odwrotne drawbary B3</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Kliknij przycisk <code>CC</code> na dowolnym pasku (albo przytrzymaj długo jego kontrolki FOH/IEM/Mute), aby otworzyć <strong>Menedżer przypisań CC</strong>. Domyślnie Fanfare celowo odfiltrowuje nieprzypisane MIDI CC (z wyjątkiem <strong>CC 1 Mod Wheel</strong> i <strong>CC 64 Sustain</strong>), żeby przypadkowe muśnięcie gałki kontrolera nie rozstroiło syntezatora w połowie solówki. Przepuszczane są tylko CC 1, CC 64 oraz CC, które zmapujesz lub przepuścisz.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Funkcja</th>
+													<th>Jak działa</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Profil kontrolera (<code>Profil</code> / <code>Edytuj...</code> albo <code>Zestaw &rarr; Profil kontrolera...</code>)</strong></td>
+													<td>Zdefiniuj CC gałek, suwaków i przycisków fizycznej klawiatury <em>raz</em> (zapisane globalnie w <code>%APPDATA%\Fanfare\controller_profile.json</code>, wstępnie wypełnione domyślnymi ustawieniami Yamaha CK88). Kliknij <code>Edytuj...</code>, aby dostosować mapę sprzętu, albo kliknij <code>Profil</code> w oknie CC dowolnego paska, aby jednym kliknięciem wprowadzić standardowe CC passthrough kontrolera.</td>
+												</tr>
+												<tr>
+													<td><strong>CC suwaka i wyciszenia paska</strong></td>
+													<td>Powiąż sprzętowe suwaki lub przyciski bezpośrednio z <code>FOH CC</code>, <code>IEM CC</code> albo przełącznikiem <code>Wycisz</code> tego paska, a także nadpisz jego <code>MIDI Ch</code> (<code>Globalnie</code>, <code>Omni</code>, <code>Brak (tylko routing)</code> lub <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Pasek <code>&gt; CC</code> okna VST i <code>WSZYSTKIE CC</code></strong></td>
+													<td>Każde okno hostowanej wtyczki VST3/AU ma u góry smukły, rozwijany pasek <code>&gt; CC</code> (startuje zwinięty do 16 px). Rozwiń go, aby przełączyć <strong><code>WSZYSTKIE CC</code></strong>, dzięki czemu wtyczka może tymczasowo otrzymywać wszystkie przychodzące CC (0&ndash;127) do własnego wewnętrznego MIDI Learn, albo kliknij <strong><code>Mapa CC</code></strong>, aby przejść prosto do okna przypisań CC tego paska. <code>WSZYSTKIE CC</code> automatycznie wyłącza się ponownie i przywraca filtr CC po zamknięciu okna wtyczki.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong>Nauka <code>SZYBKA</code></strong></td>
+													<td>Najszybszy sposób mapowania czegokolwiek w locie: kliknij <code>SZYBKA</code>, porusz gałką w oknie wtyczki VST, a potem suwakiem na klawiaturze MIDI (w dowolnej kolejności). Fanfare powiąże je automatycznie.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (odwrócenie kierunku)</strong></td>
+													<td>Odwraca polaryzację CC, więc pociągnięcie fizycznego suwaka <em>w dół do siebie</em> zwiększa parametr z <code>Min</code> do <code>Max</code>, a popchnięcie go <em>w górę od siebie</em> zmniejsza go.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (zatrzaskowy tryb przełączania)</strong></td>
+													<td>Zamienia chwilowy footswitch lub pad perkusyjny w przełącznik z zatrzaskiem: naciśnij raz, aby przełączyć parametr na <code>Max</code>, i ponownie, aby przywrócić <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> i <code>Profil</code></strong></td>
+													<td>Pozwala przepuścić CC bezpośrednio do wtyczki (i opcjonalnie przemapować jego numer). Kliknięcie <code>Profil</code> jednym kliknięciem stosuje wszystkie CC passthrough zdefiniowane w globalnym Profilu kontrolera (takie jak koło modulacji, ekspresja, sustain, sostenuto i miękki pedał).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Przypisuje jeden przycisk CC do naprzemiennego wybierania, która z dwóch wczytanych wtyczek na pasku otrzymuje nuty MIDI, pozostawiając obie rozgrzane, aby trzymane nuty wybrzmiewały naturalnie bez odcinania.</td>
+												</tr>
+												<tr>
+													<td><strong>Wejście MIDI dla paska i <code>Przyjmij sustain (CC64) z dowolnej klawiatury</code></strong></td>
+													<td>Otwórz szufladę <strong>Ustawienia kanału</strong> paska (<code>...</code> &rarr; <code>Ustawienia kanału</code>), aby wybrać, czy pasek nasłuchuje <code>Wszystkie wej. MIDI</code>, czy tylko konkretnych klawiatur. Domyślnie sustain (CC 64) podąża za przypisaną klawiaturą lub klawiaturami paska, więc granie na pedale fortepianu na dolnej klawiaturze nie rozmaże leadu syntezatora na górnej. Zaznacz <strong><code>Przyjmij sustain (CC64) z dowolnej klawiatury</code></strong> na padzie lub pasku smyczków górnej klawiatury, jeśli podłączasz tylko jeden pedał sustain do dolnej klawiatury i chcesz, aby trzymał nuty także na górnej (nuty pozostają ściśle izolowane dla każdej klawiatury). Gdy wiele pedałów sustain zasila ten sam pasek, Fanfare łączy je operacją OR, więc puszczenie jednego pedału nigdy nie przerywa akordu trzymanego przez inny.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Praktyczny przypadek sceniczny</span><br />
+										<strong>Wyciąganie wszystkich rejestrów (dosłownie):</strong> Po co istnieje przycisk <strong><code>INV</code> (Odwróć)</strong>? Z powodu drawbarów Hammond B3.<br /><br />
+										Na standardowym kontrolerze MIDI popchnięcie suwaka <em>od siebie</em> wysyła <code>127</code> (maksimum), a pociągnięcie go <em>do siebie</em> wysyła <code>0</code> (minimum). W prawdziwych organach Hammond drawbary działają dokładnie odwrotnie: wciśnięcie ich (od siebie) daje <code>0</code> (ciszę), a <strong>wyciągnięcie ich do siebie</strong> sprawia, że organy ryczą na <code>8</code> (pełna głośność). Stąd powiedzenie <em>"wyciągnąć wszystkie rejestry".</em><br /><br />
+										Jeśli zmapujesz 9 suwaków MIDI do wtyczki B3 bez <code>INV</code>, twoja pamięć mięśniowa będzie całą noc działać na opak: będziesz ciągnąć suwaki do siebie na wielki chór gospel, a organy znikną w powietrzu. Kliknij <strong><code>INV</code></strong> na swoich 9 mapowaniach drawbarów, a pociąganie fizycznych suwaków w dół do siebie będzie wyciągać wirtualne drawbary, dokładnie tak, jak Laurens Hammond zamierzał w 1935 roku.<br /><br />
+										<strong>Bonusowy przypadek (nożny przełącznik prędkości Leslie):</strong> Masz chwilowy footswitch lub przycisk kontrolera, który wysyła <code>127</code> tylko wtedy, gdy stopa aktywnie go trzyma? Włącz <strong><code>TOG</code></strong> na mapowaniu Leslie Fast/Slow, aby jedno stuknięcie przełącznika zatrzaskiwało rotor w Fast, a kolejne przywracało Slow.
+									</blockquote>
+								</div>

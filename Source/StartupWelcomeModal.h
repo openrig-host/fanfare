@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "AppSettings.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -181,13 +182,13 @@ public:
         closeBtn.onClick = [this] { dismiss(); };
 
         // Primary action row
-        newSongBtn.setButtonText("New song");
-        openSongBtn.setButtonText("Open song...");
-        buildSongBtn.setButtonText("Build from strips...");
+        newSongBtn.setButtonText(TR_ID("button:a5843c32", "New song"));
+        openSongBtn.setButtonText(TR_ID("button:6fbfb6f6", "Open song..."));
+        buildSongBtn.setButtonText(TR_ID("button:1143bf12", "Build from strips..."));
 #if JUCE_MAC
-        scanPluginsBtn.setButtonText("Scan VST3 / AU plug-ins...");
+        scanPluginsBtn.setButtonText(TR_ID("button:5ef86aeb", "Scan VST3 / AU plug-ins..."));
 #else
-        scanPluginsBtn.setButtonText("Scan plug-ins...");
+        scanPluginsBtn.setButtonText(TR_ID("button:e6db579d", "Scan plug-ins..."));
 #endif
 
         for (auto* b : {&newSongBtn, &openSongBtn, &buildSongBtn}) {
@@ -200,7 +201,7 @@ public:
         scanPluginsBtn.setVisible(numPlugins <= 0);
         addChildComponent(scanPluginsBtn);
 
-        controllerMapsBtn.setButtonText("Keyboard CC maps...");
+        controllerMapsBtn.setButtonText(TR_ID("button:0b18da6f", "Keyboard CC maps..."));
         controllerMapsBtn.setTooltip(
             "Pick from 75+ built-in keyboard & controller CC templates (also configures B3 drawbars)");
         setButtonRole(controllerMapsBtn, ButtonRole::Standard);
@@ -234,12 +235,14 @@ public:
         settingsLink.onClick = [this] { dismiss(actions.onOpenSettings); };
         whatsNewLink.onClick = [this] {
             showingWhatsNew = !showingWhatsNew;
-            whatsNewLink.setText(showingWhatsNew ? "Recent songs" : "What's New");
+            whatsNewLink.setText(showingWhatsNew ? TR("Recent songs") : TR("What's New"));
             recentList.setVisible(!showingWhatsNew && !recentEntries.empty());
             resized();
             repaint();
         };
-        whatsNewLink.setText(showingWhatsNew ? "Recent songs" : "What's New");
+        whatsNewLink.setText(showingWhatsNew ? TR("Recent songs") : TR("What's New"));
+        docsLink.setText(TR("Documentation"));
+        settingsLink.setText(TR("Settings"));
         addAndMakeVisible(docsLink);
         addAndMakeVisible(settingsLink);
         addAndMakeVisible(whatsNewLink);
@@ -282,12 +285,12 @@ public:
                    juce::Justification::centredLeft, false);
 
         const juce::String dot = juce::String::charToString(0x00B7);
-        juce::String sub = "Version " OPENRIG_VERSION_STRING "  " + dot + "  Stage Engine  " + dot + "  ";
+        juce::String sub = TR("Version") + " " OPENRIG_VERSION_STRING "  " + dot + "  " + TR("Stage Engine") + "  " + dot + "  ";
 #if JUCE_MAC
-        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " plug-ins")
+        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " " + TR("plug-ins"))
                                 : juce::String("VST3 / VST2 / CLAP / AU Host");
 #else
-        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " plug-ins")
+        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " " + TR("plug-ins"))
                                 : juce::String("VST3 / VST2 / CLAP / LV2 Host");
 #endif
         g.setColour(t.textDim);
@@ -300,17 +303,18 @@ public:
         g.setColour(t.textDim);
         g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, false));
         if (showingWhatsNew) {
-            g.drawText("What's New in Fanfare " OPENRIG_VERSION_STRING,
+            g.drawText(TR_ID("drawtext:601853f4", "What's New in Fanfare ") + OPENRIG_VERSION_STRING,
                        well.getX(), well.getY() - 22, 320, 18,
                        juce::Justification::centredLeft, false);
         } else {
-            const juce::String hdr = "Recent songs";
-            g.drawText(hdr, well.getX(), well.getY() - 22, 90, 18,
+            const juce::String hdr = TR("Recent songs");
+            g.drawText(hdr, well.getX(), well.getY() - 22, 160, 18,
                        juce::Justification::centredLeft, false);
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
+            const int hdrW = juce::roundToInt(BoutiqueLookAndFeel::uiFont(12.0f, false).getStringWidthFloat(hdr)) + 10;
             g.drawText(juce::String((int)recentEntries.size()),
-                       well.getX() + 80, well.getY() - 22, 48, 18,
+                       well.getX() + hdrW, well.getY() - 22, 48, 18,
                        juce::Justification::centredLeft, false);
         }
 
@@ -327,7 +331,7 @@ public:
         } else if (recentEntries.empty()) {
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, false));
-            g.drawText("No recent songs", well, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:596f054c", "No recent songs"), well, juce::Justification::centred, false);
         }
     }
 
@@ -431,7 +435,7 @@ private:
 
             g.setColour(hover ? t.text : t.text.withAlpha(0.88f));
             g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
-            g.drawText("Show on startup", 33, 0, getWidth() - 33, getHeight(),
+            g.drawText(TR_ID("drawtext:2220c075", "Show on startup"), 33, 0, getWidth() - 33, getHeight(),
                        juce::Justification::centredLeft, false);
         }
 
@@ -498,34 +502,49 @@ private:
     }
 
     void paintWhatsNew(juce::Graphics& g, juce::Rectangle<int> area, const Theme& t) const {
-        struct Bullet { const char* title; const char* detail; };
+        struct Bullet { const char* titleId; const char* title; const char* detailId; const char* detail; };
         static constexpr Bullet kItems[] = {
-            {"Fanfare Sounds, Poloshirt FM Overhaul & Gig Notepad Practice (v2.0.1)",
+            {"whatsnew:v202_title",
+             "22 Languages, Hairspray & Quadra Edit Redesign, and DYN RTA EQ (v2.0.2)",
+             "whatsnew:v202_detail",
+             "Full UI & manual localization across 22 languages, compact Quadra-matched Hairspray Polysynth redesign (per-osc pan, pulsing LFO, draggable RTA POST 3-band EQ, Perform/Edit modes), Quadra Edit v2 brushed-metal overhaul, and upgraded DYN 10-band RTA EQ."},
+            {nullptr,
+             "Fanfare Sounds, Poloshirt FM Overhaul & Gig Notepad Practice (v2.0.1)",
+             nullptr,
              "Unified Fanfare Sounds browser across all 5 built-in engines, Quadra seamless background staging + click-free crossfade (36 patches incl. Fantasia Quadra Pad), Poloshirt FM PLAY/EDIT redesign, live MP3 strip labels, Gig Notepad PDF Night Mode + A-B Loop + Key-Lock slow-down + Tablet HUD PDF mirror, 5-format FOH recorder, and Sparkle macOS updates (#15, thanks to scottanious!)."},
-            {"Quadra 4-Part Workstation, Stage Setups & Scale Harmony (v2.0 Pre)",
+            {nullptr,
+             "Quadra 4-Part Workstation, Stage Setups & Scale Harmony (v2.0 Pre)",
+             nullptr,
              "Quadra 4-part SF2/SFZ workstation with ~2 GB commercial-safe Sound Library & 35 starter patches, Stage Setups (logical hardware aliases + sustain/transpose), Scale Harmony & Ripchord .rpc Chord Trigger, Studio Sapphire theme, scribble tape labels, signed & notarized macOS Universal build."},
-            {"Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
+            {nullptr,
+             "Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
+             nullptr,
              "Per-strip multi-select MIDI input device routing, right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager, and Pass All CC auto-retain."},
-            {"HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
+            {nullptr,
+             "HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
+             nullptr,
              "HALion 7 reliable loading, B3 Leslie 122/147/760 + Open/Closed cabinet resonance, slim VST Pass All CC bar, plus macOS Click MIDI Learn (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5), thanks to scottanious!"},
-            {"Backing Track Engine, MIDI Clock/Feedback & PDF Charts (v1.85)",
-             "Stage-safe Backing Track Engine (Auto-Stop, split FOH/IEM routing, transpose, count-in, markers), MIDI Clock In/Out, Bidirectional MIDI Feedback, Gig Notepad PDF Chart Viewer (#16), Velocity Curve, and 75+ controller CC templates."},
         };
 
         int y = area.getY();
         for (const auto& item : kItems) {
+            const juce::String titleStr = item.titleId != nullptr
+                ? TR_ID(item.titleId, item.title) : juce::String(item.title);
+            const juce::String detailStr = item.detailId != nullptr
+                ? TR_ID(item.detailId, item.detail) : juce::String(item.detail);
+
             g.setColour(t.accent);
             g.fillEllipse((float)area.getX(), (float)y + 6.0f, 5.0f, 5.0f);
 
             g.setColour(t.text);
             g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
-            g.drawText(item.title, area.getX() + 12, y, area.getWidth() - 12, 16,
+            g.drawText(titleStr, area.getX() + 12, y, area.getWidth() - 12, 16,
                        juce::Justification::centredLeft, true);
             y += 17;
 
             g.setColour(t.textDim);
             g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
-            g.drawFittedText(item.detail, area.getX() + 12, y, area.getWidth() - 12, 28,
+            g.drawFittedText(detailStr, area.getX() + 12, y, area.getWidth() - 12, 28,
                              juce::Justification::topLeft, 2);
             y += 30;
         }
@@ -590,14 +609,14 @@ private:
         const auto file = recentEntries[(size_t)row].file;
         if (e.mods.isPopupMenu()) {
             juce::PopupMenu m;
-            m.addItem(1, "Load song");
+            m.addItem(1, TR_ID("menu:ebcc4a4f", "Load song"));
 #if JUCE_MAC
-            m.addItem(2, "Reveal in Finder");
+            m.addItem(2, TR_ID("menu:93530d55", "Reveal in Finder"));
 #else
             m.addItem(2, "Reveal in Explorer");
 #endif
             m.addSeparator();
-            m.addItem(3, "Remove from recent list");
+            m.addItem(3, TR_ID("menu:2530af37", "Remove from recent list"));
             juce::Component::SafePointer<StartupWelcomeModal> safeThis(this);
             m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, file](int r) {
                 if (safeThis == nullptr)

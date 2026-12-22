@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI-Effekte: Transpose, Arp &amp; Akkord/Harmonie</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Klick auf <code>MIDI</code> an einem beliebigen Strip, um seinen Echtzeit-MIDI-Prozessor zu öffnen. Alles auf dieser Seite passiert <em>nach</em> dem Note-Range-Splitfilter des Strips und <em>vor</em> deinen VST-Plugins (oder einem externen MIDI-OUT-Synth) - das eröffnet absurd viele Bühnen-Abkürzungen:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modul</th>
+													<th>Was es tut &amp; wie es funktioniert</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> bis <code>+48 st</code>)</strong></td>
+													<td>Verschiebt eingehende Noten in Halbtönen, und zwar <em>nur für diesen Strip</em>. Weil das nach dem Note-Range-Split passiert, wandern deine Splitpunkte auf der echten Tastatur keinen Millimeter - auch nicht, wenn du einen Sound zwei Oktaven höher oder in eine andere Tonart transponierst.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>EIN / AUS</code>)</strong></td>
+													<td>Tempoinsynchroner Mustergeber mit exaktem <code>BPM</code> (<code>1</code> bis <code>999</code>; die <code>+/-</code>-Pfeile schieben bei gehaltenem Klick weiter), <code>OCT HOCH</code> (<code>0..4</code>), <code>OKT -</code> (<code>0..4</code>), Stakkato/Legato-<code>GATE</code>-Länge (<code>0.01..1.0</code>) und vier Muster-Engines: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (rauf/runter) und <code>RND</code> (zufällig).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktaver (<code>OKTAVEN HOCH / DOWN</code>)</strong></td>
+													<td>Stapelt bis zu 3 Oktaven über und 3 Oktaven unter jede Note, die du spielst. Dank referenzzählender Notenerkennung gilt: Spielst du eine Note, die der Oktaver gerade selbst hält, bringt das Loslassen einer Taste die andere nicht vorzeitig zum Schweigen.</td>
+												</tr>
+												<tr>
+													<td><strong>Skalenharmonie &amp; Chord Trigger</strong></td>
+													<td>Klick auf <strong><code>CHORD MAP...</code></strong> öffnet den interaktiven visuellen Harmonizer- und Chord-Trigger-Editor über 4 Oktaven. Wähle <strong>Skalenharmonie</strong> (automatische diatonische Terzen/Quinten/Sexten/Oktaven in jeder Tonart &amp; jedem Modus), <strong>Custom Chord Trigger</strong> (mapp jede einzelne Taste auf ein Voicing mit mehreren Noten - per Live-<strong>Record from Keyboard</strong>, Quick-Fill-Dreiklängen/Septakkorden oder Import von Drittanbieter-Preset-Dateien im <strong>Ripchord-<code>.rpc</code></strong>-Format), oder die eingebauten Bühnen-Presets <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> und <code>PLAY IN C SPLIT</code>. Referenzzählende Stimmenführung garantiert null hängende Noten, selbst bei überlappenden Triggern.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMONIE ROUTEN AN</code></strong></td>
+													<td>Schickt die erzeugten Harmonie- und Oktavnoten quer über die Konsole in einen <em>anderen</em> Strip, während deine gespielte Grundtonnote auf dem aktuellen Strip bleibt.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Bühnen-Anwendungsfall 1 &middot; Transpose</span><br />
+										<strong>Jeden Song in C spielen („Die Volks-Tonart!“):</strong> Hand aufs Herz: Niemand wird Gig-Keyboarder, weil er es liebt, nachts um 0:45 Uhr fünf b-Vorzeichen in Des-Dur zu blättern - oder weil die Sängerin mit kratzigem Hals aufwacht und „Valerie“ einen Halbton tiefer in Es-Dur haben will.<br /><br />
+										Mit dem <strong>Transpose</strong> pro Strip richtest du jede einzelne Nummer deiner Setlist so ein, dass du den ganzen Abend in <strong>C-Dur (Die Volks-Tonart!)</strong> spielst. Song in Es? Transpose auf <code>+3 st</code> und hau in die weißen Tasten. Song in H? Dann auf <code>-1 HT</code>. Das Publikum merkt nichts! (Nur der Bassist, der von deinen Händen den nächsten Akkord abliest, tappt danach komplett im Dunkeln.)<br /><br />
+										<strong>Bonus fürs geteilte Board:</strong> Zerlegst du ein 88-Tasten-Board in vier kleine Zonen, landet deine Blechbläsersektion oben rechts im Piccolo-Register, wo Trompeten klingen wie wütende Mücken. Zieh den Transpose dieses Strips auf <code>-24 st</code> (zwei Oktaven runter), dann triggert die obere Oktav deiner Tastatur satte, brustschütternde Bariton- und Tenorbläser genau in ihrem Sweet Spot.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Bühnen-Anwendungsfall 2 &middot; Arpeggiator</span><br />
+										<strong>„Hungry Like the Wolf“ &amp; 80s-Synth-Geblubber mit einem Finger:</strong> Nick Rhodes' gnadenlose 16tel-Läuferei vom Roland Jupiter-8 vier Minuten lang von Hand spielen und dabei auch noch die Blechbläser-Stabs und Synth-Streicher im Refrain treffen - das ist ein Rezept für Karpaltunnel-Syndrom.<br /><br />
+										Gib stattdessen unten auf deinem Keyboard einer einzelnen Taste (sagen wir <code>C2</code>) eine eigene Strip-Zone, schalt den <strong>Arpeggiator</strong> auf <code>EIN</code>, stell das <code>BPM</code> auf <code>127.0</code>, Pattern auf <code>RND</code> (oder <code>U/D</code>), <code>OCT HOCH: 2</code> und ein strammes, wippendes <code>GATE</code> um <code>0.35</code>. Lass einen Finger unten in der Ecke liegen (oder tritt das Sustain-Pedal), und das klassische Synth-Geblubber von 1982 aus „Rio“ sitzt die ganze Nacht, während beide Hände für den Rest des Arrangements frei bleiben. Derselbe Trick funktioniert bei „Baba O'Riley“, „Save a Prayer“, den Synth-Flächen aus Stranger Things oder wenn du aus einem starren Streicher-Pad einen rhythmischen Disco-Hack machen willst.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Bühnen-Anwendungsfall 3 &middot; Oktaver &amp; Harmonizer</span><br />
+										<strong>Monster-Bläser über 3 Oktaven &amp; „Africa“ mit einer Hand:</strong> Du brauchst einen wuchtigen 70s-Earth-Wind-&amp;-Fire-Bläserstab oder einen cineastischen Piano-Oktavschlag über 6 Oktaven, aber die linke Hand spielt gerade Synth-Bass? Schalt den <strong>Oktaver</strong> auf <code>EIN</code> mit <code>OKTAVEN HOCH: 1</code> und <code>OCTAVES DOWN: 1</code>. Dann feuert jede einstimmige Bläserlinie, die du mit zwei Fingern spielst, automatisch über drei Oktaven gleichzeitig.<br /><br />
+										Für Totos „Africa“ aktivierst du <code>AFRICA: PART 1</code> (oder <code>PLAY IN C SPLIT</code>), stellst <strong>HARMONIE ROUTEN AN</strong> so ein, dass die Harmoniestimmen deinen Marimba-/Bläser-Strip auf Strip 4 füttern, während dein Hauptsynth auf Strip 3 die Lead-Stimme spielt, und setzt den MIDI-Kanal von Strip 4 (im <code>CC</code>-Fenster) auf <code>Keine (nur geroutet)</code>. Auf einmal klingen vier Studiomusiker von 1982 aus einer einzigen rechten Hand.
+									</blockquote>
+								</div>

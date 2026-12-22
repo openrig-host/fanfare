@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Inspetor de Recursos e DSP por Canal</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Clique na leitura <strong><code>CPU: %</code></strong> ou <strong><code>RAM: MB</code></strong> na barra de telemetria superior a qualquer momento para abrir o <strong>Inspetor de Recursos e DSP do Fanfare</strong>. Ele exibe quatro cartões de resumo de memória/CPU ao vivo no topo (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> e <em>Free System RAM</em>) e uma tabela ao vivo por canal mostrando exatamente quanta porcentagem de CPU de DSP em tempo real cada canal e cada Retorno Aux está consumindo.</p>
+									<p>Uma peculiaridade que vale conhecer antes que ela soe o alarme: <em>Total Real-Time DSP Load</em> é a soma da carga individual de cada canal e, como os canais são processados em paralelo, ela pode legitimamente passar de 100%. A leitura <code>CPU</code> do cabeçalho é o número que de fato prevê falhas de áudio.</p>
+
+									<blockquote>
+										<span class="use-case-label">Caso de Uso Real no Palco</span><br />
+										<strong>Encontrando o Plug-in Culpado Antes do Primeiro Tempo:</strong> Seu medidor de CPU de repente salta para 65% e você tem oito canais carregados. Em vez de adivinhar qual plug-in está devorando seu processador, clique em <code>CPU:</code> na barra superior. Você verá imediatamente que o Canal 2 (Rhodes) está usando 1.8% de CPU, o Canal 3 (B3) está usando 3.2% de CPU, e o Canal 6 tem um sintetizador boutique com "Ultra 16x Oversampling" ligado, comendo 48% de CPU sozinho. Silencie o Canal 6 ou mude o oversampling dele para 2x, e sua CPU volta direto para 10%.
+									</blockquote>
+								</div>

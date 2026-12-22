@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <array>
 #include <cmath>
 #include <functional>
@@ -31,7 +32,7 @@ public:
                       "Lush Reverb Algorithm"),
         trspKnob("TRSP", "Patch Transpose", 0.5f, true, 48),
         dlyMixKnob("DELAY", "Delay Wet Mix", 0.0f) {
-    searchBox.setTextToShowWhenEmpty("Search patches...",
+    searchBox.setTextToShowWhenEmpty(TR_ID("fm:search", "Search patches..."),
                                      ThemeManager::get(Theme::Role::textDim));
     searchBox.setColour(juce::TextEditor::backgroundColourId,
                         ThemeManager::get(Theme::Role::sunken));
@@ -146,19 +147,19 @@ public:
   }
 
   void paint(juce::Graphics &g) override {
-    paintHardwareCardFrame(g, categoryCard, "CATEGORIES");
-    paintHardwareCardFrame(g, patchCard, "PATCHES",
-                           juce::String(visibleIndices.size()) + " shown");
-    paintHardwareCardFrame(g, macroCard, "PLAY MACROS", "STAGE TWEAKS");
-    paintHardwareCardFrame(g, stageCard, "STAGE FX & ROUTING",
+    paintHardwareCardFrame(g, categoryCard, TR("CATEGORIES"));
+    paintHardwareCardFrame(g, patchCard, TR("PATCHES"),
+                           juce::String(visibleIndices.size()) + " " + TR("shown"));
+    paintHardwareCardFrame(g, macroCard, TR("PLAY MACROS"), TR("STAGE TWEAKS"));
+    paintHardwareCardFrame(g, stageCard, TR("STAGE FX & ROUTING"),
                            "ALG " + juce::String(proc.uiEffectiveAlg() + 1).paddedLeft('0', 2));
 
     g.setColour(ThemeManager::get(Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.05f));
     if (!choLabelRect.isEmpty())
-      g.drawText("CHO", choLabelRect, juce::Justification::centredLeft, false);
+      g.drawText(TR_ID("drawtext:15bb557e", "CHO"), choLabelRect, juce::Justification::centredLeft, false);
     if (!revLabelRect.isEmpty())
-      g.drawText("REV", revLabelRect, juce::Justification::centredLeft, false);
+      g.drawText(TR_ID("drawtext:02356f5a", "REV"), revLabelRect, juce::Justification::centredLeft, false);
   }
 
 private:
@@ -218,7 +219,7 @@ private:
       }
       g.setColour(ThemeManager::get(selected ? Theme::Role::text : Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, selected));
-      g.drawText(entry.name, 10, 0, w - 50, h, juce::Justification::centredLeft, true);
+      g.drawText(TR(entry.name), 10, 0, w - 50, h, juce::Justification::centredLeft, true);
       g.setColour(ThemeManager::get(Theme::Role::textFaint));
       g.setFont(BoutiqueLookAndFeel::monoFont(10.0f, false));
       g.drawText(juce::String(entry.count), w - 42, 0, 34, h,

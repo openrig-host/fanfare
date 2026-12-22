@@ -1,0 +1,13 @@
+{
+  "chunk": "10-note-range.html",
+  "id": "note-range",
+  "lang": "id",
+  "source_sha256": "4e28cb9292b8c564e106193568ed2a3bd5e65c8a7ac7f40a233a86388081d83e",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

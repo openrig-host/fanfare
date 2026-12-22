@@ -1,0 +1,13 @@
+{
+  "chunk": "08-pedalboard.html",
+  "id": "pedalboard",
+  "lang": "ko",
+  "source_sha256": "1e74b078fed36803d12d38c2eb5da5ba3eebb80b20b87cb16c583ab81812b70f",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

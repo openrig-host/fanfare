@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <functional>
 
 #include "BoutiqueLookAndFeel.h"
@@ -19,7 +20,7 @@ public:
       : recorder(rec), closeCallback(std::move(onClose)) {
     setWantsKeyboardFocus(true);
 
-    titleLbl.setText("MAIN AUDIO RECORDER", juce::dontSendNotification);
+    titleLbl.setText(TR_ID("label:33c8313f", "MAIN AUDIO RECORDER"), juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(18.0f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
     addAndMakeVisible(titleLbl);
@@ -37,37 +38,37 @@ public:
     addAndMakeVisible(closeBtn);
 
     // ---- Take Name + Record Row ----
-    nameLbl.setText("FILE NAME:", juce::dontSendNotification);
+    nameLbl.setText(TR_ID("label:da76f463", "FILE NAME:"), juce::dontSendNotification);
     nameLbl.setFont(BoutiqueLookAndFeel::monoFont(10.0f, true));
     nameLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(nameLbl);
 
-    nameEditor.setTextToShowWhenEmpty("Auto timestamp (or e.g. Rhodes_Ref)",
+    nameEditor.setTextToShowWhenEmpty(TR("Auto timestamp (or e.g. Rhodes_Ref)"),
                                       ThemeManager::get(Theme::Role::textFaint));
     nameEditor.setFont(BoutiqueLookAndFeel::monoFont(12.0f, false));
     addAndMakeVisible(nameEditor);
 
-    recBtn.setButtonText("REC");
+    recBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
     recBtn.onClick = [this] { toggleRecord(); };
     addAndMakeVisible(recBtn);
 
-    timerLbl.setText("00:00", juce::dontSendNotification);
+    timerLbl.setText(TR_ID("label:fbdece29", "00:00"), juce::dontSendNotification);
     timerLbl.setFont(BoutiqueLookAndFeel::monoFont(15.0f, true));
     timerLbl.setJustificationType(juce::Justification::centred);
     timerLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
     addAndMakeVisible(timerLbl);
 
     // ---- Save Folder + Format Row ----
-    formatChoiceLbl.setText("FORMAT:", juce::dontSendNotification);
+    formatChoiceLbl.setText(TR_ID("label:f393f1a0", "FORMAT:"), juce::dontSendNotification);
     formatChoiceLbl.setFont(BoutiqueLookAndFeel::monoFont(10.0f, true));
     formatChoiceLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(formatChoiceLbl);
 
-    formatBox.addItem("MP3 (320 kbps)", (int)MasterWavRecorder::RecordFormat::Mp3_320);
-    formatBox.addItem("MP3 (192 kbps)", (int)MasterWavRecorder::RecordFormat::Mp3_192);
-    formatBox.addItem("FLAC (16-bit)",  (int)MasterWavRecorder::RecordFormat::Flac_16);
-    formatBox.addItem("WAV (16-bit)",   (int)MasterWavRecorder::RecordFormat::Wav_16);
-    formatBox.addItem("WAV (24-bit)",   (int)MasterWavRecorder::RecordFormat::Wav_24);
+    formatBox.addItem(TR_ID("menu:d3c0a964", "MP3 (320 kbps)"), (int)MasterWavRecorder::RecordFormat::Mp3_320);
+    formatBox.addItem(TR_ID("menu:5d0875aa", "MP3 (192 kbps)"), (int)MasterWavRecorder::RecordFormat::Mp3_192);
+    formatBox.addItem(TR_ID("menu:e53c9dd4", "FLAC (16-bit)"),  (int)MasterWavRecorder::RecordFormat::Flac_16);
+    formatBox.addItem(TR_ID("menu:f1255f94", "WAV (16-bit)"),   (int)MasterWavRecorder::RecordFormat::Wav_16);
+    formatBox.addItem(TR_ID("menu:f87267f9", "WAV (24-bit)"),   (int)MasterWavRecorder::RecordFormat::Wav_24);
     formatBox.setSelectedId((int)recorder.getRecordFormat(), juce::dontSendNotification);
     formatBox.onChange = [this] {
       const int id = formatBox.getSelectedId();
@@ -82,11 +83,11 @@ public:
     folderLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(folderLbl);
 
-    chooseFolderBtn.setButtonText("FOLDER...");
+    chooseFolderBtn.setButtonText(TR_ID("button:2afdf9da", "FOLDER..."));
     chooseFolderBtn.onClick = [this] { chooseSaveFolder(); };
     addAndMakeVisible(chooseFolderBtn);
 
-    revealBtn.setButtonText("REVEAL");
+    revealBtn.setButtonText(TR_ID("button:0f90a1fb", "REVEAL"));
     revealBtn.onClick = [this] {
       auto dir = recorder.getRecordingsDirectory();
       if (!dir.isDirectory())
@@ -110,16 +111,16 @@ public:
     addAndMakeVisible(listBox);
 
     // ---- Playback Transport Row ----
-    loadedLbl.setText("No file loaded", juce::dontSendNotification);
+    loadedLbl.setText(TR_ID("label:0dcb00dc", "No file loaded"), juce::dontSendNotification);
     loadedLbl.setFont(BoutiqueLookAndFeel::monoFont(10.5f, true));
     loadedLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(loadedLbl);
 
-    playBtn.setButtonText("PLAY");
+    playBtn.setButtonText(TR_ID("button:a81981bf", "PLAY"));
     playBtn.onClick = [this] { togglePlay(); };
     addAndMakeVisible(playBtn);
 
-    stopPlayBtn.setButtonText("STOP");
+    stopPlayBtn.setButtonText(TR_ID("button:2aac6dbc", "STOP"));
     stopPlayBtn.onClick = [this] {
       recorder.stopPlayback();
       syncTransportUi();
@@ -135,26 +136,26 @@ public:
     };
     addAndMakeVisible(scrubSlider);
 
-    playTimeLbl.setText("0:00 / 0:00", juce::dontSendNotification);
+    playTimeLbl.setText(TR_ID("label:ab233ac7", "0:00 / 0:00"), juce::dontSendNotification);
     playTimeLbl.setFont(BoutiqueLookAndFeel::monoFont(10.5f, false));
     playTimeLbl.setJustificationType(juce::Justification::centredRight);
     playTimeLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textFaint));
     addAndMakeVisible(playTimeLbl);
 
     // ---- File Action Row ----
-    loadFileBtn.setButtonText("LOAD AUDIO...");
+    loadFileBtn.setButtonText(TR_ID("button:263579f1", "LOAD AUDIO..."));
     loadFileBtn.onClick = [this] { promptLoadFile(); };
     addAndMakeVisible(loadFileBtn);
 
-    saveAsBtn.setButtonText("SAVE AS...");
+    saveAsBtn.setButtonText(TR_ID("button:d775f0e7", "SAVE AS..."));
     saveAsBtn.onClick = [this] { promptSaveAs(); };
     addAndMakeVisible(saveAsBtn);
 
-    renameBtn.setButtonText("RENAME");
+    renameBtn.setButtonText(TR_ID("button:6d93c11c", "RENAME"));
     renameBtn.onClick = [this] { promptRename(); };
     addAndMakeVisible(renameBtn);
 
-    deleteBtn.setButtonText("DELETE");
+    deleteBtn.setButtonText(TR("DELETE"));
     deleteBtn.setColour(juce::TextButton::buttonColourId,
                         ThemeManager::get(Theme::Role::danger).darker(0.4f));
     deleteBtn.onClick = [this] { deleteSelected(); };
@@ -295,7 +296,7 @@ private:
     if (row >= 0 && row < files.size()) {
       if (recorder.loadFileForPlayback(files[row])) {
         recorder.setPlaying(true);
-        statusLbl.setText("Playing: " + files[row].getFileName(), juce::dontSendNotification);
+        statusLbl.setText(TR_ID("label:0fc4d873", "Playing: ") + files[row].getFileName(), juce::dontSendNotification);
         syncTransportUi();
         listBox.repaint();
       }
@@ -311,7 +312,7 @@ private:
 
   void refreshList() {
     auto dir = recorder.getRecordingsDirectory();
-    folderLbl.setText("Folder: " + dir.getFullPathName(), juce::dontSendNotification);
+    folderLbl.setText(TR_ID("label:db670845", "Folder: ") + dir.getFullPathName(), juce::dontSendNotification);
     files.clear();
     if (dir.isDirectory()) {
       auto found = dir.findChildFiles(juce::File::findFiles, false, "*.wav;*.aiff;*.mp3;*.flac");
@@ -334,12 +335,12 @@ private:
         const int idx = files.indexOf(saved);
         if (idx >= 0)
           listBox.selectRow(idx);
-        statusLbl.setText("Saved: " + saved.getFileName(), juce::dontSendNotification);
+        statusLbl.setText(TR_ID("label:dd675ee5", "Saved: ") + saved.getFileName(), juce::dontSendNotification);
       }
     } else {
       recorder.stopPlayback();
       if (recorder.startRecording(nameEditor.getText())) {
-        statusLbl.setText("Recording Main L/R -> " +
+        statusLbl.setText(TR_ID("label:9ad93578", "Recording Main L/R -> ") +
                               recorder.getActiveRecordingFile().getFileName(),
                           juce::dontSendNotification);
       } else {
@@ -360,7 +361,7 @@ private:
         recorder.setPlaying(true);
         listBox.repaint();
       } else {
-        statusLbl.setText("Select or load a WAV file first.", juce::dontSendNotification);
+        statusLbl.setText(TR_ID("label:9bb2d1b9", "Select or load a WAV file first."), juce::dontSendNotification);
       }
     }
     syncTransportUi();
@@ -368,7 +369,7 @@ private:
 
   void chooseSaveFolder() {
     chooser = std::make_unique<juce::FileChooser>(
-        "Select Recordings Folder", recorder.getRecordingsDirectory());
+        TR("Select Recordings Folder"), recorder.getRecordingsDirectory());
     chooser->launchAsync(
         juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
         [this](const juce::FileChooser &fc) {
@@ -382,7 +383,7 @@ private:
 
   void promptLoadFile() {
     chooser = std::make_unique<juce::FileChooser>(
-        "Load Audio File for Playback", recorder.getRecordingsDirectory(),
+        TR("Load Audio File for Playback"), recorder.getRecordingsDirectory(),
         "*.wav;*.aiff;*.mp3;*.flac");
     chooser->launchAsync(
         juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
@@ -391,12 +392,12 @@ private:
           if (f.existsAsFile()) {
             if (recorder.loadFileForPlayback(f)) {
               recorder.setPlaying(true);
-              statusLbl.setText("Loaded & playing: " + f.getFileName(),
+              statusLbl.setText(TR_ID("label:81ecbf65", "Loaded & playing: ") + f.getFileName(),
                                 juce::dontSendNotification);
               syncTransportUi();
               listBox.repaint();
             } else {
-              statusLbl.setText("Could not decode: " + f.getFileName(),
+              statusLbl.setText(TR_ID("label:c94580c8", "Could not decode: ") + f.getFileName(),
                                 juce::dontSendNotification);
             }
           }
@@ -406,12 +407,12 @@ private:
   void promptSaveAs() {
     auto src = getSelectedFile();
     if (!src.existsAsFile()) {
-      statusLbl.setText("Select a recording to Save As.", juce::dontSendNotification);
+      statusLbl.setText(TR_ID("label:33f5f6c3", "Select a recording to Save As."), juce::dontSendNotification);
       return;
     }
     const juce::String srcExt = src.getFileExtension().isNotEmpty() ? src.getFileExtension() : ".mp3";
     chooser = std::make_unique<juce::FileChooser>(
-        "Save Recording Copy As...",
+        TR("Save Recording Copy As..."),
         juce::File::getSpecialLocation(juce::File::userDesktopDirectory)
             .getChildFile(src.getFileName()),
         "*" + srcExt);
@@ -425,11 +426,11 @@ private:
           if (!dst.hasFileExtension(srcExt))
             dst = dst.withFileExtension(srcExt);
           if (src.copyFileTo(dst)) {
-            statusLbl.setText("Saved copy: " + dst.getFullPathName(),
+            statusLbl.setText(TR_ID("label:d731601f", "Saved copy: ") + dst.getFullPathName(),
                               juce::dontSendNotification);
             refreshList();
           } else {
-            statusLbl.setText("Failed to save copy.", juce::dontSendNotification);
+            statusLbl.setText(TR_ID("label:4dfe61ed", "Failed to save copy."), juce::dontSendNotification);
           }
         });
   }
@@ -437,15 +438,15 @@ private:
   void promptRename() {
     auto src = getSelectedFile();
     if (!src.existsAsFile()) {
-      statusLbl.setText("Select a recording to rename.", juce::dontSendNotification);
+      statusLbl.setText(TR_ID("label:32a0482e", "Select a recording to rename."), juce::dontSendNotification);
       return;
     }
     juce::Component::SafePointer<MasterWavRecorderModal> safe(this);
-    auto *w = new juce::AlertWindow("Rename Recording", "New file name:",
+    auto *w = new juce::AlertWindow(TR("Rename Recording"), TR("New file name:"),
                                     juce::MessageBoxIconType::NoIcon, this);
     w->addTextEditor("name", src.getFileNameWithoutExtension());
-    w->addButton("Rename", 1, juce::KeyPress(juce::KeyPress::returnKey));
-    w->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+    w->addButton(TR("Rename"), 1, juce::KeyPress(juce::KeyPress::returnKey));
+    w->addButton(TR("Cancel"), 0, juce::KeyPress(juce::KeyPress::escapeKey));
     w->enterModalState(true, juce::ModalCallbackFunction::create(
         [safe, w, src](int r) {
           const juce::String newBase =
@@ -459,14 +460,14 @@ private:
           if (src == safe->recorder.getLoadedPlaybackFile())
             safe->recorder.stopPlayback();
           if (src.moveFileTo(dst)) {
-            safe->statusLbl.setText("Renamed to: " + dst.getFileName(),
+            safe->statusLbl.setText(TR_ID("label:d288d87c", "Renamed to: ") + dst.getFileName(),
                                     juce::dontSendNotification);
             safe->refreshList();
             const int idx = safe->files.indexOf(dst);
             if (idx >= 0)
               safe->listBox.selectRow(idx);
           } else {
-            safe->statusLbl.setText("Could not rename file.", juce::dontSendNotification);
+            safe->statusLbl.setText(TR_ID("label:867cdc2a", "Could not rename file."), juce::dontSendNotification);
           }
         }));
   }
@@ -478,7 +479,7 @@ private:
     if (src == recorder.getLoadedPlaybackFile())
       recorder.stopPlayback();
     if (src.moveToTrash()) {
-      statusLbl.setText("Moved to Trash: " + src.getFileName(), juce::dontSendNotification);
+      statusLbl.setText(TR_ID("label:dad356c8", "Moved to Trash: ") + src.getFileName(), juce::dontSendNotification);
       refreshList();
     }
   }
@@ -491,7 +492,7 @@ private:
 
     const bool rec = recorder.isRecording();
     formatBox.setEnabled(!rec);
-    recBtn.setButtonText(rec ? "STOP" : "REC");
+    recBtn.setButtonText(rec ? TR_ID("button:2aac6dbc", "STOP") : TR_ID("button:fb9b4305", "REC"));
     recBtn.setColour(juce::TextButton::buttonColourId,
                      rec ? juce::Colour(0xFFD92B2B) : juce::Colour(0xFF7A2222));
     timerLbl.setText(formatTime(recorder.getRecordedSeconds()), juce::dontSendNotification);
@@ -500,13 +501,14 @@ private:
                            : ThemeManager::get(Theme::Role::text));
 
     const bool playing = recorder.isPlaying();
-    playBtn.setButtonText(playing ? "PAUSE" : "PLAY");
+    playBtn.setButtonText(playing ? TR("PAUSE") : TR_ID("button:a81981bf", "PLAY"));
     playBtn.setColour(juce::TextButton::buttonColourId,
                       playing ? ThemeManager::get(Theme::Role::ok)
                               : ThemeManager::get(Theme::Role::panel).brighter(0.15f));
 
     auto lf = recorder.getLoadedPlaybackFile();
-    loadedLbl.setText(lf.existsAsFile() ? ("Loaded: " + lf.getFileName()) : "No file loaded",
+    loadedLbl.setText(lf.existsAsFile() ? (TR("Loaded: ") + lf.getFileName())
+                                        : TR_ID("label:0dcb00dc", "No file loaded"),
                       juce::dontSendNotification);
     if (!scrubSlider.isMouseButtonDown())
       scrubSlider.setValue(recorder.getPlaybackProgress(), juce::dontSendNotification);

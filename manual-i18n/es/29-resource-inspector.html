@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Inspector de recursos &amp; DSP por tira</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Haz clic en el indicador <strong><code>CPU: %</code></strong> o <strong><code>RAM: MB</code></strong> de la barra de telemetría superior en cualquier momento para abrir el <strong>Inspector de recursos &amp; DSP de Fanfare</strong>. Muestra cuatro tarjetas de resumen de memoria/CPU en vivo arriba (<em>Working Set de RAM del proceso</em>, <em>Charge Commit virtual</em>, <em>Carga DSP total en tiempo real</em>, y <em>RAM libre del sistema</em>) y una tabla por tira en vivo que muestra exactamente qué porcentaje de CPU DSP en tiempo real consume cada tira y retorno Aux.</p>
+									<p>Una peculiaridad que conviene conocer antes de que te alarme: <em>Carga DSP total en tiempo real</em> es la suma de la carga individual de cada tira, y como las tiras se procesan en paralelo puede exceder legítimamente el 100%. El indicador <code>CPU</code> de la cabecera es el número que realmente predice los dropouts.</p>
+
+									<blockquote>
+										<span class="use-case-label">Caso práctico en el escenario</span><br />
+										<strong>Encontrando el plugin culpable antes del downbeat:</strong> Tu medidor de CPU salta de repente al 65% y tienes ocho tiras cargadas. En lugar de adivinar qué plugin se está comiendo vivo tu procesador, haz clic en <code>CPU:</code> en la barra superior. Verás inmediatamente que la tira 2 (Rhodes) usa 1.8% de CPU, la tira 3 (B3) usa 3.2% de CPU, y la tira 6 tiene un sintetizador boutique con «Ultra 16x Oversampling» activado comiéndose él solo el 48% de CPU. Mutea la tira 6 o cambia su oversampling a 2x, y tu CPU vuelve a bajar al 10% de inmediato.
+									</blockquote>
+								</div>

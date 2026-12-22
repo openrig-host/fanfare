@@ -1,0 +1,13 @@
+{
+  "chunk": "20-song-builder.html",
+  "id": "song-builder",
+  "lang": "uk",
+  "source_sha256": "75a9fcb307b2b6adca2e6187236c884fd778ea81a7ef997540aa44d676f9efe3",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:32:10Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

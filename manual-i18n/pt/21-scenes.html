@@ -1,0 +1,18 @@
+									<div class="container">
+										<h3>15. Barra de Snapshots (Recall Instantâneo de Mix &amp; Roteamento com Zero Latência)</h3>
+										<span class="image right">[[IMG_15]]</span>
+										<p>Ancorada ao longo da <strong>borda direita</strong> do console fica a <strong>Barra de Snapshots</strong> estacionária e recolhível (<code>SNAPS</code>, 84&nbsp;px de largura ou recolhível a uma aba de 22&nbsp;px via <code>&gt;</code> / <code>&lt;</code>). Completamente desacoplada da Barra de Setlist superior permanente, os Snapshots deixam você carregar todos os seus VSTs uma única vez no início do set e trocar de som instantaneamente no meio da música, sem nunca recarregar um plugin ou sample:</p>
+										<ul>
+											<li>Estados de Mute / Unmute dos canais (e estados de auto-recolhimento quando <code>STAGE COMPACT</code> está ativo)</li>
+											<li>Níveis de fader FOH &amp; IEM dos canais, roteamento de bus, offsets de <code>IEM TRIM</code> por canal e sends de Aux</li>
+											<li>Splits de Note Range, ajustes de Transpose, atribuições de CC por canal (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) e sobrescritas de canal MIDI</li>
+											<li>Ajustes de DSP do canal (EQ, Gate, Compressor, Delay Stereo/Ping-Pong/Tape, Reverb, Chorus, Musette)</li>
+											<li>Estados do Arpeggiator, Harmonizer e Sampler</li>
+										</ul>
+										<p><strong>Troca Segura ao Vivo (Sem Sobrescritas Acidentais, Notas Seguradas Soam Até o Fim):</strong> Clique em <strong><code>+</code></strong> na base da barra para capturar o seu rack atual como um novo Snapshot etiquetável com cor, e clique em <strong><code>UPD</code></strong> (ou clique com o botão direito num tile &rarr; <em>Atualizar do Estado Atual</em>) apenas quando você quiser de propósito sobrescrever um Snapshot: mexer num fader ao vivo nunca corrompe o seu Snapshot salvo quando você troca para outro. Ao alternar entre Snapshots que mudam apenas mutes, níveis ou DSP, o Fanfare pula o pânico MIDI global, então acordes segurados e caudas de sustain continuam soando suavemente (o pânico MIDI só dispara se a faixa de teclas, a transposição ou o canal MIDI de um canal mudou). Clique com o botão direito em qualquer tile de Snapshot para <strong>Atualizar do Estado Atual</strong>, <strong>Renomear</strong> (rótulos compactos de ~8 caracteres para o palco), escolher uma <strong>Cor</strong> (9 cores de palco), <strong>Atribuir gatilho MIDI (Aprender)...</strong> ou <strong>Excluir</strong>. As teclas <strong><code>1</code>&ndash;<code>9</code></strong> do laptop chamam os Snapshots 1&ndash;9 diretamente.</p>
+
+										<blockquote>
+											<span class="use-case-label">Caso de Uso Real no Palco</span><br />
+											<strong>Piano do Verso &rarr; Synth Brass do Refrão &rarr; Solo da Ponte:</strong> Nunca carregue duas Músicas separadas para o Verso e o Refrão da mesma música. Coloque o seu Piano no Canal 2, o seu Synth Brass no Canal 3 e o seu Minimoog Lead no Canal 4 dentro de <em>uma</em> Música. Na <strong>Cena 1 ("VERSE")</strong>, desmute o Canal 2 (Piano) e mute os Canais 3 &amp; 4. Clique em <code>+ SCENE</code>, renomeie para <strong>"CHORUS"</strong> e desmute o Canal 3 (Brass). Clique em <code>+ SCENE</code>, renomeie para <strong>"SOLO"</strong> e desmute o Canal 4 (Moog). Como os três plugins já estão na RAM dentro da mesma Música, alternar entre Verso, Refrão e Solo leva <strong>0.0 milissegundos</strong> e nunca corta caudas de reverb seguradas.
+										</blockquote>
+									</div>

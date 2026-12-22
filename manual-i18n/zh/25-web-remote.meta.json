@@ -1,0 +1,13 @@
+{
+  "chunk": "25-web-remote.html",
+  "id": "web-remote",
+  "lang": "zh",
+  "source_sha256": "f6913b139768e7ad08ecda28397ea92c5a79c5fd9fa4f6c16b07cc6364def534",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T19:39:48Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

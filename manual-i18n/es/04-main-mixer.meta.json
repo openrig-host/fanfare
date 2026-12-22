@@ -1,0 +1,13 @@
+{
+  "chunk": "04-main-mixer.html",
+  "id": "main-mixer",
+  "lang": "es",
+  "source_sha256": "e0dd7e6fb8e4404ef07b265299e89e7c6a69eb2ef44d233bde326c97bcae322f",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

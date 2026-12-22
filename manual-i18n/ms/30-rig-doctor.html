@@ -1,0 +1,48 @@
+									<div class="container">
+
+										<h3>23. Rig Doctor: Mendiagnosis &amp; Merehabilitasi Setup yang Sakit</h3>
+
+										<p>Lambat laun di Windows, vendor VST3 pihak ketiga mengeluarkan kemas kini yang tersedak pada blob patch tersimpan dari masa lampau, huruf drive sampel berubah, atau plugin yang baru ditambah tergantung dalam inisialisasi COM/QMLnya - dan sebuah setup Song (<code>.json</code>) yang bulan lalu masih berjalan tiba-tiba enggan dimuatkan. Daripada kehilangan 24 strip yang mengandungi fader, key split, pemetaan CC dan scene, buka <strong>Rig Doctor</strong>:</p>
+
+										<ul>
+
+											<li><strong>Cara Membuka Rig Doctor:</strong> Klik kanan mana-mana lagu di sidebar <strong><code>Songs</code></strong> kiri dan pilih <strong><code>Diagnose &amp; repair (Rig Doctor)...</code></strong>, pilih <strong><code>Tools &rarr; Rig doctor...</code></strong> (atau <code>File &rarr; Diagnose &amp; repair song...</code>), atau klik <strong><code>RIG DOCTOR...</code></strong> terus pada toast Missing / Timed-Out Plugins atau dialog Song Load Failed.</li>
+
+											<li><strong>Semakan Statis Automatik, Diff <code>.bak</code> &amp; Forensik Log:</strong> Sebaik sahaja anda membuka sebuah setup, Rig Doctor mengesahkan skema JSONnya, blob status plugin Base64, path VST3 yang dipasang pada disk, fail media WAV/IR/MP3 luaran dan path yang dikunci sesi. Jika ada kembaran <code>&lt;song&gt;.json.bak</code>, Rig Doctor secara automatik mem-diff setiap slot terhadap backup (menyerlahkan <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> atau <code>PATCH EDITED vs .bak</code>) dan mengimbas <code>OpenRig_log.txt</code> untuk stall atau timeout baru-baru ini yang melibatkan lagu itu - biasanya sudah menyebutkan punca yang tepat sebelum anda malah menjalankan satu ujian pun.</li>
+
+											<li><strong>Plugin Tester Dry-Run Berasingan (<code>TEST ALL PLUGINS</code> / <code>TEST SELECTED</code>):</strong> Menghidupkan setiap VST3 satu demi satu menggunakan laluan STA message-thread vs. MTA worker-thread yang sama tepat dengan pemuat lagu live, menggunakan status patch Base64 tersimpannya, menjalankan semakan <code>prepareToPlay</code> + <code>processBlock</code> yang senyap, kemudian melaporkan masa muat tepat dalam milisaat (<code>PASS (412 ms)</code>) atau mengelaskan kegagalannya (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). Tandakan <em>Unload active live rig before testing</em> dahulu ketika menyemak setup Kontakt atau Omnisphere yang berat dalam RAM.</li>
+
+											<li><strong>Tindakan Per-Slot Berbentuk Pembedahan (Sifar Kerosakan Sampingan):</strong> Setiap baris plugin ada empat butang tindakan yang tidak merosakkan:
+
+												<ul>
+
+													<li><strong><code>KEEP</code>:</strong> Biar plugin dan patch tersimpannya tidak disentuh.</li>
+
+													<li><strong><code>OFF</code>:</strong> Biar plugin dan patch kekal di slot, tetapi set <code>enabled = false</code> supaya anda boleh aktifkannya semula secara manual kemudian.</li>
+
+													<li><strong><code>RESET</code>:</strong> Biar plugin kekal di slot, tetapi kosongkan blob patch Base64nya yang rosak supaya VST3nya boot bersih ke patch init kilangnya sambil mengekalkan fader, split, CC dan scene milik slot itu.</li>
+
+													<li><strong><code>REMOVE</code>:</strong> Padam hanya entri plugin itu daripada chain sambil mengekalkan strip, routing mixer, key range, binding CC dan setiap Scene kekal utuh.</li>
+
+												</ul>
+
+											</li>
+
+											<li><strong>Alat Pemulihan Sekali Klik:</strong> Hidupkan <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> untuk lagu-lagu berat yang lebih suka membongkar instance lama sebelum membina, tandakan <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> untuk menanggalkan rujukan media yang mati, klik <strong><code>CLEAR SESSION LOCKS</code></strong> untuk mencuba semula plugin yang timeout lebih awal dalam sesi, atau gunakan <strong><code>RESTORE .BAK</code></strong> / <strong><code>HISTORY...</code></strong> untuk kembali kepada snapshot terdahulu. Apabila sudah sedia, pilih <strong><code>SAVE COPY...</code></strong>, <strong><code>REPAIR &amp; SAVE</code></strong> (menulis secara atomik selepas membackup <code>.bak</code> dan merekodkan snapshot Version History) atau <strong><code>REPAIR &amp; LOAD NOW</code></strong>.</li>
+
+											<li><strong>Pendamping Baris Arahan (<code>tools/rig_doctor.ps1</code>):</strong> Lebih suka menyemak folder yang mengandungi lagu dari terminal sebelum membuka Fanfare? Jalankan <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> untuk mencetak inventori plugin penuh, diff <code>.bak</code> dan pengimbasan log, atau berikan <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> untuk merehabilitasi fail secara luar talian.</li>
+
+										</ul>
+
+
+
+										<blockquote>
+
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+
+											<strong>Merehabilitasi Setup Band 13 Plugin dalam 45 Saat:</strong> anda klik <em>Last Waltz</em> ketika rehearsal dan pemuatannya tersekat di tengah jalan. Klik kanan lagu di sidebar &rarr; <code>Diagnose &amp; repair (Rig Doctor)...</code>. Laporan forensiknya terus menandakan <code>+NEW vs .bak &rarr; Strip 16: Raum</code> (atau <code>TEST ALL PLUGINS</code> menandakan <code>Strip 7: PATCH FAULT</code>). Klik <code>RESET</code> (atau <code>REMOVE</code>) hanya pada baris itu, tekan <strong><code>REPAIR &amp; LOAD NOW</code></strong>, dan seluruh 24 strip, split serta scene dimuatkan terus ke konsol tanpa membina semula apa-apa.
+
+										</blockquote>
+
+									</div>
+

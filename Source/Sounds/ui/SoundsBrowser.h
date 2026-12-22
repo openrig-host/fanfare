@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../I18n.h"
 #include <functional>
 #include <vector>
 #include "../../BoutiqueLookAndFeel.h"
@@ -30,7 +31,7 @@ public:
         categoryModel(*this), gridModel(*this) {
     setWantsKeyboardFocus(true);
 
-    searchBox.setTextToShowWhenEmpty("Search sounds across all 5 built-in engines...",
+    searchBox.setTextToShowWhenEmpty(TR_ID("snd:search", "Search sounds across all 5 built-in engines..."),
                                      ThemeManager::get(Theme::Role::textDim));
     searchBox.setColour(juce::TextEditor::backgroundColourId,
                         ThemeManager::get(Theme::Role::sunken));
@@ -44,8 +45,8 @@ public:
     searchBox.onEscapeKey = [this] { dismiss(); };
     addAndMakeVisible(searchBox);
 
-    showAllBtn.setButtonText("CURATED");
-    showAllBtn.setTooltip("Switch between hand-picked stage sounds and the full archive");
+    showAllBtn.setButtonText(TR_ID("button:baba0318", "CURATED"));
+    showAllBtn.setTooltip(TR_ID("tooltip:324102f7", "Switch between hand-picked stage sounds and the full archive"));
     showAllBtn.setClickingTogglesState(true);
     setButtonRole(showAllBtn, ButtonRole::Standard);
     showAllBtn.onClick = [this] {
@@ -57,7 +58,7 @@ public:
     };
     addAndMakeVisible(showAllBtn);
 
-    closeBtn.setButtonText("Close");
+    closeBtn.setButtonText(TR_ID("chrome:close", "Close"));
     setButtonRole(closeBtn, ButtonRole::Subtle);
     closeBtn.onClick = [this] { dismiss(); };
     addAndMakeVisible(closeBtn);
@@ -109,7 +110,7 @@ public:
     if (slotBlocked) {
       infoPanel.setSelection(
           nullptr, false,
-          "This slot already has an instrument. Pick an empty slot, or clear this one first.",
+          TR("This slot already has an instrument. Pick an empty slot, or clear this one first."),
           true);
     }
     rebuildCategories();
@@ -178,7 +179,7 @@ public:
 
     g.setColour(t.text);
     g.setFont(BoutiqueLookAndFeel::condensedFont(16.0f, 0.08f));
-    g.drawText("FANFARE SOUNDS", titleRect.withHeight(19),
+    g.drawText(TR_ID("drawtext:ac7303cc", "FANFARE SOUNDS"), titleRect.withHeight(19),
                juce::Justification::centredLeft, false);
 
     g.setColour(t.textDim);
@@ -304,7 +305,7 @@ private:
           g.fillRoundedRectangle(dlBadge.toFloat(), 2.0f);
           g.setColour(t.foh);
           g.setFont(BoutiqueLookAndFeel::condensedFont(9.0f, 0.04f));
-          g.drawText("DOWNLOAD", dlBadge, juce::Justification::centred, false);
+          g.drawText(TR_ID("drawtext:f87a7ee3", "DOWNLOAD"), dlBadge, juce::Justification::centred, false);
           inner.removeFromRight(4);
         } else {
           auto badge = inner.removeFromRight(58).reduced(0, 5);

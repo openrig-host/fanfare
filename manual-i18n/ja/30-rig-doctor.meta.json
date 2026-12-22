@@ -1,0 +1,13 @@
+{
+  "chunk": "30-rig-doctor.html",
+  "id": "rig-doctor",
+  "lang": "ja",
+  "source_sha256": "601ac2ed20ea6f7be32f4df7142f421402c35c3f948881021d6280e3bda94580",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:26:34Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

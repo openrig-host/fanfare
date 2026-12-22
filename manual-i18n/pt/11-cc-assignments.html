@@ -1,0 +1,62 @@
+									<div class="container">
+										<h3>10. Atribuições de CC &amp; Drawbars Inversos do B3</h3>
+										<span class="image right">[[IMG_7]]</span>
+										<p>Clique no botão <code>CC</code> em qualquer canal (ou mantenha pressionados os controles de FOH/IEM/Mudo dele) para abrir o <strong>Gerenciador de Atribuições de CC</strong>. Por padrão, o Fanfare filtra deliberadamente os MIDI CCs não mapeados (exceto o <strong>CC 1 Mod Wheel</strong> e o <strong>CC 64 Sustain</strong>) para que um toque acidental num knob do controlador não desafine o seu synth no meio do solo. Só entram o CC 1, o CC 64 e os CCs que você mapear ou deixar passar.</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>Recurso</th>
+														<th>Como Funciona</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong>Perfil de Controlador (<code>Profile</code> / <code>Editar...</code> ou <code>Rig &rarr; Perfil de controlador...</code>)</strong></td>
+														<td>Defina <em>uma única vez</em> os CCs dos knobs, sliders e botões do seu teclado físico (armazenado globalmente em <code>%APPDATA%\Fanfare\controller_profile.json</code>, pré-carregado com os padrões da Yamaha CK88). Clique em <code>Editar...</code> para personalizar o seu mapa de hardware, ou clique em <code>Profile</code> dentro da janela de CC de qualquer canal para empurrar os CCs de passthrough padrão do seu controlador num clique só.</td>
+													</tr>
+													<tr>
+														<td><strong>CCs de Fader &amp; Mudo do Canal</strong></td>
+														<td>Vincule sliders ou botões de hardware direto ao <code>FOH CC</code>, ao <code>IEM CC</code> ou ao alternador de <code>Mudo</code> deste canal, além de sobrescrever o <code>MIDI Ch</code> do canal (<code>Global</code>, <code>Omni</code>, <code>Nenhum (apenas roteados)</code> ou <code>Ch 1..16</code>).</td>
+													</tr>
+													<tr>
+														<td><strong>Barra <code>&gt; CC</code> da Janela de VST &amp; <code>Passar Todos CC</code></strong></td>
+														<td>Toda janela de plugin VST3/AU hospedada inclui uma barra fina e recolhível de <code>&gt; CC</code> no topo (começa recolhida em 16 px). Expanda ela para alternar o <strong><code>Passar Todos CC</code></strong> e deixar o plugin receber temporariamente todos os CCs de entrada (0&ndash;127) para o MIDI Learn interno dele, ou clique em <strong><code>Mapa CC</code></strong> para pular direto para o diálogo de Atribuições de CC deste canal. O <code>Passar Todos CC</code> volta sozinho para desligado e restaura o seu filtro de CC quando você fecha a janela do plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+													</tr>
+													<tr>
+														<td><strong>Learn <code>QUICK</code></strong></td>
+														<td>O jeito mais rápido de mapear qualquer coisa na marra: clique em <code>QUICK</code>, mexa num knob dentro da janela do seu plugin VST e mexa num fader do seu teclado MIDI (em qualquer ordem). O Fanfare vincula os dois automaticamente.</td>
+													</tr>
+													<tr>
+														<td><strong><code>INV</code> (Inverter Direção)</strong></td>
+														<td>Inverte a polaridade do CC, de modo que puxar um slider físico <em>para baixo, na sua direção</em> aumente o parâmetro de <code>Min</code> a <code>Max</code>, e empurrá-lo <em>para cima, para longe de você</em>, diminua.</td>
+													</tr>
+													<tr>
+														<td><strong><code>TOG</code> (Modo Toggle com Trava)</strong></td>
+														<td>Transforma um footswitch momentâneo ou um pad de bateria num interruptor com trava: aperte uma vez para virar o parâmetro para <code>Max</code>, aperte de novo para voltar ao <code>Min</code>.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+														<td>Deixa um CC passar direto para dentro do plugin (e, opcionalmente, remapeia o número dele). Clicar em <code>Profile</code> aplica, num único clique, todos os CCs de passthrough definidos no seu Perfil de Controlador global (como Mod Wheel, Expression, Sustain, Sostenuto e Soft Pedal).</td>
+													</tr>
+													<tr>
+														<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+														<td>Atribui um botão de CC para alternar qual dos dois plugins carregados no canal recebe as notas MIDI, mantendo os dois quentes para que as notas seguradas decaiam naturalmente sem serem cortadas.</td>
+													</tr>
+													<tr>
+														<td><strong>Entrada MIDI por Canal &amp; <code>Aceitar sustain (CC64) de qualquer teclado</code></strong></td>
+														<td>Abra a gaveta <strong>Channel Setup</strong> de um canal (<code>...</code> &rarr; <code>Channel Setup</code>) para escolher se o canal escuta <code>Todas entradas MIDI</code> ou só teclados específicos. Por padrão, o sustain (CC 64) segue o(s) teclado(s) atribuído(s) ao canal, para que pedaladas de piano numa prateleira de baixo não embacem um lead de synth numa prateleira de cima. Marque <strong><code>Aceitar sustain (CC64) de qualquer teclado</code></strong> num canal de pad ou strings da prateleira de cima se você ligar um pedal de sustain só na prateleira de baixo e quiser que ele segure notas na de cima também (as notas ficam estritamente isoladas por teclado). Sempre que vários pedais de sustain alimentarem o mesmo canal, o Fanfare faz a mesclagem em OU deles, então soltar um pedal nunca derruba um acorde segurado por outro.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Caso de Uso Real no Palco</span><br />
+											<strong>Puxando Todos os Drawbars (Literalmente):</strong> Por que o botão <strong><code>INV</code> (Inverter)</strong> existe? Por causa dos drawbars do Hammond B3.<br /><br />
+											Num controlador MIDI comum, empurrar um slider <em>para longe</em> de você envia <code>127</code> (máximo), e puxá-lo <em>na sua direção</em> envia <code>0</code> (mínimo). Num órgão Hammond de verdade, os drawbars funcionam exatamente ao contrário: empurrá-los para dentro (para longe de você) é <code>0</code> (silêncio), e <strong>puxá-los para fora, na sua direção</strong>, faz o órgão rugir no <code>8</code> (volume total). Daí a expressão em inglês <em>"pulling out all the stops"</em>, puxar todos os drawbars para fora.<br /><br />
+											Se você mapear os seus 9 sliders MIDI para um plugin de B3 sem o <code>INV</code>, a sua memória muscular fica completamente invertida a noite inteira: você puxa os sliders na sua direção para o grande refrão gospel e o órgão evapora no ar. Clique em <strong><code>INV</code></strong> nos seus 9 mapeamentos de drawbar, e puxar os seus sliders físicos para baixo, na sua direção, puxa os drawbars virtuais para fora, exatamente como Laurens Hammond planejou em 1935.<br /><br />
+											<strong>Caso Bônus (Footswitch de Velocidade do Leslie):</strong> Tem um footswitch momentâneo ou um botão de controlador que só envia <code>127</code> enquanto o seu pé estiver segurando ele? Ative o <strong><code>TOG</code></strong> no seu mapeamento de Leslie Rápido/Lento para que um toque no switch trave o rotor em Rápido, e um segundo toque o devolva ao Lento.
+										</blockquote>
+									</div>

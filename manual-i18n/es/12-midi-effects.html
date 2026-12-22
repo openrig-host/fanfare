@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Efectos MIDI: Transposición, Arpegiador y Armonizador</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Haz clic en <code>MIDI</code> en cualquier tira para abrir su procesador MIDI en tiempo real. Todo en esta pantalla ocurre <em>después</em> del filtro de división de rango de notas de la tira y <em>antes</em> de tus plugins VST (o sinte MIDI-OUT externo), lo que abre un número absurdo de atajos de escenario:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Módulo</th>
+													<th>Qué hace &amp; cómo funciona</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transposición (<code>-48</code> a <code>+48 st</code>)</strong></td>
+													<td>Desplaza las notas entrantes en semitonos solo para <em>esta tira</em>. Como se ejecuta después de la división de rango de notas, tus puntos de división en el teclado físico nunca se mueven cuando transpones un sonido dos octavas arriba o a otra tonalidad.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpegiador (<code>ON / OFF</code>)</strong></td>
+													<td>Generador de patrones sincronizado al tempo con <code>BPM</code> exacto (<code>1</code> a <code>999</code> con flechas de ajuste <code>+/-</code> de mantener para repetir), <code>OCT ARRIBA</code> (<code>0..4</code>), <code>OCT -</code> (<code>0..4</code>), longitud staccato/legato <code>GATE</code> (<code>0.01..1.0</code>), y cuatro motores de patrón: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down), y <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Octavador (<code>OCTAVAS ARRIBA / ABAJO</code>)</strong></td>
+													<td>Apila hasta 3 octavas arriba y 3 octavas abajo de cada nota que tocas. Usa seguimiento de notas con conteo de referencias para que si tu mano toca una nota que el octavador ya está sosteniendo, soltar una tecla no ahogue prematuramente la otra.</td>
+												</tr>
+												<tr>
+													<td><strong>Armonía de escala &amp; disparador de acordes</strong></td>
+													<td>Haz clic en <strong><code>CHORD MAP...</code></strong> para abrir el armonizador visual interactivo de 4 octavas &amp; editor de disparador de acordes. Elige <strong>Armonía de escala</strong> (3ras/5tas/6tas/octavas diatónicas automáticas en cualquier tonalidad &amp; modo), <strong>Disparador de acordes personalizado</strong> (mapea cualquier tecla simple a cualquier voicing de múltiples notas vía <strong>Grabar desde teclado</strong> en vivo, triadas/7mas de relleno rápido, o importando archivos de preset <strong>Ripchord <code>.rpc</code></strong> de terceros), o los presets de escenario integrados <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> y <code>PLAY IN C SPLIT</code>. El seguimiento de voces con conteo de referencias garantiza cero notas colgadas incluso con disparadores solapados.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ENRUTAR ARMONÍA A</code></strong></td>
+													<td>Envía las notas de armonía/octava generadas a través de la consola hacia una tira <em>diferente</em> mientras mantienes tu nota fundamental tocada en la tira actual.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso de escenario 1 &middot; Transposición</span><br />
+										<strong>Tocar cada canción en do («¡La tonalidad del pueblo!»):</strong> Mira, nadie se hizo teclista de bolos porque le encante leer cinco bemoles en re bemol mayor a las 12:45 AM, ni porque el cantante se despertara con la garganta raspada y quiera bajar «Valerie» medio tono a mi bemol.<br /><br />
+										Con <strong>Transposición</strong> por tira, puedes preparar cada canción de tu setlist para tocar en <strong>do mayor (¡la tonalidad del pueblo!)</strong> toda la noche. ¿La canción está en mi bemol? Pon Transpose en <code>+3 st</code> y machaca las teclas blancas. ¿Está en si? Ponla en <code>-1 st</code>. ¡Al público no le importará! (Aunque el bajista que mira tus manos para saber el siguiente acorde se quedará absolutamente loco.)<br /><br />
+										<strong>Bono de teclado dividido:</strong> Cuando cortas un teclado de 88 teclas en cuatro zonas pequeñas, tu sección de metales arriba a la derecha acaba viviendo en el registro de piccolo donde las trompetas suenan como mosquitos enfadados. Baja la transposición de esa tira a <code>-24 st</code> (dos octavas abajo), y tocar la octava superior de tu teclado dispara metales de barítono y tenor ricos y retumbantes en su punto dulce.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso de escenario 2 &middot; Arpegiador</span><br />
+										<strong>«Hungry Like the Wolf» &amp; burbujas de sinte ochentero de un dedo:</strong> Intentar tocar a mano la percolación implacable de semicorcheas de Roland Jupiter-8 de Nick Rhodes en «Hungry Like the Wolf» durante cuatro minutos seguidos mientras también golpeas los stabs de metales del chorus y las cuerdas de sinte es una receta para el túnel carpiano.<br /><br />
+										En su lugar, aísla una sola tecla grave de tu teclado (digamos, <code>C2</code>) como su propia zona de tira, enciende el <strong>Arpegiador</strong> <code>ON</code>, marca el <code>BPM</code> a <code>127.0</code>, pon Pattern en <code>RND</code> (o <code>U/D</code>) con <code>OCT ARRIBA: 2</code> y un <code>GATE</code> corto y saltarín alrededor de <code>0.35</code>. Mantén un dedo pulsado en la esquina inferior (o pisa un pedal de sustain) y la clásica burbuja de sinte de Rio 1982 se engancha toda la noche mientras tus dos manos quedan libres para el resto del arreglo. El mismo truco funciona para «Baba O'Riley», «Save a Prayer», camas de sinte de Stranger Things, o para convertir un pad de cuerdas estático en un chop disco rítmico.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso de escenario 3 &middot; Octavador y armonizador</span><br />
+										<strong>Metales monstruosos de 3 octavas &amp; «Africa» con una mano:</strong> ¿Necesitas un stab de metales masivo de Earth, Wind &amp; Fire setentero o un golpe de octavas de piano cinematográfico de 6 octavas, pero tu mano izquierda está ocupada tocando el bajo de sinte? Enciende el <strong>Octavador</strong> <code>ON</code> con <code>OCTAVAS ARRIBA: 1</code> y <code>OCTAVAS ABAJO: 1</code>. Cada línea de metales de nota simple que toques con dos dedos se dispara automáticamente en tres octavas a la vez.<br /><br />
+										Para «Africa» de Toto, activa <code>AFRICA: PART 1</code> (o <code>PLAY IN C SPLIT</code>), pon <strong>ENRUTAR ARMONÍA A</strong> para que las voces de armonía alimenten tu tira de Marimba/Metales en la tira 4 mientras tu sinte principal toca el lead en la tira 3, y pon el canal MIDI de la tira 4 (en la ventana <code>CC</code>) en <code>Ninguno (solo enrutado)</code>. De repente suenas como cuatro músicos de sesión de 1982 usando una sola mano derecha.
+									</blockquote>
+								</div>

@@ -63,7 +63,9 @@ struct SynthVoiceUnit {
   Dsp::DcoOscillator osc2;
   Dsp::AnalogNoiseGenerator noiseGen;
   Dsp::JunoHpf hpf;
+  Dsp::JunoHpf hpfR;
   Dsp::OtaLadderFilter ladder;
+  Dsp::OtaLadderFilter ladderR;
   Dsp::AnalogAdsr ampEnv;
   Dsp::AnalogAdsr filtEnv;
   Dsp::GateEnvelope gateEnv;
@@ -121,7 +123,9 @@ struct SynthVoiceUnit {
     osc1.reset(0.0);
     osc2.reset(0.25);
     hpf.reset();
+    hpfR.reset();
     ladder.reset();
+    ladderR.reset();
     ampEnv.hardKill();
     filtEnv.hardKill();
     gateEnv.hardKill();

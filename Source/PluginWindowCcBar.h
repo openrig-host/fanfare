@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "CCMappingComponent.h"
 #include "Logger.h"
@@ -33,12 +34,12 @@ public:
         stripName(stripTitle) {
     juce::ignoreUnused(pluginInstance, chainIndex);
 
-    collapseBtn.setButtonText("> CC");
-    collapseBtn.setTooltip("Expand/collapse VST CC Pass-Through & CC Map bar");
+    collapseBtn.setButtonText(TR_ID("button:8e065ddc", "> CC"));
+    collapseBtn.setTooltip(TR_ID("tooltip:a283b0a8", "Expand/collapse VST CC Pass-Through & CC Map bar"));
     collapseBtn.onClick = [this] { setExpanded(!expanded); };
     addAndMakeVisible(collapseBtn);
 
-    passAllToggle.setButtonText("Pass All CC");
+    passAllToggle.setButtonText(TR_ID("button:96b39003", "Pass All CC"));
     passAllToggle.setTooltip(
         "Fanfare deliberately filters out CCs by default (except CC 1 Mod Wheel and CC 64 Sustain) "
         "to prevent accidental changes. Toggle Pass All CC on so this VST can see incoming CCs "
@@ -50,8 +51,8 @@ public:
     };
     addChildComponent(passAllToggle);
 
-    ccMapBtn.setButtonText("CC Map");
-    ccMapBtn.setTooltip("Open this strip's full CC Assignment dialog");
+    ccMapBtn.setButtonText(TR_ID("button:d3e44f61", "CC Map"));
+    ccMapBtn.setTooltip(TR_ID("tooltip:feab37f1", "Open this strip's full CC Assignment dialog"));
     ccMapBtn.onClick = [this] {
       if (slot != nullptr)
         showCCMappingWindow(this, *slot, 0, stripName);

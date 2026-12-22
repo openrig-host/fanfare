@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC-toewijzingen &amp; B3-inverse-trekbuizen</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Klik op de knop <code>CC</code> op een strip (of houd de FOH-, IEM- of STIL-regelaars ervan even ingedrukt) om het <strong>CC-toewijzingsbeheer</strong> te openen. Standaard filtert Fanfare bewust alle niet-toegewezen CC's weg (behalve <strong>CC 1 Mod Wheel</strong> en <strong>CC 64 Sustain</strong>), zodat een toevallige aanraking van een controllerknop je synth niet halverwege je solo ontstemt. Alleen CC 1, CC 64 en de CC's die jij doorlaat of zelf toewijst, komen er nog in.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Functie</th>
+													<th>Hoe het werkt</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controllerprofiel (<code>Profile</code> / <code>Bewerk...</code> of <code>Rig &rarr; Controllerprofiel...</code>)</strong></td>
+													<td>Definieer <em>één keer</em> de CC's van de draaiknoppen, schuiven en knoppen van je fysieke keyboard (wordt globaal opgeslagen in <code>%APPDATA%\Fanfare\controller_profile.json</code>, vooraf gevuld met de standaardwaarden van de Yamaha CK88). Klik op <code>Bewerk...</code> om je hardware-map aan te passen, of klik op <code>Profile</code> in het CC-venster van een strip om de standaard doorlaat-CC's van je controller in één klik door te geven.</td>
+												</tr>
+												<tr>
+													<td><strong>Stripfader- &amp; STIL-CC's</strong></td>
+													<td>Bind hardware-schuiven of -knoppen rechtstreeks aan de <code>FOH CC</code>-, <code>IEM CC</code>- of <code>STIL</code>-schakelaar van deze strip, en stel desgewenst het kanaal van de strip (<code>MIDI Ch</code>) anders in: <code>Globaal</code>, <code>Omni</code>, <code>Geen (alleen geroute)</code> of <code>Ch 1..16</code>.</td>
+												</tr>
+												<tr>
+													<td><strong>VST-vensterbalk <code>&gt; CC</code> &amp; <code>Alle CC doorlaten</code></strong></td>
+													<td>Elk venster van een geladen VST3-/AU-plugin heeft bovenaan een smalle, inklapbare balk <code>&gt; CC</code> (start ingeklapt op 16 px). Klik hem uit om <strong><code>Alle CC doorlaten</code></strong> te schakelen, zodat de plugin tijdelijk alle binnenkomende CC's (0&ndash;127) krijgt voor zijn eigen interne MIDI Learn, of klik op <strong><code>CC-map</code></strong> om meteen in het CC-toewijzingsdialoog van deze strip te springen. <code>Alle CC doorlaten</code> gaat vanzelf weer uit en herstelt je CC-filter zodra je het pluginvenster sluit.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>SNEL</code> LEER</strong></td>
+													<td>De snelste manier om ter plekke iets toe te wijzen: klik op <code>SNEL</code>, beweeg daarna een draaiknop in je VST-pluginvenster en een fader op je MIDI-keyboard (mag in beide volgorde). Fanfare koppelt ze automatisch.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (omgekeerde richting)</strong></td>
+													<td>Keert de CC-polariteit om, zodat een fysieke schuif <em>naar je toe</em> bewegen de parameter van <code>Min</code> naar <code>Max</code> optrekt en <em>van je af duwen</em> hem juist verlaagt.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (vergrendelde schakelmodus)</strong></td>
+													<td>Maakt van een momentary voetswitch of drum-pad een vergrendelde schakelaar: één keer indrukken gooit de parameter op <code>Max</code>, nog een keer indrukken zet hem terug op <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Laat een CC rechtstreeks de plugin binnen (en wijzig desgewenst het nummer). Klik op <code>Profile</code> om alle doorlaat-CC's die in je globale controllerprofiel staan in één klik toe te passen (zoals Mod Wheel, Expression, Sustain, Sostenuto en Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Laat één CC-knop beurtelings de ene of de andere van twee geladen plugins op de strip MIDI-noten ontvangen, terwijl beide warm blijven zodat aangehouden noten op hun natuurlijke manier uitdoven in plaats van afgekapt te worden.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI-ingang per strip &amp; <code>Accepteer sustain (CC64) van elk keyboard</code></strong></td>
+													<td>Open de lade <strong>Channel Setup</strong> van een strip (<code>...</code> &rarr; <code>Channel Setup</code>) en kies of de strip naar <code>Alle MIDI-ingangen</code> luistert of alleen naar bepaalde keyboards. Standaard volgt sustain (CC 64) het (of de) keyboard(s) dat aan de strip is toegewezen, zodat pedaalgebruik op een piano in het onderklavier geen synth-lead op het bovenklavier laat doorsudderen. Vink <strong><code>Accepteer sustain (CC64) van elk keyboard</code></strong> aan op een pad- of strijkersstrip in het bovenklavier als je maar één sustain-pedaal op je onderklavier hebt aangesloten en damit ook de noten van het bovenklavier wilt vasthouden (noten blijven per keyboard strikt gescheiden). Voeden meerdere sustain-pedalen dezelfde strip, dan voegt Fanfare ze met een OR samen, zodat het optillen van één pedaal nooit een akkoord laat vallen dat met een ander pedaal wordt vastgehouden.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>Alle registers uittrekken (letterlijk):</strong> Waarom bestaat de knop <strong><code>INV</code> (Omkeren)</strong>? Vanwege de trekbuizen van de Hammond B3.<br /><br />
+										Op een standaard MIDI-controller stuurt een schuif <em>van je af</em> duwen <code>127</code> (maximum), en <em>naar je toe</em> bewegen geeft <code>0</code> (minimum). Op een echte Hammond werken de trekbuizen precies andersom: insteken (van je af) is <code>0</code> (stil), en <strong>naar je toe uittrekken</strong> laat het orgel brullen op stand <code>8</code> (vol volume). Vandaar de uitdrukking <em>"alle registers uittrekken."</em><br /><br />
+										Als je je 9 MIDI-schuiven zonder <code>INV</code> aan een B3-plugin koppelt, staat je spiergeheugen de hele nacht op zijn kop: je trekt voor het grote gospelrefrein alles naar je toe, en het orgel verdampt in het luchtledige. Klik <strong><code>INV</code></strong> op je 9 trekbuizen-toewijzingen, en je fysieke schuiven naar je toe bewegen trekt de virtuele trekbuizen uit - precies zoals Laurens Hammond het in 1935 bedoelde.<br /><br />
+										<strong>Bonuscasus (Leslie-snelheid-voetswitch):</strong> Heb je een momentary voetswitch of controllerknop die alleen <code>127</code> stuurt zolang je erop blijft staan? Zet <strong><code>TOG</code></strong> aan op je Leslie Fast/Slow-toewijzing, zodat één tik de rotor op Fast vergrendelt en de tweede tik hem weer terugzet op Slow.
+									</blockquote>
+								</div>

@@ -1,0 +1,14 @@
+{
+  "chunk": "12-midi-effects.html",
+  "id": "midi-effects",
+  "lang": "de",
+  "source_sha256": "a5b9ae452c0d02c3851f8daf32274175b43656f4cd7de563536c776887140fa0",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T19:31:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": [],
+  "markup_sync": "image wrapper/class synced to 2026-12-22 source (markup only, prose unchanged)"
+}

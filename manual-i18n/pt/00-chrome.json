@@ -1,0 +1,258 @@
+{
+  "meta_title": " Fanfare: Manual de Sobrevivência de Palco (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": "Manual do usuário e guia de sobrevivência de palco do Fanfare para Windows e macOS. Workstation Quadra de 4 partes integrada com Sound Library segura para uso comercial em 2 pacotes (35 presets inclusos), aliasing de hardware via Stage Setups e roteamento ASIO, Harmonia de Escala e Chord Trigger (importação .rpc), Órgão Fanfare B3 de 91 Tonewheels + Leslie Duplo, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Retornos Aux e hotplug USB à prova de baixista.",
+  "og_title": " Fanfare: Manual de Sobrevivência de Palco (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "og_description": "O manual do usuário e guia de sobrevivência de palco do Fanfare para Windows: 27 capítulos cobrindo o Órgão Fanfare B3, o sintetizador Analógico/Wavetable BLEEP-216, CoplanDX FM, Rig Doctor e ajustes de motor.",
+  "header_title": " Fanfare",
+  "header_subtitle": "O Manual de Sobrevivência de Palco para Windows e macOS",
+  "nav_filter_placeholder": "Filtrar tópicos (ex.: Quadra, SF2, NAM, Pedaleira, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Fluxo de Trabalho em Blocos"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Início Rápido: Som em Dez Minutos"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. O Checklist de Emergência sem Som"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Console Principal e PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. Hotplug USB"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Canais, Trim de FOH e IEM"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. DSP do Canal, LushReverb e IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. Pedaleira de 12 Pedais de FX"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Musette de Acordeon"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Faixa de Notas e Splits"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CCs e Drawbars do B3"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transposição, Arpejo e Acordes/Harmonia"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. Sampler de 8 Pads"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray Analógico + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM FM e Rig 1984"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Órgão Fanfare B3"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. Piano Elétrico HotelBar"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Workstation Quadra"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. Cabine DJ (Canal DJ de Intervalo)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. O Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Cenas (Snapshots)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Stage Queue e Pré-carregamento"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlists e Biblioteca"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Bloco de Notas do Show e Acordes"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. HUD de Tablet e Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Configurações e Roteamento"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups e Aliases de Hardware"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Ajuste de Motor e CPU"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Inspetor de Recursos"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Reparo de Setup)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Feedback e Faça Você Mesmo"
+    }
+  ],
+  "hero": {
+    "title": "Manual de Sobrevivência no Palco",
+    "intro_html": "Tudo o que o Fanfare faz, de plugar o cabo até o último bis. Disponível em 22 idiomas de interface com manuais localizados e <a href=\"help.html\">Stage Genie</a>. Sem som agora? Vá direto para o <a href=\"#no-sound\">Checklist de Emergência</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Comece Aqui",
+        "desc_html": "Blocos básicos, primeiro som em dez minutos e checklist de emergência."
+      },
+      {
+        "href": "main-mixer",
+        "title": "O Console",
+        "desc_html": "Faders master, barramentos FOH e IEM, gravador WAV/FLAC/MP3, Panic e USB hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Canais e DSP",
+        "desc_html": "Cadeias de 4 slots, EQ Curve-Link e <code>RTA POST</code>, pedaleira 12 pedais (NAM), IRs, musette e splits."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI e CCs",
+        "desc_html": "78 templates CC, drawbars B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp e oitavador."
+      },
+      {
+        "href": "quadra",
+        "title": "Instrumentos e Breaks",
+        "desc_html": "Quadra 4 partes, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler e break DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Montar e Tocar",
+        "desc_html": "Song Builder, Cenas (<code>1&ndash;9</code>), Next-Up, Setlists, PDFs no tablet e Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups e Remote",
+        "desc_html": "Funções MIDI lógicas (31 aparelhos), roteamento ASIO, Tablet Stage HUD e Inspetor."
+      },
+      {
+        "href": "settings",
+        "title": "Idiomas e Stage Genie",
+        "desc_html": "22 idiomas UI ao vivo, manuais HTML localizados, temas e ajuda Stage Genie."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor e Motor",
+        "desc_html": "Diagnóstico e reparo de rigs, ajuste híbrido de CPU, alerta térmico e código aberto."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Página Inicial do Fanfare</a></li><li><a href=\"blog/\">Blog de Desenvolvimento</a></li><li>Design: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Console ao vivo Studio do Fanfare",
+    "[[IMG_2]]": "Gerenciador de Plugins do Fanfare - pastas de scan personalizadas de VST3 e LV2, busca e alternâncias de ativar/desativar",
+    "[[IMG_3]]": "Console Principal do Fanfare com canais estreitos legíveis, botões E, medidores VU e Gravador WAV FOH",
+    "[[IMG_4]]": "Faders e medidores VU duplos de FOH e IEM",
+    "[[IMG_5]]": "Painel de DSP do canal",
+    "[[IMG_6]]": "Editor de piano de aprendizado de faixa de notas",
+    "[[IMG_7]]": "Gerenciador de Atribuição de CC",
+    "[[IMG_8]]": "Barra Pass All CC da Janela VST com Learn CC do HALion 7",
+    "[[IMG_9]]": "Painel de Efeitos MIDI",
+    "[[IMG_10]]": "Sampler de 8 Pads e Editor de Corte de Forma de Onda",
+    "[[IMG_11]]": "Sintetizador Hairspray (BLEEP-216) polifônico de 16 vozes analógico e wavetable com 96 presets",
+    "[[IMG_12]]": "Sintetizador FM Poloshirt FM (CoplanDX) de 16 vozes com 5 modos de hardware, 558 presets vintage e roteamento de algoritmos",
+    "[[IMG_13]]": "Piano Elétrico HotelBar - Room 73 Rhodes e Room 200A Wurlitzer",
+    "[[IMG_14]]": "Player DJ de Dois Decks para Música de Intervalo",
+    "[[IMG_15]]": "Rail de Snapshots na extrema direita ao lado dos medidores master FOH/IEM, Click Track de IEM e PANIC",
+    "[[IMG_16]]": "HUD de Palco em Tablet do Fanfare rodando via SoftAP de Wi-Fi de Palco",
+    "[[IMG_17]]": "Touch Mixer móvel do Fanfare com faders duplos de FOH e IEM",
+    "[[IMG_18]]": "Plugins VST3 ativos e monitoramento de desempenho"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "O console completo de palco: 24 canais, seção master FOH/IEM e barra de setlist fixa.",
+    "[[IMG_2]]": "Plugin Manager: escaneie pastas, busque e alterne plugins sem sair do show.",
+    "[[IMG_3]]": "Seção master: faders FOH e IEM, medidores VU, Panic e o gravador WAV.",
+    "[[IMG_4]]": "Faders duplos FOH/IEM com VU meters - os dois números que você acompanha a noite toda.",
+    "[[IMG_5]]": "Strip DSP: EQ, dinâmica e envios de reverb por canal.",
+    "[[IMG_6]]": "Note Range Learn: mapeie a extensão e os splits do teclado de uma só vez.",
+    "[[IMG_7]]": "CC Assignment Manager: 78 templates cobrindo cada pedal, knob e fader.",
+    "[[IMG_8]]": "Pass All CC: deixe o plugin ouvir todos os controladores para o próprio MIDI Learn.",
+    "[[IMG_9]]": "MIDI Effects: transpose, arpejador e Scale Harmony em um único painel.",
+    "[[IMG_10]]": "Splice Editor: corte um sample e mapeie os trechos nos 8 pads.",
+    "[[IMG_11]]": "Hairspray: osciladores analógicos e wavetables, 96 presets prontos para o palco.",
+    "[[IMG_12]]": "Poloshirt FM: FM de 32 vozes com 5 modos de hardware e 558 presets vintage.",
+    "[[IMG_13]]": "HotelBar EP: timbres Room 73 Rhodes e Room 200A Wurlitzer.",
+    "[[IMG_14]]": "Break Music: player dual-deck para músicas de intervalo e vinhetas.",
+    "[[IMG_15]]": "Snapshots Rail: mixes mute-solo e recall de roteamento em um toque.",
+    "[[IMG_16]]": "Tablet Stage HUD: todo o repertório de relance via Stage Wi-Fi.",
+    "[[IMG_17]]": "Touch Mixer: faders, mutes e snapshots direto do celular ou tablet.",
+    "[[IMG_18]]": "Resource Inspector: cada plugin carregado, sua janela e seu custo de CPU."
+  }
+}

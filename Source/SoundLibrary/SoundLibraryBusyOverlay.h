@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../I18n.h"
 
 #include "BoutiqueLookAndFeel.h"
 #include "SoundLibrary/SoundLibraryBackgroundTask.h"
@@ -125,7 +126,7 @@ public:
             g.drawRoundedRectangle(cancel.toFloat().reduced(0.5f), 4.0f, 1.0f);
             g.setColour(cancelHovered ? accent : ThemeManager::get(Theme::Role::textDim));
             g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.10f));
-            g.drawText("CANCEL", cancel, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:30ecf416", "CANCEL"), cancel, juce::Justification::centred, false);
         }
     }
 

@@ -1,0 +1,40 @@
+									<div class="image main" data-position="center">
+										<span class="image fit">[[IMG_1]]</span>
+									</div>
+									<div class="container">
+										<header class="major">
+											<h2>Bem-vindo ao Fanfare. Não Entre em Pânico.</h2>
+											<p>1. O Fluxo de Trabalho em Blocos: Canais &rarr; Músicas &rarr; Cenas &rarr; Setlists</p>
+										</header>
+										<blockquote>
+											<span class="use-case-label">Por que o Fanfare Existe</span><br />
+											O Fanfare foi criado originalmente para um público de uma pessoa só: o autor, construído diretamente em volta dos shows dele tocando em bandas de folk-rock e cover do leste do Canadá. O velho host de VST para Windows favorito dele, o <strong>Brainspawn Forte</strong>, foi descontinuado quase uma década atrás, e ele era pão-duro demais para comprar um Mac só para rodar o Apple MainStage. Então ele construiu o Fanfare para preencher o vazio.
+										</blockquote>
+										<p>Se você clicou num botão <code>Ajuda</code> (ou <code>Ajuda &rarr; Manual do usuário...</code>) durante o soundcheck porque nada está fazendo som e o baterista já está contando, respire fundo. O capítulo que você quer de verdade é o <a href="#no-sound">Checklist de Emergência sem Som</a> (Capítulo 3). O Fanfare foi feito para um único trabalho: fazer o tecladista atravessar um show ao vivo sem um único dropout, nota presa ou troca de música atrapalhada. Sem cabos de patch virtuais, e sem grafos de nós estilo espaguete que exigem um diploma de engenharia elétrica às 23h30 num bar escuro.</p>
+										<p>A maioria dos hosts de plugins te obriga a reconstruir o universo inteiro do zero para cada música, ou a espremer 60 plugins num arquivo gigante até seu laptop cheirar a torradeira. O Fanfare usa uma hierarquia rigorosa de quatro níveis em que você monta seus instrumentos favoritos uma vez só e encaixa tudo como peças de LEGO:</p>
+
+										<div class="row">
+											<div class="col-6 col-12-xsmall">
+												<h4>Nível 1: Canal (<code>.orstrip</code>)</h4>
+												<p><strong>O Tijolo.</strong> Um único canal com até 3 plugins VST3 empilhados, EQ de 10 bandas, compressor, delay stereo/ping-pong/tape, trim de IEM por canal, split de notas e mapeamentos de CC MIDI (como os drawbars do seu B3).</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Nível 2: Música (<code>.json</code>)</h4>
+												<p><strong>O Arranjo.</strong> Um rack completo de mixer de 24 canais montado para uma música específica, mais efeitos master de FOH/IEM e cifras específicas da música.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Nível 3: Cena</h4>
+												<p><strong>O Snapshot.</strong> Snapshots instantâneos e de latência zero <em>dentro</em> de uma Música que alternam mutes do canal, níveis de fader, faixas de notas e arpejadores entre Verso, Refrão e Solo.</p>
+											</div>
+											<div class="col-6 col-12-xsmall">
+												<h4>Nível 4: Setlist (<code>.orset</code>)</h4>
+												<p><strong>O Show.</strong> Sua lista ordenada de Músicas para o show desta noite, com pré-carregamento automático em segundo plano da próxima Música enquanto você toca a atual.</p>
+											</div>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Caso de Uso Real no Palco</span><br />
+											<strong>Por que Montar os Tijolos Primeiro?</strong> Imagine que você passa a tarde de terça ajustando o canal definitivo de Hammond B3 + Leslie, completo com os nove drawbars mapeados nos sliders do seu controlador, pedal de expressão no CC 11 e um filtro high-pass para você não pisar nas frequências do baixista. Salve esse canal uma vez como <code>Dirty B3.orstrip</code>.<br /><br />
+											Agora, sempre que a banda acrescentar três novas músicas de rock clássico na tarde de sexta, você não remapeia um único knob. Você abre o <strong>BUILD SONG</strong>, marca a caixa ao lado de <code>Dirty B3</code>, marca <code>70s Rhodes</code>, marca <code>Oberheim Brass</code>, digita o título da música e aperta <strong>CRIAR E CARREGAR MÚSICA</strong>. Em doze segundos você está pronto para o show.
+										</blockquote>
+									</div>

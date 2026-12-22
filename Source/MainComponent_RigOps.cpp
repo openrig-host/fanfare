@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
@@ -71,8 +72,8 @@ void MainComponent::refreshSceneButtons() {
     button->onClicked = [this, id = entry.id](int) { jumpToSetlistEntry(id); };
     button->onRightClicked = [this, id = entry.id, button](int, const juce::MouseEvent&) {
       juce::PopupMenu menu;
-      menu.addItem(1, "Replace Song...");
-      menu.addItem(2, "Remove from Setlist");
+      menu.addItem(1, TR_ID("menu:94d3eef0", "Replace Song..."));
+      menu.addItem(2, TR_ID("menu:55dec100", "Remove from Setlist"));
       juce::Component::SafePointer<MainComponent> safeThis(this);
       menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(button),
           [safeThis, id](int result) {
@@ -115,6 +116,7 @@ void MainComponent::recallSnapshot(int sceneIdx) {
     return;
   engine.loadScene(sceneIdx);
   snapshotRail.setActiveIndex(sceneIdx);
+  refreshTopSnapshotButtons();
   for (auto *comp : rackSlotComponents)
     comp->repaint();
   if (webServer)
@@ -138,6 +140,27 @@ void MainComponent::refreshSnapshotRail() {
     items.push_back(std::move(d));
   }
   snapshotRail.setSnapshots(items);
+  refreshTopSnapshotButtons();
+}
+
+void MainComponent::refreshTopSnapshotButtons() {
+  topSnapshotButtons.clear();
+  const int n = engine.getNumScenes();
+  const int cur = engine.getCurrentSceneIndex();
+  for (int i = 0; i < n; ++i) {
+    auto *btn = new TopSnapshotButton(juce::String(i + 1) + "  " + engine.getSceneName(i));
+    Fanfare::setButtonRole(
+        *btn, i == cur ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
+    btn->setTooltip("Click to recall Snapshot " + juce::String(i + 1) +
+                    " (right-click to update, rename, MIDI learn, or delete)");
+    btn->onClick = [this, i] { recallSnapshot(i); };
+    btn->onRightClick = [this, i, btn] { showSnapshotContextMenu(i, btn); };
+    addChildComponent(btn);
+    topSnapshotButtons.add(btn);
+  }
+  topSnapshotUpdateBtn.setEnabled(cur >= 0 && cur < n);
+  if (topBarMode == TopBarMode::Snapshots)
+    resized();
 }
 
 void MainComponent::promptRenameSnapshot(int idx) {
@@ -195,8 +218,8 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
     return;
   juce::PopupMenu menu;
   menu.addSectionHeader("SNAPSHOT " + juce::String(idx + 1) + ": " + engine.getSceneName(idx));
-  menu.addItem(1, "Update from Current");
-  menu.addItem(2, "Rename...");
+  menu.addItem(1, TR_ID("menu:32d3235c", "Update from Current"));
+  menu.addItem(2, TR_ID("menu:513bdd77", "Rename..."));
 
   juce::PopupMenu colorMenu;
   int palCount = 0;
@@ -216,7 +239,7 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
       info += " / Ch " + juce::String(currentCh);
     menu.addItem(-1, info, false, false);
   }
-  menu.addItem(3, "Assign MIDI Trigger (Learn)...");
+  menu.addItem(3, TR_ID("menu:b7113832", "Assign MIDI Trigger (Learn)..."));
   if (currentPC >= 0)
     menu.addItem(4, "Clear MIDI Trigger");
   const auto onLoadActions = engine.getSceneOnLoadMidi(idx);
@@ -226,7 +249,7 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
 
   if (engine.getNumScenes() > 1) {
     menu.addSeparator();
-    menu.addItem(5, "Delete Snapshot");
+    menu.addItem(5, TR_ID("menu:6c69f0d9", "Delete Snapshot"));
   }
 
   juce::Component::SafePointer<MainComponent> safeThis(this);
@@ -299,16 +322,16 @@ void MainComponent::updatePreloadStatus() {
     capsule = "End of setlist";
   } else if (nextIdx >= 0) {
     if (sm.isPreloading()) {
-      capsule = "Next: " + name + " (loading...)";
+      capsule = TR("Next:") + " " + name + " " + TR("(loading...)");
       colour = ThemeManager::get(Theme::Role::warn);
     } else if (sm.isPreloaded()) {
       capsule = "Next ready: " + name;
       colour = ThemeManager::get(Theme::Role::ok);
     } else if (sm.isPreloadFailed()) {
-      capsule = "Next: " + name + " (preload failed)";
+      capsule = TR("Next:") + " " + name + " " + TR("(preload failed)");
       colour = ThemeManager::get(Theme::Role::danger);
     } else {
-      capsule = "Next: " + name;
+      capsule = TR("Next:") + " " + name;
     }
   }
 
@@ -344,7 +367,15 @@ void MainComponent::loadRigAsync(const juce::File &file,
   }
 
   songLoadScheduled = true;
-  closeAllPluginWindows();
+  bool anyPinned = false;
+  for (int i = 0; i < engine.getNumSlots(); ++i) {
+    if (engine.isSlotPersistent(i)) {
+      anyPinned = true;
+      break;
+    }
+  }
+  if (!anyPinned)
+    closeAllPluginWindows();
   closeNoteRangeOverlay();
   Fanfare::SetlistManager::getInstance().prepareForRigLoad(file);
   SaveHistory::snapshotBeforeLoadAsync(file);
@@ -675,18 +706,20 @@ void MainComponent::resetToNewSong() {
       anyLoaded = true;
 
   auto performReset = [this] {
-    closeAllPluginWindows();
-  closeNoteRangeOverlay();
+    closeNoteRangeOverlay();
     engine.clearAllRacks();
+    closeOrphanedPluginWindows();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};
     Fanfare::SetlistManager::getInstance().setPlayingFile({});
     currentSetupIndex = -1;
-    setupNameLabel.setText("Untitled song", juce::dontSendNotification);
+    setupNameLabel.setText(TR_ID("label:5404d7a3", "Untitled song"), juce::dontSendNotification);
     for (int i = 0; i < engine.getNumSlots(); ++i) {
       if (auto *s = engine.getSlot(i)) {
+        if (s->isPersistent())
+          continue;
         if (i == 0)
-          s->setName("Monitor In");
+          s->setName(TR_ID("chrome:monitor_in", "Monitor In"));
         else if (i == 1)
           s->setName("Keyboard");
         else

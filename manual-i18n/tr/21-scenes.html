@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Snapshots Rail (Anında Sıfır Gecikmeli Mix &amp; Routing Geri Çağırma)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>Konsolun <strong>en sağ kenarı</strong> boyunca sabit, daraltılabilir <strong>Snapshots Rail</strong> bulunur (<code>SNAPS</code>, 84&nbsp;px genişliğinde veya <code>&gt;</code> / <code>&lt;</code> ile 22&nbsp;px'lik bir sekmeye daraltılabilir). Kalıcı Üst Çalma Listesi Çubuğundan tamamen bağımsız olan Snapshots, tüm VST'lerinizi set başında bir kez yüklemenizi ve şarkı ortasında bir eklentiyi veya sample'ı asla yeniden yüklemeden sesleri anında değiştirmenizi sağlar:</p>
+									<ul>
+										<li>Şerit Mute / Unmute durumları (<code>STAGE COMPACT</code> açıkken otomatik daralma durumları dahil)</li>
+										<li>Şerit FOH &amp; IEM fader seviyeleri, bus routing, şerit başına <code>IEM AYAR</code> ofsetleri ve Aux send'leri</li>
+										<li>Note Range split'leri, Transpose ayarları, şerit başına CC atamaları (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) ve MIDI kanal geçersiz kılmaları</li>
+										<li>Şerit DSP ayarları (EQ, Gate, Compressor, Stereo/Ping-Pong/Tape Delay, Reverb, Chorus, Musette)</li>
+										<li>Arpeggiator, Harmonizer ve Sampler durumları</li>
+									</ul>
+									<p><strong>Güvenli Canlı Geçiş (Kazara Üzerine Yazma Yok, Basılı Notlar Çınlamaya Devam Eder):</strong> Mevcut rack'inizi yeni, renk etiketli bir Snapshot olarak yakalamak için rayın altındaki <strong><code>+</code></strong> düğmesine tıklayın; bir Snapshot'ın üzerine yalnızca bilerek yazmak istediğinizde <strong><code>UPD</code></strong> düğmesine tıklayın (veya bir karoya sağ tıklayıp &rarr; <em>Geçerli Durumdan Güncelle</em> deyin) - canlıyken bir fader'ı itmek, uzaklaştığınızda kayıtlı Snapshot'ınızı asla bozmaz. Yalnızca mute, seviye veya DSP değiştiren Snapshot'lar arasında geçiş yaparken Fanfare global MIDI panic'i atlar; böylece basılı akorlar ve sustain kuyrukları pürüzsüz çınlar (MIDI panic yalnızca bir şeridin tuş aralığı, transpose veya MIDI kanalı değiştiyse devreye girer). Herhangi bir Snapshot karosuna sağ tıklayarak <strong>Geçerli Durumdan Güncelle</strong>, <strong>YENİDEN ADLANDIR</strong> (kompakt ~8 karakterlik sahne etiketleri), <strong>Color</strong> seçin (9 sahne rengi), <strong>MIDI Tetiği Ata (Öğren)...</strong> veya <strong>Sil</strong> deyin. Dizüstü tuşları <strong><code>1</code>&ndash;<code>9</code></strong> Snapshot 1&ndash;9'u doğrudan geri çağırır.</p>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Verse Piyano &rarr; Chorus Synth Brass &rarr; Bridge Solo:</strong> Aynı parçanın Verse ve Chorus bölümleri için asla iki ayrı Şarkı yüklemeyin. Piyano'nuzu 2. Şeride, Synth Brass'ınızı 3. Şeride ve Minimoog Lead'inizi 4. Şeride <em>tek</em> bir Şarkı içine koyun. <strong>Scene 1 ("VERSE")</strong> içinde 2. Şeridin (Piyano) sesini açın ve 3 &amp; 4. Şeritleri sessize alın. <code>+ SCENE</code> düğmesine tıklayın, <strong>"CHORUS"</strong> adını verin ve 3. Şeridin (Brass) sesini açın. <code>+ SCENE</code> düğmesine tıklayın, <strong>"SOLO"</strong> adını verin ve 4. Şeridin (Moog) sesini açın. Üç eklenti de zaten aynı Şarkı içinde RAM'de oturduğu için Verse, Chorus ve Solo arasında geçiş <strong>0.0 milisaniye</strong> sürer ve basılı reverb kuyruklarını asla kesmez.
+									</blockquote>
+								</div>

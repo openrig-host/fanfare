@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <array>
 #include <cmath>
 #include <functional>
@@ -54,12 +55,12 @@ public:
     };
 
     algDownBtn.setButtonText("<");
-    algDownBtn.setTooltip("Previous FM Algorithm");
+    algDownBtn.setTooltip(TR_ID("tooltip:c30130b1", "Previous FM Algorithm"));
     algDownBtn.onClick = [this] { stepAlgorithm(-1); };
     addAndMakeVisible(algDownBtn);
 
     algUpBtn.setButtonText(">");
-    algUpBtn.setTooltip("Next FM Algorithm");
+    algUpBtn.setTooltip(TR_ID("tooltip:7715ddc1", "Next FM Algorithm"));
     algUpBtn.onClick = [this] { stepAlgorithm(1); };
     addAndMakeVisible(algUpBtn);
 
@@ -302,7 +303,7 @@ private:
       if (!pegHeaderRect.isEmpty()) {
         g.setColour(ThemeManager::get(Theme::Role::engrave));
         g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.05f));
-        g.drawText("PITCH ENVELOPE (50 = CENTER)", pegHeaderRect,
+        g.drawText(TR_ID("drawtext:b8900d1d", "PITCH ENVELOPE (50 = CENTER)"), pegHeaderRect,
                    juce::Justification::centredLeft, false);
       }
     };
@@ -411,12 +412,12 @@ private:
       g.setColour(ThemeManager::get(Theme::Role::engrave));
       g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.05f));
       if (!choLabelRect.isEmpty())
-        g.drawText("CHORUS", choLabelRect, juce::Justification::centredLeft, false);
+        g.drawText(TR_ID("drawtext:cfa447ea", "CHORUS"), choLabelRect, juce::Justification::centredLeft, false);
       if (!dlyLabelRect.isEmpty())
-        g.drawText("PING-PONG DELAY", dlyLabelRect,
+        g.drawText(TR_ID("drawtext:1db959bf", "PING-PONG DELAY"), dlyLabelRect,
                    juce::Justification::centredLeft, false);
       if (!revLabelRect.isEmpty())
-        g.drawText("LUSH REVERB", revLabelRect, juce::Justification::centredLeft,
+        g.drawText(TR_ID("drawtext:c63c2f46", "LUSH REVERB"), revLabelRect, juce::Justification::centredLeft,
                    false);
     };
 

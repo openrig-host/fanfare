@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "source": "docs/manual.html",
+  "source_sha256": "f24fa1c8abe1e4b74d379081c050600d81814a83124d5bc77f0a6b27bafca0c3",
+  "extracted_utc": "2026-12-22T19:29:09Z",
+  "chunk_count": 32,
+  "image_count": 18,
+  "chunks": [
+    {
+      "index": 0,
+      "id": "chrome",
+      "kind": "chrome",
+      "file": "00-chrome.json",
+      "sha256": "44e605f1ce80b24767ab60d0c7388262aa29da17fbb4d57e8ead22a21ad7983c",
+      "words": 1230
+    },
+    {
+      "index": 1,
+      "id": "workflow",
+      "kind": "section",
+      "file": "01-workflow.html",
+      "sha256": "85032bcc1cc6fb41250a7860bdc612ed140b19359895e013bad1cfdec1b66357",
+      "words": 451
+    },
+    {
+      "index": 2,
+      "id": "quick-start",
+      "kind": "section",
+      "file": "02-quick-start.html",
+      "sha256": "d7085d11d305b9b7aacc6fe3584c0b7672b702456a43df5a43150501587e6f12",
+      "words": 754
+    },
+    {
+      "index": 3,
+      "id": "no-sound",
+      "kind": "section",
+      "file": "03-no-sound.html",
+      "sha256": "73ceb5c4a2f2d1e5cd98b75824fc546360b574ff5d313f5b15d70be322843318",
+      "words": 348
+    },
+    {
+      "index": 4,
+      "id": "main-mixer",
+      "kind": "section",
+      "file": "04-main-mixer.html",
+      "sha256": "e0dd7e6fb8e4404ef07b265299e89e7c6a69eb2ef44d233bde326c97bcae322f",
+      "words": 1025
+    },
+    {
+      "index": 5,
+      "id": "usb-hotplug",
+      "kind": "section",
+      "file": "05-usb-hotplug.html",
+      "sha256": "33a692193dd7c8035cae65e2e292688b279e0f98fefdd0b4a1cae119dbfca399",
+      "words": 229
+    },
+    {
+      "index": 6,
+      "id": "strips",
+      "kind": "section",
+      "file": "06-strips.html",
+      "sha256": "40a5329578e6a1ce2745a77c931a2f9a7326e957de34123219091d6a4c6c6f8f",
+      "words": 1307
+    },
+    {
+      "index": 7,
+      "id": "channel-strip-dsp",
+      "kind": "section",
+      "file": "07-channel-strip-dsp.html",
+      "sha256": "7bd63366c0c507dfb4ae496287e2b40309fe4e129a79ec10e0390a87f68f22c1",
+      "words": 711
+    },
+    {
+      "index": 8,
+      "id": "pedalboard",
+      "kind": "section",
+      "file": "08-pedalboard.html",
+      "sha256": "1e74b078fed36803d12d38c2eb5da5ba3eebb80b20b87cb16c583ab81812b70f",
+      "words": 307
+    },
+    {
+      "index": 9,
+      "id": "musette",
+      "kind": "section",
+      "file": "09-musette.html",
+      "sha256": "a28231ef37f674a73b789eac649d692bc9fcfd29a78c57a53eace636b8b5d144",
+      "words": 210
+    },
+    {
+      "index": 10,
+      "id": "note-range",
+      "kind": "section",
+      "file": "10-note-range.html",
+      "sha256": "4e28cb9292b8c564e106193568ed2a3bd5e65c8a7ac7f40a233a86388081d83e",
+      "words": 356
+    },
+    {
+      "index": 11,
+      "id": "cc-assignments",
+      "kind": "section",
+      "file": "11-cc-assignments.html",
+      "sha256": "00ceb83d85f788547825c7136ba12bd2cd61193a0a55ffa52946f95b744b3e1a",
+      "words": 776
+    },
+    {
+      "index": 12,
+      "id": "midi-effects",
+      "kind": "section",
+      "file": "12-midi-effects.html",
+      "sha256": "a5b9ae452c0d02c3851f8daf32274175b43656f4cd7de563536c776887140fa0",
+      "words": 789
+    },
+    {
+      "index": 13,
+      "id": "sampler",
+      "kind": "section",
+      "file": "13-sampler.html",
+      "sha256": "99549c63b3bdf30bf3064cd92f0971346da4d59ec6b60223016a7cbeacc440c2",
+      "words": 379
+    },
+    {
+      "index": 14,
+      "id": "bleep-synth",
+      "kind": "section",
+      "file": "14-bleep-synth.html",
+      "sha256": "2bc072c2a5229bc1caac7f40404c1e56a95093315f42340b7d44a9fb3037bccc",
+      "words": 702
+    },
+    {
+      "index": 15,
+      "id": "coplan-dx",
+      "kind": "section",
+      "file": "15-coplan-dx.html",
+      "sha256": "5185e94be5c6431d5237c022ea61afaf5bd784471dc83e815f55ed759e7662da",
+      "words": 610
+    },
+    {
+      "index": 16,
+      "id": "b3-organ",
+      "kind": "section",
+      "file": "16-b3-organ.html",
+      "sha256": "0bdf0d25b1b5c1994ef1ccf5ea3f887bebfd6c29859a86d68f519a72a7ff5619",
+      "words": 524
+    },
+    {
+      "index": 17,
+      "id": "hotelbar-ep",
+      "kind": "section",
+      "file": "17-hotelbar-ep.html",
+      "sha256": "93b79b704571a3dd0871e01d07028c109075ba3b98e839e84346ebfab8373158",
+      "words": 319
+    },
+    {
+      "index": 18,
+      "id": "quadra",
+      "kind": "section",
+      "file": "18-quadra.html",
+      "sha256": "2bbf74bc8a84277a440eb571d1390ec88f83792b1bc0b70314d1df434e5788b6",
+      "words": 574
+    },
+    {
+      "index": 19,
+      "id": "break-music",
+      "kind": "section",
+      "file": "19-break-music.html",
+      "sha256": "40f05cd0660c30b30c6024d153c041e4fc7cc73b534b4fbf20f1fd75aebcba60",
+      "words": 688
+    },
+    {
+      "index": 20,
+      "id": "song-builder",
+      "kind": "section",
+      "file": "20-song-builder.html",
+      "sha256": "75a9fcb307b2b6adca2e6187236c884fd778ea81a7ef997540aa44d676f9efe3",
+      "words": 220
+    },
+    {
+      "index": 21,
+      "id": "scenes",
+      "kind": "section",
+      "file": "21-scenes.html",
+      "sha256": "cd532628069878f0399656871edd631c42ad588cffc7a7ff461900860abff68d",
+      "words": 398
+    },
+    {
+      "index": 22,
+      "id": "stage-queue",
+      "kind": "section",
+      "file": "22-stage-queue.html",
+      "sha256": "fb357e235d3ee3c45afada710e61b0277167f9e2676dd583481f5d192672935b",
+      "words": 148
+    },
+    {
+      "index": 23,
+      "id": "setlists",
+      "kind": "section",
+      "file": "23-setlists.html",
+      "sha256": "a02d85e91ddfbdfe4ed53816c712139064d3660bed340afe5d25e7eb1f65bae8",
+      "words": 159
+    },
+    {
+      "index": 24,
+      "id": "gig-notepad",
+      "kind": "section",
+      "file": "24-gig-notepad.html",
+      "sha256": "2b073dce5a3c18122f9de71feb3e5533476b99bbbdcf63b6b5fb3ae1c544494e",
+      "words": 236
+    },
+    {
+      "index": 25,
+      "id": "web-remote",
+      "kind": "section",
+      "file": "25-web-remote.html",
+      "sha256": "f6913b139768e7ad08ecda28397ea92c5a79c5fd9fa4f6c16b07cc6364def534",
+      "words": 406
+    },
+    {
+      "index": 26,
+      "id": "settings",
+      "kind": "section",
+      "file": "26-settings.html",
+      "sha256": "76de8132a16d98bb1a5b6d7ef47bc981512368124ff6054398971c071289ca3f",
+      "words": 822
+    },
+    {
+      "index": 27,
+      "id": "stage-setups",
+      "kind": "section",
+      "file": "27-stage-setups.html",
+      "sha256": "8800ceb4bf7b0cd8ebac331dff88ea9cbd958b73c2bdbbb939ceabd0350b9bc2",
+      "words": 305
+    },
+    {
+      "index": 28,
+      "id": "engine-tuning",
+      "kind": "section",
+      "file": "28-engine-tuning.html",
+      "sha256": "0698b5a91daca58c4b6d8e20b66ce63b7c6174f47f90946e42b4ae87827254d1",
+      "words": 395
+    },
+    {
+      "index": 29,
+      "id": "resource-inspector",
+      "kind": "section",
+      "file": "29-resource-inspector.html",
+      "sha256": "38bfcc020f29af1e7bca1522be571ab44951035c3172e8d4b35d623f67ca1a6e",
+      "words": 217
+    },
+    {
+      "index": 30,
+      "id": "rig-doctor",
+      "kind": "section",
+      "file": "30-rig-doctor.html",
+      "sha256": "601ac2ed20ea6f7be32f4df7142f421402c35c3f948881021d6280e3bda94580",
+      "words": 631
+    },
+    {
+      "index": 31,
+      "id": "community",
+      "kind": "section",
+      "file": "31-community.html",
+      "sha256": "0587df88372fe5a2c563c79d0b4bd00f96605f074c305db36c80b8a3d200f177",
+      "words": 155
+    }
+  ]
+}

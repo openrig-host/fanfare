@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. Sahneye Dayanıklı USB Hotplug &amp; Otomatik Kurtarma</h3>
+<p>Çoğu Windows DAW'ında, bir USB MIDI kontrolcüsü veya USB ASIO ses arabirimi yarım saniyeliğine bağlantıyı kaybederse, seni donmuş bir ekran, yeniden başlatana kadar yeniden bağlanmayı reddeden ölü bir MIDI portu veya korkunç bir tam ölçekli beyaz gürültü patlaması ödüllendirir.</p>
+									<p>Fanfare hem USB MIDI portlarını hem de ASIO/WASAPI ses akışını sürekli izler:</p>
+									<ul>
+										<li><strong>Otomatik USB MIDI Yeniden Bağlama:</strong> Fanfare her saniye yeni bağlanan veya gücü kesilip açılan USB MIDI klavyelerini kontrol eder. Bir klavye düşerse, Fanfare takılı kalmış notaları önlemek için otomatik bir <code>PANIC</code> ateşler; geri taktığın anda Fanfare bayat Windows handle'ını kapatır ve portu canlı olarak yeniden açar.</li>
+										<li><strong>Otomatik ASIO Ses Kurtarma:</strong> Ses arabirimin kaybolur veya donanım geriçağırımları 1.5 saniyeden uzun durursa, Fanfare kurtarma moduna girer (üst çubukta <code>LAT: RECONNECT...</code> gösterir) ve USB veriyolu yerleşir yerleşmez tam ASIO sürücünü, örnekleme hızını, tampon boyutunu ve kanal yönlendirmeni otomatik olarak yeniden başlatır.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Bas Gitarist Olayı:</strong> Bas gitaristin şarkı ortasında USB kablonu yanlışlıkla bilgisayardan söktüğünde fareye dokunma. Fanfare'i yeniden başlatma. Ses Ayarları'nı bile açma. Sadece USB kablosunu geri tak, üçe kadar say, çalmaya dön ve bas gitaristine gülümse. Fanfare tarihindeki muhtemelen en önemli tek güncelleme.
+									</blockquote>
+								</div>

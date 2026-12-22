@@ -1,0 +1,258 @@
+{
+  "meta_title": " Fanfare: Podium-Overlevingshandboek (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_description": " Fanfare Handleiding & Podium-Overlevingsgids voor Windows & macOS. Ingebouwde Quadra 4-Parts Workstation met commerciële veilige Sound Library in 2-pack (35 meegeleverde presets), Podiumsetups met hardware-aliasing & ASIO-routers, Schaalharmonie & Akkoordtrigger (.rpc-import), Fanfare B3 91-toonwielorgel + Dubbele Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux-returns en bassist-proof USB-hotplug.",
+  "og_title": " Fanfare: Podium-Overlevingshandboek (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "og_description": "De Fanfare-handleiding en podium-overlevingsgids voor Windows: 27 hoofdstukken over Fanfare B3 Orgel, BLEEP-216 Analog/Wavetable-synth, CoplanDX FM, Rig Doctor en engine-tuning.",
+  "header_title": " Fanfare",
+  "header_subtitle": "Het Windows & macOS Podium-Overlevingshandboek",
+  "nav_filter_placeholder": "Onderwerpen filteren (bijv. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Bouwsteenworkflow"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Snelstart: in tien minuten geluid"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Noodchecklist: geen geluid"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Hoofdconsole & Alles uit"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB-hotplug"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Strips, FOH- & IEM-trim"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. Strip-DSP, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12-pedaals FX Pedalboard"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Accordeon-Musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Notengebied & Splits"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC's & B3-trekregisters"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpositie, Arp & Akkoord/Harmonie"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8-Pad Sampler"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray Analog + Wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM FM & 1984-rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 Orgel"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar Elektrische Piano"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra Workstation"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ-booth (Break DJ-strip)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. De Song Builder"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Scènes (Snapshots)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Wachtrij & Preloaden"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlists & Bibliotheek"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Optreden-kladblok & Akkoorden"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Tablet-HUD & Hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Instellingen & Routing"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Podiumsetups & Hardwarealiassen"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Engine- & CPU-tuning"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Bronneninspector"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (Setupherstel)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Feedback & Zelf Bouwen"
+    }
+  ],
+  "hero": {
+    "title": "Overlevingsgids voor het Podium",
+    "intro_html": "Alles wat Fanfare kan, van inprikken tot de laatste toegift. Beschikbaar in 22 UI-talen met vertaalde handleidingen en <a href=\"help.html\">Stage Genie</a>. Geen geluid? Spring meteen naar de <a href=\"#no-sound\">Noodchecklist</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Begin Hier",
+        "desc_html": "Bouwstenen, eerste geluid in tien minuten en de noodchecklist."
+      },
+      {
+        "href": "main-mixer",
+        "title": "De Console",
+        "desc_html": "Masterfaders, FOH- &amp; IEM-bussen, WAV/FLAC/MP3-recorder, Panic en USB-hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Strips & DSP",
+        "desc_html": "4-slots ketens, Curve-Link &amp; <code>RTA POST</code> EQ, 12-pedalenboard (NAM), IRs, musette en splits."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CCs",
+        "desc_html": "78 CC-templates, B3-drawbars, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp en octaver."
+      },
+      {
+        "href": "quadra",
+        "title": "Instrumenten & Breaks",
+        "desc_html": "Quadra-workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler &amp; break-DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Bouwen & Spelen",
+        "desc_html": "Song Builder, Scènes (<code>1&ndash;9</code>), Next-Up, Setlists, tablet-PDF’s en Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups & Remote",
+        "desc_html": "Logische MIDI-rollen (31 apparaten), ASIO-routing, Tablet Stage HUD en Resource Inspector."
+      },
+      {
+        "href": "settings",
+        "title": "Talen & Stage Genie",
+        "desc_html": "22 UI-talen live wisselen, vertaalde HTML-handleidingen, thema’s en Stage Genie-hulp."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Engine",
+        "desc_html": "Setups herstellen, hybride CPU-tuning, thermische bewaking en open source."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare Thuis</a></li><li><a href=\"blog/\">Dev-Blog</a></li><li>Ontwerp: <a href=\"http://html5up.net\">HTML5 UP (Alleen Lezen)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": " Fanfare Studio Live Console",
+    "[[IMG_2]]": " Fanfare Pluginbeheer - eigen VST3- en LV2-scanmappen, zoeken en in/uitschakelaars",
+    "[[IMG_3]]": " Fanfare Hoofdconsole met leesbare smalle strips, E-knoppen, VU-meters en FOH WAV-recorder",
+    "[[IMG_4]]": "Dubbele FOH- en IEM-faders en VU-meters",
+    "[[IMG_5]]": "Channelstrip DSP-venster",
+    "[[IMG_6]]": "Piano-editor voor notengebied aanleren",
+    "[[IMG_7]]": "CC-toewijzingsbeheer",
+    "[[IMG_8]]": "VST-venster Alles-CC-doorlaatbalk met HALion 7 CC leren",
+    "[[IMG_9]]": "MIDI-effectenpaneel",
+    "[[IMG_10]]": "8-Pad Sampler en Golfvorm-Splice-editor",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 16-stemmige polyfone analoge en wavetable synthesizer met 96 presets",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 16-stemmige FM-synthesizer met 5 hardwaremodi, 558 vintage presets en algoritmerouters",
+    "[[IMG_13]]": "HotelBar Elektrische Piano - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music Dubbel-Deck DJ-speler",
+    "[[IMG_15]]": "Helemaal rechts Snapshot-rail naast master FOH/IEM-meters, IEM-clicktrack en Alles uit",
+    "[[IMG_16]]": "Fanfare Tablet Podium-HUD via podium-Wi-Fi SoftAP",
+    "[[IMG_17]]": "Fanfare mobiele Touch Mixer met dubbele FOH- en IEM-faders",
+    "[[IMG_18]]": "Actieve VST3-plugins en prestatiebewaking"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "De volledige podiumconsole: 24 strips, FOH/IEM-mastersectie en vaste setlistbalk.",
+    "[[IMG_2]]": "Plugin Manager: mappen scannen, zoeken en plugins schakelen zonder de show te verlaten.",
+    "[[IMG_3]]": "Mastersectie: FOH- en IEM-faders, VU-meters, Panic en de WAV-recorder.",
+    "[[IMG_4]]": "Dubbele FOH/IEM-faders met VU-meters - de twee waarden die je de hele avond volgt.",
+    "[[IMG_5]]": "Strip DSP: EQ, dynamiek en reverb-sends per kanaal.",
+    "[[IMG_6]]": "Note Range Learn: stel toetsenbereik en splits in één beweging in.",
+    "[[IMG_7]]": "CC Assignment Manager: 78 templates voor elk pedaal, elke knop en elke fader.",
+    "[[IMG_8]]": "Pass All CC: laat een plugin alle controllers ontvangen voor zijn eigen MIDI Learn.",
+    "[[IMG_9]]": "MIDI Effects: transpose, arpeggiator en Scale Harmony in één paneel.",
+    "[[IMG_10]]": "Splice Editor: knip een sample en wijs de stukken toe aan de 8 pads.",
+    "[[IMG_11]]": "Hairspray: analoge oscillatoren plus wavetables, 96 speelklaar presets.",
+    "[[IMG_12]]": "Poloshirt FM: 32-stemmige FM met 5 hardwaremodi en 558 vintage presets.",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes en Room 200A Wurlitzer klanken.",
+    "[[IMG_14]]": "Break Music: dual-deck speler voor pauzemuziek en stingers.",
+    "[[IMG_15]]": "Snapshots Rail: directe mute/solo-mixen en routing-recall met één tik.",
+    "[[IMG_16]]": "Tablet Stage HUD: de hele set in één oogopslag via Stage Wi-Fi.",
+    "[[IMG_17]]": "Touch Mixer: faders, mutes en snapshots vanaf telefoon of tablet.",
+    "[[IMG_18]]": "Resource Inspector: elke geladen plugin, zijn venster en zijn CPU-verbruik."
+  }
+}

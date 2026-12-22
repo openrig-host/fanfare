@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI-effecten: transpositie, arpeggiator &amp; harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Klik op <code>MIDI</code> op een strip opent zijn realtime MIDI-bewerker. Alles op dit scherm gebeurt <em>na</em> het notengebied-splitfilter van de strip en <em>vóór</em> je VST-plugins (of je externe MIDI-OUT-synth), wat een belachelijk aantal podiumtrucs mogelijk maakt:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>Wat het doet &amp; hoe het werkt</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpositie (<code>-48</code> tot <code>+48 st</code>)</strong></td>
+													<td>Verschuift binnenkomende noten per halve toon, <em>alleen voor deze strip</em>. Omdat dit ná het notengebied-split draait, verplaatsen je splitpunten op het fysieke keyboard nooit mee als je een geluid twee octaven omhoog of naar een andere toonsoort transposeert.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Tempovaste patronengenerator met exacte <code>BPM</code> (<code>1</code> tot <code>999</code>, met ingedruktgehouden herhaling op de <code>+/-</code>-pijltjes), <code>OCT OMHOOG</code> (<code>0..4</code>), <code>OCT -</code> (<code>0..4</code>), staccato/legato <code>GATE</code>-duur (<code>0.01..1.0</code>) en vier patroonmotoren: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (omhoog/omlaag) en <code>RND</code> (willekeurig).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Stapelt tot 3 octaven boven én 3 octaven onder elke noot die je speelt. Notetracking met referentietellers zorgt dat als jouw hand een noot speelt die de Octaver al vasthoudt, het loslaten van één toets de andere niet voortijdig dooft.</td>
+												</tr>
+												<tr>
+													<td><strong>Toonladderharmonie &amp; akkoordtrigger</strong></td>
+													<td>Klik op <strong><code>CHORD MAP...</code></strong> voor de interactieve visuele harmonizer- &amp; akkoordtrigger-editor over 4 octaven. Kies <strong>Toonladderharmonie</strong> (automatische diatonische tertsen, quinten, seksten en octaven in elke toonsoort &amp; modus), <strong>Custom Chord Trigger</strong> (wijs één willekeurige toets live een willekeurige akkoordbezetting toe via <strong>Record from Keyboard</strong>, Quick-Fill-drieklanken en -septiemen, of import van <strong>Ripchord <code>.rpc</code></strong>-presets van derden), of de ingebouwde podiumpresets <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> en <code>PLAY IN C SPLIT</code>. De stemtracking met referentietellers garandeert nul blokkerende noten, zelfs bij overlappende triggers.</td>
+												</tr>
+												<tr>
+													<td><strong><code>HARMONIE ROUTEREN NAAR</code></strong></td>
+													<td>Stuurt de gegenereerde harmonie- en octaafnoten dwars door de console naar een <em>andere</em> strip, terwijl de gespeelde grondnoot op de huidige strip blijft.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 1 &middot; Transpositie</span><br />
+										<strong>Elke song in C spelen ("De volkstonsoort!"):</strong> Kijk, niemand is toetsenist geworden omdat hij houdt van vijf mollen in Des-groot om 00.45 uur, of omdat de zanger met een schorkeel uit bed komt en "Valerie" een halve toon lager, in Es, wil doen.<br /><br />
+										Met <strong>Transpositie</strong> per strip stel je élke song in je setlist zo in dat je de hele avond in <strong>C-groot (De volkstonsoort!)</strong> speelt. Song in Es? Zet Transpositie op <code>+3 st</code> en ram rustig op de witte toetsen. Song in B? Zet hem op <code>-1 st</code>. Het publiek merkt er niets van! (De bassist die op je handen let om het volgende akkoord te voorspellen, snapt er dan geen bal van.)<br /><br />
+										<strong>Bonus voor split-boards:</strong> Snijd je een 88-toetsenboard in vier kleine zones, dan belandt je blazerssectie rechtsboven in het piccolo-register waar trompetten klinken als boze muggen. Zet de transpositie van die strip op <code>-24 st</code> (twee octaven omlaag), en dan speelt het bovenste octaaf van je keyboard volle, borst ratterende bariton- en tenorblazers precies waar ze thuishoren.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" &amp; synthgeborrel uit de jaren 80 met één vinger:</strong> Nick Rhodes' meedogenloze zestiendenoten-percolatie van de Roland Jupiter-8 vier minuten lang met de hand zien te napelen, terwijl je ook nog de blazerstabs en synthstrijkers van het refrein moet raken, is een recept voor slopende polsen.<br /><br />
+										Doe het slimmer: maak van één lage toets op je keyboard (zeg <code>C2</code>) een eigen stripzone, zet de <strong>Arpeggiator</strong> op <code>AAN</code>, draai de <code>BPM</code> naar <code>127.0</code>, zet het patroon op <code>RND</code> (of <code>U/D</code>) met <code>OCT UP: 2</code> en een strak stuiterende <code>GATE</code> rond <code>0.35</code>. Houd één vinger in de hoek linksonder (of tik op een sustain-pedaal) en het klassieke synthgeborrel uit 1982 (Rio) ligt de hele avond vast, terwijl beide handen vrijblijven voor de rest van het arrangement. Zelfde truc voor "Baba O'Riley," "Save a Prayer," synthkussens in Stranger Things-stijl, of om van een statisch strijkerspad een ritmische disco-puls te maken.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Podiumcasus 3 &middot; Octaver &amp; Harmonizer</span><br />
+										<strong>Monsterblazers over 3 octaven &amp; "Africa" met één hand:</strong> Nodig voor een vette blazerstab uit de jaren 70 à la Earth, Wind &amp; Fire of een filmische piano-octaalklap over 6 octaven, maar je linkerhand is al bezig met de synthbas? Zet de <strong>Octaver</strong> op <code>AAN</code> met <code>OCTAVES UP: 1</code> en <code>OCTAVES DOWN: 1</code>. Elke eentoetsige blazerslijn die je met twee vingers speelt, gaat zo automatisch over drie octaven tegelijk.<br /><br />
+										Voor "Africa" van Toto: zet <code>AFRICA: PART 1</code> (of <code>PLAY IN C SPLIT</code>) aan, stel <strong>HARMONIE ROUTEREN NAAR</strong> in zodat de harmoniestemmen je Marimba-/blazersstrip op Strip 4 voeden terwijl je hoofdsynth op Strip 3 de lead speelt, en zet het MIDI-kanaal van Strip 4 (in het <code>CC</code>-venster) op <code>Geen (alleen geroute)</code>. Opeens klink je als vier sessiemuzikanten uit 1982 - met één rechterhand.
+									</blockquote>
+								</div>

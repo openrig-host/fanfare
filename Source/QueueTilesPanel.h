@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "QueueButtonComponent.h"
 #include "ThemeManager.h"
 
@@ -37,7 +38,7 @@ public:
         g.setColour(ThemeManager::get(Theme::Role::textDim));
         g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
         const int rightTrim = actions.size() * 82 + 4;
-        g.drawText("Song shortcuts",
+        g.drawText(TR_ID("drawtext:877b5c3c", "Song shortcuts"),
                    getLocalBounds().removeFromTop(24).withTrimmedRight(rightTrim),
                    juce::Justification::centredLeft, true);
     }

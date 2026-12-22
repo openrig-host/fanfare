@@ -1,0 +1,258 @@
+{
+  "meta_title": "Fanfare: Színpadi túlélési kézikönyv (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU host)",
+  "meta_description": "Fanfare felhasználói kézikönyv és színpadi túlélési útmutató Windows & macOS rendszerre. Most már 22 felületnyelven (16 lokalizált kézikönyvvel) és Stage Genie-vel. Beépített Fanfare Sounds böngésző, Quadra 4-Part Workstation, Hairspray Analog/Wavetable, Poloshirt FM, Doo-B B3 Organ + Dual Leslie, HotelBar EP, 10 sávos RTA POST EQ, Stage Setups hardver-aliasozás, és basszusgitáros-biztos USB hotplug.",
+  "og_title": "Fanfare: Színpadi túlélési kézikönyv (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU host)",
+  "og_description": "A Fanfare felhasználói kézikönyve és színpadi túlélési útmutatója 22 felületnyelven (16 lokalizált kézikönyv), a Stage Genie, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 Organ, HotelBar EP, Rig Doctor és a motorhangolás témáival.",
+  "header_title": "Fanfare",
+  "header_subtitle": "A Windows & macOS színpadi túlélési kézikönyv",
+  "nav_filter_placeholder": "Témák szűrése (pl. Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. Építőkocka-munkafolyamat"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. Gyors kezdés: zaj tíz perc alatt"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. Nincs hang? Vészhelyzeti ellenőrlista"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. Főkonzol és pánik"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB hotplug"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. Sávok, FOH és IEM szint"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. Sáv DSP, LushReverb és IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12 pedálos FX pedálbord"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. Harmonika musette"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. Hangterjedelem és splittek"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC-k és B3 drawbarok"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transzponálás, arp és akkord/harmónia"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8 pades sampler"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray analóg + wavetable"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM és az 1984-es rig"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 orgona"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar elektromos zongora"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra munkaállomás"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ fülke (Break DJ sáv)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. A dalépítő"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. Jelenetek (pillanatképek)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. Színpadi sor és előbetöltés"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Műsorlisták és könyvtár"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. Koncertjegyzet és akkordok"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. Tablet HUD és hotspot"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. Beállítások és útválasztás"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. Stage Setups és hardver-aliasok"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. Motor- és CPU-hangolás"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. Erőforrás-figyelő"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (beállítás-javítás)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. Visszajelzés és saját megoldások"
+    }
+  ],
+  "hero": {
+    "title": "Színpadi Túlélő Kézikönyv",
+    "intro_html": "Minden, amit a Fanfare tud - a bedugástól az utolsó ráadásig. 22 kezelőfelületi nyelven, fordított kézikönyvekkel és <a href=\"help.html\">Stage Genie</a> segítséggel. Ha most nincs hang, ugorj rögtön a <a href=\"#no-sound\">Nincs hang vészlistához</a>.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "Kezdd Itt",
+        "desc_html": "Építőkockák, első hang tíz perc alatt és a vészhelyzeti ellenőrzőlista."
+      },
+      {
+        "href": "main-mixer",
+        "title": "A Konzol",
+        "desc_html": "Master faderek, FOH &amp; IEM buszok, WAV/FLAC/MP3 felvevő, Panic és USB hotplug."
+      },
+      {
+        "href": "strips",
+        "title": "Sávok & DSP",
+        "desc_html": "4-slotos láncok, Curve-Link &amp; <code>RTA POST</code> EQ, 12 pedálos FX board (NAM), IR-ek, musette és split."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "78 CC sablon, B3 húzóregiszterek, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp és oktáver."
+      },
+      {
+        "href": "quadra",
+        "title": "Hangszerek & Szünet",
+        "desc_html": "Quadra 4-részes workstation, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler és break DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "Építs & Játssz",
+        "desc_html": "Song Builder, Jelenetek (<code>1&ndash;9</code>), Next-Up, Setlistek, tablet PDF kották és Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups & Távoli",
+        "desc_html": "Logikai MIDI szerepek (31 eszköz), ASIO routing, Tablet Stage HUD és Resource Inspector."
+      },
+      {
+        "href": "settings",
+        "title": "Nyelvek & Stage Genie",
+        "desc_html": "22 UI nyelv élő váltással, fordított HTML kézikönyvek, témák és Stage Genie súgó."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & Motor",
+        "desc_html": "Hibás setupok javítása, hibrid CPU hangolás, hővédelem és nyílt forráskód."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare kezdőlap</a></li><li><a href=\"help.html\">Stage Genie</a></li><li><a href=\"blog/\">Fejlesztői blog</a></li><li>Design: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare Studio élő konzol",
+    "[[IMG_2]]": "Fanfare Plugin-kezelő - egyéni VST3 és LV2 keresési mappák, keresés, és be/ki kapcsolók",
+    "[[IMG_3]]": "Fanfare főkonzol olvasható keskeny sávokkal, E gombokkal, VU mérőkkel és FOH WAV felvevővel",
+    "[[IMG_4]]": "Dupla FOH és IEM faderek és VU mérők",
+    "[[IMG_5]]": "Csatornasáv DSP panel",
+    "[[IMG_6]]": "Hangterjedelem-tanuló zongora szerkesztő",
+    "[[IMG_7]]": "CC-hozzárendelés kezelő",
+    "[[IMG_8]]": "VST ablak CC átengedése sáv HALion 7 Learn CC-vel",
+    "[[IMG_9]]": "MIDI effektek panel",
+    "[[IMG_10]]": "8 pades sampler és hullámforma-vágó szerkesztő",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 16 szólamos polifon analóg és wavetable szintetizátor 96 presettel",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 32 szólamos FM szintetizátor 5 hardver móddal, 558 vintage presettel és algoritmus-útválasztással",
+    "[[IMG_13]]": "HotelBar elektromos zongora - Room 73 Rhodes és Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music dupladeckes DJ lejátszó",
+    "[[IMG_15]]": "Jobb szélső pillanatkép-sín a Master FOH/IEM mérők, IEM klikk track és Pánik mellett",
+    "[[IMG_16]]": "Fanfare tablet Stage HUD Stage Wi-Fi SoftAP felett futva",
+    "[[IMG_17]]": "Fanfare mobil érintőkeverő dupla FOH és IEM faderekkel",
+    "[[IMG_18]]": "Aktív VST3 pluginok és teljesítményfigyelés"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "A teljes színpadi konzol: 24 sáv, FOH/IEM master szekció és állandó setlist sáv.",
+    "[[IMG_2]]": "Plugin Manager: mappák szkennelése, keresés és pluginek kapcsolása a műsor megszakítása nélkül.",
+    "[[IMG_3]]": "Master szekció: FOH és IEM faderek, VU mérők, Panic és a WAV felvevő.",
+    "[[IMG_4]]": "Kettős FOH/IEM faderek VU mérőkkel - a két érték, amit egész este figyelsz.",
+    "[[IMG_5]]": "Strip DSP: EQ, dinamika és reverb küldések csatornánként.",
+    "[[IMG_6]]": "Note Range Learn: billentyűzet-tartomány és splitek beállítása egy mozdulattal.",
+    "[[IMG_7]]": "CC Assignment Manager: 78 sablon minden pedálhoz, tekerőhöz és faderhez.",
+    "[[IMG_8]]": "Pass All CC: engedd, hogy a plugin minden kontrollert lásson a saját MIDI Learnjéhez.",
+    "[[IMG_9]]": "MIDI Effects: transzponáló, arpeggiator és Scale Harmony egy panelen.",
+    "[[IMG_10]]": "Splice Editor: szeletelj fel egy mintát és rendeld a darabokat a 8 padhoz.",
+    "[[IMG_11]]": "Hairspray: analóg oszcillátorok és wavetable-ök, 96 színpadra kész preset.",
+    "[[IMG_12]]": "Poloshirt FM: 32 hangú FM 5 hardver móddal és 558 vintage presettel.",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes és Room 200A Wurlitzer hangzások.",
+    "[[IMG_14]]": "Break Music: kétdeckes lejátszó szünetzenékhez és bejátszásokhoz.",
+    "[[IMG_15]]": "Snapshots Rail: azonnali mute/solo mixek és routing előhívás egy érintéssel.",
+    "[[IMG_16]]": "Tablet Stage HUD: az egész műsor egy pillantásra Stage Wi-Fi-n keresztül.",
+    "[[IMG_17]]": "Touch Mixer: faderek, némítások és pillanatképek telefonról vagy tabletről.",
+    "[[IMG_18]]": "Resource Inspector: minden betöltött plugin, ablaka és CPU-terhelése."
+  }
+}

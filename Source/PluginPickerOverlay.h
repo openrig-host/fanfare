@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
@@ -45,12 +46,12 @@ public:
           callbacks(std::move(cbs)) {
         setWantsKeyboardFocus(true);
 
-        closeBtn.setButtonText("Close");
+        closeBtn.setButtonText(TR_ID("chrome:close", "Close"));
         setButtonRole(closeBtn, ButtonRole::Subtle);
         closeBtn.onClick = [this] { dismiss(); };
         addAndMakeVisible(closeBtn);
 
-        clearSlotBtn.setButtonText("Remove / Clear Slot");
+        clearSlotBtn.setButtonText(TR_ID("button:691a5c3f", "Remove / Clear Slot"));
         setButtonRole(clearSlotBtn, ButtonRole::Danger);
         clearSlotBtn.setVisible(hasExisting);
         clearSlotBtn.onClick = [this] { dismiss(callbacks.onClearSlot); };
@@ -64,8 +65,8 @@ public:
         addAndMakeVisible(searchBox);
 
         tabAllBtn.setButtonText("All");
-        tabBuiltinBtn.setButtonText("Built-in");
-        tabExternalBtn.setButtonText("Plugins");
+        tabBuiltinBtn.setButtonText(TR_ID("button:0a7723a5", "Built-in"));
+        tabExternalBtn.setButtonText(TR_ID("button:a1f3853f", "Plugins"));
         for (auto* b : {&tabAllBtn, &tabBuiltinBtn, &tabExternalBtn}) {
             setButtonRole(*b, ButtonRole::Subtle);
             addAndMakeVisible(b);
@@ -86,9 +87,9 @@ public:
         listBox.setColour(juce::ListBox::outlineColourId, juce::Colours::transparentBlack);
         addAndMakeVisible(listBox);
 
-        browseBtn.setButtonText("Browse...");
-        midiOutBtn.setButtonText("Send MIDI OUT...");
-        managerBtn.setButtonText("Plugin Manager...");
+        browseBtn.setButtonText(TR_ID("button:367f8913", "Browse..."));
+        midiOutBtn.setButtonText(TR_ID("button:557d21c3", "Send MIDI OUT..."));
+        managerBtn.setButtonText(TR_ID("button:976b46fc", "Plugin Manager..."));
         setButtonRole(browseBtn, ButtonRole::Standard);
         setButtonRole(midiOutBtn, ButtonRole::Subtle);
         setButtonRole(managerBtn, ButtonRole::Subtle);
@@ -127,7 +128,7 @@ public:
 
         g.setColour(t.text);
         g.setFont(BoutiqueLookAndFeel::condensedFont(15.5f, 0.08f));
-        g.drawText("SELECT INSTRUMENT / FX  -  LAYER " + juce::String(chainIndex + 1),
+        g.drawText(TR_ID("drawtext:dc3d9bec", "SELECT INSTRUMENT / FX  -  LAYER ") + juce::String(chainIndex + 1),
                    padX, topY, 340, 22, juce::Justification::centredLeft, false);
 
         if (hasExisting && currentLabel.isNotEmpty()) {
@@ -299,7 +300,7 @@ private:
 
     void populateManufacturers() {
         mfgCombo.clear(juce::dontSendNotification);
-        mfgCombo.addItem("All Manufacturers", 1);
+        mfgCombo.addItem(TR_ID("menu:883ec8fa", "All Manufacturers"), 1);
         std::set<juce::String> mfgs;
         const int n = engine.getNumAvailablePlugins();
         for (int i = 0; i < n; ++i) {

@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. A nincs-hang vészhelyzeti ellenőrlista</h3>
+									<p>Semmi nem jön ki, és a dobos számol. Haladj végig a listán felülről lefelé; aszerint van sorrendbe állítva, hogy melyik tétel milyen gyakran bizonyul a tettesnek, és az első számú kínosan gyakori.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Ellenőrzés</th>
+													<th>A javítás</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Némítva van a sáv?</strong></td>
+													<td>A dalok minden sávval biztonságosan némítva töltődnek be (hogy betöltéskor semmi ne robbanjon), és egy jelenetváltás azóta elnémíthatta. Vedd le a némítást, és menj tovább.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Fel vannak húzva a faderek?</strong></td>
+													<td>Aranyszínű <code>FOH</code> fader a teremnek, cián <code>IEM</code> fader a füleidnek. Olvasd el a sáv alján a routing legördülőt is: ha az <code>Direct: Out 3+4</code>-et mutatja, de a hangfalaid az 1+2 kimeneteken vannak, a zongorád egy üres teremnek játszik.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI csatorna-eltérés.</strong></td>
+													<td>A billentyűzeted az egyik csatornán ad, a sáv a másikon figyel. Nyisd meg a sáv <code>CC</code> ablakát, és tesztként állítsd a <code>MIDI Ch</code>-t <code>Omni</code>-ra. Megjött a hang? A csatorna volt; utána állítsd be rendesen.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>A hangterjedelem összecsukódott.</strong></td>
+													<td>Kattints a sávon a terjedelem gombra. Ha a kiemelt zóna csak egy apró szelet a billentyűzetből, nyomj <code>VISSZAÁLL</code>-t a teljes terjedelemhez.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Rossz audio eszköz vagy csatornák.</strong></td>
+													<td>Nyisd meg az <code>AUDIÓ BEÁLLÍTÁSOK</code>-at a fogaskerék ikonból: a helyes ASIO driver legyen kiválasztva, és azok a kimeneti csatornák, amelyeken a hangfalaid vannak, ténylegesen engedélyezve.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>A plugin nem töltődött be (vagy egy dal megakadt).</strong></td>
+													<td>Nézd meg a sáv helyeit: egy üres hely azt jelenti, hogy a plugin meghibásodott vagy hiányzik. Futtasd a <code>PLUGINOK KERESÉSE</code>-t, és töltsd újra - vagy kattints a <code>RIG DOCTOR...</code>-ra a figyelmeztető szalagon (vagy <code>Eszk. &rarr; Rig doctor...</code>, <a href="#rig-doctor">23. fejezet</a>), hogy izoláld és megjavítsd a hibás patch-et vagy a megakadt plugint.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Azért nyomj <code>PÁNIK</code>-ot.</strong></td>
+													<td>Beragadt hangok, beragadt sustain, beszorult kontrollerek: egyetlen <code>PÁNIK</code> (vagy <code>P</code>) lenyomás végigsöpör mind a 16 csatornán, és tiszta lapot ad.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Az este fél 12-es változat</span><br />
+										<strong>Némítás. Faderek. Csatorna. Terjedelem. Eszköz. Hely. Pánik.</strong> Hét ellenőrzés, harminc másodperc, és szinte mindig az első három valamelyike. Ha mind a hét tiszta, nézd meg, be vannak-e kapcsolva a PA hangfalak. Jobb játékosokkal is megtörtént már, mint veled.
+									</blockquote>
+								</div>

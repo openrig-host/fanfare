@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC Assignments &amp; B3 Inverse Drawbars</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Click the <code>CC</code> button on any strip (or long-press its FOH/IEM/Mute controls) to open the <strong>CC Assignment Manager</strong>. By default, Fanfare deliberately filters out unmapped MIDI CCs (except <strong>CC 1 Mod Wheel</strong> and <strong>CC 64 Sustain</strong>) so an accidental brush of a controller knob doesn't detune your synth mid-solo. Only CC 1, CC 64, and the CCs you map or passthrough are allowed in.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Feature</th>
+													<th>How It Works</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controller Profile (<code>Profile</code> / <code>Edit...</code> or <code>Rig &rarr; Controller profile...</code>)</strong></td>
+													<td>Define the CCs of your physical keyboard's knobs, sliders, and buttons <em>once</em> (stored globally in <code>%APPDATA%\Fanfare\controller_profile.json</code>, pre-seeded with Yamaha CK88 defaults). Click <code>Edit...</code> to customize your hardware map, or click <code>Profile</code> inside any strip's CC window to push your controller's standard passthrough CCs in one click.</td>
+												</tr>
+												<tr>
+													<td><strong>Strip Fader &amp; Mute CCs</strong></td>
+													<td>Bind hardware sliders or buttons directly to this strip's <code>FOH CC</code>, <code>IEM CC</code>, or <code>Mute</code> toggle, plus override the strip's <code>MIDI Ch</code> (<code>Global</code>, <code>Omni</code>, <code>None (Routed Only)</code>, or <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST Window <code>&gt; CC</code> Bar &amp; <code>Pass All CC</code></strong></td>
+													<td>Every hosted VST3/AU plugin window includes a slim collapsible <code>&gt; CC</code> bar at the top (starts collapsed to 16 px). Expand it to toggle <strong><code>Pass All CC</code></strong> so the plugin can temporarily receive all incoming CCs (0&ndash;127) for its own internal MIDI Learn, or click <strong><code>CC Map</code></strong> to jump straight into this strip's CC Assignment dialog. <code>Pass All CC</code> automatically switches back off and restores your CC filter when you close the plugin window.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>QUICK</code> Learn</strong></td>
+													<td>The fastest way to map anything on the fly: click <code>QUICK</code>, wiggle a knob inside your VST plugin window, and wiggle a fader on your MIDI keyboard (in either order). Fanfare binds them automatically.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Invert Direction)</strong></td>
+													<td>Reverses the CC polarity so pulling a physical slider <em>down toward you</em> increases the parameter from <code>Min</code> to <code>Max</code>, and pushing it <em>up away from you</em> decreases it.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Latching Toggle Mode)</strong></td>
+													<td>Turns a momentary footswitch or drum pad into a latching switch: press once to flip the parameter to <code>Max</code>, press again to flip it back to <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Lets a CC pass directly into the plugin (and optionally remaps its number). Clicking <code>Profile</code> applies all passthrough CCs defined in your global Controller Profile (such as Mod Wheel, Expression, Sustain, Sostenuto, and Soft Pedal) in a single click.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Assigns one CC button to alternate which of two loaded plugins on the strip receives MIDI notes, while keeping both warm so held notes decay naturally without getting cut off.</td>
+												</tr>
+												<tr>
+													<td><strong>Per-Strip MIDI Input &amp; <code>Accept sustain (CC64) from any keyboard</code></strong></td>
+													<td>Open a strip's <strong>Channel Setup</strong> drawer (<code>...</code> &rarr; <code>Channel Setup</code>) to choose whether the strip listens to <code>All MIDI Inputs</code> or only specific keyboards. By default, sustain (CC 64) follows the strip's assigned keyboard(s) so pedaling piano on a bottom board will not smear a synth lead on a top board. Tick <strong><code>Accept sustain (CC64) from any keyboard</code></strong> on a top-board pad or strings strip if you only plug one sustain pedal into your bottom board and want it to hold notes on the top board too (notes stay strictly isolated per keyboard). Whenever multiple sustain pedals feed the same strip, Fanfare OR-merges them so lifting one pedal never drops a chord held by another.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Real-World Stage Use Case</span><br />
+										<strong>Pulling Out All The Stops (Literally):</strong> Why does the <strong><code>INV</code> (Invert)</strong> button exist? Because of Hammond B3 drawbars.<br /><br />
+										On a standard MIDI controller, pushing a slider <em>away</em> from you sends <code>127</code> (maximum), and pulling it <em>toward</em> you sends <code>0</code> (minimum). On a real Hammond organ, drawbars work the exact opposite way: pushing them in (away from you) is <code>0</code> (silent), and <strong>pulling them out toward you</strong> makes the organ roar at <code>8</code> (full volume). Hence the phrase <em>"pulling out all the stops."</em><br /><br />
+										If you map your 9 MIDI sliders to a B3 plugin without <code>INV</code>, your muscle memory will be completely backwards all night: you'll pull the sliders toward you for the big gospel chorus and the organ will vanish into thin air. Click <strong><code>INV</code></strong> on your 9 drawbar mappings, and pulling your physical sliders down toward you pulls the virtual drawbars out, just like Laurens Hammond intended in 1935.<br /><br />
+										<strong>Bonus Use Case (Leslie Speed Footswitch):</strong> Got a momentary footswitch or controller button that only sends <code>127</code> while your foot is actively holding it down? Enable <strong><code>TOG</code></strong> on your Leslie Fast/Slow mapping so tapping the switch once latches the rotor into Fast, and tapping it again drops it back to Slow.
+									</blockquote>
+								</div>

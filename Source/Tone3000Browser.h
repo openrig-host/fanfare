@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
@@ -82,12 +83,12 @@ public:
         onClose(std::move(onDismiss)) {
     setWantsKeyboardFocus(true);
 
-    titleLbl.setText("TONE3000 CAPTURE & IR LIBRARY", juce::dontSendNotification);
+    titleLbl.setText(TR_ID("label:66924920", "TONE3000 CAPTURE & IR LIBRARY"), juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(14.5f, 0.08f));
     addAndMakeVisible(titleLbl);
 
-    tabOnlineBtn.setButtonText("TONE3000 Online");
-    tabLocalBtn.setButtonText("My Captures");
+    tabOnlineBtn.setButtonText(TR_ID("button:681994b0", "TONE3000 Online"));
+    tabLocalBtn.setButtonText(TR_ID("button:638eccac", "My Captures"));
     tabOnlineBtn.setClickingTogglesState(true);
     tabLocalBtn.setClickingTogglesState(true);
     tabOnlineBtn.setToggleState(true, juce::dontSendNotification);
@@ -98,10 +99,10 @@ public:
     addAndMakeVisible(tabOnlineBtn);
     addAndMakeVisible(tabLocalBtn);
 
-    apiKeyBtn.setButtonText(loadApiKey().isNotEmpty() ? "API Key ✓" : "Set API Key...");
+    apiKeyBtn.setButtonText(loadApiKey().isNotEmpty() ? "API Key ✓" : TR_ID("t3k:api_key", "Set API Key..."));
     Fanfare::setButtonRole(apiKeyBtn, loadApiKey().isNotEmpty() ? Fanfare::ButtonRole::Foh
                                                                 : Fanfare::ButtonRole::Primary);
-    apiKeyBtn.setTooltip("Set your free TONE3000 API key from tone3000.com/settings");
+    apiKeyBtn.setTooltip(TR_ID("tooltip:75a69cfb", "Set your free TONE3000 API key from tone3000.com/settings"));
     apiKeyBtn.onClick = [this] { promptApiKey(); };
     addAndMakeVisible(apiKeyBtn);
 
@@ -113,13 +114,13 @@ public:
     };
     addAndMakeVisible(closeBtn);
 
-    searchEdit.setTextToShowWhenEmpty("Search amps, pedals, or cab IRs (e.g. JCM800, Deluxe, V30)...",
+    searchEdit.setTextToShowWhenEmpty(TR_ID("t3k:search_ph", "Search amps, pedals, or cab IRs (e.g. JCM800, Deluxe, V30)..."),
                                       ThemeManager::get(Theme::Role::textDim));
     searchEdit.onReturnKey = [this] { runOnlineSearch(); };
     addAndMakeVisible(searchEdit);
 
-    formatCombo.addItem("Amps / NAM", 1);
-    formatCombo.addItem("Cab IRs (.wav)", 2);
+    formatCombo.addItem(TR_ID("menu:52a68576", "Amps / NAM"), 1);
+    formatCombo.addItem(TR_ID("menu:e89c8916", "Cab IRs (.wav)"), 2);
     formatCombo.setSelectedId(mode == FilterMode::IrOnly ? 2 : 1, juce::dontSendNotification);
     formatCombo.onChange = [this] {
       if (showingOnline)
@@ -129,14 +130,14 @@ public:
     };
     addAndMakeVisible(formatCombo);
 
-    sortCombo.addItem("Most Downloaded", 1);
-    sortCombo.addItem("Trending", 2);
-    sortCombo.addItem("Newest", 3);
+    sortCombo.addItem(TR_ID("menu:e58bdaea", "Most Downloaded"), 1);
+    sortCombo.addItem(TR_ID("menu:5a52d5e8", "Trending"), 2);
+    sortCombo.addItem(TR_ID("menu:c258e253", "Newest"), 3);
     sortCombo.setSelectedId(1, juce::dontSendNotification);
     sortCombo.onChange = [this] { runOnlineSearch(); };
     addAndMakeVisible(sortCombo);
 
-    searchBtn.setButtonText("Search");
+    searchBtn.setButtonText(TR_ID("button:8241dc58", "Search"));
     Fanfare::setButtonRole(searchBtn, Fanfare::ButtonRole::Primary);
     searchBtn.onClick = [this] { runOnlineSearch(); };
     addAndMakeVisible(searchBtn);
@@ -149,17 +150,17 @@ public:
     variantList.setRowHeight(32);
     addAndMakeVisible(variantList);
 
-    downloadBtn.setButtonText("Download & Load");
+    downloadBtn.setButtonText(TR_ID("button:90050d00", "Download & Load"));
     Fanfare::setButtonRole(downloadBtn, Fanfare::ButtonRole::Foh);
     downloadBtn.onClick = [this] { downloadOrLoadSelected(); };
     addAndMakeVisible(downloadBtn);
 
-    importBtn.setButtonText("Import Local File...");
+    importBtn.setButtonText(TR_ID("button:f7121a3c", "Import Local File..."));
     Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
     importBtn.onClick = [this] { promptImportLocalFile(); };
     addAndMakeVisible(importBtn);
 
-    deleteLocalBtn.setButtonText("Delete");
+    deleteLocalBtn.setButtonText(TR_ID("chrome:delete", "Delete"));
     Fanfare::setButtonRole(deleteLocalBtn, Fanfare::ButtonRole::Danger);
     deleteLocalBtn.onClick = [this] { deleteSelectedLocal(); };
     addAndMakeVisible(deleteLocalBtn);
@@ -172,7 +173,7 @@ public:
     if (loadApiKey().isNotEmpty())
       runOnlineSearch();
     else {
-      statusLbl.setText("Tip: Click 'Set API Key...' (free at tone3000.com/settings) or use My Captures / Import Local File.",
+      statusLbl.setText(TR_ID("label:308dd9aa", "Tip: Click 'Set API Key...' (free at tone3000.com/settings) or use My Captures / Import Local File."),
                         juce::dontSendNotification);
     }
     updateControls();
@@ -290,7 +291,7 @@ private:
     variantList.setVisible(showingOnline);
     importBtn.setVisible(!showingOnline);
     deleteLocalBtn.setVisible(!showingOnline);
-    downloadBtn.setButtonText(showingOnline ? "Download & Load" : "Load Selected");
+    downloadBtn.setButtonText(showingOnline ? TR_ID("t3k:dl_load", "Download & Load") : "Load Selected");
     if (showingOnline) {
       const int vr = variantList.getSelectedRow();
       downloadBtn.setEnabled(vr >= 0 && vr < (int)variants.size());
@@ -333,7 +334,7 @@ private:
       if (res == 1) {
         const auto key = w->getTextEditorContents("key").trim();
         saveApiKey(key);
-        safe->apiKeyBtn.setButtonText(key.isNotEmpty() ? "API Key ✓" : "Set API Key...");
+        safe->apiKeyBtn.setButtonText(key.isNotEmpty() ? "API Key ✓" : TR_ID("t3k:api_key", "Set API Key..."));
         Fanfare::setButtonRole(safe->apiKeyBtn,
                                key.isNotEmpty() ? Fanfare::ButtonRole::Foh
                                                 : Fanfare::ButtonRole::Primary);
@@ -346,7 +347,7 @@ private:
   void runOnlineSearch() {
     const auto key = loadApiKey();
     if (key.isEmpty()) {
-      statusLbl.setText("Set your TONE3000 API Key first (free at tone3000.com/settings).",
+      statusLbl.setText(TR_ID("label:7c4115ee", "Set your TONE3000 API Key first (free at tone3000.com/settings)."),
                         juce::dontSendNotification);
       promptApiKey();
       return;
@@ -363,7 +364,7 @@ private:
     if (qText.isNotEmpty())
       urlStr += "&query=" + juce::URL::addEscapeChars(qText, true);
 
-    statusLbl.setText("Searching TONE3000...", juce::dontSendNotification);
+    statusLbl.setText(TR_ID("label:cbaf6174", "Searching TONE3000..."), juce::dontSendNotification);
     juce::Component::SafePointer<Tone3000Browser> safe(this);
     juce::Thread::launch([safe, urlStr, key] {
       int statusCode = 0;
@@ -384,12 +385,12 @@ private:
 
   void handleSearchResponse(int statusCode, const juce::String &body) {
     if (statusCode == 401 || statusCode == 403) {
-      statusLbl.setText("TONE3000 rejected the API key (HTTP " + juce::String(statusCode) + "). Check API Key.",
+      statusLbl.setText(TR_ID("label:c465c069", "TONE3000 rejected the API key (HTTP ") + juce::String(statusCode) + "). Check API Key.",
                         juce::dontSendNotification);
       return;
     }
     if (body.isEmpty()) {
-      statusLbl.setText("No response from TONE3000 (HTTP " + juce::String(statusCode) + ").",
+      statusLbl.setText(TR_ID("label:622f172f", "No response from TONE3000 (HTTP ") + juce::String(statusCode) + ").",
                         juce::dontSendNotification);
       return;
     }
@@ -420,10 +421,10 @@ private:
     toneList.updateContent();
     if (!tones.empty()) {
       toneList.selectRow(0, true, true);
-      statusLbl.setText("Found " + juce::String(tones.size()) + " tones.",
+      statusLbl.setText(TR_ID("label:703ed044", "Found ") + juce::String(tones.size()) + " tones.",
                         juce::dontSendNotification);
     } else {
-      statusLbl.setText("No matching tones found.", juce::dontSendNotification);
+      statusLbl.setText(TR_ID("label:b671414b", "No matching tones found."), juce::dontSendNotification);
     }
     updateControls();
   }
@@ -438,7 +439,7 @@ private:
 
     const juce::String urlStr =
         "https://www.tone3000.com/api/v1/models?tone_id=" + juce::String(toneId);
-    statusLbl.setText("Fetching capture variants...", juce::dontSendNotification);
+    statusLbl.setText(TR_ID("label:0af08ed3", "Fetching capture variants..."), juce::dontSendNotification);
     juce::Component::SafePointer<Tone3000Browser> safe(this);
     juce::Thread::launch([safe, urlStr, key, toneId] {
       int statusCode = 0;
@@ -519,14 +520,14 @@ private:
     auto destDir = v.isIr ? getIrDirectory() : getNamDirectory();
     auto destFile = destDir.getChildFile(cleanBase + ext);
     if (destFile.existsAsFile() && destFile.getSize() > 128) {
-      statusLbl.setText("Loaded cached " + destFile.getFileName(), juce::dontSendNotification);
+      statusLbl.setText(TR_ID("label:6e1c03cc", "Loaded cached ") + destFile.getFileName(), juce::dontSendNotification);
       if (onCaptureSelected)
         onCaptureSelected(destFile, v.isIr);
       return;
     }
 
     const auto key = loadApiKey();
-    statusLbl.setText("Downloading " + cleanBase + ext + "...", juce::dontSendNotification);
+    statusLbl.setText(TR_ID("label:4c1925b2", "Downloading ") + cleanBase + ext + "...", juce::dontSendNotification);
     downloadBtn.setEnabled(false);
 
     juce::Component::SafePointer<Tone3000Browser> safe(this);
@@ -553,13 +554,13 @@ private:
           return;
         safe->updateControls();
         if (ok) {
-          safe->statusLbl.setText("Downloaded & loaded: " + destFile.getFileName(),
+          safe->statusLbl.setText(TR_ID("label:2dd40a89", "Downloaded & loaded: ") + destFile.getFileName(),
                                   juce::dontSendNotification);
           safe->refreshLocalList();
           if (safe->onCaptureSelected)
             safe->onCaptureSelected(destFile, isIr);
         } else {
-          safe->statusLbl.setText("Download failed. Try again or check API key.",
+          safe->statusLbl.setText(TR_ID("label:a55ac2c8", "Download failed. Try again or check API key."),
                                   juce::dontSendNotification);
         }
       });

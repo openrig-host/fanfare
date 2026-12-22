@@ -1,0 +1,25 @@
+									<div class="container">
+										<h3>19. Tablet Stage HUD &amp; Wi-Fi SoftAP Hotspot</h3>
+										<span class="image fit">[[IMG_16]]</span>
+										<p>Buksan ang <strong><code>Tools &rarr; Tablet remote...</code></strong> (o i-click ang <strong><code>Wi-Fi icon</code></strong> sa kaliwang <code>Vertical Ribbon</code>) para ilunsad ang <strong>Stage Remote &amp; Wi-Fi Hotspot Controller</strong>. May naka-embed na mabilis na HTTP + WebSocket server ang Fanfare sa port <code>8080</code> na ginagawang zero-install na touchscreen <code>Stage Companion</code> ang kahit anong iPad, Android tablet, o phone:</p>
+										<ul>
+											<li><strong>Kaliwang Column (<code>Stage Wi-Fi SoftAP</code>):</strong> Huwag magtiwala sa "Free_Bar_WiFi" router ng venue na may 200 bisitang sabay-sabay nag-stream ng sports. Pindutin ang <code>START STAGE HOTSPOT</code> para magpalabas nang direkta ng pribadong Wi-Fi network mula mismo sa Wi-Fi card ng laptop mo, tapos i-scan ang QR sa itaas gamit ang camera ng tablet para makasali.</li>
+											<li><strong>Kanang Column (<code>Tablet Stage Companion</code>):</strong> Iskanin ang QR sa ibaba (o buksan ang ipinapakitang <code>http://...</code> URL) para ilunsad ang 5-tab na <code>Stage HUD</code> sa browser nito:
+												<ol>
+													<li><strong><code>STAGE HUD</code>:</strong> Malalaking pindutan para sa Prev/Next na kanta, setlist na may berdeng indikador ng preload, listahan ng mga aktibong instrumento, <strong><code>88-Key Visual Zone Map</code></strong>, mabilisang sulyap sa tsart ng chord, at segmented stereo LED FOH/IEM VU meter na tumutugma sa tunog.</li>
+													<li><strong><code>SONGS</code>:</strong> Color-coded na touch grid ng buong <code>Song library</code> mo na may tag filtering na agad-agad (<code>PIANO</code>, <code>B3 ORGAN</code>, <code>SYNTH / PAD</code>, <code>BRASS / HORNS</code>, <code>FAVORITES</code>).</li>
+													<li><strong><code>GIG NOTEPAD</code>:</strong> Buong screen na live na tsart ng chord &amp; lyric viewer/editor na may WebSocket sync na agad sa dalawang direksyon pabalik sa desktop Notepad.</li>
+													<li><strong><code>TOUCH MIXER</code>:</strong> Multi-touch na FOH fader, per-strip na <code>IEM Trim fader</code> (<code>0.00x</code> hanggang <code>2.00x</code> kumpara sa FOH, <code>1.00x</code> unity), mga pindutan ng Mute, at mga Master fader.</li>
+													<li><strong><code>BREAK / DJ</code>:</strong> Pangkontrol mula sa malayo para sa Dual-Deck player ng Break DJ Strip, kasama na ang YouTube MP3 grabber.</li>
+												</ol>
+											</li>
+											<li><strong>Stage-Hardened na mga Kontrol:</strong> May one-tap na pagpalit ng skin sa <strong><code>BRIGHT</code> / <code>DARK</code></strong> ang header ng <code>Tablet HUD</code>, dinisenyo para sa maaraw na festival patio sa labas, may pagbasa ng WebSocket latency sa <strong><code>WS: ms</code></strong> na laging sariwa para alam mong malusog ang koneksyon mo, at may bantay-saradong <strong><code>PANIC &middot; HOLD</code></strong> na pindutan na nangangailangan ng sadyang 0.7-segundong pagpindot nang nakahawak para ang ligaw na galaw ng hinlalaki ay hindi kailanman makapagpatahimik sa sustained chord sa gitna ng isang ballad.</li>
+											<li><strong>Payo sa USB Tethering:</strong> Gusto mo ng de-kable, walang interferensyang maaasahan nang walang Wi-Fi? Isaksak ang USB cable mula sa tablet mo papuntang laptop at i-enable ang <em>USB Tethering</em> sa tablet.</li>
+										</ul>
+										<span class="image right">[[IMG_17]]</span>
+
+										<blockquote>
+											<span class="use-case-label">Totoong Sitwasyon sa Stage</span><br />
+											<strong>Pagsara ng Laptop Lid sa Stage:</strong> Walang mukhang astig na nakatitig sa kumikinang na spreadsheet sa laptop stand sa gitna ng isang funk gig. Itago ang laptop mo nang ligtas sa rack bag mo sa gilid, ikabit ng Velcro ang 10-inch na tablet sa music rest ng top keyboard mo, at patakbuhin ang buong gabi (pagpalit ng kanta, tsart ng chord, paghila ng fader, at musika sa break) mula sa touchscreen HUD.
+										</blockquote>
+									</div>

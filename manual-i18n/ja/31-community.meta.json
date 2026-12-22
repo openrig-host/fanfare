@@ -1,0 +1,13 @@
+{
+  "chunk": "31-community.html",
+  "id": "community",
+  "lang": "ja",
+  "source_sha256": "0587df88372fe5a2c563c79d0b4bd00f96605f074c305db36c80b8a3d200f177",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-21T16:32:23Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

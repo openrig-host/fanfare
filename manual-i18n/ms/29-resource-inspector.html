@@ -1,0 +1,11 @@
+									<div class="container">
+										<h3>22. Inspector Resource &amp; DSP Per-Strip</h3>
+										<span class="image fit">[[IMG_18]]</span>
+										<p>Klik indikator <strong><code>CPU: %</code></strong> atau <strong><code>RAM: MB</code></strong> di telemetry bar atas bila-bila masa untuk membuka <strong>Fanfare Resource &amp; DSP Inspector</strong>. Ia memaparkan empat kad ringkasan memori/CPU yang berjalan live di bahagian atas (<em>RAM Kerja Proses</em>, <em>Komit Maya</em>, <em>Jumlah Beban DSP Real-Time</em> dan <em>RAM Sistem Bebas</em>) beserta jadual per-strip yang berjalan berterusan dan menunjukkan dengan tepat berapa peratus CPU DSP real-time yang sedang digunakan setiap strip dan Aux Return.</p>
+										<p>Satu keanehan yang anda patut tahu sebelum ia membuat anda panik: <em>Jumlah Beban DSP Real-Time</em> ialah hasil tambah beban seluruh strip, dan kerana strip diproses secara selari, angkanya memang boleh melebihi 100% secara sah. Indikator <code>CPU</code> di header itulah angka yang benar-benar meramalkan dropout.</p>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Penggunaan Sebenar di Pentas</span><br />
+											<strong>Menemui Plugin Punca Sebelum Ketukan Pertama:</strong> Meter CPU anda tiba-tiba melonjak ke 65% sedangkan anda memuatkan lapan strip. Daripada menebak-nebak plugin mana yang melahap pemproses anda, klik <code>CPU:</code> di bar atas. Anda seketika akan melihat Strip 2 (Rhodes) memakan 1.8% CPU, Strip 3 (B3) memakan 3.2% CPU, dan Strip 6 membawa synthesizer boutique dengan "Ultra 16x Oversampling" yang memakan 48% CPU dengan sendirinya. Mute Strip 6 atau turunkan oversamplingnya ke 2x, dan CPU anda terus turun semula ke 10%.
+										</blockquote>
+									</div>

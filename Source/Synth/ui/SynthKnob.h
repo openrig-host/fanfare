@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include <cmath>
 #include "../../BoutiqueLookAndFeel.h"
+#include "../../I18n.h"
 #include "../../ThemeManager.h"
 #include "../FanfareSynthProcessorImpl.h"
 #include "../SynthConstants.h"
@@ -71,7 +72,7 @@ public:
                                                       : Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(
         compactHorizontal ? 10.5f : 11.5f, 0.05f));
-    g.drawFittedText(shortTitle, labelArea,
+    g.drawFittedText(TR(shortTitle), labelArea,
                      compactHorizontal ? juce::Justification::centredLeft
                                        : juce::Justification::centred,
                      1, 0.80f);

@@ -1,0 +1,24 @@
+								<div class="container">
+									<h3>23. 设备诊断：给生病的配置看病急救</h3>
+									<p>在 Windows 混得久了，总会撞上这种事：某家第三方 VST3 推了个更新，读旧存档的补丁数据时噎住；采样盘的盘符变了；或者新装的插件卡在 COM/QML 初始化器里出不来 - 上个月还好好的歌曲配置（<code>.json</code>）突然拒载。与其丢掉 24 条通道条上的推子、键区分区、CC 映射和场景，不如打开 <strong>设备诊断</strong>：</p>
+									<ul>
+										<li><strong>如何打开设备诊断:</strong> 在左侧 <strong><code>乐曲</code></strong> 侧栏右键任意歌曲，选 <strong><code>设备诊断与修复...</code></strong>；或走 <strong><code>工具 &rarr; 设备诊断...</code></strong>（或 <code>文件 &rarr; 诊断并修复歌曲...</code>）；或直接点“缺失 / 超时插件”提示条、“歌曲加载失败”对话框上的 <strong><code>设备诊断...</code></strong>。</li>
+										<li><strong>自动静态检查、<code>.bak</code> 比对与日志取证:</strong> 配置一打开，设备诊断立刻校验其 JSON 结构、Base64 插件状态块、磁盘上的 VST3 安装路径、外部 WAV/IR/MP3 媒体文件和被会话锁定的路径。若旁边存在 <code>&lt;song&gt;.json.bak</code>，它会自动把每个插槽与备份逐条比对（高亮 <code>+NEW vs .bak</code>、<code>REPLACED vs .bak</code> 或 <code>PATCH EDITED vs .bak</code>），并扫描 <code>OpenRig_log.txt</code> 里涉及这首歌的近期卡死或超时 - 往往还没跑测试，元凶已经点名了。</li>
+										<li><strong>隔离干跑插件测试器（<code>测试所有插件</code> / <code>测试所选</code>）:</strong> 逐个实例化每个 VST3，走与现场加载器完全相同的 STA 消息线程 vs MTA 工作线程路径，套用保存的 Base64 补丁状态，静默执行 <code>prepareToPlay</code> + <code>processBlock</code> 检查，然后报出精确到毫秒的加载耗时（<code>PASS (412 ms)</code>），或给失败定性（<code>PATCH FAULT &rarr; Reset Patch</code> 还是 <code>STALLED &rarr; Remove/Reset</code>）。排查吃 RAM 大户 Kontakt 或 Omnisphere 配置时，先勾上 <em>测试前先卸载当前活动配置</em>。</li>
+										<li><strong>逐插槽外科手术（零附带损伤）:</strong> 每行插件都有四个非破坏性动作按钮：
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> 插件和已存补丁原封不动。</li>
+												<li><strong><code>关</code>:</strong> 插件和补丁留在插槽里，但置 <code>enabled = false</code>，以后随时可手动启用。</li>
+												<li><strong><code>重置</code>:</strong> 插件留在插槽里，但清掉损坏的 Base64 补丁块，让 VST3 以出厂初始补丁干净启动 - 插槽的推子、分区、CC 和场景全部保留。</li>
+												<li><strong><code>移除</code>:</strong> 只把该插件从链路上摘掉，通道条、路由、键域、CC 绑定和每个场景保持完整。</li>
+											</ul>
+										</li>
+										<li><strong>一键恢复工具:</strong> 沉重歌曲喜欢先卸旧再重建时，切到 <strong><em>强制干净重建（<code>freshBuild</code>）</em></strong>；勾选 <strong><em>清除缺失的 WAV/IR/MP3 路径</em></strong>；点 <strong><code>清除本次会话锁定</code></strong> 重试本会话早前超时的插件；或用 <strong><code>恢复 .BAK</code></strong> / <strong><code>版本历史...</code></strong> 回滚到之前的快照。就绪后选择 <strong><code>保存副本...</code></strong>、<strong><code>修复并保存</code></strong>（先写 <code>.bak</code> 备份并记一条版本历史快照，再原子写入），或 <strong><code>修复并立即加载</code></strong>。</li>
+										<li><strong>命令行搭档（<code>tools/rig_doctor.ps1</code>）:</strong> 想先不开 Fanfare、在终端里过一遍整文件夹的歌？跑 <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code>，打印完整插件清单、<code>.bak</code> 比对和日志扫描；再加 <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> 离线救文件。</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>45 秒救回一套 13 插件的乐队配置：</strong> 排练时你点了 <em>Last Waltz</em>，加载到一半卡住了。侧栏右键这首歌 &rarr; <code>设备诊断与修复...</code>。取证报告立刻点名 <code>+NEW vs .bak &rarr; Strip 16: Raum</code>（或 <code>测试所有插件</code> 报出 <code>Strip 7: PATCH FAULT</code>）。只在那一行点 <code>重置</code>（或 <code>移除</code>），按下 <strong><code>修复并立即加载</code></strong>，24 条通道条、分区和场景原样回到台上，一点都不用重建。
+									</blockquote>
+								</div>

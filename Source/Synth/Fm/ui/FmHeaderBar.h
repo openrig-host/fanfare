@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <cmath>
 #include <functional>
 #include "../FmSynthProcessor.h"
@@ -24,7 +25,7 @@ public:
     patchName = name.isNotEmpty() ? name : juce::String("INIT VOICE");
     dirty = isDirty;
     bankBadge = sourceTag;
-    setTooltip("Patch: " + patchName +
+    setTooltip(TR_ID("tooltip:477a2cc6", "Patch: ") + patchName +
                (bankBadge.isNotEmpty() ? " [" + bankBadge + "]" : "") +
                (dirty ? " (modified)" : "") +
                " - Click to browse categorized DX7, DX100, TX81Z, and User presets");
@@ -101,7 +102,7 @@ public:
       g.setColour(ThemeManager::get(Theme::Role::accent));
       g.drawRoundedRectangle(fineBox.toFloat(), 2.5f, 1.0f);
       g.setFont(BoutiqueLookAndFeel::monoFont(9.2f, true));
-      g.drawText("FINE 10x", fineBox, juce::Justification::centred, false);
+      g.drawText(TR_ID("drawtext:9070d156", "FINE 10x"), fineBox, juce::Justification::centred, false);
       inner.removeFromRight(5);
     }
 
@@ -146,7 +147,7 @@ public:
     enableBtn.setClickingTogglesState(true);
     enableBtn.setColour(juce::TextButton::buttonOnColourId,
                         ThemeManager::get(Theme::Role::ok));
-    enableBtn.setTooltip("Enable or bypass Poloshirt FM on this rack slot");
+    enableBtn.setTooltip(TR_ID("tooltip:dd8a7f3b", "Enable or bypass Poloshirt FM on this rack slot"));
     enableBtn.onClick = [this] {
       const bool on = enableBtn.getToggleState();
       proc.enabled.store(on);
@@ -159,24 +160,24 @@ public:
     addAndMakeVisible(lcd);
 
     prevBtn.setButtonText("<");
-    prevBtn.setTooltip("Previous patch");
+    prevBtn.setTooltip(TR_ID("tooltip:956621d3", "Previous patch"));
     addAndMakeVisible(prevBtn);
 
     nextBtn.setButtonText(">");
-    nextBtn.setTooltip("Next patch");
+    nextBtn.setTooltip(TR_ID("tooltip:1dacec02", "Next patch"));
     addAndMakeVisible(nextBtn);
 
-    patchBtn.setButtonText("PATCH");
+    patchBtn.setButtonText(TR_ID("button:03d27d2f", "PATCH"));
     patchBtn.setColour(juce::TextButton::buttonOnColourId,
                        ThemeManager::get(Theme::Role::warn));
-    patchBtn.setTooltip("Patch menu: compare with the original, init, save, delete, "
-                        "and import or export .syx files");
+    patchBtn.setTooltip(TR("Patch menu: compare with the original, init, save, delete, "
+                        "and import or export .syx files"));
     addAndMakeVisible(patchBtn);
 
     midiBtn.setButtonText("MIDI");
     midiBtn.setColour(juce::TextButton::textColourOffId,
                       ThemeManager::get(Theme::Role::accent));
-    midiBtn.setTooltip("MIDI Routing & Splits: Note Range, CC Assignments, and MIDI Transformer");
+    midiBtn.setTooltip(TR_ID("tooltip:9f24d345", "MIDI Routing & Splits: Note Range, CC Assignments, and MIDI Transformer"));
     midiBtn.onClick = [this] {
       if (onOpenMidiDialog)
         onOpenMidiDialog();
@@ -184,19 +185,19 @@ public:
     addAndMakeVisible(midiBtn);
 
     opacityBtn.setButtonText("100%");
-    opacityBtn.setTooltip("Cycle window opacity (100% / 82% / 65%)");
+    opacityBtn.setTooltip(TR("Cycle window opacity (100% / 82% / 65%)"));
     addAndMakeVisible(opacityBtn);
 
     minBtn.setButtonText("_");
-    minBtn.setTooltip("Minimize / restore Poloshirt FM editor");
+    minBtn.setTooltip(TR_ID("tooltip:3acab5fd", "Minimize / restore Poloshirt FM editor"));
     addAndMakeVisible(minBtn);
 
-    popOutBtn.setButtonText("POPOUT");
-    popOutBtn.setTooltip("Pop Poloshirt FM out to a separate window (for a second monitor) or dock back");
+    popOutBtn.setButtonText(TR("POPOUT"));
+    popOutBtn.setTooltip(TR_ID("tooltip:b0e8eb00", "Pop Poloshirt FM out to a separate window (for a second monitor) or dock back"));
     addAndMakeVisible(popOutBtn);
 
     closeBtn.setButtonText("X");
-    closeBtn.setTooltip("Close Poloshirt FM editor");
+    closeBtn.setTooltip(TR_ID("tooltip:01afa601", "Close Poloshirt FM editor"));
     addAndMakeVisible(closeBtn);
 
     syncEnableButton();
@@ -213,7 +214,7 @@ public:
   void syncEnableButton() {
     const bool on = proc.enabled.load();
     enableBtn.setToggleState(on, juce::dontSendNotification);
-    enableBtn.setButtonText(on ? "SYNTH: ON" : "SYNTH: OFF");
+    enableBtn.setButtonText(on ? TR("SYNTH: ON") : TR("SYNTH: OFF"));
     repaint();
   }
 
@@ -250,7 +251,7 @@ public:
 
     g.setColour(ThemeManager::get(Theme::Role::textFaint));
     g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, false));
-    g.drawText("VOICES " + juce::String(voicesActive) + "/" +
+    g.drawText(TR_ID("drawtext:b0c5d4a7", "VOICES ") + juce::String(voicesActive) + "/" +
                    juce::String(voicesMax),
                titleBox, juce::Justification::centredLeft, false);
 

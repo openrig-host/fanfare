@@ -1,4 +1,5 @@
 #include "NowPlayingCard.h"
+#include "../../../I18n.h"
 
 #include "../../../BoutiqueLookAndFeel.h"
 #include "../../../SoundLibrary/SoundLibraryArtwork.h"
@@ -93,7 +94,7 @@ void paintNowPlayingCard(juce::Graphics& g, juce::Rectangle<int> area, const Now
     auto hdr = inner.removeFromTop(18);
     g.setColour(Colours::kAccentAmber);
     g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-    g.drawText("NOW PLAYING", hdr.removeFromLeft(96), juce::Justification::centredLeft, false);
+    g.drawText(TR_ID("drawtext:4ec54ce3", "NOW PLAYING"), hdr.removeFromLeft(96), juce::Justification::centredLeft, false);
     g.setColour(Colours::kPartCountCyan);
     g.setFont(BoutiqueLookAndFeel::monoFont(9.0f, true));
     g.drawText(juce::String(juce::jmax(1, model.activePartCount)) + "-PART", hdr,
@@ -121,11 +122,11 @@ void paintNowPlayingCard(juce::Graphics& g, juce::Rectangle<int> area, const Now
 
     juce::String blurb;
     if (!model.loaded) {
-        blurb = kEmptyStateBlurb;
+        blurb = TR(kEmptyStateBlurb);
     } else {
         blurb = model.deckSummaries.joinIntoString("  |  ") + ".";
         if (!model.activeFx.isEmpty())
-            blurb << "\n\nActive FX: " << model.activeFx.joinIntoString(", ") << ".";
+            blurb << "\n\n" << TR("Active FX:") << " " << model.activeFx.joinIntoString(", ") << ".";
     }
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f));
@@ -159,7 +160,7 @@ void paintCollapsedLibraryRail(juce::Graphics& g, juce::Rectangle<float> rail) {
                                                    rail.getCentreX(), rail.getCentreY()));
     g.setColour(ThemeManager::get(Theme::Role::textDim).brighter(0.25f));
     g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-    g.drawText("LIBRARY",
+    g.drawText(TR_ID("drawtext:ea504c7a", "LIBRARY"),
                juce::Rectangle<float>(rail.getCentreX() - 48.0f, rail.getCentreY() - 10.0f, 96.0f, 20.0f),
                juce::Justification::centred, false);
 }

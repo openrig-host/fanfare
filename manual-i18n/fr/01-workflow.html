@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Bienvenue dans Fanfare. Pas de panique.</h2>
+										<p>1. Le workflow par briques : Tranches &rarr; Morceaux &rarr; Scènes &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Pourquoi Fanfare existe</span><br />
+										Fanfare a été créé à l'origine pour un public d'une seule personne : son auteur, construit directement autour de ses concerts dans des groupes folk-rock et de reprises de l'Est du Canada. Son vieux hôte VST Windows de confiance, <strong>Brainspawn Forte</strong>, a été abandonné il y a près de dix ans, et il était bien trop radin pour acheter un Mac juste pour faire tourner Apple MainStage. Alors il a construit Fanfare pour combler le vide.
+									</blockquote>
+									<p>Si tu as cliqué sur un bouton <code>Aide</code> (ou <code>Aide &rarr; Manuel d'utilisation...</code>) pendant le soundcheck parce que rien ne sort et que le batteur compte déjà les mesures, respire un coup. Le chapitre qu'il te faut vraiment est <a href="#no-sound">La checklist d'urgence « plus de son »</a> (chapitre 3). Fanfare a été construit pour un seul boulot : amener les claviéristes au bout d'un concert live sans un seul dropout, note coincée ou changement de morceau raté. Pas de câbles de patch virtuels, et pas de graphes de nœuds en spaghetti qui exigent un diplôme d'ingénieur électricien à 23 h 30 dans un bar sombre.</p>
+									<p>La plupart des hôtes de plugins t'obligent à reconstruire tout ton univers à partir de zéro pour chaque morceau, ou à entasser 60 plugins dans un seul fichier gigantesque jusqu'à ce que ton portable sente le grille-pain. Fanfare utilise une hiérarchie stricte à quatre niveaux où tu construis tes instruments favoris une seule fois et les encliquètes ensemble comme des briques LEGO :</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 1 : Tranche (<code>.orstrip</code>)</h4>
+											<p><strong>La brique.</strong> Une tranche de canal unique avec jusqu'à 3 plugins VST3 empilés, EQ 10 bandes, compresseur, delay stéréo/ping-pong/bande, trim IEM par tranche, split de notes et mappings MIDI CC (comme tes tirettes du B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 2 : Morceau (<code>.json</code>)</h4>
+											<p><strong>L'arrangement.</strong> Un rack de mixeur complet de 24 tranches assemblé pour un morceau précis, plus les effets Master FOH/IEM et les grilles d'accords propres au morceau.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 3 : Scène</h4>
+											<p><strong>Le snapshot.</strong> Des snapshots instantanés à latence zéro <em>à l'intérieur</em> d'un morceau qui basculent les mutes de tranches, les niveaux de faders, les plages de notes et les arpégiateurs entre Couplet, Refrain et Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Niveau 4 : Setlist (<code>.orset</code>)</h4>
+											<p><strong>Le show.</strong> Ta liste ordonnée de morceaux pour le concert de ce soir, avec préchargement automatique en arrière-plan du morceau suivant pendant que tu joues le courant.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Pourquoi construire les briques d'abord ?</strong> Suppose que tu passes ton mardi après-midi à régler la tranche Hammond B3 + Leslie ultime, avec les neuf tirettes mappées sur les sliders de ton contrôleur, la pédale d'expression sur CC 11, et un filtre passe-haut pour ne pas marcher sur les fréquences du bassiste. Sauve cette tranche une fois sous <code>Dirty B3.orstrip</code>.<br /><br />
+										Maintenant, quand ton groupe ajoute trois nouveaux tubes classic rock le vendredi après-midi, tu ne remappes pas un seul bouton. Tu ouvres <strong>CRÉER MORCEAU</strong>, tu coches la case à côté de <code>Dirty B3</code>, tu coches <code>70s Rhodes</code>, tu coches <code>Oberheim Brass</code>, tu tapes le titre du morceau, et tu appuies sur <strong>CRÉER &amp; CHARGER MORCEAU</strong>. Tu es prêt pour le concert en douze secondes.
+									</blockquote>
+								</div>

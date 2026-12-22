@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Effetti MIDI: Transpose, Arpeggiatore e Harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Clicca <code>MIDI</code> su qualsiasi strip per aprire il suo processore MIDI in tempo reale. Tutto in questa schermata accade <em>dopo</em> il filtro di split dell'estensione note della strip e <em>prima</em> dei tuoi plugin VST (o synth MIDI-OUT esterno), il che apre un numero assurdo di scorciatoie da palco:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modulo</th>
+													<th>Cosa fa &amp; come funziona</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (da <code>-48</code> a <code>+48 st</code>)</strong></td>
+													<td>Traspone le note in ingresso in semitoni solo per <em>questa strip</em>. Poiché viene eseguito dopo lo split dell'estensione note, i tuoi punti di split sulla tastiera fisica non si muovono mai quando trasponi un suono di due ottave o in un'altra tonalità.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiatore (<code>ON / OFF</code>)</strong></td>
+													<td>Generatore di pattern sincronizzato al tempo con <code>BPM</code> esatto (da <code>1</code> a <code>999</code> con frecce di nudge <code>+/-</code> tenute per ripetere), <code>OTT SU</code> (<code>0..4</code>), <code>OTT GIÙ</code> (<code>0..4</code>), lunghezza staccato/legato <code>GATE</code> (<code>0.01..1.0</code>) e quattro motori di pattern: <code>SU</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down) e <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Ottavatore (<code>OTTAVE SU / GIÙ</code>)</strong></td>
+													<td>Impila fino a 3 ottave sopra e 3 ottave sotto ogni nota che suoni. Usa il tracciamento delle note con conteggio dei riferimenti così, se la tua mano suona una nota che l'Ottavatore sta già tenendo, rilasciare un tasto non strozza prematuramente l'altra.</td>
+												</tr>
+												<tr>
+													<td><strong>Armonia di scala &amp; Chord Trigger</strong></td>
+													<td>Clicca <strong><code>CHORD MAP...</code></strong> per aprire l'armonizzatore visivo interattivo a 4 ottave e l'editor di chord-trigger. Scegli <strong>Armonia di scala</strong> (terze/quinte/seste/ottave diatoniche automatiche in qualsiasi tonalità &amp; modo), <strong>Chord Trigger personalizzato</strong> (mappa qualsiasi singolo tasto a qualsiasi voicing multi-nota tramite <strong>Registra da tastiera</strong> live, triadi/settime Quick-Fill oppure importando file di preset <strong>Ripchord <code>.rpc</code></strong> di terze parti), oppure i preset da palco integrati <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> e <code>PLAY IN C SPLIT</code>. Il tracciamento delle voci con conteggio dei riferimenti garantisce zero note bloccate anche con trigger sovrapposti.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INVIA ARMONIA A</code></strong></td>
+													<td>Invia le note di armonia/ottava generate attraverso la console in una strip <em>diversa</em> mantenendo la tua nota root suonata sulla strip corrente.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso d'uso sul palco 1 &middot; Transpose</span><br />
+										<strong>Suonare ogni brano in Do («La tonalità del popolo!»):</strong> Guarda, nessuno è diventato un tastierista da concerto perché ama leggere cinque bemolli in Re bemolle maggiore alle 12:45 di notte, o perché il cantante si è svegliato con la gola graffiante e vuole abbassare «Valerie» di un semitono in Mi bemolle.<br /><br />
+										Con <strong>Transpose</strong> per strip, puoi impostare ogni singolo brano della tua setlist così suoni in <strong>Do maggiore (La tonalità del popolo!)</strong> per tutta la serata. Il brano è in Mi bemolle? Imposta Transpose a <code>+3 st</code> e martella sui tasti bianchi. È in Si? Impostalo a <code>-1 st</code>. Al pubblico non importerà! (Anche se il bassista che guarda le tue mani per sapere il prossimo accordo resterà completamente spiazzato.)<br /><br />
+										<strong>Bonus della tastiera divisa:</strong> Quando tagli una tastiera da 88 tasti in quattro piccole zone, la tua sezione di ottoni in alto a destra finisce a vivere nel registro del piccolo dove le trombe suonano come zanzare arrabbiate. Abbassa il Transpose di quella strip a <code>-24 st</code> (due ottave giù), e suonare l'ottava alta della tua tastiera fa partire ottoni di baritono e tenore ricchi e tremendi proprio nel loro punto dolce.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso d'uso sul palco 2 &middot; Arpeggiatore</span><br />
+										<strong>«Hungry Like the Wolf» e bolle synth anni 80 a un dito:</strong> Provare a suonare a mano la percolazione implacabile di sedicesimi di Nick Rhodes su Roland Jupiter-8 in «Hungry Like the Wolf» per quattro minuti filati mentre colpisci anche gli stabs di ottoni del chorus e le stringhe synth è una ricetta per la sindrome del tunnel carpale.<br /><br />
+										Piuttosto, isola un singolo tasto basso della tua tastiera (diciamo <code>C2</code>) come zona di strip propria, accendi l'<strong>Arpeggiatore</strong> <code>ON</code>, imposta il <code>BPM</code> a <code>127.0</code>, metti Pattern su <code>RND</code> (o <code>U/D</code>) con <code>OTT SU: 2</code> e un <code>GATE</code> stretto e rimbalzante intorno a <code>0.35</code>. Tieni premuto un dito nell'angolo in basso (o premi un pedale di sustain) e la classica bolla synth di Rio 1982 si aggancia per tutta la serata mentre entrambe le tue mani restano libere per il resto dell'arrangiamento. Lo stesso trucco funziona per «Baba O'Riley», «Save a Prayer», i tappeti synth di Stranger Things, o per trasformare un pad di archi statico in un chop disco ritmico.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso d'uso sul palco 3 &middot; Ottavatore e Harmonizer</span><br />
+										<strong>Ottoni mostri a 3 ottave e «Africa» con una mano:</strong> Ti serve uno stab di ottoni massiccio degli Earth, Wind &amp; Fire anni 70 o un colpo di ottave di piano cinematografico a 6 ottave, ma la tua mano sinistra è occupata a suonare il basso synth? Accendi l'<strong>Ottavatore</strong> <code>ON</code> con <code>OTTAVE SU: 1</code> e <code>OTTAVE GIÙ: 1</code>. Ogni linea di ottoni a nota singola che suoni con due dita parte automaticamente su tre ottave contemporaneamente.<br /><br />
+										Per «Africa» dei Toto, accendi <code>AFRICA: PART 1</code> (o <code>PLAY IN C SPLIT</code>), imposta <strong>INVIA ARMONIA A</strong> così le voci di armonia alimentano la tua strip Marimba/Ottoni sulla strip 4 mentre il tuo synth principale suona il lead sulla strip 3, e imposta il canale MIDI della strip 4 (nella finestra <code>CC</code>) a <code>Nessuno (Solo instradato)</code>. All'improvviso sembri quattro turnisti del 1982 che usano una sola mano destra.
+									</blockquote>
+								</div>

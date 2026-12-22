@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. 무음 비상 점검 목록</h3>
+									<p>아무 소리도 안 나오는데 드러머는 이미 카운트를 세고 있다면, 위부터 아래로 이 목록을 훑어 내려가세요. 실제로 범인으로 판명된 빈도 순서이고, 1번은 창피할 정도로 흔합니다.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>점검</th>
+													<th>해결</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>스트립이 뮤트돼 있나요?</strong></td>
+													<td>곡은 모든 스트립이 안전하게 뮤트된 상태로 로드됩니다(불시에 돌발 소리가 나지 않게요). 이후 장면 전환이 뮤트를 걸었을 수도 있고요. 뮤트를 풀고 다음으로 넘어가세요.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>페이더 올라가 있나요?</strong></td>
+													<td>관을 향한 페이더는 금색 <code>FOH</code>, 내 귀를 향한 페이더는 청록색 <code>IEM</code>. 스트립 하단 라우팅 드롭다운도 읽어보세요. <code>Direct: Out 3+4</code>로 떠 있는데 스피커가 1+2 아웃풋에 물려 있으면, 피아노는 빈 방을 향해 연주되고 있는 겁니다.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI 채널 불일치.</strong></td>
+													<td>건반은 한 채널로 보내는데 스트립은 다른 채널로 듣고 있습니다. 스트립의 <code>CC</code> 창을 열어 <code>MIDI Ch</code>를 <code>옴니</code>로 설정하고 시험해 보세요. 소리가 나오나요? 범인은 채널이었습니다. 끝나고 제대로 되돌려 놓으세요.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>음역이 좁아져 있음.</strong></td>
+													<td>스트립의 음역 버튼을 클릭하세요. 하이라이트된 영역이 건반의 아주 좁은 조각뿐이면 <code>재설정</code>을 눌러 전체 음역으로 되돌리세요.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>잘못된 오디오 장치나 채널.</strong></td>
+													<td>기어 아이콘에서 <code>AUDIO SETTINGS</code>를 여세요. 올바른 ASIO 드라이버가 선택돼 있는지, 스피커가 물린 아웃풋 채널이 실제로 활성화돼 있는지 확인하는 거죠.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>플러그인이 로드되지 않았거나(혹은 곡이 멈췄거나).</strong></td>
+													<td>스트립 슬롯을 보세요. 빈 슬롯은 플러그인 로드 실패나 부재를 의미합니다. <code>플러그인 스캔</code>을 돌리고 다시 불러오세요. 또는 경고 배너의 <code>Rig Doctor...</code>를 클릭(<code>도구 &rarr; Rig Doctor...</code>, <a href="#rig-doctor">23장</a>)해서 망가진 패치나 멈춘 플러그인을 찾아 복구하세요.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>무튼 <code>패닉</code>을 누르세요.</strong></td>
+													<td>맬린 노트, 안 풀리는 서스테인, 꼬인 컨트롤러: <code>패닉</code>(또는 <code>P</code>) 한 번이면 16채널 전체를 쓸어담아 백지에서 시작하게 해줍니다.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">밤 11시 30분 버전</span><br />
+										<strong>뮤트. 페이더. 채널. 음역. 장치. 슬롯. 패닉.</strong> 점검 7가지, 30초면 충분하고, 대개 처음 세 가지 중 하나입니다. 일곱 가지가 다 멀쩡하면 PA 스피커 전원이 켜져 있는지나 보세요. 너보다 잘하는 연주가들도 이걸 놓칩니다.
+									</blockquote>
+								</div>

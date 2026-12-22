@@ -7,6 +7,7 @@
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
+#include "Logger.h"
 #include "ThemeManager.h"
 #include "Version.h"
 
@@ -298,6 +299,39 @@ private:
   }
 };
 
+inline juce::String collectLatestCrashLogExcerpt(juce::File &outLogFile) {
+  auto crashDir = juce::File::getSpecialLocation(
+                      juce::File::userApplicationDataDirectory)
+                      .getChildFile("Fanfare")
+                      .getChildFile("Crashes");
+  juce::File chosen;
+  if (crashDir.isDirectory()) {
+    auto txtFiles = crashDir.findChildFiles(juce::File::findFiles, false, "*.txt");
+    juce::Time newest;
+    for (const auto &f : txtFiles) {
+      if (f.getLastModificationTime() > newest) {
+        newest = f.getLastModificationTime();
+        chosen = f;
+      }
+    }
+  }
+  if (!chosen.existsAsFile())
+    chosen = FanfareLog::getLogFile();
+  outLogFile = chosen;
+
+  juce::String header = "OS: " + juce::SystemStats::getOperatingSystemName() +
+                        " | Fanfare " + juce::String(OPENRIG_VERSION_STRING) + "\n";
+  if (!chosen.existsAsFile())
+    return header + "(No crash report or log file found yet.)";
+
+  header += "File: " + chosen.getFileName() + "\n";
+  constexpr int kMaxChars = 3500;
+  juce::String content = chosen.loadFileAsString();
+  if (content.length() > kMaxChars)
+    content = "...(trimmed)...\n" + content.substring(content.length() - kMaxChars);
+  return header + content;
+}
+
 } // namespace Fanfare
 
 #if FANFARE_FEEDBACK_ENABLED
@@ -323,6 +357,27 @@ inline void showFeatureRequestDialog(std::function<void()> onClose = nullptr) {
       "GitHub Discussions page.");
   if (onClose)
     onClose();
+}
+inline void showCrashReportDialog(std::function<void()> onClose = nullptr) {
+  juce::File logFile;
+  collectLatestCrashLogExcerpt(logFile);
+  if (logFile.existsAsFile())
+    logFile.revealToUser();
+  juce::AlertWindow::showOkCancelBox(
+      juce::MessageBoxIconType::InfoIcon, "Send Crash Log",
+      logFile.existsAsFile()
+          ? "Opened your latest log folder (" + logFile.getFileName() +
+                ").\n\nDirect upload is disabled in unsigned test builds - click "
+                "Open GitHub Issues to attach this file directly."
+          : "No crash log found yet. Click Open GitHub Issues to report a bug.",
+      "Open GitHub Issues", "Close", nullptr,
+      juce::ModalCallbackFunction::create([onClose](int result) {
+        if (result == 1)
+          juce::URL("https://github.com/openrig-host/fanfare/issues/new")
+              .launchInDefaultBrowser();
+        if (onClose)
+          onClose();
+      }));
 }
 } // namespace Fanfare
 #endif

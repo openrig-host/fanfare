@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. प्रति-चैनल रिसोर्स &amp; DSP इंसपेक्टर</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>टॉप टेलीमेट्री बार में <strong><code>CPU: %</code></strong> या <strong><code>RAM: MB</code></strong> रीडआउट पर कभी भी क्लिक करें ताकि <strong>Fanfare रिसोर्स &amp; DSP इंसपेक्टर</strong> खुले। यह ऊपर चार लाइव मेमोरी/CPU सारांश कार्ड (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, और <em>Free System RAM</em>) और एक लाइव प्रति-चैनल टेबल दिखाता है जो ठीक-ठीक बताता है कि हर चैनल और Aux Return कितना रियल-टाइम DSP CPU प्रतिशत खा रहा है।</p>
+									<p>एक अजीब बात जो अलार्म बजने से पहले जान लेनी चाहिए: <em>Total Real-Time DSP Load</em> हर चैनल के अलग लोड का योग है, और क्योंकि चैनल पैरेलल में प्रोसेस होते हैं, यह वैध रूप से 100% से ज़्यादा हो सकता है। हेडर का <code>CPU</code> रीडआउट वह नंबर है जो वास्तव में ड्रॉपआउट की भविष्यवाणी करता है।</p>
+
+									<blockquote>
+										<span class="use-case-label">असली स्टेज उपयोग मामला</span><br />
+										<strong>डाउनबीट से पहले कसूरवार प्लगइन ढूँढना:</strong> आपका CPU मीटर अचानक 65% पर पहुँच जाता है और आपके पास आठ चैनल लोडेड हैं। यह अंदाज़ा लगाने के बजाय कि कौन सा प्लगइन आपका प्रोसेसर ज़िंदा खा रहा है, टॉप बार में <code>CPU:</code> पर क्लिक करें। आपको तुरंत दिखेगा कि Strip 2 (Rhodes) 1.8% CPU उपयोग कर रहा है, Strip 3 (B3) 3.2% CPU उपयोग कर रहा है, और Strip 6 में "Ultra 16x Oversampling" चालू वाला एक बुटीक सिंथेसाइज़र अकेले 48% CPU खा रहा है। Strip 6 म्यूट करें या उसका ओवरसैम्पलिंग 2x पर स्विच करें, और आपका CPU तुरंत वापस 10% पर आ जाता है।
+									</blockquote>
+								</div>

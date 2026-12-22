@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. Rail de snapshots (recall de mix &amp; routage instantané à latence zéro)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>Ancré le long du <strong>bord extrême droit</strong> de la console, le <strong>rail de snapshots</strong> stationnaire et repliable (<code>SNAPS</code>, 84&nbsp;px de large ou repliable en onglet de 22&nbsp;px via <code>&gt;</code> / <code>&lt;</code>). Complètement découplé de la barre de setlist supérieure permanente, les snapshots te permettent de charger tous tes VST une fois au début du set et de changer de son instantanément en plein morceau sans jamais recharger un plugin ou un sample :</p>
+									<ul>
+										<li>États Mute / Unmute des tranches (et états d'auto-repli quand <code>STAGE COMPACT</code> est actif)</li>
+										<li>Niveaux de faders FOH &amp; IEM des tranches, routage de bus, offsets <code>IEM TRIM</code> par tranche et envois Aux</li>
+										<li>Splits de plage de notes, réglages de transposition, assignations CC par tranche (<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>) et forçages de canal MIDI</li>
+										<li>Réglages DSP de tranche (EQ, Gate, compresseur, delay stéréo/ping-pong/bande, réverb, chorus, musette)</li>
+										<li>États de l'arpégiateur, de l'harmoniseur et du sampler</li>
+									</ul>
+									<p><strong>Commutation live sûre (pas d'écrasements accidentels, les notes tenues sonnent) :</strong> clique sur <strong><code>+</code></strong> en bas du rail pour capturer ton rack actuel comme nouveau snapshot étiquetable par couleur, et clique sur <strong><code>MAJ</code></strong> (ou clic droit sur une tuile &rarr; <em>Mettre à jour depuis actuel</em>) uniquement quand tu veux écraser intentionnellement un snapshot - pousser un fader live ne corrompt jamais ton snapshot sauvegardé quand tu changes. Quand tu passes d'un snapshot à l'autre en ne changeant que des mutes, niveaux ou DSP, Fanfare saute le panic MIDI global pour que les accords tenus et les queues de sustain sonnent en douceur (le panic MIDI ne se déclenche que si la plage de touches, la transposition ou le canal MIDI d'une tranche a changé). Clic droit sur n'importe quelle tuile de snapshot pour <strong>Mettre à jour depuis actuel</strong>, <strong>Renommer</strong> (labels de scène compacts ~8 caractères), choisir une <strong>couleur</strong> (9 couleurs de scène), <strong>Assigner un trigger MIDI (Learn)...</strong> ou <strong>Supprimer</strong>. Les touches <strong><code>1</code>&ndash;<code>9</code></strong> du portable rappellent directement les snapshots 1&ndash;9.</p>
+
+									<blockquote>
+										<span class="use-case-label">Cas pratique sur scène</span><br />
+										<strong>Piano couplet &rarr; cuivres de synthé refrain &rarr; solo du bridge :</strong> ne charge jamais deux morceaux séparés pour le couplet et le refrain du même tune. Mets ton piano sur la tranche 2, tes cuivres de synthé sur la tranche 3 et ta lead Minimoog sur la tranche 4 dans <em>un seul</em> morceau. Dans la <strong>scène 1 (« COUPLET »)</strong>, réactive la tranche 2 (piano) et mute les tranches 3 &amp; 4. Clique sur <code>+ SCENE</code>, renomme-la <strong>« REFRAIN »</strong>, et réactive la tranche 3 (cuivres). Clique sur <code>+ SCENE</code>, renomme-la <strong>« SOLO »</strong>, et réactive la tranche 4 (Moog). Comme les trois plugins sont déjà en RAM dans le même morceau, passer du couplet au refrain et au solo prend <strong>0.0 milliseconde</strong> et ne coupe jamais les queues de réverbération tenues.
+									</blockquote>
+								</div>

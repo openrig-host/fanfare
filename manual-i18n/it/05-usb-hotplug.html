@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. Hotplug USB a prova di palco &amp; auto-recupero</h3>
+<p>Nella maggior parte dei DAW Windows, se un controller MIDI USB o un'interfaccia audio ASIO USB perde la connessione per mezzo secondo, vieni ricompensato con una schermata congelata, una porta MIDI morta che si rifiuta di riconnettersi finché non riavvii l'app, o un terrificante botto di rumore bianco a piena scala.</p>
+									<p> Fanfare monitora continuamente sia le tue porte MIDI USB sia il tuo stream audio ASIO/WASAPI:</p>
+									<ul>
+										<li><strong>Re-binding automatico MIDI USB:</strong> Ogni secondo, Fanfare controlla le tastiere MIDI USB appena collegate o riavviate. Se una tastiera si disconnette, Fanfare lancia un <code>PANIC</code> automatico per evitare note appese; nel momento in cui la ricolleghi, Fanfare chiude l'handle Windows obsoleto e riapre la porta live.</li>
+										<li><strong>Recupero audio ASIO automatico:</strong> Se la tua interfaccia audio scompare o le sue callback hardware si bloccano per più di 1.5 secondi, Fanfare entra in modalità di recupero (mostrando <code>LAT: RECONNECT...</code> nella barra superiore) e reinizializza automaticamente il tuo driver ASIO esatto, frequenza di campionamento, dimensione del buffer e routing dei canali appena il bus USB si assesta.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Caso pratico sul palco</span><br />
+										<strong>L'incidente del bassista:</strong> Quando il tuo bassista strappa accidentalmente il cavo USB dal computer a metà brano, non toccare il mouse. Non riavviare Fanfare. Non aprire nemmeno Impostazioni audio. Rimetti semplicemente il cavo USB, conta fino a tre, torna a suonare e sorridi al tuo bassista. Possibilmente il singolo aggiornamento più importante nella storia di Fanfare.
+									</blockquote>
+								</div>

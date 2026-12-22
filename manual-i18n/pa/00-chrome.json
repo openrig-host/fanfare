@@ -1,0 +1,258 @@
+{
+  "meta_title": "Fanfare: ਮੰਚ ਬਚਾਅ ਮੈਨੂਅਲ (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ਹੋਸਟ)",
+  "meta_description": "Windows ਅਤੇ macOS ਲਈ Fanfare ਯੂਜ਼ਰ ਮੈਨੂਅਲ ਅਤੇ ਮੰਚ ਬਚਾਅ ਗਾਈਡ। ਹੁਣ 22 UI ਭਾਸ਼ਾਵਾਂ (16 ਸਥਾਨਕ ਮੈਨੂਅਲਾਂ ਨਾਲ) ਅਤੇ ਮੰਚ ਜਿੰਨ ਵਿੱਚ। ਅੰਦਰੂਨੀ Fanfare ਆਵਾਜ਼ਾਂ ਬ੍ਰਾਊਜ਼ਰ, Quadra 4-ਭਾਗ ਵਰਕਸਟੇਸ਼ਨ, Hairspray ਐਨਾਲਾਗ/ਵੇਵਟੇਬਲ, Poloshirt FM, Doo-B B3 ਔਰਗਨ + ਡੂਅਲ Leslie, HotelBar EP, 10-ਬੈਂਡ RTA POST EQ, ਮੰਚ ਸਕੀਮਾਂ ਹਾਰਡਵੇਅਰ ਉਪਨਾਮ, ਅਤੇ ਬੇਸ-ਪਲੇਅਰ-ਪ੍ਰੂਫ USB ਹੌਟਪਲਗਿੰਗ।",
+  "og_title": "Fanfare: ਮੰਚ ਬਚਾਅ ਮੈਨੂਅਲ (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ਹੋਸਟ)",
+  "og_description": "22 UI ਭਾਸ਼ਾਵਾਂ (16 ਸਥਾਨਕ ਮੈਨੂਅਲ) ਵਿੱਚ Fanfare ਯੂਜ਼ਰ ਮੈਨੂਅਲ ਅਤੇ ਮੰਚ ਬਚਾਅ ਗਾਈਡ, ਜੋ ਮੰਚ ਜਿੰਨ, Fanfare ਆਵਾਜ਼ਾਂ, Quadra, Hairspray, Poloshirt FM, Doo-B B3 ਔਰਗਨ, HotelBar EP, ਰਿਗ ਡਾਕਟਰ ਅਤੇ ਇੰਜਣ ਟਿਊਨਿੰਗ ਨੂੰ ਕਵਰ ਕਰਦੀ ਹੈ।",
+  "header_title": "Fanfare",
+  "header_subtitle": "Windows & macOS ਮੰਚ ਬਚਾਅ ਮੈਨੂਅਲ",
+  "nav_filter_placeholder": "ਵਿਸ਼ੇ ਫਿਲਟਰ ਕਰੋ (ਜਿਵੇਂ Quadra, SF2, NAM, ਪੈਡਲਬੋਰਡ, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. ਬਿਲਡਿੰਗ-ਬਲਾਕ ਵਰਕਫਲੋ"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. ਤੇਜ਼ ਸ਼ੁਰੂਆਤ: ਦਸ ਮਿੰਟ ਵਿੱਚ ਆਵਾਜ਼"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. ਆਵਾਜ਼ ਨਾ ਆਉਣ ਦੀ ਐਮਰਜੈਂਸੀ ਚੈੱਕਲਿਸਟ"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. ਮੁੱਖ ਕਨਸੋਲ ਅਤੇ PANIC"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB ਹੌਟਪਲਗ"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. ਚੈਨਲ, FOH ਅਤੇ IEM ਟ੍ਰਿਮ"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. ਚੈਨਲ DSP, LushReverb ਅਤੇ IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12-ਪੈਡਲ FX ਪੈਡਲਬੋਰਡ"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. ਐਕੋਰਡੀਅਨ ਮੁਸੇਟ"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. ਨੋਟ ਰੇਂਜ ਅਤੇ ਸਪਲਿਟ"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC ਅਤੇ B3 ਡਰਾਅਬਾਰ"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. ਟਰਾਂਸਪੋਜ਼, ਆਰਪ ਅਤੇ ਕੋਰਡ/ਹਾਰਮਨੀ"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8-ਪੈੱਡ ਸੈਂਪਲਰ"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray ਐਨਾਲਾਗ + ਵੇਵਟੇਬਲ"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM ਅਤੇ 1984 ਰਿਗ"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 ਔਰਗਨ"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra ਵਰਕਸਟੇਸ਼ਨ"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ ਬੂਥ (ਬ੍ਰੇਕ DJ ਚੈਨਲ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. ਗਾਣਾ ਬਿਲਡਰ"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. ਸੀਨ (ਸਨੈਪਸ਼ਾਟ)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. ਮੰਚ ਕਤਾਰ ਅਤੇ ਪ੍ਰੀਲੋਡ"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. ਸੈੱਟਲਿਸਟ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀ"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. ਗਿਗ ਨੋਟਪੈਡ ਅਤੇ ਕੋਰਡ"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. ਟੈਬਲੇਟ HUD ਅਤੇ ਹੌਟਸਪਾਟ"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. ਸੈਟਿੰਗਾਂ ਅਤੇ ਰੂਟਿੰਗ"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. ਮੰਚ ਸਕੀਮਾਂ ਅਤੇ ਹਾਰਡਵੇਅਰ ਉਪਨਾਮ"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. ਇੰਜਣ ਅਤੇ CPU ਟਿਊਨਿੰਗ"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. ਸਰੋਤ ਇੰਸਪੈਕਟਰ"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. ਰਿਗ ਡਾਕਟਰ (ਸੈੱਟਅੱਪ ਮੁਰੰਮਤ)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. ਫੀਡਬੈਕ ਅਤੇ ਆਪਣਾ ਬਣਾਓ"
+    }
+  ],
+  "hero": {
+    "title": "ਸਟੇਜ ਸਰਵਾਈਵਲ ਮੈਨੂਅਲ",
+    "intro_html": "Fanfare ਜੋ ਕੁਝ ਕਰ ਸਕਦਾ ਹੈ, ਸਭ ਇੱਥੇ ਹੈ - ਪਲੱਗ ਲਾਉਣ ਤੋਂ ਲੈ ਕੇ ਆਖ਼ਰੀ ਗੀਤ ਤੱਕ। 22 UI ਭਾਸ਼ਾਵਾਂ, ਅਨੁਵਾਦਿਤ ਮੈਨੂਅਲ ਅਤੇ <a href=\"help.html\">Stage Genie</a> ਸਮੇਤ। ਜੇ ਹੁਣੇ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ, ਤਾਂ ਸਿੱਧਾ <a href=\"#no-sound\">ਨੋ-ਸਾਊਂਡ ਐਮਰਜੈਂਸੀ ਚੈੱਕਲਿਸਟ</a> ਉੱਤੇ ਜਾਓ।",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+        "desc_html": "ਬਿਲਡਿੰਗ ਬਲਾਕ, ਦਸ ਮਿੰਟ ਵਿੱਚ ਪਹਿਲੀ ਆਵਾਜ਼ ਅਤੇ ਐਮਰਜੈਂਸੀ ਚੈੱਕਲਿਸਟ।"
+      },
+      {
+        "href": "main-mixer",
+        "title": "ਕੰਸੋਲ",
+        "desc_html": "ਮੇਨ ਫੇਡਰ, FOH ਤੇ IEM ਬੱਸਾਂ, WAV/FLAC/MP3 ਰਿਕਾਰਡਰ, Panic ਅਤੇ USB ਹੌਟਪਲੱਗ।"
+      },
+      {
+        "href": "strips",
+        "title": "ਸਟ੍ਰਿਪਸ ਤੇ DSP",
+        "desc_html": "4-ਸਲੋਟ ਚੇਨ, Curve-Link ਤੇ <code>RTA POST</code> EQ, 12-ਪੈਡਲ ਬੋਰਡ (NAM), IR, ਮਿਊਜ਼ੈੱਟ ਅਤੇ ਸਪਲਿਟ।"
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI ਤੇ CC",
+        "desc_html": "78 CC ਟੈਂਪਲੇਟ, B3 ਡ੍ਰਾਬਾਰ, Scale Harmony, Chord Trigger (<code>.rpc</code>), ਆਰਪ ਅਤੇ ਔਕਟੇਵਰ।"
+      },
+      {
+        "href": "quadra",
+        "title": "ਸਾਜ਼ ਤੇ ਬ੍ਰੇਕ",
+        "desc_html": "Quadra 4-ਪਾਰਟ ਵਰਕਸਟੇਸ਼ਨ, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, ਸੈਂਪਲਰ ਅਤੇ ਬ੍ਰੇਕ DJ।"
+      },
+      {
+        "href": "song-builder",
+        "title": "ਬਣਾਓ ਤੇ ਵਜਾਓ",
+        "desc_html": "Song Builder, ਸੀਨ (<code>1&ndash;9</code>), Next-Up, ਸੈੱਟਲਿਸਟ, ਟੈਬਲੇਟ PDF ਚਾਰਟ ਅਤੇ Gig Notepad।"
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups ਤੇ ਰਿਮੋਟ",
+        "desc_html": "ਲਾਜੀਕਲ MIDI ਰੋਲ (31 ਡਿਵਾਈਸ), ASIO ਰੂਟਿੰਗ, Tablet Stage HUD ਅਤੇ Resource Inspector।"
+      },
+      {
+        "href": "settings",
+        "title": "ਭਾਸ਼ਾਵਾਂ ਤੇ Stage Genie",
+        "desc_html": "22 UI ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਲਾਈਵ ਬਦਲਾਅ, ਅਨੁਵਾਦਿਤ HTML ਮੈਨੂਅਲ, ਥੀਮ ਅਤੇ Stage Genie ਮਦਦ।"
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor ਤੇ ਇੰਜਣ",
+        "desc_html": "ਖ਼ਰਾਬ ਸੈੱਟਅੱਪ ਠੀਕ ਕਰੋ, ਹਾਈਬ੍ਰਿਡ CPU ਟਿਊਨਿੰਗ, ਥਰਮਲ ਗਾਰਡ ਅਤੇ ਓਪਨ-ਸੋਰਸ।"
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare ਹੋਮ</a></li><li><a href=\"help.html\">ਮੰਚ ਜਿੰਨ</a></li><li><a href=\"blog/\">ਡੇਵ ਬਲਾਗ</a></li><li>ਡਿਜ਼ਾਈਨ: <a href=\"http://html5up.net\">HTML5 UP (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare ਸਟੂਡੀਓ ਲਾਈਵ ਕਨਸੋਲ",
+    "[[IMG_2]]": "Fanfare ਪਲਗਇਨ ਮੈਨੇਜਰ - ਕਸਟਮ VST3 ਅਤੇ LV2 ਸਕੈਨ ਫੋਲਡਰ, ਖੋਜ, ਅਤੇ ਚਾਲੂ/ਬੰਦ ਟੌਗਲ",
+    "[[IMG_3]]": "ਪੜ੍ਹਨਯੋਗ ਤੰਗ ਚੈਨਲਾਂ, E ਬਟਨਾਂ, VU ਮੀਟਰਾਂ ਅਤੇ FOH WAV ਰਿਕਾਰਡਰ ਨਾਲ Fanfare ਮੁੱਖ ਕਨਸੋਲ",
+    "[[IMG_4]]": "ਡੂਅਲ FOH ਅਤੇ IEM ਫੇਡਰ ਅਤੇ VU ਮੀਟਰ",
+    "[[IMG_5]]": "ਚੈਨਲ ਸਟ੍ਰਿਪ DSP ਪੈਨਲ",
+    "[[IMG_6]]": "ਨੋਟ ਰੇਂਜ ਸਿੱਖੋ ਪਿਆਨੋ ਐਡੀਟਰ",
+    "[[IMG_7]]": "CC ਅਸਾਈਨਮੈਂਟ ਪ੍ਰਬੰਧਕ",
+    "[[IMG_8]]": "HALion 7 Learn CC ਨਾਲ VST ਵਿੰਡੋ ਸਾਰੇ CC ਪਾਸ ਬਾਰ",
+    "[[IMG_9]]": "MIDI ਇਫੈਕਟ ਪੈਨਲ",
+    "[[IMG_10]]": "8-ਪੈੱਡ ਸੈਂਪਲਰ ਅਤੇ ਵੇਵਫਾਰਮ ਸਪਲਾਈਸ ਐਡੀਟਰ",
+    "[[IMG_11]]": "96 ਪ੍ਰੀਸੈੱਟ ਨਾਲ Hairspray (BLEEP-216) 16-ਆਵਾਜ਼ ਪੌਲੀਫੋਨਿਕ ਐਨਾਲਾਗ ਅਤੇ ਵੇਵਟੇਬਲ ਸਿੰਥੇਸਾਈਜ਼ਰ",
+    "[[IMG_12]]": "5 ਹਾਰਡਵੇਅਰ ਮੋਡ, 558 ਪੁਰਾਣੇ ਪ੍ਰੀਸੈੱਟ ਅਤੇ ਐਲਗੋਰਿਦਮ ਰੂਟਿੰਗ ਨਾਲ Poloshirt FM (CoplanDX) 32-ਆਵਾਜ਼ FM ਸਿੰਥੇਸਾਈਜ਼ਰ",
+    "[[IMG_13]]": "HotelBar ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ - Room 73 Rhodes ਅਤੇ Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music ਡੂਅਲ-ਡੈੱਕ DJ ਪਲੇਅਰ",
+    "[[IMG_15]]": "ਮਾਸਟਰ FOH/IEM ਮੀਟਰਾਂ, IEM ਕਲਿਕ ਟਰੈਕ ਅਤੇ PANIC ਦੇ ਨਾਲ ਸੱਜੇ ਪਾਸੇ ਸਨੈਪਸ਼ਾਟ ਰੇਲ",
+    "[[IMG_16]]": "Stage Wi-Fi SoftAP ਉੱਤੇ ਚੱਲ ਰਿਹਾ Fanfare ਟੈਬਲੇਟ ਮੰਚ HUD",
+    "[[IMG_17]]": "ਡੂਅਲ FOH ਅਤੇ IEM ਫੇਡਰਾਂ ਨਾਲ Fanfare ਮੋਬਾਈਲ ਟੱਚ ਮਿਕਸਰ",
+    "[[IMG_18]]": "ਚਾਲੂ VST3 ਪਲਗਇਨ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਨਿਗਰਾਨੀ"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "ਪੂਰਾ ਸਟੇਜ ਕੰਸੋਲ: 24 ਸਟ੍ਰਿਪਸ, ਮਾਸਟਰ FOH/IEM ਸੈਕਸ਼ਨ ਅਤੇ ਸੈੱਟਲਿਸਟ ਬਾਰ।",
+    "[[IMG_2]]": "Plugin Manager: ਸ਼ੋਅ ਛੱਡੇ ਬਿਨਾਂ ਫੋਲਡਰ ਸਕੈਨ, ਖੋਜ ਅਤੇ ਪਲੱਗਇਨ ਟੌਗਲ ਕਰੋ।",
+    "[[IMG_3]]": "ਮਾਸਟਰ ਸੈਕਸ਼ਨ: FOH ਤੇ IEM ਫੇਡਰ, VU ਮੀਟਰ, Panic ਅਤੇ WAV ਰਿਕਾਰਡਰ।",
+    "[[IMG_4]]": "VU ਮੀਟਰਾਂ ਸਮੇਤ ਡਿਊਲ FOH/IEM ਫੇਡਰ - ਉਹ ਦੋ ਰੀਡਿੰਗਾਂ ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਸਾਰੀ ਰਾਤ ਨਜ਼ਰ ਰਹਿੰਦੀ ਹੈ।",
+    "[[IMG_5]]": "Strip DSP: ਹਰ ਚੈਨਲ ਲਈ EQ, ਡਾਇਨਾਮਿਕਸ ਅਤੇ ਰੀਵਰਬ ਸੈਂਡ।",
+    "[[IMG_6]]": "Note Range Learn: ਇੱਕੋ ਵਾਰ ਵਿੱਚ ਕੀਬੋਰਡ ਦੀ ਰੇਂਜ ਅਤੇ ਸਪਲਿਟ ਸੈੱਟ ਕਰੋ।",
+    "[[IMG_7]]": "CC Assignment Manager: ਹਰ ਪੈਡਲ, ਨੌਬ ਅਤੇ ਫੇਡਰ ਲਈ 78 ਟੈਂਪਲੇਟ।",
+    "[[IMG_8]]": "Pass All CC: ਪਲੱਗਇਨ ਨੂੰ ਆਪਣੇ MIDI Learn ਲਈ ਹਰ ਕੰਟਰੋਲਰ ਸੁਣਨ ਦਿਓ।",
+    "[[IMG_9]]": "MIDI Effects: ਇੱਕੋ ਪੈਨਲ ਵਿੱਚ ਟ੍ਰਾਂਸਪੋਜ਼, ਆਰਪੇਜੀਏਟਰ ਅਤੇ Scale Harmony।",
+    "[[IMG_10]]": "Splice Editor: ਸੈਂਪਲ ਕੱਟੋ ਅਤੇ ਟੁਕੜਿਆਂ ਨੂੰ 8 ਪੈਡਾਂ ਉੱਤੇ ਮੈਪ ਕਰੋ।",
+    "[[IMG_11]]": "Hairspray: ਐਨਾਲੌਗ ਔਸੀਲੇਟਰ ਅਤੇ ਵੇਵਟੇਬਲ, ਸਟੇਜ ਲਈ ਤਿਆਰ 96 ਪ੍ਰੀਸੈੱਟ।",
+    "[[IMG_12]]": "Poloshirt FM: 5 ਹਾਰਡਵੇਅਰ ਮੋਡ ਅਤੇ 558 ਵਿੰਟੇਜ ਪ੍ਰੀਸੈੱਟਾਂ ਵਾਲਾ 32-ਵੌਇਸ FM।",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes ਅਤੇ Room 200A Wurlitzer ਧੁਨਾਂ।",
+    "[[IMG_14]]": "Break Music: ਬ੍ਰੇਕ ਗੀਤਾਂ ਅਤੇ ਸਟਿੰਗਰਾਂ ਲਈ ਡਿਊਲ-ਡੈੱਕ ਪਲੇਅਰ।",
+    "[[IMG_15]]": "Snapshots Rail: ਇੱਕ ਟੈਪ ਨਾਲ ਤੁਰੰਤ ਮਿਊਟ-ਸੋਲੋ ਮਿਕਸ ਅਤੇ ਰੂਟਿੰਗ ਰੀਕਾਲ।",
+    "[[IMG_16]]": "Tablet Stage HUD: Stage Wi-Fi ਉੱਤੇ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਪੂਰਾ ਸੈੱਟ।",
+    "[[IMG_17]]": "Touch Mixer: ਫ਼ੋਨ ਜਾਂ ਟੈਬਲੇਟ ਤੋਂ ਫੇਡਰ, ਮਿਊਟ ਅਤੇ ਸਨੈਪਸ਼ਾਟ ਕੰਟਰੋਲ।",
+    "[[IMG_18]]": "Resource Inspector: ਹਰ ਲੋਡ ਕੀਤਾ ਪਲੱਗਇਨ, ਉਸਦੀ ਵਿੰਡੋ ਅਤੇ CPU ਖਪਤ।"
+  }
+}

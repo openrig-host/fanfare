@@ -1,4 +1,5 @@
 #include "StageKeyboardDock.h"
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "PianoKeyGeometry.h"
@@ -46,7 +47,7 @@ StageKeyboardDock::StageKeyboardDock(FanfareEngine &engineRef,
   setOpaque(true);
 
   stripPickerBtn.setWantsKeyboardFocus(false);
-  stripPickerBtn.setTooltip("Target strip for split range programming (click to choose, or click a strip header)");
+  stripPickerBtn.setTooltip(TR_ID("tooltip:fa9c4a1c", "Target strip for split range programming (click to choose, or click a strip header)"));
   setButtonRole(stripPickerBtn, ButtonRole::Subtle);
   stripPickerBtn.onClick = [this] { showStripSelectorMenu(); };
   addAndMakeVisible(stripPickerBtn);
@@ -68,7 +69,7 @@ StageKeyboardDock::StageKeyboardDock(FanfareEngine &engineRef,
   addAndMakeVisible(rangeLabel);
 
   learnBtn.setWantsKeyboardFocus(false);
-  learnBtn.setTooltip("Learn low/high split keys from your MIDI keyboard");
+  learnBtn.setTooltip(TR_ID("tooltip:39d2e694", "Learn low/high split keys from your MIDI keyboard"));
   setButtonRole(learnBtn, ButtonRole::Standard);
   learnBtn.onClick = [this] {
     if (learning) {
@@ -80,7 +81,7 @@ StageKeyboardDock::StageKeyboardDock(FanfareEngine &engineRef,
   addAndMakeVisible(learnBtn);
 
   fullBtn.setWantsKeyboardFocus(false);
-  fullBtn.setTooltip("Reset active layer note range to full range (0..127)");
+  fullBtn.setTooltip(TR_ID("tooltip:acb0b1a5", "Reset active layer note range to full range (0..127)"));
   setButtonRole(fullBtn, ButtonRole::Standard);
   fullBtn.onClick = [this] {
     if (auto *slot = getTargetSlot()) {
@@ -93,7 +94,7 @@ StageKeyboardDock::StageKeyboardDock(FanfareEngine &engineRef,
   addAndMakeVisible(fullBtn);
 
   hideBtn.setWantsKeyboardFocus(false);
-  hideBtn.setTooltip("Minimize Stage Keyboard Dock");
+  hideBtn.setTooltip(TR_ID("tooltip:06abcf41", "Minimize Stage Keyboard Dock"));
   setButtonRole(hideBtn, ButtonRole::Subtle);
   hideBtn.onClick = [this] {
     releaseAuditionNotes();
@@ -215,7 +216,7 @@ void StageKeyboardDock::refreshToolbarState() {
     stripPickerBtn.setButtonText(label);
     stripPickerBtn.setEnabled(true);
   } else {
-    stripPickerBtn.setButtonText("NO STRIP");
+    stripPickerBtn.setButtonText(TR_ID("button:db8203a6", "NO STRIP"));
     stripPickerBtn.setEnabled(false);
   }
 
@@ -264,7 +265,7 @@ void StageKeyboardDock::refreshToolbarState() {
       rangeLabel.setColour(juce::Label::textColourId, layerColour(activeLayer));
     }
   } else {
-    rangeLabel.setText("NO INSTRUMENT STRIP SELECTED", juce::dontSendNotification);
+    rangeLabel.setText(TR_ID("label:e9549938", "NO INSTRUMENT STRIP SELECTED"), juce::dontSendNotification);
     rangeLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textFaint));
   }
 
@@ -525,7 +526,7 @@ void StageKeyboardDock::paint(juce::Graphics &g) {
     g.setColour(sus ? ThemeManager::get(Theme::Role::text)
                     : ThemeManager::get(Theme::Role::textFaint));
     g.setFont(BoutiqueLookAndFeel::monoFont(9.0f, true));
-    g.drawText("SUS", susRow, juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:ebb606fe", "SUS"), susRow, juce::Justification::centred, false);
 
     inner.removeFromBottom(2.0f);
     auto pbCol = inner.removeFromLeft(inner.getWidth() * 0.5f).reduced(2.0f, 0.0f);
@@ -535,8 +536,8 @@ void StageKeyboardDock::paint(juce::Graphics &g) {
     auto mwLbl = mwCol.removeFromBottom(10.0f);
     g.setFont(BoutiqueLookAndFeel::monoFont(8.0f, false));
     g.setColour(ThemeManager::get(Theme::Role::textDim));
-    g.drawText("PB", pbLbl, juce::Justification::centred, false);
-    g.drawText("MW", mwLbl, juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:ff5167af", "PB"), pbLbl, juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:78db3162", "MW"), mwLbl, juce::Justification::centred, false);
 
     // Pitch bend center-zero gauge
     g.setColour(ThemeManager::get(Theme::Role::panel));
@@ -708,7 +709,7 @@ void StageKeyboardDock::paint(juce::Graphics &g) {
     } else if (n == 21 && whiteW >= 12.0f) {
       g.setColour(juce::Colour(0x8820242A));
       g.setFont(BoutiqueLookAndFeel::condensedFont(7.0f, 0.01f));
-      g.drawText("A0", kr.withTrimmedTop(bed.getHeight() * 0.68f).withTrimmedBottom(2.0f),
+      g.drawText(TR_ID("drawtext:5949a0f7", "A0"), kr.withTrimmedTop(bed.getHeight() * 0.68f).withTrimmedBottom(2.0f),
                  juce::Justification::centredBottom, false);
     }
     ++whiteIdx;

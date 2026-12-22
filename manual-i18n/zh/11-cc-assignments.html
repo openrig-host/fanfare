@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC 与 B3 拉杆</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>点击任意通道条上的 <code>CC</code> 按钮（或长按它的 FOH/IEM/静音控件）即可打开<strong>CC 分配管理器</strong>。默认情况下，Fanfare 会刻意过滤掉未映射的 MIDI CC（<strong>CC 1 调制轮</strong>和 <strong>CC 64 延音</strong>除外），免得你在独奏中途不小心蹭到控制器旋钮，把合成器整个跑调。只有 CC 1、CC 64，以及你映射过或设为直通的 CC 才放得进来。</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>功能</th>
+													<th>运作方式</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>控制器配置文件（<code>Profile</code> / <code>编辑...</code> 或 <code>设备配置 &rarr; 控制器配置文件...</code>）</strong></td>
+													<td>把你实体键盘的旋钮、推子和按钮的 CC <em>一次性</em>定义好（全局存放在 <code>%APPDATA%\Fanfare\controller_profile.json</code>，出厂已预置 Yamaha CK88 默认值）。点击 <code>编辑...</code> 自定义你的硬件映射；或在任意通道条的 CC 窗口里点击 <code>Profile</code>，一键把你控制器的标准直通 CC 推进去。</td>
+												</tr>
+												<tr>
+													<td><strong>通道条推子 &amp; 静音 CC</strong></td>
+													<td>把硬件推子或按钮直接绑定到这条通道条的 <code>FOH CC</code>、<code>IEM CC</code> 或 <code>静音</code> 开关上，还能覆盖这条通道条的 <code>MIDI Ch</code>（<code>全局</code>、<code>全通道</code>、<code>无（仅已路由）</code> 或 <code>Ch 1..16</code>）。</td>
+												</tr>
+												<tr>
+													<td><strong>VST 窗口的 <code>CC 展开</code> 栏 &amp; <code>直通全部 CC</code></strong></td>
+													<td>每个被托管的 VST3/AU 插件窗口顶部都有一条纤细的可折叠 <code>CC 展开</code> 栏（默认折叠成 16 px 高）。展开它就能切换 <strong><code>直通全部 CC</code></strong>，让插件临时收到所有进来的 CC（0&ndash;127），供它自带的 MIDI 学习功能使用；也可以点击 <strong><code>CC映射</code></strong>，直接跳进这条通道条的 CC 分配对话框。你关闭插件窗口时，<code>直通全部 CC</code> 会自动关掉，并恢复你的 CC 过滤。<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>快速</code> 学习</strong></td>
+													<td>现场要绑任何东西，这是最快的路数：点击 <code>快速</code>，先在 VST 插件窗口里扭一下某个旋钮，再在你的 MIDI 键盘上动一下某个推子（先后顺序随意）。Fanfare 会自动把它们绑到一起。</td>
+												</tr>
+												<tr>
+													<td><strong><code>反向</code>（反转方向）</strong></td>
+													<td>反转 CC 的极性：把实体推子<em>朝自己这边拉下来</em>，参数就从 <code>Min</code> 升到 <code>Max</code>；<em>朝远离你的方向推上去</em>，参数就往下走。</td>
+												</tr>
+												<tr>
+													<td><strong><code>切换</code>（自锁开关模式）</strong></td>
+													<td>把点按式踏板或鼓垫变成自锁开关：按一下，参数翻到 <code>Max</code>；再按一下，翻回 <code>Min</code>。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>让某个 CC 直通进插件（还可以顺手改掉它的编号）。点击 <code>Profile</code>，一键应用你全局控制器配置文件里定义的所有直通 CC（比如调制轮、表情、延音、持音和柔音踏板）。</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>用一个 CC 按钮，在这条通道条已加载的两个插件之间轮换 MIDI 音符的接收者，同时让两个插件都保持热备：按住不放的音符会自然衰减，不会被生生掐断。</td>
+												</tr>
+												<tr>
+													<td><strong>每条通道条的 MIDI 输入 &amp; <code>接受任意键盘的延音(CC64)</code></strong></td>
+													<td>打开通道条的<strong>通道设置</strong>抽屉（<code>...</code> &rarr; <code>Channel Setup</code>），选择这条通道条是监听 <code>所有 MIDI 输入</code>，还是只听指定的键盘。默认情况下，延音（CC 64）跟着这条通道条分配的键盘走，所以你在底键盘上给钢琴踩延音，不会把顶键盘上的合成器主音糊作一团。要是你只有一个延音踏板插在底键盘上，又希望它照样能顶住顶键盘的音，就在顶键盘的铺底或弦乐通道条上勾选 <strong><code>接受任意键盘的延音(CC64)</code></strong>（音符仍然严格按键盘隔离）。当多个延音踏板同时喂给同一条通道条时，Fanfare 会把它们做“或”合并：抬起其中一个踏板，绝不会弄丢另一个踏板正按着的和弦。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>“Pulling Out All The Stops”（这回是字面意思）：</strong>那个 <strong><code>反向</code>（反转）按钮</strong>为什么存在？都怪 Hammond B3 的拉杆。<br /><br />
+										在标准 MIDI 控制器上，把推子<em>朝远处推</em>送出 <code>127</code>（最大），<em>朝自己拉</em>送出 <code>0</code>（最小）。而在真正的 Hammond 风琴上，拉杆完全反着来：推进去（远离你）是 <code>0</code>（无声），<strong>朝自己拉出来</strong>才让风琴轰到 <code>8</code>（满音量）。这就是 <em>“pulling out all the stops”</em> 一语的由来。<br /><br />
+										要是你把 9 个 MIDI 推子映射到 B3 插件却不点 <code>反向</code>，整晚你的肌肉记忆都会拧着来：到了该炸的福音大副歌，你朝自己拉推子，风琴却凭空蒸发。给你这 9 组拉杆映射统统点上 <strong><code>反向</code></strong>，再把实体推子朝自己拉下来，虚拟拉杆就应声而出，正合 1935 年 Laurens Hammond 的设计初衷。<br /><br />
+										<strong>附赠案例（Leslie 速度踏板）：</strong>你手上有个点按式踏板或控制器按钮，只有脚一直压着才发 <code>127</code>？在你的 Leslie Fast/Slow 映射上启用 <strong><code>切换</code></strong>，这样轻点一次开关，就把转子自锁进 Fast，再点一次，回落 Slow。
+									</blockquote>
+								</div>

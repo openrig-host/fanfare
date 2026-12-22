@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. 无声应急检查清单</h3>
+									<p>一点声音都没有，鼓手已经在倒数进拍。照这份清单从上往下逐项排查；顺序是按每项当元凶的频率排的，排第 1 的那条常见得让人脸红。</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>查什么</th>
+													<th>怎么修</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>通道条被静音了吗？</strong></td>
+													<td>歌曲载入时所有通道条都稳妥地处于静音（免得载入瞬间炸场），之后某次场景切换也可能把它静音了。取消静音，继续。</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>推子推起来了吗？</strong></td>
+													<td>金色 <code>FOH</code> 推子管场内扩声，青色 <code>IEM</code> 推子管你自己的耳朵。顺便看一眼通道条底部的路由下拉框：要是它显示 <code>Direct: Out 3+4</code>，而你的音箱接在输出 1+2 上，那你的钢琴正在弹给一间空屋子听。</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>MIDI 通道对不上。</strong></td>
+													<td>你的键盘在一个通道上发，通道条却在另一个通道上听。打开这条通道条的 <code>CC</code> 窗口，把 <code>MIDI Ch</code> 设成 <code>全通道</code> 测一下。有声音了？那就是通道的事，之后再把它设对。</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>音域缩成了一条缝。</strong></td>
+													<td>点击通道条上的音域按钮。要是高亮区只剩键盘上窄窄一条，按 <code>重置</code> 拿回全音域。</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>音频设备或通道选错了。</strong></td>
+													<td>从齿轮图标打开 <code>AUDIO SETTINGS</code>：确认选中的是正确的 ASIO 驱动，而且你音箱所在的那几路输出通道确实已启用。</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>插件没加载上来（或某首歌曲卡住了）。</strong></td>
+													<td>看通道条的插槽：空插槽意味着插件加载失败或已缺失。运行 <code>扫描插件</code> 然后重载 - 或者点击警告横幅上的 <code>设备诊断...</code>（或 <code>工具 &rarr; 设备诊断...</code>，<a href="#rig-doctor">第 23 章</a>），把坏掉的音色或卡死的插件单独揪出来修好。</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>不管怎样，按一次 <code>急停</code>。</strong></td>
+													<td>卡音、延音卡死、控制器罢工：按一次 <code>急停</code>（或 <code>P</code>）就能扫遍全部 16 个通道，还你一个干净的开局。</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">23:30 版本</span><br />
+										<strong>静音。推子。通道。音域。设备。插槽。急停。</strong> 7 项检查，30 秒，而且几乎总是前 3 项里的某一个。要是 7 项全部清白，去确认一下 PA 音箱开机了没。这种事，比你能耐大的乐手也摊上过。
+									</blockquote>
+								</div>

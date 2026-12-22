@@ -1,0 +1,62 @@
+									<div class="container">
+										<h3>10. Gán CC &amp; Drawbar Đảo Trên B3</h3>
+										<span class="image right">[[IMG_7]]</span>
+										<p>Nhấp nút <code>CC</code> trên bất kỳ kênh nào (hoặc nhấn giữ các điều khiển FOH/IEM/Tắt tiếng của nó) để mở <strong>Trình Quản Lý Gán CC</strong>. Theo mặc định, Fanfare cố ý lọc bỏ các MIDI CC chưa được map (trừ <strong>CC 1 Mod Wheel</strong> và <strong>CC 64 Sustain</strong>) để một cú chạm nhầm vào núm trên controller không làm lệch tông synth của bạn giữa chừng solo. Chỉ có CC 1, CC 64, và những CC bạn map hoặc cho chuyển tiếp mới được vào trong.</p>
+
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>Tính năng</th>
+														<th>Cách hoạt động</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><strong>Hồ sơ Controller (<code>Profile</code> / <code>Sửa...</code> hoặc <code>Rig &rarr; Hồ sơ controller...</code>)</strong></td>
+														<td>Định nghĩa các CC của núm, thanh trượt, và nút bấm trên keyboard vật lý của bạn <em>một lần</em> (lưu toàn cục trong <code>%APPDATA%\Fanfare\controller_profile.json</code>, được gán sẵn mặc định Yamaha CK88). Nhấp <code>Sửa...</code> để tùy biến bản đồ phần cứng của bạn, hoặc nhấp <code>Profile</code> bên trong cửa sổ CC của bất kỳ kênh nào để đẩy các CC chuyển tiếp chuẩn của controller vào chỉ trong một cú nhấp.</td>
+													</tr>
+													<tr>
+														<td><strong>CC Cần gạt &amp; Tắt tiếng của kênh</strong></td>
+														<td>Gán các thanh trượt hoặc nút phần cứng thẳng vào <code>FOH CC</code>, <code>IEM CC</code>, hoặc công tắc <code>TẮT TIẾNG</code> của kênh này, cộng với khả năng ghi đè <code>Ch MIDI</code> của kênh (<code>Toàn cục</code>, <code>Omni</code>, <code>Không (chỉ đã route)</code>, hoặc <code>Ch 1..16</code>).</td>
+													</tr>
+													<tr>
+														<td><strong>Thanh <code>&gt; CC</code> trên cửa sổ VST &amp; <code>Cho qua mọi CC</code></strong></td>
+														<td>Mọi cửa sổ plugin VST3/AU được host đều có một thanh <code>&gt; CC</code> mỏng thu gọn được ở đỉnh (khởi đầu thu gọn còn 16 px). Mở rộng nó để bật <strong><code>Cho qua mọi CC</code></strong>, để plugin tạm thời nhận mọi CC đi vào (0&ndash;127) cho MIDI Learn nội bộ của chính nó, hoặc nhấp <strong><code>Bản đồ CC</code></strong> để nhảy thẳng vào hộp thoại Gán CC của kênh này. <code>Cho qua mọi CC</code> tự động tắt lại và khôi phục bộ lọc CC của bạn khi bạn đóng cửa sổ plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+													</tr>
+													<tr>
+														<td><strong>Học <code>NHANH</code></strong></td>
+														<td>Cách nhanh nhất để map mọi thứ ngay tại chỗ: nhấp <code>NHANH</code>, lay một núm bên trong cửa sổ plugin VST của bạn, rồi lay một cần gạt trên MIDI keyboard của bạn (thứ tự nào cũng được). Fanfare gán chúng tự động.</td>
+													</tr>
+													<tr>
+														<td><strong><code>ĐẢO</code> (đảo chiều)</strong></td>
+														<td>Đảo cực CC kéo một thanh trượt vật lý <em>xuống phía bạn</em> làm tham số tăng từ <code>Min</code> đến <code>Max</code>, và đẩy nó <em>lên xa bạn</em> làm tham số giảm.</td>
+													</tr>
+													<tr>
+														<td><strong><code>TOG</code> (chế độ bật tắt có khóa)</strong></td>
+														<td>Biến một footswitch momentary hoặc pad trống thành công tắc có khóa: nhấn một lần để lật tham số lên <code>Max</code>, nhấn lần nữa để lật nó về <code>Min</code>.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+														<td>Cho một CC đi thẳng vào plugin (và tùy chọn remap số của nó). Nhấp <code>Profile</code> sẽ áp tất cả CC chuyển tiếp được định nghĩa trong Hồ sơ Controller toàn cục của bạn (như Mod Wheel, Expression, Sustain, Sostenuto, và Soft Pedal) chỉ trong một cú nhấp.</td>
+													</tr>
+													<tr>
+														<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+														<td>Gán một nút CC để luân phiên hai plugin đã load trên kênh, plugin nào nhận các nốt MIDI, trong khi giữ cả hai luôn ấm nóng nên các nốt đang giữ tắt dần tự nhiên chứ không bị cắt cụt.</td>
+													</tr>
+													<tr>
+														<td><strong>MIDI Input theo từng kênh &amp; <code>Chấp nhận sustain (CC64) từ mọi keyboard</code></strong></td>
+														<td>Mở ngăn kéo <strong>Channel Setup</strong> của một kênh (<code>...</code> &rarr; <code>Channel Setup</code>) để chọn kênh đó nghe <code>Tất cả MIDI In</code> hay chỉ những keyboard cụ thể. Theo mặc định, sustain (CC 64) đi theo (các) keyboard được gán của kênh, nên đạp pedal piano trên bàn dưới sẽ không làm nhòe lead synth trên bàn trên. Đánh dấu <strong><code>Chấp nhận sustain (CC64) từ mọi keyboard</code></strong> trên kênh pad hay strings của bàn trên nếu bạn chỉ cắm một pedal sustain vào bàn dưới mà vẫn muốn nó giữ nốt trên bàn trên (các nốt vẫn được cách ly nghiêm ngặt theo từng keyboard). Bất cứ khi nào nhiều pedal sustain cùng cấp cho một kênh, Fanfare hợp nhất chúng kiểu OR nên nhả một pedal không bao giờ làm rơi hợp âm mà pedal khác đang giữ.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<blockquote>
+											<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+											<strong>Kéo Thẳng Từng Thanh Drawbar (Nghĩa Đen Luôn):</strong> Vì sao nút <strong><code>ĐẢO</code> (đảo chiều)</strong> tồn tại? Tất cả là nhờ các drawbar của Hammond B3.<br /><br />
+											Trên một MIDI controller tiêu chuẩn, đẩy thanh trượt <em>xa</em> bạn gửi <code>127</code> (tối đa), và kéo nó <em>về phía bạn</em> gửi <code>0</code> (tối thiểu). Trên một Hammond organ thật, các drawbar hoạt động ngược lại hoàn toàn: đẩy chúng vào (xa bạn) là <code>0</code> (im lặng), và <strong>kéo chúng ra về phía bạn</strong> làm organ gầm lên ở <code>8</code> (âm lượng trọn vẹn). Vì vậy mới có câu nói <em>"pulling out all the stops."</em><br /><br />
+											Nếu bạn map 9 thanh trượt MIDI vào một plugin B3 mà không có <code>ĐẢO</code>, trí nhớ cơ bắp của bạn sẽ ngược hoàn toàn cả đêm: bạn kéo các thanh trượt về phía mình cho đoạn hợp xướng gospel hoành tráng và organ biến mất khỏi không trung. Nhấp <strong><code>ĐẢO</code></strong> trên cả 9 map drawbar của bạn, và việc kéo các thanh trượt vật lý xuống phía bạn sẽ kéo các drawbar ảo ra ngoài, đúng như điều Laurens Hammond muốn năm 1935.<br /><br />
+											<strong>Trường Hợp Dùng Thêm (Footswitch Tốc Độ Leslie):</strong> Có một footswitch momentary hoặc nút controller chỉ gửi <code>127</code> khi chân bạn đang đạp giữ? Bật <strong><code>TOG</code></strong> trên map Leslie Fast/Slow của bạn để chạm công tắc một lần sẽ khóa rotor vào Fast, và chạm lần nữa sẽ hạ nó về Slow.
+										</blockquote>
+									</div>

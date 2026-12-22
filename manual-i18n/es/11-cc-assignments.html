@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. Asignaciones CC &amp; tiradores inversos del B3</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Haz clic en el botón <code>CC</code> de cualquier tira (o mantén pulsados sus controles FOH/IEM/Mute) para abrir el <strong>Gestor de asignaciones CC</strong>. Por defecto, Fanfare filtra deliberadamente los CC MIDI no mapeados (excepto <strong>CC 1 Mod Wheel</strong> y <strong>CC 64 Sustain</strong>) para que un roce accidental de un mando del controlador no desafine tu sinte a mitad de solo. Solo se dejan pasar CC 1, CC 64 y los CC que mapees o dejes pasar.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Función</th>
+													<th>Cómo funciona</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Perfil de controlador (<code>Profile</code> / <code>Editar...</code> o <code>Rig &rarr; Perfil de controlador...</code>)</strong></td>
+													<td>Define los CC de los mandos, sliders y botones de tu teclado físico <em>una vez</em> (guardado globalmente en <code>%APPDATA%\Fanfare\controller_profile.json</code>, precargado con los valores por defecto de Yamaha CK88). Haz clic en <code>Editar...</code> para personalizar el mapa de tu hardware, o haz clic en <code>Profile</code> dentro de la ventana CC de cualquier tira para impulsar los CC passthrough estándar de tu controlador con un clic.</td>
+												</tr>
+												<tr>
+													<td><strong>CC de fader &amp; mute de tira</strong></td>
+													<td>Vincula sliders o botones de hardware directamente al <code>FOH CC</code>, <code>IEM CC</code> o conmutador <code>Mute</code> de esta tira, además de anular el <code>MIDI Ch</code> de la tira (<code>Global</code>, <code>Omni</code>, <code>Ninguno (solo enrutado)</code>, o <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Barra <code>&gt; CC</code> de ventana VST &amp; <code>PASAR TODO CC</code></strong></td>
+													<td>Cada ventana de plugin VST3/AU alojado incluye una fina barra plegable <code>&gt; CC</code> arriba (empieza plegada a 16 px). Expándela para conmutar <strong><code>PASAR TODO CC</code></strong> para que el plugin pueda recibir temporalmente todos los CC entrantes (0&ndash;127) para su propio MIDI Learn interno, o haz clic en <strong><code>Mapa CC</code></strong> para saltar directamente al diálogo de asignación CC de esta tira. <code>PASAR TODO CC</code> se desactiva automáticamente y restaura tu filtro CC cuando cierras la ventana del plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong>Aprendizaje <code>RÁPIDO</code></strong></td>
+													<td>La forma más rápida de mapear cualquier cosa sobre la marcha: haz clic en <code>RÁPIDO</code>, menea un mando dentro de la ventana de tu plugin VST, y menea un fader en tu teclado MIDI (en cualquier orden). Fanfare los vincula automáticamente.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Invertir dirección)</strong></td>
+													<td>Invierte la polaridad del CC para que tirar de un slider físico <em>hacia abajo, hacia ti</em> aumente el parámetro de <code>Min</code> a <code>Máx</code>, y empujarlo <em>hacia arriba, alejándolo de ti</em> lo disminuya.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ALT</code> (modo conmutador con enclavamiento)</strong></td>
+													<td>Convierte un footswitch momentáneo o pad de batería en un interruptor con enclavamiento: pulsa una vez para cambiar el parámetro a <code>Máx</code>, pulsa de nuevo para devolverlo a <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Deja pasar un CC directamente al plugin (y opcionalmente remapea su número). Haz clic en <code>Profile</code> para aplicar todos los CC passthrough definidos en tu perfil de controlador global (como Mod Wheel, Expression, Sustain, Sostenuto y Soft Pedal) con un solo clic.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Asigna un botón CC para alternar cuál de los dos plugins cargados en la tira recibe las notas MIDI, manteniendo ambos calientes para que las notas sostenidas decaigan naturalmente sin cortarse.</td>
+												</tr>
+												<tr>
+													<td><strong>Entrada MIDI por tira &amp; <code>Aceptar sostenido (CC64) de cualquier teclado</code></strong></td>
+													<td>Abre el cajón <strong>Channel Setup</strong> de una tira (<code>...</code> &rarr; <code>Channel Setup</code>) para elegir si la tira escucha a <code>Todos los Inputs MIDI</code> o solo a teclados específicos. Por defecto, el sustain (CC 64) sigue los teclados asignados de la tira, así que pedalear el piano en un teclado de abajo no embarrará un lead de sinte en un teclado de arriba. Marca <strong><code>Aceptar sostenido (CC64) de cualquier teclado</code></strong> en una tira de pad o cuerdas del teclado de arriba si solo enchufas un pedal de sustain en tu teclado de abajo y quieres que también sostenga notas en el de arriba (las notas permanecen estrictamente aisladas por teclado). Cuando varios pedales de sustain alimentan la misma tira, Fanfare los fusiona con OR para que levantar un pedal nunca suelte un acorde sostenido por otro.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso práctico en el escenario</span><br />
+										<strong>Sacando todos los tiradores (literalmente):</strong> ¿Por qué existe el botón <strong><code>INV</code> (Invertir)</strong>? Por los tiradores del Hammond B3.<br /><br />
+										En un controlador MIDI estándar, empujar un slider <em>alejándolo</em> de ti envía <code>127</code> (máximo), y tirar de él <em>hacia ti</em> envía <code>0</code> (mínimo). En un órgano Hammond real, los tiradores funcionan exactamente al revés: empujarlos hacia dentro (alejándolos de ti) es <code>0</code> (silencio), y <strong>tirar de ellos hacia fuera, hacia ti</strong> hace rugir el órgano a <code>8</code> (volumen total). De ahí la frase <em>«sacar todos los tiradores».</em><br /><br />
+										Si mapeas tus 9 sliders MIDI a un plugin B3 sin <code>INV</code>, tu memoria muscular estará completamente al revés toda la noche: tirarás de los sliders hacia ti para el gran chorus gospel y el órgano se desvanecerá en el aire. Haz clic en <strong><code>INV</code></strong> en tus 9 mapeos de tiradores, y tirar de tus sliders físicos hacia abajo, hacia ti, sacará los tiradores virtuales, justo como Laurens Hammond pretendió en 1935.<br /><br />
+										<strong>Caso extra (footswitch de velocidad Leslie):</strong> ¿Tienes un footswitch momentáneo o botón de controlador que solo envía <code>127</code> mientras tu pie lo mantiene pulsado activamente? Activa <strong><code>ALT</code></strong> en tu mapeo Leslie Fast/Slow para que tocar el interruptor una vez enclave el rotor en Fast, y tocarlo de nuevo lo devuelva a Slow.
+									</blockquote>
+								</div>

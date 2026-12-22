@@ -251,6 +251,8 @@ void FanfareEngine::loadScene(int index)
     // the release may then arrive on a stream the strip no longer listens to.
     for (size_t i = 0; i < slots.size() && i < sceneCopy.slotStates.size(); ++i) {
       auto* slot = slots[i].get();
+      if (slot->isPersistent())
+        continue;
       const auto& st = sceneCopy.slotStates[i];
       if (st.hasMidiCcState &&
           slot->getMidiInputDevices() != st.midiInputDevices)
@@ -259,6 +261,8 @@ void FanfareEngine::loadScene(int index)
 
     for (size_t i = 0; i < slots.size() && i < sceneCopy.slotStates.size(); ++i) {
       auto* slot = slots[i].get();
+      if (slot->isPersistent())
+        continue;
       const auto& st = sceneCopy.slotStates[i];
       
       slot->setBypassSoft(st.bypassed);
@@ -1787,11 +1791,16 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     // Reset Patch Remain state on full song switch so no stale held notes,
     // sustain latches, or active drains leak from the previous song.
+    // Solo is always cleared on every strip (including pinned ones) so a
+    // forgotten solo from Song A can never silence Song B.
     for (auto &slot : slots) {
       if (slot) {
-        slot->getPatchRemain().clearAll();
-        slot->getPatchRemain().setReleaseRescue(false);
-        slot->getPatchRemain().cancelDrain();
+        slot->setSoloed(false);
+        if (!slot->isPersistent()) {
+          slot->getPatchRemain().clearAll();
+          slot->getPatchRemain().setReleaseRescue(false);
+          slot->getPatchRemain().cancelDrain();
+        }
       }
     }
 
@@ -1867,6 +1876,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
       for (int i = 0; i < numToLoad; ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         auto v = chanArr->getReference(i);
 
         const juce::String loadedName = v.getProperty("name", "Slot").toString();
@@ -2203,6 +2214,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
       }
       for (int i = numToLoad; i < numSlots; ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         s->setName("Slot " + juce::String(i + 1));
         s->setNameAuto(true);
         s->setIconIndex(0);
@@ -2221,6 +2234,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
     } else {
       for (int i = 0; i < (int)slots.size(); ++i) {
         auto s = slots[i].get();
+        if (s->isPersistent())
+          continue;
         s->setName("Slot " + juce::String(i + 1));
         s->setNameAuto(true);
         s->setIconIndex(0);
@@ -2385,8 +2400,9 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     broadcastNotesChanged();
 
-    // Kill any stuck notes from the previous rig / state restoration
-    panicTriggered.store(true);
+    // Kill any stuck notes from the previous rig / state restoration on
+    // non-persistent strips (pinned strips stay live with tails intact).
+    songSwitchPanicTriggered.store(true);
 
     // Trigger a 2s mute + fade-in (1.5s hard mute, 0.5s linear fade) so
     // restored plugin state (Leslie tails, tonewheels) doesn't blast.
@@ -3675,7 +3691,7 @@ void FanfareEngine::clearMasterChains()
 
   
 
-void FanfareEngine::clearAllRacks() 
+void FanfareEngine::clearAllRacks(bool includePersistent) 
 {
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -3688,7 +3704,7 @@ void FanfareEngine::clearAllRacks()
 
     juce::ScopedLock sl(lock);
     for (auto &slot : slots) {
-      if (slot)
+      if (slot && (includePersistent || !slot->isPersistent()))
         slot->clearChain(&pendingReapPlugins);
     }
     for (auto &slot : auxReturns) {

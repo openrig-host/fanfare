@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Chào mừng đến với Fanfare. Đừng hoảng loạn.</h2>
+										<p>1. Quy trình dựng theo khối: Kênh &rarr; Bài hát &rarr; Cảnh &rarr; Danh sách bài</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Vì sao Fanfare ra đời</span><br />
+										Ban đầu Fanfare được tạo ra cho một khán giả duy nhất: chính tác giả, dựng thẳng quanh các đêm diễn của anh trong các ban nhạc rock dân gian và cover ở Đông Canada. Người bạn tin cậy <strong>Brainspawn Forte</strong> - host VST Windows yêu thích của anh - đã bị ngừng phát triển gần một thập kỷ, và anh ta hà tiện quá, không chịu mua Mac chỉ để chạy Apple MainStage. Thế là anh tự dựng Fanfare để lấp khoảng trống đó.
+									</blockquote>
+									<p>Nếu bạn vừa bấm nút <code>Giúp</code> (hoặc <code>Giúp &rarr; Sổ tay...</code>) lúc kiểm âm vì không có gì phát ra tiếng và tay trống đã bắt đầu đếm vào, hãy hít một hơi thật sâu. Chương bạn thực sự cần là <a href="#no-sound">Danh sách kiểm tra khẩn cấp khi mất tiếng</a> (Chương 3). Fanfare được dựng cho đúng một nhiệm vụ: đưa người chơi đàn qua đêm diễn trực tiếp không một lần rớt tiếng, không nốt bị kẹt, không lúng túng chuyển bài. Không có dây patch ảo, và không có đồ thị nối rối như mì Ý đòi bằng kỹ sư điện lúc 11:30 đêm trong quán bar tối om.</p>
+									<p>Hầu hết plugin host ép bạn dựng lại cả vũ trụ từ đầu cho mỗi bản nhạc, hoặc nhồi 60 plugin vào một tệp khổng lồ cho đến khi laptop tỏa mùi như chiếc máy nướng bánh. Fanfare dùng một hệ thống phân cấp bốn cấp độ nghiêm ngặt, nơi bạn dựng các nhạc cụ yêu thích một lần rồi ghép chúng vào nhau như những viên gạch LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 1: Kênh (<code>.orstrip</code>)</h4>
+											<p><strong>Viên gạch.</strong> Một kênh đơn với tối đa 3 plugin VST3 xếp lớp, EQ 10 dải, nén tiếng, trễ âm stereo/ping-pong/tape, tinh chỉnh IEM riêng cho từng kênh, chia tách vùng nốt, và bản đồ MIDI CC (như các drawbar B3 của bạn).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 2: Bài hát (<code>.json</code>)</h4>
+											<p><strong>Bản dàn.</strong> Một rack trộn hoàn chỉnh 24 kênh được lắp ráp cho một bản nhạc cụ thể, cộng thêm hiệu ứng Master FOH/IEM và bảng hợp âm riêng của bài hát.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 3: Cảnh</h4>
+											<p><strong>Ảnh chụp.</strong> Ảnh chụp tức thì, không trễ <em>bên trong</em> một Bài hát, chuyển trạng thái tắt tiếng, mức cần gạt, vùng nốt và arpeggiator của các kênh giữa Verse, Chorus và Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Cấp 4: Danh sách bài (<code>.orset</code>)</h4>
+											<p><strong>Màn diễn.</strong> Danh sách Bài hát đã sắp thứ tự cho đêm diễn tối nay, với tính năng tự tải trước Bài hát kế tiếp ở chế độ nền trong khi bạn đang chơi bài hiện tại.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Tình huống thực tế trên sân khấu</span><br />
+										<strong>Vì sao dựng gạch trước?</strong> Giả sử bạn dành cả chiều thứ Ba để chỉnh hoàn hảo một kênh Hammond B3 + Leslie, với đủ chín drawbar map hết lên slider của bộ điều khiển, pedal expression trên CC 11, và một high-pass filter để bạn không giẫm đè lên tần số của tay bass. Lưu kênh đó một lần duy nhất thành <code>Dirty B3.orstrip</code>.<br /><br />
+										Sau đó, cứ mỗi khi ban nhạc thêm ba bản classic rock mới vào chiều thứ Sáu, bạn không phải map lại bất kỳ nút nào. Bạn mở <strong>DỰNG BÀI HÁT</strong>, tick ô cạnh <code>Dirty B3</code>, tick <code>70s Rhodes</code>, tick <code>Oberheim Brass</code>, gõ tên bài, rồi bấm <strong>DỰNG &amp; MỞ BÀI HÁT</strong>. Mười hai giây sau bạn đã sẵn sàng lên sàn.
+									</blockquote>
+								</div>

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "ThemeManager.h"
 #include "BoutiqueLookAndFeel.h"
 #include <vector>
@@ -46,7 +47,7 @@ public:
     std::function<void()> onCollapsedChanged;
 
     SnapshotRailComponent() {
-        collapseBtn.setTooltip("Collapse / Expand Snapshots rail");
+        collapseBtn.setTooltip(TR_ID("tooltip:a2627346", "Collapse / Expand Snapshots rail"));
         collapseBtn.onClick = [this] { setCollapsed(!collapsed); };
         addAndMakeVisible(collapseBtn);
 
@@ -55,15 +56,15 @@ public:
         addAndMakeVisible(viewport);
 
         addBtn.setButtonText("+");
-        addBtn.setTooltip("Capture current strip mutes, levels, ranges & DSP as a new Snapshot");
+        addBtn.setTooltip(TR_ID("tooltip:fb3950a3", "Capture current strip mutes, levels, ranges & DSP as a new Snapshot"));
         addBtn.onClick = [this] {
             if (onAdd)
                 onAdd();
         };
         addAndMakeVisible(addBtn);
 
-        updateBtn.setButtonText("UPD");
-        updateBtn.setTooltip("Overwrite active Snapshot with current strip mutes, levels, ranges & DSP");
+        updateBtn.setButtonText(TR_ID("button:9798f380", "UPD"));
+        updateBtn.setTooltip(TR_ID("tooltip:0406a4a0", "Overwrite active Snapshot with current strip mutes, levels, ranges & DSP"));
         updateBtn.onClick = [this] {
             if (onUpdateActive)
                 onUpdateActive();
@@ -142,13 +143,13 @@ public:
             g.addTransform(juce::AffineTransform::rotation(-juce::MathConstants<float>::halfPi,
                                                             (float)getWidth() * 0.5f,
                                                             (float)cy));
-            g.drawText("SNAPS", getWidth() / 2 - 34, cy - 8, 68, 16,
+            g.drawText(TR_ID("drawtext:644ed8d9", "SNAPS"), getWidth() / 2 - 34, cy - 8, 68, 16,
                        juce::Justification::centred, false);
             g.restoreState();
         } else {
             g.setColour(t.engrave);
             g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.10f));
-            g.drawText("SNAPS", 6, 4, getWidth() - 28, 18,
+            g.drawText(TR_ID("drawtext:644ed8d9", "SNAPS"), 6, 4, getWidth() - 28, 18,
                        juce::Justification::centredLeft, false);
             g.setColour(t.border);
             g.drawHorizontalLine(24, 4.0f, (float)getWidth() - 4.0f);
@@ -289,7 +290,7 @@ private:
     bool collapsed = false;
     juce::TextButton collapseBtn{">"};
     juce::TextButton addBtn{"+"};
-    juce::TextButton updateBtn{"UPD"};
+    juce::TextButton updateBtn{TR_ID("button:9798f380", "UPD")};
     juce::Viewport viewport;
     juce::Component listContainer;
     juce::OwnedArray<TileButton> tiles;

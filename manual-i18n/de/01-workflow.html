@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Willkommen bei Fanfare. Keine Panik.</h2>
+										<p>1. Der Baustein-Workflow: Strips &rarr; Songs &rarr; Szenen &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Warum es Fanfare gibt</span><br />
+										Fanfare entstand ursprünglich für ein Publikum von genau einer Person: den Autor selbst, direkt zugeschnitten auf seine Gigs in Folk-Rock- und Coverbands im Osten Kanadas. Sein treuer, alter Lieblings-VST-Host für Windows, <strong>Brainspawn Forte</strong>, wurde vor fast einem Jahrzehnt eingestellt, und für einen Mac, nur um Apple MainStage laufen zu lassen, war er viel zu geizig. Also baute er Fanfare, um die Lücke zu füllen.
+									</blockquote>
+									<p>Wenn du beim Soundcheck auf <code>Hilfe</code> geklickt hast (oder auf <code>Hilfe &rarr; Benutzerhandbuch...</code>), weil gerade nichts klingt und der Drummer schon den Einsatz zählt: erst mal durchatmen. Das Kapitel, das du wirklich brauchst, ist <a href="#no-sound">Notfall-Checkliste „Kein Ton“</a> (Kapitel 3). Fanfare wurde für genau eine Aufgabe gebaut: Keyboarder durch einen Live-Gig zu bringen, ohne einen einzigen Aussetzer, eine hängende Note oder einen vermasselten Songwechsel. Keine virtuellen Patchkabel und keine Spaghetti-Node-Graphen, für die man um 23:30 Uhr in einer dunklen Bar ein Elektrotechnikstudium braucht.</p>
+									<p>Die meisten Plugin-Hosts zwingen dich, für jeden Song dein ganzes Universum von Null neu aufzubauen, oder 60 Plugins in eine einzige riesige Datei zu quetschen, bis der Laptop wie ein Toaster riecht. Fanfare nutzt eine strikte vierstufige Hierarchie: Du baust deine Lieblingsinstrumente einmal und klickst sie wie LEGO-Steine zusammen:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Stufe 1: Strip (<code>.orstrip</code>)</h4>
+											<p><strong>Der Baustein.</strong> Ein einzelner Channel-Strip mit bis zu 3 gestapelten VST3-Plugins, 10-Band-EQ, Kompressor, Stereo-/Ping-Pong-/Tape-Delay, IEM-Trim pro Strip, Noten-Split und MIDI-CC-Zuweisungen (wie deine B3-Zugregister).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Stufe 2: Song (<code>.json</code>)</h4>
+											<p><strong>Das Arrangement.</strong> Ein komplettes 24-Strip-Mixer-Rack für einen bestimmten Song, dazu Master-FOH/IEM-Effekte und songspezifische Akkordcharts.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Stufe 3: Szene</h4>
+											<p><strong>Der Snapshot.</strong> Sofortige Snapshots ohne Latenz <em>innerhalb</em> eines Songs, die Strip-Mutes, Fader-Pegel, Notenbereiche und Arpeggiatoren zwischen Strophe, Refrain und Solo umschalten.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Stufe 4: Setlist (<code>.orset</code>)</h4>
+											<p><strong>Die Show.</strong> Deine geordnete Songliste für den heutigen Gig, mit automatischem Vorladen des nächsten Songs im Hintergrund, während du den aktuellen spielst.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Anwendungsfall von der Bühne</span><br />
+										<strong>Warum zuerst die Bausteine bauen?</strong> Stell dir vor, du verbringst den Dienstagnachmittag damit, den ultimativen Hammond-B3-plus-Leslie-Strip einzustellen: alle neun Zugregister auf die Slider deines Controllers gemappt, Expression-Pedal auf CC 11 und ein Hochpassfilter, damit du dem Bassisten nicht in die Frequenzen pfuschst. Speichere diesen Strip einmal als <code>Dirty B3.orstrip</code>.<br /><br />
+										Wenn deine Band dann am Freitagnachmittag drei neue Classic-Rock-Nummern dazunimmt, mappst du keinen einzigen Regler neu. Du öffnest <strong>SONG BAUEN</strong>, hakst das Kästchen neben <code>Dirty B3</code> an, hakt <code>70s Rhodes</code> ab, hakt <code>Oberheim Brass</code> ab, tippst den Songtitel ein und klickst auf <strong>SONG BAUEN &amp; LADEN</strong>. In zwölf Sekunden bist du gig-fertig.
+									</blockquote>
+								</div>

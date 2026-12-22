@@ -1,0 +1,16 @@
+								<div class="container">
+									<h3>21. 엔진 &amp; CPU 코어 최적화</h3>
+									<p>최신 Windows 노트북 (특히 Intel 12~14세대 &amp; Core Ultra)은 CPU 메터가 12%를 가리키는 중에도 라이브 오디오를 그르치는 습관이 있습니다. Fanfare의 <strong>엔진 &amp; CPU 최적화</strong> 화면은 Windows 커널을 진정시키는 네 가지 쉬운 스위치를 제공합니다:</p>
+									<ol>
+										<li><strong>CPU 코어 할당 (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>):</strong> 하이브리드 CPU (P-코어와 E-코어 모두)에서는 실시간 오디오와 DSP 워커 스레드를 빠른 P-코어에만 고정하고, UI 그래픽, 디스크 스트리밍, 백그라운드 곡 프리로드는 E-코어로 돌려보내므로 백그라운드 곡 로드가 오디오 클릭을 유발하지 않습니다. <strong>v1.7.1 비하이브리드 &amp; 소형 노트북 자동 튜닝:</strong> E-코어가 없는 비하이브리드 CPU나 <code>&le; 4</code>코어 소형 노트북 (예: 11세대 쿼드코어 i5/i7 초경량)에서는, 엔진 튜닝에서 명시적으로 저장한 선호가 없는 한 Fanfare가 자동으로 <code>Use All Cores</code>를 기본값으로 잡아, 바쁜 백그라운드 작업 주변으로 오디오 스레드를 자유로이 스케줄링하도록 합니다 - 고정 코어에 가두는 대신이죠.</li>
+										<li><strong>CPU 0 보호 (하드웨어 인터럽트 차폐):</strong> Windows는 마더보드의 거의 모든 하드웨어 인터럽트 (USB 컨트롤러, Wi-Fi 어댑터, 배터리 ACPI 센서)를 CPU 코어 0으로 보냅니다. <em>CPU 0 보호</em>를 켜면 Fanfare의 실시간 오디오 스레드를 코어 0에서 대피시키고 (v1.7.1부터는 코어 0의 하이퍼스레드 형제 코어도 고정 DSP 워커 슬라이스에서 제외), Wi-Fi나 배터리 폴링 스파이크가 오디오 버퍼를 방해하지 못하게 합니다.</li>
+										<li><strong>Windows 11 전원 스로틀링 방지 (EcoQoS):</strong> Windows 11이 오디오 스레드를 슬쩍 “Efficiency Mode”에 집어넣어 곡과 곡 사이에 CPU 클럭을 반 토막 내는 것을 막아줍니다.</li>
+										<li><strong>DSP 처리 파이프라인 (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> 병렬 모드는 락프리 워크 쉐어링으로 활성 스트립을 여러 물리 P-코어에 동시에 분배하고, 순차 모드는 단일 스레드에서 스트립을 하나씩 처리합니다.</li>
+										<li><strong>스테이지 서멀 &amp; 펌웨어 스로틀 모니터 (v1.60 튜닝 히스테리시스):</strong> CPU 패키지 온도와 마더보드의 클럭 제한을 상시 감시합니다. 터보 부스트가 흔한 최신 Intel/AMD 노트북에 맞춰 튜닝해, 짧게 튀는 단일 폴링 스파이크는 무시합니다: 열 경고 배너는 <strong>연속 2회 폴링 &ge; <code>96&deg;C</code></strong> (또는 즉시 스파이크 &ge; <code>99&deg;C</code>)에서 걸리고, &le; <code>89&deg;C</code>로 떨어지면 자동으로 풀립니다.</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">스테이지 황금률</span><br />
+										<strong>전원 어댑터는 항상 꽂아 두세요:</strong> Windows 노트북이 배터리로 들어가기만 해도, 마더보드의 임베디드 컨트롤러는 소프트웨어 설정이 무엇이든 CPU 클럭을 공격적으로 낮추고 USB 허브를 잠들게 합니다. Fanfare는 부팅 시 배터리 동작을 감지하면 경고합니다. 무대에서는 반드시 전원을 꽂으세요!
+									</blockquote>
+								</div>

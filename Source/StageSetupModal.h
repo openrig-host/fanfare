@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include <functional>
 #include <memory>
 #include <vector>
@@ -37,12 +38,12 @@ public:
     DeviceConditioningPopover(DeviceAliasBinding initial,
                               std::function<void(const DeviceAliasBinding&)> onApply)
         : binding(std::move(initial)), applyCb(std::move(onApply)) {
-        titleLbl.setText("CONDITIONING: " + binding.aliasName.toUpperCase(), juce::dontSendNotification);
+        titleLbl.setText(TR_ID("label:8402d505", "CONDITIONING: ") + binding.aliasName.toUpperCase(), juce::dontSendNotification);
         titleLbl.setFont(juce::FontOptions("Barlow Condensed", 13.5f, juce::Font::bold));
         titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
         addAndMakeVisible(titleLbl);
 
-        hintLbl.setText("Adjusts incoming MIDI from this device before your songs see it.",
+        hintLbl.setText(TR_ID("label:77711276", "Adjusts incoming MIDI from this device before your songs see it."),
                         juce::dontSendNotification);
         hintLbl.setFont(juce::FontOptions(11.0f));
         hintLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
@@ -55,7 +56,7 @@ public:
         };
 
         styleLbl(chLbl, "FORCE CHANNEL"); addAndMakeVisible(chLbl);
-        chCombo.addItem("Keep Original", 1);
+        chCombo.addItem(TR_ID("menu:130f711a", "Keep Original"), 1);
         for (int c = 1; c <= 16; ++c)
             chCombo.addItem("Channel " + juce::String(c), c + 1);
         chCombo.setSelectedId(juce::jlimit(0, 16, binding.forceChannel) + 1, juce::dontSendNotification);
@@ -67,7 +68,7 @@ public:
         transSlider.setValue(binding.transposeSemis, juce::dontSendNotification);
         addAndMakeVisible(transSlider);
 
-        invertSusToggle.setButtonText("Invert Sustain Pedal Polarity (CC 64)");
+        invertSusToggle.setButtonText(TR_ID("button:e9587efb", "Invert Sustain Pedal Polarity (CC 64)"));
         invertSusToggle.setToggleState(binding.invertSustain, juce::dontSendNotification);
         addAndMakeVisible(invertSusToggle);
 
@@ -80,7 +81,7 @@ public:
         ccEditor.setText(parts.joinIntoString(", "), false);
         addAndMakeVisible(ccEditor);
 
-        applyBtn.setButtonText("APPLY");
+        applyBtn.setButtonText(TR_ID("button:9c7c71a2", "APPLY"));
         Fanfare::setButtonRole(applyBtn, Fanfare::ButtonRole::Primary);
         applyBtn.onClick = [this] {
             binding.forceChannel = chCombo.getSelectedId() - 1;
@@ -185,7 +186,7 @@ public:
             g.fillRoundedRectangle(badge, 3.0f);
             g.setColour(ThemeManager::get(Theme::Role::foh));
             g.setFont(juce::FontOptions(9.5f, juce::Font::bold));
-            g.drawText("ACTIVE", badge, juce::Justification::centred);
+            g.drawText(TR_ID("drawtext:48c24739", "ACTIVE"), badge, juce::Justification::centred);
         }
 
         g.setColour(ThemeManager::get(Theme::Role::text));
@@ -237,14 +238,14 @@ public:
         editingSetup = mgr.getActiveSetup();
 
         // Top live MIDI monitor bar
-        monitorLbl.setText("Live MIDI Monitor: Play any key, pedal, or fader (CK88, nanoKONTROL2, Bluetooth...) to verify connections.",
+        monitorLbl.setText(TR_ID("label:3290aa1d", "Live MIDI Monitor: Play any key, pedal, or fader (CK88, nanoKONTROL2, Bluetooth...) to verify connections."),
                            juce::dontSendNotification);
         monitorLbl.setFont(juce::FontOptions(juce::Font::getDefaultMonospacedFontName(), 12.0f, juce::Font::bold));
         monitorLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(monitorLbl);
 
         // Left sidebar header & buttons
-        listHeader.setText("STAGE SETUPS", juce::dontSendNotification);
+        listHeader.setText(TR_ID("label:abaff50d", "STAGE SETUPS"), juce::dontSendNotification);
         listHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         listHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
         addAndMakeVisible(listHeader);
@@ -253,7 +254,7 @@ public:
         setupListViewport.setScrollBarsShown(true, false);
         addAndMakeVisible(setupListViewport);
 
-        newSetupBtn.setButtonText("+ NEW");
+        newSetupBtn.setButtonText(TR_ID("button:d2b1f3d3", "+ NEW"));
         Fanfare::setButtonRole(newSetupBtn, Fanfare::ButtonRole::Primary);
         newSetupBtn.onClick = [this] {
             commitEditsToManager(false);
@@ -262,7 +263,7 @@ public:
         };
         addAndMakeVisible(newSetupBtn);
 
-        dupSetupBtn.setButtonText("DUPLICATE");
+        dupSetupBtn.setButtonText(TR_ID("button:a1502873", "DUPLICATE"));
         Fanfare::setButtonRole(dupSetupBtn, Fanfare::ButtonRole::Standard);
         dupSetupBtn.onClick = [this] {
             commitEditsToManager(false);
@@ -279,7 +280,7 @@ public:
         };
         addAndMakeVisible(delSetupBtn);
 
-        exportBtn.setButtonText("EXPORT...");
+        exportBtn.setButtonText(TR_ID("button:397f0b45", "EXPORT..."));
         Fanfare::setButtonRole(exportBtn, Fanfare::ButtonRole::Standard);
         exportBtn.onClick = [this] {
             commitEditsToManager(false);
@@ -298,7 +299,7 @@ public:
         };
         addAndMakeVisible(exportBtn);
 
-        importBtn.setButtonText("IMPORT...");
+        importBtn.setButtonText(TR_ID("button:0784a638", "IMPORT..."));
         Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
         importBtn.onClick = [this] {
             fileChooser = std::make_unique<juce::FileChooser>(
@@ -322,17 +323,17 @@ public:
             l.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        styleEngraved(nameLbl, "SETUP NAME"); addAndMakeVisible(nameLbl);
+        styleEngraved(nameLbl, TR("SETUP NAME")); addAndMakeVisible(nameLbl);
         nameEditor.setFont(juce::FontOptions(14.0f, juce::Font::bold));
         nameEditor.onTextChange = [this] { editingSetup.name = nameEditor.getText(); };
         addAndMakeVisible(nameEditor);
 
-        styleEngraved(artLbl, "CARD ART"); addAndMakeVisible(artLbl);
-        artCombo.addItem("1-Board Stage", 1);
-        artCombo.addItem("2-Board Rig", 2);
-        artCombo.addItem("Rack & Interface", 3);
-        artCombo.addItem("Home Studio", 4);
-        artCombo.addItem("1984 Synth Fortress", 5);
+        styleEngraved(artLbl, TR("CARD ART")); addAndMakeVisible(artLbl);
+        artCombo.addItem(TR_ID("menu:4ca80165", "1-Board Stage"), 1);
+        artCombo.addItem(TR_ID("menu:a4a84b9a", "2-Board Rig"), 2);
+        artCombo.addItem(TR_ID("menu:a1970be8", "Rack & Interface"), 3);
+        artCombo.addItem(TR_ID("menu:e37a45e4", "Home Studio"), 4);
+        artCombo.addItem(TR_ID("menu:1c09f9b2", "1984 Synth Fortress"), 5);
         artCombo.onChange = [this] {
             static constexpr const char* kKeys[5] = { "single_board", "dual_rig", "rack_interface", "home_studio", "synth_fortress" };
             const int idx = juce::jlimit(0, 4, artCombo.getSelectedId() - 1);
@@ -342,7 +343,7 @@ public:
         };
         addAndMakeVisible(artCombo);
 
-        styleEngraved(descLbl, "DESCRIPTION & STAGE NOTES (cabling, MIDI channels, IEM/FOH reminders)");
+        styleEngraved(descLbl, TR("DESCRIPTION & STAGE NOTES (cabling, MIDI channels, IEM/FOH reminders)"));
         addAndMakeVisible(descLbl);
         descEditor.setMultiLine(true, true);
         descEditor.setReturnKeyStartsNewLine(true);
@@ -353,18 +354,18 @@ public:
         addAndMakeVisible(descEditor);
 
         // MIDI Device Aliases section
-        styleEngraved(midiHeader, "MIDI KEYBOARDS & CONTROLLERS (UP TO 31 SIMULTANEOUS DEVICES)");
+        styleEngraved(midiHeader, TR("MIDI KEYBOARDS & CONTROLLERS (UP TO 31 SIMULTANEOUS DEVICES)"));
         midiHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(midiHeader);
 
-        midiHint.setText("Bind strips to a Role (e.g. @Main Keys or @Control Surface). Switch setups here and every song automatically follows your physical gear.",
+        midiHint.setText(TR_ID("label:b2cd801a", "Bind strips to a Role (e.g. @Main Keys or @Control Surface). Switch setups here and every song automatically follows your physical gear."),
                          juce::dontSendNotification);
         midiHint.setFont(juce::FontOptions(11.0f));
         midiHint.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
         addAndMakeVisible(midiHint);
 
-        addAliasBtn.setButtonText("+ ADD ROLE");
-        addAliasBtn.setTooltip("Add a new keyboard or MIDI controller role (e.g. Synth 3, nanoKONTROL2, Bluetooth Faders, Keytar).");
+        addAliasBtn.setButtonText(TR_ID("button:7106870a", "+ ADD ROLE"));
+        addAliasBtn.setTooltip(TR_ID("tooltip:1ccd8b81", "Add a new keyboard or MIDI controller role (e.g. Synth 3, nanoKONTROL2, Bluetooth Faders, Keytar)."));
         Fanfare::setButtonRole(addAliasBtn, Fanfare::ButtonRole::Standard);
         addAliasBtn.onClick = [this] { promptAddAlias(); };
         addAndMakeVisible(addAliasBtn);
@@ -375,17 +376,17 @@ public:
 
         // Audio routing section (platform-aware copy for CoreAudio vs ASIO)
 #if JUCE_MAC
-        styleEngraved(audioHeader, "AUDIO INTERFACE & COREAUDIO ROUTING");
+        styleEngraved(audioHeader, TR("AUDIO INTERFACE & COREAUDIO ROUTING"));
 #else
-        styleEngraved(audioHeader, "AUDIO INTERFACE & ASIO ROUTING");
+        styleEngraved(audioHeader, TR("AUDIO INTERFACE & ASIO ROUTING"));
 #endif
         audioHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(audioHeader);
 
 #if JUCE_MAC
-        includeAudioToggle.setButtonText("Switch CoreAudio Interface & FOH/IEM outputs when activating this setup");
+        includeAudioToggle.setButtonText(TR_ID("button:ce12bf05", "Switch CoreAudio Interface & FOH/IEM outputs when activating this setup"));
 #else
-        includeAudioToggle.setButtonText("Switch Audio / ASIO Interface & FOH/IEM outputs when activating this setup");
+        includeAudioToggle.setButtonText(TR_ID("button:471c49b9", "Switch Audio / ASIO Interface & FOH/IEM outputs when activating this setup"));
 #endif
         includeAudioToggle.onClick = [this] {
             editingSetup.audio.includeAudio = includeAudioToggle.getToggleState();
@@ -394,11 +395,11 @@ public:
         addAndMakeVisible(includeAudioToggle);
 
 #if JUCE_MAC
-        captureAudioBtn.setButtonText("CAPTURE CURRENT COREAUDIO");
-        captureAudioBtn.setTooltip("Saves your currently active CoreAudio output/input devices (including Aggregate Devices), sample rate, buffer size, and FOH/IEM output channels into this setup.");
+        captureAudioBtn.setButtonText(TR_ID("button:8e5e10a3", "CAPTURE CURRENT COREAUDIO"));
+        captureAudioBtn.setTooltip(TR_ID("tooltip:4cb62328", "Saves your currently active CoreAudio output/input devices (including Aggregate Devices), sample rate, buffer size, and FOH/IEM output channels into this setup."));
 #else
-        captureAudioBtn.setButtonText("CAPTURE CURRENT AUDIO / ASIO");
-        captureAudioBtn.setTooltip("Saves your currently active ASIO/WASAPI interface, sample rate, buffer size, and FOH/IEM output channels into this setup.");
+        captureAudioBtn.setButtonText(TR_ID("button:2dc44499", "CAPTURE CURRENT AUDIO / ASIO"));
+        captureAudioBtn.setTooltip(TR_ID("tooltip:ee14cd21", "Saves your currently active ASIO/WASAPI interface, sample rate, buffer size, and FOH/IEM output channels into this setup."));
 #endif
         Fanfare::setButtonRole(captureAudioBtn, Fanfare::ButtonRole::Standard);
         captureAudioBtn.onClick = [this] {
@@ -417,12 +418,12 @@ public:
         addAndMakeVisible(audioSummaryLbl);
 
         // Bottom actions
-        helpGuideBtn.setButtonText("? HOW IT WORKS");
+        helpGuideBtn.setButtonText(TR_ID("button:af17ae66", "? HOW IT WORKS"));
         Fanfare::setButtonRole(helpGuideBtn, Fanfare::ButtonRole::Standard);
         helpGuideBtn.onClick = [this] { showHowItWorksDialog(); };
         addAndMakeVisible(helpGuideBtn);
 
-        saveBtn.setButtonText("SAVE CHANGES");
+        saveBtn.setButtonText(TR_ID("button:d6a7d73b", "SAVE CHANGES"));
         Fanfare::setButtonRole(saveBtn, Fanfare::ButtonRole::Standard);
         saveBtn.onClick = [this] {
             commitEditsToManager(false);
@@ -430,7 +431,7 @@ public:
         };
         addAndMakeVisible(saveBtn);
 
-        activateBtn.setButtonText("ACTIVATE THIS SETUP");
+        activateBtn.setButtonText(TR_ID("button:23e8bc79", "ACTIVATE THIS SETUP"));
         Fanfare::setButtonRole(activateBtn, Fanfare::ButtonRole::Primary);
         activateBtn.onClick = [this] {
             commitEditsToManager(true);
@@ -584,7 +585,7 @@ private:
         if (snap.timestampMs != lastSeenMidiTs && snap.summary.isNotEmpty()) {
             lastSeenMidiTs = snap.timestampMs;
             midiFlashAlpha = 1.0f;
-            monitorLbl.setText("Live MIDI:  " + snap.deviceName + "   |   " + snap.summary,
+            monitorLbl.setText(TR_ID("label:f643f5c9", "Live MIDI:  ") + snap.deviceName + "   |   " + snap.summary,
                                juce::dontSendNotification);
             repaint();
         } else if (midiFlashAlpha > 0.0f) {
@@ -638,10 +639,10 @@ private:
         if (a.outputDeviceName.isEmpty()) {
             audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
 #if JUCE_MAC
-            audioSummaryLbl.setText("No audio interface captured yet. Click 'Capture Current CoreAudio' while your interface is connected.",
+            audioSummaryLbl.setText(TR_ID("label:c7c1ce42", "No audio interface captured yet. Click 'Capture Current CoreAudio' while your interface is connected."),
                                     juce::dontSendNotification);
 #else
-            audioSummaryLbl.setText("No audio interface captured yet. Click 'Capture Current Audio / ASIO' while your interface is connected.",
+            audioSummaryLbl.setText(TR_ID("label:f4472e92", "No audio interface captured yet. Click 'Capture Current Audio / ASIO' while your interface is connected."),
                                     juce::dontSendNotification);
 #endif
             return;
@@ -766,15 +767,15 @@ private:
             row->statusPill.setJustificationType(juce::Justification::centred);
             row->statusPill.setFont(juce::FontOptions(10.0f, juce::Font::bold));
             if (isConnected) {
-                row->statusPill.setText("CONNECTED", juce::dontSendNotification);
+                row->statusPill.setText(TR_ID("label:7dd59ac7", "CONNECTED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::foh).withAlpha(0.22f));
                 row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
             } else if (isAssigned) {
-                row->statusPill.setText("UNPLUGGED", juce::dontSendNotification);
+                row->statusPill.setText(TR_ID("label:67f6536d", "UNPLUGGED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
                 row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
             } else {
-                row->statusPill.setText("UNASSIGNED", juce::dontSendNotification);
+                row->statusPill.setText(TR_ID("label:2dcb79b9", "UNASSIGNED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::accent).withAlpha(0.18f));
                 row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
             }
@@ -785,7 +786,7 @@ private:
             row->aliasLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
             row->addAndMakeVisible(row->aliasLbl);
 
-            row->deviceCombo.addItem("(Not Assigned)", 1);
+            row->deviceCombo.addItem(TR_ID("menu:6141d134", "(Not Assigned)"), 1);
             int selectedId = 1;
             int nextId = 2;
             for (const auto& nm : availNames) {
@@ -812,7 +813,7 @@ private:
 
             const bool thisLearning = learnArmed && learnAlias.equalsIgnoreCase(b.aliasName);
             row->learnBtn.setButtonText(thisLearning ? "TAP KEY..." : "LEARN");
-            row->learnBtn.setTooltip("Click then press any key or move any fader on the physical device to assign it.");
+            row->learnBtn.setTooltip(TR_ID("tooltip:bd933ae5", "Click then press any key or move any fader on the physical device to assign it."));
             Fanfare::setButtonRole(row->learnBtn, thisLearning ? Fanfare::ButtonRole::Danger
                                                                : Fanfare::ButtonRole::Standard);
             row->learnBtn.onClick = [this, alias = b.aliasName, thisLearning] {
@@ -830,7 +831,7 @@ private:
             const bool hasCond = (b.forceChannel > 0 || b.transposeSemis != 0 ||
                                   b.invertSustain || !b.ccRemaps.empty());
             row->tweakBtn.setButtonText(hasCond ? "TWEAK *" : "TWEAK");
-            row->tweakBtn.setTooltip("Set per-device Force Channel, Transpose, Invert Sustain, or CC Remaps.");
+            row->tweakBtn.setTooltip(TR_ID("tooltip:505767de", "Set per-device Force Channel, Transpose, Invert Sustain, or CC Remaps."));
             Fanfare::setButtonRole(row->tweakBtn, hasCond ? Fanfare::ButtonRole::Primary
                                                           : Fanfare::ButtonRole::Standard);
             row->tweakBtn.onClick = [this, i, btn = &row->tweakBtn] {
@@ -848,7 +849,7 @@ private:
             row->addAndMakeVisible(row->tweakBtn);
 
             row->removeBtn.setButtonText("X");
-            row->removeBtn.setTooltip("Remove this global device role from all setups.");
+            row->removeBtn.setTooltip(TR_ID("tooltip:7e2fdfaf", "Remove this global device role from all setups."));
             Fanfare::setButtonRole(row->removeBtn, Fanfare::ButtonRole::Standard);
             row->removeBtn.onClick = [this, alias = b.aliasName] {
                 commitEditsToManager(false);
@@ -973,7 +974,7 @@ private:
 class StageSetupDialogWindow final : public juce::DialogWindow {
 public:
     StageSetupDialogWindow(StageSetupModalComponent* content)
-        : juce::DialogWindow("Stage Setups — Keyboards, Controllers & Audio Routing",
+        : juce::DialogWindow("Stage Setups - Keyboards, Controllers & Audio Routing",
                              ThemeManager::get(Theme::Role::panel), true, true) {
         setContentOwned(content, true);
         setUsingNativeTitleBar(true);

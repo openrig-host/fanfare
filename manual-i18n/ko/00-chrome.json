@@ -1,0 +1,258 @@
+{
+  "meta_title": " Fanfare: 스테이지 서바이벌 매뉴얼 (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)",
+  "meta_description": "Windows & macOS용 Fanfare 사용자 매뉴얼 겸 스테이지 서바이벌 가이드. 내장 Quadra 4부 워크스테이션에 상업적 사용 안전한 2팩 사운드 라이브러리(35개 기본 프리셋), 스테이지 셋업의 하드웨어 별칭 및 ASIO 라우팅, 스케일 하모니 & 코드 트리거(.rpc 가져오기), Fanfare B3 91톤휠 오르간 + 듀얼 Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4개 Aux 리턴, 그리고 베이시스트가 건드려도 끄떡없는 USB 핫플러그까지.",
+  "og_title": " Fanfare: 스테이지 서바이벌 매뉴얼 (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)",
+  "og_description": "Windows용 Fanfare 사용자 매뉴얼 겸 스테이지 서바이벌 가이드: Fanfare B3 오르간, BLEEP-216 아날로그/웨이브테이블 신스, CoplanDX FM, Rig Doctor, 엔진 튜닝을 다루는 27개 챕터.",
+  "header_title": " Fanfare",
+  "header_subtitle": "Windows & macOS 스테이지 서바이벌 매뉴얼",
+  "nav_filter_placeholder": "주제 필터 (예: Quadra, SF2, NAM, 페달보드, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. 블록 조립 워크플로"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. 빠른 시작: 10분 안에 소리 내기"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. 무음 비상 점검 목록"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. 메인 콘솔 & 패닉"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB 핫플러그"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. 스트립, FOH & IEM 트림"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. 스트립 DSP, LushReverb & IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12 페달 FX 페달보드"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. 아코디언 뮤제트"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. 음역 & 스플릿"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC & B3 드로바"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. 트랜스포즈, 아르페지오 & 코드/화성"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8패드 샘플러"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray 아날로그 + 웨이브테이블"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM FM & 1984 리그"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 오르간"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar 일렉트릭 피아노"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra 워크스테이션"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ 부스 (Break DJ 스트립)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. 송 빌더"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. 장면 (스냅샷)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. 스테이지 큐 & 프리로드"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. 세트리스트 & 라이브러리"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. 공연 메모장 & 코드"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. 태블릿 HUD & 핫스팟"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. 설정 & 라우팅"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. 스테이지 셋업 & 하드웨어 별칭"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. 엔진 & CPU 튜닝"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. 리소스 검사기"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. Rig Doctor (셋업 복구)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. 피드백 & 직접 만들기"
+    }
+  ],
+  "hero": {
+    "title": "무대 생존 매뉴얼",
+    "intro_html": "플러그 연결부터 마지막 앙코르까지 Fanfare의 모든 기능. 22개 UI 언어와 번역 매뉴얼, <a href=\"help.html\">Stage Genie</a>를 지원합니다. 지금 소리가 안 난다면 바로 <a href=\"#no-sound\">무음 비상 체크리스트</a>로 이동하세요.",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "여기서 시작",
+        "desc_html": "빌딩 블록 구조, 10분 만에 소리 내기, 비상 체크리스트."
+      },
+      {
+        "href": "main-mixer",
+        "title": "콘솔",
+        "desc_html": "마스터 페이더, FOH &amp; IEM 버스, WAV/FLAC/MP3 레코더, Panic, USB 핫플러그."
+      },
+      {
+        "href": "strips",
+        "title": "스트립 & DSP",
+        "desc_html": "4슬롯 체인, Curve-Link &amp; <code>RTA POST</code> EQ, 12페달 보드(NAM), IR, 뮤제트, 스플릿."
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI & CC",
+        "desc_html": "78개 CC 템플릿, B3 드로우바, Scale Harmony, Chord Trigger(<code>.rpc</code>), 아르프, 옥타버."
+      },
+      {
+        "href": "quadra",
+        "title": "악기 & 브레이크",
+        "desc_html": "Quadra 4파트 워크스테이션, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, 샘플러 &amp; 브레이크 DJ."
+      },
+      {
+        "href": "song-builder",
+        "title": "구성 & 연주",
+        "desc_html": "Song Builder, 씬(<code>1&ndash;9</code>), Next-Up, 세트리스트, 태블릿 PDF 악보, Gig Notepad."
+      },
+      {
+        "href": "stage-setups",
+        "title": "Stage Setups & 리모트",
+        "desc_html": "논리적 MIDI 역할(31대), ASIO 라우팅 캡처, Tablet Stage HUD, 리소스 인스펙터."
+      },
+      {
+        "href": "settings",
+        "title": "언어 & Stage Genie",
+        "desc_html": "실시간 22개 UI 언어 전환, 현지화 HTML 매뉴얼, 테마, Stage Genie 도움말."
+      },
+      {
+        "href": "rig-doctor",
+        "title": "Rig Doctor & 엔진",
+        "desc_html": "셋업 진단 및 복구, 하이브리드 CPU 튜닝, 발열 보호 및 오픈소스."
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare 홈</a></li><li><a href=\"blog/\">개발 블로그</a></li><li>디자인: <a href=\"http://html5up.net\">HTML5 UP (읽기 전용)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": " Fanfare 스튜디오 라이브 콘솔",
+    "[[IMG_2]]": " Fanfare 플러그인 관리자 - 사용자 지정 VST3 및 LV2 스캔 폴더, 검색, 활성/비활성 토글",
+    "[[IMG_3]]": " Fanfare 메인 콘솔 - 가독성 좋은 슬림 스트립, E 버튼, VU 미터, FOH WAV 레코더",
+    "[[IMG_4]]": "듀얼 FOH 및 IEM 페이더와 VU 미터",
+    "[[IMG_5]]": "채널 스트립 DSP 패널",
+    "[[IMG_6]]": "음역 러닝 피아노 에디터",
+    "[[IMG_7]]": "CC 매핑 관리자",
+    "[[IMG_8]]": "VST 창 전체 CC 통과 바와 HALion 7 CC 학습",
+    "[[IMG_9]]": "MIDI 이펙트 패널",
+    "[[IMG_10]]": "8패드 샘플러와 파형 스플라이스 에디터",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 96개 프리셋을 담은 16보이스 폴리포닉 아날로그 & 웨이브테이블 신시사이저",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 5가지 하드웨어 모드, 558개 빈티지 프리셋, 알고리즘 라우팅을 갖춘 16보이스 FM 신시사이저",
+    "[[IMG_13]]": "HotelBar 일렉트릭 피아노 - Room 73 Rhodes & Room 200A Wurlitzer",
+    "[[IMG_14]]": "브레이크 음악 듀얼덱 DJ 플레이어",
+    "[[IMG_15]]": "마스터 FOH/IEM 미터, IEM 클릭 트랙, 패닉 옆 최우측 스냅샷 레일",
+    "[[IMG_16]]": "스테이지 Wi-Fi SoftAP로 구동되는 Fanfare 태블릿 스테이지 HUD",
+    "[[IMG_17]]": "듀얼 FOH 및 IEM 페이더가 있는 Fanfare 모바일 터치 믹서",
+    "[[IMG_18]]": "활성 VST3 플러그인과 성능 모니터링"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "풀 스테이지 콘솔: 24개 스트립, 마스터 FOH/IEM 섹션, 상시 표시 세트리스트 바.",
+    "[[IMG_2]]": "Plugin Manager: 공연을 끊지 않고 폴더 스캔, 검색, 플러그인 활성화 전환.",
+    "[[IMG_3]]": "마스터 섹션: FOH 및 IEM 페이더, VU 미터, Panic, WAV 레코더.",
+    "[[IMG_4]]": "VU 미터가 달린 듀얼 FOH/IEM 페이더 - 공연 내내 주시하는 두 가지 수치.",
+    "[[IMG_5]]": "Strip DSP: 채널별 EQ, 다이내믹스 및 리버브 센드.",
+    "[[IMG_6]]": "Note Range Learn: 한 번의 입력으로 건반 음역과 스플릿을 매핑.",
+    "[[IMG_7]]": "CC Assignment Manager: 페달, 노브, 페이더를 아우르는 78개 템플릿.",
+    "[[IMG_8]]": "Pass All CC: 플러그인 자체 MIDI Learn을 위해 모든 컨트롤러를 임시 통과.",
+    "[[IMG_9]]": "MIDI Effects: 이조, 아르페지에이터, Scale Harmony를 한 패널에.",
+    "[[IMG_10]]": "Splice Editor: 샘플을 잘라 8개 패드에 매핑.",
+    "[[IMG_11]]": "Hairspray: 아날로그 오실레이터와 웨이브테이블, 실전용 96개 프리셋.",
+    "[[IMG_12]]": "Poloshirt FM: 5가지 하드웨어 모드와 558개 빈티지 프리셋의 32보이스 FM.",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes와 Room 200A Wurlitzer 타인 사운드.",
+    "[[IMG_14]]": "Break Music: 휴식 음악과 스팅어를 위한 듀얼 덱 플레이어.",
+    "[[IMG_15]]": "Snapshots Rail: 원탭으로 뮤트/솔로 믹스와 라우팅을 즉시 리콜.",
+    "[[IMG_16]]": "Tablet Stage HUD: Stage Wi-Fi로 전체 세트를 한눈에 확인.",
+    "[[IMG_17]]": "Touch Mixer: 휴대폰이나 태블릿에서 페이더, 뮤트, 스냅샷 제어.",
+    "[[IMG_18]]": "Resource Inspector: 로드된 모든 플러그인, 창 상태 및 CPU 점유율."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "chunk": "26-settings.html",
+  "id": "settings",
+  "lang": "ms",
+  "source_sha256": "76de8132a16d98bb1a5b6d7ef47bc981512368124ff6054398971c071289ca3f",
+  "model": "GLM-5.3-Flash (ZCode in-session, id->ms port)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

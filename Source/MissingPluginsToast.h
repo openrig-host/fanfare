@@ -1,5 +1,6 @@
 #pragma once
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
@@ -130,7 +131,7 @@ public:
             g.setColour(t.accent);
             g.drawRoundedRectangle(diagnoseButtonArea, 3.0f, 1.0f);
             g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.06f));
-            g.drawText("RIG DOCTOR...", diagnoseButtonArea, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:1f507946", "RIG DOCTOR..."), diagnoseButtonArea, juce::Justification::centred, false);
         } else {
             diagnoseButtonArea = {};
         }
@@ -144,14 +145,14 @@ public:
 
         g.setColour(t.text);
         g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.06f));
-        g.drawText("DISMISS", dismissButtonArea, juce::Justification::centred, false);
+        g.drawText(TR_ID("drawtext:be0559cc", "DISMISS"), dismissButtonArea, juce::Justification::centred, false);
 
         int remainingSecs = (int)std::ceil((autoDismissMs - elapsedMs) / 1000.0f);
         if (remainingSecs > 0) {
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, false));
             const float rightTrim = onDiagnose ? 215.0f : 95.0f;
-            g.drawText("Auto-closing in " + juce::String(remainingSecs) + "s",
+            g.drawText(TR_ID("drawtext:b7aa46a8", "Auto-closing in ") + juce::String(remainingSecs) + "s",
                        footerArea.withTrimmedRight(rightTrim), juce::Justification::centredLeft, true);
         }
     }

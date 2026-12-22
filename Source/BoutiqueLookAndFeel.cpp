@@ -2,6 +2,7 @@
 #include "AssetLoader.h"
 #include "EmbeddedFonts.h"
 #include "EmbeddedMonoFonts.h"
+#include "I18n.h"
 
 namespace {
 
@@ -46,6 +47,11 @@ juce::Typeface::Ptr BoutiqueLookAndFeel::getUiBoldTypeface() {
 
 juce::Font BoutiqueLookAndFeel::condensedFont(float height, float kerning) {
   const float scaledH = height * ThemeManager::getInstance().getFontScale();
+  if (Fanfare::I18n::getInstance().isCjkActive()) {
+    const auto cjk = Fanfare::I18n::getInstance().getPreferredCjkFontName();
+    if (cjk.isNotEmpty())
+      return juce::Font(juce::FontOptions(cjk, scaledH * 0.92f, juce::Font::bold));
+  }
   // Studio drops the engraved condensed caps: labels use the UI sans
   // (slightly smaller, since Source Sans is wider than Barlow Condensed).
   if (ThemeManager::isStudio()) {
@@ -63,6 +69,11 @@ juce::Font BoutiqueLookAndFeel::uiFont(float height, bool bold) {
   const float scaledH = height * ThemeManager::getInstance().getFontScale();
   const bool forceMediumOnBright = !ThemeManager::getInstance().active().dark && height <= 14.5f;
   const bool useBoldFace = bold || forceMediumOnBright;
+  if (Fanfare::I18n::getInstance().isCjkActive()) {
+    const auto cjk = Fanfare::I18n::getInstance().getPreferredCjkFontName();
+    if (cjk.isNotEmpty())
+      return juce::Font(juce::FontOptions(cjk, scaledH * 0.92f, useBoldFace ? juce::Font::bold : juce::Font::plain));
+  }
   if (auto tf = useBoldFace ? getUiBoldTypeface() : getUiRegularTypeface()) {
     return juce::Font(juce::FontOptions(tf).withHeight(scaledH));
   }
@@ -408,16 +419,16 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
 
   auto radius = juce::jmin(bounds.getWidth(), bounds.getHeight()) * 0.5f;
   auto center = bounds.getCentre();
-  float knobRadius = juce::jmax(6.0f, radius * 0.78f);
+  float knobRadius = juce::jmax(6.0f, radius * 0.68f);
 
-  // Value arc track around rim
+  // Value arc track around rim (with soft glow + rounded caps)
   float arcRadius = knobRadius + 3.0f;
   if (arcRadius < radius) {
     juce::Path bgArc;
     bgArc.addCentredArc(center.x, center.y, arcRadius, arcRadius, 0.0f,
                         rotaryStartAngle, rotaryEndAngle, true);
     g.setColour(t.sunken);
-    g.strokePath(bgArc, juce::PathStrokeType(2.2f));
+    g.strokePath(bgArc, juce::PathStrokeType(2.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     if (sliderPos > 0.005f) {
       juce::Path valArc;
@@ -427,50 +438,84 @@ void BoutiqueLookAndFeel::drawRotarySlider(juce::Graphics &g, int x, int y,
       auto cid = slider.getComponentID();
       if (cid.containsIgnoreCase("foh")) arcCol = t.foh;
       else if (cid.containsIgnoreCase("iem")) arcCol = t.iem;
+      g.setColour(arcCol.withAlpha(0.24f));
+      g.strokePath(valArc, juce::PathStrokeType(5.2f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
       g.setColour(arcCol);
-      g.strokePath(valArc, juce::PathStrokeType(2.2f));
+      g.strokePath(valArc, juce::PathStrokeType(2.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
   }
 
-  // Drop shadow
-  if (t.isStudio()) {
-    // Flat knob: solid face, 1px rim, accent pointer
-    g.setColour(t.raised);
-    g.fillEllipse(center.x - knobRadius, center.y - knobRadius,
-                  knobRadius * 2.0f, knobRadius * 2.0f);
-    g.setColour(t.borderStrong);
-    g.drawEllipse(center.x - knobRadius, center.y - knobRadius,
-                  knobRadius * 2.0f, knobRadius * 2.0f, 1.0f);
-    juce::Path sp;
-    sp.addRoundedRectangle(-1.1f, -knobRadius + 2.5f, 2.2f, knobRadius * 0.62f, 1.0f);
-    sp.applyTransform(juce::AffineTransform::rotation(angle).translated(center.x, center.y));
-    g.setColour(t.text);
-    g.fillPath(sp);
-    return;
+  // Outer calibrated scale ticks (11 marks along rotary sweep, outside the arc)
+  if (arcRadius + 4.5f <= radius) {
+    constexpr int kScaleTicks = 11;
+    for (int i = 0; i < kScaleTicks; ++i) {
+      const float frac = (float)i / (float)(kScaleTicks - 1);
+      const float a = rotaryStartAngle + frac * (rotaryEndAngle - rotaryStartAngle)
+                    - juce::MathConstants<float>::halfPi;
+      const bool major = (i == 0 || i == kScaleTicks / 2 || i == kScaleTicks - 1);
+      const float r0 = arcRadius + 1.4f;
+      const float r1 = r0 + (major ? 4.2f : 2.6f);
+      const float ca = std::cos(a), sa = std::sin(a);
+      g.setColour(major ? t.textDim.withAlpha(0.80f) : t.textFaint.withAlpha(0.50f));
+      g.drawLine(center.x + ca * r0, center.y + sa * r0,
+                 center.x + ca * r1, center.y + sa * r1, major ? 1.25f : 0.9f);
+    }
   }
-  g.setColour(juce::Colours::black.withAlpha(0.42f));
-  g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.5f,
+
+  // Soft elevation shadow
+  g.setColour(juce::Colours::black.withAlpha(t.dark ? 0.44f : 0.20f));
+  g.fillEllipse(center.x - knobRadius, center.y - knobRadius + 1.8f,
                 knobRadius * 2.0f, knobRadius * 2.0f);
 
-  // Machined aluminum/charcoal cap
-  juce::ColourGradient knobGrad(t.faceTop.brighter(0.08f), center.x, center.y - knobRadius,
-                                t.faceBot.darker(0.15f), center.x, center.y + knobRadius, false);
+  // Machined radial knurled rim ticks (when knob is large enough)
+  if (knobRadius >= 14.0f) {
+    constexpr int kTicks = 24;
+    const float rOuter = knobRadius + 0.5f;
+    const float rInner = knobRadius - 2.4f;
+    g.setColour(t.borderStrong.withAlpha(t.dark ? 0.65f : 0.40f));
+    for (int i = 0; i < kTicks; ++i) {
+      const float a = (float)i * (juce::MathConstants<float>::twoPi / (float)kTicks);
+      const float ca = std::cos(a), sa = std::sin(a);
+      g.drawLine(center.x + ca * rInner, center.y + sa * rInner,
+                 center.x + ca * rOuter, center.y + sa * rOuter, 0.9f);
+    }
+  }
+
+  // Machined metallic / studio cap with subtle top bevel
+  juce::ColourGradient knobGrad(
+      t.isStudio() ? t.raised.brighter(0.10f) : t.faceTop.brighter(0.12f),
+      center.x - knobRadius * 0.25f, center.y - knobRadius,
+      t.isStudio() ? t.panelAlt.darker(0.12f) : t.faceBot.darker(0.18f),
+      center.x + knobRadius * 0.25f, center.y + knobRadius, false);
   g.setGradientFill(knobGrad);
   g.fillEllipse(center.x - knobRadius, center.y - knobRadius,
                 knobRadius * 2.0f, knobRadius * 2.0f);
 
-  // Knurled rim border
+  // Outer rim + chamfered inner ring
   g.setColour(t.borderStrong);
   g.drawEllipse(center.x - knobRadius, center.y - knobRadius,
                 knobRadius * 2.0f, knobRadius * 2.0f, 1.0f);
+  if (knobRadius >= 12.0f) {
+    const float innerR = knobRadius * 0.78f;
+    g.setColour(t.bevelHi.withAlpha(t.dark ? 0.16f : 0.55f));
+    g.drawEllipse(center.x - innerR, center.y - innerR,
+                  innerR * 2.0f, innerR * 2.0f, 0.9f);
+  }
 
-  // Crisp pointer notch
+  // Crisp glowing indicator notch
   juce::Path p;
-  float pointerLength = knobRadius * 0.72f;
-  p.addRoundedRectangle(-1.2f, -knobRadius + 2.0f, 2.4f, pointerLength, 1.0f);
+  float pointerLength = knobRadius * 0.56f;
+  p.addRoundedRectangle(-1.25f, -knobRadius + 2.5f, 2.5f, pointerLength, 1.1f);
   p.applyTransform(juce::AffineTransform::rotation(angle).translated(center.x, center.y));
-  g.setColour(t.accent);
+  g.setColour(t.isStudio() ? t.text : t.accent);
   g.fillPath(p);
+
+  // Subtle metallic center pivot cap (matches hardware mockup)
+  if (knobRadius >= 12.0f) {
+    const float dotR = juce::jlimit(2.0f, 3.4f, knobRadius * 0.13f);
+    g.setColour(t.foh.withAlpha(0.92f));
+    g.fillEllipse(center.x - dotR, center.y - dotR, dotR * 2.0f, dotR * 2.0f);
+  }
 }
 
 // ============================================================================
@@ -1151,14 +1196,34 @@ void BoutiqueLookAndFeel::drawLinearSliderThumb(juce::Graphics &g, int x, int y,
                                    thumbW, thumbH);
 
   if (t.isStudio()) {
-    // Flat fader cap: light face, bus-coloured centre line
-    auto cap = thumbRect.withSizeKeepingCentre(thumbRect.getWidth(), juce::jmin(thumbH, 20.0f));
-    g.setColour(t.knobThumb);
-    g.fillRoundedRectangle(cap, 3.0f);
-    g.setColour(t.background);
-    g.drawRoundedRectangle(cap, 3.0f, 1.0f);
+    // Sculpted anodized studio fader cap with drop shadow, bevel, and glowing bus stripe
+    auto cap = thumbRect.withSizeKeepingCentre(thumbRect.getWidth(), juce::jmin(thumbH, 22.0f));
+    g.setColour(juce::Colours::black.withAlpha(0.45f));
+    g.fillRoundedRectangle(cap.translated(0.0f, 1.8f), 3.5f);
+
+    const auto capTop = t.dark ? t.raised.brighter(0.18f) : t.faceTop;
+    const auto capMid = t.dark ? t.panelAlt.darker(0.18f) : t.faceBot.darker(0.08f);
+    const auto capBot = t.dark ? t.raised.brighter(0.08f) : t.faceTop.darker(0.06f);
+    juce::ColourGradient capGrad(capTop, cap.getX(), cap.getY(),
+                                 capBot, cap.getX(), cap.getBottom(), false);
+    capGrad.addColour(0.45, capMid);
+    capGrad.addColour(0.55, capMid);
+    g.setGradientFill(capGrad);
+    g.fillRoundedRectangle(cap, 3.5f);
+
+    // Subtle top specular bevel
+    g.setColour(juce::Colours::white.withAlpha(t.dark ? 0.20f : 0.65f));
+    g.drawHorizontalLine((int)cap.getY() + 1, cap.getX() + 3.0f, cap.getRight() - 3.0f);
+
+    // Glowing bus-coloured LED centerline
+    juce::Rectangle<float> stripe(cap.getX() + 4.0f, cap.getCentreY() - 1.0f, cap.getWidth() - 8.0f, 2.0f);
+    g.setColour(lineCol.withAlpha(0.32f));
+    g.fillRoundedRectangle(stripe.expanded(1.0f, 1.5f), 2.0f);
     g.setColour(lineCol);
-    g.fillRect(cap.getX() + 3.0f, cap.getCentreY() - 1.0f, cap.getWidth() - 6.0f, 2.0f);
+    g.fillRoundedRectangle(stripe, 1.0f);
+
+    g.setColour(t.borderStrong);
+    g.drawRoundedRectangle(cap, 3.5f, 1.0f);
     return;
   }
 
@@ -1211,22 +1276,30 @@ void BoutiqueLookAndFeel::drawLinearSliderBackground(juce::Graphics &g, int x, i
 
   if (slider.isVertical()) {
     if (t.isStudio()) {
-      // Thin flat track, sparse hairline ticks, solid bus-coloured fill
-      const float trackW = 4.0f;
+      // Recessed studio slot, paired hairline ticks, glowing bus-coloured fill
+      const float trackW = 5.0f;
       const float endY = (float)(y + height);
       const float cx = (float)x + width * 0.5f;
-      g.setColour(t.hairline);
-      for (int i = 0; i <= 10; i += 2) {
-        float yPos = endY - ((float)i / 10.0f) * (float)height;
-        g.drawLine(cx - trackW - 6.0f, yPos, cx - trackW - 1.0f, yPos, 1.0f);
+      for (int i = 0; i <= 10; ++i) {
+        const float yPos = endY - ((float)i / 10.0f) * (float)height;
+        const bool major = (i % 2 == 0);
+        const float span = major ? 7.0f : 4.0f;
+        g.setColour(major ? t.hairlineStrong.withAlpha(0.55f) : t.hairline.withAlpha(0.35f));
+        g.drawLine(cx - trackW * 0.5f - span - 1.0f, yPos, cx - trackW * 0.5f - 1.5f, yPos, 1.0f);
+        g.drawLine(cx + trackW * 0.5f + 1.5f, yPos, cx + trackW * 0.5f + span + 1.0f, yPos, 1.0f);
       }
       juce::Rectangle<float> track(cx - trackW * 0.5f, (float)y, trackW, (float)height);
       g.setColour(t.sunken);
-      g.fillRoundedRectangle(track, 2.0f);
+      g.fillRoundedRectangle(track, 2.5f);
+      g.setColour(t.border.withAlpha(0.55f));
+      g.drawRoundedRectangle(track, 2.5f, 0.8f);
       float fillTop = juce::jlimit((float)y, endY, sliderPos);
       if (endY - fillTop > 1.0f) {
-        g.setColour(busCol.withAlpha(0.75f));
-        g.fillRoundedRectangle(track.withTop(fillTop), 2.0f);
+        auto fill = track.withTop(fillTop);
+        g.setColour(busCol.withAlpha(0.22f));
+        g.fillRoundedRectangle(fill.expanded(1.5f, 0.0f), 3.0f);
+        g.setColour(busCol.withAlpha(0.85f));
+        g.fillRoundedRectangle(fill, 2.5f);
       }
       return;
     }

@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. Penugasan CC &amp; Drawbar Terbalik B3</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Klik tombol <code>CC</code> pada strip mana pun (atau tekan lama kontrol FOH/IEM/Mute-nya) untuk membuka <strong><code>CC Assignment Manager</code></strong>. Secara default, Fanfare memang sengaja menyaring CC MIDI yang belum dipetakan (kecuali <strong>CC 1 Mod Wheel</strong> dan <strong>CC 64 Sustain</strong>) supaya sentuhan tak sengaja pada knob kontroler tidak melunturkan tuning synth Anda di tengah solo. Hanya CC 1, CC 64, dan CC yang Anda petakan atau bolehkan lolos yang diizinkan masuk.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Fitur</th>
+													<th>Cara Kerjanya</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Controller Profile (<code>Profile</code> / <code>Edit...</code> atau <code>Rig &rarr; Controller profile...</code>)</strong></td>
+													<td>Tentukan CC knob, slider, dan tombol keyboard fisik Anda <em>sekali saja</em> (disimpan global di <code>%APPDATA%\Fanfare\controller_profile.json</code>, sudah terisi awal dengan nilai default Yamaha CK88). Klik <code>Edit...</code> untuk menyesuaikan peta hardware Anda, atau klik <code>Profile</code> di dalam jendela CC strip mana pun untuk mendorong semua CC passthrough standar kontroler Anda dalam satu klik.</td>
+												</tr>
+												<tr>
+													<td><strong>CC Fader &amp; Mute Strip</strong></td>
+													<td>Ikat slider atau tombol hardware langsung ke <code>FOH CC</code>, <code>IEM CC</code>, atau sakelar <code>Mute</code> strip ini, plus timpa <code>MIDI Ch</code> milik strip (<code>Global</code>, <code>Omni</code>, <code>None (Routed Only)</code>, atau <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>Bar <code>&gt; CC</code> pada Jendela VST &amp; <code>Pass All CC</code></strong></td>
+													<td>Setiap jendela plugin VST3/AU yang di-host memiliki bar <code>&gt; CC</code> ramping yang bisa dilipat di bagian atas (awalnya terlipat hingga 16 px). Bentangkan untuk mengaktifkan <strong><code>Pass All CC</code></strong> agar plugin sementara menerima semua CC masuk (0&ndash;127) untuk MIDI Learn internalnya sendiri, atau klik <strong><code>CC Map</code></strong> untuk langsung melompat ke dialog CC Assignment strip ini. <code>Pass All CC</code> otomatis mati kembali dan memulihkan filter CC Anda saat Anda menutup jendela plugin.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong>Learn <code>QUICK</code></strong></td>
+													<td>Cara tercepat memetakan apa saja sambil jalan: klik <code>QUICK</code>, goyangkan satu knob di dalam jendela plugin VST Anda, lalu goyangkan satu fader di keyboard MIDI Anda (urutannya bebas). Fanfare mengikat keduanya secara otomatis.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Balik Arah)</strong></td>
+													<td>Membalik polaritas CC sehingga menarik slider fisik <em>ke bawah ke arah Anda</em> justru menaikkan parameter dari <code>Min</code> ke <code>Max</code>, dan mendorongnya <em>ke atas menjauh dari Anda</em> menurunkannya.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Mode Toggle Kunci)</strong></td>
+													<td>Mengubah footswitch momentary atau drum pad menjadi sakelar kunci: tekan sekali untuk membalik parameter ke <code>Max</code>, tekan lagi untuk membaliknya kembali ke <code>Min</code>.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Membiarkan sebuah CC lolos langsung ke dalam plugin (dan opsional memetakan ulang nomornya). Klik <code>Profile</code> untuk menerapkan semua CC passthrough yang terdaftar di Controller Profile global Anda (seperti Mod Wheel, Expression, Sustain, Sostenuto, dan Soft Pedal) dalam satu klik.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Menugaskan satu tombol CC untuk bergantian menentukan plugin mana (dari dua plugin yang termuat di strip) yang menerima nada MIDI, sambil menjaga keduanya tetap hangat sehingga nada yang ditahan meluruh secara alami tanpa terpotong.</td>
+												</tr>
+												<tr>
+													<td><strong>MIDI Input Per Strip &amp; <code>Accept sustain (CC64) from any keyboard</code></strong></td>
+													<td>Buka laci <strong>Channel Setup</strong> milik strip (<code>...</code> &rarr; <code>Channel Setup</code>) untuk memilih apakah strip mendengarkan <code>All MIDI Inputs</code> atau hanya keyboard tertentu. Secara default, sustain (CC 64) mengikuti keyboard yang ditugaskan ke strip, sehingga pedal piano di papan bawah tidak akan mengotori lead synth di papan atas. Centang <strong><code>Accept sustain (CC64) from any keyboard</code></strong> pada strip pad atau strings papan atas jika Anda hanya mencolok satu pedal sustain ke papan bawah tetapi ingin pedal itu juga menahan nada di papan atas (nada tetap terisolasi ketat per keyboard). Kapan pun beberapa pedal sustain memasuki strip yang sama, Fanfare menggabungkannya dengan OR sehingga mengangkat satu pedal tidak pernah menjatuhkan akor yang ditahan oleh pedal lain.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Pemakaian Nyata di Panggung</span><br />
+										<strong>Mengeluarkan Semua Drawbar (Benar-Benar Harfiah):</strong> Kenapa tombol <strong><code>INV</code> (Balik Arah)</strong> ada? Karena drawbar Hammond B3.<br /><br />
+										Pada kontroler MIDI standar, mendorong slider <em>menjauh</em> dari Anda mengirim <code>127</code> (maksimum), dan menariknya <em>mendekat</em> ke Anda mengirim <code>0</code> (minimum). Di organ Hammond sungguhan, drawbar bekerja persis sebaliknya: mendorongnya masuk (menjauh dari Anda) berarti <code>0</code> (bisu), dan <strong>menariknya keluar ke arah Anda</strong> membuat organ mengaum di <code>8</code> (volume penuh). Dari situlah asal ungkapan <em>"pulling out all the stops."</em><br /><br />
+										Jika Anda memetakan 9 slider MIDI Anda ke plugin B3 tanpa <code>INV</code>, memori otot Anda akan terbalik total sepanjang malam: Anda menarik slider mendekat untuk chorus gospel yang besar, dan organ menghilang entah ke mana. Klik <strong><code>INV</code></strong> pada 9 pemetaan drawbar Anda, dan menarik slider fisik Anda ke bawah ke arah Anda akan menarik drawbar virtual keluar, persis seperti yang diinginkan Laurens Hammond pada 1935.<br /><br />
+										<strong>Contoh Tambahan (Footswitch Kecepatan Leslie):</strong> Punya footswitch momentary atau tombol kontroler yang hanya mengirim <code>127</code> selama kaki Anda benar-benar menahannya? Aktifkan <strong><code>TOG</code></strong> pada pemetaan Leslie Fast/Slow Anda sehingga satu ketukan mengunci rotor di <code>Fast</code>, dan ketukan kedua mengembalikannya ke <code>Slow</code>.
+									</blockquote>
+								</div>

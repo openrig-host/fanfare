@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "SimpleArpeggiator.h"
 #include "OctaveHarmonizer.h"
 #include "ChordMapperComponent.h"
@@ -16,7 +17,7 @@ public:
     explicit VelocityCurveGraph(RackSlot& s) : slot(s) {
         setRepaintsOnMouseActivity(true);
         setMouseCursor(juce::MouseCursor::DraggingHandCursor);
-        setTooltip("Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset.");
+        setTooltip(TR_ID("tooltip:de13e3a5", "Drag the center dot in X and Y to shape velocity response. Drag left/right edges for Min/Max velocity. Double-click to reset."));
     }
 
     void paint(juce::Graphics& g) override {
@@ -189,7 +190,7 @@ public:
         };
 
         // TRANSPOSE strip (full width, above ARP/OCTAVER columns)
-        styleEngraved(transposeHeader, "TRANSPOSE", 13.5f);
+        styleEngraved(transposeHeader, TR("TRANSPOSE"), 13.5f);
         transposeHeader.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(transposeHeader);
 
@@ -232,19 +233,19 @@ public:
         addAndMakeVisible(transposeDownBtn);
         addAndMakeVisible(transposeUpBtn);
 
-        arpHeader.setText("ARPEGGIATOR", juce::dontSendNotification);
+        arpHeader.setText(TR_ID("mfx:arp", "ARPEGGIATOR"), juce::dontSendNotification);
         arpHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         arpHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(arpHeader);
 
         arpEnableBtn.setClickingTogglesState(true);
         arpEnableBtn.setToggleState(arpeggiator.enabled.load(), juce::dontSendNotification);
-        arpEnableBtn.setButtonText(arpEnableBtn.getToggleState() ? "ON" : "OFF");
+        arpEnableBtn.setButtonText(arpEnableBtn.getToggleState() ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(arpEnableBtn, arpEnableBtn.getToggleState() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         arpEnableBtn.onClick = [this] {
             bool on = arpEnableBtn.getToggleState();
             arpeggiator.enabled.store(on);
-            arpEnableBtn.setButtonText(on ? "ON" : "OFF");
+            arpEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
             Fanfare::setButtonRole(arpEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             arpEnableBtn.repaint();
         };
@@ -253,11 +254,11 @@ public:
         setupOctControls();
 
         // Harmony routing target (links generated voices to another strip)
-        styleEngraved(harmonyTargetLabel, "ROUTE HARMONY TO", 12.5f);
+        styleEngraved(harmonyTargetLabel, TR("ROUTE HARMONY TO"), 12.5f);
         harmonyTargetLabel.setJustificationType(juce::Justification::centredLeft);
         addAndMakeVisible(harmonyTargetLabel);
 
-        harmonyTargetCombo.addItem("None (Local)", 1); // id 1 == target -1
+        harmonyTargetCombo.addItem(TR_ID("menu:da059b07", "None (Local)"), 1); // id 1 == target -1
         for (int s = 0; s < slotNames.size(); ++s) {
             if (s == ownSlotIndex)
                 continue; // never route a slot to itself
@@ -274,7 +275,7 @@ public:
         };
         addAndMakeVisible(harmonyTargetCombo);
 
-        closeBtn.setButtonText("CLOSE");
+        closeBtn.setButtonText(TR("Close"));
         Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
         closeBtn.onClick = [this] { if (closeCallback) closeCallback(); };
         addAndMakeVisible(closeBtn);
@@ -329,28 +330,28 @@ private:
         addAndMakeVisible(arpBpmDownBtn);
         addAndMakeVisible(arpBpmUpBtn);
 
-        styleLabel(arpOctUpLabel, "OCT UP"); addAndMakeVisible(arpOctUpLabel);
+        styleLabel(arpOctUpLabel, TR_ID("label:7249a042", "OCT UP")); addAndMakeVisible(arpOctUpLabel);
         arpOctUpSlider.setRange(0, 4, 1);
         arpOctUpSlider.setValue(arpeggiator.octavesUp.load(), juce::dontSendNotification);
         arpOctUpSlider.onValueChange = [this] { arpeggiator.octavesUp.store((int)arpOctUpSlider.getValue()); };
         addAndMakeVisible(arpOctUpSlider);
 
-        styleLabel(arpOctDownLabel, "OCT DN"); addAndMakeVisible(arpOctDownLabel);
+        styleLabel(arpOctDownLabel, TR("OCT DN")); addAndMakeVisible(arpOctDownLabel);
         arpOctDownSlider.setRange(0, 4, 1);
         arpOctDownSlider.setValue(arpeggiator.octavesDown.load(), juce::dontSendNotification);
         arpOctDownSlider.onValueChange = [this] { arpeggiator.octavesDown.store((int)arpOctDownSlider.getValue()); };
         addAndMakeVisible(arpOctDownSlider);
 
-        styleLabel(arpGateLabel, "GATE"); addAndMakeVisible(arpGateLabel);
+        styleLabel(arpGateLabel, TR_ID("label:341497bf", "GATE")); addAndMakeVisible(arpGateLabel);
         arpGateSlider.setRange(0.01, 1.0, 0.01);
         arpGateSlider.setValue(arpeggiator.gate.load(), juce::dontSendNotification);
         arpGateSlider.onValueChange = [this] { arpeggiator.gate.store((float)arpGateSlider.getValue()); };
         addAndMakeVisible(arpGateSlider);
 
-        styleLabel(arpPatternLabel, "PATTERN"); addAndMakeVisible(arpPatternLabel);
+        styleLabel(arpPatternLabel, TR_ID("label:3c22500a", "PATTERN")); addAndMakeVisible(arpPatternLabel);
         const char* names[] = {"UP", "DOWN", "U/D", "RND"};
         for (int i = 0; i < 4; ++i) {
-            auto* btn = new juce::TextButton(names[i]);
+            auto* btn = new juce::TextButton(TR(names[i]));
             btn->setClickingTogglesState(true); btn->setRadioGroupId(1);
             bool active = (i == arpeggiator.patternIdx.load());
             btn->setToggleState(active, juce::dontSendNotification);
@@ -374,27 +375,27 @@ private:
             lbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        octHeader.setText("HARMONIZER & CHORD MAPPER", juce::dontSendNotification);
+        octHeader.setText(TR_ID("label:bb1e0d90", "HARMONIZER & CHORD MAPPER"), juce::dontSendNotification);
         octHeader.setFont(juce::FontOptions("Barlow Condensed", 14.0f, juce::Font::bold));
         octHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(octHeader);
 
         octEnableBtn.setClickingTogglesState(true);
         octEnableBtn.setToggleState(harmonizer.enabled.load(), juce::dontSendNotification);
-        octEnableBtn.setButtonText(octEnableBtn.getToggleState() ? "ON" : "OFF");
+        octEnableBtn.setButtonText(octEnableBtn.getToggleState() ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(octEnableBtn, octEnableBtn.getToggleState() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         octEnableBtn.onClick = [this] {
             bool on = octEnableBtn.getToggleState();
             harmonizer.enabled.store(on);
             harmonizer.needsFlush.store(true);
-            octEnableBtn.setButtonText(on ? "ON" : "OFF");
+            octEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
             Fanfare::setButtonRole(octEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             octEnableBtn.repaint();
         };
         addAndMakeVisible(octEnableBtn);
 
         // 3 clear mode tabs
-        const char* modeLabels[3] = { "OCTAVER", "SCALE HARMONY", "CHORD TRIGGER" };
+        juce::String modeLabels[3] = { TR("Octaver"), TR("Scale harmony"), TR("Chord trigger") };
         const char* modeTips[3] = {
             "Layer octave notes above or below what you play.",
             "Automatically add 1 or 2 harmony notes in your song's key.",
@@ -418,13 +419,13 @@ private:
         }
 
         // Quick Presets dropdown
-        harmPresetCombo.addItem("Quick Presets...", 1);
-        harmPresetCombo.addItem("Africa Part 1 (Parallel 4ths)", 2);
-        harmPresetCombo.addItem("Africa Part 2 (Exact Legacy Map)", 3);
-        harmPresetCombo.addItem("Africa: Play in C Split", 7);
-        harmPresetCombo.addItem("Octave + 5th Power Stack", 4);
-        harmPresetCombo.addItem("C Major Triads (1-Finger C3-C4)", 5);
-        harmPresetCombo.addItem("A Minor 7ths (1-Finger C3-C4)", 6);
+        harmPresetCombo.addItem(TR_ID("menu:bdf9e3bd", "Quick Presets..."), 1);
+        harmPresetCombo.addItem(TR_ID("menu:db3efa8a", "Africa Part 1 (Parallel 4ths)"), 2);
+        harmPresetCombo.addItem(TR_ID("menu:39464517", "Africa Part 2 (Exact Legacy Map)"), 3);
+        harmPresetCombo.addItem(TR_ID("menu:91c00a03", "Africa: Play in C Split"), 7);
+        harmPresetCombo.addItem(TR_ID("menu:d0561788", "Octave + 5th Power Stack"), 4);
+        harmPresetCombo.addItem(TR_ID("menu:e845136c", "C Major Triads (1-Finger C3-C4)"), 5);
+        harmPresetCombo.addItem(TR_ID("menu:b2b1cf3c", "A Minor 7ths (1-Finger C3-C4)"), 6);
         harmPresetCombo.setSelectedId(1, juce::dontSendNotification);
         harmPresetCombo.onChange = [this] {
             const int id = harmPresetCombo.getSelectedId();
@@ -463,13 +464,13 @@ private:
         addAndMakeVisible(harmPresetCombo);
 
         // --- Mode 0: Octaver controls ---
-        styleLabel(octUpLabel, "OCTAVES UP"); addAndMakeVisible(octUpLabel);
+        styleLabel(octUpLabel, TR("OCTAVES UP")); addAndMakeVisible(octUpLabel);
         octUpSlider.setRange(0, 3, 1);
         octUpSlider.setValue(harmonizer.octavesUp.load(), juce::dontSendNotification);
         octUpSlider.onValueChange = [this] { harmonizer.octavesUp.store((int)octUpSlider.getValue()); harmonizer.needsFlush.store(true); };
         addAndMakeVisible(octUpSlider);
 
-        styleLabel(octDownLabel, "OCTAVES DOWN"); addAndMakeVisible(octDownLabel);
+        styleLabel(octDownLabel, TR("OCTAVES DOWN")); addAndMakeVisible(octDownLabel);
         octDownSlider.setRange(0, 3, 1);
         octDownSlider.setValue(harmonizer.octavesDown.load(), juce::dontSendNotification);
         octDownSlider.onValueChange = [this] { harmonizer.octavesDown.store((int)octDownSlider.getValue()); harmonizer.needsFlush.store(true); };
@@ -497,20 +498,20 @@ private:
 
         auto populateVoiceCombo = [](juce::ComboBox& cb) {
             cb.addItem("Off", 1);
-            cb.addItem("3rd below (in key)", 2);
-            cb.addItem("4th below (in key)", 3);
-            cb.addItem("5th below (in key)", 4);
-            cb.addItem("6th below (in key)", 5);
-            cb.addItem("3rd above (in key)", 6);
-            cb.addItem("4th above (in key)", 7);
-            cb.addItem("5th above (in key)", 8);
-            cb.addItem("6th above (in key)", 9);
-            cb.addItem("Fixed -5 st (4th below)", 10);
-            cb.addItem("Fixed -7 st (5th below)", 11);
-            cb.addItem("Fixed -12 st (Octave down)", 12);
-            cb.addItem("Fixed +5 st (4th above)", 13);
-            cb.addItem("Fixed +7 st (5th above)", 14);
-            cb.addItem("Fixed +12 st (Octave up)", 15);
+            cb.addItem(TR_ID("menu:f353dbf5", "3rd below (in key)"), 2);
+            cb.addItem(TR_ID("menu:1d2fae60", "4th below (in key)"), 3);
+            cb.addItem(TR_ID("menu:b64f22b8", "5th below (in key)"), 4);
+            cb.addItem(TR_ID("menu:523a72f9", "6th below (in key)"), 5);
+            cb.addItem(TR_ID("menu:ec798b16", "3rd above (in key)"), 6);
+            cb.addItem(TR_ID("menu:81b24a4d", "4th above (in key)"), 7);
+            cb.addItem(TR_ID("menu:a3ee923d", "5th above (in key)"), 8);
+            cb.addItem(TR_ID("menu:07b4afcb", "6th above (in key)"), 9);
+            cb.addItem(TR_ID("menu:374fcfc0", "Fixed -5 st (4th below)"), 10);
+            cb.addItem(TR_ID("menu:3794202a", "Fixed -7 st (5th below)"), 11);
+            cb.addItem(TR_ID("menu:6542d825", "Fixed -12 st (Octave down)"), 12);
+            cb.addItem(TR_ID("menu:07d362ba", "Fixed +5 st (4th above)"), 13);
+            cb.addItem(TR_ID("menu:dcb9a86c", "Fixed +7 st (5th above)"), 14);
+            cb.addItem(TR_ID("menu:374b371e", "Fixed +12 st (Octave up)"), 15);
         };
         styleLabel(voice1Label, "VOICE 1"); addAndMakeVisible(voice1Label);
         populateVoiceCombo(voice1Combo);
@@ -530,9 +531,9 @@ private:
         };
         addAndMakeVisible(voice2Combo);
 
-        muteOrigBtn.setButtonText("MUTE ORIGINAL");
+        muteOrigBtn.setButtonText(TR_ID("button:928c9a23", "MUTE ORIGINAL"));
         muteOrigBtn.setClickingTogglesState(true);
-        muteOrigBtn.setTooltip("Play only the generated harmony note(s), muting the note you press.");
+        muteOrigBtn.setTooltip(TR_ID("tooltip:c9fe3fc1", "Play only the generated harmony note(s), muting the note you press."));
         muteOrigBtn.onClick = [this] {
             bool m = muteOrigBtn.getToggleState();
             harmonizer.muteOriginal.store(m);
@@ -543,8 +544,8 @@ private:
         };
         addAndMakeVisible(muteOrigBtn);
 
-        copyToChordBtn.setButtonText("CUSTOMIZE PER KEY...");
-        copyToChordBtn.setTooltip("Copies this scale harmony into the Chord Trigger map so you can tweak individual keys.");
+        copyToChordBtn.setButtonText(TR_ID("button:8e1ddf1b", "CUSTOMIZE PER KEY..."));
+        copyToChordBtn.setTooltip(TR_ID("tooltip:aa4d44c6", "Copies this scale harmony into the Chord Trigger map so you can tweak individual keys."));
         Fanfare::setButtonRole(copyToChordBtn, Fanfare::ButtonRole::Standard);
         copyToChordBtn.onClick = [this] {
             harmonizer.copyScaleHarmonyToChordMap(36, 84);
@@ -556,8 +557,8 @@ private:
         addAndMakeVisible(copyToChordBtn);
 
         // --- Mode 2: Chord Trigger controls ---
-        openChordMapperBtn.setButtonText("OPEN CHORD MAPPER...");
-        openChordMapperBtn.setTooltip("Open the visual keyboard to record chords by playing them on your MIDI keyboard.");
+        openChordMapperBtn.setButtonText(TR_ID("button:99b03e26", "OPEN CHORD MAPPER..."));
+        openChordMapperBtn.setTooltip(TR_ID("tooltip:40e57348", "Open the visual keyboard to record chords by playing them on your MIDI keyboard."));
         Fanfare::setButtonRole(openChordMapperBtn, Fanfare::ButtonRole::Primary);
         openChordMapperBtn.onClick = [this] {
             Fanfare::showChordMapperWindow(harmonizer, slotRef.getName(), [this] { syncHarmModeUI(); });
@@ -565,7 +566,7 @@ private:
         addAndMakeVisible(openChordMapperBtn);
 
         quickImportRpcBtn.setButtonText("IMPORT RIPCHORD (.rpc)");
-        quickImportRpcBtn.setTooltip("Import a standard Ripchord (.rpc) chord pack file.");
+        quickImportRpcBtn.setTooltip(TR_ID("tooltip:5f318013", "Import a standard Ripchord (.rpc) chord pack file."));
         Fanfare::setButtonRole(quickImportRpcBtn, Fanfare::ButtonRole::Standard);
         quickImportRpcBtn.onClick = [this] {
             rpcChooser = std::make_unique<juce::FileChooser>(
@@ -595,7 +596,7 @@ private:
 
         syncHarmModeUI();
 
-        velHeader.setText("VELOCITY CURVE & MIDI FILTERS", juce::dontSendNotification);
+        velHeader.setText(TR_ID("label:a1fe423f", "VELOCITY CURVE & MIDI FILTERS"), juce::dontSendNotification);
         velHeader.setFont(juce::FontOptions("Barlow Condensed", 12.5f, juce::Font::bold));
         velHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         addAndMakeVisible(velHeader);
@@ -615,15 +616,15 @@ private:
             };
             addAndMakeVisible(b);
         };
-        setupFilterBtn(fltSustainBtn, "SUSTAIN", slotRef.getAllowSustain(),
+        setupFilterBtn(fltSustainBtn, TR("Sustain"), slotRef.getAllowSustain(),
                        [this](bool v) { slotRef.setAllowSustain(v); });
-        setupFilterBtn(fltModBtn, "MOD WHEEL", slotRef.getAllowModWheel(),
+        setupFilterBtn(fltModBtn, TR("Mod wheel"), slotRef.getAllowModWheel(),
                        [this](bool v) { slotRef.setAllowModWheel(v); });
-        setupFilterBtn(fltBendBtn, "PITCH BEND", slotRef.getAllowPitchBend(),
+        setupFilterBtn(fltBendBtn, TR("Pitch bend"), slotRef.getAllowPitchBend(),
                        [this](bool v) { slotRef.setAllowPitchBend(v); });
-        setupFilterBtn(fltAtBtn, "AFTERTOUCH", slotRef.getAllowAftertouch(),
+        setupFilterBtn(fltAtBtn, TR("Aftertouch"), slotRef.getAllowAftertouch(),
                        [this](bool v) { slotRef.setAllowAftertouch(v); });
-        setupFilterBtn(fltPcBtn, "PGM CHG", slotRef.getAllowProgramChange(),
+        setupFilterBtn(fltPcBtn, TR("Pgm chg"), slotRef.getAllowProgramChange(),
                        [this](bool v) { slotRef.setAllowProgramChange(v); });
     }
 
@@ -668,7 +669,7 @@ private:
     void syncHarmModeUI() {
         const bool on = harmonizer.enabled.load();
         octEnableBtn.setToggleState(on, juce::dontSendNotification);
-        octEnableBtn.setButtonText(on ? "ON" : "OFF");
+        octEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(octEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         octEnableBtn.repaint();
 
@@ -719,11 +720,11 @@ private:
         if (m == OctaveHarmonizer::ModeOctaver) {
             const int legacyAfrica = harmonizer.africaMode.load();
             if (legacyAfrica > 0) {
-                octInfo.setText("Legacy Africa Mode " + juce::String(legacyAfrica)
+                octInfo.setText(TR_ID("label:6a94cdf9", "Legacy Africa Mode ") + juce::String(legacyAfrica)
                                 + " active from saved song. Switch to Scale Harmony for editable keys & intervals.",
                                 juce::dontSendNotification);
             } else {
-                octInfo.setText("Layers octave notes above or below what you play.\nReference-counted so notes never stick.",
+                octInfo.setText(TR_ID("label:befa0a75", "Layers octave notes above or below what you play.\nReference-counted so notes never stick."),
                                 juce::dontSendNotification);
             }
         } else if (m == OctaveHarmonizer::ModeScaleHarmony) {
@@ -739,7 +740,7 @@ private:
             if (h1 >= 0) added.add(OctaveHarmonizer::noteName(h1));
             if (h2 >= 0 && h2 != h1) added.add(OctaveHarmonizer::noteName(h2));
             if (added.isEmpty()) {
-                octInfo.setText("Pick Voice 1 or Voice 2 above to add automatic in-key harmony.",
+                octInfo.setText(TR_ID("label:6213084b", "Pick Voice 1 or Voice 2 above to add automatic in-key harmony."),
                                 juce::dontSendNotification);
             } else {
                 octInfo.setText(juce::String(lastN >= 0 ? "Live: " : "Example: ")
@@ -751,7 +752,7 @@ private:
         } else {
             const int cnt = harmonizer.getMappedTriggerCount();
             if (cnt == 0) {
-                octInfo.setText("Press 1 key to play a full chord.\nClick 'Open Chord Mapper' to record chords by playing your keyboard.",
+                octInfo.setText(TR_ID("label:104bdce8", "Press 1 key to play a full chord.\nClick 'Open Chord Mapper' to record chords by playing your keyboard."),
                                 juce::dontSendNotification);
             } else {
                 octInfo.setText(juce::String(cnt) + " trigger key" + (cnt == 1 ? "" : "s")
@@ -777,7 +778,7 @@ public:
             FanfareThumbsData::header_midi_fx_jpg, FanfareThumbsData::header_midi_fx_jpgSize);
         Fanfare::ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), getLocalBounds(),
-            "MIDI EFFECTS // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
+            TR("MIDI EFFECTS") + " // " + slotRef.getName().toUpperCase(), 44, true, kHeaderBanner);
 
         // Divider between Transpose row and Arp/Octaver columns
         g.setColour(ThemeManager::get(Theme::Role::hairline));
@@ -922,7 +923,7 @@ private:
     RackSlot& slotRef;
     std::function<void()> closeCallback;
 
-    juce::TextButton closeBtn{"CLOSE"};
+    juce::TextButton closeBtn{TR("Close")};
     juce::TextButton helpBtn{"Help"};
 
     juce::Label transposeHeader, transposeValue;
@@ -934,12 +935,12 @@ private:
     juce::Label arpBpmEditor;
     juce::ArrowButton arpBpmDownBtn;
     juce::ArrowButton arpBpmUpBtn;
-    juce::TextButton arpEnableBtn{"ON"};
+    juce::TextButton arpEnableBtn{TR("ON")};
     juce::Slider arpOctUpSlider, arpOctDownSlider, arpGateSlider;
     juce::OwnedArray<juce::TextButton> arpPatternBtns;
 
     juce::Label octHeader, octUpLabel, octDownLabel, octInfo;
-    juce::TextButton octEnableBtn{"ON"};
+    juce::TextButton octEnableBtn{TR("ON")};
     juce::OwnedArray<juce::TextButton> harmModeBtns;
     juce::ComboBox harmPresetCombo;
     juce::Slider octUpSlider, octDownSlider;

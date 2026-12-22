@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "AppSettings.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -138,12 +139,12 @@ public:
   CoachMarkOverlay(std::vector<Tip> tipsIn, std::function<void()> onDoneIn)
       : tips(std::move(tipsIn)), onDone(std::move(onDoneIn)) {
     setInterceptsMouseClicks(true, true);
-    nextBtn.setButtonText("Next");
+    nextBtn.setButtonText(TR_ID("button:e7377381", "Next"));
     setButtonRole(nextBtn, ButtonRole::Primary);
     nextBtn.onClick = [this] { advance(); };
     addAndMakeVisible(nextBtn);
 
-    skipBtn.setButtonText("Dismiss");
+    skipBtn.setButtonText(TR_ID("button:6befd153", "Dismiss"));
     setButtonRole(skipBtn, ButtonRole::Subtle);
     skipBtn.onClick = [this] { finish(); };
     addAndMakeVisible(skipBtn);
@@ -208,7 +209,7 @@ public:
     }
     g.setColour(t.accent);
     g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
-    g.drawText("TIP " + juce::String(step + 1) + " OF " +
+    g.drawText(TR_ID("drawtext:76d8f3c3", "TIP ") + juce::String(step + 1) + " / " +
                    juce::String((int)tips.size()),
                inner.removeFromTop(16), juce::Justification::centredLeft);
 
@@ -262,7 +263,7 @@ private:
 
   void syncButtons() {
     const bool last = (step + 1 >= (int)tips.size());
-    nextBtn.setButtonText(last ? "Got it" : "Next tip");
+    nextBtn.setButtonText(last ? TR("Got it") : TR("Next tip"));
     resized();
     repaint();
   }
@@ -325,7 +326,7 @@ public:
     deviceViewport.setViewedComponent(&deviceSelector, false);
     deviceViewport.setScrollBarsShown(true, false);
     addChildComponent(deviceViewport);
-    kbLabel.setText("Your keyboard (optional):", juce::dontSendNotification);
+    kbLabel.setText(TR_ID("label:3abd96aa", "Your keyboard (optional):"), juce::dontSendNotification);
     kbLabel.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
     addChildComponent(kbLabel);
 
@@ -342,9 +343,9 @@ public:
 
     // Step 2 controls
 #if JUCE_MAC
-    scanBtn.setButtonText("Scan VST3 / AU plug-ins now...");
+    scanBtn.setButtonText(TR_ID("button:559d96cc", "Scan VST3 / AU plug-ins now..."));
 #else
-    scanBtn.setButtonText("Scan plug-ins now...");
+    scanBtn.setButtonText(TR_ID("button:62126b27", "Scan plug-ins now..."));
 #endif
     setButtonRole(scanBtn, ButtonRole::Primary);
     scanBtn.onClick = [this] {
@@ -354,27 +355,27 @@ public:
     };
     addChildComponent(scanBtn);
 
-    useBuiltInBtn.setButtonText("Skip - use built-in instruments");
+    useBuiltInBtn.setButtonText(TR_ID("button:b205b297", "Skip - use built-in instruments"));
     setButtonRole(useBuiltInBtn, ButtonRole::Standard);
     useBuiltInBtn.onClick = [this] { setStep(2); };
     addChildComponent(useBuiltInBtn);
 
-    quadraStarterBtn.setButtonText("Choose Folder & Download Quadra 2-Pack (~2 GB)...");
+    quadraStarterBtn.setButtonText(TR_ID("button:89dd930e", "Choose Folder & Download Quadra 2-Pack (~2 GB)..."));
     setButtonRole(quadraStarterBtn, ButtonRole::Primary);
     quadraStarterBtn.onClick = [this] { promptQuadraStarterDownload(); };
     addChildComponent(quadraStarterBtn);
 
     // Step 3 controls
-    includeDemoSetToggle.setButtonText("Load this demo setlist (remove anytime via Help -> Clear starter set)");
+    includeDemoSetToggle.setButtonText(TR_ID("button:ac6508cc", "Load this demo setlist (remove anytime via Help -> Clear starter set)"));
     includeDemoSetToggle.setToggleState(true, juce::dontSendNotification);
     addChildComponent(includeDemoSetToggle);
 
-    tourToggle.setButtonText("Show a quick tour of the console after closing");
+    tourToggle.setButtonText(TR_ID("button:653deb71", "Show a quick tour of the console after closing"));
     tourToggle.setToggleState(true, juce::dontSendNotification);
     addChildComponent(tourToggle);
 
     // Footer navigation
-    skipBtn.setButtonText("Skip the welcome");
+    skipBtn.setButtonText(TR_ID("button:9a5651cb", "Skip the welcome"));
     setButtonRole(skipBtn, ButtonRole::Subtle);
     skipBtn.onClick = [this] {
       AppSettings::getInstance().setBool("onboardingCompleted", true);
@@ -383,7 +384,7 @@ public:
     };
     addAndMakeVisible(skipBtn);
 
-    backBtn.setButtonText("Back");
+    backBtn.setButtonText(TR_ID("button:07f5a874", "Back"));
     setButtonRole(backBtn, ButtonRole::Subtle);
     backBtn.onClick = [this] {
       if (step > 0)
@@ -391,7 +392,7 @@ public:
     };
     addAndMakeVisible(backBtn);
 
-    nextBtn.setButtonText("Next");
+    nextBtn.setButtonText(TR("Next"));
     setButtonRole(nextBtn, ButtonRole::Primary);
     nextBtn.onClick = [this] {
       if (step < 2) {
@@ -461,7 +462,7 @@ public:
     auto right = card.withLeft(leftPane.getRight()).reduced(26, 22);
     g.setColour(t.accent);
     g.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
-    g.drawText("STEP " + juce::String(step + 1) + " OF 3",
+    g.drawText(TR_ID("drawtext:90cf30f5", "STEP ") + juce::String(step + 1) + TR(" OF ") + "3",
                right.removeFromTop(16), juce::Justification::centredLeft);
 
     right.removeFromTop(4);
@@ -471,7 +472,7 @@ public:
         "Connect your audio & MIDI",
         "Use built-in synths or scan plug-ins",
         "Play right away with 3 starter songs"};
-    g.drawText(titles[step], right.removeFromTop(28),
+    g.drawText(TR(titles[step]), right.removeFromTop(28),
                juce::Justification::centredLeft);
 
     right.removeFromTop(6);
@@ -490,7 +491,7 @@ public:
 #endif
         "This is a simple setlist to show how it works using Fanfare's "
         "built-in instruments (optional):"};
-    g.drawFittedText(subtitles[step], right.removeFromTop(54),
+    g.drawFittedText(TR(subtitles[step]), right.removeFromTop(54),
                      juce::Justification::topLeft, 3);
 
     if (step == 1) {
@@ -503,15 +504,15 @@ public:
       auto bi = box.reduced(14, 10);
       g.setColour(t.accent);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
-      g.drawText("RECOMMENDED: TWO FREE COMMERCIAL-SAFE SOUND PACKS (~2 GB)",
+      g.drawText(TR_ID("drawtext:554da3ce", "RECOMMENDED: TWO FREE COMMERCIAL-SAFE SOUND PACKS (~2 GB)"),
                  bi.removeFromTop(18), juce::Justification::centredLeft);
       bi.removeFromTop(4);
       g.setColour(t.textDim);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.2f));
       g.drawFittedText(
-          "Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
+          TR("Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
           "6-layer Salamander C5, No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. Do you have to? No. "
-          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight.",
+          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight."),
           bi.removeFromTop(52), juce::Justification::topLeft, 3);
       if (quadraDownloading) {
         bi.removeFromTop(4);
@@ -637,7 +638,7 @@ private:
     tourToggle.setVisible(step == 2);
     includeDemoSetToggle.setVisible(step == 2);
     backBtn.setEnabled(step > 0);
-    nextBtn.setButtonText(step == 2 ? "Start Playing" : "Next");
+    nextBtn.setButtonText(step == 2 ? TR("Start Playing") : TR("Next"));
     resized();
     repaint();
   }
@@ -712,7 +713,7 @@ private:
             safe->quadraDownloading = true;
             safe->quadraAllDone = false;
             safe->quadraProgressText = "Starting background download (0 MB / ~1,973 MB)...";
-            safe->quadraStarterBtn.setButtonText("Downloading in Background (you can click Next)...");
+            safe->quadraStarterBtn.setButtonText(TR_ID("button:c5b18966", "Downloading in Background (you can click Next)..."));
             safe->quadraStarterBtn.setEnabled(false);
             safe->startTimerHz(10);
             safe->repaint();
@@ -745,7 +746,7 @@ private:
     quadraAllDone = done1 && done2;
     if (quadraAllDone) {
       quadraProgressText = "Both packs downloaded & ready (" + juce::String(totalMb, 0) + " MB)!";
-      quadraStarterBtn.setButtonText("Quadra 2-Pack Installed");
+      quadraStarterBtn.setButtonText(TR_ID("button:a25d41e1", "Quadra 2-Pack Installed"));
       stopTimer();
     } else if (s1.stage == SoundDownloadStage::Failed || s2.stage == SoundDownloadStage::Failed) {
       quadraProgressText = "Download paused/failed - you can retry in Quadra Download Sounds.";

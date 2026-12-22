@@ -1,0 +1,13 @@
+{
+  "chunk": "27-stage-setups.html",
+  "id": "stage-setups",
+  "lang": "th",
+  "source_sha256": "8800ceb4bf7b0cd8ebac331dff88ea9cbd958b73c2bdbbb939ceabd0350b9bc2",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

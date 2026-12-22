@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Strip-eigen bronnen- &amp; DSP-inspector</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Klik wanneer je wilt op de <strong><code>CPU: %</code></strong>- of <strong><code>RAM: MB</code></strong>-weergave in de telemetrie-balk bovenin om de <strong>Fanfare Bronnen- &amp; DSP-inspector</strong> te openen. Bovenaan verschijnen vier live geheugen/CPU-overzichtkaarten (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> en <em>Free System RAM</em>) plus een live tabel per strip die exact laat zien hoeveel realtime DSP-CPU elke strip en elke Aux-return verbruikt.</p>
+									<p>Een eigenaardigheid die je beter van tevoren kent, voordat je schrikt: <em>Total Real-Time DSP Load</em> is de som van de afzonderlijke lasten van alle strips, en doordat strips parallel verlopen mag die gerust boven 100% uitkomen. De <code>CPU</code>-weergave in de kopbalk is het getal dat uitval écht voorspelt.</p>
+
+									<blockquote>
+										<span class="use-case-label">Echte podiumcasus</span><br />
+										<strong>De schuldige plugin vinden vóór de eerste tel:</strong> Je CPU-meter springt ineens naar 65% en je hebt acht strips geladen. In plaats van te raden welke plugin je processor levend opvreet, klik je bovenin op <code>CPU:</code>. Meteen zie je dat strip 2 (Rhodes) 1,8% CPU gebruikt, strip 3 (B3) 3,2%, en op strip 6 een boutique-synthesizer met "Ultra 16x Oversampling", die alleen al 48% CPU opeist. Mute strip 6 of zet de oversampling op 2x, en je CPU zakt direct terug naar 10%.
+									</blockquote>
+								</div>

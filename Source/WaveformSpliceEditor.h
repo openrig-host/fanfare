@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
 
@@ -74,7 +75,7 @@ public:
         } else {
             g.setColour(ThemeManager::get(Theme::Role::textDim));
             g.setFont(juce::FontOptions("Barlow Condensed", 13.5f, juce::Font::bold));
-            g.drawText("SELECT A LOADED PAD TO VIEW OR SLICE WAVEFORM", getLocalBounds(), juce::Justification::centred);
+            g.drawText(TR_ID("drawtext:9905b92a", "SELECT A LOADED PAD TO VIEW OR SLICE WAVEFORM"), getLocalBounds(), juce::Justification::centred);
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "chunk": "07-channel-strip-dsp.html",
+  "id": "channel-strip-dsp",
+  "lang": "it",
+  "source_sha256": "7bd63366c0c507dfb4ae496287e2b40309fe4e129a79ec10e0390a87f68f22c1",
+  "model": "Mistral Vibe (in-session)",
+  "machine": "Aspire14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

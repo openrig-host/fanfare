@@ -1,0 +1,63 @@
+								<div class="container">
+									<h3>4. Main Console, Menu Bar &amp; Studio Shell</h3>
+									<span class="image fit">[[IMG_3]]</span>
+									<p>Fanfare's Studio workspace frames your 24-strip mixer console with a slim top <strong>Menu &amp; Song Bar</strong> (including an IEM-only <strong><code>Click</code></strong> metronome/count-in popover), a permanent auto-preloading <strong>Top Setlist Bar</strong> directly above the rack, a collapsible left <strong>Vertical Ribbon</strong>, a stationary far-right <strong>Snapshots Rail</strong>, and a live <strong>Telemetry Footer</strong> with a one-click <strong><code>Reset Audio</code></strong> button along the bottom:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Control</th>
+													<th>What It Does</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Top Menu Bar (<code>File</code> &middot; <code>View</code> &middot; <code>Rig</code> &middot; <code>Tools</code> &middot; <code>Help</code>)</strong></td>
+													<td>Gives instant access to Song &amp; Queue management (<code>File &rarr; Build song from strips...</code>, <code>Diagnose &amp; repair song (Rig Doctor)...</code>), <strong><code>View &rarr; Theme</code></strong> (<code>Studio</code>, <code>Studio Scarlett</code>, <code>Studio Sapphire</code>, <code>Studio Jade</code>, <code>Studio Daylight</code>, <code>Front Panel Dark</code>, <code>Front Panel Bright</code>), Strip Width &amp; Stage Compact toggles, <strong><code>Rig &rarr; Stage setups...</code></strong> / <strong><code>Switch stage setup</code></strong> / <strong><code>Audio &amp; MIDI settings...</code></strong> / <strong><code>Controller profile...</code></strong> / <strong><code>Engine &amp; CPU tuning...</code></strong>, <code>Tools</code> (<strong><code>Rig doctor...</code></strong>, Gig Notepad, Resource Inspector, Tablet Remote, MIDI Monitor, and <code>Settings...</code>), and <code>Help</code> (<code>F1</code> User Manual, <strong><code>Stage Genie...</code></strong>, Welcome Screen, Quick Start).</td>
+												</tr>
+												<tr>
+													<td><strong>Top-Bar Language Button &amp; <code>Fanfare Sounds</code></strong></td>
+													<td>Click the compact <strong>Language</strong> button in the top bar to hot-switch the entire Fanfare UI across English and <strong>22 bundled languages</strong> instantly with no restart required (also offered on first launch). Use the unified <strong>Fanfare Sounds</strong> browser to audition curated patches across all five onboard instruments (Quadra, Doo-B B3, HotelBar EP, Hairspray, and Poloshirt FM) from one categorized view, with empty-slot safety so existing VST strips are never overwritten.</td>
+												</tr>
+												<tr>
+													<td><strong>Centered <code>&lt; Song Name &gt;</code> Pill, <code>Next-Up</code> Capsule &amp; Stage Clock</strong></td>
+													<td>Displays the active Song front-and-center with previous/next setlist step arrows (<code>&lt;</code> / <code>&gt;</code>), paired with a clickable <strong><code>Next-Up</code></strong> preload capsule that mirrors background setlist build progress and fires the next song in one click, plus a live stage clock right beside <code>Panic</code> so you never blow past curfew. When <code>View &rarr; Clean slate for this song</code> is ticked, loading this Song unloads all prior plugins first instead of reusing matching plugin instances across songs.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Stage Compact</code> &amp; <code>Strip Width</code> (<code>View</code> Menu)</strong></td>
+													<td><code>Stage compact</code> defaults to <strong>OFF</strong> on load so all 24 strips stay visible (while <code>Aux 1 Return</code> and <code>Aux 2 Return</code> start neatly collapsed as slim 28px columns on the right; click <code>+</code> on any collapsed strip to expand it). When you toggle <code>View &rarr; Stage compact</code> <strong>ON</strong>, muted strips fold down to 28px tabs and all unused empty strips collapse into a single <strong><code>+ ADD</code></strong> tile right beside your last active strip. Choose a <code>View &rarr; Strip width</code> preset (or roll your mousewheel over strip headers / hold <code>Shift</code> + mousewheel anywhere to pan smoothly across wide rigs).</td>
+												</tr>
+												<tr>
+													<td><strong>Left Vertical Ribbon (Tool Rail)</strong></td>
+													<td>A slim icon rail down the left edge: the top five icons switch the sidebar drawer between <strong><code>Songs</code></strong> (and <code>Sets</code>), <strong><code>Strips</code></strong>, <strong><code>Setlist</code></strong>, <strong><code>Queue</code></strong>, and <strong><code>MIDI Monitor</code></strong> (click the active icon again to collapse the drawer). Below the divider sit one-click launchers for <strong>Gig Notepad</strong>, <strong>Resource Inspector</strong>, and <strong>Tablet Remote</strong>, with <strong>Quick Start (<code>?</code>)</strong> and <strong>Settings (Gear)</strong> anchored at the bottom.</td>
+												</tr>
+<tr>
+													<td><strong>Spacebar</strong></td>
+													<td>Advances to the next Song in your Setlist (ignored while you're typing in a text box).</td>
+												</tr>
+												<tr>
+													<td><strong>Bottom Telemetry Footer (<code>AUDIO</code> &middot; <code>Reset Audio</code> &middot; <code>SONG</code> &middot; <code>CPU</code> &middot; <code>RAM</code> &middot; <code>LAT</code> &middot; <code>XRUNS</code>)</strong></td>
+													<td>Live interactive monospace status bar along the bottom edge. Displays your active audio driver, sample rate, and buffer size (click to open Audio &amp; MIDI Settings), followed directly by a one-click <strong><code>Reset Audio</code></strong> button that cleanly closes and re-opens the ASIO driver (~1s, with an 80&nbsp;ms USB endpoint settle) if a USB interface ever silently drops audio output mid-gig while MIDI keeps flowing. <code>CPU</code> is the real-time audio-callback budget (coloring amber above 70% and red above 90%): hover <code>CPU</code> for live and session-peak CPU package temperature (in &deg;C), or click <code>CPU</code> / <code>RAM</code> to open the Per-Strip Resource Inspector. <code>LAT</code> shows color-thresholded round-trip audio latency (or <code>RECONNECT...</code> if your USB cable was yanked). <code>XRUNS</code> reads <code>gap/stall</code>: click <code>XRUNS</code> anytime to reset the counter and open the timestamped glitch log.</td>
+												</tr>
+												<tr>
+													<td><strong>Thermal &amp; Throttle Guard Badge</strong></td>
+													<td>Stays completely hidden when your laptop is healthy. If hot stage lights, blocked bottom vents, or a low-wattage USB-C power adapter cause Windows or motherboard firmware to clamp CPU clock speeds below base frequency (or trip PROCHOT thermal throttling), an amber/red warning badge appears in the bottom telemetry footer beside <code>XRUNS</code> (and on the Tablet Stage HUD). Click it to view live effective MHz, package temperature, the exact throttle reason, and a quick Stage Cooling Checklist.</td>
+												</tr>
+												<tr>
+													<td><strong>Milestone Version Check (<code>UPDATE vX.Y</code>)</strong></td>
+													<td>Runs once at startup on a lowest-priority background thread (after a 2-second settle so ASIO init has zero competition, with a strict 3-second timeout that fails silently when offline or on stage hotspot Wi-Fi). It never shows popups and intentionally ignores minor point patches, surfacing a quiet <code>UPDATE vX.Y</code> pill beside the top stage clock (plus <code>Help &rarr; Get the new release...</code>) only when a new major or minor milestone release is published on GitHub.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Panic</code> (Top-Right Red Button, or <code>P</code> key)</strong></td>
+													<td>The Stage Emergency Button. Sends MIDI CC 123 (All Notes Off), CC 120 (All Sound Off), CC 121 (Reset All Controllers), and CC 64 (sustain pedal release) on all 16 MIDI channels, including external MIDI-OUT hardware synths, and flushes every audio buffer. The sustain release deserves the mention: a pedal cable half-tripped out of its jack is the most common "why is that note STILL ringing" cause in live keyboard work.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Real-World Stage Use Case</span><br />
+										<strong>The Stuck High C in the Ballad:</strong> You're playing a pin-drop ballad. Somebody trips over a sustain pedal cable, or a vintage synth module decides that MIDI Note-Off messages are merely a polite suggestion. Hit the giant red <code>PANIC</code> button (or tap <code>P</code> on your laptop keyboard). Even if you've filtered out MIDI controllers on that strip, Fanfare bypasses the CC filter specifically for Panic messages so every internal VST and external hardware rack module shuts up immediately.
+									</blockquote>
+								</div>

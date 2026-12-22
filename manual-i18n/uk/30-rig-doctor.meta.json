@@ -1,0 +1,13 @@
+{
+  "chunk": "30-rig-doctor.html",
+  "id": "rig-doctor",
+  "lang": "uk",
+  "source_sha256": "601ac2ed20ea6f7be32f4df7142f421402c35c3f948881021d6280e3bda94580",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:32:10Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

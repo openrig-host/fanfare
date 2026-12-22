@@ -1,0 +1,13 @@
+{
+  "chunk": "17-hotelbar-ep.html",
+  "id": "hotelbar-ep",
+  "lang": "de",
+  "source_sha256": "93b79b704571a3dd0871e01d07028c109075ba3b98e839e84346ebfab8373158",
+  "model": "DeepSeek-Flash",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

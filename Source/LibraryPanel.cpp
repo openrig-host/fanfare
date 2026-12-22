@@ -1,4 +1,5 @@
 #include "LibraryPanel.h"
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
@@ -204,7 +205,7 @@ void LibraryList::refresh() {
     // 1. Favorites at the top (zero emoji)
     if (!favItems.empty()) {
       Item header;
-      header.displayName = "FAVORITES";
+      header.displayName = TR("FAVORITES");
       header.category = "FAVORITES";
       header.isFolderHeader = true;
       items.push_back(header);
@@ -269,7 +270,7 @@ void LibraryList::paintListBoxItem(int row, juce::Graphics &g, int width,
 
     g.setColour(isFavHeader ? t.foh : t.textDim);
     g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.08f));
-    g.drawText(item.displayName, isFavHeader ? 14 : 20, 0, width - 26, height,
+    g.drawText(isFavHeader ? TR("FAVORITES") : item.displayName, isFavHeader ? 14 : 20, 0, width - 26, height,
                juce::Justification::centredLeft, true);
 
     g.setColour(t.hairline);
@@ -334,9 +335,9 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
     if (e.mods.isPopupMenu()) {
       juce::PopupMenu menu;
       menu.addItem(1, item.isCollapsed ? "Expand Folder" : "Collapse Folder");
-      menu.addItem(2, "New Subfolder...");
-      menu.addItem(3, "Reveal in Explorer");
-      menu.addItem(4, "Delete Empty Folder");
+      menu.addItem(2, TR_ID("menu:5d2bd918", "New Subfolder..."));
+      menu.addItem(3, TR_ID("menu:a5b9c715", "Reveal in Explorer"));
+      menu.addItem(4, TR_ID("menu:fb8eb8b5", "Delete Empty Folder"));
 
       juce::Component::SafePointer<LibraryList> safeThis(this);
       const juce::String cat = item.category;
@@ -378,7 +379,7 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
     juce::Array<juce::File> subDirs;
     directory.findChildFiles(subDirs, juce::File::findDirectories, false);
 
-    moveSubmenu.addItem(100, "Root / General");
+    moveSubmenu.addItem(100, TR_ID("menu:7a44867c", "Root / General"));
     int subId = 101;
     std::map<int, juce::String> folderIdMap;
     for (const auto &sd : subDirs) {
@@ -388,28 +389,28 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
       subId++;
     }
     moveSubmenu.addSeparator();
-    moveSubmenu.addItem(999, "+ New Folder...");
+    moveSubmenu.addItem(999, TR_ID("menu:64eb0095", "+ New Folder..."));
     menu.addSubMenu("Move to Folder", moveSubmenu);
     menu.addSeparator();
 
     if (kind == Kind::Setups) {
-      menu.addItem(8, "Diagnose & repair (Rig Doctor)...");
+      menu.addItem(8, TR_ID("menu:f53ae47b", "Diagnose & repair (Rig Doctor)..."));
       menu.addSeparator();
       bool isCurrentlyLearning = (learningFile == item.file);
       if (isCurrentlyLearning) {
-        menu.addItem(3, "Cancel Learn");
+        menu.addItem(3, TR_ID("menu:f7ab617a", "Cancel Learn"));
       } else {
-        menu.addItem(1, "Learn MIDI Trigger");
+        menu.addItem(1, TR_ID("menu:b174f379", "Learn MIDI Trigger"));
       }
-      menu.addItem(2, "Clear MIDI Trigger");
+      menu.addItem(2, TR_ID("menu:3801ac9a", "Clear MIDI Trigger"));
       menu.addSeparator();
-      menu.addItem(5, "Add to Setlist");
+      menu.addItem(5, TR_ID("menu:509197ae", "Add to Setlist"));
       menu.addSeparator();
     }
 
-    menu.addItem(7, "Version history...");
+    menu.addItem(7, TR_ID("menu:43596a5c", "Version history..."));
     menu.addItem(6, "Reveal in Explorer");
-    menu.addItem(4, "Delete Item");
+    menu.addItem(4, TR_ID("menu:d79f9da5", "Delete Item"));
 
     juce::File clickedFile = item.file;
     juce::Component::SafePointer<LibraryList> safeThis(this);
@@ -516,9 +517,9 @@ LibraryPanel::LibraryPanel() {
   };
 
   addAndMakeVisible(newFolderBtn);
-  newFolderBtn.setButtonText("+ Folder");
+  newFolderBtn.setButtonText(TR_ID("button:47bedaf3", "+ Folder"));
   Fanfare::setButtonRole(newFolderBtn, Fanfare::ButtonRole::Subtle);
-  newFolderBtn.setTooltip("Create a new category folder");
+  newFolderBtn.setTooltip(TR_ID("tooltip:1b3e743c", "Create a new category folder"));
   newFolderBtn.onClick = [this] {
     if (context == Context::Songs && setupsList) setupsList->createNewFolder();
     else if (context == Context::Strips && stripsList) stripsList->createNewFolder();
@@ -556,7 +557,7 @@ LibraryPanel::LibraryPanel() {
     if (onSetDoubleClicked)
       onSetDoubleClicked(f);
   };
-  mapsLabel.setText("Saved queue maps", juce::dontSendNotification);
+  mapsLabel.setText(TR_ID("label:ae5fc680", "Saved queue maps"), juce::dontSendNotification);
   mapsLabel.setFont(BoutiqueLookAndFeel::uiFont(12.0f, true));
   queueContainer.addAndMakeVisible(mapsLabel);
   queueContainer.addAndMakeVisible(setsList.get());
@@ -574,11 +575,11 @@ LibraryPanel::~LibraryPanel() {
 
 juce::String LibraryPanel::contextTitle(Context c) {
   switch (c) {
-    case Context::Songs:   return "Songs";
-    case Context::Strips:  return "Strips";
-    case Context::Setlist: return "Setlist";
-    case Context::Queue:   return "Queue";
-    case Context::Midi:    return "MIDI monitor";
+    case Context::Songs:   return TR("Songs");
+    case Context::Strips:  return TR("Strips");
+    case Context::Setlist: return TR("Setlist");
+    case Context::Queue:   return TR("Queue");
+    case Context::Midi:    return TR("MIDI monitor");
     default:               return {};
   }
 }
@@ -635,7 +636,7 @@ void LibraryPanel::changeListenerCallback(juce::ChangeBroadcaster*) {
 
 void LibraryPanel::applyTheme() {
   const auto &t = ThemeManager::getInstance().active();
-  searchEditor.setTextToShowWhenEmpty(ThemeManager::isStudio() ? "Search" : "Filter library...", t.textFaint);
+  searchEditor.setTextToShowWhenEmpty(ThemeManager::isStudio() ? TR("Search") : TR("Filter library..."), t.textFaint);
   searchEditor.setColour(juce::TextEditor::backgroundColourId, t.dark ? t.sunken : t.raised);
   searchEditor.setColour(juce::TextEditor::outlineColourId, t.dark ? t.border : t.borderStrong);
   searchEditor.setColour(juce::TextEditor::focusedOutlineColourId, t.accent);
@@ -663,7 +664,7 @@ void LibraryPanel::refreshAll() {
     case Context::Setlist: n = Fanfare::SetlistManager::getInstance().getSetupsSnapshot().size(); unit = "in set"; break;
     default: break;
   }
-  countLabel.setText(n >= 0 ? juce::String(n) + " " + unit : juce::String(), juce::dontSendNotification);
+  countLabel.setText(n >= 0 ? juce::String(n) + " " + TR(unit) : juce::String(), juce::dontSendNotification);
 }
 
 void LibraryPanel::visibilityChanged() {

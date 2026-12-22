@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "ButtonRoles.h"
 #include "FanfareEngine.h"
 #include "HelpLauncher.h"
@@ -225,7 +226,7 @@ public:
         if (rawText.trim().isEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textDim));
             g.setFont(juce::FontOptions(fontSize > 0 ? fontSize : 20.0f));
-            g.drawText("No notes or chord charts for this song. Switch to EDIT MODE to type or import notes.",
+            g.drawText(TR_ID("drawtext:6d1aeea8", "No notes or chord charts for this song. Switch to EDIT MODE to type or import notes."),
                        getLocalBounds().reduced(20), juce::Justification::centredTop, true);
             return;
         }
@@ -364,7 +365,7 @@ public:
         addAndMakeVisible(backingTransport);
         setOpaque(true);
 
-        tabBar.setTitle("Song tabs");
+        tabBar.setTitle(TR_ID("title:da81ffde", "Song tabs"));
         tabBar.setMinimumTabScaleFactor(0.65);
         tabBar.onSelect = [this](int index) { selectTab(index); };
         addAndMakeVisible(tabBar);
@@ -378,8 +379,8 @@ public:
         addChildComponent(chartViewBtn);
 
         // Live Mode Lock Toggle
-        liveModeBtn.setButtonText("Edit");
-        liveModeBtn.setTooltip("Switch between reading and editing notes");
+        liveModeBtn.setButtonText(TR_ID("button:91d379a5", "Edit"));
+        liveModeBtn.setTooltip(TR_ID("tooltip:65cb8c9c", "Switch between reading and editing notes"));
         liveModeBtn.setClickingTogglesState(true);
         liveModeBtn.setToggleState(true, juce::dontSendNotification);
         Fanfare::setButtonRole(liveModeBtn, Fanfare::ButtonRole::Primary);
@@ -390,12 +391,12 @@ public:
         Fanfare::styleHelpButton(helpBtn, "#gig-notepad", "Open the Gig Notepad & Chord Charts section of the User's Manual");
         addAndMakeVisible(helpBtn);
 
-        zoomOutBtn.setButtonText("A-");
+        zoomOutBtn.setButtonText(TR_ID("button:12b690da", "A-"));
         Fanfare::setButtonRole(zoomOutBtn, Fanfare::ButtonRole::Standard);
         zoomOutBtn.onClick = [this] { zoomContent(false); };
         addAndMakeVisible(zoomOutBtn);
 
-        zoomInBtn.setButtonText("A+");
+        zoomInBtn.setButtonText(TR_ID("button:52b2dc27", "A+"));
         Fanfare::setButtonRole(zoomInBtn, Fanfare::ButtonRole::Standard);
         zoomInBtn.onClick = [this] { zoomContent(true); };
         addAndMakeVisible(zoomInBtn);
@@ -437,13 +438,13 @@ public:
         styleFmtBtn(btnChord,  "[CHORD]", "chord");
         Fanfare::setButtonRole(btnChord, Fanfare::ButtonRole::Primary);
 
-        importBtn.setButtonText("Import text...");
+        importBtn.setButtonText(TR_ID("button:75b9b41e", "Import text..."));
         Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
         importBtn.onClick = [this] { importFilePrompt(); };
         addAndMakeVisible(importBtn);
 
-        attachPdfBtn.setButtonText("+ PDF");
-        attachPdfBtn.setTooltip("Attach a PDF chart / lead sheet to this tab (per-song)");
+        attachPdfBtn.setButtonText(TR_ID("button:486e8b1c", "+ PDF"));
+        attachPdfBtn.setTooltip(TR_ID("tooltip:2dbd5738", "Attach a PDF chart / lead sheet to this tab (per-song)"));
         Fanfare::setButtonRole(attachPdfBtn, Fanfare::ButtonRole::Standard);
         attachPdfBtn.onClick = [this] { attachPdfPrompt(); };
         addAndMakeVisible(attachPdfBtn);
@@ -461,30 +462,30 @@ public:
         addChildComponent(pdfViewer);
 
         pdfPrevBtn.setButtonText("<");
-        pdfPrevBtn.setTooltip("Previous PDF page");
+        pdfPrevBtn.setTooltip(TR_ID("tooltip:4def9677", "Previous PDF page"));
         pdfPrevBtn.onClick = [this] { prevPdfPage(); };
         addChildComponent(pdfPrevBtn);
 
-        pdfPageLabel.setText("Pg 1/1", juce::dontSendNotification);
+        pdfPageLabel.setText(TR_ID("label:3d871bce", "Pg 1/1"), juce::dontSendNotification);
         pdfPageLabel.setJustificationType(juce::Justification::centred);
         pdfPageLabel.setFont(BoutiqueLookAndFeel::monoFont(11.5f));
         addChildComponent(pdfPageLabel);
 
         pdfNextBtn.setButtonText(">");
-        pdfNextBtn.setTooltip("Next PDF page");
+        pdfNextBtn.setTooltip(TR_ID("tooltip:2d1bc362", "Next PDF page"));
         pdfNextBtn.onClick = [this] { nextPdfPage(); };
         addChildComponent(pdfNextBtn);
 
-        pdfMidiPrevBtn.setButtonText("MIDI <");
+        pdfMidiPrevBtn.setButtonText(TR_ID("button:f61edef4", "MIDI <"));
         configurePageMidiButton(pdfMidiPrevBtn, SetupMidiTriggers::kPdfPrevPageKey, "PDF Previous Page");
         addChildComponent(pdfMidiPrevBtn);
 
-        pdfMidiNextBtn.setButtonText("MIDI >");
+        pdfMidiNextBtn.setButtonText(TR_ID("button:fdf2aa2a", "MIDI >"));
         configurePageMidiButton(pdfMidiNextBtn, SetupMidiTriggers::kPdfNextPageKey, "PDF Next Page");
         addChildComponent(pdfMidiNextBtn);
 
-        pdfNightBtn.setButtonText("Night");
-        pdfNightBtn.setTooltip("Invert PDF chart colors for dark stages");
+        pdfNightBtn.setButtonText(TR_ID("button:76dfad7f", "Night"));
+        pdfNightBtn.setTooltip(TR_ID("tooltip:3ef9b105", "Invert PDF chart colors for dark stages"));
         pdfNightBtn.setClickingTogglesState(true);
         Fanfare::setButtonRole(pdfNightBtn, Fanfare::ButtonRole::Standard);
         pdfNightBtn.onClick = [this] {
@@ -495,8 +496,8 @@ public:
         };
         addChildComponent(pdfNightBtn);
 
-        pdfDetachBtn.setButtonText("Detach PDF");
-        pdfDetachBtn.setTooltip("Detach PDF and return to text notes for this tab");
+        pdfDetachBtn.setButtonText(TR_ID("button:db5eed04", "Detach PDF"));
+        pdfDetachBtn.setTooltip(TR_ID("tooltip:32179d90", "Detach PDF and return to text notes for this tab"));
         pdfDetachBtn.onClick = [this] {
             if (activeTab >= 0 && activeTab < (int)tabs.size()) {
                 tabs[activeTab].pdfPath.clear();
@@ -507,12 +508,12 @@ public:
         };
         addChildComponent(pdfDetachBtn);
 
-        addTabBtn.setButtonText("+ Tab");
+        addTabBtn.setButtonText(TR_ID("button:e9878ee5", "+ Tab"));
         Fanfare::setButtonRole(addTabBtn, Fanfare::ButtonRole::Standard);
         addTabBtn.onClick = [this] { addNewTabPrompt(); };
         addAndMakeVisible(addTabBtn);
 
-        manageTabsBtn.setButtonText("Tab actions");
+        manageTabsBtn.setButtonText(TR_ID("button:34fc607f", "Tab actions"));
         Fanfare::setButtonRole(manageTabsBtn, Fanfare::ButtonRole::Standard);
         manageTabsBtn.onClick = [this] { showTabManagementMenu(); };
         addAndMakeVisible(manageTabsBtn);
@@ -588,7 +589,7 @@ public:
 
     void updateLiveEditModeState() {
         bool isLive = liveModeBtn.getToggleState();
-        liveModeBtn.setButtonText(isLive ? "Edit" : "Done");
+        liveModeBtn.setButtonText(isLive ? TR_ID("chrome:edit", "Edit") : "Done");
         Fanfare::setButtonRole(liveModeBtn, isLive ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Foh);
         liveModeBtn.repaint();
 
@@ -733,7 +734,7 @@ public:
         zoomInBtn.setButtonText(showPdf ? "+" : "A+");
         zoomOutBtn.setTooltip(showPdf ? "Zoom out of the PDF chart" : "Decrease text size");
         zoomInBtn.setTooltip(showPdf ? "Zoom in on the PDF chart" : "Increase text size");
-        fontTypeBtn.setButtonText(showPdf ? "Fit page" : engine.getNoteIsMonospace() ? "Mono" : "Sans");
+        fontTypeBtn.setButtonText(showPdf ? "Fit page" : engine.getNoteIsMonospace() ? TR_ID("note:mono", "Mono") : "Sans");
         fontTypeBtn.setTooltip(showPdf ? "Fit the PDF page to the window" : "Toggle monospace text");
 #else
         zoomOutBtn.setVisible(!showPdf);
@@ -873,12 +874,12 @@ public:
 
     void showTabManagementMenu() {
         juce::PopupMenu menu;
-        menu.addItem(1, "Rename Current Tab (" + (activeTab < (int)tabs.size() ? tabs[activeTab].title : "") + ")");
+        menu.addItem(1, TR_ID("menu:aef4dd76", "Rename Current Tab (") + (activeTab < (int)tabs.size() ? tabs[activeTab].title : "") + ")");
         if (tabs.size() > 1) {
-            menu.addItem(2, "Delete Current Tab");
+            menu.addItem(2, TR_ID("menu:53fc7423", "Delete Current Tab"));
         }
         menu.addSeparator();
-        menu.addItem(3, "Clear Text Note", !showingChart);
+        menu.addItem(3, TR_ID("menu:0e99fb33", "Clear Text Note"), !showingChart);
 
         juce::Component::SafePointer<GigNotepadComponent> safeThis(this);
         menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&manageTabsBtn), [safeThis](int result) {

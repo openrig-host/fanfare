@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. Awaryjna lista kontrolna: brak dźwięku</h3>
+									<p>Nic nie wychodzi, a perkusista odlicza. Przechodź przez tę listę od góry; jest uporządkowana według tego, jak często dany punkt okazuje się winowajcą, a numer jeden jest zawstydzająco powszechny.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Sprawdź</th>
+													<th>Rozwiązanie</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>Czy pasek jest wyciszony?</strong></td>
+													<td>Utwory ładują się z każdym paskiem bezpiecznie wyciszonym (żeby nic nie huknęło przy ładowaniu), a zmiana Sceny mogła go od tego czasu wyciszyć. Wyłącz wyciszenie i idź dalej.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Czy suwaki są podniesione?</strong></td>
+													<td>Złoty suwak <code>FOH</code> dla sali, cyjanowy suwak <code>IEM</code> dla twoich uszu. Przeczytaj też dolne menu routingu paska: jeśli mówi <code>Direct: Out 3+4</code>, a twoje głośniki są na wyjściach 1+2, fortepian gra do pustego pomieszczenia.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Niezgodność kanału MIDI.</strong></td>
+													<td>Twoja klawiatura nadaje na jednym kanale; pasek nasłuchuje na innym. Otwórz okno <code>CC</code> paska i ustaw <code>MIDI Ch</code> na <code>Omni</code> jako test. Pojawił się dźwięk? To był kanał; potem ustaw go prawidłowo.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Zawężony zakres nut.</strong></td>
+													<td>Kliknij przycisk zakresu na pasku. Jeśli podświetlona strefa jest cienkim wycinkiem klawiatury, kliknij <code>ZRESETUJ</code>, aby przywrócić pełny zakres.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Złe urządzenie audio lub kanały.</strong></td>
+													<td>Otwórz <code>AUDIO SETTINGS</code> z ikony koła zębatego: wybrany właściwy sterownik ASIO i faktycznie włączone kanały wyjściowe, na których są twoje głośniki.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Wtyczka się nie załadowała (albo utwór się zaciął).</strong></td>
+													<td>Spójrz na sloty paska: pusty slot oznacza, że wtyczka zawiodła albo jej brakuje. Uruchom <code>SKANUJ WTYCZKI</code> i załaduj ponownie - albo kliknij <code>RIG DOCTOR...</code> na banerze ostrzeżenia (albo <code>Narzędzia &rarr; Rig doctor...</code>, <a href="#rig-doctor">rozdział 23</a>), aby wyizolować i naprawić uszkodzony patch lub zaciętą wtyczkę.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Tak czy inaczej kliknij <code>PANIC</code>.</strong></td>
+													<td>Zacięte nuty, zacięty sustain, zakleszczone kontrolery: jedno naciśnięcie <code>PANIC</code> (albo <code>P</code>) przeczyszcza wszystkie 16 kanałów i daje ci czystą kartę.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">Wersja o 23:30</span><br />
+										<strong>Wyciszenie. Suwaki. Kanał. Zakres. Urządzenie. Slot. PANIC.</strong> Siedem sprawdzeń, trzydzieści sekund i praktycznie zawsze winny jest jeden z pierwszych trzech. Jeśli wszystkie siedem wypadnie czysto, sprawdź, czy głośniki PA są włączone. Zdarzyło się to lepszym muzykom niż ty.
+									</blockquote>
+								</div>

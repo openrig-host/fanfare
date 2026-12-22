@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Welcome to Fanfare. Don't Panic.</h2>
+										<p>1. The Building-Block Workflow: Strips &rarr; Songs &rarr; Scenes &rarr; Setlists</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Why Fanfare Exists</span><br />
+										Fanfare was originally created for an audience of one: the author, built directly around his gigs playing in Eastern Canadian folk-rock and cover bands. His trusty old favourite Windows VST host, <strong>Brainspawn Forte</strong>, was discontinued nearly a decade ago, and he was far too cheap to buy a Mac just to run Apple MainStage. So, he built Fanfare to fill the void.
+									</blockquote>
+									<p>If you clicked a <code>Help</code> button (or <code>Help &rarr; User manual...</code>) during soundcheck because nothing is making noise and the drummer is already counting off, take a breath. The chapter you actually want is <a href="#no-sound">The No-Sound Emergency Checklist</a> (Chapter 3). Fanfare was built for one job: getting keyboard players through a live gig without a single dropout, stuck note, or fumbled song switch. No virtual patch cords, and no spaghetti node graphs that require an electrical engineering degree at 11:30 PM in a dark bar.</p>
+									<p>Most plugin hosts force you to rebuild your entire universe from scratch for every tune, or cram 60 plugins into one gigantic file until your laptop smells like a toaster. Fanfare uses a strict four-level hierarchy where you build your favorite instruments once and snap them together like LEGO bricks:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Level 1: Strip (<code>.orstrip</code>)</h4>
+											<p><strong>The Brick.</strong> A single channel strip with up to 3 stacked VST3 plugins, 10-band EQ, compressor, stereo/ping-pong/tape delay, per-strip IEM trim, note split, and MIDI CC mappings (like your B3 drawbars).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Level 2: Song (<code>.json</code>)</h4>
+											<p><strong>The Arrangement.</strong> A complete 24-strip mixer rack assembled for a specific tune, plus Master FOH/IEM effects and song-specific chord charts.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Level 3: Scene</h4>
+											<p><strong>The Snapshot.</strong> Instant, zero-latency snapshots <em>inside</em> a Song that flip strip mutes, fader levels, note ranges, and arpeggiators between Verse, Chorus, and Solo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Level 4: Setlist (<code>.orset</code>)</h4>
+											<p><strong>The Show.</strong> Your ordered list of Songs for tonight's gig, with automatic background preloading of the next Song while you play the current one.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Real-World Stage Use Case</span><br />
+										<strong>Why Build Bricks First?</strong> Suppose you spend Tuesday afternoon dialing in the ultimate Hammond B3 + Leslie strip, complete with all nine drawbars mapped to your controller sliders, expression pedal on CC 11, and a high-pass filter so you don't step on the bass player's frequencies. Save that strip once as <code>Dirty B3.orstrip</code>.<br /><br />
+										Now, whenever your band adds three new classic rock tunes on Friday afternoon, you don't re-map a single knob. You open <strong>BUILD SONG</strong>, check the box next to <code>Dirty B3</code>, check <code>70s Rhodes</code>, check <code>Oberheim Brass</code>, type the song title, and hit <strong>BUILD &amp; LOAD SONG</strong>. You're gig-ready in twelve seconds.
+									</blockquote>
+								</div>

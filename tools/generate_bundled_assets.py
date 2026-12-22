@@ -6,7 +6,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_HEADER = os.path.join(REPO_ROOT, "Source", "BundledAssetsData.h")
 OUTPUT_WXS = os.path.join(REPO_ROOT, "installer", "BundledPresets.wxs")
 
-FOLDERS = ["strips", "synth-presets", "fm-presets", "fm-sysex"]
+FOLDERS = ["strips", "synth-presets", "fm-presets", "fm-sysex", "i18n"]
 
 def sanitize_id(name):
     clean = re.sub(r'[^a-zA-Z0-9_]', '_', name)
@@ -72,7 +72,8 @@ def main():
         out.write("void seedEmbeddedAssets(const juce::File& appRoot) {\n")
         out.write("    for (const auto& entry : BundledData::kFiles) {\n")
         out.write("        juce::File dest = appRoot.getChildFile(entry.relativePath);\n")
-        out.write("        if (!dest.existsAsFile()) {\n")
+        out.write("        const bool isI18n = juce::String(entry.relativePath).startsWith(\"i18n/\");\n")
+        out.write("        if (!dest.existsAsFile() || (isI18n && (size_t)dest.getSize() != entry.size)) {\n")
         out.write("            dest.getParentDirectory().createDirectory();\n")
         out.write("            dest.replaceWithData(entry.data, entry.size);\n")
         out.write("        }\n")

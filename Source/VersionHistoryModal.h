@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "SaveHistory.h"
@@ -28,12 +29,12 @@ public:
         list.setOutlineThickness(1);
         list.setRowHeight(30);
 
-        restoreBtn.setButtonText("Restore selected");
+        restoreBtn.setButtonText(TR_ID("button:963f28fa", "Restore selected"));
         setButtonRole(restoreBtn, ButtonRole::Primary);
         restoreBtn.onClick = [this] { confirmAndRestoreSelected(); };
         addAndMakeVisible(restoreBtn);
 
-        revealBtn.setButtonText("Open history folder");
+        revealBtn.setButtonText(TR_ID("button:2a998df5", "Open history folder"));
         setButtonRole(revealBtn, ButtonRole::Subtle);
         revealBtn.onClick = [this] {
             auto dir = SaveHistory::dirFor(item);
@@ -42,7 +43,7 @@ public:
         };
         addAndMakeVisible(revealBtn);
 
-        closeBtn.setButtonText("Close");
+        closeBtn.setButtonText(TR_ID("chrome:close", "Close"));
         setButtonRole(closeBtn, ButtonRole::Standard);
         closeBtn.onClick = [this] { close(); };
         addAndMakeVisible(closeBtn);
@@ -68,12 +69,12 @@ public:
         const bool inDialog = (findParentComponentOfClass<juce::DialogWindow>() != nullptr);
         ModalFrame::paintOverlayScrimAndPanel(
             g, getLocalBounds(), panelBounds(),
-            "Version history - " + item.getFileNameWithoutExtension(), 42, !inDialog);
+            TR("Version history") + " - " + item.getFileNameWithoutExtension(), 42, !inDialog);
 
         if (files.isEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textFaint));
             g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, false));
-            g.drawText("No snapshots recorded yet (saved automatically whenever this item changes).",
+            g.drawText(TR_ID("drawtext:26a95dcf", "No snapshots recorded yet (saved automatically whenever this item changes)."),
                        list.getBounds(), juce::Justification::centred, true);
         }
     }

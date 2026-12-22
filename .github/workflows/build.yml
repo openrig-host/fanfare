@@ -2,7 +2,7 @@ name: Build Fanfare (Windows & macOS)
 
 on:
   push:
-    branches: [trunk, main, mac-port]
+    branches: [trunk, main, mac-port, 'exp/**']
     tags: ['v*']
     paths-ignore:
       - '**.md'

@@ -1,0 +1,24 @@
+								<div class="container">
+									<h3>23. Rig Doctor: 아픈 셋업 진단 &amp; 재활</h3>
+									<p>Windows에서는 누구든 결국 이런 일을 겪습니다: 서드파티 VST3 제조사가 업데이트를 냈는데 예전에 저장된 패치 블롭에서 버벅이거나, 샘플 디스크 드라이브 레터가 바뀌거나, 새로 추가한 플러그인이 COM/QML 초기화 안에서 멈춰 버립니다 - 그리고 지난달까지 멀쩡했던 Song 셋업 (<code>.json</code>)이 갑자기 로드를 거부하죠. 페이더, 키 스플릿, CC 매핑, 장면이 담긴 24개 스트립을 통째로 날리는 대신, <strong>Rig Doctor</strong>를 여세요:</p>
+									<ul>
+										<li><strong>Rig Doctor 여는 법:</strong> 왼쪽 <strong><code>곡</code></strong> 사이드바에서 아무 곡이나 우클릭한 뒤 <strong><code>진단 및 복구 (Rig Doctor)...</code></strong>을 고르거나, <strong><code>도구 &rarr; Rig doctor...</code></strong> (또는 <code>파일 &rarr; Diagnose &amp; repair song...</code>) 메뉴를 쓰고, Missing / Timed-Out Plugins 토스트나 Song Load Failed 대화상자의 <strong><code>Rig Doctor...</code></strong>을 곧바로 클릭해도 됩니다.</li>
+										<li><strong>자동 정적 검사, <code>.bak</code> diff &amp; 로그 포렌식:</strong> 셋업을 여는 순간 Rig Doctor가 JSON 스키마, Base64 플러그인 상태 블롭, 디스크의 설치된 VST3 경로, 외부 WAV/IR/MP3 미디어 파일, 세션 잠김 경로를 검증합니다. 같은 폴더에 <code>&lt;song&gt;.json.bak</code>이 있으면, 모든 슬롯을 백업과 자동 대조하고 (<code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code>, <code>PATCH EDITED vs .bak</code> 강조) 해당 곡 관련 최근 스톨이나 타임아웃을 <code>OpenRig_log.txt</code>에서 훑습니다 - 보통 테스트를 돌리기도 전에 범인의 이름이 나옵니다.</li>
+										<li><strong>격리 드라이런 플러그인 테스터 (<code>모든 플러그인 테스트</code> / <code>선택 테스트</code>):</strong> 각 VST3를 라이브 곡 로더와 완전히 같은 STA 메시지 스레드 vs MTA 워커 스레드 경로로 하나씩 인스턴스화하고, 저장된 Base64 패치 상태를 적용한 뒤, 조용히 <code>prepareToPlay</code> + <code>processBlock</code> 검사를 돌려 정확한 로드 시간(밀리초)을 보고합니다 (<code>PASS (412 ms)</code>). 실패라면 유형을 분류하죠 (<code>PATCH FAULT &rarr; Reset Patch</code> vs. <code>STALLED &rarr; Remove/Reset</code>). RAM을 크게 쓰는 Kontakt이나 Omnisphere 셋업을 조사할 때는 <em>테스트 전 활성 라이브 리그 언로드</em>를 먼저 체크하세요.</li>
+										<li><strong>슬롯별 정밀 동작 (부수 피해 zero):</strong> 모든 플러그인 행에 파괴적이지 않은 동작 버튼 4개가 있습니다:
+											<ul>
+												<li><strong><code>KEEP</code>:</strong> 플러그인과 저장된 패치를 그대로 둡니다.</li>
+												<li><strong><code>끔</code>:</strong> 플러그인과 패치는 슬롯에 두되 <code>enabled = false</code>로 두고, 나중에 수동으로 다시 켤 수 있습니다.</li>
+												<li><strong><code>재설정</code>:</strong> 플러그인은 슬롯에 두되 망가진 Base64 패치 블롭만 지워, VST3가 팩토리 이니셜 패치로 깔끔하게 부팅합니다 - 슬롯의 페이더, 스플릿, CC, 장면은 그대로.</li>
+												<li><strong><code>제거</code>:</strong> 체인에서 해당 플러그인 항목만 제거하고, 스트립, 믹서 라우팅, 키 레인지, CC 바인딩, 모든 장면 (Scene)은 온전히 남깁니다.</li>
+											</ul>
+										</li>
+										<li><strong>원클릭 복구 도구:</strong> 무거운 곡이 인스턴스 언로드 후 빌드를 선호한다면 <strong><em>포스 클린 슬레이트 로드 (<code>freshBuild</code>)</em></strong>을 토글하고, 죽은 미디어 참조를 지우려면 <strong><em>누락된 WAV/IR/MP3 경로 지우기</em></strong>를 체크하고, 세션 중 이전에 타임아웃된 플러그인을 재시도하려면 <strong><code>세션 잠금 해제</code></strong>를 누르고, 이전 스냅샷으로 되돌리려면 <strong><code>.BAK 복원</code></strong> / <strong><code>기록...</code></strong>을 쓰세요. 준비되면 <strong><code>사본 저장...</code></strong>, <strong><code>복구 및 저장</code></strong> (<code>.bak</code> 백업과 버전 히스토리 스냅샷 기록 후 원자적 쓰기), 또는 <strong><code>복구 및 지금 로드</code></strong>를 선택하세요.</li>
+										<li><strong>커맨드라인 컴패니언 (<code>tools/rig_doctor.ps1</code>):</strong> Fanfare를 열기 전에 터미널에서 곡 폴더를 훑어보고 싶으신가요? <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code>을 실행하면 전체 플러그인 인벤토리, <code>.bak</code> diff, 로그 스캔이 출력되고, <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code>를 넘기면 파일 오프라인 재활도 가능합니다.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>13개 플러그인 밴드 셋업, 45초 만에 재활시키기:</strong> 리허설에서 <em>Last Waltz</em>를 클릭했는데 로드가 반에서 멈춥니다. 사이드바에서 곡을 우클릭 &rarr; <code>진단 및 복구 (Rig Doctor)...</code>. 포렌식 리포트가 즉시 <code>+NEW vs .bak &rarr; Strip 16: Raum</code>을 집어줍니다 (혹은 <code>모든 플러그인 테스트</code>가 <code>Strip 7: PATCH FAULT</code>를 표시). 해당 행에서만 <code>재설정</code> (또는 <code>제거</code>)을 클릭하고 <strong><code>복구 및 지금 로드</code></strong>를 누르면, 24개 스트립, 스플릿, 장면이 전부 콘솔에 그대로 돌아옵니다 - 재빌드 ZERO.
+									</blockquote>
+								</div>

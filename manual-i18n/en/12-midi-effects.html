@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. MIDI Effects: Transpose, Arpeggiator &amp; Harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Click <code>MIDI</code> on any strip to open its real-time MIDI processor. Everything on this screen happens <em>after</em> the strip's Note Range split filter and <em>before</em> your VST plugins (or external MIDI-OUT synth), which opens up an absurd number of stage shortcuts:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Module</th>
+													<th>What It Does &amp; How It Works</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> to <code>+48 st</code>)</strong></td>
+													<td>Shifts incoming notes in semitones for <em>this strip only</em>. Because it runs after the Note Range split, your split points on the physical keyboard never move when you transpose a sound up two octaves or into another key.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Tempo-synced pattern generator with exact <code>BPM</code> (<code>1</code> to <code>999</code> with hold-to-repeat <code>+/-</code> nudge arrows), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), staccato/legato <code>GATE</code> length (<code>0.01..1.0</code>), and four pattern engines: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down), and <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Stacks up to 3 octaves above and 3 octaves below every note you play. Uses reference-counted note tracking so if your hand plays a note that the Octaver is already holding, releasing one key won't prematurely choke the other.</td>
+												</tr>
+												<tr>
+													<td><strong>Scale Harmony &amp; Chord Trigger</strong></td>
+													<td>Click <strong><code>CHORD MAP...</code></strong> to open the interactive 4-octave visual harmonizer &amp; chord-trigger editor. Choose <strong>Scale Harmony</strong> (automatic diatonic 3rds/5ths/6ths/octaves in any key &amp; mode), <strong>Custom Chord Trigger</strong> (map any single key to any multi-note voicing via live <strong>Record from Keyboard</strong>, Quick-Fill triads/7ths, or importing third-party <strong>Ripchord <code>.rpc</code></strong> preset files), or the built-in <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, and <code>PLAY IN C SPLIT</code> stage presets. Reference-counted voice tracking guarantees zero stuck notes even on overlapping triggers.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Sends the generated harmony/octave notes across the console into a <em>different</em> strip while keeping your played root note on the current strip.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Stage Use Case 1 &middot; Transpose</span><br />
+										<strong>Playing Every Song in C ("The People's Key!"):</strong> Look, nobody became a gigging keyboard player because they love reading five flats in D-flat major at 12:45 AM, or because the singer woke up with a scratchy throat and wants to drop "Valerie" down a half-step into E-flat.<br /><br />
+										With per-strip <strong>Transpose</strong>, you can set up every single song in your setlist so you play in <strong>C Major (The People's Key!)</strong> the entire night. Song is in E-flat? Set Transpose to <code>+3 st</code> and hammer away on the white keys. Song is in B? Set it to <code>-1 st</code>. The audience won't care! (Though the bass player who's watching your hands to know the next chord will be thrown for an absolute loop.)<br /><br />
+										<strong>Split-Board Bonus:</strong> When you slice an 88-key board into four small zones, your upper-right horn section ends up living in the piccolo register where trumpets sound like angry mosquitoes. Drop that strip's Transpose to <code>-24 st</code> (two octaves down), and playing the top octave of your keyboard triggers rich, chest-rattling baritone and tenor brass right in their sweet spot.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Stage Use Case 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" &amp; One-Finger 80s Synth Bubbles:</strong> Trying to hand-play Nick Rhodes' relentless 16th-note Roland Jupiter-8 percolation on "Hungry Like the Wolf" for four straight minutes while also hitting the chorus brass stabs and synth strings is a recipe for carpal tunnel.<br /><br />
+										Instead, isolate a single bottom key on your keyboard (say, <code>C2</code>) as its own strip zone, turn the <strong>Arpeggiator</strong> <code>ON</code>, dial the <code>BPM</code> to <code>127.0</code>, set Pattern to <code>RND</code> (or <code>U/D</code>) with <code>OCT UP: 2</code> and a tight, bouncy <code>GATE</code> around <code>0.35</code>. Hold down one finger in the bottom corner (or tap a sustain pedal) and the classic 1982 Rio synth bubble locks in all night while both of your hands stay free for the rest of the arrangement. Same trick works for "Baba O'Riley," "Save a Prayer," Stranger Things synth beds, or turning a static string pad into a rhythmic disco chop.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Stage Use Case 3 &middot; Octaver &amp; Harmonizer</span><br />
+										<strong>Monster 3-Octave Brass &amp; One-Hand "Africa":</strong> Need a massive 1970s Earth, Wind &amp; Fire horn stab or a 6-octave cinematic piano octave hit, but your left hand is busy playing synth bass? Turn the <strong>Octaver</strong> <code>ON</code> with <code>OCTAVES UP: 1</code> and <code>OCTAVES DOWN: 1</code>. Every single-note brass line you play with two fingers automatically fires across three octaves at once.<br /><br />
+										For Toto's "Africa," turn on <code>AFRICA: PART 1</code> (or <code>PLAY IN C SPLIT</code>), set <strong>Route Harmony To</strong> so the harmony voices feed your Marimba/Brass strip on Strip 4 while your main synth plays the lead on Strip 3, and set Strip 4's MIDI Channel (in the <code>CC</code> window) to <code>None (Routed Only)</code>. Suddenly you sound like four session players in 1982 using one right hand.
+									</blockquote>
+								</div>

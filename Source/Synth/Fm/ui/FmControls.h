@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include <cmath>
 #include <functional>
+#include "../../../I18n.h"
 #include "FmUiMetrics.h"
 
 namespace FanfareFm::Ui {
@@ -24,7 +25,7 @@ public:
         maxVal(juce::jmax(1, maxValue)),
         defVal(juce::jlimit(0, juce::jmax(1, maxValue), defaultValue)),
         bipolar(isBipolar), centerVal(bipolarCenter), currentVal(defVal) {
-    setTooltip(fullName);
+    setTooltip(TR(fullName));
   }
 
   std::function<void(int)> onValueChanged;
@@ -63,7 +64,7 @@ public:
     g.setColour(ThemeManager::get(hovered || dragging ? Theme::Role::text
                                                       : Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.04f));
-    g.drawFittedText(shortTitle, labelArea, juce::Justification::centred, 1,
+    g.drawFittedText(TR(shortTitle), labelArea, juce::Justification::centred, 1,
                      0.78f);
 
     paintReadoutWell(g);
@@ -287,7 +288,7 @@ public:
       : shortTitle(std::move(shortLabel)), fullName(std::move(fullTitle)),
         defNorm(juce::jlimit(0.0f, 1.0f, defaultNorm)), bipolar(isBipolar),
         maxDiscrete(discreteStepsMax), normValue(defNorm) {
-    setTooltip(fullName);
+    setTooltip(TR(fullName));
   }
 
   std::function<void(float)> onNormChanged;
@@ -325,7 +326,7 @@ public:
     g.setColour(ThemeManager::get(hovered || dragging ? Theme::Role::text
                                                       : Theme::Role::engrave));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.04f));
-    g.drawFittedText(shortTitle, labelArea, juce::Justification::centred, 1,
+    g.drawFittedText(TR(shortTitle), labelArea, juce::Justification::centred, 1,
                      0.78f);
 
     if (!readoutArea.isEmpty()) {
@@ -594,7 +595,7 @@ public:
       g.setColour(ThemeManager::get(on ? Theme::Role::text
                                        : Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.03f));
-      g.drawFittedText(labels[i], textRect, juce::Justification::centred, 1,
+      g.drawFittedText(TR(labels[i]), textRect, juce::Justification::centred, 1,
                        0.72f);
     }
   }
@@ -686,7 +687,7 @@ public:
     g.setColour(ThemeManager::get(isOn ? Theme::Role::text
                                        : Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.03f));
-    g.drawFittedText(isOn ? textOn : textOff,
+    g.drawFittedText(TR(isOn ? textOn : textOff),
                      b.withTrimmedTop(3.2f).toNearestInt(),
                      juce::Justification::centred, 1, 0.72f);
   }

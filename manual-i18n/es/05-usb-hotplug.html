@@ -1,0 +1,14 @@
+								<div class="container">
+									<h3>5. Conexión en caliente USB a prueba de escenario y autorecuperación</h3>
+<p>En la mayoría de los DAW de Windows, si un controlador MIDI USB o una interfaz de audio ASIO USB pierde la conexión durante medio segundo, te llevas como premio una pantalla congelada, un puerto MIDI muerto que se niega a reconectar hasta que reinicies la app, o una explosión terrorífica de ruido blanco a toda escala.</p>
+									<p> Fanfare monitoriza continuamente tanto tus puertos MIDI USB como tu flujo de audio ASIO/WASAPI:</p>
+									<ul>
+										<li><strong>Revinculación automática de MIDI USB:</strong> Cada segundo, Fanfare busca teclados MIDI USB recién conectados o reiniciados. Si un teclado se cae, Fanfare dispara un <code>Pánico</code> automático para evitar notas colgadas; en el momento en que lo vuelves a enchufar, Fanfare cierra el handle obsoleto de Windows y reabre el puerto en vivo.</li>
+										<li><strong>Recuperación automática de audio ASIO:</strong> Si tu interfaz de audio desaparece o sus callbacks de hardware se bloquean durante más de 1.5 segundos, Fanfare entra en modo de recuperación (mostrando <code>LAT: RECONNECT...</code> en la barra superior) y reinicializa automáticamente tu driver ASIO exacto, frecuencia de muestreo, tamaño de buffer y enrutamiento de canales en cuanto el bus USB se estabiliza.</li>
+									</ul>
+
+									<blockquote>
+										<span class="use-case-label">Caso práctico en el escenario</span><br />
+										<strong>El incidente del bajista:</strong> Cuando tu bajista arranca accidentalmente tu cable USB del ordenador a mitad de canción, no toques el ratón. No reinicies Fanfare. Ni siquiera abras Ajustes de audio. Simplemente vuelve a enchufar el cable USB, cuenta hasta tres, retoma la interpretación y sonríele a tu bajista. Posiblemente la actualización más importante en la historia de Fanfare.
+									</blockquote>
+								</div>

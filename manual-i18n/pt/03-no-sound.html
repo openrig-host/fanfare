@@ -1,0 +1,56 @@
+									<div class="container">
+										<h3>3. O Checklist de Emergência sem Som</h3>
+										<p>Nada está saindo e o baterista está contando. Percorra esta lista de cima para baixo; ela está ordenada pela frequência com que cada item acaba sendo o culpado, e o número um é embaraçosamente comum.</p>
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>#</th>
+														<th>Verificação</th>
+														<th>A Correção</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>1</td>
+														<td><strong>O canal está no mudo?</strong></td>
+														<td>As Músicas carregam com todos os canais no mudo, por segurança (para nada estourar no carregamento), e uma troca de Cena pode tê-lo silenciado desde então. Tire do mudo e siga em frente.</td>
+													</tr>
+													<tr>
+														<td>2</td>
+														<td><strong>Os faders estão abertos?</strong></td>
+														<td>Fader dourado <code>FOH</code> para a casa, fader ciano <code>IEM</code> para os seus ouvidos. Leia também o dropdown de roteamento na base do canal: se ele diz <code>Direct: Out 3+4</code> mas suas caixas de som estão nas saídas 1+2, seu piano está tocando para uma sala vazia.</td>
+													</tr>
+													<tr>
+														<td>3</td>
+														<td><strong>Canal MIDI incompatível.</strong></td>
+														<td>Seu teclado transmite em um canal MIDI; o canal está ouvindo em outro. Abra a janela <code>CC</code> do canal e ajuste <code>MIDI Ch</code> para <code>Omni</code> como teste. O som apareceu? Era o canal; configure direito depois.</td>
+													</tr>
+													<tr>
+														<td>4</td>
+														<td><strong>Faixa de notas colapsada.</strong></td>
+														<td>Clique no botão de faixa no canal. Se a zona destacada for uma fatia mínima do teclado, aperte <code>RESETAR</code> para a faixa completa.</td>
+													</tr>
+													<tr>
+														<td>5</td>
+														<td><strong>Dispositivo de áudio ou canais errados.</strong></td>
+														<td>Abra o <code>AUDIO SETTINGS</code> no ícone de engrenagem: driver ASIO correto selecionado e os canais de saída em que suas caixas de som estão de fato habilitados.</td>
+													</tr>
+													<tr>
+														<td>6</td>
+														<td><strong>O plugin não carregou (ou uma Música travou).</strong></td>
+														<td>Olhe os slots do canal: um slot vazio significa que o plugin falhou ou está ausente. Rode <code>ESCANEAR PLUGINS</code> e recarregue, ou clique em <code>RIG DOCTOR...</code> no banner de aviso (ou <code>Ferramentas &rarr; Rig doctor...</code>, <a href="#rig-doctor">Capítulo 23</a>) para isolar e reparar um patch quebrado ou um plugin travado.</td>
+													</tr>
+													<tr>
+														<td>7</td>
+														<td><strong>Aperte <code>PANIC</code> mesmo assim.</strong></td>
+														<td>Notas presas, sustain travado, controladores engasgados: um toque em <code>PANIC</code> (ou <code>P</code>) varre todos os 16 canais e te dá uma folha em branco.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<blockquote>
+											<span class="use-case-label">A Versão das 23h30</span><br />
+											<strong>Mudo. Faders. Canal. Faixa. Dispositivo. Slot. PANIC.</strong> Sete verificações, trinta segundos, e praticamente sempre é uma das três primeiras. Se as sete passarem limpas, confira se as caixas de som do PA estão ligadas. Já aconteceu com músicos melhores que você.
+										</blockquote>
+									</div>

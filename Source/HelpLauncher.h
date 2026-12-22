@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
 #include "Version.h"
@@ -27,13 +28,13 @@ inline void openHelpManual(const juce::String& anchor = {}) {
 }
 
 inline void styleHelpButton(juce::TextButton& btn, const juce::String& anchor, const juce::String& tooltipText = {}) {
-    btn.setButtonText("Help");
+    btn.setButtonText(TR_ID("button:fc8a7734", "Help"));
     setButtonRole(btn, ButtonRole::Help);
     btn.setColour(juce::TextButton::buttonColourId, ThemeManager::get(Theme::Role::helpFaceTop));
     btn.setColour(juce::TextButton::textColourOffId, ThemeManager::get(Theme::Role::helpText));
     btn.setTooltip(tooltipText.isNotEmpty()
-                       ? tooltipText.replace("HAAALP! ", "")
-                       : "Open the Fanfare Stage Manual to this exact section");
+                       ? TR(tooltipText.replace("HAAALP! ", ""))
+                       : TR("Open the Fanfare Stage Manual to this exact section"));
     btn.onClick = [anchor]() {
         openHelpManual(anchor);
     };

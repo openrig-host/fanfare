@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Sávonkénti erőforrás &amp; DSP inspector</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Kattints a <strong><code>CPU: %</code></strong> vagy <strong><code>RAM: MB</code></strong> kijelzőre a felső telemetriai sorban bármikor a <strong>Fanfare Resource &amp; DSP Inspector</strong> megnyitásához. Négy élő memória/CPU összesítő kártyát mutat a tetején (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em> és <em>SZABAD RENDSZER RAM</em>), valamint egy élő sávonkénti táblázatot, amely pontosan megmutatja, mennyi valós idejű DSP CPU-százalékot fogyaszt minden sáv és Aux Return.</p>
+									<p>Egy furcsaság, amit érdemes tudni, mielőtt megriasztana: a <em>Total Real-Time DSP Load</em> az egyes sávok terhelésének összege, és mivel a sávok párhuzamosan feldolgozódnak, jogosan meghaladhatja a 100%-ot. A fejléc <code>CPU</code> kijelzője az a szám, amely ténylegesen előrejelzi a kieséseket.</p>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>A tettes plugin megtalálása a downbeat előtt:</strong> A CPU-mérőd hirtelen 65%-ra ugrik, és nyolc sáv van betöltve. Ahelyett hogy találgatnád, melyik plugin eszi meg élve a processzorodat, kattints a <code>CPU:</code> elemre a felső sorban. Azonnal látni fogod, hogy a 2. sáv (Rhodes) 1.8% CPU-t használ, a 3. sáv (B3) 3.2% CPU-t, a 6. sávban pedig egy boutique szintetizátor „Ultra 16x Oversampling” bekapcsolva önmagában 48% CPU-t eszik. Némítsd a 6. sávot, vagy kapcsold az oversamplingjét 2x-re, és a CPU-d azonnal visszaesik 10%-ra.
+									</blockquote>
+								</div>

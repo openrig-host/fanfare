@@ -1,0 +1,14 @@
+									<div class="container">
+										<h3>5. USB Hotplug &amp; Pemulihan Otomatis yang Tahan Panggung</h3>
+<p>Di kebanyakan DAW Windows, kalau sebuah controller USB MIDI atau audio interface USB ASIO kehilangan koneksi setengah detik saja, hadiahnya adalah layar beku, port MIDI mati yang menolak menyambung ulang sampai Anda me-restart aplikasinya, atau ledakan white noise skala penuh yang bikin merinding.</p>
+										<p> Fanfare memantau terus-menerus port USB MIDI Anda sekaligus aliran audio ASIO/WASAPI Anda:</p>
+										<ul>
+											<li><strong>Re-Binding USB MIDI Otomatis:</strong> Tiap detik, Fanfare memeriksa keyboard USB MIDI yang baru dicolok atau baru di-power-cycle. Kalau sebuah keyboard hilang, Fanfare menembakkan <code>PANIC</code> otomatis supaya tidak ada nada yang menggantung; begitu Anda colok kembali, Fanfare menutup handle Windows yang basi dan membuka lagi portnya secara live.</li>
+											<li><strong>Pemulihan Audio ASIO Otomatis:</strong> Kalau audio interface Anda menghilang atau hardware callbacks-nya macet lebih dari 1.5 detik, Fanfare masuk ke mode pemulihan (menampilkan <code>LAT: RECONNECT...</code> di bar atas) dan menginisialisasi ulang secara otomatis driver ASIO persis Anda, sample rate, ukuran buffer, dan routing kanal begitu bus USB tenang kembali.</li>
+										</ul>
+
+										<blockquote>
+											<span class="use-case-label">Contoh Pemakaian Nyata di Panggung</span><br />
+											<strong>Insiden Pemain Bass:</strong> Saat pemain bass Anda tidak sengaja menyentak kabel USB Anda keluar dari komputer di tengah lagu, jangan sentuh mouse. Jangan restart Fanfare. Jangan buka Audio Settings pun. Colok saja kembali kabel USB-nya, hitung sampai tiga, lanjut bermain, lalu tersenyum ke arah pemain bass Anda. Mungkin inilah update paling penting dalam sejarah Fanfare.
+										</blockquote>
+									</div>

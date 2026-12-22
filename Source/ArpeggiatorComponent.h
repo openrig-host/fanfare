@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "SimpleArpeggiator.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ThemeManager.h"
@@ -12,14 +13,14 @@ public:
         : arpeggiator(arp), closeCallback(std::move(onClose))
     {
         // Title
-        titleLabel.setText("ARPEGGIATOR", juce::dontSendNotification);
+        titleLabel.setText(TR_ID("label:161b0ab2", "ARPEGGIATOR"), juce::dontSendNotification);
         titleLabel.setFont(juce::FontOptions(20.0f, juce::Font::bold));
         titleLabel.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
         titleLabel.setJustificationType(juce::Justification::centred);
         addAndMakeVisible(titleLabel);
 
         // Enable toggle
-        enableBtn.setButtonText("ON");
+        enableBtn.setButtonText(TR_ID("button:3ef5ecd2", "ON"));
         enableBtn.setClickingTogglesState(true);
         enableBtn.setToggleState(arpeggiator.enabled.load(), juce::dontSendNotification);
         enableBtn.onClick = [this] {
@@ -29,7 +30,7 @@ public:
         addAndMakeVisible(enableBtn);
 
         // BPM editor
-        bpmLabel.setText("BPM", juce::dontSendNotification);
+        bpmLabel.setText(TR_ID("label:10516c36", "BPM"), juce::dontSendNotification);
         bpmLabel.setJustificationType(juce::Justification::centred);
         addAndMakeVisible(bpmLabel);
 
@@ -43,7 +44,7 @@ public:
         addAndMakeVisible(bpmEditor);
 
         // Octave Up
-        octUpLabel.setText("OCT UP", juce::dontSendNotification);
+        octUpLabel.setText(TR_ID("label:7249a042", "OCT UP"), juce::dontSendNotification);
         addAndMakeVisible(octUpLabel);
         octUpSlider.setRange(0, 4, 1);
         octUpSlider.setValue(arpeggiator.octavesUp.load(), juce::dontSendNotification);
@@ -51,7 +52,7 @@ public:
         addAndMakeVisible(octUpSlider);
 
         // Octave Down
-        octDownLabel.setText("OCT DOWN", juce::dontSendNotification);
+        octDownLabel.setText(TR_ID("label:facac3c8", "OCT DOWN"), juce::dontSendNotification);
         addAndMakeVisible(octDownLabel);
         octDownSlider.setRange(0, 4, 1);
         octDownSlider.setValue(arpeggiator.octavesDown.load(), juce::dontSendNotification);
@@ -59,7 +60,7 @@ public:
         addAndMakeVisible(octDownSlider);
 
         // Gate
-        gateLabel.setText("GATE", juce::dontSendNotification);
+        gateLabel.setText(TR_ID("label:341497bf", "GATE"), juce::dontSendNotification);
         addAndMakeVisible(gateLabel);
         gateSlider.setRange(0.01, 1.0, 0.01);
         gateSlider.setValue(arpeggiator.gate.load(), juce::dontSendNotification);
@@ -67,7 +68,7 @@ public:
         addAndMakeVisible(gateSlider);
 
         // Pattern buttons
-        patternLabel.setText("PATTERN", juce::dontSendNotification);
+        patternLabel.setText(TR_ID("label:3c22500a", "PATTERN"), juce::dontSendNotification);
         addAndMakeVisible(patternLabel);
 
         const char* names[] = {"UP", "DOWN", "UP/DOWN", "RND"};

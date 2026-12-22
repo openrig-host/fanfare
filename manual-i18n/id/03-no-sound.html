@@ -1,0 +1,56 @@
+									<div class="container">
+										<h3>3. Daftar Periksa Darurat saat Tidak Ada Suara</h3>
+										<p>Tidak ada suara keluar dan drummer mulai menghitung. Kerjakan daftar ini dari atas; urutannya disusun berdasarkan seberapa sering tiap butir ternyata jadi biang keladi, dan nomor satu begitu sering terjadi sampai memalukan.</p>
+										<div class="table-wrapper">
+											<table class="alt">
+												<thead>
+													<tr>
+														<th>#</th>
+														<th>Pemeriksaan</th>
+														<th>Solusinya</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>1</td>
+														<td><strong>Apakah strip dalam keadaan mute?</strong></td>
+														<td>Lagu dimuat dengan semua strip dalam kondisi mute demi aman (jadi tidak ada yang meledak saat loading), dan pergantian <code>Scene</code> bisa saja memute-nya setelahnya. Lepas mute-nya lalu lanjut.</td>
+													</tr>
+													<tr>
+														<td>2</td>
+														<td><strong>Apakah fader sudah di atas?</strong></td>
+														<td>Fader emas <code>FOH</code> untuk speaker utama, fader sian <code>IEM</code> untuk telinga Anda. Periksa juga dropdown routing di bagian bawah strip: kalau tertulis <code>Direct: Out 3+4</code> padahal speaker Anda terpasang di output 1+2, piano Anda justru tampil untuk ruangan kosong.</td>
+													</tr>
+													<tr>
+														<td>3</td>
+														<td><strong>Channel MIDI tidak cocok.</strong></td>
+														<td>Keyboard Anda mengirim di satu channel, sementara strip mendengarkan di channel lain. Buka jendela <code>CC</code> milik strip dan atur <code>MIDI Ch</code> ke <code>Omni</code> untuk percobaan. Suara muncul? Berarti memang soal channel; atur ulang dengan benar setelahnya.</td>
+													</tr>
+													<tr>
+														<td>4</td>
+														<td><strong>Rentang Nada menyusut.</strong></td>
+														<td>Klik tombol rentang pada strip. Kalau zona yang disorot tinggal sekeping kecil dari keyboard, tekan <code>RESET</code> untuk rentang penuh.</td>
+													</tr>
+													<tr>
+														<td>5</td>
+														<td><strong>Perangkat audio atau channel salah.</strong></td>
+														<td>Buka <code>AUDIO SETTINGS</code> dari ikon Gear: pastikan driver ASIO yang benar terpilih, dan channel output tempat speaker Anda terpasang benar-benar aktif.</td>
+													</tr>
+													<tr>
+														<td>6</td>
+														<td><strong>Plugin gagal dimuat (atau lagu macet).</strong></td>
+														<td>Lihat slot milik strip: slot kosong berarti plugin gagal atau tidak ada. Jalankan <code>SCAN FOR PLUGINS</code> lalu muat ulang - atau klik <code>RIG DOCTOR...</code> pada banner peringatan (atau <code>Tools &rarr; Rig doctor...</code>, <a href="#rig-doctor">Bab 23</a>) untuk mengisolasi dan memperbaiki patch yang rusak atau plugin yang macet.</td>
+													</tr>
+													<tr>
+														<td>7</td>
+														<td><strong>Tekan saja <code>PANIC</code>.</strong></td>
+														<td>Not yang nyangkut, sustain yang mentok, controller yang macet: satu tekanan <code>PANIC</code> (atau <code>P</code>) menyapu semua 16 channel dan mengembalikan kondisi bersih.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<blockquote>
+											<span class="use-case-label">Versi Jam 11:30 Malam</span><br />
+											<strong>Mute. Fader. Channel. Range. Device. Slot. Panic.</strong> Tujuh pemeriksaan, tiga puluh detik, dan hampir selalu penyebabnya ada di tiga pemeriksaan pertama. Kalau ketujuhnya aman, periksa apakah speaker PA sudah dinyalakan. Ini pernah terjadi pada pemain yang lebih hebat dari Anda.
+										</blockquote>
+									</div>

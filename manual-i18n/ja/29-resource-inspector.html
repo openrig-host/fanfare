@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. ストリップ別リソース &amp; DSP インスペクター</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>上部テレメトリーバーの <strong><code>CPU: %</code></strong> または <strong><code>RAM: MB</code></strong> 表示をクリックすると、いつでも <strong>Fanfare Resource &amp; DSP Inspector</strong> が開きます。上部には4枚のライブ集計カード (<em>Process RAM Working Set</em>、<em>Virtual Commit Charge</em>、<em>Total Real-Time DSP Load</em>、<em>Free System RAM</em>)、その下に、各ストリップと Aux Return がリアルタイム DSP CPU をどれだけ消費しているかを示すライブテーブルが表示されます。</p>
+									<p>驚く前に知っておきたい一点: <em>Total Real-Time DSP Load</em> は各ストリップの個別負荷の合計値で、ストリップは並列処理されるため、正当に 100% を超え得ます。音切れを本当に予兆するのはヘッダーの <code>CPU</code> 表示のほうです。</p>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>ダウンビート前に犯人プラグインを見つける:</strong> CPU メーターが突然 65% に跳ね上がり、ストリップは8本ロード済み。どのプラグインがプロセッサーを食い散らかしているか勘で探す代わりに、トップバーの <code>CPU:</code> をクリック。すれば一目瞭然、Strip 2 (Rhodes) が 1.8%、Strip 3 (B3) が 3.2%、そして Strip 6 のブティックシンセは「Ultra 16x Oversampling」がオンのまま、独りで 48% を平らげている。Strip 6 をミュートするかオーバーサンプリングを 2x に落とせば、CPU はあっさり 10% に戻るわけです。
+									</blockquote>
+								</div>

@@ -1,0 +1,13 @@
+{
+  "chunk": "15-coplan-dx.html",
+  "id": "coplan-dx",
+  "lang": "pa",
+  "source_sha256": "5185e94be5c6431d5237c022ea61afaf5bd784471dc83e815f55ed759e7662da",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:52:19Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

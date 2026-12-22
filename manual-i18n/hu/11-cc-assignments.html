@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC-hozzárendelések és B3 inverz drawbarok</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Kattints a <code>CC</code> gombra bármely sávon (vagy tartsd lenyomva az FOH/IEM/némítás vezérlőit) a <strong>CC-hozzárendelés kezelő</strong> megnyitásához. Alapértelmezetten a Fanfare szándékosan kiszűri a leképezetlen MIDI CC-ket (kivéve a <strong>CC 1 Mod Wheel</strong> és <strong>CC 64 Sustain</strong>), hogy egy véletlen érintés a kontroller egyik gombjához ne hangolja el a szintidet a szóló közepén. Csak a CC 1, a CC 64 és az áltad leképezett vagy átengedett CC-k jutnak be.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Funkció</th>
+													<th>Hogyan működik</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Kontrollerprofil (<code>Profil</code> / <code>Szerk...</code> vagy <code>Rig &rarr; Kontrollerprofil...</code>)</strong></td>
+													<td>Definiáld a fizikai billentyűzeted gombjainak, csúszkáinak és kapcsolóinak CC-it <em>egyszer</em> (globálisan tárolva a <code>%APPDATA%\Fanfare\controller_profile.json</code> fájlban, Yamaha CK88 alapértelmezésekkel előfeltöltve). Kattints a <code>Szerk...</code> gombra a hardveres leképezésed testreszabásához, vagy kattints a <code>Profil</code> gombra bármely sáv CC ablakán belül, hogy egy kattintással betold a kontrollered szabványos átengedett CC-it.</td>
+												</tr>
+												<tr>
+													<td><strong>Sáv fader és némítás CC-k</strong></td>
+													<td>Köss hardveres csúszkákat vagy gombokat közvetlenül ennek a sávnak a <code>FOH CC</code>, <code>IEM CC</code> vagy <code>Némítás</code> kapcsolójához, plusz írd felül a sáv <code>MIDI Ch</code> beállítását (<code>Globális</code>, <code>Omni</code>, <code>Nincs (Csak továbbított)</code> vagy <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST ablak <code>&gt; CC</code> sáv és <code>CC átengedése</code></strong></td>
+													<td>Minden hostolt VST3/AU plugin ablak tartalmaz egy karcsú, összecsukható <code>&gt; CC</code> sávot a tetején (16 px-re összecsukva indul). Nyisd ki a <strong><code>CC átengedése</code></strong> kapcsolásához, hogy a plugin átmenetileg minden bejövő CC-t (0&ndash;127) megkaphasson a saját belső MIDI Learnjéhez, vagy kattints a <strong><code>CC-kiosztás</code></strong> gombra, hogy egyenesen ennek a sávnak a CC-hozzárendelési dialógusába ugorj. A <code>CC átengedése</code> automatikusan visszakapcsol és visszaállítja a CC szűrődet, amikor bezárod a plugin ablakot.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>GYORS</code> tanulás</strong></td>
+													<td>A leggyorsabb módszer bárminek menet közbeni leképezésére: kattints a <code>GYORS</code> gombra, mozgass meg egy gombot a VST plugin ablakodon belül, és mozgass meg egy fadert a MIDI billentyűzeteden (bármilyen sorrendben). A Fanfare automatikusan összeköti őket.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (irány invertálása)</strong></td>
+													<td>Megfordítja a CC polaritást, így egy fizikai csúszka <em>lefelé, magad felé</em> húzása <code>Min</code>-ről <code>MAX</code>-ra növeli a paramétert, <em>felfelé, tőled távol</em> tolása pedig csökkenti.</td>
+												</tr>
+												<tr>
+													<td><strong><code>VÁLT</code> (reteszelő kapcsoló mód)</strong></td>
+													<td>Egy pillanatnyi lábkapcsolót vagy dobpodot reteszelő kapcsolóvá alakít: egyszer megnyomva a paraméter <code>MAX</code>-ra vált, újra megnyomva vissza <code>Min</code>-re.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Átengedés: [be] &gt; [ki]</code> és <code>Profil</code></strong></td>
+													<td>Lehetővé teszi, hogy egy CC közvetlenül a pluginba jusson (és opcionálisan újraszámozza). A <code>Profil</code> gombra kattintva egyetlen kattintással alkalmazod az összes átengedett CC-t, amelyet a globális kontrollerprofilod definiál (mint Mod Wheel, Expression, Sustain, Sostenuto és Soft Pedal).</td>
+												</tr>
+												<tr>
+													<td><strong><code>Csere: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Egy CC gombot rendel hozzá, amely váltogatja, hogy a sávon betöltött két plugin közül melyik kapja a MIDI hangokat, miközben mindkettőt melegen tartja, hogy a fogott hangok természetesen csengjenek le levágás nélkül.</td>
+												</tr>
+												<tr>
+													<td><strong>Sávonkénti MIDI bemenet és <code>Sustain (CC64) elfogadása bármely billentyűzetről</code></strong></td>
+													<td>Nyisd meg egy sáv <strong>Csatorna-beállítás</strong> fiókját (<code>...</code> &rarr; <code>Csatorna-beállítás</code>), hogy kiválaszd, a sáv a <code>Minden MIDI be</code> bemenetet vagy csak bizonyos billentyűzeteket hallgassa. Alapértelmezetten a sustain (CC 64) a sávhoz rendelt billentyűzet(eke)t követi, így az alsó deszkán pedálozott zongora nem maszatolja el egy felső deszkán lévő szinti szólót. Pipáld be a <strong><code>Sustain (CC64) elfogadása bármely billentyűzetről</code></strong> lehetőséget egy felső deszkás pad vagy vonós sávon, ha csak egy sustain pedált dugsz az alsó deszkádba, és azt szeretnéd, hogy a felső deszkán is fogja a hangokat (a hangok billentyűzetenként szigorúan izoláltak maradnak). Amikor több sustain pedál táplálja ugyanazt a sávot, a Fanfare OR-kapcsolattal egyesíti őket, így egyik pedál felengedése soha nem ejt el egy másik által fogott akkordot.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Valós színpadi használati eset</span><br />
+										<strong>Minden regiszter kihúzása (szó szerint):</strong> Miért létezik a <strong><code>INV</code> (invertálás)</strong> gomb? A Hammond B3 drawbarok miatt.<br /><br />
+										Egy szabványos MIDI kontrollerben a csúszka <em>tőled távol</em> tolása <code>127</code>-et (maximum) küld, a <em>magad felé</em> húzása <code>0</code>-t (minimum). Egy igazi Hammond orgonán a drawbarok pontosan fordítva működnek: betolásuk (tőled távol) <code>0</code> (néma), és <strong>kihúzásuk magad felé</strong> <code>8</code>-on (teljes hangerő) bömbölteti az orgonát. Innen a kifejezés: <em>„minden regiszter kihúzása".</em><br /><br />
+										Ha a 9 MIDI csúszkádat <code>INV</code> nélkül képezed le egy B3 pluginra, az izommemóriád egész este teljesen fordítva lesz: magad felé húzod a csúszkákat a nagy gospel refrénhez, és az orgona eltűnik a semmibe. Kattints a <strong><code>INV</code></strong> gombra a 9 drawbar-hozzárendeléseden, és a fizikai csúszkák lefelé, magad felé húzása kihúzza a virtuális drawbarokat, pont ahogy Laurens Hammond 1935-ben megálmodta.<br /><br />
+										<strong>Bónusz használati eset (Leslie sebesség lábkapcsoló):</strong> Van egy pillanatnyi lábkapcsolód vagy kontroller gombod, amely csak <code>127</code>-et küld, amíg a lábad aktívan lenyomva tartja? Kapcsold be a <strong><code>VÁLT</code></strong> funkciót a Leslie Fast/Slow hozzárendeléseden, hogy egy érintés reteszelje a rotort Fast állásba, egy újabb érintés pedig visszaváltsa Slow-ra.
+									</blockquote>
+								</div>

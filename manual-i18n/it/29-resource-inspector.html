@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Ispettore risorse e DSP per strip</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Clicca la lettura <strong><code>CPU: %</code></strong> o <strong><code>RAM: MB</code></strong> nella barra di telemetria in alto in qualsiasi momento per aprire l'<strong>Ispettore risorse e DSP di Fanfare</strong>. Mostra quattro schede di riepilogo memoria/CPU live in alto (<em>Working Set RAM del processo</em>, <em>Virtual Commit Charge</em>, <em>carico DSP totale in tempo reale</em> e <em>RAM di sistema libera</em>) e una tabella live per strip che mostra esattamente quanta percentuale di CPU DSP in tempo reale consuma ogni strip e ritorno Aux.</p>
+									<p>Una peculiarità da conoscere prima che ti allarmi: <em>carico DSP totale in tempo reale</em> è la somma del carico individuale di ogni strip e, poiché le strip vengono elaborate in parallelo, può legittimamente superare il 100%. La lettura <code>CPU</code> dell'intestazione è il numero che prevede davvero i dropout.</p>
+
+									<blockquote>
+										<span class="use-case-label">Caso pratico sul palco</span><br />
+										<strong>Trovare il plugin colpevole prima del downbeat:</strong> Il tuo meter CPU salta improvvisamente al 65% e hai otto strip caricate. Invece di indovinare quale plugin sta mangiando vivo il tuo processore, clicca <code>CPU:</code> nella barra in alto. Vedrai subito che la strip 2 (Rhodes) usa l'1.8% di CPU, la strip 3 (B3) usa il 3.2% di CPU e la strip 6 ha un sintetizzatore boutique con «Ultra 16x Oversampling» attivo che mangia da solo il 48% di CPU. Muta la strip 6 o passa il suo oversampling a 2x e la CPU torna subito al 10%.
+									</blockquote>
+								</div>

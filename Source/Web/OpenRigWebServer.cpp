@@ -13,6 +13,7 @@
 #include "OpenRigWebServer.h"
 #include "EmbeddedWebAssets.h"
 #include "../FanfareConstants.h"
+#include "../I18n.h"
 #include "../FanfareEngine.h"
 #include "../HelpLauncher.h"
 #include "../RigLibrary.h"
@@ -1908,6 +1909,7 @@ bool WebServer::handleHttpRequest(void* socketHandle,
             else if (path == "/api/notepad") builder = [this]() { return buildNotepadJson(); };
             else if (path == "/api/mixer")   builder = [this]() { return buildMixerJson(); };
             else if (path == "/api/mp3")     builder = [this]() { return buildMp3Json(); };
+            else if (path == "/api/i18n")    builder = [this]() { return buildI18nJson(); };
 
             if (builder) {
                 auto jsonOut = std::make_shared<juce::String>();
@@ -1972,10 +1974,174 @@ juce::String WebServer::handleApiPost(const juce::String& path, const juce::var&
     return "{\"ok\":false,\"error\":\"endpoint not found\"}";
 }
 
+// Tablet Stage HUD / Touch Mixer strings served by GET /api/i18n.
+// English fallbacks mirror tools/hud_i18n_keys.json (master list);
+// translations live in i18n/<lang>.json under byId ("hud:*" keys).
+struct HudStringEntry { const char* key; const char* en; };
+static const HudStringEntry kHudStrings[] = {
+    { "hud:connected", "CONNECTED TO FANFARE" },
+    { "hud:reconnecting", "DISCONNECTED " "\xc2\xb7" " RECONNECTING TO FANFARE..." },
+    { "hud:wsConnected", "WS: CONNECTED" },
+    { "hud:wsOffline", "WS: OFFLINE" },
+    { "hud:thermal", "THERMAL" },
+    { "hud:thermalTitle", "CPU Thermal / Firmware Throttle Alert" },
+    { "hud:screenAwake", "SCREEN AWAKE" },
+    { "hud:screenSleep", "SCREEN SLEEP" },
+    { "hud:bright", "BRIGHT" },
+    { "hud:dark", "DARK" },
+    { "hud:themeTitle", "Toggle Dark / Bright front panel" },
+    { "hud:help", "HELP" },
+    { "hud:helpTitle", "Open the Fanfare User's Manual" },
+    { "hud:fullscreen", "FULLSCREEN" },
+    { "hud:exitFull", "EXIT FULL" },
+    { "hud:fullscreenTitle", "Toggle Fullscreen" },
+    { "hud:panicHold", "PANIC " "\xc2\xb7" " HOLD" },
+    { "hud:panicTitle", "Hold ~1 second: All Notes Off / Silence Audio" },
+    { "hud:panicSending", "SENDING..." },
+    { "hud:panicKilled", "KILLED" },
+    { "hud:panicOffline", "OFFLINE" },
+    { "hud:stageHud", "STAGE HUD" },
+    { "hud:tabSongs", "SONGS" },
+    { "hud:tabNotepad", "GIG NOTEPAD" },
+    { "hud:tabMixer", "TOUCH MIXER" },
+    { "hud:tabBreakDj", "BREAK / DJ" },
+    { "hud:prev", "PREV" },
+    { "hud:next", "NEXT" },
+    { "hud:nextReady", "NEXT (READY)" },
+    { "hud:prevTitle", "Previous Song in Setlist" },
+    { "hud:nextTitle", "Next Song in Setlist" },
+    { "hud:songPosFormat", "SONG {current} OF {total}" },
+    { "hud:setlistCountFormat", "SETLIST / {total} SONGS" },
+    { "hud:singleSong", "SINGLE SONG" },
+    { "hud:upNext", "NEXT:" },
+    { "hud:missing", "MISSING:" },
+    { "hud:readyNext", "READY NEXT:" },
+    { "hud:loadingNext", "LOADING NEXT:" },
+    { "hud:statusLabel", "STATUS:" },
+    { "hud:endOfSet", "- END OF SET -" },
+    { "hud:noSetlistLoaded", "- NO SETLIST LOADED -" },
+    { "hud:nextReadyBadge", "NEXT READY" },
+    { "hud:preloadingDsp", "PRELOADING DSP..." },
+    { "hud:allSet", "All Set" },
+    { "hud:songsLoadedFormat", "{count} SONGS LOADED" },
+    { "hud:preloadedTitle", "Preloaded: {name}" },
+    { "hud:preloadingTitle", "Preloading in background..." },
+    { "hud:noPreloadTitle", "No preload in flight" },
+    { "hud:setlistQueueTitle", "SETLIST QUEUE " "\xc2\xb7" " TAP ANY SONG TO SWITCH" },
+    { "hud:activeInstrumentsTitle", "ACTIVE INSTRUMENTS IN SONG" },
+    { "hud:activeCountFormat", "{count} Active" },
+    { "hud:zoneMapTitle", "YAMAHA 88-KEY ZONE MAP" },
+    { "hud:notesPreviewTitle", "CHORD CHART / NOTES PREVIEW" },
+    { "hud:previewFormat", "{title} PREVIEW" },
+    { "hud:openFullNotepad", "OPEN FULL NOTEPAD " "\xe2\x86\x92" },
+    { "hud:noNotesSong", "No notes for this song. Tap 'OPEN FULL NOTEPAD' to add notes." },
+    { "hud:noChordCharts", "No chord charts or notes for this song. Tap 'OPEN FULL NOTEPAD' to add notes." },
+    { "hud:noSetlistMessage", "No setlist loaded. Load a setlist in Fanfare." },
+    { "hud:noInstruments", "No instruments in song." },
+    { "hud:allKeysReady", "All 88 Keys Ready" },
+    { "hud:live", "LIVE" },
+    { "hud:ready", "READY" },
+    { "hud:loading", "LOADING" },
+    { "hud:songNumberFormat", "SONG {n}" },
+    { "hud:songLibraryTitle", "SONG LIBRARY & TAGS" },
+    { "hud:songLibrarySubtitle", "TAP ANY BUTTON TO LOAD / PLAY" },
+    { "hud:sortAZ", "SORT: A" "\xe2\x86\x92" "Z" },
+    { "hud:sortFavFirst", "SORT: FAV FIRST" },
+    { "hud:sortCategory", "SORT: CATEGORY" },
+    { "hud:sortTitle", "Toggle Sort Order" },
+    { "hud:searchPlaceholder", "Search songs or tags..." },
+    { "hud:songsCountFormat", "{count} SONGS" },
+    { "hud:allFormat", "ALL ({count})" },
+    { "hud:favoritesFormat", "FAVORITES ({count})" },
+    { "hud:favorites", "FAVORITES" },
+    { "hud:noMatchingSongs", "No matching songs found for this tag or filter." },
+    { "hud:untitled", "Untitled" },
+    { "hud:select", "SELECT" },
+    { "hud:fav", "FAV" },
+    { "hud:addToSet", "+ SET" },
+    { "hud:added", "ADDED" },
+    { "hud:toggleFavoriteTitle", "Toggle Favorite" },
+    { "hud:addToSetlistTitle", "Add to end of the active setlist" },
+    { "hud:activateNowTitle", "Activate Immediately" },
+    { "hud:chart", "CHART" },
+    { "hud:notes", "NOTES" },
+    { "hud:chartToggleTitle", "Switch between PDF Chart and Text Notes" },
+    { "hud:zoomOutTitle", "Zoom Out Chart" },
+    { "hud:zoomInTitle", "Zoom In Chart" },
+    { "hud:fit", "FIT" },
+    { "hud:fitTitle", "Fit Chart to Tablet Screen" },
+    { "hud:night", "NIGHT" },
+    { "hud:nightTitle", "Dark-Stage Night Mode" },
+    { "hud:expand", "EXPAND" },
+    { "hud:expandTitle", "Expand Chart Fullscreen" },
+    { "hud:open", "OPEN" },
+    { "hud:openPdfTitle", "Open PDF in Browser Viewer" },
+    { "hud:mono", "MONO" },
+    { "hud:sans", "SANS" },
+    { "hud:liveView", "LIVE VIEW" },
+    { "hud:editMode", "EDIT MODE" },
+    { "hud:fontDecTitle", "Decrease Font Size" },
+    { "hud:fontIncTitle", "Increase Font Size" },
+    { "hud:notepadPlaceholder", "Type chords, lyrics, or notes. Use tags like [blue]Verse 1[/blue], [green]Chorus[/green], [yellow]Bridge[/yellow], **Bold**, or [C#m7] for chords." },
+    { "hud:noNotesEdit", "No notes for this song. Tap EDIT to type chords, lyrics, or notes." },
+    { "hud:tabFormat", "Tab {n}" },
+    { "hud:blue", "BLUE" },
+    { "hud:green", "GREEN" },
+    { "hud:yellow", "YELLOW" },
+    { "hud:white", "WHITE" },
+    { "hud:red", "RED" },
+    { "hud:chord", "[CHORD]" },
+    { "hud:boldTitle", "Bold (**text**)" },
+    { "hud:blueTitle", "Blue Text" },
+    { "hud:greenTitle", "Green Text" },
+    { "hud:yellowTitle", "Yellow / Amber Text" },
+    { "hud:whiteTitle", "White Text" },
+    { "hud:redTitle", "Red Alert Text" },
+    { "hud:chordTitle", "Chord Badge ([C#m7])" },
+    { "hud:master", "MASTER" },
+    { "hud:foh", "FOH" },
+    { "hud:iem", "IEM" },
+    { "hud:fohPeakTitle", "FOH Peak Overload" },
+    { "hud:iemPeakTitle", "IEM Peak Overload" },
+    { "hud:vuMeters", "VU METERS" },
+    { "hud:vuMetersTitle", "Master Audio Output Levels (Logarithmic dB Scale)" },
+    { "hud:deckA", "DECK A (LIVE)" },
+    { "hud:deckB", "DECK B (LIVE)" },
+    { "hud:crossfading", "CROSSFADING..." },
+    { "hud:autoDjOn", "AUTO-DJ: ON" },
+    { "hud:autoDjOff", "AUTO-DJ: OFF" },
+    { "hud:noTrackLoaded", "No track loaded" },
+    { "hud:play", "PLAY" },
+    { "hud:pause", "PAUSE" },
+    { "hud:prevTrackTitle", "Previous Track (Crossfade)" },
+    { "hud:playPauseTitle", "Play / Pause" },
+    { "hud:nextTrackTitle", "Next Track (Crossfade)" },
+    { "hud:ytPlaceholder", "Paste YouTube link here (auto-converts to MP3 192k)..." },
+    { "hud:grabMp3", "GRAB MP3 (192k)" },
+    { "hud:grabAndPlay", "GRAB & PLAY" },
+    { "hud:ytSending", "Sending download request (MP3 192k) to Fanfare..." },
+    { "hud:ytErrorPrefix", "Error:" },
+    { "hud:ytNetworkError", "Network error:" },
+    { "hud:playlistQueueTitle", "PLAYLIST QUEUE " "\xc2\xb7" " TAP TO CROSSFADE" },
+    { "hud:tracksCountFormat", "{count} Tracks" },
+};
+
+juce::var WebServer::buildI18nJson() {
+    auto& i18n = Fanfare::I18n::getInstance();
+    juce::DynamicObject::Ptr obj = new juce::DynamicObject();
+    obj->setProperty("lang", i18n.getLanguage());
+    juce::DynamicObject::Ptr strings = new juce::DynamicObject();
+    for (const auto& entry : kHudStrings)
+        strings->setProperty(entry.key, i18n.trIdExact(entry.key, entry.en));
+    obj->setProperty("strings", juce::var(strings.get()));
+    return juce::var(obj.get());
+}
+
 juce::var WebServer::buildStatusJson() {
     juce::DynamicObject::Ptr obj = new juce::DynamicObject();
     obj->setProperty("ok", true);
     obj->setProperty("hostVersion", OPENRIG_VERSION_STRING);
+    obj->setProperty("lang", Fanfare::I18n::getInstance().getLanguage());
 
     auto& sm = Fanfare::SetlistManager::getInstance();
     const auto playing = sm.getPlayingFile();

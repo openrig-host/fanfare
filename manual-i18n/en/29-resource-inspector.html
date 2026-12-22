@@ -1,0 +1,11 @@
+								<div class="container">
+									<h3>22. Per-Strip Resource &amp; DSP Inspector</h3>
+									<span class="image fit">[[IMG_18]]</span>
+									<p>Click the <strong><code>CPU: %</code></strong> or <strong><code>RAM: MB</code></strong> readout in the top telemetry bar at any time to open the <strong>Fanfare Resource &amp; DSP Inspector</strong>. It displays four live memory/CPU summary cards across the top (<em>Process RAM Working Set</em>, <em>Virtual Commit Charge</em>, <em>Total Real-Time DSP Load</em>, and <em>Free System RAM</em>) and a live per-strip table showing exactly how much real-time DSP CPU percentage each strip and Aux Return is consuming.</p>
+									<p>One quirk worth knowing before it alarms you: <em>Total Real-Time DSP Load</em> is the sum of every strip's individual load, and because strips are processed in parallel it can legitimately exceed 100%. The header <code>CPU</code> readout is the number that actually predicts dropouts.</p>
+
+									<blockquote>
+										<span class="use-case-label">Real-World Stage Use Case</span><br />
+										<strong>Finding the Culprit Plugin Before the Downbeat:</strong> Your CPU meter suddenly jumps to 65% and you have eight strips loaded. Instead of guessing which plugin is eating your processor alive, click <code>CPU:</code> in the top bar. You'll immediately see that Strip 2 (Rhodes) is using 1.8% CPU, Strip 3 (B3) is using 3.2% CPU, and Strip 6 has a boutique synthesizer with "Ultra 16x Oversampling" turned on eating 48% CPU by itself. Mute Strip 6 or switch its oversampling to 2x, and your CPU drops right back to 10%.
+									</blockquote>
+								</div>

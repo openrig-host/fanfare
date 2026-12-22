@@ -68,6 +68,77 @@
     return fetch(url, opts);
   }
 
+  // --- i18n: strings served by the host via GET /api/i18n ---
+  let i18nLang = 'en';
+  let i18nStrings = {};
+  let i18nFetchInFlight = false;
+  let forceMixerRebuild = false;
+  let syncFullscreenLabelFn = null;
+
+  function t(key, fallback) {
+    const v = i18nStrings[key];
+    return (typeof v === 'string' && v.length > 0) ? v : fallback;
+  }
+
+  function tf(key, fallback, params) {
+    let s = t(key, fallback);
+    if (params) {
+      Object.keys(params).forEach((k) => {
+        s = s.split('{' + k + '}').join(String(params[k]));
+      });
+    }
+    return s;
+  }
+
+  function applyI18nToDom() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (!el.dataset.i18nFallback) el.dataset.i18nFallback = el.textContent;
+      el.textContent = t(key, el.dataset.i18nFallback);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (!el.dataset.i18nTitleFallback) el.dataset.i18nTitleFallback = el.title;
+      el.title = t(key, el.dataset.i18nTitleFallback);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (!el.dataset.i18nPlaceholderFallback) el.dataset.i18nPlaceholderFallback = el.placeholder;
+      el.placeholder = t(key, el.dataset.i18nPlaceholderFallback);
+    });
+    document.documentElement.setAttribute('lang', i18nLang);
+  }
+
+  async function fetchI18n() {
+    if (i18nFetchInFlight) return;
+    i18nFetchInFlight = true;
+    try {
+      const res = await apiFetch('/api/i18n');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.lang === 'string') {
+          i18nLang = data.lang;
+          i18nStrings = data.strings || {};
+          applyI18nToDom();
+          rerenderDynamicText();
+        }
+      }
+    } catch (e) {}
+    i18nFetchInFlight = false;
+  }
+
+  function rerenderDynamicText() {
+    try {
+      if (typeof syncFullscreenLabelFn === 'function') syncFullscreenLabelFn();
+      applyHudTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+      updateStatus(currentStatus);
+      updateNotepad(notepadData);
+      forceMixerRebuild = true;
+      updateMixer(mixerData);
+      if (currentMp3State) updateMp3Player(currentMp3State);
+    } catch (e) {}
+  }
+
   let currentStatus = {
     activePreset: "DEFAULT SONG",
     setlist: [],
@@ -239,8 +310,8 @@
       wsConnected = true;
       reconnectDelayMs = 1000;
       if (banner) banner.className = 'connection-banner connected';
-      if (connectionText) connectionText.innerText = 'CONNECTED TO FANFARE';
-      if (latencyIndicator) latencyIndicator.innerText = 'WS: CONNECTED';
+      if (connectionText) connectionText.innerText = t('hud:connected', 'CONNECTED TO FANFARE');
+      if (latencyIndicator) latencyIndicator.innerText = t('hud:wsConnected', 'WS: CONNECTED');
       
       sendWsMessage({ type: 'get_status' });
       sendWsMessage({ type: 'get_notepad' });
@@ -276,8 +347,8 @@
     wsConnected = false;
     activeDragKey = null;
     if (banner) banner.className = 'connection-banner disconnected';
-    if (connectionText) connectionText.innerText = 'DISCONNECTED \u00b7 RECONNECTING TO FANFARE...';
-    if (latencyIndicator) latencyIndicator.innerText = 'WS: OFFLINE';
+    if (connectionText) connectionText.innerText = t('hud:reconnecting', 'DISCONNECTED \u00b7 RECONNECTING TO FANFARE...');
+    if (latencyIndicator) latencyIndicator.innerText = t('hud:wsOffline', 'WS: OFFLINE');
     if (pingIntervalId) {
       clearInterval(pingIntervalId);
       pingIntervalId = null;
@@ -355,6 +426,11 @@
     if (!status) return;
     currentStatus = { ...currentStatus, ...status };
 
+    // Host language changed under us: re-fetch the served strings.
+    if (status.lang && status.lang !== i18nLang) {
+      fetchI18n();
+    }
+
     // 1. Current Song Hero Title & Host Version
     if (currentSongTitle) {
       currentSongTitle.innerText = currentStatus.activePreset || "DEFAULT SONG";
@@ -384,10 +460,10 @@
     if (songPosBadge) {
       if (setlist.length > 0) {
         songPosBadge.innerText = activeIdx >= 0
-          ? `SONG ${activeIdx + 1} OF ${setlist.length}`
-          : `SETLIST / ${setlist.length} SONGS`;
+          ? tf('hud:songPosFormat', 'SONG {current} OF {total}', { current: activeIdx + 1, total: setlist.length })
+          : tf('hud:setlistCountFormat', 'SETLIST / {total} SONGS', { total: setlist.length });
       } else {
-        songPosBadge.innerText = `SINGLE SONG`;
+        songPosBadge.innerText = t('hud:singleSong', 'SINGLE SONG');
       }
     }
 
@@ -398,39 +474,39 @@
           nextSongName.innerText = setlist[preloadIdx];
           if (currentStatus.nextSetlistSongMissing) {
             upNextPill.className = "up-next-pill";
-            upNextLabel.innerText = "MISSING:";
+            upNextLabel.innerText = t('hud:missing', 'MISSING:');
           } else if (isPreloaded) {
             upNextPill.className = "up-next-pill preloaded";
-            upNextLabel.innerText = "READY NEXT:";
+            upNextLabel.innerText = t('hud:readyNext', 'READY NEXT:');
           } else if (isPreloading) {
             upNextPill.className = "up-next-pill";
-            upNextLabel.innerText = "LOADING NEXT:";
+            upNextLabel.innerText = t('hud:loadingNext', 'LOADING NEXT:');
           } else {
             upNextPill.className = "up-next-pill";
-            upNextLabel.innerText = "NEXT:";
+            upNextLabel.innerText = t('hud:upNext', 'NEXT:');
           }
         } else {
-          nextSongName.innerText = "- END OF SET -";
+          nextSongName.innerText = t('hud:endOfSet', '- END OF SET -');
           upNextPill.className = "up-next-pill";
-          upNextLabel.innerText = "STATUS:";
+          upNextLabel.innerText = t('hud:statusLabel', 'STATUS:');
         }
       } else {
-        nextSongName.innerText = "- NO SETLIST LOADED -";
+        nextSongName.innerText = t('hud:noSetlistLoaded', '- NO SETLIST LOADED -');
         upNextPill.className = "up-next-pill";
-        if (upNextLabel) upNextLabel.innerText = "STATUS:";
+        if (upNextLabel) upNextLabel.innerText = t('hud:statusLabel', 'STATUS:');
       }
     }
 
     if (preloadDot) {
       if (isPreloaded) {
         preloadDot.className = "preload-status-dot preloaded";
-        preloadDot.title = `Preloaded: ${currentStatus.preloadName || "Ready"}`;
+        preloadDot.title = tf('hud:preloadedTitle', 'Preloaded: {name}', { name: currentStatus.preloadName || t('hud:ready', 'Ready') });
       } else if (isPreloading) {
         preloadDot.className = "preload-status-dot loading";
-        preloadDot.title = "Preloading in background...";
+        preloadDot.title = t('hud:preloadingTitle', 'Preloading in background...');
       } else {
         preloadDot.className = "preload-status-dot";
-        preloadDot.title = "No preload in flight";
+        preloadDot.title = t('hud:noPreloadTitle', 'No preload in flight');
       }
     }
 
@@ -441,7 +517,7 @@
       hudNextBtn.disabled = preloadIdx < 0;
       hudNextBtn.classList.toggle('ready', isPreloaded);
       if (hudNextBtnText) {
-        hudNextBtnText.innerText = isPreloaded ? "NEXT (READY)" : "NEXT";
+        hudNextBtnText.innerText = isPreloaded ? t('hud:nextReady', 'NEXT (READY)') : t('hud:next', 'NEXT');
       }
     }
 
@@ -451,19 +527,19 @@
 
     if (queuePreloadStatus) {
       if (isPreloaded) {
-        queuePreloadStatus.innerText = `NEXT READY`;
+        queuePreloadStatus.innerText = t('hud:nextReadyBadge', 'NEXT READY');
         queuePreloadStatus.style.color = 'var(--accent-green-bright)';
       } else if (isPreloading) {
-        queuePreloadStatus.innerText = `PRELOADING DSP...`;
+        queuePreloadStatus.innerText = t('hud:preloadingDsp', 'PRELOADING DSP...');
         queuePreloadStatus.style.color = 'var(--accent-amber)';
       } else {
-        queuePreloadStatus.innerText = `${setlist.length} SONGS LOADED`;
+        queuePreloadStatus.innerText = tf('hud:songsLoadedFormat', '{count} SONGS LOADED', { count: setlist.length });
         queuePreloadStatus.style.color = 'var(--accent-cyan)';
       }
     }
 
     if (songsTabCount) {
-      songsTabCount.innerText = `${setlist.length} SONGS`;
+      songsTabCount.innerText = tf('hud:songsCountFormat', '{count} SONGS', { count: setlist.length });
     }
 
     // 3. Render Setlist Fast Strip on Stage HUD
@@ -484,11 +560,11 @@
       if (currentStatus.quickNotes && currentStatus.quickNotes.trim().length > 0) {
         quickNotesContent.innerHTML = parseStageNotes(currentStatus.quickNotes);
       } else {
-        quickNotesContent.innerHTML = "<span style='color: var(--text-dim);'>No chord charts or notes for this song. Tap 'OPEN FULL NOTEPAD' to add notes.</span>";
+        quickNotesContent.innerHTML = "<span style='color: var(--text-dim);'>" + escapeHtml(t('hud:noChordCharts', "No chord charts or notes for this song. Tap 'OPEN FULL NOTEPAD' to add notes.")) + "</span>";
       }
     }
     if (quickNotesHeader && currentStatus.quickNotesTitle) {
-      quickNotesHeader.innerText = `${currentStatus.quickNotesTitle.toUpperCase()} PREVIEW`;
+      quickNotesHeader.innerText = tf('hud:previewFormat', '{title} PREVIEW', { title: currentStatus.quickNotesTitle.toUpperCase() });
     }
   }
 
@@ -498,7 +574,7 @@
     setlistFastStrip.innerHTML = '';
 
     if (setlist.length === 0) {
-      setlistFastStrip.innerHTML = '<div style="color: var(--text-dim); font-size: 11px; padding: 4px;">No setlist loaded. Load a setlist in Fanfare.</div>';
+      setlistFastStrip.innerHTML = '<div style="color: var(--text-dim); font-size: 11px; padding: 4px;">' + escapeHtml(t('hud:noSetlistMessage', 'No setlist loaded. Load a setlist in Fanfare.')) + '</div>';
       return;
     }
 
@@ -518,10 +594,10 @@
         chip.classList.add('preloading');
       }
 
-      let badgeText = `SONG ${idx + 1}`;
-      if (isActive) badgeText = 'LIVE';
-      else if (isNextPreloaded) badgeText = 'READY';
-      else if (isNextPreloading) badgeText = 'LOADING';
+      let badgeText = tf('hud:songNumberFormat', 'SONG {n}', { n: idx + 1 });
+      if (isActive) badgeText = t('hud:live', 'LIVE');
+      else if (isNextPreloaded) badgeText = t('hud:ready', 'READY');
+      else if (isNextPreloading) badgeText = t('hud:loading', 'LOADING');
 
       const safeSong = escapeHtml(song);
       chip.innerHTML = `
@@ -593,7 +669,7 @@
     // ALL button
     const allBtn = document.createElement('button');
     allBtn.className = `cat-pill-btn ${selectedTag === 'ALL' ? 'active' : ''}`;
-    allBtn.innerText = `ALL (${songs.length})`;
+    allBtn.innerText = tf('hud:allFormat', 'ALL ({count})', { count: songs.length });
     allBtn.onclick = () => {
       selectedTag = 'ALL';
       renderSongsCategoriesBar(songs);
@@ -605,7 +681,7 @@
     if (favCount > 0 || songs.some(s => s.isFavorite)) {
       const favBtn = document.createElement('button');
       favBtn.className = `cat-pill-btn ${selectedTag === 'FAVORITES' ? 'active' : ''}`;
-      favBtn.innerText = `FAVORITES (${favCount})`;
+      favBtn.innerText = tf('hud:favoritesFormat', 'FAVORITES ({count})', { count: favCount });
       favBtn.onclick = () => {
         selectedTag = 'FAVORITES';
         renderSongsCategoriesBar(songs);
@@ -698,11 +774,11 @@
     }
 
     if (songsTabCount) {
-      songsTabCount.innerText = `${songs.length} SONGS`;
+      songsTabCount.innerText = tf('hud:songsCountFormat', '{count} SONGS', { count: songs.length });
     }
 
     if (songs.length === 0) {
-      songsBubblesGrid.innerHTML = '<div style="color: var(--text-dim); font-size: 14px; padding: 20px; text-align: center; grid-column: 1 / -1;">No matching songs found for this tag or filter.</div>';
+      songsBubblesGrid.innerHTML = '<div style="color: var(--text-dim); font-size: 14px; padding: 20px; text-align: center; grid-column: 1 / -1;">' + escapeHtml(t('hud:noMatchingSongs', 'No matching songs found for this tag or filter.')) + '</div>';
       return;
     }
 
@@ -712,7 +788,7 @@
       const btn = document.createElement('div');
       btn.className = 'song-bubble-btn';
 
-      const songName = song.name || 'Untitled';
+      const songName = song.name || t('hud:untitled', 'Untitled');
       const songNameLower = songName.trim().toLowerCase();
       const isActive = (activePresetName.length > 0 && songNameLower === activePresetName);
       const accentColor = detectInstrumentColor(songName);
@@ -741,7 +817,7 @@
         <div class="bubble-info-col">
           <div class="bubble-meta-row">
             <span class="bubble-cat-tag">${safeCategory}</span>
-            <button class="bubble-fav-btn ${song.isFavorite ? 'is-fav' : ''}" title="Toggle Favorite">FAV</button>
+            <button class="bubble-fav-btn ${song.isFavorite ? 'is-fav' : ''}" title="${escapeHtml(t('hud:toggleFavoriteTitle', 'Toggle Favorite'))}">${escapeHtml(t('hud:fav', 'FAV'))}</button>
           </div>
 
           <div class="bubble-title" title="${safeSongName}">${safeSongName}</div>
@@ -752,8 +828,8 @@
         </div>
 
         <div class="bubble-action-pillar">
-          <button class="btn-bubble-action btn-bubble-queue" title="Add to end of the active setlist">+ SET</button>
-          <button class="btn-bubble-action btn-bubble-play ${isActive ? 'is-live' : ''}" title="Activate Immediately">${isActive ? 'LIVE' : 'SELECT'}</button>
+          <button class="btn-bubble-action btn-bubble-queue" title="${escapeHtml(t('hud:addToSetlistTitle', 'Add to end of the active setlist'))}">${escapeHtml(t('hud:addToSet', '+ SET'))}</button>
+          <button class="btn-bubble-action btn-bubble-play ${isActive ? 'is-live' : ''}" title="${escapeHtml(t('hud:activateNowTitle', 'Activate Immediately'))}">${isActive ? escapeHtml(t('hud:live', 'LIVE')) : escapeHtml(t('hud:select', 'SELECT'))}</button>
         </div>
       `;
 
@@ -775,11 +851,11 @@
         queueBtn.onclick = (e) => {
           e.stopPropagation();
           sendWsMessage({ type: 'queue_song', path: song.path || song.fullPath || songName });
-          queueBtn.innerText = 'ADDED';
+          queueBtn.innerText = t('hud:added', 'ADDED');
           queueBtn.classList.add('queued');
           setTimeout(() => {
             if (queueBtn) {
-              queueBtn.innerText = '+ SET';
+              queueBtn.innerText = t('hud:addToSet', '+ SET');
               queueBtn.classList.remove('queued');
             }
           }, 1500);
@@ -809,14 +885,14 @@
     const validSlots = (slots || []).filter(s => s && s.name && s.name.trim() !== "");
 
     if (activeSlotsCount) {
-      activeSlotsCount.innerText = `${validSlots.length} Active`;
+      activeSlotsCount.innerText = tf('hud:activeCountFormat', '{count} Active', { count: validSlots.length });
     }
 
     // 1. Render Song Instrument Slot Cards
     if (songSlotsGrid) {
       songSlotsGrid.innerHTML = '';
       if (validSlots.length === 0) {
-        songSlotsGrid.innerHTML = '<div style="color: var(--text-dim); font-size: 11px; padding: 4px;">No instruments in song.</div>';
+        songSlotsGrid.innerHTML = '<div style="color: var(--text-dim); font-size: 11px; padding: 4px;">' + escapeHtml(t('hud:noInstruments', 'No instruments in song.')) + '</div>';
       } else {
         validSlots.forEach((slot, i) => {
           const colorTheme = ZONE_COLORS[i % ZONE_COLORS.length];
@@ -835,10 +911,10 @@
             </div>
             <div class="slot-card-controls">
               <button class="slot-mute-btn ${!slot.fohEnabled ? 'muted' : ''}" data-slot="${slot.index}" data-type="foh">
-                FOH
+                ${escapeHtml(t('hud:foh', 'FOH'))}
               </button>
               <button class="slot-mute-btn ${!slot.iemEnabled ? 'muted' : ''}" data-slot="${slot.index}" data-type="iem">
-                IEM
+                ${escapeHtml(t('hud:iem', 'IEM'))}
               </button>
             </div>
           `;
@@ -862,7 +938,7 @@
     if (keyboardZonesContainer) {
       keyboardZonesContainer.innerHTML = '';
       if (validSlots.length === 0) {
-        keyboardZonesContainer.innerHTML = '<div style="color: var(--text-dim); font-size: 10px; padding: 6px; text-align: center;">All 88 Keys Ready</div>';
+        keyboardZonesContainer.innerHTML = '<div style="color: var(--text-dim); font-size: 10px; padding: 6px; text-align: center;">' + escapeHtml(t('hud:allKeysReady', 'All 88 Keys Ready')) + '</div>';
       } else {
         const TOTAL_KEYS = 87.0; // 108 - 21
         validSlots.forEach((slot, i) => {
@@ -994,7 +1070,7 @@
       (notepadData.tabs || []).forEach((tab, idx) => {
         const btn = document.createElement('button');
         btn.className = `np-tab-btn ${idx === notepadData.activeTabIndex ? 'active' : ''}`;
-        btn.innerText = tab.title || `Tab ${idx + 1}`;
+        btn.innerText = tab.title || tf('hud:tabFormat', 'Tab {n}', { n: idx + 1 });
         btn.onclick = () => {
           notepadData.activeTabIndex = idx;
           Array.from(notepadTabs.children).forEach((b, bIdx) => b.classList.toggle('active', bIdx === idx));
@@ -1040,7 +1116,7 @@
     if (notepadPdfControls) notepadPdfControls.style.display = hasPdf ? 'flex' : 'none';
     if (notepadTextControls) notepadTextControls.style.display = showPdf ? 'none' : 'flex';
     if (pdfModeToggleBtn) {
-      pdfModeToggleBtn.innerText = showPdf ? 'NOTES' : 'CHART';
+      pdfModeToggleBtn.innerText = showPdf ? t('hud:notes', 'NOTES') : t('hud:chart', 'CHART');
       pdfModeToggleBtn.classList.toggle('active', showPdf);
     }
 
@@ -1071,13 +1147,13 @@
     if (notepadPdfContainer) notepadPdfContainer.style.display = 'none';
 
     if (fontSizeDisplay) fontSizeDisplay.innerText = `${fontSize}px`;
-    if (monoToggleBtn) monoToggleBtn.innerText = notepadData.isMonospace ? 'MONO' : 'SANS';
+    if (monoToggleBtn) monoToggleBtn.innerText = notepadData.isMonospace ? t('hud:mono', 'MONO') : t('hud:sans', 'SANS');
 
     if (notepadData.isLiveLocked) {
       // Live View Mode (Default / Locked for gigging)
       if (notepadLiveViewer) {
         notepadLiveViewer.style.display = 'block';
-        notepadLiveViewer.innerHTML = parseStageNotes(content) || '<div style="color: var(--text-dim); font-size: 15px; padding: 10px;">No notes for this song. Tap EDIT to type chords, lyrics, or notes.</div>';
+        notepadLiveViewer.innerHTML = parseStageNotes(content) || ('<div style="color: var(--text-dim); font-size: 15px; padding: 10px;">' + escapeHtml(t('hud:noNotesEdit', 'No notes for this song. Tap EDIT to type chords, lyrics, or notes.')) + '</div>');
         notepadLiveViewer.style.fontSize = `${fontSize}px`;
         notepadLiveViewer.classList.toggle('monospace', Boolean(notepadData.isMonospace));
       }
@@ -1085,7 +1161,7 @@
       if (notepadFormatBar) notepadFormatBar.style.display = 'none';
 
       if (editLockBtn) {
-        editLockBtn.innerText = 'LIVE VIEW';
+        editLockBtn.innerText = t('hud:liveView', 'LIVE VIEW');
         editLockBtn.className = 'btn btn-tool active';
       }
     } else {
@@ -1102,7 +1178,7 @@
       if (notepadFormatBar) notepadFormatBar.style.display = 'flex';
 
       if (editLockBtn) {
-        editLockBtn.innerText = 'EDIT MODE';
+        editLockBtn.innerText = t('hud:editMode', 'EDIT MODE');
         editLockBtn.className = 'btn btn-tool';
       }
     }
@@ -1181,7 +1257,7 @@
     if (mixerStrips) {
       const slots = mixerData.slots || [];
       const existingStrips = mixerStrips.querySelectorAll('.channel-strip');
-      const canPatchInPlace = existingStrips.length === slots.length &&
+      const canPatchInPlace = !forceMixerRebuild && existingStrips.length === slots.length &&
         slots.every((s, idx) => existingStrips[idx].dataset.slotIndex === String(s.index));
 
       if (!canPatchInPlace) {
@@ -1203,7 +1279,7 @@
             <span class="strip-name" title="${safeSlotName}">${safeSlotName}</span>
             <div class="strip-faders-area">
               <div class="fader-column">
-                <span class="fader-name">FOH</span>
+                <span class="fader-name">${escapeHtml(t('hud:foh', 'FOH'))}</span>
                 <div class="touch-fader-track" data-slot="${slot.index}" data-type="foh">
                   <div class="fader-fill" style="height: ${fohNorm * 100}%;"></div>
                   <div class="fader-handle" style="bottom: ${fohNorm * 100}%;"></div>
@@ -1211,7 +1287,7 @@
                 <span class="fader-val">${Number(fohNorm).toFixed(2)}</span>
               </div>
               <div class="fader-column">
-                <span class="fader-name">IEM</span>
+                <span class="fader-name">${escapeHtml(t('hud:iem', 'IEM'))}</span>
                 <div class="touch-fader-track" data-slot="${slot.index}" data-type="iem">
                   <div class="fader-fill" style="height: ${iemNorm * 100}%;"></div>
                   <div class="fader-handle" style="bottom: ${iemNorm * 100}%;"></div>
@@ -1221,15 +1297,16 @@
             </div>
             <div class="strip-btn-row">
               <button class="btn-mute ${!slot.fohEnabled ? 'muted' : ''}" data-slot="${slot.index}" data-type="foh">
-                FOH
+                ${escapeHtml(t('hud:foh', 'FOH'))}
               </button>
               <button class="btn-mute ${!slot.iemEnabled ? 'muted' : ''}" data-slot="${slot.index}" data-type="iem">
-                IEM
+                ${escapeHtml(t('hud:iem', 'IEM'))}
               </button>
             </div>
           `;
           mixerStrips.appendChild(strip);
         });
+        forceMixerRebuild = false;
         setupFaderTouchListeners();
       } else {
         slots.forEach((slot, idx) => {
@@ -1317,8 +1394,9 @@
   const fullscreenBtn = document.getElementById('fullscreenBtn');
   if (fullscreenBtn) {
     const syncFullscreenLabel = () => {
-      fullscreenBtn.innerText = document.fullscreenElement ? 'EXIT FULL' : 'FULLSCREEN';
+      fullscreenBtn.innerText = document.fullscreenElement ? t('hud:exitFull', 'EXIT FULL') : t('hud:fullscreen', 'FULLSCREEN');
     };
+    syncFullscreenLabelFn = syncFullscreenLabel;
     document.addEventListener('fullscreenchange', syncFullscreenLabel);
     fullscreenBtn.onclick = () => {
       if (!document.fullscreenElement) {
@@ -1334,13 +1412,13 @@
     songSortBtn.onclick = () => {
       if (sortMode === 'ALPHA') {
         sortMode = 'FAVORITES';
-        songSortBtn.innerText = 'SORT: FAV FIRST';
+        songSortBtn.innerText = t('hud:sortFavFirst', 'SORT: FAV FIRST');
       } else if (sortMode === 'FAVORITES') {
         sortMode = 'CATEGORY';
-        songSortBtn.innerText = 'SORT: CATEGORY';
+        songSortBtn.innerText = t('hud:sortCategory', 'SORT: CATEGORY');
       } else {
         sortMode = 'ALPHA';
-        songSortBtn.innerHTML = 'SORT: A&rarr;Z';
+        songSortBtn.innerText = t('hud:sortAZ', 'SORT: A→Z');
       }
       renderSongsBubblesGrid();
     };
@@ -1380,21 +1458,21 @@
         const sent = sendWsMessage({ type: 'panic' });
         if (!sent) {
           // Fallback to HTTP /api/panic if WS is mid-reconnect, and report honest status
-          if (panicLabel) panicLabel.innerText = 'SENDING...';
+          if (panicLabel) panicLabel.innerText = t('hud:panicSending', 'SENDING...');
           apiFetch('/api/panic', { method: 'POST' }).then((res) => {
             if (res.ok) panicBtn.classList.add('fired');
-            if (panicLabel) panicLabel.innerText = res.ok ? 'KILLED' : 'OFFLINE';
+            if (panicLabel) panicLabel.innerText = res.ok ? t('hud:panicKilled', 'KILLED') : t('hud:panicOffline', 'OFFLINE');
           }).catch(() => {
-            if (panicLabel) panicLabel.innerText = 'OFFLINE';
+            if (panicLabel) panicLabel.innerText = t('hud:panicOffline', 'OFFLINE');
           });
         } else {
           panicBtn.classList.add('fired');
-          if (panicLabel) panicLabel.innerText = 'KILLED';
+          if (panicLabel) panicLabel.innerText = t('hud:panicKilled', 'KILLED');
         }
         if (navigator.vibrate) navigator.vibrate(90);
         setTimeout(() => {
           panicBtn.classList.remove('fired');
-          if (panicLabel) panicLabel.innerText = 'PANIC \u00B7 HOLD';
+          if (panicLabel) panicLabel.innerText = t('hud:panicHold', 'PANIC \u00B7 HOLD');
         }, 1200);
       }, PANIC_HOLD_MS);
     });
@@ -1408,7 +1486,7 @@
   function applyHudTheme(mode) {
     const cleanMode = (mode === 'bright') ? 'bright' : 'dark';
     document.documentElement.setAttribute('data-theme', cleanMode);
-    if (themeToggleBtn) themeToggleBtn.innerText = (cleanMode === 'bright') ? 'DARK' : 'BRIGHT';
+    if (themeToggleBtn) themeToggleBtn.innerText = (cleanMode === 'bright') ? t('hud:dark', 'DARK') : t('hud:bright', 'BRIGHT');
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', (cleanMode === 'bright') ? '#dddad2' : '#131619');
   }
@@ -1561,7 +1639,7 @@
     if (!url) return;
     if (djYtStatusMsg) {
       djYtStatusMsg.style.display = 'block';
-      djYtStatusMsg.innerText = 'Sending download request (MP3 192k) to Fanfare...';
+      djYtStatusMsg.innerText = t('hud:ytSending', 'Sending download request (MP3 192k) to Fanfare...');
     }
     apiFetch('/api/mp3/download', {
       method: 'POST',
@@ -1571,10 +1649,10 @@
       if (data.ok) {
         djYtUrlInput.value = '';
       } else if (djYtStatusMsg) {
-        djYtStatusMsg.innerText = 'Error: ' + (data.error || 'Failed');
+        djYtStatusMsg.innerText = t('hud:ytErrorPrefix', 'Error:') + ' ' + (data.error || 'Failed');
       }
     }).catch(err => {
-      if (djYtStatusMsg) djYtStatusMsg.innerText = 'Network error: ' + err;
+      if (djYtStatusMsg) djYtStatusMsg.innerText = t('hud:ytNetworkError', 'Network error:') + ' ' + err;
     });
   }
 
@@ -1615,16 +1693,16 @@
 
     // 2. Deck status & Title
     if (djDeckBadge) {
-      djDeckBadge.innerText = data.activeDeck === 0 ? 'DECK A (LIVE)' : 'DECK B (LIVE)';
+      djDeckBadge.innerText = data.activeDeck === 0 ? t('hud:deckA', 'DECK A (LIVE)') : t('hud:deckB', 'DECK B (LIVE)');
     }
     if (djXfadeBadge) {
       djXfadeBadge.style.display = data.isCrossfading ? 'inline-block' : 'none';
     }
     if (djAutoDjBadge) {
-      djAutoDjBadge.innerText = data.autoDj ? 'AUTO-DJ: ON' : 'AUTO-DJ: OFF';
+      djAutoDjBadge.innerText = data.autoDj ? t('hud:autoDjOn', 'AUTO-DJ: ON') : t('hud:autoDjOff', 'AUTO-DJ: OFF');
     }
     if (djTrackTitle) {
-      djTrackTitle.innerText = data.currentTitle || 'No track loaded';
+      djTrackTitle.innerText = data.currentTitle || t('hud:noTrackLoaded', 'No track loaded');
     }
 
     // 3. Time & Progress
@@ -1644,7 +1722,7 @@
 
     // 4. Play / Pause Button
     if (djPlayPauseBtn) {
-      djPlayPauseBtn.innerHTML = data.isPlaying ? '&#10074;&#10074; PAUSE' : '&#9658; PLAY';
+      djPlayPauseBtn.innerHTML = data.isPlaying ? ('&#10074;&#10074; ' + escapeHtml(t('hud:pause', 'PAUSE'))) : ('&#9658; ' + escapeHtml(t('hud:play', 'PLAY')));
       djPlayPauseBtn.onclick = () => {
         apiFetch(data.isPlaying ? '/api/mp3/pause' : '/api/mp3/play', { method: 'POST' });
       };
@@ -1664,7 +1742,7 @@
 
     // 5. Playlist Tracks
     if (djTrackCount) {
-      djTrackCount.innerText = `${(data.tracks || []).length} Tracks`;
+      djTrackCount.innerText = tf('hud:tracksCountFormat', '{count} Tracks', { count: (data.tracks || []).length });
     }
     if (djPlaylistList && data.tracks) {
       djPlaylistList.innerHTML = '';
@@ -1698,10 +1776,10 @@
     if ('wakeLock' in navigator && wakeLockPill) {
       try {
         const lock = await navigator.wakeLock.request('screen');
-        wakeLockPill.innerText = 'SCREEN AWAKE';
+        wakeLockPill.innerText = t('hud:screenAwake', 'SCREEN AWAKE');
         wakeLockPill.style.color = 'var(--accent-green-bright)';
         lock.addEventListener('release', () => {
-          wakeLockPill.innerText = 'SCREEN SLEEP';
+          wakeLockPill.innerText = t('hud:screenSleep', 'SCREEN SLEEP');
           wakeLockPill.style.color = 'var(--text-dim)';
         });
       } catch (err) {
@@ -1723,5 +1801,6 @@
   window.addEventListener('DOMContentLoaded', () => {
     connectWebSocket();
     requestWakeLock();
+    fetchI18n();
   });
 })();

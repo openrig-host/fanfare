@@ -1,0 +1,16 @@
+								<div class="container">
+									<h3>21. エンジン &amp; CPU コアの最適化</h3>
+									<p>最近の Windows ノートPC (特に 12〜14世代 Intel &amp; Core Ultra) は、CPU メーターが 12% を指していても平気でライブオーディオを妨害してくる癖があります。Fanfare の <strong>エンジンと CPU の最適化</strong> 画面は、Windows カーネルを大人しくさせる4つのわかりやすいスイッチを用意しています:</p>
+									<ol>
+										<li><strong>CPUコア割り当て (<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>)):</strong> ハイブリッドCPU (PコアとEコアの両方を持つ) では、リアルタイムオーディオと DSP ワーカースレッドを高速な Performance コア (Pコア) 専属にピン留めし、UI グラフィック、ディスクストリーミング、バックグラウンドのソングプリロードは Efficiency コア (Eコア) に逃がします。裏で次の曲をロードしていてもオーディオにクリックが出ないのはこの仕組みのおかげです。<strong>v1.7.1 非ハイブリッド &amp; 小型ノートPC向けオートチューニング:</strong> 非ハイブリッドCPU (Eコアなし) や <code>&le; 4</code> コアの小型ノートPC (11世代クアッドコア i5/i7 の薄型軽量機など) では、エンジンチューニングで明示的に設定を保存しない限り、Fanfare は自動で <code>Use All Cores</code> を既定にします。Windows のスケジューラーがバックグラウンド作業の合間にオーディオスレッドを自由に動かせるよう、ピン留めでコアに閉じ込めないためです。</li>
+										<li><strong>CPU 0 を隔離 (ハードウェア割り込みシールド):</strong> Windows はマザーボードのハードウェア割り込み (USB コントローラー、Wi-Fi アダプター、バッテリーの ACPI センサー) をほぼすべて CPU Core 0 に流し込みます。<em>CPU 0 隔離</em> を有効にすると、Fanfare のリアルタイムオーディオスレッドが Core 0 から避難します (v1.7.1 以降は Core 0 のハイパースレッディング兄弟スレッドもピン留め DSP ワーカーの割当対象外)。これで Wi-Fi やバッテリーポーリングのスパイクにオーディオバッファーを割り込まれません。</li>
+										<li><strong>Windows 11 のパワースロットリング防止 (EcoQoS):</strong> Windows 11 がこっそりオーディオスレッドを「省エネモード」に格下げし、曲と曲の合間に CPU クロックを半分に削るのを防ぎます。</li>
+										<li><strong>DSP処理パイプライン (<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>):</strong> Parallel モードは稼働中のストリップをロックフリーのワークシェアリングで複数の物理 Pコアに同時分配し、Sequential モードは単一スレッドでストリップを1本ずつ処理します。</li>
+										<li><strong>ステージ温度 &amp; ファームウェアスロットル監視 (v1.60 チューニング済みヒステリシス):</strong> CPU パッケージ温度とマザーボードのクロッククランプを継続監視。ターボを積極的に使う最近の Intel/AMD ノートPC向けに調整済みで、単発のターボスパイクは無視します。熱警告バナーが確定するのは <strong>連続2回のポーリングで &ge; <code>96&deg;C</code></strong> (または即時スパイク &ge; <code>99&deg;C</code>) を記録したときだけで、&le; <code>89&deg;C</code> になると自動で消えます。</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">ステージ黄金律</span><br />
+										<strong>AC アダプターは必ずコンセントへ:</strong> Windows ノートPCをバッテリーで動かすと、マザーボードの組み込みコントローラーが容赦なく CPU クロックを絞り、USB ハブをスリープさせます。どのソフトウェア設定を有効にしても同じです。Fanfare は起動時にバッテリー動作を検知すると警告を出します。ステージでは必ず AC 電源に接続してください!
+									</blockquote>
+								</div>

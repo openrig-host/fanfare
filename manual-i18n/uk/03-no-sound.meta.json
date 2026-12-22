@@ -1,0 +1,13 @@
+{
+  "chunk": "03-no-sound.html",
+  "id": "no-sound",
+  "lang": "uk",
+  "source_sha256": "73ceb5c4a2f2d1e5cd98b75824fc546360b574ff5d313f5b15d70be322843318",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:36:49Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

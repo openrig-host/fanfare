@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. La lista de emergencia «sin sonido»</h3>
+									<p>No sale nada y el batería está contando. Recorre esta lista desde arriba; está ordenada por la frecuencia con la que cada elemento resulta ser el culpable, y el número uno es vergonzosamente común.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Comprobación</th>
+													<th>La solución</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>¿Está la tira muteada?</strong></td>
+													<td>Las canciones se cargan con todas las tiras muteadas por seguridad (para que nada explote al cargar), y un cambio de escena puede haberla muteado desde entonces. Quita el mute y sigue.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>¿Están los faders arriba?</strong></td>
+													<td>Fader <code>FOH</code> dorado para la sala, fader <code>IEM</code> cian para tus oídos. Mira también el desplegable de enrutamiento de abajo de la tira: si dice <code>Direct: Out 3+4</code> pero tus altavoces están en las salidas 1+2, tu piano está tocando para una sala vacía.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Canal MIDI incompatible.</strong></td>
+													<td>Tu teclado transmite por un canal; la tira escucha por otro. Abre la ventana <code>CC</code> de la tira y pon <code>MIDI Ch</code> en <code>Omni</code> como prueba. ¿Aparece sonido? Era el canal; ajústalo bien después.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Rango de notas colapsado.</strong></td>
+													<td>Haz clic en el botón de rango de la tira. Si la zona resaltada es una fina franja del teclado, pulsa <code>REINICIAR</code> para recuperar todo el rango.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Dispositivo de audio o canales incorrectos.</strong></td>
+													<td>Abre <code>AJUSTES DE AUDIO</code> desde el icono de engranaje: driver ASIO correcto seleccionado y los canales de salida de tus altavoces realmente activados.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>El plugin no se ha cargado (o una canción se ha colgado).</strong></td>
+													<td>Mira los slots de la tira: un slot vacío significa que el plugin falló o falta. Lanza <code>ESCANEAR PLUGINS</code> y recarga - o haz clic en <code>RIG DOCTOR...</code> en el banner de aviso (o <code>Herramientas &rarr; Rig doctor...</code>, <a href="#rig-doctor">capítulo 23</a>) para aislar y reparar un patch roto o un plugin colgado.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Pulsa <code>Pánico</code> de todos modos.</strong></td>
+													<td>Notas atascadas, sustain atascado, controladores bloqueados: una pulsación de <code>Pánico</code> (o <code>P</code>) barre los 16 canales y te deja una tabla rasa.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">La versión de las 23:30</span><br />
+										<strong>Mute. Faders. Canal. Rango. Dispositivo. Slot. Pánico.</strong> Siete comprobaciones, treinta segundos, y casi siempre es una de las tres primeras. Si las siete salen limpias, comprueba si los altavoces de la PA están encendidos. Les ha pasado a músicos mejores que tú.
+									</blockquote>
+								</div>

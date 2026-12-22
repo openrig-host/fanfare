@@ -12,6 +12,8 @@
 #endif
 #include <limits>
 
+#include "I18n.h"
+
 #include "CCMappingComponent.h"
 #include "FanfareLogoData.h"
 #include "HelpLauncher.h"
@@ -58,7 +60,7 @@ void MainComponent::setupSlotComponents() {
   rackViewport.setViewedComponent(&rackStripContainer, false);
   addStripColumn.owner = this;
   addStripColumn.setMouseCursor(juce::MouseCursor::PointingHandCursor);
-  addStripColumn.setTooltip("Add another mixer strip (right-click to hide empty trailing strips)");
+  addStripColumn.setTooltip(TR_ID("tooltip:ccf321de", "Add another mixer strip (right-click to hide empty trailing strips)"));
   rackStripContainer.addAndMakeVisible(addStripColumn);
   engine.setActiveSlotLimit(visibleChannelStrips + 1);
   rackViewport.setScrollBarsShown(false, false);
@@ -1089,7 +1091,7 @@ void MainComponent::setupSlotComponents() {
         MultiStripPickerComp(FanfareEngine &eng, int defaultIdx,
                              std::function<void(std::vector<int>)> cb)
             : onConfirm(std::move(cb)) {
-          titleLbl.setText("Select strips to bundle into a Multi-Strip preset:",
+          titleLbl.setText(TR_ID("label:6425c3c7", "Select strips to bundle into a Multi-Strip preset:"),
                            juce::dontSendNotification);
           titleLbl.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
           titleLbl.setColour(juce::Label::textColourId,
@@ -1332,7 +1334,7 @@ void MainComponent::setupSlotComponents() {
         }
       }
       m.addSeparator();
-      m.addItem(1000, "Expand All Unused Strips (Disable Stage Compact)");
+      m.addItem(1000, TR_ID("menu:56c11bb1", "Expand All Unused Strips (Disable Stage Compact)"));
       juce::Component::SafePointer<MainComponent> safeThis(this);
       juce::Component::SafePointer<RackSlotComponent> safeComp(comp);
       m.showMenuAsync(juce::PopupMenu::Options(), [safeThis, safeComp](int res) {
@@ -1561,7 +1563,149 @@ void MainComponent::setupSlotComponents() {
   }
 }
 
+void MainComponent::showLanguageMenu() {
+  juce::PopupMenu menu;
+  const auto current = Fanfare::I18n::getInstance().getLanguage();
+  const auto& langs = Fanfare::I18n::supportedLanguages();
+  for (size_t i = 0; i < langs.size(); ++i) {
+    const auto code = juce::String(langs[i].code);
+    const auto label = juce::String::fromUTF8(langs[i].nativeName) + "  (" + code.toUpperCase() + ")";
+    menu.addItem((int)(i + 1), label, true, code == current);
+    if (i == 0)
+      menu.addSeparator(); // Pin English at top
+  }
+  menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&langSwitchBtn),
+                     [this](int result) {
+                       if (result <= 0)
+                         return;
+                       const auto& ls = Fanfare::I18n::supportedLanguages();
+                       const size_t idx = (size_t)(result - 1);
+                       if (idx < ls.size()) {
+                         Fanfare::I18n::getInstance().setLanguage(ls[idx].code, true);
+                         refreshLocalizedUi();
+                       }
+                     });
+}
+
+namespace {
+void refreshComponentTreeI18n(juce::Component& comp) {
+  static const juce::Identifier kOrigTextProp("_i18nOrigText");
+  static const juce::Identifier kOrigTipProp("_i18nOrigTip");
+  static const juce::Identifier kOrigEmptyProp("_i18nOrigEmpty");
+  auto& i18n = Fanfare::I18n::getInstance();
+
+  if (auto* btn = dynamic_cast<juce::Button*>(&comp)) {
+    const auto cur = btn->getButtonText();
+    if (cur.isNotEmpty()) {
+      if (!btn->getProperties().contains(kOrigTextProp))
+        btn->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+      const auto orig = btn->getProperties()[kOrigTextProp].toString();
+      if (orig.isNotEmpty())
+        btn->setButtonText(TR(orig));
+    }
+  } else if (auto* lbl = dynamic_cast<juce::Label*>(&comp)) {
+    if (!lbl->isEditable()) {
+      const auto cur = lbl->getText();
+      if (cur.isNotEmpty()) {
+        if (!lbl->getProperties().contains(kOrigTextProp))
+          lbl->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+        const auto orig = lbl->getProperties()[kOrigTextProp].toString();
+        if (orig.isNotEmpty())
+          lbl->setText(TR(orig), juce::dontSendNotification);
+      }
+    }
+  } else if (auto* grp = dynamic_cast<juce::GroupComponent*>(&comp)) {
+    const auto cur = grp->getText();
+    if (cur.isNotEmpty()) {
+      if (!grp->getProperties().contains(kOrigTextProp))
+        grp->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+      const auto orig = grp->getProperties()[kOrigTextProp].toString();
+      if (orig.isNotEmpty())
+        grp->setText(TR(orig));
+    }
+  } else if (auto* ed = dynamic_cast<juce::TextEditor*>(&comp)) {
+    const auto cur = ed->getTextToShowWhenEmpty();
+    if (cur.isNotEmpty()) {
+      if (!ed->getProperties().contains(kOrigEmptyProp))
+        ed->getProperties().set(kOrigEmptyProp, i18n.resolveToEnglish(cur));
+      const auto orig = ed->getProperties()[kOrigEmptyProp].toString();
+      if (orig.isNotEmpty())
+        ed->setTextToShowWhenEmpty(TR(orig), ThemeManager::get(Theme::Role::textFaint));
+    }
+  }
+
+  if (auto* ttc = dynamic_cast<juce::SettableTooltipClient*>(&comp)) {
+    const auto cur = ttc->getTooltip();
+    if (cur.isNotEmpty() && !comp.getProperties().contains(kOrigTipProp))
+      comp.getProperties().set(kOrigTipProp, i18n.resolveToEnglish(cur));
+    if (comp.getProperties().contains(kOrigTipProp)) {
+      const auto origTip = comp.getProperties()[kOrigTipProp].toString();
+      if (origTip.isNotEmpty())
+        ttc->setTooltip(TR(origTip));
+    }
+  }
+  for (int i = 0; i < comp.getNumChildComponents(); ++i) {
+    if (auto* child = comp.getChildComponent(i))
+      refreshComponentTreeI18n(*child);
+  }
+}
+} // namespace
+
+void MainComponent::showFirstRunLanguagePicker() {
+  langPickerOverlay = std::make_unique<Fanfare::LanguagePickerDialog>(
+      [this](const juce::String&) {
+        langPickerOverlay.reset();
+        refreshLocalizedUi();
+        if (!Fanfare::AppSettings::getInstance().getBool("onboardingCompleted", false) &&
+            Fanfare::RigLibrary::getSongsDirectory()
+                .findChildFiles(juce::File::findFiles, true, "*.json")
+                .isEmpty()) {
+          showOnboardingModal();
+        }
+      });
+  addAndMakeVisible(*langPickerOverlay);
+  langPickerOverlay->setBounds(getLocalBounds());
+  langPickerOverlay->toFront(true);
+}
+
+void MainComponent::refreshLocalizedUi() {
+  nextUpLabel.getProperties().remove("_i18nOrigText");
+  preloadStatusLabel.getProperties().remove("_i18nOrigText");
+  refreshComponentTreeI18n(*this);
+  for (int i = 0; i < juce::TopLevelWindow::getNumTopLevelWindows(); ++i) {
+    if (auto* w = juce::TopLevelWindow::getTopLevelWindow(i))
+      if (w != getTopLevelComponent())
+        refreshComponentTreeI18n(*w);
+  }
+  toolRail.refreshTooltips();
+  if (libraryPanel != nullptr) {
+    libraryPanel->setContext(libraryPanel->getContext());
+    libraryPanel->refreshAll();
+  }
+  if (setupNameLabel.getText().isEmpty() ||
+      setupNameLabel.getProperties().contains("_i18nOrigText")) {
+    setupNameLabel.setText(TR("No song loaded"), juce::dontSendNotification);
+  }
+  updatePreloadStatus();
+  nextUpLabel.getProperties().remove("_i18nOrigText");
+  preloadStatusLabel.getProperties().remove("_i18nOrigText");
+  for (auto* r : rackSlotComponents) {
+    if (r != nullptr)
+      r->repaint();
+  }
+  menuItemsChanged();
+  langSwitchBtn.repaint();
+  if (configOverlay != nullptr)
+    configOverlay->refreshDynamicText();
+  resized();
+  repaint();
+}
+
 void MainComponent::setupHeaderButtons() {
+  addAndMakeVisible(langSwitchBtn);
+  langSwitchBtn.setTooltip("Language");
+  langSwitchBtn.onClick = [this] { showLanguageMenu(); };
+
   // Scan button
   addAndMakeVisible(scanButton);
   Fanfare::setButtonRole(scanButton, Fanfare::ButtonRole::Primary);
@@ -1666,22 +1810,22 @@ void MainComponent::setupHeaderButtons() {
   Fanfare::setButtonRole(busRoutingBtn, Fanfare::ButtonRole::Standard);
   busRoutingBtn.onClick = [this] {
     juce::PopupMenu menu;
-    menu.addSectionHeader("FOH Output Channels");
+    menu.addSectionHeader(TR_ID("bus:foh_out", "FOH Output Channels"));
     menu.addItem(1, "Outputs 1+2", true, engine.getFohOutputOffset() == 0);
     menu.addItem(2, "Outputs 3+4", true, engine.getFohOutputOffset() == 2);
     menu.addItem(3, "Outputs 5+6", true, engine.getFohOutputOffset() == 4);
     menu.addItem(4, "Outputs 7+8", true, engine.getFohOutputOffset() == 6);
     menu.addSeparator();
-    menu.addSectionHeader("IEM Output Channels");
+    menu.addSectionHeader(TR_ID("bus:iem_out", "IEM Output Channels"));
     menu.addItem(11, "Outputs 1+2", true, engine.getIemOutputOffset() == 0);
     menu.addItem(12, "Outputs 3+4", true, engine.getIemOutputOffset() == 2);
     menu.addItem(13, "Outputs 5+6", true, engine.getIemOutputOffset() == 4);
     menu.addItem(14, "Outputs 7+8", true, engine.getIemOutputOffset() == 6);
 
     menu.addSeparator();
-    menu.addSectionHeader("MIDI Channel (Global Default)");
+    menu.addSectionHeader(TR_ID("bus:midi_global", "MIDI Channel (Global Default)"));
     int curCh = engine.getDefaultMidiChannel();
-    menu.addItem(100, "Omni (all channels)", true, curCh == 0);
+    menu.addItem(100, TR_ID("bus:omni", "Omni (all channels)"), true, curCh == 0);
     for (int ch = 1; ch <= 16; ++ch)
       menu.addItem(100 + ch, "Channel " + juce::String(ch), true, curCh == ch);
 
@@ -2134,7 +2278,7 @@ void MainComponent::setupMasterSection() {
 
   // Main Output WAV Recorder buttons (quick REC + WAV manager/player modal)
   addAndMakeVisible(masterRecBtn);
-  masterRecBtn.setButtonText("REC");
+  masterRecBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
   masterRecBtn.setTooltip("Record Main L/R output to 24-bit WAV (click again to stop)");
   masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF6E2020));
   masterRecBtn.onClick = [this] {
@@ -2214,6 +2358,24 @@ void MainComponent::setupStudioShell() {
       "Setlist songs hidden by a narrow window - click to load one");
   sceneOverflowBtn.onClick = [this] {
     juce::PopupMenu m;
+    juce::Component::SafePointer<MainComponent> safeThis(this);
+    if (topBarMode == TopBarMode::Snapshots) {
+      m.addSectionHeader(TR("More Snapshots"));
+      const int cur = engine.getCurrentSceneIndex();
+      for (int idx : hiddenSceneIndices) {
+        if (!juce::isPositiveAndBelow(idx, engine.getNumScenes()))
+          continue;
+        m.addItem(idx + 1, juce::String(idx + 1) + "  " + engine.getSceneName(idx),
+                  true, idx == cur);
+      }
+      m.showMenuAsync(
+          juce::PopupMenu::Options().withTargetComponent(&sceneOverflowBtn),
+          [safeThis](int result) {
+            if (safeThis != nullptr && result > 0)
+              safeThis->recallSnapshot(result - 1);
+          });
+      return;
+    }
     m.addSectionHeader("More Setlist Songs");
     const auto entries = Fanfare::SetlistManager::getInstance().getEntries();
     for (int idx : hiddenSceneIndices) {
@@ -2225,13 +2387,30 @@ void MainComponent::setupStudioShell() {
         label += " (Missing)";
       m.addItem(idx + 1, juce::String(idx + 1) + "  " + label);
     }
-    juce::Component::SafePointer<MainComponent> safeThis(this);
     m.showMenuAsync(
         juce::PopupMenu::Options().withTargetComponent(&sceneOverflowBtn),
         [safeThis, entries](int result) {
           if (safeThis != nullptr && juce::isPositiveAndBelow(result - 1, (int)entries.size()))
             safeThis->jumpToSetlistEntry(entries[(size_t)(result - 1)].id);
         });
+  };
+
+  addChildComponent(topSnapshotAddBtn);
+  topSnapshotAddBtn.setButtonText(TR("+ Snap"));
+  Fanfare::setButtonRole(topSnapshotAddBtn, Fanfare::ButtonRole::Subtle);
+  topSnapshotAddBtn.setTooltip(TR("Capture current strip state as a new Snapshot"));
+  topSnapshotAddBtn.onClick = [this] {
+    if (snapshotRail.onAdd)
+      snapshotRail.onAdd();
+  };
+
+  addChildComponent(topSnapshotUpdateBtn);
+  topSnapshotUpdateBtn.setButtonText(TR("Update"));
+  Fanfare::setButtonRole(topSnapshotUpdateBtn, Fanfare::ButtonRole::Subtle);
+  topSnapshotUpdateBtn.setTooltip(TR("Overwrite active Snapshot with current strip state"));
+  topSnapshotUpdateBtn.onClick = [this] {
+    if (snapshotRail.onUpdateActive)
+      snapshotRail.onUpdateActive();
   };
 
   // Far-right vertical Snapshots rail (instant strip mutes/levels/ranges/DSP, zero VST reload)
@@ -2281,6 +2460,7 @@ void MainComponent::setupStudioShell() {
   refreshSnapshotRail();
 
   addAndMakeVisible(stageKeysBtn);
+  stageKeysBtn.setButtonText(TR("KEYS"));
   stageKeysBtn.setClickingTogglesState(true);
   stageKeysBtn.setToggleState(showStageKeyboard, juce::dontSendNotification);
   Fanfare::setButtonRole(stageKeysBtn, showStageKeyboard

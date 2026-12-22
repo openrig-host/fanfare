@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Efek MIDI: Transpose, Arpeggiator &amp; Harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Klik <code>MIDI</code> pada strip mana pun untuk membuka prosesor MIDI real-time miliknya. Semua yang ada di layar ini terjadi <em>setelah</em> filter split Note Range strip dan <em>sebelum</em> plugin VST Anda (atau synth MIDI-OUT eksternal), dan itu membuka pintu ke segudang jalan pintas panggung yang jumlahnya tak masuk akal:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Modul</th>
+													<th>Fungsinya &amp; Cara Kerjanya</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpose (<code>-48</code> hingga <code>+48 st</code>)</strong></td>
+													<td>Menggeser nada masuk dalam satuan semitone untuk <em>strip ini saja</em>. Karena modul ini berjalan setelah split Note Range, titik split Anda di keyboard fisik tidak pernah bergeser saat Anda mentranspose suara naik dua oktaf atau ke kunci yang lain.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>ON / OFF</code>)</strong></td>
+													<td>Generator pola tersinkron tempo dengan <code>BPM</code> presisi (<code>1</code> hingga <code>999</code> dengan panah <code>+/-</code> yang mengulang saat ditahan), <code>OCT UP</code> (<code>0..4</code>), <code>OCT DN</code> (<code>0..4</code>), panjang <code>GATE</code> staccato/legato (<code>0.01..1.0</code>), serta empat mesin pola: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (naik/turun), dan <code>RND</code> (acak).</td>
+												</tr>
+												<tr>
+													<td><strong>Octaver (<code>OCTAVES UP / DOWN</code>)</strong></td>
+													<td>Menumpuk hingga 3 oktaf di atas dan 3 oktaf di bawah setiap nada yang Anda mainkan. Memakai pelacakan nada berbasis reference-counting sehingga jika tangan Anda memainkan nada yang sudah ditahan Octaver, melepas satu tuts tidak akan mencekik nada satunya sebelum waktunya.</td>
+												</tr>
+												<tr>
+													<td><strong>Scale Harmony &amp; Chord Trigger</strong></td>
+													<td>Klik <strong><code>CHORD MAP...</code></strong> untuk membuka editor harmonizer &amp; chord trigger visual 4-oktaf yang interaktif. Pilih <strong>Scale Harmony</strong> (interval diatonis 3/5/6/oktaf otomatis di kunci &amp; mode apa pun), <strong>Custom Chord Trigger</strong> (petakan satu tuts apa pun ke voicing multi-nada apa pun lewat <strong>Record from Keyboard</strong> langsung, Quick-Fill triad/7th, atau impor file preset <strong>Ripchord <code>.rpc</code></strong> pihak ketiga), atau preset panggung bawaan <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code>, dan <code>PLAY IN C SPLIT</code>. Pelacakan suara berbasis reference-counting menjamin nol nada nyangkut bahkan pada trigger yang saling tumpang tindih.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROUTE HARMONY TO</code></strong></td>
+													<td>Mengirim nada harmoni/oktaf yang dihasilkan melintasi konsol menuju strip yang <em>berbeda</em>, sementara nada akar yang Anda mainkan tetap di strip sekarang.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Panggung 1 &middot; Transpose</span><br />
+										<strong>Mainkan Setiap Lagu di C ("Kunci Rakyat!"):</strong> Jujur saja, tidak ada yang jadi keyboardist panggung karena gemar membaca lima mol di D-flat major jam 12:45 pagi, atau karena penyanyi bangun dengan tenggorokan serak dan ingin menurunkan "Valerie" setengah nada ke E-flat.<br /><br />
+										Dengan <strong>Transpose</strong> per strip, Anda bisa menyiapkan setiap lagu di setlist sehingga Anda bermain di <strong>C Major (Kunci Rakyat!)</strong> sepanjang malam. Lagunya di E-flat? Set Transpose ke <code>+3 st</code> dan hajar saja tuts putihnya. Lagunya di B? Set ke <code>-1 st</code>. Penonton tidak akan peduli! (Meski basisi yang memandangi tangan Anda untuk tahu akor berikutnya akan dibuat bingung total.)<br /><br />
+										<strong>Bonus Papan Belah:</strong> Saat Anda membelah papan 88-tuts menjadi empat zona kecil, seksi horn kanan atas Anda berakhir hidup di register pikolo, tempat trumpet terdengar seperti nyamuk yang kesal. Turunkan Transpose strip itu ke <code>-24 st</code> (dua oktaf ke bawah), dan memainkan oktaf teratas keyboard Anda akan memicu brass baritone dan tenor yang kaya dan menggetarkan dada, tepat di titik termanisnya.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Panggung 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" &amp; Gelembung Synth 80-an Satu Jari:</strong> Mencoba memainkan manual pola perkolasi 16th-note Roland Jupiter-8 ala Nick Rhodes di "Hungry Like the Wolf" selama empat menit penuh, sambil juga memukul stab brass chorus dan synth strings, adalah resep cedera carpal tunnel.<br /><br />
+										Sebagai gantinya, isolasi satu tuts bawah di keyboard Anda (katakanlah <code>C2</code>) menjadi zona strip tersendiri, nyalakan <strong>Arpeggiator</strong> ke <code>ON</code>, atur <code>BPM</code> ke <code>127.0</code>, set <code>Pattern</code> ke <code>RND</code> (atau <code>U/D</code>) dengan <code>OCT UP: 2</code> dan <code>GATE</code> yang ketat serta memantul di sekitar <code>0.35</code>. Tahan satu jari di pojok bawah (atau injak pedal sustain), dan gelembung synth Rio klasik 1982 terkunci sepanjang malam sementara kedua tangan Anda tetap bebas untuk sisa aransemen. Trik yang sama bekerja untuk "Baba O'Riley," "Save a Prayer," synth bed Stranger Things, atau mengubah string pad statis menjadi potongan disco berirama.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Contoh Panggung 3 &middot; Octaver &amp; Harmonizer</span><br />
+										<strong>Brass 3-Oktava Monster &amp; "Africa" Satu Tangan:</strong> Butuh stab horn Earth, Wind &amp; Fire tahun 1970-an yang dahsyat, atau hit oktaf piano sinematik 6-oktaf, tetapi tangan kiri Anda sedang sibuk memainkan synth bass? Nyalakan <strong>Octaver</strong> ke <code>ON</code> dengan <code>OCTAVES UP: 1</code> dan <code>OCTAVES DOWN: 1</code>. Setiap garis brass satu nada yang Anda mainkan dengan dua jari otomatis meledak di tiga oktaf sekaligus.<br /><br />
+										Untuk "Africa" milik Toto, nyalakan <code>AFRICA: PART 1</code> (atau <code>PLAY IN C SPLIT</code>), atur <strong>Route Harmony To</strong> agar suara harmoni mengisi strip Marimba/Brass Anda di Strip 4 sementara synth utama Anda memainkan lead di Strip 3, lalu set kanal MIDI Strip 4 (di jendela <code>CC</code>) ke <code>None (Routed Only)</code>. Tiba-tiba Anda terdengar seperti empat musisi session tahun 1982 yang hanya memakai satu tangan kanan.
+									</blockquote>
+								</div>

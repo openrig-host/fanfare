@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. 스냅샷 레일 (즉시 무레이턴시 믹스 &amp; 라우팅 리콜)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>콘솔의 맨 <strong>오른쪽 끝</strong>에는 고정된 채 접히는 <strong>스냅샷 레일</strong>(<code>스냅샷</code>, 폭 84&nbsp;px, <code>&gt;</code> / <code>&lt;</code>를 누르면 22&nbsp;px 탭으로 접힘)이 자리잡고 있습니다. 맨 위 상시 세트리스트 바와 완전히 분리되어 작동하니, 세트 시작 때 VST를 한 번만 로드해 두면 플러그인이나 샘플을 다시 불러오지 않고도 곡 도중 소리를 순간 전환할 수 있습니다:</p>
+									<ul>
+										<li>스트립 뮤트 / 뮤트 해제 상태(<code>STAGE COMPACT</code> 켬일 때의 자동 접힘 상태 포함)</li>
+										<li>스트립 FOH &amp; IEM 페이더 레벨, 버스 라우팅, 스트립별 <code>IEM TRIM</code> 오프셋, Aux 센드</li>
+										<li>음역 스플릿, 트랜스포즈 설정, 스트립별 CC 할당(<code>FOH CC</code>, <code>IEM CC</code>, <code>MUTE CC</code>), MIDI 채널 오버라이드</li>
+										<li>스트립 DSP 설정(EQ, 게이트, 컴프레서, 스테레오/핑퐁/테이프 딜레이, 리버브, 코러스, 뮤제트)</li>
+										<li>아르페지오, 하모나이저, 샘플러 상태</li>
+									</ul>
+									<p><strong>안전한 라이브 전환(실수 덮어쓰기 없이, 누른 음은 끝까지 울립니다):</strong> 레일 맨 아래 <strong><code>+</code></strong>를 클릭하면 지금 랙이 색으로 구분 가능한 새 스냅샷으로 담기고, 스냅샷을 굳이 덮어쓰고 싶을 때만 <strong><code>갱신</code></strong>(또는 타일 우클릭 &rarr; <em>현재 상태로 업데이트</em>)을 누르세요 - 라이브 중에 페이더를 살짝 건드려도 전환할 때 저장된 스냅샷은 절대 오염되지 않습니다. 뮤트, 레벨, DSP만 바뀌는 스냅샷끼리 전환할 때 Fanfare는 전역 MIDI 패닉을 건너뛰므로 누른 코드와 서스테인 꼬리가 부드럽게 울려 이어집니다(스트립의 건반 음역, 트랜스포즈, MIDI 채널이 바뀐 경우에만 MIDI 패닉이 발동). 스냅샷 타일을 우클릭하면 <strong>현재 상태로 업데이트</strong>, <strong>이름 변경</strong>(무대용 짧은 라벨, 8자 안팎), <strong>Color</strong>(무대용 9색), <strong>MIDI 트리거 할당 (학습)...</strong>, <strong>삭제</strong>를 고를 수 있습니다. 노트북 키 <strong><code>1</code>&ndash;<code>9</code></strong>는 스냅샷 1&ndash;9를 바로 리콜합니다.</p>
+
+									<blockquote>
+										<span class="use-case-label">실전 무대 사례</span><br />
+										<strong>벌스 피아노 &rarr; 코러스 신스 브라스 &rarr; 브리지 솔로:</strong> 같은 곡의 벌스와 코러스를 위해 곡 파일을 따로 두 개 불러오는 일은 이제 하지 마세요. 피아노는 스트립 2, 신스 브라스는 스트립 3, Minimoog 리드는 스트립 4에 <em>하나의</em> 곡 안에 배치합니다. <strong>장면 1 ("VERSE")</strong>에서 스트립 2(피아노)의 뮤트를 풀고 스트립 3 &amp; 4는 뮤트로 남기세요. <code>+ SCENE</code>을 누르고 <strong>"CHORUS"</strong>로 이름 바꿔 스트립 3(브라스)의 뮤트를 해제. 다시 <code>+ SCENE</code>, <strong>"SOLO"</strong>로 이름 바꿔 스트립 4(Moog)의 뮤트를 해제. 플러그인 셋 모두 이미 같은 곡 안에서 RAM에 올라와 있으므로 벌스-코러스-솔로 전환에 <strong>0.0 밀리초</strong>가 걸리고, 누르고 있던 리버브 꼬리가 끊기는 일은 절대 없습니다.
+									</blockquote>
+								</div>

@@ -1,0 +1,58 @@
+								<div class="container">
+									<h3>11. Efekty MIDI: transpozycja, arpeggiator i harmonizer</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Kliknij <code>MIDI</code> na dowolnym pasku, aby otworzyć jego procesor MIDI w czasie rzeczywistym. Wszystko na tym ekranie dzieje się <em>po</em> filtrze podziału Note Range paska i <em>przed</em> twoimi wtyczkami VST (lub zewnętrznym syntezatorem MIDI-OUT), co otwiera absurdalną liczbę skrótów scenicznych:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Moduł</th>
+													<th>Co robi i jak działa</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transpozycja (<code>-48</code> do <code>+48 st</code>)</strong></td>
+													<td>Przesuwa przychodzące nuty o półtony <em>tylko na tym pasku</em>. Ponieważ działa po podziale Note Range, punkty podziału na fizycznej klawiaturze nigdy się nie przesuwają, gdy transponujesz brzmienie o dwie oktawy w górę lub do innej tonacji.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpeggiator (<code>WŁ. / WYŁ.</code>)</strong></td>
+													<td>Generator wzorców zsynchronizowany z tempem, z dokładnym <code>BPM</code> (<code>1</code> do <code>999</code> ze strzałkami dostrajania <code>+/-</code> przytrzymywanymi do powtarzania), <code>OCT W GÓRĘ</code> (<code>0..4</code>), <code>OKT DÓŁ</code> (<code>0..4</code>), długością staccato/legato <code>GATE</code> (<code>0.01..1.0</code>) i czterema silnikami wzorców: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (Up/Down) i <code>RND</code> (Random).</td>
+												</tr>
+												<tr>
+													<td><strong>Oktawer (<code>OKTAWY W GÓRĘ / W DÓŁ</code>)</strong></td>
+													<td>Nakłada maksymalnie 3 oktawy powyżej i 3 oktawy poniżej każdej zagranej nuty. Używa śledzenia nut z licznikiem referencji, więc jeśli twoja ręka zagra nutę, którą Oktawer już trzyma, puszczenie jednego klawisza nie zdławi przedwcześnie drugiej.</td>
+												</tr>
+												<tr>
+													<td><strong>Scale Harmony i Chord Trigger</strong></td>
+													<td>Kliknij <strong><code>CHORD MAP...</code></strong>, aby otworzyć interaktywny 4-oktawowy wizualny edytor harmonizera i wyzwalacza akordów. Wybierz <strong>Harmonia skali</strong> (automatyczne diatoniczne tercje (3), kwinty (5), seksty (6) i oktawy w dowolnej tonacji i trybie), <strong>Własny Chord Trigger</strong> (mapuj dowolny pojedynczy klawisz na dowolne wielogłosowe voicing przez na żywo <strong>Nagraj z klawiatury</strong>, szybkie wypełnianie triad/7 lub importowanie plików presetów <strong>Ripchord <code>.rpc</code></strong> od zewnętrznych dostawców) albo wbudowane presety sceniczne <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> i <code>PLAY IN C SPLIT</code>. Śledzenie głosów z licznikiem referencji gwarantuje zero zaciętych nut nawet przy nakładających się wyzwoleniach.</td>
+												</tr>
+												<tr>
+													<td><strong><code>KIERUJ HARMONIĘ DO</code></strong></td>
+													<td>Wysyła wygenerowane nuty harmonii/oktaw przez konsolę do <em>innego</em> paska, pozostawiając zagraną nutę prymy na bieżącym pasku.</td>
+									</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Przypadek sceniczny 1 &middot; Transpozycja</span><br />
+										<strong>Granie każdego utworu w C („Tonacja ludu!"):</strong> Słuchaj, nikt nie został koncertującym klawiszowcem, bo uwielbia czytać pięć bemoli w Des-dur o 12:45 w nocy albo dlatego, że wokalista obudził się z drapącym gardłem i chce obniżyć „Valerie” o półton do Es.<br /><br />
+										Dzięki transpozycji dla paska możesz ustawić każdy pojedynczy utwór na setliście tak, aby całą noc grać w <strong>C-dur (tonacja ludu!)</strong>. Utwór jest w Es? Ustaw Transpose na <code>+3 st</code> i wal w białe klawisze. Utwór jest w H? Ustaw <code>-1 st</code>. Publiczność i tak nie zauważy! (Choć basista, który patrzy na twoje ręce, żeby poznać następny akord, kompletnie się pogubi.)
+										<br /><br />
+										<strong>Bonus dla podzielonej klawiatury:</strong> Gdy pokroisz 88-klawiszową klawiaturę na cztery małe strefy, twoja sekcja dęta w prawym górnym rogu trafia do rejestru piccolo, gdzie trąbki brzmią jak wściekłe komary. Obniż Transpose tego paska do <code>-24 st</code> (dwie oktawy w dół), a granie w górnej oktawie klawiatury wyzwoli bogate, trzęsące klatką piersiową barytony i tenory dokładnie w ich słodkim punkcie.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Przypadek sceniczny 2 &middot; Arpeggiator</span><br />
+										<strong>"Hungry Like the Wolf" i syntezatorowe bąbelki lat 80. grane jednym palcem:</strong> Próba ręcznego zagrania nieustępliwej perkolacji nut 16. Nicka Rhodesa na Roland Jupiter-8 w "Hungry Like the Wolf" przez cztery kolejne minuty, przy jednoczesnym graniu brass stabs refrenu i smyczków syntezatorowych, to przepis na zespół cieśni nadgarstka.<br /><br />
+										Zamiast tego wyizoluj pojedynczy dolny klawisz na klawiaturze (powiedzmy <code>C2</code>) jako własną strefę paska, włącz <strong>Arpeggiator</strong> <code>WŁ.</code>, ustaw <code>BPM</code> na <code>127.0</code>, wybierz Pattern <code>RND</code> (albo <code>U/D</code>) z <code>OCT W GÓRĘ: 2</code> i ciasnym, sprężystym <code>GATE</code> około <code>0.35</code>. Trzymaj jeden palec w dolnym rogu (albo stukaj pedałem sustain), a klasyczny synth bubble Rio z 1982 zaskoczy na całą noc, podczas gdy obie ręce pozostaną wolne dla reszty aranżacji. Ten sam trik działa dla "Baba O'Riley", "Save a Prayer", podkładów syntezatorowych Stranger Things albo zamiany statycznego padu smyczkowego w rytmiczny disco chop.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Przypadek sceniczny 3 &middot; Oktawer i harmonizer</span><br />
+										<strong>Potworny 3-oktawowy brass i jednoręczna "Africa":</strong> Potrzebujesz masywnego stabu hornowego Earth, Wind &amp; Fire z lat 1970. albo 6-oktawowego kinowego uderzenia fortepianu, ale twoja lewa ręka jest zajęta graniem basu syntezatorowego? Włącz <strong>Oktawer</strong> <code>WŁ.</code> z <code>OKTAWY W GÓRĘ: 1</code> i <code>OKTAWY W DÓŁ: 1</code>. Każda jednogłosowa linia brass zagrana dwoma palcami automatycznie wystrzeli jednocześnie przez trzy oktawy.<br /><br />
+										Dla "Africa" Toto włącz <code>AFRICA: PART 1</code> (albo <code>PLAY IN C SPLIT</code>), ustaw <strong>Kieruj harmonię do</strong>, aby głosy harmonii zasilały pasek Marimba/Brass na pasku 4, podczas gdy główny syntezator gra lead na pasku 3, i ustaw kanał MIDI paska 4 (w oknie <code>CC</code>) na <code>Brak (tylko routing)</code>. Nagle brzmisz jak czterej muzycy sesyjni z 1982 roku używający jednej prawej ręki.
+									</blockquote>
+								</div>

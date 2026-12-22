@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Benvenuto in Fanfare. Niente panico.</h2>
+										<p>1. Il flusso di lavoro a blocchi: Strip &rarr; Brani &rarr; Scene &rarr; Setlist</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Perché esiste Fanfare</span><br />
+										Fanfare è nato originariamente per un pubblico di una persona sola: l'autore, costruito direttamente intorno ai suoi concerti con band folk-rock e cover dell'Est del Canada. Il suo fidato vecchio host VST Windows preferito, <strong>Brainspawn Forte</strong>, è stato dismesso quasi dieci anni fa, ed era troppo tirchio per comprare un Mac solo per eseguire Apple MainStage. Così ha costruito Fanfare per riempire il vuoto.
+									</blockquote>
+									<p>Se hai cliccato un pulsante <code>Aiuto</code> (o <code>Aiuto &rarr; Manuale utente...</code>) durante il soundcheck perché non esce nulla e il batterista sta già contando, fai un respiro. Il capitolo che ti serve davvero è <a href="#no-sound">la checklist di emergenza «nessun suono»</a> (capitolo 3). Fanfare è stato costruito per un solo compito: portare i tastieristi attraverso un concerto live senza un solo dropout, nota bloccata o cambio di brano goffo. Niente cavi virtuali, e niente grafi a nodi spaghetti che richiedono una laurea in ingegneria elettrica alle 23:30 in un bar buio.</p>
+									<p>La maggior parte degli host di plugin ti obbliga a ricostruire tutto il tuo universo da zero per ogni brano, o a stipare 60 plugin in un unico file gigantesco finché il portatile non odora di tostapane. Fanfare usa una rigorosa gerarchia a quattro livelli in cui costruisci una volta i tuoi strumenti preferiti e li incasti come mattoncini LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Livello 1: Strip (<code>.orstrip</code>)</h4>
+											<p><strong>Il mattoncino.</strong> Una singola strip di canale con fino a 3 plugin VST3 impilati, EQ a 10 bande, compressore, delay stereo/ping-pong/tape, trim IEM per strip, split delle note e mappature MIDI CC (come i drawbar del tuo B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Livello 2: Brano (<code>.json</code>)</h4>
+											<p><strong>L'arrangiamento.</strong> Un rack mixer completo a 24 strip assemblato per un brano specifico, più effetti Master FOH/IEM e grafici degli accordi specifici del brano.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Livello 3: Scena</h4>
+											<p><strong>Lo snapshot.</strong> Snapshot istantanei a latenza zero <em>dentro</em> un brano che cambiano mute delle strip, livelli dei fader, estensioni delle note e arpeggiatori tra Strofa, Ritornello e Assolo.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Livello 4: Setlist (<code>.orset</code>)</h4>
+											<p><strong>Lo spettacolo.</strong> La tua lista ordinata di brani per il concerto di stasera, con preload automatico in background del brano successivo mentre suoni quello corrente.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso pratico sul palco</span><br />
+										<strong>Perché costruire prima i mattoncini?</strong> Supponiamo che tu passi il martedì pomeriggio a mettere a punto la strip definitiva Hammond B3 + Leslie, completa di tutti e nove i drawbar mappati sui slider del tuo controller, pedale di espressione su CC 11 e un filtro high-pass per non invadere le frequenze del bassista. Salva quella strip una volta come <code>Dirty B3.orstrip</code>.<br /><br />
+										Ora, ogni volta che la band aggiunge tre nuovi brani classic rock venerdì pomeriggio, non rimappi una sola manopola. Apri <strong>BUILD SONG</strong>, spunta la casella accanto a <code>Dirty B3</code>, spunta <code>70s Rhodes</code>, spunta <code>Oberheim Brass</code>, scrivi il titolo del brano e premi <strong>CREA E CARICA BRANO</strong>. Sei pronto per il concerto in dodici secondi.
+									</blockquote>
+								</div>

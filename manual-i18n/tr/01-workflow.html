@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Fanfare'e hoş geldiniz. Panik yok.</h2>
+										<p>1. Yapı Taşı İş Akışı: Şeritler &rarr; Şarkılar &rarr; Sahneler &rarr; Çalma Listeleri</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Fanfare Neden Var</span><br />
+										Fanfare aslında tek bir seyirci için yaratıldı: yazarın kendisi. Doğu Kanada folk-rock ve cover gruplarındaki gig'leri etrafında, doğrudan onların üzerine kuruldu. Güvenilir eski gözde Windows VST host'u <strong>Brainspawn Forte</strong>, neredeyse on yıl önce üretimden kalktı ve Apple MainStage çalıştırmak için sırf bir Mac almaya kıyamayacak kadar cimriydi. O da Fanfare'i bu boşluğu doldurmak için yazdı.
+									</blockquote>
+									<p>Eğer soundcheck sırasında hiçbir şey ses çıkarmadığı ve davulcu çoktan saymaya başladığı için bir <code>Yardım</code> düğmesine (ya da <code>Yardım &rarr; Kullanım kılavuzu...</code>) tıkladıysan, bir nefes al. Asıl istediğin bölüm <a href="#no-sound">Ses Yok Acil Durum Kontrol Listesi</a> (Bölüm 3). Fanfare tek bir iş için üretildi: klavye çalanları canlı bir gig boyunca tek bir kesinti, takılı kalmış nota veya tökezleyen bir şarkı geçişi olmadan sahneden sağ çıkarmak. Sanal patch kabloları yok, karanlık bir barda gece 23:30'da elektrik mühendisliği diploması gerektiren spagetti düğüm grafikleri de yok.</p>
+									<p>Çoğu eklenti host'u her parça için tüm evrenini sıfırdan yeniden kurmaya zorlar, ya da dizüstü bilgisayarın tost makinesi gibi kokana kadar 60 eklentiyi tek bir dev dosyaya tıkmaya. Fanfare, en sevdiğin enstrümanları bir kez kurup LEGO tuğlaları gibi birbirine geçireceğin katı dört seviyeli bir hiyerarşi kullanır:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 1: Şerit (<code>.orstrip</code>)</h4>
+											<p><strong>Tuğla.</strong> Üst üste 3 VST3 eklentisi, 10 bantlı EQ, kompresör, stereo/ping-pong/tape delay, şerit başına IEM ayarı, nota bölme ve MIDI CC eşlemeleri (B3 drawbar'ların gibi) içeren tek bir kanal şeridi.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 2: Şarkı (<code>.json</code>)</h4>
+											<p><strong>Düzenleme.</strong> Belirli bir parça için kurulmuş eksiksiz 24 şeritli mikser rafı, artı Master FOH/IEM efektleri ve şarkıya özel akor çizelgeleri.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 3: Sahne</h4>
+											<p><strong>Anlık Görüntü.</strong> Bir Şarkı <em>içinde</em> şerit sessize almalarını, fader seviyelerini, nota aralıklarını ve arpejleri kıta, nakarat ve solo arasında anında, sıfır gecikmeli değiştiren anlık görüntüler.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Seviye 4: Çalma Listesi (<code>.orset</code>)</h4>
+											<p><strong>Gösteri.</strong> Bu geceki gig için sıralı Şarkı listen; mevcut şarkıyı çalarken bir sonraki Şarkının otomatik arka plan ön yüklemesiyle birlikte.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Neden Önce Tuğla Kurulur?</strong> Salı öğleden sonranı, dokuz drawbar'ın tamamı kontrolcü sürgülerine eşlenmiş, expression pedal CC 11'de ve basçının frekanslarına basmaman için bir high-pass filtre ile nihai Hammond B3 + Leslie şeridini ayarlayarak geçirdiğini düşün. Bu şeridi bir kez <code>Dirty B3.orstrip</code> olarak kaydet.<br /><br />
+										Şimdi, grubun cuma öğleden sonra üç yeni klasik rock parçası eklediğinde tek bir düğmeyi bile yeniden eşleştirmezsin. <strong>ŞARKI OLUŞTUR</strong>'u açarsın, <code>Dirty B3</code> yanındaki kutuyu işaretlersin, <code>70s Rhodes</code>'i işaretlersin, <code>Oberheim Brass</code>'ı işaretlersin, şarkı adını yazarsın ve <strong>ŞARKI OLUŞTUR &amp; YÜKLE</strong>'ye basarsın. On iki saniyede gig'e hazırsın.
+									</blockquote>
+								</div>

@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. 快照栏（即时零延迟混音与路由调用）</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>钉在控制台<strong>最右侧边缘</strong>的，是一条固定不动、可折叠的 <strong>快照栏</strong>（<code>快照</code>，宽 84&nbsp;px，也可用 <code>&gt;</code> / <code>&lt;</code> 收成一条 22&nbsp;px 的小标签）。它与常驻的顶部歌单栏完全解耦。有了快照，你可以在开场时一次性加载好全部 VST，然后在曲中即刻换音色，全程不用重载任何插件或采样：</p>
+									<ul>
+										<li>通道条的静音 / 取消静音状态（以及开启 <code>STAGE COMPACT</code> 时的自动折叠状态）</li>
+										<li>通道条的 FOH &amp; IEM 推子电平、总线路由、每条通道条的 <code>IEM 微调</code> 偏移，以及 Aux 发送</li>
+										<li>音域分区、移调设置、每条通道条的 CC 分配（<code>FOH CC</code>、<code>IEM CC</code>、<code>MUTE CC</code>），以及 MIDI 通道覆盖</li>
+										<li>通道条 DSP 设置（EQ、门限、压缩器、立体声/乒乓/磁带延迟、混响、合唱、Musette）</li>
+										<li>琶音器、和声器与采样器状态</li>
+									</ul>
+									<p><strong>安全的现场切换（不会误覆盖，按住音自然响完）：</strong>点击轨道底部的 <strong><code>+</code></strong>，把当前机架存成一个新的、可标色的快照；只有当你确实想覆盖某个快照时，才点 <strong><code>更新</code></strong>（或右键某块格子 &rarr; <em>用当前状态更新</em>）- 现场随手推了推子，切走时也绝不会污染你已保存的快照。在只改静音、电平或 DSP 的快照之间切换时，Fanfare 会跳过全局 MIDI 急停，让按住的和弦与延音尾巴顺畅地响完（只有当通道条的键位范围、移调或 MIDI 通道变了，才会触发 MIDI 急停）。右键任意快照格子，可以<strong>用当前状态更新</strong>、<strong>重命名</strong>（舞台短标签，约 8 字符）、挑一种<strong>颜色</strong>（9 种舞台色）、<strong>分配 MIDI 触发（学习）...</strong>，或<strong>删除</strong>。笔记本键盘上的 <strong><code>1</code>&ndash;<code>9</code></strong> 直接调用 1&ndash;9 号快照。</p>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>主歌钢琴 &rarr; 副歌合成器铜管 &rarr; 桥段独奏：</strong>同一首歌的主歌和副歌，千万别拆成两首独立的歌曲。在<em>同一首</em>歌曲里，把钢琴放到 2 号通道条，合成器铜管放到 3 号，Minimoog 主音放到 4 号。在 <strong>场景 1（"VERSE"）</strong> 里，取消静音 2 号通道条（钢琴），静音 3 号和 4 号。点击 <code>+ SCENE</code>，把它重命名为 <strong>"CHORUS"</strong>，再取消静音 3 号（铜管）。再点 <code>+ SCENE</code>，重命名为 <strong>"SOLO"</strong>，取消静音 4 号（Moog）。3 个插件本来就躺在同一首歌曲的 RAM 里，所以主歌、副歌、独奏之间的切换只花 <strong>0.0 毫秒</strong>，而且永远不会掐断按住音的混响尾巴。
+									</blockquote>
+								</div>

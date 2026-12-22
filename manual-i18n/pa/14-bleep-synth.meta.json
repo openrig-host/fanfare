@@ -1,0 +1,13 @@
+{
+  "chunk": "14-bleep-synth.html",
+  "id": "bleep-synth",
+  "lang": "pa",
+  "source_sha256": "2bc072c2a5229bc1caac7f40404c1e56a95093315f42340b7d44a9fb3037bccc",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-22T18:52:19Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

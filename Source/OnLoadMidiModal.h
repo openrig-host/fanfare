@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "FanfareEngine.h"
 #include "OnLoadMidiAction.h"
@@ -19,12 +20,12 @@ public:
     juce::String targetName = (sceneIndex >= 0)
         ? ("SCENE: " + engine.getSceneName(sceneIndex))
         : "CURRENT SONG";
-    titleLbl.setText("ON-LOAD MIDI OUT  —  " + targetName, juce::dontSendNotification);
+    titleLbl.setText(TR_ID("label:5cc59e83", "ON-LOAD MIDI OUT  —  ") + targetName, juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, t.text);
     addAndMakeVisible(titleLbl);
 
-    subLbl.setText("Sent automatically to external MIDI devices when this " +
+    subLbl.setText(TR_ID("label:a6dcde77", "Sent automatically to external MIDI devices when this ") +
                        juce::String(sceneIndex >= 0 ? "scene" : "song") + " loads.",
                    juce::dontSendNotification);
     subLbl.setFont(BoutiqueLookAndFeel::uiFont(11.5f));
@@ -49,13 +50,13 @@ public:
       deviceCombo.addItem(devs[i].name, i + 1);
     }
     if (devs.isEmpty())
-      deviceCombo.addItem("(No MIDI Outputs Found)", 1);
+      deviceCombo.addItem(TR_ID("menu:008ab189", "(No MIDI Outputs Found)"), 1);
     deviceCombo.setSelectedId(1, juce::dontSendNotification);
     addAndMakeVisible(deviceCombo);
 
-    typeCombo.addItem("Program Change", 1);
-    typeCombo.addItem("Control Change", 2);
-    typeCombo.addItem("SysEx", 3);
+    typeCombo.addItem(TR_ID("menu:03d1558e", "Program Change"), 1);
+    typeCombo.addItem(TR_ID("menu:a8a93a54", "Control Change"), 2);
+    typeCombo.addItem(TR_ID("menu:9d83a586", "SysEx"), 3);
     typeCombo.setSelectedId(1, juce::dontSendNotification);
     typeCombo.onChange = [this] { updateInputVisibility(); };
     addAndMakeVisible(typeCombo);
@@ -67,24 +68,24 @@ public:
 
     d1Editor.setText("0", juce::dontSendNotification);
     d1Editor.setInputRestrictions(3, "0123456789");
-    d1Editor.setTooltip("Program Change (0-127) or CC Number (0-127)");
+    d1Editor.setTooltip(TR_ID("tooltip:efdff2ed", "Program Change (0-127) or CC Number (0-127)"));
     addAndMakeVisible(d1Editor);
 
-    d2Editor.setText("127", juce::dontSendNotification);
+    d2Editor.setText(TR_ID("label:f65d5e7e", "127"), juce::dontSendNotification);
     d2Editor.setInputRestrictions(3, "0123456789");
-    d2Editor.setTooltip("CC Value (0-127)");
+    d2Editor.setTooltip(TR_ID("tooltip:cdc90398", "CC Value (0-127)"));
     addAndMakeVisible(d2Editor);
 
     sysexEditor.setTextToShowWhenEmpty("F0 43 10 4C 00 00 7E 00 F7", t.textFaint);
-    sysexEditor.setTooltip("Hex bytes (with or without F0/F7 framing)");
+    sysexEditor.setTooltip(TR_ID("tooltip:3b066d6f", "Hex bytes (with or without F0/F7 framing)"));
     addAndMakeVisible(sysexEditor);
 
-    addBtn.setButtonText("+ Add");
+    addBtn.setButtonText(TR_ID("button:388e9542", "+ Add"));
     setButtonRole(addBtn, ButtonRole::Primary);
     addBtn.onClick = [this] { addAction(); };
     addAndMakeVisible(addBtn);
 
-    testSelBtn.setButtonText("Test Selected");
+    testSelBtn.setButtonText(TR_ID("button:2c8798b0", "Test Selected"));
     setButtonRole(testSelBtn, ButtonRole::Standard);
     testSelBtn.onClick = [this] {
       const int row = listBox.getSelectedRow();
@@ -93,12 +94,12 @@ public:
     };
     addAndMakeVisible(testSelBtn);
 
-    testAllBtn.setButtonText("Test All");
+    testAllBtn.setButtonText(TR_ID("button:bc8ebf57", "Test All"));
     setButtonRole(testAllBtn, ButtonRole::Standard);
     testAllBtn.onClick = [this] { engine.fireOnLoadMidiActions(actions); };
     addAndMakeVisible(testAllBtn);
 
-    removeBtn.setButtonText("Remove");
+    removeBtn.setButtonText(TR_ID("button:3b64a8ab", "Remove"));
     setButtonRole(removeBtn, ButtonRole::Danger);
     removeBtn.onClick = [this] {
       const int row = listBox.getSelectedRow();
@@ -110,7 +111,7 @@ public:
     };
     addAndMakeVisible(removeBtn);
 
-    closeBtn.setButtonText("Done");
+    closeBtn.setButtonText(TR_ID("button:3476287b", "Done"));
     setButtonRole(closeBtn, ButtonRole::Primary);
     closeBtn.onClick = [this] {
       if (auto *dw = findParentComponentOfClass<juce::DialogWindow>())

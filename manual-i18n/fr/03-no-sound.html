@@ -1,0 +1,56 @@
+								<div class="container">
+									<h3>3. La checklist d'urgence « plus de son »</h3>
+									<p>Rien ne sort et le batteur compte les mesures. Parcours cette liste depuis le haut ; elle est classée par fréquence à laquelle chaque élément s'avère être le coupable, et le numéro un est gênamment courant.</p>
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Vérification</th>
+													<th>La solution</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>1</td>
+													<td><strong>La tranche est-elle mutée ?</strong></td>
+													<td>Les morceaux se chargent avec toutes les tranches mutées par sécurité (pour que rien n'explose au chargement), et un changement de scène a pu la muter depuis. Réactive le son et passe à la suite.</td>
+												</tr>
+												<tr>
+													<td>2</td>
+													<td><strong>Les faders sont-ils montés ?</strong></td>
+													<td>Fader <code>FOH</code> doré pour la salle, fader <code>IEM</code> cyan pour tes oreilles. Lis aussi le menu déroulant de routage en bas de la tranche : s'il affiche <code>Direct: Out 3+4</code> alors que tes enceintes sont sur les sorties 1+2, ton piano joue dans une salle vide.</td>
+												</tr>
+												<tr>
+													<td>3</td>
+													<td><strong>Incompatibilité de canal MIDI.</strong></td>
+													<td>Ton clavier transmet sur un canal ; la tranche écoute sur un autre. Ouvre la fenêtre <code>CC</code> de la tranche et règle <code>MIDI Ch</code> sur <code>Omni</code> pour tester. Du son apparaît ? C'était le canal ; règle-le proprement ensuite.</td>
+												</tr>
+												<tr>
+													<td>4</td>
+													<td><strong>Plage de notes repliée.</strong></td>
+													<td>Clique sur le bouton de plage de la tranche. Si la zone surlignée n'est qu'une minuscule fraction du clavier, appuie sur <code>RAZ</code> pour retrouver toute la plage.</td>
+												</tr>
+												<tr>
+													<td>5</td>
+													<td><strong>Mauvais périphérique audio ou canaux.</strong></td>
+													<td>Ouvre <code>AUDIO SETTINGS</code> depuis l'icône engrenage : le bon pilote ASIO sélectionné, et les canaux de sortie de tes enceintes bien activés.</td>
+												</tr>
+												<tr>
+													<td>6</td>
+													<td><strong>Le plugin ne s'est pas chargé (ou un morceau a planté).</strong></td>
+													<td>Regarde les slots de la tranche : un slot vide signifie que le plugin a échoué ou est absent. Lance <code>ANALYSER LES PLUG-INS</code> et recharge - ou clique sur <code>RIG DOCTOR...</code> dans le bandeau d'avertissement (ou <code>Outils &rarr; Rig doctor...</code>, <a href="#rig-doctor">chapitre 23</a>) pour isoler et réparer un patch cassé ou un plugin planté.</td>
+												</tr>
+												<tr>
+													<td>7</td>
+													<td><strong>Appuie quand même sur <code>STOP</code>.</strong></td>
+													<td>Notes coincées, sustain bloqué, contrôleurs figés : une pression sur <code>STOP</code> (ou <code>P</code>) balaie les 16 canaux et te donne une table rase.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<blockquote>
+										<span class="use-case-label">La version 23 h 30</span><br />
+										<strong>Mute. Faders. Canal. Plage. Périphérique. Slot. STOP.</strong> Sept vérifications, trente secondes, et c'est pratiquement toujours l'une des trois premières. Si les sept sont clean, vérifie que les enceintes de sono sont allumées. C'est déjà arrivé à de meilleurs musiciens que toi.
+									</blockquote>
+								</div>

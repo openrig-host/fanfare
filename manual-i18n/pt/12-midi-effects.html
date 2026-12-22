@@ -1,0 +1,57 @@
+								<div class="container">
+									<h3>11. Efeitos MIDI: Transposição, Arpejador &amp; Harmonizador</h3>
+									<span class="image right">[[IMG_9]]</span>
+									<p>Clique em <code>MIDI</code> em qualquer canal para abrir o processador MIDI em tempo real dele. Tudo nesta tela acontece <em>depois</em> do filtro de split da faixa de notas do canal e <em>antes</em> dos seus plugins VST (ou do sintetizador externo MIDI-OUT), o que abre um número absurdo de atalhos de palco:</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Módulo</th>
+													<th>O Que Faz &amp; Como Funciona</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Transposição (<code>-48</code> a <code>+48 st</code>)</strong></td>
+													<td>Desloca as notas recebidas em semitons <em>só neste canal</em>. Como roda depois do split da faixa de notas, seus pontos de split no teclado físico nunca se movem quando você transpõe um som duas oitavas para cima ou para outro tom.</td>
+												</tr>
+												<tr>
+													<td><strong>Arpejador (<code>LIGADO / OFF</code>)</strong></td>
+													<td>Gerador de padrões sincronizado ao andamento, com <code>BPM</code> exato (<code>1</code> a <code>999</code>, com setas <code>+/-</code> de ajuste que aceleram ao segurar), <code>OIT +</code> (<code>0..4</code>), <code>OIT -</code> (<code>0..4</code>), comprimento de <code>GATE</code> estaccato/legato (<code>0.01..1.0</code>) e quatro motores de padrão: <code>UP</code>, <code>DOWN</code>, <code>U/D</code> (sobe/desce) e <code>RND</code> (aleatório).</td>
+												</tr>
+												<tr>
+													<td><strong>Oitavador (<code>OITAVAS ACIMA / ABAIXO</code>)</strong></td>
+													<td>Sobrepõe até 3 oitavas acima e 3 oitavas abaixo de cada nota que você toca. Usa contagem de referência no rastreio das notas, então se sua mão repete uma nota que o Oitavador já está segurando, soltar uma tecla não mata a outra antes da hora.</td>
+												</tr>
+												<tr>
+													<td><strong>Harmonia de escala &amp; gatilho de acordes (pré-v2.0)</strong></td>
+													<td>Clique em <strong><code>CHORD MAP...</code></strong> para abrir o harmonizador visual interativo de 4 oitavas &amp; editor de gatilhos de acordes. Escolha <strong>Harmonia de escala</strong> (3ªs/5ªs/6ªs/oitavas diatônicas automáticas em qualquer tom &amp; modo), <strong>gatilho de acordes personalizado</strong> (mapeie qualquer tecla única para qualquer <code>voicing</code> de várias notas via <strong>gravação ao vivo pelo teclado</strong> (<code>Record from Keyboard</code>), <code>Quick-Fill</code> de tríades/7ªs, ou importando arquivos de preset <strong>Ripchord <code>.rpc</code></strong> de terceiros), ou os presets de palco internos <code>AFRICA: PART 1</code>, <code>AFRICA: PART 2</code> e <code>PLAY IN C SPLIT</code>. O rastreio de vozes com contagem de referência garante zero notas presas, mesmo com gatilhos sobrepostos.</td>
+												</tr>
+												<tr>
+													<td><strong><code>ROTEAR HARMONIA PARA</code></strong></td>
+													<td>Envia as notas de harmonia/oitava geradas pelo console para um canal <em>diferente</em>, enquanto mantém a nota raiz que você tocou no canal atual.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Caso de Uso de Palco 1 &middot; Transposição</span><br />
+										<strong>Tocando todas as músicas em Dó ("A tonalidade do povo!"):</strong> Olha, ninguém virou tecladista de baile porque adora ler cinco bemóis em Ré bemol maior às 00:45 da madrugada, nem porque o vocalista acordou com a garganta arranhada e quer abaixar "Valerie" meio tom, para Mi bemol.<br /><br />
+										Com <strong>Transposição</strong> por canal, você prepara cada música do seu setlist para tocar em <strong>Dó maior (a tonalidade do povo!)</strong> a noite inteira. A música está em Mi bemol? Ajuste a Transposição para <code>+3 st</code> e mande ver nas teclas brancas. Está em Si? Ajuste para <code>-1 st</code>. A plateia não vai reclamar! (Mas o baixista que fica de olho nas suas mãos para descobrir o próximo acorde vai ficar completamente perdido.)<br /><br />
+										<strong>Bônus do teclado dividido:</strong> quando você fatia um teclado de 88 teclas em quatro zonas pequenas, sua seção de metais no canto superior direito acaba morando no registro de flautim, onde os trompetes soam como mosquitos irritados. Abaixe a Transposição desse canal para <code>-24 st</code> (duas oitavas abaixo), e a oitava de cima do seu teclado dispara metais barítonos e tenores encorpados, sacudindo o peito, bem na zona de conforto deles.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso de Uso de Palco 2 &middot; Arpejador</span><br />
+										<strong>"Hungry Like the Wolf" &amp; bolhas de synth dos anos 80 com um dedo:</strong> tentar tocar na mão, por quatro minutos seguidos, o percolar implacável de semicolcheias do Roland Jupiter-8 de Nick Rhodes em "Hungry Like the Wolf", enquanto ainda crava os stabs de metais do refrão e as cordas de synth, é receita para um túnel do carpo.<br /><br />
+										Em vez disso, isole uma única tecla grave do seu teclado (digamos, <code>C2</code>) como uma zona própria de canal, ligue o <strong>Arpejador</strong> (<code>LIGADO</code>), ajuste o <code>BPM</code> para <code>127.0</code>, deixe o <code>PADRÃO</code> em <code>RND</code> (ou <code>U/D</code>) com <code>OCT ACIMA: 2</code> e um <code>GATE</code> curto e saltitante, em torno de <code>0.35</code>. Segure um dedo no canto inferior (ou pise num pedal de sustain) e a clássica bolha de synth do Rio de 1982 fica travada a noite inteira, com as duas mãos livres para o resto do arranjo. O mesmo truque funciona em "Baba O'Riley", "Save a Prayer", nos beds de synth de Stranger Things, ou para transformar um pad de cordas estático num chop disco cheio de balanço.
+									</blockquote>
+
+									<blockquote>
+										<span class="use-case-label">Caso de Uso de Palco 3 &middot; Oitavador &amp; Harmonizador</span><br />
+										<strong>Metais monstros de 3 oitavas &amp; "Africa" com uma mão:</strong> precisa de um stab de metais gigante dos anos 70 à la Earth, Wind &amp; Fire, ou de um hit de oitavas de piano cinematográfico em 6 oitavas, mas sua mão esquerda está ocupada tocando baixo synth? Ative o <strong>Oitavador</strong> (<code>LIGADO</code>) com <code>OITAVAS ACIMA: 1</code> e <code>OITAVAS ABAIXO: 1</code>. Cada linha de metais de nota única que você tocar com dois dedos dispara automaticamente em três oitavas de uma vez.<br /><br />
+										Para o "Africa" do Toto, ligue o <code>AFRICA: PART 1</code> (ou o <code>PLAY IN C SPLIT</code>), ajuste o <strong><code>ROTEAR HARMONIA PARA</code></strong> para que as vozes de harmonia alimentem seu canal de Marimba/Metais no Canal 4, enquanto o synth principal faz o lead no Canal 3, e ajuste o canal MIDI do Canal 4 (na janela <code>CC</code>) para <code>Nenhum (apenas roteados)</code>. De repente, você soa como quatro músicos de sessão de 1982 usando uma mão direita só.
+									</blockquote>
+								</div>

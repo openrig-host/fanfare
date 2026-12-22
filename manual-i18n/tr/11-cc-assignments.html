@@ -1,0 +1,62 @@
+								<div class="container">
+									<h3>10. CC Atamaları &amp; B3 Ters Drawbar'lar</h3>
+									<span class="image right">[[IMG_7]]</span>
+									<p>Herhangi bir şeritteki <code>CC</code> düğmesine tıkla (veya FOH/IEM/Mute kontrollerine uzun bas) <strong>CC ATAMA YÖNETİCİSİ</strong>'ni aç. Varsayılan olarak Fanfare, eşlenmemiş MIDI CC'leri bilinçli olarak filtreler (<strong>CC 1 Mod Wheel</strong> ve <strong>CC 64 Sustain</strong> hariç), böylece bir kontrolcü düğmesine yanlışlıkla dokunmak solo ortasında sentezleyicinin akordunu bozmaz. Yalnızca CC 1, CC 64 ve eşlediğin veya geçirdiğin CC'lere izin verilir.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Özellik</th>
+													<th>Nasıl Çalışır</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><strong>Kontrolör Profili (<code>Profile</code> / <code>Düzenle...</code> veya <code>Rig &rarr; Kontrolör profili...</code>)</strong></td>
+													<td>Fiziksel klavyendeki düğmelerin, sürgülerin ve butonların CC'lerini <em>bir kez</em> tanımla (<code>%APPDATA%\Fanfare\controller_profile.json</code> içinde genel olarak saklanır, Yamaha CK88 varsayılanlarıyla önceden doldurulmuş). Donanım eşlemeni özelleştirmek için <code>Düzenle...</code>'ye tıkla, ya da kontrolcünün standart passthrough CC'lerini tek tıklamayla göndermek için herhangi bir şeridin CC penceresi içinde <code>Profile</code>'e tıkla.</td>
+												</tr>
+												<tr>
+													<td><strong>Şerit Fader &amp; Mute CC'leri</strong></td>
+													<td>Donanım sürgülerini veya düğmelerini doğrudan bu şeridin <code>FOH CC</code>, <code>IEM CC</code> veya <code>Mute</code> anahtarına bağla; ayrıca şeridin <code>MIDI Ch</code>'ini geçersiz kıl (<code>Genel</code>, <code>Omni</code>, <code>Yok (Sadece Yönlendirilen)</code> veya <code>Ch 1..16</code>).</td>
+												</tr>
+												<tr>
+													<td><strong>VST Penceresi <code>&gt; CC</code> Çubuğu &amp; <code>Tüm CC'leri geçir</code></strong></td>
+													<td>Barındırılan her VST3/AU eklenti penceresi üstte ince daraltılabilir bir <code>&gt; CC</code> çubuğu içerir (16 px'e daraltılmış başlar). Eklentinin kendi dahili MIDI Learn'i için gelen tüm CC'leri (0&ndash;127) geçici olarak alabilmesi amacıyla <strong><code>Tüm CC'leri geçir</code></strong>'i aç/kapa üzere genişlet, ya da doğrudan bu şeridin CC Atama iletişim kutusuna gitmek için <strong><code>CC Map</code></strong>'e tıkla. <code>Tüm CC'leri geçir</code> eklenti penceresini kapattığında otomatik olarak kapanır ve CC filtreni geri yükler.<br /><span class="image fit" style="margin-top:0.75em;max-width:520px;">[[IMG_8]]</span></td>
+												</tr>
+												<tr>
+													<td><strong><code>QUICK</code> Learn</strong></td>
+													<td>Uçuşta herhangi bir şeyi eşlemenin en hızlı yolu: <code>QUICK</code>'e tıkla, VST eklenti pencerende bir düğmeyi oynat ve MIDI klavyende bir fader'ı oynat (hangi sırada olursa olsun). Fanfare onları otomatik olarak bağlar.</td>
+												</tr>
+												<tr>
+													<td><strong><code>INV</code> (Yönü Ters Çevir)</strong></td>
+													<td>CC polaritesini tersine çevirir, böylece fiziksel bir sürgüyü <em>kendine doğru aşağı</em> çekmek parametreyi <code>Min</code>'den <code>Max</code>'e yükseltir, <em>senden uzağa yukarı</em> itmek ise düşürür.</td>
+												</tr>
+												<tr>
+													<td><strong><code>TOG</code> (Mandallı Anahtar Modu)</strong></td>
+													<td>Anlık bir footswitch'i veya davul pad'ini mandallı bir anahtara dönüştürür: parametreyi <code>Max</code>'e çevirmek için bir kez bas, <code>Min</code>'e geri çevirmek için tekrar bas.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Pass: [in] &gt; [out]</code> &amp; <code>Profile</code></strong></td>
+													<td>Bir CC'nin doğrudan eklentiye geçmesine izin verir (ve isteğe bağlı olarak numarasını yeniden eşler). <code>Profile</code>'e tıklamak genel Kontrolör Profilinde tanımlı tüm passthrough CC'lerini (Mod Wheel, Expression, Sustain, Sostenuto ve Soft Pedal gibi) tek tıklamayla uygular.</td>
+												</tr>
+												<tr>
+													<td><strong><code>Swap: [Plugin A] [Plugin B]</code></strong></td>
+													<td>Şeritteki iki yüklü eklentiden hangisinin MIDI notaları alacağını değiştirmek için tek bir CC düğmesi atar; her ikisini de sıcak tutarak basılı notaların kesilmeden doğal şekilde sönmesini sağlar.</td>
+												</tr>
+												<tr>
+													<td><strong>Şerit Başına MIDI Girişi &amp; <code>Herhangi bir klavyeden sustain (CC64) kabul et</code></strong></td>
+													<td>Şeridin <code>Tüm MIDI Girişleri</code>'ni mi yoksa yalnızca belirli klavyeleri mi dinleyeceğini seçmek için bir şeridin <strong>Channel Setup</strong> çekmecesini aç (<code>...</code> &rarr; <code>Channel Setup</code>). Varsayılan olarak sustain (CC 64) şeridin atanmış klavye(leri)sini takip eder, böylece alt klavyede piyano pedalı çalmak üst klavyedeki bir synth lead'i bulandırmaz. Alt klavyene yalnızca bir sustain pedalı takıyorsan ve üst klavyedeki notaları da tutsun istiyorsan, üst klavye pad veya strings şeridinde <strong><code>Herhangi bir klavyeden sustain (CC64) kabul et</code></strong>'i işaretle (notalar klavye başına kesinlikle izole kalır). Birden fazla sustain pedalı aynı şeridi beslediğinde, Fanfare onları OR-birleştirir, böylece bir pedalı kaldırmak başka bir pedalın tuttuğu bir akoru asla düşürmez.</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Gerçek Sahne Kullanım Örneği</span><br />
+										<strong>Tüm Stopları Çekmek (Kelimenin Tam Anlamıyla):</strong> <strong><code>INV</code> (Ters)</strong> düğmesi neden var? Hammond B3 drawbar'ları yüzünden.<br /><br />
+										Standart bir MIDI kontrolcüsünde bir sürgüyü <em>senden uzağa</em> itmek <code>127</code> (maksimum) gönderir, <em>kendine doğru</em> çekmek <code>0</code> (minimum) gönderir. Gerçek bir Hammond organda drawbar'lar tam tersi çalışır: içeri itmek (senden uzağa) <code>0</code>'dır (sessiz), ve <strong>kendine doğru dışarı çekmek</strong> organı <code>8</code>'de (tam ses) kükretir. <em>"Tüm stopları çekme"</em> deyimi buradan gelir.<br /><br />
+										9 MIDI sürgünü <code>INV</code> olmadan bir B3 eklentisine eşlersen, kas hafızan bütün gece tamamen ters olacak: büyük gospel korosu için sürgüleri kendine doğru çekeceksin ve organ ince havaya karışacak. 9 drawbar eşlemen üzerinde <strong><code>INV</code></strong>'e tıkla; fiziksel sürgüleri kendine doğru aşağı çekmek sanal drawbar'ları dışarı çeker, tıpkı Laurens Hammond'un 1935'te istediği gibi.<br /><br />
+										<strong>Bonus Kullanım Örneği (Leslie Hız Footswitch'i):</strong> Ayağın aktif olarak basılı tuttuğu sürece yalnızca <code>127</code> gönderen anlık bir footswitch'in veya kontrolcü düğmen mi var? Anahtara bir kez dokununca rotoru Fast'e mandallayan, tekrar dokununca Slow'a geri düşüren <strong><code>TOG</code></strong>'u Leslie Fast/Slow eşlemende etkinleştir.
+									</blockquote>
+								</div>

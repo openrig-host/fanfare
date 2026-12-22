@@ -1,0 +1,25 @@
+								<div class="container">
+									<h3>19. 平板舞台 HUD 与 Wi-Fi SoftAP 热点</h3>
+									<span class="image fit">[[IMG_16]]</span>
+									<p>打开 <strong><code>工具 &rarr; 平板遥控...</code></strong>（或点左侧纵向工具条上的 <strong>Wi-Fi 图标</strong>），启动 <strong>舞台遥控与 Wi-Fi 热点控制器</strong>。Fanfare 内置了一个高速 HTTP + WebSocket 服务器，挂在端口 <code>8080</code> 上，把任何 iPad、Android 平板或手机变成免安装的触屏舞台搭档：</p>
+									<ul>
+										<li><strong>左栏（舞台 Wi-Fi SoftAP）:</strong> 别指望场馆那个 “Free_Bar_WiFi” 路由器，200 号客人正挂着它看球赛。点 <code>启动舞台热点</code>，用笔记本自己的无线网卡直接广播一个私密 Wi-Fi 网络，再用平板摄像头扫顶部的二维码连进来。</li>
+										<li><strong>右栏（平板舞台搭档）:</strong> 扫底部的二维码（或打开显示的 <code>http://...</code> URL），在平板浏览器里启动 5 个标签页的舞台 HUD：
+											<ol>
+												<li><strong>STAGE HUD:</strong> 超大号 Prev/Next 切歌按钮、带绿色预载指示的歌单条、当前乐器列表、<strong>88 键分区图</strong>、和弦谱速览，以及实时分段式立体声 LED FOH/IEM VU 表。</li>
+												<li><strong>SONGS:</strong> 整套乐曲库的彩色触屏网格，标签即时过滤（<code>PIANO</code>、<code>B3 ORGAN</code>、<code>SYNTH / PAD</code>、<code>BRASS / HORNS</code>、<code>收藏</code>）。</li>
+												<li><strong>GIG NOTEPAD:</strong> 全屏实时的和弦谱与歌词查看/编辑器，通过 WebSocket 与桌面端记事本双向即时同步。</li>
+												<li><strong>TOUCH MIXER:</strong> 多点触控 FOH 推子、每条通道条独立的 IEM 微调推子（相对 FOH 的 <code>0.00x</code> 到 <code>2.00x</code>，<code>1.00x</code> 为原样）、静音按钮和主控推子。</li>
+												<li><strong>BREAK / DJ:</strong> 远程控制 Break DJ 通道条的双盘播放器，包括 YouTube MP3 抓取器。</li>
+											</ol>
+										</li>
+										<li><strong>为舞台加固的设计:</strong> HUD 顶栏有一键 <strong><code>BRIGHT</code> / <code>DARK</code></strong> 皮肤切换（专为阳光直射的户外音乐节露台准备）、实时的 <strong><code>WS: ms</code></strong> WebSocket 延迟读数（链路健康一目了然），以及带保险措施的 <strong><code>PANIC &middot; HOLD</code></strong> 按钮：必须刻意按住 0.7 秒才生效，拇指随手一划绝不会在抒情歌唱到一半时把延音和弦掐灭。</li>
+										<li><strong>USB 网络共享小贴士:</strong> 想要有线、零干扰、还不走 Wi-Fi？拿 USB 线把平板接到笔记本上，在平板上开启<em>USB 网络共享</em>即可。</li>
+									</ul>
+									<span class="image right">[[IMG_17]]</span>
+
+									<blockquote>
+										<span class="use-case-label">真实舞台案例</span><br />
+										<strong>在舞台上合上笔记本盖子：</strong> 放克演出正酣，谁盯着谱架上的笔记本看发光表格都不酷。把笔记本安全塞进旁边的航空包，用魔术贴把 10 寸平板粘在上层键盘的谱架托上，整晚的切歌、和弦谱、推子行程和间奏音乐，全靠这块触屏 HUD 完成。
+									</blockquote>
+								</div>

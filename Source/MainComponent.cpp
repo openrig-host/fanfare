@@ -6,6 +6,7 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 
@@ -312,6 +313,10 @@ void MainComponent::onStartupSplashFinished() {
             names +
             "\nYou can inspect or re-enable it in Setup > Plugin Manager.");
   }
+  if (!Fanfare::I18n::hasSavedLanguagePreference()) {
+    showFirstRunLanguagePicker();
+    return;
+  }
   if (!reopened &&
       !Fanfare::AppSettings::getInstance().getBool("onboardingCompleted",
                                                    false) &&
@@ -535,7 +540,7 @@ void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
   g.fillRoundedRectangle(cx - 2.0f, cy - arm, 4.0f, arm * 2.0f, 2.0f);
 
   g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.10f));
-  g.drawText("ADD STRIP", bounds.withY(cy + 24.0f).withHeight(18.0f),
+  g.drawText(TR_ID("drawtext:3274e8b8", "ADD STRIP"), bounds.withY(cy + 24.0f).withHeight(18.0f),
              juce::Justification::centred, false);
 
   const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
@@ -551,8 +556,8 @@ void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
     return;
   if (e.mods.isPopupMenu()) {
     juce::PopupMenu menu;
-    menu.addItem(1, "Add Next Strip");
-    menu.addItem(2, "Hide Empty Trailing Strips");
+    menu.addItem(1, TR_ID("menu:f694ce06", "Add Next Strip"));
+    menu.addItem(2, TR_ID("menu:350bca83", "Hide Empty Trailing Strips"));
     juce::Component::SafePointer<MainComponent> safe(owner);
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),
                        [safe](int res) {
@@ -2179,7 +2184,7 @@ void MainComponent::resized() {
   }
   if (menuBar) {
     menuBar->setBounds(
-        sh.removeFromLeft(juce::jmin(250, sh.getWidth() / 4)).reduced(0, 7));
+        sh.removeFromLeft(juce::jmin(330, sh.getWidth() / 3)).reduced(0, 7));
     sh.removeFromLeft(8);
   }
 
@@ -2211,7 +2216,8 @@ void MainComponent::resized() {
     nextUpLabel.setBounds({});
   }
 
-  // Row 2: scene bar (optional - View > Show scene bar)
+  // Row 2: top bar (View > Top bar: Setlist / Snapshots / Hidden)
+  showSceneBar = (topBarMode != TopBarMode::Hidden);
   auto sceneRow = showSceneBar ? r.removeFromTop(32)
                                : juce::Rectangle<int>{};
   sceneRowBounds = sceneRow;
@@ -2220,7 +2226,16 @@ void MainComponent::resized() {
   midiWellBounds = {};
   telemetryWellBounds = {};
   headerBounds = stageHeaderBounds.getUnion(sceneRowBounds);
-  if (showSceneBar) {
+  hiddenSceneIndices.clear();
+  if (topBarMode == TopBarMode::Setlist) {
+    for (auto *b : topSnapshotButtons) {
+      if (b != nullptr) { b->setVisible(false); b->setBounds({}); }
+    }
+    topSnapshotAddBtn.setVisible(false);
+    topSnapshotUpdateBtn.setVisible(false);
+    topSnapshotAddBtn.setBounds({});
+    topSnapshotUpdateBtn.setBounds({});
+
     auto sr = sceneRow.reduced(6, 4);
     sceneMenuBtn.setVisible(true);
     addSceneBtn.setVisible(true);
@@ -2228,7 +2243,6 @@ void MainComponent::resized() {
     sr.removeFromRight(4);
     addSceneBtn.setBounds(sr.removeFromRight(74));
     sr.removeFromRight(8);
-    hiddenSceneIndices.clear();
     if (!sceneButtons.isEmpty()) {
       const int n = sceneButtons.size();
       const int minW = 56;
@@ -2247,7 +2261,47 @@ void MainComponent::resized() {
         sceneButtons[i]->setBounds(sr.removeFromLeft(w).reduced(2, 0));
       }
     }
-    // Scenes that did not fit go into the overflow button instead of vanishing
+    if (hiddenSceneIndices.size() > 0 && sr.getWidth() >= 34) {
+      sceneOverflowBtn.setVisible(true);
+      sceneOverflowBtn.setBounds(sr.removeFromLeft(30).reduced(2, 0));
+    } else {
+      sceneOverflowBtn.setVisible(false);
+      sceneOverflowBtn.setBounds({});
+    }
+  } else if (topBarMode == TopBarMode::Snapshots) {
+    for (auto *b : sceneButtons) {
+      if (b != nullptr) { b->setVisible(false); b->setBounds({}); }
+    }
+    addSceneBtn.setVisible(false);
+    sceneMenuBtn.setVisible(false);
+    addSceneBtn.setBounds({});
+    sceneMenuBtn.setBounds({});
+
+    auto sr = sceneRow.reduced(6, 4);
+    topSnapshotUpdateBtn.setVisible(true);
+    topSnapshotAddBtn.setVisible(true);
+    topSnapshotUpdateBtn.setBounds(sr.removeFromRight(62));
+    sr.removeFromRight(4);
+    topSnapshotAddBtn.setBounds(sr.removeFromRight(62));
+    sr.removeFromRight(8);
+    if (!topSnapshotButtons.isEmpty()) {
+      const int n = topSnapshotButtons.size();
+      const int minW = 64;
+      const int maxW = 180;
+      for (int i = 0; i < n; ++i) {
+        if (sr.getWidth() < minW) {
+          topSnapshotButtons[i]->setVisible(false);
+          topSnapshotButtons[i]->setBounds({});
+          hiddenSceneIndices.add(i);
+          continue;
+        }
+        topSnapshotButtons[i]->setVisible(true);
+        const int fitCount =
+            juce::jmax(1, juce::jmin(n - i, sr.getWidth() / minW));
+        const int w = juce::jlimit(minW, maxW, sr.getWidth() / fitCount);
+        topSnapshotButtons[i]->setBounds(sr.removeFromLeft(w).reduced(2, 0));
+      }
+    }
     if (hiddenSceneIndices.size() > 0 && sr.getWidth() >= 34) {
       sceneOverflowBtn.setVisible(true);
       sceneOverflowBtn.setBounds(sr.removeFromLeft(30).reduced(2, 0));
@@ -2262,12 +2316,22 @@ void MainComponent::resized() {
         b->setBounds({});
       }
     }
+    for (auto *b : topSnapshotButtons) {
+      if (b != nullptr) {
+        b->setVisible(false);
+        b->setBounds({});
+      }
+    }
     addSceneBtn.setVisible(false);
     sceneMenuBtn.setVisible(false);
     sceneOverflowBtn.setVisible(false);
+    topSnapshotAddBtn.setVisible(false);
+    topSnapshotUpdateBtn.setVisible(false);
     addSceneBtn.setBounds({});
     sceneMenuBtn.setBounds({});
     sceneOverflowBtn.setBounds({});
+    topSnapshotAddBtn.setBounds({});
+    topSnapshotUpdateBtn.setBounds({});
   }
 
   // Bottom status bar (optional - View > Show status bar)
@@ -2287,6 +2351,8 @@ void MainComponent::resized() {
     thermalLabel.setBounds(showThermal ? takeRight(110).reduced(0, 2)
                                        : juce::Rectangle<int>{});
 
+    langSwitchBtn.setVisible(true);
+    langSwitchBtn.setBounds(takeRight(54).reduced(0, 2));
     xrunsLabel.setBounds(totalW >= 760 ? takeRight(118)
                                        : juce::Rectangle<int>{});
     latencyLabel.setBounds(totalW >= 620 ? takeRight(104)
@@ -2339,6 +2405,10 @@ void MainComponent::resized() {
       stageKeyboardDock->setVisible(false);
       stageKeyboardDock->setBounds({});
     }
+  }
+  if (langPickerOverlay != nullptr) {
+    langPickerOverlay->setBounds(getLocalBounds());
+    langPickerOverlay->toFront(false);
   }
 
   r.removeFromTop(2);
@@ -2678,9 +2748,9 @@ void MainComponent::updateStripCollapseStates() {
     bool hasInput = (slot->getInputChannelIndex() >= 0);
     bool isBypassed = slot->isBypassed();
 
-    // Active if not muted/bypassed AND has plugins, hardware input, or is the
-    // dedicated monitor channel (slot 0)
-    bool isActive = !isBypassed && (hasPlugins || hasInput || i == 0);
+    // Active if pinned, or not muted/bypassed AND has plugins, hardware input,
+    // or is the dedicated monitor channel (slot 0)
+    bool isActive = slot->isPersistent() || (!isBypassed && (hasPlugins || hasInput || i == 0));
 
     comp->setCollapsed(!isActive);
   }
@@ -2768,7 +2838,7 @@ void MainComponent::syncClickButton() {
   const auto &click = engine.getClickTrack();
   const bool on = click.isEnabled();
   const auto bpm = juce::roundToInt(on ? click.getBpm() : engine.getSongClickBpm());
-  const auto text = "CLICK (" + juce::String(bpm) + ")";
+  const auto text = TR("CLICK") + " (" + juce::String(bpm) + ")";
   if (clickBtn.getButtonText() != text)
     clickBtn.setButtonText(text);
   if (clickBtn.getToggleState() != on) {
@@ -2900,7 +2970,7 @@ void MainComponent::timerCallback() {
 
   double cpu = deviceManager.getCpuUsage() * 100.0;
   thermalMonitor.setAudioCpuLoadPercent(cpu);
-  cpuLabel.setText("CPU: " + juce::String(cpu, 1) + "%",
+  cpuLabel.setText(TR_ID("label:88a6605d", "CPU: ") + juce::String(cpu, 1) + "%",
                    juce::dontSendNotification);
   // Threshold colours (nov8mistral.md 1.6): amber > 70%, red > 90%
   cpuLabel.setColour(juce::Label::textColourId,
@@ -2929,7 +2999,7 @@ void MainComponent::timerCallback() {
     auto memStats = FanfareLog::getMemoryStats();
     juce::String appRamStr =
         ResourceInspectorModal::formatBytes(memStats.workingSetBytes);
-    ramLabel.setText("RAM: " + appRamStr + " (" +
+    ramLabel.setText(TR_ID("label:b8f831dc", "RAM: ") + appRamStr + " (" +
                          juce::String(memStats.systemRamLoadPercent) + "%)",
                      juce::dontSendNotification);
 
@@ -2986,7 +3056,7 @@ void MainComponent::timerCallback() {
   } else {
     latencyLabel.setText(inAudioRecoveryMode ? "LAT: RECONNECT..." : "LAT: --",
                          juce::dontSendNotification);
-    audioDeviceLabel.setText("audio: no device", juce::dontSendNotification);
+    audioDeviceLabel.setText(TR_ID("label:b2ff9027", "audio: no device"), juce::dontSendNotification);
     audioDeviceLabel.setColour(juce::Label::textColourId,
                                ThemeManager::get(Theme::Role::danger));
   }
@@ -3006,7 +3076,7 @@ void MainComponent::timerCallback() {
     xrunsLabel.setColour(juce::Label::textColourId,
                          ThemeManager::get(Theme::Role::warn));
   } else {
-    xrunsLabel.setText("XRUNS: 0", juce::dontSendNotification);
+    xrunsLabel.setText(TR_ID("label:a04f0f17", "XRUNS: 0"), juce::dontSendNotification);
     xrunsLabel.setColour(juce::Label::textColourId,
                          ThemeManager::get(Theme::Role::ok));
   }
@@ -3067,7 +3137,7 @@ void MainComponent::timerCallback() {
                                  juce::String(sec % 60).paddedLeft('0', 2));
       masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFFD92B2B));
     } else {
-      masterRecBtn.setButtonText("REC");
+      masterRecBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
       masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF6E2020));
     }
   }

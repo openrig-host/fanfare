@@ -1,0 +1,16 @@
+								<div class="container">
+									<h3>21. 引擎与 CPU 核心优化</h3>
+									<p>现代 Windows 笔记本（尤其 12-14 代 Intel 和 Core Ultra）有个习惯：哪怕 CPU 占用表才显示 12%，也照样能给你把现场音频搞砸。Fanfare 的 <strong>引擎与 CPU 优化</strong> 界面提供四个说人话的开关，帮你把 Windows 内核按住：</p>
+									<ol>
+										<li><strong>CPU 核心分配（<code>Auto: Fast Performance Cores Only</code> vs <code>Use All Cores</code>）:</strong> 在混合架构 CPU（同时有 P 核和 E 核）上，实时音频与 DSP 工作线程被钉死在快速性能核（P-core）上，UI 图形、磁盘流读和后台歌曲预载则统统让到能效核（E-core），后台加载下一首永远不会挤出一个爆音。<strong>v1.7.1 非混合架构与小笔电自动调校：</strong> 没有 E 核的非混合 CPU，或 <code>&le; 4</code> 核的小钢炮（比如 11 代四核 i5/i7 超薄本），只要你没在 Engine Tuning 里显式存过偏好，Fanfare 自动改用 <code>Use All Cores</code>，让 Windows 自由调度音频线程、绕开繁忙的后台任务，而不是把它们困死在固定核心上。</li>
+										<li><strong>庇护 CPU 0（硬件中断隔离）:</strong> Windows 几乎把主板上所有硬件中断（USB 控制器、Wi-Fi 网卡、电池 ACPI 传感器）都塞给 CPU 核心 0。开启 <em>Shelter CPU 0</em> 后，Fanfare 的实时音频线程全部撤离 0 核（v1.7.1 起还把 0 核的超线程兄弟也从固定 DSP 工作分片里排除），Wi-Fi 或电池轮询的尖峰再也插不进你的音频缓冲。</li>
+										<li><strong>阻止 Windows 11 电源降频（EcoQoS）:</strong> 不让 Windows 11 偷偷把你的音频线程塞进“效率模式”，在两首歌之间把 CPU 频率砍半。</li>
+										<li><strong>DSP 处理管线（<code>Parallel Multi-Threading</code> vs <code>Sequential Inline</code>）:</strong> 并行模式用无锁工作分摊，把激活的通道条同时铺到多个物理 P 核上；顺序模式则在单线程上逐条处理。</li>
+										<li><strong>舞台温度与固件降频监视（v1.60 整定迟滞）:</strong> 持续盯 CPU 封装温度和主板锁频动作。专为会睿频的现代 Intel/AMD 笔记本整定：单次的短暂睿频尖峰直接忽略，热告警横幅要连续 <strong>2 次轮询 &ge; <code>96&deg;C</code></strong>（或直接冲到 &ge; <code>99&deg;C</code>）才会挂出，回落到 &le; <code>89&deg;C</code> 后自动消失。</li>
+									</ol>
+
+									<blockquote>
+										<span class="use-case-label">舞台黄金定律</span><br />
+										<strong>永远插上电源砖：</strong> Windows 笔记本一用电池，主板的嵌入式控制器就会疯狂压 CPU 频率、把 USB hub 睡过去，软件设置开成什么样都没用。若开机时检测到电池供电，Fanfare 会提醒你。上台，请务必插电！
+									</blockquote>
+								</div>

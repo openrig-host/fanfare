@@ -1,4 +1,5 @@
 #include "SoundLibrary/SoundLibraryBrowser.h"
+#include "../I18n.h"
 #include "../AppSettings.h"
 
 #include "SoundLibrary/RolandDiskExtractor.h"
@@ -395,9 +396,9 @@ public:
                 const auto hdr = compactRects({hx, kGridPadding, colW, kCompactHeaderH});
                 g.setColour(ThemeManager::get(Theme::Role::textFaint));
                 g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.12f));
-                g.drawText("NAME", hdr.name, juce::Justification::centredLeft, false);
-                g.drawText("TYPE", hdr.type, juce::Justification::centredLeft, false);
-                g.drawText("PARENT SF2 / SFZ(S)", hdr.parents, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:13471084", "NAME"), hdr.name, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:070330c5", "TYPE"), hdr.type, juce::Justification::centredLeft, false);
+                g.drawText(TR_ID("drawtext:53a3480a", "PARENT SF2 / SFZ(S)"), hdr.parents, juce::Justification::centredLeft, false);
                 g.setColour(ThemeManager::get(Theme::Role::hairline));
                 g.fillRect(hx, kGridPadding + kCompactHeaderH - 2, colW, 1);
             }
@@ -484,7 +485,7 @@ public:
             g.setColour(rmHovered ? ThemeManager::get(Theme::Role::danger)
                                   : ThemeManager::get(Theme::Role::textFaint));
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.08f));
-            g.drawText("DEL", r.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:3be187f8", "DEL"), r.remove, juce::Justification::centred, false);
         }
 
         {
@@ -496,7 +497,7 @@ public:
             g.setColour(state.active ? ThemeManager::get(Theme::Role::textOnAccent)
                                      : ThemeManager::get(Theme::Role::text));
             g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.10f));
-            g.drawText(state.active ? "ACTIVE" : "LOAD", r.action,
+            g.drawText(state.active ? TR("ACTIVE") : TR("LOAD"), r.action,
                        juce::Justification::centred, false);
         }
     }
@@ -697,7 +698,7 @@ public:
             g.drawRoundedRectangle(abortRect.reduced(0.5f), 3.0f, 1.0f);
             g.setColour(abortHovered ? danger : faintCol);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.10f));
-            g.drawText("ABORT", rects.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:67baaa50", "ABORT"), rects.remove, juce::Justification::centred, false);
         } else if (state.installed) {
             const auto removeRect = rects.remove.toFloat();
             const bool removeHovered = hovered && hoverRemove;
@@ -708,7 +709,7 @@ public:
             g.drawRoundedRectangle(removeRect.reduced(0.5f), 3.0f, 1.0f);
             g.setColour(removeHovered ? danger : faintCol);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.10f));
-            g.drawText("DELETE", rects.remove, juce::Justification::centred, false);
+            g.drawText(TR_ID("drawtext:df152aae", "DELETE"), rects.remove, juce::Justification::centred, false);
         }
 
         // --- divider --------------------------------------------------------
@@ -770,11 +771,11 @@ public:
                 fill = tint;
                 ink = ThemeManager::get(Theme::Role::textOnAccent);
             } else if (state.playReady) {
-                label = "PLAY";
+                label = TR("PLAY");
                 fill = tint;
                 ink = ThemeManager::get(Theme::Role::textOnAccent);
             } else if (state.installed) {
-                label = "LOAD";
+                label = TR("LOAD");
                 outline = hovered && hoverAction ? tint : ThemeManager::get(Theme::Role::borderStrong);
                 ink = hovered && hoverAction ? tint : textCol;
             } else if (state.failed) {
@@ -997,7 +998,7 @@ public:
         if (inst.subToneName.isNotEmpty()) {
             g.setColour(ThemeManager::get(Theme::Role::textFaint));
             g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
-            g.drawText("TONE   " + inst.subToneName, area.removeFromTop(kToneRowHeight),
+            g.drawText(TR_ID("drawtext:9c60b3c9", "TONE   ") + inst.subToneName, area.removeFromTop(kToneRowHeight),
                        juce::Justification::centredLeft, false);
         }
 
@@ -1072,7 +1073,7 @@ SoundLibraryBrowser::SoundLibraryBrowser(Actions actionsToUse, Mode modeToUse)
     setWantsKeyboardFocus(true);
     setOpaque(false);
 
-    search.setTextToShowWhenEmpty("Search instruments, authors, tags, hardware...",
+    search.setTextToShowWhenEmpty(TR("Search instruments, authors, tags, hardware..."),
                                   ThemeManager::get(Theme::Role::textFaint));
     search.setFont(BoutiqueLookAndFeel::uiFont(12.5f));
     search.setColour(juce::TextEditor::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
@@ -1091,8 +1092,9 @@ SoundLibraryBrowser::SoundLibraryBrowser(Actions actionsToUse, Mode modeToUse)
     search.onEscapeKey = [this] { closeOverlay(); };
     addAndMakeVisible(search);
 
-    viewport.setScrollBarsShown(true, false);
-    viewport.setScrollBarThickness(10);
+    viewport.setScrollBarsShown(true, false, true, false);
+    viewport.setScrollBarThickness(12);
+    viewport.getVerticalScrollBar().setAutoHide(false);
     addAndMakeVisible(viewport);
 
     grid = std::make_unique<Grid>(*this);
@@ -1181,6 +1183,8 @@ void SoundLibraryBrowser::setEmbeddedView(bool cloud, bool queue) {
     else
         rebuildVisibleList();
     repaint();
+    if (onViewTabChanged)
+        onViewTabChanged();
 }
 
 bool SoundLibraryBrowser::isUserPatchId(const juce::String& id) const {
@@ -1443,12 +1447,12 @@ void SoundLibraryBrowser::rebuildVisibleList() {
 
 juce::String SoundLibraryBrowser::categoryChipLabel(int chipIndex) const {
     if (chipIndex == 0)
-        return "ALL (" + juce::String(totalCategoryCount) + ")";
+        return TR("ALL") + " (" + juce::String(totalCategoryCount) + ")";
     const int c = chipIndex - 1;
     if (c < 0 || c >= (int)SoundCategory::Count)
         return {};
     const int n = categoryCounts[(std::size_t)c];
-    auto base = soundCategoryLabel(static_cast<SoundCategory>(c));
+    auto base = TR(soundCategoryLabel(static_cast<SoundCategory>(c)));
     return n > 0 ? (base + " (" + juce::String(n) + ")") : base;
 }
 
@@ -1784,7 +1788,7 @@ void SoundLibraryBrowser::paintHeader(juce::Graphics& g) {
     g.setColour(text);
     g.setFont(BoutiqueLookAndFeel::condensedFont(19.0f, 0.14f));
     auto line = titleArea.removeFromTop(titleArea.getHeight() / 2 + 2);
-    g.drawText(mode == Mode::LocalLibrary ? "MY SOUND LIBRARY" : "DOWNLOAD SOUNDS", line,
+    g.drawText(mode == Mode::LocalLibrary ? "MY SOUND LIBRARY" : TR_ID("q:dl_sounds", "DOWNLOAD SOUNDS"), line,
                juce::Justification::bottomLeft, false);
 
     auto& store = SoundLibraryStore::getInstance();
@@ -1815,7 +1819,7 @@ void SoundLibraryBrowser::paintHeader(juce::Graphics& g) {
         g.fillRoundedRectangle(rect, 4.0f);
         g.setColour(ThemeManager::get(Theme::Role::textOnAccent));
         g.setFont(BoutiqueLookAndFeel::condensedFont(10.5f, 0.10f));
-        g.drawText("DOWNLOAD SOUNDS...", getMoreBounds, juce::Justification::centred, false);
+        g.drawText(TR_ID("drawtext:936d9207", "DOWNLOAD SOUNDS..."), getMoreBounds, juce::Justification::centred, false);
     }
     if (!importBounds.isEmpty())
         paintGhostButton(g, importBounds, "IMPORT .SF2 / DISK", hoverImport, false);
@@ -1867,16 +1871,16 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
 
     const int activeTransfers = SoundLibraryDownloadManager::getInstance().activeCount();
     const juce::String queueLabel =
-        activeTransfers > 0 ? ("QUEUE (" + juce::String(activeTransfers) + ")") : "QUEUE";
+        activeTransfers > 0 ? (TR("Queue") + " (" + juce::String(activeTransfers) + ")") : TR("Queue");
 
-    paintTab(viewToggleLocalBounds, "MY LIBRARY", !showingQueueView && !embeddedCloudView,
+    paintTab(viewToggleLocalBounds, TR_ID("q:my_lib", "MY LIBRARY"), !showingQueueView && !embeddedCloudView,
              hoverViewToggle == 0);
-    paintTab(viewToggleCloudBounds, "DOWNLOAD SOUNDS", !showingQueueView && embeddedCloudView,
+    paintTab(viewToggleCloudBounds, TR_ID("q:dl_sounds", "DOWNLOAD SOUNDS"), !showingQueueView && embeddedCloudView,
              hoverViewToggle == 1);
     paintTab(viewToggleQueueBounds, queueLabel, showingQueueView, hoverViewToggle == 2);
 
     auto statusArea = embeddedBarBounds.reduced(18, 0).withTrimmedLeft(pillBounds.getWidth() + 16);
-    if (statusArea.getWidth() > 140) {
+    if (panelBounds.getWidth() >= 560 && statusArea.getWidth() > 160) {
         auto& store = SoundLibraryStore::getInstance();
         auto& catalog = SoundLibraryCatalog::getInstance();
         const int cached = store.installedCount();
@@ -1893,23 +1897,23 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
         juce::String summary;
         if (showingQueueView) {
             summary = activeTransfers > 0
-                          ? (juce::String(activeTransfers) + " TRANSFER" +
-                             (activeTransfers == 1 ? "" : "S") + " IN PROGRESS")
-                          : juce::String("DOWNLOAD QUEUE");
+                          ? (juce::String(activeTransfers) + " " +
+                             TR(activeTransfers == 1 ? "TRANSFER IN PROGRESS" : "TRANSFERS IN PROGRESS"))
+                          : TR_ID("q:dl_queue", "DOWNLOAD QUEUE");
         } else if (embeddedCloudView) {
             if (kCuratedThreePackCloudOnly) {
                 const int installedPacks = cloudTotal - cloudRemaining;
-                summary = juce::String(cloudTotal) + " COMMUNITY PACKS " + dot() + " " +
-                          juce::String(installedPacks) + " INSTALLED " + dot() +
-                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
+                summary = juce::String(cloudTotal) + " " + TR("COMMUNITY PACKS") + " " + dot() + " " +
+                          juce::String(installedPacks) + " " + TR("INSTALLED") + " " + dot() +
+                          " " + TR("MIX & LAYER UP TO 4 PARTS IN QUADRA");
             } else {
-                summary = juce::String(cloudRemaining) + " AVAILABLE TO DOWNLOAD " + dot() +
-                          " MIX & LAYER UP TO 4 PARTS IN QUADRA";
+                summary = juce::String(cloudRemaining) + " " + TR("AVAILABLE TO DOWNLOAD") + " " + dot() +
+                          " " + TR("MIX & LAYER UP TO 4 PARTS IN QUADRA");
             }
         } else {
-            summary = juce::String(cached) + " INSTALLED " + dot() + " " +
-                      juce::String((int)userPatchInstruments.size()) + " USER PATCHES " + dot() +
-                      " " + juce::String(cloudRemaining) + " TO DOWNLOAD";
+            summary = juce::String(cached) + " " + TR("INSTALLED") + " " + dot() + " " +
+                      juce::String((int)userPatchInstruments.size()) + " " + TR("USER PATCHES") + " " + dot() +
+                      " " + juce::String(cloudRemaining) + " " + TR("TO DOWNLOAD");
         }
 
         g.setColour(faint);
@@ -1967,7 +1971,7 @@ void SoundLibraryBrowser::paintToolbar(juce::Graphics& g) {
             g.setColour(selected ? ThemeManager::get(Theme::Role::text) : faint);
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.0f, 0.08f));
             const char* segLabel = isCloud ? cloudNames[i] : localNames[i];
-            g.drawText(segLabel, filterBounds[(size_t)i], juce::Justification::centred, false);
+            g.drawText(TR(segLabel), filterBounds[(size_t)i], juce::Justification::centred, false);
         }
     }
 
@@ -1990,8 +1994,8 @@ void SoundLibraryBrowser::paintToolbar(juce::Graphics& g) {
             g.setColour(textDim);
             g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
             const juce::String matchText =
-                juce::String((int)visibleInstruments.size()) +
-                (visibleInstruments.size() == 1 ? " MATCH" : " MATCHES");
+                juce::String((int)visibleInstruments.size()) + " " +
+                TR(visibleInstruments.size() == 1 ? "MATCH" : "MATCHES");
             g.drawText(ellipsised(g, matchText, (float)countArea.getWidth()), countArea,
                        juce::Justification::centredLeft, false);
         }
@@ -2007,7 +2011,7 @@ void SoundLibraryBrowser::paintFooter(juce::Graphics& g) {
     g.fillRect(footerBounds.getX() + 18, footerBounds.getY(), footerBounds.getWidth() - 36, 1);
 
     // Purge-cache ghost button (right edge) + library usage readout.
-    paintGhostButton(g, purgeBounds, "PURGE CACHE", hoverPurge, false);
+    paintGhostButton(g, purgeBounds, TR("PURGE CACHE"), hoverPurge, false);
 
     juce::int64 installedBytes = 0;
     int patchCount = 0;
@@ -2019,15 +2023,15 @@ void SoundLibraryBrowser::paintFooter(juce::Graphics& g) {
     auto left = area.removeFromLeft(area.getWidth() / 2);
     g.setColour(hoverLibraryLabel ? accent : faint);
     g.setFont(BoutiqueLookAndFeel::monoFont(9.0f));
-    juce::String leftText = "LIBRARY  " + SoundLibraryStore::getInstance().libraryRoot().getFullPathName();
+    juce::String leftText = TR("LIBRARY") + "  " + SoundLibraryStore::getInstance().libraryRoot().getFullPathName();
     if (patchCount > 0) {
-        leftText << "   " << dot() << "  " << patchCount << " PATCH"
-                 << (patchCount == 1 ? "" : "ES") << "  " << dot() << "  "
+        leftText << "   " << dot() << "  " << patchCount << " "
+                 << TR(patchCount == 1 ? "PATCH" : "PATCHES") << "  " << dot() << "  "
                  << formatBytes(installedBytes);
         if (cachedArchiveBytes > 0)
-            leftText << "  " << dot() << "  " << formatBytes(cachedArchiveBytes) << " CACHED";
+            leftText << "  " << dot() << "  " << formatBytes(cachedArchiveBytes) << " " << TR("CACHED");
     }
-    leftText << "   " << dot() << "  click to change location";
+    leftText << "   " << dot() << "  " << TR("click to change location");
     const auto renderedLeft = ellipsised(g, leftText, (float)left.getWidth());
     g.drawText(renderedLeft, left, juce::Justification::centredLeft, false);
     if (hoverLibraryLabel) {
@@ -2133,7 +2137,7 @@ void SoundLibraryBrowser::paintSortButton(juce::Graphics& g) const {
     auto chevronArea = inner.removeFromRight(10).withSizeKeepingCentre(8, 5).toFloat();
     g.setColour(hoverSort ? accent : textCol);
     g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.08f));
-    g.drawText(sortLabels[idx], inner, juce::Justification::centredLeft, false);
+    g.drawText(TR(sortLabels[idx]), inner, juce::Justification::centredLeft, false);
 
     g.strokePath(makeChevronDownPath(chevronArea), juce::PathStrokeType(1.3f));
 }
@@ -2184,8 +2188,9 @@ void SoundLibraryBrowser::resized() {
         const int wCloud = narrowSidebar ? 112 : kViewToggleCloudWidth;
         const int wQueue = narrowSidebar ? 64 : kViewToggleQueueWidth;
         const int totalToggleWidth = wLocal + wCloud + wQueue;
-        auto toggleArea = barLeft.removeFromLeft(juce::jmin(barLeft.getWidth(), totalToggleWidth))
-                              .withSizeKeepingCentre(juce::jmin(barLeft.getWidth(), totalToggleWidth), kViewToggleHeight);
+        const int toggleW = juce::jmin(barLeft.getWidth(), totalToggleWidth);
+        auto toggleArea = barLeft.removeFromLeft(toggleW)
+                              .withSizeKeepingCentre(toggleW, kViewToggleHeight);
         viewToggleLocalBounds = toggleArea.removeFromLeft(wLocal);
         viewToggleCloudBounds = toggleArea.removeFromLeft(wCloud);
         viewToggleQueueBounds = toggleArea;
@@ -2466,10 +2471,10 @@ void SoundLibraryBrowser::mouseDown(const juce::MouseEvent& e) {
 
     if (libraryLabelBounds.contains(p)) {
         juce::PopupMenu menu;
-        menu.addItem(1, "Change Sound Library location...", true, false);
-        menu.addItem(2, "Reveal current library folder", true, false);
+        menu.addItem(1, TR_ID("menu:e63d45b3", "Change Sound Library location..."), true, false);
+        menu.addItem(2, TR_ID("menu:b2db1168", "Reveal current library folder"), true, false);
         menu.addSeparator();
-        menu.addItem(3, "Show Vintage Roland S-Series Disks (Experimental)", true, showRolandCloudCatalog());
+        menu.addItem(3, TR_ID("menu:8d78df37", "Show Vintage Roland S-Series Disks (Experimental)"), true, showRolandCloudCatalog());
         juce::Component::SafePointer<SoundLibraryBrowser> safe(this);
         menu.showMenuAsync(juce::PopupMenu::Options()
                                .withTargetComponent(this)
@@ -2789,7 +2794,7 @@ void SoundLibraryBrowser::showCardContextMenu(const SoundInstrument& inst,
     if (state.busy) {
         menu.addItem(kMenuPrimaryAction, "Cancel Transfer");
     } else if (state.installed) {
-        menu.addItem(kMenuPrimaryAction, state.active ? "Reload Instrument" : "Load");
+        menu.addItem(kMenuPrimaryAction, state.active ? TR("Reload Instrument") : TR("Load"));
     } else {
         menu.addItem(kMenuPrimaryAction, state.failed ? "Retry Download" : "Download",
                      !state.unavailable, false);

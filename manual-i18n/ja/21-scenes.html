@@ -1,0 +1,18 @@
+								<div class="container">
+									<h3>15. スナップショットレール (ミックス &amp; ルーティングのゼロレイテンシー即時呼出、v1.73)</h3>
+									<span class="image right">[[IMG_15]]</span>
+									<p>コンソールの <strong>最右端</strong> に据わる、固定かつ折りたたみ式の <strong>スナップショットレール</strong> (<code>スナップ</code>、幅 84&nbsp;px、<code>&gt;</code> / <code>&lt;</code> で 22&nbsp;px のタブに折りたためます)。常設のトップセットリストバーとは完全に独立しており、スナップショットを使えば VST はセ始まりに1回読み込むだけ。プラグインもサンプルも再読込せず、曲の途中でも一瞬でサウンドを切り替えられます:</p>
+									<ul>
+										<li>ストリップのミュート/解除状態 (<code>STAGE COMPACT</code> オン時の自動折りたたみ状態も)</li>
+										<li>ストリップの FOH &amp; IEM フェーダーレベル、バスルーティング、ストリップ毎の <code>IEM TRIM</code> オフセット、Aux センド</li>
+										<li>音域スプリット、移調設定、ストリップ毎の CC 割当 (<code>FOH CC</code>、<code>IEM CC</code>、<code>MUTE CC</code>)、MIDI チャンネルの上書き</li>
+										<li>ストリップ DSP 設定 (EQ、ゲート、コンプレッサー、ステレオ/ピンポン/テープディレイ、リバーブ、コーラス、ミュゼット)</li>
+										<li>アルペジエーター、ハーモナイザー、サンプラーの状態</li>
+									</ul>
+									<p><strong>安全なライブ切替 (誤上書きなし、押しっぱなしの音も鳴り切る):</strong> レール下部の <strong><code>+</code></strong> で、現在のラックを色タグ付け可能な新しいスナップショットとしてキャプチャー。既存スナップショットをあえて上書きしたいときだけ <strong><code>更新</code></strong> (またはタイルを右クリック &rarr; <em>現在の状態で更新</em>) を押します - 本番中にフェーダーを少しいじっても、切替時に保存済みスナップショットが壊れることはありません。ミュート・レベル・DSPだけを変えるスナップショット間での切替では、Fanfare はグローバルの MIDI パニックをスキップするので、押さえ込んだコードもサステインの尾もなめらかに鳴り続けます (MIDI パニックが発動するのは、ストリップの鍵盤レンジ・移調・MIDI チャンネルが変わったときだけ)。スナップショットタイルの右クリックからは、<strong>現在の状態で更新</strong>、<strong>名前変更</strong> (ステージ向けの約8文字ラベル)、<strong>Color</strong> (9色のステージカラー)、<strong>MIDI トリガーを割当 (学習)...</strong>、<strong>削除</strong> が選べます。ノートPCのキー <strong><code>1</code>&ndash;<code>9</code></strong> はスナップショット1&ndash;9 を直接呼び出します。</p>
+
+									<blockquote>
+										<span class="use-case-label">本番での実戦例</span><br />
+										<strong>Aメロ ピアノ &rarr; サビ シンセブラス &rarr; ブリッジソロ:</strong> 同じ曲の Aメロとサビのために、別々のソングを2つ読み込むのはナシ。ピアノはストリップ2、シンセブラスはストリップ3、Minimoog リードはストリップ4、すべて <em>1つの</em>ソングの中に置きます。<strong>シーン1 ("VERSE")</strong> ではストリップ2 (ピアノ) のミュートを解除し、ストリップ3 &amp; 4 をミュート。<code>+ SCENE</code> をクリックして <strong>"CHORUS"</strong> に名前変更し、ストリップ3 (ブラス) を解除。もう一度 <code>+ SCENE</code> で <strong>"SOLO"</strong> に名前変更し、ストリップ4 (Moog) を解除。3つのプラグインは同じソングの RAM の中に居座ったままなので、Aメロ・サビ・ソロの切り替えは <strong>0.0ミリ秒</strong>。保持したリバーブの残響を決して途切れさせません。
+									</blockquote>
+								</div>

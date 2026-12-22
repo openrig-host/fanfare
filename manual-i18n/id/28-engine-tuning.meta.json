@@ -1,0 +1,13 @@
+{
+  "chunk": "28-engine-tuning.html",
+  "id": "engine-tuning",
+  "lang": "id",
+  "source_sha256": "0698b5a91daca58c4b6d8e20b66ce63b7c6174f47f90946e42b4ae87827254d1",
+  "model": "GLM-5.3-Flash (ZCode in-session)",
+  "machine": "ASPIRE14",
+  "updated_utc": "2026-12-22T18:22:15Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

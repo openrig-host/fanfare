@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "I18n.h"
 #include "SetlistManager.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
@@ -23,7 +24,7 @@ public:
         listBox.setColour(juce::ListBox::backgroundColourId, juce::Colours::transparentBlack);
         addAndMakeVisible(listBox);
 
-        addBtn.setButtonText("+ SONG");
+        addBtn.setButtonText(TR_ID("button:0883a294", "+ SONG"));
         setButtonRole(addBtn, ButtonRole::Primary);
         addBtn.onClick = [this] {
             if (onAddCurrentRequested)
@@ -41,7 +42,7 @@ public:
         };
         addAndMakeVisible(removeBtn);
 
-        moveUpBtn.setButtonText("UP");
+        moveUpBtn.setButtonText(TR_ID("button:fb0b98a6", "UP"));
         setButtonRole(moveUpBtn, ButtonRole::Standard);
         moveUpBtn.onClick = [this] {
             int sel = listBox.getSelectedRow();
@@ -52,7 +53,7 @@ public:
         };
         addAndMakeVisible(moveUpBtn);
 
-        moveDownBtn.setButtonText("DN");
+        moveDownBtn.setButtonText(TR_ID("button:1d3aa9cc", "DN"));
         setButtonRole(moveDownBtn, ButtonRole::Standard);
         moveDownBtn.onClick = [this] {
             int sel = listBox.getSelectedRow();
@@ -68,7 +69,7 @@ public:
         saveBtn.onClick = [this] { chooseSave(); };
         addAndMakeVisible(saveBtn);
 
-        loadBtn.setButtonText("OPEN");
+        loadBtn.setButtonText(TR_ID("button:0e1135eb", "OPEN"));
         setButtonRole(loadBtn, ButtonRole::Standard);
         loadBtn.onClick = [this] { chooseLoad(); };
         addAndMakeVisible(loadBtn);

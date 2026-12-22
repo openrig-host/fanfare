@@ -1,0 +1,40 @@
+								<div class="image main" data-position="center">
+									<span class="image fit">[[IMG_1]]</span>
+								</div>
+								<div class="container">
+									<header class="major">
+										<h2>Witaj w Fanfare. Bez paniki.</h2>
+										<p>1. Przepływ pracy z klocków budulcowych: Paski &rarr; Utwory &rarr; Sceny &rarr; Setlisty</p>
+									</header>
+									<blockquote>
+										<span class="use-case-label">Po co powstał Fanfare</span><br />
+										Fanfare powstał początkowo dla jednej osoby: autora, zbudowany bezpośrednio wokół jego koncertów w folk-rockowych i coverowych zespołach we wschodniej Kanadzie. Jego wierny, stary ulubiony host VST dla Windows, <strong>Brainspawn Forte</strong>, został wycofany niemal dekadę temu, a on był zbyt oszczędny, żeby kupić Maca tylko po to, by uruchomić Apple MainStage. Zbudował więc Fanfare, żeby wypełnić tę lukę.
+									</blockquote>
+									<p>Jeśli podczas próby dźwięku kliknąłeś przycisk <code>Pomoc</code> (albo <code>Pomoc &rarr; Podręcznik użytkownika...</code>), bo nic nie słychać, a perkusista już odlicza, weź oddech. Rozdział, którego naprawdę potrzebujesz, to <a href="#no-sound">Awaryjna lista kontrolna: brak dźwięku</a> (rozdział 3). Fanfare powstał do jednego zadania: przeprowadzenia klawiszowca przez koncert bez ani jednego zaniku dźwięku, zaciętej nuty czy pomylonego przełączenia utworu. Bez wirtualnych kabli krosowych i bez spaghetti węzłów, do którego o 11:30 w nocy w ciemnym barze potrzebny jest dyplom z elektrotechniki.</p>
+									<p>Większość hostów wtyczek zmusza cię do budowania całego wszechświata od nowa dla każdego utworu albo upychania 60 wtyczek w jednym pliku-gigancie, aż laptop zacznie pachnieć jak toster. Fanfare stosuje ścisłą czteropoziomową hierarchię: ulubione instrumenty budujesz raz, a potem łączysz je jak klocki LEGO:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-xsmall">
+											<h4>Poziom 1: Pasek (<code>.orstrip</code>)</h4>
+											<p><strong>Klocek.</strong> Pojedynczy pasek kanału z maksymalnie 3 nałożonymi wtyczkami VST3, 10-pasmowym EQ, kompresorem, delayem stereo/ping-pong/tape, trimem IEM dla paska, podziałem nut i mapowaniami MIDI CC (jak drawbary twojego B3).</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Poziom 2: Utwór (<code>.json</code>)</h4>
+											<p><strong>Aranżacja.</strong> Kompletny rack miksera na 24 paski złożony dla konkretnego utworu, plus efekty Master FOH/IEM i charakterystyczne dla utworu wykresy akordów.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Poziom 3: Scena</h4>
+											<p><strong>Migawka.</strong> Natychmiastowe migawki o zerowej latencji <em>wewnątrz</em> utworu, które przełączają wyciszenia pasków, poziomy suwaków, zakresy nut i arpeggiatory między zwrotką, refrenem i solówką.</p>
+										</div>
+										<div class="col-6 col-12-xsmall">
+											<h4>Poziom 4: Setlista (<code>.orset</code>)</h4>
+											<p><strong>Koncert.</strong> Twoja uporządkowana lista utworów na dzisiejszy występ, z automatycznym wstępnym ładowaniem kolejnego utworu w tle, gdy grasz bieżący.</p>
+										</div>
+									</div>
+
+									<blockquote>
+										<span class="use-case-label">Praktyczny przypadek sceniczny</span><br />
+										<strong>Dlaczego najpierw budować klocki?</strong> Załóżmy, że we wtorkowe popołudnie dopracowujesz ostateczny pasek Hammond B3 + Leslie, z wszystkimi dziewięcioma drawbarami przypisanymi do suwaków kontrolera, pedałem ekspresji na CC 11 i filtrem górnoprzepustowym, żeby nie wchodzić basiście w jego częstotliwości. Zapisz ten pasek raz jako <code>Dirty B3.orstrip</code>.<br /><br />
+										Potem, gdy zespół w piątkowe popołudnie dorzuci trzy nowe klasyki rocka, nie przypisujesz ani jednej gałki od nowa. Otwierasz <strong>ZBUDUJ UTWÓR</strong>, zaznaczasz pole obok <code>Dirty B3</code>, zaznaczasz <code>70s Rhodes</code>, zaznaczasz <code>Oberheim Brass</code>, wpisujesz tytuł utworu i klikasz <strong>ZBUDUJ I WCZYTAJ PIOSENKĘ</strong>. Jesteś gotowy na koncert w dwanaście sekund.
+									</blockquote>
+								</div>

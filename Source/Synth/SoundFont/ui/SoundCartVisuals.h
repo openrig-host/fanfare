@@ -1,6 +1,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "../../../I18n.h"
 #include <cmath>
 #include "RealisticLogoData.h"
 
@@ -100,48 +101,89 @@ public:
         const auto accent = slider.findColour(juce::Slider::rotarySliderFillColourId);
         const auto bounds = juce::Rectangle<float>(static_cast<float>(x), static_cast<float>(y),
                                                    static_cast<float>(width), static_cast<float>(height))
-                                .reduced(3.0f);
-        const float radius = juce::jmin(bounds.getWidth(), bounds.getHeight()) * 0.5f;
+                                .reduced(2.0f);
+        const float outerR = juce::jmin(bounds.getWidth(), bounds.getHeight()) * 0.5f;
         const auto centre = bounds.getCentre();
         const float angle = rotaryStartAngle +
                             sliderPosProportional * (rotaryEndAngle - rotaryStartAngle);
 
+        // 11 calibrated outer dial ticks around the perimeter
+        if (outerR >= 14.0f) {
+            const float tickInner = outerR * 0.85f;
+            const float tickOuterMaj = outerR * 0.99f;
+            const float tickOuterMin = outerR * 0.94f;
+            for (int t = 0; t <= 10; ++t) {
+                const float frac = static_cast<float>(t) / 10.0f;
+                const float ta = rotaryStartAngle + frac * (rotaryEndAngle - rotaryStartAngle);
+                const float sa = std::sin(ta);
+                const float ca = -std::cos(ta);
+                const bool isMajor = (t == 0 || t == 5 || t == 10);
+                const float tOut = isMajor ? tickOuterMaj : tickOuterMin;
+                g.setColour(isMajor ? juce::Colours::white.withAlpha(0.42f)
+                                    : juce::Colours::white.withAlpha(0.20f));
+                g.drawLine(centre.x + sa * tickInner, centre.y + ca * tickInner,
+                           centre.x + sa * tOut, centre.y + ca * tOut,
+                           isMajor ? 1.35f : 0.95f);
+            }
+        }
+
         // Outer track arc
-        const float arcR = radius - 2.0f;
+        const float arcR = outerR * 0.77f;
         juce::Path bgArc;
         bgArc.addCentredArc(centre.x, centre.y, arcR, arcR, 0.0f, rotaryStartAngle, rotaryEndAngle, true);
-        g.setColour(juce::Colour(0xFF10151D));
-        g.strokePath(bgArc, juce::PathStrokeType(3.0f, juce::PathStrokeType::curved,
+        g.setColour(juce::Colour(0xFF0E131A));
+        g.strokePath(bgArc, juce::PathStrokeType(2.8f, juce::PathStrokeType::curved,
                                                  juce::PathStrokeType::rounded));
 
-        // Active value arc
+        // Active value arc (with subtle outer glow)
         if (sliderPosProportional > 0.002f) {
             juce::Path valArc;
             valArc.addCentredArc(centre.x, centre.y, arcR, arcR, 0.0f, rotaryStartAngle, angle, true);
+            g.setColour(accent.withAlpha(0.22f));
+            g.strokePath(valArc, juce::PathStrokeType(5.2f, juce::PathStrokeType::curved,
+                                                      juce::PathStrokeType::rounded));
             g.setColour(accent);
-            g.strokePath(valArc, juce::PathStrokeType(3.0f, juce::PathStrokeType::curved,
+            g.strokePath(valArc, juce::PathStrokeType(2.8f, juce::PathStrokeType::curved,
                                                       juce::PathStrokeType::rounded));
         }
 
-        // Brushed hardware cap
-        const float capR = juce::jmax(6.0f, arcR - 4.5f);
-        g.setColour(juce::Colours::black.withAlpha(0.45f));
-        g.fillEllipse(centre.x - capR, centre.y - capR + 1.2f, capR * 2.0f, capR * 2.0f);
-        juce::ColourGradient capGrad(juce::Colour(0xFF2B3340), centre.x, centre.y - capR,
-                                     juce::Colour(0xFF181D25), centre.x, centre.y + capR, false);
+        // Machined brushed hardware cap with drop shadow
+        const float capR = juce::jmax(5.5f, arcR - 3.6f);
+        g.setColour(juce::Colours::black.withAlpha(0.55f));
+        g.fillEllipse(centre.x - capR, centre.y - capR + 1.4f, capR * 2.0f, capR * 2.0f);
+        juce::ColourGradient capGrad(juce::Colour(0xFF333D4C), centre.x, centre.y - capR,
+                                     juce::Colour(0xFF161B23), centre.x, centre.y + capR, false);
         g.setFillType(capGrad);
         g.fillEllipse(centre.x - capR, centre.y - capR, capR * 2.0f, capR * 2.0f);
-        g.setColour(juce::Colours::white.withAlpha(0.14f));
+
+        // 24-tick subtle inner knurled collar
+        if (capR >= 10.0f) {
+            const float kIn = capR * 0.80f;
+            const float kOut = capR * 0.94f;
+            g.setColour(juce::Colours::white.withAlpha(0.08f));
+            for (int k = 0; k < 24; ++k) {
+                const float ka = (juce::MathConstants<float>::twoPi * static_cast<float>(k)) / 24.0f;
+                g.drawLine(centre.x + std::sin(ka) * kIn, centre.y - std::cos(ka) * kIn,
+                           centre.x + std::sin(ka) * kOut, centre.y - std::cos(ka) * kOut, 0.8f);
+            }
+        }
+
+        // Crisp bevel ring
+        g.setColour(juce::Colours::white.withAlpha(0.18f));
         g.drawEllipse(centre.x - capR, centre.y - capR, capR * 2.0f, capR * 2.0f, 0.9f);
 
-        // Pointer tick
-        const float pInner = capR * 0.28f;
+        // Pointer needle + center pivot dot
+        const float pInner = capR * 0.22f;
         const float pOuter = capR * 0.86f;
         const float sinA = std::sin(angle);
         const float cosA = -std::cos(angle);
-        g.setColour(accent.brighter(0.4f));
+        g.setColour(juce::Colours::white.withAlpha(0.92f));
         g.drawLine(centre.x + sinA * pInner, centre.y + cosA * pInner,
                    centre.x + sinA * pOuter, centre.y + cosA * pOuter, 2.0f);
+
+        const float dotR = juce::jlimit(1.6f, 2.8f, capR * 0.14f);
+        g.setColour(accent.brighter(0.25f));
+        g.fillEllipse(centre.x - dotR, centre.y - dotR, dotR * 2.0f, dotR * 2.0f);
     }
 };
 
@@ -498,7 +540,7 @@ inline void paintMiniAnalogVu(juce::Graphics& g, juce::Rectangle<float> box,
     // "VU" tiny stamp
     g.setColour(juce::Colour(0xFF3A2C1A).withAlpha(active ? 0.75f : 0.35f));
     g.setFont(juce::Font(juce::FontOptions(8.5f, juce::Font::bold)));
-    g.drawText("VU", box.withTrimmedTop(box.getHeight() * 0.46f), juce::Justification::centred, false);
+    g.drawText(TR_ID("drawtext:5cb95083", "VU"), box.withTrimmedTop(box.getHeight() * 0.46f), juce::Justification::centred, false);
 
     // Needle angle from dB (-38 dB .. 0 dB) so 50% headroom still drives lively VU deflection
     const float db = peakLinear > 1e-4f ? juce::Decibels::gainToDecibels(peakLinear) : -48.0f;
@@ -568,7 +610,7 @@ inline void paintRealisticBadge(juce::Graphics& g, juce::Rectangle<float> box) {
     }
     g.setColour(juce::Colour(0xFFE6ECF2));
     g.setFont(juce::Font(juce::FontOptions(12.5f, juce::Font::bold)).withExtraKerningFactor(0.22f));
-    g.drawText("REALISTIC", box, juce::Justification::centredLeft, false);
+    g.drawText(TR_ID("drawtext:a40c3e40", "REALISTIC"), box, juce::Justification::centredLeft, false);
 }
 
 /** Smoked-glass vintage cassette deck tape well with spinning toothed reels + live center oscilloscope. */
@@ -599,7 +641,7 @@ inline void paintCassetteDeckWell(juce::Graphics& g, juce::Rectangle<float> box,
         }
         g.setColour(juce::Colours::white.withAlpha(0.28f));
         g.setFont(juce::Font(juce::FontOptions(8.5f, juce::Font::bold)).withExtraKerningFactor(0.10f));
-        g.drawText("EMPTY DECK  -  CLICK TO LOAD", box.withTrimmedTop(box.getHeight() * 0.56f),
+        g.drawText(TR_ID("drawtext:6129b16e", "EMPTY DECK  -  CLICK TO LOAD"), box.withTrimmedTop(box.getHeight() * 0.56f),
                    juce::Justification::centred, false);
     } else {
         // Miniature cassette cartridge inside the well
