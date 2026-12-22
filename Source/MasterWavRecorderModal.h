@@ -43,12 +43,12 @@ public:
     nameLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
     addAndMakeVisible(nameLbl);
 
-    nameEditor.setTextToShowWhenEmpty("Auto timestamp (or e.g. Rhodes_Ref)",
+    nameEditor.setTextToShowWhenEmpty(TR("Auto timestamp (or e.g. Rhodes_Ref)"),
                                       ThemeManager::get(Theme::Role::textFaint));
     nameEditor.setFont(BoutiqueLookAndFeel::monoFont(12.0f, false));
     addAndMakeVisible(nameEditor);
 
-    recBtn.setButtonText("REC");
+    recBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
     recBtn.onClick = [this] { toggleRecord(); };
     addAndMakeVisible(recBtn);
 
@@ -155,7 +155,7 @@ public:
     renameBtn.onClick = [this] { promptRename(); };
     addAndMakeVisible(renameBtn);
 
-    deleteBtn.setButtonText("DELETE");
+    deleteBtn.setButtonText(TR("DELETE"));
     deleteBtn.setColour(juce::TextButton::buttonColourId,
                         ThemeManager::get(Theme::Role::danger).darker(0.4f));
     deleteBtn.onClick = [this] { deleteSelected(); };
@@ -369,7 +369,7 @@ private:
 
   void chooseSaveFolder() {
     chooser = std::make_unique<juce::FileChooser>(
-        "Select Recordings Folder", recorder.getRecordingsDirectory());
+        TR("Select Recordings Folder"), recorder.getRecordingsDirectory());
     chooser->launchAsync(
         juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
         [this](const juce::FileChooser &fc) {
@@ -383,7 +383,7 @@ private:
 
   void promptLoadFile() {
     chooser = std::make_unique<juce::FileChooser>(
-        "Load Audio File for Playback", recorder.getRecordingsDirectory(),
+        TR("Load Audio File for Playback"), recorder.getRecordingsDirectory(),
         "*.wav;*.aiff;*.mp3;*.flac");
     chooser->launchAsync(
         juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
@@ -412,7 +412,7 @@ private:
     }
     const juce::String srcExt = src.getFileExtension().isNotEmpty() ? src.getFileExtension() : ".mp3";
     chooser = std::make_unique<juce::FileChooser>(
-        "Save Recording Copy As...",
+        TR("Save Recording Copy As..."),
         juce::File::getSpecialLocation(juce::File::userDesktopDirectory)
             .getChildFile(src.getFileName()),
         "*" + srcExt);
@@ -442,11 +442,11 @@ private:
       return;
     }
     juce::Component::SafePointer<MasterWavRecorderModal> safe(this);
-    auto *w = new juce::AlertWindow("Rename Recording", "New file name:",
+    auto *w = new juce::AlertWindow(TR("Rename Recording"), TR("New file name:"),
                                     juce::MessageBoxIconType::NoIcon, this);
     w->addTextEditor("name", src.getFileNameWithoutExtension());
-    w->addButton("Rename", 1, juce::KeyPress(juce::KeyPress::returnKey));
-    w->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+    w->addButton(TR("Rename"), 1, juce::KeyPress(juce::KeyPress::returnKey));
+    w->addButton(TR("Cancel"), 0, juce::KeyPress(juce::KeyPress::escapeKey));
     w->enterModalState(true, juce::ModalCallbackFunction::create(
         [safe, w, src](int r) {
           const juce::String newBase =
@@ -492,7 +492,7 @@ private:
 
     const bool rec = recorder.isRecording();
     formatBox.setEnabled(!rec);
-    recBtn.setButtonText(rec ? "STOP" : "REC");
+    recBtn.setButtonText(rec ? TR_ID("button:2aac6dbc", "STOP") : TR_ID("button:fb9b4305", "REC"));
     recBtn.setColour(juce::TextButton::buttonColourId,
                      rec ? juce::Colour(0xFFD92B2B) : juce::Colour(0xFF7A2222));
     timerLbl.setText(formatTime(recorder.getRecordedSeconds()), juce::dontSendNotification);
@@ -501,13 +501,14 @@ private:
                            : ThemeManager::get(Theme::Role::text));
 
     const bool playing = recorder.isPlaying();
-    playBtn.setButtonText(playing ? "PAUSE" : "PLAY");
+    playBtn.setButtonText(playing ? TR("PAUSE") : TR_ID("button:a81981bf", "PLAY"));
     playBtn.setColour(juce::TextButton::buttonColourId,
                       playing ? ThemeManager::get(Theme::Role::ok)
                               : ThemeManager::get(Theme::Role::panel).brighter(0.15f));
 
     auto lf = recorder.getLoadedPlaybackFile();
-    loadedLbl.setText(lf.existsAsFile() ? ("Loaded: " + lf.getFileName()) : "No file loaded",
+    loadedLbl.setText(lf.existsAsFile() ? (TR("Loaded: ") + lf.getFileName())
+                                        : TR_ID("label:0dcb00dc", "No file loaded"),
                       juce::dontSendNotification);
     if (!scrubSlider.isMouseButtonDown())
       scrubSlider.setValue(recorder.getPlaybackProgress(), juce::dontSendNotification);

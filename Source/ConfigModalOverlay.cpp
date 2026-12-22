@@ -15,6 +15,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   infoLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(infoLabel);
 
+  themeLabel.setText(TR("THEME"), juce::dontSendNotification);
   themeLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   themeLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(themeLabel);
@@ -30,6 +31,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(themeCombo);
 
+  uiScaleLabel.setText(TR("UI SCALE"), juce::dontSendNotification);
   uiScaleLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   uiScaleLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(uiScaleLabel);
@@ -51,6 +53,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(uiScaleCombo);
 
+  fontSizeLabel.setText(TR("TEXT SIZE"), juce::dontSendNotification);
   fontSizeLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   fontSizeLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(fontSizeLabel);
@@ -71,6 +74,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(fontSizeCombo);
 
+  textColorLabel.setText(TR("TEXT COLOR"), juce::dontSendNotification);
   textColorLabel.setFont(BoutiqueLookAndFeel::condensedFont(12.0f, 0.08f));
   textColorLabel.setJustificationType(juce::Justification::centredLeft);
   addAndMakeVisible(textColorLabel);
@@ -164,19 +168,20 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   resetAudioBtn.setTooltip(TR_ID("tooltip:2aee345a", "Re-initializes audio driver threads and clears sample-rate locks mid-gig."));
   resetAudioBtn.onClick = [this] { clicked(actions.onResetAudio); };
 
-  addSettingButton(stressTestBtn, "RUN STRESS TEST");
+  addSettingButton(stressTestBtn, TR_ID("button:f5b868bf", "RUN STRESS TEST"));
   stressTestBtn.setTooltip(TR_ID("tooltip:53877afb", "Simulates rapid scene switching and max CPU load to guarantee your rig won't crash mid-solo."));
   stressTestBtn.onClick = [this] {
     clicked(actions.onStressTestToggle);
     updateStressTestButtonState();
   };
 
-  addSettingButton(aboutBtn, "ABOUT FANFARE (v" OPENRIG_VERSION_STRING ")");
+  addSettingButton(aboutBtn, TR("ABOUT FANFARE") + " (v" OPENRIG_VERSION_STRING ")");
   aboutBtn.setTooltip(TR_ID("tooltip:0c0a9e1a", "Fanfare Stage Engine philosophy, version & stage credits."));
   aboutBtn.onClick = [this] { clicked(actions.onAbout); };
 
+  confirmOverwriteToggle.setButtonText(TR("Confirm overwrite on save"));
   confirmOverwriteToggle.setTooltip(
-      "Ask for confirmation before overwriting an existing song file with Save (Ctrl+S).");
+      TR("Ask for confirmation before overwriting an existing song file with Save (Ctrl+S)."));
   confirmOverwriteToggle.setToggleState(
       actions.isConfirmOverwriteOnSave ? actions.isConfirmOverwriteOnSave() : true,
       juce::dontSendNotification);
@@ -186,11 +191,12 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(confirmOverwriteToggle);
 
+  reopenLastSongToggle.setButtonText(TR("Reopen last song on startup"));
   reopenLastSongToggle.setTooltip(
-      "ON (default): Fanfare opens the song you had loaded last time it ran, so you are "
-      "gig-ready straight away.\n\n"
-      "OFF: Fanfare starts with an empty rig. Useful when you rebuild your strips between "
-      "shows, or when the last song is a heavy one you do not want loading on startup.");
+      TR("ON (default): Fanfare opens the song you had loaded last time it ran, so you are "
+         "gig-ready straight away.\n\n"
+         "OFF: Fanfare starts with an empty rig. Useful when you rebuild your strips between "
+         "shows, or when the last song is a heavy one you do not want loading on startup."));
   reopenLastSongToggle.setToggleState(
       actions.isReopenLastSongOnStartup ? actions.isReopenLastSongOnStartup() : true,
       juce::dontSendNotification);
@@ -200,7 +206,7 @@ ConfigModalOverlay::ConfigModalOverlay(Actions a) : actions(std::move(a)) {
   };
   addAndMakeVisible(reopenLastSongToggle);
 
-  closeBtn.setButtonText("CLOSE");
+  closeBtn.setButtonText(TR_ID("button:0e1fd637", "CLOSE"));
   Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Subtle);
   closeBtn.onClick = [this] {
     if (actions.onClose)

@@ -47,8 +47,8 @@ private:
   juce::TextButton textColorCustomBtn{"..."};
   juce::TextButton audioSettingsBtn, engineTuningBtn, scanPluginsBtn, busRoutingBtn,
       resetAudioBtn, aboutBtn, stressTestBtn;
-  juce::ToggleButton confirmOverwriteToggle{"CONFIRM OVERWRITE ON SAVE"};
-  juce::ToggleButton reopenLastSongToggle{"REOPEN LAST SONG ON STARTUP"};
+  juce::ToggleButton confirmOverwriteToggle{"Confirm overwrite on save"};
+  juce::ToggleButton reopenLastSongToggle{"Reopen last song on startup"};
   juce::TextButton closeBtn{"X"};
   juce::TextButton helpBtn{"Help"};
 

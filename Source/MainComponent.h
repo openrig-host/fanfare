@@ -554,7 +554,7 @@ private:
   juce::TextButton iemFxBtns[3], iemEditGuiBtns[3];
   AnalogVuMeter masterVuMeterL{"FOH L"};
   AnalogVuMeter masterVuMeterR{"FOH R"};
-  juce::TextButton masterRecBtn{"REC"};
+  juce::TextButton masterRecBtn{TR_ID("button:fb9b4305", "REC")};
   juce::TextButton masterWavBtn{"WAV"};
   void openMasterWavRecorderModal();
   float masterFohL = 0.0f, masterFohR = 0.0f;
@@ -693,7 +693,7 @@ private:
   juce::Label midiMonitorLabel{"midiMonitor", "MIDI: --"};
   Fanfare::LiveMidiMonitorState liveMidiMonitor;
   std::unique_ptr<Fanfare::StageKeyboardDock> stageKeyboardDock;
-  juce::TextButton stageKeysBtn{"KEYS"};
+  juce::TextButton stageKeysBtn{TR("KEYS")};
   juce::TextButton midiMonitorToggle{"MIDI MON"};
   std::unique_ptr<MidiMonitorComponent> midiMonitorPanel;
   bool midiMonitorVisible = false;

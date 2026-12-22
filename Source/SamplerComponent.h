@@ -376,7 +376,7 @@ private:
 
     void updateLoopBtnVisual() {
         const bool isLoop = loopBtn.getToggleState();
-        loopBtn.setButtonText(isLoop ? "LOOP" : "1-SHOT");
+        loopBtn.setButtonText(isLoop ? TR("LOOP") : TR_ID("button:072d16c0", "1-SHOT"));
         Fanfare::setButtonRole(loopBtn, isLoop ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         loopBtn.repaint();
     }
@@ -543,20 +543,20 @@ public:
               }
           })
     {
-        enableBtn.setButtonText(slotRef.getSampler().enabled.load() ? "SAMPLER: ON" : "SAMPLER: OFF");
+        enableBtn.setButtonText(slotRef.getSampler().enabled.load() ? TR("SAMPLER: ON") : TR("SAMPLER: OFF"));
         enableBtn.setClickingTogglesState(true);
         enableBtn.setToggleState(slotRef.getSampler().enabled.load(), juce::dontSendNotification);
         Fanfare::setButtonRole(enableBtn, enableBtn.getToggleState() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         enableBtn.onClick = [this] {
             bool on = enableBtn.getToggleState();
             slotRef.getSampler().enabled.store(on);
-            enableBtn.setButtonText(on ? "SAMPLER: ON" : "SAMPLER: OFF");
+            enableBtn.setButtonText(on ? TR("SAMPLER: ON") : TR("SAMPLER: OFF"));
             Fanfare::setButtonRole(enableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             enableBtn.repaint();
         };
         addAndMakeVisible(enableBtn);
 
-        closeBtn.setButtonText("CLOSE");
+        closeBtn.setButtonText(TR("CLOSE"));
         Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
         closeBtn.onClick = [this] { if (closeCallback) closeCallback(); };
         addAndMakeVisible(closeBtn);
@@ -711,7 +711,7 @@ public:
             spliceEditor.setFile(juce::File(), 0.0f, 1.0f);
         }
 
-        adsrHeader.setText(TR_ID("label:b88da6e2", "PAD ") + juce::String(idx + 1) + (cfg.isLooping ? " ADSR (LOOP)" : " ADSR (1-SHOT)"),
+        adsrHeader.setText(TR_ID("label:b88da6e2", "PAD ") + juce::String(idx + 1) + " " + TR("ADSR") + " (" + (cfg.isLooping ? TR("LOOP") : TR_ID("button:072d16c0", "1-SHOT")) + ")",
                            juce::dontSendNotification);
         atkSlider.setValue(cfg.attackSec, juce::dontSendNotification);
         decSlider.setValue(cfg.decaySec, juce::dontSendNotification);
@@ -753,7 +753,7 @@ public:
     void refreshFromModel(int selectPadIdx = -1) {
         const bool on = slotRef.getSampler().enabled.load();
         enableBtn.setToggleState(on, juce::dontSendNotification);
-        enableBtn.setButtonText(on ? "SAMPLER: ON" : "SAMPLER: OFF");
+        enableBtn.setButtonText(on ? TR("SAMPLER: ON") : TR("SAMPLER: OFF"));
         Fanfare::setButtonRole(enableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         enableBtn.repaint();
 
@@ -812,7 +812,7 @@ private:
     Fanfare::OverlayDragger dragger;
 
     juce::TextButton enableBtn;
-    juce::TextButton closeBtn{"CLOSE"};
+    juce::TextButton closeBtn{TR("CLOSE")};
     juce::TextButton helpBtn{"Help"};
 
     juce::Label learnHeader, fileHeader, volHeader, ccHeader, modeHeader, pitchHeader, rootHeader, rangeHeader;

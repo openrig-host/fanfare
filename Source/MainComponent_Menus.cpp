@@ -6,12 +6,13 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
 #endif
 #include <limits>
+
+#include "I18n.h"
 
 #include "AppSettings.h"
 #include "OnLoadMidiModal.h"
@@ -295,14 +296,14 @@ void MainComponent::showConfigOverlay() {
   a.getInfo = [this] {
     juce::String s;
     s << "Fanfare v" << OPENRIG_VERSION_STRING
-      << "   |   Plugins: " << engine.getNumAvailablePlugins() << "\n";
+      << "   |   " << TR("Plugins:") << " " << engine.getNumAvailablePlugins() << "\n";
     int ch = engine.getDefaultMidiChannel();
-    s << "Global MIDI: " << (ch == 0 ? juce::String("Omni") : juce::String(ch))
+    s << TR("Global MIDI:") << " " << (ch == 0 ? TR("Omni") : juce::String(ch))
       << "\n";
     int foh = engine.getFohOutputOffset();
     int iem = engine.getIemOutputOffset();
-    s << "FOH out: " << (foh + 1) << "+" << (foh + 2) << "   "
-      << "IEM out: " << (iem + 1) << "+" << (iem + 2);
+    s << TR("FOH out:") << " " << (foh + 1) << "+" << (foh + 2) << "   "
+      << TR("IEM out:") << " " << (iem + 1) << "+" << (iem + 2);
     return s;
   };
 

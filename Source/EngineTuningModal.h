@@ -30,7 +30,7 @@ public:
         setOpaque(false);
         titleLabel.setVisible(false);
 
-        closeBtn.setButtonText("CLOSE");
+        closeBtn.setButtonText(TR_ID("button:0e1fd637", "CLOSE"));
         Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Subtle);
         closeBtn.onClick = [this] {
             if (closeCallback) closeCallback();
@@ -113,7 +113,7 @@ private:
 
         contentComp.addAndMakeVisible(acWarningBodyLabel);
         acWarningBodyLabel.setText(
-            "Always keep your laptop plugged into mains power during rehearsals and gigs. When running on battery, Windows and the laptop motherboard aggressively downclock the CPU (often cutting clock frequencies by 50%+), sleep USB ports, and trigger frequent battery polling interrupts. No software optimization can prevent audio dropouts if the laptop enters battery-saving power states.",
+            TR("Always keep your laptop plugged into mains power during rehearsals and gigs. When running on battery, Windows and the laptop motherboard aggressively downclock the CPU (often cutting clock frequencies by 50%+), sleep USB ports, and trigger frequent battery polling interrupts. No software optimization can prevent audio dropouts if the laptop enters battery-saving power states."),
             juce::dontSendNotification);
         configureHelpLabel(acWarningBodyLabel);
 
@@ -132,11 +132,11 @@ private:
         contentComp.addAndMakeVisible(allCoresBtn);
 
         coreHelpLabel.setText(
-            "What it does: Modern hybrid processors (Intel 12th-14th Gen / Core Ultra) split into fast Performance cores and Efficiency cores. "
-            "Auto pins real-time audio & DSP workers exclusively to Performance cores while offloading UI, disk streaming, and background preloads onto Efficiency cores.\n"
-            "* Non-hybrid / uniform CPUs (e.g. AMD Ryzen, older Intel): Since all cores are equal, try \"Use All Cores\" if you hear periodic clicks.\n"
-            "* When to use Auto: Hybrid laptops, to prevent background tasks from colliding with audio.\n"
-            "* What it CANNOT fix: Won't help if your audio buffer is too tiny for a heavy rig.",
+            TR("What it does: Modern hybrid processors (Intel 12th-14th Gen / Core Ultra) split into fast Performance cores and Efficiency cores. "
+               "Auto pins real-time audio & DSP workers exclusively to Performance cores while offloading UI, disk streaming, and background preloads onto Efficiency cores.\n"
+               "* Non-hybrid / uniform CPUs (e.g. AMD Ryzen, older Intel): Since all cores are equal, try \"Use All Cores\" if you hear periodic clicks.\n"
+               "* When to use Auto: Hybrid laptops, to prevent background tasks from colliding with audio.\n"
+               "* What it CANNOT fix: Won't help if your audio buffer is too tiny for a heavy rig."),
             juce::dontSendNotification);
         configureHelpLabel(coreHelpLabel);
         contentComp.addAndMakeVisible(coreHelpLabel);
@@ -153,9 +153,9 @@ private:
         contentComp.addAndMakeVisible(shelterToggle);
 
         shelterHelpLabel.setText(
-            "Why protect CPU Core 0? By architectural default in Windows, nearly all motherboard hardware interrupts (IRQs and DPCs) - including USB host controllers, ACPI battery/thermal sensors, trackpads, and Wi-Fi adapters - are routed directly to Core 0 (the Bootstrap Processor). When a hardware interrupt fires, the CPU immediately pauses running software to service it. If real-time audio runs on Core 0, an interrupt burst delays the audio callback by several milliseconds, causing clicks, glitches, and buffer underruns even when total CPU load is very low. Sheltering reserves Core 0 exclusively for background system interrupts, leaving clean Performance cores for uninterrupted audio DSP.\n"
-            "* When to use: Keep ON for all live gigs to shield audio from hardware interrupt spikes.\n"
-            "* What it CANNOT fix: Won't fix audio dropouts from a loose USB cable or failing interface hardware.",
+            TR("Why protect CPU Core 0? By architectural default in Windows, nearly all motherboard hardware interrupts (IRQs and DPCs) - including USB host controllers, ACPI battery/thermal sensors, trackpads, and Wi-Fi adapters - are routed directly to Core 0 (the Bootstrap Processor). When a hardware interrupt fires, the CPU immediately pauses running software to service it. If real-time audio runs on Core 0, an interrupt burst delays the audio callback by several milliseconds, causing clicks, glitches, and buffer underruns even when total CPU load is very low. Sheltering reserves Core 0 exclusively for background system interrupts, leaving clean Performance cores for uninterrupted audio DSP.\n"
+               "* When to use: Keep ON for all live gigs to shield audio from hardware interrupt spikes.\n"
+               "* What it CANNOT fix: Won't fix audio dropouts from a loose USB cable or failing interface hardware."),
             juce::dontSendNotification);
         configureHelpLabel(shelterHelpLabel);
         contentComp.addAndMakeVisible(shelterHelpLabel);
@@ -172,11 +172,11 @@ private:
         contentComp.addAndMakeVisible(powerThrottlingToggle);
 
         powerHelpLabel.setText(
-            "What it does: Windows 11 automatically flags background or moderate-load audio threads for 'Efficiency Mode' to conserve power, "
-            "cutting CPU clock speeds in half. This forces Windows to keep full execution frequency unlocked.\n"
-            "* When to use: Keep ON so CPU clock speeds never downclock while waiting between songs.\n"
-            "* Note: Remember to keep AC power connected so the laptop hardware controller doesn't override this.\n"
-            "* What it CANNOT fix: Does not overclock your PC or stop overheating if air vents are blocked.",
+            TR("What it does: Windows 11 automatically flags background or moderate-load audio threads for 'Efficiency Mode' to conserve power, "
+               "cutting CPU clock speeds in half. This forces Windows to keep full execution frequency unlocked.\n"
+               "* When to use: Keep ON so CPU clock speeds never downclock while waiting between songs.\n"
+               "* Note: Remember to keep AC power connected so the laptop hardware controller doesn't override this.\n"
+               "* What it CANNOT fix: Does not overclock your PC or stop overheating if air vents are blocked."),
             juce::dontSendNotification);
         configureHelpLabel(powerHelpLabel);
         contentComp.addAndMakeVisible(powerHelpLabel);
@@ -196,10 +196,10 @@ private:
         contentComp.addAndMakeVisible(sequentialBtn);
 
         pipeHelpLabel.setText(
-            "What it does: Parallel distributes active rack slots across dedicated worker cores simultaneously, "
-            "essential for heavy 6+ instrument rigs. Sequential evaluates all plugins one-by-one on one core.\n"
-            "* When to use Parallel: Default for modern multi-core rigs running heavy synths & Kontakt.\n"
-            "* When to use Sequential: Low-spec dual-core PCs or very simple setups (1-3 plugins).",
+            TR("What it does: Parallel distributes active rack slots across dedicated worker cores simultaneously, "
+               "essential for heavy 6+ instrument rigs. Sequential evaluates all plugins one-by-one on one core.\n"
+               "* When to use Parallel: Default for modern multi-core rigs running heavy synths & Kontakt.\n"
+               "* When to use Sequential: Low-spec dual-core PCs or very simple setups (1-3 plugins)."),
             juce::dontSendNotification);
         configureHelpLabel(pipeHelpLabel);
         contentComp.addAndMakeVisible(pipeHelpLabel);

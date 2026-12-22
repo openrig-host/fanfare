@@ -240,12 +240,12 @@ public:
 
         arpEnableBtn.setClickingTogglesState(true);
         arpEnableBtn.setToggleState(arpeggiator.enabled.load(), juce::dontSendNotification);
-        arpEnableBtn.setButtonText(arpEnableBtn.getToggleState() ? "ON" : "OFF");
+        arpEnableBtn.setButtonText(arpEnableBtn.getToggleState() ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(arpEnableBtn, arpEnableBtn.getToggleState() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         arpEnableBtn.onClick = [this] {
             bool on = arpEnableBtn.getToggleState();
             arpeggiator.enabled.store(on);
-            arpEnableBtn.setButtonText(on ? "ON" : "OFF");
+            arpEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
             Fanfare::setButtonRole(arpEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             arpEnableBtn.repaint();
         };
@@ -351,7 +351,7 @@ private:
         styleLabel(arpPatternLabel, TR_ID("label:3c22500a", "PATTERN")); addAndMakeVisible(arpPatternLabel);
         const char* names[] = {"UP", "DOWN", "U/D", "RND"};
         for (int i = 0; i < 4; ++i) {
-            auto* btn = new juce::TextButton(names[i]);
+            auto* btn = new juce::TextButton(TR(names[i]));
             btn->setClickingTogglesState(true); btn->setRadioGroupId(1);
             bool active = (i == arpeggiator.patternIdx.load());
             btn->setToggleState(active, juce::dontSendNotification);
@@ -382,13 +382,13 @@ private:
 
         octEnableBtn.setClickingTogglesState(true);
         octEnableBtn.setToggleState(harmonizer.enabled.load(), juce::dontSendNotification);
-        octEnableBtn.setButtonText(octEnableBtn.getToggleState() ? "ON" : "OFF");
+        octEnableBtn.setButtonText(octEnableBtn.getToggleState() ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(octEnableBtn, octEnableBtn.getToggleState() ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         octEnableBtn.onClick = [this] {
             bool on = octEnableBtn.getToggleState();
             harmonizer.enabled.store(on);
             harmonizer.needsFlush.store(true);
-            octEnableBtn.setButtonText(on ? "ON" : "OFF");
+            octEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
             Fanfare::setButtonRole(octEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
             octEnableBtn.repaint();
         };
@@ -669,7 +669,7 @@ private:
     void syncHarmModeUI() {
         const bool on = harmonizer.enabled.load();
         octEnableBtn.setToggleState(on, juce::dontSendNotification);
-        octEnableBtn.setButtonText(on ? "ON" : "OFF");
+        octEnableBtn.setButtonText(on ? TR("ON") : TR("OFF"));
         Fanfare::setButtonRole(octEnableBtn, on ? Fanfare::ButtonRole::Primary : Fanfare::ButtonRole::Standard);
         octEnableBtn.repaint();
 
@@ -935,12 +935,12 @@ private:
     juce::Label arpBpmEditor;
     juce::ArrowButton arpBpmDownBtn;
     juce::ArrowButton arpBpmUpBtn;
-    juce::TextButton arpEnableBtn{"ON"};
+    juce::TextButton arpEnableBtn{TR("ON")};
     juce::Slider arpOctUpSlider, arpOctDownSlider, arpGateSlider;
     juce::OwnedArray<juce::TextButton> arpPatternBtns;
 
     juce::Label octHeader, octUpLabel, octDownLabel, octInfo;
-    juce::TextButton octEnableBtn{"ON"};
+    juce::TextButton octEnableBtn{TR("ON")};
     juce::OwnedArray<juce::TextButton> harmModeBtns;
     juce::ComboBox harmPresetCombo;
     juce::Slider octUpSlider, octDownSlider;

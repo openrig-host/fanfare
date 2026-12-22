@@ -149,7 +149,7 @@ public:
         } else {
             g.setColour(t.engrave);
             g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.10f));
-            g.drawText("SNAPS", 6, 4, getWidth() - 28, 18,
+            g.drawText(TR_ID("drawtext:644ed8d9", "SNAPS"), 6, 4, getWidth() - 28, 18,
                        juce::Justification::centredLeft, false);
             g.setColour(t.border);
             g.drawHorizontalLine(24, 4.0f, (float)getWidth() - 4.0f);
@@ -290,7 +290,7 @@ private:
     bool collapsed = false;
     juce::TextButton collapseBtn{">"};
     juce::TextButton addBtn{"+"};
-    juce::TextButton updateBtn{"UPD"};
+    juce::TextButton updateBtn{TR_ID("button:9798f380", "UPD")};
     juce::Viewport viewport;
     juce::Component listContainer;
     juce::OwnedArray<TileButton> tiles;

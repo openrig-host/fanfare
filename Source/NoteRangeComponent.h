@@ -266,7 +266,7 @@ public:
         trspBtns[i].setBounds(btnsR.removeFromLeft(46).reduced(1, 2));
         btnsR.removeFromLeft(3);
       }
-      trspRow.removeFromLeft(150); // painted label + readout zone
+      trspRow.removeFromLeft(210); // painted label + readout zone
       trspRow.removeFromRight(6);
       transposeSlider.setBounds(trspRow.reduced(2, 6));
     }
@@ -344,16 +344,16 @@ public:
       Fanfare::ModalFrame::paintRecessedWell(g, tr, 2.0f);
       g.setColour(ThemeManager::get(Theme::Role::textDim));
       g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.05f));
-      g.drawText(TR_ID("drawtext:344d89c6", "TRANSPOSE"), tr.getX() + 12, tr.getY(), 92, tr.getHeight(),
+      g.drawText(TR_ID("drawtext:344d89c6", "TRANSPOSE"), tr.getX() + 10, tr.getY(), 82, tr.getHeight(),
                  juce::Justification::centredLeft);
       const int semis = slot.getTransposeSemis();
       const juce::String readout =
-          semis == 0 ? "no transpose" : ((semis > 0 ? "+" : "") + juce::String(semis) + " st");
+          semis == 0 ? TR("no transpose") : ((semis > 0 ? "+" : "") + juce::String(semis) + " st");
       g.setColour(semis == 0 ? ThemeManager::get(Theme::Role::textFaint)
                              : ThemeManager::get(Theme::Role::accent));
       g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, true));
-      g.drawText(readout, tr.getX() + 104, tr.getY(), 42, tr.getHeight(),
-                 juce::Justification::centredLeft);
+      g.drawFittedText(readout, (int)tr.getX() + 94, (int)tr.getY(), 112, (int)tr.getHeight(),
+                       juce::Justification::centredLeft, 1, 0.75f);
     }
   }
 

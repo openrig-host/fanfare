@@ -205,7 +205,7 @@ void LibraryList::refresh() {
     // 1. Favorites at the top (zero emoji)
     if (!favItems.empty()) {
       Item header;
-      header.displayName = "FAVORITES";
+      header.displayName = TR("FAVORITES");
       header.category = "FAVORITES";
       header.isFolderHeader = true;
       items.push_back(header);
@@ -270,7 +270,7 @@ void LibraryList::paintListBoxItem(int row, juce::Graphics &g, int width,
 
     g.setColour(isFavHeader ? t.foh : t.textDim);
     g.setFont(BoutiqueLookAndFeel::condensedFont(11.5f, 0.08f));
-    g.drawText(item.displayName, isFavHeader ? 14 : 20, 0, width - 26, height,
+    g.drawText(isFavHeader ? TR("FAVORITES") : item.displayName, isFavHeader ? 14 : 20, 0, width - 26, height,
                juce::Justification::centredLeft, true);
 
     g.setColour(t.hairline);

@@ -61,7 +61,7 @@ public:
         addFolderBtn.onClick = [this] { browseAndAddFolder(); };
         addAndMakeVisible(addFolderBtn);
 
-        removeFolderBtn.setButtonText("Remove");
+        removeFolderBtn.setButtonText(TR("Remove"));
         setButtonRole(removeFolderBtn, ButtonRole::Subtle);
         removeFolderBtn.onClick = [this] { removeSelectedFolder(); };
         addAndMakeVisible(removeFolderBtn);
@@ -73,7 +73,7 @@ public:
         addAndMakeVisible(folderList);
 
         // Plugin search & filters
-        searchBox.setTextToShowWhenEmpty("Search plugins, manufacturer, or path...",
+        searchBox.setTextToShowWhenEmpty(TR("Search plugins, manufacturer, or path..."),
                                          ThemeManager::getInstance().active().textFaint);
         searchBox.onTextChange = [this] { rebuildPluginRows(); };
         addAndMakeVisible(searchBox);
@@ -165,9 +165,9 @@ public:
             if (engine.isPluginQuarantined(i))
                 ++quarantinedCount;
         }
-        juce::String summary = juce::String(enabledCount) + " enabled / " + juce::String(total) + " found";
+        juce::String summary = juce::String(enabledCount) + " " + TR("enabled") + " / " + juce::String(total) + " " + TR("found");
         if (quarantinedCount > 0)
-            summary += "  (" + juce::String(quarantinedCount) + " quarantined)";
+            summary += "  (" + juce::String(quarantinedCount) + " " + TR("quarantined") + ")";
         g.setColour(quarantinedCount > 0 ? t.warn : t.textDim);
         g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
         g.drawText(summary, padX + 185, topY + 2, 340, 18, juce::Justification::centredLeft, false);
@@ -192,8 +192,8 @@ public:
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, false));
             const juce::String emptyMsg = (total == 0)
-                ? "No plugins found yet. Add a folder above and click Rescan Now."
-                : "No plugins match the current search or filter.";
+                ? TR("No plugins found yet. Add a folder above and click Rescan Now.")
+                : TR("No plugins match the current search or filter.");
             g.drawFittedText(emptyMsg, pluginWellBounds.reduced(20), juce::Justification::centred, 2);
         }
     }
@@ -283,7 +283,7 @@ private:
             g.drawFittedText(item.dir.getFullPathName(), 8, 0, w - badgeW - 14, h,
                              juce::Justification::centredLeft, 1, 0.85f);
 
-            const juce::String tag = item.isDefault ? "DEFAULT" : (exists ? "CUSTOM" : "MISSING");
+            const juce::String tag = item.isDefault ? TR("DEFAULT") : (exists ? TR("CUSTOM") : TR("MISSING"));
             g.setColour(item.isDefault ? t.textFaint : (exists ? t.foh : t.danger));
             g.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.08f));
             g.drawText(tag, w - badgeW - 6, 0, badgeW, h, juce::Justification::centredRight, false);
@@ -437,7 +437,7 @@ private:
 
     void browseAndAddFolder() {
         folderChooser = std::make_unique<juce::FileChooser>(
-            "Select VST3 Plugin Folder",
+            TR("Select VST3 Plugin Folder"),
             FanfareConstants::getVst3Directory());
         juce::Component::SafePointer<PluginManagerOverlay> safe(this);
         folderChooser->launchAsync(

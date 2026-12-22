@@ -353,7 +353,7 @@ public:
       addAndMakeVisible(outputCombo);
     }
 
-    layersLbl.setText(juce::String::fromUTF8("LAYERS \xc2\xb7 MIDI CHANNEL (DEFAULT \"STRIP\")"),
+    layersLbl.setText(TR("LAYERS") + juce::String::fromUTF8(" \xc2\xb7 ") + TR("MIDI CHANNEL (DEFAULT \"STRIP\")"),
                       juce::dontSendNotification);
     layersLbl.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.08f));
     layersLbl.setColour(juce::Label::textColourId, t.textFaint);
@@ -1646,7 +1646,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       if (!isReturn) {
         g.setColour(t.accent);
         g.setFont(BoutiqueLookAndFeel::uiFont(9.0f, true));
-        g.drawText(juce::String(nLayers) + (nLayers == 1 ? " lyr" : " lyrs"),
+        g.drawText(juce::String(nLayers) + " " + (nLayers == 1 ? TR("lyr") : TR("lyrs")),
                    countArea, juce::Justification::centredRight, false);
       }
     }
@@ -1777,7 +1777,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
 
       g.setColour(t.textFaint);
       g.setFont(BoutiqueLookAndFeel::condensedFont(9.0f, 0.08f));
-      g.drawText(juce::String::fromUTF8("LAYERS \xc2\xb7 1\xe2\x80\x93" "4"),
+      g.drawText(TR("LAYERS") + juce::String::fromUTF8(" \xc2\xb7 1\xe2\x80\x93" "4"),
                  (int)sb.getX() + 5, (int)sb.getY() + 3, (int)sb.getWidth() - 10, 12,
                  juce::Justification::centredLeft, false);
 
@@ -1876,7 +1876,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
             g.drawRoundedRectangle(nameRect.toFloat(), 2.0f, 0.8f);
             g.setColour(t.accent);
             g.setFont(BoutiqueLookAndFeel::uiFont(compactLayers ? 8.5f : 9.0f, false));
-            g.drawFittedText(compactLayers ? "+ Add" : "+ Load instrument", nameRect.reduced(2, 0),
+            g.drawFittedText(compactLayers ? TR("+ Add") : TR("+ Load instrument"), nameRect.reduced(2, 0),
                              juce::Justification::centredLeft, 1, 0.72f);
           } else {
             g.setColour(enabled ? t.text : t.textFaint);

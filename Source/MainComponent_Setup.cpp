@@ -6,12 +6,13 @@
 #endif
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include "I18n.h"
 #include <dbt.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
 #endif
 #include <limits>
+
+#include "I18n.h"
 
 #include "CCMappingComponent.h"
 #include "FanfareLogoData.h"
@@ -2270,7 +2271,7 @@ void MainComponent::setupMasterSection() {
 
   // Main Output WAV Recorder buttons (quick REC + WAV manager/player modal)
   addAndMakeVisible(masterRecBtn);
-  masterRecBtn.setButtonText("REC");
+  masterRecBtn.setButtonText(TR_ID("button:fb9b4305", "REC"));
   masterRecBtn.setTooltip("Record Main L/R output to 24-bit WAV (click again to stop)");
   masterRecBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF6E2020));
   masterRecBtn.onClick = [this] {
@@ -2417,6 +2418,7 @@ void MainComponent::setupStudioShell() {
   refreshSnapshotRail();
 
   addAndMakeVisible(stageKeysBtn);
+  stageKeysBtn.setButtonText(TR("KEYS"));
   stageKeysBtn.setClickingTogglesState(true);
   stageKeysBtn.setToggleState(showStageKeyboard, juce::dontSendNotification);
   Fanfare::setButtonRole(stageKeysBtn, showStageKeyboard
