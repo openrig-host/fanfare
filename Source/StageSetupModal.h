@@ -323,12 +323,12 @@ public:
             l.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        styleEngraved(nameLbl, "SETUP NAME"); addAndMakeVisible(nameLbl);
+        styleEngraved(nameLbl, TR("SETUP NAME")); addAndMakeVisible(nameLbl);
         nameEditor.setFont(juce::FontOptions(14.0f, juce::Font::bold));
         nameEditor.onTextChange = [this] { editingSetup.name = nameEditor.getText(); };
         addAndMakeVisible(nameEditor);
 
-        styleEngraved(artLbl, "CARD ART"); addAndMakeVisible(artLbl);
+        styleEngraved(artLbl, TR("CARD ART")); addAndMakeVisible(artLbl);
         artCombo.addItem(TR_ID("menu:4ca80165", "1-Board Stage"), 1);
         artCombo.addItem(TR_ID("menu:a4a84b9a", "2-Board Rig"), 2);
         artCombo.addItem(TR_ID("menu:a1970be8", "Rack & Interface"), 3);
@@ -343,7 +343,7 @@ public:
         };
         addAndMakeVisible(artCombo);
 
-        styleEngraved(descLbl, "DESCRIPTION & STAGE NOTES (cabling, MIDI channels, IEM/FOH reminders)");
+        styleEngraved(descLbl, TR("DESCRIPTION & STAGE NOTES (cabling, MIDI channels, IEM/FOH reminders)"));
         addAndMakeVisible(descLbl);
         descEditor.setMultiLine(true, true);
         descEditor.setReturnKeyStartsNewLine(true);
@@ -354,7 +354,7 @@ public:
         addAndMakeVisible(descEditor);
 
         // MIDI Device Aliases section
-        styleEngraved(midiHeader, "MIDI KEYBOARDS & CONTROLLERS (UP TO 31 SIMULTANEOUS DEVICES)");
+        styleEngraved(midiHeader, TR("MIDI KEYBOARDS & CONTROLLERS (UP TO 31 SIMULTANEOUS DEVICES)"));
         midiHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
         addAndMakeVisible(midiHeader);
 
@@ -376,9 +376,9 @@ public:
 
         // Audio routing section (platform-aware copy for CoreAudio vs ASIO)
 #if JUCE_MAC
-        styleEngraved(audioHeader, "AUDIO INTERFACE & COREAUDIO ROUTING");
+        styleEngraved(audioHeader, TR("AUDIO INTERFACE & COREAUDIO ROUTING"));
 #else
-        styleEngraved(audioHeader, "AUDIO INTERFACE & ASIO ROUTING");
+        styleEngraved(audioHeader, TR("AUDIO INTERFACE & ASIO ROUTING"));
 #endif
         audioHeader.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
         addAndMakeVisible(audioHeader);

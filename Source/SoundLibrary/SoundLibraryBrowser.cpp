@@ -497,7 +497,7 @@ public:
             g.setColour(state.active ? ThemeManager::get(Theme::Role::textOnAccent)
                                      : ThemeManager::get(Theme::Role::text));
             g.setFont(BoutiqueLookAndFeel::condensedFont(10.0f, 0.10f));
-            g.drawText(state.active ? "ACTIVE" : "LOAD", r.action,
+            g.drawText(state.active ? TR("ACTIVE") : TR("LOAD"), r.action,
                        juce::Justification::centred, false);
         }
     }
@@ -771,11 +771,11 @@ public:
                 fill = tint;
                 ink = ThemeManager::get(Theme::Role::textOnAccent);
             } else if (state.playReady) {
-                label = "PLAY";
+                label = TR("PLAY");
                 fill = tint;
                 ink = ThemeManager::get(Theme::Role::textOnAccent);
             } else if (state.installed) {
-                label = "LOAD";
+                label = TR("LOAD");
                 outline = hovered && hoverAction ? tint : ThemeManager::get(Theme::Role::borderStrong);
                 ink = hovered && hoverAction ? tint : textCol;
             } else if (state.failed) {
@@ -1092,8 +1092,9 @@ SoundLibraryBrowser::SoundLibraryBrowser(Actions actionsToUse, Mode modeToUse)
     search.onEscapeKey = [this] { closeOverlay(); };
     addAndMakeVisible(search);
 
-    viewport.setScrollBarsShown(true, false);
-    viewport.setScrollBarThickness(10);
+    viewport.setScrollBarsShown(true, false, true, false);
+    viewport.setScrollBarThickness(12);
+    viewport.getVerticalScrollBar().setAutoHide(false);
     addAndMakeVisible(viewport);
 
     grid = std::make_unique<Grid>(*this);
@@ -2790,7 +2791,7 @@ void SoundLibraryBrowser::showCardContextMenu(const SoundInstrument& inst,
     if (state.busy) {
         menu.addItem(kMenuPrimaryAction, "Cancel Transfer");
     } else if (state.installed) {
-        menu.addItem(kMenuPrimaryAction, state.active ? "Reload Instrument" : "Load");
+        menu.addItem(kMenuPrimaryAction, state.active ? TR("Reload Instrument") : TR("Load"));
     } else {
         menu.addItem(kMenuPrimaryAction, state.failed ? "Retry Download" : "Download",
                      !state.unavailable, false);

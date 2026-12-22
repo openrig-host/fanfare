@@ -175,8 +175,14 @@
         <Component Id="CMP_Preset_92_tr_json" Guid="*" Win64="yes">
           <File Id="FIL_Preset_92_tr_json" Name="tr.json" Source="$(var.RepoRoot)\i18n\tr.json" KeyPath="yes" />
         </Component>
-        <Component Id="CMP_Preset_93_zh_json" Guid="*" Win64="yes">
-          <File Id="FIL_Preset_93_zh_json" Name="zh.json" Source="$(var.RepoRoot)\i18n\zh.json" KeyPath="yes" />
+        <Component Id="CMP_Preset_93_uk_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_93_uk_json" Name="uk.json" Source="$(var.RepoRoot)\i18n\uk.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_94_vi_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_94_vi_json" Name="vi.json" Source="$(var.RepoRoot)\i18n\vi.json" KeyPath="yes" />
+        </Component>
+        <Component Id="CMP_Preset_95_zh_json" Guid="*" Win64="yes">
+          <File Id="FIL_Preset_95_zh_json" Name="zh.json" Source="$(var.RepoRoot)\i18n\zh.json" KeyPath="yes" />
         </Component>
       </Directory>
       <Directory Id="DIR_strips" Name="strips">
@@ -361,7 +367,9 @@
       <ComponentRef Id="CMP_Preset_90_pt_json" />
       <ComponentRef Id="CMP_Preset_91_tl_json" />
       <ComponentRef Id="CMP_Preset_92_tr_json" />
-      <ComponentRef Id="CMP_Preset_93_zh_json" />
+      <ComponentRef Id="CMP_Preset_93_uk_json" />
+      <ComponentRef Id="CMP_Preset_94_vi_json" />
+      <ComponentRef Id="CMP_Preset_95_zh_json" />
       <ComponentRef Id="CMP_Preset_0__01_FM_Bell___Flute_Pad_orstrip" />
       <ComponentRef Id="CMP_Preset_1__02_FM_Marimba___Dream_Pad_orstrip" />
       <ComponentRef Id="CMP_Preset_2__03_Space_Vibe___Shimmer_Pad_orstrip" />

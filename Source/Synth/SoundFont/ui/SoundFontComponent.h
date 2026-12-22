@@ -1087,7 +1087,8 @@ public:
 
     if (!editMode) {
       // --- PERFORMANCE MODE: Brushed Gunmetal Hardware Rack + Embedded Library ---
-      rackChassisBounds = bounds.removeFromTop(286);
+      const int rackH = juce::jlimit(212, 286, (bounds.getHeight() * 42) / 100);
+      rackChassisBounds = bounds.removeFromTop(rackH);
       auto rackInner = rackChassisBounds.reduced(26, 6);
 
       // Rack Top Header: REALISTIC | Brand | Master LED | Master Scope | Master Vol | Voices | EDIT | Save | Panic | ON | X
@@ -1142,24 +1143,24 @@ public:
         topBar.removeFromRight(4);
         pb.powerBtn.setBounds(topBar.removeFromRight(44).reduced(0, 1));
 
-        inner.removeFromTop(4);
-        auto lcdRow = inner.removeFromTop(54);
+        inner.removeFromTop(rackH < 250 ? 2 : 4);
+        auto lcdRow = inner.removeFromTop(rackH < 250 ? 40 : 54);
         const int vuW = juce::jmin(92, (lcdRow.getWidth() * 38) / 100);
         pb.vuBounds = lcdRow.removeFromRight(vuW);
         lcdRow.removeFromRight(5);
         pb.scopeBounds = lcdRow;
 
-        inner.removeFromTop(4);
-        pb.presetBarBounds = inner.removeFromTop(21);
+        inner.removeFromTop(rackH < 250 ? 2 : 4);
+        pb.presetBarBounds = inner.removeFromTop(rackH < 250 ? 19 : 21);
 
-        inner.removeFromTop(5);
+        inner.removeFromTop(rackH < 250 ? 3 : 5);
         const int ctrlW = inner.getWidth() / 4;
         for (int k = 0; k < 4; ++k) {
           auto cell = (k == 3) ? inner : inner.removeFromLeft(ctrlW);
           pb.labels[(size_t)k].setBounds(cell.removeFromBottom(14));
           if (k == 3) {
             pb.knobs[(size_t)k].setBounds(
-                cell.withSizeKeepingCentre(24, juce::jmax(56, cell.getHeight() - 2)));
+                cell.withSizeKeepingCentre(24, juce::jmax(38, cell.getHeight() - 2)));
           } else {
             const int ks = juce::jmin(60, juce::jmin(cell.getWidth() - 4, cell.getHeight() - 2));
             pb.knobs[(size_t)k].setBounds(cell.withSizeKeepingCentre(ks, ks));
@@ -1391,14 +1392,14 @@ public:
     auto fxRow = bounds.removeFromTop(fxH);
     const int modW = juce::jmin(246, (fxRow.getWidth() * 19) / 100);
     const int fxW = (fxRow.getWidth() * 30) / 100;
-    fxSectionBoxes[0] = {fxRow.removeFromLeft(modW), "SHARED MOD (TREM / LESLIE)", juce::Colour(0xFFE8C882)};
+    fxSectionBoxes[0] = {fxRow.removeFromLeft(modW), TR("SHARED MOD (TREM / LESLIE)"), juce::Colour(0xFFE8C882)};
     fxRow.removeFromLeft(gap);
     fxSectionBoxes[1] = {fxRow.removeFromLeft(fxW),
-                         "PART " + partLetter(activePart) + " FX  (REV SHARED)",
+                         TR("PART") + " " + partLetter(activePart) + " " + TR("FX (REV SHARED)"),
                          partAccent(activePart)};
     fxRow.removeFromLeft(gap);
     fxSectionBoxes[2] = {fxRow,
-                         "PART " + partLetter(activePart) + " 3-BAND EQ  (DRAG POINTS)",
+                         TR("PART") + " " + partLetter(activePart) + " " + TR("3-BAND EQ (DRAG POINTS)"),
                          partAccent(activePart)};
 
     {
@@ -1505,9 +1506,9 @@ private:
           juce::TextButton::buttonColourId,
           sel ? partAccent(p).darker(0.30f) : ThemeManager::get(Theme::Role::panel));
     }
-    fxSectionBoxes[1].title = "PART " + partLetter(activePart) + " FX  (REV SHARED)";
+    fxSectionBoxes[1].title = TR("PART") + " " + partLetter(activePart) + " " + TR("FX (REV SHARED)");
     fxSectionBoxes[1].accent = partAccent(activePart);
-    fxSectionBoxes[2].title = "PART " + partLetter(activePart) + " 3-BAND EQ  (DRAG POINTS)";
+    fxSectionBoxes[2].title = TR("PART") + " " + partLetter(activePart) + " " + TR("3-BAND EQ (DRAG POINTS)");
     fxSectionBoxes[2].accent = partAccent(activePart);
     refreshContextFxUi();
     for (int i = kEqControlStart; i < kTotalControls; ++i) {
@@ -1687,7 +1688,7 @@ private:
     const bool isLeslie = (mode == Fanfare::SoundFontFxChain::ModLeslie);
     leslieSpeedBtn.setToggleState(fast && isLeslie, juce::dontSendNotification);
     leslieSpeedBtn.setEnabled(isLeslie);
-    leslieSpeedBtn.setButtonText(fast ? "FAST" : "SLOW");
+    leslieSpeedBtn.setButtonText(fast ? TR("FAST") : TR("SLOW"));
     const auto speedColour = !isLeslie ? ThemeManager::get(Theme::Role::panel)
                                        : (fast ? Fanfare::QuadraUi::Colours::kLeslieFast
                                                : Fanfare::QuadraUi::Colours::kLeslieSlow);
@@ -1803,9 +1804,9 @@ private:
         "CHORUS", "DLY MIX", "DLY TIME", "DLY FDBK", "REVERB", "REV SIZE",
         "LOW Hz", "LOW dB", "MID Hz", "MID dB", "HIGH Hz", "HIGH dB"};
     if (i >= 0 && i < kFxControlStart)
-      return kPartLabels[i % 8];
+      return TR(kPartLabels[i % 8]);
     if (i >= kFxControlStart && i < kTotalControls)
-      return kFxLabels[i - kFxControlStart];
+      return TR(kFxLabels[i - kFxControlStart]);
     return {};
   }
 
@@ -1818,9 +1819,9 @@ private:
         "Lush Reverb Mix", "Reverb Size", "EQ Low Shelf Freq", "EQ Low Shelf Gain",
         "EQ Mid Peak Freq", "EQ Mid Peak Gain", "EQ High Shelf Freq", "EQ High Shelf Gain"};
     if (i >= 0 && i < kFxControlStart)
-      return "Part " + partLetter(i / 8) + " " + kPartTips[i % 8];
+      return TR("Part") + " " + partLetter(i / 8) + " " + TR(kPartTips[i % 8]);
     if (i >= kFxControlStart && i < kTotalControls)
-      return kFxTips[i - kFxControlStart];
+      return TR(kFxTips[i - kFxControlStart]);
     return {};
   }
 
@@ -2327,8 +2328,8 @@ private:
             isOn ? partAccent(p).brighter(0.15f) : ThemeManager::get(Theme::Role::textDim));
       } else {
         parts[(size_t)p].statusLbl.setText(
-            enabledNow ? (p == 0 ? "Part A: pick a bank or user patch"
-                                 : ("Part " + partLetter(p) + ": optional stack layer"))
+            enabledNow ? (p == 0 ? TR("Part A: pick a bank or user patch")
+                                 : (TR("Part") + " " + partLetter(p) + ": " + TR("optional stack layer")))
                        : "BYPASSED",
             juce::dontSendNotification);
         parts[(size_t)p].statusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
@@ -2336,7 +2337,7 @@ private:
     }
 
     savePatchBtn.setEnabled(proc.isLoaded() && !proc.isLoadInProgress());
-    voicePillLbl.setText(juce::String(voices) + (voices == 1 ? " VOICE" : " VOICES"),
+    voicePillLbl.setText(juce::String(voices) + " " + TR(voices == 1 ? "VOICE" : "VOICES"),
                          juce::dontSendNotification);
     voicePillLbl.setColour(juce::Label::textColourId,
                            voices > 0 ? juce::Colour(0xFFFFAA33)
