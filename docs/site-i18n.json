@@ -126,7 +126,23 @@
     "listen": {
       "eyebrow": "Hörproben",
       "h2": "Zwölf Demos. Null externe VSTs.",
-      "lead": "Jede Aufnahme wurde live über Fanfares internen 24-Bit FOH-WAV-Recorder ausschließlich mit den fünf internen Instrumenten erstellt."
+      "lead": "Jede Aufnahme wurde live über Fanfares internen 24-Bit FOH-WAV-Recorder ausschließlich mit den fünf internen Instrumenten erstellt.",
+      "zeroVst": "NULL EXTERNE VSTS",
+      "moreLink": "Alle 12 Studio-Demos anhören →",
+      "descs": [
+        "Quadra · Warmer Konzertflügel auf Basis von Chateau Grand mit dezentem Studio-Plate-Reverb.",
+        "Quadra · Druckvolle 4-Part-No-Budget-Orchestra-Bläser- und Sax-Section für knackige Stabs.",
+        "Quadra · Gesampelte jRhodes3d-Tines durch internen Röhren-Amp und Stereo-Delay.",
+        "Quadra · NBO-Tuba-Split links kombiniert mit GeneralUser-GS-Musette-Akkordeons.",
+        "Quadra · Verstimmte Breitwand-Synth-Strings und Brass-Swells im Stereo-Hall.",
+        "Doo-B Organ · AO-28-Röhren-Schmutz, Zugriegel-Biss und Dual-Leslie-122-Anlauf.",
+        "HotelBar EP · Glockige Tine-Wärme bei sanftem Anschlag bis zu organischem Röhren-Bark.",
+        "HotelBar EP · Markanter Reed-Biss mit schnellem Leslie-122-Rotary-Wirbel.",
+        "Poloshirt FM · Klassisches 6-Op-FM-Tine-Funkeln mit integriertem BBD-Chorus.",
+        "Hairspray · Druckvoller polyphoner Analog-Brass mit Stereo-Unisono-Stack.",
+        "Hairspray · Tempo-synchroner Arpeggiator über Dual-DCOs und Cytomic-SVF-Filter.",
+        "Hairspray · Warmer Slow-Attack-PWM-Pad in BBD-Chorus und LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Neu in v2.0.2 · Fanfare Sounds & Praxis",
@@ -238,7 +254,11 @@
       "meta": "KOSTENLOS · KEIN KONTO NÖTIG · VERSION 2.0.2",
       "communityEyebrow": "Community & Feedback",
       "communityH3": "Gemeinsam mit Live-Musikern entwickelt.",
-      "communityP": "Einen Bug entdeckt oder eine Idee für die Bühne? Nutze Hilfe → Feedback senden in Fanfare oder schreib in GitHub Discussions."
+      "communityP": "Einen Bug entdeckt oder eine Idee für die Bühne? Nutze Hilfe → Feedback senden in Fanfare oder schreib in GitHub Discussions.",
+      "colPlatform": "Plattform",
+      "colFormats": "Formate & Audio",
+      "colPackages": "Pakete",
+      "installNote": "<strong>Installationshinweis:</strong> <strong>macOS Universal</strong> ist per Apple Developer ID signiert und notarisiert (entpacken und öffnen ohne Gatekeeper-Warnung; Mikrofon-Berechtigung für CoreAudio-Eingänge erlauben). Unter <strong>Windows</strong> sind Microsoft-Store-Builds ohne SmartScreen-Warnung signiert, während GitHub Releases die neuesten Builds zuerst liefern (<em>Weitere Informationen &rarr; Trotzdem ausführen</em>)."
     },
     "footer": {
       "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, keinen Cent zu wenig wert.",
@@ -375,7 +395,23 @@
     "listen": {
       "eyebrow": "Escucha",
       "h2": "Doce demos. Cero VSTs externos.",
-      "lead": "Cada pista fue grabada en directo con el grabador FOH WAV de 24 bits usando únicamente los cinco instrumentos integrados."
+      "lead": "Cada pista fue grabada en directo con el grabador FOH WAV de 24 bits usando únicamente los cinco instrumentos integrados.",
+      "zeroVst": "CERO VSTS EXTERNOS",
+      "moreLink": "Escuchar las 12 demos de estudio →",
+      "descs": [
+        "Quadra · Piano de cola cálido basado en Chateau Grand con sutil reverb plate de estudio.",
+        "Quadra · Sección de metales y saxos de 4 partes de No Budget Orchestra para golpes firmes.",
+        "Quadra · Púas muestreadas jRhodes3d pasadas por amplificador valvular interno y delay estéreo.",
+        "Quadra · Split de tuba NBO en la mano izquierda con acordeones musette GeneralUser GS.",
+        "Quadra · Cuerdas de sinte desafinadas y crecendos de metales en reverb de sala estéreo.",
+        "Doo-B Organ · Saturación valvular AO-28, mordida de tiradores y arranque Dual Leslie 122.",
+        "HotelBar EP · Calidez cristalina en toque suave que se abre en gruñido valvular orgánico.",
+        "HotelBar EP · Mordida de lengüeta armónica con giro rápido de Leslie 122.",
+        "Poloshirt FM · Brillo clásico de piano eléctrico FM de 6 operadores con chorus BBD.",
+        "Hairspray · Metales analógicos polifónicos potentes con unísono estéreo.",
+        "Hairspray · Arpegiador sincronizado impulsando DCOs duales y filtro Cytomic SVF.",
+        "Hairspray · Pad PWM cálido de ataque lento bañado en chorus BBD y LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Nuevo en v2.0.2 · Fanfare Sounds",
@@ -487,7 +523,11 @@
       "meta": "DESCARGA GRATUITA · SIN CUENTA · VERSIÓN 2.0.2",
       "communityEyebrow": "Comunidad y sugerencias",
       "communityH3": "Construido junto a músicos en directo.",
-      "communityP": "¿Encontraste un fallo o tienes una idea? Usa Ayuda → Enviar sugerencia dentro de Fanfare o participa en GitHub Discussions."
+      "communityP": "¿Encontraste un fallo o tienes una idea? Usa Ayuda → Enviar sugerencia dentro de Fanfare o participa en GitHub Discussions.",
+      "colPlatform": "Plataforma",
+      "colFormats": "Formatos y Audio",
+      "colPackages": "Paquetes",
+      "installNote": "<strong>Nota de instalación:</strong> Los paquetes <strong>macOS Universal</strong> están firmados y notarizados por Apple (sin avisos de Gatekeeper; permite acceso al micrófono para las entradas CoreAudio). En <strong>Windows</strong>, la Microsoft Store está firmada sin aviso SmartScreen, mientras GitHub Releases publica antes las compilaciones nuevas (<em>Más información &rarr; Ejecutar de todas formas</em>)."
     },
     "footer": {
       "tagline": "Host en vivo gratuito y abierto para músicos reales.",
@@ -624,7 +664,23 @@
     "listen": {
       "eyebrow": "Écouter",
       "h2": "Douze démos. Zéro VST externe.",
-      "lead": "Chaque extrait a été enregistré en direct sur l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés."
+      "lead": "Chaque extrait a été enregistré en direct sur l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés.",
+      "zeroVst": "ZÉRO VST EXTERNE",
+      "moreLink": "Écouter les 12 démos studio →",
+      "descs": [
+        "Quadra · Piano à queue chaleureux issu de Chateau Grand avec réverbe plate subtile.",
+        "Quadra · Section cuivres et saxos 4 parties No Budget Orchestra taillée pour les riffs secs.",
+        "Quadra · Lames jRhodes3d échantillonnées dans l'ampli à lampes intégré et délai stéréo.",
+        "Quadra · Split tuba NBO main gauche associé aux accordéons musette GeneralUser GS.",
+        "Quadra · Cordes synthétiques désaccordées et nappes de cuivres dans une grande salle stéréo.",
+        "Doo-B Organ · Grain à lampes AO-28, mordant des tirettes et montée en vitesse Dual Leslie 122.",
+        "HotelBar EP · Chaleur cristalline au toucher doux, évoluant vers un rugissement à lampes.",
+        "HotelBar EP · Mordant d'anche riche en harmoniques impaires avec rotation rapide Leslie 122.",
+        "Poloshirt FM · Scintillement FM 6 opérateurs classique avec chorus BBD intégré.",
+        "Hairspray · Cuivres analogiques polyphoniques puissants avec unisson stéréo.",
+        "Hairspray · Arpégiateur synchronisé pilotant doubles DCO et filtre Cytomic SVF.",
+        "Hairspray · Nappe PWM chaleureuse à attaque lente dans chorus BBD et LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Nouveau dans v2.0.2 · Fanfare Sounds",
@@ -736,7 +792,11 @@
       "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.0.2",
       "communityEyebrow": "Communauté & retours",
       "communityH3": "Conçu avec des musiciens de scène.",
-      "communityP": "Une idée ou un souci ? Utilisez Aide → Envoyer un retour dans Fanfare ou GitHub Discussions."
+      "communityP": "Une idée ou un souci ? Utilisez Aide → Envoyer un retour dans Fanfare ou GitHub Discussions.",
+      "colPlatform": "Plateforme",
+      "colFormats": "Formats & Audio",
+      "colPackages": "Paquets",
+      "installNote": "<strong>Note d'installation :</strong> Les versions <strong>macOS Universal</strong> sont signées et notarisées par Apple (aucune alerte Gatekeeper ; autorisez le micro pour les entrées CoreAudio). Sous <strong>Windows</strong>, le Microsoft Store est signé sans alerte SmartScreen, tandis que GitHub Releases publie les nouveautés en premier (<em>Informations complémentaires &rarr; Exécuter quand même</em>)."
     },
     "footer": {
       "tagline": "Hôte de scène gratuit et open source pour musiciens.",
@@ -873,7 +933,23 @@
     "listen": {
       "eyebrow": "Ascolta",
       "h2": "Dodici demo. Zero VST esterni.",
-      "lead": "Ogni clip è registrata dal vivo col registratore FOH WAV a 24 bit usando solo i cinque strumenti interni."
+      "lead": "Ogni clip è registrata dal vivo col registratore FOH WAV a 24 bit usando solo i cinque strumenti interni.",
+      "zeroVst": "ZERO VST ESTERNI",
+      "moreLink": "Ascolta tutte le 12 demo →",
+      "descs": [
+        "Quadra · Pianoforte a coda caldo da Chateau Grand con delicato riverbero plate.",
+        "Quadra · Sezione fiati e sax a 4 parti No Budget Orchestra pensata per stacchi decisi.",
+        "Quadra · Lamelle campionate jRhodes3d spinte nell'ampli valvolare interno e delay stereo.",
+        "Quadra · Split tuba NBO sulla sinistra abbinato alle fisarmoniche musette GeneralUser GS.",
+        "Quadra · Archi synth scordati e crescendo di ottoni in riverbero hall stereo.",
+        "Doo-B Organ · Grinta valvolare AO-28, carattere dei drawbar e accelerazione Dual Leslie 122.",
+        "HotelBar EP · Calore cristallino al tocco leggero che si apre in ruggito valvolare organico.",
+        "HotelBar EP · Attacco d'ancia incisivo con vortice rotativo veloce Leslie 122.",
+        "Poloshirt FM · Brillantezza classica FM a 6 operatori con chorus BBD integrato.",
+        "Hairspray · Ottoni analogici polifonici incisivi con unisono stereo.",
+        "Hairspray · Arpeggiatore sincronizzato su doppi DCO e filtro Cytomic SVF.",
+        "Hairspray · Pad PWM caldo ad attacco lento immerso in chorus BBD e LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Nuovo in v2.0.2 · Fanfare Sounds",
@@ -985,7 +1061,11 @@
       "meta": "DOWNLOAD GRATUITO · NESSUN ACCOUNT · VERSIONE 2.0.2",
       "communityEyebrow": "Community e feedback",
       "communityH3": "Costruito con musicisti dal vivo.",
-      "communityP": "Hai un'idea o un problema? Usa Aiuto → Invia feedback in Fanfare o GitHub Discussions."
+      "communityP": "Hai un'idea o un problema? Usa Aiuto → Invia feedback in Fanfare o GitHub Discussions.",
+      "colPlatform": "Piattaforma",
+      "colFormats": "Formati e Audio",
+      "colPackages": "Pacchetti",
+      "installNote": "<strong>Nota di installazione:</strong> Le build <strong>macOS Universal</strong> sono firmate e notarizzate da Apple (zero avvisi Gatekeeper; consenti il microfono per gli ingressi CoreAudio). Su <strong>Windows</strong> le build del Microsoft Store sono firmate senza avviso SmartScreen, mentre GitHub Releases pubblica prima le novità (<em>Ulteriori informazioni &rarr; Esegui comunque</em>)."
     },
     "footer": {
       "tagline": "Host live gratuito e open source per musicisti.",
@@ -1122,7 +1202,23 @@
     "listen": {
       "eyebrow": "Ouça",
       "h2": "Doze demos. Zero VSTs externos.",
-      "lead": "Gravado ao vivo no gravador FOH WAV 24 bits usando apenas os cinco instrumentos internos."
+      "lead": "Gravado ao vivo no gravador FOH WAV 24 bits usando apenas os cinco instrumentos internos.",
+      "zeroVst": "ZERO VSTS EXTERNOS",
+      "moreLink": "Ouvir todas as 12 demos de estúdio →",
+      "descs": [
+        "Quadra · Piano de cauda encorpado baseado no Chateau Grand com reverb plate suave.",
+        "Quadra · Naipe de metais e saxes de 4 partes da No Budget Orchestra para ataques firmes.",
+        "Quadra · Palhetas jRhodes3d passando pelo amp valvulado interno e delay estéreo.",
+        "Quadra · Split de tuba NBO na mão esquerda com acordeons musette GeneralUser GS.",
+        "Quadra · Cordas sintéticas desafinadas e metais crescentes em reverb hall estéreo.",
+        "Doo-B Organ · Saturação valvulada AO-28, pegada de drawbars e giro do Dual Leslie 122.",
+        "HotelBar EP · Timbre cristalino no toque suave abrindo em drive valvulado orgânico.",
+        "HotelBar EP · Mordida de palheta com rotação rápida do Leslie 122.",
+        "Poloshirt FM · Brilho clássico de piano elétrico FM de 6 operadores com chorus BBD.",
+        "Hairspray · Metais analógicos polifônicos fortes com uníssono estéreo.",
+        "Hairspray · Arpejador sincronizado conduzindo DCOs duplos e filtro Cytomic SVF.",
+        "Hairspray · Pad PWM quente de ataque lento em chorus BBD e LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Novo na v2.0.2 · Fanfare Sounds",
@@ -1234,7 +1330,11 @@
       "meta": "DOWNLOAD GRATUITO · SEM CONTA · VERSÃO 2.0.2",
       "communityEyebrow": "Comunidade e feedback",
       "communityH3": "Feito com músicos de palco.",
-      "communityP": "Achou um bug ou tem uma ideia? Use Ajuda → Enviar feedback no Fanfare ou GitHub Discussions."
+      "communityP": "Achou um bug ou tem uma ideia? Use Ajuda → Enviar feedback no Fanfare ou GitHub Discussions.",
+      "colPlatform": "Plataforma",
+      "colFormats": "Formatos e Áudio",
+      "colPackages": "Pacotes",
+      "installNote": "<strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar assim mesmo</em>)."
     },
     "footer": {
       "tagline": "Host ao vivo gratuito e aberto para músicos.",
@@ -1371,7 +1471,23 @@
     "listen": {
       "eyebrow": "Luister",
       "h2": "Twaalf demo's. Nul externe VST's.",
-      "lead": "Live opgenomen met Fanfare's 24-bits FOH WAV-recorder met alleen de vijf ingebouwde instrumenten."
+      "lead": "Live opgenomen met Fanfare's 24-bits FOH WAV-recorder met alleen de vijf ingebouwde instrumenten.",
+      "zeroVst": "NUL EXTERNE VSTS",
+      "moreLink": "Luister naar alle 12 studiodemo's →",
+      "descs": [
+        "Quadra · Warme concertvleugel op basis van Chateau Grand met subtiele studio-platereverb.",
+        "Quadra · Krachtige 4-part No Budget Orchestra blazers- en saxsectie voor strakke stabs.",
+        "Quadra · Gesamplede jRhodes3d-tines door de interne buizenversterker en stereodelay.",
+        "Quadra · Linkerhand NBO-tubasplit gecombineerd met GeneralUser GS musette-accordeons.",
+        "Quadra · Ontstemde breedbeeld-synthstrings en brass-swells in stereohallreverb.",
+        "Doo-B Organ · AO-28-buizengruis, drawbar-bite en Dual Leslie 122-opspinnen.",
+        "HotelBar EP · Klokheldere warmte bij zachte aanslag tot organische buizenbark.",
+        "HotelBar EP · Pittige reed-bite met snelle Leslie 122-rotatie.",
+        "Poloshirt FM · Klassieke 6-op FM-belglans met ingebouwde BBD-chorus.",
+        "Hairspray · Stevige polyfone analoge brass met stereo-unisonstack.",
+        "Hairspray · Tempo-gesynchroniseerde arpeggiator over dubbele DCO's en Cytomic SVF-filter.",
+        "Hairspray · Warme slow-attack PWM-pad door BBD-chorus en LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Nieuw in v2.0.2 · Fanfare Sounds",
@@ -1483,7 +1599,11 @@
       "meta": "GRATIS DOWNLOAD · GEEN ACCOUNT · VERSIE 2.0.2",
       "communityEyebrow": "Community & feedback",
       "communityH3": "Gebouwd met live muzikanten.",
-      "communityP": "Een bug of idee? Gebruik Help → Feedback sturen in Fanfare of GitHub Discussions."
+      "communityP": "Een bug of idee? Gebruik Help → Feedback sturen in Fanfare of GitHub Discussions.",
+      "colPlatform": "Platform",
+      "colFormats": "Formaten & Audio",
+      "colPackages": "Pakketten",
+      "installNote": "<strong>Installatienoot:</strong> <strong>macOS Universal</strong> is ondertekend en genotariseerd door Apple (geen Gatekeeper-waarschuwingen; sta microfoontoegang toe voor CoreAudio-ingangen). Onder <strong>Windows</strong> zijn Microsoft Store-builds zonder SmartScreen-melding ondertekend, terwijl GitHub Releases de nieuwste builds als eerste biedt (<em>Meer info &rarr; Toch uitvoeren</em>)."
     },
     "footer": {
       "tagline": "Gratis open-source live host voor werkende muzikanten.",
@@ -1620,7 +1740,23 @@
     "listen": {
       "eyebrow": "Posłuchaj",
       "h2": "Dwanaście dem. Zero zewnętrznych VST.",
-      "lead": "Nagrane na żywo przez wbudowany rejestrator FOH WAV 24-bit wyłącznie na pięciu instrumentach Fanfare."
+      "lead": "Nagrane na żywo przez wbudowany rejestrator FOH WAV 24-bit wyłącznie na pięciu instrumentach Fanfare.",
+      "zeroVst": "ZERO ZEWNĘTRZNYCH VST",
+      "moreLink": "Posłuchaj wszystkich 12 dem →",
+      "descs": [
+        "Quadra · Ciepły fortepian koncertowy na bazie Chateau Grand z delikatnym pogłosem plate.",
+        "Quadra · Dynamiczna 4-częściowa sekcja dęta i saksofonów No Budget Orchestra do zwartych akcentów.",
+        "Quadra · Próbkowane sztabki jRhodes3d przez wbudowany wzmacniacz lampowy i stereo delay.",
+        "Quadra · Podział tuby NBO w lewej ręce z akordeonami musette GeneralUser GS.",
+        "Quadra · Rozstrojone panoramiczne smyczki syntezatorowe i dęciaki w pogłosie hall.",
+        "Doo-B Organ · Lampowy brud AO-28, pazur drawbarów i rozpędzany Dual Leslie 122.",
+        "HotelBar EP · Dzwoneczkowe ciepło przy delikatnej grze przechodzące w lampowy pazur.",
+        "HotelBar EP · Charakterystyczne stroikowe brzmienie z szybkim wirującym Leslie 122.",
+        "Poloshirt FM · Klasyczny 6-operatorowy blask FM z wbudowanym chorusem BBD.",
+        "Hairspray · Mocne polifoniczne dęciaki analogowe ze stereofonicznym unisonem.",
+        "Hairspray · Zsynchronizowany arpeggiator napędzający dwa DCO i filtr Cytomic SVF.",
+        "Hairspray · Ciepły pad PWM z wolnym atakiem przez chorus BBD i LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Nowość v2.0.2 · Fanfare Sounds",
@@ -1732,7 +1868,11 @@
       "meta": "DARMOWE POBIERANIE · BEZ KONTA · WERSJA 2.0.2",
       "communityEyebrow": "Społeczność i uwagi",
       "communityH3": "Tworzone z muzykami koncertowymi.",
-      "communityP": "Znalazłeś błąd lub masz pomysł? Użyj Pomoc → Wyślij opinię w Fanfare lub GitHub Discussions."
+      "communityP": "Znalazłeś błąd lub masz pomysł? Użyj Pomoc → Wyślij opinię w Fanfare lub GitHub Discussions.",
+      "colPlatform": "Platforma",
+      "colFormats": "Formaty i Audio",
+      "colPackages": "Pakiety",
+      "installNote": "<strong>Uwaga instalacyjna:</strong> Wersje <strong>macOS Universal</strong> są podpisane i notoryzowane przez Apple (bez ostrzeżeń Gatekeepera; zezwól na mikrofon dla wejść CoreAudio). Na <strong>Windows</strong> wersja Microsoft Store jest podpisana bez ostrzeżeń SmartScreen, a GitHub Releases publikuje najnowsze kompilacje jako pierwszy (<em>Więcej informacji &rarr; Uruchom mimo to</em>)."
     },
     "footer": {
       "tagline": "Darmowy host sceniczny open-source dla muzyków.",
@@ -1869,7 +2009,23 @@
     "listen": {
       "eyebrow": "Hallgasd meg",
       "h2": "Tizenkét demó. Nulla külső VST.",
-      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag a öt beépített hangszerrel."
+      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag a öt beépített hangszerrel.",
+      "zeroVst": "NULLA KÜLSŐ VST",
+      "moreLink": "Mind a 12 stúdiódemo meghallgatása →",
+      "descs": [
+        "Quadra · Meleg koncertzongora a Chateau Grand alapján, finom stúdió plate zengetővel.",
+        "Quadra · Ütős 4-részes No Budget Orchestra rézfúvós és szaxofon szekció feszes kiállásokhoz.",
+        "Quadra · Mintázott jRhodes3d hangok a beépített csöves erősítőn és sztereó delay-en át.",
+        "Quadra · Balkezes NBO tuba split GeneralUser GS musette harmonikákkal.",
+        "Quadra · Elhangolt szélesvásznú szinti vonósok és rézfúvósok sztereó hall zengetőben.",
+        "Doo-B Organ · AO-28 csöves kosz, drawbar harapás és felpörgő Dual Leslie 122.",
+        "HotelBar EP · Harangszerű melegség lágy játéknál, organikus csöves morgás erősebb leütésre.",
+        "HotelBar EP · Jellegzetes reed harapás gyors Leslie 122 forgással.",
+        "Poloshirt FM · Klasszikus 6 operátoros FM csillogás beépített BBD kórussal.",
+        "Hairspray · Ütős polifonikus analóg rézfúvós sztereó unison réteggel.",
+        "Hairspray · Tempószinkron arpeggiator dupla DCO-val és Cytomic SVF szűrővel.",
+        "Hairspray · Meleg, lassú felfutású PWM pad BBD kórusban és LushReverb-ben."
+      ]
     },
     "stage": {
       "eyebrow1": "Új a v2.0.2-ben · Fanfare Sounds",
@@ -1981,7 +2137,11 @@
       "meta": "INGYENES LETÖLTÉS · FIÓK NÉLKÜL · 2.0.2-ES VERZIÓ",
       "communityEyebrow": "Közösség és visszajelzés",
       "communityH3": "Élő zenészekkel együtt fejlesztve.",
-      "communityP": "Hibát találtál vagy ötleted van? Használd a Súgó → Visszajelzés küldése menüt vagy a GitHub Discussions-t."
+      "communityP": "Hibát találtál vagy ötleted van? Használd a Súgó → Visszajelzés küldése menüt vagy a GitHub Discussions-t.",
+      "colPlatform": "Platform",
+      "colFormats": "Formátumok és Hang",
+      "colPackages": "Csomagok",
+      "installNote": "<strong>Telepítési megjegyzés:</strong> A <strong>macOS Universal</strong> csomagok Apple által aláírtak és hitelesítettek (nincs Gatekeeper figyelmeztetés; engedélyezd a mikrofont a CoreAudio bemenetekhez). <strong>Windows</strong> alatt a Microsoft Store verzió SmartScreen-mentesen aláírt, míg a GitHub Releases hozza legkorábban az új verziókat (<em>További információ &rarr; Futtatás mindenképp</em>)."
     },
     "footer": {
       "tagline": "Ingyenes nyílt forráskódú élő hoszt zenészeknek.",
@@ -2118,7 +2278,23 @@
     "listen": {
       "eyebrow": "Dinle",
       "h2": "On iki demo. Sıfır harici VST.",
-      "lead": "Fanfare'in dahili 24-bit FOH WAV kaydedicisiyle yalnızca beş dahili enstrümanla kaydedildi."
+      "lead": "Fanfare'in dahili 24-bit FOH WAV kaydedicisiyle yalnızca beş dahili enstrümanla kaydedildi.",
+      "zeroVst": "SIFIR HARİCİ VST",
+      "moreLink": "Tüm 12 stüdyo demosunu dinle →",
+      "descs": [
+        "Quadra · Chateau Grand tabanlı sıcak konser piyanosu ve zarif stüdyo plate reverb.",
+        "Quadra · Keskin vuruşlar için güçlü 4 partili No Budget Orchestra üflemeli ve saksafon grubu.",
+        "Quadra · Dahili sıcak lambalı amfi ve stereo delay üzerinden geçen jRhodes3d sesleri.",
+        "Quadra · Sol elde NBO tuba split, sağda GeneralUser GS musette akordeonları.",
+        "Quadra · Geniş ekran detune synth yaylıları ve stereo hall reverb içinde bakır üflemeliler.",
+        "Doo-B Organ · AO-28 lamba kiri, drawbar ısırığı ve hızlanan Dual Leslie 122.",
+        "HotelBar EP · Yumuşak tuşede çan sıcaklığı, sert tuşede organik lamba hırıltısı.",
+        "HotelBar EP · Hızlı Leslie 122 dönüşüyle belirgin kamış karakteri.",
+        "Poloshirt FM · Dahili BBD chorus ile klasik 6 operatörlü FM elektrik piyano ışıltısı.",
+        "Hairspray · Stereo unison yığınıyla güçlü polifonik analog brass.",
+        "Hairspray · Çift DCO ve Cytomic SVF filtresini süren tempoya kilitli arpejatör.",
+        "Hairspray · BBD chorus ve LushReverb içinden geçen sıcak yavaş atak PWM pad."
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 Yeniliği · Fanfare Sounds",
@@ -2230,7 +2406,11 @@
       "meta": "ÜCRETSİZ İNDİR · HESAP GEREKMEZ · SÜRÜM 2.0.2",
       "communityEyebrow": "Topluluk ve Geri Bildirim",
       "communityH3": "Canlı müzisyenlerle birlikte geliştirildi.",
-      "communityP": "Bir hata veya fikriniz mi var? Fanfare içinde Yardım → Geri bildirim gönder seçeneğini veya GitHub Discussions'ı kullanın."
+      "communityP": "Bir hata veya fikriniz mi var? Fanfare içinde Yardım → Geri bildirim gönder seçeneğini veya GitHub Discussions'ı kullanın.",
+      "colPlatform": "Platform",
+      "colFormats": "Biçimler ve Ses",
+      "colPackages": "Paketler",
+      "installNote": "<strong>Kurulum notu:</strong> <strong>macOS Universal</strong> derlemeleri Apple Developer ID imzalı ve onaylıdır (Gatekeeper uyarısı yok; CoreAudio girişleri için Mikrofon izni verin). <strong>Windows</strong>’ta Microsoft Store derlemeleri SmartScreen uyarısız imzalıdır; en yeni derlemeler önce GitHub Releases’ta çıkar (<em>Ek bilgi &rarr; Yine de çalıştır</em>)."
     },
     "footer": {
       "tagline": "Çalışan müzisyenler için ücretsiz, açık kaynaklı canlı performans hostu.",
@@ -2367,7 +2547,23 @@
     "listen": {
       "eyebrow": "Ακούστε",
       "h2": "Δώδεκα ντέμο. Μηδέν εξωτερικά VST.",
-      "lead": "Ηχογραφημένα ζωντανά με τον εγγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα."
+      "lead": "Ηχογραφημένα ζωντανά με τον εγγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα.",
+      "zeroVst": "ΜΗΔΕΝ ΕΞΩΤΕΡΙΚΑ VST",
+      "moreLink": "Ακούστε και τα 12 στούντιο ντέμο →",
+      "descs": [
+        "Quadra · Ζεστό πιάνο συναυλίας από το Chateau Grand με διακριτικό studio plate reverb.",
+        "Quadra · Δυνατή τετραμερής ενότητα πνευστών & σαξοφώνων No Budget Orchestra για κοφτά χτυπήματα.",
+        "Quadra · Δειγματοληπτημένο jRhodes3d μέσα από τον ενσωματωμένο λαμπάτο ενισχυτή και stereo delay.",
+        "Quadra · Τούμπα NBO στο αριστερό χέρι με ακορντεόν musette GeneralUser GS.",
+        "Quadra · Αποσυντονισμένα synth strings και χάλκινα σε ευρύχωρο stereo hall reverb.",
+        "Doo-B Organ · Λαμπάτη γρέζα AO-28, δάγκωμα drawbars και επιτάχυνση Dual Leslie 122.",
+        "HotelBar EP · Κρυστάλλινη ζεστασιά στο απαλό άγγιγμα που ανοίγει σε οργανικό λαμπάτο γρύλισμα.",
+        "HotelBar EP · Χαρακτηριστική αιχμή γλώσσας με γρήγορη περιστροφή Leslie 122.",
+        "Poloshirt FM · Κλασική λάμψη 6-op FM ηλεκτρικού πιάνου με ενσωματωμένο BBD chorus.",
+        "Hairspray · Δυνατά πολυφωνικά αναλογικά πνευστά με στερεοφωνικό unison.",
+        "Hairspray · Αρπετζιέιτορ συγχρονισμένο σε τέμπο με διπλά DCO και φίλτρο Cytomic SVF.",
+        "Hairspray · Ζεστό αργό PWM pad μέσα από BBD chorus και LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Νέο στο v2.0.2 · Fanfare Sounds",
@@ -2479,7 +2675,11 @@
       "meta": "ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.0.2",
       "communityEyebrow": "Κοινότητα & σχόλια",
       "communityH3": "Φτιαγμένο μαζί με μουσικούς σκηνής.",
-      "communityP": "Έχετε ιδέα ή πρόβλημα; Χρησιμοποιήστε Βοήθεια → Αποστολή σχολίων ή το GitHub Discussions."
+      "communityP": "Έχετε ιδέα ή πρόβλημα; Χρησιμοποιήστε Βοήθεια → Αποστολή σχολίων ή το GitHub Discussions.",
+      "colPlatform": "Πλατφόρμα",
+      "colFormats": "Μορφές & Ήχος",
+      "colPackages": "Πακέτα",
+      "installNote": "<strong>Σημείωση εγκατάστασης:</strong> Τα <strong>macOS Universal</strong> είναι υπογεγραμμένα και πιστοποιημένα από την Apple (χωρίς προειδοποιήσεις Gatekeeper· επιτρέψτε το μικρόφωνο για εισόδους CoreAudio). Στα <strong>Windows</strong> το Microsoft Store είναι υπογεγραμμένο χωρίς SmartScreen, ενώ το GitHub Releases φέρνει πρώτο τις νεότερες εκδόσεις (<em>Περισσότερες πληροφορίες &rarr; Εκτέλεση ούτως ή άλλως</em>)."
     },
     "footer": {
       "tagline": "Δωρεάν open-source live host για μουσικούς.",
@@ -2616,7 +2816,23 @@
     "listen": {
       "eyebrow": "Послушайте",
       "h2": "Двенадцать демо. Ноль внешних VST.",
-      "lead": "Записано вживую встроенным 24-битным FOH WAV-рекордером на пяти встроенных инструментах."
+      "lead": "Записано вживую встроенным 24-битным FOH WAV-рекордером на пяти встроенных инструментах.",
+      "zeroVst": "НОЛЬ ВНЕШНИХ VST",
+      "moreLink": "Послушать все 12 студийных демо →",
+      "descs": [
+        "Quadra · Тёплый концертный рояль на базе Chateau Grand с мягким студийным plate-ревербом.",
+        "Quadra · Плотная 4-голосная секция меди и саксофонов No Budget Orchestra для чётких акцентов.",
+        "Quadra · Сэмплированный jRhodes3d через встроенный ламповый усилитель и стереодилей.",
+        "Quadra · Туба NBO в левой руке в паре с мюзет-аккордеонами GeneralUser GS.",
+        "Quadra · Расстроенные широкоформатные синт-струнные и медь в стерео-холле.",
+        "Doo-B Organ · Ламповая грязь AO-28, атака регистров и разгон Dual Leslie 122.",
+        "HotelBar EP · Колокольная теплота на мягком касании, переходящая в живой ламповый рык.",
+        "HotelBar EP · Характерная тростевая острота с быстрым вращением Leslie 122.",
+        "Poloshirt FM · Классический 6-операторный колокольный блеск FM со встроенным BBD-хорусом.",
+        "Hairspray · Пробивная полифоническая аналоговая медь со стерео-унисоном.",
+        "Hairspray · Синхронизированный арпеджиатор, ведущий два DCO и фильтр Cytomic SVF.",
+        "Hairspray · Тёплый медленный PWM-пэд через BBD-хорус и LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Новое в v2.0.2 · Fanfare Sounds",
@@ -2728,7 +2944,11 @@
       "meta": "БЕСПЛАТНО · БЕЗ АККАУНТА · ВЕРСИЯ 2.0.2",
       "communityEyebrow": "Сообщество и отзывы",
       "communityH3": "Создаётся вместе с живыми музыкантами.",
-      "communityP": "Нашли ошибку или есть идея? Откройте Справка → Отправить отзыв в Fanfare или GitHub Discussions."
+      "communityP": "Нашли ошибку или есть идея? Откройте Справка → Отправить отзыв в Fanfare или GitHub Discussions.",
+      "colPlatform": "Платформа",
+      "colFormats": "Форматы и аудио",
+      "colPackages": "Пакеты",
+      "installNote": "<strong>Установка:</strong> Сборки <strong>macOS Universal</strong> подписаны и нотаризованы Apple (без предупреждений Gatekeeper; разрешите доступ к микрофону для входов CoreAudio). В <strong>Windows</strong> сборка из Microsoft Store подписана без SmartScreen, а на GitHub Releases свежие сборки выходят первыми (<em>Подробнее &rarr; Выполнить в любом случае</em>)."
     },
     "footer": {
       "tagline": "Бесплатный open-source хост для живых выступлений.",
@@ -2865,7 +3085,23 @@
     "listen": {
       "eyebrow": "Послухайте",
       "h2": "Дванадцять демо. Нуль зовнішніх VST.",
-      "lead": "Записано наживо вбудованим 24-бітним FOH WAV-рекордером на п'яти власних інструментах."
+      "lead": "Записано наживо вбудованим 24-бітним FOH WAV-рекордером на п'яти власних інструментах.",
+      "zeroVst": "НУЛЬ ЗОВНІШНІХ VST",
+      "moreLink": "Прослухати всі 12 студійних демо →",
+      "descs": [
+        "Quadra · Теплий концертний рояль на основі Chateau Grand із делікатним студійним plate-ревербом.",
+        "Quadra · Щільна 4-партійна секція мідних і саксофонів No Budget Orchestra для чітких акцентів.",
+        "Quadra · Семплований jRhodes3d крізь вбудований ламповий підсилювач і стереодилей.",
+        "Quadra · Туба NBO у лівій руці в парі з мюзет-акордеонами GeneralUser GS.",
+        "Quadra · Розстроєні широкоформатні синт-струнні та мідь у стерео-холі.",
+        "Doo-B Organ · Лампова хрипота AO-28, кусючі регістри та розгін Dual Leslie 122.",
+        "HotelBar EP · Дзвонова теплота на м’якому дотику, що переходить у живий ламповий рик.",
+        "HotelBar EP · Характерна тростинна гострота зі швидким обертанням Leslie 122.",
+        "Poloshirt FM · Класичний 6-операторний дзвоновий блиск FM із вбудованим BBD-хорусом.",
+        "Hairspray · Пробивна поліфонічна аналогова мідь зі стерео-унісоном.",
+        "Hairspray · Синхронізований арпеджіатор, що веде два DCO і фільтр Cytomic SVF.",
+        "Hairspray · Теплий повільний PWM-пед крізь BBD-хорус і LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Нове у v2.0.2 · Fanfare Sounds",
@@ -2977,7 +3213,11 @@
       "meta": "БЕЗКОШТОВНО · БЕЗ АКАУНТУ · ВЕРСІЯ 2.0.2",
       "communityEyebrow": "Спільнота і відгуки",
       "communityH3": "Створюється разом із живими музикантами.",
-      "communityP": "Знайшли баг чи маєте ідею? Скористайтеся Довідка → Надіслати відгук або GitHub Discussions."
+      "communityP": "Знайшли баг чи маєте ідею? Скористайтеся Довідка → Надіслати відгук або GitHub Discussions.",
+      "colPlatform": "Платформа",
+      "colFormats": "Формати та аудіо",
+      "colPackages": "Пакети",
+      "installNote": "<strong>Встановлення:</strong> Збірки <strong>macOS Universal</strong> підписані й нотаризовані Apple (без попереджень Gatekeeper; дозвольте мікрофон для входів CoreAudio). У <strong>Windows</strong> версія з Microsoft Store підписана без SmartScreen, а на GitHub Releases нові збірки виходять першими (<em>Докладніше &rarr; Усе одно виконати</em>)."
     },
     "footer": {
       "tagline": "Безкоштовний open-source хост для живих виступів.",
@@ -3114,7 +3354,23 @@
     "listen": {
       "eyebrow": "試聴",
       "h2": "12曲のデモ。外部VSTゼロ。",
-      "lead": "内蔵5音源のみを使い、24bit FOH WAVレコーダーで生録音しました。"
+      "lead": "内蔵5音源のみを使い、24bit FOH WAVレコーダーで生録音しました。",
+      "zeroVst": "外部 VST ゼロ",
+      "moreLink": "全 12 曲のスタジオデモを聴く →",
+      "descs": [
+        "Quadra · Chateau Grand をベースに上品なプレートリバーブを添えた温かなコンサートグランド。",
+        "Quadra · タイトなキメに効く No Budget Orchestra の 4 パート・ブラス＆サックス。",
+        "Quadra · 内蔵チューブアンプとステレオディレイに通したサンプリング jRhodes3d。",
+        "Quadra · 左手の NBO チューバと GeneralUser GS ミュゼットアコーディオンのスプリット。",
+        "Quadra · ステレオホールリバーブに広がるデチューン・シネマティックストリングス＆ブラス。",
+        "Doo-B Organ · AO-28 真空管の歪み、ドローバーの食いつき、Dual Leslie 122 の回転加速。",
+        "HotelBar EP · 弱打のベルのような温かさから強打の有機的なチューブの唸りまで再現。",
+        "HotelBar EP · 奇数倍音が際立つリードの歯切れと高速 Leslie 122 ロータリー。",
+        "Poloshirt FM · 内蔵 BBD コーラスが映える王道 6 オペレーター FM エレピ。",
+        "Hairspray · ステレオユニゾンで迫力あるポリフォニック・アナログブラス。",
+        "Hairspray · デュアル DCO と Cytomic SVF を駆動するテンポ同期アルペジエーター。",
+        "Hairspray · BBD コーラスと LushReverb に溶ける温かなスローアタック PWM パッド。"
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 新機能 · Fanfare Sounds",
@@ -3226,7 +3482,11 @@
       "meta": "無料ダウンロード · 登録不要 · VERSION 2.0.2",
       "communityEyebrow": "コミュニティ",
       "communityH3": "ライブ演奏者と一緒に作っています。",
-      "communityP": "不具合や要望はアプリ内の「ヘルプ → フィードバック」またはGitHub Discussionsへ。"
+      "communityP": "不具合や要望はアプリ内の「ヘルプ → フィードバック」またはGitHub Discussionsへ。",
+      "colPlatform": "プラットフォーム",
+      "colFormats": "形式 & オーディオ",
+      "colPackages": "パッケージ",
+      "installNote": "<strong>インストール案内:</strong> <strong>macOS Universal</strong> 版は Apple Developer ID 署名・公証済み（Gatekeeper 警告なし。CoreAudio 入力のためマイク権限を許可してください）。<strong>Windows</strong> では Microsoft Store 版が SmartScreen 警告なし、GitHub Releases では最新版が最速で入手できます（<em>詳細情報 &rarr; 実行</em>）。"
     },
     "footer": {
       "tagline": "ライブ演奏者のための無料オープンソース・ホスト。",
@@ -3363,7 +3623,23 @@
     "listen": {
       "eyebrow": "청취",
       "h2": "12개의 데모. 외부 VST 제로.",
-      "lead": "내장 24비트 FOH WAV 레코더로 5가지 내장 악기만 사용해 라이브 녹음했습니다."
+      "lead": "내장 24비트 FOH WAV 레코더로 5가지 내장 악기만 사용해 라이브 녹음했습니다.",
+      "zeroVst": "외부 VST 제로",
+      "moreLink": "12개 스튜디오 데모 모두 듣기 →",
+      "descs": [
+        "Quadra · Chateau Grand 기반의 따뜻한 콘서트 그랜드와 은은한 스튜디오 플레이트 리버브.",
+        "Quadra · 타이트한 스탭을 위한 4파트 No Budget Orchestra 브라스 & 색소폰 섹션.",
+        "Quadra · 내장 진공관 앰프와 스테레오 딜레이를 거친 샘플링 jRhodes3d 타인.",
+        "Quadra · 왼손 NBO 튜바 스플릿과 GeneralUser GS 뮤제트 아코디언 조합.",
+        "Quadra · 스테레오 홀 리버브 속 디튠 와이드스크린 신스 스트링과 브라스 스웰.",
+        "Doo-B Organ · AO-28 진공관 그릿, 드로우바 바이트, Dual Leslie 122 스핀업.",
+        "HotelBar EP · 약한 터치의 벨 같은 따뜻함에서 유기적인 진공관 바크까지.",
+        "HotelBar EP · 빠른 Leslie 122 로터리와 홀수 배음 리드의 찰진 타격감.",
+        "Poloshirt FM · 내장 BBD 코러스가 어우러진 클래식 6-op FM 일렉트릭 피아노.",
+        "Hairspray · 스테레오 유니슨 스택의 펀치감 있는 폴리포닉 아날로그 브라스.",
+        "Hairspray · 듀얼 DCO와 Cytomic SVF 필터를 구동하는 템포 동기 아르페지에이터.",
+        "Hairspray · BBD 코러스와 LushReverb에 감싸인 따뜻한 슬로우 어택 PWM 패드."
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 신기능 · Fanfare Sounds",
@@ -3475,7 +3751,11 @@
       "meta": "무료 다운로드 · 계정 불필요 · VERSION 2.0.2",
       "communityEyebrow": "커뮤니티",
       "communityH3": "라이브 연주자들과 함께 만듭니다.",
-      "communityP": "버그나 아이디어가 있나요? 앱의 도움말 → 피드백 보내기 또는 GitHub Discussions를 이용하세요."
+      "communityP": "버그나 아이디어가 있나요? 앱의 도움말 → 피드백 보내기 또는 GitHub Discussions를 이용하세요.",
+      "colPlatform": "플랫폼",
+      "colFormats": "포맷 및 오디오",
+      "colPackages": "패키지",
+      "installNote": "<strong>설치 안내:</strong> <strong>macOS Universal</strong> 빌드는 Apple Developer ID 서명 및 공증을 완료했습니다(Gatekeeper 경고 없음, CoreAudio 입력을 위해 마이크 권한 허용). <strong>Windows</strong>에서는 Microsoft Store 빌드가 SmartScreen 경고 없이 서명되어 있으며, GitHub Releases에 최신 빌드가 가장 먼저 올라옵니다(<em>추가 정보 &rarr; 실행</em>)."
     },
     "footer": {
       "tagline": "연주자를 위한 무료 오픈소스 라이브 호스트.",
@@ -3612,7 +3892,23 @@
     "listen": {
       "eyebrow": "试听",
       "h2": "十二段演示，零外部 VST。",
-      "lead": "全部通过 Fanfare 内置 24 位 FOH WAV 录音机现场录制。"
+      "lead": "全部通过 Fanfare 内置 24 位 FOH WAV 录音机现场录制。",
+      "zeroVst": "零外部 VST 插件",
+      "moreLink": "试听全部 12 首工作室演示 →",
+      "descs": [
+        "Quadra · 基于 Chateau Grand 调校的温暖音乐会三角钢琴，搭配柔和的板式混响。",
+        "Quadra · 力度十足的 4 声部 No Budget Orchestra 铜管与萨克斯群，专为利落切分打造。",
+        "Quadra · 采样 jRhodes3d 音叉经过内置温暖电子管箱头与立体声延迟处理。",
+        "Quadra · 左手 NBO 大号分区搭配 GeneralUser GS 法式手风琴。",
+        "Quadra · 立体声大厅混响中的宽银幕失谐合成弦乐与铜管渐强。",
+        "Doo-B Organ · AO-28 电子管颗粒感、拉杆咬合力与双 Leslie 122 加速旋转。",
+        "HotelBar EP · 轻弹如钟声般温暖，重弹自然迸发电子管咆哮。",
+        "HotelBar EP · 奇次谐波簧片锋芒配合高速 Leslie 122 旋转喇叭。",
+        "Poloshirt FM · 经典 6 算子 FM 铃声电钢光泽，搭载内置 BBD 合唱。",
+        "Hairspray · 立体声齐奏叠加的强劲复音模拟铜管。",
+        "Hairspray · 速度同步琶音器驱动双 DCO 与 Cytomic SVF 滤波器。",
+        "Hairspray · 经 BBD 合唱与 LushReverb 浸润的温暖慢起音 PWM 铺底。"
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 新特性 · Fanfare Sounds",
@@ -3724,7 +4020,11 @@
       "meta": "免费下载 · 无需账号 · VERSION 2.0.2",
       "communityEyebrow": "社区与反馈",
       "communityH3": "与现场乐手共同打造。",
-      "communityP": "遇到问题或有建议？请在软件内点击 帮助 → 发送反馈 或前往 GitHub Discussions。"
+      "communityP": "遇到问题或有建议？请在软件内点击 帮助 → 发送反馈 或前往 GitHub Discussions。",
+      "colPlatform": "平台",
+      "colFormats": "格式与音频",
+      "colPackages": "安装包",
+      "installNote": "<strong>安装说明：</strong> <strong>macOS Universal</strong> 已通过 Apple 开发者签名与公证（解压即用无 Gatekeeper 警告；请允许麦克风权限以读取 CoreAudio 音频输入）。<strong>Windows</strong> 平台 Microsoft Store 版本已签名无 SmartScreen 警告，GitHub Releases 则第一时间提供最新构建（点击<em>更多信息 &rarr; 仍要运行</em>）。"
     },
     "footer": {
       "tagline": "专为现场乐手打造的免费开源宿主。",
@@ -3861,7 +4161,23 @@
     "listen": {
       "eyebrow": "सुनें",
       "h2": "बारह डेमो। शून्य बाहरी VST।",
-      "lead": "इनबिल्ट 24-बिट FOH WAV रिकॉर्डर से लाइव रिकॉर्ड किया गया।"
+      "lead": "इनबिल्ट 24-बिट FOH WAV रिकॉर्डर से लाइव रिकॉर्ड किया गया।",
+      "zeroVst": "शून्य बाहरी VST",
+      "moreLink": "सभी 12 स्टूडियो डेमो सुनें →",
+      "descs": [
+        "Quadra · हल्के स्टूडियो प्लेट रिवर्ब के साथ Chateau Grand पर आधारित गर्म कॉन्सर्ट ग्रैंड।",
+        "Quadra · टाइट स्टैब्स के लिए दमदार 4-पार्ट No Budget Orchestra ब्रास और सैक्स सेक्शन।",
+        "Quadra · इनबिल्ट ट्यूब एम्प और स्टीरियो डिले से गुज़रा सैम्पल्ड jRhodes3d।",
+        "Quadra · बाएँ हाथ में NBO ट्यूबा स्प्लिट और GeneralUser GS म्यूज़ेट अकॉर्डियन।",
+        "Quadra · स्टीरियो हॉल रिवर्ब में डीट्यून वाइडस्क्रीन सिंथ स्ट्रिंग्स और ब्रास।",
+        "Doo-B Organ · AO-28 ट्यूब ग्रिट, ड्रॉबार बाइट और Dual Leslie 122 स्पिन-अप।",
+        "HotelBar EP · हल्के स्पर्श पर घंटी जैसी गर्माहट और ज़ोर से बजाने पर ट्यूब बार्क।",
+        "HotelBar EP · तेज़ Leslie 122 रोटरी के साथ तीखी रीड बाइट।",
+        "Poloshirt FM · इनबिल्ट BBD कोरस के साथ क्लासिक 6-ऑप FM इलेक्ट्रिक पियानो चमक।",
+        "Hairspray · स्टीरियो यूनिसन के साथ पंचदार पॉलीफोनिक एनालॉग ब्रास।",
+        "Hairspray · डुअल DCO और Cytomic SVF फ़िल्टर चलाता टेम्पो-लॉक्ड आर्पेजिएटर।",
+        "Hairspray · BBD कोरस और LushReverb में डूबा गर्म स्लो-अटैक PWM पैड।"
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 में नया · Fanfare Sounds",
@@ -3973,7 +4289,11 @@
       "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.0.2",
       "communityEyebrow": "कम्युनिटी और सुझाव",
       "communityH3": "लाइव संगीतकारों के साथ बनाया गया।",
-      "communityP": "कोई समस्या या विचार है? Fanfare में सहायता → सुझाव भेजें या GitHub Discussions का उपयोग करें।"
+      "communityP": "कोई समस्या या विचार है? Fanfare में सहायता → सुझाव भेजें या GitHub Discussions का उपयोग करें।",
+      "colPlatform": "प्लेटफ़ॉर्म",
+      "colFormats": "फ़ॉर्मेट और ऑडियो",
+      "colPackages": "पैकेज",
+      "installNote": "<strong>इंस्टॉल नोट:</strong> <strong>macOS Universal</strong> बिल्ड्स Apple से साइन और नोटराइज़्ड हैं (कोई Gatekeeper चेतावनी नहीं; CoreAudio इनपुट के लिए माइक्रोफ़ोन अनुमति दें)। <strong>Windows</strong> पर Microsoft Store बिल्ड बिना SmartScreen चेतावनी के साइन है, जबकि GitHub Releases पर सबसे नए बिल्ड पहले आते हैं (<em>More info &rarr; Run anyway</em>)।"
     },
     "footer": {
       "tagline": "लाइव संगीतकारों के लिए मुफ़्त ओपन-सोर्स होस्ट।",
@@ -4110,7 +4430,23 @@
     "listen": {
       "eyebrow": "ਸੁਣੋ",
       "h2": "ਬਾਰਾਂ ਡੈਮੋ। ਕੋਈ ਬਾਹਰੀ VST ਨਹੀਂ।",
-      "lead": "ਅੰਦਰੂਨੀ 24-ਬਿੱਟ FOH WAV ਰਿਕਾਰਡਰ ਨਾਲ ਲਾਈਵ ਰਿਕਾਰਡ ਕੀਤਾ।"
+      "lead": "ਅੰਦਰੂਨੀ 24-ਬਿੱਟ FOH WAV ਰਿਕਾਰਡਰ ਨਾਲ ਲਾਈਵ ਰਿਕਾਰਡ ਕੀਤਾ।",
+      "zeroVst": "ਜ਼ੀਰੋ ਬਾਹਰੀ VST",
+      "moreLink": "ਸਾਰੇ 12 ਸਟੂਡੀਓ ਡੈਮੋ ਸੁਣੋ →",
+      "descs": [
+        "Quadra · ਹਲਕੇ ਸਟੂਡੀਓ ਪਲੇਟ ਰੀਵਰਬ ਸਮੇਤ Chateau Grand ਉੱਤੇ ਆਧਾਰਿਤ ਗਰਮ ਕਾਂਸਰਟ ਗ੍ਰੈਂਡ।",
+        "Quadra · ਟਾਈਟ ਸਟੈਬਜ਼ ਲਈ ਦਮਦਾਰ 4-ਪਾਰਟ No Budget Orchestra ਬ੍ਰਾਸ ਅਤੇ ਸੈਕਸ ਸੈਕਸ਼ਨ।",
+        "Quadra · ਇਨਬਿਲਟ ਟਿਊਬ ਐਂਪ ਤੇ ਸਟੀਰੀਓ ਡਿਲੇਅ ਰਾਹੀਂ ਚੱਲਿਆ jRhodes3d।",
+        "Quadra · ਖੱਬੇ ਹੱਥ NBO ਟਿਊਬਾ ਸਪਲਿਟ ਅਤੇ GeneralUser GS ਮਿਊਜ਼ੈੱਟ ਅਕੌਰਡੀਅਨ।",
+        "Quadra · ਸਟੀਰੀਓ ਹਾਲ ਰੀਵਰਬ ਵਿੱਚ ਡੀਟਿਊਨ ਵਾਈਡਸਕ੍ਰੀਨ ਸਿੰਥ ਸਟ੍ਰਿੰਗਜ਼ ਅਤੇ ਬ੍ਰਾਸ।",
+        "Doo-B Organ · AO-28 ਟਿਊਬ ਗ੍ਰਿਟ, ਡ੍ਰਾਬਾਰ ਬਾਈਟ ਅਤੇ Dual Leslie 122 ਸਪਿਨ-ਅੱਪ।",
+        "HotelBar EP · ਹਲਕੇ ਟੱਚ ਉੱਤੇ ਘੰਟੀ ਵਰਗੀ ਗਰਮਾਹਟ ਅਤੇ ਜ਼ੋਰ ਨਾਲ ਵਜਾਉਣ ਉੱਤੇ ਟਿਊਬ ਬਾਰਕ।",
+        "HotelBar EP · ਤੇਜ਼ Leslie 122 ਰੋਟਰੀ ਨਾਲ ਤਿੱਖੀ ਰੀਡ ਬਾਈਟ।",
+        "Poloshirt FM · ਇਨਬਿਲਟ BBD ਕੋਰਸ ਸਮੇਤ ਕਲਾਸਿਕ 6-ਔਪ FM ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ।",
+        "Hairspray · ਸਟੀਰੀਓ ਯੂਨੀਸਨ ਸਟੈਕ ਵਾਲਾ ਦਮਦਾਰ ਐਨਾਲੌਗ ਬ੍ਰਾਸ।",
+        "Hairspray · ਡਿਊਲ DCO ਅਤੇ Cytomic SVF ਫਿਲਟਰ ਚਲਾਉਂਦਾ ਟੈਂਪੋ-ਲੌਕਡ ਆਰਪੇਜੀਏਟਰ।",
+        "Hairspray · BBD ਕੋਰਸ ਤੇ LushReverb ਵਿੱਚ ਡੁੱਬਿਆ ਗਰਮ ਸਲੋ-ਅਟੈਕ PWM ਪੈਡ।"
+      ]
     },
     "stage": {
       "eyebrow1": "v2.0.2 ਵਿੱਚ ਨਵਾਂ · Fanfare Sounds",
@@ -4222,7 +4558,11 @@
       "meta": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · VERSION 2.0.2",
       "communityEyebrow": "ਕਮਿਊਨਿਟੀ",
       "communityH3": "ਲਾਈਵ ਸੰਗੀਤਕਾਰਾਂ ਨਾਲ ਬਣਾਇਆ।",
-      "communityP": "ਕੋਈ ਸੁਝਾਅ ਜਾਂ ਦਿੱਕਤ? ਮਦਦ → ਫੀਡਬੈਕ ਭੇਜੋ ਜਾਂ GitHub Discussions ਵਰਤੋ।"
+      "communityP": "ਕੋਈ ਸੁਝਾਅ ਜਾਂ ਦਿੱਕਤ? ਮਦਦ → ਫੀਡਬੈਕ ਭੇਜੋ ਜਾਂ GitHub Discussions ਵਰਤੋ।",
+      "colPlatform": "ਪਲੇਟਫਾਰਮ",
+      "colFormats": "ਫਾਰਮੈਟ ਤੇ ਆਡੀਓ",
+      "colPackages": "ਪੈਕੇਜ",
+      "installNote": "<strong>ਇੰਸਟਾਲ ਨੋਟ:</strong> <strong>macOS Universal</strong> ਬਿਲਡ Apple ਵੱਲੋਂ ਸਾਈਨ ਤੇ ਨੋਟਰਾਈਜ਼ ਹਨ (ਕੋਈ Gatekeeper ਚੇਤਾਵਨੀ ਨਹੀਂ; CoreAudio ਇਨਪੁੱਟ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ)। <strong>Windows</strong> ਉੱਤੇ Microsoft Store ਬਿਲਡ ਬਿਨਾਂ SmartScreen ਚੇਤਾਵਨੀ ਦੇ ਸਾਈਨ ਹੈ, ਜਦਕਿ GitHub Releases ਉੱਤੇ ਨਵੇਂ ਬਿਲਡ ਪਹਿਲਾਂ ਆਉਂਦੇ ਹਨ (<em>More info &rarr; Run anyway</em>)।"
     },
     "footer": {
       "tagline": "ਲਾਈਵ ਸੰਗੀਤਕਾਰਾਂ ਲਈ ਮੁਫ਼ਤ ਓਪਨ-ਸੋਰਸ ਹੋਸਟ।",
@@ -4359,7 +4699,23 @@
     "listen": {
       "eyebrow": "ลองฟัง",
       "h2": "12 เดโม ไม่ใช้ VST ภายนอกเลย",
-      "lead": "บันทึกสดด้วยเครื่องอัด FOH WAV 24 บิตในตัว"
+      "lead": "บันทึกสดด้วยเครื่องอัด FOH WAV 24 บิตในตัว",
+      "zeroVst": "ไม่มี VST ภายนอกเลย",
+      "moreLink": "ฟังเดโมสตูดิโอทั้งหมด 12 เพลง →",
+      "descs": [
+        "Quadra · แกรนด์เปียโนอบอุ่นจาก Chateau Grand พร้อมรีเวิร์บเพลตสตูดิโอนุ่มๆ",
+        "Quadra · ชุดเครื่องเป่าและแซกโซโฟน 4 พาร์ตจาก No Budget Orchestra สำหรับสแต็บแน่นๆ",
+        "Quadra · เสียง jRhodes3d ผ่านแอมป์หลอดในตัวและสเตอริโอดีเลย์",
+        "Quadra · ทูบา NBO มือซ้ายคู่กับแอคคอร์เดียนมิวเซ็ต GeneralUser GS",
+        "Quadra · สตริงซินธ์ดีทูนกว้างๆ และเครื่องเป่าในสเตอริโอฮอลล์รีเวิร์บ",
+        "Doo-B Organ · ความแตกของหลอด AO-28 คมดรอว์บาร์ และ Dual Leslie 122 เร่งรอบ",
+        "HotelBar EP · อุ่นใสเหมือนระฆังเมื่อกดเบา และคำรามแบบหลอดเมื่อกดหนัก",
+        "HotelBar EP · คมลิ้นรีดฮาร์มอนิกคี่พร้อมความหมุนเร็วของ Leslie 122",
+        "Poloshirt FM · เปียโนไฟฟ้า FM 6 ออปเปอเรเตอร์คลาสสิกพร้อมคอรัส BBD ในตัว",
+        "Hairspray · แอนะล็อกบราสโพลีโฟนิกแน่นๆ พร้อมสเตอริโอยูนิซัน",
+        "Hairspray · อาร์เพจจิเอเตอร์ซิงก์เทมโปขับคู่ DCO และฟิลเตอร์ Cytomic SVF",
+        "Hairspray · แพด PWM นุ่มลึกผ่านคอรัส BBD และ LushReverb"
+      ]
     },
     "stage": {
       "eyebrow1": "ใหม่ใน v2.0.2 · Fanfare Sounds",
@@ -4471,7 +4827,11 @@
       "meta": "ดาวน์โหลดฟรี · ไม่ต้องใช้บัญชี · VERSION 2.0.2",
       "communityEyebrow": "ชุมชนและข้อเสนอแนะ",
       "communityH3": "สร้างร่วมกับนักดนตรีเวที",
-      "communityP": "พบปัญหาหรือมีไอเดีย? ใช้ ช่วย → ส่งข้อเสนอแนะ ในแอป หรือ GitHub Discussions"
+      "communityP": "พบปัญหาหรือมีไอเดีย? ใช้ ช่วย → ส่งข้อเสนอแนะ ในแอป หรือ GitHub Discussions",
+      "colPlatform": "แพลตฟอร์ม",
+      "colFormats": "ฟอร์แมต & ออดิโอ",
+      "colPackages": "แพ็กเกจ",
+      "installNote": "<strong>หมายเหตุการติดตั้ง:</strong> เวอร์ชัน <strong>macOS Universal</strong> เซ็นชื่อและรับรองโดย Apple แล้ว (ไม่มีเตือน Gatekeeper เพียงอนุญาตสิทธิ์ไมโครโฟนสำหรับอินพุต CoreAudio) ส่วน <strong>Windows</strong> เวอร์ชัน Microsoft Store เซ็นชื่อไร้เตือน SmartScreen ขณะที่ GitHub Releases จะออกบิลด์ใหม่สุดก่อนเสมอ (<em>More info &rarr; Run anyway</em>)"
     },
     "footer": {
       "tagline": "โฮสต์เล่นสดฟรีและโอเพนซอร์สสำหรับนักดนตรี",
@@ -4608,7 +4968,23 @@
     "listen": {
       "eyebrow": "Nghe thử",
       "h2": "12 bản demo. Không VST ngoài.",
-      "lead": "Thu live trực tiếp bằng bộ ghi FOH WAV 24-bit chỉ với 5 nhạc cụ tích hợp."
+      "lead": "Thu live trực tiếp bằng bộ ghi FOH WAV 24-bit chỉ với 5 nhạc cụ tích hợp.",
+      "zeroVst": "KHÔNG DÙNG VST NGOÀI",
+      "moreLink": "Nghe toàn bộ 12 bản demo phòng thu →",
+      "descs": [
+        "Quadra · Đại dương cầm ấm áp từ Chateau Grand cùng reverb plate nhẹ nhàng.",
+        "Quadra · Dàn kèn đồng và sax 4 phần No Budget Orchestra sắc gọn cho các cú đánh ngắn.",
+        "Quadra · Tiếng jRhodes3d chạy qua ampli đèn tích hợp và stereo delay.",
+        "Quadra · Chia phím tuba NBO tay trái đi cùng accordion musette GeneralUser GS.",
+        "Quadra · Dây synth lệch tông rộng mở và kèn đồng trong reverb hall stereo.",
+        "Doo-B Organ · Chất đèn AO-28, độ gắt thanh kéo và vòng quay tăng tốc Dual Leslie 122.",
+        "HotelBar EP · Ấm áp như tiếng chuông khi đánh nhẹ, mở ra chất đèn mộc khi đánh mạnh.",
+        "HotelBar EP · Độ sắc lưỡi gà hài lẻ kết hợp vòng xoay nhanh Leslie 122.",
+        "Poloshirt FM · Tiếng đàn điện FM 6-op kinh điển lấp lánh cùng chorus BBD tích hợp.",
+        "Hairspray · Kèn đồng analog đa âm uy lực với unison stereo.",
+        "Hairspray · Arpeggiator đồng bộ tempo dẫn đôi DCO và bộ lọc Cytomic SVF.",
+        "Hairspray · Pad PWM ấm áp mở chậm hòa qua chorus BBD và LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Mới trong v2.0.2 · Fanfare Sounds",
@@ -4720,7 +5096,11 @@
       "meta": "TẢI MIỄN PHÍ · KHÔNG CẦN TÀI KHOẢN · PHIÊN BẢN 2.0.2",
       "communityEyebrow": "Cộng đồng & Góp ý",
       "communityH3": "Xây dựng cùng nghệ sĩ biểu diễn.",
-      "communityP": "Gặp lỗi hoặc có ý tưởng? Dùng Trợ giúp → Gửi góp ý trong Fanfare hoặc GitHub Discussions."
+      "communityP": "Gặp lỗi hoặc có ý tưởng? Dùng Trợ giúp → Gửi góp ý trong Fanfare hoặc GitHub Discussions.",
+      "colPlatform": "Nền tảng",
+      "colFormats": "Định dạng & Âm thanh",
+      "colPackages": "Gói cài đặt",
+      "installNote": "<strong>Lưu ý cài đặt:</strong> Bản <strong>macOS Universal</strong> đã được Apple ký và công chứng (không cảnh báo Gatekeeper; chỉ cần cấp quyền Micro để CoreAudio đọc ngõ vào). Trên <strong>Windows</strong>, bản Microsoft Store đã ký không báo SmartScreen, còn GitHub Releases luôn có bản mới nhất sớm hơn (<em>More info &rarr; Run anyway</em>)."
     },
     "footer": {
       "tagline": "Host diễn live miễn phí mã nguồn mở cho nhạc công.",
@@ -4857,7 +5237,23 @@
     "listen": {
       "eyebrow": "Dengarkan",
       "h2": "Dua belas demo. Nol VST eksternal.",
-      "lead": "Direkam langsung dengan perekam FOH WAV 24-bit bawaan."
+      "lead": "Direkam langsung dengan perekam FOH WAV 24-bit bawaan.",
+      "zeroVst": "NOL VST EKSTERNAL",
+      "moreLink": "Dengarkan semua 12 demo studio →",
+      "descs": [
+        "Quadra · Grand piano hangat dari Chateau Grand dengan plate reverb studio lembut.",
+        "Quadra · Seksi brass & saksofon 4 bagian No Budget Orchestra untuk hentakan tegas.",
+        "Quadra · Tine jRhodes3d sampel lewat amp tabung bawaan dan stereo delay.",
+        "Quadra · Split tuba NBO tangan kiri dipadukan dengan akordeon musette GeneralUser GS.",
+        "Quadra · String synth detune lebar dan brass dalam hall reverb stereo.",
+        "Doo-B Organ · Karakter tabung AO-28, gigitan drawbar, dan putaran Dual Leslie 122.",
+        "HotelBar EP · Hangat seperti lonceng saat sentuhan lembut hingga raungan tabung organik.",
+        "HotelBar EP · Gigitan reed harmonik ganjil dengan pusaran cepat Leslie 122.",
+        "Poloshirt FM · Kilau piano elektrik FM 6-op klasik dengan BBD chorus bawaan.",
+        "Hairspray · Brass analog polifonik bertenaga dengan tumpukan unison stereo.",
+        "Hairspray · Arpeggiator sinkron tempo menggerakkan dua DCO dan filter Cytomic SVF.",
+        "Hairspray · Pad PWM hangat ber-attack lambat lewat BBD chorus dan LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Baru di v2.0.2 · Fanfare Sounds",
@@ -4969,7 +5365,11 @@
       "meta": "UNDUHAN GRATIS · TANPA AKUN · VERSI 2.0.2",
       "communityEyebrow": "Komunitas & Masukan",
       "communityH3": "Dibangun bersama musisi panggung.",
-      "communityP": "Menemukan bug atau ide? Gunakan Bantuan → Kirim masukan di Fanfare atau GitHub Discussions."
+      "communityP": "Menemukan bug atau ide? Gunakan Bantuan → Kirim masukan di Fanfare atau GitHub Discussions.",
+      "colPlatform": "Platform",
+      "colFormats": "Format & Audio",
+      "colPackages": "Paket",
+      "installNote": "<strong>Catatan instalasi:</strong> Build <strong>macOS Universal</strong> ditandatangani dan dinotarisasi Apple (tanpa peringatan Gatekeeper; izinkan akses Mikrofon agar CoreAudio membaca input). Di <strong>Windows</strong>, build Microsoft Store bertanda tangan tanpa peringatan SmartScreen, sedangkan GitHub Releases merilis build terbaru lebih dulu (<em>More info &rarr; Run anyway</em>)."
     },
     "footer": {
       "tagline": "Host panggung gratis & open-source untuk musisi.",
@@ -5106,7 +5506,23 @@
     "listen": {
       "eyebrow": "Dengar",
       "h2": "Dua belas demo. Sifar VST luaran.",
-      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina."
+      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina.",
+      "zeroVst": "SIFAR VST LUARAN",
+      "moreLink": "Dengar semua 12 demo studio →",
+      "descs": [
+        "Quadra · Piano grand hangat daripada Chateau Grand dengan plate reverb studio halus.",
+        "Quadra · Bahagian brass & saksofon 4-bahagian No Budget Orchestra untuk hentakan padu.",
+        "Quadra · Tine jRhodes3d dipacu melalui amp tiub terbina dan stereo delay.",
+        "Quadra · Pisahan tuba NBO tangan kiri digandingkan dengan akordion musette GeneralUser GS.",
+        "Quadra · Rentetan synth detune lebar dan brass dalam hall reverb stereo.",
+        "Doo-B Organ · Serak tiub AO-28, gigitan drawbar dan putaran Dual Leslie 122.",
+        "HotelBar EP · Kehangatan bak loceng pada sentuhan lembut hingga ngauman tiub organik.",
+        "HotelBar EP · Gigitan reed harmonik ganjil dengan pusaran pantas Leslie 122.",
+        "Poloshirt FM · Kilauan piano elektrik FM 6-op klasik dengan BBD chorus terbina.",
+        "Hairspray · Brass analog polifonik bertenaga dengan timbunan unison stereo.",
+        "Hairspray · Arpeggiator segerak tempo memacu dwi DCO dan penapis Cytomic SVF.",
+        "Hairspray · Pad PWM hangat serangan perlahan melalui BBD chorus dan LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Baharu dalam v2.0.2 · Fanfare Sounds",
@@ -5218,7 +5634,11 @@
       "meta": "MUAT TURUN PERCUMA · TANPA AKAUN · VERSI 2.0.2",
       "communityEyebrow": "Komuniti & Maklum Balas",
       "communityH3": "Dibina bersama pemuzik pentas.",
-      "communityP": "Ada pepijat atau idea? Gunakan Bantuan → Hantar maklum balas atau GitHub Discussions."
+      "communityP": "Ada pepijat atau idea? Gunakan Bantuan → Hantar maklum balas atau GitHub Discussions.",
+      "colPlatform": "Platform",
+      "colFormats": "Format & Audio",
+      "colPackages": "Pakej",
+      "installNote": "<strong>Nota pemasangan:</strong> Binaan <strong>macOS Universal</strong> ditandatangani dan dinotarikan oleh Apple (tiada amaran Gatekeeper; benarkan Mikrofon untuk input CoreAudio). Pada <strong>Windows</strong>, binaan Microsoft Store ditandatangani tanpa amaran SmartScreen, manakala GitHub Releases menawarkan binaan terkini dahulu (<em>More info &rarr; Run anyway</em>)."
     },
     "footer": {
       "tagline": "Hos pentas percuma & sumber terbuka untuk pemuzik.",
@@ -5355,7 +5775,23 @@
     "listen": {
       "eyebrow": "Pakinggan",
       "h2": "Labindalawang demo. Walang external VST.",
-      "lead": "Live na na-record sa built-in na 24-bit FOH WAV recorder."
+      "lead": "Live na na-record sa built-in na 24-bit FOH WAV recorder.",
+      "zeroVst": "WALANG EXTERNAL NA VST",
+      "moreLink": "Pakinggan lahat ng 12 studio demo →",
+      "descs": [
+        "Quadra · Mainit na concert grand mula sa Chateau Grand na may banayad na studio plate reverb.",
+        "Quadra · Matinding 4-part No Budget Orchestra brass at sax section para sa matatalim na stabs.",
+        "Quadra · Sampled jRhodes3d na dumaan sa built-in tube amp at stereo delay.",
+        "Quadra · Kaliwang kamay na NBO tuba split kasama ang GeneralUser GS musette accordions.",
+        "Quadra · Detuned widescreen synth strings at brass swells sa stereo hall reverb.",
+        "Doo-B Organ · AO-28 tube grit, kagat ng drawbar, at mabilis na Dual Leslie 122.",
+        "HotelBar EP · Mala-kampanang init sa mahinang pindot hanggang organikong tube bark.",
+        "HotelBar EP · Matulis na reed bite na may mabilis na ikot ng Leslie 122.",
+        "Poloshirt FM · Klasikong 6-op FM electric piano sparkle na may built-in BBD chorus.",
+        "Hairspray · Malakas na polyphonic analog brass na may stereo unison stack.",
+        "Hairspray · Tempo-locked arpeggiator sa dual DCOs at Cytomic SVF filter.",
+        "Hairspray · Mainit na slow-attack PWM pad na dumaan sa BBD chorus at LushReverb."
+      ]
     },
     "stage": {
       "eyebrow1": "Bago sa v2.0.2 · Fanfare Sounds",
@@ -5467,7 +5903,11 @@
       "meta": "LIBRENG DOWNLOAD · WALANG ACCOUNT · VERSION 2.0.2",
       "communityEyebrow": "Komunidad at Feedback",
       "communityH3": "Ginagawa kasama ang mga live musician.",
-      "communityP": "May nakitang bug o ideya? Gamitin ang Tulong → Magpadala ng feedback o GitHub Discussions."
+      "communityP": "May nakitang bug o ideya? Gamitin ang Tulong → Magpadala ng feedback o GitHub Discussions.",
+      "colPlatform": "Platform",
+      "colFormats": "Format at Audio",
+      "colPackages": "Mga Package",
+      "installNote": "<strong>Paalala sa pag-install:</strong> Signed at notarized ng Apple ang <strong>macOS Universal</strong> (walang Gatekeeper warning; payagan ang Microphone para sa CoreAudio input). Sa <strong>Windows</strong>, signed ang Microsoft Store build nang walang SmartScreen warning, habang nauuna sa GitHub Releases ang pinakabagong build (<em>More info &rarr; Run anyway</em>)."
     },
     "footer": {
       "tagline": "Libreng open-source na live host para sa mga musikero.",
