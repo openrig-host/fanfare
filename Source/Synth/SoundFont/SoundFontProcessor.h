@@ -490,6 +490,11 @@ public:
         release.store((float)props.getWithDefault("release", release.load()), std::memory_order_release);
         cutoff.store((float)props.getWithDefault("cutoff", cutoff.load()), std::memory_order_release);
         resonance.store((float)props.getWithDefault("resonance", resonance.load()), std::memory_order_release);
+        partA.filtAttack.store((float)props.getWithDefault("filtAttack", 0.05f), std::memory_order_release);
+        partA.filtDecay.store((float)props.getWithDefault("filtDecay", 0.35f), std::memory_order_release);
+        partA.filtSustain.store((float)props.getWithDefault("filtSustain", 0.35f), std::memory_order_release);
+        partA.filtRelease.store((float)props.getWithDefault("filtRelease", 0.35f), std::memory_order_release);
+        partA.filtEnvAmt.store((float)props.getWithDefault("filtEnvAmt", 0.0f), std::memory_order_release);
         coarseTune.store((float)props.getWithDefault("coarseTune", coarseTune.load()), std::memory_order_release);
         fineTune.store((float)props.getWithDefault("fineTune", fineTune.load()), std::memory_order_release);
         partALevel.store((float)props.getWithDefault("partALevel", partALevel.load()), std::memory_order_release);
@@ -571,6 +576,11 @@ public:
         o->setProperty("release", release.load());
         o->setProperty("cutoff", cutoff.load());
         o->setProperty("resonance", resonance.load());
+        o->setProperty("filtAttack", partA.filtAttack.load());
+        o->setProperty("filtDecay", partA.filtDecay.load());
+        o->setProperty("filtSustain", partA.filtSustain.load());
+        o->setProperty("filtRelease", partA.filtRelease.load());
+        o->setProperty("filtEnvAmt", partA.filtEnvAmt.load());
         o->setProperty("coarseTune", coarseTune.load());
         o->setProperty("fineTune", fineTune.load());
         o->setProperty("partALevel", partALevel.load());
@@ -981,8 +991,25 @@ public:
                 const int idx = (k * n) / SoundFontLayer::kScopePoints;
                 masterScope[(size_t)k].store(0.5f * (lPtr[idx] + rPtr[idx]), std::memory_order_relaxed);
             }
+            int wp = rtaWritePos.load(std::memory_order_relaxed);
+            for (int i = 0; i < n; ++i) {
+                rtaRing[(size_t)wp].store(0.5f * (lPtr[i] + rPtr[i]), std::memory_order_relaxed);
+                wp = (wp + 1) & (kRtaFftSize - 1);
+            }
+            rtaWritePos.store(wp, std::memory_order_release);
         }
     }
+
+    static constexpr int kRtaFftOrder = 10;
+    static constexpr int kRtaFftSize = 1 << kRtaFftOrder;
+
+    void copyRtaSamples(float* dest) const {
+        const int wp = rtaWritePos.load(std::memory_order_acquire);
+        for (int i = 0; i < kRtaFftSize; ++i)
+            dest[i] = rtaRing[(size_t)((wp + i) & (kRtaFftSize - 1))].load(std::memory_order_relaxed);
+    }
+
+    double getSampleRateHz() const { return sr.load(std::memory_order_relaxed); }
 
 private:
     static constexpr double kMinSampleRate = 8000.0;
@@ -1032,6 +1059,11 @@ private:
             p.release.store((float)props.getWithDefault(prefix + "Release", p.release.load()), std::memory_order_release);
             p.cutoff.store((float)props.getWithDefault(prefix + "Cutoff", p.cutoff.load()), std::memory_order_release);
             p.resonance.store((float)props.getWithDefault(prefix + "Resonance", p.resonance.load()), std::memory_order_release);
+            p.filtAttack.store((float)props.getWithDefault(prefix + "FiltAttack", 0.05f), std::memory_order_release);
+            p.filtDecay.store((float)props.getWithDefault(prefix + "FiltDecay", 0.35f), std::memory_order_release);
+            p.filtSustain.store((float)props.getWithDefault(prefix + "FiltSustain", 0.35f), std::memory_order_release);
+            p.filtRelease.store((float)props.getWithDefault(prefix + "FiltRelease", 0.35f), std::memory_order_release);
+            p.filtEnvAmt.store((float)props.getWithDefault(prefix + "FiltEnvAmt", 0.0f), std::memory_order_release);
             p.coarseTune.store((float)props.getWithDefault(prefix + "CoarseTune", p.coarseTune.load()), std::memory_order_release);
             p.fineTune.store((float)props.getWithDefault(prefix + "FineTune", p.fineTune.load()), std::memory_order_release);
             p.level.store((float)props.getWithDefault(prefix + "Level", p.level.load()), std::memory_order_release);
@@ -1057,6 +1089,11 @@ private:
         o->setProperty(prefix + "Release", p.release.load());
         o->setProperty(prefix + "Cutoff", p.cutoff.load());
         o->setProperty(prefix + "Resonance", p.resonance.load());
+        o->setProperty(prefix + "FiltAttack", p.filtAttack.load());
+        o->setProperty(prefix + "FiltDecay", p.filtDecay.load());
+        o->setProperty(prefix + "FiltSustain", p.filtSustain.load());
+        o->setProperty(prefix + "FiltRelease", p.filtRelease.load());
+        o->setProperty(prefix + "FiltEnvAmt", p.filtEnvAmt.load());
         o->setProperty(prefix + "CoarseTune", p.coarseTune.load());
         o->setProperty(prefix + "FineTune", p.fineTune.load());
         o->setProperty(prefix + "Level", p.level.load());
@@ -1151,6 +1188,8 @@ private:
     std::atomic<int> lastReceivedNote{-1};
     std::atomic<uint32_t> lastReceivedNoteSeq{0};
     std::array<std::atomic<float>, SoundFontLayer::kScopePoints> masterScope{};
+    std::array<std::atomic<float>, kRtaFftSize> rtaRing{};
+    std::atomic<int> rtaWritePos{0};
     std::shared_ptr<std::atomic<bool>> stagingAlive = std::make_shared<std::atomic<bool>>(true);
     std::atomic<uint64_t> stagingGen{0};
 };

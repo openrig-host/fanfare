@@ -59,6 +59,11 @@ public:
     std::atomic<float> release{kNeutralMacro};
     std::atomic<float> cutoff{kNeutralMacro};
     std::atomic<float> resonance{kNeutralMacro};
+    std::atomic<float> filtAttack{0.05f};
+    std::atomic<float> filtDecay{0.35f};
+    std::atomic<float> filtSustain{0.35f};
+    std::atomic<float> filtRelease{0.35f};
+    std::atomic<float> filtEnvAmt{0.0f}; // -1..+1, 0 = bypassed (100% backwards-compatible)
     std::atomic<float> coarseTune{0.0f};
     std::atomic<float> fineTune{0.0f};
     std::atomic<int> bank{0};
@@ -87,6 +92,9 @@ public:
         fadeInTotalSamples = 0;
         activeLayerGain = active.load(std::memory_order_relaxed) ? 1.0f : 0.0f;
         hasFadingTail.store(false, std::memory_order_release);
+        filterAdsr.setSampleRate(sr.load());
+        filterAdsr.reset();
+        filterHeldNotes = 0;
         engine->setSampleRate(sr.load());
         engine->prepare(blockCapacity.load());
         engine->allSoundOff();
@@ -114,6 +122,11 @@ public:
         release.store(kNeutralMacro, std::memory_order_release);
         cutoff.store(kNeutralMacro, std::memory_order_release);
         resonance.store(kNeutralMacro, std::memory_order_release);
+        filtAttack.store(0.05f, std::memory_order_release);
+        filtDecay.store(0.35f, std::memory_order_release);
+        filtSustain.store(0.35f, std::memory_order_release);
+        filtRelease.store(0.35f, std::memory_order_release);
+        filtEnvAmt.store(0.0f, std::memory_order_release);
         coarseTune.store(0.0f, std::memory_order_release);
         fineTune.store(0.0f, std::memory_order_release);
         pan.store(0.0f, std::memory_order_release);
@@ -537,7 +550,7 @@ public:
             }
         }
 
-        applyMacrosToEngine(globalTuningSemitones, globalGainDb);
+        applyMacrosToEngine(globalTuningSemitones, globalGainDb, dest.getNumSamples());
 
         const int coarseSemis = juce::roundToInt(juce::jlimit(
             -kMaxCoarseSemitones, kMaxCoarseSemitones, coarseTune.load(std::memory_order_relaxed)));
@@ -570,6 +583,8 @@ public:
                         transposedMidi.addEvent(juce::MidiMessage::noteOff(msg.getChannel(), activeNoteMap[(size_t)rawNote]),
                                                 meta.samplePosition);
                     activeNoteMap[(size_t)rawNote] = static_cast<int8_t>(shifted);
+                    ++filterHeldNotes;
+                    filterAdsr.noteOn();
                     msg.setNoteNumber(shifted);
                 } else if (msg.isNoteOff()) {
                     const int rawNote = msg.getNoteNumber();
@@ -579,9 +594,14 @@ public:
                                             ? static_cast<int>(activeNoteMap[(size_t)rawNote])
                                             : juce::jlimit(0, 127, rawNote + coarseSemis);
                     activeNoteMap[(size_t)rawNote] = -1;
+                    filterHeldNotes = juce::jmax(0, filterHeldNotes - 1);
+                    if (filterHeldNotes == 0)
+                        filterAdsr.noteOff();
                     msg.setNoteNumber(shifted);
                 } else if (msg.isAllNotesOff() || msg.isAllSoundOff()) {
                     activeNoteMap.fill(-1);
+                    filterHeldNotes = 0;
+                    filterAdsr.noteOff();
                 }
                 transposedMidi.addEvent(msg, meta.samplePosition);
             }
@@ -701,12 +721,30 @@ private:
         return e;
     }
 
-    void applyMacrosToEngine(float globalTuningSemitones, float globalGainDb) {
+    void applyMacrosToEngine(float globalTuningSemitones, float globalGainDb, int blockSamples = 256) {
         const float a = attack.load(std::memory_order_relaxed);
         const float d = decay.load(std::memory_order_relaxed);
         const float s = sustainLvl.load(std::memory_order_relaxed);
         const float r = release.load(std::memory_order_relaxed);
-        const float c = cutoff.load(std::memory_order_relaxed);
+        float c = cutoff.load(std::memory_order_relaxed);
+        const float envAmt = juce::jlimit(-1.0f, 1.0f, filtEnvAmt.load(std::memory_order_relaxed));
+        if (std::abs(envAmt) > 0.001f) {
+            const float fa = juce::jlimit(0.0f, 1.0f, filtAttack.load(std::memory_order_relaxed));
+            const float fd = juce::jlimit(0.0f, 1.0f, filtDecay.load(std::memory_order_relaxed));
+            const float fs = juce::jlimit(0.0f, 1.0f, filtSustain.load(std::memory_order_relaxed));
+            const float fr = juce::jlimit(0.0f, 1.0f, filtRelease.load(std::memory_order_relaxed));
+            juce::ADSR::Parameters fp;
+            fp.attack  = 0.002f + fa * fa * 2.5f;
+            fp.decay   = 0.010f + fd * fd * 4.0f;
+            fp.sustain = fs;
+            fp.release = 0.010f + fr * fr * 4.0f;
+            filterAdsr.setParameters(fp);
+            float envVal = 0.0f;
+            const int n = juce::jmax(1, blockSamples);
+            for (int si = 0; si < n; ++si)
+                envVal = filterAdsr.getNextSample();
+            c = juce::jlimit(0.0f, 1.0f, c + envVal * envAmt * 0.55f);
+        }
         const float q = resonance.load(std::memory_order_relaxed);
         const float fine = juce::jlimit(-kMaxFineCents, kMaxFineCents,
                                         fineTune.load(std::memory_order_relaxed));
@@ -901,6 +939,8 @@ private:
     std::array<std::atomic<float>, kScopePoints> scopeRing{};
     int liveBank = -1;
     int livePreset = -1;
+    juce::ADSR filterAdsr;
+    int filterHeldNotes = 0;
     std::atomic<double> sr{kFallbackSampleRate};
     std::atomic<int> blockCapacity{SoundFontEngine::kDefaultMaxBlock};
 

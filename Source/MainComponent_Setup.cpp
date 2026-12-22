@@ -1677,7 +1677,6 @@ void MainComponent::refreshLocalizedUi() {
   toolRail.refreshTooltips();
   if (libraryPanel != nullptr) {
     libraryPanel->setContext(libraryPanel->getContext());
-    libraryPanel->applyTheme();
     libraryPanel->refreshAll();
   }
   if (setupNameLabel.getText().isEmpty() ||

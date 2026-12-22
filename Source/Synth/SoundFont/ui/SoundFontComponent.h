@@ -15,6 +15,7 @@
 #include "../../../BoutiqueLookAndFeel.h"
 #include "../../../MidiLearnBus.h"
 #include "SoundCartVisuals.h"
+#include "QuadraBrushedMetalData.h"
 #include "QuadraSoundPickerPopover.h"
 #include "../../../SoundLibrary/SoundLibraryPaths.h"
 #include "../../../SoundLibrary/SoundLibraryArtwork.h"
@@ -77,6 +78,41 @@ public:
       repaint();
     };
     addAndMakeVisible(collapseDecksBtn);
+
+    brushedMetalBg = juce::ImageFileFormat::loadFrom(
+        QuadraBrushedMetalData::kMetalJpg, QuadraBrushedMetalData::kMetalJpgSize);
+    quadraRtaSmoothed.fill(-80.0f);
+
+    // [AMP | FILTER] envelope mode toggle + bipolar ENV AMT machined dial
+    envAmpBtn.setButtonText(TR("AMP"));
+    envAmpBtn.setTooltip(TR("Edit Part Amp Envelope (Attack, Decay, Sustain, Release)"));
+    envAmpBtn.onClick = [this] { setEditingFilterEnv(false); };
+    addChildComponent(envAmpBtn);
+
+    envFiltBtn.setButtonText(TR("FILTER"));
+    envFiltBtn.setTooltip(TR("Edit Part Filter Envelope (modulates Cutoff when ENV AMT != 0%)"));
+    envFiltBtn.onClick = [this] { setEditingFilterEnv(true); };
+    addChildComponent(envFiltBtn);
+
+    filtEnvAmtDial.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
+    filtEnvAmtDial.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+    filtEnvAmtDial.setRange(-1.0, 1.0, 0.01);
+    filtEnvAmtDial.setDoubleClickReturnValue(true, 0.0);
+    filtEnvAmtDial.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(0xFF22D3EE));
+    filtEnvAmtDial.setLookAndFeel(&soundCartLnf);
+    filtEnvAmtDial.setTooltip(TR("Filter Envelope Amount (-100% to +100%; 0% = bypassed)"));
+    filtEnvAmtDial.onValueChange = [this] {
+      const float v = static_cast<float>(filtEnvAmtDial.getValue());
+      proc.layer(activePart).filtEnvAmt.store(v, std::memory_order_relaxed);
+      updateFiltEnvAmtLabel();
+    };
+    addChildComponent(filtEnvAmtDial);
+
+    filtEnvAmtLbl.setJustificationType(juce::Justification::centred);
+    filtEnvAmtLbl.setFont(BoutiqueLookAndFeel::condensedFont(9.5f, 0.05f));
+    filtEnvAmtLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+    addChildComponent(filtEnvAmtLbl);
+    updateFiltEnvAmtLabel();
 
     sidebarToggleBtn.setButtonText(TR_ID("button:2a548c9d", "<< LIB"));
     sidebarToggleBtn.setTooltip(TR_ID("tooltip:26bb44e0", "Show or collapse the Left Patch & Sound Library drawer"));
@@ -247,11 +283,11 @@ public:
       m.levelLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
       addAndMakeVisible(m.levelLbl);
 
-      m.panSlider.setSliderStyle(juce::Slider::LinearHorizontal);
+      m.panSlider.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
       m.panSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
       m.panSlider.setRange(-1.0, 1.0, 0.01);
       m.panSlider.setDoubleClickReturnValue(true, 0.0);
-      m.panSlider.getProperties().set("centeredFill", true);
+      m.panSlider.setColour(juce::Slider::rotarySliderFillColourId, col.brighter(0.15f));
       m.panSlider.setColour(juce::Slider::trackColourId, col.brighter(0.15f));
       m.panSlider.setLookAndFeel(&soundCartLnf);
       m.panSlider.addMouseListener(this, false);
@@ -796,6 +832,7 @@ public:
     leslieMixSlider.setLookAndFeel(nullptr);
     masterSlider.removeMouseListener(this);
     masterSlider.setLookAndFeel(nullptr);
+    filtEnvAmtDial.setLookAndFeel(nullptr);
     for (auto &ctrl : controls) {
       ctrl.removeMouseListener(this);
       ctrl.setLookAndFeel(nullptr);
@@ -840,12 +877,26 @@ public:
     auto bounds = getLocalBounds().toFloat();
     const auto dark = ThemeManager::getInstance().active().dark;
 
-    juce::ColourGradient sheen(
-        ThemeManager::get(Theme::Role::panelAlt).withAlpha(0.98f), bounds.getX(),
-        bounds.getY(), ThemeManager::get(Theme::Role::panel).withAlpha(0.98f),
-        bounds.getX(), bounds.getBottom(), false);
-    g.setFillType(sheen);
-    g.fillRoundedRectangle(bounds, 10.0f);
+    if (dark && brushedMetalBg.isValid()) {
+      g.saveState();
+      juce::Path clip;
+      clip.addRoundedRectangle(bounds, 10.0f);
+      g.reduceClipRegion(clip);
+      g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+      g.drawImage(brushedMetalBg, bounds, juce::RectanglePlacement::fillDestination);
+      juce::ColourGradient vignette(juce::Colour(0x2E06080C), bounds.getX(), bounds.getY(),
+                                    juce::Colour(0x7206080C), bounds.getX(), bounds.getBottom(), false);
+      g.setGradientFill(vignette);
+      g.fillRect(bounds);
+      g.restoreState();
+    } else {
+      juce::ColourGradient sheen(
+          ThemeManager::get(Theme::Role::panelAlt).withAlpha(0.98f), bounds.getX(),
+          bounds.getY(), ThemeManager::get(Theme::Role::panel).withAlpha(0.98f),
+          bounds.getX(), bounds.getBottom(), false);
+      g.setFillType(sheen);
+      g.fillRoundedRectangle(bounds, 10.0f);
+    }
 
     g.setColour(juce::Colour(0xFFFF7700).withAlpha(dark ? 0.85f : 0.9f));
     g.fillRoundedRectangle(bounds.removeFromTop(3.5f), 2.0f);
@@ -1016,10 +1067,11 @@ public:
 
       if (!parts[(size_t)p].adsrBounds.isEmpty()) {
         const int base = p * 8;
+        const juce::Colour envAccent = editingFilterEnv ? juce::Colour(0xFF22D3EE) : accent;
         Fanfare::paintAdsrCurve(g, parts[(size_t)p].adsrBounds.toFloat(),
                                 controlValue(base + 0), controlValue(base + 1),
                                 controlValue(base + 2), controlValue(base + 3),
-                                partEnabled ? accent : accent.withAlpha(0.35f));
+                                partEnabled ? envAccent : envAccent.withAlpha(0.35f));
       }
     }
 
@@ -1039,11 +1091,74 @@ public:
     }
 
     if (!eqCurveBounds.isEmpty()) {
-      Fanfare::paintEqResponseCurve(g, eqCurveBounds.toFloat(),
+      auto eqr = eqCurveBounds.toFloat();
+      // Live FFT RTA spectrum + subtle freq grid behind the draggable 3-Band EQ curve
+      g.setColour(juce::Colour(0xFF070A0F));
+      g.fillRoundedRectangle(eqr, 4.0f);
+      {
+        const float srHz = (float)proc.getSampleRateHz();
+        const float minF = 30.0f, maxF = 18000.0f;
+        const float logRange = std::log10(maxF / minF);
+        auto freqToX = [&](float hz) {
+          const float norm = juce::jlimit(0.0f, 1.0f, std::log10(juce::jmax(minF, hz) / minF) / logRange);
+          return eqr.getX() + norm * eqr.getWidth();
+        };
+        g.setColour(juce::Colour(0xFF16202E));
+        for (float f : {100.0f, 1000.0f, 10000.0f}) {
+          const float gx = freqToX(f);
+          g.drawVerticalLine((int)gx, eqr.getY() + 2.0f, eqr.getBottom() - 2.0f);
+        }
+        juce::Path rtaFill, rtaLine;
+        const int numBins = Fanfare::SoundFontProcessor::kRtaFftSize / 2;
+        bool started = false;
+        for (int b = 1; b < numBins; ++b) {
+          const float hz = (float)b * srHz / (float)Fanfare::SoundFontProcessor::kRtaFftSize;
+          if (hz < minF || hz > maxF)
+            continue;
+          const float px = freqToX(hz);
+          const float db = quadraRtaSmoothed[(size_t)b];
+          const float normY = juce::jlimit(0.0f, 1.0f, (db + 72.0f) / 72.0f);
+          const float py = eqr.getBottom() - 2.0f - normY * (eqr.getHeight() - 8.0f);
+          if (!started) {
+            rtaFill.startNewSubPath(px, eqr.getBottom() - 1.0f);
+            rtaFill.lineTo(px, py);
+            rtaLine.startNewSubPath(px, py);
+            started = true;
+          } else {
+            rtaFill.lineTo(px, py);
+            rtaLine.lineTo(px, py);
+          }
+        }
+        if (started) {
+          rtaFill.lineTo(eqr.getRight() - 1.0f, eqr.getBottom() - 1.0f);
+          rtaFill.closeSubPath();
+          juce::ColourGradient rtaGrad(juce::Colour(0x5238BDF8), eqr.getX(), eqr.getY(),
+                                       juce::Colour(0x0638BDF8), eqr.getX(), eqr.getBottom(), false);
+          g.setGradientFill(rtaGrad);
+          g.fillPath(rtaFill);
+          g.setColour(juce::Colour(0x9938BDF8));
+          g.strokePath(rtaLine, juce::PathStrokeType(1.1f));
+        }
+        g.setColour(juce::Colour(0x8864748B));
+        g.setFont(BoutiqueLookAndFeel::monoFont(8.5f));
+        g.drawText("100", (int)freqToX(100.0f) - 10, (int)eqr.getBottom() - 12, 24, 11, juce::Justification::centred);
+        g.drawText("1k",  (int)freqToX(1000.0f) - 10, (int)eqr.getBottom() - 12, 20, 11, juce::Justification::centred);
+        g.drawText("10k", (int)freqToX(10000.0f) - 12, (int)eqr.getBottom() - 12, 24, 11, juce::Justification::centred);
+      }
+      Fanfare::paintEqResponseCurve(g, eqr,
                                     controlValue(kEqControlStart + 0), controlValue(kEqControlStart + 1),
                                     controlValue(kEqControlStart + 2), controlValue(kEqControlStart + 3),
                                     controlValue(kEqControlStart + 4), controlValue(kEqControlStart + 5),
                                     partAccent(activePart));
+      // Compact RTA POST badge in top-right of EQ display
+      auto pill = eqr.withHeight(14.0f).withWidth(48.0f).withPosition(eqr.getRight() - 52.0f, eqr.getY() + 3.0f);
+      g.setColour(juce::Colour(0xCC090D13));
+      g.fillRoundedRectangle(pill, 3.0f);
+      g.setColour(juce::Colour(0xFF243247));
+      g.drawRoundedRectangle(pill, 3.0f, 0.8f);
+      g.setColour(juce::Colour(0xFF38BDF8));
+      g.setFont(BoutiqueLookAndFeel::monoFont(7.8f, true));
+      g.drawText("RTA POST", pill, juce::Justification::centred, false);
     }
   }
 
@@ -1098,6 +1213,10 @@ public:
 
     if (!editMode) {
       // --- PERFORMANCE MODE: Brushed Gunmetal Hardware Rack + Embedded Library ---
+      envAmpBtn.setVisible(false);
+      envFiltBtn.setVisible(false);
+      filtEnvAmtDial.setVisible(false);
+      filtEnvAmtLbl.setVisible(false);
       const int rackH = decksCollapsed
                             ? 44
                             : juce::jlimit(212, 286, (bounds.getHeight() * 42) / 100);
@@ -1360,8 +1479,8 @@ public:
       }
     }
 
-    // Always-visible 4-Part Mixer Strip (A | B | C | D: Power + stacked Level / Pan for full slider throw)
-    auto mixRow = bounds.removeFromTop(46);
+    // Always-visible 4-Part Mixer Strip (A | B | C | D: Top = Power + Patch, Bottom = wide Vol Fader + Pan Mini-Dial)
+    auto mixRow = bounds.removeFromTop(58);
     const int cardGap = 6;
     const int cardW = (mixRow.getWidth() - cardGap * 3) / 4;
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
@@ -1369,19 +1488,21 @@ public:
       if (p < 3)
         mixRow.removeFromLeft(cardGap);
       mixer[p].cardBounds = card;
-      auto inner = card.reduced(5, 3);
-      mixer[p].powerBtn.setBounds(inner.removeFromLeft(38));
-      inner.removeFromLeft(4);
-      mixer[p].meterBounds = inner.removeFromLeft(7).reduced(0, 2);
-      inner.removeFromLeft(5);
-      const int rowH = (inner.getHeight() - 2) / 2;
-      auto lvlArea = inner.removeFromTop(rowH);
-      inner.removeFromTop(2);
-      auto panArea = inner;
-      mixer[p].levelLbl.setBounds(lvlArea.removeFromLeft(48));
-      mixer[p].levelSlider.setBounds(lvlArea);
-      mixer[p].panLbl.setBounds(panArea.removeFromLeft(48));
-      mixer[p].panSlider.setBounds(panArea);
+      auto inner = card.reduced(6, 4);
+      auto topR = inner.removeFromTop(20);
+      mixer[p].powerBtn.setBounds(topR.removeFromLeft(46));
+      topR.removeFromLeft(5);
+      mixer[p].meterBounds = topR.removeFromLeft(5).reduced(0, 2);
+      topR.removeFromLeft(5);
+      mixer[p].levelLbl.setBounds(topR);
+
+      inner.removeFromTop(3);
+      auto panBlock = inner.removeFromRight(62);
+      mixer[p].panLbl.setBounds(panBlock.removeFromRight(28));
+      const int panSize = juce::jmin(28, panBlock.getHeight());
+      mixer[p].panSlider.setBounds(panBlock.withSizeKeepingCentre(panSize, panSize));
+      inner.removeFromRight(6);
+      mixer[p].levelSlider.setBounds(inner.reduced(0, 3));
     }
 
     bounds.removeFromTop(5);
@@ -1455,30 +1576,50 @@ public:
       ui.statusLbl.setBounds(botRow);
       inner.removeFromBottom(8);
 
-      // Main Studio Stage: [Big ADSR Display] | [4 ADSR Vertical Sliders] | [4 Machined Tone/Tune Dials (2x2)]
-      const int adsrW = juce::jlimit(160, 260, (inner.getWidth() * 28) / 100);
+      // Main Studio Stage: [Big ADSR + AMP/FILTER pill] | [4 ADSR Vertical Sliders] | [3 Filter + 2 Tune Machined Dials]
+      const int adsrW = juce::jlimit(170, 270, (inner.getWidth() * 29) / 100);
       auto adsrCol = inner.removeFromLeft(adsrW);
-      const int adsrH = juce::jlimit(74, 150, adsrCol.getHeight() - 8);
+      auto envTabRow = adsrCol.removeFromTop(20);
+      envAmpBtn.setVisible(true);
+      envFiltBtn.setVisible(true);
+      envAmpBtn.setBounds(envTabRow.removeFromLeft(48));
+      envTabRow.removeFromLeft(3);
+      envFiltBtn.setBounds(envTabRow.removeFromLeft(58));
+      adsrCol.removeFromTop(4);
+      const int adsrH = juce::jlimit(64, 134, adsrCol.getHeight() - 4);
       ui.adsrBounds = adsrCol.withSizeKeepingCentre(adsrCol.getWidth(), adsrH);
-      inner.removeFromLeft(16);
+      inner.removeFromLeft(14);
 
-      const int dialColW = juce::jlimit(160, 260, (inner.getWidth() * 44) / 100);
+      const int dialColW = juce::jlimit(200, 300, (inner.getWidth() * 46) / 100);
       auto dialArea = inner.removeFromRight(dialColW);
-      inner.removeFromRight(16);
+      inner.removeFromRight(14);
 
       // ADSR (0..3) as crisp vertical sliders right beside the ADSR curve
-      for (int k = 0; k < 4; ++k)
+      const juce::Colour envCol = editingFilterEnv ? juce::Colour(0xFF22D3EE) : partAccent(p);
+      for (int k = 0; k < 4; ++k) {
         controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::LinearVertical);
+        controls[(size_t)(p * 8 + k)].setColour(juce::Slider::trackColourId, envCol);
+      }
       layoutControlsInArea(inner, p * 8, 4, true);
 
-      // Filter & Tuning (4..7: CUTOFF, RESO, COARSE, FINE) as 4 classy machined rotary dials in a 2x2 grid
+      // Top row (3 machined dials): CUTOFF | RESO | ENV AMT
+      // Bottom row (2 machined dials): COARSE | FINE
       for (int k = 4; k < 8; ++k)
         controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
       const int dialRowH = (dialArea.getHeight() - 6) / 2;
       auto dialRow1 = dialArea.removeFromTop(dialRowH);
       dialArea.removeFromTop(6);
       auto dialRow2 = dialArea;
-      layoutControlsInArea(dialRow1, p * 8 + 4, 2, false);
+
+      const int cellW3 = dialRow1.getWidth() / 3;
+      layoutControlsInArea(dialRow1.removeFromLeft(cellW3 * 2), p * 8 + 4, 2, false);
+      auto envAmtCell = dialRow1;
+      filtEnvAmtDial.setVisible(true);
+      filtEnvAmtLbl.setVisible(true);
+      filtEnvAmtLbl.setBounds(envAmtCell.removeFromBottom(15));
+      const int eSize = juce::jlimit(30, 54, juce::jmin(envAmtCell.getWidth() - 6, envAmtCell.getHeight() - 4));
+      filtEnvAmtDial.setBounds(envAmtCell.withSizeKeepingCentre(eSize, eSize));
+
       layoutControlsInArea(dialRow2, p * 8 + 6, 2, false);
     }
 
@@ -1611,9 +1752,41 @@ private:
       controls[(size_t)i].setValue(controlValue(i), juce::dontSendNotification);
       updateControlLabel(i);
     }
+    syncEnvTabUi();
     if (editMode)
       resized();
     repaint();
+  }
+
+  void setEditingFilterEnv(bool filt) {
+    editingFilterEnv = filt;
+    syncEnvTabUi();
+    resized();
+    repaint();
+  }
+
+  void syncEnvTabUi() {
+    const auto acc = partAccent(activePart);
+    envAmpBtn.setColour(juce::TextButton::buttonColourId,
+                        !editingFilterEnv ? acc.darker(0.15f) : ThemeManager::get(Theme::Role::panel));
+    envFiltBtn.setColour(juce::TextButton::buttonColourId,
+                         editingFilterEnv ? juce::Colour(0xFF0E7490) : ThemeManager::get(Theme::Role::panel));
+    const int base = activePart * 8;
+    for (int k = 0; k < 4; ++k) {
+      controls[(size_t)(base + k)].setValue(controlValue(base + k), juce::dontSendNotification);
+      updateControlLabel(base + k);
+    }
+    filtEnvAmtDial.setValue(proc.layer(activePart).filtEnvAmt.load(std::memory_order_relaxed),
+                            juce::dontSendNotification);
+    updateFiltEnvAmtLabel();
+  }
+
+  void updateFiltEnvAmtLabel() {
+    const int pct = juce::roundToInt(proc.layer(activePart).filtEnvAmt.load(std::memory_order_relaxed) * 100.0f);
+    juce::String txt = TR("ENV AMT").toUpperCase();
+    if (pct != 0)
+      txt += " " + juce::String(pct > 0 ? "+" : "") + juce::String(pct) + "%";
+    filtEnvAmtLbl.setText(txt, juce::dontSendNotification);
   }
 
   void setEditMode(bool enable, int focusPart = -1) {
@@ -2522,6 +2695,26 @@ private:
         if ((sm > 0.0f || prevSm > 0.0f) && !mixer[p].meterBounds.isEmpty())
           repaint(mixer[p].meterBounds);
       }
+      if (!eqCurveBounds.isEmpty()) {
+        std::fill(quadraRtaBuf.begin(), quadraRtaBuf.end(), 0.0f);
+        proc.copyRtaSamples(quadraRtaBuf.data());
+        quadraRtaWindow.multiplyWithWindowingTable(quadraRtaBuf.data(),
+                                                   Fanfare::SoundFontProcessor::kRtaFftSize);
+        quadraRtaFft.performFrequencyOnlyForwardTransform(quadraRtaBuf.data());
+        const float norm = 2.0f / (float)Fanfare::SoundFontProcessor::kRtaFftSize;
+        const int numBins = Fanfare::SoundFontProcessor::kRtaFftSize / 2;
+        bool anyLive = false;
+        for (int b = 0; b < numBins; ++b) {
+          const float mag = quadraRtaBuf[(size_t)b] * norm;
+          const float db = juce::Decibels::gainToDecibels(mag, -80.0f);
+          float &sm = quadraRtaSmoothed[(size_t)b];
+          sm = (db > sm) ? (sm * 0.35f + db * 0.65f) : (sm * 0.84f + db * 0.16f);
+          if (sm > -70.0f)
+            anyLive = true;
+        }
+        if (anyLive || voices > 0)
+          repaint(eqCurveBounds);
+      }
     }
 
     if (!editMode && !rackChassisBounds.isEmpty()) {
@@ -2550,6 +2743,17 @@ private:
     if (i >= 0 && i < kFxControlStart) {
       const int p = i / 8;
       const int k = i % 8;
+      if (editingFilterEnv && k < 4) {
+        auto &layer = proc.layer(p);
+        switch (k) {
+        case 0: layer.filtAttack.store(v, std::memory_order_relaxed); break;
+        case 1: layer.filtDecay.store(v, std::memory_order_relaxed); break;
+        case 2: layer.filtSustain.store(v, std::memory_order_relaxed); break;
+        case 3: layer.filtRelease.store(v, std::memory_order_relaxed); break;
+        default: break;
+        }
+        return;
+      }
       if (p == 0) {
         switch (k) {
         case 0: proc.attack.store(v, std::memory_order_relaxed); break;
@@ -2600,6 +2804,16 @@ private:
     if (i >= 0 && i < kFxControlStart) {
       const int p = i / 8;
       const int k = i % 8;
+      if (editingFilterEnv && k < 4) {
+        const auto &layer = proc.layer(p);
+        switch (k) {
+        case 0: return layer.filtAttack.load();
+        case 1: return layer.filtDecay.load();
+        case 2: return layer.filtSustain.load();
+        case 3: return layer.filtRelease.load();
+        default: return 0.35f;
+        }
+      }
       if (p == 0) {
         switch (k) {
         case 0: return proc.attack.load();
@@ -3781,7 +3995,18 @@ private:
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelVel{0.0f, 0.0f, 0.0f, 0.0f};
   bool perfNeedsSettleRepaint = true;
   juce::TextButton editModeBtn, collapseDecksBtn, sidebarToggleBtn, popOutBtn;
+  juce::TextButton envAmpBtn, envFiltBtn;
+  juce::Slider filtEnvAmtDial;
+  juce::Label filtEnvAmtLbl;
+  juce::Image brushedMetalBg;
   bool decksCollapsed = false;
+  bool editingFilterEnv = false;
+  juce::dsp::FFT quadraRtaFft{Fanfare::SoundFontProcessor::kRtaFftOrder};
+  juce::dsp::WindowingFunction<float> quadraRtaWindow{
+      (size_t)Fanfare::SoundFontProcessor::kRtaFftSize,
+      juce::dsp::WindowingFunction<float>::hann};
+  std::array<float, Fanfare::SoundFontProcessor::kRtaFftSize * 2> quadraRtaBuf{};
+  std::array<float, Fanfare::SoundFontProcessor::kRtaFftSize / 2> quadraRtaSmoothed{};
   bool librarySidebarOpen = true;
   bool libraryDrawerOpen = false;
   bool isNarrowEditLayout = false;
