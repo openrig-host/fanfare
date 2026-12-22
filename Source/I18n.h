@@ -110,8 +110,18 @@ public:
         const auto norm = code.trim().toLowerCase();
         const auto target = isSupportedCode(norm) ? norm : juce::String("en");
 
+        // Snapshot previous translations -> English source so live UI refreshes
+        // can recover true English keys even when the app started in a non-English locale.
+        prevTranslatedToEn.clear();
+        for (const auto& kv : byEn) {
+            const auto trLow = kv.second.trim().toLowerCase().toStdString();
+            if (!trLow.empty() && prevTranslatedToEn.find(trLow) == prevTranslatedToEn.end())
+                prevTranslatedToEn[trLow] = juce::String::fromUTF8(kv.first.c_str());
+        }
+
         byId.clear();
         byEn.clear();
+        byEnLower.clear();
         activeLang = target;
         cjkActive = false;
 
@@ -174,6 +184,14 @@ public:
         }
         applyJuceLocalisedStrings();
         return !byId.empty() || !byEn.empty();
+    }
+
+    juce::String resolveToEnglish(const juce::String& text) const {
+        const auto low = text.trim().toLowerCase().toStdString();
+        auto it = prevTranslatedToEn.find(low);
+        if (it != prevTranslatedToEn.end())
+            return it->second;
+        return text;
     }
 
     juce::String getLanguage() const { return activeLang; }
@@ -320,6 +338,7 @@ private:
     std::unordered_map<std::string, juce::String> byId;
     std::unordered_map<std::string, juce::String> byEn;
     std::unordered_map<std::string, juce::String> byEnLower;
+    std::unordered_map<std::string, juce::String> prevTranslatedToEn;
 };
 
 inline juce::String TR(const char* enUtf8) {

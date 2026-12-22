@@ -67,6 +67,17 @@ public:
     editModeBtn.onClick = [this] { setEditMode(!editMode); };
     addAndMakeVisible(editModeBtn);
 
+    collapseDecksBtn.setButtonText("^");
+    collapseDecksBtn.setTooltip(TR("Collapse or expand the 4 tape decks to give the Sound Library more vertical space"));
+    collapseDecksBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF252D38));
+    collapseDecksBtn.onClick = [this] {
+      decksCollapsed = !decksCollapsed;
+      collapseDecksBtn.setButtonText(decksCollapsed ? "v" : "^");
+      resized();
+      repaint();
+    };
+    addAndMakeVisible(collapseDecksBtn);
+
     sidebarToggleBtn.setButtonText(TR_ID("button:2a548c9d", "<< LIB"));
     sidebarToggleBtn.setTooltip(TR_ID("tooltip:26bb44e0", "Show or collapse the Left Patch & Sound Library drawer"));
     sidebarToggleBtn.setColour(juce::TextButton::buttonColourId, juce::Colour(0xFF252D38));
@@ -1087,7 +1098,9 @@ public:
 
     if (!editMode) {
       // --- PERFORMANCE MODE: Brushed Gunmetal Hardware Rack + Embedded Library ---
-      const int rackH = juce::jlimit(212, 286, (bounds.getHeight() * 42) / 100);
+      const int rackH = decksCollapsed
+                            ? 44
+                            : juce::jlimit(212, 286, (bounds.getHeight() * 42) / 100);
       rackChassisBounds = bounds.removeFromTop(rackH);
       auto rackInner = rackChassisBounds.reduced(26, 6);
 
@@ -1124,59 +1137,99 @@ public:
       initSoundBtn.setBounds(header.removeFromRight(compactHeader ? 70 : 78).reduced(0, 3));
       header.removeFromRight(4);
       editModeBtn.setBounds(header.removeFromRight(60).reduced(0, 3));
+      header.removeFromRight(4);
+      collapseDecksBtn.setVisible(true);
+      collapseDecksBtn.setBounds(header.removeFromRight(26).reduced(0, 3));
 
-      rackInner.removeFromTop(6);
+      if (decksCollapsed) {
+        for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+          auto &pb = perfBays[(size_t)p];
+          pb.bayBounds = {};
+          pb.vuBounds = {};
+          pb.scopeBounds = {};
+          pb.presetBarBounds = {};
+          pb.powerBtn.setVisible(false);
+          pb.editBtn.setVisible(false);
+          for (int k = 0; k < 4; ++k) {
+            pb.knobs[(size_t)k].setVisible(false);
+            pb.labels[(size_t)k].setVisible(false);
+          }
+        }
+      } else {
+        rackInner.removeFromTop(6);
 
-      // 4 Side-by-Side Hardware Bays (PART A | PART B | PART C | PART D)
-      const int bayGap = 8;
-      const int bayW = (rackInner.getWidth() - bayGap * 3) / 4;
-      for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
-        auto bay = (p == 3) ? rackInner : rackInner.removeFromLeft(bayW);
-        if (p < 3)
-          rackInner.removeFromLeft(bayGap);
-        auto &pb = perfBays[(size_t)p];
-        pb.bayBounds = bay;
+        // 4 Side-by-Side Hardware Bays (PART A | PART B | PART C | PART D)
+        const int bayGap = 8;
+        const int bayW = (rackInner.getWidth() - bayGap * 3) / 4;
+        for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
+          auto bay = (p == 3) ? rackInner : rackInner.removeFromLeft(bayW);
+          if (p < 3)
+            rackInner.removeFromLeft(bayGap);
+          auto &pb = perfBays[(size_t)p];
+          pb.bayBounds = bay;
+          pb.powerBtn.setVisible(true);
+          pb.editBtn.setVisible(true);
+          for (int k = 0; k < 4; ++k) {
+            pb.knobs[(size_t)k].setVisible(true);
+            pb.labels[(size_t)k].setVisible(true);
+          }
 
-        auto inner = bay.reduced(7, 4);
-        auto topBar = inner.removeFromTop(18);
-        pb.editBtn.setBounds(topBar.removeFromRight(42).reduced(0, 1));
-        topBar.removeFromRight(4);
-        pb.powerBtn.setBounds(topBar.removeFromRight(44).reduced(0, 1));
+          auto inner = bay.reduced(7, 4);
+          auto topBar = inner.removeFromTop(18);
+          pb.editBtn.setBounds(topBar.removeFromRight(42).reduced(0, 1));
+          topBar.removeFromRight(4);
+          pb.powerBtn.setBounds(topBar.removeFromRight(44).reduced(0, 1));
 
-        inner.removeFromTop(rackH < 250 ? 2 : 4);
-        auto lcdRow = inner.removeFromTop(rackH < 250 ? 40 : 54);
-        const int vuW = juce::jmin(92, (lcdRow.getWidth() * 38) / 100);
-        pb.vuBounds = lcdRow.removeFromRight(vuW);
-        lcdRow.removeFromRight(5);
-        pb.scopeBounds = lcdRow;
+          inner.removeFromTop(rackH < 250 ? 2 : 4);
+          auto lcdRow = inner.removeFromTop(rackH < 250 ? 40 : 54);
+          const int vuW = juce::jmin(92, (lcdRow.getWidth() * 38) / 100);
+          pb.vuBounds = lcdRow.removeFromRight(vuW);
+          lcdRow.removeFromRight(5);
+          pb.scopeBounds = lcdRow;
 
-        inner.removeFromTop(rackH < 250 ? 2 : 4);
-        pb.presetBarBounds = inner.removeFromTop(rackH < 250 ? 19 : 21);
+          inner.removeFromTop(rackH < 250 ? 2 : 4);
+          pb.presetBarBounds = inner.removeFromTop(rackH < 250 ? 19 : 21);
 
-        inner.removeFromTop(rackH < 250 ? 3 : 5);
-        const int ctrlW = inner.getWidth() / 4;
-        for (int k = 0; k < 4; ++k) {
-          auto cell = (k == 3) ? inner : inner.removeFromLeft(ctrlW);
-          pb.labels[(size_t)k].setBounds(cell.removeFromBottom(14));
-          if (k == 3) {
-            pb.knobs[(size_t)k].setBounds(
-                cell.withSizeKeepingCentre(24, juce::jmax(38, cell.getHeight() - 2)));
-          } else {
-            const int ks = juce::jmin(60, juce::jmin(cell.getWidth() - 4, cell.getHeight() - 2));
-            pb.knobs[(size_t)k].setBounds(cell.withSizeKeepingCentre(ks, ks));
+          inner.removeFromTop(rackH < 250 ? 3 : 5);
+          const int ctrlW = inner.getWidth() / 4;
+          for (int k = 0; k < 4; ++k) {
+            auto cell = (k == 3) ? inner : inner.removeFromLeft(ctrlW);
+            pb.labels[(size_t)k].setBounds(cell.removeFromBottom(14));
+            if (k == 3) {
+              pb.knobs[(size_t)k].setBounds(
+                  cell.withSizeKeepingCentre(24, juce::jmax(38, cell.getHeight() - 2)));
+            } else {
+              const int ks = juce::jmin(60, juce::jmin(cell.getWidth() - 4, cell.getHeight() - 2));
+              pb.knobs[(size_t)k].setBounds(cell.withSizeKeepingCentre(ks, ks));
+            }
           }
         }
       }
 
-      bounds.removeFromTop(6);
-      auto libBar = bounds.removeFromTop(24);
-      banksBtn.setBounds(libBar.removeFromLeft(154));
-      libBar.removeFromLeft(6);
-      libraryBtn.setBounds(libBar.removeFromLeft(96));
-      libPathBtn.setBounds(libBar.removeFromRight(220));
+      // When embedded library is active, skip the redundant middle Download/LIB bar
+      // (Download Sounds is already a tab and LIB path is already in the footer).
+      if (embeddedLibrary != nullptr) {
+        banksBtn.setVisible(false);
+        libraryBtn.setVisible(false);
+        libPathBtn.setVisible(false);
+        bounds.removeFromTop(6);
+      } else {
+        banksBtn.setVisible(true);
+        libraryBtn.setVisible(true);
+        libPathBtn.setVisible(true);
+        bounds.removeFromTop(6);
+        auto libBar = bounds.removeFromTop(24);
+        banksBtn.setBounds(libBar.removeFromLeft(154));
+        libBar.removeFromLeft(6);
+        libraryBtn.setBounds(libBar.removeFromLeft(96));
+        libPathBtn.setBounds(libBar.removeFromRight(220));
+        bounds.removeFromTop(4);
+      }
 
-      bounds.removeFromTop(4);
-      if (bounds.getHeight() >= 110 && bounds.getWidth() >= 980) {
+      const bool showNowPlaying =
+          bounds.getHeight() >= 110 && bounds.getWidth() >= 980 &&
+          (embeddedLibrary == nullptr || embeddedLibrary->isShowingLocalLibrary());
+      if (showNowPlaying) {
         const int npW = juce::jlimit(250, 310, (bounds.getWidth() * 24) / 100);
         nowPlayingBounds = bounds.removeFromLeft(npW);
         bounds.removeFromLeft(8);
@@ -1186,6 +1239,10 @@ public:
       if (embeddedLibrary != nullptr) {
         embeddedLibrary->setVisible(bounds.getHeight() >= 110);
         embeddedLibrary->setBounds(bounds);
+        embeddedLibrary->onViewTabChanged = [this] {
+          resized();
+          repaint();
+        };
       }
       drawerBackdrop.setVisible(false);
       collapsedLibRailBounds = {};
@@ -1200,6 +1257,7 @@ public:
     }
 
     // --- EDIT MODE: Full Sound Editor ---
+    collapseDecksBtn.setVisible(false);
     rackChassisBounds = {};
     masterLedBounds = {};
     masterScopeBounds = {};
@@ -3682,7 +3740,8 @@ private:
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelAngles{0.0f, 0.8f, 1.6f, 2.4f};
   std::array<float, Fanfare::SoundFontProcessor::kNumParts> reelVel{0.0f, 0.0f, 0.0f, 0.0f};
   bool perfNeedsSettleRepaint = true;
-  juce::TextButton editModeBtn, sidebarToggleBtn, popOutBtn;
+  juce::TextButton editModeBtn, collapseDecksBtn, sidebarToggleBtn, popOutBtn;
+  bool decksCollapsed = false;
   bool librarySidebarOpen = true;
   bool libraryDrawerOpen = false;
   bool isNarrowEditLayout = false;

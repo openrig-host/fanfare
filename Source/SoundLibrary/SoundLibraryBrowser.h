@@ -61,6 +61,8 @@ public:
     // Re-reads local store and updates visible instruments.
     void refreshLibrary();
     void setBrowseCloud(bool cloud);
+    bool isShowingLocalLibrary() const { return !embeddedCloudView && !showingQueueView; }
+    std::function<void()> onViewTabChanged;
     void promptImport(juce::Rectangle<int> anchorScreenBounds);
 
     // Marks which instrument the engine is currently playing from the library.

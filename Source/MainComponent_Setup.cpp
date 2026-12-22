@@ -1590,27 +1590,53 @@ namespace {
 void refreshComponentTreeI18n(juce::Component& comp) {
   static const juce::Identifier kOrigTextProp("_i18nOrigText");
   static const juce::Identifier kOrigTipProp("_i18nOrigTip");
-  if (auto* btn = dynamic_cast<juce::TextButton*>(&comp)) {
-    if (!btn->getProperties().contains(kOrigTextProp))
-      btn->getProperties().set(kOrigTextProp, btn->getButtonText());
-    const auto orig = btn->getProperties()[kOrigTextProp].toString();
-    if (orig.isNotEmpty())
-      btn->setButtonText(TR(orig));
+  static const juce::Identifier kOrigEmptyProp("_i18nOrigEmpty");
+  auto& i18n = Fanfare::I18n::getInstance();
+
+  if (auto* btn = dynamic_cast<juce::Button*>(&comp)) {
+    const auto cur = btn->getButtonText();
+    if (cur.isNotEmpty()) {
+      if (!btn->getProperties().contains(kOrigTextProp))
+        btn->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+      const auto orig = btn->getProperties()[kOrigTextProp].toString();
+      if (orig.isNotEmpty())
+        btn->setButtonText(TR(orig));
+    }
   } else if (auto* lbl = dynamic_cast<juce::Label*>(&comp)) {
     if (!lbl->isEditable()) {
-      if (!lbl->getProperties().contains(kOrigTextProp))
-        lbl->getProperties().set(kOrigTextProp, lbl->getText());
-      const auto orig = lbl->getProperties()[kOrigTextProp].toString();
+      const auto cur = lbl->getText();
+      if (cur.isNotEmpty()) {
+        if (!lbl->getProperties().contains(kOrigTextProp))
+          lbl->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+        const auto orig = lbl->getProperties()[kOrigTextProp].toString();
+        if (orig.isNotEmpty())
+          lbl->setText(TR(orig), juce::dontSendNotification);
+      }
+    }
+  } else if (auto* grp = dynamic_cast<juce::GroupComponent*>(&comp)) {
+    const auto cur = grp->getText();
+    if (cur.isNotEmpty()) {
+      if (!grp->getProperties().contains(kOrigTextProp))
+        grp->getProperties().set(kOrigTextProp, i18n.resolveToEnglish(cur));
+      const auto orig = grp->getProperties()[kOrigTextProp].toString();
       if (orig.isNotEmpty())
-        lbl->setText(TR(orig), juce::dontSendNotification);
+        grp->setText(TR(orig));
+    }
+  } else if (auto* ed = dynamic_cast<juce::TextEditor*>(&comp)) {
+    const auto cur = ed->getTextToShowWhenEmpty();
+    if (cur.isNotEmpty()) {
+      if (!ed->getProperties().contains(kOrigEmptyProp))
+        ed->getProperties().set(kOrigEmptyProp, i18n.resolveToEnglish(cur));
+      const auto orig = ed->getProperties()[kOrigEmptyProp].toString();
+      if (orig.isNotEmpty())
+        ed->setTextToShowWhenEmpty(TR(orig), ThemeManager::get(Theme::Role::textFaint));
     }
   }
+
   if (auto* ttc = dynamic_cast<juce::SettableTooltipClient*>(&comp)) {
-    if (!comp.getProperties().contains(kOrigTipProp)) {
-      const auto cur = ttc->getTooltip();
-      if (cur.isNotEmpty())
-        comp.getProperties().set(kOrigTipProp, cur);
-    }
+    const auto cur = ttc->getTooltip();
+    if (cur.isNotEmpty() && !comp.getProperties().contains(kOrigTipProp))
+      comp.getProperties().set(kOrigTipProp, i18n.resolveToEnglish(cur));
     if (comp.getProperties().contains(kOrigTipProp)) {
       const auto origTip = comp.getProperties()[kOrigTipProp].toString();
       if (origTip.isNotEmpty())
@@ -1643,10 +1669,24 @@ void MainComponent::showFirstRunLanguagePicker() {
 
 void MainComponent::refreshLocalizedUi() {
   refreshComponentTreeI18n(*this);
+  for (int i = 0; i < juce::TopLevelWindow::getNumTopLevelWindows(); ++i) {
+    if (auto* w = juce::TopLevelWindow::getTopLevelWindow(i))
+      if (w != getTopLevelComponent())
+        refreshComponentTreeI18n(*w);
+  }
+  toolRail.refreshTooltips();
+  if (libraryPanel != nullptr) {
+    libraryPanel->setContext(libraryPanel->getContext());
+    libraryPanel->applyTheme();
+    libraryPanel->refreshAll();
+  }
   if (setupNameLabel.getText().isEmpty() ||
       setupNameLabel.getProperties().contains("_i18nOrigText")) {
-    // Keep top-bar placeholder synchronized if no song is loaded
     setupNameLabel.setText(TR("No song loaded"), juce::dontSendNotification);
+  }
+  for (auto* r : rackSlotComponents) {
+    if (r != nullptr)
+      r->repaint();
   }
   menuItemsChanged();
   langSwitchBtn.repaint();

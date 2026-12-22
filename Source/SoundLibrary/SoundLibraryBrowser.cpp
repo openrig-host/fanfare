@@ -1183,6 +1183,8 @@ void SoundLibraryBrowser::setEmbeddedView(bool cloud, bool queue) {
     else
         rebuildVisibleList();
     repaint();
+    if (onViewTabChanged)
+        onViewTabChanged();
 }
 
 bool SoundLibraryBrowser::isUserPatchId(const juce::String& id) const {
