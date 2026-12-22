@@ -134,12 +134,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Keyboards oder Interfaces tauschen, ohne einen Song anzufassen.",
       "eyebrow3": "MIDI-Effekte",
-      "h2_3": "Skalen-Harmonie, Akkord-Trigger und Ripchord .rpc-Import."
+      "h2_3": "Skalen-Harmonie, Akkord-Trigger und Ripchord .rpc-Import.",
+      "bullets1": [
+        "<strong>Fanfare Sounds Browser:</strong> Höre kuratierte Pianos, EPs, B3-Orgeln, Brass, Pads, Leads und eigene Presets aller 5 internen Engines an einem Ort vor – mit Leerslot-Schutz für deine VST-Strips.",
+        "<strong>Knackfreies Quadra-Crossfading:</strong> Neue SF2/SFZ-Bänke laden im Hintergrund, während gehaltene Akkorde weiterklingen, und blenden in 160 ms sauber über.",
+        "<strong>Poloshirt FM PLAY &amp; EDIT:</strong> Schnelles Bühnen-Browsing mit 8 Live-Makros, visuellen Operator-Strips, ziehbaren Hüllkurven und klickbarem Algorithmus-Diagramm.",
+        "<strong>Gig Notepad &amp; Tablet PDF Mirror:</strong> Song-bezogene PDF-Charts mit Dark-Stage-Nachtmodus, MIDI-Pedal-Umblättern, A-B-Übungsloop, 75%/85%/100% Key-Lock und automatischer Wi-Fi-Spiegelung aufs Tablet."
+      ],
+      "bullets2": [
+        "<strong>Bis zu 31 MIDI-Geräte gleichzeitig:</strong> Binde Strips an logische Rollen wie <code>@Main Keys</code>, <code>@Upper Keys</code> oder <code>@Control Surface</code> statt an rohe USB-Ports.",
+        "<strong>Ein-Tipp-Learn &amp; Live-Monitor:</strong> Taste am geliehenen Backline-Keyboard beim Soundcheck antippen – alle Splits, Layer und Songs folgen sofort.",
+        "<strong>Konditionierung pro Gerät:</strong> Globale Transposition (ohne Hänger), MIDI-Kanal-Remap, Velocity-Kurven oder invertierte Sustain-Pedale an einer Stelle lösen.",
+        "<strong>Audio-Interface-Schnappschuss:</strong> Speichere ASIO/CoreAudio-Treiber und FOH/IEM-Ausgangspaare pro Setup für den schnellen Wechsel zwischen Studio und Rack."
+      ],
+      "bullets3": [
+        "<strong>4-Oktaven-Akkord-Mapper:</strong> Nimm Voicings direkt vom Keyboard auf, fülle Dreiklänge/Septakkorde per Klick oder importiere Ripchord-<code>.rpc</code>-Presets.",
+        "<strong>Skalen-Harmonie &amp; Bühnen-Presets:</strong> Automatische diatonische Terzen, Quinten, Sexten und Oktaven in jeder Tonart mit hängerfreiem Voice-Tracking.",
+        "<strong>MIDI-Toolkit pro Strip:</strong> Tempo-synchroner Arpeggiator, Oktaver, Transpose (-48 bis +48 HT), interaktive 2D-Velocity-Kurve sowie Sustain/Mod/Pitch-Filter."
+      ]
     },
     "plugins": {
       "eyebrow": "Eigene Plug-ins",
       "h2": "Hoste die Plug-ins, die du schon besitzt – sicher.",
-      "lead": "Out-of-Process-Scanning mit Absturz-Quarantäne schützt deine Show vor fehlerhaften Plug-ins."
+      "lead": "Out-of-Process-Scanning mit Absturz-Quarantäne schützt deine Show vor fehlerhaften Plug-ins.",
+      "bullets": [
+        "<strong>4 gestapelte Layer pro Strip</strong> mit eigenen Tastaturbereichen, Pegel-Trim und Bypass.",
+        "<strong>78 integrierte Controller-CC-Vorlagen</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer u. v. m.).",
+        "<strong>Windows-zu-macOS-Remapping</strong> ordnet VST3-Plug-in-Namen beim Wechsel zwischen Rechnern automatisch zu."
+      ]
     },
     "gallery": {
       "eyebrow": "Galerie",
@@ -361,12 +383,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Cambia de teclado o interfaz sin tocar una sola canción.",
       "eyebrow3": "Efectos MIDI",
-      "h2_3": "Armonía de escala, disparo de acordes e importación Ripchord .rpc."
+      "h2_3": "Armonía de escala, disparo de acordes e importación Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Navegador Fanfare Sounds:</strong> Escucha pianos, EPs, órganos B3, metales, pads, leads y tus presets de los 5 motores internos en un solo lugar, con protección para no sobrescribir canales VST.",
+        "<strong>Crossfade sin clics en Quadra:</strong> Los bancos SF2/SFZ se precargan en segundo plano mientras los acordes siguen sonando y cruzan suavemente en 160 ms.",
+        "<strong>Rediseño PLAY y EDIT de Poloshirt FM:</strong> Navegación rápida con 8 macros en vivo, tiras visuales de operadores, envolventes arrastrables y diagrama de algoritmos clicable.",
+        "<strong>Gig Notepad y espejo PDF en tablet:</strong> Partituras PDF por canción con modo noche, paso de página por pedal MIDI, bucle A-B, reducción 75%/85%/100% y espejo Wi-Fi automático."
+      ],
+      "bullets2": [
+        "<strong>Hasta 31 dispositivos MIDI a la vez:</strong> Vincula canales a roles lógicos como <code>@Main Keys</code>, <code>@Upper Keys</code> o <code>@Control Surface</code> en lugar de puertos USB fijos.",
+        "<strong>Learn de un toque y monitor en vivo:</strong> Pulsa una tecla en un teclado alquilado en la prueba de sonido y todos tus splits, capas y canciones lo siguen al instante.",
+        "<strong>Acondicionamiento por dispositivo:</strong> Ajusta transposición global sin notas colgadas, remapeo de canal MIDI, curvas de velocidad o pedales de sustain invertidos.",
+        "<strong>Captura de interfaz de audio:</strong> Guarda tu driver ASIO/CoreAudio y pares de salida FOH/IEM por configuración para cambiar entre estudio y rack."
+      ],
+      "bullets3": [
+        "<strong>Mapeador visual de acordes de 4 octavas:</strong> Graba voicings desde tu teclado, rellena tríadas y séptimas o importa presets <code>.rpc</code> de Ripchord.",
+        "<strong>Scale Harmony y presets de escenario:</strong> Terceras, quintas, sextas y octavas diatónicas automáticas en cualquier tonalidad sin notas colgadas.",
+        "<strong>Kit MIDI por canal:</strong> Arpegiador sincronizado, octavador, transposición (-48 a +48 st), curva de velocidad 2D y filtros de Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Tus plugins",
       "h2": "Carga los plugins que ya tienes, de forma segura.",
-      "lead": "El escaneo fuera de proceso con cuarentena protege tu show de plugins inestables."
+      "lead": "El escaneo fuera de proceso con cuarentena protege tu show de plugins inestables.",
+      "bullets": [
+        "<strong>4 capas apiladas por canal</strong> con rangos de notas, ajuste de nivel y bypass independientes.",
+        "<strong>78 plantillas CC integradas</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 y SMC-Mixer, y más).",
+        "<strong>Remapeo Windows-a-macOS</strong> que empareja automáticamente los nombres VST3 al mover tu rig entre equipos."
+      ]
     },
     "gallery": {
       "eyebrow": "Galería",
@@ -588,12 +632,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Changez de clavier ou d'interface sans modifier un seul morceau.",
       "eyebrow3": "Effets MIDI",
-      "h2_3": "Harmonie de gamme, accords et import Ripchord .rpc."
+      "h2_3": "Harmonie de gamme, accords et import Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Navigateur Fanfare Sounds :</strong> Auditionnez pianos, EP, orgues B3, cuivres, nappes, leads et vos presets sur les 5 moteurs intégrés sans jamais écraser vos tranches VST.",
+        "<strong>Crossfade Quadra sans clic :</strong> Les nouvelles banques SF2/SFZ se préchargent en arrière-plan pendant que vos accords résonnent, puis fondent sur 160 ms.",
+        "<strong>Refonte PLAY &amp; EDIT de Poloshirt FM :</strong> Navigation scène avec 8 macros live, tranches d'opérateurs visuelles, enveloppes glissables et diagramme d'algorithme cliquable.",
+        "<strong>Gig Notepad &amp; miroir PDF tablette :</strong> Partitions PDF par morceau en mode nuit, tourne de page par pédale MIDI, boucle A-B, ralenti 75%/85%/100% et miroir Wi-Fi automatique."
+      ],
+      "bullets2": [
+        "<strong>Jusqu'à 31 appareils MIDI simultanés :</strong> Liez vos tranches à des rôles logiques (<code>@Main Keys</code>, <code>@Upper Keys</code>, <code>@Control Surface</code>) plutôt qu'aux ports USB bruts.",
+        "<strong>Learn en un geste &amp; moniteur live :</strong> Touchez une note sur un clavier de location aux balances et tous vos splits et morceaux suivent aussitôt.",
+        "<strong>Conditionnement par appareil :</strong> Corrigez transposition globale sans notes bloquées, canal MIDI, courbe de vélocité ou pédale de sustain inversée au même endroit.",
+        "<strong>Capture d'interface audio :</strong> Mémorisez pilote ASIO/CoreAudio et sorties FOH/IEM par setup pour basculer entre studio et rack."
+      ],
+      "bullets3": [
+        "<strong>Mappeur d'accords visuel 4 octaves :</strong> Enregistrez vos voicings au clavier, générez triades et 7es ou importez des presets Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony &amp; presets de scène :</strong> Tierces, quintes, sixtes et octaves diatoniques automatiques dans chaque tonalité sans notes bloquées.",
+        "<strong>Boîte à outils MIDI par tranche :</strong> Arpégiateur synchronisé, octaveur, transposition (-48 à +48 st), courbe de vélocité 2D et filtres Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Vos plugins",
       "h2": "Utilisez vos plugins existants en toute sécurité.",
-      "lead": "Le scan hors processus avec mise en quarantaine protège votre concert."
+      "lead": "Le scan hors processus avec mise en quarantaine protège votre concert.",
+      "bullets": [
+        "<strong>4 couches empilées par tranche</strong> avec tessitures, trim et bypass indépendants.",
+        "<strong>78 modèles CC intégrés</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, etc.).",
+        "<strong>Remappage Windows vers macOS</strong> associant automatiquement vos plug-ins VST3 entre machines."
+      ]
     },
     "gallery": {
       "eyebrow": "Galerie",
@@ -815,12 +881,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Cambia tastiera o interfaccia senza toccare un solo brano.",
       "eyebrow3": "Effetti MIDI",
-      "h2_3": "Armonia di scala, accordi e importazione Ripchord .rpc."
+      "h2_3": "Armonia di scala, accordi e importazione Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Browser Fanfare Sounds:</strong> Ascolta pianoforti, EP, organi B3, fiati, pad, lead e i tuoi preset di tutti e 5 i motori interni in sicurezza senza sovrascrivere gli strip VST.",
+        "<strong>Crossfade Quadra senza clic:</strong> I nuovi banchi SF2/SFZ si precaricano in background mentre gli accordi risuonano e sfumano in 160 ms.",
+        "<strong>Restyling PLAY &amp; EDIT di Poloshirt FM:</strong> Navigazione rapida con 8 macro live, strip visive degli operatori, inviluppi trascinabili e diagramma degli algoritmi cliccabile.",
+        "<strong>Gig Notepad &amp; Mirror PDF su tablet:</strong> Spartiti PDF per brano con modalità notte, cambio pagina a pedale MIDI, loop A-B, rallentatore 75%/85%/100% e mirroring Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>Fino a 31 dispositivi MIDI insieme:</strong> Collega gli strip a ruoli logici come <code>@Main Keys</code>, <code>@Upper Keys</code> o <code>@Control Surface</code> invece di porte USB fisse.",
+        "<strong>Learn in un tocco e monitor live:</strong> Premi un tasto su una tastiera a noleggio al soundcheck e ogni split, layer e brano si adatta subito.",
+        "<strong>Condizionamento per dispositivo:</strong> Correggi trasposizione globale senza note bloccate, rimappatura canale MIDI, curve di dinamica o pedali sustain invertiti.",
+        "<strong>Acquisizione interfaccia audio:</strong> Salva driver ASIO/CoreAudio e coppie FOH/IEM per passare in un clic dallo studio al rack."
+      ],
+      "bullets3": [
+        "<strong>Mapper accordi visivo a 4 ottave:</strong> Registra voicing dalla tastiera, riempi triadi e settime o importa preset Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony e preset da palco:</strong> Terze, quinte, seste e ottave diatoniche automatiche in qualsiasi tonalità senza note appese.",
+        "<strong>Toolkit MIDI per strip:</strong> Arpeggiatore sincronizzato, octaver, trasposizione (-48/+48 st), curva di dinamica 2D e filtri Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "I tuoi plugin",
       "h2": "Ospita i plugin che già possiedi in sicurezza.",
-      "lead": "Scansione esterna con quarantena anti-crash per proteggere lo show."
+      "lead": "Scansione esterna con quarantena anti-crash per proteggere lo show.",
+      "bullets": [
+        "<strong>4 layer impilati per strip</strong> con estensioni, trim e bypass indipendenti.",
+        "<strong>78 template CC integrati</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer e altri).",
+        "<strong>Rimappatura Windows-macOS</strong> che abbina automaticamente i nomi VST3 spostando i brani tra computer."
+      ]
     },
     "gallery": {
       "eyebrow": "Galleria",
@@ -1042,12 +1130,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Troque de teclado ou interface sem mexer em nenhuma música.",
       "eyebrow3": "Efeitos MIDI",
-      "h2_3": "Harmonia de escala, acordes e importação Ripchord .rpc."
+      "h2_3": "Harmonia de escala, acordes e importação Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Navegador Fanfare Sounds:</strong> Experimente pianos, EPs, órgãos B3, metais, pads, leads e seus presets dos 5 motores internos em um só lugar, sem sobrescrever canais VST.",
+        "<strong>Crossfade sem cliques no Quadra:</strong> Novos bancos SF2/SFZ carregam em segundo plano enquanto os acordes continuam soando, com transição suave de 160 ms.",
+        "<strong>Redesign PLAY &amp; EDIT do Poloshirt FM:</strong> Navegação rápida com 8 macros ao vivo, faixas visuais de operadores, envelopes arrastáveis e diagrama clicável.",
+        "<strong>Gig Notepad e espelho PDF no tablet:</strong> Cifras PDF por música com modo noturno, troca de página por pedal MIDI, loop A-B, redução 75%/85%/100% e espelhamento Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>Até 31 dispositivos MIDI ao mesmo tempo:</strong> Associe canais a funções lógicas como <code>@Main Keys</code>, <code>@Upper Keys</code> ou <code>@Control Surface</code>.",
+        "<strong>Learn em um toque e monitor ao vivo:</strong> Toque uma tecla no teclado alugado na passagem de som e todos os splits e músicas acompanham na hora.",
+        "<strong>Condicionamento por dispositivo:</strong> Corrija transposição global sem notas presas, canal MIDI, curvas de velocidade ou pedais de sustain invertidos.",
+        "<strong>Captura de interface de áudio:</strong> Salve driver ASIO/CoreAudio e pares FOH/IEM por setup para alternar entre estúdio e rack."
+      ],
+      "bullets3": [
+        "<strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.",
+        "<strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Seus plugins",
       "h2": "Hospede os plugins que você já tem com segurança.",
-      "lead": "Escaneamento isolado com quarentena anti-crash protege seu show."
+      "lead": "Escaneamento isolado com quarentena anti-crash protege seu show.",
+      "bullets": [
+        "<strong>4 camadas empilhadas por canal</strong> com faixas de notas, trim e bypass independentes.",
+        "<strong>78 templates CC integrados</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 e SMC-Mixer, e mais).",
+        "<strong>Remapeamento Windows-macOS</strong> que combina nomes VST3 automaticamente ao mover shows entre máquinas."
+      ]
     },
     "gallery": {
       "eyebrow": "Galeria",
@@ -1269,12 +1379,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Wissel keyboards of interfaces zonder één nummer aan te passen.",
       "eyebrow3": "MIDI-effecten",
-      "h2_3": "Toonladderharmonie, akkoordtrigger en Ripchord .rpc-import."
+      "h2_3": "Toonladderharmonie, akkoordtrigger en Ripchord .rpc-import.",
+      "bullets1": [
+        "<strong>Fanfare Sounds-browser:</strong> Beluister gecureerde piano's, EP's, B3-orgels, blazers, pads, leads en eigen presets uit alle 5 engines zonder VST-strips te overschrijven.",
+        "<strong>Klikloze Quadra-crossfades:</strong> Nieuwe SF2/SFZ-banken laden op de achtergrond terwijl akkoorden doorklinken en faden vloeiend over in 160 ms.",
+        "<strong>Poloshirt FM PLAY &amp; EDIT-ontwerp:</strong> Snel bladeren met 8 live-macro's, visuele operatorstrips, versleepbare envelopes en klikbaar algoritmediagram.",
+        "<strong>Gig Notepad &amp; Tablet PDF Mirror:</strong> PDF-bladmuziek per song met nachtmodus, MIDI-pedaal omslaan, A-B oefenloop, 75%/85%/100% vertragen en automatische Wi-Fi-spiegeling."
+      ],
+      "bullets2": [
+        "<strong>Tot 31 MIDI-apparaten tegelijk:</strong> Koppel strips aan logische rollen zoals <code>@Main Keys</code>, <code>@Upper Keys</code> of <code>@Control Surface</code>.",
+        "<strong>Eén-tik Learn &amp; Live Monitor:</strong> Raak één toets op een huurkeyboard aan bij de soundcheck en alle splits en songs volgen direct.",
+        "<strong>Conditionering per apparaat:</strong> Los globale transpositie (zonder hangende noten), MIDI-kanaal, velocity-curves of omgekeerde sustainpedalen op één plek op.",
+        "<strong>Audio-interface snapshot:</strong> Bewaar ASIO/CoreAudio-driver en FOH/IEM-uitgangen per setup om snel te schakelen tussen studio en rack."
+      ],
+      "bullets3": [
+        "<strong>Visuele 4-octaafs akkoordmapper:</strong> Neem voicings op vanaf je klavier, vul drieklanken/septiemen of importeer Ripchord-<code>.rpc</code>-presets.",
+        "<strong>Scale Harmony &amp; podiumpresets:</strong> Automatische diatonische tertsen, kwinten, sexten en octaven in elke toonsoort zonder hangende noten.",
+        "<strong>MIDI-toolkit per strip:</strong> Tempo-gesynchroniseerde arpeggiator, octaver, transpose (-48/+48 st), 2D-velocitycurve en Sustain/Mod/Pitch-filters."
+      ]
     },
     "plugins": {
       "eyebrow": "Eigen plug-ins",
       "h2": "Host je bestaande plug-ins veilig.",
-      "lead": "Out-of-process scanning met crash-quarantaine beschermt je show."
+      "lead": "Out-of-process scanning met crash-quarantaine beschermt je show.",
+      "bullets": [
+        "<strong>4 gestapelde lagen per strip</strong> met eigen toetsenbereiken, trim en bypass.",
+        "<strong>78 ingebouwde CC-templates</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer en meer).",
+        "<strong>Windows-naar-macOS remapping</strong> koppelt VST3-pluginnamen automatisch tussen computers."
+      ]
     },
     "gallery": {
       "eyebrow": "Galerij",
@@ -1496,12 +1628,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Zmieniaj klawiatury i interfejsy bez edycji utworów.",
       "eyebrow3": "Efekty MIDI",
-      "h2_3": "Harmonia skali, akordy i import Ripchord .rpc."
+      "h2_3": "Harmonia skali, akordy i import Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Przeglądarka Fanfare Sounds:</strong> Przesłuchuj fortepiany, EP, organy B3, dęciaki, pady, leady i własne presety ze wszystkich 5 silników z ochroną pasków VST.",
+        "<strong>Beztrzaskowy crossfade Quadra:</strong> Banki SF2/SFZ ładują się w tle, gdy akordy nadal wybrzmiewają, i przechodzą płynnie w 160 ms.",
+        "<strong>Nowy Poloshirt FM PLAY i EDIT:</strong> Szybkie przeglądanie z 8 makrami na żywo, wizualnymi paskami operatorów, przeciąganymi obwiedniami i klikalnym diagramem.",
+        "<strong>Gig Notepad i lustro PDF na tablecie:</strong> Nuty PDF dla utworów z trybem nocnym, zmianą stron pedałem MIDI, pętlą A-B, zwolnieniem 75%/85%/100% i Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>Do 31 urządzeń MIDI jednocześnie:</strong> Przypisz paski do ról logicznych <code>@Main Keys</code>, <code>@Upper Keys</code> czy <code>@Control Surface</code>.",
+        "<strong>Learn jednym kliknięciem i monitor na żywo:</strong> Naciśnij klawisz na pożyczonym keyboardzie podczas próby, a wszystkie splity i utwory podążą natychmiast.",
+        "<strong>Kondycjonowanie per urządzenie:</strong> Globalna transpozycja bez zawieszonych nut, zmiana kanału MIDI, krzywe dynamiki i odwrócenie pedału sustain.",
+        "<strong>Zapis interfejsu audio:</strong> Zapamiętaj sterownik ASIO/CoreAudio i pary wyjść FOH/IEM, by jednym klikiem przełączać studio i rack."
+      ],
+      "bullets3": [
+        "<strong>Wizualny mapper akordów (4 oktawy):</strong> Nagrywaj układy prosto z klawiatury, wypełniaj trójdźwięki/septymy lub importuj presety Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony i presety sceniczne:</strong> Automatyczne diatoniczne tercje, kwinty, seksty i oktawy w każdej tonacji bez zawieszonych nut.",
+        "<strong>Narzędzia MIDI na pasek:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Twoje wtyczki",
       "h2": "Bezpiecznie uruchamiaj własne wtyczki.",
-      "lead": "Skanowanie w osobnym procesie z kwarantanną chroni Twój koncert."
+      "lead": "Skanowanie w osobnym procesie z kwarantanną chroni Twój koncert.",
+      "bullets": [
+        "<strong>4 warstwy na pasek</strong> z niezależnymi zakresami klawiszy, poziomem i bypassem.",
+        "<strong>78 wbudowanych szablonów CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 i SMC-Mixer i inne).",
+        "<strong>Mapowanie Windows-macOS</strong> automatycznie dopasowuje nazwy wtyczek VST3 między komputerami."
+      ]
     },
     "gallery": {
       "eyebrow": "Galeria",
@@ -1723,12 +1877,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Cserélj billentyűzetet vagy hangkártyát a dalok módosítása nélkül.",
       "eyebrow3": "MIDI-effektek",
-      "h2_3": "Skálaharmónia, akkordindítás és Ripchord .rpc import."
+      "h2_3": "Skálaharmónia, akkordindítás és Ripchord .rpc import.",
+      "bullets1": [
+        "<strong>Fanfare Sounds böngésző:</strong> Hallgasd meg mind az 5 belső hangszer zongoráit, EP-it, B3 orgonáit, fúvósait és saját presetjeit egy helyen, a VST sávok felülírása nélkül.",
+        "<strong>Kattanásmentes Quadra crossfade:</strong> Az új SF2/SFZ bankok a háttérben töltődnek, miközben a fogott akkordok tovább szólnak, majd 160 ms alatt úsznak át.",
+        "<strong>Poloshirt FM PLAY és EDIT megújulás:</strong> Gyors színpadi böngészés 8 élő makróval, vizuális operátor-sávokkal, húzható burkológörbékkel és kattintható algoritmus-ábrával.",
+        "<strong>Gig Notepad és tablet PDF tükrözés:</strong> Dalonkénti PDF kották éjszakai móddal, MIDI pedálos lapozással, A-B gyakorló hurokkal, 75%/85%/100% lassítással és Wi-Fi tükrözéssel."
+      ],
+      "bullets2": [
+        "<strong>Akár 31 MIDI eszköz egyszerre:</strong> Kösd a sávokat logikai szerepekhez (<code>@Main Keys</code>, <code>@Upper Keys</code>, <code>@Control Surface</code>) nyers USB portok helyett.",
+        "<strong>Egykattintásos Learn és élő monitor:</strong> Üss le egy billentyűt a bérelt hangszeren a beálláson, és minden split és dal azonnal követi.",
+        "<strong>Eszközönkénti kondicionálás:</strong> Globális transzponálás (beragadt hangok nélkül), MIDI csatorna átirányítás, dinamikagörbék vagy fordított sustain pedál egy helyen.",
+        "<strong>Hanginterfész mentése:</strong> Rögzítsd az ASIO/CoreAudio meghajtót és a FOH/IEM kimeneteket a stúdió és a színpadi rack közti váltáshoz."
+      ],
+      "bullets3": [
+        "<strong>4 oktávos vizuális akkord-mappoló:</strong> Rögzíts fogásokat a billentyűzetről, tölts ki hármasokat/szeptimeket vagy importálj Ripchord <code>.rpc</code> preseteket.",
+        "<strong>Scale Harmony és színpadi presetek:</strong> Automatikus diatonikus tercek, kvintek, szextek és oktávok bármely hangnemben, beragadásmentesen.",
+        "<strong>Sávonkénti MIDI eszköztár:</strong> Tempószinkron arpeggiator, oktáver, transzponáló (-48/+48 félhang), 2D velocity görbe és Sustain/Mod/Pitch szűrők."
+      ]
     },
     "plugins": {
       "eyebrow": "Saját bővítmények",
       "h2": "Futtasd a meglévő pluginjeidet biztonságosan.",
-      "lead": "Külön folyamatban végzett szkennelés és karantén védi a koncertet."
+      "lead": "Külön folyamatban végzett szkennelés és karantén védi a koncertet.",
+      "bullets": [
+        "<strong>4 egymásra rétegzett slot sávonként</strong> önálló billentyű-tartománnyal, szinttel és bypass-szal.",
+        "<strong>78 beépített kontroller CC sablon</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer és továbbiak).",
+        "<strong>Windows–macOS átkötés</strong> automatikusan párosítja a VST3 pluginek nevét gépek között."
+      ]
     },
     "gallery": {
       "eyebrow": "Galéria",
@@ -1950,12 +2126,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Tek bir şarkıya dokunmadan klavye veya ses kartı değiştirin.",
       "eyebrow3": "MIDI Efektleri",
-      "h2_3": "Gam armonisi, akor tetikleme ve Ripchord .rpc içe aktarma."
+      "h2_3": "Gam armonisi, akor tetikleme ve Ripchord .rpc içe aktarma.",
+      "bullets1": [
+        "<strong>Fanfare Sounds tarayıcısı:</strong> 5 dahili motorun piyano, EP, B3 org, üflemeli, pad, lead ve kendi önayarlarını VST kanallarını bozmadan tek yerden dinleyin.",
+        "<strong>Tıklamasız Quadra geçişi:</strong> Yeni SF2/SFZ bankaları akorlarınız çalarken arka planda yüklenir ve 160 ms’de pürüzsüz geçiş yapar.",
+        "<strong>Poloshirt FM PLAY &amp; EDIT yenilemesi:</strong> 8 canlı makro, görsel operatör şeritleri, sürüklenebilir zarflar ve tıklanabilir algoritma şeması.",
+        "<strong>Gig Notepad ve tablet PDF yansıtma:</strong> Gece modu, MIDI pedalla sayfa çevirme, A-B döngüsü, %75/%85/%100 yavaşlatma ve otomatik Wi-Fi yansıtma."
+      ],
+      "bullets2": [
+        "<strong>Aynı anda 31’e kadar MIDI cihazı:</strong> Kanalları ham USB portları yerine <code>@Main Keys</code>, <code>@Upper Keys</code> gibi mantıksal rollere bağlayın.",
+        "<strong>Tek dokunuşla Learn ve canlı izleme:</strong> Soundcheck’te kiralık klavyede bir tuşa basın; tüm split, katman ve şarkılar anında uyum sağlar.",
+        "<strong>Cihaz bazlı koşullandırma:</strong> Takılmasız global transpoze, MIDI kanal eşleme, velocity eğrileri veya ters sustain pedallarını tek yerden düzeltin.",
+        "<strong>Ses kartı yakalama:</strong> Stüdyo masası ile sahne rack’i arasında geçiş için ASIO/CoreAudio sürücüsü ve FOH/IEM çıkışlarını kaydedin."
+      ],
+      "bullets3": [
+        "<strong>4 oktavlık görsel akor eşleyici:</strong> Klavyeden akor kaydedin, üçlü/yedili doldurun veya Ripchord <code>.rpc</code> önayarlarını içe aktarın.",
+        "<strong>Scale Harmony ve sahne önayarları:</strong> Her tonda otomatik diyatonik üçlü, beşli, altılı ve oktavlar, takılmayan ses takibiyle.",
+        "<strong>Kanal bazlı MIDI araçları:</strong> Tempoya kilitli arpejatör, oktaver, transpoze (-48/+48 st), 2D velocity eğrisi ve Sustain/Mod/Pitch filtreleri."
+      ]
     },
     "plugins": {
       "eyebrow": "Eklentileriniz",
       "h2": "Sahip olduğunuz eklentileri güvenle çalıştırın.",
-      "lead": "İzole tarama ve çökme karantinası konserinizi korur."
+      "lead": "İzole tarama ve çökme karantinası konserinizi korur.",
+      "bullets": [
+        "<strong>Kanal başına 4 katman</strong>, bağımsız tuş aralığı, seviye ve bypass ile.",
+        "<strong>78 dahili CC kontrolör şablonu</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer ve daha fazlası).",
+        "<strong>Windows–macOS eşleme</strong>, bilgisayarlar arası geçişte VST3 adlarını otomatik eşleştirir."
+      ]
     },
     "gallery": {
       "eyebrow": "Galeri",
@@ -2177,12 +2375,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Αλλάξτε πλήκτρα ή κάρτα ήχου χωρίς να αγγίξετε κανένα τραγούδι.",
       "eyebrow3": "Εφέ MIDI",
-      "h2_3": "Αρμονία κλίμακας, συγχορδίες και εισαγωγή Ripchord .rpc."
+      "h2_3": "Αρμονία κλίμακας, συγχορδίες και εισαγωγή Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Περιηγητής Fanfare Sounds:</strong> Ακούστε πιάνα, EP, όργανα B3, πνευστά, pads, leads και δικά σας presets από τις 5 μηχανές χωρίς να αντικαθιστάτε VST κανάλια.",
+        "<strong>Αθόρυβο crossfade στο Quadra:</strong> Νέες τράπεζες SF2/SFZ φορτώνουν στο παρασκήνιο ενώ οι συγχορδίες ηχούν, με ομαλό πέρασμα 160 ms.",
+        "<strong>Ανασχεδιασμός PLAY &amp; EDIT του Poloshirt FM:</strong> 8 live macros, οπτικές λωρίδες τελεστών, συρόμενοι φάκελοι και διαδραστικό διάγραμμα αλγορίθμου.",
+        "<strong>Gig Notepad &amp; καθρεφτισμός PDF σε tablet:</strong> Παρτιτούρες PDF με νυχτερινή λειτουργία, αλλαγή σελίδας με πετάλι MIDI, βρόχο A-B και αργή αναπαραγωγή 75%/85%/100%."
+      ],
+      "bullets2": [
+        "<strong>Έως 31 συσκευές MIDI ταυτόχρονα:</strong> Συνδέστε κανάλια σε λογικούς ρόλους (<code>@Main Keys</code>, <code>@Upper Keys</code>, <code>@Control Surface</code>) αντί για θύρες USB.",
+        "<strong>Learn με ένα πάτημα &amp; Live Monitor:</strong> Πατήστε ένα πλήκτρο σε νοικιασμένο κλαβιέ στο soundcheck και όλα τα splits και τραγούδια ακολουθούν αμέσως.",
+        "<strong>Ρύθμιση ανά συσκευή:</strong> Διορθώστε transpose χωρίς κολλημένες νότες, κανάλι MIDI, καμπύλες velocity ή ανάποδο πετάλι sustain.",
+        "<strong>Αποθήκευση κάρτας ήχου:</strong> Κρατήστε ASIO/CoreAudio driver και εξόδους FOH/IEM ανά setup για αλλαγή μεταξύ στούντιο και rack."
+      ],
+      "bullets3": [
+        "<strong>Οπτικός χάρτης συγχορδιών 4 οκτάβων:</strong> Ηχογραφήστε voicings από το κλαβιέ ή εισάγετε presets Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony &amp; presets σκηνής:</strong> Αυτόματες διατονικές τρίτες, πέμπτες, έκτες και οκτάβες σε κάθε τονικότητα χωρίς κολλημένες νότες.",
+        "<strong>Εργαλεία MIDI ανά κανάλι:</strong> Arpeggiator, octaver, transpose (-48 έως +48 ημιτόνια), 2D καμπύλη velocity και φίλτρα Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Τα plugins σας",
       "h2": "Φιλοξενήστε τα plugins σας με ασφάλεια.",
-      "lead": "Απομονωμένη σάρωση με καραντίνα προστατεύει την εμφάνισή σας."
+      "lead": "Απομονωμένη σάρωση με καραντίνα προστατεύει την εμφάνισή σας.",
+      "bullets": [
+        "<strong>4 στοιβαγμένα layers ανά κανάλι</strong> με ανεξάρτητα splits, trim και bypass.",
+        "<strong>78 ενσωματωμένα πρότυπα CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer κ.ά.).",
+        "<strong>Αντιστοίχιση Windows σε macOS</strong> που ταιριάζει αυτόματα τα VST3 plugins μεταξύ υπολογιστών."
+      ]
     },
     "gallery": {
       "eyebrow": "Συλλογή",
@@ -2404,12 +2624,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Меняйте клавиши или карту без правки песен.",
       "eyebrow3": "MIDI-эффекты",
-      "h2_3": "Гармонизация, аккорды и импорт Ripchord .rpc."
+      "h2_3": "Гармонизация, аккорды и импорт Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Браузер Fanfare Sounds:</strong> Прослушивайте пианино, EP, органы B3, духовые, пэды, лиды и свои пресеты всех 5 движков в одном окне без перезаписи VST-каналов.",
+        "<strong>Бесшовный кроссфейд Quadra:</strong> Новые банки SF2/SFZ предзагружаются в фоне, пока аккорды звучат, и плавно сменяются за 160 мс.",
+        "<strong>Обновлённый Poloshirt FM PLAY &amp; EDIT:</strong> 8 живых макросов, наглядные полосы операторов, перетаскиваемые огибающие и кликабельная схема алгоритмов.",
+        "<strong>Gig Notepad и зеркало PDF на планшете:</strong> Ноты PDF с ночным режимом, перелистыванием педалью MIDI, петлёй A-B, замедлением 75%/85%/100% и автосинхронизацией по Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>До 31 MIDI-устройства сразу:</strong> Привязывайте каналы к логическим ролям <code>@Main Keys</code>, <code>@Upper Keys</code> или <code>@Control Surface</code> вместо USB-портов.",
+        "<strong>Learn в одно нажатие и живой монитор:</strong> Нажмите клавишу на арендованном синтезаторе на саундчеке — все сплиты, слои и песни подстроятся мгновенно.",
+        "<strong>Настройка на каждое устройство:</strong> Глобальное транспонирование без залипаний, переназначение MIDI-канала, кривые velocity и инверсия педали сустейна.",
+        "<strong>Снимок аудиоинтерфейса:</strong> Сохраняйте драйвер ASIO/CoreAudio и пары выходов FOH/IEM для переключения между студией и рэком."
+      ],
+      "bullets3": [
+        "<strong>Визуальный маппер аккордов (4 октавы):</strong> Записывайте аккорды прямо с клавиатуры, заполняйте трезвучия/септаккорды или импортируйте <code>.rpc</code> из Ripchord.",
+        "<strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности без зависших нот.",
+        "<strong>MIDI-набор на каждый канал:</strong> Арпеджиатор, октавер, транспонирование (-48…+48 пт), 2D-кривая velocity и фильтры Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Ваши плагины",
       "h2": "Запускайте привычные плагины безопасно.",
-      "lead": "Сканирование в отдельном процессе с карантином защищает концерт."
+      "lead": "Сканирование в отдельном процессе с карантином защищает концерт.",
+      "bullets": [
+        "<strong>4 слоя на канал</strong> с независимыми диапазонами клавиш, уровнем и байпасом.",
+        "<strong>78 встроенных шаблонов CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 и SMC-Mixer и др.).",
+        "<strong>Перенос Windows ↔ macOS</strong> автоматически сопоставляет имена VST3-плагинов между компьютерами."
+      ]
     },
     "gallery": {
       "eyebrow": "Галерея",
@@ -2631,12 +2873,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Змінюйте клавіші або карту без правки пісень.",
       "eyebrow3": "MIDI-ефекти",
-      "h2_3": "Гармонізація, акорди та імпорт Ripchord .rpc."
+      "h2_3": "Гармонізація, акорди та імпорт Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Браузер Fanfare Sounds:</strong> Прослуховуйте піаніно, EP, органи B3, духові, педи, ліди та власні пресети всіх 5 рушіїв в одному вікні без перезапису VST-каналів.",
+        "<strong>Безшовний кросфейд Quadra:</strong> Нові банки SF2/SFZ підвантажуються у фоні, поки акорди звучать, і плавно змінюються за 160 мс.",
+        "<strong>Оновлений Poloshirt FM PLAY &amp; EDIT:</strong> 8 живих макросів, візуальні смуги операторів, перетягувані огинаючі й клікабельна схема алгоритмів.",
+        "<strong>Gig Notepad і дзеркало PDF на планшеті:</strong> Ноти PDF із нічним режимом, гортанням педаллю MIDI, петлею A-B, уповільненням 75%/85%/100% і Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>До 31 MIDI-пристрою одночасно:</strong> Прив’язуйте канали до логічних ролей <code>@Main Keys</code>, <code>@Upper Keys</code> чи <code>@Control Surface</code> замість USB-портів.",
+        "<strong>Learn в один дотик і живий монітор:</strong> Натисніть клавішу на орендованому інструменті на саундчеку — усі спліти, шари й пісні підлаштуються миттєво.",
+        "<strong>Налаштування на пристрій:</strong> Глобальне транспонування без зависань, перепризначення MIDI-каналу, криві velocity та інверсія педалі сустейна.",
+        "<strong>Знімок аудіоінтерфейсу:</strong> Зберігайте драйвер ASIO/CoreAudio та пари виходів FOH/IEM для перемикання між студією й реком."
+      ],
+      "bullets3": [
+        "<strong>Візуальний мапер акордів (4 октави):</strong> Записуйте акорди з клавіатури, заповнюйте тризвуки/септакорди або імпортуйте <code>.rpc</code> із Ripchord.",
+        "<strong>Scale Harmony та сценічні пресети:</strong> Автоматичні діатонічні терції, квінти, сексти й октави в будь-якій тональності без завислих нот.",
+        "<strong>MIDI-інструменти на канал:</strong> Арпеджіатор, октавер, транспонування (-48…+48 пт), 2D-крива velocity та фільтри Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Ваші плагіни",
       "h2": "Безпечно запускайте власні плагіни.",
-      "lead": "Ізольоване сканування з карантином захищає концерт."
+      "lead": "Ізольоване сканування з карантином захищає концерт.",
+      "bullets": [
+        "<strong>4 шари на канал</strong> із незалежними діапазонами клавіш, рівнем і байпасом.",
+        "<strong>78 вбудованих шаблонів CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 і SMC-Mixer тощо).",
+        "<strong>Перенесення Windows ↔ macOS</strong> автоматично зіставляє назви VST3-плагінів між комп’ютерами."
+      ]
     },
     "gallery": {
       "eyebrow": "Галерея",
@@ -2858,12 +3122,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "曲を書き換えずに鍵盤やIFを差し替え。",
       "eyebrow3": "MIDIエフェクト",
-      "h2_3": "スケールハーモニー、コードトリガー、Ripchord .rpc読込。"
+      "h2_3": "スケールハーモニー、コードトリガー、Ripchord .rpc読込。",
+      "bullets1": [
+        "<strong>Fanfare Sounds ブラウザ:</strong> 5 つの内蔵音源からピアノ、EP、B3、ブラス、パッド、リード、自作プリセットを一括試聴。空スロット保護で VST ストリップを上書きしません。",
+        "<strong>クリック音なしの Quadra クロスフェード:</strong> 和音を伸ばしたまま裏で SF2/SFZ バンクを先読みし、160 ms で滑らかに切り替えます。",
+        "<strong>Poloshirt FM PLAY &amp; EDIT 刷新:</strong> 8 つのライブマクロ、視覚的なオペレーターストリップ、ドラッグ可能なエンベロープ、クリックできるアルゴリズム図を搭載。",
+        "<strong>Gig Notepad &amp; タブレット PDF ミラー:</strong> 曲ごとの PDF 譜面、暗転ナイトモード、MIDI ペダル譜めくり、A-B ループ、75%/85%/100% 再生、Wi-Fi 自動ミラーリング。"
+      ],
+      "bullets2": [
+        "<strong>最大 31 台の MIDI 機器を同時接続:</strong> 生の USB ポートではなく <code>@Main Keys</code> や <code>@Upper Keys</code> などの論理ロールに割り当てます。",
+        "<strong>ワンタップ Learn &amp; ライブモニター:</strong> サウンドチェックでレンタル鍵盤を 1 鍵叩くだけで、すべてのスプリットと曲が即座に追従。",
+        "<strong>機器ごとの入力調整:</strong> 音残りしないトランスポーズ、MIDI チャンネル変換、ベロシティカーブ、逆極性サステインペダルを一括補正。",
+        "<strong>オーディオ I/F スナップショット:</strong> ASIO/CoreAudio と FOH/IEM 出力ペアを保存し、スタジオと現場ラックをワンクリック切替。"
+      ],
+      "bullets3": [
+        "<strong>4 オクターブ視覚コードマッパー:</strong> 鍵盤からボイシングを直接録音、トライアド/セブンス自動生成、Ripchord <code>.rpc</code> インポートに対応。",
+        "<strong>Scale Harmony &amp; ステージプリセット:</strong> 任意のキーで 3 度・5 度・6 度・オクターブを自動付加。音残り防止ボイス追跡付き。",
+        "<strong>ストリップごとの MIDI ツール:</strong> テンポ同期アルペジエーター、オクターバー、移調 (-48〜+48)、2D ベロシティカーブ、CC フィルター。"
+      ]
     },
     "plugins": {
       "eyebrow": "お持ちのプラグイン",
       "h2": "愛用プラグインを安全にホスト。",
-      "lead": "別プロセススキャンと隔離機能で本番のクラッシュを防止。"
+      "lead": "別プロセススキャンと隔離機能で本番のクラッシュを防止。",
+      "bullets": [
+        "<strong>1 ストリップあたり 4 レイヤー</strong>を独立した音域スプリット・トリム・バイパスで積層。",
+        "<strong>78 種の内蔵 CC テンプレート</strong>（Yamaha CK/YC/Montage、Roland、Korg、Arturia、Nektar、Nord、M-VAVE SMK-25 / SMC-Mixer など）。",
+        "<strong>Windows ↔ macOS リマッピング</strong>で別マシン移行時も VST3 プラグイン名を自動照合。"
+      ]
     },
     "gallery": {
       "eyebrow": "ギャラリー",
@@ -3085,12 +3371,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "곡을 수정하지 않고 건반과 인터페이스를 교체하세요.",
       "eyebrow3": "MIDI 이펙트",
-      "h2_3": "스케일 하모니, 코드 트리거, Ripchord .rpc 가져오기."
+      "h2_3": "스케일 하모니, 코드 트리거, Ripchord .rpc 가져오기.",
+      "bullets1": [
+        "<strong>Fanfare Sounds 브라우저:</strong> 5개 내장 엔진의 피아노, EP, B3 오르간, 브라스, 패드, 리드와 사용자 프리셋을 한곳에서 탐색하며 빈 슬롯 보호로 VST 스트립을 덮어쓰지 않습니다.",
+        "<strong>클릭 없는 Quadra 크로스페이드:</strong> 코드를 누른 채로 새 SF2/SFZ 뱅크를 백그라운드에서 불러와 160 ms 동안 매끄럽게 전환합니다.",
+        "<strong>Poloshirt FM PLAY &amp; EDIT 리디자인:</strong> 8개 라이브 매크로, 시각적 오퍼레이터 스트립, 드래그 가능한 엔벨로프, 클릭형 알고리즘 다이어그램.",
+        "<strong>Gig Notepad &amp; 태블릿 PDF 미러링:</strong> 곡별 PDF 악보, 야간 모드, MIDI 페달 페이지 넘김, A-B 구간 반복, 75%/85%/100% 속도 조절, Wi-Fi 자동 미러링."
+      ],
+      "bullets2": [
+        "<strong>최대 31대 MIDI 장치 동시 지원:</strong> OS USB 포트 대신 <code>@Main Keys</code>, <code>@Upper Keys</code> 같은 논리적 역할에 스트립을 연결합니다.",
+        "<strong>원탭 Learn &amp; 라이브 모니터:</strong> 사운드체크에서 대여 건반의 키 하나만 누르면 모든 스플릿과 곡이 즉시 따라옵니다.",
+        "<strong>장치별 입력 보정:</strong> 음 끊김 없는 전역 이조, MIDI 채널 리맵, 벨로시티 커브, 반전 서스테인 페달을 한곳에서 해결.",
+        "<strong>오디오 인터페이스 캡처:</strong> ASIO/CoreAudio 드라이버와 FOH/IEM 출력을 저장해 스튜디오와 무대 랙을 즉시 전환."
+      ],
+      "bullets3": [
+        "<strong>4옥타브 비주얼 코드 매퍼:</strong> 건반에서 보이싱을 직접 녹음하거나 3화음/7화음을 채우고 Ripchord <code>.rpc</code> 프리셋을 불러옵니다.",
+        "<strong>Scale Harmony &amp; 무대 프리셋:</strong> 모든 조성에서 3도·5도·6도·옥타브 자동 화음과 음 걸림 방지 보이스 추적.",
+        "<strong>스트립별 MIDI 툴킷:</strong> 템포 동기 아르페지에이터, 옥타버, 이조(-48~+48), 2D 벨로시티 커브, Sustain/Mod/Pitch 필터."
+      ]
     },
     "plugins": {
       "eyebrow": "내 플러그인",
       "h2": "보유 중인 플러그인을 안전하게 사용하세요.",
-      "lead": "독립 프로세스 스캔과 충돌 격리가 공연을 보호합니다."
+      "lead": "독립 프로세스 스캔과 충돌 격리가 공연을 보호합니다.",
+      "bullets": [
+        "<strong>스트립당 4개 레이어</strong>에 독립 음역 스플릿, 트림, 바이패스 지원.",
+        "<strong>78개 내장 컨트롤러 CC 템플릿</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer 등).",
+        "<strong>Windows–macOS 자동 리매핑</strong>으로 기기를 옮겨도 VST3 플러그인 이름을 자동 매칭."
+      ]
     },
     "gallery": {
       "eyebrow": "갤러리",
@@ -3312,12 +3620,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "更换键盘或声卡，无需修改任何歌曲。",
       "eyebrow3": "MIDI 效果",
-      "h2_3": "音阶和声、和弦触发与 Ripchord .rpc 导入。"
+      "h2_3": "音阶和声、和弦触发与 Ripchord .rpc 导入。",
+      "bullets1": [
+        "<strong>Fanfare Sounds 统一浏览器：</strong> 在一个分类浏览器中试听全部 5 款内置引擎的精选钢琴、电钢、B3 管风琴、铜管、铺底、主音与个人音色，带空槽保护，绝不覆盖现有 VST 通道。",
+        "<strong>Quadra 无爆音平滑淡入淡出：</strong> 保持和弦持续发声的同时在后台预加载新 SF2/SFZ 音色库，并以 160 ms 无缝淡出切换。",
+        "<strong>Poloshirt FM 全新 PLAY 与 EDIT 界面：</strong> 配有 8 个现场宏控制、可视化算子条、可拖拽包络以及可点击的算法拓扑图。",
+        "<strong>Gig Notepad 与平板 PDF 镜像：</strong> 支持单曲 PDF 乐谱、暗场夜间模式、MIDI 踏板翻页、A-B 练习循环、75%/85%/100% 变速不变调，以及 Wi-Fi 自动同步至 iPad/平板。"
+      ],
+      "bullets2": [
+        "<strong>同时支持多达 31 台 MIDI 设备：</strong> 将通道绑定到 <code>@Main Keys</code>、<code>@Upper Keys</code>、<code>@Control Surface</code> 等逻辑角色，而非写死 USB 端口。",
+        "<strong>一键学习与实时监控：</strong> 试音时在租借键盘上敲一下琴键，所有分区、叠层与曲目即刻自动跟随。",
+        "<strong>单设备输入调理：</strong> 在同一界面解决全局移调（不断音）、MIDI 通道重映射、力度曲线或反向延音踏板。",
+        "<strong>声卡与路由快照：</strong> 按配置保存 ASIO/CoreAudio 驱动与 FOH/IEM 输出对，在工作室与现场机架间一键切换。"
+      ],
+      "bullets3": [
+        "<strong>四八度可视化和弦映射器：</strong> 直接从键盘录制多音和弦、一键填充三和弦/七和弦，或导入第三方 Ripchord <code>.rpc</code> 预设。",
+        "<strong>音阶和声与舞台预设：</strong> 任意调性自动生成自然音阶三度、五度、六度与八度，带防粘音复音追踪。",
+        "<strong>单通道 MIDI 工具箱：</strong> 速度同步琶音器、八度器、移调（-48 至 +48 半音）、2D 力度曲线以及延音/调制/弯音过滤器。"
+      ]
     },
     "plugins": {
       "eyebrow": "自有插件",
       "h2": "安全托管你已拥有的插件。",
-      "lead": "独立进程扫描与崩溃隔离保护你的演出。"
+      "lead": "独立进程扫描与崩溃隔离保护你的演出。",
+      "bullets": [
+        "<strong>每条通道支持 4 层叠加</strong>，各层拥有独立键盘分区、增益微调与旁通开关。",
+        "<strong>内置 78 套控制器 CC 模板</strong>（Yamaha CK/YC/Montage、Roland、Korg、Arturia、Nektar、Nord、M-VAVE SMK-25 与 SMC-Mixer 等）。",
+        "<strong>Windows 与 macOS 跨平台重映射</strong>，更换电脑时自动匹配 VST3 插件名称。"
+      ]
     },
     "gallery": {
       "eyebrow": "界面截图",
@@ -3539,12 +3869,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "बिना गाना बदले कीबोर्ड या ऑडियो इंटरफ़ेस बदलें।",
       "eyebrow3": "MIDI इफेक्ट्स",
-      "h2_3": "स्केल हार्मनी, कॉर्ड ट्रिगर और Ripchord .rpc इम्पोर्ट।"
+      "h2_3": "स्केल हार्मनी, कॉर्ड ट्रिगर और Ripchord .rpc इम्पोर्ट।",
+      "bullets1": [
+        "<strong>Fanfare Sounds ब्राउज़र:</strong> सभी 5 इनबिल्ट इंजन के पियानो, EP, B3 ऑर्गन, ब्रास, पैड, लीड और अपने प्रीसेट एक ही जगह सुनें, बिना किसी VST स्ट्रिप को बदले।",
+        "<strong>क्लिक-फ्री Quadra क्रॉसफेड:</strong> कॉर्ड्स बजते रहते हैं जबकि नए SF2/SFZ बैंक बैकग्राउंड में लोड होकर 160 ms में स्मूथ बदलते हैं।",
+        "<strong>Poloshirt FM PLAY और EDIT रीडिज़ाइन:</strong> 8 लाइव मैक्रो, विज़ुअल ऑपरेटर स्ट्रिप्स, ड्रैग होने वाले एनवेलप और क्लिकेबल एल्गोरिद्म डायग्राम।",
+        "<strong>Gig Notepad और टैबलेट PDF मिरर:</strong> हर गाने के PDF चार्ट, नाइट मोड, MIDI पेडल पेज टर्न, A-B लूप, 75%/85%/100% स्लो-डाउन और Wi-Fi मिररिंग।"
+      ],
+      "bullets2": [
+        "<strong>एक साथ 31 MIDI डिवाइस:</strong> कच्चे USB पोर्ट की बजाय <code>@Main Keys</code> या <code>@Upper Keys</code> जैसे लॉजिकल रोल्स से स्ट्रिप्स जोड़ें।",
+        "<strong>वन-टैप Learn और लाइव मॉनिटर:</strong> साउंडचेक में किराए के कीबोर्ड पर एक की दबाएँ और हर स्प्लिट व गाना तुरंत सेट हो जाएगा।",
+        "<strong>हर डिवाइस की कंडीशनिंग:</strong> ग्लोबल ट्रांसपोज़ (बिना नोट अटके), MIDI चैनल रीमैप, वेलोसिटी कर्व या उल्टे सस्टेन पेडल एक ही जगह ठीक करें।",
+        "<strong>ऑडियो इंटरफ़ेस कैप्चर:</strong> स्टूडियो और रैक रिग के बीच तुरंत स्विच करने के लिए ASIO/CoreAudio और FOH/IEM आउटपुट सेव करें।"
+      ],
+      "bullets3": [
+        "<strong>4-ऑक्टेव विज़ुअल कॉर्ड मैपर:</strong> कीबोर्ड से सीधे कॉर्ड रिकॉर्ड करें, ट्रायड/सेवंथ भरें या Ripchord <code>.rpc</code> प्रीसेट इम्पोर्ट करें।",
+        "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप 3rd, 5th, 6th और ऑक्टेव हार्मनी बिना नोट अटके।",
+        "<strong>हर स्ट्रिप के लिए MIDI टूलकिट:</strong> टेम्पो-लॉक्ड आर्पेजिएटर, ऑक्टेवर, ट्रांसपोज़ (-48 से +48), 2D वेलोसिटी कर्व और Sustain/Mod/Pitch फ़िल्टर।"
+      ]
     },
     "plugins": {
       "eyebrow": "आपके प्लगइन",
       "h2": "अपने प्लगइन सुरक्षित रूप से चलाएँ।",
-      "lead": "अलग प्रोसेस स्कैनिंग और क्रैश क्वारंटाइन आपके शो को बचाते हैं।"
+      "lead": "अलग प्रोसेस स्कैनिंग और क्रैश क्वारंटाइन आपके शो को बचाते हैं।",
+      "bullets": [
+        "<strong>हर स्ट्रिप में 4 लेयर</strong> अलग की-रेंज स्प्लिट, ट्रिम और बायपास के साथ।",
+        "<strong>78 इनबिल्ट कंट्रोलर CC टेम्पलेट</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 व SMC-Mixer आदि)।",
+        "<strong>Windows-से-macOS रीमैपिंग</strong> कंप्यूटर बदलने पर VST3 प्लगइन नाम अपने आप मिला देता है।"
+      ]
     },
     "gallery": {
       "eyebrow": "गैलरी",
@@ -3766,12 +4118,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "ਗਾਣਾ ਬਦਲੇ ਬਿਨਾਂ ਕੀਬੋਰਡ ਜਾਂ ਇੰਟਰਫੇਸ ਬਦਲੋ।",
       "eyebrow3": "MIDI ਇਫੈਕਟ",
-      "h2_3": "ਸਕੇਲ ਹਾਰਮਨੀ, ਕੋਰਡ ਟ੍ਰਿਗਰ ਤੇ Ripchord .rpc ਇੰਪੋਰਟ।"
+      "h2_3": "ਸਕੇਲ ਹਾਰਮਨੀ, ਕੋਰਡ ਟ੍ਰਿਗਰ ਤੇ Ripchord .rpc ਇੰਪੋਰਟ।",
+      "bullets1": [
+        "<strong>Fanfare Sounds ਬ੍ਰਾਊਜ਼ਰ:</strong> ਸਾਰੇ 5 ਬਿਲਟ-ਇਨ ਇੰਜਣਾਂ ਦੇ ਪਿਆਨੋ, EP, B3 ਔਰਗਨ, ਬ੍ਰਾਸ, ਪੈਡ, ਲੀਡ ਅਤੇ ਆਪਣੇ ਪ੍ਰੀਸੈੱਟ ਇੱਕੋ ਥਾਂ ਸੁਣੋ, VST ਸਟ੍ਰਿਪਸ ਨੂੰ ਛੇੜੇ ਬਿਨਾਂ।",
+        "<strong>ਕਲਿੱਕ-ਫ੍ਰੀ Quadra ਕਰਾਸਫੇਡ:</strong> ਕੋਰਡ ਵੱਜਦੇ ਰਹਿੰਦੇ ਹਨ ਜਦਕਿ ਨਵੇਂ SF2/SFZ ਬੈਂਕ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਲੋਡ ਹੋ ਕੇ 160 ms ਵਿੱਚ ਬਦਲ ਜਾਂਦੇ ਹਨ।",
+        "<strong>Poloshirt FM PLAY ਤੇ EDIT ਰੀਡਿਜ਼ਾਈਨ:</strong> 8 ਲਾਈਵ ਮੈਕਰੋ, ਵਿਜ਼ੂਅਲ ਔਪਰੇਟਰ ਸਟ੍ਰਿਪਸ, ਡ੍ਰੈਗ ਹੋਣ ਵਾਲੇ ਐਨਵੈਲਪ ਅਤੇ ਕਲਿੱਕੇਬਲ ਐਲਗੋਰਿਦਮ ਡਾਇਗ੍ਰਾਮ।",
+        "<strong>Gig Notepad ਤੇ ਟੈਬਲੇਟ PDF ਮਿਰਰ:</strong> ਹਰ ਗੀਤ ਲਈ PDF ਚਾਰਟ, ਨਾਈਟ ਮੋਡ, MIDI ਪੈਡਲ ਪੇਜ ਟਰਨ, A-B ਲੂਪ, 75%/85%/100% ਸਲੋ-ਡਾਊਨ ਅਤੇ Wi-Fi ਮਿਰਰਿੰਗ।"
+      ],
+      "bullets2": [
+        "<strong>ਇੱਕੋ ਵੇਲੇ 31 MIDI ਡਿਵਾਈਸ:</strong> ਕੱਚੇ USB ਪੋਰਟਾਂ ਦੀ ਬਜਾਏ <code>@Main Keys</code> ਜਾਂ <code>@Upper Keys</code> ਵਰਗੇ ਲਾਜੀਕਲ ਰੋਲ ਨਾਲ ਸਟ੍ਰਿਪਸ ਜੋੜੋ।",
+        "<strong>ਵਨ-ਟੈਪ Learn ਤੇ ਲਾਈਵ ਮਾਨੀਟਰ:</strong> ਸਾਊਂਡਚੈੱਕ ਵੇਲੇ ਕਿਰਾਏ ਦੇ ਕੀਬੋਰਡ ਉੱਤੇ ਇੱਕ ਕੀ ਦਬਾਓ ਅਤੇ ਸਾਰੇ ਸਪਲਿਟ ਤੇ ਗੀਤ ਤੁਰੰਤ ਸੈੱਟ ਹੋ ਜਾਣਗੇ।",
+        "<strong>ਹਰ ਡਿਵਾਈਸ ਦੀ ਕੰਡੀਸ਼ਨਿੰਗ:</strong> ਗਲੋਬਲ ਟ੍ਰਾਂਸਪੋਜ਼ (ਬਿਨਾਂ ਨੋਟ ਅਟਕੇ), MIDI ਚੈਨਲ ਰੀਮੈਪ, ਵੈਲੋਸਿਟੀ ਕਰਵ ਜਾਂ ਉਲਟੇ ਸਸਟੇਨ ਪੈਡਲ ਇੱਕੋ ਥਾਂ ਠੀਕ ਕਰੋ।",
+        "<strong>ਆਡੀਓ ਇੰਟਰਫੇਸ ਕੈਪਚਰ:</strong> ਸਟੂਡੀਓ ਤੇ ਰੈਕ ਰਿਗ ਵਿਚਕਾਰ ਬਦਲਣ ਲਈ ASIO/CoreAudio ਅਤੇ FOH/IEM ਆਊਟਪੁੱਟ ਸੇਵ ਕਰੋ।"
+      ],
+      "bullets3": [
+        "<strong>4-ਔਕਟੇਵ ਵਿਜ਼ੂਅਲ ਕੋਰਡ ਮੈਪਰ:</strong> ਕੀਬੋਰਡ ਤੋਂ ਸਿੱਧੇ ਕੋਰਡ ਰਿਕਾਰਡ ਕਰੋ, ਟ੍ਰਾਇਡ/ਸੈਵੰਥ ਭਰੋ ਜਾਂ Ripchord <code>.rpc</code> ਪ੍ਰੀਸੈੱਟ ਇੰਪੋਰਟ ਕਰੋ।",
+        "<strong>Scale Harmony ਤੇ ਸਟੇਜ ਪ੍ਰੀਸੈੱਟ:</strong> ਕਿਸੇ ਵੀ ਸਕੇਲ ਵਿੱਚ ਆਪਣੇ ਆਪ 3rd, 5th, 6th ਅਤੇ ਔਕਟੇਵ ਹਾਰਮਨੀ ਬਿਨਾਂ ਨੋਟ ਅਟਕੇ।",
+        "<strong>ਹਰ ਸਟ੍ਰਿਪ ਲਈ MIDI ਟੂਲਕਿੱਟ:</strong> ਟੈਂਪੋ-ਲੌਕਡ ਆਰਪੇਜੀਏਟਰ, ਔਕਟੇਵਰ, ਟ੍ਰਾਂਸਪੋਜ਼ (-48 ਤੋਂ +48), 2D ਵੈਲੋਸਿਟੀ ਕਰਵ ਅਤੇ Sustain/Mod/Pitch ਫਿਲਟਰ।"
+      ]
     },
     "plugins": {
       "eyebrow": "ਤੁਹਾਡੇ ਪਲਗਇਨ",
       "h2": "ਆਪਣੇ ਪਲਗਇਨ ਸੁਰੱਖਿਅਤ ਚਲਾਓ।",
-      "lead": "ਵੱਖਰਾ ਸਕੈਨ ਤੇ ਕੁਆਰੰਟੀਨ ਤੁਹਾਡੇ ਸ਼ੋਅ ਨੂੰ ਬਚਾਉਂਦੇ ਹਨ।"
+      "lead": "ਵੱਖਰਾ ਸਕੈਨ ਤੇ ਕੁਆਰੰਟੀਨ ਤੁਹਾਡੇ ਸ਼ੋਅ ਨੂੰ ਬਚਾਉਂਦੇ ਹਨ।",
+      "bullets": [
+        "<strong>ਹਰ ਸਟ੍ਰਿਪ ਵਿੱਚ 4 ਲੇਅਰਾਂ</strong> ਵੱਖਰੇ ਕੀ-ਰੇਂਜ ਸਪਲਿਟ, ਟ੍ਰਿਮ ਅਤੇ ਬਾਈਪਾਸ ਸਮੇਤ।",
+        "<strong>78 ਬਿਲਟ-ਇਨ ਕੰਟਰੋਲਰ CC ਟੈਂਪਲੇਟ</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 ਤੇ SMC-Mixer ਆਦਿ)।",
+        "<strong>Windows-ਤੋਂ-macOS ਰੀਮੈਪਿੰਗ</strong> ਮਸ਼ੀਨ ਬਦਲਣ ਉੱਤੇ VST3 ਪਲੱਗਇਨ ਨਾਂ ਆਪਣੇ ਆਪ ਮਿਲਾ ਦਿੰਦੀ ਹੈ।"
+      ]
     },
     "gallery": {
       "eyebrow": "ਗੈਲਰੀ",
@@ -3993,12 +4367,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "เปลี่ยนคีย์บอร์ดหรือออดิโออินเทอร์เฟซโดยไม่ต้องแก้เพลง",
       "eyebrow3": "เอฟเฟกต์ MIDI",
-      "h2_3": "ฮาร์โมนีสเกล ทริกคอร์ด และนำเข้า Ripchord .rpc"
+      "h2_3": "ฮาร์โมนีสเกล ทริกคอร์ด และนำเข้า Ripchord .rpc",
+      "bullets1": [
+        "<strong>เบราว์เซอร์ Fanfare Sounds:</strong> ทดลองฟังเปียโน EP ออร์แกน B3 เครื่องเป่า แพด ลีด และพรีเซ็ตของคุณจากทั้ง 5 เอนจินในที่เดียว โดยไม่ทับแชนเนล VST ที่มีอยู่",
+        "<strong>Quadra ครอสเฟดไร้เสียงคลิก:</strong> โหลดแบงก์ SF2/SFZ ใหม่ในพื้นหลังขณะคอร์ดยังดังอยู่ แล้วเฟดเปลี่ยนนุ่มนวลใน 160 ms",
+        "<strong>ดีไซน์ใหม่ Poloshirt FM PLAY &amp; EDIT:</strong> มาพร้อม 8 มาโครเล่นสด แถบโอเปอเรเตอร์แบบเห็นภาพ กราฟ envelope ลากปรับได้ และแผนภาพอัลกอริทึมคลิกได้",
+        "<strong>Gig Notepad &amp; สะท้อน PDF ไปแท็บเล็ต:</strong> โน้ต PDF รายเพลงพร้อมโหมดกลางคืน เปลี่ยนหน้าด้วยแป้นเหยียบ MIDI วนซ้ำ A-B ชะลอ 75%/85%/100% และสะท้อนผ่าน Wi-Fi อัตโนมัติ"
+      ],
+      "bullets2": [
+        "<strong>รองรับอุปกรณ์ MIDI พร้อมกันสูงสุด 31 ตัว:</strong> ผูกแชนเนลกับบทบาทอย่าง <code>@Main Keys</code> หรือ <code>@Upper Keys</code> แทนพอร์ต USB ตรงๆ",
+        "<strong>Learn แตะเดียวและมอนิเตอร์สด:</strong> แตะคีย์บนคีย์บอร์ดเช่าตอนซาวด์เช็ก ทุกจุดสปลิต เลเยอร์ และเพลงจะตามมาทันที",
+        "<strong>ปรับแต่งรายอุปกรณ์:</strong> แก้ทรานสโพสทั้งระบบแบบโน้ตไม่ค้าง เปลี่ยนช่อง MIDI ปรับเส้นโค้งเวโลซิตี หรือกลับขั้วแป้น sustain ในที่เดียว",
+        "<strong>บันทึกออดิโออินเทอร์เฟซ:</strong> เก็บไดรเวอร์ ASIO/CoreAudio และคู่เอาต์พุต FOH/IEM เพื่อสลับระหว่างสตูดิโอกับแร็คเวที"
+      ],
+      "bullets3": [
+        "<strong>ตัวแมปคอร์ด 4 อ็อกเทฟแบบเห็นภาพ:</strong> บันทึกคอร์ดจากคีย์บอร์ด เติมไตรแอด/เซเวนท์ หรือนำเข้าพรีเซ็ต Ripchord <code>.rpc</code>",
+        "<strong>Scale Harmony &amp; พรีเซ็ตเวที:</strong> ประสานคู่ 3, 5, 6 และอ็อกเทฟอัตโนมัติตามสเกลทุกคีย์โดยโน้ตไม่ค้าง",
+        "<strong>ชุดเครื่องมือ MIDI ต่อแชนเนล:</strong> อาร์เพจจิเอเตอร์ซิงก์เทมโป อ็อกเทเวอร์ ทรานสโพส (-48 ถึง +48) เส้นโค้งเวโลซิตี 2D และตัวกรอง Sustain/Mod/Pitch"
+      ]
     },
     "plugins": {
       "eyebrow": "ปลั๊กอินของคุณ",
       "h2": "ใช้งานปลั๊กอินที่มีอยู่ได้อย่างปลอดภัย",
-      "lead": "สแกนแยกโปรเซสพร้อมกักกันเมื่อค้าง ปกป้องการแสดงสด"
+      "lead": "สแกนแยกโปรเซสพร้อมกักกันเมื่อค้าง ปกป้องการแสดงสด",
+      "bullets": [
+        "<strong>ซ้อนได้ 4 เลเยอร์ต่อแชนเนล</strong> แยกช่วงคีย์ ทริม และบายพาสอิสระ",
+        "<strong>78 เทมเพลต CC ในตัว</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer และอื่นๆ)",
+        "<strong>รีแมปข้าม Windows–macOS</strong> จับคู่ชื่อปลั๊กอิน VST3 อัตโนมัติเมื่อย้ายเครื่อง"
+      ]
     },
     "gallery": {
       "eyebrow": "แกลเลอรี",
@@ -4220,12 +4616,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Đổi đàn hoặc audio interface mà không sửa một bài nào.",
       "eyebrow3": "Hiệu ứng MIDI",
-      "h2_3": "Hòa âm thang âm, hợp âm và nhập Ripchord .rpc."
+      "h2_3": "Hòa âm thang âm, hợp âm và nhập Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Trình duyệt Fanfare Sounds:</strong> Nghe thử piano, EP, organ B3, kèn, pad, lead và preset cá nhân từ cả 5 bộ máy tích hợp mà không ghi đè strip VST hiện có.",
+        "<strong>Chuyển tiếng Quadra không tiếng tách:</strong> Nạp sẵn bộ SF2/SFZ mới ở nền trong khi hợp âm vẫn ngân vang, chuyển mượt trong 160 ms.",
+        "<strong>Thiết kế mới Poloshirt FM PLAY &amp; EDIT:</strong> Duyệt tiếng nhanh với 8 macro trực tiếp, dải operator trực quan, envelope kéo thả và sơ đồ thuật toán bấm chọn.",
+        "<strong>Gig Notepad &amp; phản chiếu PDF lên tablet:</strong> Bản nhạc PDF theo bài với chế độ tối, lật trang bằng bàn đạp MIDI, lặp A-B, làm chậm 75%/85%/100% và tự đồng bộ qua Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>Tối đa 31 thiết bị MIDI cùng lúc:</strong> Gán strip vào vai trò logic như <code>@Main Keys</code>, <code>@Upper Keys</code> hay <code>@Control Surface</code> thay vì cổng USB cố định.",
+        "<strong>Learn một chạm &amp; màn hình trực tiếp:</strong> Bấm một phím trên đàn thuê lúc soundcheck và mọi điểm chia phím, lớp tiếng và bài hát tự theo ngay.",
+        "<strong>Hiệu chỉnh theo thiết bị:</strong> Xử lý dịch giọng toàn cục không treo nốt, đổi kênh MIDI, đường cong velocity hay đảo cực bàn đạp sustain tại một chỗ.",
+        "<strong>Lưu cấu hình giao diện âm thanh:</strong> Ghi nhớ driver ASIO/CoreAudio và cặp ngõ ra FOH/IEM để chuyển nhanh giữa phòng thu và dàn sân khấu."
+      ],
+      "bullets3": [
+        "<strong>Bản đồ hợp âm trực quan 4 quãng tám:</strong> Ghi thế bấm trực tiếp từ đàn, điền nhanh hợp âm 3/7 hoặc nhập preset Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony &amp; preset sân khấu:</strong> Tự động hòa âm quãng 3, 5, 6 và quãng 8 theo giọng với cơ chế chống treo nốt.",
+        "<strong>Bộ công cụ MIDI từng kênh:</strong> Arpeggiator đồng bộ tempo, octaver, dịch giọng (-48 đến +48), đường cong velocity 2D và bộ lọc Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Plugin của bạn",
       "h2": "Chạy các plugin sẵn có một cách an toàn.",
-      "lead": "Quét tiến trình riêng kèm cách ly lỗi bảo vệ buổi diễn."
+      "lead": "Quét tiến trình riêng kèm cách ly lỗi bảo vệ buổi diễn.",
+      "bullets": [
+        "<strong>4 lớp xếp chồng mỗi strip</strong> với dải phím, mức âm lượng và bypass độc lập.",
+        "<strong>78 mẫu CC tích hợp</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer v.v.).",
+        "<strong>Ánh xạ chéo Windows–macOS</strong> tự động khớp tên plugin VST3 khi chuyển sang máy khác."
+      ]
     },
     "gallery": {
       "eyebrow": "Thư viện ảnh",
@@ -4447,12 +4865,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Ganti keyboard atau interface tanpa mengedit lagu.",
       "eyebrow3": "Efek MIDI",
-      "h2_3": "Harmoni tangga nada, pemicu akor, dan impor Ripchord .rpc."
+      "h2_3": "Harmoni tangga nada, pemicu akor, dan impor Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Browser Fanfare Sounds:</strong> Coba piano, EP, organ B3, brass, pad, lead, dan preset Anda dari 5 mesin bawaan dalam satu tempat tanpa menimpa strip VST.",
+        "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baru dimuat di latar belakang saat akor tetap berbunyi lalu berpindah mulus dalam 160 ms.",
+        "<strong>Desain ulang Poloshirt FM PLAY &amp; EDIT:</strong> Jelajah cepat dengan 8 makro live, strip operator visual, envelope yang bisa diseret, dan diagram algoritma yang bisa diklik.",
+        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Partitur PDF per lagu dengan mode malam, balik halaman via pedal MIDI, loop A-B, perlambatan 75%/85%/100%, dan sinkron Wi-Fi."
+      ],
+      "bullets2": [
+        "<strong>Hingga 31 perangkat MIDI sekaligus:</strong> Ikat strip ke peran logis seperti <code>@Main Keys</code>, <code>@Upper Keys</code>, atau <code>@Control Surface</code> alih-alih port USB mentah.",
+        "<strong>Learn sekali ketuk &amp; monitor langsung:</strong> Tekan satu tuts pada keyboard sewaan saat soundcheck dan semua split, layer, serta lagu langsung mengikuti.",
+        "<strong>Pengondisian per perangkat:</strong> Atur transpose global aman dari nada macet, remap kanal MIDI, kurva velocity, atau pedal sustain terbalik di satu tempat.",
+        "<strong>Tangkapan antarmuka audio:</strong> Simpan driver ASIO/CoreAudio dan pasangan output FOH/IEM per setup untuk berpindah cepat antara studio dan rack."
+      ],
+      "bullets3": [
+        "<strong>Pemeta akor visual 4 oktaf:</strong> Rekam voicing langsung dari keyboard, isi triad/ketujuh otomatis, atau impor preset Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony &amp; preset panggung:</strong> Harmoni terts, kuint, sekst, dan oktaf diatonis otomatis di tangga nada apa pun tanpa nada macet.",
+        "<strong>Perangkat MIDI per strip:</strong> Arpeggiator sinkron tempo, oktaver, transpose (-48 hingga +48 st), kurva velocity 2D, dan filter Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Plugin Anda",
       "h2": "Jalankan plugin yang sudah Anda miliki dengan aman.",
-      "lead": "Pemindaian terpisah dan karantina crash melindungi pertunjukan Anda."
+      "lead": "Pemindaian terpisah dan karantina crash melindungi pertunjukan Anda.",
+      "bullets": [
+        "<strong>4 layer bertumpuk per strip</strong> dengan rentang tuts, trim, dan bypass terpisah.",
+        "<strong>78 templat CC bawaan</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, dll.).",
+        "<strong>Remapping Windows-ke-macOS</strong> mencocokkan nama plugin VST3 secara otomatis antar komputer."
+      ]
     },
     "gallery": {
       "eyebrow": "Galeri",
@@ -4674,12 +5114,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Tukar papan kekunci atau antara muka tanpa mengedit lagu.",
       "eyebrow3": "Kesan MIDI",
-      "h2_3": "Harmoni skala, pencetus kord dan import Ripchord .rpc."
+      "h2_3": "Harmoni skala, pencetus kord dan import Ripchord .rpc.",
+      "bullets1": [
+        "<strong>Pelayar Fanfare Sounds:</strong> Dengar piano, EP, organ B3, brass, pad, lead dan preset anda merentas 5 enjin terbina tanpa menimpa jalur VST sedia ada.",
+        "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baharu dimuat di latar belakang sambil kord terus berbunyi dan beralih lancar dalam 160 ms.",
+        "<strong>Reka bentuk semula Poloshirt FM PLAY &amp; EDIT:</strong> 8 makro langsung, jalur operator visual, sampul boleh seret dan rajah algoritma boleh klik.",
+        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Carta PDF setiap lagu dengan mod malam, tukar halaman pedal MIDI, gelung A-B, perlahankan 75%/85%/100% dan Wi-Fi automatik."
+      ],
+      "bullets2": [
+        "<strong>Sehingga 31 peranti MIDI serentak:</strong> Pautkan jalur pada peranan logik seperti <code>@Main Keys</code>, <code>@Upper Keys</code> atau <code>@Control Surface</code>.",
+        "<strong>Learn satu ketik &amp; monitor langsung:</strong> Tekan satu kekunci pada papan kekunci sewaan semasa soundcheck dan semua split serta lagu mengikut serta-merta.",
+        "<strong>Penyesuaian setiap peranti:</strong> Betulkan transposisi global tanpa nota tersangkut, saluran MIDI, lengkung velositi atau pedal sustain terbalik di satu tempat.",
+        "<strong>Tangkapan antara muka audio:</strong> Simpan pemacu ASIO/CoreAudio dan pasangan output FOH/IEM untuk bertukar pantas antara studio dengan rak pentas."
+      ],
+      "bullets3": [
+        "<strong>Pemeta kord visual 4 oktaf:</strong> Rakam voicing terus dari papan kekunci, isi triad/ketujuh atau import preset Ripchord <code>.rpc</code>.",
+        "<strong>Scale Harmony &amp; preset pentas:</strong> Harmoni diatonik ketiga, kelima, keenam dan oktaf automatik dalam mana-mana nada tanpa nota tersangkut.",
+        "<strong>Kit MIDI setiap jalur:</strong> Arpeggiator segerak tempo, oktaver, transposisi (-48 hingga +48 st), lengkung velositi 2D dan penapis Sustain/Mod/Pitch."
+      ]
     },
     "plugins": {
       "eyebrow": "Plugin Anda",
       "h2": "Jalankan plugin sedia ada dengan selamat.",
-      "lead": "Imbasan berasingan dan kuarantin melindungi persembahan anda."
+      "lead": "Imbasan berasingan dan kuarantin melindungi persembahan anda.",
+      "bullets": [
+        "<strong>4 lapisan bertindan setiap jalur</strong> dengan julat kekunci, trim dan pintasan berasingan.",
+        "<strong>78 templat CC terbina</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer dan banyak lagi).",
+        "<strong>Pemetaan semula Windows-ke-macOS</strong> memadankan nama plugin VST3 secara automatik antara mesin."
+      ]
     },
     "gallery": {
       "eyebrow": "Galeri",
@@ -4901,12 +5363,34 @@
       "eyebrow2": "Stage Setups",
       "h2_2": "Magpalit ng keyboard o interface nang hindi binabago ang kanta.",
       "eyebrow3": "MIDI Effects",
-      "h2_3": "Scale harmony, chord trigger, at Ripchord .rpc import."
+      "h2_3": "Scale harmony, chord trigger, at Ripchord .rpc import.",
+      "bullets1": [
+        "<strong>Browser ng Fanfare Sounds:</strong> Subukan ang mga piano, EP, B3 organ, brass, pad, lead, at sarili mong preset mula sa 5 built-in engine nang hindi natatabunan ang mga VST strip.",
+        "<strong>Click-free Quadra crossfading:</strong> Naglo-load sa background ang bagong SF2/SFZ bank habang tumutunog pa ang chord, sabay makinis na crossfade sa 160 ms.",
+        "<strong>Bagong Poloshirt FM PLAY &amp; EDIT:</strong> Mabilis na pag-browse na may 8 live macro, visual operator strips, draggable envelopes, at clickable algorithm diagram.",
+        "<strong>Gig Notepad at Tablet PDF Mirror:</strong> PDF chart bawat kanta na may Night Mode, MIDI pedal page turn, A-B loop, 75%/85%/100% slow-down, at Wi-Fi mirroring."
+      ],
+      "bullets2": [
+        "<strong>Hanggang 31 MIDI device nang sabay:</strong> I-bind ang strips sa mga logical role tulad ng <code>@Main Keys</code>, <code>@Upper Keys</code>, o <code>@Control Surface</code>.",
+        "<strong>One-tap Learn at Live Monitor:</strong> Pindutin ang isang key sa hiniram na keyboard sa soundcheck at susunod agad ang lahat ng split, layer, at kanta.",
+        "<strong>Kondisyon bawat device:</strong> Ayusin ang global transpose (walang stuck note), MIDI channel remap, velocity curve, o baligtad na sustain pedal sa iisang lugar.",
+        "<strong>Audio interface capture:</strong> I-save ang ASIO/CoreAudio driver at FOH/IEM output pairs para mabilis lumipat mula studio papuntang stage rack."
+      ],
+      "bullets3": [
+        "<strong>4-Octave Visual Chord Mapper:</strong> Mag-record ng voicing mula sa keyboard, punan ng triad/7th, o mag-import ng Ripchord <code>.rpc</code> presets.",
+        "<strong>Scale Harmony at Stage Presets:</strong> Awtomatikong diatonic 3rds, 5ths, 6ths, at octaves sa kahit anong key na walang sabit na nota.",
+        "<strong>MIDI toolkit bawat strip:</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 hanggang +48 st), 2D Velocity Curve, at Sustain/Mod/Pitch filters."
+      ]
     },
     "plugins": {
       "eyebrow": "Iyong mga Plugin",
       "h2": "Ligtas na gamitin ang sarili mong plugin.",
-      "lead": "Pinoprotektahan ng hiwalay na scan at crash quarantine ang tugtog mo."
+      "lead": "Pinoprotektahan ng hiwalay na scan at crash quarantine ang tugtog mo.",
+      "bullets": [
+        "<strong>4 magkapatong na layer bawat strip</strong> na may sariling key-range split, trim, at bypass.",
+        "<strong>78 built-in controller CC templates</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, at iba pa).",
+        "<strong>Windows-to-macOS remapping</strong> na kusang nagtutugma ng mga pangalan ng VST3 plugin sa paglipat ng computer."
+      ]
     },
     "gallery": {
       "eyebrow": "Gallery",
