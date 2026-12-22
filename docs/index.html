@@ -83,7 +83,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 20px;
+			gap: 14px;
 		}
 		.brand {
 			display: inline-flex;
@@ -95,6 +95,7 @@
 			text-transform: uppercase;
 			color: var(--fg);
 			white-space: nowrap;
+			flex-shrink: 0;
 		}
 		.brand img {
 			width: 24px;
@@ -104,23 +105,26 @@
 		.nav-links {
 			display: flex;
 			align-items: center;
-			gap: 24px;
-			font-size: 13.5px;
+			gap: 16px;
+			font-size: 13px;
 			color: var(--fg-muted);
+			white-space: nowrap;
 		}
+		.nav-links a { white-space: nowrap; }
 		.nav-links a:hover { color: var(--fg); }
 		.nav-right {
 			display: flex;
 			align-items: center;
-			gap: 14px;
-			font-size: 13.5px;
+			gap: 12px;
+			font-size: 13px;
 			color: var(--fg-muted);
 			white-space: nowrap;
+			flex-shrink: 0;
 		}
 		.nav-right a:hover { color: var(--fg); }
 		.lang-picker {
 			height: 32px;
-			padding: 0 26px 0 10px;
+			padding: 0 24px 0 9px;
 			border-radius: 6px;
 			background: var(--bg-2);
 			color: var(--fg);
@@ -131,11 +135,11 @@
 			appearance: none;
 			-webkit-appearance: none;
 			background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
-			background-position: calc(100% - 13px) 13px, calc(100% - 9px) 13px;
+			background-position: calc(100% - 12px) 13px, calc(100% - 8px) 13px;
 			background-size: 4px 4px, 4px 4px;
 			background-repeat: no-repeat;
 			transition: border-color 0.15s ease, background-color 0.15s ease;
-			max-width: 142px;
+			max-width: 120px;
 		}
 		.lang-picker:hover, .lang-picker:focus {
 			border-color: var(--accent);
@@ -890,8 +894,10 @@
 		}
 
 		/* Responsive */
-		@media (max-width: 980px) {
+		@media (max-width: 1120px) {
 			.nav-links { display: none; }
+		}
+		@media (max-width: 980px) {
 			.hero-grid, .section-head, .split-feature, .split-feature.reverse, .inst-shell { grid-template-columns: 1fr; }
 			.inst-list { border-right: 0; border-bottom: 1px solid var(--line-soft); }
 			.spec-strip { grid-template-columns: repeat(3, 1fr); }
