@@ -1451,8 +1451,8 @@ private:
 
   void syncKeyboardSelectorsFromProfile() {
     const auto profName = Fanfare::ControllerProfile::get().getName().trim();
-    ck88PresetBtn.setButtonText(profName.isNotEmpty() ? ("Apply " + profName)
-                                                      : "Apply keyboard");
+    ck88PresetBtn.setButtonText(profName.isNotEmpty() ? (TR("Apply") + " " + profName)
+                                                      : TR("Apply keyboard"));
     const auto makers = Fanfare::ControllerTemplateLibrary::makers();
     const auto &all = Fanfare::ControllerTemplateLibrary::all();
     for (size_t mi = 0; mi < makers.size(); ++mi) {

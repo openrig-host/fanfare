@@ -590,7 +590,7 @@ public:
     };
 
     addAndMakeVisible(iemLevelLabel);
-    styleMiniHeader(iemLevelLabel, "IEM TRIM", ThemeManager::get(Theme::Role::iem));
+    styleMiniHeader(iemLevelLabel, TR("IEM TRIM"), ThemeManager::get(Theme::Role::iem));
 
     addAndMakeVisible(iemLevelKnob);
     iemLevelKnob.setComponentID("iem");
@@ -1252,11 +1252,11 @@ private:
   // Space / Mod
   juce::GroupComponent revChoGroup;
   juce::TextButton reverbToggle;
-  BigKnob reverbSizeKnob{" Size"};
-  BigKnob reverbMixKnob{" Mix"};
+  BigKnob reverbSizeKnob{" " + TR("Size")};
+  BigKnob reverbMixKnob{" " + TR("Mix")};
   juce::TextButton chorusToggle;
   BigKnob chorusRateKnob{" Hz"};
-  BigKnob chorusMixKnob{" Mix"};
+  BigKnob chorusMixKnob{" " + TR("Mix")};
 
   // IR / convolution reverb
   juce::GroupComponent irGroup;

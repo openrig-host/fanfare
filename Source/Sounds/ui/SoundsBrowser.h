@@ -110,7 +110,7 @@ public:
     if (slotBlocked) {
       infoPanel.setSelection(
           nullptr, false,
-          "This slot already has an instrument. Pick an empty slot, or clear this one first.",
+          TR("This slot already has an instrument. Pick an empty slot, or clear this one first."),
           true);
     }
     rebuildCategories();

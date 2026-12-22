@@ -472,7 +472,7 @@ public:
 
     void updateSyncModeBtnState() {
         bool isVinyl = (processor.getSyncMode() == Mp3PlayerProcessor::SyncMode::CleanVinyl);
-        syncModeBtn.setButtonText(isVinyl ? "MODE: VINYL (CLEAN)" : "MODE: KEY-LOCK");
+        syncModeBtn.setButtonText(isVinyl ? TR("MODE: VINYL (CLEAN)") : TR("MODE: KEY-LOCK"));
         Fanfare::setButtonRole(syncModeBtn, isVinyl ? Fanfare::ButtonRole::Standard : Fanfare::ButtonRole::Primary);
         syncModeBtn.repaint();
     }
@@ -1237,7 +1237,7 @@ public:
             return;
         }
         // Update Title with total effective time
-        titleLabel.setText(TR_ID("label:09955a4f", "FANFARE DUAL-DECK DJ & BREAK MUSIC  //  ") + juce::String((int)processor.getPlaylist().size()) + " Tracks (" + formatTime(processor.getTotalPlaylistEffectiveDuration()) + ")", juce::dontSendNotification);
+        titleLabel.setText(TR_ID("label:09955a4f", "FANFARE DUAL-DECK DJ & BREAK MUSIC  //  ") + juce::String((int)processor.getPlaylist().size()) + " " + TR("Tracks") + " (" + formatTime(processor.getTotalPlaylistEffectiveDuration()) + ")", juce::dontSendNotification);
 
         // 1. Deck A Updates
         bool isDeckAPlaying = processor.isDeckPlaying(0);

@@ -235,12 +235,14 @@ public:
         settingsLink.onClick = [this] { dismiss(actions.onOpenSettings); };
         whatsNewLink.onClick = [this] {
             showingWhatsNew = !showingWhatsNew;
-            whatsNewLink.setText(showingWhatsNew ? "Recent songs" : "What's New");
+            whatsNewLink.setText(showingWhatsNew ? TR("Recent songs") : TR("What's New"));
             recentList.setVisible(!showingWhatsNew && !recentEntries.empty());
             resized();
             repaint();
         };
-        whatsNewLink.setText(showingWhatsNew ? "Recent songs" : "What's New");
+        whatsNewLink.setText(showingWhatsNew ? TR("Recent songs") : TR("What's New"));
+        docsLink.setText(TR("Documentation"));
+        settingsLink.setText(TR("Settings"));
         addAndMakeVisible(docsLink);
         addAndMakeVisible(settingsLink);
         addAndMakeVisible(whatsNewLink);
@@ -283,12 +285,12 @@ public:
                    juce::Justification::centredLeft, false);
 
         const juce::String dot = juce::String::charToString(0x00B7);
-        juce::String sub = "Version " OPENRIG_VERSION_STRING "  " + dot + "  Stage Engine  " + dot + "  ";
+        juce::String sub = TR("Version") + " " OPENRIG_VERSION_STRING "  " + dot + "  " + TR("Stage Engine") + "  " + dot + "  ";
 #if JUCE_MAC
-        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " plug-ins")
+        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " " + TR("plug-ins"))
                                 : juce::String("VST3 / VST2 / CLAP / AU Host");
 #else
-        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " plug-ins")
+        sub += (numPlugins > 0) ? (juce::String(numPlugins) + " " + TR("plug-ins"))
                                 : juce::String("VST3 / VST2 / CLAP / LV2 Host");
 #endif
         g.setColour(t.textDim);
@@ -305,13 +307,14 @@ public:
                        well.getX(), well.getY() - 22, 320, 18,
                        juce::Justification::centredLeft, false);
         } else {
-            const juce::String hdr = "Recent songs";
-            g.drawText(hdr, well.getX(), well.getY() - 22, 90, 18,
+            const juce::String hdr = TR("Recent songs");
+            g.drawText(hdr, well.getX(), well.getY() - 22, 160, 18,
                        juce::Justification::centredLeft, false);
             g.setColour(t.textFaint);
             g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
+            const int hdrW = juce::roundToInt(BoutiqueLookAndFeel::uiFont(12.0f, false).getStringWidthFloat(hdr)) + 10;
             g.drawText(juce::String((int)recentEntries.size()),
-                       well.getX() + 80, well.getY() - 22, 48, 18,
+                       well.getX() + hdrW, well.getY() - 22, 48, 18,
                        juce::Justification::centredLeft, false);
         }
 

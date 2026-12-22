@@ -523,7 +523,7 @@ private:
 
     const auto &cutoffDef = paramDefs()[ParamId::cutoff];
     header.lcd.setTelemetryText(
-        "VCF Cutoff: " +
+        TR("VCF Cutoff") + ": " +
             formatParamValue(cutoffDef, synth.getParam(ParamId::cutoff), true),
         false, false, false);
   }

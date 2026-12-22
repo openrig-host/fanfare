@@ -999,7 +999,7 @@ private:
         saveCopyBtn.setEnabled(ok && !probing);
         repairSaveBtn.setEnabled(ok && dirty && !probing);
         repairLoadBtn.setEnabled(ok && !probing);
-        repairLoadBtn.setButtonText(dirty ? "REPAIR & LOAD NOW" : "LOAD SONG NOW");
+        repairLoadBtn.setButtonText(dirty ? TR("REPAIR & LOAD NOW") : TR("LOAD SONG NOW"));
     }
 
     void appendReportLine(const juce::String& line) {

@@ -122,11 +122,11 @@ void paintNowPlayingCard(juce::Graphics& g, juce::Rectangle<int> area, const Now
 
     juce::String blurb;
     if (!model.loaded) {
-        blurb = kEmptyStateBlurb;
+        blurb = TR(kEmptyStateBlurb);
     } else {
         blurb = model.deckSummaries.joinIntoString("  |  ") + ".";
         if (!model.activeFx.isEmpty())
-            blurb << "\n\nActive FX: " << model.activeFx.joinIntoString(", ") << ".";
+            blurb << "\n\n" << TR("Active FX:") << " " << model.activeFx.joinIntoString(", ") << ".";
     }
     g.setColour(ThemeManager::get(Theme::Role::textDim));
     g.setFont(BoutiqueLookAndFeel::uiFont(11.0f));
