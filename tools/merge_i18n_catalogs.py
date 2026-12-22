@@ -18,6 +18,7 @@ NATIVE_NAMES = {
     "el": "Ελληνικά",
     "es": "Español",
     "fr": "Français",
+    "hi": "हिन्दी",
     "hu": "Magyar",
     "id": "Bahasa Indonesia",
     "it": "Italiano",
@@ -25,10 +26,15 @@ NATIVE_NAMES = {
     "ko": "한국어",
     "ms": "Bahasa Melayu",
     "nl": "Nederlands",
+    "pa": "ਪੰਜਾਬੀ",
     "pl": "Polski",
     "pt": "Português",
+    "ru": "Русский",
+    "th": "ไทย",
     "tl": "Filipino",
     "tr": "Türkçe",
+    "uk": "Українська",
+    "vi": "Tiếng Việt",
     "zh": "简体中文",
 }
 
