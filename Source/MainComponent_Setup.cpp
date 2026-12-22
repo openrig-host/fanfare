@@ -2353,7 +2353,7 @@ void MainComponent::setupStudioShell() {
     juce::PopupMenu m;
     juce::Component::SafePointer<MainComponent> safeThis(this);
     if (topBarMode == TopBarMode::Snapshots) {
-      m.addSectionHeader("More Snapshots");
+      m.addSectionHeader(TR("More Snapshots"));
       const int cur = engine.getCurrentSceneIndex();
       for (int idx : hiddenSceneIndices) {
         if (!juce::isPositiveAndBelow(idx, engine.getNumScenes()))
@@ -2389,16 +2389,18 @@ void MainComponent::setupStudioShell() {
   };
 
   addChildComponent(topSnapshotAddBtn);
+  topSnapshotAddBtn.setButtonText(TR("+ Snap"));
   Fanfare::setButtonRole(topSnapshotAddBtn, Fanfare::ButtonRole::Subtle);
-  topSnapshotAddBtn.setTooltip("Capture current strip state as a new Snapshot");
+  topSnapshotAddBtn.setTooltip(TR("Capture current strip state as a new Snapshot"));
   topSnapshotAddBtn.onClick = [this] {
     if (snapshotRail.onAdd)
       snapshotRail.onAdd();
   };
 
   addChildComponent(topSnapshotUpdateBtn);
+  topSnapshotUpdateBtn.setButtonText(TR("Update"));
   Fanfare::setButtonRole(topSnapshotUpdateBtn, Fanfare::ButtonRole::Subtle);
-  topSnapshotUpdateBtn.setTooltip("Overwrite active Snapshot with current strip state");
+  topSnapshotUpdateBtn.setTooltip(TR("Overwrite active Snapshot with current strip state"));
   topSnapshotUpdateBtn.onClick = [this] {
     if (snapshotRail.onUpdateActive)
       snapshotRail.onUpdateActive();
