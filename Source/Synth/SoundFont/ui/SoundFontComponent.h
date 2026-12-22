@@ -1386,62 +1386,100 @@ public:
 
     bounds.removeFromTop(5);
 
-    // 2x2 Quad Grid: Row 1 = Part A | Part B, Row 2 = Part C | Part D (ALL 4 VISIBLE, FULL VERTICAL HEIGHT!)
-    const int fxH = juce::jlimit(104, 134, (bounds.getHeight() * 20) / 100);
-    const int availForBays = bounds.getHeight() - fxH - 12;
-    const int rowH = juce::jlimit(145, 310, availForBays / 2);
-    const int halfW = (bounds.getWidth() - gap) / 2;
-    auto row1 = bounds.removeFromTop(rowH);
-    parts[0].bayBounds = row1.removeFromLeft(halfW);
-    row1.removeFromLeft(gap);
-    parts[1].bayBounds = row1;
-
-    bounds.removeFromTop(5);
-    auto row2 = bounds.removeFromTop(rowH);
-    parts[2].bayBounds = row2.removeFromLeft(halfW);
-    row2.removeFromLeft(gap);
-    parts[3].bayBounds = row2;
+    // Focused Single-Part Studio Editor (click any top mixer card A | B | C | D to switch parts)
+    const int fxH = juce::jlimit(128, 176, (bounds.getHeight() * 30) / 100);
+    auto activeBayArea = bounds.removeFromTop(juce::jmax(180, bounds.getHeight() - fxH - 8));
 
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       auto &ui = parts[(size_t)p];
-      auto inner = ui.bayBounds.reduced(8, 5);
-      auto topRow = inner.removeFromTop(22);
-      ui.targetBtn.setBounds(topRow.removeFromLeft(52));
-      topRow.removeFromLeft(4);
-      ui.initPartBtn.setBounds(topRow.removeFromRight(40));
-      topRow.removeFromRight(4);
-      ui.loadBtn.setBounds(topRow.removeFromRight(46));
-      topRow.removeFromRight(4);
+      const bool isSelected = (p == activePart);
+
+      ui.targetBtn.setVisible(isSelected);
+      ui.initPartBtn.setVisible(isSelected);
+      ui.loadBtn.setVisible(isSelected);
+      ui.bankBox.setVisible(isSelected);
+      ui.presetBox.setVisible(isSelected);
+      ui.filterBox.setVisible(isSelected);
+      ui.lowKeyBtn.setVisible(isSelected);
+      ui.highKeyBtn.setVisible(isSelected);
+      ui.velCurveBox.setVisible(isSelected);
+      ui.velSenseLbl.setVisible(isSelected);
+      ui.velSenseSlider.setVisible(isSelected);
+      ui.statusLbl.setVisible(isSelected);
+      for (int k = 0; k < 8; ++k) {
+        controls[(size_t)(p * 8 + k)].setVisible(isSelected);
+        controlLabels[(size_t)(p * 8 + k)].setVisible(isSelected);
+      }
+
+      if (!isSelected) {
+        ui.bayBounds = {};
+        ui.adsrBounds = {};
+        continue;
+      }
+
+      ui.bayBounds = activeBayArea;
+      auto inner = ui.bayBounds.reduced(14, 10);
+
+      // Row 1: PART badge | Bank selector | .SF2 | INIT
+      auto topRow = inner.removeFromTop(26);
+      ui.targetBtn.setBounds(topRow.removeFromLeft(66));
+      topRow.removeFromLeft(6);
+      ui.initPartBtn.setBounds(topRow.removeFromRight(52));
+      topRow.removeFromRight(6);
+      ui.loadBtn.setBounds(topRow.removeFromRight(56));
+      topRow.removeFromRight(6);
       ui.bankBox.setBounds(topRow);
 
-      inner.removeFromTop(4);
-      auto midRow = inner.removeFromTop(21);
-      ui.highKeyBtn.setBounds(midRow.removeFromRight(48));
-      midRow.removeFromRight(2);
-      ui.lowKeyBtn.setBounds(midRow.removeFromRight(48));
+      inner.removeFromTop(6);
+
+      // Row 2: Preset selector | Filter | Key Range (L / H)
+      auto midRow = inner.removeFromTop(24);
+      ui.highKeyBtn.setBounds(midRow.removeFromRight(56));
       midRow.removeFromRight(4);
-      ui.filterBox.setBounds(midRow.removeFromRight(78));
-      midRow.removeFromRight(4);
+      ui.lowKeyBtn.setBounds(midRow.removeFromRight(56));
+      midRow.removeFromRight(8);
+      ui.filterBox.setBounds(midRow.removeFromRight(120));
+      midRow.removeFromRight(8);
       ui.presetBox.setBounds(midRow);
 
-      inner.removeFromTop(4);
-      auto botRow = inner.removeFromBottom(20);
-      ui.velSenseSlider.setBounds(botRow.removeFromRight(68).reduced(0, 2));
-      botRow.removeFromRight(2);
-      ui.velSenseLbl.setBounds(botRow.removeFromRight(76));
-      botRow.removeFromRight(4);
-      ui.velCurveBox.setBounds(botRow.removeFromRight(90));
-      botRow.removeFromRight(6);
-      ui.statusLbl.setBounds(botRow);
-      inner.removeFromBottom(3);
+      inner.removeFromTop(8);
 
-      // Compact EG/ADSR diagram on the LEFT right beside the ADSR sliders
-      const int adsrW = juce::jmin(126, inner.getWidth() / 4);
+      // Bottom utility bar: Status | Velocity Curve | Velocity Sensitivity
+      auto botRow = inner.removeFromBottom(22);
+      ui.velSenseSlider.setBounds(botRow.removeFromRight(92).reduced(0, 2));
+      botRow.removeFromRight(4);
+      ui.velSenseLbl.setBounds(botRow.removeFromRight(86));
+      botRow.removeFromRight(8);
+      ui.velCurveBox.setBounds(botRow.removeFromRight(110));
+      botRow.removeFromRight(8);
+      ui.statusLbl.setBounds(botRow);
+      inner.removeFromBottom(8);
+
+      // Main Studio Stage: [Big ADSR Display] | [4 ADSR Vertical Sliders] | [4 Machined Tone/Tune Dials (2x2)]
+      const int adsrW = juce::jlimit(160, 260, (inner.getWidth() * 28) / 100);
       auto adsrCol = inner.removeFromLeft(adsrW);
-      const int adsrH = juce::jlimit(48, 76, adsrCol.getHeight() / 2 + 12);
+      const int adsrH = juce::jlimit(74, 150, adsrCol.getHeight() - 8);
       ui.adsrBounds = adsrCol.withSizeKeepingCentre(adsrCol.getWidth(), adsrH);
-      inner.removeFromLeft(6);
-      layoutControlsInArea(inner, p * 8, 8, true);
+      inner.removeFromLeft(16);
+
+      const int dialColW = juce::jlimit(160, 260, (inner.getWidth() * 44) / 100);
+      auto dialArea = inner.removeFromRight(dialColW);
+      inner.removeFromRight(16);
+
+      // ADSR (0..3) as crisp vertical sliders right beside the ADSR curve
+      for (int k = 0; k < 4; ++k)
+        controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::LinearVertical);
+      layoutControlsInArea(inner, p * 8, 4, true);
+
+      // Filter & Tuning (4..7: CUTOFF, RESO, COARSE, FINE) as 4 classy machined rotary dials in a 2x2 grid
+      for (int k = 4; k < 8; ++k)
+        controls[(size_t)(p * 8 + k)].setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
+      const int dialRowH = (dialArea.getHeight() - 6) / 2;
+      auto dialRow1 = dialArea.removeFromTop(dialRowH);
+      dialArea.removeFromTop(6);
+      auto dialRow2 = dialArea;
+      layoutControlsInArea(dialRow1, p * 8 + 4, 2, false);
+      layoutControlsInArea(dialRow2, p * 8 + 6, 2, false);
     }
 
     bounds.removeFromTop(5);
@@ -1538,7 +1576,7 @@ private:
         controls[(size_t)idx].setBounds(
             cell.withSizeKeepingCentre(faderW, juce::jmax(34, cell.getHeight() - 1)));
       } else {
-        const int knobSize = juce::jlimit(24, 46, juce::jmin(cell.getWidth() - 6, cell.getHeight() - 4));
+        const int knobSize = juce::jlimit(30, 58, juce::jmin(cell.getWidth() - 6, cell.getHeight() - 4));
         controls[(size_t)idx].setBounds(cell.withSizeKeepingCentre(knobSize, knobSize));
       }
     }
@@ -1559,20 +1597,22 @@ private:
   void refreshPartTargetButtons() {
     for (int p = 0; p < Fanfare::SoundFontProcessor::kNumParts; ++p) {
       const bool sel = (activePart == p);
-      parts[(size_t)p].targetBtn.setButtonText("PART " + partLetter(p));
+      parts[(size_t)p].targetBtn.setButtonText(TR("PART").toUpperCase() + " " + partLetter(p));
       parts[(size_t)p].targetBtn.setColour(
           juce::TextButton::buttonColourId,
           sel ? partAccent(p).darker(0.30f) : ThemeManager::get(Theme::Role::panel));
     }
-    fxSectionBoxes[1].title = TR("PART") + " " + partLetter(activePart) + " " + TR("FX (REV SHARED)");
+    fxSectionBoxes[1].title = TR("PART").toUpperCase() + " " + partLetter(activePart) + " " + TR("FX (REV SHARED)").toUpperCase();
     fxSectionBoxes[1].accent = partAccent(activePart);
-    fxSectionBoxes[2].title = TR("PART") + " " + partLetter(activePart) + " " + TR("3-BAND EQ (DRAG POINTS)");
+    fxSectionBoxes[2].title = TR("PART").toUpperCase() + " " + partLetter(activePart) + " " + TR("3-BAND EQ (DRAG POINTS)").toUpperCase();
     fxSectionBoxes[2].accent = partAccent(activePart);
     refreshContextFxUi();
     for (int i = kEqControlStart; i < kTotalControls; ++i) {
       controls[(size_t)i].setValue(controlValue(i), juce::dontSendNotification);
       updateControlLabel(i);
     }
+    if (editMode)
+      resized();
     repaint();
   }
 
@@ -1862,9 +1902,9 @@ private:
         "CHORUS", "DLY MIX", "DLY TIME", "DLY FDBK", "REVERB", "REV SIZE",
         "LOW Hz", "LOW dB", "MID Hz", "MID dB", "HIGH Hz", "HIGH dB"};
     if (i >= 0 && i < kFxControlStart)
-      return TR(kPartLabels[i % 8]);
+      return TR(kPartLabels[i % 8]).toUpperCase();
     if (i >= kFxControlStart && i < kTotalControls)
-      return TR(kFxLabels[i - kFxControlStart]);
+      return TR(kFxLabels[i - kFxControlStart]).toUpperCase();
     return {};
   }
 

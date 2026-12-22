@@ -564,7 +564,7 @@ public:
         addAndMakeVisible(helpBtn);
 
         auto styleHeader = [this](juce::Label& lbl, const juce::String& text, juce::Justification just = juce::Justification::centred) {
-            lbl.setText(text, juce::dontSendNotification);
+            lbl.setText(TR(text), juce::dontSendNotification);
             lbl.setFont(juce::FontOptions("Barlow Condensed", 12.0f, juce::Font::bold));
             lbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
             lbl.setJustificationType(just);

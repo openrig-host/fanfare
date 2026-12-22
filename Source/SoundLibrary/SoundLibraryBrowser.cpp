@@ -1880,7 +1880,7 @@ void SoundLibraryBrowser::paintEmbeddedTopBar(juce::Graphics& g) {
     paintTab(viewToggleQueueBounds, queueLabel, showingQueueView, hoverViewToggle == 2);
 
     auto statusArea = embeddedBarBounds.reduced(18, 0).withTrimmedLeft(pillBounds.getWidth() + 16);
-    if (statusArea.getWidth() > 140) {
+    if (panelBounds.getWidth() >= 560 && statusArea.getWidth() > 160) {
         auto& store = SoundLibraryStore::getInstance();
         auto& catalog = SoundLibraryCatalog::getInstance();
         const int cached = store.installedCount();
