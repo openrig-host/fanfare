@@ -15,6 +15,7 @@
 
 #include "CCMappingComponent.h"
 #include "OnLoadMidiModal.h"
+#include "ProgramChangePickerPopover.h"
 #include "FanfareLogoData.h"
 #include "HelpLauncher.h"
 #include "MainComponent.h"
@@ -234,11 +235,12 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
   int currentPC = engine.getSceneMidiPC(idx);
   if (currentPC >= 0) {
     int currentCh = engine.getSceneMidiChannel(idx);
-    juce::String info = "MIDI Trigger: PC " + juce::String(currentPC);
+    juce::String info = "MIDI Trigger: PC " + juce::String(currentPC + 1);
     if (currentCh > 0)
       info += " / Ch " + juce::String(currentCh);
     menu.addItem(-1, info, false, false);
   }
+  menu.addItem(7, "Set MIDI Program Change...");
   menu.addItem(3, TR_ID("menu:b7113832", "Assign MIDI Trigger (Learn)..."));
   if (currentPC >= 0)
     menu.addItem(4, "Clear MIDI Trigger");
@@ -252,10 +254,12 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
     menu.addItem(5, TR_ID("menu:6c69f0d9", "Delete Snapshot"));
   }
 
+  const juce::Rectangle<int> anchorBounds =
+      target != nullptr ? target->getScreenBounds() : getScreenBounds();
   juce::Component::SafePointer<MainComponent> safeThis(this);
   menu.showMenuAsync(
       juce::PopupMenu::Options{}.withTargetComponent(target),
-      [safeThis, idx](int result) {
+      [safeThis, idx, anchorBounds](int result) {
         if (safeThis == nullptr || result == 0)
           return;
         if (result == 1) {
@@ -273,6 +277,30 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
           safeThis->refreshSnapshotRail();
         } else if (result == 6) {
           Fanfare::showOnLoadMidiDialog(safeThis.getComponent(), safeThis->engine, idx);
+        } else if (result == 7) {
+          Fanfare::ProgramChangePickerPopover::Options opts;
+          opts.targetName = safeThis->engine.getSceneName(idx);
+          opts.initialRawPc = safeThis->engine.getSceneMidiPC(idx);
+          opts.initialChannel = safeThis->engine.getSceneMidiChannel(idx);
+          opts.showEnableSwitchToggle =
+              safeThis->engine.getProgramChangeMode() != FanfareEngine::PcSwitchRig;
+          opts.onApply = [safeThis, idx](int rawPc, int channel, bool enableSwitch) {
+            if (safeThis == nullptr)
+              return;
+            if (rawPc < 0) {
+              safeThis->engine.clearSceneMidiTrigger(idx);
+            } else {
+              safeThis->engine.setSceneMidiTrigger(idx, rawPc, channel);
+              if (enableSwitch) {
+                safeThis->engine.setProgramChangeMode(FanfareEngine::PcSwitchRig);
+                Fanfare::AppSettings::getInstance().setInt("programChangeMode",
+                                                           FanfareEngine::PcSwitchRig);
+              }
+            }
+            safeThis->refreshSnapshotRail();
+          };
+          auto content = std::make_unique<Fanfare::ProgramChangePickerPopover>(std::move(opts));
+          juce::CallOutBox::launchAsynchronously(std::move(content), anchorBounds, nullptr);
         } else if (result >= 100 && result < 120) {
           int palCount2 = 0;
           const auto *pal2 = Fanfare::getSnapshotPalette(palCount2);

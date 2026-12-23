@@ -3682,6 +3682,57 @@ void runSoundFontSlotTests(CheckFn&& check) {
         check(sm.isUnresolvedAlias("@Missing Role") && !sm.isUnresolvedAlias("Legacy Raw Board"),
               "StageSetups: unresolved aliases are flagged while raw physical names pass through");
 
+        // Per-controller Velocity Curves (Linear / Soft / Hard / Max) + JSON round-trip
+        check(Fanfare::applyVelocityCurve(64, Fanfare::VelocityCurve::Linear) == 64 &&
+              Fanfare::applyVelocityCurve(64, Fanfare::VelocityCurve::Soft) > 64 &&
+              Fanfare::applyVelocityCurve(64, Fanfare::VelocityCurve::Hard) < 64 &&
+              Fanfare::applyVelocityCurve(1,  Fanfare::VelocityCurve::Hard) >= 1 &&
+              Fanfare::applyVelocityCurve(12, Fanfare::VelocityCurve::Max) == 127 &&
+              Fanfare::applyVelocityCurve(0,  Fanfare::VelocityCurve::Max) == 0,
+              "StageSetups: velocity curve math shapes Note-On velocities and preserves vel 0 / >=1 floor");
+
+        {
+            auto vcSetup = sm.getActiveSetup();
+            for (auto& b : vcSetup.bindings) {
+                if (b.aliasName == "Main Keys") {
+                    b.forceChannel = 0;
+                    b.transposeSemis = 0;
+                    b.invertSustain = false;
+                    b.ccRemaps.clear();
+                    b.velocityCurve = Fanfare::VelocityCurve::Soft;
+                }
+            }
+            sm.updateSetup(vcSetup);
+            bool didVelCond = false;
+            const auto softOn = sm.conditionIncomingMidi(
+                "Yamaha CK88", juce::MidiMessage::noteOn(1, 60, (juce::uint8)64), &didVelCond);
+            const auto softZeroOff = sm.conditionIncomingMidi(
+                "Yamaha CK88", juce::MidiMessage::noteOn(1, 60, (juce::uint8)0));
+            check(didVelCond && softOn.isNoteOn() && softOn.getVelocity() > 64 &&
+                  softZeroOff.getVelocity() == 0,
+                  "StageSetups: velocity-curve-only binding activates conditioning and leaves Note-On vel 0 untouched");
+
+            // Round-trip velocityCurve through JSON
+            const auto exported = sm.toJsonVar();
+            check(sm.fromJsonVar(exported), "StageSetups: JSON with velocityCurve reloads cleanly");
+            bool foundSoft = false;
+            for (const auto& b : sm.getActiveSetup().bindings)
+                if (b.aliasName == "Main Keys" && b.velocityCurve == Fanfare::VelocityCurve::Soft)
+                    foundSoft = true;
+            check(foundSoft, "StageSetups: velocityCurve persists through JSON round-trip");
+        }
+
+        // SetupMidiTrigger 1-based PC display formatting with optional channel
+        {
+            SetupMidiTrigger pcOmni{true, 0, 0, false, false};
+            SetupMidiTrigger pcCh{true, 41, 3, false, false};
+            SetupMidiTrigger ccCh{false, 7, 2, false, false};
+            check(pcOmni.toString() == "PC 1" &&
+                  pcCh.toString() == "PC 42 ch3" &&
+                  ccCh.toString() == "CC 7 ch2",
+                  "SetupMidiTrigger: toString renders 1-based PC (1-128) and optional channel");
+        }
+
         sm.fromJsonVar(savedBackup);
     }
 

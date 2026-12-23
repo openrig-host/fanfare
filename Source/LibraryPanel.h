@@ -46,6 +46,8 @@ public:
   std::function<void(const juce::File &)> onDoubleClicked;
   std::function<void(const juce::File &)> onDiagnoseRequested;
   std::function<void(const juce::File &, const juce::File &)> onItemMoved;
+  std::function<bool()> isPcSwitchModeEnabled;
+  std::function<void()> onEnablePcSwitchMode;
 
   Kind kind;
   juce::File learningFile;
@@ -104,6 +106,8 @@ public:
   std::function<void(const juce::File &)> onSetDoubleClicked;
   std::function<void(const juce::File &)> onDiagnoseSetup;
   std::function<void(const juce::File &, const juce::File &)> onSetupMoved;
+  std::function<bool()> isPcSwitchModeEnabled;
+  std::function<void()> onEnablePcSwitchMode;
 
   Fanfare::SetlistPanel* getSetlistPanel() { return setlistPanel.get(); }
 

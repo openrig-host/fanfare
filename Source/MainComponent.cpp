@@ -205,7 +205,16 @@ MainComponent::MainComponent() {
   libraryPanel->onSetDoubleClicked = [this](const juce::File &file) {
     loadSetFile(file);
   };
+  libraryPanel->isPcSwitchModeEnabled = [this]() {
+    return engine.getProgramChangeMode() == FanfareEngine::PcSwitchRig;
+  };
+  libraryPanel->onEnablePcSwitchMode = [this]() {
+    engine.setProgramChangeMode(FanfareEngine::PcSwitchRig);
+    Fanfare::AppSettings::getInstance().setInt("programChangeMode", FanfareEngine::PcSwitchRig);
+  };
   if (auto *slp = libraryPanel->getSetlistPanel()) {
+    slp->isPcSwitchModeEnabled = libraryPanel->isPcSwitchModeEnabled;
+    slp->onEnablePcSwitchMode = libraryPanel->onEnablePcSwitchMode;
     slp->onAddCurrentRequested = [this] {
       if (currentRigFile.existsAsFile()) {
         Fanfare::SetlistManager::getInstance().addSetup(currentRigFile);

@@ -2,11 +2,74 @@
 
 #include <JuceHeader.h>
 #include <atomic>
+#include <cmath>
 #include <vector>
 
 #include "FanfareConstants.h"
 
 namespace Fanfare {
+
+enum class VelocityCurve : int {
+    Linear = 0,
+    Soft   = 1, // Concave boost for stiff/heavy weighted boards
+    Hard   = 2, // Convex tame for light/mushy synth-action boards
+    Max    = 3  // Fixed full velocity (127)
+};
+
+inline juce::String velocityCurveToString(VelocityCurve curve) {
+    switch (curve) {
+        case VelocityCurve::Soft: return "soft";
+        case VelocityCurve::Hard: return "hard";
+        case VelocityCurve::Max:  return "max";
+        case VelocityCurve::Linear:
+        default:                  return "linear";
+    }
+}
+
+inline VelocityCurve velocityCurveFromInt(int value) noexcept {
+    switch (value) {
+        case 1:  return VelocityCurve::Soft;
+        case 2:  return VelocityCurve::Hard;
+        case 3:  return VelocityCurve::Max;
+        default: return VelocityCurve::Linear;
+    }
+}
+
+inline VelocityCurve velocityCurveFromVar(const juce::var& v) {
+    if (v.isInt() || v.isInt64() || v.isDouble())
+        return velocityCurveFromInt((int)v);
+    const auto s = v.toString().trim().toLowerCase();
+    if (s == "soft") return VelocityCurve::Soft;
+    if (s == "hard") return VelocityCurve::Hard;
+    if (s == "max")  return VelocityCurve::Max;
+    return VelocityCurve::Linear;
+}
+
+// Shapes a Note-On velocity (1..127). Preserves 0 (Note-Off) untouched and
+// guarantees any non-zero input maps to 1..127 so Note-Ons never drop to Note-Off.
+inline int applyVelocityCurve(int velocity, VelocityCurve curve) noexcept {
+    if (velocity <= 0)
+        return 0;
+    const int clamped = juce::jlimit(1, 127, velocity);
+    switch (curve) {
+        case VelocityCurve::Linear:
+            return clamped;
+        case VelocityCurve::Soft: {
+            const float x = (float)clamped / 127.0f;
+            const float y = std::pow(x, 0.60f);
+            return juce::jlimit(1, 127, (int)std::lround(y * 127.0f));
+        }
+        case VelocityCurve::Hard: {
+            const float x = (float)clamped / 127.0f;
+            const float y = std::pow(x, 1.65f);
+            return juce::jlimit(1, 127, (int)std::lround(y * 127.0f));
+        }
+        case VelocityCurve::Max:
+            return 127;
+        default:
+            return clamped;
+    }
+}
 
 struct MidiCcRemap {
     int srcCC = -1;
@@ -18,6 +81,7 @@ struct DeviceAliasBinding {
     juce::String physicalDeviceName; // empty = unassigned
     int forceChannel = 0;            // 0 = keep original, 1..16 = force channel
     int transposeSemis = 0;          // -24..+24
+    VelocityCurve velocityCurve = VelocityCurve::Linear;
     bool invertSustain = false;
     std::vector<MidiCcRemap> ccRemaps;
 };
@@ -443,6 +507,14 @@ public:
             m.setNoteNumber(n);
         }
 
+        if (isNoteOnMsg && matched.velocityCurve != VelocityCurve::Linear) {
+            const int shapedVel = applyVelocityCurve((int)m.getVelocity(), matched.velocityCurve);
+            m = juce::MidiMessage::noteOn(juce::jmax(1, m.getChannel()),
+                                          m.getNoteNumber(),
+                                          (juce::uint8)shapedVel);
+            m.setTimeStamp(in.getTimeStamp());
+        }
+
         if (m.isController()) {
             int cc = m.getControllerNumber();
             int val = m.getControllerValue();
@@ -588,6 +660,7 @@ private:
         juce::String physicalDeviceName;
         int forceChannel = 0;
         int transposeSemis = 0;
+        VelocityCurve velocityCurve = VelocityCurve::Linear;
         bool invertSustain = false;
         int ccRemapCount = 0;
         std::array<MidiCcRemap, kMaxCachedCcRemaps> ccRemaps{};
@@ -603,6 +676,7 @@ private:
                 if (b.physicalDeviceName.isEmpty())
                     continue;
                 if (b.forceChannel == 0 && b.transposeSemis == 0 &&
+                    b.velocityCurve == VelocityCurve::Linear &&
                     !b.invertSustain && b.ccRemaps.empty())
                     continue;
                 if (condCacheCount >= kMaxCachedCondEntries)
@@ -611,6 +685,7 @@ private:
                 entry.physicalDeviceName = b.physicalDeviceName;
                 entry.forceChannel = b.forceChannel;
                 entry.transposeSemis = b.transposeSemis;
+                entry.velocityCurve = b.velocityCurve;
                 entry.invertSustain = b.invertSustain;
                 entry.ccRemapCount = juce::jmin((int)b.ccRemaps.size(), kMaxCachedCcRemaps);
                 for (int r = 0; r < entry.ccRemapCount; ++r)
@@ -650,6 +725,7 @@ private:
             bo->setProperty("physicalDeviceName", b.physicalDeviceName);
             bo->setProperty("forceChannel", b.forceChannel);
             bo->setProperty("transposeSemis", b.transposeSemis);
+            bo->setProperty("velocityCurve", velocityCurveToString(b.velocityCurve));
             bo->setProperty("invertSustain", b.invertSustain);
             juce::Array<juce::var> rmArr;
             for (const auto& rm : b.ccRemaps) {
@@ -695,6 +771,7 @@ private:
                 b.physicalDeviceName = bv.getProperty("physicalDeviceName", juce::String()).toString();
                 b.forceChannel = (int)bv.getProperty("forceChannel", 0);
                 b.transposeSemis = (int)bv.getProperty("transposeSemis", 0);
+                b.velocityCurve = velocityCurveFromVar(bv.getProperty("velocityCurve", "linear"));
                 b.invertSustain = (bool)bv.getProperty("invertSustain", false);
                 if (auto* rmArr = bv.getProperty("ccRemaps", juce::var()).getArray()) {
                     for (const auto& rmv : *rmArr) {
