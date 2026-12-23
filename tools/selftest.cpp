@@ -3819,6 +3819,27 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   "ClickOut: toggleClickOutputChannel clears individual channel without affecting others");
             clkEng.setClickOutputMask(0);
             check(clkEng.getClickOutputMask() == 0, "ClickOut: setClickOutputMask(0) restores IEM Bus default");
+
+            // All 5 synthesized click tones render finite, non-zero audio
+            bool allTonesOk = true;
+            for (int tone = 0; tone <= 4; ++tone) {
+                Fanfare::IemClickTrack ct;
+                ct.prepare(48000.0);
+                ct.setSound(tone);
+                ct.setLevel(0.8f);
+                ct.setEnabled(true);
+                juce::AudioBuffer<float> cb(1, 512);
+                cb.clear();
+                ct.processIntoIem(cb, 512, nullptr);
+                float peak = 0.0f;
+                for (int s = 0; s < 512; ++s) {
+                    const float v = cb.getSample(0, s);
+                    if (!std::isfinite(v)) allTonesOk = false;
+                    peak = juce::jmax(peak, std::abs(v));
+                }
+                if (peak < 0.01f) allTonesOk = false;
+            }
+            check(allTonesOk, "ClickTone: all 5 synthesized tones (Woodblock, Rimshot, Cowbell, Beep, SoftPulse) render finite non-zero audio");
         }
     }
 

@@ -1753,6 +1753,8 @@ void MainComponent::showClickPopover() {
     juce::Slider lvlSlider;
     juce::Label clickOutLbl{"", "CLICK OUT"};
     juce::TextButton clickOutBtn{"IEM Bus (Default)"};
+    juce::Label toneLbl{"", "TONE"};
+    juce::ComboBox toneCombo;
     juce::Label midiLbl{"", "MIDI"};
     juce::Label midiBindingLbl{"", "Not set"};
     juce::TextButton midiLearnBtn{"Learn"};
@@ -1872,6 +1874,20 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(clickOutBtn);
       syncClickOutLabel();
+
+      toneLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
+      addAndMakeVisible(toneLbl);
+      toneCombo.addItem("Woodblock", 1);
+      toneCombo.addItem("Rimshot / Stick", 2);
+      toneCombo.addItem("Cowbell", 3);
+      toneCombo.addItem("Beep (Digital)", 4);
+      toneCombo.addItem("Soft Pulse", 5);
+      toneCombo.setSelectedId(clk.getSound() + 1, juce::dontSendNotification);
+      toneCombo.onChange = [this] {
+        clk.setSound(toneCombo.getSelectedId() - 1);
+        if (onClockPrefsChanged) onClockPrefsChanged();
+      };
+      addAndMakeVisible(toneCombo);
 
       midiLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(midiLbl);
@@ -2040,7 +2056,7 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(sendTransportToggle);
 
       startTimerHz(10);
-      setSize(372, 428);
+      setSize(372, 460);
     }
 
     ~ClickPopoverComp() override {
@@ -2137,6 +2153,10 @@ void MainComponent::showClickPopover() {
       auto r3b = r.removeFromTop(26);
       clickOutLbl.setBounds(r3b.removeFromLeft(66));
       clickOutBtn.setBounds(r3b);
+      r.removeFromTop(6);
+      auto r3c = r.removeFromTop(26);
+      toneLbl.setBounds(r3c.removeFromLeft(66));
+      toneCombo.setBounds(r3c);
       r.removeFromTop(6);
       auto r4 = r.removeFromTop(26);
       midiLbl.setBounds(r4.removeFromLeft(56));
