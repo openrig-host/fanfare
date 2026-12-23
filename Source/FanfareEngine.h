@@ -1049,13 +1049,15 @@ void processAudio(const float *const *inputData, int numInputs,
         }
       }
     }
+    bool countInCompleted = false;
     if (!hasCustomClickOut) {
       const int iemOffCheck = iemOutputOffset.load(std::memory_order_acquire);
       const bool hasDedicatedIemOut =
           iemOffCheck >= 0 && iemOffCheck < numOutputs &&
           outputData[iemOffCheck] != nullptr;
       iemClick.processIntoIem(iemBus, numSamples,
-                              hasDedicatedIemOut ? nullptr : &fohBus);
+                              hasDedicatedIemOut ? nullptr : &fohBus,
+                              &countInCompleted);
     }
 
     // Backing Track Engine: route any split-stereo Click/Cue or Count-In
@@ -1254,7 +1256,7 @@ void processAudio(const float *const *inputData, int numInputs,
       if (hasCustomClickOut) {
         const int clickN = juce::jmin(numSamples, clickScratch.getNumSamples());
         clickScratch.clear(0, 0, clickN);
-        iemClick.processIntoIem(clickScratch, clickN, nullptr);
+        iemClick.processIntoIem(clickScratch, clickN, nullptr, &countInCompleted);
         const float *clkPtr = clickScratch.getReadPointer(0);
         const int maxCh = juce::jmin(numOutputs, 64);
         for (int ch = 0; ch < maxCh; ++ch) {
@@ -1263,6 +1265,15 @@ void processAudio(const float *const *inputData, int numInputs,
             Fanfare::MasterOutputLimiter::sanitizeBuffer(outputData[ch], clickN, directOutNanHold);
           }
         }
+      }
+
+      // When a 1-bar or 2-bar count-in finishes, kick off Host PlayHead & MIDI Clock Start (0xFA) on Beat 1.
+      if (countInCompleted) {
+        playHead.ppqPosition.store(0.0, std::memory_order_relaxed);
+        playHead.ppqPositionOfLastBarStart.store(0.0, std::memory_order_relaxed);
+        playHead.barCount.store(0, std::memory_order_relaxed);
+        playHead.playing.store(true, std::memory_order_relaxed);
+        clockOutGen.requestStart();
       }
     }
 

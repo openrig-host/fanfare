@@ -3841,6 +3841,24 @@ void runSoundFontSlotTests(CheckFn&& check) {
             }
             check(allTonesOk, "ClickTone: all 5 synthesized tones (Woodblock, Rimshot, Cowbell, Beep, SoftPulse) render finite non-zero audio");
 
+            // 1-bar count-in fires outCountInCompleted after 4 beats (2.0s at 120 BPM)
+            {
+                Fanfare::IemClickTrack ci;
+                ci.prepare(48000.0);
+                ci.setBpm(120.0f);
+                ci.setBeatsPerBar(4);
+                ci.setMode(Fanfare::IemClickTrack::CountIn1Bar);
+                ci.setEnabled(true);
+                juce::AudioBuffer<float> cb(1, 256);
+                bool finished = false;
+                for (int b = 0; b < 400 && !finished; ++b) {
+                    cb.clear();
+                    ci.processIntoIem(cb, 256, nullptr, &finished);
+                }
+                check(finished && !ci.isEnabled(),
+                      "ClickCountIn: 1-Bar count-in completes after 4 beats and signals clock start");
+            }
+
             // Clock latency offset clamping, engine tap tempo, and per-snapshot BPM override
             clkEng.setMidiClockOutOffsetMs(-8.5);
             check(std::abs(clkEng.getMidiClockOutOffsetMs() - (-8.5)) < 1e-6,
