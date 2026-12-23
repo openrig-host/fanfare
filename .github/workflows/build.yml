@@ -285,3 +285,52 @@ jobs:
           else
             echo "Release $TAG does not exist yet; signed zip is saved in the workflow artifact."
           fi
+
+  publish-nightly:
+    name: "Publish Rolling Nightly Pre-Release"
+    needs: [build-windows, build-macos-universal]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/trunk'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Fanfare-Windows-x64
+          path: nightly-assets
+
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Fanfare-macOS
+          path: nightly-assets
+
+      - name: Update rolling nightly pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          if [[ -f nightly-assets/Fanfare.exe ]]; then
+            mv nightly-assets/Fanfare.exe nightly-assets/Fanfare-nightly-win64.exe
+          fi
+          MAC_ZIP="$(ls nightly-assets/Fanfare-*-macOS-Universal.zip 2>/dev/null | head -n 1 || true)"
+          if [[ -n "$MAC_ZIP" ]]; then
+            mv "$MAC_ZIP" nightly-assets/Fanfare-nightly-macOS-Universal.zip
+          fi
+          NOTES=$(cat <<EOF
+          Rolling nightly build from \`trunk\` (\`${SHORT_SHA}\`).
+
+          **Channel:** Nightly (pre-release, unsigned — for testing and dogfooding only; never pushed to Sparkle or Microsoft Store)
+          **Safe to update mid-tour:** No — use the [Recommended Release](https://github.com/openrig-host/fanfare/releases/latest) for gigs.
+
+          ### Rollback
+          Song files stay backwards-compatible with the current Recommended Release. To revert, reinstall the Recommended Release from [Releases](https://github.com/openrig-host/fanfare/releases).
+          EOF
+          )
+          if gh release view nightly --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit nightly --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes "$NOTES"
+            gh release upload nightly nightly-assets/* --repo "${{ github.repository }}" --clobber
+          else
+            gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes "$NOTES"
+          fi
