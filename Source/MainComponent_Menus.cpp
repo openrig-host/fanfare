@@ -1751,6 +1751,10 @@ void MainComponent::showClickPopover() {
     juce::ComboBox modeCombo;
     juce::Label lvlLbl{"", "IEM LEVEL"};
     juce::Slider lvlSlider;
+    juce::Label clickOutLbl{"", "CLICK OUT"};
+    juce::TextButton clickOutBtn{"IEM Bus (Default)"};
+    juce::Label toneLbl{"", "TONE"};
+    juce::ComboBox toneCombo;
     juce::Label midiLbl{"", "MIDI"};
     juce::Label midiBindingLbl{"", "Not set"};
     juce::TextButton midiLearnBtn{"Learn"};
@@ -1836,6 +1840,54 @@ void MainComponent::showClickPopover() {
       lvlSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 48, 22);
       lvlSlider.onValueChange = [this] { clk.setLevel((float)lvlSlider.getValue()); };
       addAndMakeVisible(lvlSlider);
+
+      clickOutLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
+      addAndMakeVisible(clickOutLbl);
+      Fanfare::setButtonRole(clickOutBtn, Fanfare::ButtonRole::Standard);
+      clickOutBtn.setTooltip("Check any combination of hardware outputs (e.g. Out 3, 4, 8) to receive the click, or use IEM Bus.");
+      clickOutBtn.onClick = [this] {
+        const uint64_t mask = eng.getClickOutputMask();
+        const int maxCh = juce::jlimit(16, 32, juce::jmax(16, eng.getActiveHardwareOutputChannels()));
+        juce::PopupMenu menu;
+        menu.addItem(1, "IEM Bus (Default)", true, mask == 0);
+        menu.addSeparator();
+        for (int ch = 0; ch < maxCh; ++ch) {
+          const bool ticked = (mask & (uint64_t(1) << ch)) != 0;
+          menu.addItem(100 + ch, "Out " + juce::String(ch + 1), true, ticked);
+        }
+        menu.addSeparator();
+        menu.addItem(999, "Clear All (Use IEM Bus)", mask != 0, false);
+
+        juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
+        menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(&clickOutBtn),
+                           [safeThis](int choice) {
+                             if (safeThis == nullptr || choice <= 0)
+                               return;
+                             if (choice == 1 || choice == 999)
+                               safeThis->eng.setClickOutputMask(0);
+                             else if (choice >= 100 && choice < 164)
+                               safeThis->eng.toggleClickOutputChannel(choice - 100);
+                             safeThis->syncClickOutLabel();
+                             if (safeThis->onClockPrefsChanged)
+                               safeThis->onClockPrefsChanged();
+                           });
+      };
+      addAndMakeVisible(clickOutBtn);
+      syncClickOutLabel();
+
+      toneLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
+      addAndMakeVisible(toneLbl);
+      toneCombo.addItem("Woodblock", 1);
+      toneCombo.addItem("Rimshot / Stick", 2);
+      toneCombo.addItem("Cowbell", 3);
+      toneCombo.addItem("Beep (Digital)", 4);
+      toneCombo.addItem("Soft Pulse", 5);
+      toneCombo.setSelectedId(clk.getSound() + 1, juce::dontSendNotification);
+      toneCombo.onChange = [this] {
+        clk.setSound(toneCombo.getSelectedId() - 1);
+        if (onClockPrefsChanged) onClockPrefsChanged();
+      };
+      addAndMakeVisible(toneCombo);
 
       midiLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(midiLbl);
@@ -2004,7 +2056,7 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(sendTransportToggle);
 
       startTimerHz(10);
-      setSize(372, 396);
+      setSize(372, 460);
     }
 
     ~ClickPopoverComp() override {
@@ -2033,6 +2085,23 @@ void MainComponent::showClickPopover() {
         midiLearnBtn.setButtonText(TR_ID("button:adff62e2", "Learn"));
         Fanfare::setButtonRole(midiLearnBtn, Fanfare::ButtonRole::Standard);
       }
+    }
+
+    void syncClickOutLabel() {
+      const uint64_t mask = eng.getClickOutputMask();
+      if (mask == 0) {
+        clickOutBtn.setButtonText("IEM Bus (Default)");
+        return;
+      }
+      juce::StringArray names;
+      for (int ch = 0; ch < 64; ++ch) {
+        if ((mask & (uint64_t(1) << ch)) != 0)
+          names.add(juce::String(ch + 1));
+      }
+      if (names.size() <= 4)
+        clickOutBtn.setButtonText("Out " + names.joinIntoString(", "));
+      else
+        clickOutBtn.setButtonText(juce::String(names.size()) + " outputs");
     }
 
     void syncClockOutLabel() {
@@ -2080,6 +2149,14 @@ void MainComponent::showClickPopover() {
       auto r3 = r.removeFromTop(26);
       lvlLbl.setBounds(r3.removeFromLeft(56));
       lvlSlider.setBounds(r3);
+      r.removeFromTop(6);
+      auto r3b = r.removeFromTop(26);
+      clickOutLbl.setBounds(r3b.removeFromLeft(66));
+      clickOutBtn.setBounds(r3b);
+      r.removeFromTop(6);
+      auto r3c = r.removeFromTop(26);
+      toneLbl.setBounds(r3c.removeFromLeft(66));
+      toneCombo.setBounds(r3c);
       r.removeFromTop(6);
       auto r4 = r.removeFromTop(26);
       midiLbl.setBounds(r4.removeFromLeft(56));

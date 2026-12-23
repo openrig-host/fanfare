@@ -1017,10 +1017,25 @@ void processAudio(const float *const *inputData, int numInputs,
       }
     }
 
-    // IEM Click / Count-In: routes strictly to iemBus on 4+ output interfaces,
-    // and falls back to fohBus when the interface has no dedicated IEM output pair
-    // (without doubling instrument channels).
-    {
+    // IEM Click / Count-In:
+    // - When a custom hardware output mask (clickOutputMask != 0, e.g. Out 3, 4, 8)
+    //   has at least one available channel on the active interface, defer rendering
+    //   to the hardware output stage so click sums ONLY onto selected outputs.
+    // - Otherwise route strictly to iemBus on 4+ output interfaces, falling back
+    //   to fohBus when the interface has no dedicated IEM output pair.
+    const uint64_t clkMask = clickOutputMask.load(std::memory_order_acquire);
+    activeHardwareOutputChannels.store(numOutputs, std::memory_order_relaxed);
+    bool hasCustomClickOut = false;
+    if (clkMask != 0) {
+      const int maxCheck = juce::jmin(numOutputs, 64);
+      for (int ch = 0; ch < maxCheck; ++ch) {
+        if ((clkMask & (uint64_t(1) << ch)) != 0 && outputData[ch] != nullptr) {
+          hasCustomClickOut = true;
+          break;
+        }
+      }
+    }
+    if (!hasCustomClickOut) {
       const int iemOffCheck = iemOutputOffset.load(std::memory_order_acquire);
       const bool hasDedicatedIemOut =
           iemOffCheck >= 0 && iemOffCheck < numOutputs &&
@@ -1217,6 +1232,21 @@ void processAudio(const float *const *inputData, int numInputs,
               }
             }
             Fanfare::MasterOutputLimiter::sanitizeBuffer(outputData[dirCh], numSamples, directOutNanHold);
+          }
+        }
+      }
+      // Custom Click hardware output routing: synthesize click once into pre-allocated
+      // mono buffer and sum onto every selected hardware output channel in clkMask.
+      if (hasCustomClickOut) {
+        const int clickN = juce::jmin(numSamples, clickScratch.getNumSamples());
+        clickScratch.clear(0, 0, clickN);
+        iemClick.processIntoIem(clickScratch, clickN, nullptr);
+        const float *clkPtr = clickScratch.getReadPointer(0);
+        const int maxCh = juce::jmin(numOutputs, 64);
+        for (int ch = 0; ch < maxCh; ++ch) {
+          if ((clkMask & (uint64_t(1) << ch)) != 0 && outputData[ch] != nullptr) {
+            juce::FloatVectorOperations::add(outputData[ch], clkPtr, clickN);
+            Fanfare::MasterOutputLimiter::sanitizeBuffer(outputData[ch], clickN, directOutNanHold);
           }
         }
       }
@@ -1488,6 +1518,24 @@ int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
     playHead.timeSigNum.store(num, std::memory_order_relaxed);
     playHead.timeSigDen.store(den, std::memory_order_relaxed);
     iemClick.setBeatsPerBar(num);
+  }
+
+  // Per-channel hardware Click output bitmask:
+  // 0 = IEM Bus (default). Bit N (1ULL << N) sends click to 0-based hardware output N (e.g. bit 7 = Out 8).
+  void setClickOutputMask(uint64_t mask) noexcept {
+    clickOutputMask.store(mask, std::memory_order_release);
+  }
+  uint64_t getClickOutputMask() const noexcept {
+    return clickOutputMask.load(std::memory_order_acquire);
+  }
+  void toggleClickOutputChannel(int channelIndex) noexcept {
+    if (channelIndex < 0 || channelIndex >= 64)
+      return;
+    const uint64_t bit = uint64_t(1) << channelIndex;
+    clickOutputMask.fetch_xor(bit, std::memory_order_acq_rel);
+  }
+  int getActiveHardwareOutputChannels() const noexcept {
+    return activeHardwareOutputChannels.load(std::memory_order_relaxed);
   }
 
   bool isPlayHeadPlaying() const { return playHead.playing.load(std::memory_order_relaxed); }
@@ -1896,6 +1944,9 @@ mutable juce::CriticalSection lock;
 
   static constexpr int kMaxClockOutDevices = 8;
   FanfarePlayHead playHead;
+  std::atomic<uint64_t> clickOutputMask{0};
+  std::atomic<int> activeHardwareOutputChannels{2};
+  juce::AudioBuffer<float> clickScratch{1, 2048};
   std::atomic<bool> pendingBeat1Resync{false};
   std::atomic<bool> midiClockInEnabled{false};
   Fanfare::MidiClockInTracker clockInTracker;

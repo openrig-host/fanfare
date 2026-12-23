@@ -3803,6 +3803,44 @@ void runSoundFontSlotTests(CheckFn&& check) {
         for (const auto meta : buf)
             if (meta.getMessage().isMidiStop()) ++stopCount;
         check(stopCount == 1, "MidiClock: ClockOutGenerator emits Stop (0xFC) on transport stop");
+
+        // Per-channel Click Output bitmask routing (e.g. Out 3, 4, 8 selected; Out 1-2 silent)
+        {
+            FanfareEngine clkEng;
+            check(clkEng.getClickOutputMask() == 0, "ClickOut: defaults to IEM Bus (mask 0)");
+            clkEng.toggleClickOutputChannel(2); // Out 3
+            clkEng.toggleClickOutputChannel(3); // Out 4
+            clkEng.toggleClickOutputChannel(7); // Out 8
+            const uint64_t expected = (uint64_t(1) << 2) | (uint64_t(1) << 3) | (uint64_t(1) << 7);
+            check(clkEng.getClickOutputMask() == expected,
+                  "ClickOut: toggleClickOutputChannel sets independent per-channel bits (Out 3, 4, 8)");
+            clkEng.toggleClickOutputChannel(3); // Clear Out 4
+            check(clkEng.getClickOutputMask() == ((uint64_t(1) << 2) | (uint64_t(1) << 7)),
+                  "ClickOut: toggleClickOutputChannel clears individual channel without affecting others");
+            clkEng.setClickOutputMask(0);
+            check(clkEng.getClickOutputMask() == 0, "ClickOut: setClickOutputMask(0) restores IEM Bus default");
+
+            // All 5 synthesized click tones render finite, non-zero audio
+            bool allTonesOk = true;
+            for (int tone = 0; tone <= 4; ++tone) {
+                Fanfare::IemClickTrack ct;
+                ct.prepare(48000.0);
+                ct.setSound(tone);
+                ct.setLevel(0.8f);
+                ct.setEnabled(true);
+                juce::AudioBuffer<float> cb(1, 512);
+                cb.clear();
+                ct.processIntoIem(cb, 512, nullptr);
+                float peak = 0.0f;
+                for (int s = 0; s < 512; ++s) {
+                    const float v = cb.getSample(0, s);
+                    if (!std::isfinite(v)) allTonesOk = false;
+                    peak = juce::jmax(peak, std::abs(v));
+                }
+                if (peak < 0.01f) allTonesOk = false;
+            }
+            check(allTonesOk, "ClickTone: all 5 synthesized tones (Woodblock, Rimshot, Cowbell, Beep, SoftPulse) render finite non-zero audio");
+        }
     }
 
     // Full HarmParams round-trip (all new fields) + Exact Legacy Africa Part 2 & C Split presets
