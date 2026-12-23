@@ -400,6 +400,193 @@
 				.manual-hero h1 { font-size: 1.9em; }
 			}
 
+			/* interactive console map (responsive % coordinates) */
+			.console-map-wrap {
+				position: relative;
+				display: block;
+				width: 100%;
+				line-height: 0;
+			}
+			.console-map-wrap img {
+				display: block;
+				width: 100% !important;
+				height: auto !important;
+				border-radius: 4px;
+			}
+			.console-hotspot {
+				position: absolute;
+				background: rgba(79, 172, 254, 0.06) !important;
+				border: 1.5px solid rgba(79, 172, 254, 0.35) !important;
+				border-radius: 5px;
+				padding: 0 !important;
+				margin: 0 !important;
+				min-width: 0 !important;
+				height: auto;
+				cursor: pointer;
+				transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+				z-index: 5;
+			}
+			.console-hotspot:hover,
+			.console-hotspot.is-active {
+				background: rgba(79, 172, 254, 0.18) !important;
+				border-color: var(--accent) !important;
+				box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.28), inset 0 0 14px rgba(79, 172, 254, 0.16) !important;
+				z-index: 8;
+			}
+			.console-pin {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				width: 22px;
+				height: 22px;
+				border-radius: 50%;
+				background: rgba(17, 21, 28, 0.92);
+				border: 1.5px solid var(--accent);
+				color: var(--text);
+				font-family: var(--font-mono);
+				font-size: 11px;
+				font-weight: 600;
+				line-height: 19px;
+				text-align: center;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+				pointer-events: none;
+				transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+			}
+			.console-hotspot:hover .console-pin,
+			.console-hotspot.is-active .console-pin {
+				background: var(--accent);
+				color: var(--on-accent);
+				transform: translate(-50%, -50%) scale(1.12);
+			}
+			.console-inspector {
+				position: fixed;
+				z-index: 15000;
+				width: min(440px, calc(100vw - 32px));
+				max-height: calc(100vh - 32px);
+				overflow-y: auto;
+				padding: 1.05em 1.2em;
+				background: rgba(18, 24, 34, 0.97);
+				backdrop-filter: blur(10px);
+				border: 1px solid var(--accent);
+				border-left: 3px solid var(--accent);
+				border-radius: 10px;
+				text-align: left;
+				line-height: 1.55;
+				box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(79, 172, 254, 0.25);
+				display: none;
+			}
+			.console-inspector.is-open {
+				display: block;
+			}
+			.console-map-hintbar {
+				margin-top: 0.55em;
+				font-family: var(--font-mono);
+				font-size: 0.76em;
+				color: var(--dim);
+				text-align: center;
+			}
+			.console-inspector-close {
+				font-family: var(--font-mono) !important;
+				font-size: 0.85em !important;
+				height: auto !important;
+				line-height: 1 !important;
+				padding: 0.32em 0.58em !important;
+				border-radius: 4px !important;
+			}
+			.console-inspector-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin-bottom: 0.45em;
+			}
+			.console-inspector-badge {
+				font-family: var(--font-mono);
+				font-size: 0.72em;
+				font-weight: 600;
+				letter-spacing: 0.07em;
+				text-transform: uppercase;
+				color: var(--amber);
+				background: rgba(229, 192, 123, 0.14);
+				border: 1px solid rgba(229, 192, 123, 0.3);
+				padding: 0.16em 0.6em;
+				border-radius: 4px;
+			}
+			.console-inspector-nav {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+			}
+			.console-inspector-nav button {
+				font-family: var(--font-mono) !important;
+				font-size: 0.74em !important;
+				height: auto !important;
+				line-height: 1.2 !important;
+				padding: 0.32em 0.7em !important;
+				border-radius: 4px !important;
+			}
+			.console-inspector-title {
+				font-size: 1.08em;
+				font-weight: 600;
+				color: var(--text);
+				margin: 0 0 0.35em 0;
+			}
+			.console-inspector-desc {
+				font-size: 0.9em;
+				color: var(--body);
+				margin: 0 0 0.75em 0;
+			}
+			.console-inspector-bullets {
+				margin: 0 0 0.85em 1.25em;
+				padding: 0;
+				font-size: 0.85em;
+				color: var(--body);
+				columns: 2;
+				column-gap: 1.5em;
+			}
+			.console-inspector-bullets li {
+				margin-bottom: 0.3em;
+				break-inside: avoid;
+			}
+			@media screen and (max-width: 736px) {
+				.console-inspector-bullets { columns: 1; }
+			}
+			.console-inspector-actions {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+			.console-inspector-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-family: var(--font-mono);
+				font-size: 0.8em;
+				font-weight: 600;
+				color: var(--on-accent) !important;
+				background: var(--accent);
+				border: none !important;
+				border-radius: 5px;
+				padding: 0.42em 0.95em;
+				text-decoration: none;
+			}
+			.console-inspector-link:hover {
+				background: #73bfff;
+				color: var(--on-accent) !important;
+			}
+			.console-inspector-hint {
+				font-family: var(--font-mono);
+				font-size: 0.74em;
+				color: var(--dim);
+			}
+			@media screen and (max-width: 736px) {
+				.console-pin { width: 18px; height: 18px; font-size: 9.5px; line-height: 15px; }
+			}
+
 			/* lightbox unchanged */
 			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
 			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
@@ -490,8 +677,44 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-								<div class="image main" data-position="center">
-									<span class="image fit"><img src="screenshots/hi/fanfare_v1_82_console.jpg" alt="Fanfare स्टूडियो लाइव कंसोल" /><span class="img-caption">पूरा स्टेज कंसोल: 24 स्ट्रिप्स, मास्टर FOH/IEM सेक्शन और हमेशा दिखने वाला सेटलिस्ट बार।</span></span>
+																<div class="image main" data-position="center">
+									<div class="image fit">
+										<div class="console-map-wrap" id="consoleMap">
+											<img src="screenshots/hi/fanfare_v1_82_console.jpg" alt="Fanfare स्टूडियो लाइव कंसोल" />
+											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
+											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
+											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
+											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
+											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
+											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
+											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
+											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
+											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
+											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
+											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
+											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
+											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
+											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
+											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
+										</div>
+										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
+										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
+											<div class="console-inspector-head">
+												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
+												<div class="console-inspector-nav">
+													<button type="button" id="ciPrev">&larr; Prev</button>
+													<button type="button" id="ciNext">Next &rarr;</button>
+													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
+												</div>
+											</div>
+											<div class="console-inspector-title" id="ciTitle"></div>
+											<p class="console-inspector-desc" id="ciDesc"></p>
+											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
+											<div class="console-inspector-actions">
+												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
+											</div>
+										</div>
+									</div>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -1388,5 +1611,6 @@
 				});
 			</script>
 
+				<script src="console-map-i18n.js"></script>
 	</body>
 </html>
