@@ -1617,6 +1617,8 @@ void MainComponent::loadEngineTuningSettings() {
   }
   if (v.hasProperty("midiClockOutEnabled"))
     engine.setMidiClockOutEnabled((bool)v["midiClockOutEnabled"]);
+  if (v.hasProperty("clickOutputMask"))
+    engine.setClickOutputMask((uint64_t)(juce::int64)v["clickOutputMask"]);
 }
 
 void MainComponent::saveProgramChangeModePreference() const {
@@ -1630,6 +1632,7 @@ void MainComponent::saveMidiClockPreferences() const {
     obj.setProperty("midiClockInDevice", engine.getMidiClockInDeviceName());
     obj.setProperty("midiClockOutEnabled", engine.isMidiClockOutEnabled());
     obj.setProperty("midiClockSendTransport", engine.isMidiClockSendTransportEnabled());
+    obj.setProperty("clickOutputMask", (juce::int64)engine.getClickOutputMask());
     juce::Array<juce::var> outArr;
     for (const auto &id : engine.getMidiClockOutDeviceIds())
       outArr.add(id);

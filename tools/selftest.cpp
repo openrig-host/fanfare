@@ -3803,6 +3803,23 @@ void runSoundFontSlotTests(CheckFn&& check) {
         for (const auto meta : buf)
             if (meta.getMessage().isMidiStop()) ++stopCount;
         check(stopCount == 1, "MidiClock: ClockOutGenerator emits Stop (0xFC) on transport stop");
+
+        // Per-channel Click Output bitmask routing (e.g. Out 3, 4, 8 selected; Out 1-2 silent)
+        {
+            FanfareEngine clkEng;
+            check(clkEng.getClickOutputMask() == 0, "ClickOut: defaults to IEM Bus (mask 0)");
+            clkEng.toggleClickOutputChannel(2); // Out 3
+            clkEng.toggleClickOutputChannel(3); // Out 4
+            clkEng.toggleClickOutputChannel(7); // Out 8
+            const uint64_t expected = (uint64_t(1) << 2) | (uint64_t(1) << 3) | (uint64_t(1) << 7);
+            check(clkEng.getClickOutputMask() == expected,
+                  "ClickOut: toggleClickOutputChannel sets independent per-channel bits (Out 3, 4, 8)");
+            clkEng.toggleClickOutputChannel(3); // Clear Out 4
+            check(clkEng.getClickOutputMask() == ((uint64_t(1) << 2) | (uint64_t(1) << 7)),
+                  "ClickOut: toggleClickOutputChannel clears individual channel without affecting others");
+            clkEng.setClickOutputMask(0);
+            check(clkEng.getClickOutputMask() == 0, "ClickOut: setClickOutputMask(0) restores IEM Bus default");
+        }
     }
 
     // Full HarmParams round-trip (all new fields) + Exact Legacy Africa Part 2 & C Split presets
