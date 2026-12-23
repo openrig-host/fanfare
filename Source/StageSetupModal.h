@@ -32,7 +32,7 @@ inline juce::Image loadStageSetupArtwork(const juce::String& key) {
 }
 
 // Compact popover to edit per-device MIDI conditioning (force channel,
-// transpose, sustain polarity invert, and CC remap).
+// transpose, velocity curve, sustain polarity invert, and CC remap).
 class DeviceConditioningPopover : public juce::Component {
 public:
     DeviceConditioningPopover(DeviceAliasBinding initial,
@@ -68,6 +68,15 @@ public:
         transSlider.setValue(binding.transposeSemis, juce::dontSendNotification);
         addAndMakeVisible(transSlider);
 
+        styleLbl(velCurveLbl, "VELOCITY CURVE"); addAndMakeVisible(velCurveLbl);
+        velCurveCombo.addItem("Linear (Default)", 1);
+        velCurveCombo.addItem("Soft (Boost Light)", 2);
+        velCurveCombo.addItem("Hard (Tame Heavy)", 3);
+        velCurveCombo.addItem("Max (Fixed 127)", 4);
+        velCurveCombo.setSelectedId(juce::jlimit(0, 3, (int)binding.velocityCurve) + 1,
+                                    juce::dontSendNotification);
+        addAndMakeVisible(velCurveCombo);
+
         invertSusToggle.setButtonText(TR_ID("button:e9587efb", "Invert Sustain Pedal Polarity (CC 64)"));
         invertSusToggle.setToggleState(binding.invertSustain, juce::dontSendNotification);
         addAndMakeVisible(invertSusToggle);
@@ -86,6 +95,7 @@ public:
         applyBtn.onClick = [this] {
             binding.forceChannel = chCombo.getSelectedId() - 1;
             binding.transposeSemis = (int)transSlider.getValue();
+            binding.velocityCurve = velocityCurveFromInt(velCurveCombo.getSelectedId() - 1);
             binding.invertSustain = invertSusToggle.getToggleState();
             binding.ccRemaps.clear();
             juce::StringArray toks;
@@ -108,7 +118,7 @@ public:
         };
         addAndMakeVisible(applyBtn);
 
-        setSize(330, 236);
+        setSize(330, 270);
     }
 
     void paint(juce::Graphics& g) override {
@@ -131,6 +141,11 @@ public:
         transSlider.setBounds(r2);
         r.removeFromTop(8);
 
+        auto r3 = r.removeFromTop(26);
+        velCurveLbl.setBounds(r3.removeFromLeft(115));
+        velCurveCombo.setBounds(r3);
+        r.removeFromTop(8);
+
         invertSusToggle.setBounds(r.removeFromTop(24));
         r.removeFromTop(8);
 
@@ -144,8 +159,8 @@ public:
 private:
     DeviceAliasBinding binding;
     std::function<void(const DeviceAliasBinding&)> applyCb;
-    juce::Label titleLbl, hintLbl, chLbl, transLbl, ccLbl;
-    juce::ComboBox chCombo;
+    juce::Label titleLbl, hintLbl, chLbl, transLbl, velCurveLbl, ccLbl;
+    juce::ComboBox chCombo, velCurveCombo;
     juce::Slider transSlider;
     juce::ToggleButton invertSusToggle;
     juce::TextEditor ccEditor;
@@ -829,9 +844,10 @@ private:
             row->addAndMakeVisible(row->learnBtn);
 
             const bool hasCond = (b.forceChannel > 0 || b.transposeSemis != 0 ||
+                                  b.velocityCurve != VelocityCurve::Linear ||
                                   b.invertSustain || !b.ccRemaps.empty());
             row->tweakBtn.setButtonText(hasCond ? "TWEAK *" : "TWEAK");
-            row->tweakBtn.setTooltip(TR_ID("tooltip:505767de", "Set per-device Force Channel, Transpose, Invert Sustain, or CC Remaps."));
+            row->tweakBtn.setTooltip(TR_ID("tooltip:505767de", "Set per-device Force Channel, Transpose, Velocity Curve, Invert Sustain, or CC Remaps."));
             Fanfare::setButtonRole(row->tweakBtn, hasCond ? Fanfare::ButtonRole::Primary
                                                           : Fanfare::ButtonRole::Standard);
             row->tweakBtn.onClick = [this, i, btn = &row->tweakBtn] {

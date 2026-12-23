@@ -16,7 +16,12 @@ struct SetupMidiTrigger {
     juce::String toString() const {
         if (number == -1) return "";
         if (isNoteOn) return "Note " + juce::String(number);
-        return (isProgramChange ? "PC " : "CC ") + juce::String(number);
+        juce::String label = isProgramChange
+            ? ("PC " + juce::String(number + 1))
+            : ("CC " + juce::String(number));
+        if (channel > 0)
+            label += " ch" + juce::String(channel);
+        return label;
     }
 };
 

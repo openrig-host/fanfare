@@ -5,6 +5,8 @@
 #include "SetlistManager.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
+#include "ProgramChangePickerPopover.h"
+#include "SetupMidiTriggers.h"
 #include "ThemeManager.h"
 
 namespace Fanfare {
@@ -90,6 +92,8 @@ public:
 
     std::function<void()> onAddCurrentRequested;
     std::function<void(const juce::File&, int)> onLoadSetupRequested;
+    std::function<bool()> isPcSwitchModeEnabled;
+    std::function<void()> onEnablePcSwitchMode;
 
     void chooseSave() {
         const auto current = SetlistManager::getInstance().getCurrentSetlistFile();
@@ -176,11 +180,14 @@ public:
         g.drawText(juce::String(row + 1).paddedLeft('0', 2),
                    6, 0, 20, height, juce::Justification::centredLeft, false);
 
-        // Song title
+        // Song title (+ optional MIDI Program Change badge)
         const bool missing = !setups[row].existsAsFile();
         juce::String name = setups[row].getFileNameWithoutExtension() + (missing ? " (Missing)" : "");
+        const auto trigger = SetupMidiTriggers::getInstance().getTrigger(setups[row].getFileName());
+        if (trigger.number >= 0)
+            name += "  [" + trigger.toString() + "]";
         g.setFont(BoutiqueLookAndFeel::uiFont(13.0f, isLive || isSelected));
-        g.setColour(missing ? t.danger : isLive ? t.foh : t.text);
+        g.setColour(missing ? t.danger : isLive ? t.foh : (trigger.number >= 0 ? t.iem : t.text));
         g.drawText(name, 28, 0, width - (isLive ? 68 : 34), height,
                    juce::Justification::centredLeft, true);
 
@@ -189,6 +196,58 @@ public:
             g.setColour(t.foh);
             g.drawText("LIVE", width - 38, 0, 32, height, juce::Justification::centredRight, false);
         }
+    }
+
+    void listBoxItemClicked(int row, const juce::MouseEvent& e) override {
+        if (!e.mods.isPopupMenu())
+            return;
+        auto setups = SetlistManager::getInstance().getSetupsSnapshot();
+        if (row < 0 || row >= setups.size())
+            return;
+        const juce::File file = setups[row];
+        const auto existing = SetupMidiTriggers::getInstance().getTrigger(file.getFileName());
+        const auto rowBounds = listBox.localAreaToGlobal(listBox.getRowPosition(row, true));
+
+        juce::PopupMenu menu;
+        menu.addItem(1, "Set MIDI Program Change...");
+        menu.addItem(2, TR_ID("menu:3801ac9a", "Clear MIDI Trigger"), existing.number >= 0);
+
+        juce::Component::SafePointer<SetlistPanel> safeThis(this);
+        menu.showMenuAsync(juce::PopupMenu::Options(), [safeThis, file, existing, rowBounds](int result) {
+            if (safeThis == nullptr || result == 0)
+                return;
+            if (result == 1) {
+                ProgramChangePickerPopover::Options opts;
+                opts.targetName = file.getFileNameWithoutExtension();
+                opts.initialRawPc = (existing.isProgramChange && !existing.isNoteOn && existing.number >= 0)
+                                        ? existing.number
+                                        : -1;
+                opts.initialChannel = existing.channel;
+                opts.showEnableSwitchToggle =
+                    safeThis->isPcSwitchModeEnabled && !safeThis->isPcSwitchModeEnabled();
+                opts.onApply = [safeThis, file](int rawPc, int channel, bool enableSwitch) {
+                    if (rawPc < 0) {
+                        SetupMidiTriggers::getInstance().clearTrigger(file.getFileName());
+                    } else {
+                        SetupMidiTrigger t;
+                        t.isProgramChange = true;
+                        t.isNoteOn = false;
+                        t.number = rawPc;
+                        t.channel = channel;
+                        SetupMidiTriggers::getInstance().setTrigger(file.getFileName(), t);
+                        if (enableSwitch && safeThis != nullptr && safeThis->onEnablePcSwitchMode)
+                            safeThis->onEnablePcSwitchMode();
+                    }
+                    if (safeThis != nullptr)
+                        safeThis->listBox.repaint();
+                };
+                auto content = std::make_unique<ProgramChangePickerPopover>(std::move(opts));
+                juce::CallOutBox::launchAsynchronously(std::move(content), rowBounds, nullptr);
+            } else if (result == 2) {
+                SetupMidiTriggers::getInstance().clearTrigger(file.getFileName());
+                safeThis->listBox.repaint();
+            }
+        });
     }
 
     void listBoxItemDoubleClicked(int row, const juce::MouseEvent&) override {

@@ -3,6 +3,7 @@
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
 #include "FanfareConstants.h"
+#include "ProgramChangePickerPopover.h"
 #include "SetupMidiTriggers.h"
 #include "SetlistManager.h"
 #include "ThemeManager.h"
@@ -396,6 +397,7 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
     if (kind == Kind::Setups) {
       menu.addItem(8, TR_ID("menu:f53ae47b", "Diagnose & repair (Rig Doctor)..."));
       menu.addSeparator();
+      menu.addItem(11, "Set MIDI Program Change...");
       bool isCurrentlyLearning = (learningFile == item.file);
       if (isCurrentlyLearning) {
         menu.addItem(3, TR_ID("menu:f7ab617a", "Cancel Learn"));
@@ -413,13 +415,42 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
     menu.addItem(4, TR_ID("menu:d79f9da5", "Delete Item"));
 
     juce::File clickedFile = item.file;
+    const juce::Rectangle<int> rowScreenBounds = localAreaToGlobal(getRowPosition(row, true));
     juce::Component::SafePointer<LibraryList> safeThis(this);
-    menu.showMenuAsync(juce::PopupMenu::Options(), [safeThis, clickedFile, folderIdMap](int result) {
+    menu.showMenuAsync(juce::PopupMenu::Options(), [safeThis, clickedFile, rowScreenBounds, folderIdMap](int result) {
       if (safeThis == nullptr || result == 0) return;
       auto file = clickedFile;
 
       if (result == 10) {
         safeThis->toggleFavorite(file);
+      } else if (result == 11) {
+        const auto existing = SetupMidiTriggers::getInstance().getTrigger(file.getFileName());
+        Fanfare::ProgramChangePickerPopover::Options opts;
+        opts.targetName = file.getFileNameWithoutExtension();
+        opts.initialRawPc = (existing.isProgramChange && !existing.isNoteOn && existing.number >= 0)
+                                ? existing.number
+                                : -1;
+        opts.initialChannel = existing.channel;
+        opts.showEnableSwitchToggle =
+            safeThis->isPcSwitchModeEnabled && !safeThis->isPcSwitchModeEnabled();
+        opts.onApply = [safeThis, file](int rawPc, int channel, bool enableSwitch) {
+          if (rawPc < 0) {
+            SetupMidiTriggers::getInstance().clearTrigger(file.getFileName());
+          } else {
+            SetupMidiTrigger t;
+            t.isProgramChange = true;
+            t.isNoteOn = false;
+            t.number = rawPc;
+            t.channel = channel;
+            SetupMidiTriggers::getInstance().setTrigger(file.getFileName(), t);
+            if (enableSwitch && safeThis != nullptr && safeThis->onEnablePcSwitchMode)
+              safeThis->onEnablePcSwitchMode();
+          }
+          if (safeThis != nullptr)
+            safeThis->repaint();
+        };
+        auto content = std::make_unique<Fanfare::ProgramChangePickerPopover>(std::move(opts));
+        juce::CallOutBox::launchAsynchronously(std::move(content), rowScreenBounds, nullptr);
       } else if (result == 100) {
         safeThis->moveItemToFolder(file, "");
       } else if (result == 999) {
@@ -540,6 +571,13 @@ LibraryPanel::LibraryPanel() {
                                    const juce::File &newFile) {
     if (onSetupMoved)
       onSetupMoved(oldFile, newFile);
+  };
+  setupsList->isPcSwitchModeEnabled = [this]() {
+    return isPcSwitchModeEnabled ? isPcSwitchModeEnabled() : true;
+  };
+  setupsList->onEnablePcSwitchMode = [this]() {
+    if (onEnablePcSwitchMode)
+      onEnablePcSwitchMode();
   };
   addChildComponent(setupsList.get());
 
