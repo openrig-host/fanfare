@@ -1303,6 +1303,7 @@ void importRigFromJson(const juce::String &json) {
       }
     }
   }
+  void flushPendingReusedStateRestores();
 void applyRig(const juce::var &rig);
 void performLegacyMigration();
 Fanfare::Song getSongRepresentation(const juce::String& songName = "Current Rig");
@@ -1734,6 +1735,16 @@ std::atomic<int> postLoadFadeTotal{0};
 std::atomic<juce::int64> lastRigApplyEndTicks{0};
 std::atomic<float> lastQuietWindowMs{0.0f};
 std::vector<std::unique_ptr<juce::AudioPluginInstance>> pendingReapPlugins;
+struct PendingReusedStateRestore {
+  int slotIdx = -1;
+  int chainIdx = 0;
+  bool isFohOrChannel = true;
+  juce::String key;
+  juce::String expectedNormalizedPath;
+  juce::String newStateBase64;
+};
+std::vector<PendingReusedStateRestore> pendingReusedStateRestores;
+bool deferReusedStateRestores = false;
 // Master FX chains
   mutable juce::SpinLock masterFxLock;
 std::vector<std::unique_ptr<juce::AudioPluginInstance>> fohPluginChain;
