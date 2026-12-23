@@ -73,8 +73,12 @@ public:
 
   // Mixes click into iemBus (and optionally fallbackFohBus when the interface
   // has no dedicated IEM output pair so the click is not silently dropped).
+  // Sets *outCountInCompleted = true on the exact block a 1-bar / 2-bar count-in finishes.
   void processIntoIem(juce::AudioBuffer<float> &iemBus, int numSamples,
-                      juce::AudioBuffer<float> *fallbackFohBus = nullptr) noexcept {
+                      juce::AudioBuffer<float> *fallbackFohBus = nullptr,
+                      bool *outCountInCompleted = nullptr) noexcept {
+    if (outCountInCompleted != nullptr)
+      *outCountInCompleted = false;
     if (numSamples <= 0 || iemBus.getNumChannels() <= 0)
       return;
 
@@ -111,6 +115,8 @@ public:
           if (totalBeatsPlayed >= maxBeats) {
             enabled.store(false, std::memory_order_relaxed);
             currentBeat.store(0, std::memory_order_relaxed);
+            if (outCountInCompleted != nullptr)
+              *outCountInCompleted = true;
             break;
           }
         }
@@ -218,6 +224,14 @@ private:
         f2 = accent ? 2520.0f : 1620.0f;
         decaySec = accent ? 0.018f : 0.013f;
         break;
+    }
+
+    // Pitch count-in clicks distinctly higher (+major 3rd / brighter, tighter decay)
+    // so performers immediately distinguish count-in beats from the main song click.
+    if (mode.load(std::memory_order_relaxed) != Continuous) {
+      f1 *= 1.25f;
+      f2 *= 1.25f;
+      decaySec *= 0.85f;
     }
 
     inc1 = f1 / srF;

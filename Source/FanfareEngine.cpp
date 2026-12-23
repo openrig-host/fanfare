@@ -300,6 +300,11 @@ void FanfareEngine::loadScene(int index)
       slot->getSampler().enabled.store(st.samplerEnabled);
     }
 
+    if (sceneCopy.bpmOverride >= 30.0)
+      setMasterBpm(sceneCopy.bpmOverride);
+    else if (!isMidiClockInEnabled())
+      setMasterBpm(getSongClickBpm());
+
     fireOnLoadMidiActions(sceneCopy.onLoadMidi);
   }
 
@@ -335,6 +340,22 @@ void FanfareEngine::clearSceneMidiTrigger(int index)
       scenes[index].midiProgramChange = -1;
       scenes[index].midiChannel = 0;
     }
+  }
+
+void FanfareEngine::setSceneBpmOverride(int index, double bpm)
+{
+    juce::ScopedLock sl(scenesLock);
+    if (index >= 0 && index < (int)scenes.size()) {
+      scenes[index].bpmOverride = (bpm >= 30.0) ? juce::jlimit(30.0, 260.0, bpm) : 0.0;
+    }
+  }
+
+double FanfareEngine::getSceneBpmOverride(int index) const
+{
+    juce::ScopedLock sl(scenesLock);
+    if (index >= 0 && index < (int)scenes.size())
+      return scenes[index].bpmOverride;
+    return 0.0;
   }
 
   
@@ -1692,6 +1713,8 @@ void FanfareEngine::loadPluginList()
       sceneObj->setProperty("name", scene.name);
       sceneObj->setProperty("midiProgramChange", scene.midiProgramChange);
       sceneObj->setProperty("midiChannel", scene.midiChannel);
+      if (scene.bpmOverride >= 30.0)
+        sceneObj->setProperty("bpmOverride", scene.bpmOverride);
       sceneObj->setProperty("colorArgb", (juce::int64)scene.colorArgb);
       if (!scene.onLoadMidi.empty())
         sceneObj->setProperty("onLoadMidi", Fanfare::writeOnLoadMidiArray(scene.onLoadMidi));
@@ -1816,6 +1839,12 @@ void FanfareEngine::applyRig(const juce::var &rig)
         }
       }
     }
+
+    // Stop hygiene: send All-Notes-Off / Sustain-Off to any opened external MIDI
+    // outputs so hardware synths don't sustain notes across a song switch, and
+    // reset host PlayHead cleanly to Bar 1, Beat 1 for the incoming song.
+    requestExternalAllNotesOff();
+    resyncBeat1();
 
     fohMasterLevel = (float)rig.getProperty("fohMasterLevel", 1.0);
     iemMasterLevel = (float)rig.getProperty("iemMasterLevel", 1.0);
@@ -2325,6 +2354,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
           Scene newScene(sv.getProperty("name", "Scene").toString());
           newScene.midiProgramChange = sv.getProperty("midiProgramChange", -1);
           newScene.midiChannel = sv.getProperty("midiChannel", 0);
+          newScene.bpmOverride = (double)sv.getProperty("bpmOverride", 0.0);
           newScene.colorArgb = static_cast<juce::uint32>((juce::int64)sv.getProperty("colorArgb", 0));
           newScene.onLoadMidi = Fanfare::readOnLoadMidiArray(sv.getProperty("onLoadMidi", juce::var()));
 

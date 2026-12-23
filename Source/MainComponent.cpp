@@ -1621,6 +1621,8 @@ void MainComponent::loadEngineTuningSettings() {
     engine.setClickOutputMask((uint64_t)(juce::int64)v["clickOutputMask"]);
   if (v.hasProperty("clickSound"))
     engine.getClickTrack().setSound((int)v["clickSound"]);
+  if (v.hasProperty("midiClockOutOffsetMs"))
+    engine.setMidiClockOutOffsetMs((double)v["midiClockOutOffsetMs"]);
 }
 
 void MainComponent::saveProgramChangeModePreference() const {
@@ -1634,6 +1636,7 @@ void MainComponent::saveMidiClockPreferences() const {
     obj.setProperty("midiClockInDevice", engine.getMidiClockInDeviceName());
     obj.setProperty("midiClockOutEnabled", engine.isMidiClockOutEnabled());
     obj.setProperty("midiClockSendTransport", engine.isMidiClockSendTransportEnabled());
+    obj.setProperty("midiClockOutOffsetMs", engine.getMidiClockOutOffsetMs());
     obj.setProperty("clickOutputMask", (juce::int64)engine.getClickOutputMask());
     obj.setProperty("clickSound", engine.getClickTrack().getSound());
     juce::Array<juce::var> outArr;
@@ -2880,7 +2883,7 @@ void MainComponent::reportAudioJitter() {
 void MainComponent::syncClickButton() {
   const auto &click = engine.getClickTrack();
   const bool on = click.isEnabled();
-  const auto bpm = juce::roundToInt(on ? click.getBpm() : engine.getSongClickBpm());
+  const auto bpm = juce::roundToInt(on ? click.getBpm() : engine.getMasterBpm());
   const auto text = TR("CLICK") + " (" + juce::String(bpm) + ")";
   if (clickBtn.getButtonText() != text)
     clickBtn.setButtonText(text);

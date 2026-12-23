@@ -404,6 +404,7 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
             Scene sc(sv.getProperty("name", "Scene").toString());
             sc.midiProgramChange = sv.getProperty("midiProgramChange", -1);
             sc.midiChannel = sv.getProperty("midiChannel", 0);
+            sc.bpmOverride = (double)sv.getProperty("bpmOverride", 0.0);
             sc.colorArgb = static_cast<juce::uint32>((juce::int64)sv.getProperty("colorArgb", 0));
             sc.onLoadMidi = readOnLoadMidiArray(sv.getProperty("onLoadMidi", juce::var()));
             if (auto* sts = sv.getProperty("states", juce::var()).getArray()) {
@@ -681,6 +682,8 @@ juce::var RigSerializer::songToVar(const Song& song) {
         so->setProperty("name", scene.name);
         so->setProperty("midiProgramChange", scene.midiProgramChange);
         so->setProperty("midiChannel", scene.midiChannel);
+        if (scene.bpmOverride >= 30.0)
+            so->setProperty("bpmOverride", scene.bpmOverride);
         if (!scene.onLoadMidi.empty())
             so->setProperty("onLoadMidi", writeOnLoadMidiArray(scene.onLoadMidi));
         so->setProperty("colorArgb", (juce::int64)scene.colorArgb);

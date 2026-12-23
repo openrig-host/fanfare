@@ -1741,6 +1741,7 @@ void MainComponent::showClickPopover() {
   struct ClickPopoverComp : public juce::Component, private juce::Timer {
     Fanfare::IemClickTrack &clk;
     juce::Label titleLbl{"", "IEM-ONLY CLICK / COUNT-IN"};
+    juce::Label clockStatusLbl{"", "INT MASTER"};
     juce::Label bpmLbl{"", "BPM"};
     juce::Slider bpmSlider;
     juce::TextButton tapBtn{"TAP"};
@@ -1768,11 +1769,61 @@ void MainComponent::showClickPopover() {
     juce::ToggleButton clockOutToggle{"MIDI Clock Out"};
     juce::TextButton clockOutDevBtn{"Outputs: None"};
     juce::ToggleButton sendTransportToggle{"Send Start/Stop (0xFA/0xFC)"};
+    juce::Label clockOffsetLbl{"", "CLOCK OFFSET"};
+    juce::Slider clockOffsetSlider;
     FanfareEngine &eng;
     std::function<void()> onClockPrefsChanged;
     bool learningMidi = false;
     unsigned midiLearnAttempt = 0;
-    Fanfare::TapTempoTracker tapTracker;
+
+    void showQuickMidiTriggerMenu(juce::Component *anchor, const char *key, const juce::String &label) {
+      auto &trigs = SetupMidiTriggers::getInstance();
+      const auto existing = trigs.getTrigger(key);
+      juce::PopupMenu menu;
+      if (existing.number >= 0)
+        menu.addItem(-1, "Assigned: " + existing.toString(), false, false);
+      menu.addItem(1, "Learn MIDI CC for " + label + "...");
+      menu.addItem(2, "Clear MIDI Binding", existing.number >= 0);
+      juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
+      menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(anchor),
+                         [safeThis, key, label](int choice) {
+                           if (safeThis == nullptr || choice <= 0)
+                             return;
+                           if (choice == 2) {
+                             SetupMidiTriggers::getInstance().clearTrigger(key);
+                             return;
+                           }
+                           if (choice == 1) {
+                             Fanfare::MidiLearnBus::Target target;
+                             target.label = label;
+                             target.targetId = key;
+                             target.minimumValue = SetupMidiTriggers::kCcPressValue;
+                             Fanfare::MidiLearnBus::getInstance().arm(
+                                 std::move(target), safeThis.getComponent(),
+                                 [key](int cc, int channel) {
+                                   SetupMidiTrigger t;
+                                   t.isProgramChange = false;
+                                   t.number = cc;
+                                   t.channel = channel;
+                                   SetupMidiTriggers::getInstance().setTrigger(key, t);
+                                 });
+                           }
+                         });
+    }
+
+    struct RightClickButton : public juce::TextButton {
+      using juce::TextButton::TextButton;
+      std::function<void()> onRightClick;
+      void mouseUp(const juce::MouseEvent &e) override {
+        if (e.mods.isPopupMenu() && onRightClick) {
+          onRightClick();
+          return;
+        }
+        juce::TextButton::mouseUp(e);
+      }
+    };
+    RightClickButton tapBtnRc{"TAP"};
+    RightClickButton syncBeat1BtnRc{"SYNC 1"};
 
     ClickPopoverComp(Fanfare::IemClickTrack &c, FanfareEngine &e,
                      std::function<void()> onSaveClockPrefs)
@@ -1780,6 +1831,10 @@ void MainComponent::showClickPopover() {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.0f, 0.06f));
       titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
       addAndMakeVisible(titleLbl);
+
+      clockStatusLbl.setFont(BoutiqueLookAndFeel::monoFont(10.5f, true));
+      clockStatusLbl.setJustificationType(juce::Justification::centredRight);
+      addAndMakeVisible(clockStatusLbl);
 
       bpmLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(bpmLbl);
@@ -1793,21 +1848,25 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(bpmSlider);
 
-      Fanfare::setButtonRole(tapBtn, Fanfare::ButtonRole::Standard);
-      tapBtn.setTooltip("Tap tempo (4-tap rolling average with outlier rejection).");
-      tapBtn.onClick = [this] {
+      Fanfare::setButtonRole(tapBtnRc, Fanfare::ButtonRole::Standard);
+      tapBtnRc.setTooltip("Tap tempo (4-tap rolling average). Right-click to MIDI-learn a tap pedal.");
+      tapBtnRc.onClick = [this] {
         const double nowMs = juce::Time::getMillisecondCounterHiRes();
-        if (auto tapped = tapTracker.registerTap(nowMs)) {
-          bpmSlider.setValue(std::round(*tapped), juce::sendNotificationSync);
-        }
-        eng.resyncBeat1();
+        if (auto tapped = eng.registerTapTempo(nowMs))
+          bpmSlider.setValue(std::round(*tapped), juce::dontSendNotification);
       };
-      addAndMakeVisible(tapBtn);
+      tapBtnRc.onRightClick = [this] {
+        showQuickMidiTriggerMenu(&tapBtnRc, SetupMidiTriggers::kTapTempoKey, "Tap Tempo");
+      };
+      addAndMakeVisible(tapBtnRc);
 
-      Fanfare::setButtonRole(syncBeat1Btn, Fanfare::ButtonRole::Subtle);
-      syncBeat1Btn.setTooltip("Resync PlayHead, IEM Click, and MIDI Clock Out phase to Beat 1.");
-      syncBeat1Btn.onClick = [this] { eng.resyncBeat1(); };
-      addAndMakeVisible(syncBeat1Btn);
+      Fanfare::setButtonRole(syncBeat1BtnRc, Fanfare::ButtonRole::Subtle);
+      syncBeat1BtnRc.setTooltip("Resync PlayHead, IEM Click, and Clock Out to Beat 1. Right-click to MIDI-learn.");
+      syncBeat1BtnRc.onClick = [this] { eng.resyncBeat1(); };
+      syncBeat1BtnRc.onRightClick = [this] {
+        showQuickMidiTriggerMenu(&syncBeat1BtnRc, SetupMidiTriggers::kSyncBeat1Key, "Sync Beat 1");
+      };
+      addAndMakeVisible(syncBeat1BtnRc);
 
       sigLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(sigLbl);
@@ -2022,8 +2081,8 @@ void MainComponent::showClickPopover() {
           menu.addItem(-1, "(No MIDI outputs found)", false, false);
         } else {
           for (int i = 0; i < outs.size(); ++i) {
-            const bool isTicked = selected.contains(outs[i].first);
-            menu.addItem(i + 1, outs[i].second, true, isTicked);
+            const bool isTicked = selected.contains(outs[i].second);
+            menu.addItem(i + 1, outs[i].first, true, isTicked);
           }
           menu.addSeparator();
           menu.addItem(999, "Clear All Outputs", !selected.isEmpty(), false);
@@ -2036,7 +2095,7 @@ void MainComponent::showClickPopover() {
                              if (choice == 999) {
                                safeThis->eng.setMidiClockOutDevices({});
                              } else if (choice - 1 < outs.size()) {
-                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].first);
+                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].second);
                              }
                              safeThis->syncClockOutLabel();
                              if (safeThis->onClockPrefsChanged)
@@ -2055,8 +2114,22 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(sendTransportToggle);
 
+      clockOffsetLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
+      addAndMakeVisible(clockOffsetLbl);
+      clockOffsetSlider.setRange(-30.0, 30.0, 0.5);
+      clockOffsetSlider.setTextValueSuffix(" ms");
+      clockOffsetSlider.setSliderStyle(juce::Slider::LinearHorizontal);
+      clockOffsetSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 58, 22);
+      clockOffsetSlider.setTooltip("Negative values fire MIDI Clock slightly early to compensate for audio interface output latency.");
+      clockOffsetSlider.setValue(eng.getMidiClockOutOffsetMs(), juce::dontSendNotification);
+      clockOffsetSlider.onValueChange = [this] {
+        eng.setMidiClockOutOffsetMs(clockOffsetSlider.getValue());
+        if (onClockPrefsChanged) onClockPrefsChanged();
+      };
+      addAndMakeVisible(clockOffsetSlider);
+
       startTimerHz(10);
-      setSize(372, 460);
+      setSize(372, 492);
     }
 
     ~ClickPopoverComp() override {
@@ -2067,8 +2140,24 @@ void MainComponent::showClickPopover() {
     void timerCallback() override {
       syncButton();
       if (!bpmSlider.isMouseButtonDown())
-        bpmSlider.setValue(eng.getSongClickBpm(), juce::dontSendNotification);
+        bpmSlider.setValue(std::round(eng.getMasterBpm()), juce::dontSendNotification);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
+      if (!eng.isMidiClockInEnabled()) {
+        clockStatusLbl.setText("INT MASTER", juce::dontSendNotification);
+        clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      } else {
+        const int st = eng.getMidiClockInTracker().getLockState(juce::Time::getMillisecondCounterHiRes());
+        if (st == 1) {
+          clockStatusLbl.setText("EXT LOCKED", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+        } else if (st == 2) {
+          clockStatusLbl.setText("EXT LOST (HOLD)", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
+        } else {
+          clockStatusLbl.setText("EXT WAITING", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+        }
+      }
     }
 
     void syncMidiBinding() {
@@ -2129,13 +2218,15 @@ void MainComponent::showClickPopover() {
 
     void resized() override {
       auto r = getLocalBounds().reduced(12);
-      titleLbl.setBounds(r.removeFromTop(22));
+      auto rTitle = r.removeFromTop(22);
+      clockStatusLbl.setBounds(rTitle.removeFromRight(124));
+      titleLbl.setBounds(rTitle);
       r.removeFromTop(6);
       auto r1 = r.removeFromTop(26);
       bpmLbl.setBounds(r1.removeFromLeft(56));
-      syncBeat1Btn.setBounds(r1.removeFromRight(56).reduced(0, 1));
+      syncBeat1BtnRc.setBounds(r1.removeFromRight(56).reduced(0, 1));
       r1.removeFromRight(4);
-      tapBtn.setBounds(r1.removeFromRight(44).reduced(0, 1));
+      tapBtnRc.setBounds(r1.removeFromRight(44).reduced(0, 1));
       r1.removeFromRight(4);
       bpmSlider.setBounds(r1);
       r.removeFromTop(6);
@@ -2185,6 +2276,10 @@ void MainComponent::showClickPopover() {
       clockOutDevBtn.setBounds(rClkOut);
       r.removeFromTop(6);
       sendTransportToggle.setBounds(r.removeFromTop(22));
+      r.removeFromTop(6);
+      auto rOff = r.removeFromTop(24);
+      clockOffsetLbl.setBounds(rOff.removeFromLeft(88));
+      clockOffsetSlider.setBounds(rOff);
     }
   };
 

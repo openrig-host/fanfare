@@ -190,6 +190,8 @@ int getSceneMidiChannel(int index) const {
   
 void setSceneMidiTrigger(int index, int pc, int channel);
 void clearSceneMidiTrigger(int index);
+void setSceneBpmOverride(int index, double bpm);
+double getSceneBpmOverride(int index) const;
 // Returns the scene index that has been assigned the given PC + channel,
   // or -1 if none found. channel 0 = match any channel.
   int findSceneForProgram(int pc, int channel) const;
@@ -999,6 +1001,16 @@ void processAudio(const float *const *inputData, int numInputs,
           }
         }
 
+        if (pendingExternalAllNotesOff.exchange(false, std::memory_order_acq_rel)) {
+          clockOutScratch.clear();
+          for (int ch = 1; ch <= 16; ++ch) {
+            clockOutScratch.addEvent(juce::MidiMessage::controllerEvent(ch, 64, 0), 0);
+            clockOutScratch.addEvent(juce::MidiMessage::allNotesOff(ch), 0);
+          }
+          for (auto &out : midiOutputs)
+            if (out) out->sendBlockOfMessagesNow(clockOutScratch);
+        }
+
         const int clkOutCount = juce::jlimit(
             0, kMaxClockOutDevices, midiClockOutDeviceCount.load(std::memory_order_acquire));
         if (clkOutCount > 0) {
@@ -1006,7 +1018,9 @@ void processAudio(const float *const *inputData, int numInputs,
                                     midiClockOutEnabled.load(std::memory_order_relaxed),
                                     transportPlaying, clockOutScratch);
           if (!clockOutScratch.isEmpty()) {
-            const double blockStartMs = juce::Time::getMillisecondCounterHiRes();
+            const double blockStartMs =
+                juce::Time::getMillisecondCounterHiRes() +
+                midiClockOutOffsetMs.load(std::memory_order_relaxed);
             for (int k = 0; k < clkOutCount; ++k) {
               const int devIdx = midiClockOutDeviceIdxs[(size_t)k].load(std::memory_order_relaxed);
               if (devIdx >= 0 && devIdx < (int)midiOutputs.size() && midiOutputs[devIdx])
@@ -1035,13 +1049,15 @@ void processAudio(const float *const *inputData, int numInputs,
         }
       }
     }
+    bool countInCompleted = false;
     if (!hasCustomClickOut) {
       const int iemOffCheck = iemOutputOffset.load(std::memory_order_acquire);
       const bool hasDedicatedIemOut =
           iemOffCheck >= 0 && iemOffCheck < numOutputs &&
           outputData[iemOffCheck] != nullptr;
       iemClick.processIntoIem(iemBus, numSamples,
-                              hasDedicatedIemOut ? nullptr : &fohBus);
+                              hasDedicatedIemOut ? nullptr : &fohBus,
+                              &countInCompleted);
     }
 
     // Backing Track Engine: route any split-stereo Click/Cue or Count-In
@@ -1240,7 +1256,7 @@ void processAudio(const float *const *inputData, int numInputs,
       if (hasCustomClickOut) {
         const int clickN = juce::jmin(numSamples, clickScratch.getNumSamples());
         clickScratch.clear(0, 0, clickN);
-        iemClick.processIntoIem(clickScratch, clickN, nullptr);
+        iemClick.processIntoIem(clickScratch, clickN, nullptr, &countInCompleted);
         const float *clkPtr = clickScratch.getReadPointer(0);
         const int maxCh = juce::jmin(numOutputs, 64);
         for (int ch = 0; ch < maxCh; ++ch) {
@@ -1249,6 +1265,15 @@ void processAudio(const float *const *inputData, int numInputs,
             Fanfare::MasterOutputLimiter::sanitizeBuffer(outputData[ch], clickN, directOutNanHold);
           }
         }
+      }
+
+      // When a 1-bar or 2-bar count-in finishes, kick off Host PlayHead & MIDI Clock Start (0xFA) on Beat 1.
+      if (countInCompleted) {
+        playHead.ppqPosition.store(0.0, std::memory_order_relaxed);
+        playHead.ppqPositionOfLastBarStart.store(0.0, std::memory_order_relaxed);
+        playHead.barCount.store(0, std::memory_order_relaxed);
+        playHead.playing.store(true, std::memory_order_relaxed);
+        clockOutGen.requestStart();
       }
     }
 
@@ -1547,6 +1572,9 @@ int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
       clockOutGen.requestStart();
     } else if (!on && prev) {
       clockOutGen.requestStop();
+      if (midiClockOutEnabled.load(std::memory_order_relaxed) &&
+          clockOutGen.isSendTransportEnabled())
+        pendingExternalAllNotesOff.store(true, std::memory_order_release);
     }
   }
 
@@ -1554,6 +1582,29 @@ int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
     pendingBeat1Resync.store(true, std::memory_order_release);
     clockOutGen.resetPhase();
     iemClick.resyncBeat1();
+  }
+
+  std::optional<double> registerTapTempo(double nowMs) {
+    std::optional<double> bpm;
+    {
+      const juce::SpinLock::ScopedLockType sl(tapTempoLock);
+      bpm = tapTempoTracker.registerTap(nowMs);
+    }
+    if (bpm.has_value())
+      setSongClickBpm(std::round(*bpm));
+    resyncBeat1();
+    return bpm;
+  }
+
+  void setMidiClockOutOffsetMs(double ms) noexcept {
+    midiClockOutOffsetMs.store(juce::jlimit(-30.0, 30.0, ms), std::memory_order_relaxed);
+  }
+  double getMidiClockOutOffsetMs() const noexcept {
+    return midiClockOutOffsetMs.load(std::memory_order_relaxed);
+  }
+
+  void requestExternalAllNotesOff() noexcept {
+    pendingExternalAllNotesOff.store(true, std::memory_order_release);
   }
 
   void setMidiClockInEnabled(bool on) {
@@ -1699,6 +1750,7 @@ int getIemOutputOffset() const { return iemOutputOffset; }
   
 void triggerPanic() {
     panicTriggered.store(true);
+    pendingExternalAllNotesOff.store(true, std::memory_order_release);
     if (midiClockOutEnabled.load(std::memory_order_relaxed) &&
         clockOutGen.isSendTransportEnabled())
       clockOutGen.requestStop();
@@ -1957,6 +2009,10 @@ mutable juce::CriticalSection lock;
   juce::StringArray midiClockOutDeviceIds;
   juce::String midiClockOutDeviceId;
   Fanfare::MidiClockOutGenerator clockOutGen;
+  std::atomic<double> midiClockOutOffsetMs{0.0};
+  std::atomic<bool> pendingExternalAllNotesOff{false};
+  juce::SpinLock tapTempoLock;
+  Fanfare::TapTempoTracker tapTempoTracker;
   juce::MidiBuffer clockOutScratch;
 
   std::atomic<bool> midiFeedbackEnabled{false};
