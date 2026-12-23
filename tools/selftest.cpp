@@ -3840,6 +3840,33 @@ void runSoundFontSlotTests(CheckFn&& check) {
                 if (peak < 0.01f) allTonesOk = false;
             }
             check(allTonesOk, "ClickTone: all 5 synthesized tones (Woodblock, Rimshot, Cowbell, Beep, SoftPulse) render finite non-zero audio");
+
+            // Clock latency offset clamping, engine tap tempo, and per-snapshot BPM override
+            clkEng.setMidiClockOutOffsetMs(-8.5);
+            check(std::abs(clkEng.getMidiClockOutOffsetMs() - (-8.5)) < 1e-6,
+                  "MidiClock: setMidiClockOutOffsetMs stores latency offset");
+            clkEng.setMidiClockOutOffsetMs(-99.0);
+            check(std::abs(clkEng.getMidiClockOutOffsetMs() - (-30.0)) < 1e-6,
+                  "MidiClock: setMidiClockOutOffsetMs clamps to [-30, +30] ms");
+
+            clkEng.setSongClickBpm(110.0);
+            (void)clkEng.registerTapTempo(1000.0);
+            auto engineTap = clkEng.registerTapTempo(1500.0);
+            check(engineTap.has_value() && std::abs(clkEng.getMasterBpm() - 120.0) < 0.5,
+                  "MidiClock: FanfareEngine::registerTapTempo updates live master BPM");
+
+            clkEng.setSongClickBpm(112.0);
+            clkEng.setSceneBpmOverride(0, 148.0);
+            check(std::abs(clkEng.getSceneBpmOverride(0) - 148.0) < 1e-6,
+                  "MidiClock: setSceneBpmOverride stores section tempo override");
+            clkEng.loadScene(0);
+            check(std::abs(clkEng.getMasterBpm() - 148.0) < 1e-6 &&
+                  std::abs(clkEng.getSongClickBpm() - 112.0) < 1e-6,
+                  "MidiClock: loadScene applies snapshot bpmOverride without overwriting song BPM");
+            clkEng.setSceneBpmOverride(0, 0.0);
+            clkEng.loadScene(0);
+            check(std::abs(clkEng.getMasterBpm() - 112.0) < 1e-6,
+                  "MidiClock: snapshot with bpmOverride 0 restores song BPM on recall");
         }
     }
 

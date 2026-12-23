@@ -241,6 +241,10 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
     menu.addItem(-1, info, false, false);
   }
   menu.addItem(7, "Set MIDI Program Change...");
+  const double curBpmOv = engine.getSceneBpmOverride(idx);
+  menu.addItem(8, curBpmOv >= 30.0
+                      ? ("Tempo Override (" + juce::String(juce::roundToInt(curBpmOv)) + " BPM)...")
+                      : juce::String("Set Tempo Override..."));
   menu.addItem(3, TR_ID("menu:b7113832", "Assign MIDI Trigger (Learn)..."));
   if (currentPC >= 0)
     menu.addItem(4, "Clear MIDI Trigger");
@@ -301,6 +305,30 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
           };
           auto content = std::make_unique<Fanfare::ProgramChangePickerPopover>(std::move(opts));
           juce::CallOutBox::launchAsynchronously(std::move(content), anchorBounds, nullptr);
+        } else if (result == 8) {
+          const double existingBpm = safeThis->engine.getSceneBpmOverride(idx);
+          auto *aw = new juce::AlertWindow(
+              "Snapshot Tempo Override",
+              "Enter section BPM (30-260) for \"" + safeThis->engine.getSceneName(idx) +
+                  "\", or 0 to follow the song tempo:",
+              juce::AlertWindow::NoIcon);
+          aw->addTextEditor("bpm", existingBpm >= 30.0 ? juce::String(existingBpm, 1) : "0", "BPM");
+          aw->addButton("Apply", 1, juce::KeyPress(juce::KeyPress::returnKey));
+          aw->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+          aw->enterModalState(
+              true, juce::ModalCallbackFunction::create([safeThis, idx, aw](int r) {
+                if (r == 1 && safeThis != nullptr) {
+                  const double val = aw->getTextEditorContents("bpm").trim().getDoubleValue();
+                  safeThis->engine.setSceneBpmOverride(idx, val >= 30.0 ? val : 0.0);
+                  if (safeThis->engine.getCurrentSceneIndex() == idx) {
+                    if (val >= 30.0)
+                      safeThis->engine.setMasterBpm(val);
+                    else if (!safeThis->engine.isMidiClockInEnabled())
+                      safeThis->engine.setMasterBpm(safeThis->engine.getSongClickBpm());
+                  }
+                }
+              }),
+              true);
         } else if (result >= 100 && result < 120) {
           int palCount2 = 0;
           const auto *pal2 = Fanfare::getSnapshotPalette(palCount2);

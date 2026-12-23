@@ -962,6 +962,15 @@ private:
           return;
       }
       const auto setupFile = triggers.findSetupForTrigger(false, ccNum, channel);
+      if (setupFile == SetupMidiTriggers::kTapTempoKey) {
+        if (ccEdge == SetupMidiTriggers::CcEdge::press)
+          engine.registerTapTempo(juce::Time::getMillisecondCounterHiRes());
+        return;
+      } else if (setupFile == SetupMidiTriggers::kSyncBeat1Key) {
+        if (ccEdge == SetupMidiTriggers::CcEdge::press)
+          engine.resyncBeat1();
+        return;
+      }
       if (auto binding = SetupMidiTriggers::parseBackingTrigger(setupFile)) {
         if (binding->slotIndex < engine.getNumSlots() &&
             engine.getSlot(binding->slotIndex)->getMp3Player().hasBackingTrackForMidi()) {

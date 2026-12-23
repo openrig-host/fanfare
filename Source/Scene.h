@@ -52,6 +52,7 @@ struct Scene {
   // Optional MIDI trigger: -1 means "no assignment" (use index-based fallback)
   int midiProgramChange = -1;  // 0-127
   int midiChannel = 0;         // 0 = any channel
+  double bpmOverride = 0.0;    // 0 = follow song BPM, 30..260 = section override
   juce::uint32 colorArgb = 0;  // 0 = default accent/neutral
   std::vector<Fanfare::OnLoadMidiAction> onLoadMidi;
 
