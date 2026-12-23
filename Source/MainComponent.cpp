@@ -1602,11 +1602,39 @@ void MainComponent::loadEngineTuningSettings() {
     confirmOverwriteOnSave = (bool)v["confirmOverwriteOnSave"];
   if (v.hasProperty("programChangeMode"))
     engine.setProgramChangeMode((int)v["programChangeMode"]);
+  if (v.hasProperty("midiClockInEnabled"))
+    engine.setMidiClockInEnabled((bool)v["midiClockInEnabled"]);
+  if (v.hasProperty("midiClockInDevice"))
+    engine.setMidiClockInDeviceName(v["midiClockInDevice"].toString());
+  if (v.hasProperty("midiClockSendTransport"))
+    engine.setMidiClockSendTransport((bool)v["midiClockSendTransport"]);
+  if (auto *outArr = v.getProperty("midiClockOutDevices", juce::var()).getArray()) {
+    juce::StringArray ids;
+    for (const auto &item : *outArr)
+      if (item.toString().isNotEmpty())
+        ids.add(item.toString());
+    engine.setMidiClockOutDevices(ids);
+  }
+  if (v.hasProperty("midiClockOutEnabled"))
+    engine.setMidiClockOutEnabled((bool)v["midiClockOutEnabled"]);
 }
 
 void MainComponent::saveProgramChangeModePreference() const {
   Fanfare::AppSettings::getInstance().setInt("programChangeMode",
                                              engine.getProgramChangeMode());
+}
+
+void MainComponent::saveMidiClockPreferences() const {
+  Fanfare::AppSettings::getInstance().update([this](juce::DynamicObject &obj) {
+    obj.setProperty("midiClockInEnabled", engine.isMidiClockInEnabled());
+    obj.setProperty("midiClockInDevice", engine.getMidiClockInDeviceName());
+    obj.setProperty("midiClockOutEnabled", engine.isMidiClockOutEnabled());
+    obj.setProperty("midiClockSendTransport", engine.isMidiClockSendTransportEnabled());
+    juce::Array<juce::var> outArr;
+    for (const auto &id : engine.getMidiClockOutDeviceIds())
+      outArr.add(id);
+    obj.setProperty("midiClockOutDevices", outArr);
+  });
 }
 
 void MainComponent::saveConfirmOverwritePreference() const {

@@ -152,6 +152,7 @@ public:
   void saveSongAs();
   void saveConfirmOverwritePreference() const;
   void saveProgramChangeModePreference() const;
+  void saveMidiClockPreferences() const;
   void toggleIemClickTrack() {
     setIemClickTrackEnabled(!engine.getClickTrack().isEnabled());
   }
@@ -723,8 +724,6 @@ private:
   // thread (no cross-thread UI calls).
   juce::SpinLock midiStatusLock;
   juce::String midiStatusText;
-  double lastMidiClockMs = 0.0;
-  double smoothedClockPulseMs = 0.0;
   void noteMidiStatus(const juce::MidiMessage &msg);
   juce::String takeMidiStatusText() {
     const juce::SpinLock::ScopedLockType sl(midiStatusLock);
@@ -761,34 +760,37 @@ private:
     if (incomingMsg.isSysEx())
       return;
 
+    const juce::String srcDevName = source ? source->getName() : juce::String();
+
     // MIDI Clock In (24 PPQN) -> lock Host PlayHead, Arps, and Click BPM
+    // Filtered by optional Clock In source device so multiple keyboards never collide.
     if (engine.isMidiClockInEnabled()) {
+      auto &clkIn = engine.getMidiClockInTracker();
       if (incomingMsg.isMidiClock()) {
         const double nowMs = juce::Time::getMillisecondCounterHiRes();
-        if (lastMidiClockMs > 0.0) {
-          const double dt = nowMs - lastMidiClockMs;
-          if (dt >= 5.0 && dt <= 200.0) {
-            smoothedClockPulseMs = (smoothedClockPulseMs <= 0.0)
-                ? dt
-                : (smoothedClockPulseMs * 0.85 + dt * 0.15);
-            const double bpm = juce::jlimit(30.0, 260.0, 60000.0 / (smoothedClockPulseMs * 24.0));
-            engine.setMasterBpm(bpm);
-          }
-        }
-        lastMidiClockMs = nowMs;
+        if (auto bpm = clkIn.processPulse(srcDevName, nowMs))
+          engine.setMasterBpm(*bpm);
         return;
       }
-      if (incomingMsg.isMidiStart() || incomingMsg.isMidiContinue()) {
-        engine.setPlayHeadPlaying(true);
+      if (incomingMsg.isMidiStart()) {
+        if (clkIn.acceptsDevice(srcDevName)) {
+          engine.resyncBeat1();
+          engine.setPlayHeadPlaying(true);
+        }
+        return;
+      }
+      if (incomingMsg.isMidiContinue()) {
+        if (clkIn.acceptsDevice(srcDevName))
+          engine.setPlayHeadPlaying(true);
         return;
       }
       if (incomingMsg.isMidiStop()) {
-        engine.setPlayHeadPlaying(false);
+        if (clkIn.acceptsDevice(srcDevName))
+          engine.setPlayHeadPlaying(false);
         return;
       }
     }
 
-    const juce::String srcDevName = source ? source->getName() : juce::String();
     bool didStageCondition = false;
     const juce::MidiMessage conditionedMsg =
         Fanfare::StageSetupManager::getInstance().conditionIncomingMidi(
