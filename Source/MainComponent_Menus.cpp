@@ -2076,8 +2076,8 @@ void MainComponent::showClickPopover() {
           menu.addItem(-1, "(No MIDI outputs found)", false, false);
         } else {
           for (int i = 0; i < outs.size(); ++i) {
-            const bool isTicked = selected.contains(outs[i].first);
-            menu.addItem(i + 1, outs[i].second, true, isTicked);
+            const bool isTicked = selected.contains(outs[i].second);
+            menu.addItem(i + 1, outs[i].first, true, isTicked);
           }
           menu.addSeparator();
           menu.addItem(999, "Clear All Outputs", !selected.isEmpty(), false);
@@ -2090,7 +2090,7 @@ void MainComponent::showClickPopover() {
                              if (choice == 999) {
                                safeThis->eng.setMidiClockOutDevices({});
                              } else if (choice - 1 < outs.size()) {
-                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].first);
+                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].second);
                              }
                              safeThis->syncClockOutLabel();
                              if (safeThis->onClockPrefsChanged)
