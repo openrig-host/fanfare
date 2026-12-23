@@ -397,7 +397,7 @@ void LibraryList::listBoxItemClicked(int row, const juce::MouseEvent &e) {
     if (kind == Kind::Setups) {
       menu.addItem(8, TR_ID("menu:f53ae47b", "Diagnose & repair (Rig Doctor)..."));
       menu.addSeparator();
-      menu.addItem(11, "Set MIDI Program Change...");
+      menu.addItem(11, TR_ID("v21:set_pc_menu", "Set MIDI Program Change..."));
       bool isCurrentlyLearning = (learningFile == item.file);
       if (isCurrentlyLearning) {
         menu.addItem(3, TR_ID("menu:f7ab617a", "Cancel Learn"));

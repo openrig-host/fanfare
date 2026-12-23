@@ -240,11 +240,11 @@ void MainComponent::showSnapshotContextMenu(int idx, juce::Component* target) {
       info += " / Ch " + juce::String(currentCh);
     menu.addItem(-1, info, false, false);
   }
-  menu.addItem(7, "Set MIDI Program Change...");
+  menu.addItem(7, TR_ID("v21:set_pc_menu", "Set MIDI Program Change..."));
   const double curBpmOv = engine.getSceneBpmOverride(idx);
   menu.addItem(8, curBpmOv >= 30.0
                       ? ("Tempo Override (" + juce::String(juce::roundToInt(curBpmOv)) + " BPM)...")
-                      : juce::String("Set Tempo Override..."));
+                      : TR_ID("v21:set_tempo_override", "Set Tempo Override..."));
   menu.addItem(3, TR_ID("menu:b7113832", "Assign MIDI Trigger (Learn)..."));
   if (currentPC >= 0)
     menu.addItem(4, "Clear MIDI Trigger");

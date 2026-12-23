@@ -5,9 +5,10 @@
 #define NOMINMAX
 #endif
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
 #include <dbt.h>
 #include <mmsystem.h>
+#include <windows.h>
+
 #pragma comment(lib, "winmm.lib")
 #endif
 #include <limits>
@@ -15,19 +16,20 @@
 #include "I18n.h"
 
 #include "AppSettings.h"
-#include "OnLoadMidiModal.h"
 #include "CCMappingComponent.h"
 #include "FanfareLogoData.h"
 #include "HelpLauncher.h"
 #include "MainComponent.h"
+#include "OnLoadMidiModal.h"
+
 #ifdef FANFARE_WITH_SPARKLE
 #include "SparkleUpdater.h"
 #endif
 #include "NoteRangeComponent.h"
 #include "RackSlotComponent.h"
+#include "SaveHistory.h"
 #include "SoundLibrary/SoundCategoryFxRecipe.h"
 #include "SoundLibrary/SoundLibraryUserPatches.h"
-#include "SaveHistory.h"
 #include "ThemeManager.h"
 
 namespace {
@@ -41,7 +43,8 @@ constexpr int kAboutInfoHeight = 136;
 } // namespace
 // Optional personal gig art. The file is deliberately gitignored - public
 // checkouts build without it and fall back to the committed OpenRig logo.
-#if defined(FANFARE_INCLUDE_LW_LOGO) && FANFARE_INCLUDE_LW_LOGO && __has_include("LastWaltzLogoData.h")
+#if defined(FANFARE_INCLUDE_LW_LOGO) && FANFARE_INCLUDE_LW_LOGO &&             \
+    __has_include("LastWaltzLogoData.h")
 #include "LastWaltzLogoData.h"
 #define OPENRIG_HAS_LW_LOGO 1
 #else
@@ -78,21 +81,27 @@ void MainComponent::showAboutDialog() {
   class AboutCustomComponent : public juce::Component {
   public:
     AboutCustomComponent() {
-      infoLabel.setText(
-          TR("Fanfare Live Performance Host") + "  |  v" OPENRIG_VERSION_STRING "\n" +
-              TR("A live keyboard rig for Windows. Free, and worth every penny.") + "\n\n" +
-              TR("A stage-ready live synth host and mixer for keyboardists: high-quality "
-                 "built-in instruments, VST2/VST3/LV2/CLAP hosting, setlists, and fast "
-                 "switching without the bloat.") + "\n\n" +
-              TR("Found a bug or have an idea for 2.0? Use the Help menu feedback box or "
-                 "drop it in GitHub Discussions."),
-          juce::dontSendNotification);
+      infoLabel.setText(TR("Fanfare Live Performance Host") +
+                            "  |  v" OPENRIG_VERSION_STRING "\n" +
+                            TR("A live keyboard rig for Windows. Free, and "
+                               "worth every penny.") +
+                            "\n\n" +
+                            TR("A stage-ready live synth host and mixer for "
+                               "keyboardists: high-quality "
+                               "built-in instruments, VST2/VST3/LV2/CLAP "
+                               "hosting, setlists, and fast "
+                               "switching without the bloat.") +
+                            "\n\n" +
+                            TR("Found a bug or have an idea for 2.0? Use the "
+                               "Help menu feedback box or "
+                               "drop it in GitHub Discussions."),
+                        juce::dontSendNotification);
       infoLabel.setFont(juce::FontOptions(13.5f));
       infoLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(infoLabel);
 
-      statementLabel.setText(
-          kAboutPhilosophyPrefix, juce::dontSendNotification);
+      statementLabel.setText(kAboutPhilosophyPrefix,
+                             juce::dontSendNotification);
       statementLabel.setFont(juce::FontOptions(13.5f));
       statementLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(statementLabel);
@@ -115,7 +124,8 @@ void MainComponent::showAboutDialog() {
       footerLabel.setJustificationType(juce::Justification::topLeft);
       addAndMakeVisible(footerLabel);
 
-      feedbackBtn.setButtonText(TR_ID("button:d34592af", "Send a feature request..."));
+      feedbackBtn.setButtonText(
+          TR_ID("button:d34592af", "Send a feature request..."));
       feedbackBtn.setColour(juce::TextButton::buttonColourId,
                             juce::Colours::transparentBlack);
       feedbackBtn.setColour(juce::TextButton::textColourOffId,
@@ -131,15 +141,17 @@ void MainComponent::showAboutDialog() {
       crashLogBtn.onClick = [] { Fanfare::showCrashReportDialog(); };
       addAndMakeVisible(crashLogBtn);
 
-      contactLabel.setText(TR_ID("label:fb25a2a6", "Bugs, suggestions, whatever: "),
-                           juce::dontSendNotification);
+      contactLabel.setText(
+          TR_ID("label:fb25a2a6", "Bugs, suggestions, whatever: "),
+          juce::dontSendNotification);
       contactLabel.setFont(juce::FontOptions(12.5f));
       contactLabel.setColour(juce::Label::textColourId,
                              ThemeManager::get(Theme::Role::textDim));
       contactLabel.setJustificationType(juce::Justification::centredLeft);
       addAndMakeVisible(contactLabel);
 
-      emailButton.setButtonText(TR_ID("button:f0c9fa86", "fanfare.vst@gmail.com"));
+      emailButton.setButtonText(
+          TR_ID("button:f0c9fa86", "fanfare.vst@gmail.com"));
       emailButton.setURL(juce::URL("mailto:fanfare.vst@gmail.com"));
       emailButton.setColour(juce::HyperlinkButton::textColourId,
                             ThemeManager::get(Theme::Role::accent));
@@ -181,7 +193,8 @@ void MainComponent::showAboutDialog() {
       emailButton.setBounds(contactRow);
       bounds.removeFromTop(4);
       auto actionRow = bounds.removeFromTop(26);
-      feedbackBtn.setBounds(actionRow.removeFromLeft(actionRow.getWidth() / 2 - 4));
+      feedbackBtn.setBounds(
+          actionRow.removeFromLeft(actionRow.getWidth() / 2 - 4));
       actionRow.removeFromLeft(8);
       crashLogBtn.setBounds(actionRow);
     }
@@ -295,8 +308,8 @@ void MainComponent::showConfigOverlay() {
   };
   a.getInfo = [this] {
     juce::String s;
-    s << "Fanfare v" << OPENRIG_VERSION_STRING
-      << "   |   " << TR("Plugins:") << " " << engine.getNumAvailablePlugins() << "\n";
+    s << "Fanfare v" << OPENRIG_VERSION_STRING << "   |   " << TR("Plugins:")
+      << " " << engine.getNumAvailablePlugins() << "\n";
     int ch = engine.getDefaultMidiChannel();
     s << TR("Global MIDI:") << " " << (ch == 0 ? TR("Omni") : juce::String(ch))
       << "\n";
@@ -380,12 +393,14 @@ void MainComponent::showRigDoctorModal(const juce::File &file) {
 
 void MainComponent::showGigNotepadWindow() {
   if (gigNotepadWindow == nullptr)
-    gigNotepadWindow = std::make_unique<GigNotepadWindow>(engine, *this, [this](int index) {
-      if (auto* strip = rackSlotComponents[index]; strip != nullptr && strip->onShowMp3Player) {
-        strip->onShowMp3Player();
-        getTopLevelComponent()->toFront(true);
-      }
-    });
+    gigNotepadWindow =
+        std::make_unique<GigNotepadWindow>(engine, *this, [this](int index) {
+          if (auto *strip = rackSlotComponents[index];
+              strip != nullptr && strip->onShowMp3Player) {
+            strip->onShowMp3Player();
+            getTopLevelComponent()->toFront(true);
+          }
+        });
   gigNotepadWindow->showWindow();
 }
 
@@ -526,26 +541,74 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
                                juce::Component *originatingComponent) {
   if (key == juce::KeyPress::escapeKey) {
     auto closeTopOverlay = [this]() -> bool {
-      if (pluginPickerOverlay) { pluginPickerOverlay.reset(); return true; }
-      if (pluginManagerOverlay) { pluginManagerOverlay.reset(); return true; }
-      if (welcomeOverlay) { welcomeOverlay.reset(); return true; }
-      if (stageRemoteOverlay) { stageRemoteOverlay.reset(); return true; }
-      if (rigDoctorOverlay) { rigDoctorOverlay.reset(); return true; }
-      if (engineTuningModal) { engineTuningModal.reset(); return true; }
-      if (resourceInspectorOverlay) { resourceInspectorOverlay.reset(); return true; }
-      if (setupBuilderOverlay) { setupBuilderOverlay.reset(); return true; }
-      if (configOverlay) { configOverlay.reset(); return true; }
-      if (mp3Overlay) { mp3Overlay.reset(); return true; }
+      if (pluginPickerOverlay) {
+        pluginPickerOverlay.reset();
+        return true;
+      }
+      if (pluginManagerOverlay) {
+        pluginManagerOverlay.reset();
+        return true;
+      }
+      if (welcomeOverlay) {
+        welcomeOverlay.reset();
+        return true;
+      }
+      if (stageRemoteOverlay) {
+        stageRemoteOverlay.reset();
+        return true;
+      }
+      if (rigDoctorOverlay) {
+        rigDoctorOverlay.reset();
+        return true;
+      }
+      if (engineTuningModal) {
+        engineTuningModal.reset();
+        return true;
+      }
+      if (resourceInspectorOverlay) {
+        resourceInspectorOverlay.reset();
+        return true;
+      }
+      if (setupBuilderOverlay) {
+        setupBuilderOverlay.reset();
+        return true;
+      }
+      if (configOverlay) {
+        configOverlay.reset();
+        return true;
+      }
+      if (mp3Overlay) {
+        mp3Overlay.reset();
+        return true;
+      }
       if (samplerOverlay) {
         samplerOverlayOpen.store(false, std::memory_order_release);
         samplerOverlay.reset();
         return true;
       }
-      if (midiEffectsOverlay) { midiEffectsOverlay.reset(); return true; }
-      if (channelStripOverlay) { channelStripOverlay.reset(); return true; }
-      if (fmOverlay) { closeFloatingWindowFor(fmOverlay.get()); fmOverlay.reset(); return true; }
-      if (b3Overlay) { closeFloatingWindowFor(b3Overlay.get()); b3Overlay.reset(); return true; }
-      if (synthOverlay) { closeFloatingWindowFor(synthOverlay.get()); synthOverlay.reset(); return true; }
+      if (midiEffectsOverlay) {
+        midiEffectsOverlay.reset();
+        return true;
+      }
+      if (channelStripOverlay) {
+        channelStripOverlay.reset();
+        return true;
+      }
+      if (fmOverlay) {
+        closeFloatingWindowFor(fmOverlay.get());
+        fmOverlay.reset();
+        return true;
+      }
+      if (b3Overlay) {
+        closeFloatingWindowFor(b3Overlay.get());
+        b3Overlay.reset();
+        return true;
+      }
+      if (synthOverlay) {
+        closeFloatingWindowFor(synthOverlay.get());
+        synthOverlay.reset();
+        return true;
+      }
       return false;
     };
     if (closeTopOverlay()) {
@@ -596,8 +659,9 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
     return true;
   } else if (!key.getModifiers().isCommandDown() &&
              !key.getModifiers().isAltDown()) {
-    // Keys 1-9 recall snapshots in the current setup. The TextEditor guard at the
-    // top of this handler keeps digits typed into search/rename fields safe.
+    // Keys 1-9 recall snapshots in the current setup. The TextEditor guard at
+    // the top of this handler keeps digits typed into search/rename fields
+    // safe.
     const int digit = key.getKeyCode() - '0';
     if (digit >= 1 && digit <= 9 && digit <= engine.getNumScenes()) {
       recallSnapshot(digit - 1);
@@ -613,7 +677,8 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
           // Display order: 1..N-1, then 0
           juce::Array<int> order;
           for (int i = 1; i < rackSlotComponents.size(); ++i)
-            if (rackSlotComponents[i]->isVisible() && !rackSlotComponents[i]->isUnusedEmptyStrip())
+            if (rackSlotComponents[i]->isVisible() &&
+                !rackSlotComponents[i]->isUnusedEmptyStrip())
               order.add(i);
           order.add(0);
           int pos = order.indexOf(cur);
@@ -623,10 +688,12 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
         setFocusedStrip(cur);
         return true;
       }
-      if (focusedStripIndex >= 0 && focusedStripIndex < rackSlotComponents.size()) {
+      if (focusedStripIndex >= 0 &&
+          focusedStripIndex < rackSlotComponents.size()) {
         auto *fc = rackSlotComponents[focusedStripIndex];
         if (key == juce::KeyPress::upKey || key == juce::KeyPress::downKey) {
-          int lyr = fc->getSelectedLayer() + ((key == juce::KeyPress::downKey) ? 1 : -1);
+          int lyr = fc->getSelectedLayer() +
+                    ((key == juce::KeyPress::downKey) ? 1 : -1);
           fc->setSelectedLayer((lyr + 3) % 3);
           return true;
         }
@@ -664,19 +731,23 @@ void MainComponent::showWebRemoteDialog() {
   if (hotspotController == nullptr) {
     hotspotController = std::make_unique<OpenRig::StageHotspotController>();
   }
-  const int port = webServer ? webServer->getPort()
-                           : Fanfare::AppSettings::getInstance().getWebRemotePort();
+  const int port = webServer
+                       ? webServer->getPort()
+                       : Fanfare::AppSettings::getInstance().getWebRemotePort();
   const juce::String token =
       webServer ? webServer->getSessionToken() : juce::String();
-  const auto scope = webServer
-      ? webServer->getBindScope()
-      : OpenRig::WebServer::bindScopeFromString(
-            Fanfare::AppSettings::getInstance().getWebRemoteBindScope());
+  const auto scope =
+      webServer
+          ? webServer->getBindScope()
+          : OpenRig::WebServer::bindScopeFromString(
+                Fanfare::AppSettings::getInstance().getWebRemoteBindScope());
   const bool running = webServer && webServer->isRunning();
-  const juce::String bindErr = webServer ? webServer->getLastBindError() : juce::String();
+  const juce::String bindErr =
+      webServer ? webServer->getLastBindError() : juce::String();
   stageRemoteOverlay = std::make_unique<OpenRig::StageRemoteModalOverlay>(
       *hotspotController, port, token, scope, running, bindErr,
-      [this, port](OpenRig::WebServer::BindScope newScope, juce::String& outErr) -> bool {
+      [this, port](OpenRig::WebServer::BindScope newScope,
+                   juce::String &outErr) -> bool {
         Fanfare::AppSettings::getInstance().setWebRemoteBindScope(
             OpenRig::WebServer::bindScopeToString(newScope));
         if (!webServer)
@@ -785,7 +856,7 @@ void MainComponent::showSceneMenu() {
           return;
         if (result == 1)
           safeThis->assignSongToSetlist();
-        if (auto* panel = safeThis->libraryPanel->getSetlistPanel()) {
+        if (auto *panel = safeThis->libraryPanel->getSetlistPanel()) {
           if (result == 2)
             panel->chooseSave();
           else if (result == 3)
@@ -818,14 +889,23 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
   switch (topLevelMenuIndex) {
   case 0: // File
     m.addItem(menuItem(miNewSong, "New song"));
-    m.addItem(menuItem(miLoadSong, TR_ID("menu:file_load_song", "Load song..."), "Ctrl+O"));
-    m.addItem(menuItem(miSaveSong, TR_ID("menu:file_save_song", "Save song"), "Ctrl+S"));
-    m.addItem(menuItem(miSaveSongAs, TR_ID("menu:file_save_song_as", "Save song as..."), "Ctrl+Shift+S"));
-    m.addItem(menuItem(miBuildSong, TR_ID("menu:file_build_song", "Build song from strips...")));
-    m.addItem(menuItem(miRigDoctor, TR_ID("menu:file_rig_doctor", "Diagnose & repair song (Rig Doctor)...")));
+    m.addItem(menuItem(miLoadSong, TR_ID("menu:file_load_song", "Load song..."),
+                       "Ctrl+O"));
+    m.addItem(menuItem(miSaveSong, TR_ID("menu:file_save_song", "Save song"),
+                       "Ctrl+S"));
+    m.addItem(menuItem(miSaveSongAs,
+                       TR_ID("menu:file_save_song_as", "Save song as..."),
+                       "Ctrl+Shift+S"));
+    m.addItem(menuItem(miBuildSong, TR_ID("menu:file_build_song",
+                                          "Build song from strips...")));
+    m.addItem(
+        menuItem(miRigDoctor, TR_ID("menu:file_rig_doctor",
+                                    "Diagnose & repair song (Rig Doctor)...")));
     m.addSeparator();
-    m.addItem(menuItem(miLoadMap, TR_ID("menu:file_load_qmap", "Load queue map...")));
-    m.addItem(menuItem(miSaveMap, TR_ID("menu:file_save_qmap", "Save queue map...")));
+    m.addItem(
+        menuItem(miLoadMap, TR_ID("menu:file_load_qmap", "Load queue map...")));
+    m.addItem(
+        menuItem(miSaveMap, TR_ID("menu:file_save_qmap", "Save queue map...")));
     m.addSeparator();
     m.addItem(menuItem(miQuit, TR_ID("menu:file_quit", "Quit Fanfare...")));
     break;
@@ -835,11 +915,14 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
                          LibraryPanel::contextTitle((LibraryPanel::Context)i),
                          {}, sidebarContext == i));
     m.addSeparator();
-    m.addItem(menuItem(miCompact, TR_ID("menu:view_compact", "Stage compact (collapse muted strips)"), {},
-                       autoCollapseToggle.getToggleState()));
+    m.addItem(menuItem(
+        miCompact,
+        TR_ID("menu:view_compact", "Stage compact (collapse muted strips)"), {},
+        autoCollapseToggle.getToggleState()));
     m.addItem(menuItem(miLiveMode, "Live mode (hide tool rail + sidebar)",
                        "Ctrl+L", liveMode));
-    m.addItem(menuItem(miShowToolRail, TR_ID("menu:view_tool_rail", "Show tool rail"), {},
+    m.addItem(menuItem(miShowToolRail,
+                       TR_ID("menu:view_tool_rail", "Show tool rail"), {},
                        showToolRail && !liveMode));
     {
       juce::PopupMenu topBarMenu;
@@ -851,10 +934,16 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
                                   topBarMode == TopBarMode::Hidden));
       m.addSubMenu(TR("Top bar"), topBarMenu);
     }
-    m.addItem(menuItem(miShowStatusBar, TR_ID("menu:view_status_bar", "Show status bar"), {}, showStatusBar));
-    m.addItem(menuItem(miShowStageKeyboard, TR_ID("menu:view_stage_kb", "Show stage keyboard"), {}, showStageKeyboard));
-    m.addItem(menuItem(miCleanSlate, TR_ID("menu:view_clean_slate", "Clean slate for this song"), {},
-                       freshBuildToggle.getToggleState()));
+    m.addItem(menuItem(miShowStatusBar,
+                       TR_ID("menu:view_status_bar", "Show status bar"), {},
+                       showStatusBar));
+    m.addItem(menuItem(miShowStageKeyboard,
+                       TR_ID("menu:view_stage_kb", "Show stage keyboard"), {},
+                       showStageKeyboard));
+    m.addItem(
+        menuItem(miCleanSlate,
+                 TR_ID("menu:view_clean_slate", "Clean slate for this song"),
+                 {}, freshBuildToggle.getToggleState()));
     juce::PopupMenu widths;
     for (int i = 0; i < 4; ++i)
       widths.addItem(menuItem(
@@ -871,31 +960,43 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     break;
   }
   case 2: // Rig
-    m.addItem(menuItem(miStageSetups, TR_ID("menu:rig_stage_setups", "Stage setups...")));
+    m.addItem(menuItem(miStageSetups,
+                       TR_ID("menu:rig_stage_setups", "Stage setups...")));
     {
       juce::PopupMenu setupsMenu;
-      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
-      const auto activeId = Fanfare::StageSetupManager::getInstance().getActiveSetupId();
+      const auto allSetups =
+          Fanfare::StageSetupManager::getInstance().getAllSetups();
+      const auto activeId =
+          Fanfare::StageSetupManager::getInstance().getActiveSetupId();
       for (int i = 0; i < (int)allSetups.size() && i < 64; ++i) {
-        setupsMenu.addItem(menuItem(miStageSetupSwitchBase + i, allSetups[(size_t)i].name, {},
+        setupsMenu.addItem(menuItem(miStageSetupSwitchBase + i,
+                                    allSetups[(size_t)i].name, {},
                                     allSetups[(size_t)i].id == activeId));
       }
-      m.addSubMenu(TR_ID("menu:rig_switch_setup", "Switch stage setup"), setupsMenu);
+      m.addSubMenu(TR_ID("menu:rig_switch_setup", "Switch stage setup"),
+                   setupsMenu);
     }
     m.addSeparator();
-    m.addItem(menuItem(miAudio, TR_ID("menu:rig_audio_midi", "Audio & MIDI settings...")));
+    m.addItem(menuItem(
+        miAudio, TR_ID("menu:rig_audio_midi", "Audio & MIDI settings...")));
     m.addItem(menuItem(miBus, TR_ID("menu:rig_bus_routing", "Bus routing...")));
-    m.addItem(menuItem(miControllerProfile, TR_ID("menu:rig_ctrl_profile", "Controller profile...")));
-    m.addItem(menuItem(miMidiFeedback, TR_ID("menu:rig_midi_fb", "MIDI controller feedback..."), {},
-                       engine.isMidiFeedbackEnabled()));
-    m.addItem(menuItem(miOnLoadMidiOut, TR_ID("menu:rig_onload_midi", "On-Load MIDI out (song)...")));
-    m.addItem(menuItem(miEngine, TR_ID("menu:rig_engine_cpu", "Engine & CPU tuning...")));
+    m.addItem(menuItem(miControllerProfile, TR_ID("menu:rig_ctrl_profile",
+                                                  "Controller profile...")));
+    m.addItem(menuItem(miMidiFeedback,
+                       TR_ID("menu:rig_midi_fb", "MIDI controller feedback..."),
+                       {}, engine.isMidiFeedbackEnabled()));
+    m.addItem(menuItem(miOnLoadMidiOut, TR_ID("menu:rig_onload_midi",
+                                              "On-Load MIDI out (song)...")));
+    m.addItem(menuItem(miEngine,
+                       TR_ID("menu:rig_engine_cpu", "Engine & CPU tuning...")));
     m.addSeparator();
     m.addItem(menuItem(miPluginManager, "Plugin manager..."));
     m.addItem(menuItem(miScan, TR_ID("cfg:scan", "Scan for plugins")));
-    m.addItem(menuItem(miResetAudio, TR_ID("menu:rig_reset_audio", "Reset audio driver")));
+    m.addItem(menuItem(miResetAudio,
+                       TR_ID("menu:rig_reset_audio", "Reset audio driver")));
     m.addSeparator();
-    m.addItem(menuItem(miSettings, TR_ID("menu:rig_all_settings", "All settings...")));
+    m.addItem(menuItem(miSettings,
+                       TR_ID("menu:rig_all_settings", "All settings...")));
     break;
   case 3: // Tools
 #ifdef FANFARE_SPARKLE_DEMO
@@ -903,28 +1004,38 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     m.addSeparator();
 #elif defined(FANFARE_SPARKLE_RELEASE)
     m.addItem(menuItem(miUpdate, "Check for Updates..."));
-    m.addItem(miUpdateNightlies, "Receive nightly builds", true, Fanfare::sparkleNightliesEnabled());
+    m.addItem(miUpdateNightlies, "Receive nightly builds", true,
+              Fanfare::sparkleNightliesEnabled());
     m.addSeparator();
 #endif
-    m.addItem(menuItem(miNotepad, TR_ID("menu:gig_notepad", "Gig notepad"), "Ctrl+N"));
-    m.addItem(menuItem(miInspector, TR_ID("menu:resource_insp", "Resource inspector")));
-    m.addItem(menuItem(miSoundLibrary, TR_ID("menu:sound_lib", "Sound library...")));
-    m.addItem(menuItem(miRigDoctor, TR_ID("menu:rig_doctor", "Rig doctor (diagnose & repair)...")));
-    m.addItem(menuItem(miRemote, TR_ID("menu:tablet_remote", "Tablet remote...")));
-    m.addItem(menuItem(miIemClick, TR_ID("menu:iem_click", "IEM click / count-in..."), {},
+    m.addItem(menuItem(miNotepad, TR_ID("menu:gig_notepad", "Gig notepad"),
+                       "Ctrl+N"));
+    m.addItem(menuItem(miInspector,
+                       TR_ID("menu:resource_insp", "Resource inspector")));
+    m.addItem(
+        menuItem(miSoundLibrary, TR_ID("menu:sound_lib", "Sound library...")));
+    m.addItem(
+        menuItem(miRigDoctor, TR_ID("menu:rig_doctor",
+                                    "Rig doctor (diagnose & repair)...")));
+    m.addItem(
+        menuItem(miRemote, TR_ID("menu:tablet_remote", "Tablet remote...")));
+    m.addItem(menuItem(miIemClick,
+                       TR_ID("menu:iem_click", "IEM click / count-in..."), {},
                        engine.getClickTrack().isEnabled()));
-    m.addItem(menuItem(miBackupKeyboard, TR_ID("menu:backup_kb", "Backup keyboard remap..."), {},
+    m.addItem(menuItem(miBackupKeyboard,
+                       TR_ID("menu:backup_kb", "Backup keyboard remap..."), {},
                        Fanfare::BackupKeyboardMap::getInstance().isEnabled()));
-    m.addItem(menuItem(miChecklist, TR_ID("menu:preperf_check", "Pre-performance checklist...")));
+    m.addItem(menuItem(miChecklist, TR_ID("menu:preperf_check",
+                                          "Pre-performance checklist...")));
     {
       juce::PopupMenu pcMenu;
       const int pcMode = engine.getProgramChangeMode();
-      pcMenu.addItem(menuItem(miPcIgnore, "Ignore All Program Changes (Safe)", {},
-                              pcMode == FanfareEngine::PcIgnoreAll));
-      pcMenu.addItem(menuItem(miPcSwitch, "Switch Songs & Scenes (Triggers)", {},
-                              pcMode == FanfareEngine::PcSwitchRig));
-      pcMenu.addItem(menuItem(miPcForward, "Forward to Plugins (Patch Change)", {},
-                              pcMode == FanfareEngine::PcForwardToPlugins));
+      pcMenu.addItem(menuItem(miPcIgnore, "Ignore All Program Changes (Safe)",
+                              {}, pcMode == FanfareEngine::PcIgnoreAll));
+      pcMenu.addItem(menuItem(miPcSwitch, "Switch Songs & Scenes (Triggers)",
+                              {}, pcMode == FanfareEngine::PcSwitchRig));
+      pcMenu.addItem(menuItem(miPcForward, "Forward to Plugins (Patch Change)",
+                              {}, pcMode == FanfareEngine::PcForwardToPlugins));
       m.addSubMenu(TR_ID("menu:pc_filter", "Program change filter"), pcMenu);
     }
     m.addItem(menuItem(miViewContextBase + Fanfare::ToolRail::Midi,
@@ -934,13 +1045,19 @@ juce::PopupMenu MainComponent::getMenuForIndex(int topLevelMenuIndex,
     m.addItem(menuItem(miSettings, TR_ID("menu:settings", "Settings...")));
     break;
   case 4: // Help
-    m.addItem(menuItem(miManual, TR_ID("menu:help_manual", "User manual"), "F1"));
-    m.addItem(menuItem(miStageAssistant, TR_ID("menu:help_genie", "Stage Genie...")));
-    m.addItem(menuItem(miWelcome, TR_ID("menu:help_welcome", "Welcome screen...")));
-    m.addItem(menuItem(miOnboarding, TR_ID("menu:help_wizard", "First-run setup wizard...")));
+    m.addItem(
+        menuItem(miManual, TR_ID("menu:help_manual", "User manual"), "F1"));
+    m.addItem(
+        menuItem(miStageAssistant, TR_ID("menu:help_genie", "Stage Genie...")));
+    m.addItem(
+        menuItem(miWelcome, TR_ID("menu:help_welcome", "Welcome screen...")));
+    m.addItem(menuItem(miOnboarding,
+                       TR_ID("menu:help_wizard", "First-run setup wizard...")));
     if (Fanfare::StarterSetSeeder::hasStarterSet())
-      m.addItem(menuItem(miClearStarterSet, TR_ID("menu:help_clear_starter", "Clear starter set...")));
-    m.addItem(menuItem(miQuickStart, TR_ID("menu:help_quick_start", "Quick start...")));
+      m.addItem(menuItem(miClearStarterSet, TR_ID("menu:help_clear_starter",
+                                                  "Clear starter set...")));
+    m.addItem(menuItem(miQuickStart,
+                       TR_ID("menu:help_quick_start", "Quick start...")));
 #ifndef FANFARE_WITH_SPARKLE
     if (latestReleaseUrl.isNotEmpty())
       m.addItem(menuItem(miUpdate, "Get the new release..."));
@@ -962,7 +1079,8 @@ void MainComponent::setLiveMode(bool on) {
     setSidebarContext(-1);
     autoCollapseToggle.setToggleState(true, juce::dontSendNotification);
     updateStripCollapseStates();
-    if (Fanfare::AppSettings::getInstance().getBool("showChecklistOnLiveMode", true))
+    if (Fanfare::AppSettings::getInstance().getBool("showChecklistOnLiveMode",
+                                                    true))
       showPrePerformanceChecklist(true);
   }
   resized();
@@ -1215,9 +1333,11 @@ void MainComponent::menuItemSelected(int id, int) {
   default:
     if (id >= miStageSetupSwitchBase && id < miStageSetupSwitchBase + 64) {
       const int idx = id - miStageSetupSwitchBase;
-      const auto allSetups = Fanfare::StageSetupManager::getInstance().getAllSetups();
+      const auto allSetups =
+          Fanfare::StageSetupManager::getInstance().getAllSetups();
       if (idx >= 0 && idx < (int)allSetups.size()) {
-        Fanfare::StageSetupManager::getInstance().setActiveSetupById(allSetups[(size_t)idx].id);
+        Fanfare::StageSetupManager::getInstance().setActiveSetupById(
+            allSetups[(size_t)idx].id);
         applyStageSetup(allSetups[(size_t)idx]);
       }
     }
@@ -1286,8 +1406,8 @@ void MainComponent::showOnboardingModal() {
     repaint();
   };
 
-  onboardingOverlay = std::make_unique<Fanfare::OnboardingModal>(
-      deviceManager, std::move(a));
+  onboardingOverlay =
+      std::make_unique<Fanfare::OnboardingModal>(deviceManager, std::move(a));
   addAndMakeVisible(onboardingOverlay.get());
   onboardingOverlay->setBounds(getLocalBounds());
   onboardingOverlay->toFront(true);
@@ -1296,8 +1416,8 @@ void MainComponent::showOnboardingModal() {
 void MainComponent::showOnboardingTour() {
   std::vector<Fanfare::CoachMarkOverlay::Tip> tips;
 
-  // Find the first visible non-Monitor instrument strip (skip index 0 = Monitor In
-  // and skip collapsed strips) so spotlights land on a real Strip 1.
+  // Find the first visible non-Monitor instrument strip (skip index 0 = Monitor
+  // In and skip collapsed strips) so spotlights land on a real Strip 1.
   RackSlotComponent *visibleStrip = nullptr;
   const auto viewScreen = rackViewport.getScreenBounds();
   for (int idx = 1; idx < rackSlotComponents.size(); ++idx) {
@@ -1315,8 +1435,7 @@ void MainComponent::showOnboardingTour() {
     auto ioRect = visibleStrip->getAudioIoBounds();
     if (!ioRect.isEmpty()) {
       tips.push_back(
-          {getLocalArea(visibleStrip, ioRect),
-           TR("Audio in/out routing"),
+          {getLocalArea(visibleStrip, ioRect), TR("Audio in/out routing"),
            TR("Click IN / OUT at the top of any strip to pick hardware audio "
               "inputs (vocal mic, guitar) and route outputs to FOH, IEM, or "
               "direct hardware outs.")});
@@ -1329,17 +1448,19 @@ void MainComponent::showOnboardingTour() {
         {getLocalArea(visibleStrip, layersRect),
          TR("Choose or stack sounds here"),
          TR("Click any + Add layer slot on a strip to load Fanfare's built-in "
-            "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, Hairspray) "
+            "instruments (Quadra, Doo-B Organ, HotelBar EP, Poloshirt FM, "
+            "Hairspray) "
             "or your own VST3, VST2, CLAP, LV2 & AU plug-ins.")});
 
     auto quadraRect = visibleStrip->getQuadraButtonBounds();
     if (!quadraRect.isEmpty()) {
-      tips.push_back(
-          {getLocalArea(visibleStrip, quadraRect),
-           TR("Quadra 4-Part Workstation"),
-           TR("Click QUADRA to open Fanfare's built-in 4-part SoundFont/SFZ workstation "
-              "(pianos, horns, strings, splits & Studio FX). Right-click QUADRA anytime "
-              "to bypass or remove it from the strip.")});
+      tips.push_back({getLocalArea(visibleStrip, quadraRect),
+                      TR("Quadra 4-Part Workstation"),
+                      TR("Click QUADRA to open Fanfare's built-in 4-part "
+                         "SoundFont/SFZ workstation "
+                         "(pianos, horns, strings, splits & Studio FX). "
+                         "Right-click QUADRA anytime "
+                         "to bypass or remove it from the strip.")});
     }
 
     auto dynRect = visibleStrip->getDynButtonBounds();
@@ -1350,7 +1471,8 @@ void MainComponent::showOnboardingTour() {
         {getLocalArea(visibleStrip, dynRect),
          TR("Strip DSP & effects live here"),
          TR("Click DYN (or the strip ... menu) for the 10-band EQ, compressor, "
-            "delay, chorus, reverb, pedalboard, and per-strip CC assignments.")});
+            "delay, chorus, reverb, pedalboard, and per-strip CC "
+            "assignments.")});
 
     auto midiRect = visibleStrip->getMidiModifierBounds();
     if (!midiRect.isEmpty()) {
@@ -1364,8 +1486,7 @@ void MainComponent::showOnboardingTour() {
     auto smpRect = visibleStrip->getSamplerButtonBounds();
     if (!smpRect.isEmpty()) {
       tips.push_back(
-          {getLocalArea(visibleStrip, smpRect),
-           TR("One-shot sample player"),
+          {getLocalArea(visibleStrip, smpRect), TR("One-shot sample player"),
            TR("Click SMP on any strip to trigger 8-pad WAV one-shots, backing "
               "stems, or sound effects with sample-accurate trim.")});
     }
@@ -1384,7 +1505,8 @@ void MainComponent::showOnboardingTour() {
     tips.push_back(
         {getLocalArea(libraryPanel.get(), libraryPanel->getLocalBounds()),
          TR("Here's where your song setups live"),
-         TR("Double-click any song in your library to load it, organize folders, "
+         TR("Double-click any song in your library to load it, organize "
+            "folders, "
             "or drag songs into a setlist.")});
   }
 
@@ -1393,23 +1515,23 @@ void MainComponent::showOnboardingTour() {
     tips.push_back(
         {getLocalArea(&toolRail, remoteRect),
          TR("Tablet Stage HUD & Remote Control"),
-         TR("Click the Wi-Fi icon to start Fanfare's web remote so any phone or "
+         TR("Click the Wi-Fi icon to start Fanfare's web remote so any phone "
+            "or "
             "tablet can switch songs, ride faders, and control break music.")});
   }
 
-  const auto topChainBounds =
-      !sceneRowBounds.isEmpty()
-          ? sceneRowBounds
-          : prevSetlistBtn.getBounds()
-                .getUnion(setupNameLabel.getBounds())
-                .getUnion(nextSetlistBtn.getBounds())
-                .getUnion(nextUpLabel.getBounds());
+  const auto topChainBounds = !sceneRowBounds.isEmpty()
+                                  ? sceneRowBounds
+                                  : prevSetlistBtn.getBounds()
+                                        .getUnion(setupNameLabel.getBounds())
+                                        .getUnion(nextSetlistBtn.getBounds())
+                                        .getUnion(nextUpLabel.getBounds());
   if (!topChainBounds.isEmpty()) {
     tips.push_back(
-        {topChainBounds,
-         TR("Your live setlist & scene chain"),
+        {topChainBounds, TR("Your live setlist & scene chain"),
          TR("Step through your show in order here. Fanfare automatically "
-            "preloads the next setup in the background while you're playing the "
+            "preloads the next setup in the background while you're playing "
+            "the "
             "current one.")});
   }
 
@@ -1421,8 +1543,8 @@ void MainComponent::showOnboardingTour() {
        TR("Always free, and worth every penny :)\n\nGot a suggestion? Hit "
           "\"About\" in the Help menu and drop a line."),
        logoComponent.getImage()});
-  coachMarkOverlay = std::make_unique<Fanfare::CoachMarkOverlay>(
-      std::move(tips), [this] {
+  coachMarkOverlay =
+      std::make_unique<Fanfare::CoachMarkOverlay>(std::move(tips), [this] {
         coachMarkOverlay.reset();
         resized();
         repaint();
@@ -1462,7 +1584,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
     // SoundFont banks (including compiled Roland S-Series SF2 patches) play
     // through the built-in SoundFont chain slot (SoundFontEngine / tsf.h);
     // the sampler pads remain as fallback for legacy WAV patches.
-    if (inst.isSoundFont() || patch.file.hasFileExtension(".sf2") || patch.file.hasFileExtension(".sfz")) {
+    if (inst.isSoundFont() || patch.file.hasFileExtension(".sf2") ||
+        patch.file.hasFileExtension(".sfz")) {
       int targetSlot = -1;
       int targetChain = -1;
       for (int s = 0; s < engine.getNumSlots() && targetChain < 0; ++s) {
@@ -1576,7 +1699,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
     Fanfare::applyCategoryFxRecipe(*slot, inst.category);
 
     return "Loaded " + patch.displayName + " into Slot " +
-           juce::String(targetSlot + 1) + " / Pad " + juce::String(targetPad + 1);
+           juce::String(targetSlot + 1) + " / Pad " +
+           juce::String(targetPad + 1);
   };
 }
 
@@ -1676,7 +1800,8 @@ void MainComponent::showSoundLibraryOverlay() {
 
     a.onOpenCloudCatalog = [this] { showSoundLibraryCloudWindow(); };
     a.onLoadPatch = makeSoundLibraryLoadHandler();
-    a.onLoadUserPatch = [this](const Fanfare::UserSoundPatch &up) -> juce::String {
+    a.onLoadUserPatch =
+        [this](const Fanfare::UserSoundPatch &up) -> juce::String {
       const juce::File sf2File(up.sf2Path);
       if (!sf2File.existsAsFile())
         return {};
@@ -1724,9 +1849,8 @@ void MainComponent::showSoundLibraryOverlay() {
              juce::String(targetChain + 1);
     };
 
-    soundLibraryOverlay =
-        std::make_unique<Fanfare::SoundLibraryBrowser>(
-            std::move(a), Fanfare::SoundLibraryBrowser::Mode::LocalLibrary);
+    soundLibraryOverlay = std::make_unique<Fanfare::SoundLibraryBrowser>(
+        std::move(a), Fanfare::SoundLibraryBrowser::Mode::LocalLibrary);
     addAndMakeVisible(soundLibraryOverlay.get());
   } else {
     soundLibraryOverlay->refreshLibrary();
@@ -1740,21 +1864,21 @@ void MainComponent::showSoundLibraryOverlay() {
 void MainComponent::showClickPopover() {
   struct ClickPopoverComp : public juce::Component, private juce::Timer {
     Fanfare::IemClickTrack &clk;
-    juce::Label titleLbl{"", "IEM-ONLY CLICK / COUNT-IN"};
-    juce::Label clockStatusLbl{"", "INT MASTER"};
+    juce::Label titleLbl{"", TR_ID("v21:click_title", "IEM-ONLY CLICK / COUNT-IN")};
+    juce::Label clockStatusLbl{"", TR_ID("v21:clk_int", "INT MASTER")};
     juce::Label bpmLbl{"", "BPM"};
     juce::Slider bpmSlider;
     juce::TextButton tapBtn{"TAP"};
-    juce::TextButton syncBeat1Btn{"SYNC 1"};
+    juce::TextButton syncBeat1Btn{TR_ID("v21:sync_1", "SYNC 1")};
     juce::Label sigLbl{"", "TIME SIG"};
     juce::ComboBox sigCombo;
     juce::Label modeLbl{"", "MODE"};
     juce::ComboBox modeCombo;
     juce::Label lvlLbl{"", "IEM LEVEL"};
     juce::Slider lvlSlider;
-    juce::Label clickOutLbl{"", "CLICK OUT"};
-    juce::TextButton clickOutBtn{"IEM Bus (Default)"};
-    juce::Label toneLbl{"", "TONE"};
+    juce::Label clickOutLbl{"", TR_ID("v21:click_out", "CLICK OUT")};
+    juce::TextButton clickOutBtn{TR_ID("v21:click_out_iem", "IEM Bus (Default)")};
+    juce::Label toneLbl{"", TR_ID("v21:click_tone", "TONE")};
     juce::ComboBox toneCombo;
     juce::Label midiLbl{"", "MIDI"};
     juce::Label midiBindingLbl{"", "Not set"};
@@ -1762,21 +1886,22 @@ void MainComponent::showClickPopover() {
     juce::TextButton midiClearBtn{"Clear"};
     juce::Label midiModeLbl{"", "MIDI ACTION"};
     juce::ComboBox midiModeCombo;
-    juce::TextButton startStopBtn{"START CLICK"};
-    juce::TextButton transportBtn{"CLOCK RUN"};
-    juce::ToggleButton clockInToggle{"Ext Clock In"};
+    juce::TextButton startStopBtn{TR_ID("v21:start_click", "START CLICK")};
+    juce::TextButton transportBtn{TR_ID("v21:run_clock", "RUN CLOCK")};
+    juce::ToggleButton clockInToggle{TR_ID("v21:ext_clock_in", "Ext Clock In")};
     juce::ComboBox clockInDevCombo;
-    juce::ToggleButton clockOutToggle{"MIDI Clock Out"};
-    juce::TextButton clockOutDevBtn{"Outputs: None"};
-    juce::ToggleButton sendTransportToggle{"Send Start/Stop (0xFA/0xFC)"};
-    juce::Label clockOffsetLbl{"", "CLOCK OFFSET"};
+    juce::ToggleButton clockOutToggle{TR_ID("v21:midi_clock_out", "MIDI Clock Out")};
+    juce::TextButton clockOutDevBtn{TR_ID("v21:outputs_none", "Outputs: None")};
+    juce::ToggleButton sendTransportToggle{TR_ID("v21:send_transport", "Send Start/Stop (0xFA/0xFC)")};
+    juce::Label clockOffsetLbl{"", TR_ID("v21:clock_offset", "CLOCK OFFSET")};
     juce::Slider clockOffsetSlider;
     FanfareEngine &eng;
     std::function<void()> onClockPrefsChanged;
     bool learningMidi = false;
     unsigned midiLearnAttempt = 0;
 
-    void showQuickMidiTriggerMenu(juce::Component *anchor, const char *key, const juce::String &label) {
+    void showQuickMidiTriggerMenu(juce::Component *anchor, const char *key,
+                                  const juce::String &label) {
       auto &trigs = SetupMidiTriggers::getInstance();
       const auto existing = trigs.getTrigger(key);
       juce::PopupMenu menu;
@@ -1785,30 +1910,31 @@ void MainComponent::showClickPopover() {
       menu.addItem(1, "Learn MIDI CC for " + label + "...");
       menu.addItem(2, "Clear MIDI Binding", existing.number >= 0);
       juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
-      menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(anchor),
-                         [safeThis, key, label](int choice) {
-                           if (safeThis == nullptr || choice <= 0)
-                             return;
-                           if (choice == 2) {
-                             SetupMidiTriggers::getInstance().clearTrigger(key);
-                             return;
-                           }
-                           if (choice == 1) {
-                             Fanfare::MidiLearnBus::Target target;
-                             target.label = label;
-                             target.targetId = key;
-                             target.minimumValue = SetupMidiTriggers::kCcPressValue;
-                             Fanfare::MidiLearnBus::getInstance().arm(
-                                 std::move(target), safeThis.getComponent(),
-                                 [key](int cc, int channel) {
-                                   SetupMidiTrigger t;
-                                   t.isProgramChange = false;
-                                   t.number = cc;
-                                   t.channel = channel;
-                                   SetupMidiTriggers::getInstance().setTrigger(key, t);
-                                 });
-                           }
-                         });
+      menu.showMenuAsync(
+          juce::PopupMenu::Options{}.withTargetComponent(anchor),
+          [safeThis, key, label](int choice) {
+            if (safeThis == nullptr || choice <= 0)
+              return;
+            if (choice == 2) {
+              SetupMidiTriggers::getInstance().clearTrigger(key);
+              return;
+            }
+            if (choice == 1) {
+              Fanfare::MidiLearnBus::Target target;
+              target.label = label;
+              target.targetId = key;
+              target.minimumValue = SetupMidiTriggers::kCcPressValue;
+              Fanfare::MidiLearnBus::getInstance().arm(
+                  std::move(target), safeThis.getComponent(),
+                  [key](int cc, int channel) {
+                    SetupMidiTrigger t;
+                    t.isProgramChange = false;
+                    t.number = cc;
+                    t.channel = channel;
+                    SetupMidiTriggers::getInstance().setTrigger(key, t);
+                  });
+            }
+          });
     }
 
     struct RightClickButton : public juce::TextButton {
@@ -1823,13 +1949,14 @@ void MainComponent::showClickPopover() {
       }
     };
     RightClickButton tapBtnRc{"TAP"};
-    RightClickButton syncBeat1BtnRc{"SYNC 1"};
+    RightClickButton syncBeat1BtnRc{TR_ID("v21:sync_1", "SYNC 1")};
 
     ClickPopoverComp(Fanfare::IemClickTrack &c, FanfareEngine &e,
                      std::function<void()> onSaveClockPrefs)
         : clk(c), eng(e), onClockPrefsChanged(std::move(onSaveClockPrefs)) {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.0f, 0.06f));
-      titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
+      titleLbl.setColour(juce::Label::textColourId,
+                         ThemeManager::get(Theme::Role::iem));
       addAndMakeVisible(titleLbl);
 
       clockStatusLbl.setFont(BoutiqueLookAndFeel::monoFont(10.5f, true));
@@ -1840,7 +1967,9 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(bpmLbl);
       bpmSlider.setRange(30.0, 260.0, 1.0);
       bpmSlider.setValue(eng.getSongClickBpm(), juce::dontSendNotification);
-      bpmSlider.setTooltip(TR_ID("tooltip:5ed59814", "Song tempo. External MIDI clock can override the live tempo."));
+      bpmSlider.setTooltip(TR_ID(
+          "tooltip:5ed59814",
+          "Song tempo. External MIDI clock can override the live tempo."));
       bpmSlider.setSliderStyle(juce::Slider::LinearHorizontal);
       bpmSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 48, 22);
       bpmSlider.onValueChange = [this] {
@@ -1849,22 +1978,26 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(bpmSlider);
 
       Fanfare::setButtonRole(tapBtnRc, Fanfare::ButtonRole::Standard);
-      tapBtnRc.setTooltip("Tap tempo (4-tap rolling average). Right-click to MIDI-learn a tap pedal.");
+      tapBtnRc.setTooltip("Tap tempo (4-tap rolling average). Right-click to "
+                          "MIDI-learn a tap pedal.");
       tapBtnRc.onClick = [this] {
         const double nowMs = juce::Time::getMillisecondCounterHiRes();
         if (auto tapped = eng.registerTapTempo(nowMs))
           bpmSlider.setValue(std::round(*tapped), juce::dontSendNotification);
       };
       tapBtnRc.onRightClick = [this] {
-        showQuickMidiTriggerMenu(&tapBtnRc, SetupMidiTriggers::kTapTempoKey, "Tap Tempo");
+        showQuickMidiTriggerMenu(&tapBtnRc, SetupMidiTriggers::kTapTempoKey,
+                                 "Tap Tempo");
       };
       addAndMakeVisible(tapBtnRc);
 
       Fanfare::setButtonRole(syncBeat1BtnRc, Fanfare::ButtonRole::Subtle);
-      syncBeat1BtnRc.setTooltip("Resync PlayHead, IEM Click, and Clock Out to Beat 1. Right-click to MIDI-learn.");
+      syncBeat1BtnRc.setTooltip("Resync PlayHead, IEM Click, and Clock Out to "
+                                "Beat 1. Right-click to MIDI-learn.");
       syncBeat1BtnRc.onClick = [this] { eng.resyncBeat1(); };
       syncBeat1BtnRc.onRightClick = [this] {
-        showQuickMidiTriggerMenu(&syncBeat1BtnRc, SetupMidiTriggers::kSyncBeat1Key, "Sync Beat 1");
+        showQuickMidiTriggerMenu(
+            &syncBeat1BtnRc, SetupMidiTriggers::kSyncBeat1Key, "Sync Beat 1");
       };
       addAndMakeVisible(syncBeat1BtnRc);
 
@@ -1888,7 +2021,9 @@ void MainComponent::showClickPopover() {
       modeCombo.addItem(TR_ID("menu:22180141", "1-Bar Count-In"), 2);
       modeCombo.addItem(TR_ID("menu:1993cf53", "2-Bar Count-In"), 3);
       modeCombo.setSelectedId(clk.getMode() + 1, juce::dontSendNotification);
-      modeCombo.onChange = [this] { clk.setMode(modeCombo.getSelectedId() - 1); };
+      modeCombo.onChange = [this] {
+        clk.setMode(modeCombo.getSelectedId() - 1);
+      };
       addAndMakeVisible(modeCombo);
 
       lvlLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
@@ -1897,54 +2032,61 @@ void MainComponent::showClickPopover() {
       lvlSlider.setValue(clk.getLevel(), juce::dontSendNotification);
       lvlSlider.setSliderStyle(juce::Slider::LinearHorizontal);
       lvlSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 48, 22);
-      lvlSlider.onValueChange = [this] { clk.setLevel((float)lvlSlider.getValue()); };
+      lvlSlider.onValueChange = [this] {
+        clk.setLevel((float)lvlSlider.getValue());
+      };
       addAndMakeVisible(lvlSlider);
 
       clickOutLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(clickOutLbl);
       Fanfare::setButtonRole(clickOutBtn, Fanfare::ButtonRole::Standard);
-      clickOutBtn.setTooltip("Check any combination of hardware outputs (e.g. Out 3, 4, 8) to receive the click, or use IEM Bus.");
+      clickOutBtn.setTooltip(
+          "Check any combination of hardware outputs (e.g. Out 3, 4, 8) to "
+          "receive the click, or use IEM Bus.");
       clickOutBtn.onClick = [this] {
         const uint64_t mask = eng.getClickOutputMask();
-        const int maxCh = juce::jlimit(16, 32, juce::jmax(16, eng.getActiveHardwareOutputChannels()));
+        const int maxCh = juce::jlimit(
+            16, 32, juce::jmax(16, eng.getActiveHardwareOutputChannels()));
         juce::PopupMenu menu;
-        menu.addItem(1, "IEM Bus (Default)", true, mask == 0);
+        menu.addItem(1, TR_ID("v21:click_out_iem", "IEM Bus (Default)"), true, mask == 0);
         menu.addSeparator();
         for (int ch = 0; ch < maxCh; ++ch) {
           const bool ticked = (mask & (uint64_t(1) << ch)) != 0;
           menu.addItem(100 + ch, "Out " + juce::String(ch + 1), true, ticked);
         }
         menu.addSeparator();
-        menu.addItem(999, "Clear All (Use IEM Bus)", mask != 0, false);
+        menu.addItem(999, TR_ID("v21:click_out_clear", "Clear All (Use IEM Bus)"), mask != 0, false);
 
         juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
-        menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(&clickOutBtn),
-                           [safeThis](int choice) {
-                             if (safeThis == nullptr || choice <= 0)
-                               return;
-                             if (choice == 1 || choice == 999)
-                               safeThis->eng.setClickOutputMask(0);
-                             else if (choice >= 100 && choice < 164)
-                               safeThis->eng.toggleClickOutputChannel(choice - 100);
-                             safeThis->syncClickOutLabel();
-                             if (safeThis->onClockPrefsChanged)
-                               safeThis->onClockPrefsChanged();
-                           });
+        menu.showMenuAsync(
+            juce::PopupMenu::Options{}.withTargetComponent(&clickOutBtn),
+            [safeThis](int choice) {
+              if (safeThis == nullptr || choice <= 0)
+                return;
+              if (choice == 1 || choice == 999)
+                safeThis->eng.setClickOutputMask(0);
+              else if (choice >= 100 && choice < 164)
+                safeThis->eng.toggleClickOutputChannel(choice - 100);
+              safeThis->syncClickOutLabel();
+              if (safeThis->onClockPrefsChanged)
+                safeThis->onClockPrefsChanged();
+            });
       };
       addAndMakeVisible(clickOutBtn);
       syncClickOutLabel();
 
       toneLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(toneLbl);
-      toneCombo.addItem("Woodblock", 1);
-      toneCombo.addItem("Rimshot / Stick", 2);
-      toneCombo.addItem("Cowbell", 3);
-      toneCombo.addItem("Beep (Digital)", 4);
-      toneCombo.addItem("Soft Pulse", 5);
+      toneCombo.addItem(TR_ID("v21:tone_woodblock", "Woodblock"), 1);
+      toneCombo.addItem(TR_ID("v21:tone_rimshot", "Rimshot / Stick"), 2);
+      toneCombo.addItem(TR_ID("v21:tone_cowbell", "Cowbell"), 3);
+      toneCombo.addItem(TR_ID("v21:tone_beep", "Beep (Digital)"), 4);
+      toneCombo.addItem(TR_ID("v21:tone_soft", "Soft Pulse"), 5);
       toneCombo.setSelectedId(clk.getSound() + 1, juce::dontSendNotification);
       toneCombo.onChange = [this] {
         clk.setSound(toneCombo.getSelectedId() - 1);
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(toneCombo);
 
@@ -1961,10 +2103,13 @@ void MainComponent::showClickPopover() {
       midiModeCombo.addItem(TR_ID("menu:47b811db", "Toggle on press"), 1);
       midiModeCombo.addItem(TR_ID("menu:21cc635f", "Follow CC (on/off)"), 2);
       midiModeCombo.setSelectedId(
-          triggers.getTrigger(SetupMidiTriggers::kClickToggleKey).followCcValue ? 2 : 1,
+          triggers.getTrigger(SetupMidiTriggers::kClickToggleKey).followCcValue
+              ? 2
+              : 1,
           juce::dontSendNotification);
       midiModeCombo.setTooltip(
-          "Follow CC turns on at 64 and off at 48 or below. Toggle on press flips the click on each new press.");
+          "Follow CC turns on at 64 and off at 48 or below. Toggle on press "
+          "flips the click on each new press.");
       midiModeCombo.onChange = [this] {
         auto &bindings = SetupMidiTriggers::getInstance();
         auto binding = bindings.getTrigger(SetupMidiTriggers::kClickToggleKey);
@@ -1976,8 +2121,8 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(midiModeCombo);
 
       Fanfare::setButtonRole(midiLearnBtn, Fanfare::ButtonRole::Standard);
-      midiLearnBtn.setTooltip(
-          "Press a button or raise a slider past halfway to learn its MIDI CC.");
+      midiLearnBtn.setTooltip("Press a button or raise a slider past halfway "
+                              "to learn its MIDI CC.");
       midiLearnBtn.onClick = [this] {
         if (learningMidi) {
           Fanfare::MidiLearnBus::getInstance().disarmIfOwner(this);
@@ -2030,21 +2175,24 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(startStopBtn);
 
-      transportBtn.setTooltip("Start or stop Host PlayHead and MIDI Clock transport (0xFA / 0xFC).");
+      transportBtn.setTooltip("Start or stop Host PlayHead and MIDI Clock "
+                              "transport (0xFA / 0xFC).");
       transportBtn.onClick = [this] {
         eng.setPlayHeadPlaying(!eng.isPlayHeadPlaying());
         syncButton();
       };
       addAndMakeVisible(transportBtn);
 
-      clockInToggle.setToggleState(eng.isMidiClockInEnabled(), juce::dontSendNotification);
+      clockInToggle.setToggleState(eng.isMidiClockInEnabled(),
+                                   juce::dontSendNotification);
       clockInToggle.onClick = [this] {
         eng.setMidiClockInEnabled(clockInToggle.getToggleState());
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(clockInToggle);
 
-      clockInDevCombo.addItem("Any MIDI Input", 1);
+      clockInDevCombo.addItem(TR_ID("v21:any_midi_in", "Any MIDI Input"), 1);
       const auto midiIns = juce::MidiInput::getAvailableDevices();
       int selInId = 1;
       const auto curInDev = eng.getMidiClockInDeviceName();
@@ -2060,19 +2208,23 @@ void MainComponent::showClickPopover() {
           eng.setMidiClockInDeviceName(midiIns[idx].name);
         else
           eng.setMidiClockInDeviceName("");
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(clockInDevCombo);
 
-      clockOutToggle.setToggleState(eng.isMidiClockOutEnabled(), juce::dontSendNotification);
+      clockOutToggle.setToggleState(eng.isMidiClockOutEnabled(),
+                                    juce::dontSendNotification);
       clockOutToggle.onClick = [this] {
         eng.setMidiClockOutEnabled(clockOutToggle.getToggleState());
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(clockOutToggle);
 
       Fanfare::setButtonRole(clockOutDevBtn, Fanfare::ButtonRole::Standard);
-      clockOutDevBtn.setTooltip("Select one or more MIDI outputs to receive 24 PPQN MIDI Clock.");
+      clockOutDevBtn.setTooltip(
+          "Select one or more MIDI outputs to receive 24 PPQN MIDI Clock.");
       clockOutDevBtn.onClick = [this] {
         const auto outs = eng.getAvailableMidiOutputs();
         const auto selected = eng.getMidiClockOutDeviceIds();
@@ -2085,32 +2237,35 @@ void MainComponent::showClickPopover() {
             menu.addItem(i + 1, outs[i].first, true, isTicked);
           }
           menu.addSeparator();
-          menu.addItem(999, "Clear All Outputs", !selected.isEmpty(), false);
+          menu.addItem(999, TR_ID("v21:clear_all_outputs", "Clear All Outputs"), !selected.isEmpty(), false);
         }
         juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
-        menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(&clockOutDevBtn),
-                           [safeThis, outs](int choice) {
-                             if (safeThis == nullptr || choice <= 0)
-                               return;
-                             if (choice == 999) {
-                               safeThis->eng.setMidiClockOutDevices({});
-                             } else if (choice - 1 < outs.size()) {
-                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].second);
-                             }
-                             safeThis->syncClockOutLabel();
-                             if (safeThis->onClockPrefsChanged)
-                               safeThis->onClockPrefsChanged();
-                           });
+        menu.showMenuAsync(
+            juce::PopupMenu::Options{}.withTargetComponent(&clockOutDevBtn),
+            [safeThis, outs](int choice) {
+              if (safeThis == nullptr || choice <= 0)
+                return;
+              if (choice == 999) {
+                safeThis->eng.setMidiClockOutDevices({});
+              } else if (choice - 1 < outs.size()) {
+                safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].second);
+              }
+              safeThis->syncClockOutLabel();
+              if (safeThis->onClockPrefsChanged)
+                safeThis->onClockPrefsChanged();
+            });
       };
       addAndMakeVisible(clockOutDevBtn);
       syncClockOutLabel();
 
       sendTransportToggle.setToggleState(eng.isMidiClockSendTransportEnabled(),
                                          juce::dontSendNotification);
-      sendTransportToggle.setTooltip("Send MIDI Start (0xFA) / Stop (0xFC) on transport toggle and Stop on Panic.");
+      sendTransportToggle.setTooltip("Send MIDI Start (0xFA) / Stop (0xFC) on "
+                                     "transport toggle and Stop on Panic.");
       sendTransportToggle.onClick = [this] {
         eng.setMidiClockSendTransport(sendTransportToggle.getToggleState());
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(sendTransportToggle);
 
@@ -2119,12 +2274,17 @@ void MainComponent::showClickPopover() {
       clockOffsetSlider.setRange(-30.0, 30.0, 0.5);
       clockOffsetSlider.setTextValueSuffix(" ms");
       clockOffsetSlider.setSliderStyle(juce::Slider::LinearHorizontal);
-      clockOffsetSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 58, 22);
-      clockOffsetSlider.setTooltip("Negative values fire MIDI Clock slightly early to compensate for audio interface output latency.");
-      clockOffsetSlider.setValue(eng.getMidiClockOutOffsetMs(), juce::dontSendNotification);
+      clockOffsetSlider.setTextBoxStyle(juce::Slider::TextBoxRight, false, 58,
+                                        22);
+      clockOffsetSlider.setTooltip(
+          "Negative values fire MIDI Clock slightly early to compensate for "
+          "audio interface output latency.");
+      clockOffsetSlider.setValue(eng.getMidiClockOutOffsetMs(),
+                                 juce::dontSendNotification);
       clockOffsetSlider.onValueChange = [this] {
         eng.setMidiClockOutOffsetMs(clockOffsetSlider.getValue());
-        if (onClockPrefsChanged) onClockPrefsChanged();
+        if (onClockPrefsChanged)
+          onClockPrefsChanged();
       };
       addAndMakeVisible(clockOffsetSlider);
 
@@ -2140,22 +2300,28 @@ void MainComponent::showClickPopover() {
     void timerCallback() override {
       syncButton();
       if (!bpmSlider.isMouseButtonDown())
-        bpmSlider.setValue(std::round(eng.getMasterBpm()), juce::dontSendNotification);
+        bpmSlider.setValue(std::round(eng.getMasterBpm()),
+                           juce::dontSendNotification);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
       if (!eng.isMidiClockInEnabled()) {
-        clockStatusLbl.setText("INT MASTER", juce::dontSendNotification);
-        clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+        clockStatusLbl.setText(TR_ID("v21:clk_int", "INT MASTER"), juce::dontSendNotification);
+        clockStatusLbl.setColour(juce::Label::textColourId,
+                                 ThemeManager::get(Theme::Role::textDim));
       } else {
-        const int st = eng.getMidiClockInTracker().getLockState(juce::Time::getMillisecondCounterHiRes());
+        const int st = eng.getMidiClockInTracker().getLockState(
+            juce::Time::getMillisecondCounterHiRes());
         if (st == 1) {
-          clockStatusLbl.setText("EXT LOCKED", juce::dontSendNotification);
-          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+          clockStatusLbl.setText(TR_ID("v21:clk_locked", "EXT LOCKED"), juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId,
+                                   ThemeManager::get(Theme::Role::foh));
         } else if (st == 2) {
-          clockStatusLbl.setText("EXT LOST (HOLD)", juce::dontSendNotification);
-          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
+          clockStatusLbl.setText(TR_ID("v21:clk_lost", "EXT LOST (HOLD)"), juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId,
+                                   ThemeManager::get(Theme::Role::warn));
         } else {
-          clockStatusLbl.setText("EXT WAITING", juce::dontSendNotification);
-          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+          clockStatusLbl.setText(TR_ID("v21:clk_waiting", "EXT WAITING"), juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId,
+                                   ThemeManager::get(Theme::Role::textDim));
         }
       }
     }
@@ -2168,7 +2334,7 @@ void MainComponent::showClickPopover() {
       if (bound && t.channel > 0)
         bindingText += " / Ch " + juce::String(t.channel);
       midiBindingLbl.setText(bound ? bindingText : "Not set",
-                            juce::dontSendNotification);
+                             juce::dontSendNotification);
       midiClearBtn.setEnabled(bound);
       if (!learningMidi) {
         midiLearnBtn.setButtonText(TR_ID("button:adff62e2", "Learn"));
@@ -2179,7 +2345,7 @@ void MainComponent::showClickPopover() {
     void syncClickOutLabel() {
       const uint64_t mask = eng.getClickOutputMask();
       if (mask == 0) {
-        clickOutBtn.setButtonText("IEM Bus (Default)");
+        clickOutBtn.setButtonText(TR_ID("v21:click_out_iem", "IEM Bus (Default)"));
         return;
       }
       juce::StringArray names;
@@ -2196,24 +2362,28 @@ void MainComponent::showClickPopover() {
     void syncClockOutLabel() {
       const auto ids = eng.getMidiClockOutDeviceIds();
       if (ids.isEmpty()) {
-        clockOutDevBtn.setButtonText("Outputs: None");
+        clockOutDevBtn.setButtonText(TR_ID("v21:outputs_none", "Outputs: None"));
       } else if (ids.size() == 1) {
         const auto nm = eng.midiOutputNameForIdentifier(ids[0]);
         clockOutDevBtn.setButtonText(nm.isNotEmpty() ? nm : "1 Output");
       } else {
-        clockOutDevBtn.setButtonText("Outputs: " + juce::String(ids.size()) + " ports");
+        clockOutDevBtn.setButtonText("Outputs: " + juce::String(ids.size()) +
+                                     " ports");
       }
     }
 
     void syncButton() {
       const bool on = clk.isEnabled();
-      startStopBtn.setButtonText(on ? "STOP CLICK" : "START CLICK");
+      startStopBtn.setButtonText(on ? TR_ID("v21:stop_click", "STOP CLICK")
+                                    : TR_ID("v21:start_click", "START CLICK"));
       Fanfare::setButtonRole(startStopBtn, on ? Fanfare::ButtonRole::Danger
                                               : Fanfare::ButtonRole::Iem);
       const bool running = eng.isPlayHeadPlaying();
-      transportBtn.setButtonText(running ? "STOP CLOCK" : "RUN CLOCK");
-      Fanfare::setButtonRole(transportBtn, running ? Fanfare::ButtonRole::Primary
-                                                   : Fanfare::ButtonRole::Standard);
+      transportBtn.setButtonText(running ? TR_ID("v21:stop_clock", "STOP CLOCK")
+                                         : TR_ID("v21:run_clock", "RUN CLOCK"));
+      Fanfare::setButtonRole(transportBtn, running
+                                               ? Fanfare::ButtonRole::Primary
+                                               : Fanfare::ButtonRole::Standard);
     }
 
     void resized() override {
@@ -2283,12 +2453,12 @@ void MainComponent::showClickPopover() {
     }
   };
 
-  auto *comp = new ClickPopoverComp(engine.getClickTrack(), engine, [this] {
-    saveMidiClockPreferences();
-  });
+  auto *comp = new ClickPopoverComp(engine.getClickTrack(), engine,
+                                    [this] { saveMidiClockPreferences(); });
   juce::CallOutBox::launchAsynchronously(
       std::unique_ptr<juce::Component>(comp),
-      clickBtn.isVisible() ? clickBtn.getScreenBounds() : getScreenBounds().removeFromTop(36),
+      clickBtn.isVisible() ? clickBtn.getScreenBounds()
+                           : getScreenBounds().removeFromTop(36),
       this);
 }
 
@@ -2304,7 +2474,9 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
     bool editing = false;
 
     static juce::File checklistFile() {
-      return FanfareConstants::getAppDirectory().getChildFile("settings").getChildFile("pre_gig_checklist.txt");
+      return FanfareConstants::getAppDirectory()
+          .getChildFile("settings")
+          .getChildFile("pre_gig_checklist.txt");
     }
 
     static juce::StringArray loadItems() {
@@ -2313,30 +2485,32 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
         juce::StringArray lines;
         lines.addLines(f.loadFileAsString());
         lines.removeEmptyStrings(true);
-        if (!lines.isEmpty()) return lines;
+        if (!lines.isEmpty())
+          return lines;
       }
-      return {
-        "Audio interface & ASIO buffer verified (no dropouts)",
-        "Sustain pedal polarity & expression pedal range checked",
-        "IEM click / monitor levels & limiter checked",
-        "Laptop power supply & USB hubs secured"
-      };
+      return {"Audio interface & ASIO buffer verified (no dropouts)",
+              "Sustain pedal polarity & expression pedal range checked",
+              "IEM click / monitor levels & limiter checked",
+              "Laptop power supply & USB hubs secured"};
     }
 
     ChecklistComp() {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(14.0f, 0.05f));
-      titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+      titleLbl.setColour(juce::Label::textColourId,
+                         ThemeManager::get(Theme::Role::accent));
       addAndMakeVisible(titleLbl);
 
       subLbl.setFont(juce::FontOptions(11.5f));
-      subLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      subLbl.setColour(juce::Label::textColourId,
+                       ThemeManager::get(Theme::Role::textDim));
       addAndMakeVisible(subLbl);
 
       rebuildChecks(loadItems());
 
       editBox.setMultiLine(true);
       editBox.setReturnKeyStartsNewLine(true);
-      editBox.setText(loadItems().joinIntoString("\n"), juce::dontSendNotification);
+      editBox.setText(loadItems().joinIntoString("\n"),
+                      juce::dontSendNotification);
       addChildComponent(editBox);
 
       Fanfare::setButtonRole(editBtn, Fanfare::ButtonRole::Standard);
@@ -2353,27 +2527,30 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
           }
           editBtn.setButtonText(TR_ID("button:731378ea", "Edit List"));
         } else {
-          editBox.setText(loadItems().joinIntoString("\n"), juce::dontSendNotification);
+          editBox.setText(loadItems().joinIntoString("\n"),
+                          juce::dontSendNotification);
           editBtn.setButtonText(TR_ID("button:a18224ac", "Save List"));
         }
         editBox.setVisible(editing);
-        for (auto* c : checks) c->setVisible(!editing);
+        for (auto *c : checks)
+          c->setVisible(!editing);
         resized();
       };
       addAndMakeVisible(editBtn);
 
       dontShowToggle.setToggleState(
-          !Fanfare::AppSettings::getInstance().getBool("showChecklistOnLiveMode", true),
+          !Fanfare::AppSettings::getInstance().getBool(
+              "showChecklistOnLiveMode", true),
           juce::dontSendNotification);
       dontShowToggle.onClick = [this] {
-        Fanfare::AppSettings::getInstance().setBool("showChecklistOnLiveMode",
-                                                    !dontShowToggle.getToggleState());
+        Fanfare::AppSettings::getInstance().setBool(
+            "showChecklistOnLiveMode", !dontShowToggle.getToggleState());
       };
       addAndMakeVisible(dontShowToggle);
 
       Fanfare::setButtonRole(readyBtn, Fanfare::ButtonRole::Primary);
       readyBtn.onClick = [this] {
-        if (auto* cb = findParentComponentOfClass<juce::CallOutBox>())
+        if (auto *cb = findParentComponentOfClass<juce::CallOutBox>())
           cb->dismiss();
       };
       addAndMakeVisible(readyBtn);
@@ -2381,10 +2558,10 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
       setSize(400, 290);
     }
 
-    void rebuildChecks(const juce::StringArray& items) {
+    void rebuildChecks(const juce::StringArray &items) {
       checks.clear();
-      for (const auto& s : items) {
-        auto* tb = new juce::ToggleButton(s);
+      for (const auto &s : items) {
+        auto *tb = new juce::ToggleButton(s);
         tb->setVisible(!editing);
         addAndMakeVisible(tb);
         checks.add(tb);
@@ -2406,7 +2583,7 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
       if (editing) {
         editBox.setBounds(r);
       } else {
-        for (auto* c : checks)
+        for (auto *c : checks)
           c->setBounds(r.removeFromTop(24));
       }
     }
@@ -2415,15 +2592,18 @@ void MainComponent::showPrePerformanceChecklist(bool fromLiveMode) {
   auto *comp = new ChecklistComp();
   auto anchor = fromLiveMode ? getScreenBounds().withHeight(36)
                              : getScreenBounds().removeFromTop(36);
-  juce::CallOutBox::launchAsynchronously(
-      std::unique_ptr<juce::Component>(comp), anchor, this);
+  juce::CallOutBox::launchAsynchronously(std::unique_ptr<juce::Component>(comp),
+                                         anchor, this);
 }
 
 void MainComponent::showMidiFeedbackDialog() {
   struct MidiFeedbackComp : public juce::Component {
     FanfareEngine &eng;
     juce::Label titleLbl{"", "BIDIRECTIONAL MIDI CONTROLLER FEEDBACK"};
-    juce::Label descLbl{"", "Sends FOH/IEM fader, Mute, Solo, and mapped plugin/synth parameter CCs back to hardware LEDs & motorized faders on song/scene change and UI moves."};
+    juce::Label descLbl{"",
+                        "Sends FOH/IEM fader, Mute, Solo, and mapped "
+                        "plugin/synth parameter CCs back to hardware LEDs & "
+                        "motorized faders on song/scene change and UI moves."};
     juce::ToggleButton enableToggle{"Enable MIDI Controller Feedback"};
     juce::Label devLbl{"", "MIDI Out Device"};
     juce::ComboBox devCombo;
@@ -2433,14 +2613,17 @@ void MainComponent::showMidiFeedbackDialog() {
 
     explicit MidiFeedbackComp(FanfareEngine &e) : eng(e) {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.5f, 0.05f));
-      titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+      titleLbl.setColour(juce::Label::textColourId,
+                         ThemeManager::get(Theme::Role::accent));
       addAndMakeVisible(titleLbl);
 
       descLbl.setFont(juce::FontOptions(11.5f));
-      descLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      descLbl.setColour(juce::Label::textColourId,
+                        ThemeManager::get(Theme::Role::textDim));
       addAndMakeVisible(descLbl);
 
-      enableToggle.setToggleState(eng.isMidiFeedbackEnabled(), juce::dontSendNotification);
+      enableToggle.setToggleState(eng.isMidiFeedbackEnabled(),
+                                  juce::dontSendNotification);
       enableToggle.onClick = [this] {
         eng.setMidiFeedbackEnabled(enableToggle.getToggleState());
       };
@@ -2459,15 +2642,18 @@ void MainComponent::showMidiFeedbackDialog() {
       devCombo.setSelectedId(selId, juce::dontSendNotification);
       devCombo.onChange = [this, outs] {
         int idx = devCombo.getSelectedId() - 2;
-        eng.setMidiFeedbackDevice(idx >= 0 && idx < outs.size() ? outs[idx].first : juce::String());
+        eng.setMidiFeedbackDevice(
+            idx >= 0 && idx < outs.size() ? outs[idx].first : juce::String());
       };
       addAndMakeVisible(devCombo);
 
       chLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(chLbl);
       for (int c = 1; c <= 16; ++c)
-        chCombo.addItem(TR_ID("menu:9ce7cf73", "Channel ") + juce::String(c), c);
-      chCombo.setSelectedId(eng.getMidiFeedbackChannel(), juce::dontSendNotification);
+        chCombo.addItem(TR_ID("menu:9ce7cf73", "Channel ") + juce::String(c),
+                        c);
+      chCombo.setSelectedId(eng.getMidiFeedbackChannel(),
+                            juce::dontSendNotification);
       chCombo.onChange = [this] {
         eng.setMidiFeedbackChannel(chCombo.getSelectedId());
         eng.syncMidiFeedback(true);
@@ -2502,17 +2688,17 @@ void MainComponent::showMidiFeedbackDialog() {
   };
 
   auto *comp = new MidiFeedbackComp(engine);
-  juce::CallOutBox::launchAsynchronously(
-      std::unique_ptr<juce::Component>(comp),
-      getScreenBounds().removeFromTop(36),
-      this);
+  juce::CallOutBox::launchAsynchronously(std::unique_ptr<juce::Component>(comp),
+                                         getScreenBounds().removeFromTop(36),
+                                         this);
 }
 
 void MainComponent::showBackupKeyboardDialog() {
   struct BackupKbComp : public juce::Component {
     Fanfare::BackupKeyboardMap &bkm = Fanfare::BackupKeyboardMap::getInstance();
     juce::Label titleLbl{"", "BACKUP KEYBOARD QUICK REMAP"};
-    juce::Label subLbl{"", "Global MIDI input transform (no song edits needed)"};
+    juce::Label subLbl{"",
+                       "Global MIDI input transform (no song edits needed)"};
     juce::ToggleButton enableToggle{"ENABLE BACKUP KEYBOARD REMAP"};
     juce::Label chLbl{"", "CHANNEL"};
     juce::ComboBox chCombo;
@@ -2521,7 +2707,8 @@ void MainComponent::showBackupKeyboardDialog() {
     juce::TextButton octDownBtn{"-12"};
     juce::TextButton octZeroBtn{"0"};
     juce::TextButton octUpBtn{"+12"};
-    juce::ToggleButton invSustToggle{"INVERT SUSTAIN PEDAL (CC 64: Yamaha <-> Roland)"};
+    juce::ToggleButton invSustToggle{
+        "INVERT SUSTAIN PEDAL (CC 64: Yamaha <-> Roland)"};
     juce::Label ccLbl{"", "REMAP CC"};
     juce::ComboBox srcCcCombo;
     juce::Label arrowLbl{"", "->"};
@@ -2529,24 +2716,34 @@ void MainComponent::showBackupKeyboardDialog() {
 
     BackupKbComp() {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.0f, 0.06f));
-      titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
+      titleLbl.setColour(juce::Label::textColourId,
+                         ThemeManager::get(Theme::Role::accent));
       addAndMakeVisible(titleLbl);
 
       subLbl.setFont(juce::FontOptions(11.5f));
-      subLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      subLbl.setColour(juce::Label::textColourId,
+                       ThemeManager::get(Theme::Role::textDim));
       addAndMakeVisible(subLbl);
 
       enableToggle.setToggleState(bkm.isEnabled(), juce::dontSendNotification);
-      enableToggle.onClick = [this] { bkm.setEnabled(enableToggle.getToggleState()); };
+      enableToggle.onClick = [this] {
+        bkm.setEnabled(enableToggle.getToggleState());
+      };
       addAndMakeVisible(enableToggle);
 
       chLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(chLbl);
-      chCombo.addItem(TR_ID("menu:efeb4269", "Pass-through (keep incoming)"), 1);
+      chCombo.addItem(TR_ID("menu:efeb4269", "Pass-through (keep incoming)"),
+                      1);
       for (int c = 1; c <= 16; ++c)
-        chCombo.addItem(TR_ID("menu:24280656", "Force All -> Ch ") + juce::String(c), c + 1);
-      chCombo.setSelectedId(bkm.getForceChannel() + 1, juce::dontSendNotification);
-      chCombo.onChange = [this] { bkm.setForceChannel(chCombo.getSelectedId() - 1); };
+        chCombo.addItem(TR_ID("menu:24280656", "Force All -> Ch ") +
+                            juce::String(c),
+                        c + 1);
+      chCombo.setSelectedId(bkm.getForceChannel() + 1,
+                            juce::dontSendNotification);
+      chCombo.onChange = [this] {
+        bkm.setForceChannel(chCombo.getSelectedId() - 1);
+      };
       addAndMakeVisible(chCombo);
 
       trLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
@@ -2564,21 +2761,32 @@ void MainComponent::showBackupKeyboardDialog() {
         Fanfare::setButtonRole(*b, Fanfare::ButtonRole::Standard);
         addAndMakeVisible(*b);
       }
-      octDownBtn.onClick = [this] { trSlider.setValue(-12, juce::sendNotificationSync); };
-      octZeroBtn.onClick = [this] { trSlider.setValue(0, juce::sendNotificationSync); };
-      octUpBtn.onClick = [this] { trSlider.setValue(12, juce::sendNotificationSync); };
+      octDownBtn.onClick = [this] {
+        trSlider.setValue(-12, juce::sendNotificationSync);
+      };
+      octZeroBtn.onClick = [this] {
+        trSlider.setValue(0, juce::sendNotificationSync);
+      };
+      octUpBtn.onClick = [this] {
+        trSlider.setValue(12, juce::sendNotificationSync);
+      };
 
-      invSustToggle.setToggleState(bkm.isInvertSustain(), juce::dontSendNotification);
-      invSustToggle.onClick = [this] { bkm.setInvertSustain(invSustToggle.getToggleState()); };
+      invSustToggle.setToggleState(bkm.isInvertSustain(),
+                                   juce::dontSendNotification);
+      invSustToggle.onClick = [this] {
+        bkm.setInvertSustain(invSustToggle.getToggleState());
+      };
       addAndMakeVisible(invSustToggle);
 
       ccLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(ccLbl);
       srcCcCombo.addItem(TR_ID("menu:86a9c67f", "Off"), 1);
       for (int cc = 0; cc < 128; ++cc)
-        srcCcCombo.addItem(TR_ID("menu:6b077075", "CC ") + juce::String(cc), cc + 2);
-      srcCcCombo.setSelectedId(bkm.getRemapSrcCC() < 0 ? 1 : (bkm.getRemapSrcCC() + 2),
-                               juce::dontSendNotification);
+        srcCcCombo.addItem(TR_ID("menu:6b077075", "CC ") + juce::String(cc),
+                           cc + 2);
+      srcCcCombo.setSelectedId(
+          bkm.getRemapSrcCC() < 0 ? 1 : (bkm.getRemapSrcCC() + 2),
+          juce::dontSendNotification);
       srcCcCombo.onChange = [this] {
         const int id = srcCcCombo.getSelectedId();
         bkm.setRemapSrcCC(id <= 1 ? -1 : (id - 2));
@@ -2590,8 +2798,11 @@ void MainComponent::showBackupKeyboardDialog() {
 
       for (int cc = 0; cc < 128; ++cc)
         dstCcCombo.addItem("CC " + juce::String(cc), cc + 1);
-      dstCcCombo.setSelectedId(bkm.getRemapDstCC() + 1, juce::dontSendNotification);
-      dstCcCombo.onChange = [this] { bkm.setRemapDstCC(dstCcCombo.getSelectedId() - 1); };
+      dstCcCombo.setSelectedId(bkm.getRemapDstCC() + 1,
+                               juce::dontSendNotification);
+      dstCcCombo.onChange = [this] {
+        bkm.setRemapDstCC(dstCcCombo.getSelectedId() - 1);
+      };
       addAndMakeVisible(dstCcCombo);
 
       setSize(390, 246);
@@ -2629,8 +2840,7 @@ void MainComponent::showBackupKeyboardDialog() {
   auto *comp = new BackupKbComp();
   juce::CallOutBox::launchAsynchronously(
       std::unique_ptr<juce::Component>(comp),
-      getScreenBounds().removeFromTop(36).withWidth(260),
-      this);
+      getScreenBounds().removeFromTop(36).withWidth(260), this);
 }
 
 void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
@@ -2670,7 +2880,8 @@ void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
 
     if (found) {
       if (setup.audio.deviceTypeName.isNotEmpty())
-        deviceManager.setCurrentAudioDeviceType(setup.audio.deviceTypeName, true);
+        deviceManager.setCurrentAudioDeviceType(setup.audio.deviceTypeName,
+                                                true);
 
       auto as = deviceManager.getAudioDeviceSetup();
       as.outputDeviceName = setup.audio.outputDeviceName;
@@ -2726,7 +2937,8 @@ void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
       }
 
       // CoreAudio fallback 2: if a separate input device still blocks opening
-      // (e.g. incompatible sample rates or macOS Mic permission), open output-only.
+      // (e.g. incompatible sample rates or macOS Mic permission), open
+      // output-only.
       if (err.isNotEmpty() && as.inputDeviceName.isNotEmpty()) {
         auto outOnly = as;
         outOnly.inputDeviceName.clear();
@@ -2756,7 +2968,8 @@ void MainComponent::applyStageSetup(const Fanfare::StageSetupProfile &setup) {
         toast += " (Audio switch error: " + err + ")";
       }
     } else {
-      toast += " (MIDI switched; audio '" + setup.audio.outputDeviceName + "' unplugged)";
+      toast += " (MIDI switched; audio '" + setup.audio.outputDeviceName +
+               "' unplugged)";
     }
   }
 
@@ -2775,24 +2988,30 @@ void MainComponent::showStageSetupsDialog() {
     snap.outputDeviceName = as.outputDeviceName;
     snap.inputDeviceName = as.inputDeviceName;
 
-    const double sr = as.sampleRate > 0.0
-                          ? as.sampleRate
-                          : (dev != nullptr ? dev->getCurrentSampleRate() : 0.0);
-    const int bs = as.bufferSize > 0
-                       ? as.bufferSize
-                       : (dev != nullptr ? dev->getCurrentBufferSizeSamples() : 0);
+    const double sr =
+        as.sampleRate > 0.0
+            ? as.sampleRate
+            : (dev != nullptr ? dev->getCurrentSampleRate() : 0.0);
+    const int bs =
+        as.bufferSize > 0
+            ? as.bufferSize
+            : (dev != nullptr ? dev->getCurrentBufferSizeSamples() : 0);
     snap.sampleRate = sr > 0.0 ? sr : 48000.0;
     snap.bufferSize = bs > 0 ? bs : 128;
 
-    const auto outCh = (dev != nullptr && !dev->getActiveOutputChannels().isZero())
-                           ? dev->getActiveOutputChannels()
-                           : as.outputChannels;
-    const auto inCh = (dev != nullptr && !dev->getActiveInputChannels().isZero())
-                          ? dev->getActiveInputChannels()
-                          : as.inputChannels;
-    snap.outputChannelsBitString = outCh.isZero() ? juce::String() : outCh.toString(2);
+    const auto outCh =
+        (dev != nullptr && !dev->getActiveOutputChannels().isZero())
+            ? dev->getActiveOutputChannels()
+            : as.outputChannels;
+    const auto inCh =
+        (dev != nullptr && !dev->getActiveInputChannels().isZero())
+            ? dev->getActiveInputChannels()
+            : as.inputChannels;
+    snap.outputChannelsBitString =
+        outCh.isZero() ? juce::String() : outCh.toString(2);
     snap.inputChannelsBitString =
-        (snap.inputDeviceName.isNotEmpty() && !inCh.isZero()) ? inCh.toString(2) : juce::String();
+        (snap.inputDeviceName.isNotEmpty() && !inCh.isZero()) ? inCh.toString(2)
+                                                              : juce::String();
 
     snap.fohOutputOffset = engine.getFohOutputOffset();
     snap.iemOutputOffset = engine.getIemOutputOffset();

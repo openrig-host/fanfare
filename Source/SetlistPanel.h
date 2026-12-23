@@ -209,7 +209,7 @@ public:
         const auto rowBounds = listBox.localAreaToGlobal(listBox.getRowPosition(row, true));
 
         juce::PopupMenu menu;
-        menu.addItem(1, "Set MIDI Program Change...");
+        menu.addItem(1, TR_ID("v21:set_pc_menu", "Set MIDI Program Change..."));
         menu.addItem(2, TR_ID("menu:3801ac9a", "Clear MIDI Trigger"), existing.number >= 0);
 
         juce::Component::SafePointer<SetlistPanel> safeThis(this);

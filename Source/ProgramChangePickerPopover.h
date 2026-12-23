@@ -29,7 +29,7 @@ public:
         titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::accent));
         addAndMakeVisible(titleLbl);
 
-        hintLbl.setText("Pick hardware Program 1-128 (0 = Off) and MIDI channel.",
+        hintLbl.setText(TR_ID("v21:pc_hint", "Pick hardware Program 1-128 (0 = Off) and MIDI channel."),
                         juce::dontSendNotification);
         hintLbl.setFont(juce::FontOptions(11.0f));
         hintLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
@@ -41,7 +41,7 @@ public:
             l.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::engrave));
         };
 
-        styleLbl(pcLbl, "PROGRAM (0=OFF)");
+        styleLbl(pcLbl, TR_ID("v21:pc_program", "PROGRAM (0=OFF)"));
         addAndMakeVisible(pcLbl);
 
         pcSlider.setSliderStyle(juce::Slider::IncDecButtons);
@@ -59,9 +59,9 @@ public:
         addAndMakeVisible(rawReadoutLbl);
         updateRawReadout();
 
-        styleLbl(chLbl, "MIDI CHANNEL");
+        styleLbl(chLbl, TR_ID("v21:pc_channel", "MIDI CHANNEL"));
         addAndMakeVisible(chLbl);
-        chCombo.addItem("Any Channel (Omni)", 1);
+        chCombo.addItem(TR_ID("v21:pc_omni", "Any Channel (Omni)"), 1);
         for (int c = 1; c <= 16; ++c)
             chCombo.addItem("Channel " + juce::String(c), c + 1);
         chCombo.setSelectedId(juce::jlimit(0, 16, options.initialChannel) + 1,
@@ -69,7 +69,7 @@ public:
         addAndMakeVisible(chCombo);
 
         if (options.showEnableSwitchToggle) {
-            enableSwitchToggle.setButtonText("Enable Program Change Switching");
+            enableSwitchToggle.setButtonText(TR_ID("v21:pc_enable_switch", "Enable Program Change Switching"));
             enableSwitchToggle.setToggleState(true, juce::dontSendNotification);
             addAndMakeVisible(enableSwitchToggle);
         }
