@@ -290,6 +290,9 @@ jobs:
     name: "Publish Rolling Nightly Pre-Release"
     needs: [build-windows, package-macos-universal]
     if: github.event_name == 'push' && github.ref == 'refs/heads/trunk'
+    concurrency:
+      group: publish-nightly
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:
       contents: write

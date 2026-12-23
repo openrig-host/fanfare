@@ -8,7 +8,7 @@ Which commits become public releases, how long each minor line is supported, and
 
 - **Nightly (`nightly` tag, `prerelease: true`):** Rolling build published automatically from `trunk` once both Windows x64 and macOS Universal CI jobs pass. For dogfooding on real rigs and early testing. Never pushed to `/releases/latest`, the macOS Sparkle appcast, or the Microsoft Store.
 - **Recommended Release (`vX.Y.Z` tag, non-prerelease):** The build most musicians should run. Avoid calling it "Stable" — promise verifiable channel properties instead of zero bugs. Promoted from a `trunk`/nightly commit that has run cleanly on real rigs without incident (target ceiling: roughly monthly when eligible work exists; never forced to meet a calendar date). Only Recommended Releases update `/releases/latest`, Sparkle, and the Microsoft Store.
-- **Hotfix Patches (`vX.Y.Z+1`):** Crash, regression, or lost-sound fixes ship on any day via cherry-pick onto the active release line (`release/X.Y`) without dragging unbaked features from `trunk`.
+- **Hotfix Patches (`vX.Y.Z+1`):** Crash, regression, or lost-sound fixes ship on any day via cherry-pick onto the active release line (`release/X.Y`) without dragging unbaked features from `trunk`. When publishing a backported patch for a previous minor line after a newer minor has shipped (e.g., `v2.0.3` after `v2.1.0`), pass `--latest=false` to `gh release create` so `/releases/latest` remains pinned to the newest minor line.
 
 ## Support window & version discipline
 
