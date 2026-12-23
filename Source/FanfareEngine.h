@@ -1480,6 +1480,7 @@ float getIemMasterLevel() const { return iemMasterLevel.load(); }
     return programChangeMode.load(std::memory_order_relaxed);
   }
   Fanfare::IemClickTrack &getClickTrack() noexcept { return iemClick; }
+  const Fanfare::IemClickTrack &getClickTrack() const noexcept { return iemClick; }
   MasterWavRecorder &getMasterWavRecorder() noexcept { return masterWavRecorder; }
   
 int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
