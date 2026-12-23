@@ -1773,7 +1773,17 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     struct ReapFlushOnExit {
       FanfareEngine &eng;
-      ~ReapFlushOnExit() { eng.flushReapQueue(); }
+      bool prevDefer = false;
+      explicit ReapFlushOnExit(FanfareEngine &e) : eng(e), prevDefer(e.deferReusedStateRestores) {
+        eng.deferReusedStateRestores = true;
+      }
+      ~ReapFlushOnExit() {
+        eng.deferReusedStateRestores = prevDefer;
+        if (!prevDefer) {
+          eng.flushReapQueue();
+          eng.flushPendingReusedStateRestores();
+        }
+      }
     } reapFlusher{*this};
 
     ScopedAudioQuietWindow quietWindow(*this);
@@ -2720,7 +2730,17 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
       return;
     struct ReapFlushOnExit {
       FanfareEngine &eng;
-      ~ReapFlushOnExit() { eng.flushReapQueue(); }
+      bool prevDefer = false;
+      explicit ReapFlushOnExit(FanfareEngine &e) : eng(e), prevDefer(e.deferReusedStateRestores) {
+        eng.deferReusedStateRestores = true;
+      }
+      ~ReapFlushOnExit() {
+        eng.deferReusedStateRestores = prevDefer;
+        if (!prevDefer) {
+          eng.flushReapQueue();
+          eng.flushPendingReusedStateRestores();
+        }
+      }
     } reapFlusher{*this};
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
@@ -3196,6 +3216,14 @@ void FanfareEngine::loadPluginFromVarSmart(int slotIdx, int chainIdx, const juce
         }
       }
 
+      if (deferReusedStateRestores) {
+        logToFile("TRACE: Deferring setStateInformation for reused plugin " +
+                  currentPlugin->getName() + " until after audio quiet window.");
+        pendingReusedStateRestores.push_back(
+            {slotIdx, chainIdx, isFohOrChannel, key, normalizedNewPath, newStateBase64});
+        return;
+      }
+
       juce::MemoryBlock blob;
       blob.fromBase64Encoding(newStateBase64);
       logToFile("TRACE: setStateInformation started for reused plugin " + currentPlugin->getName() + " (" + juce::String(blob.getSize()) + " bytes)");
@@ -3225,6 +3253,73 @@ void FanfareEngine::loadPluginFromVarSmart(int slotIdx, int chainIdx, const juce
     else
       lastAppliedPluginStates.erase(key);
   }
+
+void FanfareEngine::flushPendingReusedStateRestores() {
+  std::vector<PendingReusedStateRestore> toRestore;
+  toRestore.swap(pendingReusedStateRestores);
+  if (toRestore.empty())
+    return;
+
+  for (const auto &item : toRestore) {
+    juce::String currentPath;
+    juce::AudioPluginInstance *currentPlugin = nullptr;
+
+    if (item.slotIdx >= 100) {
+      const int r = item.slotIdx - 100;
+      if (r >= 0 && r < (int)auxReturns.size() && auxReturns[(size_t)r]) {
+        currentPlugin = auxReturns[(size_t)r]->getPluginInstance(item.chainIdx);
+        if (currentPlugin)
+          currentPath = auxReturns[(size_t)r]->getPluginPath(item.chainIdx);
+      }
+    } else if (item.slotIdx >= 0 && item.slotIdx < (int)slots.size() &&
+               slots[(size_t)item.slotIdx]) {
+      currentPlugin = slots[(size_t)item.slotIdx]->getPluginInstance(item.chainIdx);
+      if (currentPlugin)
+        currentPath = slots[(size_t)item.slotIdx]->getPluginPath(item.chainIdx);
+    } else {
+      juce::SpinLock::ScopedLockType mfl(masterFxLock);
+      const auto &chain = item.isFohOrChannel ? fohPluginChain : iemPluginChain;
+      if (item.chainIdx >= 0 && item.chainIdx < (int)chain.size()) {
+        currentPlugin = chain[(size_t)item.chainIdx].get();
+        if (currentPlugin)
+          currentPath = currentPlugin->getPluginDescription().fileOrIdentifier;
+      }
+    }
+
+    if (currentPlugin == nullptr ||
+        normalizePath(currentPath) != item.expectedNormalizedPath)
+      continue;
+
+    {
+      juce::ScopedLock sLock(stagingLock);
+      auto it = lastAppliedPluginStates.find(item.key);
+      if (it != lastAppliedPluginStates.end() && it->second == item.newStateBase64)
+        continue;
+    }
+
+    juce::MemoryBlock blob;
+    blob.fromBase64Encoding(item.newStateBase64);
+    logToFile("TRACE: setStateInformation started (post-quiet) for reused plugin " +
+              currentPlugin->getName() + " (" + juce::String(blob.getSize()) + " bytes)");
+    const bool stateOk = FanfareLog::safeExecutePluginCall([&]() {
+      currentPlugin->setStateInformation(blob.getData(), (int)blob.getSize());
+    }, "setStateInformation (Reused " + currentPlugin->getName() + ")");
+    logToFile("TRACE: setStateInformation finished (post-quiet) for reused plugin: " +
+              currentPlugin->getName());
+
+    {
+      juce::ScopedLock sLock(stagingLock);
+      if (stateOk)
+        lastAppliedPluginStates[item.key] = item.newStateBase64;
+      else
+        lastAppliedPluginStates.erase(item.key);
+    }
+    if (!stateOk) {
+      logToFile("WARNING: setStateInformation faulted (post-quiet) for reused plugin: " +
+                currentPlugin->getName() + ", continuing");
+    }
+  }
+}
 
   
 
@@ -3699,7 +3794,17 @@ void FanfareEngine::clearAllRacks(bool includePersistent)
 {
     struct ReapFlushOnExit {
       FanfareEngine &eng;
-      ~ReapFlushOnExit() { eng.flushReapQueue(); }
+      bool prevDefer = false;
+      explicit ReapFlushOnExit(FanfareEngine &e) : eng(e), prevDefer(e.deferReusedStateRestores) {
+        eng.deferReusedStateRestores = true;
+      }
+      ~ReapFlushOnExit() {
+        eng.deferReusedStateRestores = prevDefer;
+        if (!prevDefer) {
+          eng.flushReapQueue();
+          eng.flushPendingReusedStateRestores();
+        }
+      }
     } reapFlusher{*this};
 
     ScopedAudioQuietWindow quietWindow(*this);
@@ -3729,7 +3834,17 @@ void FanfareEngine::clearSlotChain(int slotIdx) {
 
     struct ReapFlushOnExit {
       FanfareEngine &eng;
-      ~ReapFlushOnExit() { eng.flushReapQueue(); }
+      bool prevDefer = false;
+      explicit ReapFlushOnExit(FanfareEngine &e) : eng(e), prevDefer(e.deferReusedStateRestores) {
+        eng.deferReusedStateRestores = true;
+      }
+      ~ReapFlushOnExit() {
+        eng.deferReusedStateRestores = prevDefer;
+        if (!prevDefer) {
+          eng.flushReapQueue();
+          eng.flushPendingReusedStateRestores();
+        }
+      }
     } reapFlusher{*this};
 
     ScopedAudioQuietWindow quietWindow(*this);
