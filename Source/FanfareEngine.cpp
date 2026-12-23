@@ -190,8 +190,11 @@ FanfareEngine::~FanfareEngine()
 
     // Close all opened MIDI output devices.
     juce::SpinLock::ScopedLockType mol(midiOutputLock);
+    for (auto &out : midiOutputs)
+      if (out) out->stopBackgroundThread();
     midiOutputs.clear();
     midiOutputIndexById.clear();
+    midiClockOutDeviceCount.store(0, std::memory_order_release);
   }
 
   
@@ -1819,7 +1822,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
         songClickBpm.store(bpm, std::memory_order_relaxed);
     else
         setSongClickBpm(bpm);
-    iemClick.setBeatsPerBar(click.beatsPerBar.value_or(Fanfare::IemClickTrack::defaultBeatsPerBar));
+    const int beats = click.beatsPerBar.value_or(Fanfare::IemClickTrack::defaultBeatsPerBar);
+    setSongTimeSignature(beats, beats == 6 ? 8 : 4);
     iemClick.setMode(click.mode.value_or(Fanfare::IemClickTrack::Continuous));
     bool fresh = (bool)rig.getProperty("freshBuild", false);
     currentRigFreshBuild.store(fresh);
@@ -3821,6 +3825,7 @@ void FanfareEngine::fireSongOnLoadMidi() {
       logToFile("WARNING: Failed to open MIDI output device: " + identifier);
       return -1;
     }
+    dev->startBackgroundThread();
     juce::SpinLock::ScopedLockType sl(midiOutputLock);
     auto it = midiOutputIndexById.find(identifier);
     if (it != midiOutputIndexById.end())

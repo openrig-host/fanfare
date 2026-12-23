@@ -1744,6 +1744,7 @@ void MainComponent::showClickPopover() {
     juce::Label bpmLbl{"", "BPM"};
     juce::Slider bpmSlider;
     juce::TextButton tapBtn{"TAP"};
+    juce::TextButton syncBeat1Btn{"SYNC 1"};
     juce::Label sigLbl{"", "TIME SIG"};
     juce::ComboBox sigCombo;
     juce::Label modeLbl{"", "MODE"};
@@ -1757,15 +1758,21 @@ void MainComponent::showClickPopover() {
     juce::Label midiModeLbl{"", "MIDI ACTION"};
     juce::ComboBox midiModeCombo;
     juce::TextButton startStopBtn{"START CLICK"};
-    juce::ToggleButton clockInToggle{"Lock to Ext MIDI Clock In"};
-    juce::ToggleButton clockOutToggle{"Send MIDI Clock Out"};
-    juce::ComboBox clockOutDevCombo;
+    juce::TextButton transportBtn{"CLOCK RUN"};
+    juce::ToggleButton clockInToggle{"Ext Clock In"};
+    juce::ComboBox clockInDevCombo;
+    juce::ToggleButton clockOutToggle{"MIDI Clock Out"};
+    juce::TextButton clockOutDevBtn{"Outputs: None"};
+    juce::ToggleButton sendTransportToggle{"Send Start/Stop (0xFA/0xFC)"};
     FanfareEngine &eng;
+    std::function<void()> onClockPrefsChanged;
     bool learningMidi = false;
     unsigned midiLearnAttempt = 0;
-    double lastTapMs = 0.0;
+    Fanfare::TapTempoTracker tapTracker;
 
-    ClickPopoverComp(Fanfare::IemClickTrack &c, FanfareEngine &e) : clk(c), eng(e) {
+    ClickPopoverComp(Fanfare::IemClickTrack &c, FanfareEngine &e,
+                     std::function<void()> onSaveClockPrefs)
+        : clk(c), eng(e), onClockPrefsChanged(std::move(onSaveClockPrefs)) {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.0f, 0.06f));
       titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
       addAndMakeVisible(titleLbl);
@@ -1783,18 +1790,20 @@ void MainComponent::showClickPopover() {
       addAndMakeVisible(bpmSlider);
 
       Fanfare::setButtonRole(tapBtn, Fanfare::ButtonRole::Standard);
+      tapBtn.setTooltip("Tap tempo (4-tap rolling average with outlier rejection).");
       tapBtn.onClick = [this] {
         const double nowMs = juce::Time::getMillisecondCounterHiRes();
-        if (lastTapMs > 0.0) {
-          const double dt = nowMs - lastTapMs;
-          if (dt >= 250.0 && dt <= 1800.0) {
-            const float tapped = (float)juce::jlimit(40.0, 240.0, 60000.0 / dt);
-            bpmSlider.setValue(std::round(tapped), juce::sendNotificationSync);
-          }
+        if (auto tapped = tapTracker.registerTap(nowMs)) {
+          bpmSlider.setValue(std::round(*tapped), juce::sendNotificationSync);
         }
-        lastTapMs = nowMs;
+        eng.resyncBeat1();
       };
       addAndMakeVisible(tapBtn);
+
+      Fanfare::setButtonRole(syncBeat1Btn, Fanfare::ButtonRole::Subtle);
+      syncBeat1Btn.setTooltip("Resync PlayHead, IEM Click, and MIDI Clock Out phase to Beat 1.");
+      syncBeat1Btn.onClick = [this] { eng.resyncBeat1(); };
+      addAndMakeVisible(syncBeat1Btn);
 
       sigLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(sigLbl);
@@ -1804,7 +1813,10 @@ void MainComponent::showClickPopover() {
       sigCombo.addItem(TR_ID("menu:9c16e686", "2/4"), 2);
       sigCombo.addItem(TR_ID("menu:28ef90fc", "1/1 (no accent)"), 1);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
-      sigCombo.onChange = [this] { clk.setBeatsPerBar(sigCombo.getSelectedId()); };
+      sigCombo.onChange = [this] {
+        const int beats = sigCombo.getSelectedId();
+        eng.setSongTimeSignature(beats, beats == 6 ? 8 : 4);
+      };
       addAndMakeVisible(sigCombo);
 
       modeLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
@@ -1907,38 +1919,92 @@ void MainComponent::showClickPopover() {
       };
       addAndMakeVisible(startStopBtn);
 
+      transportBtn.setTooltip("Start or stop Host PlayHead and MIDI Clock transport (0xFA / 0xFC).");
+      transportBtn.onClick = [this] {
+        eng.setPlayHeadPlaying(!eng.isPlayHeadPlaying());
+        syncButton();
+      };
+      addAndMakeVisible(transportBtn);
+
       clockInToggle.setToggleState(eng.isMidiClockInEnabled(), juce::dontSendNotification);
       clockInToggle.onClick = [this] {
         eng.setMidiClockInEnabled(clockInToggle.getToggleState());
+        if (onClockPrefsChanged) onClockPrefsChanged();
       };
       addAndMakeVisible(clockInToggle);
+
+      clockInDevCombo.addItem("Any MIDI Input", 1);
+      const auto midiIns = juce::MidiInput::getAvailableDevices();
+      int selInId = 1;
+      const auto curInDev = eng.getMidiClockInDeviceName();
+      for (int i = 0; i < midiIns.size(); ++i) {
+        clockInDevCombo.addItem(midiIns[i].name, i + 2);
+        if (curInDev.isNotEmpty() && midiIns[i].name.equalsIgnoreCase(curInDev))
+          selInId = i + 2;
+      }
+      clockInDevCombo.setSelectedId(selInId, juce::dontSendNotification);
+      clockInDevCombo.onChange = [this, midiIns] {
+        const int idx = clockInDevCombo.getSelectedId() - 2;
+        if (idx >= 0 && idx < midiIns.size())
+          eng.setMidiClockInDeviceName(midiIns[idx].name);
+        else
+          eng.setMidiClockInDeviceName("");
+        if (onClockPrefsChanged) onClockPrefsChanged();
+      };
+      addAndMakeVisible(clockInDevCombo);
 
       clockOutToggle.setToggleState(eng.isMidiClockOutEnabled(), juce::dontSendNotification);
       clockOutToggle.onClick = [this] {
         eng.setMidiClockOutEnabled(clockOutToggle.getToggleState());
+        if (onClockPrefsChanged) onClockPrefsChanged();
       };
       addAndMakeVisible(clockOutToggle);
 
-      clockOutDevCombo.addItem(TR_ID("menu:cfdd032f", "(Select MIDI Out for Clock)"), 1);
-      auto outs = eng.getAvailableMidiOutputs();
-      int selId = 1;
-      for (int i = 0; i < outs.size(); ++i) {
-        clockOutDevCombo.addItem(outs[i].second, i + 2);
-        if (outs[i].first == eng.getMidiClockOutDeviceId())
-          selId = i + 2;
-      }
-      clockOutDevCombo.setSelectedId(selId, juce::dontSendNotification);
-      clockOutDevCombo.onChange = [this, outs] {
-        int idx = clockOutDevCombo.getSelectedId() - 2;
-        if (idx >= 0 && idx < outs.size())
-          eng.setMidiClockOutDevice(outs[idx].first);
-        else
-          eng.setMidiClockOutDevice("");
+      Fanfare::setButtonRole(clockOutDevBtn, Fanfare::ButtonRole::Standard);
+      clockOutDevBtn.setTooltip("Select one or more MIDI outputs to receive 24 PPQN MIDI Clock.");
+      clockOutDevBtn.onClick = [this] {
+        const auto outs = eng.getAvailableMidiOutputs();
+        const auto selected = eng.getMidiClockOutDeviceIds();
+        juce::PopupMenu menu;
+        if (outs.isEmpty()) {
+          menu.addItem(-1, "(No MIDI outputs found)", false, false);
+        } else {
+          for (int i = 0; i < outs.size(); ++i) {
+            const bool isTicked = selected.contains(outs[i].first);
+            menu.addItem(i + 1, outs[i].second, true, isTicked);
+          }
+          menu.addSeparator();
+          menu.addItem(999, "Clear All Outputs", !selected.isEmpty(), false);
+        }
+        juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
+        menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(&clockOutDevBtn),
+                           [safeThis, outs](int choice) {
+                             if (safeThis == nullptr || choice <= 0)
+                               return;
+                             if (choice == 999) {
+                               safeThis->eng.setMidiClockOutDevices({});
+                             } else if (choice - 1 < outs.size()) {
+                               safeThis->eng.toggleMidiClockOutDevice(outs[choice - 1].first);
+                             }
+                             safeThis->syncClockOutLabel();
+                             if (safeThis->onClockPrefsChanged)
+                               safeThis->onClockPrefsChanged();
+                           });
       };
-      addAndMakeVisible(clockOutDevCombo);
+      addAndMakeVisible(clockOutDevBtn);
+      syncClockOutLabel();
+
+      sendTransportToggle.setToggleState(eng.isMidiClockSendTransportEnabled(),
+                                         juce::dontSendNotification);
+      sendTransportToggle.setTooltip("Send MIDI Start (0xFA) / Stop (0xFC) on transport toggle and Stop on Panic.");
+      sendTransportToggle.onClick = [this] {
+        eng.setMidiClockSendTransport(sendTransportToggle.getToggleState());
+        if (onClockPrefsChanged) onClockPrefsChanged();
+      };
+      addAndMakeVisible(sendTransportToggle);
 
       startTimerHz(10);
-      setSize(340, 358);
+      setSize(372, 396);
     }
 
     ~ClickPopoverComp() override {
@@ -1969,11 +2035,27 @@ void MainComponent::showClickPopover() {
       }
     }
 
+    void syncClockOutLabel() {
+      const auto ids = eng.getMidiClockOutDeviceIds();
+      if (ids.isEmpty()) {
+        clockOutDevBtn.setButtonText("Outputs: None");
+      } else if (ids.size() == 1) {
+        const auto nm = eng.midiOutputNameForIdentifier(ids[0]);
+        clockOutDevBtn.setButtonText(nm.isNotEmpty() ? nm : "1 Output");
+      } else {
+        clockOutDevBtn.setButtonText("Outputs: " + juce::String(ids.size()) + " ports");
+      }
+    }
+
     void syncButton() {
       const bool on = clk.isEnabled();
       startStopBtn.setButtonText(on ? "STOP CLICK" : "START CLICK");
       Fanfare::setButtonRole(startStopBtn, on ? Fanfare::ButtonRole::Danger
                                               : Fanfare::ButtonRole::Iem);
+      const bool running = eng.isPlayHeadPlaying();
+      transportBtn.setButtonText(running ? "STOP CLOCK" : "RUN CLOCK");
+      Fanfare::setButtonRole(transportBtn, running ? Fanfare::ButtonRole::Primary
+                                                   : Fanfare::ButtonRole::Standard);
     }
 
     void resized() override {
@@ -1982,7 +2064,9 @@ void MainComponent::showClickPopover() {
       r.removeFromTop(6);
       auto r1 = r.removeFromTop(26);
       bpmLbl.setBounds(r1.removeFromLeft(56));
-      tapBtn.setBounds(r1.removeFromRight(46).reduced(0, 1));
+      syncBeat1Btn.setBounds(r1.removeFromRight(56).reduced(0, 1));
+      r1.removeFromRight(4);
+      tapBtn.setBounds(r1.removeFromRight(44).reduced(0, 1));
       r1.removeFromRight(4);
       bpmSlider.setBounds(r1);
       r.removeFromTop(6);
@@ -2009,17 +2093,27 @@ void MainComponent::showClickPopover() {
       midiModeLbl.setBounds(r5.removeFromLeft(102));
       midiModeCombo.setBounds(r5);
       r.removeFromTop(10);
-      startStopBtn.setBounds(r.removeFromTop(30));
+      auto rTrans = r.removeFromTop(30);
+      const int halfW = (rTrans.getWidth() - 6) / 2;
+      startStopBtn.setBounds(rTrans.removeFromLeft(halfW));
+      rTrans.removeFromLeft(6);
+      transportBtn.setBounds(rTrans);
       r.removeFromTop(8);
-      clockInToggle.setBounds(r.removeFromTop(22));
-      r.removeFromTop(4);
+      auto rClkIn = r.removeFromTop(24);
+      clockInToggle.setBounds(rClkIn.removeFromLeft(126));
+      clockInDevCombo.setBounds(rClkIn);
+      r.removeFromTop(6);
       auto rClkOut = r.removeFromTop(24);
-      clockOutToggle.setBounds(rClkOut.removeFromLeft(154));
-      clockOutDevCombo.setBounds(rClkOut);
+      clockOutToggle.setBounds(rClkOut.removeFromLeft(126));
+      clockOutDevBtn.setBounds(rClkOut);
+      r.removeFromTop(6);
+      sendTransportToggle.setBounds(r.removeFromTop(22));
     }
   };
 
-  auto *comp = new ClickPopoverComp(engine.getClickTrack(), engine);
+  auto *comp = new ClickPopoverComp(engine.getClickTrack(), engine, [this] {
+    saveMidiClockPreferences();
+  });
   juce::CallOutBox::launchAsynchronously(
       std::unique_ptr<juce::Component>(comp),
       clickBtn.isVisible() ? clickBtn.getScreenBounds() : getScreenBounds().removeFromTop(36),

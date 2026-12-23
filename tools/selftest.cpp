@@ -3736,6 +3736,75 @@ void runSoundFontSlotTests(CheckFn&& check) {
         sm.fromJsonVar(savedBackup);
     }
 
+    // Master MIDI Clock Engine: TapTempoTracker, MidiClockInTracker, MidiClockOutGenerator
+    {
+        Fanfare::TapTempoTracker tap;
+        check(!tap.registerTap(1000.0).has_value(), "MidiClock: first tap seeds window without BPM");
+        auto b1 = tap.registerTap(1500.0); // 500ms -> 120 BPM
+        auto b2 = tap.registerTap(2000.0);
+        auto b3 = tap.registerTap(2500.0);
+        check(b1.has_value() && std::abs(*b1 - 120.0) < 0.1 &&
+              b2.has_value() && std::abs(*b2 - 120.0) < 0.1 &&
+              b3.has_value() && std::abs(*b3 - 120.0) < 0.1,
+              "MidiClock: TapTempoTracker averages steady 120 BPM taps");
+        // Bounce guard (< 220ms) ignored
+        check(!tap.registerTap(2600.0).has_value(), "MidiClock: TapTempoTracker ignores <220ms bounce");
+        // Phrase timeout (> 2000ms) resets cleanly
+        check(!tap.registerTap(5000.0).has_value(), "MidiClock: TapTempoTracker resets after >2s gap");
+        auto bFast = tap.registerTap(5333.333); // 333.33ms -> 180 BPM
+        check(bFast.has_value() && std::abs(*bFast - 180.0) < 0.5,
+              "MidiClock: TapTempoTracker locks cleanly to 180 BPM after reset");
+
+        Fanfare::MidiClockInTracker clkIn;
+        clkIn.setSourceDeviceName("Drummer SPD-SX");
+        check(clkIn.acceptsDevice("Drummer SPD-SX") && !clkIn.acceptsDevice("Random Synth"),
+              "MidiClock: ClockInTracker filters by configured MIDI input device name");
+        // Wrong device never updates BPM
+        check(!clkIn.processPulse("Random Synth", 100.0).has_value() &&
+              !clkIn.processPulse("Random Synth", 120.8333).has_value(),
+              "MidiClock: ClockInTracker ignores pulses from non-selected ports");
+        // 120 BPM at 24 PPQN = 20.833333 ms per pulse
+        (void)clkIn.processPulse("Drummer SPD-SX", 1000.0);
+        std::optional<double> lockedBpm;
+        for (int p = 1; p <= 24; ++p)
+            lockedBpm = clkIn.processPulse("Drummer SPD-SX", 1000.0 + p * (60000.0 / (120.0 * 24.0)));
+        check(lockedBpm.has_value() && std::abs(*lockedBpm - 120.0) < 0.2,
+              "MidiClock: ClockInTracker locks to 120 BPM from configured source");
+        // Glitch pulse (< 5ms) rejected
+        check(!clkIn.processPulse("Drummer SPD-SX", 1502.0).has_value(),
+              "MidiClock: ClockInTracker rejects <5ms glitch pulses");
+
+        Fanfare::MidiClockOutGenerator clkOut;
+        clkOut.setSendTransport(true);
+        clkOut.requestStart();
+        juce::MidiBuffer buf;
+        int startCount = 0;
+        int stopCount = 0;
+        int clockCount = 0;
+        // Render exactly 1.0 second at 48 kHz in 256-sample blocks at 120 BPM (expect 48 ticks + 1 start)
+        const int blockSize = 256;
+        int totalSamples = 0;
+        while (totalSamples < 48000) {
+            const int n = juce::jmin(blockSize, 48000 - totalSamples);
+            clkOut.generateBlock(120.0, 48000.0, n, true, true, buf);
+            for (const auto meta : buf) {
+                const auto msg = meta.getMessage();
+                if (msg.isMidiStart()) ++startCount;
+                else if (msg.isMidiStop()) ++stopCount;
+                else if (msg.isMidiClock()) ++clockCount;
+            }
+            totalSamples += n;
+        }
+        check(startCount == 1 && stopCount == 0 && (clockCount == 48 || clockCount == 49),
+              "MidiClock: ClockOutGenerator emits Start (0xFA) and 24 PPQN ticks (~48/sec at 120 BPM)");
+
+        clkOut.requestStop();
+        clkOut.generateBlock(120.0, 48000.0, 256, true, false, buf);
+        for (const auto meta : buf)
+            if (meta.getMessage().isMidiStop()) ++stopCount;
+        check(stopCount == 1, "MidiClock: ClockOutGenerator emits Stop (0xFC) on transport stop");
+    }
+
     // Full HarmParams round-trip (all new fields) + Exact Legacy Africa Part 2 & C Split presets
     {
         Fanfare::HarmParams hs;

@@ -28,6 +28,11 @@ public:
   }
   bool isEnabled() const noexcept { return enabled.load(std::memory_order_relaxed); }
 
+  void resyncBeat1() noexcept {
+    if (enabled.load(std::memory_order_relaxed))
+      restartPending.store(true, std::memory_order_release);
+  }
+
   void setBpm(float newBpm) {
     bpm.store(juce::jlimit(30.0f, 260.0f, newBpm), std::memory_order_relaxed);
   }
