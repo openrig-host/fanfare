@@ -684,6 +684,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
   </url>
   <url>
+    <loc>https://openrig-host.github.io/fanfare/blog/2026-12-22-fanfare-2-0-2-speaks-your-language.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://openrig-host.github.io/fanfare/privacy.html</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.3</priority>

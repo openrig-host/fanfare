@@ -1,0 +1,360 @@
+/* Fanfare Developer Blog — Classy A4 Lined Notepad on Studio Desk */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+
+:root {
+  --desk: #11151c;
+  --desk-accent: #18202c;
+  --paper: #faf7f0;
+  --paper-edge: #e7e0d2;
+  --paper-card: #f3eee3;
+  --rule-blue: rgba(74, 124, 178, 0.16);
+  --margin-red: rgba(196, 86, 80, 0.34);
+  --ink: #1e232b;
+  --ink-body: #2c333f;
+  --ink-muted: #5c6675;
+  --ink-faint: #7c8696;
+  --link: #1c5da6;
+  --link-hover: #0e3f78;
+  --accent-top: #4facfe;
+  --amber: #b8731a;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--desk) !important;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(79, 172, 254, 0.08), transparent 46%),
+    radial-gradient(circle at 85% 18%, rgba(229, 192, 123, 0.06), transparent 42%);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 28px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Studio Sapphire Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px;
+  background: rgba(17, 21, 28, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #263142;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar .brand {
+  color: #eef2f7;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.topbar .brand span { color: var(--accent-top); }
+.topbar a.nav {
+  color: #9aa8bc;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.topbar a.nav:hover { color: #eef2f7; text-decoration: none; }
+.topbar a.nav.active { color: var(--accent-top); font-weight: 600; }
+
+/* A4 Lined Notepad Sheet (794px = exact A4 width at 96 DPI) */
+article,
+main {
+  max-width: 794px;
+  min-height: 1040px;
+  margin: 40px auto 64px;
+  padding: 56px 56px 64px 92px;
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    /* Double red-ink vertical margin rule */
+    linear-gradient(90deg, transparent 68px, var(--margin-red) 68px, var(--margin-red) 69px, transparent 69px, transparent 72px, var(--margin-red) 72px, var(--margin-red) 73px, transparent 73px),
+    /* Top header margin band (unlined above first rule, clearing the letterhead logo) */
+    linear-gradient(180deg, var(--paper) 0px, var(--paper) 83px, transparent 83px),
+    /* Crisp horizontal notebook ruling aligned to 28px line-height */
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, var(--rule-blue) 27px, var(--rule-blue) 28px);
+  border: 1px solid #d9d0c0;
+  border-radius: 3px;
+  /* Layered A4 notepad stack shadow */
+  box-shadow:
+    0 2px 0 -1px #ebe4d6,
+    0 4px 0 -2px #d6cdbc,
+    0 6px 0 -3px #ebe4d6,
+    0 8px 0 -4px #cfc5b3,
+    0 28px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Punched binder holes showing the dark studio desk underneath */
+article::before,
+main::before {
+  content: "";
+  position: absolute;
+  top: 72px;
+  bottom: 72px;
+  left: 22px;
+  width: 22px;
+  background-image: radial-gradient(circle at 11px 11px, #11151c 7.5px, #cbc2b1 8px, #e3dbcc 9.5px, transparent 10px);
+  background-size: 22px 280px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+/* Fanfare letterhead emblem in top-right corner of the A4 sheet */
+article::after,
+main::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  background: url("../Fanfare_Icon.png") center / contain no-repeat;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(17, 21, 28, 0.18);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  line-height: 20px;
+}
+.breadcrumb a { color: var(--ink-faint); text-decoration: none; }
+.breadcrumb a:hover { color: var(--link); text-decoration: none; }
+
+.header-intro {
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(30, 35, 43, 0.14);
+}
+
+h1 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  padding-right: 58px;
+}
+
+.subtitle {
+  color: var(--ink-muted);
+  font-size: 15.5px;
+  line-height: 26px;
+}
+
+.post-meta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: rgba(184, 115, 26, 0.09);
+  border: 1px solid rgba(184, 115, 26, 0.25);
+  border-radius: 3px;
+  padding: 2px 10px;
+  line-height: 22px;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  margin: 28px 0 14px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin-bottom: 28px;
+  color: var(--ink-body);
+}
+
+ul, ol {
+  margin: 0 0 28px 22px;
+  color: var(--ink-body);
+}
+li {
+  margin-bottom: 8px;
+  line-height: 28px;
+}
+
+a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(28, 93, 166, 0.35); text-underline-offset: 3px; }
+a:hover { color: var(--link-hover); text-decoration-color: var(--link-hover); }
+
+code {
+  font-family: var(--font-mono);
+  background: rgba(30, 35, 43, 0.06);
+  border: 1px solid rgba(30, 35, 43, 0.12);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 13.5px;
+  color: #7c3818;
+}
+
+/* Language pills */
+.lang-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 28px;
+}
+.lang-pill {
+  font-family: var(--font-mono);
+  background: #ffffff;
+  border: 1px solid #d8cfbf;
+  border-radius: 4px;
+  padding: 2px 9px;
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--ink-body);
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.lang-pill:hover {
+  border-color: var(--link);
+  color: var(--link);
+  background: #f0f6fc;
+  text-decoration: none;
+}
+
+/* Audio box styled like a clipped studio note */
+.audio-box {
+  background: var(--paper-card);
+  border: 1px solid #d7cebe;
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  padding: 16px 18px;
+  margin: 28px 0;
+}
+.audio-box-title { color: var(--ink); font-weight: 600; font-size: 15px; line-height: 22px; margin-bottom: 4px; }
+.audio-box-sub { color: var(--ink-muted); font-size: 13px; line-height: 20px; margin-bottom: 10px; }
+.audio-box audio { width: 100%; }
+
+/* Glossy dark-app screenshot mounted on the A4 sheet */
+figure {
+  margin: 28px 0;
+  padding: 10px;
+  background: #141922;
+  border: 1px solid #2b3545;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(17, 21, 28, 0.22);
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  font-family: var(--font-mono);
+  color: #a7b5c8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 9px;
+  padding: 0 6px;
+}
+
+/* Blog index cards on the A4 sheet */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.post-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #ddd4c3;
+  border-left: 3px solid var(--amber);
+  border-radius: 4px;
+  padding: 18px 22px;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  display: block;
+}
+.post-card:hover {
+  border-color: var(--link);
+  border-left-color: var(--link);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(17, 21, 28, 0.08);
+  text-decoration: none;
+}
+.post-date {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 20px;
+  margin-bottom: 4px;
+}
+.post-title {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.post-card:hover .post-title { color: var(--link); }
+.post-snippet {
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  line-height: 23px;
+  margin-bottom: 10px;
+}
+.read-more {
+  font-family: var(--font-mono);
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #7c8ca3;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 0 40px;
+}
+footer a { color: #94a5bd; text-decoration: none; }
+footer a:hover { color: var(--accent-top); text-decoration: none; }
+
+@media (max-width: 720px) {
+  article, main {
+    margin: 16px 10px 36px;
+    padding: 32px 22px 40px 26px;
+    min-height: auto;
+    background-image:
+      linear-gradient(180deg, var(--paper) 0px, var(--paper) 30px, transparent 30px),
+      repeating-linear-gradient(180deg, transparent 0px, transparent 27px, var(--rule-blue) 27px, var(--rule-blue) 28px);
+  }
+  article::before, main::before { display: none; }
+  h1 { font-size: 28px; }
+}

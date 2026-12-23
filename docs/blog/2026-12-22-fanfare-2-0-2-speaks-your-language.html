@@ -1,0 +1,133 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Fanfare Speaks Your Language - Fanfare Dev Blog</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Fanfare v2.0.2 brings full 22-language support across the app, Wi-Fi Tablet Stage HUD, 22 landing pages, 22 user manuals, and Stage Genie, built with nearly 2,000 context-defined strings, reverse translation, and screenshot QA." />
+		<link rel="canonical" href="https://openrig-host.github.io/fanfare/blog/2026-12-22-fanfare-2-0-2-speaks-your-language.html" />
+		<link rel="icon" type="image/png" href="../Fanfare_Icon.png" />
+		<meta property="og:site_name" content="Fanfare Dev Blog" />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="Fanfare Speaks Your Language" />
+		<meta property="og:description" content="Dramatic growth across Europe, North America, Southeast Asia, and India pushed us to localize nearly 2,000 strings properly across 22 languages, manuals, landing pages, and Stage Genie." />
+		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="blog.css" />
+	</head>
+	<body>
+		<div class="topbar">
+			<a class="brand" href="../index.html">f&amp; <span>Fanfare</span></a>
+			<a class="nav" href="index.html">Blog</a>
+			<a class="nav" href="../manual.html">Manual</a>
+			<a class="nav" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a>
+			<a class="nav" href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a>
+		</div>
+
+		<article>
+			<div class="breadcrumb"><a href="index.html">&larr; All posts</a></div>
+			<h1>Fanfare Speaks Your Language</h1>
+			<div class="post-meta">December 22, 2026 &middot; Fanfare v2.0.2</div>
+
+			<p>
+				Something genuinely cool has been happening with Fanfare over the last month: a real community is forming around it. Pull requests, sharp discussion threads, and gig-tested ideas are rolling in from players across Europe, the United States, Canada, Southeast Asia, and India. The whole point of building this in the open is so everybody can share what works on stage, and the more the merrier.
+			</p>
+			<p>
+				That momentum is showing up in three places at once:
+			</p>
+			<ol>
+				<li><strong>A dramatic jump in downloads over the last month</strong> across both GitHub Releases and the Microsoft Store.</li>
+				<li><strong>Well-informed suggestions and pull requests:</strong> real improvements like switching the top bar to show Snapshots for big setlists, better architecture contracts, and sharper testing.</li>
+				<li><strong>Players reaching out directly</strong> on GitHub Discussions and by email to swap notes on their live rigs.</li>
+			</ol>
+
+			<h2>Why 22 Languages Was the Obvious Next Move</h2>
+			<p>
+				Looking at the download numbers GitHub tracks, one thing stood out immediately: the vast majority of downloads are coming from non-English countries.
+			</p>
+			<p>
+				Sure, plenty of those players are in Northern Europe where folks speak near-native English anyway. Still, there is a huge community of gigging musicians across Asia, Europe, and Latin America who are not as fluent or comfortable in English, especially when staring down dense audio routing menus five minutes before downbeat. Proper internationalization is also pretty rare in open-source live hosts.
+			</p>
+			<p>
+				So <strong>Fanfare v2.0.2</strong> goes all in. Starting with <strong>22 languages</strong> (plus English), 2.0.2 localizes the whole ecosystem:
+			</p>
+			<ul>
+				<li>Every screen, strip, synth, and modal inside the desktop app</li>
+				<li>The Wi-Fi <strong>Tablet Stage HUD &amp; Touch Mixer</strong> (switch languages on the host and your tablet updates live)</li>
+				<li>All <strong>22 localized landing pages</strong> on the website</li>
+				<li>All <strong>22 full-length user manuals</strong> with localized screenshots</li>
+				<li>Our <a href="../help.html"><strong>Stage Genie</strong></a> help assistant: ask a question in any of the 22 languages, get an answer right back in your language, and even send feature ideas or translation fixes straight to the dev team right from the chat</li>
+			</ul>
+
+			<div class="lang-grid">
+				<a class="lang-pill" href="../manual.html">English</a>
+				<a class="lang-pill" href="../manual-de.html">Deutsch</a>
+				<a class="lang-pill" href="../manual-es.html">Español</a>
+				<a class="lang-pill" href="../manual-fr.html">Français</a>
+				<a class="lang-pill" href="../manual-it.html">Italiano</a>
+				<a class="lang-pill" href="../manual-pt.html">Português</a>
+				<a class="lang-pill" href="../manual-nl.html">Nederlands</a>
+				<a class="lang-pill" href="../manual-pl.html">Polski</a>
+				<a class="lang-pill" href="../manual-hu.html">Magyar</a>
+				<a class="lang-pill" href="../manual-el.html">Ελληνικά</a>
+				<a class="lang-pill" href="../manual-tr.html">Türkçe</a>
+				<a class="lang-pill" href="../manual-ru.html">Русский</a>
+				<a class="lang-pill" href="../manual-uk.html">Українська</a>
+				<a class="lang-pill" href="../manual-ja.html">日本語</a>
+				<a class="lang-pill" href="../manual-ko.html">한국어</a>
+				<a class="lang-pill" href="../manual-zh.html">中文</a>
+				<a class="lang-pill" href="../manual-hi.html">हिन्दी</a>
+				<a class="lang-pill" href="../manual-pa.html">ਪੰਜਾਬੀ</a>
+				<a class="lang-pill" href="../manual-th.html">ไทย</a>
+				<a class="lang-pill" href="../manual-vi.html">Tiếng Việt</a>
+				<a class="lang-pill" href="../manual-id.html">Bahasa Indonesia</a>
+				<a class="lang-pill" href="../manual-ms.html">Bahasa Melayu</a>
+				<a class="lang-pill" href="../manual-tl.html">Tagalog</a>
+			</div>
+
+			<figure>
+				<img src="../screenshots/ja/fanfare_v1_82_console.jpg" alt="Fanfare v2.0.2 live console running in Japanese" />
+				<figcaption>Fanfare v2.0.2 running in Japanese. Every strip, menu, synth, and Tablet HUD string switches live.</figcaption>
+			</figure>
+
+			<h2>Not Just Ramming a Word List Through ChatGPT</h2>
+			<p>
+				The easy trap with software localization is dumping a raw list of English words into ChatGPT, pasting whatever comes back, and calling it a day. Audio software is full of short labels where context is everything (is &ldquo;Strip&rdquo; a mixer channel or a verb? Is &ldquo;Drive&rdquo; tube grit or a hard disk? Does this label have to fit inside a 40-pixel button?).
+			</p>
+			<p>
+				Instead, this release took the careful route:
+			</p>
+			<ul>
+				<li><strong>Audited nearly 2,000 strings</strong> across the entire app so nothing got left half-English.</li>
+				<li><strong>Wrote a real paragraph definition for every string</strong> explaining where it lives, what it does, and how much room it has, so the translation knew the context and purpose up front.</li>
+				<li><strong>Ran reverse translations</strong> back the other direction to verify the target language stayed true to the original meaning instead of drifting into weird literal phrasing.</li>
+				<li><strong>Captured screenshots of every single screen in all 22 languages</strong> and ran them through another QA pass to catch clipping, collisions, and leaked strings.</li>
+			</ul>
+
+			<figure>
+				<img src="../channel_strip_dsp.png" alt="Fanfare Channel Strip DYN with 10-band Curve-Link EQ and live RTA POST" />
+				<figcaption>Also in v2.0.2: Channel Strip DYN with 10-band Curve-Link EQ, live RTA POST FFT, Musette detuner, and 6 built-in IRs, plus the brushed-metal Hairspray v2 redesign.</figcaption>
+			</figure>
+
+			<h2>Tell Us About Your Rig (Especially What Doesn't Work)</h2>
+			<p>
+				Even with all that context, back-translation, and screenshot checking, there is zero chance every single idiom across 22 languages landed perfectly on the first pass. Things are bound to slip through.
+			</p>
+			<p>
+				We would love to hear from players putting Fanfare to work:
+			</p>
+			<ul>
+				<li><strong>Your use cases and gear:</strong> What keyboards, audio interfaces, MIDI controllers, tablets, or plugins are you running, and what kinds of gigs are you playing?</li>
+				<li><strong>What doesn't work:</strong> Seriously, don't just tell us what you like. Tell us what breaks, what feels clunky on stage, or where a workflow gets in your way.</li>
+				<li><strong>Translation fixes:</strong> If a label in your language sounds awkward or your local bandmates call it something better, drop a note and it will get fixed.</li>
+			</ul>
+			<p>
+				Jump into <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">GitHub Discussions</a>, open an issue or pull request, or use <strong>Help &rarr; Send Feedback</strong> right inside the app. <strong>Fanfare v2.0.2</strong> is live now on <a href="https://github.com/openrig-host/fanfare/releases/tag/v2.0.2" target="_blank" rel="noopener">GitHub Releases</a> (Windows x64 and Apple Developer ID signed macOS Universal) and the <a href="https://apps.microsoft.com/detail/9mw95413hg69" target="_blank" rel="noopener">Microsoft Store</a>.
+			</p>
+		</article>
+
+		<footer>
+			<p>&copy; Fanfare &middot; <a href="../index.html">Home</a> &middot; <a href="index.html">Blog</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discuss</a> &middot; <a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a></p>
+		</footer>
+	</body>
+</html>
