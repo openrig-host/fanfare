@@ -1580,7 +1580,7 @@ int getDefaultMidiChannel() const { return defaultMidiChannel.load(); }
       bpm = tapTempoTracker.registerTap(nowMs);
     }
     if (bpm.has_value())
-      setMasterBpm(std::round(*bpm));
+      setSongClickBpm(std::round(*bpm));
     resyncBeat1();
     return bpm;
   }

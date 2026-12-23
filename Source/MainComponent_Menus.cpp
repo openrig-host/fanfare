@@ -2135,7 +2135,7 @@ void MainComponent::showClickPopover() {
     void timerCallback() override {
       syncButton();
       if (!bpmSlider.isMouseButtonDown())
-        bpmSlider.setValue(eng.getSongClickBpm(), juce::dontSendNotification);
+        bpmSlider.setValue(std::round(eng.getMasterBpm()), juce::dontSendNotification);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
     }
 
