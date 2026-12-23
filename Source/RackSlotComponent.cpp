@@ -2465,6 +2465,11 @@ void RackSlotComponent::resized() {
   }
 
   bounds.removeFromBottom(2);
+  if (!isReturn && !isMonitorIn) {
+    auto quadraRow = bounds.removeFromBottom(20);
+    quadraButton.setBounds(quadraRow.reduced(3, 1));
+    bounds.removeFromBottom(2);
+  }
   auto faderArea = bounds.reduced(2, 2);
   if (showMp3Badge) {
     mp3BadgeBtn.setBounds(faderArea.removeFromTop(21).reduced(2, 0));
@@ -2473,57 +2478,33 @@ void RackSlotComponent::resized() {
 
   // Side utility buttons (Front Panel) + dedicated non-overlapping fader & stereo LED meter
   const int w = getWidth();
-  if (studio) {
-    mp3Button.setVisible(false);
-    quadraButton.setVisible(false);
-    int centerSpanLeft = 8;
-    int centerSpanRight = w - 8;
-    int centerSpanW = juce::jmax(32, centerSpanRight - centerSpanLeft);
-
-    int meterW = juce::jlimit(10, 14, centerSpanW / 5);
-    int faderW = juce::jlimit(22, 30, centerSpanW - meterW - 4);
-    int pairW = faderW + 4 + meterW;
-    int pairX = centerSpanLeft + (centerSpanW - pairW) / 2;
-
-    if (isAccordion) {
-      int knobSize = 38;
-      iemOffsetKnob.setBounds(pairX + (pairW - knobSize) / 2, faderArea.getY(),
-                              knobSize, knobSize);
-      faderArea.removeFromTop(knobSize + 4);
-    }
-
-    channelSlider.setBounds(pairX, faderArea.getY(), faderW, faderArea.getHeight());
-    iemSlider.setVisible(false);
-    cachedMeterArea = juce::Rectangle<int>(pairX + faderW + 4, faderArea.getY() + 4,
-                                           meterW, juce::jmax(16, faderArea.getHeight() - 8));
-    return;
-  }
-
   const bool hasSideBtns = (!isReturn && !isMonitorIn);
-  const int sideWidth = hasSideBtns ? juce::jlimit(23, 38, (w - 40) / 2) : 4;
+  constexpr int kMinCenterSpan = 36;
+  const int availSide = juce::jmax(0, (w - 10 - kMinCenterSpan) / 2);
+  const int sideWidth = hasSideBtns ? juce::jlimit(22, 38, availSide) : 4;
   const int leftX = 3;
-  const int centerY = faderArea.getCentreY();
+  const int stackTop = juce::jmax(faderArea.getY(), faderArea.getCentreY() - 50);
 
-  arpButton.setBounds(leftX, centerY - 26, sideWidth, 22);
-  samplerButton.setBounds(leftX, centerY, sideWidth, 22);
-  synthButton.setBounds(leftX, centerY + 26, sideWidth, 22);
+  arpButton.setBounds(leftX, stackTop, sideWidth, 22);
+  samplerButton.setBounds(leftX, stackTop + 26, sideWidth, 22);
+  synthButton.setBounds(leftX, stackTop + 52, sideWidth, 22);
   mp3Button.setVisible(kMp3DecksEnabled && !isReturn && !isMonitorIn);
-  mp3Button.setBounds(leftX, centerY + 52, sideWidth, 22);
+  mp3Button.setBounds(leftX, stackTop + 78, sideWidth, 22);
 
   if (!isReturn) {
-    int utilW = hasSideBtns ? sideWidth : juce::jlimit(24, 36, (w - 40) / 2);
-    saveStripBtn.setBounds(w - utilW - 3, centerY - 26, utilW, 22);
-    loadStripBtn.setBounds(w - utilW - 3, centerY, utilW, 22);
+    const int utilW = hasSideBtns ? sideWidth : juce::jlimit(22, 36, availSide);
+    saveStripBtn.setBounds(w - utilW - 3, stackTop, utilW, 22);
+    loadStripBtn.setBounds(w - utilW - 3, stackTop + 26, utilW, 22);
   }
 
-  int centerSpanLeft = hasSideBtns ? (leftX + sideWidth + 2) : 6;
-  int centerSpanRight = (!isReturn) ? (saveStripBtn.getX() - 2) : (w - 6);
-  int centerSpanW = juce::jmax(28, centerSpanRight - centerSpanLeft);
+  const int centerSpanLeft = hasSideBtns ? (leftX + sideWidth + 2) : 6;
+  const int centerSpanRight = (!isReturn) ? (saveStripBtn.getX() - 2) : (w - 6);
+  const int centerSpanW = juce::jmax(28, centerSpanRight - centerSpanLeft);
 
-  int meterW = juce::jlimit(9, 13, centerSpanW / 4);
-  int faderW = juce::jlimit(20, 28, centerSpanW - meterW - 3);
-  int pairW = faderW + 3 + meterW;
-  int pairX = centerSpanLeft + (centerSpanW - pairW) / 2;
+  const int meterW = juce::jlimit(8, 13, centerSpanW / 4);
+  const int faderW = juce::jlimit(18, 28, centerSpanW - meterW - 3);
+  const int pairW = faderW + 3 + meterW;
+  const int pairX = centerSpanLeft + juce::jmax(0, (centerSpanW - pairW) / 2);
 
   if (isAccordion) {
     int knobSize = 38;
