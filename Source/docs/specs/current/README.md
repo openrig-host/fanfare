@@ -37,6 +37,7 @@ These are observations from a source review of upstream trunk at [`ba11528`](htt
 | Data and delivery | [Application data and backups](platform/application-data.md) | Data roots, settings, migration, backups and isolated fixtures |
 | | [Generated assets](platform/generated-assets.md) | Template, web, preset and installer payloads |
 | | [Build, tests and release](platform/build-test-release.md) | CTest, separate plug-in targets, CI coverage and shipped artifacts |
+| | [Release and channel policy](platform/release-policy.md) | Nightly vs Recommended Releases, support window, Gig Risk Header, immutability and rollback |
 
 ## Use and maintain these contracts
 

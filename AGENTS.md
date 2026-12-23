@@ -7,7 +7,7 @@
 
 ## Release & Channel Policy
 
-- **Channels:** `trunk` feeds only the rolling `nightly` GitHub pre-release (`prerelease: true`, never Sparkle or Microsoft Store). Public **Recommended Releases** (`vX.Y.Z` tags — avoid calling them "Stable") are promoted from commits that have survived real-rig testing; crash/lost-sound patches (`vX.Y.Z+1`) ship any day.
-- **Version discipline:** Feature promotions bump minor (`2.1.0`, `2.2.0`); fixes bump patch (`2.1.1`). Never rewrite or delete a published `v*` tag or its installers.
-- **Release notes:** Every Recommended Release must include the two-line Gig Risk Header (`Touches audio engine: Yes/No` and `Safe to update mid-tour: Yes/No`) and the promoted commit SHA.
-- **Format & rollback safety:** Keep song/rig JSON changes additive with safe defaults so rigs remain readable when downgrading. Never silently upgrade a user's saved song files in place in a way that breaks rollback to the current Recommended Release. See [build-test-release.md](Source/docs/specs/current/platform/build-test-release.md).
+- **Channels:** `trunk` feeds only the rolling `nightly` GitHub pre-release (`prerelease: true`, never Sparkle or Microsoft Store). Public **Recommended Releases** (`vX.Y.Z` tags — avoid calling them "Stable") are promoted from commits that have survived real-rig testing; crash/lost-sound patches (`vX.Y.Z+1`) ship any day. Each minor line is supported until the next minor ships, **plus one month**.
+- **Version discipline & immutability:** Feature promotions bump minor (`2.1.0`, `2.2.0`); fixes bump patch (`2.1.1`). Never rewrite or delete a published `v*` tag or its installers (enforced via GitHub Tag Ruleset on `refs/tags/v*`).
+- **Release notes:** Every Recommended Release must include the two-line Gig Risk Header (`Touches audio engine: Yes (<subsystems>) | No (<subsystems>)` and `Safe to update mid-tour: Yes/No`) and the promoted commit SHA.
+- **Format & rollback safety:** Keep song/rig JSON changes additive with safe defaults so rigs remain readable when downgrading. Never silently upgrade a user's saved song files in place in a way that breaks rollback to the current Recommended Release. See [release-policy.md](Source/docs/specs/current/platform/release-policy.md).
