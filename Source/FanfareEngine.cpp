@@ -1841,8 +1841,10 @@ void FanfareEngine::applyRig(const juce::var &rig)
     }
 
     // Stop hygiene: send All-Notes-Off / Sustain-Off to any opened external MIDI
-    // outputs so hardware synths don't sustain notes across a song switch.
+    // outputs so hardware synths don't sustain notes across a song switch, and
+    // reset host PlayHead cleanly to Bar 1, Beat 1 for the incoming song.
     requestExternalAllNotesOff();
+    resyncBeat1();
 
     fohMasterLevel = (float)rig.getProperty("fohMasterLevel", 1.0);
     iemMasterLevel = (float)rig.getProperty("iemMasterLevel", 1.0);

@@ -1741,6 +1741,7 @@ void MainComponent::showClickPopover() {
   struct ClickPopoverComp : public juce::Component, private juce::Timer {
     Fanfare::IemClickTrack &clk;
     juce::Label titleLbl{"", "IEM-ONLY CLICK / COUNT-IN"};
+    juce::Label clockStatusLbl{"", "INT MASTER"};
     juce::Label bpmLbl{"", "BPM"};
     juce::Slider bpmSlider;
     juce::TextButton tapBtn{"TAP"};
@@ -1830,6 +1831,10 @@ void MainComponent::showClickPopover() {
       titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(13.0f, 0.06f));
       titleLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::iem));
       addAndMakeVisible(titleLbl);
+
+      clockStatusLbl.setFont(BoutiqueLookAndFeel::monoFont(10.5f, true));
+      clockStatusLbl.setJustificationType(juce::Justification::centredRight);
+      addAndMakeVisible(clockStatusLbl);
 
       bpmLbl.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.04f));
       addAndMakeVisible(bpmLbl);
@@ -2137,6 +2142,22 @@ void MainComponent::showClickPopover() {
       if (!bpmSlider.isMouseButtonDown())
         bpmSlider.setValue(std::round(eng.getMasterBpm()), juce::dontSendNotification);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
+      if (!eng.isMidiClockInEnabled()) {
+        clockStatusLbl.setText("INT MASTER", juce::dontSendNotification);
+        clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+      } else {
+        const int st = eng.getMidiClockInTracker().getLockState(juce::Time::getMillisecondCounterHiRes());
+        if (st == 1) {
+          clockStatusLbl.setText("EXT LOCKED", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+        } else if (st == 2) {
+          clockStatusLbl.setText("EXT LOST (HOLD)", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
+        } else {
+          clockStatusLbl.setText("EXT WAITING", juce::dontSendNotification);
+          clockStatusLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::textDim));
+        }
+      }
     }
 
     void syncMidiBinding() {
@@ -2197,7 +2218,9 @@ void MainComponent::showClickPopover() {
 
     void resized() override {
       auto r = getLocalBounds().reduced(12);
-      titleLbl.setBounds(r.removeFromTop(22));
+      auto rTitle = r.removeFromTop(22);
+      clockStatusLbl.setBounds(rTitle.removeFromRight(124));
+      titleLbl.setBounds(rTitle);
       r.removeFromTop(6);
       auto r1 = r.removeFromTop(26);
       bpmLbl.setBounds(r1.removeFromLeft(56));

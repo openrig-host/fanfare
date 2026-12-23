@@ -114,6 +114,7 @@ public:
 
         if (lastPulseMs <= 0.0) {
             lastPulseMs = nowMs;
+            lastValidPulseMs.store(nowMs, std::memory_order_relaxed);
             return std::nullopt;
         }
 
@@ -123,6 +124,7 @@ public:
         // Pause / stopped clock gap -> re-lock cleanly on next pulse
         if (dt > 500.0) {
             smoothedPulseMs = 0.0;
+            lastValidPulseMs.store(nowMs, std::memory_order_relaxed);
             return std::nullopt;
         }
 
@@ -135,19 +137,30 @@ public:
         else
             smoothedPulseMs = smoothedPulseMs * 0.82 + dt * 0.18;
 
+        lastValidPulseMs.store(nowMs, std::memory_order_relaxed);
         return juce::jlimit(30.0, 260.0, 60000.0 / (smoothedPulseMs * 24.0));
+    }
+
+    // 0 = never received a pulse since enable/reset, 1 = actively locked (<500ms), 2 = lost (>500ms, holding BPM)
+    int getLockState(double nowMs) const noexcept {
+        const double last = lastValidPulseMs.load(std::memory_order_relaxed);
+        if (last <= 0.0)
+            return 0;
+        return (nowMs - last <= 500.0) ? 1 : 2;
     }
 
 private:
     void resetLocked() noexcept {
         lastPulseMs = 0.0;
         smoothedPulseMs = 0.0;
+        lastValidPulseMs.store(0.0, std::memory_order_relaxed);
     }
 
     mutable juce::SpinLock lock;
     juce::String sourceDeviceName; // empty = Any MIDI Input
     double lastPulseMs = 0.0;
     double smoothedPulseMs = 0.0;
+    std::atomic<double> lastValidPulseMs{0.0};
 };
 
 // Audio-thread, allocation-free MIDI Clock Out (24 PPQN) + Start/Stop/Continue
