@@ -175,6 +175,37 @@ def _render_hreflang(current_lang: str, built_langs: List[str]) -> str:
     return "\n".join(lines)
 
 
+def _render_site_links(lang: str) -> str:
+    home_href = "index.html" if lang == "en" else f"index-{lang}.html"
+    dl_href = f"{home_href}#download"
+    genie_href = "help.html" if lang == "en" else f"help.html?lang={lang}"
+
+    home_lbl = "Home"
+    dl_lbl = "Download"
+    genie_lbl = "Stage Genie"
+
+    if lang != "en":
+        site_path = DOCS_DIR / "site-i18n.json"
+        help_path = DOCS_DIR / "help-i18n.json"
+        if help_path.is_file():
+            help_data = read_json(help_path)
+            if isinstance(help_data.get(lang), dict):
+                home_lbl = help_data[lang].get("navHome") or home_lbl
+        if site_path.is_file():
+            site_data = read_json(site_path)
+            nav = (site_data.get(lang) or {}).get("nav") or {}
+            dl_lbl = nav.get("download") or dl_lbl
+            genie_lbl = nav.get("genie") or genie_lbl
+
+    return (
+        '<div class="sidebar-quick-links">'
+        f'<a href="{home_href}">{html.escape(home_lbl)}</a>'
+        f'<a class="ql-download" href="{dl_href}">{html.escape(dl_lbl)}</a>'
+        f'<a href="{genie_href}">{html.escape(genie_lbl)}</a>'
+        '</div>'
+    )
+
+
 def _render_lang_switcher(current_lang: str, built_langs: List[str], lang_names: Dict[str, str]) -> str:
     options = []
     all_codes = ["en"] + sorted(c for c in built_langs if c != "en")
@@ -256,6 +287,7 @@ def build_language(
         html.escape(chrome["nav_filter_placeholder"], quote=True),
     )
     out = out.replace("{{LANG_SWITCHER}}", _render_lang_switcher(lang, built_langs, lang_names))
+    out = out.replace("{{SITE_LINKS}}", _render_site_links(lang))
     out = out.replace("{{NAV_ITEMS}}", _render_nav(chrome["nav_items"]))
     out = out.replace("{{HERO}}", _render_hero(chrome["hero"]))
     out = out.replace("{{FOOTER_HTML}}", chrome["footer_html"])
