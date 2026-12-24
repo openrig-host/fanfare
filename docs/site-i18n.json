@@ -665,7 +665,7 @@
         {
           "tag": "05 · Survie sur scène",
           "h3": "Reprise USB fiable en concert.",
-          "p": "Câble débranché ? Rebranchez et jouez. Panic coupe les notes bloquées et Rig Doctor répare les rigs."
+          "p": "Câble débranché ? Rebranchez et jouez. Panic coupe les notes bloquées et Rig Doctor répare les setups."
         },
         {
           "tag": "06 · Libre & ouvert",
@@ -714,7 +714,7 @@
     "listen": {
       "eyebrow": "Écouter",
       "h2": "Douze démos. Zéro VST externe.",
-      "lead": "Chaque extrait a été enregistré en direct sur l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés.",
+      "lead": "Chaque extrait a été capturé en direct avec l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés.",
       "zeroVst": "ZÉRO VST EXTERNE",
       "moreLink": "Écouter les 12 démos studio →",
       "descs": [
@@ -722,7 +722,7 @@
         "Quadra · Section cuivres et saxos 4 parties No Budget Orchestra taillée pour les riffs secs.",
         "Quadra · Lames jRhodes3d échantillonnées dans l'ampli à lampes intégré et délai stéréo.",
         "Quadra · Split tuba NBO main gauche associé aux accordéons musette GeneralUser GS.",
-        "Quadra · Cordes synthétiques désaccordées et nappes de cuivres dans une grande salle stéréo.",
+        "Quadra · Cordes synthétiques désaccordées et montées de cuivres dans une grande salle stéréo.",
         "Doo-B Organ · Grain à lampes AO-28, mordant des tirettes et montée en vitesse Dual Leslie 122.",
         "HotelBar EP · Chaleur cristalline au toucher doux, évoluant vers un rugissement à lampes.",
         "HotelBar EP · Mordant d'anche riche en harmoniques impaires avec rotation rapide Leslie 122.",
