@@ -4499,7 +4499,7 @@
     "instSection": {
       "eyebrow": "इनबिल्ट इंस्ट्रूमेंट्स",
       "h2": "कोई भी VST लोड करने से पहले तैयार पाँच स्टेज इंस्ट्रूमेंट्स।",
-      "lead": "सभी MIDI CC Learn और तेज़ रिकॉल के साथ नेटिव चलते हैं।",
+      "lead": "सभी पाँचों इंस्ट्रूमेंट MIDI CC Learn और तेज़ रिकॉल के साथ नेटिव चलते हैं।",
       "items": [
         {
           "btnTitle": "Quadra Workstation",
@@ -4575,7 +4575,7 @@
       ],
       "bullets3": [
         "<strong>4-ऑक्टेव विज़ुअल कॉर्ड मैपर:</strong> कीबोर्ड से सीधे कॉर्ड रिकॉर्ड करें, ट्रायड/सेवंथ भरें या Ripchord <code>.rpc</code> प्रीसेट इम्पोर्ट करें।",
-        "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप 3rd, 5th, 6th और ऑक्टेव हार्मनी बिना नोट अटके।",
+        "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप तीसरी, पाँचवीं, छठी और ऑक्टेव हार्मनी बिना नोट अटके।",
         "<strong>हर स्ट्रिप के लिए MIDI टूलकिट:</strong> टेम्पो-लॉक्ड आर्पेजिएटर, ऑक्टेवर, ट्रांसपोज़ (-48 से +48), 2D वेलोसिटी कर्व और Sustain/Mod/Pitch फ़िल्टर।"
       ],
       "eyebrowDyn": "हर स्ट्रिप में इनबिल्ट · Channel Strip DYN",
@@ -4601,7 +4601,7 @@
       "bullets": [
         "<strong>हर स्ट्रिप में 4 लेयर</strong> अलग की-रेंज स्प्लिट, ट्रिम और बायपास के साथ।",
         "<strong>78 इनबिल्ट कंट्रोलर CC टेम्पलेट</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 व SMC-Mixer आदि)।",
-        "<strong>Windows-से-macOS रीमैपिंग</strong> कंप्यूटर बदलने पर VST3 प्लगइन नाम अपने आप मिला देता है।"
+        "<strong>Windows-से-macOS रीमैपिंग</strong> कंप्यूटर बदलने पर VST3 प्लगइन नाम अपने आप मिला देती है।"
       ]
     },
     "gallery": {
@@ -4674,7 +4674,7 @@
       "lead": "GPL v3 के तहत हमेशा मुफ़्त। कोई खाता या सब्सक्रिप्शन नहीं।",
       "btnGithub": "v2.0.2 डाउनलोड (GitHub)",
       "btnMsi": "Windows इंस्टॉलर (.msi)",
-      "btnStore": "Microsoft Store (साइंड)",
+      "btnStore": "Microsoft Store (साइन किया हुआ)",
       "btnManual": "स्टेज मैनुअल",
       "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.0.2",
       "communityEyebrow": "कम्युनिटी और सुझाव",
