@@ -426,7 +426,7 @@
       "descs": [
         "Quadra · Piano de cola cálido basado en Chateau Grand con sutil reverb plate de estudio.",
         "Quadra · Sección de metales y saxos de 4 partes de No Budget Orchestra para golpes firmes.",
-        "Quadra · Púas muestreadas jRhodes3d pasadas por amplificador valvular interno y delay estéreo.",
+        "Quadra · Tines muestreados jRhodes3d pasadas por amplificador valvular interno y delay estéreo.",
         "Quadra · Split de tuba NBO en la mano izquierda con acordeones musette GeneralUser GS.",
         "Quadra · Cuerdas de sinte desafinadas y crecendos de metales en reverb de sala estéreo.",
         "Doo-B Organ · Saturación valvular AO-28, mordida de tiradores y arranque Dual Leslie 122.",
@@ -440,7 +440,7 @@
     },
     "stage": {
       "eyebrow1": "Nuevo en v2.0.2 · Fanfare Sounds",
-      "h2_1": "Una puerta curada para los cinco instrumentos internos.",
+      "h2_1": "Un escaparate seleccionado para los cinco instrumentos internos.",
       "eyebrow2": "Stage Setups",
       "h2_2": "Cambia de teclado o interfaz sin tocar una sola canción.",
       "eyebrow3": "Efectos MIDI",
@@ -567,10 +567,10 @@
       "colPlatform": "Plataforma",
       "colFormats": "Formatos y Audio",
       "colPackages": "Paquetes",
-      "installNote": "<strong>Nota de instalación:</strong> Los paquetes <strong>macOS Universal</strong> están firmados y notarizados por Apple (sin avisos de Gatekeeper; permite acceso al micrófono para las entradas CoreAudio). En <strong>Windows</strong>, la Microsoft Store está firmada sin aviso SmartScreen, mientras GitHub Releases publica antes las compilaciones nuevas (<em>Más información &rarr; Ejecutar de todas formas</em>)."
+      "installNote": "<strong>Nota de instalación:</strong> Los paquetes <strong>macOS Universal</strong> están firmados y notarizados por Apple (sin avisos de Gatekeeper; permite acceso al micrófono para las entradas CoreAudio). En <strong>Windows</strong>, la versión de Microsoft Store está firmada y evita el aviso de SmartScreen, mientras GitHub Releases publica antes las compilaciones nuevas (<em>Más información &rarr; Ejecutar de todas formas</em>)."
     },
     "footer": {
-      "tagline": "Host en vivo gratuito y abierto para músicos reales.",
+      "tagline": "Host en vivo gratuito y abierto para músicos en activo.",
       "colProduct": "Producto",
       "colLearn": "Aprender",
       "colCommunity": "Comunidad",
