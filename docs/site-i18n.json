@@ -2115,7 +2115,7 @@
         {
           "tag": "01 · Színpadi felépítés",
           "h3": "Külön FOH és IEM buszok.",
-          "p": "Önálló master tolók, VU-mérők és csatornánkénti IEM Trim (-inf – +6 dB)."
+          "p": "Önálló master csúszkák, VU-mérők és csatornánkénti IEM Trim (-inf – +6 dB)."
         },
         {
           "tag": "02 · Kihagyás nélkül",
@@ -2130,7 +2130,7 @@
         {
           "tag": "04 · Hardverszabadság",
           "h3": "Stage Setups és 78 CC-térkép.",
-          "p": "Logikai szerepek (@Main Keys, @Upper Keys) akár 31 MIDI eszközhöz."
+          "p": "Rendeld a dalokat logikai szerepekhez (@Main Keys, @Upper Keys) akár 31 MIDI eszközhöz."
         },
         {
           "tag": "05 · Színpadi biztonság",
@@ -2153,7 +2153,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4 részes SF2/SFZ rack · 36 preset",
           "title": "Quadra 4 részes Workstation",
-          "desc": "Rétegezz és hangolj 4 SF2/SFZ részt kattanásmentes átmenettel, szálcsiszolt fém kinézettel és 3 sávos RTA POST EQ-val."
+          "desc": "Rétegezz, ossz fel és hangolj 4 SF2/SFZ részt kattanásmentes átmenettel, szálcsiszolt fém kinézettel és 3 sávos RTA POST EQ-val."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -2184,13 +2184,13 @@
     "listen": {
       "eyebrow": "Hallgasd meg",
       "h2": "Tizenkét demó. Nulla külső VST.",
-      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag a öt beépített hangszerrel.",
+      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag az öt beépített hangszerrel.",
       "zeroVst": "NULLA KÜLSŐ VST",
       "moreLink": "Mind a 12 stúdiódemo meghallgatása →",
       "descs": [
         "Quadra · Meleg koncertzongora a Chateau Grand alapján, finom stúdió plate zengetővel.",
         "Quadra · Ütős 4-részes No Budget Orchestra rézfúvós és szaxofon szekció feszes kiállásokhoz.",
-        "Quadra · Mintázott jRhodes3d hangok a beépített csöves erősítőn és sztereó delay-en át.",
+        "Quadra · Mintavétel alapú jRhodes3d hangok a beépített csöves erősítőn és sztereó delay-en át.",
         "Quadra · Balkezes NBO tuba split GeneralUser GS musette harmonikákkal.",
         "Quadra · Elhangolt szélesvásznú szinti vonósok és rézfúvósok sztereó hall zengetőben.",
         "Doo-B Organ · AO-28 csöves kosz, drawbar harapás és felpörgő Dual Leslie 122.",
