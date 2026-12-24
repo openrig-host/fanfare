@@ -5,9 +5,11 @@
 #define NOMINMAX
 #endif
 #define WIN32_LEAN_AND_MEAN
+// clang-format off
+#include <windows.h>
 #include <dbt.h>
 #include <mmsystem.h>
-#include <windows.h>
+// clang-format on
 
 #pragma comment(lib, "winmm.lib")
 #endif
@@ -1864,7 +1866,8 @@ void MainComponent::showSoundLibraryOverlay() {
 void MainComponent::showClickPopover() {
   struct ClickPopoverComp : public juce::Component, private juce::Timer {
     Fanfare::IemClickTrack &clk;
-    juce::Label titleLbl{"", TR_ID("v21:click_title", "IEM-ONLY CLICK / COUNT-IN")};
+    juce::Label titleLbl{"",
+                         TR_ID("v21:click_title", "IEM-ONLY CLICK / COUNT-IN")};
     juce::Label clockStatusLbl{"", TR_ID("v21:clk_int", "INT MASTER")};
     juce::Label bpmLbl{"", "BPM"};
     juce::Slider bpmSlider;
@@ -1877,7 +1880,8 @@ void MainComponent::showClickPopover() {
     juce::Label lvlLbl{"", "IEM LEVEL"};
     juce::Slider lvlSlider;
     juce::Label clickOutLbl{"", TR_ID("v21:click_out", "CLICK OUT")};
-    juce::TextButton clickOutBtn{TR_ID("v21:click_out_iem", "IEM Bus (Default)")};
+    juce::TextButton clickOutBtn{
+        TR_ID("v21:click_out_iem", "IEM Bus (Default)")};
     juce::Label toneLbl{"", TR_ID("v21:click_tone", "TONE")};
     juce::ComboBox toneCombo;
     juce::Label midiLbl{"", "MIDI"};
@@ -1890,9 +1894,11 @@ void MainComponent::showClickPopover() {
     juce::TextButton transportBtn{TR_ID("v21:run_clock", "RUN CLOCK")};
     juce::ToggleButton clockInToggle{TR_ID("v21:ext_clock_in", "Ext Clock In")};
     juce::ComboBox clockInDevCombo;
-    juce::ToggleButton clockOutToggle{TR_ID("v21:midi_clock_out", "MIDI Clock Out")};
+    juce::ToggleButton clockOutToggle{
+        TR_ID("v21:midi_clock_out", "MIDI Clock Out")};
     juce::TextButton clockOutDevBtn{TR_ID("v21:outputs_none", "Outputs: None")};
-    juce::ToggleButton sendTransportToggle{TR_ID("v21:send_transport", "Send Start/Stop (0xFA/0xFC)")};
+    juce::ToggleButton sendTransportToggle{
+        TR_ID("v21:send_transport", "Send Start/Stop (0xFA/0xFC)")};
     juce::Label clockOffsetLbl{"", TR_ID("v21:clock_offset", "CLOCK OFFSET")};
     juce::Slider clockOffsetSlider;
     FanfareEngine &eng;
@@ -2048,14 +2054,17 @@ void MainComponent::showClickPopover() {
         const int maxCh = juce::jlimit(
             16, 32, juce::jmax(16, eng.getActiveHardwareOutputChannels()));
         juce::PopupMenu menu;
-        menu.addItem(1, TR_ID("v21:click_out_iem", "IEM Bus (Default)"), true, mask == 0);
+        menu.addItem(1, TR_ID("v21:click_out_iem", "IEM Bus (Default)"), true,
+                     mask == 0);
         menu.addSeparator();
         for (int ch = 0; ch < maxCh; ++ch) {
           const bool ticked = (mask & (uint64_t(1) << ch)) != 0;
           menu.addItem(100 + ch, "Out " + juce::String(ch + 1), true, ticked);
         }
         menu.addSeparator();
-        menu.addItem(999, TR_ID("v21:click_out_clear", "Clear All (Use IEM Bus)"), mask != 0, false);
+        menu.addItem(999,
+                     TR_ID("v21:click_out_clear", "Clear All (Use IEM Bus)"),
+                     mask != 0, false);
 
         juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
         menu.showMenuAsync(
@@ -2237,7 +2246,8 @@ void MainComponent::showClickPopover() {
             menu.addItem(i + 1, outs[i].first, true, isTicked);
           }
           menu.addSeparator();
-          menu.addItem(999, TR_ID("v21:clear_all_outputs", "Clear All Outputs"), !selected.isEmpty(), false);
+          menu.addItem(999, TR_ID("v21:clear_all_outputs", "Clear All Outputs"),
+                       !selected.isEmpty(), false);
         }
         juce::Component::SafePointer<ClickPopoverComp> safeThis(this);
         menu.showMenuAsync(
@@ -2304,22 +2314,26 @@ void MainComponent::showClickPopover() {
                            juce::dontSendNotification);
       sigCombo.setSelectedId(clk.getBeatsPerBar(), juce::dontSendNotification);
       if (!eng.isMidiClockInEnabled()) {
-        clockStatusLbl.setText(TR_ID("v21:clk_int", "INT MASTER"), juce::dontSendNotification);
+        clockStatusLbl.setText(TR_ID("v21:clk_int", "INT MASTER"),
+                               juce::dontSendNotification);
         clockStatusLbl.setColour(juce::Label::textColourId,
                                  ThemeManager::get(Theme::Role::textDim));
       } else {
         const int st = eng.getMidiClockInTracker().getLockState(
             juce::Time::getMillisecondCounterHiRes());
         if (st == 1) {
-          clockStatusLbl.setText(TR_ID("v21:clk_locked", "EXT LOCKED"), juce::dontSendNotification);
+          clockStatusLbl.setText(TR_ID("v21:clk_locked", "EXT LOCKED"),
+                                 juce::dontSendNotification);
           clockStatusLbl.setColour(juce::Label::textColourId,
                                    ThemeManager::get(Theme::Role::foh));
         } else if (st == 2) {
-          clockStatusLbl.setText(TR_ID("v21:clk_lost", "EXT LOST (HOLD)"), juce::dontSendNotification);
+          clockStatusLbl.setText(TR_ID("v21:clk_lost", "EXT LOST (HOLD)"),
+                                 juce::dontSendNotification);
           clockStatusLbl.setColour(juce::Label::textColourId,
                                    ThemeManager::get(Theme::Role::warn));
         } else {
-          clockStatusLbl.setText(TR_ID("v21:clk_waiting", "EXT WAITING"), juce::dontSendNotification);
+          clockStatusLbl.setText(TR_ID("v21:clk_waiting", "EXT WAITING"),
+                                 juce::dontSendNotification);
           clockStatusLbl.setColour(juce::Label::textColourId,
                                    ThemeManager::get(Theme::Role::textDim));
         }
@@ -2345,7 +2359,8 @@ void MainComponent::showClickPopover() {
     void syncClickOutLabel() {
       const uint64_t mask = eng.getClickOutputMask();
       if (mask == 0) {
-        clickOutBtn.setButtonText(TR_ID("v21:click_out_iem", "IEM Bus (Default)"));
+        clickOutBtn.setButtonText(
+            TR_ID("v21:click_out_iem", "IEM Bus (Default)"));
         return;
       }
       juce::StringArray names;
@@ -2362,7 +2377,8 @@ void MainComponent::showClickPopover() {
     void syncClockOutLabel() {
       const auto ids = eng.getMidiClockOutDeviceIds();
       if (ids.isEmpty()) {
-        clockOutDevBtn.setButtonText(TR_ID("v21:outputs_none", "Outputs: None"));
+        clockOutDevBtn.setButtonText(
+            TR_ID("v21:outputs_none", "Outputs: None"));
       } else if (ids.size() == 1) {
         const auto nm = eng.midiOutputNameForIdentifier(ids[0]);
         clockOutDevBtn.setButtonText(nm.isNotEmpty() ? nm : "1 Output");

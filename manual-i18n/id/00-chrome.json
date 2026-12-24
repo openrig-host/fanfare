@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & 1984 Rig"
+      "label": "12c. Poloshirt FM & 1984 Rig"
     },
     {
       "id": "b3-organ",
@@ -200,7 +200,7 @@
       {
         "href": "stage-setups",
         "title": "Stage Setups & Remote",
-        "desc_html": "Peran MIDI logis (31 perangkat), tangkapan routing ASIO, Tablet Stage HUD, dan Resource Inspector."
+        "desc_html": "Peran MIDI logis (31 perangkat), snapshot routing ASIO, Tablet Stage HUD, dan Resource Inspector."
       },
       {
         "href": "settings",

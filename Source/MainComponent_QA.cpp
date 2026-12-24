@@ -84,7 +84,7 @@ bool qaFindForeignScript(const juce::String &text, juce::String &scriptName) {
   } kRanges[] = {
       {0x0370, 0x03FF, "Greek"},      {0x0400, 0x04FF, "Cyrillic"},
       {0x4E00, 0x9FFF, "CJK"},        {0xAC00, 0xD7AF, "Hangul"},
-      {0x3040, 0x30FF, "Kana"},       {0x0900, 0x097F, "Devanagari"},
+      {0x3040, 0x30FF, "Kana"},       {0x0900, 0x097F, "Devanagari"}, {0x0980, 0x09FF, "Bengali"},
       {0x0A00, 0x0A7F, "Gurmukhi"},   {0x0E00, 0x0E7F, "Thai"},
       {0x0600, 0x06FF, "Arabic"},     {0x0590, 0x05FF, "Hebrew"},
   };

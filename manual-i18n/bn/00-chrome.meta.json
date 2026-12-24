@@ -1,0 +1,13 @@
+{
+  "chunk": "00-chrome.json",
+  "id": "chrome",
+  "lang": "bn",
+  "source_sha256": "44e605f1ce80b24767ab60d0c7388262aa29da17fbb4d57e8ead22a21ad7983c",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-24T15:43:39Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

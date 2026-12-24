@@ -1,6 +1,6 @@
 								<div class="container">
 									<h3>23. リグドクター: 絶不調セットアップの診断 &amp; リハビリ</h3>
-									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフックしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
+									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフリーズしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
 									<ul>
 										<li><strong>開き方:</strong> 左の <strong><code>ソング</code></strong> サイドバーで対象ソングを右クリックして <strong><code>診断と修復 (Rig Doctor)...</code></strong>、または <strong><code>ツール &rarr; Rig doctor...</code></strong> (<code>ファイル &rarr; Diagnose &amp; repair song...</code> でもOK)。あるいは Missing / Timed-Out Plugins トーストや Song Load Failed ダイアログ上の <strong><code>診断ツール...</code></strong> ボタンを直接押しても構いません。</li>
 										<li><strong>自動の静的チェック、<code>.bak</code> 差分 &amp; ログフォレンジック:</strong> セットアップを開いた瞬間に、Rig Doctor は JSON スキーマ、Base64 のプラグイン状態ブロブ、ディスク上のインストール済み VST3 パス、外部の WAV/IR/MP3 メディアファイル、セッションロック中のパスを検証します。同階層に <code>&lt;song&gt;.json.bak</code> があれば、全スロットをバックアップと自動で突き合わせ (<code>+NEW vs .bak</code>、<code>REPLACED vs .bak</code>、<code>PATCH EDITED vs .bak</code> をハイライト)、そのソングに関わる最近のスタールやタイムアウトを <code>OpenRig_log.txt</code> から漁ります。テストを実行する前に、犯人にだいたいついてしまうのです。</li>

@@ -32,6 +32,7 @@ public:
     static const std::vector<LanguageInfo>& supportedLanguages() {
         static const std::vector<LanguageInfo> langs = {
             { "en", "English",           false },
+            { "bn", "\xE0\xA6\xAC\xE0\xA6\xBE\xE0\xA6\x82\xE0\xA6\xB2\xE0\xA6\xBE", true },
             { "de", "Deutsch",           false },
             { "el", "\xCE\x95\xCE\xBB\xCE\xBB\xCE\xB7\xCE\xBD\xCE\xB9\xCE\xBA\xCE\xAC", false },
             { "es", "Espa\xC3\xB1ol",    false },
@@ -44,7 +45,7 @@ public:
             { "ko", "\xED\x95\x9C\xEA\xB5\xAD\xEC\x96\xB4", true },
             { "ms", "Bahasa Melayu",     false },
             { "nl", "Nederlands",        false },
-            { "pa", "\xE0\xAA\xAA\xE0\xA9\x81\xE0\xAA\x82\xE0\xAA\x9C\xE0\xAA\xBE\xE0\xAA\xAC\xE0\xA9\x80", true },
+            { "pa", "\xE0\xA8\xAA\xE0\xA9\xB0\xE0\xA8\x9C\xE0\xA8\xBE\xE0\xA8\xAC\xE0\xA9\x80", true },
             { "pl", "Polski",            false },
             { "pt", "Portugu\xC3\xAAs",  false },
             { "ru", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9", true },
@@ -207,12 +208,13 @@ public:
         if (activeLang == "th") return "Thonburi";
         if (activeLang == "hi") return "Devanagari Sangam MN";
         if (activeLang == "pa") return "Kohinoor Gurmukhi";
+        if (activeLang == "bn") return "Kohinoor Bangla";
 #elif JUCE_WINDOWS
         if (activeLang == "ja") return "Yu Gothic UI";
         if (activeLang == "ko") return "Malgun Gothic";
         if (activeLang == "zh") return "Microsoft YaHei UI";
         if (activeLang == "th") return "Leelawadee UI";
-        if (activeLang == "hi" || activeLang == "pa") return "Nirmala UI";
+        if (activeLang == "hi" || activeLang == "pa" || activeLang == "bn") return "Nirmala UI";
 #else
         if (activeLang == "ja") return "Noto Sans CJK JP";
         if (activeLang == "ko") return "Noto Sans CJK KR";
@@ -220,6 +222,7 @@ public:
         if (activeLang == "th") return "Noto Sans Thai";
         if (activeLang == "hi") return "Noto Sans Devanagari";
         if (activeLang == "pa") return "Noto Sans Gurmukhi";
+        if (activeLang == "bn") return "Noto Sans Bengali";
 #endif
         return {};
     }

@@ -41,8 +41,8 @@
         "v": "FOH + IEM + 4 Aux-Busse"
       },
       {
-        "k": "Sprachen",
-        "v": "23 UI-Sprachen + 17 Handbücher"
+        "k": "Controller",
+        "v": "78 CC-Maps + 31 MIDI-Rollen"
       },
       {
         "k": "Größe",
@@ -265,7 +265,7 @@
       "btnGithub": "v2.0.2 laden (GitHub)",
       "btnMsi": "Windows-Installer (.msi)",
       "btnStore": "Microsoft Store (Signiert)",
-      "btnManual": "Stage Survival Manual",
+      "btnManual": "Bühnen-Überlebenshandbuch",
       "meta": "KOSTENLOS · KEIN KONTO NÖTIG · VERSION 2.0.2",
       "communityEyebrow": "Community & Feedback",
       "communityH3": "Gemeinsam mit Live-Musikern entwickelt.",
@@ -335,8 +335,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Idiomas",
-        "v": "23 UI + 17 manuales"
+        "k": "Controladores",
+        "v": "78 mapas CC + 31 roles MIDI"
       },
       {
         "k": "Tamaño",
@@ -609,7 +609,7 @@
       "ctaDownload": "Télécharger (v2.0.2)",
       "ctaListen": "Écouter les sons intégrés",
       "ctaManual": "Lire le manuel",
-      "note": "Exécutable autonome de moins de 20 Mo · Gratuit à vie · Sans compte"
+      "note": "Exécutable autonome de moins de 25 Mo · Gratuit à vie · Sans compte"
     },
     "specs": [
       {
@@ -629,12 +629,12 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Langues",
-        "v": "23 UI + 17 manuels"
+        "k": "Contrôleurs",
+        "v": "78 cartes CC + 31 rôles MIDI"
       },
       {
         "k": "Empreinte",
-        "v": "~15 Mo autonome"
+        "v": "~25 Mo autonome"
       }
     ],
     "why": {
@@ -923,8 +923,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Lingue",
-        "v": "23 UI + 17 manuali"
+        "k": "Controller",
+        "v": "78 mappe CC + 31 ruoli MIDI"
       },
       {
         "k": "Peso",
@@ -1217,8 +1217,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Idiomas",
-        "v": "23 UI + 17 manuais"
+        "k": "Controladores",
+        "v": "78 mapas CC + 31 funções MIDI"
       },
       {
         "k": "Tamanho",
@@ -1511,8 +1511,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Talen",
-        "v": "23 UI + 17 handleidingen"
+        "k": "Controllers",
+        "v": "78 CC-maps + 31 MIDI-rollen"
       },
       {
         "k": "Grootte",
@@ -1733,9 +1733,9 @@
       "h2Html": "Sluit je board aan en <span style=\"color:var(--accent);\">speel vanavond.</span>",
       "lead": "Altijd gratis onder GPL v3. Geen accounts, geen abonnementen.",
       "btnGithub": "Download v2.0.2 (GitHub)",
-      "btnMsi": "Windows Installer (.msi)",
+      "btnMsi": "Windows-installatie (.msi)",
       "btnStore": "Microsoft Store (Gesigneerd)",
-      "btnManual": "Stage Survival Manual",
+      "btnManual": "Overlevingshandleiding",
       "meta": "GRATIS DOWNLOAD · GEEN ACCOUNT · VERSIE 2.0.2",
       "communityEyebrow": "Community & feedback",
       "communityH3": "Gebouwd met live muzikanten.",
@@ -1805,8 +1805,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Języki",
-        "v": "23 UI + 17 instrukcji"
+        "k": "Kontrolery",
+        "v": "78 map CC + 31 ról MIDI"
       },
       {
         "k": "Rozmiar",
@@ -2099,8 +2099,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Nyelvek",
-        "v": "23 UI + 17 kézikönyv"
+        "k": "Kontrollerek",
+        "v": "78 CC-térkép + 31 MIDI-szerep"
       },
       {
         "k": "Méret",
@@ -2393,8 +2393,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Diller",
-        "v": "23 arayüz + 17 kılavuz"
+        "k": "Kontrolcüler",
+        "v": "78 CC haritası + 31 MIDI rolü"
       },
       {
         "k": "Boyut",
@@ -2687,8 +2687,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Γλώσσες",
-        "v": "23 UI + 17 εγχειρίδια"
+        "k": "Ελεγκτές",
+        "v": "78 χάρτες CC + 31 ρόλοι MIDI"
       },
       {
         "k": "Μέγεθος",
@@ -2909,7 +2909,7 @@
       "h2Html": "Συνδέστε τα πλήκτρα σας και <span style=\"color:var(--accent);\">παίξτε απόψε.</span>",
       "lead": "Δωρεάν για πάντα υπό GPL v3. Χωρίς λογαριασμούς ή συνδρομές.",
       "btnGithub": "Λήψη v2.0.2 (GitHub)",
-      "btnMsi": "Windows Installer (.msi)",
+      "btnMsi": "Εγκαταστάτης Windows (.msi)",
       "btnStore": "Microsoft Store (Υπογεγραμμένο)",
       "btnManual": "Εγχειρίδιο Σκηνής",
       "meta": "ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.0.2",
@@ -2961,7 +2961,7 @@
       "ctaDownload": "Скачать бесплатно (v2.0.2)",
       "ctaListen": "Послушать звуки",
       "ctaManual": "Руководство",
-      "note": "Менее 20 МБ · Бесплатно навсегда · Без аккаунта"
+      "note": "Менее 25 МБ · Бесплатно навсегда · Без аккаунта"
     },
     "specs": [
       {
@@ -2981,12 +2981,12 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Языки",
-        "v": "23 UI + 17 руководств"
+        "k": "Контроллеры",
+        "v": "78 CC-карт + 31 MIDI-роль"
       },
       {
         "k": "Размер",
-        "v": "~15 МБ standalone"
+        "v": "~25 МБ standalone"
       }
     ],
     "why": {
@@ -3255,7 +3255,7 @@
       "ctaDownload": "Завантажити (v2.0.2)",
       "ctaListen": "Послухати звуки",
       "ctaManual": "Посібник",
-      "note": "До 20 МБ · Безкоштовно назавжди · Без акаунту"
+      "note": "До 25 МБ · Безкоштовно назавжди · Без акаунту"
     },
     "specs": [
       {
@@ -3275,12 +3275,12 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Мови",
-        "v": "23 UI + 17 посібників"
+        "k": "Контролери",
+        "v": "78 CC-карт + 31 MIDI-роль"
       },
       {
         "k": "Розмір",
-        "v": "~15 МБ standalone"
+        "v": "~25 МБ standalone"
       }
     ],
     "why": {
@@ -3538,12 +3538,12 @@
       "plugins": "プラグイン",
       "manual": "マニュアル",
       "genie": "Stage Genie",
-      "discuss": "議論",
+      "discuss": "フォーラム",
       "download": "ダウンロード"
     },
     "hero": {
       "badge": "新着 · V2.0.2",
-      "pillText": "22言語対応、Hairspray & Quadra Edit刷新、Stage Genie、DYN RTA EQ",
+      "pillText": "22 言語対応、Hairspray & Quadra Edit刷新、Stage Genie、DYN RTA EQ",
       "titleHtml": "まるで<span class=\"hl\">ミキサー</span>のようなライブ鍵盤リグ。",
       "sub": "Windows / macOS対応の無料オープンソース VST3 / VST2 / CLAP / LV2 / AU ホスト。独立したFOH/IEMバス、音切れしない曲切替、5つの即戦力内蔵インストゥルメントを搭載。",
       "ctaDownload": "無料ダウンロード (v2.0.2)",
@@ -3554,7 +3554,7 @@
     "specs": [
       {
         "k": "価格",
-        "v": "永久無料 (GPL v3)"
+        "v": "完全無料 (GPL v3)"
       },
       {
         "k": "内蔵音源",
@@ -3566,15 +3566,15 @@
       },
       {
         "k": "ルーティング",
-        "v": "FOH + IEM + 4 Aux"
+        "v": "デュアル FOH + IEM + 4 Aux"
       },
       {
-        "k": "対応言語",
-        "v": "UI 23言語 + マニュアル17言語"
+        "k": "コントローラー",
+        "v": "78 CC マップ + 31 MIDI ロール"
       },
       {
         "k": "サイズ",
-        "v": "約~25 MB"
+        "v": "約25 MB"
       }
     ],
     "why": {
@@ -3598,7 +3598,7 @@
           "p": "Fanfare SoundsでQuadra、Doo-B B3、HotelBar EP、Hairspray、Poloshirt FMを横断検索。"
         },
         {
-          "tag": "04 · 機材フリー",
+          "tag": "04 · 機材を選ばない",
           "h3": "Stage Setups & 78種CCマップ。",
           "p": "最大31台のMIDI機器を論理ロール(@Main Keysなど)で管理。"
         },
@@ -3730,7 +3730,7 @@
       "items": [
         {
           "tab": "ライブコンソール",
-          "caption": "4 Auxリターン、FOH/IEM VU、スナップショット、FOHレコーダー搭載。"
+          "caption": "4 AUX リターン、FOH/IEM VU、スナップショット、FOHレコーダー搭載。"
         },
         {
           "tab": "Fanfare Sounds",
@@ -3789,7 +3789,7 @@
     "download": {
       "eyebrow": "ダウンロード",
       "h2Html": "鍵盤を繋いで、<span style=\"color:var(--accent);\">今夜すぐ演奏しよう。</span>",
-      "lead": "GPL v3で永久無料。アカウントもサブスクも不要。",
+      "lead": "GPL v3で完全無料。アカウントもサブスクも不要。",
       "btnGithub": "v2.0.2をダウンロード (GitHub)",
       "btnMsi": "Windows インストーラー (.msi)",
       "btnStore": "Microsoft Store (署名済)",
@@ -3863,12 +3863,12 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "언어",
-        "v": "UI 23개 + 매뉴얼 17개"
+        "k": "컨트롤러",
+        "v": "78 CC 맵 + 31 MIDI 역할"
       },
       {
         "k": "크기",
-        "v": "약 ~25 MB"
+        "v": "약 25 MB"
       }
     ],
     "why": {
@@ -4157,12 +4157,12 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "语言",
-        "v": "23种界面 + 17本手册"
+        "k": "控制器",
+        "v": "78 个 CC 映射 + 31 个 MIDI 角色"
       },
       {
         "k": "体积",
-        "v": "约 ~25 MB"
+        "v": "约 25 MB"
       }
     ],
     "why": {
@@ -4451,8 +4451,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "भाषाएँ",
-        "v": "23 UI + 17 मैनुअल"
+        "k": "कंट्रोलर",
+        "v": "78 CC मैप + 31 MIDI रोल"
       },
       {
         "k": "आकार",
@@ -4745,8 +4745,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "ਭਾਸ਼ਾਵਾਂ",
-        "v": "23 UI + 17 ਮੈਨੂਅਲ"
+        "k": "ਕੰਟਰੋਲਰ",
+        "v": "78 CC ਮੈਪ + 31 MIDI ਰੋਲ"
       },
       {
         "k": "ਆਕਾਰ",
@@ -5039,8 +5039,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "ภาษา",
-        "v": "UI 23 + คู่มือ 17"
+        "k": "คอนโทรลเลอร์",
+        "v": "78 CC แมป + 31 บทบาท MIDI"
       },
       {
         "k": "ขนาด",
@@ -5333,8 +5333,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Ngôn ngữ",
-        "v": "23 UI + 17 hướng dẫn"
+        "k": "Bộ điều khiển",
+        "v": "78 bản đồ CC + 31 vai trò MIDI"
       },
       {
         "k": "Dung lượng",
@@ -5627,8 +5627,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Bahasa",
-        "v": "23 UI + 17 panduan"
+        "k": "Kontroler",
+        "v": "78 peta CC + 31 peran MIDI"
       },
       {
         "k": "Ukuran",
@@ -5921,8 +5921,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Bahasa",
-        "v": "23 UI + 17 manual"
+        "k": "Pengawal",
+        "v": "78 peta CC + 31 peranan MIDI"
       },
       {
         "k": "Saiz",
@@ -6215,8 +6215,8 @@
         "v": "FOH + IEM + 4 Aux"
       },
       {
-        "k": "Mga Wika",
-        "v": "23 UI + 17 manwal"
+        "k": "Mga Kontroler",
+        "v": "78 CC map + 31 MIDI role"
       },
       {
         "k": "Laki",
@@ -6437,7 +6437,7 @@
       "h2Html": "Isaksak ang keyboard at <span style=\"color:var(--accent);\">tumugtog ngayong gabi.</span>",
       "lead": "Libre habambuhay sa ilalim ng GPL v3. Walang account o subscription.",
       "btnGithub": "I-download ang v2.0.2 (GitHub)",
-      "btnMsi": "Windows Installer (.msi)",
+      "btnMsi": "Installer ng Windows (.msi)",
       "btnStore": "Microsoft Store",
       "btnManual": "Stage Manual",
       "meta": "LIBRENG DOWNLOAD · WALANG ACCOUNT · VERSION 2.0.2",
@@ -6465,6 +6465,300 @@
       "verified": "BERIPIKADO",
       "dyn": "CHANNEL STRIP DYN · 10-BAND RTA POST EQ · 4 AUX SENDS",
       "i18n": "23 WIKA · I-CLICK PARA I-PREVIEW ANG SITE"
+    }
+  },
+  "bn": {
+    "_native": "বাংলা",
+    "nav": {
+      "why": "কেন Fanfare",
+      "instruments": "ইন্সট্রুমেন্ট",
+      "listen": "শুনুন",
+      "stage": "স্টেজ সেটআপ",
+      "screenshots": "স্ক্রিনশট",
+      "plugins": "প্লাগইন",
+      "manual": "ম্যানুয়াল",
+      "genie": "Stage Genie",
+      "discuss": "ফোরাম",
+      "download": "ডাউনলোড"
+    },
+    "hero": {
+      "badge": "নতুন · V2.0.2",
+      "pillText": "23টি ভাষা (বাংলা সহ), Hairspray ও Quadra Edit রিডিজাইন, Stage Genie ও DYN RTA EQ",
+      "titleHtml": "একটি লাইভ কিবোর্ড রিগ, যা তৈরি হয়েছে <span class=\"hl\">মিক্সারের</span> মতো।",
+      "sub": "Windows ও macOS-এর জন্য ফ্রি, ওপেন-সোর্স VST3 / VST2 / CLAP / LV2 / AU হোস্ট। আলাদা FOH ও IEM বাস, কোনো কাটাকাটি ছাড়াই গান বদল, আর পাঁচটি স্টেজ-রেডি বিল্ট-ইন ইন্সট্রুমেন্ট শুরু থেকেই।",
+      "ctaDownload": "ফ্রি ডাউনলোড (v2.0.2)",
+      "ctaListen": "বিল্ট-ইন সাউন্ড শুনুন",
+      "ctaManual": "ম্যানুয়াল পড়ুন",
+      "note": "25 MB-এর কম স্ট্যান্ডঅ্যালোন অ্যাপ · চিরদিন ফ্রি · অ্যাকাউন্ট লাগে না"
+    },
+    "specs": [
+      {
+        "k": "দাম",
+        "v": "সম্পূর্ণ ফ্রি (GPL v3)"
+      },
+      {
+        "k": "বিল্ট-ইন সিন্থ",
+        "v": "5টি ইন্সট্রুমেন্ট + 2টি সাউন্ড প্যাক"
+      },
+      {
+        "k": "প্লাগইন ফরম্যাট",
+        "v": "VST3, VST2, CLAP, LV2, AU"
+      },
+      {
+        "k": "অডিও রাউটিং",
+        "v": "ডুয়াল FOH + IEM + 4 Aux"
+      },
+      {
+        "k": "কন্ট্রোলার",
+        "v": "78টি CC ম্যাপ + 31টি MIDI রোল"
+      },
+      {
+        "k": "সাইজ",
+        "v": "~25 MB স্ট্যান্ডঅ্যালোন অ্যাপ"
+      }
+    ],
+    "why": {
+      "eyebrow": "কেন Fanfare",
+      "h2": "কোনো নোড-গ্রাফ নেই। তারের জট নেই। শুধু স্ট্রিপ, বাস আর মেইনস।",
+      "lead": "বেশিরভাগ লাইভ হোস্ট আপনাকে একটা ফাঁকা সার্কিট ডায়াগ্রাম ধরিয়ে দেয়। Fanfare কাজ করে আসল মিক্সিং কনসোলের মতো - যাতে স্টেজে FOH, IEM আর সাউন্ড সবসময় হাতের নাগালে থাকে।",
+      "cards": [
+        {
+          "tag": "01 · স্টেজ আর্কিটেকচার",
+          "h3": "আলাদা FOH ও IEM বাস।",
+          "p": "আলাদা মাস্টার ফেডার, VU মিটার এবং প্রতি স্ট্রিপে IEM ট্রিম (-inf থেকে +6 dB) - FOH সাউন্ড না ছুঁয়েই নিজের মনিটর মিক্স ঠিক করুন।"
+        },
+        {
+          "tag": "02 · জিরো ড্রপআউট",
+          "h3": "ব্যাকগ্রাউন্ডে অ্যাটমিক প্রিলোড।",
+          "p": "setlist পরের গান আগে থেকেই প্রিলোড করে রাখে আর 1 ms-এর কমে সুইচ করে। কোনো প্লাগইন ফেল করলেও চলমান গান বাজতেই থাকে।"
+        },
+        {
+          "tag": "03 · সাথে সাথেই বাজান",
+          "h3": "পাঁচটি শক্তিশালী বিল্ট-ইন ইন্সট্রুমেন্ট।",
+          "p": "একটিই Fanfare Sounds ব্রাউজার থেকে Quadra, Doo-B B3, HotelBar EP, Hairspray ও Poloshirt FM খুঁজুন ও শুনুন।"
+        },
+        {
+          "tag": "04 · হার্ডওয়্যার স্বাধীনতা",
+          "h3": "স্টেজ সেটআপ ও 78টি CC টেমপ্লেট।",
+          "p": "কাঁচা OS USB পোর্টের বদলে লজিক্যাল রোলে (@Main Keys, @Upper Keys) সর্বোচ্চ 31টি MIDI ডিভাইস ও অডিও রাউটিং সেভ করে রাখুন।"
+        },
+        {
+          "tag": "05 · স্টেজে নিশ্চিন্ত",
+          "h3": "লাইভ USB হটপ্লাগ রিকভারি।",
+          "p": "কেবল খুলে গেছে? আবার লাগিয়ে দিন। PANIC এক ব্লকেই আটকে থাকা নোট থামায়, আর রিগ ডক্টর নষ্ট গান সারিয়ে তোলে।"
+        },
+        {
+          "tag": "06 · মুক্ত ও ওপেন",
+          "h3": "সাবস্ক্রিপশন নেই, অ্যাকাউন্ট নেই।",
+          "p": "পড়া যায় এমন JSON গান ফাইল, অটো ব্যাকআপ ও ভার্সন হিস্ট্রি সহ GPL v3 লাইসেন্সে।"
+        }
+      ]
+    },
+    "instSection": {
+      "eyebrow": "বিল্ট-ইন ইন্সট্রুমেন্ট",
+      "h2": "একটিও VST লোড করার আগেই পাঁচটি স্টেজ ইন্সট্রুমেন্ট।",
+      "lead": "সব ইন্সট্রুমেন্টই Fanfare-এর ভেতরে নেটিভলি চলে, MIDI CC Learn ও গান/স্ন্যাপশটে সাথে সাথেই রিকল সহ।",
+      "items": [
+        {
+          "btnTitle": "Quadra Workstation",
+          "btnSub": "4-পার্ট SF2/SFZ র্যাক · 36টি প্রিসেট",
+          "title": "Quadra 4-Part Workstation",
+          "desc": "একসাথে সর্বোচ্চ 4টি SF2/SFZ পার্ট লেয়ার, স্প্লিট ও টিউন করুন - ক্লিক-ফ্রি ক্রসফেড, নতুন Edit ভিউ এবং ড্র্যাগযোগ্য 3-ব্যান্ড RTA POST EQ সহ।"
+        },
+        {
+          "btnTitle": "Doo-B Organ",
+          "btnSub": "91-টোনহুইল অর্গান ও ডুয়াল Leslie",
+          "title": "Doo-B 91-Tonewheel Organ + Dual Leslie 122",
+          "desc": "খাঁটি টোনহুইল জেনারেটর - কী-ক্লিক, পারকাশন, AO-28 টিউব প্রিঅ্যাম্প এবং ডুয়াল Leslie 122/147/760 রোটারি ক্যাবিনেট।"
+        },
+        {
+          "btnTitle": "HotelBar EP",
+          "btnSub": "Room 73 Rhodes ও Room 200A Wurli",
+          "title": "HotelBar Electric Piano (Room 73 ও 200A)",
+          "desc": "ফিজিক্যাল-মডেলিং Rhodes ও Wurlitzer - ড্রাইভ, ট্রেমোলো, ফেজার, কোরাস, Leslie এবং 12টি স্টেজ প্রিসেট সহ।"
+        },
+        {
+          "btnTitle": "Hairspray Synth",
+          "btnSub": "16-ভয়েস অ্যানালগ + ওয়েভটেবল",
+          "title": "Hairspray 16-Voice Analog ও Wavetable Polysynth",
+          "desc": "Quadra-স্টাইলে কমপ্যাক্ট রিডিজাইন - অসিলেটর প্যান, 20টি ওয়েভটেবল ব্যাংক, পালসিং LFO, Perform/Edit মোড এবং ড্র্যাগযোগ্য 3-ব্যান্ড RTA POST EQ।"
+        },
+        {
+          "btnTitle": "Poloshirt FM",
+          "btnSub": "32-ভয়েস 6-Op / 4-Op FM",
+          "title": "Poloshirt FM Synthesizer",
+          "desc": "পাঁচটি Yamaha FM টপোলজি (DX7, DX21/100, TX81Z, Dual) - PLAY/EDIT ভিউ এবং 558+ ক্যাটাগরি করা patch সহ।"
+        }
+      ]
+    },
+    "listen": {
+      "eyebrow": "অডিও ডেমো",
+      "h2": "বারোটি ডেমো। শূন্য এক্সটার্নাল VST।",
+      "lead": "প্রতিটি ক্লিপ সরাসরি Fanfare-এর বিল্ট-ইন 24-বিট FOH WAV রেকর্ডার দিয়ে শুধু পাঁচটি অনবোর্ড ইন্সট্রুমেন্ট ব্যবহার করে রেকর্ড করা।",
+      "zeroVst": "শূন্য এক্সটার্নাল VST",
+      "moreLink": "সব 12টি স্টুডিও ডেমো শুনুন →",
+      "descs": [
+        "Quadra · Chateau Grand থেকে ভয়েস করা উষ্ণ কনসার্ট গ্র্যান্ড, হালকা স্টুডিও প্লেট রিভার্ভ সহ।",
+        "Quadra · পাঞ্চি স্ট্যাবের জন্য 4-পার্ট No Budget Orchestra ব্রাস ও স্যাক্স সেকশন।",
+        "Quadra · বিল্ট-ইন টিউব অ্যাম্প ও স্টেরিও ডিলের ভেতর দিয়ে স্যাম্পল করা jRhodes3d।",
+        "Quadra · বাঁ হাতে NBO টিউবা স্প্লিট, সাথে GeneralUser GS মুসেট অ্যাকর্ডিয়ন।",
+        "Quadra · স্টেরিও হলে প্রশস্ত ডিটিউনড সিন্থ স্ট্রিংস ও ব্রাস সোয়েল।",
+        "Doo-B Organ · AO-28 টিউব গ্রিট, ড্রবার বাইট এবং ডুয়াল Leslie 122 স্পিন-আপ।",
+        "HotelBar EP · হালকা টাচে ঘণ্টার মতো উষ্ণ টাইন থেকে জোর বাজানোয় অর্গানিক টিউব বার্ক।",
+        "HotelBar EP · ধারালো রিড বাইট সাথে ফাস্ট Leslie 122 রোটারি ঘূর্ণন।",
+        "Poloshirt FM · ক্লাসিক 6-op FM টাইন বেল ঝিলিক, বিল্ট-ইন BBD কোরাস সহ।",
+        "Hairspray · স্টেরিও ইউনিসন স্ট্যাক সহ পাঞ্চি পলিফোনিক অ্যানালগ ব্রাস।",
+        "Hairspray · ডুয়াল DCO ও Cytomic SVF ফিল্টারের ওপর টেম্পো-লকড আর্পেজিয়েটর।",
+        "Hairspray · BBD কোরাস ও LushReverb-এ উষ্ণ স্লো-অ্যাটাক PWM প্যাড।"
+      ]
+    },
+    "stage": {
+      "eyebrow1": "v2.0.2-এ নতুন · Fanfare Sounds ও প্র্যাকটিস",
+      "h2_1": "পাঁচটি বিল্ট-ইন ইন্সট্রুমেন্টের জন্য একটিই কিউরেটেড দরজা।",
+      "eyebrow2": "স্টেজ সেটআপ",
+      "h2_2": "কোনো গান এডিট না করেই কিবোর্ড বা ইন্টারফেস বদলান।",
+      "eyebrow3": "MIDI ইফেক্টস",
+      "h2_3": "স্কেল হারমনি, কর্ড ট্রিগার এবং Ripchord .rpc ইমপোর্ট।",
+      "bullets1": [
+        "<strong>Fanfare Sounds ব্রাউজার:</strong> একটিই ক্যাটাগরি ব্রাউজার থেকে সব 5টি বিল্ট-ইন ইঞ্জিনের পিয়ানো, EP, B3 অর্গান, ব্রাস, প্যাড, লিড ও নিজের প্রিসেট শুনুন - খালি-স্লট সুরক্ষা থাকায় VST স্ট্রিপ কখনো ভুল করে মুছে যাবে না।",
+        "<strong>ক্লিক-ফ্রি Quadra ক্রসফেড:</strong> ধরে রাখা কর্ড বাজতে থাকতেই ব্যাকগ্রাউন্ডে নতুন SF2/SFZ ব্যাংক প্রিলোড হয় এবং 160 ms-এ মসৃণভাবে ক্রসফেড করে।",
+        "<strong>Poloshirt FM PLAY ও EDIT রিডিজাইন:</strong> 8টি লাইভ ম্যাক্রো, ড্র্যাগযোগ্য লেভেল বার সহ ভিজুয়াল অপারেটর স্ট্রিপ, ড্র্যাগযোগ্য এনভেলপ এবং ক্লিকযোগ্য অ্যালগরিদম ডায়াগ্রাম।",
+        "<strong>Gig Notepad ও ট্যাবলেট PDF মিরর:</strong> গান-প্রতি PDF চার্ট, ডার্ক-স্টেজ নাইট মোড, MIDI পেডালে পাতা ওল্টানো, A-B প্র্যাকটিস লুপ, 75%/85%/100% কী-লক স্লো-ডাউন এবং Wi-Fi-এ iPad বা ট্যাবলেটে অটো PDF মিররিং।"
+      ],
+      "bullets2": [
+        "<strong>একসাথে সর্বোচ্চ 31টি MIDI ডিভাইস:</strong> কাঁচা OS USB পোর্টের বদলে <code>@Main Keys</code>, <code>@Upper Keys</code> বা <code>@Control Surface</code>-এর মতো লজিক্যাল রোলে স্ট্রিপ বাঁধুন।",
+        "<strong>ওয়ান-ট্যাপ Learn ও লাইভ মনিটর:</strong> সাউন্ডচেকে ভাড়া করা ব্যাকলাইন কিবোর্ডে একটা কী চাপলেই আপনার সব স্প্লিট, লেয়ার ও গান সাথে সাথেই মানিয়ে নেয়।",
+        "<strong>প্রতি ডিভাইস কন্ডিশনিং:</strong> গ্লোবাল transpose (নোট আটকে যাওয়া ছাড়া), MIDI চ্যানেল রিম্যাপ, ভেলোসিটি কার্ভ বা উল্টো সাস্টেন পেডাল এক জায়গাতেই ঠিক করুন।",
+        "<strong>অডিও ইন্টারফেস স্ন্যাপশট:</strong> প্রতি সেটআপে ASIO/CoreAudio ড্রাইভার ও FOH/IEM আউটপুট পেয়ার সেভ রাখুন - স্টুডিও আর লাইভ র্যাকের মাঝে দ্রুত বদলের জন্য।"
+      ],
+      "bullets3": [
+        "<strong>4-অক্টেভ ভিজুয়াল কর্ড ম্যাপার:</strong> সরাসরি কিবোর্ড বাজিয়ে কর্ড রেকর্ড করুন, এক ক্লিকে ট্রায়াড/সেভেন্থ ভরুন বা Ripchord <code>.rpc</code> প্রিসেট ইমপোর্ট করুন।",
+        "<strong>স্কেল হারমনি ও স্টেজ প্রিসেট:</strong> যেকোনো স্কেলে অটো ডায়াটোনিক থার্ড, ফিফথ, সিক্সথ ও অক্টেভ - নোট-আটকানো ছাড়াই ভয়েস ট্র্যাকিং।",
+        "<strong>প্রতি স্ট্রিপে MIDI টুলকিট:</strong> টেম্পো-লকড আর্পেজিয়েটর, অক্টেভার, transpose (-48 থেকে +48 সেমিটোন), ইন্টারঅ্যাক্টিভ 2D ভেলোসিটি কার্ভ এবং সাস্টেন/মড/পিচ ফিল্টার।"
+      ],
+      "eyebrowDyn": "প্রতিটি স্ট্রিপে বিল্ট-ইন · Channel Strip DYN",
+      "h2Dyn": "প্রতিটি চ্যানেলেই জিরো-ল্যাটেন্সি মাস্টারিং ও FX র্যাক।",
+      "bulletsDyn": [
+        "<strong>লাইভ <code>RTA POST</code> FFT সহ 10-ব্যান্ড EQ:</strong> সূক্ষ্ম <code>Independent</code> কাট বা মিউজিক্যাল <code>Curve Link</code> শেপিং - স্লাইডারের ঠিক পেছনেই রিয়েল-টাইম স্পেকট্রাম।",
+        "<strong>স্টুডিও ডাইনামিকস ও গেট:</strong> লক-ফ্রি নয়েজ গেট ও 5টি প্রিসেট সহ কমপ্রেসার, লাইভ গেইন-রিডাকশন মিটার সহ যাতে স্টেজ মিক্স পরিষ্কার থাকে।",
+        "<strong>ডিলে, LushReverb, কোরাস ও মুসেট:</strong> Tap Tempo সহ স্টেরিও/পিং-পং/মনো/টেপ ডিলে, LushReverb ট্যাংক, স্টেরিও কোরাস এবং মুসেট ডিটিউনার।",
+        "<strong>6টি বিল্ট-ইন IR স্পেস + কাস্টম WAV ক্যাব ও 4 Aux সেন্ড:</strong> বিল্ট-ইন রুম, প্লেট ও 2x12 টিউব ক্যাব, সাথে <code>.wav</code> IR লোডার ও প্রতি স্ট্রিপে IEM ট্রিম।"
+      ],
+      "eyebrowI18n": "বিশ্বজুড়ে সব স্টেজের জন্য · 23টি ভাষা",
+      "h2I18n": "Fanfare বোঝে সংগীতের ভাষা - আর তার সাথে 23টি ভাষা।",
+      "bulletsI18n": [
+        "<strong>রিস্টার্ট ছাড়াই লাইভ UI সুইচ:</strong> অডিও না থামিয়েই উপরের বার থেকে ইংরেজি ও বাংলা সহ 23টি বিল্ট-ইন ভাষার মধ্যে সাথে সাথেই বদলান।",
+        "<strong>লোকালাইজড Stage Survival ম্যানুয়াল:</strong> প্রতিটি অনূদিত HTML ম্যানুয়ালে অ্যাপের হুবহু পরিভাষা ও সেই ভাষায় তোলা অটোমেটেড স্ক্রিনশট থাকে।",
+        "<strong>বহুভাষিক Stage Genie ও ওয়েবসাইট:</strong> নিজের ভাষায় সমস্যার সমাধান জিজ্ঞেস করুন আর সরাসরি ম্যানুয়ালের সঠিক অধ্যায়ে চলে যান।"
+      ]
+    },
+    "plugins": {
+      "eyebrow": "আপনার নিজের প্লাগইন",
+      "h2": "আপনার কেনা প্লাগইনগুলোই চালান - নিরাপদে।",
+      "lead": "আউট-অফ-প্রসেস স্ক্যানিং ও ক্র্যাশ কোয়ারেন্টাইন আপনার শো-কে নষ্ট প্লাগইন থেকে রক্ষা করে।",
+      "bullets": [
+        "<strong>প্রতি স্ট্রিপে 4টি স্ট্যাকড লেয়ার</strong> - প্রতিটির আলাদা নোট রেঞ্জ, লেভেল ট্রিম ও বাইপাস সহ।",
+        "<strong>78টি বিল্ট-ইন কন্ট্রোলার CC টেমপ্লেট</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 ও SMC-Mixer সহ আরও অনেক)।",
+        "<strong>Windows থেকে macOS অটো রিম্যাপিং</strong> - কম্পিউটার বদলালেও VST3 প্লাগইনগুলো নিজেই খুঁজে বসিয়ে নেয়।"
+      ]
+    },
+    "gallery": {
+      "eyebrow": "গ্যালারি",
+      "h2": "প্রতিটি স্ক্রিন বানানো হয়েছে অন্ধকার স্টেজের কথা ভেবে।",
+      "lead": "মিক্সার, স্ট্রিপ DSP, সিন্থ, সাউন্ড লাইব্রেরি, ট্যাবলেট HUD এবং Break DJ দেখতে যেকোনো ট্যাবে ক্লিক করুন। বড় করে দেখতে ছবিতে ক্লিক করুন।",
+      "clickExpand": "বড় করে দেখতে ক্লিক করুন",
+      "items": [
+        {
+          "tab": "লাইভ কনসোল",
+          "caption": "স্ক্রিবল টেপ, 4 Aux রিটার্ন, FOH/IEM VU মিটার, স্ন্যাপশট রেইল ও FOH রেকর্ডার সহ স্টুডিও মিক্সার কনসোল।"
+        },
+        {
+          "tab": "Fanfare Sounds",
+          "caption": "একই ব্রাউজারে পাঁচটি বিল্ট-ইন ইন্সট্রুমেন্টের সব কিউরেটেড patch।"
+        },
+        {
+          "tab": "Quadra Perform",
+          "caption": "ক্রসফেড, আলোকিত VU মিটার ও 36টি প্রিসেট সহ 4-পার্ট র্যাক ভিউ।"
+        },
+        {
+          "tab": "Quadra Edit",
+          "caption": "4-পার্ট মিক্সার, ডুয়াল এনভেলপ ও 3-ব্যান্ড RTA POST EQ সহ কমপ্যাক্ট Edit ভিউ।"
+        },
+        {
+          "tab": "Hairspray Synth",
+          "caption": "অসিলেটর প্যান, পালসিং LFO, Perform/Edit টগল ও RTA POST 3-ব্যান্ড EQ সহ কমপ্যাক্ট ডিজাইন।"
+        },
+        {
+          "tab": "সাউন্ড লাইব্রেরি",
+          "caption": "ফ্রি, কমার্শিয়াল-সেফ সাউন্ড প্যাকের জন্য ওয়ান-ক্লিক ব্যাকগ্রাউন্ড ডাউনলোড।"
+        },
+        {
+          "tab": "স্টেজ সেটআপ",
+          "caption": "লাইভ মনিটর ও অডিও রাউটিং সহ সর্বোচ্চ 31টি MIDI ডিভাইস লজিক্যাল রোলে ম্যাপ করুন।"
+        },
+        {
+          "tab": "চ্যানেল স্ট্রিপ DSP",
+          "caption": "নয়েজ গেট, লাইভ RTA POST স্পেকট্রাম সহ 10-ব্যান্ড EQ, কমপ্রেসার, ডিলে, LushReverb, মুসেট ও IR লোডার।"
+        },
+        {
+          "tab": "MIDI ইফেক্টস",
+          "caption": "transpose, আর্পেজিয়েটর, অক্টেভার, স্কেল হারমনি, কর্ড ট্রিগার এবং 2D ভেলোসিটি কার্ভ।"
+        },
+        {
+          "tab": "CC ম্যানেজার",
+          "caption": "গ্লোবাল কন্ট্রোলার প্রোফাইল, B3 ড্রবার ইনভার্সন এবং Quick Learn।"
+        },
+        {
+          "tab": "ব্রেক DJ প্লেয়ার",
+          "caption": "অটো-লেভেলার, অটো-DJ ও বিট-সিঙ্ক সহ RAM-ভিত্তিক ডুয়াল-ডেক ব্রেক মিউজিক প্লেয়ার।"
+        },
+        {
+          "tab": "পেডালবোর্ড",
+          "caption": "নেটিভ NAM, TONE3000, টিউনার এবং A-D সিন সহ 12-স্লট পেডালবোর্ড।"
+        },
+        {
+          "tab": "প্লাগইন ম্যানেজার",
+          "caption": "ক্র্যাশ কোয়ারেন্টাইন সহ VST3/VST2/CLAP/LV2/AU ফোল্ডার ম্যানেজ করুন।"
+        },
+        {
+          "tab": "ট্যাবলেট স্টেজ HUD",
+          "caption": "অটো PDF চার্ট মিররিং সহ Wi-Fi টাচস্ক্রিন স্টেজ রিমোট।"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "ডাউনলোড",
+      "h2Html": "কিবোর্ড লাগান আর <span style=\"color:var(--accent);\">আজ রাতেই বাজান।</span>",
+      "lead": "GPL v3 লাইসেন্সে চিরদিন ফ্রি। কোনো অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই, ডঙ্গল নেই।",
+      "btnGithub": "v2.0.2 ডাউনলোড (GitHub)",
+      "btnMsi": "Windows ইনস্টলার (.msi)",
+      "btnStore": "Microsoft Store (সাইনড)",
+      "btnManual": "Stage Survival ম্যানুয়াল",
+      "meta": "ফ্রি · অ্যাকাউন্ট লাগে না · ভার্সন 2.0.2",
+      "communityEyebrow": "কমিউনিটি ও ফিডব্যাক",
+      "communityH3": "লাইভ মিউজিশিয়ানদের সাথে মিলে তৈরি।",
+      "communityP": "কোনো বাগ পেয়েছেন বা স্টেজের জন্য নতুন আইডিয়া আছে? Fanfare-এর Help → ফিডব্যাক পাঠান ব্যবহার করুন অথবা GitHub Discussions-এ লিখুন।",
+      "colPlatform": "প্ল্যাটফর্ম",
+      "colFormats": "ফরম্যাট ও অডিও",
+      "colPackages": "প্যাকেজ",
+      "installNote": "<strong>ইনস্টল নোট:</strong> <strong>macOS Universal</strong> Apple Developer ID দিয়ে সাইনড ও নোটারাইজড (কোনো Gatekeeper সতর্কতা ছাড়াই আনজিপ করে চালু করুন; CoreAudio ইনপুটের জন্য মাইক্রোফোন অনুমতি দিন)। <strong>Windows</strong>-এ Microsoft Store বিল্ড SmartScreen ছাড়াই চলে, আর GitHub Releases-এ নতুন আপডেট সবার আগে আসে (<em>More info &rarr; Run anyway</em>)।"
+    },
+    "footer": {
+      "tagline": "পেশাদার মিউজিশিয়ানদের জন্য ফ্রি, ওপেন-সোর্স লাইভ হোস্ট। সবসময় ফ্রি, আর প্রতিটি পয়সার যোগ্য।",
+      "colProduct": "প্রোডাক্ট",
+      "colLearn": "শিখুন",
+      "colCommunity": "কমিউনিটি",
+      "noCloud": "ক্লাউড নেই · অ্যাকাউন্ট নেই · টেলিমেট্রি নেই"
+    },
+    "frames": {
+      "console": "FANFARE v2.0.2 · লাইভ কনসোল · FOH / IEM বাস · 4 AUX রিটার্ন",
+      "sounds": "FANFARE SOUNDS · ইউনিফাইড 5-ইঞ্জিন ব্রাউজার",
+      "stageSetups": "STAGE SETUPS · হার্ডওয়্যার অ্যালিয়াস ও অডিও রাউটিং",
+      "midiFx": "MIDI ইফেক্টস · স্কেল হারমনি ও কর্ড ট্রিগার",
+      "plugins": "স্টেজে পরীক্ষিত (থার্ড-পার্টি, বান্ডল নয়)",
+      "verified": "পরীক্ষিত",
+      "dyn": "CHANNEL STRIP DYN · 10-ব্যান্ড RTA POST EQ · 4 AUX সেন্ড",
+      "i18n": "24টি ভাষা (ইংরেজি + 23টি) · সাইট প্রিভিউ করতে ক্লিক করুন"
     }
   }
 }

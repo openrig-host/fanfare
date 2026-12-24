@@ -1,5 +1,5 @@
 {
-  "meta_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": "Fanfare: Сценическое руководство по выживанию (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "meta_description": "Руководство пользователя и гайд по выживанию на сцене для Fanfare (Windows и macOS). Встроенная рабочая станция Quadra 4-Part, звуковая библиотека из 2 паков, безопасная для коммерческого использования (35 пресетов в комплекте), Stage Setups с алиасами железа и маршрутизацией ASIO, Scale Harmony и Chord Trigger (импорт .rpc), орган Fanfare B3 с 91 тональным колесом и двойным Leslie, электропиано HotelBar, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 возврата Aux и горячее подключение USB, которое переживёт даже басиста.",
   "og_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "Руководство пользователя Fanfare и гайд по выживанию на сцене для Windows: 27 глав об органе Fanfare B3, аналого-волновом синте BLEEP-216, CoplanDX FM, Rig Doctor и оптимизации движка.",
@@ -75,12 +75,12 @@
     {
       "id": "bleep-synth",
       "class": "",
-      "label": "12b. Hairspray: аналог + волновой синтез"
+      "label": "12b. Hairspray: аналог + таблично-волновой синтез"
     },
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM и сетап 1984 года"
+      "label": "12c. Poloshirt FM и сетап 1984 года"
     },
     {
       "id": "b3-organ",
@@ -185,7 +185,7 @@
       {
         "href": "cc-assignments",
         "title": "MIDI и CC",
-        "desc_html": "78 шаблонов CC, движки B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп и октавер."
+        "desc_html": "78 шаблонов CC, дравбары B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп и октавер."
       },
       {
         "href": "quadra",
@@ -199,8 +199,8 @@
       },
       {
         "href": "stage-setups",
-        "title": "Stage Setups и пульт",
-        "desc_html": "Логические роли MIDI (31 устройство), запись ASIO, Tablet Stage HUD и инспектор ресурсов."
+        "title": "Stage Setups и удалённое управление",
+        "desc_html": "Логические роли MIDI (31 устройство), снимок маршрутизации ASIO, Tablet Stage HUD и инспектор ресурсов."
       },
       {
         "href": "settings",
@@ -226,7 +226,7 @@
     "[[IMG_8]]": "Панель Pass All CC в окне VST с обучением CC в HALion 7",
     "[[IMG_9]]": "Панель MIDI-эффектов",
     "[[IMG_10]]": "Сэмплер на 8 пэдов и редактор склеек волны",
-    "[[IMG_11]]": "16-голосый полифонический аналого-волновой синтезатор Hairspray (BLEEP-216) с 96 пресетами",
+    "[[IMG_11]]": "16-голосый полифонический аналого-таблично-волновой синтезатор Hairspray (BLEEP-216) с 96 пресетами",
     "[[IMG_12]]": "16-голосый FM-синтезатор Poloshirt FM (CoplanDX) с 5 аппаратными режимами, 558 винтажными пресетами и маршрутизацией алгоритмов",
     "[[IMG_13]]": "Электропиано HotelBar - Room 73 Rhodes и Room 200A Wurlitzer",
     "[[IMG_14]]": "Двухдечный DJ-плеер брейк-музыки",

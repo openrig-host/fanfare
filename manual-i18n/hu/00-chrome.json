@@ -15,12 +15,12 @@
     {
       "id": "quick-start",
       "class": "",
-      "label": "2. Gyors kezdés: zaj tíz perc alatt"
+      "label": "2. Gyors kezdés: hang tíz perc alatt"
     },
     {
       "id": "no-sound",
       "class": "",
-      "label": "3. Nincs hang? Vészhelyzeti ellenőrlista"
+      "label": "3. Nincs hang? Vészhelyzeti ellenőrzőlista"
     },
     {
       "id": "main-mixer",
@@ -185,7 +185,7 @@
       {
         "href": "cc-assignments",
         "title": "MIDI & CC",
-        "desc_html": "78 CC sablon, B3 húzóregiszterek, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp és oktáver."
+        "desc_html": "78 CC sablon, B3 drawbarok, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp és oktáver."
       },
       {
         "href": "quadra",
@@ -199,7 +199,7 @@
       },
       {
         "href": "stage-setups",
-        "title": "Stage Setups & Távoli",
+        "title": "Stage Setups és távvezérlés",
         "desc_html": "Logikai MIDI szerepek (31 eszköz), ASIO routing, Tablet Stage HUD és Resource Inspector."
       },
       {

@@ -98,26 +98,30 @@ Edit under `docs/`. GitHub Pages serves this folder.
 
 `tools/build_installers.ps1` automatically builds `installer\output\Fanfare-v<X.Y>-win64-full.zip` in step 3 (containing `Fanfare.exe` plus the bundled presets, sysex banks, and demo strips). No manual zip step is needed. GitHub automatically generates source tarballs/zips from the git tag.
 
-## 7. Release notes
+## 7. Release notes vs. Changelog
 
-Hand-written Markdown, used as the GitHub Release body. **[CONFIRM: no template exists in the repo.]** Suggested structure:
+Keep **[CHANGELOG.md](CHANGELOG.md)** (the detailed technical ledger) separate from **[RELEASE_NOTES.md](RELEASE_NOTES.md)** (the musician-facing GitHub Release body):
+
+- Update `CHANGELOG.md` with engineering/subsystem bullets as usual.
+- Add a new top section in `RELEASE_NOTES.md` (and paste that section as the GitHub Release body). Start every Recommended Release (`vX.Y.Z`) with the mandatory **Gig Risk Header** from [release-policy.md](Source/docs/specs/current/platform/release-policy.md), and write bullets as **active solutions and fixes** (*"Fanfare no longer..."* / *"Switching songs now..."*) rather than dry internal diff summaries:
 
 ```markdown
-# Fanfare v1.88
+# Fanfare v2.1.0
 
-One-paragraph summary.
+Promoted from Nightly <short-sha>
+Touches audio engine: Yes (<concrete subsystems>) | No (<concrete subsystems>)
+Safe to update mid-tour: Yes | No
 
-## New
-- ...
-## Improved
-- ...
-## Fixed
-- ...
+One-paragraph stage summary.
+
+## What's Fixed & Improved on Stage
+- **<Problem solved or capability unlocked>:** ...
 
 ## Downloads
-- Windows installer: Fanfare-1.88.0-x64.msi
-- Windows portable: Fanfare.exe
-- macOS (Universal, Apple Silicon + Intel): Fanfare-v1.88-macOS-Universal.zip
+- Windows installer: Fanfare-2.1.0-x64.msi
+- Windows portable: Fanfare.exe / Fanfare-v2.1-win64-full.zip
+- macOS (Universal, Apple Silicon + Intel, signed & notarized): Fanfare-v2.1-macOS-Universal.zip
+```
 - Source: Fanfare-v1.88-win64-full.zip
 - Microsoft Store: https://apps.microsoft.com/detail/9mw95413hg69
 

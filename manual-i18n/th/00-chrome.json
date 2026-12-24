@@ -1,5 +1,5 @@
 {
-  "meta_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": "Fanfare: คู่มือเอาตัวรอดบนเวที (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "meta_description": "คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows และ macOS: Quadra 4-Part Workstation ในตัวพร้อม Sound Library ปลอดภัยเชิงพาณิชย์ 2 แพ็ก (พรีเซ็ตในเครื่อง 35 รายการ), Stage Setups จับคู่ชื่อฮาร์ดแวร์และเราต์ ASIO, Scale Harmony และ Chord Trigger (นำเข้า .rpc), ออร์แกน Fanfare B3 91-Tonewheel + Leslie คู่, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, รีเทิร์น Aux 4 ช่อง และ USB ฮอตพลักที่มือเบสดึงกี่ครั้งก็รอด",
   "og_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "คู่มือผู้ใช้และคู่มือเอาชีวิตรอดบนเวทีของ Fanfare สำหรับ Windows: 27 บท ครอบคลุมออร์แกน Fanfare B3, ซินธ์ BLEEP-216 อนาล็อก/เวฟเทเบิล, CoplanDX FM, Rig Doctor และการปรับเอนจิน",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM และริกปี 1984"
+      "label": "12c. Poloshirt FM และริกปี 1984"
     },
     {
       "id": "b3-organ",

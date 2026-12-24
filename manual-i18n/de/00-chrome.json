@@ -1,5 +1,5 @@
 {
-  "meta_title": " Fanfare: Bühnen-Überlebenshandbuch (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": "Fanfare: Bühnen-Überlebenshandbuch (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "meta_description": " Fanfare Benutzerhandbuch & Bühnen-Überlebensratgeber für Windows & macOS. Integrierte Quadra 4-Part-Workstation mit kommerziell nutzbarer Sound-Library im 2er-Pack (35 mitgelieferte Presets), Bühnen-Setups mit Hardware-Aliasing & ASIO-Routing, Skalenharmonie & Akkord-Trigger (.rpc-Import), Fanfare B3 91-Tonrad-Orgel + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux-Returns und bassistensicheres USB-Hotplugging.",
   "og_title": " Fanfare: Bühnen-Überlebenshandbuch (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "Das Fanfare-Benutzerhandbuch und der Bühnen-Überlebensratgeber für Windows: 27 Kapitel zu Fanfare B3 Orgel, BLEEP-216 Analog-/Wavetable-Synth, CoplanDX FM, Rig Doctor und Engine-Tuning.",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & 1984-Rig"
+      "label": "12c. Poloshirt FM & 1984-Rig"
     },
     {
       "id": "b3-organ",
@@ -164,7 +164,7 @@
     }
   ],
   "hero": {
-    "title": "Stage Survival Manual",
+    "title": "Bühnen-Überlebenshandbuch",
     "intro_html": "Alles, was Fanfare kann – vom Einstöpseln bis zur letzten Zugabe. Verfügbar in 22 UI-Sprachen mit lokalisierten Handbüchern und <a href=\"help.html\">Stage Genie</a>. Wenn gerade nichts klingt, spring direkt zur <a href=\"#no-sound\">Kein-Ton-Notfallcheckliste</a>.",
     "cards": [
       {

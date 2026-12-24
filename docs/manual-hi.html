@@ -13,6 +13,7 @@
 		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
 		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
 		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
 		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
 		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
 		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -215,7 +216,11 @@
 			#lang-switcher {
 				flex: 1 1 auto !important;
 				width: auto !important;
+				max-width: 100% !important;
 				min-width: 0 !important;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
 				height: 100% !important;
 				margin: 0 !important;
 				padding: 0 1.35em 0 0.25em !important;
@@ -587,6 +592,134 @@
 				.console-pin { width: 18px; height: 18px; font-size: 9.5px; line-height: 15px; }
 			}
 
+			/* ---- mobile drawer, language selector & overflow fixes ---- */
+			#header, #header *, #wrapper, #main {
+				box-sizing: border-box;
+			}
+			#header > header .sidebar-controls,
+			#header > header .lang-row,
+			#nav-filter {
+				width: 100%;
+				max-width: 100%;
+				min-width: 0;
+			}
+			@media screen and (max-width: 1024px) {
+				html, body {
+					overflow-x: hidden;
+					width: 100%;
+				}
+				#titleBar {
+					background: var(--panel) !important;
+					border-bottom: 1px solid var(--border);
+					color: var(--text) !important;
+					min-width: 0 !important;
+					transform: none !important;
+				}
+				#titleBar .title {
+					color: var(--text) !important;
+					padding: 0 64px 0 1em !important;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+				}
+				#titleBar .toggle {
+					width: 56px !important;
+					height: 44px !important;
+				}
+				#titleBar .toggle:before {
+					background: var(--raised) !important;
+					color: var(--accent) !important;
+					border-left: 1px solid var(--border);
+					width: 56px !important;
+					height: 44px !important;
+					line-height: 44px !important;
+				}
+				#header {
+					position: fixed !important;
+					top: 0 !important;
+					right: 0 !important;
+					bottom: 0 !important;
+					left: auto !important;
+					width: min(86vw, 21rem) !important;
+					max-width: 100vw !important;
+					height: 100dvh !important;
+					height: 100vh;
+					overflow-y: auto !important;
+					overflow-x: hidden !important;
+					-webkit-overflow-scrolling: touch;
+					display: flex !important;
+					flex-direction: column !important;
+					transform: translateX(100%) !important;
+					transition: transform 0.25s ease !important;
+					border-left: 1px solid var(--border-strong);
+					border-right: 0 !important;
+					box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+					padding-bottom: env(safe-area-inset-bottom, 16px);
+					z-index: 10002 !important;
+				}
+				body.header-visible #header {
+					transform: translateX(0) !important;
+				}
+				body.header-visible #wrapper,
+				body.header-visible #titleBar {
+					transform: none !important;
+				}
+				#header > header {
+					padding: 0.95em 1em 0.75em 1em !important;
+					flex-shrink: 0;
+				}
+				#header > nav {
+					flex: 1 0 auto;
+					padding: 0 0 0.75em 0 !important;
+				}
+				#header > nav ul li a {
+					padding: 0.55em 1em !important;
+					font-size: 0.9em !important;
+					word-break: break-word;
+				}
+				#header > footer {
+					position: relative !important;
+					flex-shrink: 0;
+					margin-top: auto !important;
+					padding: 0.75em 1em 1em 1em !important;
+					border-top: 1px solid var(--border);
+				}
+				.lang-row {
+					height: 2.45em;
+				}
+				.lang-row select {
+					font-size: 15px !important;
+				}
+				#nav-filter {
+					height: 2.4em !important;
+					font-size: 15px !important;
+				}
+				#main {
+					border-left: 0 !important;
+				}
+			}
+			@media screen and (max-width: 736px) {
+				#wrapper {
+					padding-top: 44px !important;
+				}
+				#main > section > .container,
+				.manual-hero.container {
+					padding-left: 1rem !important;
+					padding-right: 1rem !important;
+					width: 100% !important;
+					max-width: 100% !important;
+				}
+				table {
+					display: block;
+					overflow-x: auto;
+					-webkit-overflow-scrolling: touch;
+					max-width: 100%;
+				}
+				.manual-cards {
+					grid-template-columns: 1fr;
+				}
+			}
+
 			/* lightbox unchanged */
 			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
 			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
@@ -606,7 +739,7 @@
 					</div>
 					<div class="sidebar-controls">
 						<input type="text" id="nav-filter" placeholder="विषय फ़िल्टर करें (जैसे Quadra, SF2, NAM, पेडलबोर्ड, HotelBar)..." />
-						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html" selected>हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-bn.html">বাংলা</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html" selected>हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html">Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
 					</div>
 				</header>
 				<nav id="nav">
@@ -677,7 +810,7 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
+								<div class="image main" data-position="center">
 									<div class="image fit">
 										<div class="console-map-wrap" id="consoleMap">
 											<img src="screenshots/hi/fanfare_v1_82_console.jpg" alt="Fanfare स्टूडियो लाइव कंसोल" />

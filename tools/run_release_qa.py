@@ -39,11 +39,11 @@ CMAKE_BIN = Path(
 BASELINE_FILE = REPO_ROOT / "tools" / "qa-baseline.json"
 
 TIER1_TESTS = ["selftest_unit", "selftest_offline_render", "selftest_render", "audio_path_scan"]
-HUD_LANGS = ["de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms",
+HUD_LANGS = ["bn", "de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms",
              "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]
 ALL_LANGS = ["en"] + HUD_LANGS
-EXPECTED_MANUAL_CHUNKS = 704          # 22 languages x 32 chunks
-EXPECTED_SCREENSHOTS = 552            # 23 languages x 24 shots
+EXPECTED_MANUAL_CHUNKS = 736          # 23 languages x 32 chunks
+EXPECTED_SCREENSHOTS = 576            # 24 languages x 24 shots
 EXPECTED_SHOTS_PER_LANG = 24
 EXPECTED_HUD_KEYS = 145
 EM_DASH = "\u2014"
@@ -276,15 +276,15 @@ def tier3(res: Results) -> None:
             problems.append("no .lang-row")
         if text.count("#lang-switcher {") != 1:
             problems.append(f"#lang-switcher base rule count={text.count('#lang-switcher {')}")
-        if text.count("<option") != 23:
+        if text.count("<option") != len(ALL_LANGS):
             problems.append(f"<option> count={text.count('<option')}")
         if problems:
             manuals_ok = False
             manual_details.append(f"{name}: {'; '.join(problems)}")
-    res.add("tier3", "manuals.23_html", manuals_ok,
+    res.add("tier3", "manuals.html", manuals_ok,
             "; ".join(manual_details) if manual_details else
-            "23 manuals, each with .lang-row, 1 #lang-switcher rule, 23 <option>")
-    print(f"  [{'PASS' if manuals_ok else 'FAIL'}] 23 HTML manuals")
+            f"{len(ALL_LANGS)} manuals, each with .lang-row, 1 #lang-switcher rule, {len(ALL_LANGS)} <option>")
+    print(f"  [{'PASS' if manuals_ok else 'FAIL'}] {len(ALL_LANGS)} HTML manuals")
 
     # 3c. docs site i18n
     site_ok = True
@@ -344,7 +344,7 @@ def tier3(res: Results) -> None:
                     f"{page}: COMPLETE_MANUAL_LANGS={sorted(listed)}")
     res.add("tier3", "docs.site_i18n", site_ok,
             "; ".join(site_details) if site_details else
-            "site-i18n.json 22 langs consistent; index/help scripts balanced; "
+            f"site-i18n.json {len(HUD_LANGS)} langs consistent; index/help scripts balanced; "
             "COMPLETE_MANUAL_LANGS complete")
     print(f"  [{'PASS' if site_ok else 'FAIL'}] docs site i18n")
 
@@ -453,9 +453,9 @@ def tier3(res: Results) -> None:
     res.add("tier3", "hud.i18n_parity", hud_ok,
             "; ".join(hud_details[:12]) if hud_details else
             f"{len(master)} hud:* keys consistent across master, C++ table, "
-            f"web UI and 22 catalogs")
+            f"web UI and {len(HUD_LANGS)} catalogs")
     print(f"  [{'PASS' if hud_ok else 'FAIL'}] HUD i18n parity "
-          f"({len(master)} keys x 22 catalogs)")
+          f"({len(master)} keys x {len(HUD_LANGS)} catalogs)")
 
 
 # ---------------------------------------------------------------- main

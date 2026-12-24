@@ -13,6 +13,7 @@
 		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
 		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
 		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+		<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
 		<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
 		<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
 		<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -215,7 +216,11 @@
 			#lang-switcher {
 				flex: 1 1 auto !important;
 				width: auto !important;
+				max-width: 100% !important;
 				min-width: 0 !important;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
 				height: 100% !important;
 				margin: 0 !important;
 				padding: 0 1.35em 0 0.25em !important;
@@ -587,6 +592,134 @@
 				.console-pin { width: 18px; height: 18px; font-size: 9.5px; line-height: 15px; }
 			}
 
+			/* ---- mobile drawer, language selector & overflow fixes ---- */
+			#header, #header *, #wrapper, #main {
+				box-sizing: border-box;
+			}
+			#header > header .sidebar-controls,
+			#header > header .lang-row,
+			#nav-filter {
+				width: 100%;
+				max-width: 100%;
+				min-width: 0;
+			}
+			@media screen and (max-width: 1024px) {
+				html, body {
+					overflow-x: hidden;
+					width: 100%;
+				}
+				#titleBar {
+					background: var(--panel) !important;
+					border-bottom: 1px solid var(--border);
+					color: var(--text) !important;
+					min-width: 0 !important;
+					transform: none !important;
+				}
+				#titleBar .title {
+					color: var(--text) !important;
+					padding: 0 64px 0 1em !important;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+				}
+				#titleBar .toggle {
+					width: 56px !important;
+					height: 44px !important;
+				}
+				#titleBar .toggle:before {
+					background: var(--raised) !important;
+					color: var(--accent) !important;
+					border-left: 1px solid var(--border);
+					width: 56px !important;
+					height: 44px !important;
+					line-height: 44px !important;
+				}
+				#header {
+					position: fixed !important;
+					top: 0 !important;
+					right: 0 !important;
+					bottom: 0 !important;
+					left: auto !important;
+					width: min(86vw, 21rem) !important;
+					max-width: 100vw !important;
+					height: 100dvh !important;
+					height: 100vh;
+					overflow-y: auto !important;
+					overflow-x: hidden !important;
+					-webkit-overflow-scrolling: touch;
+					display: flex !important;
+					flex-direction: column !important;
+					transform: translateX(100%) !important;
+					transition: transform 0.25s ease !important;
+					border-left: 1px solid var(--border-strong);
+					border-right: 0 !important;
+					box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+					padding-bottom: env(safe-area-inset-bottom, 16px);
+					z-index: 10002 !important;
+				}
+				body.header-visible #header {
+					transform: translateX(0) !important;
+				}
+				body.header-visible #wrapper,
+				body.header-visible #titleBar {
+					transform: none !important;
+				}
+				#header > header {
+					padding: 0.95em 1em 0.75em 1em !important;
+					flex-shrink: 0;
+				}
+				#header > nav {
+					flex: 1 0 auto;
+					padding: 0 0 0.75em 0 !important;
+				}
+				#header > nav ul li a {
+					padding: 0.55em 1em !important;
+					font-size: 0.9em !important;
+					word-break: break-word;
+				}
+				#header > footer {
+					position: relative !important;
+					flex-shrink: 0;
+					margin-top: auto !important;
+					padding: 0.75em 1em 1em 1em !important;
+					border-top: 1px solid var(--border);
+				}
+				.lang-row {
+					height: 2.45em;
+				}
+				.lang-row select {
+					font-size: 15px !important;
+				}
+				#nav-filter {
+					height: 2.4em !important;
+					font-size: 15px !important;
+				}
+				#main {
+					border-left: 0 !important;
+				}
+			}
+			@media screen and (max-width: 736px) {
+				#wrapper {
+					padding-top: 44px !important;
+				}
+				#main > section > .container,
+				.manual-hero.container {
+					padding-left: 1rem !important;
+					padding-right: 1rem !important;
+					width: 100% !important;
+					max-width: 100% !important;
+				}
+				table {
+					display: block;
+					overflow-x: auto;
+					-webkit-overflow-scrolling: touch;
+					max-width: 100%;
+				}
+				.manual-cards {
+					grid-template-columns: 1fr;
+				}
+			}
+
 			/* lightbox unchanged */
 			.lightbox { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); cursor: zoom-out; }
 			.lightbox-content { max-width: 94%; max-height: 92vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
@@ -606,7 +739,7 @@
 					</div>
 					<div class="sidebar-controls">
 						<input type="text" id="nav-filter" placeholder="Filtruj tematy (np. Quadra, SF2, NAM, Pedalboard, HotelBar)..." />
-						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html" selected>Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
+						<label class="lang-row" for="lang-switcher"><span class="lang-label"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Language</span></span><select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;"><option value="manual.html">English</option><option value="manual-bn.html">বাংলা</option><option value="manual-de.html">Deutsch</option><option value="manual-el.html">Ελληνικά</option><option value="manual-es.html">Español</option><option value="manual-fr.html">Français</option><option value="manual-hi.html">हिन्दी</option><option value="manual-hu.html">Magyar</option><option value="manual-id.html">Bahasa Indonesia</option><option value="manual-it.html">Italiano</option><option value="manual-ja.html">日本語</option><option value="manual-ko.html">한국어</option><option value="manual-ms.html">Bahasa Melayu</option><option value="manual-nl.html">Nederlands</option><option value="manual-pa.html">ਪੰਜਾਬੀ</option><option value="manual-pl.html" selected>Polski</option><option value="manual-pt.html">Português</option><option value="manual-ru.html">Русский</option><option value="manual-th.html">ไทย</option><option value="manual-tl.html">Filipino</option><option value="manual-tr.html">Türkçe</option><option value="manual-uk.html">Українська</option><option value="manual-vi.html">Tiếng Việt</option><option value="manual-zh.html">简体中文</option></select></label>
 					</div>
 				</header>
 				<nav id="nav">
@@ -625,7 +758,7 @@
 						<li><a href="#midi-effects">11. Transpozycja, arp i akordy/harmonia</a></li>
 						<li><a href="#sampler">12. Sampler na 8 padów</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM i zestaw 1984</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM i zestaw 1984</a></li>
 						<li><a href="#b3-organ">12d. Organy Fanfare B3</a></li>
 						<li><a href="#hotelbar-ep">12e. Pianino elektryczne HotelBar</a></li>
 						<li><a href="#quadra">12f. Stacja robocza Quadra</a></li>
@@ -669,7 +802,7 @@
 								<a class="manual-card" href="#cc-assignments"><h3>MIDI i CC <span class="arrow">&rarr;</span></h3><p>78 szablonów CC, drawbary B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp i oktawer.</p></a>
 								<a class="manual-card" href="#quadra"><h3>Instrumenty i Przerwy <span class="arrow">&rarr;</span></h3><p>Quadra 4-częściowa, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler i break DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>Buduj i Graj <span class="arrow">&rarr;</span></h3><p>Song Builder, Sceny (<code>1&ndash;9</code>), Next-Up, Setlisty, nuty PDF na tablecie i Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups i Pilot <span class="arrow">&rarr;</span></h3><p>Logiczne role MIDI (31 urządzeń), zapis ASIO, Tablet Stage HUD i Inspektor Zasobów.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups i zdalne sterowanie <span class="arrow">&rarr;</span></h3><p>Logiczne role MIDI (31 urządzeń), zapis routingu ASIO, Tablet Stage HUD i Inspektor Zasobów.</p></a>
 								<a class="manual-card" href="#settings"><h3>Języki i Stage Genie <span class="arrow">&rarr;</span></h3><p>22 języki UI na żywo, zlokalizowane podręczniki HTML, motywy i pomoc Stage Genie.</p></a>
 								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor i Silnik <span class="arrow">&rarr;</span></h3><p>Diagnoza i naprawa rigów, strojenie CPU, strażnik termiczny i open source.</p></a>
 							</div>
@@ -677,7 +810,7 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
+								<div class="image main" data-position="center">
 									<div class="image fit">
 										<div class="console-map-wrap" id="consoleMap">
 											<img src="screenshots/pl/fanfare_v1_82_console.jpg" alt="Konsoleta studyjna Fanfare Live" />
@@ -1403,7 +1536,7 @@
 								<div class="container">
 									<h3>19. Tablet Stage HUD i hotspot Wi-Fi SoftAP</h3>
 									<span class="image fit"><img src="tablet_stage_hud.png" alt="Tablet Stage HUD Fanfare działający przez Stage Wi-Fi SoftAP" /><span class="img-caption">Tablet Stage HUD: cały set w jednym widoku przez Stage Wi-Fi.</span></span>
-									<p>Otwórz <strong><code>Narzędzia &rarr; Pilot na tablet...</code></strong> (albo kliknij <strong>ikonę Wi-Fi</strong> na lewej wstędze pionowej), aby uruchomić <strong>kontroler Stage Remote i hotspotu Wi-Fi</strong>. Fanfare osadza szybki serwer HTTP + WebSocket na porcie <code>8080</code>, który zamienia dowolny iPad, tablet z Androidem lub telefon w dotykowego towarzysza scenicznego bez instalacji:</p>
+									<p>Otwórz <strong><code>Narzędzia &rarr; Zdalne sterowanie (tablet)...</code></strong> (albo kliknij <strong>ikonę Wi-Fi</strong> na lewej wstędze pionowej), aby uruchomić <strong>kontroler Stage Remote i hotspotu Wi-Fi</strong>. Fanfare osadza szybki serwer HTTP + WebSocket na porcie <code>8080</code>, który zamienia dowolny iPad, tablet z Androidem lub telefon w dotykowego towarzysza scenicznego bez instalacji:</p>
 									<ul>
 										<li><strong>Lewa kolumna (Stage Wi-Fi SoftAP):</strong> Nie ufaj routerowi miejsca „Free_Bar_WiFi”, na którym 200 gości streamuje sport. Kliknij <code>URUCHOM HOTSPOT SCENY</code>, aby nadawać bezpośrednią, prywatną sieć Wi-Fi prosto z karty Wi-Fi laptopa, a potem zeskanuj górny kod QR kamerą tabletu, aby się połączyć.</li>
 										<li><strong>Prawa kolumna (towarzysz sceniczny na tablet):</strong> Zeskanuj dolny kod QR (albo otwórz wyświetlony URL <code>http://...</code>), aby uruchomić 5-kartowy Stage HUD w przeglądarce tabletu:
@@ -1509,7 +1642,7 @@
 							<section id="rig-doctor">
 								<div class="container">
 									<h3>23. Rig Doctor: diagnozowanie i rehabilitacja chorych setupów</h3>
-									<p>Prędzej czy później w Windows dostawca VST3 od zewnętrznego dostawcy wyda aktualizację, która dławi się na starszym zapisanym blobie patcha, zmieni się litera dysku sampli albo nowo dodana wtyczka zawiesi się w inicjalizatorze COM/QML - i setup utworu (<code>.json</code>), który działał w zeszłym miesiącu, nagle odmawia ładowania. Zamiast tracić 24 paski suwaków, podziałów klawiszy, mapowań CC i scen, otwórz <strong>Rig Doctor</strong>:</p>
+									<p>Prędzej czy później w Windows zewnętrzny dostawca VST3 wyda aktualizację, która dławi się na starszym zapisanym blobie patcha, zmieni się litera dysku sampli albo nowo dodana wtyczka zawiesi się w inicjalizatorze COM/QML - i setup utworu (<code>.json</code>), który działał w zeszłym miesiącu, nagle odmawia ładowania. Zamiast tracić 24 paski suwaków, podziałów klawiszy, mapowań CC i scen, otwórz <strong>Rig Doctor</strong>:</p>
 									<ul>
 										<li><strong>Jak otworzyć Rig Doctor:</strong> Kliknij prawym przyciskiem dowolny utwór w lewym pasku bocznym <strong><code>Utwory</code></strong> i wybierz <strong><code>Diagnoza i naprawa (Rig Doctor)...</code></strong>, wybierz <strong><code>Narzędzia &rarr; Rig doctor...</code></strong> (albo <code>Plik &rarr; Diagnozuj i napraw utwór...</code>), albo kliknij <strong><code>RIG DOCTOR...</code></strong> bezpośrednio na toście Missing / Timed-Out Plugins lub oknie Song Load Failed.</li>
 										<li><strong>Automatyczne sprawdzenie statyczne, diff <code>.bak</code> i analiza logów:</strong> W momencie otwarcia setupu Rig Doctor waliduje jego schemat JSON, bloby stanu wtyczek Base64, zainstalowane ścieżki VST3 na dysku, zewnętrzne pliki multimedialne WAV/IR/MP3 i ścieżki zablokowane sesją. Jeśli istnieje sąsiedni <code>&lt;song&gt;.json.bak</code>, Rig Doctor automatycznie porównuje każdy slot z kopią zapasową (podświetlając <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> lub <code>PATCH EDITED vs .bak</code>) i skanuje <code>OpenRig_log.txt</code> w poszukiwaniu niedawnych zacięć lub timeoutów dotyczących tego utworu - zwykle nazywając dokładnego winowajcę, zanim jeszcze uruchomisz test.</li>
