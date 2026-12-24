@@ -152,7 +152,7 @@
       "eyebrow3": "MIDI-Effekte",
       "h2_3": "Skalen-Harmonie, Akkord-Trigger und Ripchord .rpc-Import.",
       "bullets1": [
-        "<strong>Fanfare Sounds Browser:</strong> Höre kuratierte Pianos, EPs, B3-Orgeln, Brass, Pads, Leads und eigene Presets aller 5 internen Engines an einem Ort vor – mit Leerslot-Schutz für deine VST-Strips.",
+        "<strong>Fanfare Sounds Browser:</strong> Höre kuratierte Pianos, EPs, B3-Orgeln, Brass, Pads, Leads und eigene Presets aller 5 internen Engines an einem Ort vor – mit Leer-Slot-Schutz für deine VST-Strips.",
         "<strong>Knackfreies Quadra-Crossfading:</strong> Neue SF2/SFZ-Bänke laden im Hintergrund, während gehaltene Akkorde weiterklingen, und blenden in 160 ms sauber über.",
         "<strong>Poloshirt FM PLAY &amp; EDIT:</strong> Schnelles Bühnen-Browsing mit 8 Live-Makros, visuellen Operator-Strips, ziehbaren Hüllkurven und klickbarem Algorithmus-Diagramm.",
         "<strong>Gig Notepad &amp; Tablet PDF Mirror:</strong> Song-bezogene PDF-Charts mit Dark-Stage-Nachtmodus, MIDI-Pedal-Umblättern, A-B-Übungsloop, 75%/85%/100% Key-Lock und automatischer Wi-Fi-Spiegelung aufs Tablet."
@@ -172,7 +172,7 @@
       "h2Dyn": "Ein komplettes Mastering- & FX-Rack ohne Latenz in jedem einzelnen Kanal.",
       "bulletsDyn": [
         "<strong>10-Band-EQ mit Live-<code>RTA POST</code>-FFT:</strong> Chirurgische <code>Independent</code>-Kerben oder musikalisches <code>Curve Link</code>-Shaping mit Echtzeit-Spektrum direkt hinter den EQ-Reglern.",
-        "<strong>Studio-Dynamik &amp; Gate:</strong> Lock-freies Noise Gate und Kompressor mit 5 Presets und Live-Gain-Reduction-Anzeige für klaren Mix auf der Bühne.",
+        "<strong>Studio-Dynamik &amp; Gate:</strong> Lock-freies Noise Gate und Kompressor mit 5 Presets und Live-Gain-Reduction-Anzeige für einen klaren Mix auf der Bühne.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo-, Ping-Pong-, Mono- und Tape-Warm-Delay mit Tap Tempo, LushReverb-Tank, Stereo-Chorus und Musette-Detuner.",
         "<strong>6 interne IR-Räume + eigene WAV-Cabs &amp; 4 Aux-Sends:</strong> Synthetisierte Räume, Plates und 2x12-Röhrenbox ab Werk, plus <code>.wav</code>-IR-Loader und IEM-Trim pro Kanal."
       ],
@@ -276,7 +276,7 @@
       "installNote": "<strong>Installationshinweis:</strong> <strong>macOS Universal</strong> ist per Apple Developer ID signiert und notarisiert (entpacken und öffnen ohne Gatekeeper-Warnung; Mikrofon-Berechtigung für CoreAudio-Eingänge erlauben). Unter <strong>Windows</strong> sind Microsoft-Store-Builds ohne SmartScreen-Warnung signiert, während GitHub Releases die neuesten Builds zuerst liefern (<em>Weitere Informationen &rarr; Trotzdem ausführen</em>)."
     },
     "footer": {
-      "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, keinen Cent zu wenig wert.",
+      "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, jeden Cent wert.",
       "colProduct": "Produkt",
       "colLearn": "Lernen",
       "colCommunity": "Community",
