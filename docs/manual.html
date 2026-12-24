@@ -191,7 +191,11 @@
 			#lang-switcher {
 				flex: 1 1 auto !important;
 				width: auto !important;
+				max-width: 100% !important;
 				min-width: 0 !important;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
 				height: 100% !important;
 				margin: 0 !important;
 				padding: 0 1.35em 0 0.25em !important;
@@ -574,12 +578,6 @@
 				max-width: 100%;
 				min-width: 0;
 			}
-			#lang-switcher {
-				max-width: 100% !important;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				white-space: nowrap;
-			}
 			@media screen and (max-width: 1024px) {
 				html, body {
 					overflow-x: hidden;
@@ -664,7 +662,7 @@
 				.lang-row {
 					height: 2.45em;
 				}
-				#lang-switcher {
+				.lang-row select {
 					font-size: 15px !important;
 				}
 				#nav-filter {
@@ -723,6 +721,7 @@
 							</span>
 							<select id="lang-switcher" aria-label="Change language" onchange="if(this.value) window.location.href=this.value;">
 								<option value="manual.html" selected>English</option>
+								<option value="manual-bn.html">বাংলা</option>
 								<option value="manual-de.html">Deutsch</option>
 								<option value="manual-el.html">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</option>
 								<option value="manual-es.html">Espa&#241;ol</option>

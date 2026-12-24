@@ -184,6 +184,7 @@
         <select id="langSelect" class="lang-select" aria-label="Response language">
           <option value="auto" data-code="en">Language: Auto</option>
           <option value="English" data-code="en">English</option>
+          <option value="Bengali" data-code="bn">বাংলা</option>
           <option value="German" data-code="de">Deutsch</option>
           <option value="Greek" data-code="el">Ελληνικά</option>
           <option value="Spanish" data-code="es">Español</option>
@@ -217,7 +218,7 @@
       <section id="emptyState" class="empty-state">
         <div class="empty-state-inner">
           <h1>Ask anything about Fanfare Live</h1>
-          <p>Answers are grounded in the official Stage Survival Manual in 22 languages, with direct UI screenshots and a built-in suggestion box. No login required.</p>
+          <p>Answers are grounded in the official Stage Survival Manual in 23 languages, with direct UI screenshots and a built-in suggestion box. No login required.</p>
           <div class="chips">
             <button type="button" class="chip" data-q="How do I stop my M-VAVE fader box from colliding with my Yamaha CK88 B3 drawbars?">Prevent MIDI CC collisions between two controllers</button>
             <button type="button" class="chip" data-q="How do I set up separate FOH and IEM mixes?">Set up separate FOH and IEM mixes</button>
@@ -234,7 +235,7 @@
         <button id="sendBtn" type="submit" class="send-btn">Ask</button>
       </form>
       <div class="composer-foot">
-        <span id="statusText">Grounded in Fanfare v2.0.2 Stage Survival Manual (22 Languages)</span>
+        <span id="statusText">Grounded in Fanfare v2.0.2 Stage Survival Manual (23 Languages)</span>
         <span id="charCount">0 / 500</span>
       </div>
     </footer>
@@ -260,7 +261,7 @@
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
 
-    const COMPLETE_MANUAL_LANGS = new Set(["de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
+    const COMPLETE_MANUAL_LANGS = new Set(["bn", "de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
     const manualLinkEl = document.getElementById("manualLink");
     const homeLinkEl = document.getElementById("homeLink");
 
@@ -429,7 +430,7 @@
         }
         renderAnswerWithSuggestion(pending.querySelector(".msg-body"), data.answer);
         history.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
-        statusText.textContent = "Grounded in Fanfare v2.0.2 Stage Survival Manual (22 Languages)";
+        statusText.textContent = "Grounded in Fanfare v2.0.2 Stage Survival Manual (23 Languages)";
       } catch (err) {
         pending.classList.add("error");
         pending.querySelector(".msg-role").textContent = "Notice";

@@ -98,7 +98,7 @@ public:
 private:
     juce::Rectangle<int> cardBounds() const {
         const int w = juce::jmin(640, getWidth() - 40);
-        const int h = juce::jmin(430, getHeight() - 40);
+        const int h = juce::jmin(490, getHeight() - 40);
         return getLocalBounds().withSizeKeepingCentre(w, h);
     }
 

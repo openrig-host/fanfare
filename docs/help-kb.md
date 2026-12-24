@@ -57,11 +57,12 @@ When answering, include 1-2 clickable Markdown links to the exact matching manua
 - Engine & CPU Core Optimization: https://openrig-host.github.io/fanfare/manual.html#engine-tuning
 - Rig Doctor: https://openrig-host.github.io/fanfare/manual.html#rig-doctor
 
-## 22 Bundled Languages & Localized Manuals (v2.0.2)
-Fanfare v2.0.2 supports live, zero-restart language switching (`View -> Language` or `Tools -> Settings`) across English plus **22 bundled languages** (1,812 UI strings each):
-- `de` Deutsch, `el` Ελληνικά, `es` Español, `fr` Français, `hi` हिन्दी, `hu` Magyar, `id` Bahasa Indonesia, `it` Italiano, `ja` 日本語, `ko` 한국어, `ms` Bahasa Melayu, `nl` Nederlands, `pa` ਪੰਜਾਬੀ, `pl` Polski, `pt` Português, `ru` Русский, `th` ไทย, `tl` Filipino, `tr` Türkçe, `uk` Українська, `vi` Tiếng Việt, `zh` 简体中文.
+## 23 Bundled Languages & Localized Manuals (v2.0.2 / Nightly)
+Fanfare supports live, zero-restart language switching (`View -> Language` or `Tools -> Settings`) across English plus **23 bundled languages** (1,993 UI strings each):
+- `bn` বাংলা, `de` Deutsch, `el` Ελληνικά, `es` Español, `fr` Français, `hi` हिन्दी, `hu` Magyar, `id` Bahasa Indonesia, `it` Italiano, `ja` 日本語, `ko` 한국어, `ms` Bahasa Melayu, `nl` Nederlands, `pa` ਪੰਜਾਬੀ, `pl` Polski, `pt` Português, `ru` Русский, `th` ไทย, `tl` Filipino, `tr` Türkçe, `uk` Українська, `vi` Tiếng Việt, `zh` 简体中文.
 
-Complete localized HTML Stage Survival Manuals (sharing the exact same `#section-anchor` IDs as `manual.html`) are hosted for all 22 languages:
+Complete localized HTML Stage Survival Manuals (sharing the exact same `#section-anchor` IDs as `manual.html`) are hosted for all 23 languages:
+- `bn`: https://openrig-host.github.io/fanfare/manual-bn.html
 - `de`: https://openrig-host.github.io/fanfare/manual-de.html
 - `el`: https://openrig-host.github.io/fanfare/manual-el.html
 - `es`: https://openrig-host.github.io/fanfare/manual-es.html

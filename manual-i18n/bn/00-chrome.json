@@ -1,0 +1,258 @@
+{
+  "meta_title": "Fanfare: স্টেজ সারভাইভাল ম্যানুয়াল (Windows ও macOS VST3 / VST2 / CLAP / LV2 / AU হোস্ট)",
+  "meta_description": "Windows ও macOS-এর জন্য Fanfare ব্যবহারকারী ম্যানুয়াল ও স্টেজ সারভাইভাল গাইড। এখন 22টি UI ভাষায় (16টি লোকালাইজড ম্যানুয়ালসহ) এবং স্টেজ জিন। বিল্টইন Fanfare Sounds ব্রাউজার, Quadra 4-পার্ট ওয়ার্কস্টেশন, Hairspray অ্যানালগ/ওয়েভটেবিল, Poloshirt FM, Doo-B B3 অর্গান + ডুয়াল Leslie, HotelBar EP, 10-ব্যান্ড RTA POST EQ, স্টেজ সেটআপ হার্ডওয়্যার অ্যালিয়াসিং, আর বেস-প্লেয়ার-প্রুফ USB হটপ্লাগিং।",
+  "og_title": "Fanfare: স্টেজ সারভাইভাল ম্যানুয়াল (Windows ও macOS VST3 / VST2 / CLAP / LV2 / AU হোস্ট)",
+  "og_description": "22টি UI ভাষায় (16টি লোকালাইজড ম্যানুয়াল) Fanfare ব্যবহারকারী ম্যানুয়াল ও স্টেজ সারভাইভাল গাইড, যাতে আছে স্টেজ জিন, Fanfare Sounds, Quadra, Hairspray, Poloshirt FM, Doo-B B3 অর্গান, HotelBar EP, রিগ ডক্টর, আর ইঞ্জিন টিউনিং।",
+  "header_title": "Fanfare",
+  "header_subtitle": "Windows ও macOS-এর স্টেজ সারভাইভাল ম্যানুয়াল",
+  "nav_filter_placeholder": "বিষয় ফিল্টার করুন (যেমন Quadra, SF2, NAM, Pedalboard, HotelBar)...",
+  "nav_items": [
+    {
+      "id": "workflow",
+      "class": "active",
+      "label": "1. বিল্ডিং-ব্লক ওয়ার্কফ্লো"
+    },
+    {
+      "id": "quick-start",
+      "class": "",
+      "label": "2. কুইক স্টার্ট: দশ মিনিটে আওয়াজ"
+    },
+    {
+      "id": "no-sound",
+      "class": "",
+      "label": "3. নো-সাউন্ড ইমার্জেন্সি চেকলিস্ট"
+    },
+    {
+      "id": "main-mixer",
+      "class": "",
+      "label": "4. মেইন কনসোল ও প্যানিক"
+    },
+    {
+      "id": "usb-hotplug",
+      "class": "",
+      "label": "5. USB হটপ্লাগ"
+    },
+    {
+      "id": "strips",
+      "class": "",
+      "label": "6. স্ট্রিপ, FOH ও IEM ট্রিম"
+    },
+    {
+      "id": "channel-strip-dsp",
+      "class": "",
+      "label": "7. স্ট্রিপ DSP, LushReverb ও IR"
+    },
+    {
+      "id": "pedalboard",
+      "class": "",
+      "label": "7b. 12-পেডাল FX পেডালবোর্ড"
+    },
+    {
+      "id": "musette",
+      "class": "",
+      "label": "8. অ্যাকর্ডিয়ন মুসেট"
+    },
+    {
+      "id": "note-range",
+      "class": "",
+      "label": "9. নোট রেঞ্জ ও স্প্লিট"
+    },
+    {
+      "id": "cc-assignments",
+      "class": "",
+      "label": "10. CC ও B3 ড্রবার"
+    },
+    {
+      "id": "midi-effects",
+      "class": "",
+      "label": "11. Transpose, Arp ও কর্ড/হারমনি"
+    },
+    {
+      "id": "sampler",
+      "class": "",
+      "label": "12. 8-প্যাড স্যাম্পলার"
+    },
+    {
+      "id": "bleep-synth",
+      "class": "",
+      "label": "12b. Hairspray অ্যানালগ + ওয়েভটেবিল"
+    },
+    {
+      "id": "coplan-dx",
+      "class": "",
+      "label": "12c. Poloshirt FM ও 1984 রিগ"
+    },
+    {
+      "id": "b3-organ",
+      "class": "",
+      "label": "12d. Fanfare B3 অর্গান"
+    },
+    {
+      "id": "hotelbar-ep",
+      "class": "",
+      "label": "12e. HotelBar ইলেকট্রিক পিয়ানো"
+    },
+    {
+      "id": "quadra",
+      "class": "",
+      "label": "12f. Quadra ওয়ার্কস্টেশন"
+    },
+    {
+      "id": "break-music",
+      "class": "",
+      "label": "13. DJ বুথ (ব্রেক DJ স্ট্রিপ)"
+    },
+    {
+      "id": "song-builder",
+      "class": "",
+      "label": "14. গান বিল্ডার"
+    },
+    {
+      "id": "scenes",
+      "class": "",
+      "label": "15. সিন (স্ন্যাপশট)"
+    },
+    {
+      "id": "stage-queue",
+      "class": "",
+      "label": "16. স্টেজ কিউ ও প্রিলোড"
+    },
+    {
+      "id": "setlists",
+      "class": "",
+      "label": "17. Setlist ও লাইব্রেরি"
+    },
+    {
+      "id": "gig-notepad",
+      "class": "",
+      "label": "18. গিগ নোটপ্যাড ও কর্ড"
+    },
+    {
+      "id": "web-remote",
+      "class": "",
+      "label": "19. ট্যাবলেট HUD ও হটস্পট"
+    },
+    {
+      "id": "settings",
+      "class": "",
+      "label": "20. সেটিংস ও রাউটিং"
+    },
+    {
+      "id": "stage-setups",
+      "class": "",
+      "label": "20b. স্টেজ সেটআপ ও হার্ডওয়্যার অ্যালিয়াস"
+    },
+    {
+      "id": "engine-tuning",
+      "class": "",
+      "label": "21. ইঞ্জিন ও CPU টিউনিং"
+    },
+    {
+      "id": "resource-inspector",
+      "class": "",
+      "label": "22. রিসোর্স ইন্সপেক্টর"
+    },
+    {
+      "id": "rig-doctor",
+      "class": "",
+      "label": "23. রিগ ডক্টর (সেটআপ মেরামত)"
+    },
+    {
+      "id": "community",
+      "class": "",
+      "label": "24. ফিডব্যাক ও নিজের মতো গড়া"
+    }
+  ],
+  "hero": {
+    "title": "স্টেজ সারভাইভাল ম্যানুয়াল",
+    "intro_html": "Fanfare যা যা করতে পারে তার সবকিছু, আর কীভাবে করবেন - প্লাগ ইন করা থেকে শেষ এনকোর পর্যন্ত। 22টি UI ভাষায় উপলব্ধ, লোকালাইজড ম্যানুয়াল ও <a href=\"help.html\">স্টেজ জিন</a>সহ। এখনই কিছু আওয়াজ না করলে সোজা <a href=\"#no-sound\">নো-সাউন্ড ইমার্জেন্সি চেকলিস্ট</a>-এ চলে যান।",
+    "cards": [
+      {
+        "href": "workflow",
+        "title": "এখান থেকে শুরু করুন",
+        "desc_html": "বিল্ডিং ব্লক, দশ মিনিটে প্রথম আওয়াজ, আর ইমার্জেন্সি চেকলিস্ট।"
+      },
+      {
+        "href": "main-mixer",
+        "title": "কনসোল",
+        "desc_html": "মেইন ফেডার, FOH ও IEM বাস, WAV/FLAC/MP3 রেকর্ডার, প্যানিক, আর USB হটপ্লাগ সারভাইভাল।"
+      },
+      {
+        "href": "strips",
+        "title": "স্ট্রিপ ও DSP",
+        "desc_html": "4-স্লট চেইন, Curve-Link ও <code>RTA POST</code> EQ, 12-পেডাল FX বোর্ড (NAM), IR, মুসেট, আর নোট স্প্লিট।"
+      },
+      {
+        "href": "cc-assignments",
+        "title": "MIDI ও CC",
+        "desc_html": "78টি CC টেমপ্লেট, B3 ড্রবার, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp, আর অক্টেভার।"
+      },
+      {
+        "href": "quadra",
+        "title": "ইনস্ট্রুমেন্ট ও ব্রেক",
+        "desc_html": "Quadra 4-পার্ট ওয়ার্কস্টেশন, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, স্যাম্পলার, আর ব্রেক DJ।"
+      },
+      {
+        "href": "song-builder",
+        "title": "বানান ও বাজান",
+        "desc_html": "গান বিল্ডার, সিন (<code>1&ndash;9</code>), Next-Up ক্যাপসুল, Setlist, ট্যাবলেট PDF চার্ট, আর গিগ নোটপ্যাড।"
+      },
+      {
+        "href": "stage-setups",
+        "title": "স্টেজ সেটআপ ও রিমোট",
+        "desc_html": "লজিক্যাল MIDI রোল (31টি ডিভাইস), ASIO রাউটিং ক্যাপচার, ট্যাবলেট স্টেজ HUD, আর রিসোর্স ইন্সপেক্টর।"
+      },
+      {
+        "href": "settings",
+        "title": "ভাষা ও স্টেজ জিন",
+        "desc_html": "লাইভ সুইচিংসহ 22টি UI ভাষা, লোকালাইজড HTML ম্যানুয়াল, থিম, আর স্টেজ জিন ট্রাবলশুটিং।"
+      },
+      {
+        "href": "rig-doctor",
+        "title": "রিগ ডক্টর ও ইঞ্জিন",
+        "desc_html": "অসুস্থ সেটআপ ডায়াগনস ও মেরামত, হাইব্রিড CPU কোর টিউনিং, থার্মাল গার্ড, আর নিজের মতো গড়া।"
+      }
+    ]
+  },
+  "footer_html": "<li>&copy; Fanfare</li><li><a href=\"index.html\">Fanfare হোম</a></li><li><a href=\"help.html\">স্টেজ জিন</a></li><li><a href=\"blog/\">ডেভ ব্লগ</a></li><li>ডিজাইন: <a href=\"http://html5up.net\">HTML5 UP (Read Only)</a></li>",
+  "img_alts": {
+    "[[IMG_1]]": "Fanfare স্টুডিও লাইভ কনসোল",
+    "[[IMG_2]]": "Fanfare Plugin Manager - কাস্টম VST3 ও LV2 স্ক্যান ফোল্ডার, খোঁজ, আর চালু/বন্ধ টগল",
+    "[[IMG_3]]": "পড়ার মতো সরু স্ট্রিপ, E বাটন, VU মিটার ও FOH WAV রেকর্ডারসহ Fanfare মেইন কনসোল",
+    "[[IMG_4]]": "ডুয়াল FOH ও IEM ফেডার এবং VU মিটার",
+    "[[IMG_5]]": "চ্যানেল স্ট্রিপ DSP প্যানেল",
+    "[[IMG_6]]": "নোট রেঞ্জ শিখুন পিয়ানো এডিটর",
+    "[[IMG_7]]": "CC অ্যাসাইনমেন্ট ম্যানেজার",
+    "[[IMG_8]]": "HALion 7 Learn CC-সহ VST উইন্ডোর সব CC পাস বার",
+    "[[IMG_9]]": "MIDI এফেক্ট প্যানেল",
+    "[[IMG_10]]": "8-প্যাড স্যাম্পলার ও ওয়েভফর্ম স্প্লাউস এডিটর",
+    "[[IMG_11]]": "Hairspray (BLEEP-216) 16-ভয়েস পলিফোনিক অ্যানালগ ও ওয়েভটেবিল সিন্থেসাইজার, 96টি প্রিসেটসহ",
+    "[[IMG_12]]": "Poloshirt FM (CoplanDX) 32-ভয়েস FM সিন্থেসাইজার, 5টি হার্ডওয়্যার মোড, 558টি ভিনটেজ প্রিসেট ও অ্যালগরিদম রাউটিংসহ",
+    "[[IMG_13]]": "HotelBar ইলেকট্রিক পিয়ানো - Room 73 Rhodes ও Room 200A Wurlitzer",
+    "[[IMG_14]]": "Break Music ডুয়াল-ডেক DJ প্লেয়ার",
+    "[[IMG_15]]": "মাস্টার FOH/IEM মিটার, IEM ক্লিক ট্র্যাক ও প্যানিকের পাশে একদম ডানের স্ন্যাপশট রেল",
+    "[[IMG_16]]": "স্টেজ Wi-Fi SoftAP-এ চলা Fanfare ট্যাবলেট স্টেজ HUD",
+    "[[IMG_17]]": "ডুয়াল FOH ও IEM ফেডারসহ Fanfare মোবাইল টাচ মিক্সার",
+    "[[IMG_18]]": "সক্রিয় VST3 প্লাগইন ও পারফরম্যান্স মনিটরিং"
+  },
+  "img_captions": {
+    "[[IMG_1]]": "পুরো স্টেজ কনসোল: 24টি স্ট্রিপ, মাস্টার FOH/IEM সেকশন, আর সবসময়-চালু setlist বার।",
+    "[[IMG_2]]": "Plugin Manager: শো না থামিয়ে স্ক্যান ফোল্ডার, খোঁজ, আর প্লাগইন টগল।",
+    "[[IMG_3]]": "মাস্টার সেকশন: FOH ও IEM ফেডার, VU মিটার, প্যানিক, আর WAV রেকর্ডার।",
+    "[[IMG_4]]": "VU মিটারসহ ডুয়াল FOH/IEM ফেডার - সারা রাত যে দুটি নম্বর আপনি দেখেন।",
+    "[[IMG_5]]": "স্ট্রিপ DSP: প্রতি চ্যানেলে EQ, ডায়নামিক্স, আর রিভাব সেন্ড।",
+    "[[IMG_6]]": "নোট রেঞ্জ শিখুন: এক পাশেই কিবোর্ডের রেঞ্জ ও স্প্লিট ম্যাপ করুন।",
+    "[[IMG_7]]": "CC অ্যাসাইনমেন্ট ম্যানেজার: প্রতিটি পেডাল, নব ও ফেডারের জন্য 78টি টেমপ্লেট।",
+    "[[IMG_8]]": "সব CC পাস: প্লাগইনকে তার নিজের MIDI Learn-এর জন্য প্রতিটি কন্ট্রোলার শুনতে দিন।",
+    "[[IMG_9]]": "MIDI এফেক্ট: এক প্যানেলে transpose, আরপেজিয়েটর, আর Scale Harmony।",
+    "[[IMG_10]]": "স্প্লাউস এডিটর: একটি স্যাম্পল কাটুন আর টুকরাগুলো 8টি প্যাডে ম্যাপ করুন।",
+    "[[IMG_11]]": "Hairspray: অ্যানালগ অসিলেটর প্লাস ওয়েভটেবিল, গিগের জন্য তৈরি 96টি প্রিসেট।",
+    "[[IMG_12]]": "Poloshirt FM: 5টি হার্ডওয়্যার মোড ও 558টি ভিনটেজ প্রিসেটসহ 32-ভয়েস FM।",
+    "[[IMG_13]]": "HotelBar EP: Room 73 Rhodes ও Room 200A Wurlitzer-এর টাইন।",
+    "[[IMG_14]]": "Break Music: ডুয়াল-ডেক ওয়াক-অন গান, স্টিঙ্গার, আর ক্রাউড বেড।",
+    "[[IMG_15]]": "স্ন্যাপশট রেল: এক ট্যাপ দূরেই ইনস্ট্যান্ট মিউট-সোলো মিক্স ও রাউটিং রিকল।",
+    "[[IMG_16]]": "ট্যাবলেট স্টেজ HUD: স্টেজ Wi-Fi-তে পুরো সেট এক নজরে।",
+    "[[IMG_17]]": "টাচ মিক্সার: ফোন বা ট্যাবলেট থেকে ফেডার, মিউট, আর স্ন্যাপশট।",
+    "[[IMG_18]]": "রিসোর্স ইন্সপেক্টর: প্রতিটি লোডেড প্লাগইন, তার উইন্ডো, আর তার CPU খরচ।"
+  }
+}

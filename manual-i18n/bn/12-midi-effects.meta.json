@@ -1,0 +1,13 @@
+{
+  "chunk": "12-midi-effects.html",
+  "id": "midi-effects",
+  "lang": "bn",
+  "source_sha256": "a5b9ae452c0d02c3851f8daf32274175b43656f4cd7de563536c776887140fa0",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-24T15:42:35Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

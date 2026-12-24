@@ -1,0 +1,13 @@
+{
+  "chunk": "26-settings.html",
+  "id": "settings",
+  "lang": "bn",
+  "source_sha256": "76de8132a16d98bb1a5b6d7ef47bc981512368124ff6054398971c071289ca3f",
+  "model": "mistral-vibe-in-session",
+  "machine": "Thinkpad",
+  "updated_utc": "2026-12-24T15:41:18Z",
+  "gate": "PASS",
+  "qa": "PENDING",
+  "gate_errors": [],
+  "gate_warnings": []
+}

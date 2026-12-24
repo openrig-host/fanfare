@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "i18n"
 
 NATIVE_NAMES = {
+    "bn": "বাংলা",
     "de": "Deutsch",
     "el": "Ελληνικά",
     "es": "Español",

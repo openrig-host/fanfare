@@ -10,11 +10,11 @@
 
 A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI router engineered for live stage performance.
 
-[Download](#download) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Features](#features) · [Changelog](CHANGELOG.md) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions)
+[Download](#download) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Manual](https://openrig-host.github.io/fanfare/manual.html) · [Stage Genie](https://openrig-host.github.io/fanfare/help.html) · [Features](#features) · [Release Notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions)
 
 <br/>
 
-![Fanfare v2.0.1 Live Mixer Interface](docs/fanfare_v2_console.jpg)
+![Fanfare v2.0.2 Live Mixer Interface](docs/fanfare_v2_console.jpg)
 
 </div>
 
@@ -60,8 +60,8 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 ### Mixer Architecture: Strips, Buses & Mains
 
 - **24 fixed channel strips.** Every strip hosts up to 4 stacked layers (plugins, built-in instruments, or external MIDI-out) with per-strip Solo (`S`), Mute, vertical Console Scribble Tape (auto-showing cued/playing MP3 track titles), and gain.
-- **Five flagship onboard instruments + Fanfare Sounds.** Browse curated stage patches across **Quadra** (4-part SF2/SFZ workstation with seamless crossfading), **Doo-B Organ** (91-tonewheel B3 + Dual Leslie 122/147/760), **HotelBar Electric Piano** (physical-modeling Room 73 Rhodes & Room 200A Wurlitzer), **Poloshirt FM** (32-voice DX7/DX100/TX81Z FM with PLAY/EDIT views and 560+ patches), and **Hairspray** (16-voice analog/wavetable polysynth). Every knob, drawbar, and switch is CC-mappable.
-- **Per-strip audio DSP.** Built-in noise gate, 10-band EQ, compressor, stereo/tape delay, chorus, reverb, convolution IR loader, and a 12-slot NAM / TONE3000 pedalboard on every strip.
+- **Five flagship onboard instruments + Fanfare Sounds.** Browse curated stage patches across **Quadra** (4-part SF2/SFZ workstation with seamless crossfading and redesigned Edit view), **Doo-B Organ** (91-tonewheel B3 + Dual Leslie 122/147/760), **HotelBar Electric Piano** (physical-modeling Room 73 Rhodes & Room 200A Wurlitzer), **Poloshirt FM** (32-voice DX7/DX100/TX81Z FM with PLAY/EDIT views and 560+ patches), and **Hairspray** (16-voice analog/wavetable polysynth with redesigned LIVE/EDIT views). Every knob, drawbar, and switch is CC-mappable.
+- **Per-strip audio DSP.** Built-in noise gate, 10-band RTA POST EQ, compressor, stereo/tape delay, chorus, reverb, convolution IR loader, and a 12-slot NAM / TONE3000 pedalboard on every strip.
 - **Separate FOH & IEM buses + 4 Aux Returns.** Every strip feeds independent Front-of-House (`1-2`) and In-Ear Monitor (`3-4`) mixes with per-strip IEM Trim, direct hardware outs (`5-8`), 4 Aux Returns, and bus-level Master FX.
 
 ![Fanfare Sounds Unified 5-Engine Browser](docs/fanfare_sounds_v2.jpg)
@@ -81,7 +81,15 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 - **Gig Notepad & Wireless Tablet Stage HUD.** Per-song PDF chart viewer with Dark-Stage Night Mode, MIDI pedal/pad page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and built-in Wi-Fi web server mirroring live charts, touch faders, songs, scenes, and Plugin Mirror straight to any iPad, tablet, or phone.
 - **5-Format FOH Mains Recorder & Take Audition Player.** Lock-free, one-click recording straight off the FOH main bus to **16-bit WAV, 24-bit WAV, 16-bit FLAC, 192 kbps MP3, or 320 kbps MP3**, with built-in take audition playback.
 - **Break music & IEM click built in.** Dual-deck in-RAM MP3 player with Auto-DJ crossfades, playlists, BPM sync, Broadcast Auto-Leveler, and cue trimming, plus an IEM-only click/count-in with MIDI Learn.
-- **Under 20 MB standalone executable.** All 5 onboard instruments, strip DSP, 78 controller templates, offline manual, and tablet HUD live inside a single portable executable (Windows `.exe` or signed & notarized Universal macOS `.app`) with zero external DLLs or bloat.
+- **~25 MB standalone executable.** All 5 onboard instruments, strip DSP, 78 controller templates, bundled language catalogs, offline manual, and tablet HUD live inside a single portable executable (Windows `.exe` or signed & notarized Universal macOS `.app`) with zero external DLLs or bloat.
+
+### Languages, Localized Manuals & Stage Genie
+
+- **Zero-restart live language switching.** Flip between English and **22 bundled UI languages** (with **Bangla `bn`** landing as the 23rd in nightly builds — 24 total with English) right from the top-bar globe button, `View -> Language`, or `Tools -> Settings` without restarting or interrupting audio:
+  - Deutsch (`de`), Ελληνικά (`el`), Español (`es`), Français (`fr`), हिन्दी (`hi`), Magyar (`hu`), Bahasa Indonesia (`id`), Italiano (`it`), 日本語 (`ja`), 한국어 (`ko`), Bahasa Melayu (`ms`), Nederlands (`nl`), ਪੰਜਾਬੀ (`pa`), Polski (`pl`), Português (`pt`), Русский (`ru`), ไทย (`th`), Filipino (`tl`), Türkçe (`tr`), Українська (`uk`), Tiếng Việt (`vi`), 简体中文 (`zh`), and বাংলা (`bn`, nightly).
+- **Desktop + Tablet Stage HUD parity.** Every catalog covers ~2,000 UI strings across the desktop console and the wireless **Tablet Stage HUD / Touch Mixer** (`hud:*`), with native OS font shaping for CJK and Indic complex scripts.
+- **Localized Stage Survival Manuals & Stage Genie.** Full 31-section HTML **[Stage Survival Manuals](https://openrig-host.github.io/fanfare/manual.html)** with localized UI screenshots are published for every supported language, alongside **[Stage Genie](https://openrig-host.github.io/fanfare/help.html)** — a no-login help assistant grounded directly in the official manuals.
+- **Easy native-speaker contributions.** Catalogs live in plain UTF-8 JSON (`i18n/<lang>.json`, plus live user overrides in `<AppData>/Fanfare/i18n/`), so native gigging musicians can review or refine stage terminology without touching C++.
 
 ---
 
@@ -95,7 +103,7 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 3. **Load a song or fill a slot.** Pick a recent song on the Welcome screen, double-click a song in the left **Songs** sidebar, or click **`+`** on any channel strip slot to open **Fanfare Sounds**, load a built-in instrument, or add a VST3 / VST2 / CLAP / LV2 / AU plugin.
 4. **Set key ranges and MIDI mappings.** Open the strip **`...`** menu for **Note range & transpose**, or click **`CC`** to open the CC Assignment Manager.
 
-> The full walkthrough is in **[GETTING_STARTED.md](GETTING_STARTED.md)** and the **[Stage Survival Manual](https://openrig-host.github.io/fanfare/manual.html)**. See **[CHANGELOG.md](CHANGELOG.md)** for full release history and **[ROADMAP.md](ROADMAP.md)** for what is shipping next.
+> The full walkthrough is in **[GETTING_STARTED.md](GETTING_STARTED.md)**, the **[Stage Survival Manual](https://openrig-host.github.io/fanfare/manual.html)**, and **[Stage Genie](https://openrig-host.github.io/fanfare/help.html)**. See **[RELEASE_NOTES.md](RELEASE_NOTES.md)** for musician-facing release notes, **[CHANGELOG.md](CHANGELOG.md)** for the full technical changelog, and **[ROADMAP.md](ROADMAP.md)** for what is shipping next.
 
 ---
 
