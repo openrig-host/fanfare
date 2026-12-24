@@ -433,6 +433,25 @@ void MainComponent::runManualScreenshotTour(
         [this] { showWelcomeModal(); },
         [this]() -> juce::Component * { return welcomeOverlay.get(); });
 
+    // 26. Stage Setups Modal (standalone component snapshot)
+    if (shouldCapture(opts.screens, "stage_setups")) {
+      steps.push_back([this, langSkipped, langDir, state, langCount] {
+        if (*langSkipped)
+          return;
+        Fanfare::StageSetupModalComponent modal({});
+        modal.setLookAndFeel(&getLookAndFeel());
+        modal.setSize(980, 680);
+        modal.resized();
+        modal.repaint();
+        auto img = modal.createComponentSnapshot(modal.getLocalBounds(), true, 1.0f);
+        if (saveImageToFile(img, langDir.getChildFile("stage_setups_v2.jpg"))) {
+          ++(*state);
+          ++(*langCount);
+        }
+        modal.setLookAndFeel(nullptr);
+      });
+    }
+
     steps.push_back([lang, langDir, langSkipped, langCount] {
       if (*langSkipped)
         return;

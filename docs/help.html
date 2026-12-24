@@ -210,15 +210,15 @@
         </select>
         <a id="manualLink" href="manual.html">Full Manual</a>
         <a id="homeLink" href="index.html">Home</a>
-        <a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a id="discussLink" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discussions</a>
       </nav>
     </header>
 
     <main id="transcript" class="transcript" aria-live="polite">
       <section id="emptyState" class="empty-state">
         <div class="empty-state-inner">
-          <h1>Ask anything about Fanfare Live</h1>
-          <p>Answers are grounded in the official Stage Survival Manual in 23 languages, with direct UI screenshots and a built-in suggestion box. No login required.</p>
+          <h1 id="genieTitle">Ask anything about Fanfare Live</h1>
+          <p id="genieSub">Answers are grounded in the official Stage Survival Manual in 23 languages, with direct UI screenshots and a built-in suggestion box. No login required.</p>
           <div class="chips">
             <button type="button" class="chip" data-q="How do I stop my M-VAVE fader box from colliding with my Yamaha CK88 B3 drawbars?">Prevent MIDI CC collisions between two controllers</button>
             <button type="button" class="chip" data-q="How do I set up separate FOH and IEM mixes?">Set up separate FOH and IEM mixes</button>
@@ -264,16 +264,83 @@
     const COMPLETE_MANUAL_LANGS = new Set(["bn", "de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
     const manualLinkEl = document.getElementById("manualLink");
     const homeLinkEl = document.getElementById("homeLink");
+    const discussLinkEl = document.getElementById("discussLink");
+    const genieTitleEl = document.getElementById("genieTitle");
+    const genieSubEl = document.getElementById("genieSub");
+    const chipEls = Array.from(document.querySelectorAll(".chip"));
+
+    const EN_UI = {
+      navManual: "Full Manual",
+      navHome: "Home",
+      navDiscuss: "Discussions",
+      title: "Ask anything about Fanfare Live",
+      sub: "Answers are grounded in the official Stage Survival Manual in 23 languages, with direct UI screenshots and a built-in suggestion box. No login required.",
+      chips: chipEls.map((c) => [c.textContent, c.dataset.q]),
+      placeholder: inputEl.placeholder,
+      ask: sendBtn.textContent,
+      statusReady: "Grounded in Fanfare v2.0.2 Stage Survival Manual (23 Languages)",
+      statusConsulting: "Consulting Stage Genie...",
+      checking: "Checking the Stage Survival Manual...",
+      you: "You",
+      notice: "Notice"
+    };
+    let helpI18nCache = null;
+    let activeUi = EN_UI;
+
+    function resolveActiveCode() {
+      const opt = langSelect.options[langSelect.selectedIndex];
+      if (langSelect.value !== "auto" && opt && opt.dataset.code) return opt.dataset.code;
+      const navCode = (navigator.language || "en").toLowerCase().slice(0, 2);
+      return COMPLETE_MANUAL_LANGS.has(navCode) ? navCode : "en";
+    }
+
+    function applyGenieUi(pack) {
+      activeUi = pack || EN_UI;
+      if (manualLinkEl) manualLinkEl.textContent = activeUi.navManual || EN_UI.navManual;
+      if (homeLinkEl) homeLinkEl.textContent = activeUi.navHome || EN_UI.navHome;
+      if (discussLinkEl) discussLinkEl.textContent = activeUi.navDiscuss || EN_UI.navDiscuss;
+      if (genieTitleEl) genieTitleEl.textContent = activeUi.title || EN_UI.title;
+      if (genieSubEl) genieSubEl.textContent = activeUi.sub || EN_UI.sub;
+      const chips = Array.isArray(activeUi.chips) ? activeUi.chips : EN_UI.chips;
+      chipEls.forEach((btn, idx) => {
+        const pair = chips[idx] || EN_UI.chips[idx];
+        if (pair) {
+          btn.textContent = pair[0];
+          btn.dataset.q = pair[1];
+        }
+      });
+      inputEl.placeholder = activeUi.placeholder || EN_UI.placeholder;
+      sendBtn.textContent = activeUi.ask || EN_UI.ask;
+      if (!sendBtn.disabled) statusText.textContent = activeUi.statusReady || EN_UI.statusReady;
+    }
+
+    async function loadGenieUiForCode(code) {
+      document.documentElement.lang = code || "en";
+      if (!code || code === "en") {
+        applyGenieUi(EN_UI);
+        return;
+      }
+      try {
+        if (!helpI18nCache) {
+          const res = await fetch("help-i18n.json");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          helpI18nCache = await res.json();
+        }
+        applyGenieUi(helpI18nCache[code] || EN_UI);
+      } catch (_) {
+        applyGenieUi(EN_UI);
+      }
+    }
 
     function updateNavLinksForLang() {
-      const opt = langSelect.options[langSelect.selectedIndex];
-      const code = (opt && opt.dataset.code) ? opt.dataset.code : "en";
+      const code = resolveActiveCode();
       if (manualLinkEl) {
         manualLinkEl.href = COMPLETE_MANUAL_LANGS.has(code) ? `manual-${code}.html` : "manual.html";
       }
       if (homeLinkEl) {
-        homeLinkEl.href = (langSelect.value !== "auto" && code !== "en") ? `index.html?lang=${code}` : "index.html";
+        homeLinkEl.href = COMPLETE_MANUAL_LANGS.has(code) ? `index-${code}.html` : "index.html";
       }
+      loadGenieUiForCode(code);
     }
 
     const urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().trim();
@@ -357,7 +424,7 @@
       if (role === "assistant" && !isError) {
         label.innerHTML = `<img class="msg-avatar" src="stage_genie_avatar.jpg" alt="" /><span>Stage Genie</span>`;
       } else {
-        label.textContent = role === "user" ? "You" : "Notice";
+        label.textContent = role === "user" ? (activeUi.you || "You") : (activeUi.notice || "Notice");
       }
       const body = document.createElement("div");
       body.className = "msg-body";
@@ -406,10 +473,10 @@
 
     async function askQuestion(question) {
       appendMessage("user", question);
-      const pending = appendMessage("assistant", "Checking the Stage Survival Manual...");
+      const pending = appendMessage("assistant", activeUi.checking || "Checking the Stage Survival Manual...");
       sendBtn.disabled = true;
       inputEl.disabled = true;
-      statusText.textContent = "Consulting Stage Genie...";
+      statusText.textContent = activeUi.statusConsulting || "Consulting Stage Genie...";
 
       try {
         if (HELP_WORKER_URL.includes("YOUR-SUBDOMAIN")) {
@@ -430,7 +497,7 @@
         }
         renderAnswerWithSuggestion(pending.querySelector(".msg-body"), data.answer);
         history.push({ role: "user", content: question }, { role: "assistant", content: data.answer });
-        statusText.textContent = "Grounded in Fanfare v2.0.2 Stage Survival Manual (23 Languages)";
+        statusText.textContent = activeUi.statusReady || "Grounded in Fanfare v2.0.2 Stage Survival Manual (23 Languages)";
       } catch (err) {
         pending.classList.add("error");
         pending.querySelector(".msg-role").textContent = "Notice";

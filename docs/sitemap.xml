@@ -3,25 +3,761 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://openrig-host.github.io/fanfare/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
   </url>
   <url>
-    <loc>https://openrig-host.github.io/fanfare/mainstage-for-windows.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <priority>0.8</priority>
+    <loc>https://openrig-host.github.io/fanfare/index-bn.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
   </url>
   <url>
-    <loc>https://openrig-host.github.io/fanfare/help.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <priority>0.8</priority>
+    <loc>https://openrig-host.github.io/fanfare/index-de.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-el.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-es.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-fr.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-hi.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-hu.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-id.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-it.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-ja.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-ko.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-ms.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-nl.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-pa.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-pl.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-pt.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-ru.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-th.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-tl.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-tr.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-uk.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-vi.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/index-zh.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
+    <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/manual-fr.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/manual-hi.html" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/manual-hu.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/manual-id.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/manual-it.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/manual-ko.html" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/manual-ms.html" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/manual-nl.html" />
+    <xhtml:link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/manual-pa.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/manual-pl.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/manual-pt.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/manual-ru.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/manual-th.html" />
+    <xhtml:link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/manual-tl.html" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/manual-tr.html" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/manual-bn.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -47,10 +783,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-de.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -76,10 +813,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-el.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -105,10 +843,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-es.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -134,10 +873,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-fr.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -163,10 +903,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-hi.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -192,10 +933,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-hu.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -221,10 +963,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-id.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -250,10 +993,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-it.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -279,10 +1023,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-ja.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -308,10 +1053,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-ko.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -337,10 +1083,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-ms.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -366,10 +1113,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-nl.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -395,10 +1143,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-pa.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -424,10 +1173,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-pl.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -453,10 +1203,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-pt.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -482,10 +1233,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-ru.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -511,10 +1263,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-th.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -540,10 +1293,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-tl.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -569,10 +1323,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-tr.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -598,10 +1353,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-uk.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -627,10 +1383,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-vi.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -656,10 +1413,11 @@
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/manual-zh.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/manual-bn.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/manual-de.html" />
     <xhtml:link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/manual-el.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/manual-es.html" />
@@ -682,6 +1440,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/manual-uk.html" />
     <xhtml:link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/manual-vi.html" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/manual-zh.html" />
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/mainstage-for-windows.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://openrig-host.github.io/fanfare/help.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://openrig-host.github.io/fanfare/blog/2026-12-22-fanfare-2-0-2-speaks-your-language.html</loc>

@@ -1,0 +1,462 @@
+{
+  "bn": {
+    "navManual": "সম্পূর্ণ ম্যানুয়াল",
+    "navHome": "হোম",
+    "navDiscuss": "ফোরাম",
+    "title": "Fanfare Live নিয়ে যা খুশি জিজ্ঞেস করুন",
+    "sub": "23টি ভাষার অফিসিয়াল Stage Survival ম্যানুয়াল থেকে সরাসরি উত্তর, UI স্ক্রিনশট ও বিল্ট-ইন সাজেশন বক্স সহ। লগইন লাগে না।",
+    "chips": [
+      ["দুটি কন্ট্রোলারের মধ্যে MIDI CC সংঘর্ষ থামান", "আমার M-VAVE ফেডার বক্স আর Yamaha CK88 B3 ড্রবারের মধ্যে MIDI CC সংঘর্ষ কীভাবে থামাব?"],
+      ["আলাদা FOH ও IEM মিক্স সেটআপ করুন", "আলাদা FOH ও IEM মিক্স কীভাবে সেটআপ করব?"],
+      ["সাউন্ড না এলে ইমার্জেন্সি চেকলিস্ট", "একটা সিন্থ লোড করেছি কিন্তু কোনো আওয়াজ আসছে না। চেকলিস্টটা বলুন।"],
+      ["স্টেজ সেটআপ দিয়ে ব্যাকলাইন কিবোর্ড বদলান", "ব্যাকলাইন কিবোর্ড বাজানোর সময় স্টেজ সেটআপ ও হার্ডওয়্যার অ্যালিয়াস কীভাবে কাজ করে?"]
+    ],
+    "placeholder": "Fanfare নিয়ে প্রশ্ন লিখুন (যেমন: বেস + পিয়ানোর জন্য কিবোর্ড স্প্লিট করব কীভাবে?)...",
+    "ask": "জিজ্ঞেস করুন",
+    "statusReady": "Fanfare v2.0.2 Stage Survival ম্যানুয়াল (23টি ভাষা)",
+    "statusConsulting": "Stage Genie খুঁজছে...",
+    "checking": "Stage Survival ম্যানুয়াল দেখা হচ্ছে...",
+    "you": "আপনি",
+    "notice": "নোটিশ"
+  },
+  "de": {
+    "navManual": "Handbuch",
+    "navHome": "Startseite",
+    "navDiscuss": "Forum",
+    "title": "Frag alles über Fanfare Live",
+    "sub": "Antworten direkt aus dem offiziellen Stage Survival Manual in 23 Sprachen, mit UI-Screenshots und integrierter Vorschlagsbox. Kein Login nötig.",
+    "chips": [
+      ["MIDI-CC-Konflikte zwischen zwei Controllern verhindern", "Wie verhindere ich, dass meine M-VAVE Fader-Box mit den B3-Zugriegeln meines Yamaha CK88 kollidiert?"],
+      ["Getrennte FOH- und IEM-Mixe einrichten", "Wie richte ich getrennte FOH- und IEM-Mixe ein?"],
+      ["Kein Ton: Notfall-Checkliste", "Ich habe einen Synth geladen, höre aber keinen Ton. Geh die Checkliste mit mir durch."],
+      ["Backline-Keyboard mit Stage Setups tauschen", "Wie funktionieren Stage Setups und Hardware-Aliase bei einem fremden Backline-Keyboard?"]
+    ],
+    "placeholder": "Stelle eine Frage zu Fanfare (z. B. Wie splitte ich mein Keyboard für Bass + Piano?)...",
+    "ask": "Fragen",
+    "statusReady": "Basiert auf dem Fanfare v2.0.2 Stage Survival Manual (23 Sprachen)",
+    "statusConsulting": "Stage Genie sucht...",
+    "checking": "Prüfe das Stage Survival Manual...",
+    "you": "Du",
+    "notice": "Hinweis"
+  },
+  "el": {
+    "navManual": "Εγχειρίδιο",
+    "navHome": "Αρχική",
+    "navDiscuss": "Συζητήσεις",
+    "title": "Ρώτησε ό,τι θέλεις για το Fanfare Live",
+    "sub": "Απαντήσεις βασισμένες στο επίσημο Stage Survival Manual σε 23 γλώσσες, με στιγμιότυπα UI και κουτί προτάσεων. Χωρίς σύνδεση.",
+    "chips": [
+      ["Αποφυγή συγκρούσεων MIDI CC μεταξύ δύο ελεγκτών", "Πώς σταματώ το M-VAVE fader box μου από το να συγκρούεται με τα B3 drawbars του Yamaha CK88;"],
+      ["Ρύθμιση ξεχωριστών μίξεων FOH και IEM", "Πώς ρυθμίζω ξεχωριστές μίξεις FOH και IEM;"],
+      ["Λίστα ελέγχου έκτακτης ανάγκης χωρίς ήχο", "Φόρτωσα ένα synth αλλά δεν ακούω ήχο. Δείξε μου τη λίστα ελέγχου."],
+      ["Αλλαγή σε backline keyboard με Stage Setups", "Πώς λειτουργούν τα Stage Setups και τα hardware aliases σε ένα backline keyboard;"]
+    ],
+    "placeholder": "Κάνε μια ερώτηση για το Fanfare (π.χ. Πώς χωρίζω το κλαβιέ για μπάσο + πιάνο;)...",
+    "ask": "Ερώτηση",
+    "statusReady": "Βασισμένο στο Fanfare v2.0.2 Stage Survival Manual (23 γλώσσες)",
+    "statusConsulting": "Αναζήτηση στο Stage Genie...",
+    "checking": "Έλεγχος του Stage Survival Manual...",
+    "you": "Εσύ",
+    "notice": "Σημείωση"
+  },
+  "es": {
+    "navManual": "Manual completo",
+    "navHome": "Inicio",
+    "navDiscuss": "Debates",
+    "title": "Pregunta lo que quieras sobre Fanfare Live",
+    "sub": "Respuestas basadas en el Stage Survival Manual oficial en 23 idiomas, con capturas de pantalla y buzón de sugerencias integrado. Sin registro.",
+    "chips": [
+      ["Evitar colisiones MIDI CC entre dos controladores", "¿Cómo evito que mi caja de faders M-VAVE choque con los drawbars B3 de mi Yamaha CK88?"],
+      ["Configurar mezclas FOH e IEM separadas", "¿Cómo configuro mezclas FOH e IEM independientes?"],
+      ["Lista de emergencia si no hay sonido", "Cargué un sinte pero no escucho nada. Guíame por la lista de verificación."],
+      ["Cambiar a un teclado backline con Stage Setups", "¿Cómo funcionan Stage Setups y los alias de hardware al tocar en un teclado backline?"]
+    ],
+    "placeholder": "Haz una pregunta sobre Fanfare (ej. ¿Cómo divido mi teclado para bajo + piano?)...",
+    "ask": "Preguntar",
+    "statusReady": "Basado en el Fanfare v2.0.2 Stage Survival Manual (23 idiomas)",
+    "statusConsulting": "Consultando a Stage Genie...",
+    "checking": "Revisando el Stage Survival Manual...",
+    "you": "Tú",
+    "notice": "Aviso"
+  },
+  "fr": {
+    "navManual": "Manuel complet",
+    "navHome": "Accueil",
+    "navDiscuss": "Forum",
+    "title": "Posez vos questions sur Fanfare Live",
+    "sub": "Réponses basées sur le Stage Survival Manual officiel en 23 langues, avec captures d'écran UI et boîte à idées intégrée. Sans connexion.",
+    "chips": [
+      ["Éviter les conflits MIDI CC entre deux contrôleurs", "Comment empêcher mon boîtier de faders M-VAVE d'entrer en conflit avec les tirettes B3 de mon Yamaha CK88 ?"],
+      ["Configurer des mixages FOH et IEM séparés", "Comment configurer des mixages FOH et IEM séparés ?"],
+      ["Checklist d'urgence sans son", "J'ai chargé un synthé mais je n'entends aucun son. Guidez-moi dans la checklist."],
+      ["Passer sur un clavier backline avec Stage Setups", "Comment fonctionnent Stage Setups et les alias matériels sur un clavier backline ?"]
+    ],
+    "placeholder": "Posez une question sur Fanfare (ex. Comment splitter mon clavier basse + piano ?)...",
+    "ask": "Envoyer",
+    "statusReady": "Basé sur le Fanfare v2.0.2 Stage Survival Manual (23 langues)",
+    "statusConsulting": "Consultation de Stage Genie...",
+    "checking": "Vérification du Stage Survival Manual...",
+    "you": "Vous",
+    "notice": "Note"
+  },
+  "hi": {
+    "navManual": "पूरा मैनुअल",
+    "navHome": "होम",
+    "navDiscuss": "चर्चा",
+    "title": "Fanfare Live के बारे में कुछ भी पूछें",
+    "sub": "23 भाषाओं में आधिकारिक Stage Survival Manual पर आधारित उत्तर, सीधे UI स्क्रीनशॉट और बिल्ट-इन सुझाव बॉक्स के साथ। लॉगिन की ज़रूरत नहीं।",
+    "chips": [
+      ["दो कंट्रोलर के बीच MIDI CC टकराव रोकें", "मैं अपने M-VAVE फेडर बॉक्स को अपने Yamaha CK88 B3 ड्रॉबार्स से टकराने से कैसे रोकूं?"],
+      ["अलग FOH और IEM मिक्स सेटअप करें", "मैं अलग-अलग FOH और IEM मिक्स कैसे सेटअप करूं?"],
+      ["आवाज़ न आने पर इमरजेंसी चेकलिस्ट", "मैंने सिंथ लोड किया है लेकिन कोई आवाज़ नहीं आ रही। चेकलिस्ट बताएं।"],
+      ["Stage Setups से बैकलाइन कीबोर्ड बदलें", "बैकलाइन कीबोर्ड बजाते समय Stage Setups और हार्डवेयर एलियास कैसे काम करते हैं?"]
+    ],
+    "placeholder": "Fanfare के बारे में प्रश्न पूछें (जैसे: बेस + पियानो के लिए कीबोर्ड स्प्लिट कैसे करूं?)...",
+    "ask": "पूछें",
+    "statusReady": "Fanfare v2.0.2 Stage Survival Manual (23 भाषाएँ) पर आधारित",
+    "statusConsulting": "Stage Genie खोज रहा है...",
+    "checking": "Stage Survival Manual जाँच रहा है...",
+    "you": "आप",
+    "notice": "सूचना"
+  },
+  "hu": {
+    "navManual": "Teljes kézikönyv",
+    "navHome": "Főoldal",
+    "navDiscuss": "Fórum",
+    "title": "Kérdezz bármit a Fanfare Live-ról",
+    "sub": "Válaszok a hivatalos, 23 nyelvű Stage Survival Manual alapján, közvetlen UI képernyőképekkel és beépített ötletládával. Bejelentkezés nélkül.",
+    "chips": [
+      ["MIDI CC ütközések megelőzése két kontroller között", "Hogyan akadályozzam meg, hogy az M-VAVE fader dobozom összeakadjon a Yamaha CK88 B3 húzóregisztereivel?"],
+      ["Külön FOH és IEM mix beállítása", "Hogyan állítsak be külön FOH és IEM mixet?"],
+      ["Nincs hang: vészhelyzeti ellenőrzőlista", "Betöltöttem egy szintit, de nincs hang. Menjünk végig az ellenőrzőlistán."],
+      ["Váltás bérelt billentyűre a Stage Setups-szal", "Hogyan működik a Stage Setups és a hardver-alias egy backline billentyűnél?"]
+    ],
+    "placeholder": "Kérdezz a Fanfare-ról (pl. Hogyan spliteljem a billentyűt basszus + zongorára?)...",
+    "ask": "Kérdezés",
+    "statusReady": "A Fanfare v2.0.2 Stage Survival Manual alapján (23 nyelv)",
+    "statusConsulting": "Stage Genie keresése...",
+    "checking": "Stage Survival Manual ellenőrzése...",
+    "you": "Te",
+    "notice": "Megjegyzés"
+  },
+  "id": {
+    "navManual": "Panduan Lengkap",
+    "navHome": "Beranda",
+    "navDiscuss": "Diskusi",
+    "title": "Tanyakan apa saja tentang Fanfare Live",
+    "sub": "Jawaban berdasarkan Stage Survival Manual resmi dalam 23 bahasa, lengkap dengan screenshot UI dan kotak saran bawaan. Tanpa login.",
+    "chips": [
+      ["Cegah tabrakan MIDI CC antar dua kontroler", "Bagaimana cara mencegah M-VAVE fader box saya bentrok dengan drawbar B3 Yamaha CK88?"],
+      ["Atur mix FOH dan IEM terpisah", "Bagaimana cara mengatur mix FOH dan IEM secara terpisah?"],
+      ["Daftar periksa darurat tidak ada suara", "Saya memuat synth tetapi tidak ada suara. Pandu saya melewati daftar periksanya."],
+      ["Ganti ke keyboard backline dengan Stage Setups", "Bagaimana cara kerja Stage Setups dan alias hardware saat memakai keyboard backline?"]
+    ],
+    "placeholder": "Ajukan pertanyaan Fanfare (mis. Bagaimana cara split keyboard untuk bass + piano?)...",
+    "ask": "Tanya",
+    "statusReady": "Berdasarkan Fanfare v2.0.2 Stage Survival Manual (23 Bahasa)",
+    "statusConsulting": "Menghubungi Stage Genie...",
+    "checking": "Memeriksa Stage Survival Manual...",
+    "you": "Anda",
+    "notice": "Catatan"
+  },
+  "it": {
+    "navManual": "Manuale completo",
+    "navHome": "Home",
+    "navDiscuss": "Discussioni",
+    "title": "Chiedi qualsiasi cosa su Fanfare Live",
+    "sub": "Risposte basate sullo Stage Survival Manual ufficiale in 23 lingue, con screenshot dell'interfaccia e box suggerimenti integrato. Nessun accesso richiesto.",
+    "chips": [
+      ["Evita conflitti MIDI CC tra due controller", "Come impedisco al mio controller M-VAVE di entrare in conflitto con i drawbar B3 della Yamaha CK88?"],
+      ["Configura mix FOH e IEM separati", "Come configuro mix FOH e IEM separati?"],
+      ["Checklist d'emergenza senza audio", "Ho caricato un synth ma non sento alcun suono. Guidami nella checklist."],
+      ["Passa a una tastiera backline con Stage Setups", "Come funzionano Stage Setups e gli alias hardware con una tastiera backline?"]
+    ],
+    "placeholder": "Fai una domanda su Fanfare (es. Come divido la tastiera per basso + piano?)...",
+    "ask": "Chiedi",
+    "statusReady": "Basato sul Fanfare v2.0.2 Stage Survival Manual (23 lingue)",
+    "statusConsulting": "Consultazione di Stage Genie...",
+    "checking": "Controllo dello Stage Survival Manual...",
+    "you": "Tu",
+    "notice": "Avviso"
+  },
+  "ja": {
+    "navManual": "マニュアル",
+    "navHome": "ホーム",
+    "navDiscuss": "フォーラム",
+    "title": "Fanfare Live について何でも質問してください",
+    "sub": "23言語対応の公式 Stage Survival マニュアルに基づき、UI スクリーンショット付きで回答します。提案ボックス内蔵・ログイン不要。",
+    "chips": [
+      ["2台のコントローラー間の MIDI CC 衝突を防ぐ", "M-VAVE フェーダーボックスと Yamaha CK88 の B3 ドローバーの MIDI CC 衝突を防ぐには？"],
+      ["FOH と IEM の独立ミックスを設定する", "FOH と IEM のミックスを別々に設定する方法を教えてください。"],
+      ["音が出ないときの緊急チェックリスト", "シンセを読み込んだのに音が出ません。チェックリストを順に見せてください。"],
+      ["Stage Setups でレンタル鍵盤に切り替える", "バックライン鍵盤を使うとき、Stage Setups とハードウェアエイリアスはどう機能しますか？"]
+    ],
+    "placeholder": "Fanfare について質問を入力（例：ベースとピアノでスプリットするには？）...",
+    "ask": "質問",
+    "statusReady": "Fanfare v2.0.2 Stage Survival マニュアル準拠（23言語）",
+    "statusConsulting": "Stage Genie に問い合わせ中...",
+    "checking": "Stage Survival マニュアルを確認中...",
+    "you": "あなた",
+    "notice": "お知らせ"
+  },
+  "ko": {
+    "navManual": "전체 매뉴얼",
+    "navHome": "홈",
+    "navDiscuss": "토론",
+    "title": "Fanfare Live에 대해 무엇이든 물어보세요",
+    "sub": "23개 언어 공식 Stage Survival 매뉴얼을 기반으로 UI 스크린샷과 함께 답변합니다. 제안함 내장, 로그인 불필요.",
+    "chips": [
+      ["두 컨트롤러 간 MIDI CC 충돌 방지", "M-VAVE 페이더 박스와 Yamaha CK88 B3 드로바의 MIDI CC 충돌을 어떻게 막나요?"],
+      ["FOH와 IEM 믹스 분리 설정", "FOH와 IEM 믹스를 따로 설정하려면 어떻게 하나요?"],
+      ["소리가 안 날 때 긴급 체크리스트", "신스를 불러왔는데 소리가 안 나요. 체크리스트를 알려주세요."],
+      ["Stage Setups로 백라인 건반 교체하기", "백라인 건반을 쓸 때 Stage Setups와 하드웨어 별칭은 어떻게 작동하나요?"]
+    ],
+    "placeholder": "Fanfare 질문을 입력하세요 (예: 베이스 + 피아노 스플릿은 어떻게 설정하나요?)...",
+    "ask": "질문",
+    "statusReady": "Fanfare v2.0.2 Stage Survival 매뉴얼 기반 (23개 언어)",
+    "statusConsulting": "Stage Genie에 문의 중...",
+    "checking": "Stage Survival 매뉴얼 확인 중...",
+    "you": "나",
+    "notice": "안내"
+  },
+  "ms": {
+    "navManual": "Manual Penuh",
+    "navHome": "Laman Utama",
+    "navDiscuss": "Perbincangan",
+    "title": "Tanya apa sahaja tentang Fanfare Live",
+    "sub": "Jawapan berdasarkan Stage Survival Manual rasmi dalam 23 bahasa, lengkap dengan tangkapan skrin UI dan kotak cadangan terbina. Tanpa log masuk.",
+    "chips": [
+      ["Elak pertembungan MIDI CC antara dua pengawal", "Bagaimana cara mengelakkan kotak fader M-VAVE bertembung dengan drawbar B3 Yamaha CK88 saya?"],
+      ["Sediakan mix FOH dan IEM berasingan", "Bagaimana cara menyediakan mix FOH dan IEM secara berasingan?"],
+      ["Senarai semak kecemasan tiada bunyi", "Saya telah muatkan synth tetapi tiada bunyi kedengaran. Tunjukkan senarai semaknya."],
+      ["Tukar ke papan kekunci backline dengan Stage Setups", "Bagaimanakah Stage Setups dan alias perkakasan berfungsi pada papan kekunci backline?"]
+    ],
+    "placeholder": "Tanya soalan Fanfare (cth. Bagaimana cara split papan kekunci untuk bass + piano?)...",
+    "ask": "Tanya",
+    "statusReady": "Berdasarkan Fanfare v2.0.2 Stage Survival Manual (23 Bahasa)",
+    "statusConsulting": "Menghubungi Stage Genie...",
+    "checking": "Menyemak Stage Survival Manual...",
+    "you": "Anda",
+    "notice": "Notis"
+  },
+  "nl": {
+    "navManual": "Volledige handleiding",
+    "navHome": "Home",
+    "navDiscuss": "Discussies",
+    "title": "Vraag alles over Fanfare Live",
+    "sub": "Antwoorden gebaseerd op het officiële Stage Survival Manual in 23 talen, met UI-screenshots en ingebouwde ideeënbus. Geen login vereist.",
+    "chips": [
+      ["Voorkom MIDI CC-conflicten tussen twee controllers", "Hoe voorkom ik dat mijn M-VAVE faderbox botst met de B3-drawbars van mijn Yamaha CK88?"],
+      ["Aparte FOH- en IEM-mixen instellen", "Hoe stel ik aparte FOH- en IEM-mixen in?"],
+      ["Geen geluid: noodchecklist", "Ik heb een synth geladen maar hoor geen geluid. Loop de checklist met me door."],
+      ["Wisselen naar een backline-keyboard met Stage Setups", "Hoe werken Stage Setups en hardware-aliassen op een backline-keyboard?"]
+    ],
+    "placeholder": "Stel een vraag over Fanfare (bijv. Hoe split ik mijn keyboard voor bas + piano?)...",
+    "ask": "Vraag",
+    "statusReady": "Gebaseerd op Fanfare v2.0.2 Stage Survival Manual (23 talen)",
+    "statusConsulting": "Stage Genie raadplegen...",
+    "checking": "Stage Survival Manual controleren...",
+    "you": "Jij",
+    "notice": "Melding"
+  },
+  "pa": {
+    "navManual": "ਪੂਰਾ ਮੈਨੂਅਲ",
+    "navHome": "ਹੋਮ",
+    "navDiscuss": "ਚਰਚਾ",
+    "title": "Fanfare Live ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ",
+    "sub": "23 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅਧਿਕਾਰਤ Stage Survival Manual ਤੇ ਆਧਾਰਿਤ ਜਵਾਬ, ਸਿੱਧੇ UI ਸਕ੍ਰੀਨਸ਼ੌਟ ਅਤੇ ਸੁਝਾਅ ਬਾਕਸ ਸਮੇਤ। ਲੌਗਇਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
+    "chips": [
+      ["ਦੋ ਕੰਟਰੋਲਰਾਂ ਵਿਚਕਾਰ MIDI CC ਟਕਰਾਅ ਰੋਕੋ", "ਮੈਂ ਆਪਣੇ M-VAVE ਫੇਡਰ ਬਾਕਸ ਨੂੰ Yamaha CK88 B3 ਡ੍ਰਾਬਾਰਾਂ ਨਾਲ ਟਕਰਾਉਣ ਤੋਂ ਕਿਵੇਂ ਰੋਕਾਂ?"],
+      ["ਵੱਖਰੇ FOH ਅਤੇ IEM ਮਿਕਸ ਸੈੱਟਅੱਪ ਕਰੋ", "ਮੈਂ ਵੱਖਰੇ FOH ਅਤੇ IEM ਮਿਕਸ ਕਿਵੇਂ ਸੈੱਟਅੱਪ ਕਰਾਂ?"],
+      ["ਆਵਾਜ਼ ਨਾ ਆਉਣ ਤੇ ਐਮਰਜੈਂਸੀ ਚੈੱਕਲਿਸਟ", "ਮੈਂ ਸਿੰਥ ਲੋਡ ਕੀਤਾ ਹੈ ਪਰ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ। ਚੈੱਕਲਿਸਟ ਦੱਸੋ।"],
+      ["Stage Setups ਨਾਲ ਬੈਕਲਾਈਨ ਕੀਬੋਰਡ ਬਦਲੋ", "ਬੈਕਲਾਈਨ ਕੀਬੋਰਡ ਵਜਾਉਂਦੇ ਸਮੇਂ Stage Setups ਅਤੇ ਹਾਰਡਵੇਅਰ ਐਲੀਅਸ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ?"]
+    ],
+    "placeholder": "Fanfare ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋ (ਜਿਵੇਂ: ਬੇਸ + ਪਿਆਨੋ ਲਈ ਕੀਬੋਰਡ ਸਪਲਿੱਟ ਕਿਵੇਂ ਕਰਾਂ?)...",
+    "ask": "ਪੁੱਛੋ",
+    "statusReady": "Fanfare v2.0.2 Stage Survival Manual (23 ਭਾਸ਼ਾਵਾਂ) ਤੇ ਆਧਾਰਿਤ",
+    "statusConsulting": "Stage Genie ਖੋਜ ਰਿਹਾ ਹੈ...",
+    "checking": "Stage Survival Manual ਜਾਂਚ ਰਿਹਾ ਹੈ...",
+    "you": "ਤੁਸੀਂ",
+    "notice": "ਸੂਚਨਾ"
+  },
+  "pl": {
+    "navManual": "Pełna instrukcja",
+    "navHome": "Start",
+    "navDiscuss": "Dyskusje",
+    "title": "Zapytaj o cokolwiek w Fanfare Live",
+    "sub": "Odpowiedzi oparte na oficjalnym Stage Survival Manual w 23 językach, ze zrzutami ekranu UI i skrzynką sugestii. Bez logowania.",
+    "chips": [
+      ["Zapobiegaj konfliktom MIDI CC między dwoma kontrolerami", "Jak sprawić, by mój kontroler M-VAVE nie kolidował z drawbarami B3 w Yamaha CK88?"],
+      ["Skonfiguruj osobne miksy FOH i IEM", "Jak skonfigurować osobne miksy FOH i IEM?"],
+      ["Awaryjna checklista: brak dźwięku", "Załadowałem syntezator, ale nie ma dźwięku. Przeprowadź mnie przez checklistę."],
+      ["Przełącz na klawiaturę backline ze Stage Setups", "Jak działają Stage Setups i aliasy sprzętowe na pożyczonej klawiaturze backline?"]
+    ],
+    "placeholder": "Zadaj pytanie o Fanfare (np. Jak podzielić klawiaturę na bas + pianino?)...",
+    "ask": "Zapytaj",
+    "statusReady": "Na podstawie Fanfare v2.0.2 Stage Survival Manual (23 języki)",
+    "statusConsulting": "Pytam Stage Genie...",
+    "checking": "Sprawdzam Stage Survival Manual...",
+    "you": "Ty",
+    "notice": "Uwaga"
+  },
+  "pt": {
+    "navManual": "Manual completo",
+    "navHome": "Início",
+    "navDiscuss": "Discussões",
+    "title": "Pergunte qualquer coisa sobre o Fanfare Live",
+    "sub": "Respostas baseadas no Stage Survival Manual oficial em 23 idiomas, com capturas de tela da interface e caixa de sugestões integrada. Sem login.",
+    "chips": [
+      ["Evitar conflitos MIDI CC entre dois controladores", "Como evito que meu controlador M-VAVE entre em conflito com os drawbars B3 do meu Yamaha CK88?"],
+      ["Configurar mixagens FOH e IEM separadas", "Como configuro mixagens FOH e IEM separadas?"],
+      ["Checklist de emergência sem som", "Carreguei um synth mas não sai som. Me guie pelo checklist."],
+      ["Trocar para um teclado backline com Stage Setups", "Como funcionam o Stage Setups e os apelidos de hardware ao tocar num teclado backline?"]
+    ],
+    "placeholder": "Faça uma pergunta sobre o Fanfare (ex.: Como dividir o teclado para baixo + piano?)...",
+    "ask": "Perguntar",
+    "statusReady": "Baseado no Fanfare v2.0.2 Stage Survival Manual (23 idiomas)",
+    "statusConsulting": "Consultando o Stage Genie...",
+    "checking": "Verificando o Stage Survival Manual...",
+    "you": "Você",
+    "notice": "Aviso"
+  },
+  "ru": {
+    "navManual": "Полное руководство",
+    "navHome": "Главная",
+    "navDiscuss": "Форум",
+    "title": "Спросите что угодно о Fanfare Live",
+    "sub": "Ответы на основе официального Stage Survival Manual на 23 языках со скриншотами интерфейса и встроенной формой предложений. Без регистрации.",
+    "chips": [
+      ["Устранить конфликты MIDI CC между двумя контроллерами", "Как предотвратить конфликт между моим фейдер-боксом M-VAVE и дроубарами B3 на Yamaha CK88?"],
+      ["Настроить раздельные миксы FOH и IEM", "Как настроить раздельные миксы FOH и IEM?"],
+      ["Экстренный чек-лист при пропаже звука", "Я загрузил синт, но звука нет. Проведите меня по чек-листу."],
+      ["Переход на бэклайн-клавиатуру через Stage Setups", "Как работают Stage Setups и аппаратные роли при игре на чужой бэклайн-клавиатуре?"]
+    ],
+    "placeholder": "Задайте вопрос о Fanfare (напр.: Как разделить клавиатуру на бас + пиано?)...",
+    "ask": "Спросить",
+    "statusReady": "На основе Fanfare v2.0.2 Stage Survival Manual (23 языка)",
+    "statusConsulting": "Запрос к Stage Genie...",
+    "checking": "Проверка Stage Survival Manual...",
+    "you": "Вы",
+    "notice": "Примечание"
+  },
+  "th": {
+    "navManual": "คู่มือฉบับเต็ม",
+    "navHome": "หน้าแรก",
+    "navDiscuss": "พูดคุย",
+    "title": "ถามได้ทุกเรื่องเกี่ยวกับ Fanfare Live",
+    "sub": "คำตอบอ้างอิงจาก Stage Survival Manual ทางการใน 23 ภาษา พร้อมภาพหน้าจอ UI และกล่องเสนอแนะในตัว ไม่ต้องล็อกอิน",
+    "chips": [
+      ["ป้องกัน MIDI CC ชนกันระหว่างสองคอนโทรลเลอร์", "จะป้องกันไม่ให้กล่องเฟเดอร์ M-VAVE ชนกับดรอว์บาร์ B3 ของ Yamaha CK88 ได้อย่างไร?"],
+      ["ตั้งค่ามิกซ์ FOH และ IEM แยกกัน", "ตั้งค่ามิกซ์ FOH และ IEM แยกกันอย่างไร?"],
+      ["เช็กลิสต์ฉุกเฉินเมื่อไม่มีเสียง", "โหลดซินธ์แล้วแต่ไม่มีเสียง ช่วยไล่เช็กลิสต์ให้หน่อย"],
+      ["สลับใช้คีย์บอร์ดแบ็กไลน์ด้วย Stage Setups", "Stage Setups และ hardware aliases ทำงานอย่างไรเมื่อใช้คีย์บอร์ดแบ็กไลน์?"]
+    ],
+    "placeholder": "พิมพ์คำถามเกี่ยวกับ Fanfare (เช่น แบ่งคีย์บอร์ดสำหรับเบส + เปียโนอย่างไร?)...",
+    "ask": "ถาม",
+    "statusReady": "อ้างอิงจาก Fanfare v2.0.2 Stage Survival Manual (23 ภาษา)",
+    "statusConsulting": "กำลังถาม Stage Genie...",
+    "checking": "กำลังตรวจสอบ Stage Survival Manual...",
+    "you": "คุณ",
+    "notice": "แจ้งเตือน"
+  },
+  "tl": {
+    "navManual": "Buong Manwal",
+    "navHome": "Home",
+    "navDiscuss": "Usapan",
+    "title": "Magtanong ng kahit ano tungkol sa Fanfare Live",
+    "sub": "Mga sagot na nakabatay sa opisyal na Stage Survival Manual sa 23 wika, may direktang UI screenshots at built-in na suggestion box. Walang login.",
+    "chips": [
+      ["Pigilan ang banggaan ng MIDI CC sa dalawang controller", "Paano ko pipigilan ang M-VAVE fader box ko na makipagbanggaan sa Yamaha CK88 B3 drawbars ko?"],
+      ["Mag-set up ng hiwalay na FOH at IEM mix", "Paano mag-set up ng hiwalay na FOH at IEM mix?"],
+      ["Emergency checklist kapag walang tunog", "Nag-load ako ng synth pero walang tunog. Gabayan mo ako sa checklist."],
+      ["Lumipat sa backline keyboard gamit ang Stage Setups", "Paano gumagana ang Stage Setups at hardware aliases kapag gumagamit ng backline keyboard?"]
+    ],
+    "placeholder": "Magtanong tungkol sa Fanfare (hal. Paano i-split ang keyboard para sa bass + piano?)...",
+    "ask": "Tanungin",
+    "statusReady": "Nakabatay sa Fanfare v2.0.2 Stage Survival Manual (23 Wika)",
+    "statusConsulting": "Kumokonsulta sa Stage Genie...",
+    "checking": "Sinusuri ang Stage Survival Manual...",
+    "you": "Ikaw",
+    "notice": "Paalala"
+  },
+  "tr": {
+    "navManual": "Tam Kılavuz",
+    "navHome": "Ana Sayfa",
+    "navDiscuss": "Tartışma",
+    "title": "Fanfare Live hakkında istediğini sor",
+    "sub": "23 dildeki resmi Stage Survival Kılavuzu'na dayanan yanıtlar, doğrudan arayüz ekran görüntüleri ve dahili öneri kutusu ile. Giriş gerekmez.",
+    "chips": [
+      ["İki kontrolcü arasında MIDI CC çakışmasını önle", "M-VAVE fader kutumun Yamaha CK88 B3 drawbar'larıyla çakışmasını nasıl önlerim?"],
+      ["Ayrı FOH ve IEM miksleri kur", "Ayrı FOH ve IEM miksleri nasıl ayarlanır?"],
+      ["Ses yok acil durum kontrol listesi", "Bir synth yükledim ama ses gelmiyor. Kontrol listesinde bana rehberlik et."],
+      ["Stage Setups ile backline klavyeye geç", "Backline klavye çalarken Stage Setups ve donanım rolleri nasıl çalışır?"]
+    ],
+    "placeholder": "Fanfare hakkında bir soru sor (örn. Bas + piyano için klavyeyi nasıl bölerim?)...",
+    "ask": "Sor",
+    "statusReady": "Fanfare v2.0.2 Stage Survival Kılavuzu tabanlı (23 Dil)",
+    "statusConsulting": "Stage Genie'ye danışılıyor...",
+    "checking": "Stage Survival Kılavuzu kontrol ediliyor...",
+    "you": "Sen",
+    "notice": "Bilgi"
+  },
+  "uk": {
+    "navManual": "Повний посібник",
+    "navHome": "Головна",
+    "navDiscuss": "Форум",
+    "title": "Запитайте будь-що про Fanfare Live",
+    "sub": "Відповіді на основі офіційного Stage Survival Manual 23 мовами зі скриншотами інтерфейсу та вбудованою формою пропозицій. Без входу.",
+    "chips": [
+      ["Уникнути конфліктів MIDI CC між двома контролерами", "Як запобігти конфлікту між моїм фейдер-боксом M-VAVE і дроубарами B3 на Yamaha CK88?"],
+      ["Налаштувати окремі мікси FOH і IEM", "Як налаштувати окремі мікси FOH і IEM?"],
+      ["Екстрений чек-лист, якщо немає звуку", "Я завантажив синт, але звуку немає. Проведіть мене чек-листом."],
+      ["Перехід на беклайн-клавіатуру через Stage Setups", "Як працюють Stage Setups і апаратні ролі під час гри на беклайн-клавіатурі?"]
+    ],
+    "placeholder": "Поставте запитання про Fanfare (напр.: Як розділити клавіатуру на бас + піано?)...",
+    "ask": "Запитати",
+    "statusReady": "На основі Fanfare v2.0.2 Stage Survival Manual (23 мови)",
+    "statusConsulting": "Запит до Stage Genie...",
+    "checking": "Перевірка Stage Survival Manual...",
+    "you": "Ви",
+    "notice": "Примітка"
+  },
+  "vi": {
+    "navManual": "Hướng dẫn đầy đủ",
+    "navHome": "Trang chủ",
+    "navDiscuss": "Thảo luận",
+    "title": "Hỏi bất cứ điều gì về Fanfare Live",
+    "sub": "Câu trả lời dựa trên Stage Survival Manual chính thức bằng 23 ngôn ngữ, kèm ảnh chụp giao diện trực tiếp và hộp góp ý tích hợp. Không cần đăng nhập.",
+    "chips": [
+      ["Tránh xung đột MIDI CC giữa hai bộ điều khiển", "Làm sao ngăn hộp fader M-VAVE xung đột với drawbar B3 trên Yamaha CK88 của tôi?"],
+      ["Thiết lập mix FOH và IEM riêng biệt", "Làm sao thiết lập hai đường mix FOH và IEM riêng biệt?"],
+      ["Danh sách kiểm tra khẩn cấp khi mất tiếng", "Tôi đã nạp synth nhưng không nghe thấy tiếng. Hướng dẫn tôi kiểm tra từng bước."],
+      ["Đổi sang đàn backline với Stage Setups", "Stage Setups và bí danh phần cứng hoạt động ra sao khi chơi đàn backline?"]
+    ],
+    "placeholder": "Đặt câu hỏi về Fanfare (vd: Làm sao chia bàn phím cho bass + piano?)...",
+    "ask": "Hỏi",
+    "statusReady": "Dựa trên Fanfare v2.0.2 Stage Survival Manual (23 ngôn ngữ)",
+    "statusConsulting": "Đang hỏi Stage Genie...",
+    "checking": "Đang kiểm tra Stage Survival Manual...",
+    "you": "Bạn",
+    "notice": "Lưu ý"
+  },
+  "zh": {
+    "navManual": "完整手册",
+    "navHome": "首页",
+    "navDiscuss": "讨论",
+    "title": "关于 Fanfare Live，随便问",
+    "sub": "基于 23 种语言官方 Stage Survival 手册作答，附带界面截图与内置建议箱，无需登录。",
+    "chips": [
+      ["防止两个控制器之间的 MIDI CC 冲突", "如何防止我的 M-VAVE 推子盒与 Yamaha CK88 的 B3 拉杆发生 MIDI CC 冲突？"],
+      ["设置独立的 FOH 和 IEM 混音", "如何设置独立的 FOH 和 IEM 混音？"],
+      ["无声应急排查清单", "我加载了合成器但没有声音，请带我一步步排查。"],
+      ["用 Stage Setups 切换租赁键盘", "在演出现场换用租赁键盘时，Stage Setups 和硬件角色别名如何工作？"]
+    ],
+    "placeholder": "输入关于 Fanfare 的问题（例如：如何把键盘分成贝斯 + 钢琴？）...",
+    "ask": "提问",
+    "statusReady": "基于 Fanfare v2.0.2 Stage Survival 手册（23 种语言）",
+    "statusConsulting": "正在询问 Stage Genie...",
+    "checking": "正在查阅 Stage Survival 手册...",
+    "you": "你",
+    "notice": "提示"
+  }
+}
