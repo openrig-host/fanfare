@@ -6300,7 +6300,7 @@
     "listen": {
       "eyebrow": "Pakinggan",
       "h2": "Labindalawang demo. Walang external VST.",
-      "lead": "Live na na-record sa built-in na 24-bit FOH WAV recorder.",
+      "lead": "Ni-record nang live sa built-in na 24-bit FOH WAV recorder.",
       "zeroVst": "WALANG EXTERNAL NA VST",
       "moreLink": "Pakinggan lahat ng 12 studio demo →",
       "descs": [
@@ -6348,7 +6348,7 @@
         "<strong>10-Band EQ na may Live <code>RTA POST</code> FFT:</strong> Tumpak na <code>Independent</code> cuts o musikal na <code>Curve Link</code> na may real-time spectrum sa likod ng EQ.",
         "<strong>Studio Dynamics at Gate:</strong> Lock-free Noise Gate at 5-preset Compressor na may live Gain Reduction meter.",
         "<strong>Delay, LushReverb, Chorus at Musette:</strong> 4-mode Delay na may Tap Tempo, LushReverb, stereo Chorus, at Musette Detuner.",
-        "<strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga kwarto, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip."
+        "<strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga espasyo, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip."
       ],
       "eyebrowI18n": "Para sa mga stage sa buong mundo · 22 wika",
       "h2I18n": "Alam ng Fanfare ang wika ng musika — at 22 iba pa.",
