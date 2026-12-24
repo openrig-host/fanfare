@@ -3957,8 +3957,8 @@
         "Quadra · 내장 진공관 앰프와 스테레오 딜레이를 거친 샘플링 jRhodes3d 타인.",
         "Quadra · 왼손 NBO 튜바 스플릿과 GeneralUser GS 뮤제트 아코디언 조합.",
         "Quadra · 스테레오 홀 리버브 속 디튠 와이드스크린 신스 스트링과 브라스 스웰.",
-        "Doo-B Organ · AO-28 진공관 그릿, 드로우바 바이트, Dual Leslie 122 스핀업.",
-        "HotelBar EP · 약한 터치의 벨 같은 따뜻함에서 유기적인 진공관 바크까지.",
+        "Doo-B Organ · AO-28 진공관 그릿, 드로바의 물림, Dual Leslie 122 스핀업.",
+        "HotelBar EP · 약한 터치의 벨 같은 따뜻함에서 유기적인 진공관의 거친 울림까지.",
         "HotelBar EP · 빠른 Leslie 122 로터리와 홀수 배음 리드의 찰진 타격감.",
         "Poloshirt FM · 내장 BBD 코러스가 어우러진 클래식 6-op FM 일렉트릭 피아노.",
         "Hairspray · 스테레오 유니슨 스택의 펀치감 있는 폴리포닉 아날로그 브라스.",
@@ -3980,7 +3980,7 @@
         "<strong>Gig Notepad &amp; 태블릿 PDF 미러링:</strong> 곡별 PDF 악보, 야간 모드, MIDI 페달 페이지 넘김, A-B 구간 반복, 75%/85%/100% 속도 조절, Wi-Fi 자동 미러링."
       ],
       "bullets2": [
-        "<strong>최대 31대 MIDI 장치 동시 지원:</strong> OS USB 포트 대신 <code>@Main Keys</code>, <code>@Upper Keys</code> 같은 논리적 역할에 스트립을 연결합니다.",
+        "<strong>최대 31대 MIDI 장치 동시 지원:</strong> 원시 USB 포트 대신 <code>@Main Keys</code>, <code>@Upper Keys</code> 같은 논리적 역할에 스트립을 연결합니다.",
         "<strong>원탭 Learn &amp; 라이브 모니터:</strong> 사운드체크에서 대여 건반의 키 하나만 누르면 모든 스플릿과 곡이 즉시 따라옵니다.",
         "<strong>장치별 입력 보정:</strong> 음 끊김 없는 전역 이조, MIDI 채널 리맵, 벨로시티 커브, 반전 서스테인 페달을 한곳에서 해결.",
         "<strong>오디오 인터페이스 캡처:</strong> ASIO/CoreAudio 드라이버와 FOH/IEM 출력을 저장해 스튜디오와 무대 랙을 즉시 전환."
