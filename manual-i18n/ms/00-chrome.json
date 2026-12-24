@@ -20,7 +20,7 @@
     {
       "id": "no-sound",
       "class": "",
-      "label": "3. Senarai Semak Darurat Tanpa Bunyi"
+      "label": "3. Senarai Semak Kecemasan Tanpa Bunyi"
     },
     {
       "id": "main-mixer",
@@ -35,12 +35,12 @@
     {
       "id": "strips",
       "class": "",
-      "label": "6. Strip, FOH & Trim IEM"
+      "label": "6. Jalur, FOH & Trim IEM"
     },
     {
       "id": "channel-strip-dsp",
       "class": "",
-      "label": "7. Strip DSP, LushReverb & IR"
+      "label": "7. Jalur DSP, LushReverb & IR"
     },
     {
       "id": "pedalboard",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & 1984 Rig"
+      "label": "12c. Poloshirt FM & 1984 Rig"
     },
     {
       "id": "b3-organ",
@@ -100,7 +100,7 @@
     {
       "id": "break-music",
       "class": "",
-      "label": "13. DJ Booth (Strip Break DJ)"
+      "label": "13. DJ Booth (Jalur Break DJ)"
     },
     {
       "id": "song-builder",
@@ -110,7 +110,7 @@
     {
       "id": "scenes",
       "class": "",
-      "label": "15. Scene (Snapshot)"
+      "label": "15. Adegan (Snapshot)"
     },
     {
       "id": "stage-queue",
@@ -145,7 +145,7 @@
     {
       "id": "engine-tuning",
       "class": "",
-      "label": "21. Penalaan Engine & CPU"
+      "label": "21. Penalaan Enjin & CPU"
     },
     {
       "id": "resource-inspector",
@@ -199,8 +199,8 @@
       },
       {
         "href": "stage-setups",
-        "title": "Stage Setups & Jauh",
-        "desc_html": "Peranan MIDI logik (31 peranti), tangkapan ASIO, Tablet Stage HUD dan Pemeriksa Sumber."
+        "title": "Stage Setups & Kawalan Jauh",
+        "desc_html": "Peranan MIDI logik (31 peranti), simpanan penghalaan ASIO, Tablet Stage HUD dan Pemeriksa Sumber."
       },
       {
         "href": "settings",

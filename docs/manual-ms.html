@@ -613,11 +613,11 @@
 					<ul>
 						<li><a href="#workflow" class="active">1. Aliran Kerja Blok Binaan</a></li>
 						<li><a href="#quick-start">2. Mula Pantas: Bunyi dalam Sepuluh Minit</a></li>
-						<li><a href="#no-sound">3. Senarai Semak Darurat Tanpa Bunyi</a></li>
+						<li><a href="#no-sound">3. Senarai Semak Kecemasan Tanpa Bunyi</a></li>
 						<li><a href="#main-mixer">4. Konsol Utama &amp; Panic</a></li>
 						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
-						<li><a href="#strips">6. Strip, FOH &amp; Trim IEM</a></li>
-						<li><a href="#channel-strip-dsp">7. Strip DSP, LushReverb &amp; IR</a></li>
+						<li><a href="#strips">6. Jalur, FOH &amp; Trim IEM</a></li>
+						<li><a href="#channel-strip-dsp">7. Jalur DSP, LushReverb &amp; IR</a></li>
 						<li><a href="#pedalboard">7b. Pedalboard FX 12 Pedal</a></li>
 						<li><a href="#musette">8. Musette Akordion</a></li>
 						<li><a href="#note-range">9. Rentang Nota &amp; Split</a></li>
@@ -625,20 +625,20 @@
 						<li><a href="#midi-effects">11. Transpose, Arp &amp; Chord/Harmoni</a></li>
 						<li><a href="#sampler">12. Sampler 8 Pad</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; 1984 Rig</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM &amp; 1984 Rig</a></li>
 						<li><a href="#b3-organ">12d. Fanfare B3 Organ</a></li>
 						<li><a href="#hotelbar-ep">12e. Piano Elektrik HotelBar</a></li>
 						<li><a href="#quadra">12f. Quadra Workstation</a></li>
-						<li><a href="#break-music">13. DJ Booth (Strip Break DJ)</a></li>
+						<li><a href="#break-music">13. DJ Booth (Jalur Break DJ)</a></li>
 						<li><a href="#song-builder">14. Song Builder</a></li>
-						<li><a href="#scenes">15. Scene (Snapshot)</a></li>
+						<li><a href="#scenes">15. Adegan (Snapshot)</a></li>
 						<li><a href="#stage-queue">16. Stage Queue &amp; Preload</a></li>
 						<li><a href="#setlists">17. Setlist &amp; Library</a></li>
 						<li><a href="#gig-notepad">18. Notepad Gig &amp; Chord</a></li>
 						<li><a href="#web-remote">19. HUD Tablet &amp; Hotspot</a></li>
 						<li><a href="#settings">20. Tetapan &amp; Routing</a></li>
 						<li><a href="#stage-setups">20b. Stage Setups &amp; Alias Hardware</a></li>
-						<li><a href="#engine-tuning">21. Penalaan Engine &amp; CPU</a></li>
+						<li><a href="#engine-tuning">21. Penalaan Enjin &amp; CPU</a></li>
 						<li><a href="#resource-inspector">22. Resource Inspector</a></li>
 						<li><a href="#rig-doctor">23. Rig Doctor (Pembaikan Setup)</a></li>
 						<li><a href="#community">24. Feedback &amp; Buat Sendiri</a></li>
@@ -669,7 +669,7 @@
 								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78 templat CC, drawbar B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp dan oktaver.</p></a>
 								<a class="manual-card" href="#quadra"><h3>Instrumen &amp; Rehat <span class="arrow">&rarr;</span></h3><p>Quadra 4-bahagian, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler dan break DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>Bina &amp; Main <span class="arrow">&rarr;</span></h3><p>Song Builder, Adegan (<code>1&ndash;9</code>), Next-Up, Senarai Lagu, carta PDF tablet dan Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Jauh <span class="arrow">&rarr;</span></h3><p>Peranan MIDI logik (31 peranti), tangkapan ASIO, Tablet Stage HUD dan Pemeriksa Sumber.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; Kawalan Jauh <span class="arrow">&rarr;</span></h3><p>Peranan MIDI logik (31 peranti), simpanan penghalaan ASIO, Tablet Stage HUD dan Pemeriksa Sumber.</p></a>
 								<a class="manual-card" href="#settings"><h3>Bahasa &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>22 bahasa UI serta-merta, manual HTML tempatan, tema dan bantuan Stage Genie.</p></a>
 								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; Enjin <span class="arrow">&rarr;</span></h3><p>Diagnosis &amp; baiki persediaan, penalaan CPU hibrid, pengawal haba dan sumber terbuka.</p></a>
 							</div>
@@ -677,45 +677,9 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																	<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/ms/fanfare_v1_82_console.jpg" alt="Konsol Studio Live Fanfare" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
+									<div class="image main" data-position="center">
+										<span class="image fit"><img src="screenshots/ms/fanfare_v1_82_console.jpg" alt="Konsol Studio Live Fanfare" /><span class="img-caption">Konsol pentas penuh: 24 jalur, bahagian induk FOH/IEM dan bar senarai lagu sentiasa aktif.</span></span>
 									</div>
-								</div>
 									<div class="container">
 										<header class="major">
 											<h2>Selamat Datang di Fanfare. Jangan Panik.</h2>
@@ -759,7 +723,7 @@
 							<section id="quick-start">
 									<div class="container">
 										<h3>2. Mula Pantas: daripada Muat Turun ke Bunyi dalam Sepuluh Minit</h3>
-										<p>Semua bab lain dalam manual ini menganggap anda sudah ada rig yang jalan. Begini cara mendapatkannya dalam masa lebih kurang sama dengan menyeduh secangkir kopi. Lakukan ini di meja dapur, bukan semasa soundcheck.</p>
+										<p>Semua bab lain dalam manual ini menganggap anda sudah ada rig yang jalan. Begini cara mendapatkannya dalam masa lebih kurang sama dengan membancuh secawan kopi. Lakukan ini di meja dapur, bukan semasa soundcheck.</p>
 										<ol>
 											<li><strong>Palamkan power brick-nya.</strong> Ya, paling awal. Laptop yang jalan atas bateri melakukan perkara tak senonoh pada audio clock dan USB hub, walau apa pun klaim skrin tetapan mana-mana (lihat Golden Stage Rule dalam Bab 21). Di macOS, Fanfare juga memegang system power assertion supaya App Nap dan sleep skrin tidak berlaku selagi aplikasi terbuka.</li>
 											<li><strong>Jalankan Fanfare dan atur Audio &amp; MIDI.</strong> Semasa permulaan, <strong>Welcome Screen</strong> memaparkan status driver Audio/MIDI anda secara live, Lagu Terkini, dan tindakan setup satu klik (buka semula bila-bila masa melalui <code>Help &rarr; Welcome screen...</code>, atau nyahsemak <em>Show on startup</em> setelah rig anda mula lumayan). <strong>Nota macOS:</strong> semasa dijalankan buat pertama kali, macOS mungkin meminta <strong>kebenaran Mikrofon</strong> (CoreAudio diperlukan untuk input audio interface / <code>Monitor In</code>) - klik <strong>Allow</strong>, atau aktifkan <strong>Fanfare</strong> dalam <em>System Settings &rarr; Privacy &amp; Security &rarr; Microphone</em> kemudian jalankan semula. Kalau Gatekeeper menyekat build GitHub yang tidak ditandatangani, <strong>Klik kanan <code>Fanfare.app</code> &rarr; Open</strong> (atau guna <em>Privacy &amp; Security &rarr; Open Anyway</em>). Seterusnya, buka <code>Rig &rarr; Audio &amp; MIDI settings...</code> (atau klik Ikon Gear di kiri bawah rail), pilih driver <strong>ASIO</strong> di Windows (utamakan berbanding WASAPI) atau interface <strong>CoreAudio</strong> di macOS, aktifkan saluran output yang memang tersambung ke speaker atau rig IEM anda, samakan sample rate dengan peralatan lain anda (44.1 atau 48 kHz), dan mula dengan buffer 256 sample. Turunkan kemudian, di rumah, sambil satu mata memantau <code>XRUNS</code>. Mengejar 64 sample buat pertama kali tepat semasa soundcheck adalah cara anda berkenalan dengan pedalboard baharu si gitaris.</li>

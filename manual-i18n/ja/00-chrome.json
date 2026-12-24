@@ -1,8 +1,8 @@
 {
   "meta_title": "Fanfare: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
-  "meta_description": "Windows & macOS 向けの Fanfare ユーザーマニュアル & ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス & ASIO ルーティング、スケールハーモニー & コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。",
+  "meta_description": "Windows & macOS 向けの Fanfare ユーザーマニュアル & ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス & ASIO ルーティング、スケールハーモニー & コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。",
   "og_title": "Fanfare: ステージサバイバルマニュアル (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)",
-  "og_description": "Windows 向け Fanfare ユーザーマニュアル & ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM FM、Rig Doctor、エンジンチューニングを解説。",
+  "og_description": "Windows 向け Fanfare ユーザーマニュアル & ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM、Rig Doctor、エンジンチューニングを解説。",
   "header_title": "Fanfare",
   "header_subtitle": "Windows & macOS ステージサバイバルマニュアル",
   "nav_filter_placeholder": "トピックを絞り込み (例: Quadra、SF2、NAM、ペダルボード、HotelBar)...",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FMと1984リグ"
+      "label": "12c. Poloshirt FMと1984リグ"
     },
     {
       "id": "b3-organ",

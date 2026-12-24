@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & rig 1984"
+      "label": "12c. Poloshirt FM & rig 1984"
     },
     {
       "id": "b3-organ",
@@ -165,7 +165,7 @@
   ],
   "hero": {
     "title": "Manuel de Survie sur Scène",
-    "intro_html": "Tout ce que Fanfare sait faire, du branchement au dernier rappel. Disponible en 22 langues d’interface avec manuels traduits et <a href=\"help.html\">Stage Genie</a>. Si rien ne sonne, sautez à la <a href=\"#no-sound\">Check-list d’Urgence</a>.",
+    "intro_html": "Tout ce que Fanfare sait faire, du branchement au dernier rappel. Disponible en 22 langues d’interface avec manuels traduits et <a href=\"help.html\">Stage Genie</a>. Si rien ne sonne, saute à la <a href=\"#no-sound\">Check-list d’Urgence</a>.",
     "cards": [
       {
         "href": "workflow",
@@ -237,7 +237,7 @@
   },
   "img_captions": {
     "[[IMG_1]]": "La console de scène complète : 24 tranches, section FOH/IEM et barre de setlist permanente.",
-    "[[IMG_2]]": "Plugin Manager : analysez vos dossiers, cherchez et activez vos plugins sans quitter le concert.",
+    "[[IMG_2]]": "Plugin Manager : analyse tes dossiers, cherche et active tes plugins sans quitter le concert.",
     "[[IMG_3]]": "Section master : faders FOH et IEM, VU-mètres, Panic et enregistreur WAV.",
     "[[IMG_4]]": "Doubles faders FOH/IEM avec VU-mètres - les deux repères que vous surveillez toute la soirée.",
     "[[IMG_5]]": "Strip DSP : EQ, dynamique et départs de réverbe par tranche.",

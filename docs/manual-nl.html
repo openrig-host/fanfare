@@ -625,7 +625,7 @@
 						<li><a href="#midi-effects">11. Transpositie, Arp &amp; Akkoord/Harmonie</a></li>
 						<li><a href="#sampler">12. 8-Pad Sampler</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; 1984-rig</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM &amp; 1984-rig</a></li>
 						<li><a href="#b3-organ">12d. Fanfare B3 Orgel</a></li>
 						<li><a href="#hotelbar-ep">12e. HotelBar Elektrische Piano</a></li>
 						<li><a href="#quadra">12f. Quadra Workstation</a></li>
@@ -677,44 +677,8 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/nl/fanfare_v1_82_console.jpg" alt=" Fanfare Studio Live Console" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/nl/fanfare_v1_82_console.jpg" alt=" Fanfare Studio Live Console" /><span class="img-caption">De volledige podiumconsole: 24 strips, FOH/IEM-mastersectie en vaste setlistbalk.</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -1506,8 +1470,8 @@
 						<!-- 23. RIG DOCTOR -->
 							<section id="rig-doctor">
 								<div class="container">
-									<h3>23. Rig Doctor: zieke setups diagnosticeren &amp; revalideren</h3>
-									<p>Het overkomt iedereen op Windows uiteindelijk: een derde-vendor van VST3 levert een update die zich verslikt in een oudere opgeslagen patch-blob, een sample-schijf krijgt een andere letter, of een pas toegevoegde plugin hangt vast in zijn COM/QML-initializer - en een song-setup (<code>.json</code>) die vorige maand nog werkte, weigert plots te laden. In plaats van 24 strips aan faders, keysplits, CC-mapping en scènes te verliezen, open je <strong>Rig Doctor</strong>:</p>
+									<h3>23. Rig Doctor: zieke setups diagnosticeren &amp; herstellen</h3>
+									<p>Het overkomt iedereen op Windows uiteindelijk: een externe VST3-leverancier levert een update die zich verslikt in een oudere opgeslagen patch-blob, een sample-schijf krijgt een andere letter, of een pas toegevoegde plugin hangt vast in zijn COM/QML-initializer - en een song-setup (<code>.json</code>) die vorige maand nog werkte, weigert plots te laden. In plaats van 24 strips aan faders, keysplits, CC-mapping en scènes te verliezen, open je <strong>Rig Doctor</strong>:</p>
 									<ul>
 										<li><strong>Rig Doctor openen:</strong> Rechtermuisklik op een song in de linkere <strong><code>Nummers</code></strong>-zijbalk en kies <strong><code>Diagnose &amp; herstel (Rig Doctor)...</code></strong>, ga naar <strong><code>Extra &rarr; Rig Doctor...</code></strong> (of <code>Bestand &rarr; Diagnose &amp; herstel...</code>), of klik <strong><code>RIG DOCTOR...</code></strong> direct op de ontbrekende / getimede-out-plugins-toast of het Song Load Failed-dialoog.</li>
 										<li><strong>Automatische statische check, <code>.bak</code>-diff &amp; logforensics:</strong> Op het moment dat je een setup opent, valideert Rig Doctor het JSON-schema, de Base64-pluginstateblobs, de geïnstalleerde VST3-paden op schijf, externe WAV/IR/MP3-mediabestanden en session-locked paden. Als er een <code>&lt;song&gt;.json.bak</code> naast staat, diff-t Rig Doctor automatisch elke slot tegen de backup (met <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> of <code>PATCH EDITED vs .bak</code> gemarkeerd) en scant het <code>OpenRig_log.txt</code> op recente vastlopers of timeouts bij die song - doorgaans is de boosdoener al genoemd vóórdat je ook maar iets test.</li>
@@ -1521,12 +1485,12 @@
 											</ul>
 										</li>
 										<li><strong>Herstel met één klik:</strong> Zet <strong><em>Force Clean Slate load (<code>freshBuild</code>)</em></strong> aan voor zware songs die eerst oude instanties willen lossen, vink <strong><em>Clear missing WAV/IR/MP3 paths</em></strong> aan om dode mediaverwijzingen te strippen, klik <strong><code>BLOKKERINGEN WISSEN</code></strong> om een plugin die eerder deze sessie uit tijd liep opnieuw te proberen, of rol met <strong><code>HERSTEL .BAK</code></strong> / <strong><code>HISTORIE...</code></strong> terug naar een eerdere snapshot. Kies daarna <strong><code>KOPIE OPSLAAN...</code></strong>, <strong><code>REPAREER &amp; OPSL.</code></strong> (schrijft atomair ná een <code>.bak</code>-backup en een versiegeschiedenis-snapshot) of <strong><code>REPAREER &amp; LAAD NU</code></strong>.</li>
-										<li><strong>Commandline-gezel (<code>tools/rig_doctor.ps1</code>):</strong> Liever een map vol songs vanuit de terminal bekijken voordat je Fanfare opent? Draai <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> voor een volledige plugin-inventaris, <code>.bak</code>-diff en logscan, of geef <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> mee om bestanden offline te revalideren.</li>
+										<li><strong>Commandline-gezel (<code>tools/rig_doctor.ps1</code>):</strong> Liever een map vol songs vanuit de terminal bekijken voordat je Fanfare opent? Draai <code>powershell -ExecutionPolicy Bypass -File tools\rig_doctor.ps1 "MySong.json"</code> voor een volledige plugin-inventaris, <code>.bak</code>-diff en logscan, of geef <code>-ResetStateSlots</code> / <code>-RemoveSlots</code> / <code>-DisableSlots</code> / <code>-ForceFreshBuild</code> mee om bestanden offline te herstellen.</li>
 									</ul>
 
 									<blockquote>
 										<span class="use-case-label">Echte podiumcasus</span><br />
-										<strong>Op 45 seconden een 13-plugins bandsetup revalideren:</strong> Bij de repeatie klik je <em>Last Waltz</em> aan en de load blijft halverwege hangen. Rechtermuisklik op de song in de zijbalk &rarr; <code>Diagnose &amp; herstel (Rig Doctor)...</code>. Het forensisch rapport wijst onmiddellijk <code>+NEW vs .bak &rarr; Strip 16: Raum</code> aan (of <code>TEST ALLE PLUGINS</code> markeert <code>Strip 7: PATCH FAULT</code>). Klik op precies die rij <code>RESETTEN</code> (of <code>VERWIJDEREN</code>), druk op <strong><code>REPAREER &amp; LAAD NU</code></strong>, en alle 24 strips, splits en scènes staan weer klaar op het console - zonder één ding opnieuw op te bouwen.
+										<strong>Op 45 seconden een 13-plugins bandsetup herstellen:</strong> Bij de repeatie klik je <em>Last Waltz</em> aan en de load blijft halverwege hangen. Rechtermuisklik op de song in de zijbalk &rarr; <code>Diagnose &amp; herstel (Rig Doctor)...</code>. Het forensisch rapport wijst onmiddellijk <code>+NEW vs .bak &rarr; Strip 16: Raum</code> aan (of <code>TEST ALLE PLUGINS</code> markeert <code>Strip 7: PATCH FAULT</code>). Klik op precies die rij <code>RESETTEN</code> (of <code>VERWIJDEREN</code>), druk op <strong><code>REPAREER &amp; LAAD NU</code></strong>, en alle 24 strips, splits en scènes staan weer klaar op het console - zonder één ding opnieuw op te bouwen.
 									</blockquote>
 								</div>
 							</section>

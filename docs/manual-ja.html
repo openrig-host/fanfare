@@ -9,7 +9,7 @@
 		<title>Fanfare: ステージサバイバルマニュアル (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Windows &amp; macOS 向けの Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス &amp; ASIO ルーティング、スケールハーモニー &amp; コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。" />
+		<meta name="description" content="Windows &amp; macOS 向けの Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド。内蔵 Quadra 4パートワークステーション (商用利用OKな2パック・サウンドライブラリ、バンドルプリセット35種)、ステージセットアップのハードウェアエイリアス &amp; ASIO ルーティング、スケールハーモニー &amp; コードトリガー (.rpc インポート)、Fanfare B3 91トーンホイールオルガン + デュアル Leslie、HotelBar EP、Hairspray、Poloshirt FM、コンソール落書きテープ、4系統 Aux Return、そしてベーシストが触っても大丈夫な USB ホットプラグ。" />
 		<link rel="canonical" href="https://openrig-host.github.io/fanfare/manual-ja.html" />
 		<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/manual.html" />
 		<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/manual.html" />
@@ -39,7 +39,7 @@
 		<meta property="og:site_name" content="Fanfare" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Fanfare: ステージサバイバルマニュアル (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU ホスト)" />
-		<meta property="og:description" content="Windows 向け Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM FM、Rig Doctor、エンジンチューニングを解説。" />
+		<meta property="og:description" content="Windows 向け Fanfare ユーザーマニュアル &amp; ステージサバイバルガイド: 全27章で Fanfare B3 オルガン、Hairspray アナログ/ウェーブテーブルシンセ、Poloshirt FM、Rig Doctor、エンジンチューニングを解説。" />
 		<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v1_82_console.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="stylesheet" href="assets-readonly/css/main.css" />
@@ -625,7 +625,7 @@
 						<li><a href="#midi-effects">11. トランスポーズ、アルペジオ &amp; コード/ハーモニー</a></li>
 						<li><a href="#sampler">12. 8パッドサンプラー</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray アナログ + ウェーブテーブル</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FMと1984リグ</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FMと1984リグ</a></li>
 						<li><a href="#b3-organ">12d. Fanfare B3 オルガン</a></li>
 						<li><a href="#hotelbar-ep">12e. HotelBar エレクトリックピアノ</a></li>
 						<li><a href="#quadra">12f. Quadra ワークステーション</a></li>
@@ -677,44 +677,8 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/ja/fanfare_v1_82_console.jpg" alt="Fanfare スタジオライブコンソール" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/ja/fanfare_v1_82_console.jpg" alt="Fanfare スタジオライブコンソール" /><span class="img-caption">フル構成のステージコンソール: 24 ストリップ、FOH/IEM マスター、常時表示セットリストバー。</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -1505,7 +1469,7 @@
 							<section id="rig-doctor">
 								<div class="container">
 									<h3>23. リグドクター: 絶不調セットアップの診断 &amp; リハビリ</h3>
-									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフックしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
+									<p>Windows を使っていれば、いつかは訪れます。サードパーティの VST3 ベンダーがアップデートを配信して古い保存済みパッチブロブを処理できなくなったり、サンプルのドライブレターが変わったり、追加したばかりのプラグインが COM/QML 初期化の途中でフリーズしたり。先月まで普通だったソングセットアップ (<code>.json</code>) が、急に読み込みを拒否するのです。24本のストリップ分のフェーダー、キーボードスプリット、CC マッピング、シーンを捨ててやり直す代わりに、<strong>Rig Doctor</strong> を開いてください:</p>
 									<ul>
 										<li><strong>開き方:</strong> 左の <strong><code>ソング</code></strong> サイドバーで対象ソングを右クリックして <strong><code>診断と修復 (Rig Doctor)...</code></strong>、または <strong><code>ツール &rarr; Rig doctor...</code></strong> (<code>ファイル &rarr; Diagnose &amp; repair song...</code> でもOK)。あるいは Missing / Timed-Out Plugins トーストや Song Load Failed ダイアログ上の <strong><code>診断ツール...</code></strong> ボタンを直接押しても構いません。</li>
 										<li><strong>自動の静的チェック、<code>.bak</code> 差分 &amp; ログフォレンジック:</strong> セットアップを開いた瞬間に、Rig Doctor は JSON スキーマ、Base64 のプラグイン状態ブロブ、ディスク上のインストール済み VST3 パス、外部の WAV/IR/MP3 メディアファイル、セッションロック中のパスを検証します。同階層に <code>&lt;song&gt;.json.bak</code> があれば、全スロットをバックアップと自動で突き合わせ (<code>+NEW vs .bak</code>、<code>REPLACED vs .bak</code>、<code>PATCH EDITED vs .bak</code> をハイライト)、そのソングに関わる最近のスタールやタイムアウトを <code>OpenRig_log.txt</code> から漁ります。テストを実行する前に、犯人にだいたいついてしまうのです。</li>

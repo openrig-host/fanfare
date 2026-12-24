@@ -6,7 +6,7 @@
 -->
 <html lang="ru">
 	<head>
-		<title> Fanfare: Stage Survival Manual (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
+		<title>Fanfare: Сценическое руководство по выживанию (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU Host)</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Руководство пользователя и гайд по выживанию на сцене для Fanfare (Windows и macOS). Встроенная рабочая станция Quadra 4-Part, звуковая библиотека из 2 паков, безопасная для коммерческого использования (35 пресетов в комплекте), Stage Setups с алиасами железа и маршрутизацией ASIO, Scale Harmony и Chord Trigger (импорт .rpc), орган Fanfare B3 с 91 тональным колесом и двойным Leslie, электропиано HotelBar, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 возврата Aux и горячее подключение USB, которое переживёт даже басиста." />
@@ -624,8 +624,8 @@
 						<li><a href="#cc-assignments">10. CC и дравбары B3</a></li>
 						<li><a href="#midi-effects">11. Транспозиция, арпеджиатор и аккорды/гармония</a></li>
 						<li><a href="#sampler">12. Сэмплер на 8 пэдов</a></li>
-						<li><a href="#bleep-synth">12b. Hairspray: аналог + волновой синтез</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM и сетап 1984 года</a></li>
+						<li><a href="#bleep-synth">12b. Hairspray: аналог + таблично-волновой синтез</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM и сетап 1984 года</a></li>
 						<li><a href="#b3-organ">12d. Орган Fanfare B3</a></li>
 						<li><a href="#hotelbar-ep">12e. Электропиано HotelBar</a></li>
 						<li><a href="#quadra">12f. Рабочая станция Quadra</a></li>
@@ -666,10 +666,10 @@
 								<a class="manual-card" href="#workflow"><h3>Начните здесь <span class="arrow">&rarr;</span></h3><p>Базовые блоки, первый звук за десять минут и аварийный чек-лист.</p></a>
 								<a class="manual-card" href="#main-mixer"><h3>Консоль <span class="arrow">&rarr;</span></h3><p>Мастер-фейдеры, шины FOH и IEM, рекордер WAV/FLAC/MP3, Panic и USB hotplug.</p></a>
 								<a class="manual-card" href="#strips"><h3>Каналы и DSP <span class="arrow">&rarr;</span></h3><p>Цепи на 4 слота, EQ Curve-Link и <code>RTA POST</code>, педалборд на 12 педалей (NAM), IR, мюзет и сплиты.</p></a>
-								<a class="manual-card" href="#cc-assignments"><h3>MIDI и CC <span class="arrow">&rarr;</span></h3><p>78 шаблонов CC, движки B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп и октавер.</p></a>
+								<a class="manual-card" href="#cc-assignments"><h3>MIDI и CC <span class="arrow">&rarr;</span></h3><p>78 шаблонов CC, дравбары B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп и октавер.</p></a>
 								<a class="manual-card" href="#quadra"><h3>Инструменты и паузы <span class="arrow">&rarr;</span></h3><p>Quadra (4 партии), Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, сэмплер и break DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>Сборка и сцена <span class="arrow">&rarr;</span></h3><p>Song Builder, Сцены (<code>1&ndash;9</code>), Next-Up, сетлисты, PDF-ноты на планшете и Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups и пульт <span class="arrow">&rarr;</span></h3><p>Логические роли MIDI (31 устройство), запись ASIO, Tablet Stage HUD и инспектор ресурсов.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups и удалённое управление <span class="arrow">&rarr;</span></h3><p>Логические роли MIDI (31 устройство), снимок маршрутизации ASIO, Tablet Stage HUD и инспектор ресурсов.</p></a>
 								<a class="manual-card" href="#settings"><h3>Языки и Stage Genie <span class="arrow">&rarr;</span></h3><p>22 языка UI на лету, локализованные HTML-руководства, темы и помощь Stage Genie.</p></a>
 								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor и движок <span class="arrow">&rarr;</span></h3><p>Диагностика и ремонт сетапов, гибридная настройка CPU, термозащита и open source.</p></a>
 							</div>
@@ -677,44 +677,8 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/ru/fanfare_v1_82_console.jpg" alt="Живая консоль Fanfare Studio" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/ru/fanfare_v1_82_console.jpg" alt="Живая консоль Fanfare Studio" /><span class="img-caption">Полная сценическая консоль: 24 канала, мастер-секция FOH/IEM и постоянная панель сетлиста.</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -1187,7 +1151,7 @@
 							<section id="bleep-synth">
 									<div class="container">
 										<h3>12b. Hairspray (BLEEP-216): встроенный 16-голосный аналоговый &amp; вейвтейбл-синтезатор</h3>
-										<span class="image fit"><img src="screenshots/ru/bleep_216_synth.jpg" alt="16-голосый полифонический аналого-волновой синтезатор Hairspray (BLEEP-216) с 96 пресетами" /><span class="img-caption">Hairspray: аналоговые осцилляторы плюс волновые таблицы, 96 готовых пресетов.</span></span>
+										<span class="image fit"><img src="screenshots/ru/bleep_216_synth.jpg" alt="16-голосый полифонический аналого-таблично-волновой синтезатор Hairspray (BLEEP-216) с 96 пресетами" /><span class="img-caption">Hairspray: аналоговые осцилляторы плюс волновые таблицы, 96 готовых пресетов.</span></span>
 										<p>В каждом канале Fanfare есть встроенный синтезатор на 16 голосов, аналоговый + вейвтейбловый, без единой внешней зависимости: <strong>BLEEP-216</strong>. Нажмите кнопку <strong><code>СИНТ</code></strong> на любом канале (или откройте меню канала <strong><code>...</code></strong> &rarr; <strong><code>BLEEP-216 synth...</code></strong>), чтобы развернуть полную синтезаторную консоль. Поскольку BLEEP-216 работает нативно внутри аудиодвижка реального времени без сторонних DLL, он грузится мгновенно, никогда не проваливает проверку лицензии на сцене и сохраняет полное состояние патча внутри файлов вашей композиции (<code>.json</code>), Сцены и канала (<code>.orstrip</code>):</p>
 										<ul>
 											<li><strong>Два DCO на PolyBLEP + вейвтейбл-движок на 20 банков по 64 кадра:</strong> И <code>OSC 1</code>, и <code>OSC 2</code> предлагают классические аналоговые формы с ограничением полосы (<code>SAW</code>, <code>PUL</code>, <code>TRI</code>, <code>S+P</code>) плюс <strong>20 mip-банков вейвтейблов по 64 кадра</strong> (<code>CHOIR</code>, <code>GLASS</code>, <code>VSAIR</code>, <code>SHIMR</code>, <code>CELST</code>, <code>TINE</code>, <code>DX EP</code>, <code>CLAV</code>, <code>BELL</code>, <code>STEEL</code>, <code>FMCLG</code>, <code>SYNC</code>, <code>FOLD</code>, <code>RESO</code>, <code>SUPER</code>, <code>SUBGR</code>, <code>ORGAN</code>, <code>REED</code>, <code>FLUTE</code>, <code>BRASS</code>) с 7 уровнями mip, безопасными для Найквиста. Когда выбран вейвтейбл, слайдер <code>PWM / SHAPE</code> плавно проходит все 64 морф-кадра через <code>РУЧН</code>, <code>LFO</code>, <code>СКОР.</code> или <code>ОГИБ.</code> (огибающую фильтра/усилителя) - в паре со сдвигом Osc 2 по полутонам (<code>&plusmn;24 st</code>), тонкой расстройкой (<code>&plusmn;50 ct</code>), саб-осциллятором (<code>-1SQ</code>, <code>-2SQ</code>, <code>-2PL</code>) и шумом.</li>
@@ -1506,7 +1470,7 @@
 						<!-- 23. RIG DOCTOR -->
 							<section id="rig-doctor">
 								<div class="container">
-									<h3>23. Rig Doctor: диагностика и лечение заболевших сетапов</h3>
+									<h3>23. Rig Doctor: диагностика и восстановление проблемных сетапов</h3>
 									<p>Рано или поздно на Windows сторонний производитель VST3 выпускает обновление, которое давится старым сохранённым блобом патча, буква диска с сэмплами меняется или свежедобавленный плагин зависает внутри своего COM/QML-инициализатора - и сетап композиции (<code>.json</code>), который ещё в прошлом месяце работал, вдруг отказывается грузиться. Вместо того терять 24 канала с фейдерами, сплитами, привязками CC и сценами, откройте <strong>Rig Doctor</strong>:</p>
 									<ul>
 										<li><strong>Как открыть Rig Doctor:</strong> Кликните правой кнопкой по любой композиции в левой панели <strong><code>Песни</code></strong> и выберите <strong><code>Диагностика и восстановление (Rig Doctor)...</code></strong>, или <strong><code>Сервис &rarr; Риг-доктор...</code></strong> (либо <code>File &rarr; Диагностика и восстановление...</code>), или нажмите <strong><code>RIG DOCTOR...</code></strong> прямо на тосте о пропавших / зависших плагинах или в диалоге ошибки загрузки композиции.</li>

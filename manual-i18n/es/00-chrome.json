@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & rig 1984"
+      "label": "12c. Poloshirt FM & rig 1984"
     },
     {
       "id": "b3-organ",
@@ -200,7 +200,7 @@
       {
         "href": "stage-setups",
         "title": "Stage Setups y Remote",
-        "desc_html": "Roles MIDI lógicos (31 dispositivos), captura ASIO, Tablet Stage HUD e Inspector de Recursos."
+        "desc_html": "Roles MIDI lógicos (31 dispositivos), captura de enrutamiento ASIO, Tablet Stage HUD e Inspector de Recursos."
       },
       {
         "href": "settings",

@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM 与 1984 Rig"
+      "label": "12c. Poloshirt FM 与 1984 Rig"
     },
     {
       "id": "b3-organ",
@@ -165,7 +165,7 @@
   ],
   "hero": {
     "title": "舞台生存手册",
-    "intro_html": "从插线到最后一首返场曲，掌握 Fanfare 的全部功能。内置 22 种界面语言、本地化手册及 <a href=\"help.html\">Stage Genie</a> 助手。如果现场突然没声，请直接跳转<a href=\"#no-sound\">无声应急清单</a>。",
+    "intro_html": "从插线到最后一首返场曲，掌握 Fanfare 的全部功能。内置 22 种界面语言、本地化手册及 <a href=\"help.html\">Stage Genie</a> 助手。如果现场突然没声，直接跳转<a href=\"#no-sound\">无声应急清单</a>。",
     "cards": [
       {
         "href": "workflow",

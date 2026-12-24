@@ -612,7 +612,7 @@
 				<nav id="nav">
 					<ul>
 						<li><a href="#workflow" class="active">1. Робочий процес з блоків</a></li>
-						<li><a href="#quick-start">2. Швидкий старт: шум за десять хвилин</a></li>
+						<li><a href="#quick-start">2. Швидкий старт: звук за десять хвилин</a></li>
 						<li><a href="#no-sound">3. Аварійний чек-лист «немає звуку»</a></li>
 						<li><a href="#main-mixer">4. Головний пульт і PANIC</a></li>
 						<li><a href="#usb-hotplug">5. USB Hotplug</a></li>
@@ -623,9 +623,9 @@
 						<li><a href="#note-range">9. Діапазон нот і спліти</a></li>
 						<li><a href="#cc-assignments">10. CC та регістри B3</a></li>
 						<li><a href="#midi-effects">11. Транспозиція, Arp і акорди/гармонія</a></li>
-						<li><a href="#sampler">12. Семплер на 8 падів</a></li>
+						<li><a href="#sampler">12. Семплер на 8 педів</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM і ріг 1984</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM і сетап 1984</a></li>
 						<li><a href="#b3-organ">12d. Орган Fanfare B3</a></li>
 						<li><a href="#hotelbar-ep">12e. Електропіано HotelBar</a></li>
 						<li><a href="#quadra">12f. Робоча станція Quadra</a></li>
@@ -669,52 +669,16 @@
 								<a class="manual-card" href="#cc-assignments"><h3>MIDI та CC <span class="arrow">&rarr;</span></h3><p>78 шаблонів CC, регістри B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), арп та октавер.</p></a>
 								<a class="manual-card" href="#quadra"><h3>Інструменти й паузи <span class="arrow">&rarr;</span></h3><p>Quadra (4 партії), Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, семплер і break DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>Збірка та виступ <span class="arrow">&rarr;</span></h3><p>Song Builder, Сцени (<code>1&ndash;9</code>), Next-Up, сетлисти, PDF-ноти на планшеті та Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups і пульт <span class="arrow">&rarr;</span></h3><p>Логічні ролі MIDI (31 пристрій), знімок ASIO, Tablet Stage HUD та інспектор ресурсів.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups і віддалене керування <span class="arrow">&rarr;</span></h3><p>Логічні ролі MIDI (31 пристрій), знімок маршрутизації ASIO, Tablet Stage HUD та інспектор ресурсів.</p></a>
 								<a class="manual-card" href="#settings"><h3>Мови та Stage Genie <span class="arrow">&rarr;</span></h3><p>22 мови UI на льоту, локалізовані HTML-посібники, теми й допомога Stage Genie.</p></a>
-								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor і рушій <span class="arrow">&rarr;</span></h3><p>Діагностика й ремонт сетапів, гібридне налаштування CPU, термозахист і open source.</p></a>
+								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor і двигун <span class="arrow">&rarr;</span></h3><p>Діагностика й ремонт сетапів, гібридне налаштування CPU, термозахист і open source.</p></a>
 							</div>
 						</div>
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/uk/fanfare_v1_82_console.jpg" alt="Жива студійна консоль Fanfare" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/uk/fanfare_v1_82_console.jpg" alt="Жива студійна консоль Fanfare" /><span class="img-caption">Повна сценічна консоль: 24 канали, майстер-секція FOH/IEM і постійна панель сетлиста.</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -759,12 +723,12 @@
 							<section id="quick-start">
 								<div class="container">
 									<h3>2. Швидкий старт: від завантаження до шуму за десять хвилин</h3>
-									<p>Усе інше в цьому посібнику припускає, що у вас є робочий ріг. Ось як зібрати його приблизно за час, потрібний на заварювання кави. Робіть це за кухонним столом, а не на саундчеку.</p>
+									<p>Усе інше в цьому посібнику припускає, що у вас є робочий сетап. Ось як зібрати його приблизно за час, потрібний на заварювання кави. Робіть це за кухонним столом, а не на саундчеку.</p>
 									<ol>
 										<li><strong>Підключіть блок живлення.</strong> Так, спершу. Ноутбуки на батареї виробляють неймовірні речі з аудіотактовими генераторами та USB-хабами, що б не стверджував будь-який екран налаштувань (див. Золоте сценічне правило в розділі 21). У macOS Fanfare також утримує системну заявку на живлення, щоб запобігти App Nap і сну дисплея, поки програма відкрита.</li>
-										<li><strong>Запустіть Fanfare і налаштуйте аудіо &amp; MIDI.</strong> Під час запуску <strong>Вітальний екран</strong> показує поточний стан аудіо/MIDI-драйверів, останні пісні та дії налаштування в один клік (відкрити його будь-коли можна через <code>ДОВ. &rarr; Вітальний екран...</code> або зняти галочку <em>Показувати при запуску</em>, коли ваш ріг уже налаштований). <strong>Примітка для macOS:</strong> під час першого запуску macOS може запитати <strong>дозвіл на мікрофон</strong> (потрібен CoreAudio для входів аудіоінтерфейсу / <code>Вхід монітора</code>) - натисніть <strong>Дозволити</strong> або увімкніть <strong>Fanfare</strong> у <em>Системні налаштування &rarr; Конфіденційність і безпека &rarr; Мікрофон</em> і перезапустіть. Якщо Gatekeeper блокує непідписану збірку з GitHub, <strong>клацніть правою кнопкою <code>Fanfare.app</code> &rarr; Відкрити</strong> (або скористайтеся <em>Конфіденційність і безпека &rarr; Все одно відкрити</em>). Далі відкрийте <code>Ріг &rarr; Налаштування аудіо та MIDI...</code> (або клацніть іконку шестерні внизу ліворуч на рейці), оберіть драйвер <strong>ASIO</strong> у Windows (надавайте йому перевагу над WASAPI) або інтерфейс <strong>CoreAudio</strong> на macOS, увімкніть вихідні канали, до яких фактично підключені ваші колонки чи IEM-ріг, установіть частоту дискретизації відповідно до решти апаратури (44.1 або 48 кГц) і почніть із буфера на 256 семплів. Зменште його пізніше, вдома, тримаючи одне око на <code>XRUNS</code>. Перше полювання за 64 семплами на саундчеку - це спосіб познайомитися з новим педалбордом гітариста.</li>
+										<li><strong>Запустіть Fanfare і налаштуйте аудіо &amp; MIDI.</strong> Під час запуску <strong>Вітальний екран</strong> показує поточний стан аудіо/MIDI-драйверів, останні пісні та дії налаштування в один клік (відкрити його будь-коли можна через <code>ДОВ. &rarr; Вітальний екран...</code> або зняти галочку <em>Показувати при запуску</em>, коли ваш сетап уже налаштований). <strong>Примітка для macOS:</strong> під час першого запуску macOS може запитати <strong>дозвіл на мікрофон</strong> (потрібен CoreAudio для входів аудіоінтерфейсу / <code>Вхід монітора</code>) - натисніть <strong>Дозволити</strong> або увімкніть <strong>Fanfare</strong> у <em>Системні налаштування &rarr; Конфіденційність і безпека &rarr; Мікрофон</em> і перезапустіть. Якщо Gatekeeper блокує непідписану збірку з GitHub, <strong>клацніть правою кнопкою <code>Fanfare.app</code> &rarr; Відкрити</strong> (або скористайтеся <em>Конфіденційність і безпека &rarr; Все одно відкрити</em>). Далі відкрийте <code>Ріг &rarr; Налаштування аудіо та MIDI...</code> (або клацніть іконку шестерні внизу ліворуч на рейці), оберіть драйвер <strong>ASIO</strong> у Windows (надавайте йому перевагу над WASAPI) або інтерфейс <strong>CoreAudio</strong> на macOS, увімкніть вихідні канали, до яких фактично підключені ваші колонки чи IEM-сетап, установіть частоту дискретизації відповідно до решти апаратури (44.1 або 48 кГц) і почніть із буфера на 256 семплів. Зменште його пізніше, вдома, тримаючи одне око на <code>XRUNS</code>. Перше полювання за 64 семплами на саундчеку - це спосіб познайомитися з новим педалбордом гітариста.</li>
 										<li><strong>Увімкніть свою MIDI-клавіатуру</strong> в тому самому вікні, а потім відмітьте лише ті вхідні канали, які ви справді використовуєте. Деякі контролери надають зайві вхідні канали, що повертають сміттєві дані, а сміттєві дані - це так з’являються примарні педалі сустейну.</li>
-										<li><strong>Керуйте та скануйте свої плагіни (VST3, VST2, CLAP, LV2 &amp; AU)</strong> через <code>Ріг &rarr; Менеджер плагінів...</code> або <code>Ріг &rarr; Сканувати плагіни</code>. У <strong>Менеджері плагінів</strong> ви можете додавати власні папки сканування поряд із системними типовими, шукати за назвою/виробником/шляхом, вмикати чи вимикати окремі плагіни, щоб мотлох не потрапляв до вашого концертного вибору, і будь-коли запускати свіже фонове пересканування. Fanfare приймає плагіни <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> і <strong>LV2</strong> на Windows &amp; macOS (плюс <strong>AudioUnit / AU</strong> на macOS) і автоматично перествставляє шляхи Windows VST3 на встановлені еквіваленти macOS під час перенесення пісень між машинами. Сканування плагінів працює <strong>поза процесом</strong> із сторожовим тайм-аутом, і будь-який плагін, що падає під час завантаження, автоматично потрапляє в <strong>карантин</strong> і вимикається при наступному запуску, тому ваш ріг завжди стартує безпечно.</li>
+										<li><strong>Керуйте та скануйте свої плагіни (VST3, VST2, CLAP, LV2 &amp; AU)</strong> через <code>Ріг &rarr; Менеджер плагінів...</code> або <code>Ріг &rarr; Сканувати плагіни</code>. У <strong>Менеджері плагінів</strong> ви можете додавати власні папки сканування поряд із системними типовими, шукати за назвою/виробником/шляхом, вмикати чи вимикати окремі плагіни, щоб мотлох не потрапляв до вашого концертного вибору, і будь-коли запускати свіже фонове пересканування. Fanfare приймає плагіни <strong>VST3</strong>, <strong>VST2</strong>, <strong>CLAP</strong> і <strong>LV2</strong> на Windows &amp; macOS (плюс <strong>AudioUnit / AU</strong> на macOS) і автоматично перествставляє шляхи Windows VST3 на встановлені еквіваленти macOS під час перенесення пісень між машинами. Сканування плагінів працює <strong>поза процесом</strong> із сторожовим тайм-аутом, і будь-який плагін, що падає під час завантаження, автоматично потрапляє в <strong>карантин</strong> і вимикається при наступному запуску, тому ваш сетап завжди стартує безпечно.</li>
 										<li><strong>Збудуйте свій перший канал.</strong> Клацніть <code>+</code> на будь-якому згорнутому каналі, щоб розгорнути його, потім клацніть будь-який із 4 слотів шарів, щоб відкрити <strong>пошуковий вибір плагінів</strong> - друкуйте для миттєвої фільтрації, перемикайтеся між <code>Усі</code>, <code>Вбудовані</code> (<strong>орган Doo-B</strong>, <strong>HotelBar EP</strong>, <strong>Hairspray</strong>, <strong>Poloshirt FM</strong>, <strong>ПЕДАЛБОРД</strong>) і <code>VST3 / LV2</code>, фільтруйте за <strong>виробником</strong>, клацніть <code>Browse .vst3...</code>, щоб завантажити файл плагіна напряму, або клацніть <strong>Очистити слот</strong> (чи клацніть правою кнопкою будь-який шар &rarr; <em>Вилучити / очистити шар</em>), щоб чисто вивантажити його. Усі 4 вбудовані синтезатори також мають у заголовку кнопку <code>_</code> <strong>Згорнути</strong> (пристиковується до компактної нижньої панелі) і перемикач <code>100% / 82% / 65%</code> <strong>Прозорість</strong>, щоб ви могли стежити за мікшером.</li>
 										<li><strong>Клацніть кнопку <code>...</code> біля <code>CC</code> і <code>DYN</code> унизу каналу</strong> (або клацніть канал правою кнопкою) і виберіть <strong><code>Зберегти пресет...</code></strong>, щоб зберегти його як <code>My Piano.orstrip</code>. Він потрапляє до вашої теки пресетів каналів (<code>%APPDATA%\\Fanfare\\strips</code> у Windows, <code>~/Library/Fanfare/strips</code> на macOS), і відтоді назавжди стає цеглинкою LEGO, яку Конструктор пісень може защіпнути в будь-яку пісню.</li>
 										<li><strong>Повторюйте, доки не матимете піаніно, орган і пад, які вам подобаються.</strong> Потім відкрийте <code>Файл &rarr; Створити пісню з каналів...</code> (або клацніть <code>Build Song</code> на бічній панелі <code>Черга</code>), відмітьте їхні галочки, введіть назву пісні й натисніть <code>ЗБУДУВАТИ ТА ЗАВТ. ПІСНЮ</code>. Вітаємо: тепер ви клавішник на два інструменти з однією клавіатурою.</li>
@@ -1165,7 +1129,7 @@
 							<section id="sampler">
 								<div class="container">
 									<h3>12. Семплер One-Shot і Loop на 8 падів</h3>
-									<span class="image left"><img src="screenshots/uk/sampler_splice_editor.png" alt="Семплер на 8 падів і редактор сплайсингу хвиль" /><span class="img-caption">Splice Editor: наріжте семпл і розподіліть фрагменти по 8 педах.</span></span>
+									<span class="image left"><img src="screenshots/uk/sampler_splice_editor.png" alt="Семплер на 8 педів і редактор сплайсингу хвиль" /><span class="img-caption">Splice Editor: наріжте семпл і розподіліть фрагменти по 8 педах.</span></span>
 									<p>Кожен канал включає вбудований <strong>програвач семплів на 8 падів</strong> (клацніть <code>SMP</code> на каналі). Вам не треба завантажувати 900 МБ екземпляр Kontakt лише щоб запустити звуковий ефект або барабанний брейк:</p>
 									<ul>
 										<li><strong>Перетягніть аудіо на пади або прямо на сценічну клавіатуру:</strong> Киньте файли <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>, <code>.flac</code>, <code>.ogg</code> або <code>.mp3</code> на пади 1&ndash;8, або перетягніть значок паду (<code>P1&ndash;P8</code>) - чи зовнішній аудіофайл прямо з Explorer/Finder - донизу на будь-яку клавішу нижнього <strong>доку сценічної клавіатури</strong>, щоб на місці призначити його тригерну клавішу та основну ноту (утримуйте <strong><code>Shift</code></strong> під час кидання, щоб розширити діапазон клавіш паду).</li>
@@ -1504,8 +1468,8 @@
 						<!-- 23. RIG DOCTOR -->
 							<section id="rig-doctor">
 								<div class="container">
-									<h3>23. Rig Doctor: діагностика та реабілітація хворих установок</h3>
-									<p>Рано чи пізно у Windows якийсь сторонній постачальник VST3 випускає оновлення, яке давиться старим збереженим blobm патча, змінюється літера диска із семплами або щойно доданий плагін зависяє у своєму COM/QML-ініціалізаторі - і налаштування пісні (<code>.json</code>), яке минулого місяця працювало, раптом відмовляється завантажуватися. Замість того, щоб втратити 24 канали з фейдерами, розділеннями клавіш, мапуваннями CC і сценами, відкрийте <strong>Rig Doctor</strong>:</p>
+									<h3>23. Rig Doctor: діагностика та реабілітація проблемних сетапів</h3>
+									<p>Рано чи пізно у Windows якийсь сторонній постачальник VST3 випускає оновлення, яке давиться старим збереженим blob патча, змінюється літера диска із семплами або щойно доданий плагін зависає у своєму COM/QML-ініціалізаторі - і налаштування пісні (<code>.json</code>), яке минулого місяця працювало, раптом відмовляється завантажуватися. Замість того, щоб втратити 24 канали з фейдерами, розділеннями клавіш, мапуваннями CC і сценами, відкрийте <strong>Rig Doctor</strong>:</p>
 									<ul>
 										<li><strong>Як відкрити Rig Doctor:</strong> Клацніть правою кнопкою будь-яку пісню в лівій бічній панелі <strong><code>Пісні</code></strong> і оберіть <strong><code>Діагностика та ремонт (Rig Doctor)...</code></strong>, оберіть <strong><code>Сервіс &rarr; RIG DOCTOR...</code></strong> (або <code>Файл &rarr; Діагностика та ремонт пісні...</code>), або натисніть <strong><code>RIG DOCTOR...</code></strong> безпосередньо на сповіщенні про відсутні плагіни або плагіни, що вийшли за тайм-аутом, чи діалозі «Завантаження пісні не вдалося».</li>
 										<li><strong>Автоматична статична перевірка, diff <code>.bak</code> і лог-форензика:</strong> Щойно ви відкриваєте установку, Rig Doctor валідує її JSON-схему, Base64-блоби стану плагінів, встановлені шляхи VST3 на диску, зовнішні медіафайли WAV/IR/MP3 і заблоковані сесією шляхи. Якщо існує сусідній <code>&lt;song&gt;.json.bak</code>, Rig Doctor автоматично порівнює кожен слот із резервною копією (підсвічуючи <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> або <code>PATCH EDITED vs .bak</code>) і сканує <code>OpenRig_log.txt</code> на недавні зависання або тайм-аути, пов’язані з цією піснею - зазвичай називаючи точного винуватця ще до того, як ви запустите тест.</li>

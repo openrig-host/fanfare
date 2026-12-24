@@ -625,7 +625,7 @@
 						<li><a href="#midi-effects">11. Transpozycja, arp i akordy/harmonia</a></li>
 						<li><a href="#sampler">12. Sampler na 8 padów</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray Analog + Wavetable</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM i zestaw 1984</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM i zestaw 1984</a></li>
 						<li><a href="#b3-organ">12d. Organy Fanfare B3</a></li>
 						<li><a href="#hotelbar-ep">12e. Pianino elektryczne HotelBar</a></li>
 						<li><a href="#quadra">12f. Stacja robocza Quadra</a></li>
@@ -669,7 +669,7 @@
 								<a class="manual-card" href="#cc-assignments"><h3>MIDI i CC <span class="arrow">&rarr;</span></h3><p>78 szablonów CC, drawbary B3, Scale Harmony, Chord Trigger (<code>.rpc</code>), arp i oktawer.</p></a>
 								<a class="manual-card" href="#quadra"><h3>Instrumenty i Przerwy <span class="arrow">&rarr;</span></h3><p>Quadra 4-częściowa, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, sampler i break DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>Buduj i Graj <span class="arrow">&rarr;</span></h3><p>Song Builder, Sceny (<code>1&ndash;9</code>), Next-Up, Setlisty, nuty PDF na tablecie i Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups i Pilot <span class="arrow">&rarr;</span></h3><p>Logiczne role MIDI (31 urządzeń), zapis ASIO, Tablet Stage HUD i Inspektor Zasobów.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups i zdalne sterowanie <span class="arrow">&rarr;</span></h3><p>Logiczne role MIDI (31 urządzeń), zapis routingu ASIO, Tablet Stage HUD i Inspektor Zasobów.</p></a>
 								<a class="manual-card" href="#settings"><h3>Języki i Stage Genie <span class="arrow">&rarr;</span></h3><p>22 języki UI na żywo, zlokalizowane podręczniki HTML, motywy i pomoc Stage Genie.</p></a>
 								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor i Silnik <span class="arrow">&rarr;</span></h3><p>Diagnoza i naprawa rigów, strojenie CPU, strażnik termiczny i open source.</p></a>
 							</div>
@@ -677,44 +677,8 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/pl/fanfare_v1_82_console.jpg" alt="Konsoleta studyjna Fanfare Live" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/pl/fanfare_v1_82_console.jpg" alt="Konsoleta studyjna Fanfare Live" /><span class="img-caption">Pełna konsola sceniczna: 24 paski, sekcja master FOH/IEM i stały pasek setlisty.</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -1509,7 +1473,7 @@
 							<section id="rig-doctor">
 								<div class="container">
 									<h3>23. Rig Doctor: diagnozowanie i rehabilitacja chorych setupów</h3>
-									<p>Prędzej czy później w Windows dostawca VST3 od zewnętrznego dostawcy wyda aktualizację, która dławi się na starszym zapisanym blobie patcha, zmieni się litera dysku sampli albo nowo dodana wtyczka zawiesi się w inicjalizatorze COM/QML - i setup utworu (<code>.json</code>), który działał w zeszłym miesiącu, nagle odmawia ładowania. Zamiast tracić 24 paski suwaków, podziałów klawiszy, mapowań CC i scen, otwórz <strong>Rig Doctor</strong>:</p>
+									<p>Prędzej czy później w Windows zewnętrzny dostawca VST3 wyda aktualizację, która dławi się na starszym zapisanym blobie patcha, zmieni się litera dysku sampli albo nowo dodana wtyczka zawiesi się w inicjalizatorze COM/QML - i setup utworu (<code>.json</code>), który działał w zeszłym miesiącu, nagle odmawia ładowania. Zamiast tracić 24 paski suwaków, podziałów klawiszy, mapowań CC i scen, otwórz <strong>Rig Doctor</strong>:</p>
 									<ul>
 										<li><strong>Jak otworzyć Rig Doctor:</strong> Kliknij prawym przyciskiem dowolny utwór w lewym pasku bocznym <strong><code>Utwory</code></strong> i wybierz <strong><code>Diagnoza i naprawa (Rig Doctor)...</code></strong>, wybierz <strong><code>Narzędzia &rarr; Rig doctor...</code></strong> (albo <code>Plik &rarr; Diagnozuj i napraw utwór...</code>), albo kliknij <strong><code>RIG DOCTOR...</code></strong> bezpośrednio na toście Missing / Timed-Out Plugins lub oknie Song Load Failed.</li>
 										<li><strong>Automatyczne sprawdzenie statyczne, diff <code>.bak</code> i analiza logów:</strong> W momencie otwarcia setupu Rig Doctor waliduje jego schemat JSON, bloby stanu wtyczek Base64, zainstalowane ścieżki VST3 na dysku, zewnętrzne pliki multimedialne WAV/IR/MP3 i ścieżki zablokowane sesją. Jeśli istnieje sąsiedni <code>&lt;song&gt;.json.bak</code>, Rig Doctor automatycznie porównuje każdy slot z kopią zapasową (podświetlając <code>+NEW vs .bak</code>, <code>REPLACED vs .bak</code> lub <code>PATCH EDITED vs .bak</code>) i skanuje <code>OpenRig_log.txt</code> w poszukiwaniu niedawnych zacięć lub timeoutów dotyczących tego utworu - zwykle nazywając dokładnego winowajcę, zanim jeszcze uruchomisz test.</li>

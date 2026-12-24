@@ -6,7 +6,7 @@
 -->
 <html lang="ko">
 	<head>
-		<title> Fanfare: 스테이지 서바이벌 매뉴얼 (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)</title>
+		<title>Fanfare: 무대 생존 매뉴얼 (Windows &amp; macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Windows &amp; macOS용 Fanfare 사용자 매뉴얼 겸 스테이지 서바이벌 가이드. 내장 Quadra 4부 워크스테이션에 상업적 사용 안전한 2팩 사운드 라이브러리(35개 기본 프리셋), 스테이지 셋업의 하드웨어 별칭 및 ASIO 라우팅, 스케일 하모니 &amp; 코드 트리거(.rpc 가져오기), Fanfare B3 91톤휠 오르간 + 듀얼 Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4개 Aux 리턴, 그리고 베이시스트가 건드려도 끄떡없는 USB 핫플러그까지." />
@@ -625,7 +625,7 @@
 						<li><a href="#midi-effects">11. 트랜스포즈, 아르페지오 &amp; 코드/화성</a></li>
 						<li><a href="#sampler">12. 8패드 샘플러</a></li>
 						<li><a href="#bleep-synth">12b. Hairspray 아날로그 + 웨이브테이블</a></li>
-						<li><a href="#coplan-dx">12c. Poloshirt FM FM &amp; 1984 리그</a></li>
+						<li><a href="#coplan-dx">12c. Poloshirt FM &amp; 1984 리그</a></li>
 						<li><a href="#b3-organ">12d. Fanfare B3 오르간</a></li>
 						<li><a href="#hotelbar-ep">12e. HotelBar 일렉트릭 피아노</a></li>
 						<li><a href="#quadra">12f. Quadra 워크스테이션</a></li>
@@ -669,7 +669,7 @@
 								<a class="manual-card" href="#cc-assignments"><h3>MIDI &amp; CC <span class="arrow">&rarr;</span></h3><p>78개 CC 템플릿, B3 드로우바, Scale Harmony, Chord Trigger(<code>.rpc</code>), 아르프, 옥타버.</p></a>
 								<a class="manual-card" href="#quadra"><h3>악기 &amp; 브레이크 <span class="arrow">&rarr;</span></h3><p>Quadra 4파트 워크스테이션, Fanfare Sounds, Doo-B B3, HotelBar EP, Hairspray, Poloshirt FM, 샘플러 &amp; 브레이크 DJ.</p></a>
 								<a class="manual-card" href="#song-builder"><h3>구성 &amp; 연주 <span class="arrow">&rarr;</span></h3><p>Song Builder, 씬(<code>1&ndash;9</code>), Next-Up, 세트리스트, 태블릿 PDF 악보, Gig Notepad.</p></a>
-								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; 리모트 <span class="arrow">&rarr;</span></h3><p>논리적 MIDI 역할(31대), ASIO 라우팅 캡처, Tablet Stage HUD, 리소스 인스펙터.</p></a>
+								<a class="manual-card" href="#stage-setups"><h3>Stage Setups &amp; 리모트 <span class="arrow">&rarr;</span></h3><p>논리적 MIDI 역할(31대), ASIO 라우팅 저장, Tablet Stage HUD, 리소스 인스펙터.</p></a>
 								<a class="manual-card" href="#settings"><h3>언어 &amp; Stage Genie <span class="arrow">&rarr;</span></h3><p>실시간 22개 UI 언어 전환, 현지화 HTML 매뉴얼, 테마, Stage Genie 도움말.</p></a>
 								<a class="manual-card" href="#rig-doctor"><h3>Rig Doctor &amp; 엔진 <span class="arrow">&rarr;</span></h3><p>셋업 진단 및 복구, 하이브리드 CPU 튜닝, 발열 보호 및 오픈소스.</p></a>
 							</div>
@@ -677,44 +677,8 @@
 
 						<!-- 1. WORKFLOW -->
 							<section id="workflow">
-																<div class="image main" data-position="center">
-									<div class="image fit">
-										<div class="console-map-wrap" id="consoleMap">
-											<img src="screenshots/ko/fanfare_v1_82_console.jpg" alt=" Fanfare 스튜디오 라이브 콘솔" />
-											<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
-											<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
-											<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
-											<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
-											<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
-											<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
-											<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
-											<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
-											<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
-											<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
-											<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
-											<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
-											<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
-											<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
-											<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>
-										</div>
-										<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>
-										<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">
-											<div class="console-inspector-head">
-												<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>
-												<div class="console-inspector-nav">
-													<button type="button" id="ciPrev">&larr; Prev</button>
-													<button type="button" id="ciNext">Next &rarr;</button>
-													<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>
-												</div>
-											</div>
-											<div class="console-inspector-title" id="ciTitle"></div>
-											<p class="console-inspector-desc" id="ciDesc"></p>
-											<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>
-											<div class="console-inspector-actions">
-												<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>
-											</div>
-										</div>
-									</div>
+								<div class="image main" data-position="center">
+									<span class="image fit"><img src="screenshots/ko/fanfare_v1_82_console.jpg" alt=" Fanfare 스튜디오 라이브 콘솔" /><span class="img-caption">풀 스테이지 콘솔: 24개 스트립, 마스터 FOH/IEM 섹션, 상시 표시 세트리스트 바.</span></span>
 								</div>
 								<div class="container">
 									<header class="major">
@@ -800,7 +764,7 @@
 												<tr>
 													<td>2</td>
 													<td><strong>페이더 올라가 있나요?</strong></td>
-													<td>관을 향한 페이더는 금색 <code>FOH</code>, 내 귀를 향한 페이더는 청록색 <code>IEM</code>. 스트립 하단 라우팅 드롭다운도 읽어보세요. <code>Direct: Out 3+4</code>로 떠 있는데 스피커가 1+2 아웃풋에 물려 있으면, 피아노는 빈 방을 향해 연주되고 있는 겁니다.</td>
+													<td>관객을 향한 페이더는 금색 <code>FOH</code>, 내 귀를 향한 페이더는 청록색 <code>IEM</code>. 스트립 하단 라우팅 드롭다운도 읽어보세요. <code>Direct: Out 3+4</code>로 떠 있는데 스피커가 1+2 아웃풋에 물려 있으면, 피아노는 빈 방을 향해 연주되고 있는 겁니다.</td>
 												</tr>
 												<tr>
 													<td>3</td>

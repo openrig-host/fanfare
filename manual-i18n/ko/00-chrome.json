@@ -1,5 +1,5 @@
 {
-  "meta_title": " Fanfare: 스테이지 서바이벌 매뉴얼 (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)",
+  "meta_title": "Fanfare: 무대 생존 매뉴얼 (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)",
   "meta_description": "Windows & macOS용 Fanfare 사용자 매뉴얼 겸 스테이지 서바이벌 가이드. 내장 Quadra 4부 워크스테이션에 상업적 사용 안전한 2팩 사운드 라이브러리(35개 기본 프리셋), 스테이지 셋업의 하드웨어 별칭 및 ASIO 라우팅, 스케일 하모니 & 코드 트리거(.rpc 가져오기), Fanfare B3 91톤휠 오르간 + 듀얼 Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4개 Aux 리턴, 그리고 베이시스트가 건드려도 끄떡없는 USB 핫플러그까지.",
   "og_title": " Fanfare: 스테이지 서바이벌 매뉴얼 (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU 호스트)",
   "og_description": "Windows용 Fanfare 사용자 매뉴얼 겸 스테이지 서바이벌 가이드: Fanfare B3 오르간, BLEEP-216 아날로그/웨이브테이블 신스, CoplanDX FM, Rig Doctor, 엔진 튜닝을 다루는 27개 챕터.",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM & 1984 리그"
+      "label": "12c. Poloshirt FM & 1984 리그"
     },
     {
       "id": "b3-organ",
@@ -200,7 +200,7 @@
       {
         "href": "stage-setups",
         "title": "Stage Setups & 리모트",
-        "desc_html": "논리적 MIDI 역할(31대), ASIO 라우팅 캡처, Tablet Stage HUD, 리소스 인스펙터."
+        "desc_html": "논리적 MIDI 역할(31대), ASIO 라우팅 저장, Tablet Stage HUD, 리소스 인스펙터."
       },
       {
         "href": "settings",

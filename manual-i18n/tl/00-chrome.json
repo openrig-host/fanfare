@@ -1,5 +1,5 @@
 {
-  "meta_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
+  "meta_title": "Fanfare: Gabay sa Stage Survival (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "meta_description": " Fanfare User's Manual & Stage Survival Guide para sa Windows & macOS. May built-in Quadra 4-Part Workstation na may 2-pack commercial-safe Sound Library (35 bundled presets), Stage Setups hardware aliasing & ASIO routing, Scale Harmony & Chord Trigger (.rpc import), Fanfare B3 91-Tonewheel Organ + Dual Leslie, HotelBar EP, BLEEP-216, CoplanDX FM, Console Scribble Tape, 4 Aux Returns, at bass-player-proof USB hotplugging.",
   "og_title": " Fanfare: Stage Survival Manual (Windows & macOS VST3 / VST2 / CLAP / LV2 / AU Host)",
   "og_description": "Ang user's manual at stage survival guide ng Fanfare para sa Windows: 27 chapters tungkol sa Fanfare B3 Organ, BLEEP-216 Analog/Wavetable Synth, CoplanDX FM, Rig Doctor, at engine tuning.",
@@ -80,7 +80,7 @@
     {
       "id": "coplan-dx",
       "class": "",
-      "label": "12c. Poloshirt FM FM at 1984 Rig"
+      "label": "12c. Poloshirt FM at 1984 Rig"
     },
     {
       "id": "b3-organ",
@@ -200,7 +200,7 @@
       {
         "href": "stage-setups",
         "title": "Stage Setups & Remote",
-        "desc_html": "Logical MIDI roles (31 devices), ASIO routing capture, Tablet Stage HUD, at Resource Inspector."
+        "desc_html": "Logical MIDI roles (31 devices), naka-save na ASIO routing, Tablet Stage HUD, at Resource Inspector."
       },
       {
         "href": "settings",

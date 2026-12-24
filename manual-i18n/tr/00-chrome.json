@@ -15,7 +15,7 @@
     {
       "id": "quick-start",
       "class": "",
-      "label": "2. Hızlı Başlangıç: On Dakikada Gürültü"
+      "label": "2. Hızlı Başlangıç: On Dakikada Ses"
     },
     {
       "id": "no-sound",
@@ -165,7 +165,7 @@
   ],
   "hero": {
     "title": "Sahne Hayatta Kalma Kılavuzu",
-    "intro_html": "Fanfare’in yapabildiği her şey - kabloyu takmaktan son bise kadar. 22 arayüz dili, yerelleştirilmiş kılavuzlar ve <a href=\"help.html\">Stage Genie</a> ile. Şu an hiç ses yoksa doğrudan <a href=\"#no-sound\">Ses Yok Acil Kontrol Listesine</a> atlayın.",
+    "intro_html": "Fanfare’in yapabildiği her şey - kabloyu takmaktan son bise kadar. 22 arayüz dili, yerelleştirilmiş kılavuzlar ve <a href=\"help.html\">Stage Genie</a> ile. Şu an hiç ses yoksa doğrudan <a href=\"#no-sound\">Ses Yok Acil Kontrol Listesine</a> atla.",
     "cards": [
       {
         "href": "workflow",
