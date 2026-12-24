@@ -99,35 +99,64 @@ def localize_html(en_html: str, lang: str, pack: dict) -> str:
             count=1,
         )
 
-    # 4. Pre-render data-i18n="..." elements (plain text)
-    def repl_text(m: re.Match) -> str:
-        prefix, key, inner, close = m.group(1), m.group(2), m.group(3), m.group(4)
-        val = get_nested(pack, key)
-        if isinstance(val, str) and val:
-            return f"{prefix}{html.escape(val, quote=False)}{close}"
-        return m.group(0)
+    # 4 & 5. Pre-render data-i18n="..." and data-i18n-html="..." elements
+    # using tag-depth-aware matching so inner tags (<strong>, <code>, <span>,
+    # or nested same-name tags) never truncate the replacement.
+    def replace_i18n_attr(src: str, attr: str, escape_val: bool) -> str:
+        open_re = re.compile(
+            rf'<([a-zA-Z0-9]+)\b[^>]*\b{re.escape(attr)}="([^"]+)"[^>]*>',
+            re.S,
+        )
+        result: list[str] = []
+        pos = 0
+        while True:
+            m = open_re.search(src, pos)
+            if not m:
+                result.append(src[pos:])
+                break
+            tag = m.group(1)
+            key = m.group(2)
+            open_end = m.end()
 
-    out = re.sub(
-        r'(<[a-zA-Z0-9]+\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)(.*?)(</[a-zA-Z0-9]+>)',
-        repl_text,
-        out,
-        flags=re.S,
-    )
+            # Walk forward counting nested <tag ...> vs </tag> of the same tag name.
+            token_re = re.compile(
+                rf'<(/?){re.escape(tag)}\b[^>]*>',
+                re.I | re.S,
+            )
+            depth = 1
+            close_start = -1
+            close_end = -1
+            for tm in token_re.finditer(src, open_end):
+                is_close = tm.group(1) == "/"
+                is_self_closing = (not is_close) and tm.group(0).rstrip().endswith("/>")
+                if is_self_closing:
+                    continue
+                if is_close:
+                    depth -= 1
+                    if depth == 0:
+                        close_start = tm.start()
+                        close_end = tm.end()
+                        break
+                else:
+                    depth += 1
 
-    # 5. Pre-render data-i18n-html="..." elements (HTML)
-    def repl_html(m: re.Match) -> str:
-        prefix, key, inner, close = m.group(1), m.group(2), m.group(3), m.group(4)
-        val = get_nested(pack, key)
-        if isinstance(val, str) and val:
-            return f"{prefix}{val}{close}"
-        return m.group(0)
+            if close_start == -1:
+                result.append(src[pos:open_end])
+                pos = open_end
+                continue
 
-    out = re.sub(
-        r'(<[a-zA-Z0-9]+\b[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)(.*?)(</[a-zA-Z0-9]+>)',
-        repl_html,
-        out,
-        flags=re.S,
-    )
+            val = get_nested(pack, key)
+            result.append(src[pos:open_end])
+            if isinstance(val, str) and val:
+                result.append(html.escape(val, quote=False) if escape_val else val)
+            else:
+                result.append(src[open_end:close_start])
+            result.append(src[close_start:close_end])
+            pos = close_end
+        return "".join(result)
+
+    out = replace_i18n_attr(out, "data-i18n", escape_val=True)
+    out = replace_i18n_attr(out, "data-i18n-html", escape_val=False)
 
     # 6. Pre-swap manual & Stage Genie links
     manual_file = f"manual-{lang}.html" if (DOCS / f"manual-{lang}.html").is_file() else "manual.html"

@@ -989,7 +989,7 @@
 				<a href="#plugins" data-i18n="nav.plugins">Plugins</a>
 			</nav>
 			<div class="nav-right">
-				<a class="hide-sm" href="blog/">Blog</a>
+				<a class="hide-sm" href="blog/" data-i18n="nav.blog">Blog</a>
 				<a class="hide-sm" href="manual-pt.html" data-manual-link data-i18n="nav.manual">Manual</a>
 				<a class="hide-sm" href="help.html?lang=pt" data-genie-link data-i18n="nav.genie">Stage Genie</a>
 				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" data-i18n="nav.discuss">Discussões</a>
@@ -1039,7 +1039,7 @@
 
 				<div class="hero-grid">
 					<div>
-						<h1 class="h-display" data-i18n-html="hero.titleHtml">Um rig de teclado ao vivo feito como uma <span class="hl">mesa.</span></span></h1>
+						<h1 class="h-display" data-i18n-html="hero.titleHtml">Um rig de teclado ao vivo feito como uma <span class="hl">mesa.</span></h1>
 						<p class="hero-sub" data-i18n="hero.sub">Host VST3 / VST2 / CLAP / LV2 / AU gratuito e de código aberto para Windows e macOS. Barramentos FOH e IEM independentes, troca de músicas sem cortes e cinco instrumentos integrados prontos para o palco.</p>
 						<div class="hero-actions">
 							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">Baixar grátis (v2.0.2)</a>
@@ -1219,8 +1219,8 @@
 							<img id="inst-img" src="quadra_perform_v2.jpg" alt="Quadra 4-Part Workstation" data-lightbox="quadra_perform_v2.jpg" />
 						</div>
 						<div class="inst-stage-meta">
-							<h3 id="inst-title">Quadra 4-Part Workstation</h3>
-							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.</p>
+							<h3 id="inst-title" data-i18n="instSection.items.0.title">Workstation Quadra 4 partes</h3>
+							<p id="inst-desc" data-i18n="instSection.items.0.desc">Sobreponha, divida e afine 4 partes SF2/SFZ com crossfade sem cliques, metal escovado e EQ RTA POST de 3 bandas.</p>
 							<div class="inst-audio-row" id="inst-audio-row"></div>
 						</div>
 					</div>
@@ -1356,10 +1356,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowDyn">Integrado em cada canal · Channel Strip DYN</div>
 						<h2 class="h2" data-i18n="stage.h2Dyn">Um rack completo de dinâmica e efeitos com latência zero em cada canal.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsDyn.0"><strong>EQ de 10 bandas com FFT <code>RTA POST</code> ao vivo:</strong> Cortes cirúrgicos <code>Independent</code> ou contorno musical <code>Curve Link</code> com espectro em tempo real.</code> FFT:</strong> Surgical <code>Independent</code> notches or musical <code>Curve Link</code> shaping, with a real-time post-EQ spectrum overlay right behind your EQ nodes.</li>
-							<li data-i18n-html="stage.bulletsDyn.1"><strong>Dinâmica de estúdio e Gate:</strong> Noise Gate sem travamentos e compressor com 5 presets e medição de redução de ganho ao vivo.</strong> Lock-free Noise Gate and 5-preset Compressor with live Gain Reduction metering so pianos, vocals, and tracks sit cleanly in the mix.</li>
-							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus e Musette:</strong> Delay Stereo, Ping-Pong, Mono e Tape Warm com Tap Tempo, LushReverb, Chorus estéreo e Musette Detuner.</strong> Stereo, Ping-Pong, Mono, and Tape Warm Delay with Tap Tempo, figure-8 LushReverb tank, stereo Chorus, and European Musette Detuner.</li>
-							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 IRs integrados + gabinetes WAV e 4 envios Aux:</strong> Salas, plates e gabinete 2x12 prontos para uso, carga de <code>.wav</code> e IEM Trim por canal.</strong> Synthesized rooms, plates, and a 2x12 tube cab out of the box, plus custom <code>.wav</code> IRs, per-strip IEM Trim, and 4 Aux Sends.</li>
+							<li data-i18n-html="stage.bulletsDyn.0"><strong>EQ de 10 bandas com FFT <code>RTA POST</code> ao vivo:</strong> Cortes cirúrgicos <code>Independent</code> ou contorno musical <code>Curve Link</code> com espectro em tempo real.</li>
+							<li data-i18n-html="stage.bulletsDyn.1"><strong>Dinâmica de estúdio e Gate:</strong> Noise Gate sem travamentos e compressor com 5 presets e medição de redução de ganho ao vivo.</li>
+							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus e Musette:</strong> Delay Stereo, Ping-Pong, Mono e Tape Warm com Tap Tempo, LushReverb, Chorus estéreo e Musette Detuner.</li>
+							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 IRs integrados + gabinetes WAV e 4 envios Aux:</strong> Salas, plates e gabinete 2x12 prontos para uso, carga de <code>.wav</code> e IEM Trim por canal.</li>
 						</ul>
 					</div>
 				</div>
@@ -1369,9 +1369,9 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Para palcos no mundo todo · 22 idiomas</div>
 						<h2 class="h2" data-i18n="stage.h2I18n">O Fanfare conhece a língua da música — e mais 22.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsI18n.0"><strong>Troca de idioma ao vivo sem reiniciar:</strong> Alterne entre inglês e 22 idiomas incluídos direto na barra superior.</strong> Flip between English and 23 bundled languages right from the top bar with zero restart &mdash; full native scripts from Deutsch, Espa&ntilde;ol, and Fran&ccedil;ais to &#2476;&#2494;&#2434;&#2482;&#2494;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#31616;&#20307;&#20013;&#25991;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#2602;&#2672;&#2588;&#2622;&#2604;&#2624;, and &#3652;&#3607;&#3618;.</li>
-							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 manuais localizados:</strong> Cada manual HTML reflete os rótulos exatos do app com capturas de tela no mesmo idioma.</strong> Every translated HTML manual matches the exact UI terminology and includes automated screenshots captured in that language.</li>
-							<li data-i18n-html="stage.bulletsI18n.2"><strong>Stage Genie e site em 22 idiomas:</strong> Tire dúvidas no seu idioma com links diretos para o manual correspondente.</strong> Ask troubleshooting questions in your own language and jump straight into the matching localized manual.</li>
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>Troca de idioma ao vivo sem reiniciar:</strong> Alterne entre inglês e 22 idiomas incluídos direto na barra superior.</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 manuais localizados:</strong> Cada manual HTML reflete os rótulos exatos do app com capturas de tela no mesmo idioma.</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>Stage Genie e site em 22 idiomas:</strong> Tire dúvidas no seu idioma com links diretos para o manual correspondente.</li>
 						</ul>
 					</div>
 					<div class="lang-showcase">
@@ -1414,10 +1414,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow1">Novo na v2.0.2 · Fanfare Sounds</div>
 						<h2 class="h2" data-i18n="stage.h2_1">Uma porta curada para todos os cinco instrumentos internos.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets1.0"><strong>Navegador Fanfare Sounds:</strong> Experimente pianos, EPs, órgãos B3, metais, pads, leads e seus presets dos 5 motores internos em um só lugar, sem sobrescrever canais VST.</strong> Audition curated pianos, EPs, B3 organs, brass, pads, leads, and your own presets across all 5 built-in engines from a single categorized browser, with empty-slot safety so VST strips are never overwritten.</li>
-							<li data-i18n-html="stage.bullets1.1"><strong>Crossfade sem cliques no Quadra:</strong> Novos bancos SF2/SFZ carregam em segundo plano enquanto os acordes continuam soando, com transição suave de 160 ms.</strong> New SF2/SFZ banks preload in the background while held chords keep ringing, then crossfade cleanly over 160 ms.</li>
-							<li data-i18n-html="stage.bullets1.2"><strong>Redesign PLAY &amp; EDIT do Poloshirt FM:</strong> Navegação rápida com 8 macros ao vivo, faixas visuais de operadores, envelopes arrastáveis e diagrama clicável.</strong> Fast stage browsing with 8 live macros, visual operator strips with draggable level bars, draggable envelopes, and a clickable algorithm diagram.</li>
-							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad e espelho PDF no tablet:</strong> Cifras PDF por música com modo noturno, troca de página por pedal MIDI, loop A-B, redução 75%/85%/100% e espelhamento Wi-Fi.</strong> Per-song PDF charts with Dark-Stage Night Mode, MIDI pedal page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and automatic Wi-Fi PDF mirroring to your iPad or tablet.</li>
+							<li data-i18n-html="stage.bullets1.0"><strong>Navegador Fanfare Sounds:</strong> Experimente pianos, EPs, órgãos B3, metais, pads, leads e seus presets dos 5 motores internos em um só lugar, sem sobrescrever canais VST.</li>
+							<li data-i18n-html="stage.bullets1.1"><strong>Crossfade sem cliques no Quadra:</strong> Novos bancos SF2/SFZ carregam em segundo plano enquanto os acordes continuam soando, com transição suave de 160 ms.</li>
+							<li data-i18n-html="stage.bullets1.2"><strong>Redesign PLAY &amp; EDIT do Poloshirt FM:</strong> Navegação rápida com 8 macros ao vivo, faixas visuais de operadores, envelopes arrastáveis e diagrama clicável.</li>
+							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad e espelho PDF no tablet:</strong> Cifras PDF por música com modo noturno, troca de página por pedal MIDI, loop A-B, redução 75%/85%/100% e espelhamento Wi-Fi.</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1435,10 +1435,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow2">Stage Setups</div>
 						<h2 class="h2" data-i18n="stage.h2_2">Troque de teclado ou interface sem mexer em nenhuma música.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets2.0"><strong>Até 31 dispositivos MIDI ao mesmo tempo:</strong> Associe canais a funções lógicas como <code>@Main Keys</code>, <code>@Upper Keys</code> ou <code>@Control Surface</code>.</strong> Bind strips to logical roles like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code> instead of raw OS USB ports.</li>
-							<li data-i18n-html="stage.bullets2.1"><strong>Learn em um toque e monitor ao vivo:</strong> Toque uma tecla no teclado alugado na passagem de som e todos os splits e músicas acompanham na hora.</strong> Tap a key on a rented backline keyboard at soundcheck and every split, layer, and song follows immediately.</li>
-							<li data-i18n-html="stage.bullets2.2"><strong>Condicionamento por dispositivo:</strong> Corrija transposição global sem notas presas, canal MIDI, curvas de velocidade ou pedais de sustain invertidos.</strong> Fix global transpose (stuck-note-safe), MIDI channel remap, velocity curves, or backward sustain pedals in one place.</li>
-							<li data-i18n-html="stage.bullets2.3"><strong>Captura de interface de áudio:</strong> Salve driver ASIO/CoreAudio e pares FOH/IEM por setup para alternar entre estúdio e rack.</strong> Snapshot your ASIO/CoreAudio driver and FOH/IEM output pairs per setup to flip between studio desk and rack rigs.</li>
+							<li data-i18n-html="stage.bullets2.0"><strong>Até 31 dispositivos MIDI ao mesmo tempo:</strong> Associe canais a funções lógicas como <code>@Main Keys</code>, <code>@Upper Keys</code> ou <code>@Control Surface</code>.</li>
+							<li data-i18n-html="stage.bullets2.1"><strong>Learn em um toque e monitor ao vivo:</strong> Toque uma tecla no teclado alugado na passagem de som e todos os splits e músicas acompanham na hora.</li>
+							<li data-i18n-html="stage.bullets2.2"><strong>Condicionamento por dispositivo:</strong> Corrija transposição global sem notas presas, canal MIDI, curvas de velocidade ou pedais de sustain invertidos.</li>
+							<li data-i18n-html="stage.bullets2.3"><strong>Captura de interface de áudio:</strong> Salve driver ASIO/CoreAudio e pares FOH/IEM por setup para alternar entre estúdio e rack.</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1462,11 +1462,11 @@
 					</div>
 					<div>
 						<div class="eyebrow" data-i18n="stage.eyebrow3">Efeitos MIDI</div>
-						<h2 class="h2" data-i18n="stage.h2_3">Harmonia de escala, acordes e importação Ripchord .rpc.</code> import.</h2>
+						<h2 class="h2" data-i18n="stage.h2_3">Harmonia de escala, acordes e importação Ripchord .rpc.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets3.0"><strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.</strong> Record multi-note voicings straight from your keyboard, quick-fill triads and 7ths, or import third-party Ripchord <code>.rpc</code> presets.</li>
-							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.</strong> Automatic diatonic 3rds, 5ths, 6ths, and octaves in any key, plus built-in split harmony presets with stuck-note-proof voice tracking.</li>
-							<li data-i18n-html="stage.bullets3.2"><strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch.</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 to +48 st), interactive 2D Velocity Curve, and per-strip Sustain/Mod/Pitch filters.</li>
+							<li data-i18n-html="stage.bullets3.0"><strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.</li>
+							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.</li>
+							<li data-i18n-html="stage.bullets3.2"><strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch.</li>
 						</ul>
 					</div>
 				</div>
@@ -1490,9 +1490,9 @@
 							<span class="pill">NAM Amp Captures</span>
 						</div>
 						<ul class="bullet-list">
-							<li data-i18n-html="plugins.bullets.0"><strong>4 camadas empilhadas por canal</strong> com faixas de notas, trim e bypass independentes.</strong> with independent key-range splits, trim, and bypass.</li>
-							<li data-i18n-html="plugins.bullets.1"><strong>78 templates CC integrados</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 e SMC-Mixer, e mais).</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, and more).</li>
-							<li data-i18n-html="plugins.bullets.2"><strong>Remapeamento Windows-macOS</strong> que combina nomes VST3 automaticamente ao mover shows entre máquinas.</strong> matches VST3 plugin names automatically when moving rigs across machines.</li>
+							<li data-i18n-html="plugins.bullets.0"><strong>4 camadas empilhadas por canal</strong> com faixas de notas, trim e bypass independentes.</li>
+							<li data-i18n-html="plugins.bullets.1"><strong>78 templates CC integrados</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 e SMC-Mixer, e mais).</li>
+							<li data-i18n-html="plugins.bullets.2"><strong>Remapeamento Windows-macOS</strong> que combina nomes VST3 automaticamente ao mover shows entre máquinas.</li>
 						</ul>
 					</div>
 					<div class="plugin-rack" aria-label="Confirmed stage-tested third-party plugins">
@@ -1542,7 +1542,7 @@
 			<div class="container">
 				<div class="download-box">
 					<div class="eyebrow" data-i18n="download.eyebrow">Download</div>
-					<h2 class="h2" data-i18n-html="download.h2Html">Conecte seu teclado e <span style="color:var(--accent);">toque hoje à noite.</span></span></h2>
+					<h2 class="h2" data-i18n-html="download.h2Html">Conecte seu teclado e <span style="color:var(--accent);">toque hoje à noite.</span></h2>
 					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">Grátis para sempre sob GPL v3. Sem contas, sem assinaturas.</p>
 
 					<div class="download-actions">
@@ -1585,8 +1585,7 @@
 						</tbody>
 					</table>
 
-					<p class="download-note" data-i18n-html="download.installNote"><strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar assim mesmo</em>).</strong> <strong>macOS Universal</strong> builds are Apple Developer ID signed and notarized (unzip and double-click to open, zero Gatekeeper warnings; just allow Microphone permission when prompted so CoreAudio can read audio interface inputs). On <strong>Windows</strong>, Microsoft Store builds are signed with zero SmartScreen warning (Store certification trails GitHub by a few days), while GitHub Releases always carry the newest unsigned builds first (<em>More info &rarr; Run anyway</em>).
-					</p>
+					<p class="download-note" data-i18n-html="download.installNote"><strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar assim mesmo</em>).</p>
 				</div>
 
 				<div class="community-card">

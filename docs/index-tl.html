@@ -989,7 +989,7 @@
 				<a href="#plugins" data-i18n="nav.plugins">Mga Plugin</a>
 			</nav>
 			<div class="nav-right">
-				<a class="hide-sm" href="blog/">Blog</a>
+				<a class="hide-sm" href="blog/" data-i18n="nav.blog">Blog</a>
 				<a class="hide-sm" href="manual-tl.html" data-manual-link data-i18n="nav.manual">Manwal</a>
 				<a class="hide-sm" href="help.html?lang=tl" data-genie-link data-i18n="nav.genie">Stage Genie</a>
 				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" data-i18n="nav.discuss">Usapan</a>
@@ -1039,7 +1039,7 @@
 
 				<div class="hero-grid">
 					<div>
-						<h1 class="h-display" data-i18n-html="hero.titleHtml">Isang live keyboard rig na ginawang parang <span class="hl">mixer.</span></span></h1>
+						<h1 class="h-display" data-i18n-html="hero.titleHtml">Isang live keyboard rig na ginawang parang <span class="hl">mixer.</span></h1>
 						<p class="hero-sub" data-i18n="hero.sub">Libreng open-source na VST3 / VST2 / CLAP / LV2 / AU host para sa Windows at macOS. Hiwalay na FOH at IEM bus, tuloy-tuloy na paglipat ng kanta, at limang built-in na instrumento para sa entablado.</p>
 						<div class="hero-actions">
 							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">I-download nang libre (v2.0.2)</a>
@@ -1219,8 +1219,8 @@
 							<img id="inst-img" src="quadra_perform_v2.jpg" alt="Quadra 4-Part Workstation" data-lightbox="quadra_perform_v2.jpg" />
 						</div>
 						<div class="inst-stage-meta">
-							<h3 id="inst-title">Quadra 4-Part Workstation</h3>
-							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.</p>
+							<h3 id="inst-title" data-i18n="instSection.items.0.title">Quadra 4-Part Workstation</h3>
+							<p id="inst-desc" data-i18n="instSection.items.0.desc">Walang-click na crossfade, brushed-metal UI, at 3-band RTA POST EQ.</p>
 							<div class="inst-audio-row" id="inst-audio-row"></div>
 						</div>
 					</div>
@@ -1356,10 +1356,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowDyn">Built-in sa bawat strip · Channel Strip DYN</div>
 						<h2 class="h2" data-i18n="stage.h2Dyn">Buong zero-latency mastering at FX rack sa bawat channel.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsDyn.0"><strong>10-Band EQ na may Live <code>RTA POST</code> FFT:</strong> Tumpak na <code>Independent</code> cuts o musikal na <code>Curve Link</code> na may real-time spectrum sa likod ng EQ.</code> FFT:</strong> Surgical <code>Independent</code> notches or musical <code>Curve Link</code> shaping, with a real-time post-EQ spectrum overlay right behind your EQ nodes.</li>
-							<li data-i18n-html="stage.bulletsDyn.1"><strong>Studio Dynamics at Gate:</strong> Lock-free Noise Gate at 5-preset Compressor na may live Gain Reduction meter.</strong> Lock-free Noise Gate and 5-preset Compressor with live Gain Reduction metering so pianos, vocals, and tracks sit cleanly in the mix.</li>
-							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus at Musette:</strong> 4-mode Delay na may Tap Tempo, LushReverb, stereo Chorus, at Musette Detuner.</strong> Stereo, Ping-Pong, Mono, and Tape Warm Delay with Tap Tempo, figure-8 LushReverb tank, stereo Chorus, and European Musette Detuner.</li>
-							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga kwarto, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip.</strong> Synthesized rooms, plates, and a 2x12 tube cab out of the box, plus custom <code>.wav</code> IRs, per-strip IEM Trim, and 4 Aux Sends.</li>
+							<li data-i18n-html="stage.bulletsDyn.0"><strong>10-Band EQ na may Live <code>RTA POST</code> FFT:</strong> Tumpak na <code>Independent</code> cuts o musikal na <code>Curve Link</code> na may real-time spectrum sa likod ng EQ.</li>
+							<li data-i18n-html="stage.bulletsDyn.1"><strong>Studio Dynamics at Gate:</strong> Lock-free Noise Gate at 5-preset Compressor na may live Gain Reduction meter.</li>
+							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus at Musette:</strong> 4-mode Delay na may Tap Tempo, LushReverb, stereo Chorus, at Musette Detuner.</li>
+							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga kwarto, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip.</li>
 						</ul>
 					</div>
 				</div>
@@ -1369,9 +1369,9 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Para sa mga stage sa buong mundo · 22 wika</div>
 						<h2 class="h2" data-i18n="stage.h2I18n">Alam ng Fanfare ang wika ng musika — at 22 iba pa.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsI18n.0"><strong>Instant Live UI Switching:</strong> Magpalit agad sa pagitan ng Ingles at 22 bundled na wika nang walang restart.</strong> Flip between English and 23 bundled languages right from the top bar with zero restart &mdash; full native scripts from Deutsch, Espa&ntilde;ol, and Fran&ccedil;ais to &#2476;&#2494;&#2434;&#2482;&#2494;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#31616;&#20307;&#20013;&#25991;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#2602;&#2672;&#2588;&#2622;&#2604;&#2624;, and &#3652;&#3607;&#3618;.</li>
-							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 Localized Stage Survival Manuals:</strong> Tugma ang bawat HTML manual sa mga label ng app at may kasamang screenshots sa wikang iyon.</strong> Every translated HTML manual matches the exact UI terminology and includes automated screenshots captured in that language.</li>
-							<li data-i18n-html="stage.bulletsI18n.2"><strong>22-Language Stage Genie at Website:</strong> Magtanong sa sarili mong wika at dumiretso sa katugmang manual.</strong> Ask troubleshooting questions in your own language and jump straight into the matching localized manual.</li>
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>Instant Live UI Switching:</strong> Magpalit agad sa pagitan ng Ingles at 22 bundled na wika nang walang restart.</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 Localized Stage Survival Manuals:</strong> Tugma ang bawat HTML manual sa mga label ng app at may kasamang screenshots sa wikang iyon.</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>22-Language Stage Genie at Website:</strong> Magtanong sa sarili mong wika at dumiretso sa katugmang manual.</li>
 						</ul>
 					</div>
 					<div class="lang-showcase">
@@ -1414,10 +1414,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow1">Bago sa v2.0.2 · Fanfare Sounds</div>
 						<h2 class="h2" data-i18n="stage.h2_1">Isang tahanan para sa lahat ng limang built-in na instrumento.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets1.0"><strong>Browser ng Fanfare Sounds:</strong> Subukan ang mga piano, EP, B3 organ, brass, pad, lead, at sarili mong preset mula sa 5 built-in engine nang hindi natatabunan ang mga VST strip.</strong> Audition curated pianos, EPs, B3 organs, brass, pads, leads, and your own presets across all 5 built-in engines from a single categorized browser, with empty-slot safety so VST strips are never overwritten.</li>
-							<li data-i18n-html="stage.bullets1.1"><strong>Click-free Quadra crossfading:</strong> Naglo-load sa background ang bagong SF2/SFZ bank habang tumutunog pa ang chord, sabay makinis na crossfade sa 160 ms.</strong> New SF2/SFZ banks preload in the background while held chords keep ringing, then crossfade cleanly over 160 ms.</li>
-							<li data-i18n-html="stage.bullets1.2"><strong>Bagong Poloshirt FM PLAY &amp; EDIT:</strong> Mabilis na pag-browse na may 8 live macro, visual operator strips, draggable envelopes, at clickable algorithm diagram.</strong> Fast stage browsing with 8 live macros, visual operator strips with draggable level bars, draggable envelopes, and a clickable algorithm diagram.</li>
-							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad at Tablet PDF Mirror:</strong> PDF chart bawat kanta na may Night Mode, MIDI pedal page turn, A-B loop, 75%/85%/100% slow-down, at Wi-Fi mirroring.</strong> Per-song PDF charts with Dark-Stage Night Mode, MIDI pedal page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and automatic Wi-Fi PDF mirroring to your iPad or tablet.</li>
+							<li data-i18n-html="stage.bullets1.0"><strong>Browser ng Fanfare Sounds:</strong> Subukan ang mga piano, EP, B3 organ, brass, pad, lead, at sarili mong preset mula sa 5 built-in engine nang hindi natatabunan ang mga VST strip.</li>
+							<li data-i18n-html="stage.bullets1.1"><strong>Click-free Quadra crossfading:</strong> Naglo-load sa background ang bagong SF2/SFZ bank habang tumutunog pa ang chord, sabay makinis na crossfade sa 160 ms.</li>
+							<li data-i18n-html="stage.bullets1.2"><strong>Bagong Poloshirt FM PLAY &amp; EDIT:</strong> Mabilis na pag-browse na may 8 live macro, visual operator strips, draggable envelopes, at clickable algorithm diagram.</li>
+							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad at Tablet PDF Mirror:</strong> PDF chart bawat kanta na may Night Mode, MIDI pedal page turn, A-B loop, 75%/85%/100% slow-down, at Wi-Fi mirroring.</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1435,10 +1435,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow2">Stage Setups</div>
 						<h2 class="h2" data-i18n="stage.h2_2">Magpalit ng keyboard o interface nang hindi binabago ang kanta.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets2.0"><strong>Hanggang 31 MIDI device nang sabay:</strong> I-bind ang strips sa mga logical role tulad ng <code>@Main Keys</code>, <code>@Upper Keys</code>, o <code>@Control Surface</code>.</strong> Bind strips to logical roles like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code> instead of raw OS USB ports.</li>
-							<li data-i18n-html="stage.bullets2.1"><strong>One-tap Learn at Live Monitor:</strong> Pindutin ang isang key sa hiniram na keyboard sa soundcheck at susunod agad ang lahat ng split, layer, at kanta.</strong> Tap a key on a rented backline keyboard at soundcheck and every split, layer, and song follows immediately.</li>
-							<li data-i18n-html="stage.bullets2.2"><strong>Kondisyon bawat device:</strong> Ayusin ang global transpose (walang stuck note), MIDI channel remap, velocity curve, o baligtad na sustain pedal sa iisang lugar.</strong> Fix global transpose (stuck-note-safe), MIDI channel remap, velocity curves, or backward sustain pedals in one place.</li>
-							<li data-i18n-html="stage.bullets2.3"><strong>Audio interface capture:</strong> I-save ang ASIO/CoreAudio driver at FOH/IEM output pairs para mabilis lumipat mula studio papuntang stage rack.</strong> Snapshot your ASIO/CoreAudio driver and FOH/IEM output pairs per setup to flip between studio desk and rack rigs.</li>
+							<li data-i18n-html="stage.bullets2.0"><strong>Hanggang 31 MIDI device nang sabay:</strong> I-bind ang strips sa mga logical role tulad ng <code>@Main Keys</code>, <code>@Upper Keys</code>, o <code>@Control Surface</code>.</li>
+							<li data-i18n-html="stage.bullets2.1"><strong>One-tap Learn at Live Monitor:</strong> Pindutin ang isang key sa hiniram na keyboard sa soundcheck at susunod agad ang lahat ng split, layer, at kanta.</li>
+							<li data-i18n-html="stage.bullets2.2"><strong>Kondisyon bawat device:</strong> Ayusin ang global transpose (walang stuck note), MIDI channel remap, velocity curve, o baligtad na sustain pedal sa iisang lugar.</li>
+							<li data-i18n-html="stage.bullets2.3"><strong>Audio interface capture:</strong> I-save ang ASIO/CoreAudio driver at FOH/IEM output pairs para mabilis lumipat mula studio papuntang stage rack.</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1462,11 +1462,11 @@
 					</div>
 					<div>
 						<div class="eyebrow" data-i18n="stage.eyebrow3">MIDI Effects</div>
-						<h2 class="h2" data-i18n="stage.h2_3">Scale harmony, chord trigger, at Ripchord .rpc import.</code> import.</h2>
+						<h2 class="h2" data-i18n="stage.h2_3">Scale harmony, chord trigger, at Ripchord .rpc import.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets3.0"><strong>4-Octave Visual Chord Mapper:</strong> Mag-record ng voicing mula sa keyboard, punan ng triad/7th, o mag-import ng Ripchord <code>.rpc</code> presets.</strong> Record multi-note voicings straight from your keyboard, quick-fill triads and 7ths, or import third-party Ripchord <code>.rpc</code> presets.</li>
-							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony at Stage Presets:</strong> Awtomatikong diatonic 3rds, 5ths, 6ths, at octaves sa kahit anong key na walang sabit na nota.</strong> Automatic diatonic 3rds, 5ths, 6ths, and octaves in any key, plus built-in split harmony presets with stuck-note-proof voice tracking.</li>
-							<li data-i18n-html="stage.bullets3.2"><strong>MIDI toolkit bawat strip:</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 hanggang +48 st), 2D Velocity Curve, at Sustain/Mod/Pitch filters.</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 to +48 st), interactive 2D Velocity Curve, and per-strip Sustain/Mod/Pitch filters.</li>
+							<li data-i18n-html="stage.bullets3.0"><strong>4-Octave Visual Chord Mapper:</strong> Mag-record ng voicing mula sa keyboard, punan ng triad/7th, o mag-import ng Ripchord <code>.rpc</code> presets.</li>
+							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony at Stage Presets:</strong> Awtomatikong diatonic 3rds, 5ths, 6ths, at octaves sa kahit anong key na walang sabit na nota.</li>
+							<li data-i18n-html="stage.bullets3.2"><strong>MIDI toolkit bawat strip:</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 hanggang +48 st), 2D Velocity Curve, at Sustain/Mod/Pitch filters.</li>
 						</ul>
 					</div>
 				</div>
@@ -1490,9 +1490,9 @@
 							<span class="pill">NAM Amp Captures</span>
 						</div>
 						<ul class="bullet-list">
-							<li data-i18n-html="plugins.bullets.0"><strong>4 magkapatong na layer bawat strip</strong> na may sariling key-range split, trim, at bypass.</strong> with independent key-range splits, trim, and bypass.</li>
-							<li data-i18n-html="plugins.bullets.1"><strong>78 built-in controller CC templates</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, at iba pa).</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, and more).</li>
-							<li data-i18n-html="plugins.bullets.2"><strong>Windows-to-macOS remapping</strong> na kusang nagtutugma ng mga pangalan ng VST3 plugin sa paglipat ng computer.</strong> matches VST3 plugin names automatically when moving rigs across machines.</li>
+							<li data-i18n-html="plugins.bullets.0"><strong>4 magkapatong na layer bawat strip</strong> na may sariling key-range split, trim, at bypass.</li>
+							<li data-i18n-html="plugins.bullets.1"><strong>78 built-in controller CC templates</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, at iba pa).</li>
+							<li data-i18n-html="plugins.bullets.2"><strong>Windows-to-macOS remapping</strong> na kusang nagtutugma ng mga pangalan ng VST3 plugin sa paglipat ng computer.</li>
 						</ul>
 					</div>
 					<div class="plugin-rack" aria-label="Confirmed stage-tested third-party plugins">
@@ -1542,7 +1542,7 @@
 			<div class="container">
 				<div class="download-box">
 					<div class="eyebrow" data-i18n="download.eyebrow">I-download</div>
-					<h2 class="h2" data-i18n-html="download.h2Html">Isaksak ang keyboard at <span style="color:var(--accent);">tumugtog ngayong gabi.</span></span></h2>
+					<h2 class="h2" data-i18n-html="download.h2Html">Isaksak ang keyboard at <span style="color:var(--accent);">tumugtog ngayong gabi.</span></h2>
 					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">Libre habambuhay sa ilalim ng GPL v3. Walang account o subscription.</p>
 
 					<div class="download-actions">
@@ -1585,8 +1585,7 @@
 						</tbody>
 					</table>
 
-					<p class="download-note" data-i18n-html="download.installNote"><strong>Paalala sa pag-install:</strong> Signed at notarized ng Apple ang <strong>macOS Universal</strong> (walang Gatekeeper warning; payagan ang Microphone para sa CoreAudio input). Sa <strong>Windows</strong>, signed ang Microsoft Store build nang walang SmartScreen warning, habang nauuna sa GitHub Releases ang pinakabagong build (<em>More info &rarr; Run anyway</em>).</strong> <strong>macOS Universal</strong> builds are Apple Developer ID signed and notarized (unzip and double-click to open, zero Gatekeeper warnings; just allow Microphone permission when prompted so CoreAudio can read audio interface inputs). On <strong>Windows</strong>, Microsoft Store builds are signed with zero SmartScreen warning (Store certification trails GitHub by a few days), while GitHub Releases always carry the newest unsigned builds first (<em>More info &rarr; Run anyway</em>).
-					</p>
+					<p class="download-note" data-i18n-html="download.installNote"><strong>Paalala sa pag-install:</strong> Signed at notarized ng Apple ang <strong>macOS Universal</strong> (walang Gatekeeper warning; payagan ang Microphone para sa CoreAudio input). Sa <strong>Windows</strong>, signed ang Microsoft Store build nang walang SmartScreen warning, habang nauuna sa GitHub Releases ang pinakabagong build (<em>More info &rarr; Run anyway</em>).</p>
 				</div>
 
 				<div class="community-card">
