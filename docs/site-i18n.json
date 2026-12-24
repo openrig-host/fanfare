@@ -1896,7 +1896,7 @@
       "descs": [
         "Quadra · Ciepły fortepian koncertowy na bazie Chateau Grand z delikatnym pogłosem plate.",
         "Quadra · Dynamiczna 4-częściowa sekcja dęta i saksofonów No Budget Orchestra do zwartych akcentów.",
-        "Quadra · Próbkowane sztabki jRhodes3d przez wbudowany wzmacniacz lampowy i stereo delay.",
+        "Quadra · Próbkowane języczki jRhodes3d przez wbudowany wzmacniacz lampowy i stereo delay.",
         "Quadra · Podział tuby NBO w lewej ręce z akordeonami musette GeneralUser GS.",
         "Quadra · Rozstrojone panoramiczne smyczki syntezatorowe i dęciaki w pogłosie hall.",
         "Doo-B Organ · Lampowy brud AO-28, pazur drawbarów i rozpędzany Dual Leslie 122.",
@@ -1930,7 +1930,7 @@
       "bullets3": [
         "<strong>Wizualny mapper akordów (4 oktawy):</strong> Nagrywaj układy prosto z klawiatury, wypełniaj trójdźwięki/septymy lub importuj presety Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony i presety sceniczne:</strong> Automatyczne diatoniczne tercje, kwinty, seksty i oktawy w każdej tonacji bez zawieszonych nut.",
-        "<strong>Narzędzia MIDI na pasek:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
+        "<strong>Narzędzia MIDI na każdym pasku:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
       ],
       "eyebrowDyn": "W każdym pasku · Channel Strip DYN",
       "h2Dyn": "Pełny rack dynamiki i efektów z zerową latencją na każdym kanale.",
@@ -2037,7 +2037,7 @@
       "colPlatform": "Platforma",
       "colFormats": "Formaty i Audio",
       "colPackages": "Pakiety",
-      "installNote": "<strong>Uwaga instalacyjna:</strong> Wersje <strong>macOS Universal</strong> są podpisane i notoryzowane przez Apple (bez ostrzeżeń Gatekeepera; zezwól na mikrofon dla wejść CoreAudio). Na <strong>Windows</strong> wersja Microsoft Store jest podpisana bez ostrzeżeń SmartScreen, a GitHub Releases publikuje najnowsze kompilacje jako pierwszy (<em>Więcej informacji &rarr; Uruchom mimo to</em>)."
+      "installNote": "<strong>Uwaga instalacyjna:</strong> Wersje <strong>macOS Universal</strong> są podpisane i notaryzowane przez Apple (bez ostrzeżeń Gatekeepera; zezwól na mikrofon dla wejść CoreAudio). Na <strong>Windows</strong> wersja Microsoft Store jest podpisana bez ostrzeżeń SmartScreen, a GitHub Releases publikuje najnowsze kompilacje jako pierwszy (<em>Więcej informacji &rarr; Uruchom mimo to</em>)."
     },
     "footer": {
       "tagline": "Darmowy host sceniczny open-source dla muzyków.",
@@ -2051,7 +2051,7 @@
       "sounds": "FANFARE SOUNDS · PRZEGLĄDARKA 5 SILNIKÓW",
       "stageSetups": "STAGE SETUPS · ALIASY SPRZĘTU I ROUTING AUDIO",
       "midiFx": "EFEKTY MIDI · SCALE HARMONY I CHORD TRIGGER",
-      "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, BEZ LICENCJI)",
+      "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, NIE DOŁĄCZONE)",
       "verified": "ZWERYFIKOWANO",
       "dyn": "CHANNEL STRIP DYN · 10-PASMOWY RTA POST EQ · 4 WYSYŁKI AUX",
       "i18n": "23 JĘZYKI · KLIKNIJ, ABY ZMIENIĆ STRONĘ"
