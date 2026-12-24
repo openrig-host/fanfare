@@ -5909,7 +5909,7 @@
         "v": "Percuma selamanya (GPL v3)"
       },
       {
-        "k": "Synth terbina",
+        "k": "Synth terbina dalam",
         "v": "5 instrumen + 2 pek"
       },
       {
@@ -5917,7 +5917,7 @@
         "v": "VST3, VST2, CLAP, LV2, AU"
       },
       {
-        "k": "Haluan audio",
+        "k": "Penghalaan audio",
         "v": "FOH + IEM + 4 Aux"
       },
       {
@@ -6006,7 +6006,7 @@
     "listen": {
       "eyebrow": "Dengar",
       "h2": "Dua belas demo. Sifar VST luaran.",
-      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina.",
+      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina dalam.",
       "zeroVst": "SIFAR VST LUARAN",
       "moreLink": "Dengar semua 12 demo studio →",
       "descs": [
@@ -6034,14 +6034,14 @@
       "bullets1": [
         "<strong>Pelayar Fanfare Sounds:</strong> Dengar piano, EP, organ B3, brass, pad, lead dan preset anda merentas 5 enjin terbina tanpa menimpa jalur VST sedia ada.",
         "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baharu dimuat di latar belakang sambil kord terus berbunyi dan beralih lancar dalam 160 ms.",
-        "<strong>Reka bentuk semula Poloshirt FM PLAY &amp; EDIT:</strong> 8 makro langsung, jalur operator visual, sampul boleh seret dan rajah algoritma boleh klik.",
-        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Carta PDF setiap lagu dengan mod malam, tukar halaman pedal MIDI, gelung A-B, perlahankan 75%/85%/100% dan Wi-Fi automatik."
+        "<strong>Reka bentuk semula Poloshirt FM PLAY &amp; EDIT:</strong> 8 makro langsung, jalur operator visual, envelope boleh seret dan rajah algoritma boleh klik.",
+        "<strong>Gig Notepad &amp; mirroring PDF tablet:</strong> Carta PDF setiap lagu dengan mod malam, tukar halaman pedal MIDI, gelung A-B, perlahankan 75%/85%/100% dan Wi-Fi automatik."
       ],
       "bullets2": [
         "<strong>Sehingga 31 peranti MIDI serentak:</strong> Pautkan jalur pada peranan logik seperti <code>@Main Keys</code>, <code>@Upper Keys</code> atau <code>@Control Surface</code>.",
         "<strong>Learn satu ketik &amp; monitor langsung:</strong> Tekan satu kekunci pada papan kekunci sewaan semasa soundcheck dan semua split serta lagu mengikut serta-merta.",
         "<strong>Penyesuaian setiap peranti:</strong> Betulkan transposisi global tanpa nota tersangkut, saluran MIDI, lengkung velositi atau pedal sustain terbalik di satu tempat.",
-        "<strong>Tangkapan antara muka audio:</strong> Simpan pemacu ASIO/CoreAudio dan pasangan output FOH/IEM untuk bertukar pantas antara studio dengan rak pentas."
+        "<strong>Tangkapan antara muka audio:</strong> Simpan pemacu ASIO/CoreAudio dan pasangan output FOH/IEM untuk bertukar pantas antara studio dan rak pentas."
       ],
       "bullets3": [
         "<strong>Pemeta kord visual 4 oktaf:</strong> Rakam voicing terus dari papan kekunci, isi triad/ketujuh atau import preset Ripchord <code>.rpc</code>.",
@@ -6052,7 +6052,7 @@
       "h2Dyn": "Rak pemasteran & kesan sifar kependaman penuh pada setiap saluran.",
       "bulletsDyn": [
         "<strong>EQ 10-Jalur dengan FFT <code>RTA POST</code> langsung:</strong> Potongan tepat <code>Independent</code> atau lengkung <code>Curve Link</code> dengan spektrum masa nyata.",
-        "<strong>Dinamik Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Pemampat 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Dinamik Studio &amp; Gate:</strong> Noise Gate tanpa blocking dan Pemampat 5-preset dengan meter Gain Reduction langsung.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mod dengan Tap Tempo, LushReverb, Chorus stereo dan Musette Detuner.",
         "<strong>6 Ruang IR Terbina + Kabinet WAV &amp; 4 Aux:</strong> Bilik, plate dan kabinet tiub 2x12 sedia digunakan, serta muat <code>.wav</code> dan IEM Trim setiap jalur."
       ],
