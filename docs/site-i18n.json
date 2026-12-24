@@ -588,7 +588,7 @@
     }
   },
   "fr": {
-    "_native": "Français",
+    "_native": "Français (QC)",
     "nav": {
       "why": "Pourquoi Fanfare",
       "instruments": "Instruments",
@@ -605,11 +605,11 @@
       "badge": "NOUVEAU · V2.0.2",
       "pillText": "22 langues, refonte Hairspray & Quadra Edit, Stage Genie & EQ RTA DYN",
       "titleHtml": "Un rig clavier de scène conçu comme une <span class=\"hl\">console.</span>",
-      "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de morceau sans coupure et cinq instruments intégrés prêts pour la scène.",
+      "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de toune sans coupure et cinq instruments intégrés prêts pour le show.",
       "ctaDownload": "Télécharger (v2.0.2)",
       "ctaListen": "Écouter les sons intégrés",
       "ctaManual": "Lire le manuel",
-      "note": "Exécutable autonome de moins de 25 Mo · Gratuit à vie · Sans compte"
+      "note": "App autonome de moins de 25 Mo · Gratuit pour toujours · Pas besoin de compte"
     },
     "specs": [
       {
@@ -639,18 +639,18 @@
     ],
     "why": {
       "eyebrow": "Pourquoi Fanfare",
-      "h2": "Pas de graphes de nœuds. Pas de spaghettis. Juste des tranches, bus et masters.",
-      "lead": "La plupart des hôtes affichent un câblage vide. Fanfare fonctionne comme une vraie console de scène pour musiciens en tournée.",
+      "h2": "Pas de graphes de nœuds. Pas de spaghettis. Juste des tranches, des bus pis des masters.",
+      "lead": "La plupart des hôtes te flanquent un câblage vide. Fanfare marche comme une vraie console de scène pour les musiciens qui roulent en show.",
       "cards": [
         {
           "tag": "01 · Architecture scène",
           "h3": "Bus FOH et IEM indépendants.",
-          "p": "Faders master, vumètres et IEM Trim par piste (-inf à +6 dB) pour vos retours sans toucher à la façade."
+          "p": "Faders master, vumètres pis IEM Trim par piste (-inf à +6 dB) pour ajuster tes in-ears sans toucher à la salle."
         },
         {
           "tag": "02 · Zéro coupure",
           "h3": "Chargement atomique en arrière-plan.",
-          "p": "Les setlists préchargent le morceau suivant et basculent en moins d'une milliseconde."
+          "p": "Tes setlists préchargent la prochaine toune pis switchent en moins d'une milliseconde — même si un plug-in plante."
         },
         {
           "tag": "03 · Prêt à jouer",
@@ -660,24 +660,24 @@
         {
           "tag": "04 · Liberté matérielle",
           "h3": "Stage Setups & 78 cartes CC.",
-          "p": "Associez vos morceaux à des rôles logiques (@Main Keys, @Upper Keys) sur 31 appareils MIDI."
+          "p": "Mappe tes tounes à des rôles logiques (@Main Keys, @Upper Keys) sur 31 appareils MIDI."
         },
         {
-          "tag": "05 · Survie sur scène",
-          "h3": "Reprise USB fiable en concert.",
-          "p": "Câble débranché ? Rebranchez et jouez. Panic coupe les notes bloquées et Rig Doctor répare les setups."
+          "tag": "05 · Survie sur le stage",
+          "h3": "Reprise USB fiable en plein show.",
+          "p": "Câble débranché ? Replogue-le pis continue à jouer. Panic coupe les notes collées pis Rig Doctor répare ton rig."
         },
         {
           "tag": "06 · Libre & ouvert",
           "h3": "Sans abonnement, sans compte.",
-          "p": "Fichiers JSON lisibles avec sauvegardes automatiques et historique sous licence GPL v3."
+          "p": "Fichiers JSON lisibles avec backups automatiques et historique sous licence GPL v3."
         }
       ]
     },
     "instSection": {
       "eyebrow": "Instruments intégrés",
-      "h2": "Cinq instruments de scène avant même de charger un VST.",
-      "lead": "Entièrement natifs avec MIDI CC Learn et rappel instantané par morceau et snapshot.",
+      "h2": "Cinq instruments de scène avant même de charger un seul VST.",
+      "lead": "100 % natifs avec MIDI CC Learn et rappel instantané par toune et par snapshot.",
       "items": [
         {
           "btnTitle": "Quadra Workstation",
@@ -775,11 +775,11 @@
     "plugins": {
       "eyebrow": "Vos plugins",
       "h2": "Utilisez vos plugins existants en toute sécurité.",
-      "lead": "Le scan hors processus avec mise en quarantaine protège votre concert.",
+      "lead": "Le scan hors processus avec mise en quarantaine protège ton show.",
       "bullets": [
-        "<strong>4 couches empilées par tranche</strong> avec tessitures, trim et bypass indépendants.",
-        "<strong>78 modèles CC intégrés</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, etc.).",
-        "<strong>Remappage Windows vers macOS</strong> associant automatiquement vos plug-ins VST3 entre machines."
+        "<strong>4 couches empilées par tranche</strong> avec plages de notes, trim et bypass indépendants.",
+        "<strong>78 cartes CC intégrées</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, etc.).",
+        "<strong>Remappage Windows vers macOS</strong> qui reconnaît automatiquement tes VST3 d'un ordi à l'autre."
       ]
     },
     "gallery": {
@@ -838,7 +838,7 @@
         },
         {
           "tab": "Gestionnaire Plugins",
-          "caption": "Dossiers VST3/VST2/CLAP/LV2/AU avec recherche et quarantaine."
+          "caption": "Dossiers VST3/VST2/CLAP/LV2/AU avec recherche pis quarantaine."
         },
         {
           "tab": "HUD Tablette",
@@ -848,23 +848,23 @@
     },
     "download": {
       "eyebrow": "Télécharger",
-      "h2Html": "Branchez votre clavier et <span style=\"color:var(--accent);\">jouez ce soir.</span>",
-      "lead": "Gratuit à vie sous GPL v3. Sans compte, sans abonnement ni dongle.",
+      "h2Html": "Plogue ton clavier pis <span style=\"color:var(--accent);\">joue ce soir.</span>",
+      "lead": "Gratuit pour toujours sous GPL v3. Pas de compte, pas d'abonnement, pas de dongle.",
       "btnGithub": "Télécharger v2.0.2 (GitHub)",
       "btnMsi": "Installateur Windows (.msi)",
       "btnStore": "Microsoft Store (Signé)",
       "btnManual": "Manuel de survie",
       "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.0.2",
       "communityEyebrow": "Communauté & retours",
-      "communityH3": "Conçu avec des musiciens de scène.",
-      "communityP": "Une idée ou un souci ? Utilisez Aide → Envoyer un retour dans Fanfare ou GitHub Discussions.",
+      "communityH3": "Bâti avec des musiciens de scène.",
+      "communityP": "Une idée ou un pépin ? Passe par Aide → Envoyer un retour dans Fanfare ou sur GitHub Discussions.",
       "colPlatform": "Plateforme",
       "colFormats": "Formats & Audio",
       "colPackages": "Paquets",
-      "installNote": "<strong>Note d'installation :</strong> Les versions <strong>macOS Universal</strong> sont signées et notarisées par Apple (aucune alerte Gatekeeper ; autorisez le micro pour les entrées CoreAudio). Sous <strong>Windows</strong>, le Microsoft Store est signé sans alerte SmartScreen, tandis que GitHub Releases publie les nouveautés en premier (<em>Informations complémentaires &rarr; Exécuter quand même</em>)."
+      "installNote": "<strong>Note d'installation :</strong> Les versions <strong>macOS Universal</strong> sont signées et notarisées par Apple (aucune alerte Gatekeeper ; autorise le micro pour les entrées CoreAudio). Sous <strong>Windows</strong>, la version Microsoft Store est signée sans alerte SmartScreen, pis GitHub Releases sort les nouveautés en premier (<em>Informations complémentaires &rarr; Exécuter quand même</em>)."
     },
     "footer": {
-      "tagline": "Hôte de scène gratuit et open source pour musiciens.",
+      "tagline": "Hôte de scène gratuit et open source pour les musiciens qui giggent.",
       "colProduct": "Produit",
       "colLearn": "Apprendre",
       "colCommunity": "Communauté",
@@ -878,7 +878,7 @@
       "plugins": "TESTÉ SUR SCÈNE (TIERS, NON INCLUS)",
       "verified": "VÉRIFIÉ",
       "dyn": "CHANNEL STRIP DYN · EQ 10 BANDES RTA POST · 4 DÉPARTS AUX",
-      "i18n": "23 LANGUES · CLIQUEZ POUR TESTER LE SITE"
+      "i18n": "23 LANGUES · CLIQUE POUR TESTER LE SITE"
     }
   },
   "it": {
