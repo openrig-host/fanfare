@@ -1,0 +1,2033 @@
+<!DOCTYPE HTML>
+<html lang="el">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Fanfare - Ένα live rig πληκτροφόρων φτιαγμένο σαν κονσόλα μίξης.</title>
+	<meta name="description" content="Δωρεάν open-source host VST3 / VST2 / CLAP / LV2 / AU για Windows και macOS. Ξεχωριστοί δίαυλοι FOH και IEM, απρόσκοπτη αλλαγή τραγουδιών και πέντε ενσωματωμένα όργανα σκηνής." />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://openrig-host.github.io/fanfare/index-el.html" />
+	<!-- HREFLANG_START -->
+	<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+	<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+	<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+	<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+	<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+	<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+	<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+	<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+	<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+	<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+	<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+	<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+	<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+	<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+	<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+	<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+	<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+	<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+	<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+	<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+	<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+	<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+	<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+	<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+	<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+	<!-- HREFLANG_END -->
+	<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
+
+	<meta property="og:site_name" content="Fanfare" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://openrig-host.github.io/fanfare/" />
+	<meta property="og:title" content="Fanfare - Ένα live rig πληκτροφόρων φτιαγμένο σαν κονσόλα μίξης." />
+	<meta property="og:description" content="Δωρεάν open-source host VST3 / VST2 / CLAP / LV2 / AU για Windows και macOS. Ξεχωριστοί δίαυλοι FOH και IEM, απρόσκοπτη αλλαγή τραγουδιών και πέντε ενσωματωμένα όργανα σκηνής." />
+	<meta property="og:image" content="https://openrig-host.github.io/fanfare/fanfare_v2_console.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+	<style>
+		:root {
+			/* Fanfare Studio Sapphire (Source/Theme.h) */
+			--bg: #11151c;
+			--bg-1: #171d26;
+			--bg-2: #1e2632;
+			--bg-3: #253040;
+			--line: #2e3a4c;
+			--line-soft: #222b39;
+			--fg: #e8edf3;
+			--fg-muted: #92a0b3;
+			--fg-dim: #5f6d80;
+			--accent: #4facfe;
+			--accent-hover: #73bfff;
+			--accent-ink: #09131f;
+			--foh: #4cc38a;
+			--amber: #e5c07b;
+			--coral: #f06d6d;
+			--magenta: #8aa8ff;
+			--font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			--max-w: 1180px;
+		}
+
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; background: var(--bg); color: var(--fg); }
+		body {
+			background: var(--bg);
+			color: var(--fg);
+			font-family: var(--font-sans);
+			font-size: 15px;
+			line-height: 1.6;
+			-webkit-font-smoothing: antialiased;
+			overflow-x: hidden;
+		}
+		a { color: inherit; text-decoration: none; }
+		img { display: block; max-width: 100%; height: auto; }
+		button { font-family: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+
+		.container {
+			width: 100%;
+			max-width: var(--max-w);
+			margin: 0 auto;
+			padding: 0 28px;
+		}
+
+		/* Sticky Frosted Navbar */
+		.nav {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			height: 60px;
+			background: rgba(17, 21, 28, 0.86);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+			border-bottom: 1px solid var(--line-soft);
+		}
+		.nav-inner {
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+		}
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-weight: 600;
+			font-size: 14px;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: var(--fg);
+			white-space: nowrap;
+			flex-shrink: 0;
+		}
+		.brand img {
+			width: 24px;
+			height: 24px;
+			border-radius: 5px;
+		}
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			font-size: 13px;
+			color: var(--fg-muted);
+			white-space: nowrap;
+		}
+		.nav-links a { white-space: nowrap; }
+		.nav-links a:hover { color: var(--fg); }
+		.nav-right {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-size: 13px;
+			color: var(--fg-muted);
+			white-space: nowrap;
+			flex-shrink: 0;
+		}
+		.nav-right a:hover { color: var(--fg); }
+		.lang-picker {
+			height: 32px;
+			padding: 0 24px 0 9px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			color: var(--fg);
+			border: 1px solid var(--line);
+			font-family: var(--font-sans);
+			font-size: 12.5px;
+			cursor: pointer;
+			appearance: none;
+			-webkit-appearance: none;
+			background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+			background-position: calc(100% - 12px) 13px, calc(100% - 8px) 13px;
+			background-size: 4px 4px, 4px 4px;
+			background-repeat: no-repeat;
+			transition: border-color 0.15s ease, background-color 0.15s ease;
+			max-width: 120px;
+		}
+		.lang-picker:hover, .lang-picker:focus {
+			border-color: var(--accent);
+			outline: none;
+		}
+		.lang-picker option {
+			background: var(--bg-1);
+			color: var(--fg);
+		}
+
+		/* Buttons */
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			height: 40px;
+			padding: 0 18px;
+			border-radius: 6px;
+			font-size: 13.5px;
+			font-weight: 500;
+			transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+			white-space: nowrap;
+		}
+		.btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
+		.btn-lg { height: 46px; padding: 0 22px; font-size: 14.5px; }
+		.btn-primary {
+			background: var(--accent);
+			color: var(--accent-ink);
+			font-weight: 600;
+		}
+		.btn-primary:hover { background: var(--accent-hover); }
+		.btn-ghost {
+			background: var(--bg-2);
+			color: var(--fg);
+			border: 1px solid var(--line);
+		}
+		.btn-ghost:hover { background: var(--bg-3); border-color: #3c4352; }
+
+		/* Typography */
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			font-weight: 500;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: var(--fg-muted);
+			margin-bottom: 16px;
+		}
+		.eyebrow::before {
+			content: "";
+			width: 18px;
+			height: 1.5px;
+			background: var(--accent);
+			display: inline-block;
+		}
+		.h-display {
+			font-size: clamp(42px, 6.2vw, 78px);
+			font-weight: 500;
+			line-height: 1.01;
+			letter-spacing: -0.035em;
+			text-wrap: balance;
+			color: var(--fg);
+		}
+		.h-display .hl { color: var(--accent); }
+		.h2 {
+			font-size: clamp(28px, 3.4vw, 44px);
+			font-weight: 500;
+			line-height: 1.08;
+			letter-spacing: -0.028em;
+			text-wrap: balance;
+		}
+		.h3 {
+			font-size: 18px;
+			font-weight: 500;
+			line-height: 1.3;
+			letter-spacing: -0.015em;
+			color: var(--fg);
+		}
+		.lead {
+			font-size: clamp(16px, 1.3vw, 18.5px);
+			line-height: 1.58;
+			color: var(--fg-muted);
+			max-width: 60ch;
+		}
+		.mono { font-family: var(--font-mono); }
+
+		/* Sections */
+		section.band {
+			padding: 96px 0;
+			border-top: 1px solid var(--line-soft);
+		}
+		.section-head {
+			display: grid;
+			grid-template-columns: 1.05fr 0.95fr;
+			gap: 40px;
+			align-items: end;
+			margin-bottom: 48px;
+		}
+		.section-head p {
+			color: var(--fg-muted);
+			font-size: 15.5px;
+			line-height: 1.65;
+		}
+
+		/* Hero */
+		.hero {
+			padding: 64px 0 84px;
+			position: relative;
+		}
+		.hero-meta-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 32px;
+			flex-wrap: wrap;
+		}
+		.release-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			color: var(--fg-muted);
+			transition: border-color 0.15s ease;
+		}
+		.release-pill:hover { border-color: var(--accent); color: var(--fg); }
+		.release-pill .badge {
+			padding: 2px 7px;
+			border-radius: 999px;
+			background: rgba(138, 168, 255, 0.16);
+			color: var(--magenta);
+			font-weight: 600;
+			font-size: 10px;
+			letter-spacing: 0.1em;
+		}
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.15fr 0.85fr;
+			gap: 48px;
+			align-items: end;
+			margin-bottom: 48px;
+		}
+		.hero-sub {
+			margin-top: 22px;
+			font-size: 17px;
+			line-height: 1.62;
+			color: var(--fg-muted);
+			max-width: 56ch;
+		}
+		.hero-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 28px;
+		}
+		.hero-note {
+			margin-top: 14px;
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			color: var(--fg-dim);
+		}
+
+		/* Hero Quick Audition Card */
+		.hero-audition {
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			padding: 20px 22px;
+		}
+		.hero-audition-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin-bottom: 14px;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: var(--fg-muted);
+		}
+		.dot-live {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: var(--foh);
+			display: inline-block;
+			box-shadow: 0 0 8px rgba(70, 217, 148, 0.7);
+		}
+		.hero-chips {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+		.chip-row {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 10px 12px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			border: 1px solid var(--line-soft);
+			text-align: left;
+			transition: border-color 0.15s ease, background 0.15s ease;
+			width: 100%;
+		}
+		.chip-row:hover { border-color: var(--line); background: var(--bg-3); }
+		.chip-row.playing { border-color: var(--accent); background: rgba(78, 183, 255, 0.08); }
+		.chip-play {
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			background: var(--bg-3);
+			border: 1px solid var(--line);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+			color: var(--accent);
+			flex-shrink: 0;
+		}
+		.chip-row.playing .chip-play {
+			background: var(--accent);
+			color: var(--accent-ink);
+			border-color: var(--accent);
+		}
+		.chip-info { flex: 1; min-width: 0; }
+		.chip-name { font-size: 13.5px; font-weight: 500; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.chip-sub { font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); }
+		.chip-len { font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); }
+		.audition-more {
+			display: inline-block;
+			margin-top: 12px;
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			color: var(--accent);
+		}
+		.audition-more:hover { text-decoration: underline; }
+
+		/* Spec Strip */
+		.spec-strip {
+			display: grid;
+			grid-template-columns: repeat(6, 1fr);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--bg-1);
+			overflow: hidden;
+			margin-bottom: 28px;
+		}
+		.spec-cell {
+			padding: 16px 18px;
+			border-right: 1px solid var(--line-soft);
+		}
+		.spec-cell:last-child { border-right: 0; }
+		.spec-k {
+			font-family: var(--font-mono);
+			font-size: 10.5px;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			margin-bottom: 4px;
+		}
+		.spec-v {
+			font-size: 13.5px;
+			font-weight: 500;
+			color: var(--fg);
+		}
+
+		/* Technical Window Frame */
+		.app-frame {
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			overflow: hidden;
+			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+		}
+		.app-frame-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 10px 16px;
+			background: var(--bg-2);
+			border-bottom: 1px solid var(--line-soft);
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--fg-muted);
+			letter-spacing: 0.06em;
+		}
+		.frame-dots {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+		.frame-dots span {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: var(--line);
+		}
+		.frame-tag {
+			color: var(--accent);
+			font-size: 10.5px;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
+		.app-frame img {
+			width: 100%;
+			display: block;
+			cursor: zoom-in;
+		}
+
+		/* Shared-Border Hairline Grids (Sandynesque) */
+		.matrix-3 {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--bg-1);
+			overflow: hidden;
+		}
+		.matrix-2 {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			background: var(--bg-1);
+			overflow: hidden;
+		}
+		.m-cell {
+			padding: 28px;
+			border-right: 1px solid var(--line-soft);
+			border-bottom: 1px solid var(--line-soft);
+		}
+		.matrix-3 .m-cell:nth-child(3n) { border-right: 0; }
+		.matrix-3 .m-cell:nth-last-child(-n+3) { border-bottom: 0; }
+		.matrix-2 .m-cell:nth-child(2n) { border-right: 0; }
+		.matrix-2 .m-cell:nth-last-child(-n+2) { border-bottom: 0; }
+		.m-tag {
+			font-family: var(--font-mono);
+			font-size: 10.5px;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--accent);
+			margin-bottom: 10px;
+		}
+		.m-cell p {
+			margin-top: 10px;
+			font-size: 14.5px;
+			color: var(--fg-muted);
+			line-height: 1.62;
+		}
+
+		/* Interactive Instrument Showcase */
+		.inst-shell {
+			display: grid;
+			grid-template-columns: 320px 1fr;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			background: var(--bg-1);
+			overflow: hidden;
+		}
+		.inst-list {
+			border-right: 1px solid var(--line-soft);
+			display: flex;
+			flex-direction: column;
+		}
+		.inst-btn {
+			padding: 18px 20px;
+			text-align: left;
+			border-bottom: 1px solid var(--line-soft);
+			transition: background 0.15s ease;
+			position: relative;
+		}
+		.inst-btn:last-child { border-bottom: 0; }
+		.inst-btn:hover { background: var(--bg-2); }
+		.inst-btn.active { background: var(--bg-2); }
+		.inst-btn.active::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			top: 0;
+			bottom: 0;
+			width: 2.5px;
+			background: var(--accent);
+		}
+		.inst-btn-title {
+			font-size: 15px;
+			font-weight: 500;
+			color: var(--fg);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+		}
+		.inst-btn-badge {
+			font-family: var(--font-mono);
+			font-size: 10px;
+			padding: 2px 6px;
+			border-radius: 4px;
+			background: var(--bg-3);
+			color: var(--accent);
+			border: 1px solid var(--line);
+		}
+		.inst-btn-sub {
+			margin-top: 4px;
+			font-size: 12.5px;
+			color: var(--fg-dim);
+		}
+		.inst-stage {
+			padding: 24px;
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+		}
+		.inst-stage-img {
+			border-radius: 6px;
+			border: 1px solid var(--line);
+			overflow: hidden;
+			background: #050608;
+		}
+		.inst-stage-img img { width: 100%; cursor: zoom-in; }
+		.inst-stage-meta h3 { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+		.inst-stage-meta p { color: var(--fg-muted); font-size: 14.5px; line-height: 1.6; }
+		.inst-audio-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 12px;
+		}
+		.mini-play {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 7px 12px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			color: var(--fg);
+			transition: border-color 0.15s ease, background 0.15s ease;
+		}
+		.mini-play:hover { border-color: var(--accent); background: var(--bg-3); }
+		.mini-play.playing { border-color: var(--accent); background: rgba(78, 183, 255, 0.12); color: var(--accent); }
+
+		/* Audio Demo Library */
+		.audio-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 16px;
+		}
+		.track-card {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 16px 18px;
+			border-radius: 8px;
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			transition: border-color 0.15s ease, background 0.15s ease;
+		}
+		.track-card:hover { border-color: #3a4150; background: var(--bg-2); }
+		.track-card.playing { border-color: var(--accent); background: rgba(78, 183, 255, 0.06); }
+		.track-play {
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			color: var(--accent);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+			flex-shrink: 0;
+		}
+		.track-card.playing .track-play {
+			background: var(--accent);
+			color: var(--accent-ink);
+			border-color: var(--accent);
+		}
+		.track-body { flex: 1; min-width: 0; }
+		.track-top {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 10px;
+		}
+		.track-title { font-size: 14.5px; font-weight: 500; color: var(--fg); }
+		.track-time { font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); flex-shrink: 0; }
+		.track-desc { font-size: 13px; color: var(--fg-muted); margin-top: 2px; }
+		.track-bar {
+			margin-top: 10px;
+			height: 4px;
+			border-radius: 999px;
+			background: var(--bg-3);
+			overflow: hidden;
+			cursor: pointer;
+		}
+		.track-bar-fill {
+			height: 100%;
+			width: 0%;
+			background: var(--accent);
+			transition: width 0.1s linear;
+		}
+
+		/* Feature Split Row */
+		.split-feature {
+			display: grid;
+			grid-template-columns: 1fr 1.15fr;
+			gap: 48px;
+			align-items: center;
+		}
+		.split-feature.reverse { grid-template-columns: 1.15fr 1fr; }
+		.bullet-list {
+			list-style: none;
+			margin-top: 22px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+		.bullet-list li {
+			position: relative;
+			padding-left: 22px;
+			font-size: 14.5px;
+			color: var(--fg-muted);
+		}
+		.bullet-list li::before {
+			content: "->";
+			position: absolute;
+			left: 0;
+			top: 2px;
+			font-family: var(--font-mono);
+			color: var(--accent);
+			font-size: 12px;
+		}
+		.bullet-list strong { color: var(--fg); font-weight: 500; }
+
+		/* Format Badges + Tested Plugin Rack */
+		.format-pills {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 20px;
+		}
+		.pill {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			padding: 5px 10px;
+			border-radius: 5px;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			color: var(--fg);
+		}
+		.pill.accent { border-color: rgba(78, 183, 255, 0.4); color: var(--accent); }
+		.plugin-rack {
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			overflow: hidden;
+		}
+		.plugin-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px 16px;
+			border-bottom: 1px solid var(--line-soft);
+			font-size: 13.5px;
+		}
+		.plugin-row:last-child { border-bottom: 0; }
+		.plugin-idx {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--fg-dim);
+			width: 24px;
+		}
+		.plugin-name { flex: 1; font-weight: 500; color: var(--fg); }
+		.plugin-vendor { color: var(--fg-dim); font-size: 12.5px; }
+		.plugin-fmt {
+			font-family: var(--font-mono);
+			font-size: 10.5px;
+			padding: 2px 7px;
+			border-radius: 4px;
+			background: var(--bg-3);
+			color: var(--accent);
+			border: 1px solid var(--line);
+		}
+		.lang-showcase {
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			overflow: hidden;
+		}
+		.lang-cloud {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding: 22px;
+		}
+		.lang-chip {
+			padding: 7px 12px;
+			border-radius: 6px;
+			background: var(--bg-2);
+			border: 1px solid var(--line);
+			font-size: 13px;
+			color: var(--fg);
+			transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+		}
+		.lang-chip:hover, .lang-chip.active {
+			border-color: var(--accent);
+			background: rgba(78, 183, 255, 0.12);
+			color: var(--accent);
+		}
+
+		/* Screenshot Gallery Tabs */
+		.gallery-tabs {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-bottom: 20px;
+		}
+		.g-tab {
+			padding: 7px 13px;
+			border-radius: 6px;
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			font-size: 13px;
+			color: var(--fg-muted);
+			transition: all 0.15s ease;
+		}
+		.g-tab:hover { color: var(--fg); border-color: #3c4352; }
+		.g-tab.active {
+			background: rgba(78, 183, 255, 0.12);
+			border-color: var(--accent);
+			color: var(--accent);
+		}
+		.gallery-caption {
+			margin-top: 14px;
+			font-size: 14px;
+			color: var(--fg-muted);
+		}
+
+		/* Download Section */
+		.download-box {
+			text-align: center;
+			max-width: 780px;
+			margin: 0 auto;
+		}
+		.download-actions {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+			margin: 28px 0 18px;
+		}
+		.download-meta {
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			margin-bottom: 28px;
+		}
+		.os-table {
+			width: 100%;
+			border-collapse: collapse;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			overflow: hidden;
+			background: var(--bg-1);
+			text-align: left;
+			margin-bottom: 22px;
+		}
+		.os-table th, .os-table td {
+			padding: 14px 18px;
+			border-bottom: 1px solid var(--line-soft);
+			font-size: 13.5px;
+		}
+		.os-table tr:last-child td { border-bottom: 0; }
+		.os-table th {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			background: var(--bg-2);
+			font-weight: 500;
+		}
+		.os-table td { color: var(--fg-muted); }
+		.os-table td:first-child { color: var(--fg); font-weight: 500; }
+		.download-note {
+			font-size: 13px;
+			color: var(--fg-dim);
+			line-height: 1.65;
+		}
+		.download-note a { color: var(--accent); }
+
+		/* Community Card */
+		.community-card {
+			margin-top: 56px;
+			padding: 32px;
+			border-radius: 10px;
+			background: var(--bg-1);
+			border: 1px solid var(--line);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 28px;
+			flex-wrap: wrap;
+		}
+		.community-card p { color: var(--fg-muted); max-width: 58ch; margin-top: 8px; }
+
+		/* Footer */
+		footer {
+			border-top: 1px solid var(--line-soft);
+			padding: 56px 0 40px;
+			background: var(--bg);
+		}
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 1.4fr 1fr 1fr 1fr;
+			gap: 36px;
+			margin-bottom: 40px;
+		}
+		.footer-col h4 {
+			font-family: var(--font-mono);
+			font-size: 11px;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--fg-dim);
+			margin-bottom: 14px;
+			font-weight: 500;
+		}
+		.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--fg-muted); }
+		.footer-col a:hover { color: var(--accent); }
+		.footer-bottom {
+			padding-top: 24px;
+			border-top: 1px solid var(--line-soft);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+			font-family: var(--font-mono);
+			font-size: 11.5px;
+			color: var(--fg-dim);
+		}
+
+		/* Lightbox */
+		.lightbox {
+			position: fixed;
+			inset: 0;
+			z-index: 200;
+			background: rgba(5, 6, 9, 0.92);
+			display: none;
+			align-items: center;
+			justify-content: center;
+			padding: 28px;
+			cursor: zoom-out;
+		}
+		.lightbox.open { display: flex; }
+		.lightbox img {
+			max-width: 96vw;
+			max-height: 92vh;
+			border-radius: 8px;
+			border: 1px solid var(--line);
+			box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+		}
+
+		/* Responsive */
+		@media (max-width: 1120px) {
+			.nav-links { display: none; }
+		}
+		@media (max-width: 980px) {
+			.hero-grid, .section-head, .split-feature, .split-feature.reverse, .inst-shell { grid-template-columns: 1fr; }
+			.inst-list { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+			.spec-strip { grid-template-columns: repeat(3, 1fr); }
+			.spec-cell { border-bottom: 1px solid var(--line-soft); }
+			.matrix-3, .matrix-2, .audio-grid { grid-template-columns: 1fr; }
+			.m-cell { border-right: 0 !important; border-bottom: 1px solid var(--line-soft) !important; }
+			.m-cell:last-child { border-bottom: 0 !important; }
+			.footer-grid { grid-template-columns: 1fr 1fr; }
+		}
+		@media (max-width: 600px) {
+			.container { padding: 0 18px; }
+			.nav-right a.hide-sm { display: none; }
+			.nav-right { gap: 8px; }
+			.lang-picker { max-width: 112px; font-size: 12px; height: 30px; padding-left: 8px; }
+			.spec-strip { grid-template-columns: repeat(2, 1fr); }
+			section.band { padding: 64px 0; }
+			.footer-grid { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Sticky Frosted Navbar -->
+	<header class="nav">
+		<div class="container nav-inner">
+			<a class="brand" href="#">
+				<img src="Fanfare_Icon.png" alt="Fanfare" />
+				<span>FANFARE</span>
+			</a>
+			<nav class="nav-links" aria-label="Primary">
+				<a href="#why" data-i18n="nav.why">Γιατί Fanfare</a>
+				<a href="#instruments" data-i18n="nav.instruments">Όργανα</a>
+				<a href="#listen" data-i18n="nav.listen">Ντέμο</a>
+				<a href="#stage" data-i18n="nav.stage">Stage Setups</a>
+				<a href="#screenshots" data-i18n="nav.screenshots">Εικόνες</a>
+				<a href="#plugins" data-i18n="nav.plugins">Plugins</a>
+			</nav>
+			<div class="nav-right">
+				<a class="hide-sm" href="blog/">Blog</a>
+				<a class="hide-sm" href="manual-el.html" data-manual-link data-i18n="nav.manual">Εγχειρίδιο</a>
+				<a class="hide-sm" href="help.html?lang=el" data-genie-link data-i18n="nav.genie">Stage Genie</a>
+				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" data-i18n="nav.discuss">Συζητήσεις</a>
+				<a class="hide-sm" href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub</a>
+				<select id="site-lang" class="lang-picker" aria-label="Language">
+					<option value="en">English</option>
+					<option value="bn">&#2476;&#2494;&#2434;&#2482;&#2494;</option>
+					<option value="de">Deutsch</option>
+					<option value="es">Espa&#241;ol</option>
+					<option value="fr">Fran&#231;ais</option>
+					<option value="it">Italiano</option>
+					<option value="pt">Portugu&#234;s</option>
+					<option value="nl">Nederlands</option>
+					<option value="pl">Polski</option>
+					<option value="hu">Magyar</option>
+					<option value="tr">T&#252;rk&#231;e</option>
+					<option value="el" selected>&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</option>
+					<option value="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option>
+					<option value="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</option>
+					<option value="ja">&#26085;&#26412;&#35486;</option>
+					<option value="ko">&#54620;&#44397;&#50612;</option>
+					<option value="zh">&#31616;&#20307;&#20013;&#25991;</option>
+					<option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+					<option value="pa">&#2602;&#2672;&#2588;&#2622;&#2604;&#2624;</option>
+					<option value="th">&#3652;&#3607;&#3618;</option>
+					<option value="vi">Ti&#7871;ng Vi&#7879;t</option>
+					<option value="id">Bahasa Indonesia</option>
+					<option value="ms">Bahasa Melayu</option>
+					<option value="tl">Filipino</option>
+				</select>
+				<a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.download">Λήψη</a>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero -->
+	<main>
+		<section class="hero">
+			<div class="container">
+				<div class="hero-meta-row">
+					<a class="release-pill" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">
+						<span class="badge" data-i18n="hero.badge">ΝΕΟ · V2.0.2</span>
+						<span data-i18n="hero.pillText">22 γλώσσες, νέο Hairspray &amp; Quadra Edit, Stage Genie &amp; DYN RTA EQ</span>
+					</a>
+					<span class="mono" style="font-size:11.5px; color:var(--fg-dim);">WINDOWS x64 &middot; MACOS UNIVERSAL &middot; GPL V3</span>
+				</div>
+
+				<div class="hero-grid">
+					<div>
+						<h1 class="h-display" data-i18n-html="hero.titleHtml">Ένα live rig πληκτροφόρων φτιαγμένο σαν <span class="hl">κονσόλα μίξης.</span></span></h1>
+						<p class="hero-sub" data-i18n="hero.sub">Δωρεάν open-source host VST3 / VST2 / CLAP / LV2 / AU για Windows και macOS. Ξεχωριστοί δίαυλοι FOH και IEM, απρόσκοπτη αλλαγή τραγουδιών και πέντε ενσωματωμένα όργανα σκηνής.</p>
+						<div class="hero-actions">
+							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">Δωρεάν λήψη (v2.0.2)</a>
+							<a class="btn btn-ghost btn-lg" href="#listen" data-i18n="hero.ctaListen">Ακούστε τους ήχους</a>
+							<a class="btn btn-ghost btn-lg" href="manual-el.html" data-manual-link data-i18n="hero.ctaManual">Εγχειρίδιο</a>
+						</div>
+						<div class="hero-note" data-i18n="hero.note">Κάτω από 25 MB · Δωρεάν για πάντα · Χωρίς λογαριασμό</div>
+					</div>
+
+					<!-- Quick Hero Audio Preview -->
+					<div class="hero-audition">
+						<div class="hero-audition-head">
+							<span><span class="dot-live"></span>&nbsp;&nbsp;<span data-i18n="listen.zeroVst">ΜΗΔΕΝ ΕΞΩΤΕΡΙΚΑ VST</span></span>
+							<span>WAV / FLAC / MP3 FOH RECORDER</span>
+						</div>
+						<div class="hero-chips">
+							<button type="button" class="chip-row" data-track="quadra-fanfare-grand" data-src="audio/quadra-fanfare-grand.mp3">
+								<span class="chip-play">&#9654;</span>
+								<div class="chip-info">
+									<div class="chip-name">Fanfare Grand (Chateau Piano)</div>
+									<div class="chip-sub">Quadra Workstation &middot; Core Pack</div>
+								</div>
+								<span class="chip-len">0:24</span>
+							</button>
+							<button type="button" class="chip-row" data-track="quadra-big-band-horns" data-src="audio/quadra-big-band-horns.mp3">
+								<span class="chip-play">&#9654;</span>
+								<div class="chip-info">
+									<div class="chip-name">Big Band Horn Section</div>
+									<div class="chip-sub">Quadra 4-Part &middot; NBO Brass &amp; Saxes</div>
+								</div>
+								<span class="chip-len">0:05</span>
+							</button>
+							<button type="button" class="chip-row" data-track="doo-b-b3" data-src="audio/doo-b-b3.mp3">
+								<span class="chip-play">&#9654;</span>
+								<div class="chip-info">
+									<div class="chip-name">Doo-B B3 (With Just Enough Dirt)</div>
+									<div class="chip-sub">91-Tonewheel B3 + Dual Leslie 122</div>
+								</div>
+								<span class="chip-len">0:54</span>
+							</button>
+							<button type="button" class="chip-row" data-track="hotelbar-rhodes" data-src="audio/hotelbar-rhodes.mp3">
+								<span class="chip-play">&#9654;</span>
+								<div class="chip-info">
+									<div class="chip-name">HotelBar Rhodes (Room 73)</div>
+									<div class="chip-sub">Physical-Modeling Tine EP</div>
+								</div>
+								<span class="chip-len">0:44</span>
+							</button>
+						</div>
+						<a class="audition-more" href="#listen" data-i18n="listen.moreLink">Ακούστε και τα 12 στούντιο ντέμο →</a>
+					</div>
+				</div>
+
+				<!-- 6-Column Spec Strip -->
+				<div class="spec-strip">
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.0.k">Τιμή</div>
+						<div class="spec-v" data-i18n="specs.0.v">Δωρεάν για πάντα (GPL v3)</div>
+					</div>
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.1.k">Ενσωματωμένα</div>
+						<div class="spec-v" data-i18n="specs.1.v">5 όργανα + 2 πακέτα</div>
+					</div>
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.2.k">Μορφές</div>
+						<div class="spec-v" data-i18n="specs.2.v">VST3, VST2, CLAP, LV2, AU</div>
+					</div>
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.3.k">Δρομολόγηση</div>
+						<div class="spec-v" data-i18n="specs.3.v">FOH + IEM + 4 Aux</div>
+					</div>
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.4.k">Ελεγκτές</div>
+						<div class="spec-v" data-i18n="specs.4.v">78 χάρτες CC + 31 ρόλοι MIDI</div>
+					</div>
+					<div class="spec-cell">
+						<div class="spec-k" data-i18n="specs.5.k">Μέγεθος</div>
+						<div class="spec-v" data-i18n="specs.5.v">~25 MB standalone</div>
+					</div>
+				</div>
+
+				<!-- Main Console Showcase -->
+				<div class="app-frame">
+					<div class="app-frame-bar">
+						<div class="frame-dots"><span></span><span></span><span></span></div>
+						<span data-i18n="frames.console">FANFARE v2.0.2 · ΚΟΝΣΟΛΑ LIVE · FOH / IEM · 4 AUX</span>
+						<span class="frame-tag">ASIO / COREAUDIO</span>
+					</div>
+					<img src="screenshots/el/fanfare_v1_82_console.jpg" data-base-img="fanfare_v2_console.jpg" alt="Fanfare v2.0.2 live mixer console with channel strips, 4 Aux Returns, dual FOH and IEM VU meters, and Snapshots Rail" data-lightbox="fanfare_v2_console.jpg" />
+				</div>
+			</div>
+		</section>
+
+		<!-- Why Fanfare -->
+		<section class="band" id="why">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<div class="eyebrow" data-i18n="why.eyebrow">Γιατί Fanfare</div>
+						<h2 class="h2" data-i18n="why.h2">Χωρίς γραφήματα κόμβων. Χωρίς μπλεγμένα καλώδια. Μόνο κανάλια και δίαυλοι.</h2>
+					</div>
+					<p data-i18n="why.lead">Το Fanfare λειτουργεί σαν πραγματική κονσόλα σκηνής για επαγγελματίες μουσικούς.</p>
+				</div>
+
+				<div class="matrix-3">
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.0.tag">01 · Αρχιτεκτονική σκηνής</div>
+						<h3 class="h3" data-i18n="why.cards.0.h3">Ανεξάρτητα FOH &amp; IEM.</h3>
+						<p data-i18n="why.cards.0.p">Ξεχωριστά master faders, VU meters και IEM Trim ανά κανάλι (-inf έως +6 dB).</p>
+					</div>
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.1.tag">02 · Μηδενικές διακοπές</div>
+						<h3 class="h3" data-i18n="why.cards.1.h3">Φόρτωση στο παρασκήνιο.</h3>
+						<p data-i18n="why.cards.1.p">Οι λίστες προφορτώνουν το επόμενο κομμάτι και αλλάζουν σε λιγότερο από 1 ms.</p>
+					</div>
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.2.tag">03 · Έτοιμο για παίξιμο</div>
+						<h3 class="h3" data-i18n="why.cards.2.h3">Πέντε πλήρη ενσωματωμένα όργανα.</h3>
+						<p data-i18n="why.cards.2.p">Ενιαίος περιηγητής Fanfare Sounds για Quadra, Doo-B B3, HotelBar EP, Hairspray και Poloshirt FM.</p>
+					</div>
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.3.tag">04 · Ελευθερία υλικού</div>
+						<h3 class="h3" data-i18n="why.cards.3.h3">Stage Setups &amp; 78 χάρτες CC.</h3>
+						<p data-i18n="why.cards.3.p">Συνδέστε τραγούδια σε λογικούς ρόλους (@Main Keys, @Upper Keys) για έως 31 συσκευές MIDI.</p>
+					</div>
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.4.tag">05 · Ασφάλεια σκηνής</div>
+						<h3 class="h3" data-i18n="why.cards.4.h3">Άμεση επαναφορά USB.</h3>
+						<p data-i18n="why.cards.4.p">Βγήκε το καλώδιο; Ξαναβάλτε το και συνεχίστε. Το Panic και το Rig Doctor προστατεύουν το live.</p>
+					</div>
+					<div class="m-cell">
+						<div class="m-tag" data-i18n="why.cards.5.tag">06 · Ελεύθερο &amp; ανοιχτό</div>
+						<h3 class="h3" data-i18n="why.cards.5.h3">Χωρίς συνδρομές ή λογαριασμούς.</h3>
+						<p data-i18n="why.cards.5.p">Αναγνώσιμα αρχεία JSON με αυτόματα αντίγραφα ασφαλείας (GPL v3).</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Interactive 5 Onboard Instruments -->
+		<section class="band" id="instruments">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<div class="eyebrow" data-i18n="instSection.eyebrow">Ενσωματωμένα όργανα</div>
+						<h2 class="h2" data-i18n="instSection.h2">Πέντε όργανα σκηνής πριν φορτώσετε έστω ένα VST.</h2>
+					</div>
+					<p data-i18n="instSection.lead">Όλα τρέχουν εγγενώς με MIDI CC Learn και άμεση ανάκληση.</p>
+				</div>
+
+				<div class="inst-shell">
+					<div class="inst-list" role="tablist" aria-label="Built-in instruments">
+						<button type="button" class="inst-btn active" data-inst="0">
+							<div class="inst-btn-title"><span data-i18n="instSection.items.0.btnTitle">Quadra Workstation</span><span class="inst-btn-badge">CROSSFADE</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.0.btnSub">Rack SF2/SFZ 4 μερών · 36 presets</div>
+						</button>
+						<button type="button" class="inst-btn" data-inst="1">
+							<div class="inst-btn-title"><span data-i18n="instSection.items.1.btnTitle">Doo-B Organ</span><span class="inst-btn-badge">B3 + 122</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.1.btnSub">Όργανο 91 tonewheels &amp; Dual Leslie</div>
+						</button>
+						<button type="button" class="inst-btn" data-inst="2">
+							<div class="inst-btn-title"><span data-i18n="instSection.items.2.btnTitle">HotelBar EP</span><span class="inst-btn-badge">MODELING</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.2.btnSub">Room 73 Rhodes &amp; 200A Wurli</div>
+						</button>
+						<button type="button" class="inst-btn" data-inst="3">
+							<div class="inst-btn-title"><span data-i18n="instSection.items.3.btnTitle">Hairspray Synth</span><span class="inst-btn-badge">96 PATCHES</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.3.btnSub">16 φωνές αναλογικό + wavetable</div>
+						</button>
+						<button type="button" class="inst-btn" data-inst="4">
+							<div class="inst-btn-title"><span data-i18n="instSection.items.4.btnTitle">Poloshirt FM</span><span class="inst-btn-badge">558 PATCHES</span></div>
+							<div class="inst-btn-sub" data-i18n="instSection.items.4.btnSub">32 φωνές 6-Op / 4-Op FM</div>
+						</button>
+					</div>
+
+					<div class="inst-stage">
+						<div class="inst-stage-img">
+							<img id="inst-img" src="quadra_perform_v2.jpg" alt="Quadra 4-Part Workstation" data-lightbox="quadra_perform_v2.jpg" />
+						</div>
+						<div class="inst-stage-meta">
+							<h3 id="inst-title">Quadra 4-Part Workstation</h3>
+							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.</p>
+							<div class="inst-audio-row" id="inst-audio-row"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Audio Demos -->
+		<section class="band" id="listen">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<div class="eyebrow" data-i18n="listen.eyebrow">Ακούστε</div>
+						<h2 class="h2" data-i18n="listen.h2">Δώδεκα ντέμο. Μηδέν εξωτερικά VST.</h2>
+					</div>
+					<p data-i18n="listen.lead">Ηχογραφημένα ζωντανά με τον εγγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα.</p>
+				</div>
+
+				<div class="audio-grid" id="audio-grid">
+					<div class="track-card" data-track="quadra-fanfare-grand" data-src="audio/quadra-fanfare-grand.mp3">
+						<button type="button" class="track-play" aria-label="Play Fanfare Grand">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Fanfare Grand (Chateau Piano)</span><span class="track-time">0:24</span></div>
+							<div class="track-desc" data-i18n="listen.descs.0">Quadra · Ζεστό πιάνο συναυλίας από το Chateau Grand με διακριτικό studio plate reverb.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="quadra-big-band-horns" data-src="audio/quadra-big-band-horns.mp3">
+						<button type="button" class="track-play" aria-label="Play Big Band Horn Section">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Big Band Horn Section</span><span class="track-time">0:05</span></div>
+							<div class="track-desc" data-i18n="listen.descs.1">Quadra · Δυνατή τετραμερής ενότητα πνευστών &amp; σαξοφώνων No Budget Orchestra για κοφτά χτυπήματα.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="quadra-amped-rhodes" data-src="audio/quadra-amped-rhodes.mp3">
+						<button type="button" class="track-play" aria-label="Play Amped Rhodes">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Amped Rhodes</span><span class="track-time">0:16</span></div>
+							<div class="track-desc" data-i18n="listen.descs.2">Quadra · Δειγματοληπτημένο jRhodes3d μέσα από τον ενσωματωμένο λαμπάτο ενισχυτή και stereo delay.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="quadra-oktoberfest" data-src="audio/quadra-oktoberfest.mp3">
+						<button type="button" class="track-play" aria-label="Play Oktoberfest">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Oktoberfest: Tuba and Accordions</span><span class="track-time">0:09</span></div>
+							<div class="track-desc" data-i18n="listen.descs.3">Quadra · Τούμπα NBO στο αριστερό χέρι με ακορντεόν musette GeneralUser GS.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="quadra-bladerunner" data-src="audio/quadra-bladerunner.mp3">
+						<button type="button" class="track-play" aria-label="Play Blade Runner Analog Pad">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Blade Runner Analog Pad</span><span class="track-time">0:20</span></div>
+							<div class="track-desc" data-i18n="listen.descs.4">Quadra · Αποσυντονισμένα synth strings και χάλκινα σε ευρύχωρο stereo hall reverb.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="doo-b-b3" data-src="audio/doo-b-b3.mp3">
+						<button type="button" class="track-play" aria-label="Play Doo-B B3">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Doo-B B3 - With Just Enough Dirt</span><span class="track-time">0:54</span></div>
+							<div class="track-desc" data-i18n="listen.descs.5">Doo-B Organ · Λαμπάτη γρέζα AO-28, δάγκωμα drawbars και επιτάχυνση Dual Leslie 122.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="hotelbar-rhodes" data-src="audio/hotelbar-rhodes.mp3">
+						<button type="button" class="track-play" aria-label="Play HotelBar Rhodes">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">HotelBar Rhodes (Room 73)</span><span class="track-time">0:44</span></div>
+							<div class="track-desc" data-i18n="listen.descs.6">HotelBar EP · Κρυστάλλινη ζεστασιά στο απαλό άγγιγμα που ανοίγει σε οργανικό λαμπάτο γρύλισμα.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="hotelbar-wurli" data-src="audio/hotelbar-wurli.mp3">
+						<button type="button" class="track-play" aria-label="Play HotelBar Wurli">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">HotelBar Wurli (Room 200A + Leslie)</span><span class="track-time">0:45</span></div>
+							<div class="track-desc" data-i18n="listen.descs.7">HotelBar EP · Χαρακτηριστική αιχμή γλώσσας με γρήγορη περιστροφή Leslie 122.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="poloshirt-fm-dx7-piano" data-src="audio/poloshirt-fm-dx7-piano.mp3">
+						<button type="button" class="track-play" aria-label="Play Poloshirt FM">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Poloshirt FM - DX-7 Electric Piano</span><span class="track-time">0:22</span></div>
+							<div class="track-desc" data-i18n="listen.descs.8">Poloshirt FM · Κλασική λάμψη 6-op FM ηλεκτρικού πιάνου με ενσωματωμένο BBD chorus.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="hairspray-jump" data-src="audio/hairspray-jump.mp3">
+						<button type="button" class="track-play" aria-label="Play Hairspray Jump">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Hairspray - 1984 Jump Brass</span><span class="track-time">0:11</span></div>
+							<div class="track-desc" data-i18n="listen.descs.9">Hairspray · Δυνατά πολυφωνικά αναλογικά πνευστά με στερεοφωνικό unison.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="hairspray-polysynth" data-src="audio/hairspray-polysynth.mp3">
+						<button type="button" class="track-play" aria-label="Play Hairspray Polysynth">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Hairspray - Arpeggiated Polysynth</span><span class="track-time">0:21</span></div>
+							<div class="track-desc" data-i18n="listen.descs.10">Hairspray · Αρπετζιέιτορ συγχρονισμένο σε τέμπο με διπλά DCO και φίλτρο Cytomic SVF.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+					<div class="track-card" data-track="hairspray-analog-pad" data-src="audio/hairspray-analog-pad.mp3">
+						<button type="button" class="track-play" aria-label="Play Hairspray Analog Pad">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Hairspray - Analog Pad</span><span class="track-time">0:26</span></div>
+							<div class="track-desc" data-i18n="listen.descs.11">Hairspray · Ζεστό αργό PWM pad μέσα από BBD chorus και LushReverb.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Stage Setups & Scale Harmony -->
+		<section class="band" id="stage">
+			<div class="container">
+				<div class="split-feature reverse" style="margin-bottom:84px;">
+					<div class="app-frame">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.dyn">CHANNEL STRIP DYN · 10-BAND RTA POST EQ · 4 AUX SENDS</span>
+							<span class="frame-tag">ZERO LATENCY</span>
+						</div>
+						<img src="screenshots/el/channel_strip_dsp.png" data-base-img="channel_strip_dsp.png" alt="Fanfare Channel Strip DYN with Noise Gate, 10-band RTA POST EQ, Compressor, Space/Mod, Delay/Echo, Musette Detuner, IR Loader, and 4 Aux Sends" data-lightbox="channel_strip_dsp.png" />
+					</div>
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrowDyn">Σε κάθε κανάλι · Channel Strip DYN</div>
+						<h2 class="h2" data-i18n="stage.h2Dyn">Ένα πλήρες rack δυναμικών &amp; εφέ μηδενικής καθυστέρησης σε κάθε κανάλι.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bulletsDyn.0"><strong>EQ 10 ζωνών με ζωντανό <code>RTA POST</code> FFT:</strong> Χειρουργικές τομές <code>Independent</code> ή μουσικό <code>Curve Link</code> με ζωντανό φάσμα.</code> FFT:</strong> Surgical <code>Independent</code> notches or musical <code>Curve Link</code> shaping, with a real-time post-EQ spectrum overlay right behind your EQ nodes.</li>
+							<li data-i18n-html="stage.bulletsDyn.1"><strong>Δυναμικά στούντιο &amp; Gate:</strong> Noise Gate και Compressor 5 presets με ζωντανή ένδειξη Gain Reduction.</strong> Lock-free Noise Gate and 5-preset Compressor with live Gain Reduction metering so pianos, vocals, and tracks sit cleanly in the mix.</li>
+							<li data-i18n-html="stage.bulletsDyn.2"><strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo, Ping-Pong, Mono &amp; Tape Warm Delay με Tap Tempo, LushReverb, Chorus και Musette Detuner.</strong> Stereo, Ping-Pong, Mono, and Tape Warm Delay with Tap Tempo, figure-8 LushReverb tank, stereo Chorus, and European Musette Detuner.</li>
+							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 ενσωματωμένα IR + καμπίνες WAV &amp; 4 Aux Sends:</strong> Χώροι, plates και καμπίνα 2x12 έτοιμα από το κουτί, συν <code>.wav</code> IR και IEM Trim.</strong> Synthesized rooms, plates, and a 2x12 tube cab out of the box, plus custom <code>.wav</code> IRs, per-strip IEM Trim, and 4 Aux Sends.</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="split-feature" style="margin-bottom:84px;">
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Για σκηνές παντού · 22 γλώσσες</div>
+						<h2 class="h2" data-i18n="stage.h2I18n">Το Fanfare μιλά τη γλώσσα της μουσικής — και άλλες 22.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>Άμεση αλλαγή γλώσσας χωρίς επανεκκίνηση:</strong> Εναλλαγή μεταξύ Αγγλικών και 22 ενσωματωμένων γλωσσών από την επάνω μπάρα.</strong> Flip between English and 23 bundled languages right from the top bar with zero restart &mdash; full native scripts from Deutsch, Espa&ntilde;ol, and Fran&ccedil;ais to &#2476;&#2494;&#2434;&#2482;&#2494;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#31616;&#20307;&#20013;&#25991;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#2602;&#2672;&#2588;&#2622;&#2604;&#2624;, and &#3652;&#3607;&#3618;.</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 μεταφρασμένα εγχειρίδια:</strong> Κάθε εγχειρίδιο HTML αντιστοιχεί επακριβώς στις ετικέτες της εφαρμογής με στιγμιότυπα στην ίδια γλώσσα.</strong> Every translated HTML manual matches the exact UI terminology and includes automated screenshots captured in that language.</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>Stage Genie &amp; ιστοσελίδα σε 22 γλώσσες:</strong> Ρωτήστε στη γλώσσα σας και μεταβείτε απευθείας στο αντίστοιχο εγχειρίδιο.</strong> Ask troubleshooting questions in your own language and jump straight into the matching localized manual.</li>
+						</ul>
+					</div>
+					<div class="lang-showcase">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.i18n">23 ΓΛΩΣΣΕΣ · ΚΛΙΚ ΓΙΑ ΑΛΛΑΓΗ ΣΕΛΙΔΑΣ</span>
+							<span class="frame-tag">LIVE SWITCH</span>
+						</div>
+						<div class="lang-cloud" id="lang-cloud">
+							<button type="button" class="lang-chip" data-pick-lang="en">English</button>
+							<button type="button" class="lang-chip" data-pick-lang="bn">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+							<button type="button" class="lang-chip" data-pick-lang="de">Deutsch</button>
+							<button type="button" class="lang-chip" data-pick-lang="es">Espa&#241;ol</button>
+							<button type="button" class="lang-chip" data-pick-lang="fr">Fran&#231;ais</button>
+							<button type="button" class="lang-chip" data-pick-lang="it">Italiano</button>
+							<button type="button" class="lang-chip" data-pick-lang="pt">Portugu&#234;s</button>
+							<button type="button" class="lang-chip" data-pick-lang="nl">Nederlands</button>
+							<button type="button" class="lang-chip" data-pick-lang="pl">Polski</button>
+							<button type="button" class="lang-chip" data-pick-lang="hu">Magyar</button>
+							<button type="button" class="lang-chip" data-pick-lang="tr">T&#252;rk&#231;e</button>
+							<button type="button" class="lang-chip" data-pick-lang="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</button>
+							<button type="button" class="lang-chip" data-pick-lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ja">&#26085;&#26412;&#35486;</button>
+							<button type="button" class="lang-chip" data-pick-lang="ko">&#54620;&#44397;&#50612;</button>
+							<button type="button" class="lang-chip" data-pick-lang="zh">&#31616;&#20307;&#20013;&#25991;</button>
+							<button type="button" class="lang-chip" data-pick-lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button>
+							<button type="button" class="lang-chip" data-pick-lang="pa">&#2602;&#2672;&#2588;&#2622;&#2604;&#2624;</button>
+							<button type="button" class="lang-chip" data-pick-lang="th">&#3652;&#3607;&#3618;</button>
+							<button type="button" class="lang-chip" data-pick-lang="vi">Ti&#7871;ng Vi&#7879;t</button>
+							<button type="button" class="lang-chip" data-pick-lang="id">Bahasa Indonesia</button>
+							<button type="button" class="lang-chip" data-pick-lang="ms">Bahasa Melayu</button>
+							<button type="button" class="lang-chip" data-pick-lang="tl">Filipino</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="split-feature" style="margin-bottom:84px;">
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrow1">Νέο στο v2.0.2 · Fanfare Sounds</div>
+						<h2 class="h2" data-i18n="stage.h2_1">Μία ενιαία είσοδος για και τα πέντε όργανα.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bullets1.0"><strong>Περιηγητής Fanfare Sounds:</strong> Ακούστε πιάνα, EP, όργανα B3, πνευστά, pads, leads και δικά σας presets από τις 5 μηχανές χωρίς να αντικαθιστάτε VST κανάλια.</strong> Audition curated pianos, EPs, B3 organs, brass, pads, leads, and your own presets across all 5 built-in engines from a single categorized browser, with empty-slot safety so VST strips are never overwritten.</li>
+							<li data-i18n-html="stage.bullets1.1"><strong>Αθόρυβο crossfade στο Quadra:</strong> Νέες τράπεζες SF2/SFZ φορτώνουν στο παρασκήνιο ενώ οι συγχορδίες ηχούν, με ομαλό πέρασμα 160 ms.</strong> New SF2/SFZ banks preload in the background while held chords keep ringing, then crossfade cleanly over 160 ms.</li>
+							<li data-i18n-html="stage.bullets1.2"><strong>Ανασχεδιασμός PLAY &amp; EDIT του Poloshirt FM:</strong> 8 live macros, οπτικές λωρίδες τελεστών, συρόμενοι φάκελοι και διαδραστικό διάγραμμα αλγορίθμου.</strong> Fast stage browsing with 8 live macros, visual operator strips with draggable level bars, draggable envelopes, and a clickable algorithm diagram.</li>
+							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad &amp; καθρεφτισμός PDF σε tablet:</strong> Παρτιτούρες PDF με νυχτερινή λειτουργία, αλλαγή σελίδας με πετάλι MIDI, βρόχο A-B και αργή αναπαραγωγή 75%/85%/100%.</strong> Per-song PDF charts with Dark-Stage Night Mode, MIDI pedal page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and automatic Wi-Fi PDF mirroring to your iPad or tablet.</li>
+						</ul>
+					</div>
+					<div class="app-frame">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.sounds">FANFARE SOUNDS · ΕΝΟΠΟΙΗΜΕΝΟΣ ΠΕΡΙΗΓΗΤΗΣ 5 ΜΗΧΑΝΩΝ</span>
+							<span class="frame-tag" data-i18n="hero.badge">ΝΕΟ · V2.0.2</span>
+						</div>
+						<img src="screenshots/el/fanfare_sounds_v2.jpg" data-base-img="fanfare_sounds_v2.jpg" alt="Fanfare Sounds unified 5-engine browser with curated categories and concert hall backdrop" data-lightbox="fanfare_sounds_v2.jpg" />
+					</div>
+				</div>
+
+				<div class="split-feature" style="margin-bottom:84px;">
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrow2">Stage Setups</div>
+						<h2 class="h2" data-i18n="stage.h2_2">Αλλάξτε πλήκτρα ή κάρτα ήχου χωρίς να αγγίξετε κανένα τραγούδι.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bullets2.0"><strong>Έως 31 συσκευές MIDI ταυτόχρονα:</strong> Συνδέστε κανάλια σε λογικούς ρόλους (<code>@Main Keys</code>, <code>@Upper Keys</code>, <code>@Control Surface</code>) αντί για θύρες USB.</strong> Bind strips to logical roles like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code> instead of raw OS USB ports.</li>
+							<li data-i18n-html="stage.bullets2.1"><strong>Learn με ένα πάτημα &amp; Live Monitor:</strong> Πατήστε ένα πλήκτρο σε νοικιασμένο κλαβιέ στο soundcheck και όλα τα splits και τραγούδια ακολουθούν αμέσως.</strong> Tap a key on a rented backline keyboard at soundcheck and every split, layer, and song follows immediately.</li>
+							<li data-i18n-html="stage.bullets2.2"><strong>Ρύθμιση ανά συσκευή:</strong> Διορθώστε transpose χωρίς κολλημένες νότες, κανάλι MIDI, καμπύλες velocity ή ανάποδο πετάλι sustain.</strong> Fix global transpose (stuck-note-safe), MIDI channel remap, velocity curves, or backward sustain pedals in one place.</li>
+							<li data-i18n-html="stage.bullets2.3"><strong>Αποθήκευση κάρτας ήχου:</strong> Κρατήστε ASIO/CoreAudio driver και εξόδους FOH/IEM ανά setup για αλλαγή μεταξύ στούντιο και rack.</strong> Snapshot your ASIO/CoreAudio driver and FOH/IEM output pairs per setup to flip between studio desk and rack rigs.</li>
+						</ul>
+					</div>
+					<div class="app-frame">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.stageSetups">STAGE SETUPS · ΡΟΛΟΙ ΥΛΙΚΟΥ &amp; ΔΡΟΜΟΛΟΓΗΣΗ ΗΧΟΥ</span>
+							<span class="frame-tag">31 ROLES</span>
+						</div>
+						<img src="screenshots/el/stage_setups_v2.jpg" data-base-img="stage_setups_v2.jpg" alt="Stage Setups modal with logical MIDI keyboard roles, Live MIDI Monitor, and ASIO routing capture" data-lightbox="stage_setups_v2.jpg" />
+					</div>
+				</div>
+
+				<div class="split-feature reverse">
+					<div class="app-frame">
+						<div class="app-frame-bar">
+							<div class="frame-dots"><span></span><span></span><span></span></div>
+							<span data-i18n="frames.midiFx">MIDI EFFECTS · SCALE HARMONY &amp; CHORD TRIGGER</span>
+							<span class="frame-tag">.RPC IMPORT</span>
+						</div>
+						<img src="screenshots/el/midi_effects_panel.png" data-base-img="midi_effects_panel.png" alt="MIDI Effects panel with Transpose, Arpeggiator, Octaver, Scale Harmony, Chord Trigger, and 2D Velocity Curve" data-lightbox="midi_effects_panel.png" />
+					</div>
+					<div>
+						<div class="eyebrow" data-i18n="stage.eyebrow3">Εφέ MIDI</div>
+						<h2 class="h2" data-i18n="stage.h2_3">Αρμονία κλίμακας, συγχορδίες και εισαγωγή Ripchord .rpc.</code> import.</h2>
+						<ul class="bullet-list">
+							<li data-i18n-html="stage.bullets3.0"><strong>Οπτικός χάρτης συγχορδιών 4 οκτάβων:</strong> Ηχογραφήστε voicings από το κλαβιέ ή εισάγετε presets Ripchord <code>.rpc</code>.</strong> Record multi-note voicings straight from your keyboard, quick-fill triads and 7ths, or import third-party Ripchord <code>.rpc</code> presets.</li>
+							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony &amp; presets σκηνής:</strong> Αυτόματες διατονικές τρίτες, πέμπτες, έκτες και οκτάβες σε κάθε τονικότητα χωρίς κολλημένες νότες.</strong> Automatic diatonic 3rds, 5ths, 6ths, and octaves in any key, plus built-in split harmony presets with stuck-note-proof voice tracking.</li>
+							<li data-i18n-html="stage.bullets3.2"><strong>Εργαλεία MIDI ανά κανάλι:</strong> Arpeggiator, octaver, transpose (-48 έως +48 ημιτόνια), 2D καμπύλη velocity και φίλτρα Sustain/Mod/Pitch.</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 to +48 st), interactive 2D Velocity Curve, and per-strip Sustain/Mod/Pitch filters.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Bring Your Own Plugins -->
+		<section class="band" id="plugins">
+			<div class="container">
+				<div class="split-feature">
+					<div>
+						<div class="eyebrow" data-i18n="plugins.eyebrow">Τα plugins σας</div>
+						<h2 class="h2" data-i18n="plugins.h2">Φιλοξενήστε τα plugins σας με ασφάλεια.</h2>
+						<p class="lead" style="margin-top:16px;" data-i18n="plugins.lead">Απομονωμένη σάρωση με καραντίνα προστατεύει την εμφάνισή σας.</p>
+						<div class="format-pills">
+							<span class="pill accent">VST3</span>
+							<span class="pill accent">VST2</span>
+							<span class="pill accent">CLAP</span>
+							<span class="pill">LV2</span>
+							<span class="pill">AudioUnit (macOS)</span>
+							<span class="pill">NAM Amp Captures</span>
+						</div>
+						<ul class="bullet-list">
+							<li data-i18n-html="plugins.bullets.0"><strong>4 στοιβαγμένα layers ανά κανάλι</strong> με ανεξάρτητα splits, trim και bypass.</strong> with independent key-range splits, trim, and bypass.</li>
+							<li data-i18n-html="plugins.bullets.1"><strong>78 ενσωματωμένα πρότυπα CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer κ.ά.).</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, and more).</li>
+							<li data-i18n-html="plugins.bullets.2"><strong>Αντιστοίχιση Windows σε macOS</strong> που ταιριάζει αυτόματα τα VST3 plugins μεταξύ υπολογιστών.</strong> matches VST3 plugin names automatically when moving rigs across machines.</li>
+						</ul>
+					</div>
+					<div class="plugin-rack" aria-label="Confirmed stage-tested third-party plugins">
+						<div class="app-frame-bar">
+							<span data-i18n="frames.plugins">ΔΟΚΙΜΑΣΜΕΝΑ ΣΕ ΣΚΗΝΗ (ΤΡΙΤΩΝ, ΔΕΝ ΠΕΡΙΛΑΜΒΑΝΟΝΤΑΙ)</span>
+							<span class="frame-tag" data-i18n="frames.verified">ΕΠΑΛΗΘΕΥΜΕΝΑ</span>
+						</div>
+						<div class="plugin-row"><span class="plugin-idx">01</span><span class="plugin-name">Kontakt 7 / 8 &amp; Massive X</span><span class="plugin-vendor">Native Instruments</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">02</span><span class="plugin-name">HALion 7 &amp; HALion Sonic</span><span class="plugin-vendor">Steinberg</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">03</span><span class="plugin-name">Surge XT &amp; Surge XT Effects</span><span class="plugin-vendor">Surge Synth Team</span><span class="plugin-fmt">CLAP / VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">04</span><span class="plugin-name">Omnisphere</span><span class="plugin-vendor">Spectrasonics</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">05</span><span class="plugin-name">JUNO-106, JUPITER-8, XV-5080, ZENOLOGY</span><span class="plugin-vendor">Roland Cloud</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">06</span><span class="plugin-name">DX7 V, Jun-6 V, OP-Xa V, Stage-73, Wurli V2</span><span class="plugin-vendor">Arturia</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">07</span><span class="plugin-name">Hammond B-3X, SampleTank 4, Syntronik 2</span><span class="plugin-vendor">IK Multimedia</span><span class="plugin-fmt">VST3</span></div>
+						<div class="plugin-row"><span class="plugin-idx">08</span><span class="plugin-name">EZkeys 2, UVI Workstation, Vaults, Waves</span><span class="plugin-vendor">Various</span><span class="plugin-fmt">VST3 / VST2</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Full Screenshot Gallery -->
+		<section class="band" id="screenshots">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<div class="eyebrow" data-i18n="gallery.eyebrow">Συλλογή</div>
+						<h2 class="h2" data-i18n="gallery.h2">Κάθε οθόνη σχεδιασμένη για σκοτεινές σκηνές.</h2>
+					</div>
+					<p data-i18n="gallery.lead">Πατήστε μια καρτέλα ή την εικόνα για μεγέθυνση.</p>
+				</div>
+
+				<div class="gallery-tabs" id="gallery-tabs"></div>
+				<div class="app-frame">
+					<div class="app-frame-bar">
+						<div class="frame-dots"><span></span><span></span><span></span></div>
+						<span id="gallery-bar-title">FANFARE &middot; FULL LIVE RIG</span>
+						<span class="frame-tag" data-i18n="gallery.clickExpand">ΠΑΤΗΣΤΕ ΓΙΑ ΜΕΓΕΘΥΝΣΗ</span>
+					</div>
+					<img id="gallery-img" src="fanfare_v2_console.jpg" alt="Fanfare Screenshot" data-lightbox="fanfare_v2_console.jpg" />
+				</div>
+				<p class="gallery-caption" id="gallery-caption"></p>
+			</div>
+		</section>
+
+		<!-- Download -->
+		<section class="band" id="download">
+			<div class="container">
+				<div class="download-box">
+					<div class="eyebrow" data-i18n="download.eyebrow">Λήψη</div>
+					<h2 class="h2" data-i18n-html="download.h2Html">Συνδέστε τα πλήκτρα σας και <span style="color:var(--accent);">παίξτε απόψε.</span></span></h2>
+					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">Δωρεάν για πάντα υπό GPL v3. Χωρίς λογαριασμούς ή συνδρομές.</p>
+
+					<div class="download-actions">
+						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener" data-i18n="download.btnGithub">Λήψη v2.0.2 (GitHub)</a>
+						<a class="btn btn-ghost btn-lg" href="downloads/Fanfare-2.0.2-x64.msi" data-i18n="download.btnMsi">Εγκαταστάτης Windows (.msi)</a>
+						<a class="btn btn-ghost btn-lg" href="https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&amp;gl=CA" target="_blank" rel="noopener" data-i18n="download.btnStore">Microsoft Store (Υπογεγραμμένο)</a>
+						<a class="btn btn-ghost btn-lg" href="manual-el.html" data-manual-link data-i18n="download.btnManual">Εγχειρίδιο Σκηνής</a>
+					</div>
+					<div class="download-meta" data-i18n="download.meta">ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.0.2</div>
+					<div class="download-meta" style="margin-top:8px; letter-spacing:0.04em; text-transform:none; font-size:12px;">
+						<strong>Recommended Release:</strong> v2.0.2 &nbsp;&middot;&nbsp;
+						<a href="https://github.com/openrig-host/fanfare/releases" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">Previous Releases (Rollback)</a> &nbsp;&middot;&nbsp;
+						<a href="https://github.com/openrig-host/fanfare/releases/tag/nightly" target="_blank" rel="noopener" style="color:var(--text-dim); text-decoration:underline;">Nightly Builds (Testing)</a>
+					</div>
+
+					<table class="os-table">
+						<thead>
+							<tr>
+								<th data-i18n="download.colPlatform">Πλατφόρμα</th>
+								<th data-i18n="download.colFormats">Μορφές &amp; Ήχος</th>
+								<th data-i18n="download.colPackages">Πακέτα</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Windows 10 / 11 (x64)</td>
+								<td>ASIO &amp; WASAPI &middot; VST3, VST2, CLAP, LV2</td>
+								<td><a href="downloads/Fanfare-2.0.2-x64.msi" style="color:var(--accent); text-decoration:underline;"><code>Fanfare-2.0.2-x64.msi</code></a>, portable <code>.exe</code> / <code>.zip</code>, Microsoft Store</td>
+							</tr>
+							<tr>
+								<td>macOS Universal (Apple Silicon + Intel)</td>
+								<td>CoreAudio &middot; VST3, VST2, CLAP, LV2, AU</td>
+								<td>Universal <code>Fanfare.app</code> (<code>arm64</code> + <code>x86_64</code>, Signed &amp; Notarized + Sparkle)</td>
+							</tr>
+							<tr>
+								<td>Quadra Sound Library (Optional)</td>
+								<td>Commercial-safe SF2 packs + 36 presets</td>
+								<td>In-app background download (~2 GB)</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<p class="download-note" data-i18n-html="download.installNote"><strong>Σημείωση εγκατάστασης:</strong> Τα <strong>macOS Universal</strong> είναι υπογεγραμμένα και πιστοποιημένα από την Apple (χωρίς προειδοποιήσεις Gatekeeper· επιτρέψτε το μικρόφωνο για εισόδους CoreAudio). Στα <strong>Windows</strong> το Microsoft Store είναι υπογεγραμμένο χωρίς SmartScreen, ενώ το GitHub Releases φέρνει πρώτο τις νεότερες εκδόσεις (<em>Περισσότερες πληροφορίες &rarr; Εκτέλεση ούτως ή άλλως</em>).</strong> <strong>macOS Universal</strong> builds are Apple Developer ID signed and notarized (unzip and double-click to open, zero Gatekeeper warnings; just allow Microphone permission when prompted so CoreAudio can read audio interface inputs). On <strong>Windows</strong>, Microsoft Store builds are signed with zero SmartScreen warning (Store certification trails GitHub by a few days), while GitHub Releases always carry the newest unsigned builds first (<em>More info &rarr; Run anyway</em>).
+					</p>
+				</div>
+
+				<div class="community-card">
+					<div>
+						<div class="eyebrow" style="margin-bottom:10px;" data-i18n="download.communityEyebrow">Κοινότητα &amp; σχόλια</div>
+						<h3 class="h3" data-i18n="download.communityH3">Φτιαγμένο μαζί με μουσικούς σκηνής.</h3>
+						<p data-i18n="download.communityP">Έχετε ιδέα ή πρόβλημα; Χρησιμοποιήστε Βοήθεια → Αποστολή σχολίων ή το GitHub Discussions.</p>
+					</div>
+					<div style="display:flex; gap:10px; flex-wrap:wrap;">
+						<a class="btn btn-primary" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">GitHub Discussions &rarr;</a>
+						<a class="btn btn-ghost" href="blog/">Read Developer Blog</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="footer-grid">
+				<div>
+					<a class="brand" href="#" style="margin-bottom:12px;">
+						<img src="Fanfare_Icon.png" alt="Fanfare" />
+						<span>FANFARE</span>
+					</a>
+					<p style="font-size:13.5px; color:var(--fg-dim); max-width:34ch; margin-top:10px;" data-i18n="footer.tagline">Δωρεάν open-source live host για μουσικούς.</p>
+				</div>
+				<div class="footer-col">
+					<h4 data-i18n="footer.colProduct">Προϊόν</h4>
+					<ul>
+						<li><a href="#why" data-i18n="nav.why">Γιατί Fanfare</a></li>
+						<li><a href="#instruments" data-i18n="nav.instruments">Όργανα</a></li>
+						<li><a href="#listen" data-i18n="nav.listen">Ντέμο</a></li>
+						<li><a href="#stage" data-i18n="nav.stage">Stage Setups</a></li>
+						<li><a href="#download" data-i18n="nav.download">Λήψη</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4 data-i18n="footer.colLearn">Μάθηση</h4>
+					<ul>
+						<li><a href="manual-el.html" data-manual-link>Stage Survival Manual</a></li>
+						<li><a href="help.html?lang=el" data-genie-link data-i18n="nav.genie">Stage Genie</a></li>
+						<li><a href="blog/">Developer Blog</a></li>
+						<li><a href="mainstage-for-windows.html">MainStage for Windows?</a></li>
+						<li><a href="https://github.com/openrig-host/fanfare/blob/trunk/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4 data-i18n="footer.colCommunity">Κοινότητα</h4>
+					<ul>
+						<li><a href="https://github.com/openrig-host/fanfare" target="_blank" rel="noopener">GitHub Repository</a></li>
+						<li><a href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">Latest Release</a></li>
+						<li><a href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">Discussions &amp; Ideas</a></li>
+						<li><a href="privacy.html">Privacy Policy</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<span>&copy; 2026 Fanfare &middot; Built with JUCE 8 &middot; GPL v3 License</span>
+				<span data-i18n="footer.noCloud">Χωρίς cloud · Χωρίς λογαριασμό · Χωρίς τηλεμετρία</span>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Lightbox -->
+	<div class="lightbox" id="lightbox" aria-hidden="true">
+		<img id="lightbox-img" src="" alt="Enlarged Fanfare screenshot" />
+	</div>
+
+	<script>
+		// Shared Single-Track HTML5 Audio Engine
+		const audio = new Audio();
+		audio.preload = "none";
+		let activeTrackId = null;
+
+		function updateAudioUi() {
+			const playing = !audio.paused && !!activeTrackId;
+			document.querySelectorAll("[data-track]").forEach((el) => {
+				const isThis = el.dataset.track === activeTrackId;
+				el.classList.toggle("playing", isThis && playing);
+				const btn = el.querySelector(".chip-play, .track-play") || el;
+				if (el.classList.contains("mini-play")) {
+					const icon = el.querySelector(".mp-icon");
+					if (icon) icon.innerHTML = (isThis && playing) ? "&#10074;&#10074;" : "&#9654;";
+				} else if (btn && btn !== el) {
+					btn.innerHTML = (isThis && playing) ? "&#10074;&#10074;" : "&#9654;";
+				}
+			});
+		}
+
+		function toggleTrack(trackId, src) {
+			if (activeTrackId === trackId) {
+				if (audio.paused) audio.play().catch(() => {});
+				else audio.pause();
+			} else {
+				activeTrackId = trackId;
+				audio.src = src;
+				audio.currentTime = 0;
+				audio.play().catch(() => {});
+			}
+			updateAudioUi();
+		}
+
+		audio.addEventListener("timeupdate", () => {
+			if (!activeTrackId || !audio.duration) return;
+			const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+			document.querySelectorAll(`.track-card[data-track="${activeTrackId}"] .track-bar-fill`).forEach((f) => {
+				f.style.width = pct + "%";
+			});
+		});
+		audio.addEventListener("ended", () => {
+			document.querySelectorAll(".track-bar-fill").forEach((f) => { f.style.width = "0%"; });
+			activeTrackId = null;
+			updateAudioUi();
+		});
+		audio.addEventListener("pause", updateAudioUi);
+		audio.addEventListener("play", updateAudioUi);
+
+		document.querySelectorAll(".chip-row").forEach((btn) => {
+			btn.addEventListener("click", () => toggleTrack(btn.dataset.track, btn.dataset.src));
+		});
+		document.querySelectorAll(".track-card").forEach((card) => {
+			const playBtn = card.querySelector(".track-play");
+			const bar = card.querySelector(".track-bar");
+			playBtn.addEventListener("click", () => toggleTrack(card.dataset.track, card.dataset.src));
+			bar.addEventListener("click", (e) => {
+				const rect = bar.getBoundingClientRect();
+				const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+				if (activeTrackId !== card.dataset.track) {
+					toggleTrack(card.dataset.track, card.dataset.src);
+					audio.addEventListener("loadedmetadata", () => { audio.currentTime = ratio * audio.duration; }, { once: true });
+				} else if (audio.duration) {
+					audio.currentTime = ratio * audio.duration;
+				}
+			});
+		});
+
+		// Interactive 5-Instrument Browser
+		const instruments = [
+			{
+				title: "Quadra 4-Part Workstation",
+				img: "quadra_perform_v2.jpg",
+				desc: "Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.",
+				tracks: [
+					{ id: "quadra-fanfare-grand", src: "audio/quadra-fanfare-grand.mp3", label: "Fanfare Grand (0:24)" },
+					{ id: "quadra-big-band-horns", src: "audio/quadra-big-band-horns.mp3", label: "Big Band Horns (0:05)" },
+					{ id: "quadra-amped-rhodes", src: "audio/quadra-amped-rhodes.mp3", label: "Amped Rhodes (0:16)" },
+					{ id: "quadra-bladerunner", src: "audio/quadra-bladerunner.mp3", label: "Blade Runner Pad (0:20)" }
+				]
+			},
+			{
+				title: "Doo-B 91-Tonewheel Organ + Dual Leslie 122",
+				img: "fanfare_b3_organ.jpg",
+				desc: "Synchronous tonewheel generator with key-click, crosstalk, harmonic percussion, LC scanner vibrato/chorus, 4x-oversampled AO-28 tube preamp, Dual Asynchronous Leslie 122 rotary speaker, Studio FX, and external SAT/LESLIE VST3 insert slots. Follows 9-drawbar hardware controllers automatically.",
+				tracks: [
+					{ id: "doo-b-b3", src: "audio/doo-b-b3.mp3", label: "Doo-B B3 with Dirt (0:54)" }
+				]
+			},
+			{
+				title: "HotelBar Electric Piano (Room 73 & Room 200A)",
+				img: "hotelbar_ep.jpg",
+				desc: "Physical-modeling Rhodes (Room 73) and Wurlitzer (Room 200A) with 14 vintage controls: Tube Drive, Optical Tremolo, 6-Stage Analog Phaser, Juno Chorus, Dual-Rotor Leslie 122, Ping-Pong Delay, Room Reverb, and 12 stage presets.",
+				tracks: [
+					{ id: "hotelbar-rhodes", src: "audio/hotelbar-rhodes.mp3", label: "Room 73 Rhodes (0:44)" },
+					{ id: "hotelbar-wurli", src: "audio/hotelbar-wurli.mp3", label: "Room 200A Wurli + Leslie (0:45)" }
+				]
+			},
+			{
+				title: "Hairspray 16-Voice Analog + Wavetable Polysynth",
+				img: "bleep_216_synth.jpg",
+				desc: "Redesigned compact brushed-metal Perform/Edit UI with dual PolyBLEP DCOs + per-oscillator pan, 20 mipmapped 64-frame wavetable banks, Sub + Noise, 12/24 dB resonant Cytomic SVF filter, dual ADSRs, pulsing LFO, 6-voice stereo unison stack, BBD Chorus I/II/I+II, stereo delay, LushReverb, draggable RTA POST 3-band EQ, and 96 presets.",
+				tracks: [
+					{ id: "hairspray-jump", src: "audio/hairspray-jump.mp3", label: "1984 Jump Brass (0:11)" },
+					{ id: "hairspray-polysynth", src: "audio/hairspray-polysynth.mp3", label: "Polysynth Arp (0:21)" },
+					{ id: "hairspray-analog-pad", src: "audio/hairspray-analog-pad.mp3", label: "Analog Pad (0:26)" }
+				]
+			},
+			{
+				title: "Poloshirt FM (32-Voice 6-Op / 4-Op FM Synthesizer)",
+				img: "coplandx_fm_synth.jpg",
+				desc: "Five hardware FM topologies (6-op DX7, 4-op DX21/DX100, 8-waveform TX81Z, plus Dual Layer modes) with redesigned PLAY mode (categories, search, 8 live stage macros) and EDIT view (visual operator strips, draggable envelopes, clickable algorithm diagram), 558+ categorized presets, BBD Chorus, Stereo Delay, and LushReverb.",
+				tracks: [
+					{ id: "poloshirt-fm-dx7-piano", src: "audio/poloshirt-fm-dx7-piano.mp3", label: "DX-7 Piano (0:22)" }
+				]
+			}
+		];
+
+		let currentLang = "en";
+		let currentInstIdx = 0;
+		let currentGalleryIdx = 0;
+		let siteI18nCache = null;
+
+		const COMPLETE_MANUAL_LANGS = new Set(["bn", "de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]);
+		const LOCALIZED_FILES = new Set([
+			"bleep_216_synth.jpg",
+			"quadra_perform_v2.jpg",
+			"fanfare_sounds_v2.jpg",
+			"channel_strip_dsp.png",
+			"midi_effects_panel.png",
+			"cc_assignment_manager.png",
+			"break_music_player.png",
+			"pedalboard_snake.png",
+			"plugin_manager_v1_82.png",
+			"fanfare_b3_organ.jpg",
+			"hotelbar_ep.jpg",
+			"coplandx_fm_synth.jpg"
+		]);
+
+		function localizedImg(baseFile, lang) {
+			if (!lang || lang === "en") return baseFile;
+			if (baseFile === "fanfare_v2_console.jpg") return "screenshots/" + lang + "/fanfare_v1_82_console.jpg";
+			if (LOCALIZED_FILES.has(baseFile)) return "screenshots/" + lang + "/" + baseFile;
+			return baseFile;
+		}
+
+		function setImgWithFallback(imgEl, baseFile, lang) {
+			const src = localizedImg(baseFile, lang);
+			imgEl.onerror = () => {
+				if (imgEl.getAttribute("src") !== baseFile) {
+					imgEl.onerror = null;
+					imgEl.src = baseFile;
+					imgEl.dataset.lightbox = baseFile;
+				}
+			};
+			imgEl.src = src;
+			imgEl.dataset.lightbox = src;
+		}
+
+		function getNested(obj, path) {
+			return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+		}
+
+		function renderInstrument(idx) {
+			currentInstIdx = idx;
+			const baseItem = instruments[idx];
+			const langPack = siteI18nCache && currentLang !== "en" ? siteI18nCache[currentLang] : null;
+			const locItem = langPack && langPack.instSection && langPack.instSection.items && langPack.instSection.items[idx];
+			document.querySelectorAll(".inst-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+			const img = document.getElementById("inst-img");
+			const title = (locItem && locItem.title) ? locItem.title : baseItem.title;
+			const desc = (locItem && locItem.desc) ? locItem.desc : baseItem.desc;
+			setImgWithFallback(img, baseItem.img, currentLang);
+			img.alt = title;
+			document.getElementById("inst-title").textContent = title;
+			document.getElementById("inst-desc").textContent = desc;
+			const row = document.getElementById("inst-audio-row");
+			row.innerHTML = "";
+			baseItem.tracks.forEach((t) => {
+				const b = document.createElement("button");
+				b.type = "button";
+				b.className = "mini-play";
+				b.dataset.track = t.id;
+				b.dataset.src = t.src;
+				b.innerHTML = `<span class="mp-icon">&#9654;</span><span>${t.label}</span>`;
+				b.addEventListener("click", () => toggleTrack(t.id, t.src));
+				row.appendChild(b);
+			});
+			updateAudioUi();
+		}
+
+		document.querySelectorAll(".inst-btn").forEach((btn) => {
+			btn.addEventListener("click", () => renderInstrument(parseInt(btn.dataset.inst, 10)));
+		});
+
+		// Screenshot Gallery
+		const galleryItems = [
+			{ tab: "Live Console", title: "FANFARE v2.0.2 · LIVE CONSOLE", img: "fanfare_v2_console.jpg", caption: "Focused Studio mixer console with Vertical Console Scribble Tape, 4 Aux Returns, dual FOH/IEM VU meters, Snapshots Rail, and multi-format FOH mains recorder (WAV/FLAC/MP3)." },
+			{ tab: "Fanfare Sounds", title: "FANFARE SOUNDS · UNIFIED 5-ENGINE BROWSER", img: "fanfare_sounds_v2.jpg", caption: "Browse curated stage patches across Quadra, Doo-B, HotelBar, Hairspray, and Poloshirt FM from one unified browser." },
+			{ tab: "Quadra Perform", title: "QUADRA · 4-PART PERFORMANCE VIEW", img: "quadra_perform_v2.jpg", caption: "4-part multi-timbral workstation with seamless crossfading, warm backlit VU meters, and 36-preset Sound Library drawer." },
+			{ tab: "Quadra Edit", title: "QUADRA · COMPACT BRUSHED-METAL EDIT VIEW", img: "quadra_edit_v2.jpg", caption: "Compact brushed-metal Edit view with 4-part mixer, dual envelopes, filter, tuning, shared FX, and draggable 3-band RTA POST EQ." },
+			{ tab: "Hairspray Synth", title: "HAIRSPRAY · v2.0.2 PERFORM / EDIT REDESIGN", img: "bleep_216_synth.jpg", caption: "Redesigned compact Hairspray UI sharing Quadra's brushed-metal controls, per-oscillator pan, pulsing LFO, Perform/Edit toggle, and RTA POST 3-band EQ." },
+			{ tab: "Sound Library", title: "QUADRA · SOUND LIBRARY DOWNLOADS", img: "quadra_downloads_v2.jpg", caption: "One-click background downloads of Fanfare's free commercial-safe sound packs plus community SoundFont collections." },
+			{ tab: "Stage Setups", title: "STAGE SETUPS · MIDI ROLES & ASIO ROUTING", img: "stage_setups_v2.jpg", caption: "Map up to 31 MIDI keyboards and controllers to logical roles with Live MIDI Monitor, per-device conditioning, and ASIO/CoreAudio routing capture." },
+			{ tab: "Channel Strip DSP", title: "CHANNEL STRIP DSP · 4 AUX SENDS & RTA POST EQ", img: "channel_strip_dsp.png", caption: "Noise gate, 10-band Curve-Link EQ with live RTA POST FFT spectrum, compressor, stereo/tape delay, LushReverb, musette detuner, convolution IR loader, and per-strip IEM trim." },
+			{ tab: "MIDI FX", title: "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER", img: "midi_effects_panel.png", caption: "Per-strip Transpose, Arpeggiator, Octaver, Scale Harmony & Chord Trigger with live keyboard recording, Ripchord .rpc import, and 2D velocity curve." },
+			{ tab: "CC Manager", title: "CC ASSIGNMENT MANAGER · 78 TEMPLATES", img: "cc_assignment_manager.png", caption: "Global Controller Profiles, B3 drawbar inversion, latch/toggle mode, Quick Learn, and A/B instrument swapping." },
+			{ tab: "Break DJ Player", title: "DUAL-DECK DJ & BREAK MUSIC PLAYER", img: "break_music_player.png", caption: "In-RAM dual-deck break player with Broadcast Auto-Leveler, Auto-DJ & Beat-Sync crossfades, Smart Arrange, and cue trimming." },
+			{ tab: "Pedalboard", title: "12-SLOT PEDALBOARD · NATIVE NAM", img: "pedalboard_snake.png", caption: "Slatted 12-slot serpentine Pedalboard with native Neural Amp Modeler (.nam) captures, TONE3000 browser, Chromatic Tuner, and Scenes A-D." },
+			{ tab: "Plugin Manager", title: "PLUGIN MANAGER · OUT-OF-PROCESS SCAN", img: "plugin_manager_v1_82.png", caption: "Manage custom VST3, VST2, CLAP, LV2, and AU scan folders with search, format badges, crash quarantine, and enable/disable toggles." },
+			{ tab: "Tablet Stage HUD", title: "TABLET STAGE HUD · WI-FI REMOTE & PDF CHARTS", img: "tablet_stage_hud.png", caption: "Touchscreen Stage HUD over Wi-Fi / SoftAP with automatic per-song PDF chart mirroring, color-coded song tags, favorites, guarded Panic, and 3 ms WebSocket sync." }
+		];
+
+		const tabsEl = document.getElementById("gallery-tabs");
+		function selectGallery(i) {
+			currentGalleryIdx = i;
+			const g = galleryItems[i];
+			const langPack = siteI18nCache && currentLang !== "en" ? siteI18nCache[currentLang] : null;
+			const locG = langPack && langPack.gallery && langPack.gallery.items && langPack.gallery.items[i];
+			tabsEl.querySelectorAll(".g-tab").forEach((b, idx) => {
+				b.classList.toggle("active", idx === i);
+				const li = langPack && langPack.gallery && langPack.gallery.items && langPack.gallery.items[idx];
+				b.textContent = (li && li.tab) ? li.tab : galleryItems[idx].tab;
+			});
+			document.getElementById("gallery-bar-title").textContent = (locG && locG.tab) ? ("FANFARE · " + locG.tab.toUpperCase()) : g.title;
+			const img = document.getElementById("gallery-img");
+			setImgWithFallback(img, g.img, currentLang);
+			img.alt = (locG && locG.tab) ? locG.tab : g.tab;
+			document.getElementById("gallery-caption").textContent = (locG && locG.caption) ? locG.caption : g.caption;
+		}
+		galleryItems.forEach((g, i) => {
+			const b = document.createElement("button");
+			b.type = "button";
+			b.className = "g-tab";
+			b.textContent = g.tab;
+			b.addEventListener("click", () => selectGallery(i));
+			tabsEl.appendChild(b);
+		});
+
+		// Preserve English originals so switching back to "en" restores cleanly
+		const origText = new Map();
+		const origHtml = new Map();
+		document.querySelectorAll("[data-i18n]").forEach((el) => {
+			origText.set(el, el.textContent);
+		});
+		document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+			origHtml.set(el, el.innerHTML);
+		});
+
+		function updateLinksForLang(lang) {
+			const manualHref = COMPLETE_MANUAL_LANGS.has(lang) ? "manual-" + lang + ".html" : "manual.html";
+			document.querySelectorAll("[data-manual-link]").forEach((a) => {
+				a.setAttribute("href", manualHref);
+			});
+			const genieHref = lang && lang !== "en" ? "help.html?lang=" + encodeURIComponent(lang) : "help.html";
+			document.querySelectorAll("[data-genie-link]").forEach((a) => {
+				a.setAttribute("href", genieHref);
+			});
+		}
+
+		function applySiteLanguage(lang, pack) {
+			currentLang = lang;
+			document.documentElement.lang = lang;
+			const select = document.getElementById("site-lang");
+			if (select && select.value !== lang) select.value = lang;
+			document.querySelectorAll(".lang-chip").forEach((c) => {
+				c.classList.toggle("active", c.dataset.pickLang === lang);
+			});
+
+			document.querySelectorAll("[data-i18n]").forEach((el) => {
+				if (lang === "en" || !pack) {
+					el.textContent = origText.get(el);
+				} else {
+					const val = getNested(pack, el.dataset.i18n);
+					el.textContent = (typeof val === "string" && val.length > 0) ? val : origText.get(el);
+				}
+			});
+			document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+				if (lang === "en" || !pack) {
+					el.innerHTML = origHtml.get(el);
+				} else {
+					const val = getNested(pack, el.dataset.i18nHtml);
+					el.innerHTML = (typeof val === "string" && val.length > 0) ? val : origHtml.get(el);
+				}
+			});
+
+			document.querySelectorAll("img[data-base-img]").forEach((imgEl) => {
+				setImgWithFallback(imgEl, imgEl.dataset.baseImg, lang);
+			});
+
+			updateLinksForLang(lang);
+			renderInstrument(currentInstIdx);
+			selectGallery(currentGalleryIdx);
+		}
+
+		async function loadAndApplyLang(lang) {
+			if (!lang || lang === "en") {
+				applySiteLanguage("en", null);
+				return;
+			}
+			try {
+				if (!siteI18nCache) {
+					const res = await fetch("site-i18n.json");
+					if (!res.ok) throw new Error("HTTP " + res.status);
+					siteI18nCache = await res.json();
+				}
+				const pack = siteI18nCache[lang];
+				if (pack) applySiteLanguage(lang, pack);
+				else applySiteLanguage("en", null);
+			} catch (err) {
+				applySiteLanguage("en", null);
+			}
+		}
+
+		function resolveInitialLang() {
+			const supported = new Set(Array.from(document.querySelectorAll("#site-lang option")).map((o) => o.value));
+			const params = new URLSearchParams(window.location.search);
+			const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+			if (qLang && supported.has(qLang)) return qLang;
+			const docLang = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
+			if (docLang && docLang !== "en" && supported.has(docLang)) return docLang;
+			try {
+				const saved = localStorage.getItem("fanfare_site_lang");
+				if (saved && supported.has(saved)) return saved;
+			} catch (_) {}
+			const navLang = (navigator.language || "").toLowerCase().slice(0, 2);
+			if (navLang && supported.has(navLang)) return navLang;
+			return "en";
+		}
+
+		const langSelect = document.getElementById("site-lang");
+		if (langSelect) {
+			langSelect.addEventListener("change", () => {
+				const next = langSelect.value;
+				try { localStorage.setItem("fanfare_site_lang", next); } catch (_) {}
+				loadAndApplyLang(next);
+			});
+		}
+		document.querySelectorAll(".lang-chip").forEach((chip) => {
+			chip.addEventListener("click", () => {
+				const next = chip.dataset.pickLang;
+				try { localStorage.setItem("fanfare_site_lang", next); } catch (_) {}
+				loadAndApplyLang(next);
+			});
+		});
+
+		renderInstrument(0);
+		selectGallery(0);
+		loadAndApplyLang(resolveInitialLang());
+
+		// Lightbox
+		const lb = document.getElementById("lightbox");
+		const lbImg = document.getElementById("lightbox-img");
+		document.addEventListener("click", (e) => {
+			const src = e.target && e.target.dataset && e.target.dataset.lightbox;
+			if (src) {
+				lbImg.src = src;
+				lb.classList.add("open");
+				lb.setAttribute("aria-hidden", "false");
+			}
+		});
+		lb.addEventListener("click", () => {
+			lb.classList.remove("open");
+			lb.setAttribute("aria-hidden", "true");
+		});
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && lb.classList.contains("open")) {
+				lb.classList.remove("open");
+				lb.setAttribute("aria-hidden", "true");
+			}
+		});
+	</script>
+</body>
+</html>

@@ -43,8 +43,8 @@ HUD_LANGS = ["bn", "de", "el", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "
              "nl", "pa", "pl", "pt", "ru", "th", "tl", "tr", "uk", "vi", "zh"]
 ALL_LANGS = ["en"] + HUD_LANGS
 EXPECTED_MANUAL_CHUNKS = 736          # 23 languages x 32 chunks
-EXPECTED_SCREENSHOTS = 576            # 24 languages x 24 shots
-EXPECTED_SHOTS_PER_LANG = 24
+EXPECTED_SCREENSHOTS = 600            # 24 languages x 25 shots
+EXPECTED_SHOTS_PER_LANG = 25
 EXPECTED_HUD_KEYS = 145
 EM_DASH = "\u2014"
 PLACEHOLDER_RE = re.compile(r"\{[a-zA-Z_]+\}")

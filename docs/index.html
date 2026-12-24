@@ -7,6 +7,33 @@
 	<meta name="description" content="Fanfare v2.0.2 is a free, open-source Windows &amp; macOS live VST3/VST2/CLAP/LV2/AU host built like a real mixing console. Now in 23 languages with Stage Genie, redesigned Hairspray &amp; Quadra Edit views, 10-band RTA POST EQ, separate FOH &amp; IEM buses, and five onboard stage instruments." />
 	<meta name="robots" content="index, follow" />
 	<link rel="canonical" href="https://openrig-host.github.io/fanfare/" />
+	<!-- HREFLANG_START -->
+	<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/fanfare/" />
+	<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/fanfare/" />
+	<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/fanfare/index-bn.html" />
+	<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/fanfare/index-de.html" />
+	<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/fanfare/index-el.html" />
+	<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/fanfare/index-es.html" />
+	<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/fanfare/index-fr.html" />
+	<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/fanfare/index-hi.html" />
+	<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/fanfare/index-hu.html" />
+	<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/fanfare/index-id.html" />
+	<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/fanfare/index-it.html" />
+	<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/fanfare/index-ja.html" />
+	<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/fanfare/index-ko.html" />
+	<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/fanfare/index-ms.html" />
+	<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/fanfare/index-nl.html" />
+	<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/fanfare/index-pa.html" />
+	<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/fanfare/index-pl.html" />
+	<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/fanfare/index-pt.html" />
+	<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/fanfare/index-ru.html" />
+	<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/fanfare/index-th.html" />
+	<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/fanfare/index-tl.html" />
+	<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/fanfare/index-tr.html" />
+	<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/fanfare/index-uk.html" />
+	<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/fanfare/index-vi.html" />
+	<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/fanfare/index-zh.html" />
+	<!-- HREFLANG_END -->
 	<link rel="icon" type="image/png" href="Fanfare_Icon.png" />
 
 	<meta property="og:site_name" content="Fanfare" />
@@ -1428,7 +1455,7 @@
 							<span data-i18n="frames.stageSetups">STAGE SETUPS &middot; HARDWARE ALIASES &amp; AUDIO ROUTING</span>
 							<span class="frame-tag">31 ROLES</span>
 						</div>
-						<img src="stage_setups_v2.jpg" alt="Stage Setups modal with logical MIDI keyboard roles, Live MIDI Monitor, and ASIO routing capture" data-lightbox="stage_setups_v2.jpg" />
+						<img src="stage_setups_v2.jpg" data-base-img="stage_setups_v2.jpg" alt="Stage Setups modal with logical MIDI keyboard roles, Live MIDI Monitor, and ASIO routing capture" data-lightbox="stage_setups_v2.jpg" />
 					</div>
 				</div>
 
@@ -1966,6 +1993,8 @@
 			const params = new URLSearchParams(window.location.search);
 			const qLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
 			if (qLang && supported.has(qLang)) return qLang;
+			const docLang = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
+			if (docLang && docLang !== "en" && supported.has(docLang)) return docLang;
 			try {
 				const saved = localStorage.getItem("fanfare_site_lang");
 				if (saved && supported.has(saved)) return saved;
