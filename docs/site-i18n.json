@@ -1308,7 +1308,7 @@
       "descs": [
         "Quadra · Piano de cauda encorpado baseado no Chateau Grand com reverb plate suave.",
         "Quadra · Naipe de metais e saxes de 4 partes da No Budget Orchestra para ataques firmes.",
-        "Quadra · Palhetas jRhodes3d passando pelo amp valvulado interno e delay estéreo.",
+        "Quadra · Tines jRhodes3d passando pelo amp valvulado interno e delay estéreo.",
         "Quadra · Split de tuba NBO na mão esquerda com acordeons musette GeneralUser GS.",
         "Quadra · Cordas sintéticas desafinadas e metais crescentes em reverb hall estéreo.",
         "Doo-B Organ · Saturação valvulada AO-28, pegada de drawbars e giro do Dual Leslie 122.",
@@ -1322,7 +1322,7 @@
     },
     "stage": {
       "eyebrow1": "Novo na v2.0.2 · Fanfare Sounds",
-      "h2_1": "Uma porta curada para todos os cinco instrumentos internos.",
+      "h2_1": "Um centro selecionado para todos os cinco instrumentos internos.",
       "eyebrow2": "Stage Setups",
       "h2_2": "Troque de teclado ou interface sem mexer em nenhuma música.",
       "eyebrow3": "Efeitos MIDI",
@@ -1341,7 +1341,7 @@
       ],
       "bullets3": [
         "<strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.",
-        "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.",
+        "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas presas.",
         "<strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch."
       ],
       "eyebrowDyn": "Integrado em cada canal · Channel Strip DYN",
@@ -1449,7 +1449,7 @@
       "colPlatform": "Plataforma",
       "colFormats": "Formatos e Áudio",
       "colPackages": "Pacotes",
-      "installNote": "<strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar assim mesmo</em>)."
+      "installNote": "<strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar mesmo assim</em>)."
     },
     "footer": {
       "tagline": "Host ao vivo gratuito e aberto para músicos.",
