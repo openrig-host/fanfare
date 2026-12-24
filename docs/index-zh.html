@@ -989,7 +989,7 @@
 				<a href="#plugins" data-i18n="nav.plugins">插件</a>
 			</nav>
 			<div class="nav-right">
-				<a class="hide-sm" href="blog/">Blog</a>
+				<a class="hide-sm" href="blog/" data-i18n="nav.blog">Blog</a>
 				<a class="hide-sm" href="manual-zh.html" data-manual-link data-i18n="nav.manual">手册</a>
 				<a class="hide-sm" href="help.html?lang=zh" data-genie-link data-i18n="nav.genie">Stage Genie</a>
 				<a class="hide-sm" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener" data-i18n="nav.discuss">讨论</a>
@@ -1039,7 +1039,7 @@
 
 				<div class="hero-grid">
 					<div>
-						<h1 class="h-display" data-i18n-html="hero.titleHtml">像真实<span class="hl">调音台</span>一样的现场键盘宿主。</span></h1>
+						<h1 class="h-display" data-i18n-html="hero.titleHtml">像真实<span class="hl">调音台</span>一样的现场键盘宿主。</h1>
 						<p class="hero-sub" data-i18n="hero.sub">免费开源的 Windows 与 macOS VST3 / VST2 / CLAP / LV2 / AU 宿主。独立 FOH 与 IEM 总线、无爆音切歌以及五款开箱即用的内置舞台乐器。</p>
 						<div class="hero-actions">
 							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">免费下载 (v2.0.2)</a>
@@ -1089,7 +1089,7 @@
 								<span class="chip-len">0:44</span>
 							</button>
 						</div>
-						<a class="audition-more" href="#listen" data-i18n="listen.moreLink">试听全部 12 首工作室演示 →</a>
+						<a class="audition-more" href="#listen" data-i18n="listen.moreLink">试听全部 12 首录音室演示 →</a>
 					</div>
 				</div>
 
@@ -1219,8 +1219,8 @@
 							<img id="inst-img" src="quadra_perform_v2.jpg" alt="Quadra 4-Part Workstation" data-lightbox="quadra_perform_v2.jpg" />
 						</div>
 						<div class="inst-stage-meta">
-							<h3 id="inst-title">Quadra 4-Part Workstation</h3>
-							<p id="inst-desc">Inspired by classic Roland S-330/JV-5080 and Yamaha MOTIF stage racks. Layer, split, pan, and tune up to 4 SF2/SFZ parts simultaneously with background bank staging, click-free crossfading, shared Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb, and 3-band EQ. Backed by an optional ~2 GB free commercial-safe 2-pack Sound Library (Chateau Grand, 6-layer Salamander C5, No Budget Orchestra strings/brass/winds/timpani, accordions, guitars) and 36 bundled presets.</p>
+							<h3 id="inst-title" data-i18n="instSection.items.0.title">Quadra 4声部工作站</h3>
+							<p id="inst-desc" data-i18n="instSection.items.0.desc">支持无爆音交叉淡入淡出、拉丝金属编辑界面与可拖拽三段 RTA POST EQ。</p>
 							<div class="inst-audio-row" id="inst-audio-row"></div>
 						</div>
 					</div>
@@ -1252,7 +1252,7 @@
 						<button type="button" class="track-play" aria-label="Play Big Band Horn Section">&#9654;</button>
 						<div class="track-body">
 							<div class="track-top"><span class="track-title">Big Band Horn Section</span><span class="track-time">0:05</span></div>
-							<div class="track-desc" data-i18n="listen.descs.1">Quadra · 力度十足的 4 声部 No Budget Orchestra 铜管与萨克斯群，专为利落切分打造。</div>
+							<div class="track-desc" data-i18n="listen.descs.1">Quadra · 力度十足的 4 声部 No Budget Orchestra 铜管与萨克斯群，专为利落短促齐奏打造。</div>
 							<div class="track-bar"><div class="track-bar-fill"></div></div>
 						</div>
 					</div>
@@ -1356,10 +1356,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowDyn">每条通道内置 · Channel Strip DYN</div>
 						<h2 class="h2" data-i18n="stage.h2Dyn">每条通道自带零延迟母带级动态与效果机架。</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsDyn.0"><strong>带实时 <code>RTA POST</code> FFT 频谱的 10 段均衡：</strong> 支持精准 <code>Independent</code> 陷波与乐感 <code>Curve Link</code> 联动，实时频谱直观呈现在曲线背后。</code> FFT:</strong> Surgical <code>Independent</code> notches or musical <code>Curve Link</code> shaping, with a real-time post-EQ spectrum overlay right behind your EQ nodes.</li>
-							<li data-i18n-html="stage.bulletsDyn.1"><strong>录音室动态与噪声门：</strong> 无锁噪声门与 5 预设压缩器，带实时增益衰减表，让人声、钢琴与伴奏稳稳贴合混音。</strong> Lock-free Noise Gate and 5-preset Compressor with live Gain Reduction metering so pianos, vocals, and tracks sit cleanly in the mix.</li>
-							<li data-i18n-html="stage.bulletsDyn.2"><strong>延迟、LushReverb、合唱与手风琴失谐：</strong> 支持 Tap Tempo 的四模式延迟、LushReverb 混响、立体声合唱与欧式 Musette 失谐器。</strong> Stereo, Ping-Pong, Mono, and Tape Warm Delay with Tap Tempo, figure-8 LushReverb tank, stereo Chorus, and European Musette Detuner.</li>
-							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 个内置 IR 空间 + 自定义 WAV 箱体与 4 路 Aux：</strong> 开箱即用的厅堂、板式与 2x12 电子管箱体，支持外部 <code>.wav</code> IR 与独立 IEM 微调。</strong> Synthesized rooms, plates, and a 2x12 tube cab out of the box, plus custom <code>.wav</code> IRs, per-strip IEM Trim, and 4 Aux Sends.</li>
+							<li data-i18n-html="stage.bulletsDyn.0"><strong>带实时 <code>RTA POST</code> FFT 频谱的 10 段均衡：</strong> 支持精准 <code>Independent</code> 陷波与乐感 <code>Curve Link</code> 联动，实时频谱直观呈现在曲线背后。</li>
+							<li data-i18n-html="stage.bulletsDyn.1"><strong>录音室动态与噪声门：</strong> 无锁噪声门与 5 预设压缩器，带实时增益衰减表，让人声、钢琴与伴奏稳稳贴合混音。</li>
+							<li data-i18n-html="stage.bulletsDyn.2"><strong>延迟、LushReverb、合唱与手风琴失谐：</strong> 支持 Tap Tempo 的四模式延迟、LushReverb 混响、立体声合唱与欧式 Musette 失谐器。</li>
+							<li data-i18n-html="stage.bulletsDyn.3"><strong>6 个内置 IR 空间 + 自定义 WAV 箱体与 4 路 Aux：</strong> 开箱即用的厅堂、板式与 2x12 电子管箱体，支持外部 <code>.wav</code> IR 与独立 IEM 微调。</li>
 						</ul>
 					</div>
 				</div>
@@ -1369,9 +1369,9 @@
 						<div class="eyebrow" data-i18n="stage.eyebrowI18n">为世界各地的舞台而生 · 22 种语言</div>
 						<h2 class="h2" data-i18n="stage.h2I18n">Fanfare 懂音乐的语言——以及另外 22 种语言。</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsI18n.0"><strong>无需重启实时热切换界面语言：</strong> 从顶部栏一键在英语与 22 种内置语言间切换，完整呈现各国原生文字。</strong> Flip between English and 23 bundled languages right from the top bar with zero restart &mdash; full native scripts from Deutsch, Espa&ntilde;ol, and Fran&ccedil;ais to &#2476;&#2494;&#2434;&#2482;&#2494;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#31616;&#20307;&#20013;&#25991;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#2602;&#2672;&#2588;&#2622;&#2604;&#2624;, and &#3652;&#3607;&#3618;.</li>
-							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 份本地化舞台生存手册：</strong> 每份 HTML 手册与软件界面术语严格一致，并配有对应语言的自动化实机截图。</strong> Every translated HTML manual matches the exact UI terminology and includes automated screenshots captured in that language.</li>
-							<li data-i18n-html="stage.bulletsI18n.2"><strong>22 种语言的 Stage Genie 与官网：</strong> 用母语提问排查故障，直接跳转到对应语言的本地化手册。</strong> Ask troubleshooting questions in your own language and jump straight into the matching localized manual.</li>
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>无需重启实时热切换界面语言：</strong> 从顶部栏一键在英语与 22 种内置语言间切换，完整呈现各国原生文字。</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 份本地化舞台生存手册：</strong> 每份 HTML 手册与软件界面术语严格一致，并配有对应语言的自动化实机截图。</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>22 种语言的 Stage Genie 与官网：</strong> 用母语提问排查故障，直接跳转到对应语言的本地化手册。</li>
 						</ul>
 					</div>
 					<div class="lang-showcase">
@@ -1414,10 +1414,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow1">v2.0.2 新特性 · Fanfare Sounds</div>
 						<h2 class="h2" data-i18n="stage.h2_1">五款内置乐器的统一精选入口。</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets1.0"><strong>Fanfare Sounds 统一浏览器：</strong> 在一个分类浏览器中试听全部 5 款内置引擎的精选钢琴、电钢、B3 管风琴、铜管、铺底、主音与个人音色，带空槽保护，绝不覆盖现有 VST 通道。</strong> Audition curated pianos, EPs, B3 organs, brass, pads, leads, and your own presets across all 5 built-in engines from a single categorized browser, with empty-slot safety so VST strips are never overwritten.</li>
-							<li data-i18n-html="stage.bullets1.1"><strong>Quadra 无爆音平滑淡入淡出：</strong> 保持和弦持续发声的同时在后台预加载新 SF2/SFZ 音色库，并以 160 ms 无缝淡出切换。</strong> New SF2/SFZ banks preload in the background while held chords keep ringing, then crossfade cleanly over 160 ms.</li>
-							<li data-i18n-html="stage.bullets1.2"><strong>Poloshirt FM 全新 PLAY 与 EDIT 界面：</strong> 配有 8 个现场宏控制、可视化算子条、可拖拽包络以及可点击的算法拓扑图。</strong> Fast stage browsing with 8 live macros, visual operator strips with draggable level bars, draggable envelopes, and a clickable algorithm diagram.</li>
-							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad 与平板 PDF 镜像：</strong> 支持单曲 PDF 乐谱、暗场夜间模式、MIDI 踏板翻页、A-B 练习循环、75%/85%/100% 变速不变调，以及 Wi-Fi 自动同步至 iPad/平板。</strong> Per-song PDF charts with Dark-Stage Night Mode, MIDI pedal page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and automatic Wi-Fi PDF mirroring to your iPad or tablet.</li>
+							<li data-i18n-html="stage.bullets1.0"><strong>Fanfare Sounds 统一浏览器：</strong> 在一个分类浏览器中试听全部 5 款内置引擎的精选钢琴、电钢、B3 管风琴、铜管、铺底、主音与个人音色，带空槽保护，绝不覆盖现有 VST 通道。</li>
+							<li data-i18n-html="stage.bullets1.1"><strong>Quadra 无爆音平滑淡入淡出：</strong> 保持和弦持续发声的同时在后台预加载新 SF2/SFZ 音色库，并以 160 ms 无缝淡出切换。</li>
+							<li data-i18n-html="stage.bullets1.2"><strong>Poloshirt FM 全新 PLAY 与 EDIT 界面：</strong> 配有 8 个现场宏控制、可视化算子条、可拖拽包络以及可点击的算法拓扑图。</li>
+							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad 与平板 PDF 镜像：</strong> 支持单曲 PDF 乐谱、暗场夜间模式、MIDI 踏板翻页、A-B 练习循环、75%/85%/100% 变速不变调，以及 Wi-Fi 自动同步至 iPad/平板。</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1435,10 +1435,10 @@
 						<div class="eyebrow" data-i18n="stage.eyebrow2">Stage Setups</div>
 						<h2 class="h2" data-i18n="stage.h2_2">更换键盘或声卡，无需修改任何歌曲。</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets2.0"><strong>同时支持多达 31 台 MIDI 设备：</strong> 将通道绑定到 <code>@Main Keys</code>、<code>@Upper Keys</code>、<code>@Control Surface</code> 等逻辑角色，而非写死 USB 端口。</strong> Bind strips to logical roles like <code>@Main Keys</code>, <code>@Upper Keys</code>, or <code>@Control Surface</code> instead of raw OS USB ports.</li>
-							<li data-i18n-html="stage.bullets2.1"><strong>一键学习与实时监控：</strong> 试音时在租借键盘上敲一下琴键，所有分区、叠层与曲目即刻自动跟随。</strong> Tap a key on a rented backline keyboard at soundcheck and every split, layer, and song follows immediately.</li>
-							<li data-i18n-html="stage.bullets2.2"><strong>单设备输入调理：</strong> 在同一界面解决全局移调（不断音）、MIDI 通道重映射、力度曲线或反向延音踏板。</strong> Fix global transpose (stuck-note-safe), MIDI channel remap, velocity curves, or backward sustain pedals in one place.</li>
-							<li data-i18n-html="stage.bullets2.3"><strong>声卡与路由快照：</strong> 按配置保存 ASIO/CoreAudio 驱动与 FOH/IEM 输出对，在工作室与现场机架间一键切换。</strong> Snapshot your ASIO/CoreAudio driver and FOH/IEM output pairs per setup to flip between studio desk and rack rigs.</li>
+							<li data-i18n-html="stage.bullets2.0"><strong>同时支持多达 31 台 MIDI 设备：</strong> 将通道绑定到 <code>@Main Keys</code>、<code>@Upper Keys</code>、<code>@Control Surface</code> 等逻辑角色，而非写死 USB 端口。</li>
+							<li data-i18n-html="stage.bullets2.1"><strong>一键学习与实时监控：</strong> 试音时在租借键盘上敲一下琴键，所有分区、叠层与曲目即刻自动跟随。</li>
+							<li data-i18n-html="stage.bullets2.2"><strong>单设备输入调理：</strong> 在同一界面解决全局移调（不断音）、MIDI 通道重映射、力度曲线或反向延音踏板。</li>
+							<li data-i18n-html="stage.bullets2.3"><strong>声卡与路由快照：</strong> 按配置保存 ASIO/CoreAudio 驱动与 FOH/IEM 输出对，在工作室与现场机架间一键切换。</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1462,11 +1462,11 @@
 					</div>
 					<div>
 						<div class="eyebrow" data-i18n="stage.eyebrow3">MIDI 效果</div>
-						<h2 class="h2" data-i18n="stage.h2_3">音阶和声、和弦触发与 Ripchord .rpc 导入。</code> import.</h2>
+						<h2 class="h2" data-i18n="stage.h2_3">音阶和声、和弦触发与 Ripchord .rpc 导入。</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets3.0"><strong>四八度可视化和弦映射器：</strong> 直接从键盘录制多音和弦、一键填充三和弦/七和弦，或导入第三方 Ripchord <code>.rpc</code> 预设。</strong> Record multi-note voicings straight from your keyboard, quick-fill triads and 7ths, or import third-party Ripchord <code>.rpc</code> presets.</li>
-							<li data-i18n-html="stage.bullets3.1"><strong>音阶和声与舞台预设：</strong> 任意调性自动生成自然音阶三度、五度、六度与八度，带防粘音复音追踪。</strong> Automatic diatonic 3rds, 5ths, 6ths, and octaves in any key, plus built-in split harmony presets with stuck-note-proof voice tracking.</li>
-							<li data-i18n-html="stage.bullets3.2"><strong>单通道 MIDI 工具箱：</strong> 速度同步琶音器、八度器、移调（-48 至 +48 半音）、2D 力度曲线以及延音/调制/弯音过滤器。</strong> Tempo-locked Arpeggiator, Octaver, Transpose (-48 to +48 st), interactive 2D Velocity Curve, and per-strip Sustain/Mod/Pitch filters.</li>
+							<li data-i18n-html="stage.bullets3.0"><strong>四八度可视化和弦映射器：</strong> 直接从键盘录制多音和弦、一键填充三和弦/七和弦，或导入第三方 Ripchord <code>.rpc</code> 预设。</li>
+							<li data-i18n-html="stage.bullets3.1"><strong>音阶和声与舞台预设：</strong> 任意调性自动生成自然音阶三度、五度、六度与八度，带防粘音复音追踪。</li>
+							<li data-i18n-html="stage.bullets3.2"><strong>单通道 MIDI 工具箱：</strong> 速度同步琶音器、八度器、移调（-48 至 +48 半音）、2D 力度曲线以及延音/调制/弯音过滤器。</li>
 						</ul>
 					</div>
 				</div>
@@ -1490,9 +1490,9 @@
 							<span class="pill">NAM Amp Captures</span>
 						</div>
 						<ul class="bullet-list">
-							<li data-i18n-html="plugins.bullets.0"><strong>每条通道支持 4 层叠加</strong>，各层拥有独立键盘分区、增益微调与旁通开关。</strong> with independent key-range splits, trim, and bypass.</li>
-							<li data-i18n-html="plugins.bullets.1"><strong>内置 78 套控制器 CC 模板</strong>（Yamaha CK/YC/Montage、Roland、Korg、Arturia、Nektar、Nord、M-VAVE SMK-25 与 SMC-Mixer 等）。</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, and more).</li>
-							<li data-i18n-html="plugins.bullets.2"><strong>Windows 与 macOS 跨平台重映射</strong>，更换电脑时自动匹配 VST3 插件名称。</strong> matches VST3 plugin names automatically when moving rigs across machines.</li>
+							<li data-i18n-html="plugins.bullets.0"><strong>每条通道支持 4 层叠加</strong>，各层拥有独立键盘分区、增益微调与旁通开关。</li>
+							<li data-i18n-html="plugins.bullets.1"><strong>内置 78 套控制器 CC 模板</strong>（Yamaha CK/YC/Montage、Roland、Korg、Arturia、Nektar、Nord、M-VAVE SMK-25 与 SMC-Mixer 等）。</li>
+							<li data-i18n-html="plugins.bullets.2"><strong>Windows 与 macOS 跨平台重映射</strong>，更换电脑时自动匹配 VST3 插件名称。</li>
 						</ul>
 					</div>
 					<div class="plugin-rack" aria-label="Confirmed stage-tested third-party plugins">
@@ -1542,7 +1542,7 @@
 			<div class="container">
 				<div class="download-box">
 					<div class="eyebrow" data-i18n="download.eyebrow">下载</div>
-					<h2 class="h2" data-i18n-html="download.h2Html">插上键盘，<span style="color:var(--accent);">今晚就上台。</span></span></h2>
+					<h2 class="h2" data-i18n-html="download.h2Html">插上键盘，<span style="color:var(--accent);">今晚就上台。</span></h2>
 					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">GPL v3 协议下永久免费。无账号、无订阅。</p>
 
 					<div class="download-actions">
@@ -1585,8 +1585,7 @@
 						</tbody>
 					</table>
 
-					<p class="download-note" data-i18n-html="download.installNote"><strong>安装说明：</strong> <strong>macOS Universal</strong> 已通过 Apple 开发者签名与公证（解压即用无 Gatekeeper 警告；请允许麦克风权限以读取 CoreAudio 音频输入）。<strong>Windows</strong> 平台 Microsoft Store 版本已签名无 SmartScreen 警告，GitHub Releases 则第一时间提供最新构建（点击<em>更多信息 &rarr; 仍要运行</em>）。</strong> <strong>macOS Universal</strong> builds are Apple Developer ID signed and notarized (unzip and double-click to open, zero Gatekeeper warnings; just allow Microphone permission when prompted so CoreAudio can read audio interface inputs). On <strong>Windows</strong>, Microsoft Store builds are signed with zero SmartScreen warning (Store certification trails GitHub by a few days), while GitHub Releases always carry the newest unsigned builds first (<em>More info &rarr; Run anyway</em>).
-					</p>
+					<p class="download-note" data-i18n-html="download.installNote"><strong>安装说明：</strong> <strong>macOS Universal</strong> 已通过 Apple 开发者签名与公证（解压即用无 Gatekeeper 警告；请允许麦克风权限以读取 CoreAudio 音频输入）。<strong>Windows</strong> 平台 Microsoft Store 版本已签名无 SmartScreen 警告，GitHub Releases 则第一时间提供最新构建（点击<em>更多信息 &rarr; 仍要运行</em>）。</p>
 				</div>
 
 				<div class="community-card">

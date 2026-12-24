@@ -152,7 +152,7 @@
       "eyebrow3": "MIDI-Effekte",
       "h2_3": "Skalen-Harmonie, Akkord-Trigger und Ripchord .rpc-Import.",
       "bullets1": [
-        "<strong>Fanfare Sounds Browser:</strong> Höre kuratierte Pianos, EPs, B3-Orgeln, Brass, Pads, Leads und eigene Presets aller 5 internen Engines an einem Ort vor – mit Leerslot-Schutz für deine VST-Strips.",
+        "<strong>Fanfare Sounds Browser:</strong> Höre kuratierte Pianos, EPs, B3-Orgeln, Brass, Pads, Leads und eigene Presets aller 5 internen Engines an einem Ort vor – mit Leer-Slot-Schutz für deine VST-Strips.",
         "<strong>Knackfreies Quadra-Crossfading:</strong> Neue SF2/SFZ-Bänke laden im Hintergrund, während gehaltene Akkorde weiterklingen, und blenden in 160 ms sauber über.",
         "<strong>Poloshirt FM PLAY &amp; EDIT:</strong> Schnelles Bühnen-Browsing mit 8 Live-Makros, visuellen Operator-Strips, ziehbaren Hüllkurven und klickbarem Algorithmus-Diagramm.",
         "<strong>Gig Notepad &amp; Tablet PDF Mirror:</strong> Song-bezogene PDF-Charts mit Dark-Stage-Nachtmodus, MIDI-Pedal-Umblättern, A-B-Übungsloop, 75%/85%/100% Key-Lock und automatischer Wi-Fi-Spiegelung aufs Tablet."
@@ -172,7 +172,7 @@
       "h2Dyn": "Ein komplettes Mastering- & FX-Rack ohne Latenz in jedem einzelnen Kanal.",
       "bulletsDyn": [
         "<strong>10-Band-EQ mit Live-<code>RTA POST</code>-FFT:</strong> Chirurgische <code>Independent</code>-Kerben oder musikalisches <code>Curve Link</code>-Shaping mit Echtzeit-Spektrum direkt hinter den EQ-Reglern.",
-        "<strong>Studio-Dynamik &amp; Gate:</strong> Lock-freies Noise Gate und Kompressor mit 5 Presets und Live-Gain-Reduction-Anzeige für klaren Mix auf der Bühne.",
+        "<strong>Studio-Dynamik &amp; Gate:</strong> Lock-freies Noise Gate und Kompressor mit 5 Presets und Live-Gain-Reduction-Anzeige für einen klaren Mix auf der Bühne.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Stereo-, Ping-Pong-, Mono- und Tape-Warm-Delay mit Tap Tempo, LushReverb-Tank, Stereo-Chorus und Musette-Detuner.",
         "<strong>6 interne IR-Räume + eigene WAV-Cabs &amp; 4 Aux-Sends:</strong> Synthetisierte Räume, Plates und 2x12-Röhrenbox ab Werk, plus <code>.wav</code>-IR-Loader und IEM-Trim pro Kanal."
       ],
@@ -276,7 +276,7 @@
       "installNote": "<strong>Installationshinweis:</strong> <strong>macOS Universal</strong> ist per Apple Developer ID signiert und notarisiert (entpacken und öffnen ohne Gatekeeper-Warnung; Mikrofon-Berechtigung für CoreAudio-Eingänge erlauben). Unter <strong>Windows</strong> sind Microsoft-Store-Builds ohne SmartScreen-Warnung signiert, während GitHub Releases die neuesten Builds zuerst liefern (<em>Weitere Informationen &rarr; Trotzdem ausführen</em>)."
     },
     "footer": {
-      "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, keinen Cent zu wenig wert.",
+      "tagline": "Kostenloser Open-Source Live-Host für arbeitende Musiker. Immer gratis, jeden Cent wert.",
       "colProduct": "Produkt",
       "colLearn": "Lernen",
       "colCommunity": "Community",
@@ -426,7 +426,7 @@
       "descs": [
         "Quadra · Piano de cola cálido basado en Chateau Grand con sutil reverb plate de estudio.",
         "Quadra · Sección de metales y saxos de 4 partes de No Budget Orchestra para golpes firmes.",
-        "Quadra · Púas muestreadas jRhodes3d pasadas por amplificador valvular interno y delay estéreo.",
+        "Quadra · Tines muestreados jRhodes3d pasadas por amplificador valvular interno y delay estéreo.",
         "Quadra · Split de tuba NBO en la mano izquierda con acordeones musette GeneralUser GS.",
         "Quadra · Cuerdas de sinte desafinadas y crecendos de metales en reverb de sala estéreo.",
         "Doo-B Organ · Saturación valvular AO-28, mordida de tiradores y arranque Dual Leslie 122.",
@@ -440,7 +440,7 @@
     },
     "stage": {
       "eyebrow1": "Nuevo en v2.0.2 · Fanfare Sounds",
-      "h2_1": "Una puerta curada para los cinco instrumentos internos.",
+      "h2_1": "Un escaparate seleccionado para los cinco instrumentos internos.",
       "eyebrow2": "Stage Setups",
       "h2_2": "Cambia de teclado o interfaz sin tocar una sola canción.",
       "eyebrow3": "Efectos MIDI",
@@ -567,10 +567,10 @@
       "colPlatform": "Plataforma",
       "colFormats": "Formatos y Audio",
       "colPackages": "Paquetes",
-      "installNote": "<strong>Nota de instalación:</strong> Los paquetes <strong>macOS Universal</strong> están firmados y notarizados por Apple (sin avisos de Gatekeeper; permite acceso al micrófono para las entradas CoreAudio). En <strong>Windows</strong>, la Microsoft Store está firmada sin aviso SmartScreen, mientras GitHub Releases publica antes las compilaciones nuevas (<em>Más información &rarr; Ejecutar de todas formas</em>)."
+      "installNote": "<strong>Nota de instalación:</strong> Los paquetes <strong>macOS Universal</strong> están firmados y notarizados por Apple (sin avisos de Gatekeeper; permite acceso al micrófono para las entradas CoreAudio). En <strong>Windows</strong>, la versión de Microsoft Store está firmada y evita el aviso de SmartScreen, mientras GitHub Releases publica antes las compilaciones nuevas (<em>Más información &rarr; Ejecutar de todas formas</em>)."
     },
     "footer": {
-      "tagline": "Host en vivo gratuito y abierto para músicos reales.",
+      "tagline": "Host en vivo gratuito y abierto para músicos en activo.",
       "colProduct": "Producto",
       "colLearn": "Aprender",
       "colCommunity": "Comunidad",
@@ -588,7 +588,7 @@
     }
   },
   "fr": {
-    "_native": "Français",
+    "_native": "Français (QC)",
     "nav": {
       "why": "Pourquoi Fanfare",
       "instruments": "Instruments",
@@ -605,11 +605,11 @@
       "badge": "NOUVEAU · V2.0.2",
       "pillText": "22 langues, refonte Hairspray & Quadra Edit, Stage Genie & EQ RTA DYN",
       "titleHtml": "Un rig clavier de scène conçu comme une <span class=\"hl\">console.</span>",
-      "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de morceau sans coupure et cinq instruments intégrés prêts pour la scène.",
+      "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de toune sans coupure et cinq instruments intégrés prêts pour le show.",
       "ctaDownload": "Télécharger (v2.0.2)",
       "ctaListen": "Écouter les sons intégrés",
       "ctaManual": "Lire le manuel",
-      "note": "Exécutable autonome de moins de 25 Mo · Gratuit à vie · Sans compte"
+      "note": "App autonome de moins de 25 Mo · Gratuit pour toujours · Pas besoin de compte"
     },
     "specs": [
       {
@@ -639,18 +639,18 @@
     ],
     "why": {
       "eyebrow": "Pourquoi Fanfare",
-      "h2": "Pas de graphes de nœuds. Pas de spaghettis. Juste des tranches, bus et masters.",
-      "lead": "La plupart des hôtes affichent un câblage vide. Fanfare fonctionne comme une vraie console de scène pour musiciens en tournée.",
+      "h2": "Pas de graphes de nœuds. Pas de spaghettis. Juste des tranches, des bus pis des masters.",
+      "lead": "La plupart des hôtes te flanquent un câblage vide. Fanfare marche comme une vraie console de scène pour les musiciens qui roulent en show.",
       "cards": [
         {
           "tag": "01 · Architecture scène",
           "h3": "Bus FOH et IEM indépendants.",
-          "p": "Faders master, vumètres et IEM Trim par piste (-inf à +6 dB) pour vos retours sans toucher à la façade."
+          "p": "Faders master, vumètres pis IEM Trim par piste (-inf à +6 dB) pour ajuster tes in-ears sans toucher à la salle."
         },
         {
           "tag": "02 · Zéro coupure",
           "h3": "Chargement atomique en arrière-plan.",
-          "p": "Les setlists préchargent le morceau suivant et basculent en moins d'une milliseconde."
+          "p": "Tes setlists préchargent la prochaine toune pis switchent en moins d'une milliseconde — même si un plug-in plante."
         },
         {
           "tag": "03 · Prêt à jouer",
@@ -660,24 +660,24 @@
         {
           "tag": "04 · Liberté matérielle",
           "h3": "Stage Setups & 78 cartes CC.",
-          "p": "Associez vos morceaux à des rôles logiques (@Main Keys, @Upper Keys) sur 31 appareils MIDI."
+          "p": "Mappe tes tounes à des rôles logiques (@Main Keys, @Upper Keys) sur 31 appareils MIDI."
         },
         {
-          "tag": "05 · Survie sur scène",
-          "h3": "Reprise USB fiable en concert.",
-          "p": "Câble débranché ? Rebranchez et jouez. Panic coupe les notes bloquées et Rig Doctor répare les rigs."
+          "tag": "05 · Survie sur le stage",
+          "h3": "Reprise USB fiable en plein show.",
+          "p": "Câble débranché ? Replogue-le pis continue à jouer. Panic coupe les notes collées pis Rig Doctor répare ton rig."
         },
         {
           "tag": "06 · Libre & ouvert",
           "h3": "Sans abonnement, sans compte.",
-          "p": "Fichiers JSON lisibles avec sauvegardes automatiques et historique sous licence GPL v3."
+          "p": "Fichiers JSON lisibles avec backups automatiques et historique sous licence GPL v3."
         }
       ]
     },
     "instSection": {
       "eyebrow": "Instruments intégrés",
-      "h2": "Cinq instruments de scène avant même de charger un VST.",
-      "lead": "Entièrement natifs avec MIDI CC Learn et rappel instantané par morceau et snapshot.",
+      "h2": "Cinq instruments de scène avant même de charger un seul VST.",
+      "lead": "100 % natifs avec MIDI CC Learn et rappel instantané par toune et par snapshot.",
       "items": [
         {
           "btnTitle": "Quadra Workstation",
@@ -714,7 +714,7 @@
     "listen": {
       "eyebrow": "Écouter",
       "h2": "Douze démos. Zéro VST externe.",
-      "lead": "Chaque extrait a été enregistré en direct sur l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés.",
+      "lead": "Chaque extrait a été capturé en direct avec l'enregistreur FOH WAV 24 bits avec uniquement les cinq instruments intégrés.",
       "zeroVst": "ZÉRO VST EXTERNE",
       "moreLink": "Écouter les 12 démos studio →",
       "descs": [
@@ -722,7 +722,7 @@
         "Quadra · Section cuivres et saxos 4 parties No Budget Orchestra taillée pour les riffs secs.",
         "Quadra · Lames jRhodes3d échantillonnées dans l'ampli à lampes intégré et délai stéréo.",
         "Quadra · Split tuba NBO main gauche associé aux accordéons musette GeneralUser GS.",
-        "Quadra · Cordes synthétiques désaccordées et nappes de cuivres dans une grande salle stéréo.",
+        "Quadra · Cordes synthétiques désaccordées et montées de cuivres dans une grande salle stéréo.",
         "Doo-B Organ · Grain à lampes AO-28, mordant des tirettes et montée en vitesse Dual Leslie 122.",
         "HotelBar EP · Chaleur cristalline au toucher doux, évoluant vers un rugissement à lampes.",
         "HotelBar EP · Mordant d'anche riche en harmoniques impaires avec rotation rapide Leslie 122.",
@@ -775,11 +775,11 @@
     "plugins": {
       "eyebrow": "Vos plugins",
       "h2": "Utilisez vos plugins existants en toute sécurité.",
-      "lead": "Le scan hors processus avec mise en quarantaine protège votre concert.",
+      "lead": "Le scan hors processus avec mise en quarantaine protège ton show.",
       "bullets": [
-        "<strong>4 couches empilées par tranche</strong> avec tessitures, trim et bypass indépendants.",
-        "<strong>78 modèles CC intégrés</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, etc.).",
-        "<strong>Remappage Windows vers macOS</strong> associant automatiquement vos plug-ins VST3 entre machines."
+        "<strong>4 couches empilées par tranche</strong> avec plages de notes, trim et bypass indépendants.",
+        "<strong>78 cartes CC intégrées</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer, etc.).",
+        "<strong>Remappage Windows vers macOS</strong> qui reconnaît automatiquement tes VST3 d'un ordi à l'autre."
       ]
     },
     "gallery": {
@@ -838,7 +838,7 @@
         },
         {
           "tab": "Gestionnaire Plugins",
-          "caption": "Dossiers VST3/VST2/CLAP/LV2/AU avec recherche et quarantaine."
+          "caption": "Dossiers VST3/VST2/CLAP/LV2/AU avec recherche pis quarantaine."
         },
         {
           "tab": "HUD Tablette",
@@ -848,23 +848,23 @@
     },
     "download": {
       "eyebrow": "Télécharger",
-      "h2Html": "Branchez votre clavier et <span style=\"color:var(--accent);\">jouez ce soir.</span>",
-      "lead": "Gratuit à vie sous GPL v3. Sans compte, sans abonnement ni dongle.",
+      "h2Html": "Plogue ton clavier pis <span style=\"color:var(--accent);\">joue ce soir.</span>",
+      "lead": "Gratuit pour toujours sous GPL v3. Pas de compte, pas d'abonnement, pas de dongle.",
       "btnGithub": "Télécharger v2.0.2 (GitHub)",
       "btnMsi": "Installateur Windows (.msi)",
       "btnStore": "Microsoft Store (Signé)",
       "btnManual": "Manuel de survie",
       "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.0.2",
       "communityEyebrow": "Communauté & retours",
-      "communityH3": "Conçu avec des musiciens de scène.",
-      "communityP": "Une idée ou un souci ? Utilisez Aide → Envoyer un retour dans Fanfare ou GitHub Discussions.",
+      "communityH3": "Bâti avec des musiciens de scène.",
+      "communityP": "Une idée ou un pépin ? Passe par Aide → Envoyer un retour dans Fanfare ou sur GitHub Discussions.",
       "colPlatform": "Plateforme",
       "colFormats": "Formats & Audio",
       "colPackages": "Paquets",
-      "installNote": "<strong>Note d'installation :</strong> Les versions <strong>macOS Universal</strong> sont signées et notarisées par Apple (aucune alerte Gatekeeper ; autorisez le micro pour les entrées CoreAudio). Sous <strong>Windows</strong>, le Microsoft Store est signé sans alerte SmartScreen, tandis que GitHub Releases publie les nouveautés en premier (<em>Informations complémentaires &rarr; Exécuter quand même</em>)."
+      "installNote": "<strong>Note d'installation :</strong> Les versions <strong>macOS Universal</strong> sont signées et notarisées par Apple (aucune alerte Gatekeeper ; autorise le micro pour les entrées CoreAudio). Sous <strong>Windows</strong>, la version Microsoft Store est signée sans alerte SmartScreen, pis GitHub Releases sort les nouveautés en premier (<em>Informations complémentaires &rarr; Exécuter quand même</em>)."
     },
     "footer": {
-      "tagline": "Hôte de scène gratuit et open source pour musiciens.",
+      "tagline": "Hôte de scène gratuit et open source pour les musiciens qui giggent.",
       "colProduct": "Produit",
       "colLearn": "Apprendre",
       "colCommunity": "Communauté",
@@ -878,7 +878,7 @@
       "plugins": "TESTÉ SUR SCÈNE (TIERS, NON INCLUS)",
       "verified": "VÉRIFIÉ",
       "dyn": "CHANNEL STRIP DYN · EQ 10 BANDES RTA POST · 4 DÉPARTS AUX",
-      "i18n": "23 LANGUES · CLIQUEZ POUR TESTER LE SITE"
+      "i18n": "23 LANGUES · CLIQUE POUR TESTER LE SITE"
     }
   },
   "it": {
@@ -1308,7 +1308,7 @@
       "descs": [
         "Quadra · Piano de cauda encorpado baseado no Chateau Grand com reverb plate suave.",
         "Quadra · Naipe de metais e saxes de 4 partes da No Budget Orchestra para ataques firmes.",
-        "Quadra · Palhetas jRhodes3d passando pelo amp valvulado interno e delay estéreo.",
+        "Quadra · Tines jRhodes3d passando pelo amp valvulado interno e delay estéreo.",
         "Quadra · Split de tuba NBO na mão esquerda com acordeons musette GeneralUser GS.",
         "Quadra · Cordas sintéticas desafinadas e metais crescentes em reverb hall estéreo.",
         "Doo-B Organ · Saturação valvulada AO-28, pegada de drawbars e giro do Dual Leslie 122.",
@@ -1322,7 +1322,7 @@
     },
     "stage": {
       "eyebrow1": "Novo na v2.0.2 · Fanfare Sounds",
-      "h2_1": "Uma porta curada para todos os cinco instrumentos internos.",
+      "h2_1": "Um centro selecionado para todos os cinco instrumentos internos.",
       "eyebrow2": "Stage Setups",
       "h2_2": "Troque de teclado ou interface sem mexer em nenhuma música.",
       "eyebrow3": "Efeitos MIDI",
@@ -1341,7 +1341,7 @@
       ],
       "bullets3": [
         "<strong>Mapeador visual de acordes de 4 oitavas:</strong> Grave voicings direto do teclado, preencha tríades/sétimas ou importe presets Ripchord <code>.rpc</code>.",
-        "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas travadas.",
+        "<strong>Scale Harmony e presets de palco:</strong> Terças, quintas, sextas e oitavas diatônicas automáticas em qualquer tom sem notas presas.",
         "<strong>Kit MIDI por canal:</strong> Arpejador sincronizado, oitavador, transposição (-48 a +48 st), curva de velocidade 2D e filtros Sustain/Mod/Pitch."
       ],
       "eyebrowDyn": "Integrado em cada canal · Channel Strip DYN",
@@ -1449,7 +1449,7 @@
       "colPlatform": "Plataforma",
       "colFormats": "Formatos e Áudio",
       "colPackages": "Pacotes",
-      "installNote": "<strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar assim mesmo</em>)."
+      "installNote": "<strong>Nota de instalação:</strong> As builds <strong>macOS Universal</strong> são assinadas e notarizadas pela Apple (zero avisos do Gatekeeper; permita acesso ao microfone para entradas CoreAudio). No <strong>Windows</strong>, a Microsoft Store é assinada sem aviso SmartScreen, enquanto o GitHub Releases traz antes as versões mais novas (<em>Mais informações &rarr; Executar mesmo assim</em>)."
     },
     "footer": {
       "tagline": "Host ao vivo gratuito e aberto para músicos.",
@@ -1896,7 +1896,7 @@
       "descs": [
         "Quadra · Ciepły fortepian koncertowy na bazie Chateau Grand z delikatnym pogłosem plate.",
         "Quadra · Dynamiczna 4-częściowa sekcja dęta i saksofonów No Budget Orchestra do zwartych akcentów.",
-        "Quadra · Próbkowane sztabki jRhodes3d przez wbudowany wzmacniacz lampowy i stereo delay.",
+        "Quadra · Próbkowane języczki jRhodes3d przez wbudowany wzmacniacz lampowy i stereo delay.",
         "Quadra · Podział tuby NBO w lewej ręce z akordeonami musette GeneralUser GS.",
         "Quadra · Rozstrojone panoramiczne smyczki syntezatorowe i dęciaki w pogłosie hall.",
         "Doo-B Organ · Lampowy brud AO-28, pazur drawbarów i rozpędzany Dual Leslie 122.",
@@ -1930,7 +1930,7 @@
       "bullets3": [
         "<strong>Wizualny mapper akordów (4 oktawy):</strong> Nagrywaj układy prosto z klawiatury, wypełniaj trójdźwięki/septymy lub importuj presety Ripchord <code>.rpc</code>.",
         "<strong>Scale Harmony i presety sceniczne:</strong> Automatyczne diatoniczne tercje, kwinty, seksty i oktawy w każdej tonacji bez zawieszonych nut.",
-        "<strong>Narzędzia MIDI na pasek:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
+        "<strong>Narzędzia MIDI na każdym pasku:</strong> Zsynchronizowany arpeggiator, oktawer, transpozycja (-48/+48 st), krzywa dynamiki 2D i filtry Sustain/Mod/Pitch."
       ],
       "eyebrowDyn": "W każdym pasku · Channel Strip DYN",
       "h2Dyn": "Pełny rack dynamiki i efektów z zerową latencją na każdym kanale.",
@@ -2037,7 +2037,7 @@
       "colPlatform": "Platforma",
       "colFormats": "Formaty i Audio",
       "colPackages": "Pakiety",
-      "installNote": "<strong>Uwaga instalacyjna:</strong> Wersje <strong>macOS Universal</strong> są podpisane i notoryzowane przez Apple (bez ostrzeżeń Gatekeepera; zezwól na mikrofon dla wejść CoreAudio). Na <strong>Windows</strong> wersja Microsoft Store jest podpisana bez ostrzeżeń SmartScreen, a GitHub Releases publikuje najnowsze kompilacje jako pierwszy (<em>Więcej informacji &rarr; Uruchom mimo to</em>)."
+      "installNote": "<strong>Uwaga instalacyjna:</strong> Wersje <strong>macOS Universal</strong> są podpisane i notaryzowane przez Apple (bez ostrzeżeń Gatekeepera; zezwól na mikrofon dla wejść CoreAudio). Na <strong>Windows</strong> wersja Microsoft Store jest podpisana bez ostrzeżeń SmartScreen, a GitHub Releases publikuje najnowsze kompilacje jako pierwszy (<em>Więcej informacji &rarr; Uruchom mimo to</em>)."
     },
     "footer": {
       "tagline": "Darmowy host sceniczny open-source dla muzyków.",
@@ -2051,7 +2051,7 @@
       "sounds": "FANFARE SOUNDS · PRZEGLĄDARKA 5 SILNIKÓW",
       "stageSetups": "STAGE SETUPS · ALIASY SPRZĘTU I ROUTING AUDIO",
       "midiFx": "EFEKTY MIDI · SCALE HARMONY I CHORD TRIGGER",
-      "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, BEZ LICENCJI)",
+      "plugins": "SPRAWDZONE NA SCENIE (ZEWNĘTRZNE, NIE DOŁĄCZONE)",
       "verified": "ZWERYFIKOWANO",
       "dyn": "CHANNEL STRIP DYN · 10-PASMOWY RTA POST EQ · 4 WYSYŁKI AUX",
       "i18n": "23 JĘZYKI · KLIKNIJ, ABY ZMIENIĆ STRONĘ"
@@ -2115,7 +2115,7 @@
         {
           "tag": "01 · Színpadi felépítés",
           "h3": "Külön FOH és IEM buszok.",
-          "p": "Önálló master tolók, VU-mérők és csatornánkénti IEM Trim (-inf – +6 dB)."
+          "p": "Önálló master csúszkák, VU-mérők és csatornánkénti IEM Trim (-inf – +6 dB)."
         },
         {
           "tag": "02 · Kihagyás nélkül",
@@ -2130,7 +2130,7 @@
         {
           "tag": "04 · Hardverszabadság",
           "h3": "Stage Setups és 78 CC-térkép.",
-          "p": "Logikai szerepek (@Main Keys, @Upper Keys) akár 31 MIDI eszközhöz."
+          "p": "Rendeld a dalokat logikai szerepekhez (@Main Keys, @Upper Keys) akár 31 MIDI eszközhöz."
         },
         {
           "tag": "05 · Színpadi biztonság",
@@ -2153,7 +2153,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4 részes SF2/SFZ rack · 36 preset",
           "title": "Quadra 4 részes Workstation",
-          "desc": "Rétegezz és hangolj 4 SF2/SFZ részt kattanásmentes átmenettel, szálcsiszolt fém kinézettel és 3 sávos RTA POST EQ-val."
+          "desc": "Rétegezz, ossz fel és hangolj 4 SF2/SFZ részt kattanásmentes átmenettel, szálcsiszolt fém kinézettel és 3 sávos RTA POST EQ-val."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -2184,13 +2184,13 @@
     "listen": {
       "eyebrow": "Hallgasd meg",
       "h2": "Tizenkét demó. Nulla külső VST.",
-      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag a öt beépített hangszerrel.",
+      "lead": "Élőben rögzítve a Fanfare 24 bites FOH WAV felvevőjével, kizárólag az öt beépített hangszerrel.",
       "zeroVst": "NULLA KÜLSŐ VST",
       "moreLink": "Mind a 12 stúdiódemo meghallgatása →",
       "descs": [
         "Quadra · Meleg koncertzongora a Chateau Grand alapján, finom stúdió plate zengetővel.",
         "Quadra · Ütős 4-részes No Budget Orchestra rézfúvós és szaxofon szekció feszes kiállásokhoz.",
-        "Quadra · Mintázott jRhodes3d hangok a beépített csöves erősítőn és sztereó delay-en át.",
+        "Quadra · Mintavétel alapú jRhodes3d hangok a beépített csöves erősítőn és sztereó delay-en át.",
         "Quadra · Balkezes NBO tuba split GeneralUser GS musette harmonikákkal.",
         "Quadra · Elhangolt szélesvásznú szinti vonósok és rézfúvósok sztereó hall zengetőben.",
         "Doo-B Organ · AO-28 csöves kosz, drawbar harapás és felpörgő Dual Leslie 122.",
@@ -2708,7 +2708,7 @@
         {
           "tag": "02 · Μηδενικές διακοπές",
           "h3": "Φόρτωση στο παρασκήνιο.",
-          "p": "Οι λίστες προφορτώνουν το επόμενο κομμάτι και αλλάζουν σε λιγότερο από 1 ms."
+          "p": "Οι λίστες φορτώνουν εκ των προτέρων το επόμενο κομμάτι και αλλάζουν σε λιγότερο από 1 ms."
         },
         {
           "tag": "03 · Έτοιμο για παίξιμο",
@@ -2723,7 +2723,7 @@
         {
           "tag": "05 · Ασφάλεια σκηνής",
           "h3": "Άμεση επαναφορά USB.",
-          "p": "Βγήκε το καλώδιο; Ξαναβάλτε το και συνεχίστε. Το Panic και το Rig Doctor προστατεύουν το live."
+          "p": "Βγήκε το καλώδιο; Ξαναβάλτε το και συνεχίστε. Το Panic και το Rig Doctor προστατεύουν τη σκηνή."
         },
         {
           "tag": "06 · Ελεύθερο & ανοιχτό",
@@ -2772,13 +2772,13 @@
     "listen": {
       "eyebrow": "Ακούστε",
       "h2": "Δώδεκα ντέμο. Μηδέν εξωτερικά VST.",
-      "lead": "Ηχογραφημένα ζωντανά με τον εγγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα.",
+      "lead": "Ηχογραφημένα ζωντανά με τον καταγραφέα FOH WAV 24-bit μόνο με τα πέντε ενσωματωμένα όργανα.",
       "zeroVst": "ΜΗΔΕΝ ΕΞΩΤΕΡΙΚΑ VST",
       "moreLink": "Ακούστε και τα 12 στούντιο ντέμο →",
       "descs": [
         "Quadra · Ζεστό πιάνο συναυλίας από το Chateau Grand με διακριτικό studio plate reverb.",
         "Quadra · Δυνατή τετραμερής ενότητα πνευστών & σαξοφώνων No Budget Orchestra για κοφτά χτυπήματα.",
-        "Quadra · Δειγματοληπτημένο jRhodes3d μέσα από τον ενσωματωμένο λαμπάτο ενισχυτή και stereo delay.",
+        "Quadra · jRhodes3d με δείγματα μέσα από τον ενσωματωμένο λαμπάτο ενισχυτή και stereo delay.",
         "Quadra · Τούμπα NBO στο αριστερό χέρι με ακορντεόν musette GeneralUser GS.",
         "Quadra · Αποσυντονισμένα synth strings και χάλκινα σε ευρύχωρο stereo hall reverb.",
         "Doo-B Organ · Λαμπάτη γρέζα AO-28, δάγκωμα drawbars και επιτάχυνση Dual Leslie 122.",
@@ -2800,7 +2800,7 @@
       "bullets1": [
         "<strong>Περιηγητής Fanfare Sounds:</strong> Ακούστε πιάνα, EP, όργανα B3, πνευστά, pads, leads και δικά σας presets από τις 5 μηχανές χωρίς να αντικαθιστάτε VST κανάλια.",
         "<strong>Αθόρυβο crossfade στο Quadra:</strong> Νέες τράπεζες SF2/SFZ φορτώνουν στο παρασκήνιο ενώ οι συγχορδίες ηχούν, με ομαλό πέρασμα 160 ms.",
-        "<strong>Ανασχεδιασμός PLAY &amp; EDIT του Poloshirt FM:</strong> 8 live macros, οπτικές λωρίδες τελεστών, συρόμενοι φάκελοι και διαδραστικό διάγραμμα αλγορίθμου.",
+        "<strong>Ανασχεδιασμός PLAY &amp; EDIT του Poloshirt FM:</strong> 8 live macros, οπτικές λωρίδες τελεστών, συρόμενες περιβάλλουσες και διαδραστικό διάγραμμα αλγορίθμου.",
         "<strong>Gig Notepad &amp; καθρεφτισμός PDF σε tablet:</strong> Παρτιτούρες PDF με νυχτερινή λειτουργία, αλλαγή σελίδας με πετάλι MIDI, βρόχο A-B και αργή αναπαραγωγή 75%/85%/100%."
       ],
       "bullets2": [
@@ -2833,11 +2833,11 @@
     "plugins": {
       "eyebrow": "Τα plugins σας",
       "h2": "Φιλοξενήστε τα plugins σας με ασφάλεια.",
-      "lead": "Απομονωμένη σάρωση με καραντίνα προστατεύει την εμφάνισή σας.",
+      "lead": "Απομονωμένη σάρωση με καραντίνα προστατεύει τη συναυλία σας.",
       "bullets": [
         "<strong>4 στοιβαγμένα layers ανά κανάλι</strong> με ανεξάρτητα splits, trim και bypass.",
         "<strong>78 ενσωματωμένα πρότυπα CC</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 &amp; SMC-Mixer κ.ά.).",
-        "<strong>Αντιστοίχιση Windows σε macOS</strong> που ταιριάζει αυτόματα τα VST3 plugins μεταξύ υπολογιστών."
+        "<strong>Αντιστοίχιση Windows σε macOS</strong> για αυτόματη αναγνώριση τα VST3 plugins μεταξύ υπολογιστών."
       ]
     },
     "gallery": {
@@ -2970,7 +2970,7 @@
       },
       {
         "k": "Встроенные синты",
-        "v": "5 инструментов + 2 пака"
+        "v": "5 инструментов + 2 набора звуков"
       },
       {
         "k": "Форматы плагинов",
@@ -3035,11 +3035,11 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "Рэк SF2/SFZ на 4 части · 36 пресетов",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Наслаивайте и делите 4 части SF2/SFZ с плавным кроссфейдом, металлическим дизайном и 3-полосным RTA POST EQ."
+          "desc": "Наслаивайте, делите и настраивайте 4 части SF2/SFZ с плавным кроссфейдом, дизайном из шлифованного металла и 3-полосным RTA POST EQ."
         },
         {
           "btnTitle": "Doo-B Organ",
-          "btnSub": "91-тоновое колесо и Dual Leslie",
+          "btnSub": "91 тонколесо и Dual Leslie",
           "title": "Орган Doo-B + Dual Leslie 122",
           "desc": "Генератор с кликом, перкуссией, ламповым преампом AO-28 и Dual Leslie 122/147/760."
         },
@@ -3105,7 +3105,7 @@
       ],
       "bullets3": [
         "<strong>Визуальный маппер аккордов (4 октавы):</strong> Записывайте аккорды прямо с клавиатуры, заполняйте трезвучия/септаккорды или импортируйте <code>.rpc</code> из Ripchord.",
-        "<strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности без зависших нот.",
+        "<strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности без залипаний нот.",
         "<strong>MIDI-набор на каждый канал:</strong> Арпеджиатор, октавер, транспонирование (-48…+48 пт), 2D-кривая velocity и фильтры Sustain/Mod/Pitch."
       ],
       "eyebrowDyn": "В каждом канале · Channel Strip DYN",
@@ -3264,7 +3264,7 @@
       },
       {
         "k": "Вбудовані синти",
-        "v": "5 інструментів + 2 паки"
+        "v": "5 інструментів + 2 набори звуків"
       },
       {
         "k": "Формати плагінів",
@@ -3285,7 +3285,7 @@
     ],
     "why": {
       "eyebrow": "Чому Fanfare",
-      "h2": "Без графів вузлів. Без клубка кабелів. Лише канали, шини й майстри.",
+      "h2": "Без графів вузлів. Без клубка кабелів. Лише канали, шини й майстер-шини.",
       "lead": "Fanfare працює як справжній концертний пульт зі швидким доступом до FOH, IEM і звуків.",
       "cards": [
         {
@@ -3329,11 +3329,11 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "Рек SF2/SFZ на 4 частини · 36 пресетів",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Поєднуйте й діліть 4 частини SF2/SFZ з плавним кросфейдом, металевим виглядом і 3-смуговим RTA POST EQ."
+          "desc": "Поєднуйте, діліть і налаштовуйте 4 частини SF2/SFZ з плавним кросфейдом, дизайном зі шліфованого металу і 3-смуговим RTA POST EQ."
         },
         {
           "btnTitle": "Doo-B Organ",
-          "btnSub": "91-тонове колесо і Dual Leslie",
+          "btnSub": "91 тонколесо і Dual Leslie",
           "title": "Орган Doo-B + Dual Leslie 122",
           "desc": "Генератор з кліком, перкусією, ламповим преампом AO-28 і Dual Leslie 122/147/760."
         },
@@ -3394,7 +3394,7 @@
       "bullets2": [
         "<strong>До 31 MIDI-пристрою одночасно:</strong> Прив’язуйте канали до логічних ролей <code>@Main Keys</code>, <code>@Upper Keys</code> чи <code>@Control Surface</code> замість USB-портів.",
         "<strong>Learn в один дотик і живий монітор:</strong> Натисніть клавішу на орендованому інструменті на саундчеку — усі спліти, шари й пісні підлаштуються миттєво.",
-        "<strong>Налаштування на пристрій:</strong> Глобальне транспонування без зависань, перепризначення MIDI-каналу, криві velocity та інверсія педалі сустейна.",
+        "<strong>Налаштування на пристрій:</strong> Глобальне транспонування без завислих нот, перепризначення MIDI-каналу, криві velocity та інверсія педалі сустейна.",
         "<strong>Знімок аудіоінтерфейсу:</strong> Зберігайте драйвер ASIO/CoreAudio та пари виходів FOH/IEM для перемикання між студією й реком."
       ],
       "bullets3": [
@@ -3558,7 +3558,7 @@
       },
       {
         "k": "内蔵音源",
-        "v": "5機種 + 2サウンドパック"
+        "v": "5音源 + 2サウンドパック"
       },
       {
         "k": "対応形式",
@@ -3590,7 +3590,7 @@
         {
           "tag": "02 · 音切れゼロ",
           "h3": "バックグラウンド事前読込。",
-          "p": "セットリストが次の曲を先読みし、1ms未満で切り替えます。"
+          "p": "セットリストが次の曲を先読みし、1ms未満で切り替えます。プラグイン読み込みに失敗しても、現在の曲は鳴り続けます。"
         },
         {
           "tag": "03 · すぐ弾ける",
@@ -3676,19 +3676,19 @@
       "eyebrow1": "v2.0.2 新機能 · Fanfare Sounds",
       "h2_1": "5つの内蔵音源を1つのブラウザで横断管理。",
       "eyebrow2": "Stage Setups",
-      "h2_2": "曲を書き換えずに鍵盤やIFを差し替え。",
+      "h2_2": "曲を書き換えずに鍵盤やI/Fを差し替え。",
       "eyebrow3": "MIDIエフェクト",
       "h2_3": "スケールハーモニー、コードトリガー、Ripchord .rpc読込。",
       "bullets1": [
         "<strong>Fanfare Sounds ブラウザ:</strong> 5 つの内蔵音源からピアノ、EP、B3、ブラス、パッド、リード、自作プリセットを一括試聴。空スロット保護で VST ストリップを上書きしません。",
         "<strong>クリック音なしの Quadra クロスフェード:</strong> 和音を伸ばしたまま裏で SF2/SFZ バンクを先読みし、160 ms で滑らかに切り替えます。",
-        "<strong>Poloshirt FM PLAY &amp; EDIT 刷新:</strong> 8 つのライブマクロ、視覚的なオペレーターストリップ、ドラッグ可能なエンベロープ、クリックできるアルゴリズム図を搭載。",
-        "<strong>Gig Notepad &amp; タブレット PDF ミラー:</strong> 曲ごとの PDF 譜面、暗転ナイトモード、MIDI ペダル譜めくり、A-B ループ、75%/85%/100% 再生、Wi-Fi 自動ミラーリング。"
+        "<strong>Poloshirt FM PLAY &amp; EDIT 刷新:</strong> 8 つのライブマクロ、ドラッグ操作できるオペレーター・レベルバーとエンベロープ、クリック可能なアルゴリズム図を搭載。",
+        "<strong>Gig Notepad &amp; タブレット PDF ミラー:</strong> 曲ごとの PDF 譜面、暗転ナイトモード、MIDI ペダル譜めくり、A-B ループ、キー維持の 75%/85%/100% スロー再生、Wi-Fi 自動ミラーリング。"
       ],
       "bullets2": [
         "<strong>最大 31 台の MIDI 機器を同時接続:</strong> 生の USB ポートではなく <code>@Main Keys</code> や <code>@Upper Keys</code> などの論理ロールに割り当てます。",
         "<strong>ワンタップ Learn &amp; ライブモニター:</strong> サウンドチェックでレンタル鍵盤を 1 鍵叩くだけで、すべてのスプリットと曲が即座に追従。",
-        "<strong>機器ごとの入力調整:</strong> 音残りしないトランスポーズ、MIDI チャンネル変換、ベロシティカーブ、逆極性サステインペダルを一括補正。",
+        "<strong>機器ごとの入力調整:</strong> ノートスタックしないトランスポーズ、MIDI チャンネル変換、ベロシティカーブ、逆極性サステインペダルを一括補正。",
         "<strong>オーディオ I/F スナップショット:</strong> ASIO/CoreAudio と FOH/IEM 出力ペアを保存し、スタジオと現場ラックをワンクリック切替。"
       ],
       "bullets3": [
@@ -3957,8 +3957,8 @@
         "Quadra · 내장 진공관 앰프와 스테레오 딜레이를 거친 샘플링 jRhodes3d 타인.",
         "Quadra · 왼손 NBO 튜바 스플릿과 GeneralUser GS 뮤제트 아코디언 조합.",
         "Quadra · 스테레오 홀 리버브 속 디튠 와이드스크린 신스 스트링과 브라스 스웰.",
-        "Doo-B Organ · AO-28 진공관 그릿, 드로우바 바이트, Dual Leslie 122 스핀업.",
-        "HotelBar EP · 약한 터치의 벨 같은 따뜻함에서 유기적인 진공관 바크까지.",
+        "Doo-B Organ · AO-28 진공관 그릿, 드로바의 물림, Dual Leslie 122 스핀업.",
+        "HotelBar EP · 약한 터치의 벨 같은 따뜻함에서 유기적인 진공관의 거친 울림까지.",
         "HotelBar EP · 빠른 Leslie 122 로터리와 홀수 배음 리드의 찰진 타격감.",
         "Poloshirt FM · 내장 BBD 코러스가 어우러진 클래식 6-op FM 일렉트릭 피아노.",
         "Hairspray · 스테레오 유니슨 스택의 펀치감 있는 폴리포닉 아날로그 브라스.",
@@ -3980,7 +3980,7 @@
         "<strong>Gig Notepad &amp; 태블릿 PDF 미러링:</strong> 곡별 PDF 악보, 야간 모드, MIDI 페달 페이지 넘김, A-B 구간 반복, 75%/85%/100% 속도 조절, Wi-Fi 자동 미러링."
       ],
       "bullets2": [
-        "<strong>최대 31대 MIDI 장치 동시 지원:</strong> OS USB 포트 대신 <code>@Main Keys</code>, <code>@Upper Keys</code> 같은 논리적 역할에 스트립을 연결합니다.",
+        "<strong>최대 31대 MIDI 장치 동시 지원:</strong> 원시 USB 포트 대신 <code>@Main Keys</code>, <code>@Upper Keys</code> 같은 논리적 역할에 스트립을 연결합니다.",
         "<strong>원탭 Learn &amp; 라이브 모니터:</strong> 사운드체크에서 대여 건반의 키 하나만 누르면 모든 스플릿과 곡이 즉시 따라옵니다.",
         "<strong>장치별 입력 보정:</strong> 음 끊김 없는 전역 이조, MIDI 채널 리맵, 벨로시티 커브, 반전 서스테인 페달을 한곳에서 해결.",
         "<strong>오디오 인터페이스 캡처:</strong> ASIO/CoreAudio 드라이버와 FOH/IEM 출력을 저장해 스튜디오와 무대 랙을 즉시 전환."
@@ -4244,10 +4244,10 @@
       "h2": "十二段演示，零外部 VST。",
       "lead": "全部通过 Fanfare 内置 24 位 FOH WAV 录音机现场录制。",
       "zeroVst": "零外部 VST 插件",
-      "moreLink": "试听全部 12 首工作室演示 →",
+      "moreLink": "试听全部 12 首录音室演示 →",
       "descs": [
         "Quadra · 基于 Chateau Grand 调校的温暖音乐会三角钢琴，搭配柔和的板式混响。",
-        "Quadra · 力度十足的 4 声部 No Budget Orchestra 铜管与萨克斯群，专为利落切分打造。",
+        "Quadra · 力度十足的 4 声部 No Budget Orchestra 铜管与萨克斯群，专为利落短促齐奏打造。",
         "Quadra · 采样 jRhodes3d 音叉经过内置温暖电子管箱头与立体声延迟处理。",
         "Quadra · 左手 NBO 大号分区搭配 GeneralUser GS 法式手风琴。",
         "Quadra · 立体声大厅混响中的宽银幕失谐合成弦乐与铜管渐强。",
@@ -4499,7 +4499,7 @@
     "instSection": {
       "eyebrow": "इनबिल्ट इंस्ट्रूमेंट्स",
       "h2": "कोई भी VST लोड करने से पहले तैयार पाँच स्टेज इंस्ट्रूमेंट्स।",
-      "lead": "सभी MIDI CC Learn और तेज़ रिकॉल के साथ नेटिव चलते हैं।",
+      "lead": "सभी पाँचों इंस्ट्रूमेंट MIDI CC Learn और तेज़ रिकॉल के साथ नेटिव चलते हैं।",
       "items": [
         {
           "btnTitle": "Quadra Workstation",
@@ -4575,7 +4575,7 @@
       ],
       "bullets3": [
         "<strong>4-ऑक्टेव विज़ुअल कॉर्ड मैपर:</strong> कीबोर्ड से सीधे कॉर्ड रिकॉर्ड करें, ट्रायड/सेवंथ भरें या Ripchord <code>.rpc</code> प्रीसेट इम्पोर्ट करें।",
-        "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप 3rd, 5th, 6th और ऑक्टेव हार्मनी बिना नोट अटके।",
+        "<strong>Scale Harmony और स्टेज प्रीसेट:</strong> किसी भी स्केल में अपने आप तीसरी, पाँचवीं, छठी और ऑक्टेव हार्मनी बिना नोट अटके।",
         "<strong>हर स्ट्रिप के लिए MIDI टूलकिट:</strong> टेम्पो-लॉक्ड आर्पेजिएटर, ऑक्टेवर, ट्रांसपोज़ (-48 से +48), 2D वेलोसिटी कर्व और Sustain/Mod/Pitch फ़िल्टर।"
       ],
       "eyebrowDyn": "हर स्ट्रिप में इनबिल्ट · Channel Strip DYN",
@@ -4601,7 +4601,7 @@
       "bullets": [
         "<strong>हर स्ट्रिप में 4 लेयर</strong> अलग की-रेंज स्प्लिट, ट्रिम और बायपास के साथ।",
         "<strong>78 इनबिल्ट कंट्रोलर CC टेम्पलेट</strong> (Yamaha CK/YC/Montage, Roland, Korg, Arturia, Nektar, Nord, M-VAVE SMK-25 व SMC-Mixer आदि)।",
-        "<strong>Windows-से-macOS रीमैपिंग</strong> कंप्यूटर बदलने पर VST3 प्लगइन नाम अपने आप मिला देता है।"
+        "<strong>Windows-से-macOS रीमैपिंग</strong> कंप्यूटर बदलने पर VST3 प्लगइन नाम अपने आप मिला देती है।"
       ]
     },
     "gallery": {
@@ -4674,7 +4674,7 @@
       "lead": "GPL v3 के तहत हमेशा मुफ़्त। कोई खाता या सब्सक्रिप्शन नहीं।",
       "btnGithub": "v2.0.2 डाउनलोड (GitHub)",
       "btnMsi": "Windows इंस्टॉलर (.msi)",
-      "btnStore": "Microsoft Store (साइंड)",
+      "btnStore": "Microsoft Store (साइन किया हुआ)",
       "btnManual": "स्टेज मैनुअल",
       "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.0.2",
       "communityEyebrow": "कम्युनिटी और सुझाव",
@@ -5035,7 +5035,7 @@
         "v": "VST3, VST2, CLAP, LV2, AU"
       },
       {
-        "k": "การส่งเสียง",
+        "k": "การกำหนดเส้นทางเสียง",
         "v": "FOH + IEM + 4 Aux"
       },
       {
@@ -5060,7 +5060,7 @@
         {
           "tag": "02 · ไม่มีสะดุด",
           "h3": "โหลดล่วงหน้าเบื้องหลัง",
-          "p": "เซ็ตลิสต์โหลดเพลงถัดไปไว้ก่อนและสลับได้ในเสี้ยววินาที"
+          "p": "เซ็ตลิสต์โหลดเพลงถัดไปไว้ก่อนและสลับได้ในเวลาไม่ถึง 1 ms"
         },
         {
           "tag": "03 · พร้อมเล่นทันที",
@@ -5125,7 +5125,7 @@
       "eyebrow": "ลองฟัง",
       "h2": "12 เดโม ไม่ใช้ VST ภายนอกเลย",
       "lead": "บันทึกสดด้วยเครื่องอัด FOH WAV 24 บิตในตัว",
-      "zeroVst": "ไม่มี VST ภายนอกเลย",
+      "zeroVst": "ไม่ใช้ VST ภายนอกเลย",
       "moreLink": "ฟังเดโมสตูดิโอทั้งหมด 12 เพลง →",
       "descs": [
         "Quadra · แกรนด์เปียโนอบอุ่นจาก Chateau Grand พร้อมรีเวิร์บเพลตสตูดิโอนุ่มๆ",
@@ -5150,7 +5150,7 @@
       "eyebrow3": "เอฟเฟกต์ MIDI",
       "h2_3": "ฮาร์โมนีสเกล ทริกคอร์ด และนำเข้า Ripchord .rpc",
       "bullets1": [
-        "<strong>เบราว์เซอร์ Fanfare Sounds:</strong> ทดลองฟังเปียโน EP ออร์แกน B3 เครื่องเป่า แพด ลีด และพรีเซ็ตของคุณจากทั้ง 5 เอนจินในที่เดียว โดยไม่ทับแชนเนล VST ที่มีอยู่",
+        "<strong>เบราว์เซอร์ Fanfare Sounds:</strong> ทดลองฟังเปียโน, EP, ออร์แกน B3, เครื่องเป่า, แพด, ลีด และพรีเซ็ตของคุณจากทั้ง 5 เอนจินในที่เดียว โดยไม่ทับแชนเนล VST ที่มีอยู่",
         "<strong>Quadra ครอสเฟดไร้เสียงคลิก:</strong> โหลดแบงก์ SF2/SFZ ใหม่ในพื้นหลังขณะคอร์ดยังดังอยู่ แล้วเฟดเปลี่ยนนุ่มนวลใน 160 ms",
         "<strong>ดีไซน์ใหม่ Poloshirt FM PLAY &amp; EDIT:</strong> มาพร้อม 8 มาโครเล่นสด แถบโอเปอเรเตอร์แบบเห็นภาพ กราฟ envelope ลากปรับได้ และแผนภาพอัลกอริทึมคลิกได้",
         "<strong>Gig Notepad &amp; สะท้อน PDF ไปแท็บเล็ต:</strong> โน้ต PDF รายเพลงพร้อมโหมดกลางคืน เปลี่ยนหน้าด้วยแป้นเหยียบ MIDI วนซ้ำ A-B ชะลอ 75%/85%/100% และสะท้อนผ่าน Wi-Fi อัตโนมัติ"
@@ -5354,7 +5354,7 @@
         {
           "tag": "02 · Không ngắt tiếng",
           "h3": "Tải trước ngầm.",
-          "p": "Setlist chuẩn bị sẵn bài tiếp theo và chuyển trong dưới 1 ms."
+          "p": "Setlist chuẩn bị sẵn bài tiếp theo và chuyển trong chưa đầy 1 ms."
         },
         {
           "tag": "03 · Chơi ngay",
@@ -5387,7 +5387,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4-part SF2/SFZ · 36 preset",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Crossfade mượt, vỏ kim loại xước và EQ RTA POST 3 băng kéo thả."
+          "desc": "Crossfade mượt, vỏ kim loại phay xước và EQ RTA POST 3 băng kéo thả."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -5451,7 +5451,7 @@
       ],
       "bullets2": [
         "<strong>Tối đa 31 thiết bị MIDI cùng lúc:</strong> Gán strip vào vai trò logic như <code>@Main Keys</code>, <code>@Upper Keys</code> hay <code>@Control Surface</code> thay vì cổng USB cố định.",
-        "<strong>Learn một chạm &amp; màn hình trực tiếp:</strong> Bấm một phím trên đàn thuê lúc soundcheck và mọi điểm chia phím, lớp tiếng và bài hát tự theo ngay.",
+        "<strong>Learn một chạm &amp; theo dõi trực tiếp:</strong> Bấm một phím trên đàn thuê lúc soundcheck và mọi điểm chia phím, lớp tiếng và bài hát tự theo ngay.",
         "<strong>Hiệu chỉnh theo thiết bị:</strong> Xử lý dịch giọng toàn cục không treo nốt, đổi kênh MIDI, đường cong velocity hay đảo cực bàn đạp sustain tại một chỗ.",
         "<strong>Lưu cấu hình giao diện âm thanh:</strong> Ghi nhớ driver ASIO/CoreAudio và cặp ngõ ra FOH/IEM để chuyển nhanh giữa phòng thu và dàn sân khấu."
       ],
@@ -5464,7 +5464,7 @@
       "h2Dyn": "Trọn bộ rack mastering và hiệu ứng không độ trễ trên mọi kênh.",
       "bulletsDyn": [
         "<strong>EQ 10 băng kèm phổ <code>RTA POST</code> trực tiếp:</strong> Cắt chi tiết <code>Independent</code> hoặc uốn cong mượt <code>Curve Link</code> với phổ FFT ngay sau đường EQ.",
-        "<strong>Dynamics phòng thu &amp; Gate:</strong> Noise Gate không khóa và Compressor 5 preset kèm đồng hồ giảm lợi trực tiếp.",
+        "<strong>Dynamics phòng thu &amp; Gate:</strong> Noise Gate không khóa và Compressor 5 preset kèm đồng hồ đo giảm gain trực tiếp.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 chế độ có Tap Tempo, LushReverb, Chorus stereo và Musette Detuner.",
         "<strong>6 không gian IR tích hợp + tủ loa WAV &amp; 4 Aux Send:</strong> Phòng, plate và tủ đèn 2x12 sẵn sàng dùng ngay, kèm nạp <code>.wav</code> và IEM Trim từng kênh."
       ],
@@ -5648,7 +5648,7 @@
         {
           "tag": "02 · Tanpa Jeda",
           "h3": "Muat awal di latar belakang.",
-          "p": "Setlist menyiapkan lagu berikutnya dan berpindah kurang dari 1 ms."
+          "p": "Setlist menyiapkan lagu berikutnya dan berpindah dalam kurang dari 1 ms."
         },
         {
           "tag": "03 · Siap Pakai",
@@ -5681,7 +5681,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4-part SF2/SFZ · 36 preset",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Crossfade halus, desain logam sikat, dan 3-band RTA POST EQ."
+          "desc": "Layer, split, dan atur 4 bagian SF2/SFZ dengan crossfade halus, tampilan logam brushed, dan 3-band RTA POST EQ."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -5741,7 +5741,7 @@
         "<strong>Browser Fanfare Sounds:</strong> Coba piano, EP, organ B3, brass, pad, lead, dan preset Anda dari 5 mesin bawaan dalam satu tempat tanpa menimpa strip VST.",
         "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baru dimuat di latar belakang saat akor tetap berbunyi lalu berpindah mulus dalam 160 ms.",
         "<strong>Desain ulang Poloshirt FM PLAY &amp; EDIT:</strong> Jelajah cepat dengan 8 makro live, strip operator visual, envelope yang bisa diseret, dan diagram algoritma yang bisa diklik.",
-        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Partitur PDF per lagu dengan mode malam, balik halaman via pedal MIDI, loop A-B, perlambatan 75%/85%/100%, dan sinkron Wi-Fi."
+        "<strong>Gig Notepad &amp; mirroring PDF tablet:</strong> Partitur PDF per lagu dengan mode malam, balik halaman via pedal MIDI, loop A-B, perlambatan 75%/85%/100%, dan sinkron Wi-Fi."
       ],
       "bullets2": [
         "<strong>Hingga 31 perangkat MIDI sekaligus:</strong> Ikat strip ke peran logis seperti <code>@Main Keys</code>, <code>@Upper Keys</code>, atau <code>@Control Surface</code> alih-alih port USB mentah.",
@@ -5758,7 +5758,7 @@
       "h2Dyn": "Rak mastering & efek tanpa latensi lengkap di setiap kanal.",
       "bulletsDyn": [
         "<strong>EQ 10-Band dengan FFT <code>RTA POST</code> langsung:</strong> Potongan presisi <code>Independent</code> atau kontur musikal <code>Curve Link</code> dengan spektrum waktu nyata.",
-        "<strong>Dinamika Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Kompresor 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Dinamika Studio &amp; Gate:</strong> Noise Gate tanpa blocking dan Kompresor 5-preset dengan meter Gain Reduction langsung.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mode dengan Tap Tempo, LushReverb, Chorus stereo, dan Musette Detuner.",
         "<strong>6 Ruang IR Bawaan + Kabinet WAV &amp; 4 Aux Send:</strong> Ruang, plate, dan kabinet tabung 2x12 siap pakai, plus impor <code>.wav</code> dan IEM Trim per strip."
       ],
@@ -5909,7 +5909,7 @@
         "v": "Percuma selamanya (GPL v3)"
       },
       {
-        "k": "Synth terbina",
+        "k": "Synth terbina dalam",
         "v": "5 instrumen + 2 pek"
       },
       {
@@ -5917,7 +5917,7 @@
         "v": "VST3, VST2, CLAP, LV2, AU"
       },
       {
-        "k": "Haluan audio",
+        "k": "Penghalaan audio",
         "v": "FOH + IEM + 4 Aux"
       },
       {
@@ -6006,7 +6006,7 @@
     "listen": {
       "eyebrow": "Dengar",
       "h2": "Dua belas demo. Sifar VST luaran.",
-      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina.",
+      "lead": "Dirakam secara langsung dengan perakam FOH WAV 24-bit terbina dalam.",
       "zeroVst": "SIFAR VST LUARAN",
       "moreLink": "Dengar semua 12 demo studio →",
       "descs": [
@@ -6034,14 +6034,14 @@
       "bullets1": [
         "<strong>Pelayar Fanfare Sounds:</strong> Dengar piano, EP, organ B3, brass, pad, lead dan preset anda merentas 5 enjin terbina tanpa menimpa jalur VST sedia ada.",
         "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baharu dimuat di latar belakang sambil kord terus berbunyi dan beralih lancar dalam 160 ms.",
-        "<strong>Reka bentuk semula Poloshirt FM PLAY &amp; EDIT:</strong> 8 makro langsung, jalur operator visual, sampul boleh seret dan rajah algoritma boleh klik.",
-        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Carta PDF setiap lagu dengan mod malam, tukar halaman pedal MIDI, gelung A-B, perlahankan 75%/85%/100% dan Wi-Fi automatik."
+        "<strong>Reka bentuk semula Poloshirt FM PLAY &amp; EDIT:</strong> 8 makro langsung, jalur operator visual, envelope boleh seret dan rajah algoritma boleh klik.",
+        "<strong>Gig Notepad &amp; mirroring PDF tablet:</strong> Carta PDF setiap lagu dengan mod malam, tukar halaman pedal MIDI, gelung A-B, perlahankan 75%/85%/100% dan Wi-Fi automatik."
       ],
       "bullets2": [
         "<strong>Sehingga 31 peranti MIDI serentak:</strong> Pautkan jalur pada peranan logik seperti <code>@Main Keys</code>, <code>@Upper Keys</code> atau <code>@Control Surface</code>.",
         "<strong>Learn satu ketik &amp; monitor langsung:</strong> Tekan satu kekunci pada papan kekunci sewaan semasa soundcheck dan semua split serta lagu mengikut serta-merta.",
         "<strong>Penyesuaian setiap peranti:</strong> Betulkan transposisi global tanpa nota tersangkut, saluran MIDI, lengkung velositi atau pedal sustain terbalik di satu tempat.",
-        "<strong>Tangkapan antara muka audio:</strong> Simpan pemacu ASIO/CoreAudio dan pasangan output FOH/IEM untuk bertukar pantas antara studio dengan rak pentas."
+        "<strong>Tangkapan antara muka audio:</strong> Simpan pemacu ASIO/CoreAudio dan pasangan output FOH/IEM untuk bertukar pantas antara studio dan rak pentas."
       ],
       "bullets3": [
         "<strong>Pemeta kord visual 4 oktaf:</strong> Rakam voicing terus dari papan kekunci, isi triad/ketujuh atau import preset Ripchord <code>.rpc</code>.",
@@ -6052,7 +6052,7 @@
       "h2Dyn": "Rak pemasteran & kesan sifar kependaman penuh pada setiap saluran.",
       "bulletsDyn": [
         "<strong>EQ 10-Jalur dengan FFT <code>RTA POST</code> langsung:</strong> Potongan tepat <code>Independent</code> atau lengkung <code>Curve Link</code> dengan spektrum masa nyata.",
-        "<strong>Dinamik Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Pemampat 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Dinamik Studio &amp; Gate:</strong> Noise Gate tanpa blocking dan Pemampat 5-preset dengan meter Gain Reduction langsung.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mod dengan Tap Tempo, LushReverb, Chorus stereo dan Musette Detuner.",
         "<strong>6 Ruang IR Terbina + Kabinet WAV &amp; 4 Aux:</strong> Bilik, plate dan kabinet tiub 2x12 sedia digunakan, serta muat <code>.wav</code> dan IEM Trim setiap jalur."
       ],
@@ -6300,7 +6300,7 @@
     "listen": {
       "eyebrow": "Pakinggan",
       "h2": "Labindalawang demo. Walang external VST.",
-      "lead": "Live na na-record sa built-in na 24-bit FOH WAV recorder.",
+      "lead": "Ni-record nang live sa built-in na 24-bit FOH WAV recorder.",
       "zeroVst": "WALANG EXTERNAL NA VST",
       "moreLink": "Pakinggan lahat ng 12 studio demo →",
       "descs": [
@@ -6348,7 +6348,7 @@
         "<strong>10-Band EQ na may Live <code>RTA POST</code> FFT:</strong> Tumpak na <code>Independent</code> cuts o musikal na <code>Curve Link</code> na may real-time spectrum sa likod ng EQ.",
         "<strong>Studio Dynamics at Gate:</strong> Lock-free Noise Gate at 5-preset Compressor na may live Gain Reduction meter.",
         "<strong>Delay, LushReverb, Chorus at Musette:</strong> 4-mode Delay na may Tap Tempo, LushReverb, stereo Chorus, at Musette Detuner.",
-        "<strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga kwarto, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip."
+        "<strong>6 Built-In IR Spaces + Custom WAV Cabs at 4 Aux:</strong> Mga espasyo, plate, at 2x12 tube cab na handa agad, plus <code>.wav</code> IR at IEM Trim bawat strip."
       ],
       "eyebrowI18n": "Para sa mga stage sa buong mundo · 22 wika",
       "h2I18n": "Alam ng Fanfare ang wika ng musika — at 22 iba pa.",
@@ -6479,13 +6479,14 @@
       "manual": "ম্যানুয়াল",
       "genie": "Stage Genie",
       "discuss": "ফোরাম",
-      "download": "ডাউনলোড"
+      "download": "ডাউনলোড",
+      "blog": "ব্লগ"
     },
     "hero": {
       "badge": "নতুন · V2.0.2",
       "pillText": "23টি ভাষা (বাংলা সহ), Hairspray ও Quadra Edit রিডিজাইন, Stage Genie ও DYN RTA EQ",
-      "titleHtml": "একটি লাইভ কিবোর্ড রিগ, যা তৈরি হয়েছে <span class=\"hl\">মিক্সারের</span> মতো।",
-      "sub": "Windows ও macOS-এর জন্য ফ্রি, ওপেন-সোর্স VST3 / VST2 / CLAP / LV2 / AU হোস্ট। আলাদা FOH ও IEM বাস, কোনো কাটাকাটি ছাড়াই গান বদল, আর পাঁচটি স্টেজ-রেডি বিল্ট-ইন ইন্সট্রুমেন্ট শুরু থেকেই।",
+      "titleHtml": "একটি লাইভ কিবোর্ড রিগ, <span class=\"hl\">মিক্সারের</span> মতো সাজানো",
+      "sub": "Windows ও macOS-এর জন্য ফ্রি, ওপেন-সোর্স VST3 / VST2 / CLAP / LV2 / AU হোস্ট। আলাদা FOH ও IEM বাস, নিরবচ্ছিন্ন গান বদল, আর পাঁচটি স্টেজ-রেডি বিল্ট-ইন ইন্সট্রুমেন্ট শুরু থেকেই।",
       "ctaDownload": "ফ্রি ডাউনলোড (v2.0.2)",
       "ctaListen": "বিল্ট-ইন সাউন্ড শুনুন",
       "ctaManual": "ম্যানুয়াল পড়ুন",
@@ -6519,7 +6520,7 @@
     ],
     "why": {
       "eyebrow": "কেন Fanfare",
-      "h2": "কোনো নোড-গ্রাফ নেই। তারের জট নেই। শুধু স্ট্রিপ, বাস আর মেইনস।",
+      "h2": "কোনো নোড-গ্রাফ নেই। তারের জট নেই। শুধু স্ট্রিপ, বাস আর মেইন আউটপুট।",
       "lead": "বেশিরভাগ লাইভ হোস্ট আপনাকে একটা ফাঁকা সার্কিট ডায়াগ্রাম ধরিয়ে দেয়। Fanfare কাজ করে আসল মিক্সিং কনসোলের মতো - যাতে স্টেজে FOH, IEM আর সাউন্ড সবসময় হাতের নাগালে থাকে।",
       "cards": [
         {
@@ -6628,18 +6629,18 @@
       "bullets2": [
         "<strong>একসাথে সর্বোচ্চ 31টি MIDI ডিভাইস:</strong> কাঁচা OS USB পোর্টের বদলে <code>@Main Keys</code>, <code>@Upper Keys</code> বা <code>@Control Surface</code>-এর মতো লজিক্যাল রোলে স্ট্রিপ বাঁধুন।",
         "<strong>ওয়ান-ট্যাপ Learn ও লাইভ মনিটর:</strong> সাউন্ডচেকে ভাড়া করা ব্যাকলাইন কিবোর্ডে একটা কী চাপলেই আপনার সব স্প্লিট, লেয়ার ও গান সাথে সাথেই মানিয়ে নেয়।",
-        "<strong>প্রতি ডিভাইস কন্ডিশনিং:</strong> গ্লোবাল transpose (নোট আটকে যাওয়া ছাড়া), MIDI চ্যানেল রিম্যাপ, ভেলোসিটি কার্ভ বা উল্টো সাস্টেন পেডাল এক জায়গাতেই ঠিক করুন।",
+        "<strong>প্রতি ডিভাইস কন্ডিশনিং:</strong> গ্লোবাল ট্রান্সপোজ (নোট আটকে যাওয়া ছাড়া), MIDI চ্যানেল রিম্যাপ, ভেলোসিটি কার্ভ বা উল্টো সাস্টেন পেডাল এক জায়গাতেই ঠিক করুন।",
         "<strong>অডিও ইন্টারফেস স্ন্যাপশট:</strong> প্রতি সেটআপে ASIO/CoreAudio ড্রাইভার ও FOH/IEM আউটপুট পেয়ার সেভ রাখুন - স্টুডিও আর লাইভ র্যাকের মাঝে দ্রুত বদলের জন্য।"
       ],
       "bullets3": [
         "<strong>4-অক্টেভ ভিজুয়াল কর্ড ম্যাপার:</strong> সরাসরি কিবোর্ড বাজিয়ে কর্ড রেকর্ড করুন, এক ক্লিকে ট্রায়াড/সেভেন্থ ভরুন বা Ripchord <code>.rpc</code> প্রিসেট ইমপোর্ট করুন।",
         "<strong>স্কেল হারমনি ও স্টেজ প্রিসেট:</strong> যেকোনো স্কেলে অটো ডায়াটোনিক থার্ড, ফিফথ, সিক্সথ ও অক্টেভ - নোট-আটকানো ছাড়াই ভয়েস ট্র্যাকিং।",
-        "<strong>প্রতি স্ট্রিপে MIDI টুলকিট:</strong> টেম্পো-লকড আর্পেজিয়েটর, অক্টেভার, transpose (-48 থেকে +48 সেমিটোন), ইন্টারঅ্যাক্টিভ 2D ভেলোসিটি কার্ভ এবং সাস্টেন/মড/পিচ ফিল্টার।"
+        "<strong>প্রতি স্ট্রিপে MIDI টুলকিট:</strong> টেম্পো-লকড আর্পেজিয়েটর, অক্টেভার, ট্রান্সপোজ (-48 থেকে +48 সেমিটোন), ইন্টারঅ্যাক্টিভ 2D ভেলোসিটি কার্ভ এবং সাস্টেন/মড/পিচ ফিল্টার।"
       ],
       "eyebrowDyn": "প্রতিটি স্ট্রিপে বিল্ট-ইন · Channel Strip DYN",
       "h2Dyn": "প্রতিটি চ্যানেলেই জিরো-ল্যাটেন্সি মাস্টারিং ও FX র্যাক।",
       "bulletsDyn": [
-        "<strong>লাইভ <code>RTA POST</code> FFT সহ 10-ব্যান্ড EQ:</strong> সূক্ষ্ম <code>Independent</code> কাট বা মিউজিক্যাল <code>Curve Link</code> শেপিং - স্লাইডারের ঠিক পেছনেই রিয়েল-টাইম স্পেকট্রাম।",
+        "<strong>লাইভ <code>RTA POST</code> FFT সহ 10-ব্যান্ড EQ:</strong> সার্জিক্যাল <code>Independent</code> নচ কাট বা মিউজিক্যাল <code>Curve Link</code> শেপিং — EQ নোডের ঠিক পেছনেই রিয়েল-টাইম স্পেকট্রাম।",
         "<strong>স্টুডিও ডাইনামিকস ও গেট:</strong> লক-ফ্রি নয়েজ গেট ও 5টি প্রিসেট সহ কমপ্রেসার, লাইভ গেইন-রিডাকশন মিটার সহ যাতে স্টেজ মিক্স পরিষ্কার থাকে।",
         "<strong>ডিলে, LushReverb, কোরাস ও মুসেট:</strong> Tap Tempo সহ স্টেরিও/পিং-পং/মনো/টেপ ডিলে, LushReverb ট্যাংক, স্টেরিও কোরাস এবং মুসেট ডিটিউনার।",
         "<strong>6টি বিল্ট-ইন IR স্পেস + কাস্টম WAV ক্যাব ও 4 Aux সেন্ড:</strong> বিল্ট-ইন রুম, প্লেট ও 2x12 টিউব ক্যাব, সাথে <code>.wav</code> IR লোডার ও প্রতি স্ট্রিপে IEM ট্রিম।"
@@ -6702,7 +6703,7 @@
         },
         {
           "tab": "MIDI ইফেক্টস",
-          "caption": "transpose, আর্পেজিয়েটর, অক্টেভার, স্কেল হারমনি, কর্ড ট্রিগার এবং 2D ভেলোসিটি কার্ভ।"
+          "caption": "ট্রান্সপোজ, আর্পেজিয়েটর, অক্টেভার, স্কেল হারমনি, কর্ড ট্রিগার এবং 2D ভেলোসিটি কার্ভ।"
         },
         {
           "tab": "CC ম্যানেজার",

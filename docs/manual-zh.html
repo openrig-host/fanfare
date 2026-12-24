@@ -1083,7 +1083,7 @@
 <p>在大多数 Windows DAW 里，只要 USB MIDI 控制器或 USB ASIO 音频接口掉线半秒，等着你的就是三选一：画面冻死；一个不重启软件就绝不重连的死 MIDI 端口；或者一记满电平白噪声的恐怖炸响。</p>
 									<p> Fanfare 会持续同时盯着你的 USB MIDI 端口和 ASIO/WASAPI 音频流：</p>
 									<ul>
-										<li><strong>USB MIDI 自动重绑：</strong>每秒，Fanfare 都会检查有没有新插上或刚断过电又通电的 USB MIDI 键盘。一旦某个键盘掉线，Fanfare 会立即自动发出 <code>急停</code> 以防卡音；你把它插回去的那一刻，Fanfare 就关掉失效的 Windows 句柄，实时重开端口。</li>
+										<li><strong>USB MIDI 自动重绑：</strong>每秒，Fanfare 都会检查有没有新插上或重新上电的 USB MIDI 键盘。一旦某个键盘掉线，Fanfare 会立即自动发出 <code>急停</code> 以防卡音；你把它插回去的那一刻，Fanfare 就关掉失效的 Windows 句柄，实时重开端口。</li>
 										<li><strong>ASIO 音频自动恢复：</strong>如果音频接口消失，或它的硬件回调停顿超过 1.5 秒，Fanfare 会进入恢复模式（顶栏显示 <code>LAT: RECONNECT...</code>），并在 USB 总线稳定后，自动重新初始化你原本那套 ASIO 驱动、采样率、缓冲区大小和通道路由。</li>
 									</ul>
 
@@ -1180,7 +1180,7 @@
 									<blockquote>
 										<span class="use-case-label">真实舞台案例</span><br />
 										<strong>从纽芬兰渔歌到法棍面包：</strong>应用的一位创作者为了在乐队演出时给几首歌加点料，弄来了一台手风琴。尽管他弹得全城最烂，大家却偏偏喜欢那个声音。这台琴有两组簧片，微微失谐，自带一股“法国咖啡馆”的味道。在观众对他手风琴琴技那份受之有愧的正反馈鼓舞下，他又买了台更好的，结果只有一组簧片。弹纽芬兰渔歌是挺酷，但就是唤不出法棍的联想。<br /><br />
-										于是<strong>Wide Musette 模式登场！</strong>它给单簧片手风琴音色加上恰到好处的颤摇，让你能凑近闻一下，再对贝斯手抛一句：<em>“Peugeot 可不是这么发音的……”</em>
+										于是<strong>Wide Musette 模式登场！</strong>它给单簧片手风琴音色加上恰到好处的颤摇，让你能从鼻子里哼一声，再对贝斯手抛一句：<em>“Peugeot 可不是这么发音的……”</em>
 									</blockquote>
 								</div>
 							</section>

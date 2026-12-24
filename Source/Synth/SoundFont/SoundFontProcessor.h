@@ -918,7 +918,8 @@ public:
                 if (p != 0 && (!layer(p).active.load(std::memory_order_relaxed) || !layer(p).isLoaded()) &&
                     !layer(p).needsFadeRender())
                     return;
-                layer(p).renderInto(layerScratch, layerScratch, midi, true, globalTuning, globalGainDb, false);
+                juce::AudioBuffer<float> layerView(layerScratch.getArrayOfWritePointers(), 2, numSamples);
+                layer(p).renderInto(layerView, layerView, midi, true, globalTuning, globalGainDb, false);
                 auto fxRefs = partFx(p);
                 SoundFontFxChain::Params pfx;
                 pfx.ampType = fxRefs.ampType.load(std::memory_order_relaxed);
