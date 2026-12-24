@@ -30,6 +30,51 @@ BASE_URL = "https://openrig-host.github.io/fanfare"
 IMG_SRC_RE = re.compile(r'src="([^"]+)"')
 
 
+CONSOLE_MAP_HOTSPOTS = """\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="0" style="left:0.5%; top:0.6%; width:49%; height:5.8%;"><span class="console-pin">1</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="1" style="left:50%; top:0.6%; width:49.4%; height:5.8%;"><span class="console-pin">2</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="2" style="left:0.5%; top:6.7%; width:98.9%; height:4.4%;"><span class="console-pin">3</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="3" style="left:0.4%; top:11.6%; width:3.0%; height:82.5%;"><span class="console-pin">4</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="4" style="left:3.6%; top:11.6%; width:17.4%; height:82.5%;"><span class="console-pin">5</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="5" style="left:21.3%; top:11.6%; width:32.2%; height:14.5%;"><span class="console-pin">6</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="6" style="left:21.3%; top:26.5%; width:32.2%; height:39.0%;"><span class="console-pin">7</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="7" style="left:21.3%; top:65.8%; width:32.2%; height:12.2%;"><span class="console-pin">8</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="8" style="left:21.3%; top:78.3%; width:32.2%; height:7.5%;"><span class="console-pin">9</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="9" style="left:21.3%; top:86.1%; width:32.2%; height:8.0%;"><span class="console-pin">10</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="10" style="left:54.0%; top:11.6%; width:20.6%; height:82.5%;"><span class="console-pin">11</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="11" style="left:75.0%; top:11.6%; width:7.2%; height:82.5%;"><span class="console-pin">12</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="12" style="left:82.5%; top:11.6%; width:11.0%; height:82.5%;"><span class="console-pin">13</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="13" style="left:93.8%; top:11.6%; width:5.7%; height:82.5%;"><span class="console-pin">14</span></button>
+\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-hotspot" data-zone="14" style="left:0.5%; top:94.5%; width:98.9%; height:5.2%;"><span class="console-pin">15</span></button>"""
+
+
+def _render_console_map_wrapper(img_tag: str) -> str:
+    return (
+        '<div class="image fit">\n'
+        '\t\t\t\t\t\t\t\t\t\t<div class="console-map-wrap" id="consoleMap">\n'
+        f'\t\t\t\t\t\t\t\t\t\t\t{img_tag}\n'
+        f'{CONSOLE_MAP_HOTSPOTS}\n'
+        '\t\t\t\t\t\t\t\t\t\t</div>\n'
+        '\t\t\t\t\t\t\t\t\t\t<div class="console-map-hintbar" id="consoleMapHint">Interactive Console Map - click any numbered zone (1-15) for a detailed pop-up &amp; chapter link</div>\n'
+        '\t\t\t\t\t\t\t\t\t\t<div class="console-inspector" id="consoleInspector" role="dialog" aria-live="polite" aria-label="Console zone details">\n'
+        '\t\t\t\t\t\t\t\t\t\t\t<div class="console-inspector-head">\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t<span class="console-inspector-badge" id="ciBadge">ZONE 1 OF 15</span>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t<div class="console-inspector-nav">\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t\t<button type="button" id="ciPrev">&larr; Prev</button>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t\t<button type="button" id="ciNext">Next &rarr;</button>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t\t<button type="button" class="console-inspector-close" id="ciClose" aria-label="Close">&times;</button>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t</div>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t</div>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t<div class="console-inspector-title" id="ciTitle"></div>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t<p class="console-inspector-desc" id="ciDesc"></p>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t<ul class="console-inspector-bullets" id="ciBullets" style="display:none;"></ul>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t<div class="console-inspector-actions">\n'
+        '\t\t\t\t\t\t\t\t\t\t\t\t<a class="console-inspector-link" id="ciLink" href="#main-mixer">Open Chapter &rarr;</a>\n'
+        '\t\t\t\t\t\t\t\t\t\t\t</div>\n'
+        '\t\t\t\t\t\t\t\t\t\t</div>\n'
+        '\t\t\t\t\t\t\t\t\t</div>'
+    )
+
+
 def _restore_images(
     section_html: str,
     images: Dict[str, dict],
@@ -37,6 +82,27 @@ def _restore_images(
     img_captions: Dict[str, str],
     lang: str = "en",
 ) -> str:
+    if "<span class=\"image fit\">[[IMG_1]]</span>" in section_html and "[[IMG_1]]" in images:
+        info = images["[[IMG_1]]"]
+        alt = img_alts.get("[[IMG_1]]") or info.get("en_alt", "")
+        alt_escaped = html.escape(alt, quote=True)
+        attrs = info["attrs_no_alt"]
+        if lang != "en":
+            src_match = IMG_SRC_RE.search(attrs)
+            if src_match:
+                orig_src = src_match.group(1)
+                localized_rel = Path("screenshots") / lang / Path(orig_src).name
+                if (DOCS_DIR / localized_rel).is_file():
+                    attrs = IMG_SRC_RE.sub(
+                        f'src="{localized_rel.as_posix()}"', attrs, count=1
+                    )
+        img_tag = f'<img {attrs} alt="{alt_escaped}" />'
+        section_html = section_html.replace(
+            '<span class="image fit">[[IMG_1]]</span>',
+            _render_console_map_wrapper(img_tag),
+            1,
+        )
+
     def repl(match: re.Match) -> str:
         token = match.group(0)
         info = images.get(token)
