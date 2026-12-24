@@ -5354,7 +5354,7 @@
         {
           "tag": "02 · Không ngắt tiếng",
           "h3": "Tải trước ngầm.",
-          "p": "Setlist chuẩn bị sẵn bài tiếp theo và chuyển trong dưới 1 ms."
+          "p": "Setlist chuẩn bị sẵn bài tiếp theo và chuyển trong chưa đầy 1 ms."
         },
         {
           "tag": "03 · Chơi ngay",
@@ -5387,7 +5387,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4-part SF2/SFZ · 36 preset",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Crossfade mượt, vỏ kim loại xước và EQ RTA POST 3 băng kéo thả."
+          "desc": "Crossfade mượt, vỏ kim loại phay xước và EQ RTA POST 3 băng kéo thả."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -5451,7 +5451,7 @@
       ],
       "bullets2": [
         "<strong>Tối đa 31 thiết bị MIDI cùng lúc:</strong> Gán strip vào vai trò logic như <code>@Main Keys</code>, <code>@Upper Keys</code> hay <code>@Control Surface</code> thay vì cổng USB cố định.",
-        "<strong>Learn một chạm &amp; màn hình trực tiếp:</strong> Bấm một phím trên đàn thuê lúc soundcheck và mọi điểm chia phím, lớp tiếng và bài hát tự theo ngay.",
+        "<strong>Learn một chạm &amp; theo dõi trực tiếp:</strong> Bấm một phím trên đàn thuê lúc soundcheck và mọi điểm chia phím, lớp tiếng và bài hát tự theo ngay.",
         "<strong>Hiệu chỉnh theo thiết bị:</strong> Xử lý dịch giọng toàn cục không treo nốt, đổi kênh MIDI, đường cong velocity hay đảo cực bàn đạp sustain tại một chỗ.",
         "<strong>Lưu cấu hình giao diện âm thanh:</strong> Ghi nhớ driver ASIO/CoreAudio và cặp ngõ ra FOH/IEM để chuyển nhanh giữa phòng thu và dàn sân khấu."
       ],
@@ -5464,7 +5464,7 @@
       "h2Dyn": "Trọn bộ rack mastering và hiệu ứng không độ trễ trên mọi kênh.",
       "bulletsDyn": [
         "<strong>EQ 10 băng kèm phổ <code>RTA POST</code> trực tiếp:</strong> Cắt chi tiết <code>Independent</code> hoặc uốn cong mượt <code>Curve Link</code> với phổ FFT ngay sau đường EQ.",
-        "<strong>Dynamics phòng thu &amp; Gate:</strong> Noise Gate không khóa và Compressor 5 preset kèm đồng hồ giảm lợi trực tiếp.",
+        "<strong>Dynamics phòng thu &amp; Gate:</strong> Noise Gate không khóa và Compressor 5 preset kèm đồng hồ đo giảm gain trực tiếp.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 chế độ có Tap Tempo, LushReverb, Chorus stereo và Musette Detuner.",
         "<strong>6 không gian IR tích hợp + tủ loa WAV &amp; 4 Aux Send:</strong> Phòng, plate và tủ đèn 2x12 sẵn sàng dùng ngay, kèm nạp <code>.wav</code> và IEM Trim từng kênh."
       ],
