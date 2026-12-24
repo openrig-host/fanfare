@@ -68,11 +68,11 @@ public:
         transSlider.setValue(binding.transposeSemis, juce::dontSendNotification);
         addAndMakeVisible(transSlider);
 
-        styleLbl(velCurveLbl, "VELOCITY CURVE"); addAndMakeVisible(velCurveLbl);
-        velCurveCombo.addItem("Linear (Default)", 1);
-        velCurveCombo.addItem("Soft (Boost Light)", 2);
-        velCurveCombo.addItem("Hard (Tame Heavy)", 3);
-        velCurveCombo.addItem("Max (Fixed 127)", 4);
+        styleLbl(velCurveLbl, TR_ID("v21:vel_curve", "VELOCITY CURVE")); addAndMakeVisible(velCurveLbl);
+        velCurveCombo.addItem(TR_ID("v21:vel_linear", "Linear (Default)"), 1);
+        velCurveCombo.addItem(TR_ID("v21:vel_soft", "Soft (Boost Light)"), 2);
+        velCurveCombo.addItem(TR_ID("v21:vel_hard", "Hard (Tame Heavy)"), 3);
+        velCurveCombo.addItem(TR_ID("v21:vel_max", "Max (Fixed 127)"), 4);
         velCurveCombo.setSelectedId(juce::jlimit(0, 3, (int)binding.velocityCurve) + 1,
                                     juce::dontSendNotification);
         addAndMakeVisible(velCurveCombo);
