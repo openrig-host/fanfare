@@ -5648,7 +5648,7 @@
         {
           "tag": "02 · Tanpa Jeda",
           "h3": "Muat awal di latar belakang.",
-          "p": "Setlist menyiapkan lagu berikutnya dan berpindah kurang dari 1 ms."
+          "p": "Setlist menyiapkan lagu berikutnya dan berpindah dalam kurang dari 1 ms."
         },
         {
           "tag": "03 · Siap Pakai",
@@ -5681,7 +5681,7 @@
           "btnTitle": "Quadra Workstation",
           "btnSub": "4-part SF2/SFZ · 36 preset",
           "title": "Quadra 4-Part Workstation",
-          "desc": "Crossfade halus, desain logam sikat, dan 3-band RTA POST EQ."
+          "desc": "Layer, split, dan atur 4 bagian SF2/SFZ dengan crossfade halus, tampilan logam brushed, dan 3-band RTA POST EQ."
         },
         {
           "btnTitle": "Doo-B Organ",
@@ -5741,7 +5741,7 @@
         "<strong>Browser Fanfare Sounds:</strong> Coba piano, EP, organ B3, brass, pad, lead, dan preset Anda dari 5 mesin bawaan dalam satu tempat tanpa menimpa strip VST.",
         "<strong>Crossfade Quadra tanpa klik:</strong> Bank SF2/SFZ baru dimuat di latar belakang saat akor tetap berbunyi lalu berpindah mulus dalam 160 ms.",
         "<strong>Desain ulang Poloshirt FM PLAY &amp; EDIT:</strong> Jelajah cepat dengan 8 makro live, strip operator visual, envelope yang bisa diseret, dan diagram algoritma yang bisa diklik.",
-        "<strong>Gig Notepad &amp; cermin PDF tablet:</strong> Partitur PDF per lagu dengan mode malam, balik halaman via pedal MIDI, loop A-B, perlambatan 75%/85%/100%, dan sinkron Wi-Fi."
+        "<strong>Gig Notepad &amp; mirroring PDF tablet:</strong> Partitur PDF per lagu dengan mode malam, balik halaman via pedal MIDI, loop A-B, perlambatan 75%/85%/100%, dan sinkron Wi-Fi."
       ],
       "bullets2": [
         "<strong>Hingga 31 perangkat MIDI sekaligus:</strong> Ikat strip ke peran logis seperti <code>@Main Keys</code>, <code>@Upper Keys</code>, atau <code>@Control Surface</code> alih-alih port USB mentah.",
@@ -5758,7 +5758,7 @@
       "h2Dyn": "Rak mastering & efek tanpa latensi lengkap di setiap kanal.",
       "bulletsDyn": [
         "<strong>EQ 10-Band dengan FFT <code>RTA POST</code> langsung:</strong> Potongan presisi <code>Independent</code> atau kontur musikal <code>Curve Link</code> dengan spektrum waktu nyata.",
-        "<strong>Dinamika Studio &amp; Gate:</strong> Noise Gate bebas kunci dan Kompresor 5-preset dengan meter Gain Reduction langsung.",
+        "<strong>Dinamika Studio &amp; Gate:</strong> Noise Gate tanpa blocking dan Kompresor 5-preset dengan meter Gain Reduction langsung.",
         "<strong>Delay, LushReverb, Chorus &amp; Musette:</strong> Delay 4 mode dengan Tap Tempo, LushReverb, Chorus stereo, dan Musette Detuner.",
         "<strong>6 Ruang IR Bawaan + Kabinet WAV &amp; 4 Aux Send:</strong> Ruang, plate, dan kabinet tabung 2x12 siap pakai, plus impor <code>.wav</code> dan IEM Trim per strip."
       ],
