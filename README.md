@@ -39,11 +39,10 @@ Zero external VSTs in these recordings. Every clip below was captured straight o
 | Instrument | Demo | Length |
 | :--- | :--- | ---: |
 | **Quadra Workstation** *(Free Commercial-Safe Sound Library)* | [Fanfare Grand (Chateau Piano)](https://openrig-host.github.io/fanfare/audio/quadra-fanfare-grand.mp3) | 0:24 |
-| **Quadra Workstation** *(No Budget Orchestra 4-Part Stack)* | [Big Band Horn Section](https://openrig-host.github.io/fanfare/audio/quadra-big-band-horns.mp3) | 0:05 |
+| **Doo-B Organ** *(91-Tonewheel B3 + Dual Leslie 122)* | [Doo-B B3 - With Just Enough Dirt](https://openrig-host.github.io/fanfare/audio/doo-b-b3.mp3) | 0:45 |
 | **Quadra Workstation** *(jRhodes3d + Tube Amp & Delay)* | [Amped Rhodes](https://openrig-host.github.io/fanfare/audio/quadra-amped-rhodes.mp3) | 0:16 |
 | **Quadra Workstation** *(NBO Tuba + GeneralUser Accordions)* | [Oktoberfest: Tuba and Accordions](https://openrig-host.github.io/fanfare/audio/quadra-oktoberfest.mp3) | 0:09 |
 | **Quadra Workstation** *(Widescreen Synth Strings & Brass)* | [Blade Runner Analog Pad](https://openrig-host.github.io/fanfare/audio/quadra-bladerunner.mp3) | 0:20 |
-| **Doo-B Organ** *(91-Tonewheel B3 + Dual Leslie 122)* | [Doo-B B3 - With Just Enough Dirt](https://openrig-host.github.io/fanfare/audio/doo-b-b3.mp3) | 0:54 |
 | **HotelBar Electric Piano** *(Room 73 Rhodes)* | [HotelBar Rhodes](https://openrig-host.github.io/fanfare/audio/hotelbar-rhodes.mp3) | 0:44 |
 | **HotelBar Electric Piano** *(Room 200A Wurlitzer)* | [HotelBar Wurli - Clean & Fast Leslie](https://openrig-host.github.io/fanfare/audio/hotelbar-wurli.mp3) | 0:45 |
 | **Poloshirt FM** *(32-Voice DX7 / DX21 / TX81Z)* | [Poloshirt FM - DX-7 Electric Piano](https://openrig-host.github.io/fanfare/audio/poloshirt-fm-dx7-piano.mp3) | 0:22 |
