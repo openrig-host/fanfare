@@ -1,3 +1,4 @@
+import gzip
 import os
 import re
 import xml.sax.saxutils as saxutils
@@ -28,12 +29,17 @@ def main():
                 abs_path = os.path.join(root, f)
                 rel_path = os.path.relpath(abs_path, REPO_ROOT).replace("\\", "/")
                 with open(abs_path, "rb") as fp:
-                    data = fp.read()
+                    raw_data = fp.read()
+                compressed = gzip.compress(raw_data, compresslevel=9, mtime=0)
                 file_idx = len(entries)
-                entries.append((rel_path, file_idx, len(data)))
-                file_bytes_list.append(data)
+                entries.append((rel_path, file_idx, len(compressed), len(raw_data)))
+                file_bytes_list.append(compressed)
 
-    print(f"Embedding {len(entries)} files into {OUTPUT_HEADER}...")
+    total_raw = sum(e[3] for e in entries)
+    total_gz = sum(e[2] for e in entries)
+    print(f"Embedding {len(entries)} gzipped files into {OUTPUT_HEADER} "
+          f"({total_raw:,} bytes raw -> {total_gz:,} bytes gzip, "
+          f"{100.0 * (1.0 - total_gz / max(1, total_raw)):.1f}% smaller)...")
 
     # 1. Generate C++ embedded data header
     with open(OUTPUT_HEADER, "w", encoding="utf-8") as out:
@@ -45,9 +51,9 @@ def main():
         out.write("namespace Fanfare {\n")
         out.write("namespace BundledData {\n\n")
 
-        for rel_path, idx, size in entries:
+        for rel_path, idx, comp_size, raw_size in entries:
             data = file_bytes_list[idx]
-            out.write(f"// {rel_path} ({size} bytes)\n")
+            out.write(f"// {rel_path} ({comp_size} bytes gzip / {raw_size} bytes raw)\n")
             out.write(f"static const uint8_t file_{idx}[] = {{\n")
             hex_lines = []
             for i in range(0, len(data), 16):
@@ -59,12 +65,13 @@ def main():
         out.write("struct Entry {\n")
         out.write("    const char* relativePath;\n")
         out.write("    const uint8_t* data;\n")
+        out.write("    size_t compressedSize;\n")
         out.write("    size_t size;\n")
         out.write("};\n\n")
 
         out.write(f"static const Entry kFiles[{len(entries)}] = {{\n")
-        for rel_path, idx, size in entries:
-            out.write(f'    {{ "{rel_path}", file_{idx}, {size} }},\n')
+        for rel_path, idx, comp_size, raw_size in entries:
+            out.write(f'    {{ "{rel_path}", file_{idx}, {comp_size}, {raw_size} }},\n')
         out.write("};\n\n")
 
         out.write("} // namespace BundledData\n\n")
@@ -74,8 +81,14 @@ def main():
         out.write("        juce::File dest = appRoot.getChildFile(entry.relativePath);\n")
         out.write("        const bool isI18n = juce::String(entry.relativePath).startsWith(\"i18n/\");\n")
         out.write("        if (!dest.existsAsFile() || (isI18n && (size_t)dest.getSize() != entry.size)) {\n")
-        out.write("            dest.getParentDirectory().createDirectory();\n")
-        out.write("            dest.replaceWithData(entry.data, entry.size);\n")
+        out.write("            juce::MemoryInputStream mem(entry.data, entry.compressedSize, false);\n")
+        out.write("            juce::GZIPDecompressorInputStream gz(&mem, false, juce::GZIPDecompressorInputStream::gzipFormat);\n")
+        out.write("            juce::MemoryBlock decoded;\n")
+        out.write("            gz.readIntoMemoryBlock(decoded);\n")
+        out.write("            if (decoded.getSize() > 0) {\n")
+        out.write("                dest.getParentDirectory().createDirectory();\n")
+        out.write("                dest.replaceWithData(decoded.getData(), decoded.getSize());\n")
+        out.write("            }\n")
         out.write("        }\n")
         out.write("    }\n")
         out.write("}\n\n")
@@ -88,7 +101,7 @@ def main():
     dir_tree = {} # dir_rel_path -> { 'subdirs': set(), 'files': list of (filename, full_rel_path, idx) }
     dir_tree[""] = {'subdirs': set(), 'files': []}
 
-    for rel_path, idx, size in entries:
+    for rel_path, idx, comp_size, raw_size in entries:
         parts = rel_path.split("/")
         dir_parts = parts[:-1]
         fname = parts[-1]
