@@ -602,8 +602,8 @@ public:
   std::atomic<bool> percFast{true};
   std::atomic<bool> percThird{false};
   std::atomic<int>  scannerMode{4};
-  std::atomic<float> drive{0.7224f};
-  std::atomic<float> tone{0.88f};
+  std::atomic<float> drive{0.22f};
+  std::atomic<float> tone{0.68f};
   std::atomic<float> swell{0.92f};
   std::atomic<float> volume{0.60f};
   std::atomic<float> clickDepth{0.90f};

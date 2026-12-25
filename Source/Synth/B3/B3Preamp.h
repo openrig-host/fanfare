@@ -75,8 +75,9 @@ public:
 
     // Authentic Leslie 122/147 6550 push-pull drive range (clean -> creamy
     // singing rock crunch at 100%, never harsh square-wave fuzz).
-    const float preGain = 1.05f + dCurve * 2.85f;
-    const float compGain = 1.08f / (1.0f + 1.15f * dCurve);
+    // Calibrated output level so Volume 0..100% stays clean and never clips.
+    const float preGain = 0.92f + dCurve * 2.75f;
+    const float compGain = 0.50f / (1.0f + 1.25f * dCurve);
 
     // Pre-drive HF smoothing: keeps saturation vocal in 160-5600 Hz midrange
     // with zero harsh transistor buzz while preserving singing UpMid/Bark.

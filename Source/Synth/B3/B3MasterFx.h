@@ -54,7 +54,7 @@ public:
                                                  5.0, 7.6, 7.2, 3.6, 1.8};
     for (int i = 0; i < 10; ++i)
       setPeaking(voiceEq[(size_t)i], kVoiceFreqs[i], 1.25, kVoiceGainsDb[i]);
-    voiceTrimGain = std::pow(10.0f, -4.6f / 20.0f);
+    voiceTrimGain = std::pow(10.0f, -6.8f / 20.0f);
 
     // Ping-Pong Delay (301 ms, 26% feedback, 600 Hz LPF)
     delaySamples = std::max(8, (int)std::lround(0.301 * sr));
