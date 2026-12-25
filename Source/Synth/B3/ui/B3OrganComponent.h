@@ -1620,6 +1620,17 @@ public:
       proc.setDrive((float)centeredToValue(driveKnob.getValue(), kDriveC, kDriveMax));
     };
 
+    driveTypeBox.addItem("122 Tube", 1);
+    driveTypeBox.addItem("147 Grind", 2);
+    driveTypeBox.addItem("Lord Stack", 3);
+    driveTypeBox.addItem("Warm Iron", 4);
+    driveTypeBox.setSelectedId(proc.driveType.load() + 1, juce::dontSendNotification);
+    driveTypeBox.setTooltip("Select tube overdrive circuit (122 Tube, 147 Grind, Lord Stack, Warm Iron)");
+    driveTypeBox.onChange = [this] {
+      proc.setDriveType(juce::jlimit(0, B3::Preamp::NumDriveTypes - 1, driveTypeBox.getSelectedId() - 1));
+    };
+    addAndMakeVisible(driveTypeBox);
+
     setupKnob(toneKnob, toneLabel, "TONE", 0.0, 1.0, 0.005);
     setCenteredControl(toneKnob, kToneC, 1.0);
     toneKnob.onValueChange = [this] {
@@ -1965,19 +1976,21 @@ public:
       FanfareB3::Ui::drawBrushedBronzePanel(
           bg, studioCardRect.toFloat(),
           "ONBOARD STUDIO FX");
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, extCardRect.toFloat(),
-          "EXTERNAL VST3 INSERTS (PRE-LESLIE SAT  /  EXT LESLIE)");
+      if (!extCardRect.isEmpty()) {
+        FanfareB3::Ui::drawBrushedBronzePanel(
+            bg, extCardRect.toFloat(),
+            "EXTERNAL VST3 INSERTS (PRE-LESLIE SAT  /  EXT LESLIE)");
+      }
     }
 
     g.drawImageAt(cachedBgImage, 0, 0);
 
-    // Warm Amber Jewel Pilot LEDs centered above each of the 5 AO-28 Preamp knobs
+    // Warm Amber Jewel Pilot LEDs centered directly above each AO-28 knob
     for (const auto *kp : {&driveKnob, &toneKnob, &clickKnob, &leakKnob, &volKnob}) {
-      if (kp->getWidth() > 0) {
+      if (kp->getWidth() > 0 && kp->getHeight() > 0) {
         const auto kb = kp->getBounds().toFloat();
         const float lx = kb.getCentreX();
-        const float ly = kb.getY() - 5.5f;
+        const float ly = kb.getY() - 6.0f;
         g.setColour(juce::Colour(0x48FF9933));
         g.fillEllipse(lx - 5.5f, ly - 5.5f, 11.0f, 11.0f);
         g.setColour(juce::Colour(0xFF3E240E));
@@ -2033,24 +2046,42 @@ public:
 
     area.removeFromTop(6);
 
-    // Studio FX + External VST3 bar (72 px)
-    auto bottomBar = area.removeFromBottom(72);
-    area.removeFromBottom(5);
+    // Studio FX + External VST3 bar scales smoothly with window height (76..114 px).
+    // Hide the External VST3 Inserts panel when hosted inside a standalone/VST3
+    // instrument (e.g. Quadra) where onPickExtPlugin is unbound.
+    const int bottomH = juce::jlimit(76, 114, area.getHeight() * 16 / 100);
+    auto bottomBar = area.removeFromBottom(bottomH);
+    area.removeFromBottom(6);
     const int gap = 6;
-    const int studioW = (bottomBar.getWidth() - gap) * 48 / 100;
-    studioCardRect = bottomBar.removeFromLeft(studioW);
-    bottomBar.removeFromLeft(gap);
-    extCardRect = bottomBar;
+    const bool showExtInserts = static_cast<bool>(onPickExtPlugin);
+    if (showExtInserts) {
+      const int studioW = (bottomBar.getWidth() - gap) * 48 / 100;
+      studioCardRect = bottomBar.removeFromLeft(studioW);
+      bottomBar.removeFromLeft(gap);
+      extCardRect = bottomBar;
+    } else {
+      studioCardRect = bottomBar;
+      extCardRect = {};
+    }
+    for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
+      extSlotLabel[e].setVisible(showExtInserts);
+      extPickBtn[e].setVisible(showExtInserts);
+      extEditBtn[e].setVisible(showExtInserts);
+      extBypBtn[e].setVisible(showExtInserts);
+    }
 
     // Layout Studio FX Card (6 knobs: EQ Low, Mid, High, Comp, Reverb, Delay)
     {
-      auto c = studioCardRect.reduced(8);
+      auto c = studioCardRect.reduced(8, 6);
       c.removeFromTop(18);
       const int kw = c.getWidth() / 6;
+      const int kSize = juce::jlimit(32, 68, juce::jmin(kw - 4, c.getHeight() - 14));
       auto placeFx = [&](juce::Slider &k, juce::Label &l, int idx) {
         auto cell = c.withX(c.getX() + idx * kw).withWidth(kw);
-        l.setBounds(cell.removeFromTop(12));
-        k.setBounds(cell.reduced(1));
+        const int blockH = 14 + kSize;
+        auto blk = cell.withSizeKeepingCentre(kw, juce::jmin(cell.getHeight(), blockH));
+        l.setBounds(blk.removeFromTop(14));
+        k.setBounds(blk.withSizeKeepingCentre(kSize, kSize));
       };
       placeFx(eqLowKnob,  eqLowLabel,  0);
       placeFx(eqMidKnob,  eqMidLabel,  1);
@@ -2061,23 +2092,24 @@ public:
     }
 
     // Layout External VST3 Card (2 insert rows: SAT VST, LESLIE VST)
-    {
-      auto c = extCardRect.reduced(8);
+    if (showExtInserts) {
+      auto c = extCardRect.reduced(8, 6);
       c.removeFromTop(18);
-      const int rowH = c.getHeight() / 2;
+      const int rowH = juce::jlimit(20, 32, c.getHeight() / 2);
+      auto rows = c.withSizeKeepingCentre(c.getWidth(), rowH * 2);
       for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
-        auto row = c.removeFromTop(rowH).reduced(0, 1);
+        auto row = rows.removeFromTop(rowH).reduced(0, 2);
         extSlotLabel[e].setBounds(row.removeFromLeft(66));
-        extBypBtn[e].setBounds(row.removeFromRight(38).reduced(1, 0));
-        extEditBtn[e].setBounds(row.removeFromRight(42).reduced(1, 0));
+        extBypBtn[e].setBounds(row.removeFromRight(42).reduced(1, 0));
+        extEditBtn[e].setBounds(row.removeFromRight(46).reduced(1, 0));
         extPickBtn[e].setBounds(row.reduced(2, 0));
       }
     }
 
-    // Drawbars (top ~48% of remaining console deck)
-    const int dbHeight = juce::jlimit(148, 230, area.getHeight() * 48 / 100);
+    // Drawbars get generous tactile height (~54% of console deck, up to 340 px)
+    const int dbHeight = juce::jlimit(165, 340, area.getHeight() * 54 / 100);
     drawbarStrip.setBounds(area.removeFromTop(dbHeight));
-    area.removeFromTop(5);
+    area.removeFromTop(6);
 
     // Lower deck split into 3 side-by-side cards
     const int w = area.getWidth();
@@ -2094,41 +2126,47 @@ public:
     {
       auto c = percScanCardRect.reduced(10, 6);
       c.removeFromTop(18);
-      auto rPerc = c.removeFromTop(28);
+      auto rPerc = c.removeFromTop(30);
       const int pw = rPerc.getWidth() / 4;
       percOnToggle.setBounds(rPerc.removeFromLeft(pw + 4).reduced(1, 0));
       percSoftToggle.setBounds(rPerc.removeFromLeft(pw - 2).reduced(1, 0));
       percFastToggle.setBounds(rPerc.removeFromLeft(pw + 4).reduced(1, 0));
       percThirdToggle.setBounds(rPerc.reduced(2, 0));
 
-      c.removeFromTop(4);
-      auto rScan = c.removeFromTop(18);
+      c.removeFromTop(6);
+      auto rScan = c.removeFromTop(20);
       for (int i = 0; i < 7; ++i)
         scannerButtons[(size_t)i]->setBounds(
             rScan.removeFromLeft(rScan.getWidth() / (7 - i)).reduced(1, 0));
 
-      auto rDepth = c.removeFromBottom(20);
-      scannerDepthLabel.setBounds(rDepth.removeFromLeft(68));
+      auto rDepth = c.removeFromBottom(24);
+      scannerDepthLabel.setBounds(rDepth.removeFromLeft(74));
       scannerDepthSlider.setBounds(rDepth.reduced(2, 1));
 
-      scannerDial.setBounds(c.reduced(4, 1));
+      c.reduce(4, 4);
+      const int dialSize = juce::jlimit(58, 124, juce::jmin(c.getWidth(), c.getHeight()));
+      scannerDial.setBounds(c.withSizeKeepingCentre(dialSize, dialSize));
     }
 
-    // 2. Layout AO-28 Preamp Card
+    // 2. Layout AO-28 Preamp Card (labels + LEDs locked tightly above knobs!)
     {
       auto c = preampCardRect.reduced(10, 6);
-      c.removeFromTop(18);
-      auto swellRow = c.removeFromBottom(22);
-      swellLabel.setBounds(swellRow.removeFromLeft(46));
+      auto hdrRow = c.removeFromTop(20);
+      driveTypeBox.setBounds(hdrRow.removeFromRight(104).reduced(0, 1));
+      auto swellRow = c.removeFromBottom(24);
+      swellLabel.setBounds(swellRow.removeFromLeft(48));
       swellSlider.setBounds(swellRow.reduced(2, 1));
-      c.removeFromBottom(4);
+      c.removeFromBottom(6);
 
       const int kw = c.getWidth() / 5;
+      const int knobSize = juce::jlimit(46, 86, juce::jmin(kw - 6, c.getHeight() - 30));
+      const int unitH = 14 + 12 + knobSize;
+      auto knobRow = c.withSizeKeepingCentre(c.getWidth(), juce::jmin(c.getHeight(), unitH));
       auto placeKnob = [&](juce::Slider &knob, juce::Label &lbl, int idx) {
-        auto cell = c.withX(c.getX() + idx * kw).withWidth(kw);
-        lbl.setBounds(cell.removeFromTop(13));
-        cell.removeFromTop(11); // room for glowing amber pilot LED
-        knob.setBounds(cell.reduced(2));
+        auto cell = knobRow.withX(knobRow.getX() + idx * kw).withWidth(kw);
+        lbl.setBounds(cell.removeFromTop(14));
+        cell.removeFromTop(12); // glowing amber pilot LED right above knob
+        knob.setBounds(cell.withSizeKeepingCentre(knobSize, knobSize));
       };
       placeKnob(driveKnob, driveLabel, 0);
       placeKnob(toneKnob, toneLabel, 1);
@@ -2137,47 +2175,54 @@ public:
       placeKnob(volKnob, volLabel, 4);
     }
 
-    // 3. Layout Leslie 122 Card
+    // 3. Layout Leslie 122 Card (balanced vertical distribution, zero dead void)
     {
       auto c = leslieCardRect.reduced(10, 6);
       c.removeFromTop(18);
-      auto rotors = c.removeFromLeft(juce::jlimit(68, 92, c.getWidth() * 28 / 100));
+      auto rotors = c.removeFromLeft(juce::jlimit(72, 102, c.getWidth() * 27 / 100));
       leslieDisplay.setBounds(rotors.reduced(2));
-      c.removeFromLeft(6);
+      c.removeFromLeft(8);
 
-      auto row1Sw = c.removeFromTop(25);
+      const int ctrlH = juce::jmin(c.getHeight(), 144);
+      auto ctrl = c.withSizeKeepingCentre(c.getWidth(), ctrlH);
+      const int rowGap = juce::jmax(4, (ctrl.getHeight() - (30 + 26 + 24 + 24)) / 3);
+
+      auto row1Sw = ctrl.removeFromTop(30);
       const int rockerW = (row1Sw.getWidth() * 64) / 100;
       leslieSpeedRocker.setBounds(row1Sw.removeFromLeft(rockerW).reduced(1, 1));
       row1Sw.removeFromLeft(4);
       leslieBrakeBtn.setBounds(row1Sw.reduced(1, 1));
 
-      c.removeFromTop(3);
-      auto row2Sw = c.removeFromTop(21);
-      const int modW = 54;
-      const int openW = 62;
-      const int bypW = 44;
-      leslieModelBox.setBounds(row2Sw.removeFromLeft(modW).reduced(1, 0));
-      row2Sw.removeFromLeft(2);
-      leslieOpenToggle.setBounds(row2Sw.removeFromLeft(openW).reduced(1, 0));
+      ctrl.removeFromTop(rowGap);
+      auto row2Sw = ctrl.removeFromTop(26);
+      const int modW = 58;
+      const int openW = 66;
+      const int bypW = 46;
+      leslieModelBox.setBounds(row2Sw.removeFromLeft(modW).reduced(1, 1));
       row2Sw.removeFromLeft(3);
-      leslieBypassToggle.setBounds(row2Sw.removeFromLeft(bypW).reduced(1, 0));
-      cc64LeslieToggle.setBounds(row2Sw.reduced(1, 0));
+      leslieOpenToggle.setBounds(row2Sw.removeFromLeft(openW).reduced(1, 1));
+      row2Sw.removeFromLeft(4);
+      leslieBypassToggle.setBounds(row2Sw.removeFromLeft(bypW).reduced(1, 1));
+      cc64LeslieToggle.setBounds(row2Sw.reduced(1, 1));
 
-      auto row2 = c.removeFromBottom(20);
-      {
-        auto h = row2.removeFromLeft(row2.getWidth() / 2);
-        leslieChorusLabel.setBounds(h.removeFromLeft(46));
-        leslieChorusSlider.setBounds(h.reduced(2, 1));
-        leslieWarmthLabel.setBounds(row2.removeFromLeft(46));
-        leslieWarmthSlider.setBounds(row2.reduced(2, 1));
-      }
-      auto row1 = c.removeFromBottom(20);
+      ctrl.removeFromTop(rowGap);
+      auto row1 = ctrl.removeFromTop(24);
       {
         auto h = row1.removeFromLeft(row1.getWidth() / 2);
-        roomMixLabel.setBounds(h.removeFromLeft(46));
+        roomMixLabel.setBounds(h.removeFromLeft(48));
         roomMixSlider.setBounds(h.reduced(2, 1));
-        micSpreadLabel.setBounds(row1.removeFromLeft(46));
+        micSpreadLabel.setBounds(row1.removeFromLeft(50));
         micSpreadSlider.setBounds(row1.reduced(2, 1));
+      }
+
+      ctrl.removeFromTop(rowGap);
+      auto row2 = ctrl.removeFromTop(24);
+      {
+        auto h = row2.removeFromLeft(row2.getWidth() / 2);
+        leslieChorusLabel.setBounds(h.removeFromLeft(52));
+        leslieChorusSlider.setBounds(h.reduced(2, 1));
+        leslieWarmthLabel.setBounds(row2.removeFromLeft(54));
+        leslieWarmthSlider.setBounds(row2.reduced(2, 1));
       }
     }
 
@@ -2219,6 +2264,7 @@ private:
 
   juce::Slider driveKnob, toneKnob, clickKnob, leakKnob, volKnob, swellSlider;
   juce::Label driveLabel, toneLabel, clickLabel, leakLabel, volLabel, swellLabel;
+  juce::ComboBox driveTypeBox;
 
   juce::ToggleButton leslieSpeedRocker, leslieBrakeBtn, leslieOpenToggle;
   juce::ComboBox leslieModelBox;
@@ -2425,6 +2471,8 @@ private:
     scannerDepthSlider.setValue(proc.scannerDepth.load(), juce::dontSendNotification);
 
     driveKnob.setValue(valueToCentered(proc.drive.load(), kDriveC, kDriveMax), juce::dontSendNotification);
+    if (!driveTypeBox.isPopupActive())
+      driveTypeBox.setSelectedId(proc.driveType.load() + 1, juce::dontSendNotification);
     toneKnob.setValue(valueToCentered(proc.tone.load(), kToneC, 1.0), juce::dontSendNotification);
     clickKnob.setValue(valueToCentered(proc.clickDepth.load(), kClickC, 1.0), juce::dontSendNotification);
     leakKnob.setValue(valueToCentered(proc.leakage.load(), kLeakC, kLeakMax), juce::dontSendNotification);

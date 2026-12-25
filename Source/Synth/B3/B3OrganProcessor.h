@@ -279,6 +279,7 @@ public:
   void setPercThird(bool v) { percThird.store(v); presetDirty.store(true); paramsDirty.store(true); }
   void setScannerMode(int v){ scannerMode.store(juce::jlimit(0, 6, v)); presetDirty.store(true); paramsDirty.store(true); }
   void setDrive(float v)    { drive.store(juce::jlimit(0.0f, 1.72f, v));  presetDirty.store(true); paramsDirty.store(true); }
+  void setDriveType(int t)  { driveType.store(juce::jlimit(0, B3::Preamp::NumDriveTypes - 1, t)); presetDirty.store(true); paramsDirty.store(true); }
   void setTone(float v)     { tone.store(juce::jlimit(0.0f, 1.0f, v));   presetDirty.store(true); paramsDirty.store(true); }
   void setSwell(float v)    { swell.store(juce::jlimit(0.0f, 1.0f, v)); }
   void setVolume(float v)   { volume.store(juce::jlimit(0.0f, 1.0f, v)); }
@@ -602,8 +603,9 @@ public:
   std::atomic<bool> percFast{true};
   std::atomic<bool> percThird{false};
   std::atomic<int>  scannerMode{4};
-  std::atomic<float> drive{0.7224f};
-  std::atomic<float> tone{0.88f};
+  std::atomic<float> drive{0.22f};
+  std::atomic<int>   driveType{0}; // 0=122 Tube, 1=147 Grind, 2=Lord Stack, 3=Warm Iron
+  std::atomic<float> tone{0.68f};
   std::atomic<float> swell{0.92f};
   std::atomic<float> volume{0.60f};
   std::atomic<float> clickDepth{0.90f};
@@ -630,7 +632,7 @@ public:
   std::atomic<float> reverbMix{0.20f};
   std::atomic<float> delayMix{0.22f};
   std::atomic<bool> invertDrawbars{false};
-  std::atomic<bool> octaveUp{false};
+  std::atomic<bool> octaveUp{true};
   std::atomic<bool> sustainControlsLeslie{false};
   std::atomic<int>  ccProfile{CcAuto};
   std::array<std::atomic<int>, 9> customDrawbarCc{};
@@ -665,8 +667,47 @@ public:
   // ---- Learnable CC map for non-drawbar controls ----
   mutable juce::SpinLock ccMapLock;
   std::map<juce::String, int> ccMap_;
+  std::array<std::atomic<bool>, 128> learnedCcMask{};
+
+  void rebuildLearnedCcMaskLocked() {
+    for (auto &b : learnedCcMask)
+      b.store(false, std::memory_order_relaxed);
+    for (const auto &kv : ccMap_)
+      if (kv.second >= 0 && kv.second < 128)
+        learnedCcMask[(size_t)kv.second].store(true, std::memory_order_relaxed);
+  }
 
 public:
+  // Lock-free audio-thread check: true when a CC is actively mapped to any
+  // drawbar in the current CC profile/custom map or to a learned B3 control.
+  // Allows assigned CCs to pierce a Multi slot's general CC firewall.
+  bool isCcExplicitlyAssigned(int cc) const noexcept {
+    if (cc < 0 || cc >= 128)
+      return false;
+    if (learnedCcMask[(size_t)cc].load(std::memory_order_relaxed))
+      return true;
+    const int prof = ccProfile.load(std::memory_order_relaxed);
+    if (prof == CcCustom) {
+      for (int i = 0; i < 9; ++i)
+        if (customDrawbarCc[(size_t)i].load(std::memory_order_relaxed) == cc)
+          return true;
+      return false;
+    }
+    if (prof == CcAuto && profileRowValid.load(std::memory_order_acquire)) {
+      for (int i = 0; i < 9; ++i)
+        if (profileDrawbarCc[(size_t)i].load(std::memory_order_relaxed) == cc)
+          return true;
+    }
+    if (prof == CcCk88 || prof == CcAuto) {
+      if ((cc >= 77 && cc <= 86) && cc != 84)
+        return true;
+    }
+    if (prof == CcFaders) return (cc >= 21 && cc <= 29);
+    if (prof == CcSound)  return (cc >= 70 && cc <= 78);
+    if (prof == CcClassic) return (cc >= 12 && cc <= 20);
+    return false;
+  }
+
   int getCCForParam(const juce::String &id) const {
     const juce::SpinLock::ScopedLockType sl(ccMapLock);
     auto it = ccMap_.find(id);
@@ -678,6 +719,7 @@ public:
       ccMap_.erase(id);
     else
       ccMap_[id] = juce::jlimit(0, 127, cc);
+    rebuildLearnedCcMaskLocked();
   }
   std::map<juce::String, int> getAllCCMappings() const {
     const juce::SpinLock::ScopedLockType sl(ccMapLock);
@@ -759,6 +801,9 @@ private:
     return false;
   }
   static inline constexpr const char *kFactoryPresetNames[] = {
+      "Crowded Home",
+      "Basic Ballad",
+      "Tastefully Heavy",
       "vibe coda",
       "Jimmy Jazz 888000000",
       "Full Gospel 888888888",
@@ -844,6 +889,7 @@ private:
     scanner.setMode(scannerMode.load());
     scanner.setDepth(scannerDepth.load());
     preamp.setDrive(drive.load());
+    preamp.setDriveType(driveType.load());
     preamp.setTone(tone.load());
     preamp.setSwell(swell.load());
     leslie.setMode(leslieMode.load());
@@ -1013,51 +1059,79 @@ private:
 inline void B3OrganProcessor::loadPresetByName(const juce::String &name) {
   struct B3PresetSpec {
     const char *name;
-    int d[9];
+    float d[9]; // 0.0 .. 8.0 drawbar position
     bool percOn, percSoft, percFast, percThird;
     int scanner;
     float drive, tone, click, leakage;
     int leslieMode;
     bool dual;
     float spread;
+    // Extended studio voicing (defaults match balanced 122/147 voicing)
+    int driveType = 0;      // 0=122 Tube, 1=147 Grind, 2=Lord Stack, 3=Warm Iron
+    int leslieCab = 2;      // 0=122C, 1=122O, 2=147C, 3=147O, 4=760C, 5=760O
+    float scannerDepth = 0.22f;
+    float roomMix = 0.38f;
+    float warmth = 0.55f;
+    float chorus = 0.35f;
+    float eqLow = 0.0f;
+    float eqMid = 0.0f;
+    float eqHigh = 0.0f;
+    float comp = 0.28f;
+    float reverb = 0.20f;
+    float delay = 0.22f;
   };
 
   static const B3PresetSpec kPresets[] = {
+      {"Crowded Home",           {8.0f,8.0f,5.6f,3.6f,2.4f,0.0f,0.0f,0.4f,0.0f}, false, true,  true,  false, 4, 0.774f, 0.956f, 0.351f, 0.02046f, 0, true,  0.518f, 1, 1, 0.22f, 0.898f, 0.830f, 0.616f, -1.2f, 0.0f, 2.2f, 0.52f, 0.26f, 0.22f},
+      {"Basic Ballad",           {6.0f,7.0f,5.0f,0.25f,0.0f,0.0f,0.0f,0.4f,0.0f}, false, false, true,  true,  4, 0.645f, 0.965f, 0.495f, 0.02046f, 0, true,  0.459f, 1, 0, 0.22f, 0.554f, 0.680f, 0.328f, -0.7f, 0.0f, 4.5f, 0.52f, 0.47f, 0.081f},
+      {"Tastefully Heavy",       {8.0f,8.0f,4.0f,6.0f,5.0f,3.0f,0.0f,1.0f,0.0f}, true,  true,  false, true,  4, 0.740f, 0.918f, 0.495f, 0.02046f, 0, true,  0.459f, 2, 1, 0.22f, 0.554f, 0.744f, 0.616f, -0.7f, 0.0f, 4.5f, 0.52f, 0.47f, 0.278f},
       {"vibe coda",              {8,8,8,0,4,6,6,6,6}, true,  true,  true,  false, 4, 0.7224f, 0.88f, 0.90f, 0.02046f, 0, true, 0.85f},
       {"Jimmy Jazz 888000000",   {8,8,8,0,0,0,0,0,0}, true,  true,  true,  true,  6, 0.22f, 0.64f, 0.58f, 0.020f, 0, false, 0.68f},
       {"Full Gospel 888888888",  {8,8,8,8,8,8,8,8,8}, false, true,  false, true,  6, 0.44f, 0.72f, 0.50f, 0.024f, 2, true,  0.78f},
       {"Green Onions",           {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 4, 0.34f, 0.66f, 0.55f, 0.020f, 0, false, 0.58f},
       {"Whiter Shade",           {6,8,8,6,0,0,0,0,0}, true,  true,  false, false, 5, 0.16f, 0.58f, 0.34f, 0.016f, 0, true,  0.72f},
-      {"Highway Star Grit",      {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 6, 0.86f, 0.76f, 0.68f, 0.028f, 2, true,  0.75f},
-      {"Whipping Post",          {8,8,8,6,4,2,0,0,0}, true,  true,  true,  true,  6, 0.64f, 0.70f, 0.56f, 0.024f, 2, true,  0.74f},
-      {"Gimme Some Lovin'",      {8,8,8,8,8,8,0,0,0}, false, true,  false, true,  6, 0.70f, 0.74f, 0.52f, 0.024f, 2, true,  0.72f},
-      {"Soul Sacrifice",         {8,8,8,0,0,0,0,0,8}, false, true,  false, true,  6, 0.56f, 0.72f, 0.58f, 0.022f, 2, true,  0.76f},
+      {"Highway Star Grit",      {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 6, 0.86f, 0.76f, 0.68f, 0.028f, 2, true,  0.75f, 2, 2},
+      {"Whipping Post",          {8,8,8,6,4,2,0,0,0}, true,  true,  true,  true,  6, 0.64f, 0.70f, 0.56f, 0.024f, 2, true,  0.74f, 1, 2},
+      {"Gimme Some Lovin'",      {8,8,8,8,8,8,0,0,0}, false, true,  false, true,  6, 0.70f, 0.74f, 0.52f, 0.024f, 2, true,  0.72f, 1, 2},
+      {"Soul Sacrifice",         {8,8,8,0,0,0,0,0,8}, false, true,  false, true,  6, 0.56f, 0.72f, 0.58f, 0.022f, 2, true,  0.76f, 1, 2},
       {"Joey D Bebop",           {8,3,8,0,0,0,0,0,0}, true,  false, true,  true,  6, 0.28f, 0.68f, 0.68f, 0.020f, 0, false, 0.65f},
       {"Reggae Bubble",          {8,0,8,0,0,0,0,0,0}, true,  true,  true,  false, 0, 0.22f, 0.46f, 0.64f, 0.014f, 1, false, 0.45f},
-      {"Midnight Ballad",        {8,4,8,0,0,0,0,0,0}, true,  true,  false, true,  6, 0.14f, 0.54f, 0.35f, 0.016f, 0, true,  0.78f},
-      {"Cathedral Majesty",      {8,6,8,8,6,8,4,4,6}, false, true,  false, true,  5, 0.22f, 0.68f, 0.28f, 0.018f, 0, true,  0.82f},
+      {"Midnight Ballad",        {8,4,8,0,0,0,0,0,0}, true,  true,  false, true,  6, 0.14f, 0.54f, 0.35f, 0.016f, 0, true,  0.78f, 3, 0},
+      {"Cathedral Majesty",      {8,6,8,8,6,8,4,4,6}, false, true,  false, true,  5, 0.22f, 0.68f, 0.28f, 0.018f, 0, true,  0.82f, 3, 1},
       // Legacy aliases for backward compatibility with older saved states
-      {"Rock Drive",             {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 6, 0.86f, 0.76f, 0.68f, 0.028f, 2, true,  0.75f},
+      {"Rock Drive",             {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 6, 0.86f, 0.76f, 0.68f, 0.028f, 2, true,  0.75f, 2, 2},
       {"Squabble",               {6,8,8,4,6,4,2,4,2}, false, true,  false, true,  6, 0.38f, 0.68f, 0.52f, 0.018f, 0, false, 0.65f},
   };
 
   for (const auto &p : kPresets) {
     if (name == p.name) {
       for (int i = 0; i < 9; ++i)
-        drawbar[(size_t)i].store((float)p.d[i] / 8.0f);
+        drawbar[(size_t)i].store(p.d[i] / 8.0f);
       percOn.store(p.percOn);
       percSoft.store(p.percSoft);
       percFast.store(p.percFast);
       percThird.store(p.percThird);
       scannerMode.store(p.scanner);
+      scannerDepth.store(p.scannerDepth);
       drive.store(p.drive);
+      driveType.store(p.driveType);
       tone.store(p.tone);
       clickDepth.store(p.click);
       leakage.store(p.leakage);
       leslieMode.store(p.leslieMode);
+      leslieCab.store(p.leslieCab);
       leslieBypass.store(false);
       leslieDual.store(p.dual);
       micSpread.store(p.spread);
+      roomMix.store(p.roomMix);
+      leslieWarmth.store(p.warmth);
+      leslieChorus.store(p.chorus);
+      eqLowDb.store(p.eqLow);
+      eqMidDb.store(p.eqMid);
+      eqHighDb.store(p.eqHigh);
+      compAmount.store(p.comp);
+      reverbMix.store(p.reverb);
+      delayMix.store(p.delay);
       break;
     }
   }
@@ -1075,6 +1149,7 @@ inline juce::var B3OrganProcessor::getState() const {
   o->setProperty("volume", (double)volume.load());
   o->setProperty("swell", (double)swell.load());
   o->setProperty("drive", (double)drive.load());
+  o->setProperty("driveType", driveType.load());
   o->setProperty("tone", (double)tone.load());
   o->setProperty("click", (double)clickDepth.load());
   o->setProperty("leakage", (double)leakage.load());
@@ -1183,6 +1258,7 @@ inline void B3OrganProcessor::applyState(const juce::var &v,
   if (obj->hasProperty("volume"))  volume.store((float)(double)obj->getProperty("volume"));
   if (obj->hasProperty("swell"))   swell.store((float)(double)obj->getProperty("swell"));
   if (obj->hasProperty("drive"))   drive.store((float)(double)obj->getProperty("drive"));
+  if (obj->hasProperty("driveType")) driveType.store(juce::jlimit(0, B3::Preamp::NumDriveTypes - 1, (int)obj->getProperty("driveType")));
   if (obj->hasProperty("tone"))    tone.store((float)(double)obj->getProperty("tone"));
   if (obj->hasProperty("click"))   clickDepth.store((float)(double)obj->getProperty("click"));
   if (obj->hasProperty("leakage")) leakage.store((float)(double)obj->getProperty("leakage"));
