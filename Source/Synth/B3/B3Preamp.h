@@ -21,9 +21,9 @@ public:
 
     swellCoef = 1.0f - std::exp(-1.0f / (0.006f * srF));
     swellBassCoef = 1.0f - std::exp(-kTwoPi * 185.0f / srF);
-    subSplitCoef = 1.0f - std::exp(-kTwoPi * 95.0f / srF);
-    beefLpCoef = 1.0f - std::exp(-kTwoPi * 620.0f / srF);
-    warmBodyCoef = 1.0f - std::exp(-kTwoPi * 210.0f / srF);
+    subSplitCoef = 1.0f - std::exp(-kTwoPi * 135.0f / srF);
+    beefLpCoef = 1.0f - std::exp(-kTwoPi * 520.0f / srF);
+    warmBodyCoef = 1.0f - std::exp(-kTwoPi * 230.0f / srF);
     dcR = std::exp(-kTwoPi * 15.0f / srF);
 
     biasAtkCoef = 1.0f - std::exp(-1.0f / (0.007f * srF));
@@ -69,21 +69,31 @@ public:
     constexpr float kTwoPi = 6.28318530717958647692f;
     const float srF = (float)sr;
 
-    const float dCurve = drive * (0.42f + 0.58f * drive);
-    const float preGain = 0.90f + dCurve * 5.2f;
-    const float compGain = 1.0f / (0.88f + 0.58f * dCurve);
+    // Normalize drive (UI knob spans 0..1.75) to clean 0..1 musical range.
+    const float dNorm = std::clamp(drive / 1.75f, 0.0f, 1.0f);
+    const float dCurve = dNorm * (0.50f + 0.50f * dNorm);
 
-    // 2-pole pre-drive HF glare smoothing (5.2 kHz clean -> 2.75 kHz at max drive)
-    const float preFc = std::max(2000.0f, std::min(5200.0f - 2450.0f * dCurve, srF * 0.42f));
+    // Authentic Leslie 122/147 6550 push-pull drive range (clean -> creamy
+    // singing rock crunch at 100%, never harsh square-wave fuzz).
+    const float preGain = 1.05f + dCurve * 2.85f;
+    const float compGain = 1.08f / (1.0f + 1.15f * dCurve);
+
+    // Pre-drive HF smoothing: keeps saturation vocal in 160-5600 Hz midrange
+    // with zero harsh transistor buzz while preserving singing UpMid/Bark.
+    const float preFc = std::clamp(5600.0f - 1100.0f * dCurve, 3800.0f, srF * 0.43f);
     const float preCoef = 1.0f - std::exp(-kTwoPi * preFc / srF);
 
-    // 2-pole post-drive transformer/cab Tone: 1.25 kHz warm -> 4.6 kHz open bite
-    const float rawToneHz = (1250.0f * std::pow(3.68f, tone)) * (1.0f - 0.16f * dCurve);
-    const float toneFc = std::clamp(rawToneHz, 850.0f, srF * 0.42f);
+    // Post-drive Tone: 1.05 kHz warm mahogany -> 5.0 kHz open bite.
+    // Opens gently (+16%) with drive so driven chords sing & cut like Blue3.
+    const float rawToneHz = (1050.0f * std::pow(4.75f, tone)) * (1.0f + 0.16f * dCurve);
+    const float toneFc = std::clamp(rawToneHz, 850.0f, srF * 0.44f);
     const float toneCoef = 1.0f - std::exp(-kTwoPi * toneFc / srF);
+    const float twoPoleBlend = 0.62f - 0.18f * dCurve;
 
-    const float subTighten = 0.42f * dCurve;
-    const float beefAmt = 0.35f + 0.65f * dCurve; // Thick 190..620 Hz woody chest
+    // Coupling-cap < 135 Hz tightening keeps bass clean & articulated at max drive
+    // while keeping thick 160..520 Hz mahogany low-mids full.
+    const float subTighten = 0.28f + 0.36f * dCurve;
+    const float beefAmt = 0.62f + 0.10f * dCurve;
 
     for (int s = 0; s < n; ++s) {
       swellSmoothed += swellCoef * (swellTarget - swellSmoothed);
@@ -106,21 +116,22 @@ public:
 
       preLpZ1 += preCoef * (beefed - preLpZ1);
       preLpZ2 += preCoef * (preLpZ1 - preLpZ2);
-      const float curIn = preLpZ2;
+      const float curIn = preLpZ1 + (preLpZ2 - preLpZ1) * (0.20f + 0.65f * std::min(1.0f, dCurve));
 
-      // 3. Dynamic cathode-bias, power-supply sag & signal-gated 120 Hz B+ tube ripple
+      // 3. Dynamic cathode-bias, power-supply sag & subtle 120 Hz B+ tube ripple
       const float absIn = std::abs(curIn);
       biasEnv += (absIn > biasEnv ? biasAtkCoef : biasRelCoef) * (absIn - biasEnv);
       const float nextRippleCos = rippleCos * rippleCosInc - rippleSin * rippleSinInc;
       rippleSin = rippleSin * rippleCosInc + rippleCos * rippleSinInc;
       rippleCos = nextRippleCos;
-      const float bPlusRipple = rippleSin * (0.011f * dCurve * std::min(1.0f, biasEnv * 2.5f));
-      // Matching-transformer LF flux intermodulation: sub-fundamentals gently bias upper harmonics
-      const float xformerFluxBias = 0.08f * dCurve * subSplitZ;
-      const float dynBias = dCurve * (0.14f + 0.24f * std::min(1.2f, biasEnv)) + xformerFluxBias;
+      const float bPlusRipple = rippleSin * (0.004f * dCurve * std::min(1.0f, biasEnv * 2.0f));
+      // Gentle asymmetric 2nd-harmonic triode bias (creamy even-order glue, zero intermod mud)
+      const float dynBias = (0.04f + dCurve * 0.09f) * (0.55f + 0.45f * std::min(1.0f, biasEnv));
       const float biasOffset = fastAtan(dynBias * 0.78f) * (1.0f / 0.78f);
-      const float sagGain = preGain * (1.0f + bPlusRipple) * (1.0f / (1.0f + 0.24f * dCurve * biasEnv));
-      const float powerDrive = 0.85f + 0.65f * dCurve;
+      // Natural 6550 tube compression / power-supply sag glues sustained chords together
+      const float sagGain = preGain * (1.0f + bPlusRipple) *
+                            (1.0f / (1.0f + (0.28f + 0.36f * dCurve) * biasEnv));
+      const float powerDrive = 0.85f + 0.48f * dCurve;
 
       // 4. 4x oversampled warm triode + 6550 + transformer core saturation
       const float delta = 0.25f * (curIn - prevSample);
@@ -139,19 +150,17 @@ public:
       dcX = sat;
       dcY = dcOut;
 
-      // 6. Sub-bass chest restoration + warm 210 Hz transformer weight
-      const float subRestore =
-          fastTanh(subSplitZ * (1.0f + 0.85f * dCurve)) * (0.52f * dCurve);
-      const float leveled = dcOut * compGain + subRestore;
+      // 6. Clean output level + warm 230 Hz mahogany body (no unscaled sub-bass boom!)
+      const float leveled = dcOut * compGain;
 
       warmBodyZ += warmBodyCoef * (leveled - warmBodyZ);
-      const float withBody = leveled + (0.18f + 0.20f * dCurve) * warmBodyZ;
+      const float withBody = leveled + (0.26f + 0.06f * dCurve) * warmBodyZ;
 
-      // 7. 2-pole warm Tone voicing
+      // 7. Smooth Tone voicing (1-pole airy top when clean, rounder 2-pole when driven)
       toneZ1 += toneCoef * (withBody - toneZ1);
       toneZ2 += toneCoef * (toneZ1 - toneZ2);
 
-      data[s] = toneZ2;
+      data[s] = toneZ1 + twoPoleBlend * (toneZ2 - toneZ1);
     }
 
     const float rippleMagSq = rippleCos * rippleCos + rippleSin * rippleSin;

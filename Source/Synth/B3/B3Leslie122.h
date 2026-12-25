@@ -57,15 +57,16 @@ public:
     reflLpCoef = 1.0f - std::exp(-(float)kTwoPi * std::min(2400.0f, srF * 0.40f) / srF);
     applyCabinetVoicing();
 
-    // Power-of-2 Doppler buffers (>= 12 ms)
-    const int minSize = (int)(sr * 0.012) + 64;
-    int pow2 = 128;
+    // Power-of-2 Doppler & 360-degree wall-bounce buffers (>= 42 ms)
+    const int minSize = (int)(sr * 0.042) + 64;
+    int pow2 = 256;
     while (pow2 < minSize)
       pow2 <<= 1;
     dlySize = pow2;
     dlyMask = pow2 - 1;
     hornBuf.assign((size_t)dlySize, 0.0f);
     drumBuf.assign((size_t)dlySize, 0.0f);
+    wallLpCoef = 1.0f - std::exp(-(float)kTwoPi * std::min(2550.0f, srF * 0.38f) / srF);
 
     // Baked-in Wood Room buffers: 6-tap early reflection line + 4 tight wood combs
     const int woodSize = (int)(sr * 0.045) + 32;
@@ -108,12 +109,14 @@ public:
       chBufL.assign((size_t)chSize, 0.0f);
       chBufR.assign((size_t)chSize, 0.0f);
       chPos = 0;
-      chInc1 = (float)(0.34 / sr);
-      chInc2 = (float)(0.53 / sr);
+      chInc1 = (float)(0.42 / sr);
+      chInc2 = (float)(0.63 / sr);
     }
-    wanderCoef = 1.0f - std::exp(-(float)kTwoPi * 1.4f / srF);
-    lm1Coef = 1.0f - std::exp(-(float)kTwoPi * 230.0f / srF);
-    lm2Coef = 1.0f - std::exp(-(float)kTwoPi * 560.0f / srF);
+    wanderCoef = 1.0f - std::exp(-(float)kTwoPi * 0.9f / srF);
+    lm1Coef = 1.0f - std::exp(-(float)kTwoPi * 210.0f / srF);
+    lm2Coef = 1.0f - std::exp(-(float)kTwoPi * 520.0f / srF);
+    chHpCoef = 1.0f - std::exp(-(float)kTwoPi * 175.0f / srF);
+    subMonoCoef = 1.0f - std::exp(-(float)kTwoPi * 145.0f / srF);
     cabB.rng = 1812433253u;
 
     setMode((int)mode);
@@ -149,9 +152,13 @@ public:
     lm1L = lm1R = lm2L = lm2R = 0.0f;
     cabA.drumWallZ[0] = cabA.drumWallZ[1] = 0.0f;
     cabB.drumWallZ[0] = cabB.drumWallZ[1] = 0.0f;
+    for (int i = 0; i < 4; ++i)
+      wallZ[i] = 0.0f;
     std::fill(chBufL.begin(), chBufL.end(), 0.0f);
     std::fill(chBufR.begin(), chBufR.end(), 0.0f);
     chPos = 0;
+    chHpL = chHpR = 0.0f;
+    subMonoZ = 0.0f;
     woodHpL = woodHpR = 0.0f;
 
     std::fill(hornBuf.begin(), hornBuf.end(), 0.0f);
@@ -185,7 +192,7 @@ public:
   void setRoomMix(float v) { roomMix = std::clamp(v, 0.0f, 1.0f); }
   void setWarmth(float v) { warmth = std::clamp(v, 0.0f, 1.0f); }
   void setChorusMix(float v) { chorusMix = std::clamp(v, 0.0f, 1.0f); }
-  void setDualMode(bool) {} // Always Dual Leslie 122
+  void setDualMode(bool d) { dualMode = d; }
 
   float getHornAngle() const { return cabA.hornAngle; }
   float getDrumAngle() const { return cabA.drumAngle; }
@@ -199,18 +206,23 @@ public:
     constexpr float kTwoPi = 6.28318530717958647692f;
     const float srF = (float)sr;
 
-    // Sweep smoothly from a single front-center virtual mic (micSpread = 0)
-    // to wide ~176 deg opposing stereo mics (micSpread = 1) without summing out-of-phase L/R.
-    const float micAngleMag = 1.54f * std::pow(micSpread, 0.85f);
-    const float cosMic = std::cos(micAngleMag);
-    const float sinMicL = std::sin(-micAngleMag);
-    const float sinMicR = std::sin(+micAngleMag);
+    // Sweep cleanly from true tight vintage mono (micSpread = 0) to wide,
+    // phase-solid studio stereo (micSpread = 1): +-68 deg horn, +-52 deg drum.
+    const float hornMicAngle = 1.18f * std::pow(micSpread, 0.85f);
+    const float cosMicH = std::cos(hornMicAngle);
+    const float sinMicHL = std::sin(-hornMicAngle);
+    const float sinMicHR = std::sin(+hornMicAngle);
+
+    const float drumMicAngle = 0.90f * std::pow(micSpread, 0.85f);
+    const float cosMicD = std::cos(drumMicAngle);
+    const float sinMicDL = std::sin(-drumMicAngle);
+    const float sinMicDR = std::sin(+drumMicAngle);
 
     const float roomEff = std::min(1.0f, roomMix * roomScale);
-    const float drySpeakerGain = 1.0f - 0.36f * roomEff;
-    const float woodWetGain = roomEff * 1.15f;
-    const float dynCabRes = cabResAmt * (0.25f + 1.55f * warmth);
-    const float warmAmt = warmth * 2.15f * warmMul;
+    const float drySpeakerGain = 1.0f - 0.34f * roomEff;
+    const float woodWetGain = roomEff * 1.35f;
+    const float dynCabRes = cabResAmt * (0.15f + 1.85f * warmth);
+    const float warmAmt = warmth * 2.85f * warmMul;
 
     for (int s = 0; s < n; ++s) {
       advanceCabinet(cabA, kTwoPi);
@@ -249,23 +261,43 @@ public:
       hornBuf[(size_t)writePos] = hp;
       drumBuf[(size_t)writePos] = lp;
 
-      // Always Dual asynchronous Leslie 122 stage
-      float aL = 0.0f, aR = 0.0f, bL = 0.0f, bR = 0.0f;
-      sampleCabinet(cabA, cosMic, sinMicL, sinMicR, srF, kTwoPi, 0.0f, slowBlend, aL, aR);
-      sampleCabinet(cabB, cosMic, sinMicL, sinMicR, srF, kTwoPi,
-                    0.00055f * srF, slowBlend, bL, bR);
+      // Primary physical Leslie cabinet (cabA) for locked-in single-rotor
+      // Doppler & AM throb; when dualMode is on, cabB adds a subtle 22%
+      // wide-stage second-cabinet aura without phase-canceling cabA's pulse.
+      float aL = 0.0f, aR = 0.0f;
+      sampleCabinet(cabA, cosMicH, sinMicHL, sinMicHR, cosMicD, sinMicDL,
+                    sinMicDR, srF, kTwoPi, 0.0f, slowBlend, aL, aR);
+
+      // 360-degree rotating wall reflections: sweeps cleanly from close-miked
+      // dry (roomMix = 0) to lush, enveloping 360-degree room halo (roomMix = 1).
+      float rotWallL = 0.0f, rotWallR = 0.0f;
+      sampleRotatingRoomWalls(cabA, srF, kTwoPi, rotWallL, rotWallR);
+      const float rotSpaceAmt = 0.08f + 0.56f * roomEff;
+
+      float spkL = aL + rotWallL * rotSpaceAmt;
+      float spkR = aR + rotWallR * rotSpaceAmt;
+      if (dualMode) {
+        float bL = 0.0f, bR = 0.0f;
+        sampleCabinet(cabB, cosMicH, sinMicHL, sinMicHR, cosMicD, sinMicDL,
+                      sinMicDR, srF, kTwoPi, 0.00055f * srF, slowBlend, bL, bR);
+        const float dualBlend = 0.16f + 0.10f * micSpread;
+        spkL = spkL * (1.0f - 0.45f * dualBlend) + bR * dualBlend;
+        spkR = spkR * (1.0f - 0.45f * dualBlend) + bL * dualBlend;
+      }
 
       if (++writePos >= dlySize)
         writePos = 0;
 
-      const float wideL = (0.86f * aL + 0.14f * aR) * 0.78f +
-                          (0.18f * bL + 0.08f * bR) * 0.50f;
-      const float wideR = (0.18f * aR + 0.08f * aL) * 0.50f +
-                          (0.86f * bR + 0.14f * bL) * 0.78f;
-      const float narrowL = 0.5f * (aL + bL) * 0.92f;
-      const float narrowR = 0.5f * (aR + bR) * 0.92f;
-      const float spkL = narrowL + micSpread * (wideL - narrowL);
-      const float spkR = narrowR + micSpread * (wideR - narrowR);
+      // Acoustic bass physics (< 145 Hz stays mono-locked) + true SPREAD
+      // scaling from tight vintage mono (0%) to wide studio stereo (100%).
+      {
+        const float midS = 0.5f * (spkL + spkR);
+        const float sideS = 0.5f * (spkL - spkR);
+        subMonoZ += subMonoCoef * (sideS - subMonoZ);
+        const float tightSide = (sideS - 0.90f * subMonoZ) * (0.12f + 0.92f * micSpread);
+        spkL = midS + tightSide;
+        spkR = midS - tightSide;
+      }
 
       // Birch cabinet resonance + dual-mode internal cavity standing waves (Closed vs Open)
       cabWarmL += cabCoef * (spkL - cabWarmL);
@@ -313,20 +345,23 @@ public:
       closeL = (closeL + bodyL + 0.14f * warmth * fastSat(bodyL * 1.25f)) * effWarmNorm;
       closeR = (closeR + bodyR + 0.14f * warmth * fastSat(bodyR * 1.25f)) * effWarmNorm;
 
-      // Built-in Dimension-style stereo chorus (cross-coupled, opposing LFOs)
+      // Lush Dimension-style stereo chorus, high-passed > 175 Hz so sub-bass
+      // stays tight while CHORUS slider delivers rich, unmistakable stereo swirl.
       if (chorusMix > 0.004f && chSize > 0) {
-        chBufL[(size_t)chPos] = closeL;
-        chBufR[(size_t)chPos] = closeR;
+        chHpL += chHpCoef * (closeL - chHpL);
+        chHpR += chHpCoef * (closeR - chHpR);
+        chBufL[(size_t)chPos] = closeL - chHpL;
+        chBufR[(size_t)chPos] = closeR - chHpR;
         chPh1 += chInc1; if (chPh1 >= 1.0f) chPh1 -= 1.0f;
         chPh2 += chInc2; if (chPh2 >= 1.0f) chPh2 -= 1.0f;
         const float l1 = fastSinNorm(chPh1);
         const float l2 = fastSinNorm(chPh2);
-        const float wetL = 0.62f * chRead(chBufL, (0.0105f + 0.0009f * l1) * srF) +
-                           0.38f * chRead(chBufR, (0.0178f + 0.0007f * l2) * srF);
-        const float wetR = 0.62f * chRead(chBufR, (0.0125f - 0.0009f * l1) * srF) +
-                           0.38f * chRead(chBufL, (0.0151f - 0.0007f * l2) * srF);
-        closeL = closeL * (1.0f - 0.22f * chorusMix) + wetL * 0.82f * chorusMix;
-        closeR = closeR * (1.0f - 0.22f * chorusMix) + wetR * 0.82f * chorusMix;
+        const float wetL = 0.60f * chRead(chBufL, (0.0110f + 0.0017f * l1) * srF) +
+                           0.40f * chRead(chBufR, (0.0185f + 0.0014f * l2) * srF);
+        const float wetR = 0.60f * chRead(chBufR, (0.0132f - 0.0017f * l1) * srF) +
+                           0.40f * chRead(chBufL, (0.0160f - 0.0014f * l2) * srF);
+        closeL = closeL * (1.0f - 0.24f * chorusMix) + wetL * 0.88f * chorusMix;
+        closeR = closeR * (1.0f - 0.24f * chorusMix) + wetR * 0.88f * chorusMix;
         if (++chPos >= chSize) chPos = 0;
       }
 
@@ -346,25 +381,25 @@ public:
         if (++woodWritePos >= woodBufSize)
           woodWritePos = 0;
 
-        // Cross-coupled warm wood room tail (~0.42s)
+        // Cross-coupled warm wood room tail (~0.48s)
         woodHpL += woodHpCoef * (erL - woodHpL);
         woodHpR += woodHpCoef * (erR - woodHpR);
-        const float sendL = (erL - woodHpL) * 0.42f;
-        const float sendR = (erR - woodHpR) * 0.42f;
+        const float sendL = (erL - woodHpL) * 0.48f;
+        const float sendR = (erR - woodHpR) * 0.48f;
 
         float tailL = 0.0f, tailR = 0.0f;
         for (int c = 0; c < 4; ++c) {
           const int pL = woodCombPosL[c];
           const float oL = woodCombBufL[c][(size_t)pL];
           woodCombLpL[c] += woodDampCoef * (oL - woodCombLpL[c]);
-          woodCombBufL[c][(size_t)pL] = sendL + woodCombLpL[c] * 0.74f;
+          woodCombBufL[c][(size_t)pL] = sendL + woodCombLpL[c] * 0.78f;
           woodCombPosL[c] = (pL + 1 >= woodCombLenL[c]) ? 0 : (pL + 1);
           tailL += oL;
 
           const int pR = woodCombPosR[c];
           const float oR = woodCombBufR[c][(size_t)pR];
           woodCombLpR[c] += woodDampCoef * (oR - woodCombLpR[c]);
-          woodCombBufR[c][(size_t)pR] = sendR + woodCombLpR[c] * 0.74f;
+          woodCombBufR[c][(size_t)pR] = sendR + woodCombLpR[c] * 0.78f;
           woodCombPosR[c] = (pR + 1 >= woodCombLenR[c]) ? 0 : (pR + 1);
           tailR += oR;
         }
@@ -420,7 +455,7 @@ private:
     c.drumSpeed += (c.drumTarget - c.drumSpeed) *
                    (c.drumTarget > c.drumSpeed ? c.drumAccel : c.drumDecel);
 
-    // Natural motor/belt/bearing speed wander (non-periodic, gives living movement)
+    // Subtle natural AC motor/belt speed wander (~+-1.5%, organic without warble)
     c.rng ^= c.rng << 13; c.rng ^= c.rng >> 17; c.rng ^= c.rng << 5;
     const float nzH = (float)(c.rng & 0xFFFFFFu) * (2.0f / 16777216.0f) - 1.0f;
     c.rng ^= c.rng << 13; c.rng ^= c.rng >> 17; c.rng ^= c.rng << 5;
@@ -428,44 +463,45 @@ private:
     c.wanderH += wanderCoef * (nzH - c.wanderH);
     c.wanderD += wanderCoef * (nzD - c.wanderD);
 
-    c.hornAngle += c.hornSpeed * (1.0f + 0.7f * c.wanderH);
-    c.drumAngle += c.drumSpeed * (1.0f + 0.6f * c.wanderD);
+    c.hornAngle += c.hornSpeed * (1.0f + 0.035f * c.wanderH);
+    c.drumAngle += c.drumSpeed * (1.0f + 0.030f * c.wanderD);
     if (c.hornAngle >= kTwoPi) c.hornAngle -= kTwoPi;
     if (c.drumAngle >= kTwoPi) c.drumAngle -= kTwoPi;
   }
 
-  inline void sampleCabinet(RotorCab &c, float cosMic, float sinMicL,
-                            float sinMicR, float srF, float kTwoPi,
+  inline void sampleCabinet(RotorCab &c, float cosMicH, float sinMicHL,
+                            float sinMicHR, float cosMicD, float sinMicDL,
+                            float sinMicDR, float srF, float kTwoPi,
                             float baseOffsetSamples, float slowBlend,
                             float &outL, float &outR) noexcept {
     float cosHA, sinHA, cosDA, sinDA;
     fastCosSin(c.hornAngle, cosHA, sinHA);
     fastCosSin(kTwoPi - c.drumAngle, cosDA, sinDA);
 
-    const float wallSwirl = 1.0f + 0.45f * slowBlend;
-    const float effReflMix = reflMix * (1.0f + 0.35f * slowBlend);
+    const float wallSwirl = 1.0f + 0.35f * slowBlend;
+    const float effReflMix = reflMix * (1.0f + 0.25f * slowBlend);
 
     float micOut[2] = {0.0f, 0.0f};
     for (int mi = 0; mi < 2; ++mi) {
-      const float sinMic = (mi == 0) ? sinMicL : sinMicR;
-      const float cosH = cosHA * cosMic - sinHA * sinMic;
-      const float sinH = sinHA * cosMic + cosHA * sinMic;
+      const float sinMicH = (mi == 0) ? sinMicHL : sinMicHR;
+      const float cosH = cosHA * cosMicH - sinHA * sinMicH;
+      const float sinH = sinHA * cosMicH + cosHA * sinMicH;
 
       const float hDly = baseOffsetSamples + (hornDopp + 0.0005f + hornDopp * sinH) * srF;
-      const float rDly1 = baseOffsetSamples + (0.00195f - 0.00024f * wallSwirl * sinH) * srF;
-      const float rDly2 = baseOffsetSamples + (0.00290f - 0.00017f * wallSwirl * cosH) * srF;
+      const float rDly1 = baseOffsetSamples + (0.00195f - 0.00028f * wallSwirl * sinH) * srF;
+      const float rDly2 = baseOffsetSamples + (0.00290f - 0.00020f * wallSwirl * cosH) * srF;
 
       const float hornDirect = readCubic(hornBuf.data(), writePos, hDly);
       const float hornRear =
           (rearGain > 0.0f)
               ? rearGain * readCubic(hornBuf.data(), writePos,
-                                     baseOffsetSamples + (0.00430f - 0.00066f * cosH) * srF)
+                                     baseOffsetSamples + (0.00430f - 0.00072f * cosH) * srF)
               : 0.0f;
       const float hornWall = 0.65f * readCubic(hornBuf.data(), writePos, rDly1) +
                              0.35f * readCubic(hornBuf.data(), writePos, rDly2) - hornRear;
 
       const float normFace = 0.5f + 0.5f * cosH;
-      const float shapedFace = normFace * (0.72f + 0.28f * normFace);
+      const float shapedFace = normFace * (0.76f + 0.24f * normFace);
       const float dispCoef = dispMinCoef + dispSpanCoef * shapedFace;
       c.dispZ[mi] += dispCoef * (hornDirect - c.dispZ[mi]);
       const float hornDispersed = hornDirectMix * hornDirect + (1.0f - hornDirectMix) * c.dispZ[mi];
@@ -474,11 +510,12 @@ private:
       const float hornLobe = hornLobeBase + hornLobeDepth * shapedFace;
       const float hornSig = (hornDispersed * hornLobe + c.reflZ[mi] * effReflMix) * hornGain;
 
-      const float cosD = cosDA * cosMic - sinDA * sinMic;
-      const float sinD = sinDA * cosMic + cosDA * sinMic;
-      const float dDly = baseOffsetSamples + (0.00090f + 0.00027f * sinD) * srF;
+      const float sinMicD = (mi == 0) ? sinMicDL : sinMicDR;
+      const float cosD = cosDA * cosMicD - sinDA * sinMicD;
+      const float sinD = sinDA * cosMicD + cosDA * sinMicD;
+      const float dDly = baseOffsetSamples + (0.00090f + 0.00022f * sinD) * srF;
       const float drumDirect = readCubic(drumBuf.data(), writePos, dDly);
-      const float dwDly = baseOffsetSamples + (0.00340f - 0.00042f * cosD) * srF;
+      const float dwDly = baseOffsetSamples + (0.00340f - 0.00048f * cosD) * srF;
       const float drumWall = readCubic(drumBuf.data(), writePos, dwDly);
       c.drumWallZ[mi] += reflLpCoef * (drumWall - c.drumWallZ[mi]);
       const float drumLobe = drumLobeBase + drumLobeDepth * (0.5f + 0.5f * cosD);
@@ -490,6 +527,58 @@ private:
     outR = micOut[1];
   }
 
+  // Samples 4 physical room walls around the spinning cabinet so each wall
+  // receives its own instantaneous Doppler shift & directional horn lobe and
+  // reflects back to the stereo mics 6.8..24.7 ms later.
+  inline void sampleRotatingRoomWalls(const RotorCab &c, float srF,
+                                      float kTwoPi, float &outL,
+                                      float &outR) noexcept {
+    // Wall azimuths: Left-front (-68 deg), Right-front (+68 deg),
+    // Left-rear (-142 deg), Right-rear (+142 deg)
+    static constexpr float kWallCos[4] = {0.3746f, 0.3746f, -0.7880f, -0.7880f};
+    static constexpr float kWallSin[4] = {-0.9272f, 0.9272f, -0.6157f, 0.6157f};
+    static constexpr float kWallDelaySec[4] = {0.0068f, 0.0083f, 0.0157f, 0.0219f};
+    static constexpr float kWallGain[4] = {0.34f, 0.32f, 0.27f, 0.24f};
+    // Cross-panning to L/R mics (near wall dominates, far wall arrives slightly softer)
+    static constexpr float kPanL[4] = {0.82f, 0.26f, 0.74f, 0.34f};
+    static constexpr float kPanR[4] = {0.26f, 0.82f, 0.34f, 0.74f};
+
+    float cosHA, sinHA, cosDA, sinDA;
+    fastCosSin(c.hornAngle, cosHA, sinHA);
+    fastCosSin(kTwoPi - c.drumAngle, cosDA, sinDA);
+
+    const float wallDoppH = hornDopp * 1.05f;
+    const float wallDoppD = 0.00024f;
+    float sumL = 0.0f, sumR = 0.0f;
+
+    for (int w = 0; w < 4; ++w) {
+      const float cosH = cosHA * kWallCos[w] + sinHA * kWallSin[w];
+      const float sinH = sinHA * kWallCos[w] - cosHA * kWallSin[w];
+      const float cosD = cosDA * kWallCos[w] + sinDA * kWallSin[w];
+      const float sinD = sinDA * kWallCos[w] - cosDA * kWallSin[w];
+
+      const float dlyH = (kWallDelaySec[w] + wallDoppH * sinH) * srF;
+      const float dlyD = (kWallDelaySec[w] * 1.12f + wallDoppD * sinD) * srF;
+
+      const float hRaw = readCubic(hornBuf.data(), writePos, dlyH);
+      const float dRaw = readCubic(drumBuf.data(), writePos, dlyD);
+
+      const float hLobe = 0.22f + 0.78f * (0.5f + 0.5f * cosH);
+      const float dLobe = 0.38f + 0.62f * (0.5f + 0.5f * cosD);
+      const float raw = (hRaw * hLobe * hornGain + dRaw * dLobe * drumGain * 0.72f) * kWallGain[w];
+
+      // Wooden wall HF absorption (~2.55 kHz)
+      wallZ[w] += wallLpCoef * (raw - wallZ[w]);
+      const float bounced = wallZ[w];
+
+      sumL += bounced * kPanL[w];
+      sumR += bounced * kPanR[w];
+    }
+
+    outL = sumL;
+    outR = sumR;
+  }
+
   void applyCabinetVoicing() {
     constexpr double kTwoPi = 6.28318530717958647692;
     const float srF = (float)sr;
@@ -498,16 +587,18 @@ private:
     const bool is760 = (modelIdx == 2);
     const bool isOpen = (((int)cabType) & 1) != 0;
 
-    // 122 = classic warm studio/jazz speeds; 147 = brisker rock/gospel; 760 = snappy solid-state stage
-    const double hSlowA = is760 ? 56.0 : (is147 ? 51.0 : 48.0);
-    const double hFastA = is760 ? 445.0 : (is147 ? 420.0 : 402.0);
-    const double dSlowA = is760 ? 46.0 : (is147 ? 42.0 : 40.0);
-    const double dFastA = is760 ? 375.0 : (is147 ? 355.0 : 342.0);
+    // Authentic physical Leslie RPMs:
+    // 122 = classic ~40/408 RPM warm studio; 147 = 42/422 RPM punchy rock/gospel;
+    // 760 = 46/448 RPM snappy solid-state touring cab.
+    const double hSlowA = is760 ? 46.0 : (is147 ? 42.0 : 39.5);
+    const double hFastA = is760 ? 448.0 : (is147 ? 422.0 : 408.0);
+    const double dSlowA = is760 ? 41.0 : (is147 ? 38.0 : 35.0);
+    const double dFastA = is760 ? 378.0 : (is147 ? 356.0 : 340.0);
 
-    const float hAccA = is760 ? 0.38f : (is147 ? 0.56f : 0.66f);
-    const float hDecA = is760 ? 0.85f : (is147 ? 1.24f : 1.38f);
-    const float dAccA = is760 ? 1.85f : (is147 ? 2.55f : 2.85f);
-    const float dDecA = is760 ? 2.75f : (is147 ? 3.85f : 4.20f);
+    const float hAccA = is760 ? 0.36f : (is147 ? 0.52f : 0.62f);
+    const float hDecA = is760 ? 0.88f : (is147 ? 1.24f : 1.48f);
+    const float dAccA = is760 ? 1.85f : (is147 ? 2.55f : 2.95f);
+    const float dDecA = is760 ? 2.75f : (is147 ? 3.90f : 4.40f);
 
     cabA.hornSlow = rpmToRadPerSample(hSlowA);
     cabA.hornFast = rpmToRadPerSample(hFastA);
@@ -548,36 +639,36 @@ private:
       double cav1Hz, cav1Db, cav1Q, cav2Hz, cav2Db, cav2Q;
     };
     static constexpr Voice kV[6] = {
-        // 122 CLOSED: warm 6550 tube bloom, woody sealed birch resonance, clear balanced highs
-        {740.0, 5600.0, 1040.0, 2.8, 0.85, 720.0, 5800.0,
-         0.44f, 132.0f, 0.36f, 0.16f, 1.04f, 1.22f, 7800.0f, 0.82f,
-         1.48f, 0.00044f, 0.00f, 0.24f, 0.90f, 0.38f, 0.62f, 0.24f,
-         128.0, 3.2, 2.4, 276.0, 2.6, 2.7},
-        // 122 OPEN: vented rear panel collapses box modes, adds back-wave comb & silky room air
-        {760.0, 6800.0, 1150.0, 2.4, 0.85, 1050.0, 8400.0,
-         0.08f, 150.0f, 0.10f, 0.38f, 1.14f, 0.96f, 9600.0f, 1.55f,
-         1.12f, 0.00058f, 0.44f, 0.28f, 0.88f, 0.44f, 0.56f, 0.12f,
-         172.0, 0.6, 1.1, 410.0, -0.5, 1.2},
-        // 147 CLOSED: punchy, bright horn bark, tight cabinet, rock/gospel (default)
-        {960.0, 7400.0, 1700.0, 5.8, 0.95, 720.0, 6600.0,
-         0.22f, 165.0f, 0.22f, 0.22f, 1.45f, 0.82f, 7600.0f, 1.00f,
-         0.95f, 0.00046f, 0.00f, 0.24f, 0.94f, 0.40f, 0.60f, 0.18f,
-         152.0, 2.4, 2.2, 318.0, 2.1, 2.6},
-        // 147 OPEN: brightest, widest, vented rear chamber & biggest Doppler space
-        {980.0, 9200.0, 1750.0, 5.0, 1.00, 1100.0, 9800.0,
-         0.05f, 175.0f, 0.08f, 0.42f, 1.35f, 0.78f, 12000.0f, 1.75f,
-         0.75f, 0.00068f, 0.48f, 0.30f, 0.88f, 0.46f, 0.54f, 0.10f,
-         195.0, 0.5, 1.0, 445.0, -0.6, 1.2},
-        // 760 CLOSED: solid-state touring cab — dry tight bass, forward 2.35 kHz cut, crisp top
-        {850.0, 10200.0, 2350.0, 5.4, 1.25, 1050.0, 9600.0,
-         0.16f, 174.0f, 0.26f, 0.30f, 1.42f, 1.04f, 11800.0f, 0.88f,
-         0.35f, 0.00060f, 0.00f, 0.26f, 0.92f, 0.42f, 0.58f, 0.20f,
-         174.0, 2.2, 2.6, 385.0, 2.5, 2.9},
-        // 760 OPEN: wide aggressive stage projection, crisp upper-harmonic shimmer, zero wool
-        {880.0, 12200.0, 2420.0, 4.8, 1.20, 1400.0, 12400.0,
-         0.04f, 188.0f, 0.06f, 0.48f, 1.38f, 0.94f, 14500.0f, 1.65f,
-         0.25f, 0.00078f, 0.52f, 0.32f, 0.86f, 0.48f, 0.52f, 0.09f,
-         220.0, 0.4, 1.0, 500.0, -0.5, 1.1}};
+        // 122 CLOSED: thick vintage mahogany jazz/soul — huge woody low-mid body, velvety 950 Hz horn, smooth 3.8 kHz top
+        {740.0, 3800.0, 950.0, 2.2, 0.85, 620.0, 3800.0,
+         0.56f, 140.0f, 0.36f, 0.20f, 0.84f, 1.48f, 4400.0f, 0.92f,
+         1.50f, 0.00038f, 0.00f, 0.32f, 0.82f, 0.36f, 0.64f, 0.28f,
+         155.0, 4.4, 2.0, 295.0, 3.2, 2.2},
+        // 122 OPEN: back panel off — box resonance collapses, airy 5.8 kHz horn, rear-wave comb & lush wood room
+        {780.0, 5800.0, 1150.0, 2.8, 0.90, 960.0, 6800.0,
+         0.08f, 155.0f, 0.14f, 0.40f, 0.98f, 1.22f, 7000.0f, 1.55f,
+         1.10f, 0.00044f, 0.46f, 0.34f, 0.80f, 0.40f, 0.60f, 0.16f,
+         175.0, 0.6, 1.1, 410.0, -1.6, 1.2},
+        // 147 CLOSED: classic rock/gospel — thick solid low end + unmistakable punchy +4.2 dB 1.52 kHz horn bark
+        {840.0, 5600.0, 1520.0, 4.2, 0.95, 720.0, 5600.0,
+         0.28f, 160.0f, 0.26f, 0.26f, 1.02f, 1.32f, 6200.0f, 1.05f,
+         1.05f, 0.00041f, 0.00f, 0.30f, 0.84f, 0.36f, 0.64f, 0.24f,
+         168.0, 2.8, 2.0, 325.0, 1.6, 2.4},
+        // 147 OPEN: wide aggressive studio-rock projection, bright 8.2 kHz top & lush Doppler swirl
+        {880.0, 8200.0, 1720.0, 4.5, 1.00, 1100.0, 8600.0,
+         0.06f, 178.0f, 0.12f, 0.44f, 1.08f, 1.12f, 9400.0f, 1.65f,
+         0.72f, 0.00046f, 0.50f, 0.34f, 0.80f, 0.42f, 0.58f, 0.14f,
+         200.0, 0.6, 1.0, 380.0, -1.8, 1.2},
+        // 760 CLOSED: 90W solid-state touring cab — tight punchy bass, dry 260 Hz scoop, fierce +5.8 dB 2.25 kHz cut
+        {860.0, 9600.0, 2250.0, 5.8, 1.15, 1120.0, 9400.0,
+         0.12f, 175.0f, 0.26f, 0.36f, 1.18f, 1.28f, 10800.0f, 0.90f,
+         0.28f, 0.00044f, 0.00f, 0.30f, 0.82f, 0.38f, 0.62f, 0.24f,
+         115.0, 3.2, 1.8, 260.0, -3.2, 1.6},
+        // 760 OPEN: maximum stadium projection — tight lows, wide-open 12 kHz shimmer, razor-fast rotor
+        {900.0, 12000.0, 2450.0, 5.5, 1.15, 1420.0, 12000.0,
+         0.04f, 190.0f, 0.10f, 0.50f, 1.18f, 1.14f, 13500.0f, 1.60f,
+         0.18f, 0.00048f, 0.54f, 0.34f, 0.80f, 0.42f, 0.58f, 0.14f,
+         120.0, 2.2, 1.6, 280.0, -4.0, 1.4}};
     const Voice &v = kV[std::clamp((int)cabType, 0, 5)];
 
     // Crossover
@@ -650,6 +741,7 @@ private:
   Mode mode = Slow;
   CabinetType cabType = Cab147Closed;
   bool bypass = false;
+  bool dualMode = false;
   float micSpread = 0.65f;
   float roomMix = 0.32f;
   float cabResAmt = 0.24f;
@@ -671,10 +763,14 @@ private:
   float lm1Coef = 0.03f, lm2Coef = 0.07f;
   float lm1L = 0, lm1R = 0, lm2L = 0, lm2R = 0;
 
-  // Built-in Dimension-style stereo chorus
+  // Built-in Dimension-style stereo chorus (high-passed > 280 Hz)
   std::vector<float> chBufL, chBufR;
   int chSize = 0, chMask = 0, chPos = 0;
   float chPh1 = 0.0f, chPh2 = 0.25f, chInc1 = 0.0f, chInc2 = 0.0f;
+  float chHpCoef = 0.04f, chHpL = 0.0f, chHpR = 0.0f;
+  float subMonoCoef = 0.02f, subMonoZ = 0.0f;
+  float wallLpCoef = 0.28f;
+  float wallZ[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
   inline float chRead(const std::vector<float> &b, float dly) const noexcept {
     const float rp = (float)(chPos + chSize) - dly;
