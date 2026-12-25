@@ -1032,7 +1032,7 @@
 				<div class="hero-meta-row">
 					<a class="release-pill" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener">
 						<span class="badge" data-i18n="hero.badge">НОВОЕ · V2.0.2</span>
-						<span data-i18n="hero.pillText">22 языка, редизайн Hairspray и Quadra Edit, Stage Genie и DYN RTA EQ</span>
+						<span data-i18n="hero.pillText">23 языка, редизайн Hairspray и Quadra Edit, Stage Genie и RTA POST EQ</span>
 					</a>
 					<span class="mono" style="font-size:11.5px; color:var(--fg-dim);">WINDOWS x64 &middot; MACOS UNIVERSAL &middot; GPL V3</span>
 				</div>
@@ -1043,10 +1043,10 @@
 						<p class="hero-sub" data-i18n="hero.sub">Бесплатный open-source хост VST3 / VST2 / CLAP / LV2 / AU для Windows и macOS. Независимые шины FOH и IEM, переключение песен без обрывов и пять встроенных инструментов для сцены.</p>
 						<div class="hero-actions">
 							<a class="btn btn-primary btn-lg" href="#download" data-i18n="hero.ctaDownload">Скачать бесплатно (v2.0.2)</a>
-							<a class="btn btn-ghost btn-lg" href="#listen" data-i18n="hero.ctaListen">Послушать звуки</a>
+							<a class="btn btn-ghost btn-lg" href="#listen" data-i18n="hero.ctaListen">Послушать встроенные звуки</a>
 							<a class="btn btn-ghost btn-lg" href="manual-ru.html" data-manual-link data-i18n="hero.ctaManual">Руководство</a>
 						</div>
-						<div class="hero-note" data-i18n="hero.note">Менее 25 МБ · Бесплатно навсегда · Без аккаунта</div>
+						<div class="hero-note" data-i18n="hero.note">Автономное приложение ~25 МБ · Бесплатно навсегда, и стоит каждой копейки · Без аккаунта</div>
 					</div>
 
 					<!-- Quick Hero Audio Preview -->
@@ -1109,7 +1109,7 @@
 					</div>
 					<div class="spec-cell">
 						<div class="spec-k" data-i18n="specs.3.k">Маршрутизация</div>
-						<div class="spec-v" data-i18n="specs.3.v">FOH + IEM + 4 Aux</div>
+						<div class="spec-v" data-i18n="specs.3.v">Dual FOH + IEM + 4 Aux</div>
 					</div>
 					<div class="spec-cell">
 						<div class="spec-k" data-i18n="specs.4.k">Контроллеры</div>
@@ -1125,7 +1125,7 @@
 				<div class="app-frame">
 					<div class="app-frame-bar">
 						<div class="frame-dots"><span></span><span></span><span></span></div>
-						<span data-i18n="frames.console">FANFARE v2.0.2 · ЖИВАЯ КОНСОЛЬ · ШИНЫ FOH / IEM · 4 AUX</span>
+						<span data-i18n="frames.console">FANFARE v2.0.2 · ЖИВАЯ КОНСОЛЬ · ДВОЙНЫЕ ШИНЫ FOH / IEM · 4 AUX-ВОЗВРАТА</span>
 						<span class="frame-tag">ASIO / COREAUDIO</span>
 					</div>
 					<img src="screenshots/ru/fanfare_v1_82_console.jpg" data-base-img="fanfare_v2_console.jpg" alt="Fanfare v2.0.2 live mixer console with channel strips, 4 Aux Returns, dual FOH and IEM VU meters, and Snapshots Rail" data-lightbox="fanfare_v2_console.jpg" />
@@ -1141,39 +1141,39 @@
 						<div class="eyebrow" data-i18n="why.eyebrow">Почему Fanfare</div>
 						<h2 class="h2" data-i18n="why.h2">Никаких графов узлов. Никакой паутины проводов. Только каналы, шины и мастера.</h2>
 					</div>
-					<p data-i18n="why.lead">Fanfare устроен как настоящий концертный пульт с быстрым доступом к FOH, IEM и пресетам.</p>
+					<p data-i18n="why.lead">Большинство концертных хостов встречают вас пустой схемой коммутации. Fanfare — open-source хост с идеологией настоящего пульта, созданный для работающих музыкантов: он сочетает понятный микшерный workflow Brainspawn Forte с современным мультиформатным хостингом и растущим сообществом игроков и контрибьюторов. Вы играете музыку, а не работаете в IT-поддержке.</p>
 				</div>
 
 				<div class="matrix-3">
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.0.tag">01 · Архитектура сцены</div>
 						<h3 class="h3" data-i18n="why.cards.0.h3">Раздельные шины FOH и IEM.</h3>
-						<p data-i18n="why.cards.0.p">Отдельные мастер-фейдеры, индикаторы VU и триммер IEM на каждом канале (от -inf до +6 дБ).</p>
+						<p data-i18n="why.cards.0.p">Отдельные мастер-фейдеры, индикаторы VU и триммер IEM на каждом канале (от -inf до +6 дБ): делайте пианино громче в своих ушах, не трогая то, что слышит зал.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.1.tag">02 · Без пауз</div>
 						<h3 class="h3" data-i18n="why.cards.1.h3">Атомарная предзагрузка в фоне.</h3>
-						<p data-i18n="why.cards.1.p">Сет-листы заранее готовят следующую песню и переключаются менее чем за миллисекунду.</p>
+						<p data-i18n="why.cards.1.p">Сет-листы заранее готовят следующую песню на фоновых ядрах, молча проверяют каждый плагин и переключаются меньше чем за миллисекунду. Если плагин падает, текущая песня продолжает играть.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.2.tag">03 · Готово к игре</div>
-						<h3 class="h3" data-i18n="why.cards.2.h3">Пять встроенных инструментов.</h3>
-						<p data-i18n="why.cards.2.p">Единый браузер Fanfare Sounds для Quadra, Doo-B B3, HotelBar EP, Hairspray и Poloshirt FM.</p>
+						<h3 class="h3" data-i18n="why.cards.2.h3">Пять серьёзных встроенных инструментов.</h3>
+						<p data-i18n="why.cards.2.p">Единый браузер Fanfare Sounds для всех 5 движков: 4-частная рабочая станция Quadra (+ опциональная библиотека 2 ГБ и 36 пресетов), орган Doo-B B3, HotelBar Rhodes и Wurli, Hairspray Analog/Wavetable и Poloshirt FM.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.3.tag">04 · Свобода железа</div>
 						<h3 class="h3" data-i18n="why.cards.3.h3">Stage Setups и 78 карт CC.</h3>
-						<p data-i18n="why.cards.3.p">Привязывайте песни к логическим ролям (@Main Keys, @Upper Keys) для 31 MIDI-устройства.</p>
+						<p data-i18n="why.cards.3.p">Привязывайте песни к логическим ролям (@Main Keys, @Upper Keys, @Control Surface) на 31 MIDI-устройстве, плюс снимки маршрутизации ASIO/CoreAudio и FOH/IEM для каждого рига.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.4.tag">05 · Надёжность на сцене</div>
-						<h3 class="h3" data-i18n="why.cards.4.h3">Быстрое восстановление USB.</h3>
-						<p data-i18n="why.cards.4.p">Выдернули кабель? Воткните обратно и играйте. Panic и Rig Doctor всегда под рукой.</p>
+						<h3 class="h3" data-i18n="why.cards.4.h3">Восстановление USB, которому не страшен даже басист.</h3>
+						<p data-i18n="why.cards.4.p">Выдернули USB-кабель посреди сета? Воткните обратно, посчитайте до трёх и играйте дальше. Встроенный Panic глушит залипшие ноты за один аудиоблок, а Rig Doctor чинит сломанные песни.</p>
 					</div>
 					<div class="m-cell">
 						<div class="m-tag" data-i18n="why.cards.5.tag">06 · Свободный код</div>
 						<h3 class="h3" data-i18n="why.cards.5.h3">Без подписок и аккаунтов.</h3>
-						<p data-i18n="why.cards.5.p">Читаемые JSON-файлы с резервными копиями и историей версий (GPL v3).</p>
+						<p data-i18n="why.cards.5.p">Одно автономное приложение ~25 МБ под GPL v3. Ваши песни — читаемые JSON-файлы с автоматическими бэкапами и историей версий. Форкайте, проверяйте код или просто играйте на нём всегда.</p>
 					</div>
 				</div>
 			</div>
@@ -1187,7 +1187,7 @@
 						<div class="eyebrow" data-i18n="instSection.eyebrow">Встроенные инструменты</div>
 						<h2 class="h2" data-i18n="instSection.h2">Пять сценических инструментов ещё до загрузки VST.</h2>
 					</div>
-					<p data-i18n="instSection.lead">Все работают нативно с MIDI CC Learn и мгновенным вызовом в песнях и сценах.</p>
+					<p data-i18n="instSection.lead">Все работают нативно внутри Fanfare с полным MIDI CC Learn и мгновенным вызовом в песнях и снапшотах. Нажмите на любой инструмент ниже, чтобы изучить его и послушать живые FOH-записи.</p>
 				</div>
 
 				<div class="inst-shell">
@@ -1219,8 +1219,8 @@
 							<img id="inst-img" src="quadra_perform_v2.jpg" alt="Quadra 4-Part Workstation" data-lightbox="quadra_perform_v2.jpg" />
 						</div>
 						<div class="inst-stage-meta">
-							<h3 id="inst-title" data-i18n="instSection.items.0.title">Quadra 4-Part Workstation</h3>
-							<p id="inst-desc" data-i18n="instSection.items.0.desc">Наслаивайте, делите и настраивайте 4 части SF2/SFZ с плавным кроссфейдом, дизайном из шлифованного металла и 3-полосным RTA POST EQ.</p>
+							<h3 id="inst-title" data-i18n="instSection.items.0.title">Рабочая станция Quadra на 4 части</h3>
+							<p id="inst-desc" data-i18n="instSection.items.0.desc">Вдохновлён классическими сценическими рэками Roland S-330/JV-5080 и Yamaha MOTIF. Наслаивайте, делите, панорамируйте и настраивайте до 4 частей SF2/SFZ одновременно: подготовка банков в фоне, бесшовный кроссфейд, общие Mod FX (Tremolo / Leslie 122), Juno Chorus, Delay, Reverb и 3-полосный EQ. Опирается на опциональную библиотеку звуков ~2 ГБ, безопасную для коммерческого использования (Chateau Grand, 6-слойный Salamander C5, струнные/медь/деревянные духовые/литавры No Budget Orchestra, аккордеоны, гитары) и 36 встроенных пресетов.</p>
 							<div class="inst-audio-row" id="inst-audio-row"></div>
 						</div>
 					</div>
@@ -1236,7 +1236,7 @@
 						<div class="eyebrow" data-i18n="listen.eyebrow">Послушайте</div>
 						<h2 class="h2" data-i18n="listen.h2">Двенадцать демо. Ноль внешних VST.</h2>
 					</div>
-					<p data-i18n="listen.lead">Записано вживую встроенным 24-битным FOH WAV-рекордером на пяти встроенных инструментах.</p>
+					<p data-i18n="listen.lead">Каждый клип ниже сыгран вживую и записан напрямую со встроенного 24-битного FOH WAV-рекордера Fanfare — только на пяти встроенных инструментах и бесплатных, безопасных для коммерческого использования наборах звуков Quadra.</p>
 				</div>
 
 				<div class="audio-grid" id="audio-grid">
@@ -1366,18 +1366,18 @@
 
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
-						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Для сцен по всему миру · 22 языка</div>
-						<h2 class="h2" data-i18n="stage.h2I18n">Fanfare знает язык музыки — и ещё 22 других.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrowI18n">Для сцен по всему миру · 23 языка</div>
+						<h2 class="h2" data-i18n="stage.h2I18n">Fanfare знает язык музыки — и ещё 23.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bulletsI18n.0"><strong>Мгновенное переключение UI без перезапуска:</strong> Английский и 22 встроенных языка с родной письменностью прямо из верхней панели.</li>
-							<li data-i18n-html="stage.bulletsI18n.1"><strong>22 локализованных руководства:</strong> Каждое HTML-руководство точно совпадает с терминами интерфейса и включает скриншоты на этом языке.</li>
-							<li data-i18n-html="stage.bulletsI18n.2"><strong>Stage Genie и сайт на 22 языках:</strong> Задавайте вопросы на своём языке и переходите сразу к нужному руководству.</li>
+							<li data-i18n-html="stage.bulletsI18n.0"><strong>Мгновенное переключение UI без перезапуска:</strong> Английский и 23 встроенных языка с родной письменностью — от Deutsch, Español и Français до বাংলা, 日本語, 한국어, 简体中文, हिन्दी, ਪੰਜਾਬੀ и ไทย — прямо из верхней панели.</li>
+							<li data-i18n-html="stage.bulletsI18n.1"><strong>23 локализованных руководства:</strong> Каждое HTML-руководство точно совпадает с терминами интерфейса и включает скриншоты на этом языке.</li>
+							<li data-i18n-html="stage.bulletsI18n.2"><strong>Stage Genie и сайт на 23 языках:</strong> Задавайте вопросы на своём языке и переходите сразу к нужному руководству.</li>
 						</ul>
 					</div>
 					<div class="lang-showcase">
 						<div class="app-frame-bar">
 							<div class="frame-dots"><span></span><span></span><span></span></div>
-							<span data-i18n="frames.i18n">23 ЯЗЫКА · НАЖМИТЕ ДЛЯ ПРЕДПРОСМОТРА САЙТА</span>
+							<span data-i18n="frames.i18n">24 ЯЗЫКА · НАЖМИТЕ ДЛЯ ПРЕДПРОСМОТРА САЙТА</span>
 							<span class="frame-tag">LIVE SWITCH</span>
 						</div>
 						<div class="lang-cloud" id="lang-cloud">
@@ -1411,13 +1411,13 @@
 
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
-						<div class="eyebrow" data-i18n="stage.eyebrow1">Новое в v2.0.2 · Fanfare Sounds</div>
-						<h2 class="h2" data-i18n="stage.h2_1">Единый каталог для всех пяти встроенных инструментов.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrow1">Новое в v2.0.2 · Fanfare Sounds и репетиции</div>
+						<h2 class="h2" data-i18n="stage.h2_1">Единый тщательно отобранный каталог для всех пяти встроенных инструментов.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets1.0"><strong>Браузер Fanfare Sounds:</strong> Прослушивайте пианино, EP, органы B3, духовые, пэды, лиды и свои пресеты всех 5 движков в одном окне без перезаписи VST-каналов.</li>
+							<li data-i18n-html="stage.bullets1.0"><strong>Браузер Fanfare Sounds:</strong> Прослушивайте отобранные пианино, EP, органы B3, духовые, пэды, лиды и свои пресеты всех 5 движков в едином каталоге с категориями, с защитой пустых слотов: VST-каналы никогда не будут перезаписаны.</li>
 							<li data-i18n-html="stage.bullets1.1"><strong>Бесшовный кроссфейд Quadra:</strong> Новые банки SF2/SFZ предзагружаются в фоне, пока аккорды звучат, и плавно сменяются за 160 мс.</li>
-							<li data-i18n-html="stage.bullets1.2"><strong>Обновлённый Poloshirt FM PLAY &amp; EDIT:</strong> 8 живых макросов, наглядные полосы операторов, перетаскиваемые огибающие и кликабельная схема алгоритмов.</li>
-							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad и зеркало PDF на планшете:</strong> Ноты PDF с ночным режимом, перелистыванием педалью MIDI, петлёй A-B, замедлением 75%/85%/100% и автосинхронизацией по Wi-Fi.</li>
+							<li data-i18n-html="stage.bullets1.2"><strong>Обновлённый Poloshirt FM PLAY &amp; EDIT:</strong> Быстрый сценический обзор с 8 живыми макросами, наглядные полосы операторов с перетаскиваемыми уровнями, перетаскиваемые огибающие и кликабельная схема алгоритмов.</li>
+							<li data-i18n-html="stage.bullets1.3"><strong>Gig Notepad и зеркало PDF на планшете:</strong> Ноты PDF с ночным режимом Dark-Stage, перелистыванием педалью MIDI, репетиционной петлёй A-B, замедлением 75%/85%/100% с Key-Lock и автоматическим зеркалированием PDF по Wi-Fi на iPad или планшет.</li>
 						</ul>
 					</div>
 					<div class="app-frame">
@@ -1432,10 +1432,10 @@
 
 				<div class="split-feature" style="margin-bottom:84px;">
 					<div>
-						<div class="eyebrow" data-i18n="stage.eyebrow2">Stage Setups</div>
+						<div class="eyebrow" data-i18n="stage.eyebrow2">Новое в v2.0 · Stage Setups</div>
 						<h2 class="h2" data-i18n="stage.h2_2">Меняйте клавиши или карту без правки песен.</h2>
 						<ul class="bullet-list">
-							<li data-i18n-html="stage.bullets2.0"><strong>До 31 MIDI-устройства сразу:</strong> Привязывайте каналы к логическим ролям <code>@Main Keys</code>, <code>@Upper Keys</code> или <code>@Control Surface</code> вместо USB-портов.</li>
+							<li data-i18n-html="stage.bullets2.0"><strong>До 31 MIDI-устройства сразу:</strong> Привязывайте каналы к логическим ролям <code>@Main Keys</code>, <code>@Upper Keys</code> или <code>@Control Surface</code> вместо сырых USB-портов ОС.</li>
 							<li data-i18n-html="stage.bullets2.1"><strong>Learn в одно нажатие и живой монитор:</strong> Нажмите клавишу на арендованном синтезаторе на саундчеке — все сплиты, слои и песни подстроятся мгновенно.</li>
 							<li data-i18n-html="stage.bullets2.2"><strong>Настройка на каждое устройство:</strong> Глобальное транспонирование без залипаний, переназначение MIDI-канала, кривые velocity и инверсия педали сустейна.</li>
 							<li data-i18n-html="stage.bullets2.3"><strong>Снимок аудиоинтерфейса:</strong> Сохраняйте драйвер ASIO/CoreAudio и пары выходов FOH/IEM для переключения между студией и рэком.</li>
@@ -1461,11 +1461,11 @@
 						<img src="screenshots/ru/midi_effects_panel.png" data-base-img="midi_effects_panel.png" alt="MIDI Effects panel with Transpose, Arpeggiator, Octaver, Scale Harmony, Chord Trigger, and 2D Velocity Curve" data-lightbox="midi_effects_panel.png" />
 					</div>
 					<div>
-						<div class="eyebrow" data-i18n="stage.eyebrow3">MIDI-эффекты</div>
-						<h2 class="h2" data-i18n="stage.h2_3">Гармонизация, аккорды и импорт Ripchord .rpc.</h2>
+						<div class="eyebrow" data-i18n="stage.eyebrow3">Новое в v2.0 · MIDI-эффекты</div>
+						<h2 class="h2" data-i18n="stage.h2_3">Scale Harmony, Chord Trigger и импорт Ripchord .rpc.</h2>
 						<ul class="bullet-list">
 							<li data-i18n-html="stage.bullets3.0"><strong>Визуальный маппер аккордов (4 октавы):</strong> Записывайте аккорды прямо с клавиатуры, заполняйте трезвучия/септаккорды или импортируйте <code>.rpc</code> из Ripchord.</li>
-							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности без залипаний нот.</li>
+							<li data-i18n-html="stage.bullets3.1"><strong>Scale Harmony и сценические пресеты:</strong> Автоматические диатонические терции, квинты, сексты и октавы в любой тональности, плюс встроенные пресеты сплит-гармонии с ведением голоса без залипших нот.</li>
 							<li data-i18n-html="stage.bullets3.2"><strong>MIDI-набор на каждый канал:</strong> Арпеджиатор, октавер, транспонирование (-48…+48 пт), 2D-кривая velocity и фильтры Sustain/Mod/Pitch.</li>
 						</ul>
 					</div>
@@ -1480,7 +1480,7 @@
 					<div>
 						<div class="eyebrow" data-i18n="plugins.eyebrow">Ваши плагины</div>
 						<h2 class="h2" data-i18n="plugins.h2">Запускайте привычные плагины безопасно.</h2>
-						<p class="lead" style="margin-top:16px;" data-i18n="plugins.lead">Сканирование в отдельном процессе с карантином защищает концерт.</p>
+						<p class="lead" style="margin-top:16px;" data-i18n="plugins.lead">Сканирование плагинов в отдельном процессе с карантином сбоев не даст плохому плагину уронить ваш концерт. Проверено вживую на реальных концертах с самыми тяжеловесными плагинами.</p>
 						<div class="format-pills">
 							<span class="pill accent">VST3</span>
 							<span class="pill accent">VST2</span>
@@ -1521,7 +1521,7 @@
 						<div class="eyebrow" data-i18n="gallery.eyebrow">Галерея</div>
 						<h2 class="h2" data-i18n="gallery.h2">Каждый экран для тёмной сцены.</h2>
 					</div>
-					<p data-i18n="gallery.lead">Выберите вкладку или нажмите на картинку для увеличения.</p>
+					<p data-i18n="gallery.lead">Нажмите на вкладку ниже, чтобы изучить микшеры, DSP-каналы, браузер Sound Library, Tablet HUD, Pedalboard и Dual-Deck Break DJ. Нажмите на изображение, чтобы развернуть на весь экран.</p>
 				</div>
 
 				<div class="gallery-tabs" id="gallery-tabs"></div>
@@ -1542,8 +1542,8 @@
 			<div class="container">
 				<div class="download-box">
 					<div class="eyebrow" data-i18n="download.eyebrow">Скачать</div>
-					<h2 class="h2" data-i18n-html="download.h2Html">Подключайте клавиши и <span style="color:var(--accent);">играйте сегодня.</span></h2>
-					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">Бесплатно навсегда под GPL v3. Без аккаунтов и подписок.</p>
+					<h2 class="h2" data-i18n-html="download.h2Html">Подключайте клавиши и <span style="color:var(--accent);">играйте сегодня вечером.</span></h2>
+					<p class="lead" style="margin:16px auto 0;" data-i18n="download.lead">Бесплатно навсегда под GPL v3. Без аккаунтов, подписок и донглов. Ваши песни, пресеты и плагины остаются на вашем компьютере.</p>
 
 					<div class="download-actions">
 						<a class="btn btn-primary btn-lg" href="https://github.com/openrig-host/fanfare/releases/latest" target="_blank" rel="noopener" data-i18n="download.btnGithub">Скачать v2.0.2 (GitHub)</a>
@@ -1591,8 +1591,8 @@
 				<div class="community-card">
 					<div>
 						<div class="eyebrow" style="margin-bottom:10px;" data-i18n="download.communityEyebrow">Сообщество и отзывы</div>
-						<h3 class="h3" data-i18n="download.communityH3">Создаётся вместе с живыми музыкантами.</h3>
-						<p data-i18n="download.communityP">Нашли ошибку или есть идея? Откройте Справка → Отправить отзыв в Fanfare или GitHub Discussions.</p>
+						<h3 class="h3" data-i18n="download.communityH3">Создаётся вместе с концертными музыкантами со всего мира.</h3>
+						<p data-i18n="download.communityP">Заметили странность на своём риге, нужен новый шаблон контроллера или есть идея для сцены? Откройте Справка → Отправить отзыв прямо в Fanfare или напишите в GitHub Discussions.</p>
 					</div>
 					<div style="display:flex; gap:10px; flex-wrap:wrap;">
 						<a class="btn btn-primary" href="https://github.com/openrig-host/fanfare/discussions" target="_blank" rel="noopener">GitHub Discussions &rarr;</a>
@@ -1612,7 +1612,7 @@
 						<img src="Fanfare_Icon.png" alt="Fanfare" />
 						<span>FANFARE</span>
 					</a>
-					<p style="font-size:13.5px; color:var(--fg-dim); max-width:34ch; margin-top:10px;" data-i18n="footer.tagline">Бесплатный open-source хост для живых выступлений.</p>
+					<p style="font-size:13.5px; color:var(--fg-dim); max-width:34ch; margin-top:10px;" data-i18n="footer.tagline">Бесплатный open-source хост для концертной работы, созданный для практикующих музыкантов и поддержанный растущим сообществом игроков и контрибьюторов. Бесплатно навсегда, и стоит каждой копейки.</p>
 				</div>
 				<div class="footer-col">
 					<h4 data-i18n="footer.colProduct">Продукт</h4>
