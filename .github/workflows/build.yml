@@ -297,6 +297,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout Fanfare (full history for changelog)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Download Windows artifact
         uses: actions/download-artifact@v4
         with:
@@ -321,19 +326,36 @@ jobs:
           if [[ -n "$MAC_ZIP" ]]; then
             mv "$MAC_ZIP" nightly-assets/Fanfare-nightly-macOS-Universal.zip
           fi
-          NOTES=$(cat <<EOF
-          Rolling nightly build from \`trunk\` (\`${SHORT_SHA}\`).
 
-          **Channel:** Nightly (pre-release, unsigned — for testing and dogfooding only; never pushed to Sparkle or Microsoft Store)
-          **Safe to update mid-tour:** No — use the [Recommended Release](https://github.com/openrig-host/fanfare/releases/latest) for gigs.
+          LAST_TAG="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+          CHANGES=""
+          if [[ -n "$LAST_TAG" ]]; then
+            CHANGES="$(gh api "repos/${{ github.repository }}/releases/generate-notes" \
+              -f tag_name="nightly" \
+              -f target_commitish="${GITHUB_SHA}" \
+              -f previous_tag_name="${LAST_TAG}" \
+              --jq '.body' 2>/dev/null || true)"
+            if [[ -z "$CHANGES" ]]; then
+              COMMITS="$(git log --no-merges --max-count=50 --pretty=format:'- %s (`%h`)' "${LAST_TAG}..HEAD")"
+              CHANGES="$(printf '### Changes since %s\n%s\n\n**Full Changelog**: https://github.com/%s/compare/%s...%s' \
+                "$LAST_TAG" "$COMMITS" "${{ github.repository }}" "$LAST_TAG" "$SHORT_SHA")"
+            fi
+          fi
 
-          ### Rollback
-          Song files stay backwards-compatible with the current Recommended Release. To revert, reinstall the Recommended Release from [Releases](https://github.com/openrig-host/fanfare/releases).
-          EOF
-          )
+          {
+            printf 'Rolling nightly build from `trunk` (`%s`).\n\n' "$SHORT_SHA"
+            printf '**Channel:** Nightly (pre-release, unsigned — for testing and dogfooding only; never pushed to Sparkle or Microsoft Store)\n'
+            printf '**Safe to update mid-tour:** No — use the [Recommended Release](https://github.com/openrig-host/fanfare/releases/latest) for gigs.\n\n'
+            if [[ -n "$CHANGES" ]]; then
+              printf '%s\n\n' "$CHANGES"
+            fi
+            printf '### Rollback\n'
+            printf 'Song files stay backwards-compatible with the current Recommended Release. To revert, reinstall the Recommended Release from [Releases](https://github.com/openrig-host/fanfare/releases).\n'
+          } > nightly-notes.md
+
           if gh release view nightly --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release edit nightly --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes "$NOTES"
+            gh release edit nightly --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
             gh release upload nightly nightly-assets/* --repo "${{ github.repository }}" --clobber
           else
-            gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes "$NOTES"
+            gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
           fi
