@@ -1620,6 +1620,17 @@ public:
       proc.setDrive((float)centeredToValue(driveKnob.getValue(), kDriveC, kDriveMax));
     };
 
+    driveTypeBox.addItem("122 Tube", 1);
+    driveTypeBox.addItem("147 Grind", 2);
+    driveTypeBox.addItem("Lord Stack", 3);
+    driveTypeBox.addItem("Warm Iron", 4);
+    driveTypeBox.setSelectedId(proc.driveType.load() + 1, juce::dontSendNotification);
+    driveTypeBox.setTooltip("Select tube overdrive circuit (122 Tube, 147 Grind, Lord Stack, Warm Iron)");
+    driveTypeBox.onChange = [this] {
+      proc.setDriveType(juce::jlimit(0, B3::Preamp::NumDriveTypes - 1, driveTypeBox.getSelectedId() - 1));
+    };
+    addAndMakeVisible(driveTypeBox);
+
     setupKnob(toneKnob, toneLabel, "TONE", 0.0, 1.0, 0.005);
     setCenteredControl(toneKnob, kToneC, 1.0);
     toneKnob.onValueChange = [this] {
@@ -1965,9 +1976,11 @@ public:
       FanfareB3::Ui::drawBrushedBronzePanel(
           bg, studioCardRect.toFloat(),
           "ONBOARD STUDIO FX");
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, extCardRect.toFloat(),
-          "EXTERNAL VST3 INSERTS (PRE-LESLIE SAT  /  EXT LESLIE)");
+      if (!extCardRect.isEmpty()) {
+        FanfareB3::Ui::drawBrushedBronzePanel(
+            bg, extCardRect.toFloat(),
+            "EXTERNAL VST3 INSERTS (PRE-LESLIE SAT  /  EXT LESLIE)");
+      }
     }
 
     g.drawImageAt(cachedBgImage, 0, 0);
@@ -2033,15 +2046,29 @@ public:
 
     area.removeFromTop(6);
 
-    // Studio FX + External VST3 bar scales smoothly with window height (76..114 px)
+    // Studio FX + External VST3 bar scales smoothly with window height (76..114 px).
+    // Hide the External VST3 Inserts panel when hosted inside a standalone/VST3
+    // instrument (e.g. Quadra) where onPickExtPlugin is unbound.
     const int bottomH = juce::jlimit(76, 114, area.getHeight() * 16 / 100);
     auto bottomBar = area.removeFromBottom(bottomH);
     area.removeFromBottom(6);
     const int gap = 6;
-    const int studioW = (bottomBar.getWidth() - gap) * 48 / 100;
-    studioCardRect = bottomBar.removeFromLeft(studioW);
-    bottomBar.removeFromLeft(gap);
-    extCardRect = bottomBar;
+    const bool showExtInserts = static_cast<bool>(onPickExtPlugin);
+    if (showExtInserts) {
+      const int studioW = (bottomBar.getWidth() - gap) * 48 / 100;
+      studioCardRect = bottomBar.removeFromLeft(studioW);
+      bottomBar.removeFromLeft(gap);
+      extCardRect = bottomBar;
+    } else {
+      studioCardRect = bottomBar;
+      extCardRect = {};
+    }
+    for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
+      extSlotLabel[e].setVisible(showExtInserts);
+      extPickBtn[e].setVisible(showExtInserts);
+      extEditBtn[e].setVisible(showExtInserts);
+      extBypBtn[e].setVisible(showExtInserts);
+    }
 
     // Layout Studio FX Card (6 knobs: EQ Low, Mid, High, Comp, Reverb, Delay)
     {
@@ -2065,7 +2092,7 @@ public:
     }
 
     // Layout External VST3 Card (2 insert rows: SAT VST, LESLIE VST)
-    {
+    if (showExtInserts) {
       auto c = extCardRect.reduced(8, 6);
       c.removeFromTop(18);
       const int rowH = juce::jlimit(20, 32, c.getHeight() / 2);
@@ -2124,7 +2151,8 @@ public:
     // 2. Layout AO-28 Preamp Card (labels + LEDs locked tightly above knobs!)
     {
       auto c = preampCardRect.reduced(10, 6);
-      c.removeFromTop(18);
+      auto hdrRow = c.removeFromTop(20);
+      driveTypeBox.setBounds(hdrRow.removeFromRight(104).reduced(0, 1));
       auto swellRow = c.removeFromBottom(24);
       swellLabel.setBounds(swellRow.removeFromLeft(48));
       swellSlider.setBounds(swellRow.reduced(2, 1));
@@ -2236,6 +2264,7 @@ private:
 
   juce::Slider driveKnob, toneKnob, clickKnob, leakKnob, volKnob, swellSlider;
   juce::Label driveLabel, toneLabel, clickLabel, leakLabel, volLabel, swellLabel;
+  juce::ComboBox driveTypeBox;
 
   juce::ToggleButton leslieSpeedRocker, leslieBrakeBtn, leslieOpenToggle;
   juce::ComboBox leslieModelBox;
@@ -2442,6 +2471,8 @@ private:
     scannerDepthSlider.setValue(proc.scannerDepth.load(), juce::dontSendNotification);
 
     driveKnob.setValue(valueToCentered(proc.drive.load(), kDriveC, kDriveMax), juce::dontSendNotification);
+    if (!driveTypeBox.isPopupActive())
+      driveTypeBox.setSelectedId(proc.driveType.load() + 1, juce::dontSendNotification);
     toneKnob.setValue(valueToCentered(proc.tone.load(), kToneC, 1.0), juce::dontSendNotification);
     clickKnob.setValue(valueToCentered(proc.clickDepth.load(), kClickC, 1.0), juce::dontSendNotification);
     leakKnob.setValue(valueToCentered(proc.leakage.load(), kLeakC, kLeakMax), juce::dontSendNotification);
