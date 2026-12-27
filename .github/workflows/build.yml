@@ -81,7 +81,7 @@ jobs:
   build-macos-arch:
     name: "macOS (${{ matrix.arch }})"
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -153,7 +153,7 @@ jobs:
         with:
           name: fanfare-app-${{ matrix.arch }}
           path: fanfare-${{ matrix.arch }}.tar
-          retention-days: 1
+          retention-days: 5
           if-no-files-found: error
 
   package-macos-universal:
@@ -289,7 +289,12 @@ jobs:
   publish-nightly:
     name: "Publish Rolling Nightly Pre-Release"
     needs: [build-windows, package-macos-universal]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/trunk'
+    # Windows is the gate. A flaky or queue-starved macOS runner must not
+    # block the nightly; the notes state when the Mac build is missing.
+    if: >-
+      always() &&
+      github.event_name == 'push' && github.ref == 'refs/heads/trunk' &&
+      needs.build-windows.result == 'success'
     concurrency:
       group: publish-nightly
       cancel-in-progress: true
@@ -309,10 +314,20 @@ jobs:
           path: nightly-assets
 
       - name: Download macOS artifact
+        id: mac-artifact
+        if: needs.package-macos-universal.result == 'success'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: Fanfare-macOS
           path: nightly-assets
+
+      - name: Move nightly tag to this commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f nightly "${GITHUB_SHA}"
+          git push -f origin refs/tags/nightly
 
       - name: Update rolling nightly pre-release
         env:
@@ -323,8 +338,10 @@ jobs:
             mv nightly-assets/Fanfare.exe nightly-assets/Fanfare-nightly-win64.exe
           fi
           MAC_ZIP="$(ls nightly-assets/Fanfare-*-macOS-Universal.zip 2>/dev/null | head -n 1 || true)"
+          HAS_MAC=false
           if [[ -n "$MAC_ZIP" ]]; then
             mv "$MAC_ZIP" nightly-assets/Fanfare-nightly-macOS-Universal.zip
+            HAS_MAC=true
           fi
 
           LAST_TAG="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
@@ -346,6 +363,9 @@ jobs:
             printf 'Rolling nightly build from `trunk` (`%s`).\n\n' "$SHORT_SHA"
             printf '**Channel:** Nightly (pre-release, unsigned — for testing and dogfooding only; never pushed to Sparkle or Microsoft Store)\n'
             printf '**Safe to update mid-tour:** No — use the [Recommended Release](https://github.com/openrig-host/fanfare/releases/latest) for gigs.\n\n'
+            if [[ "$HAS_MAC" != "true" ]]; then
+              printf '> **macOS build missing from this nightly.** The GitHub macOS runner failed or timed out; Windows is current. The Mac download returns on the next successful trunk build.\n\n'
+            fi
             if [[ -n "$CHANGES" ]]; then
               printf '%s\n\n' "$CHANGES"
             fi
@@ -354,7 +374,10 @@ jobs:
           } > nightly-notes.md
 
           if gh release view nightly --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release edit nightly --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
+            gh release edit nightly --repo "${{ github.repository }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
+            if [[ "$HAS_MAC" != "true" ]]; then
+              gh release delete-asset nightly Fanfare-nightly-macOS-Universal.zip --repo "${{ github.repository }}" --yes 2>/dev/null || true
+            fi
             gh release upload nightly nightly-assets/* --repo "${{ github.repository }}" --clobber
           else
             gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
