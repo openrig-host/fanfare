@@ -529,8 +529,22 @@ void MainComponent::setupSlotComponents() {
         }
       };
 
+      bool stripHasInstrument = false;
+      if (slot != nullptr) {
+        for (int layer = 0; layer < chainIndex; ++layer) {
+          if (slot->isChainSlotSynth(layer) || slot->isChainSlotFm(layer) ||
+              slot->isChainSlotB3(layer) || slot->isChainSlotEp(layer) ||
+              slot->isChainSlotGrand73(layer) || slot->isChainSlotSoundFont(layer) ||
+              slot->getPluginInstance(layer) != nullptr) {
+            stripHasInstrument = true;
+            break;
+          }
+        }
+      }
+
       pluginPickerOverlay = std::make_unique<Fanfare::PluginPickerOverlay>(
-          engine, chainIndex, !isMonitorIn, hasExisting, currentName, std::move(cbs));
+          engine, chainIndex, !isMonitorIn, hasExisting, currentName,
+          std::move(cbs), stripHasInstrument);
       addAndMakeVisible(pluginPickerOverlay.get());
       pluginPickerOverlay->setBounds(getLocalBounds());
       pluginPickerOverlay->toFront(true);

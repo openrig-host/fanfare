@@ -26,6 +26,7 @@
 #include "StageSetupManager.h"
 #include "SetlistManager.h"
 #include "OutOfProcessPluginScanner.h"
+#include "PluginPickerModel.h"
 #include "PluginQuarantine.h"
 #include "RigBuilder.h"
 #include "FanfareConstants.h"
@@ -4366,6 +4367,117 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
                   triggers.trackCcEdge(104, 127, 3) == CcEdge::press,
               "Click MIDI: only releasing the same CC on the same channel rearms it");
         runDefectRegressionTests(check);
+        // Smart Plugin Picker: VST3 moduleinfo.json, vendor cleanup, deduplication,
+        // fuzzy/initials search, and additive known_plugins.json round-trip
+        {
+            using namespace Fanfare::PluginPickerModel;
+
+            // 1. Steinberg SDK moduleinfo.json with trailing commas (Instrument)
+            const juce::String instJson = R"({
+                "Name": "Hammond B-3X",
+                "Factory Info": {
+                    "Vendor": "IK Multimedia Production srl",
+                    "Flags": { "Unicode": true, },
+                },
+                "Classes": [
+                    {
+                        "Category": "Audio Module Class",
+                        "Name": "Hammond B-3X",
+                        "Sub Categories": ["Instrument", "Synth",],
+                    },
+                ],
+            })";
+            Vst3ModuleMeta instMeta;
+            check(parseVst3ModuleInfoJson(instJson, instMeta) &&
+                      instMeta.vendor == "IK Multimedia" &&
+                      instMeta.hasTypeMetadata && instMeta.isInstrument,
+                  "SmartPicker: moduleinfo.json trailing commas + vendor cleanup + Instrument");
+
+            // 2. FX moduleinfo.json with pipe-delimited Sub Categories
+            const juce::String fxJson = R"({
+                "Factory Info": { "Vendor": "Native Instruments GmbH" },
+                "Classes": [
+                    { "Category": "Audio Module Class", "Sub Categories": "Fx|Reverb" }
+                ]
+            })";
+            Vst3ModuleMeta fxMeta;
+            check(parseVst3ModuleInfoJson(fxJson, fxMeta) &&
+                      fxMeta.vendor == "Native Instruments" &&
+                      fxMeta.hasTypeMetadata && !fxMeta.isInstrument,
+                  "SmartPicker: moduleinfo.json FX pipe-string + GmbH cleanup");
+
+            // 3. Smart path inference walks past per-plugin wrapper folder (Roland/ZENOLOGY/ZENOLOGY.vst3)
+            const juce::File tempRoot = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                            .getChildFile("fanfare_picker_test_" + juce::Uuid().toString());
+            const juce::File rolandPlug = tempRoot.getChildFile("VST3").getChildFile("Roland")
+                                              .getChildFile("ZENOLOGY").getChildFile("ZENOLOGY.vst3");
+            rolandPlug.getParentDirectory().createDirectory();
+            rolandPlug.create();
+            check(inferManufacturerFromPathSmart(rolandPlug.getFullPathName()) == "Roland",
+                  "SmartPicker: skips per-plugin folder to infer parent vendor (Roland)");
+            tempRoot.deleteRecursively();
+
+            // 4. Multi-format deduplication + sibling metadata cross-pollination
+            std::vector<ExternalPluginInput> inputs;
+            inputs.push_back({10, "Omnisphere (VST2)", "C:/VstPlugins/Omnisphere.dll",
+                              "Spectrasonics", true, true, true, false, 1000});
+            inputs.push_back({11, "Omnisphere", "C:/Program Files/Common Files/VST3/Omnisphere.vst3",
+                              "Other", true, false, false, true, 2500});
+            inputs.push_back({12, "Omnisphere (CLAP)", "C:/Program Files/Common Files/CLAP/Omnisphere.clap",
+                              "Other", true, false, false, false, 500});
+            inputs.push_back({13, "Raum", "C:/Program Files/Common Files/VST3/Raum.vst3",
+                              "Native Instruments GmbH", true, false, true, false, 0});
+
+            const auto groups = buildDeduplicatedExternalGroups(inputs);
+            check(groups.size() == 2 &&
+                      groups[0].displayName == "Omnisphere" &&
+                      groups[0].manufacturer == "Spectrasonics" &&
+                      groups[0].hasTypeMetadata && groups[0].isInstrument &&
+                      groups[0].favorite && groups[0].lastUsedMs == 2500 &&
+                      groups[0].variants.size() == 3 &&
+                      groups[0].variants[0].formatTag == "CLAP" &&
+                      groups[0].variants[1].formatTag == "VST3" &&
+                      groups[0].variants[2].formatTag == "VST2" &&
+                      groups[1].displayName == "Raum" &&
+                      groups[1].manufacturer == "Native Instruments" &&
+                      groups[1].hasTypeMetadata && !groups[1].isInstrument,
+                  "SmartPicker: collapses CLAP/VST3/VST2 duplicates and cross-pollinates vendor, type, favorite & recents");
+
+            // 5. Fuzzy & initials matching
+            check(fuzzyMatchScore("k8", "Kontakt 8", "Native Instruments") > 0 &&
+                      fuzzyMatchScore("p5", "Prophet-5 V", "Arturia") > 0 &&
+                      fuzzyMatchScore("g73", "Grand 73", "Fanfare") > 0 &&
+                      fuzzyMatchScore("Kontakt 8", "Kontakt 8", "Native Instruments") >
+                          fuzzyMatchScore("k8", "Kontakt 8", "Native Instruments") &&
+                      fuzzyMatchScore("zzzzz", "Kontakt 8", "Native Instruments") == 0,
+                  "SmartPicker: fuzzy & initials search matches k8/p5/g73 and ranks exact higher");
+
+            // 6. Additive PluginInfo JSON serialization + legacy compatibility
+            FanfareEngine::PluginInfo orig;
+            orig.name = "Omnisphere";
+            orig.path = "C:/Program Files/Common Files/VST3/Omnisphere.vst3";
+            orig.manufacturer = "Spectrasonics";
+            orig.enabled = true;
+            orig.hasTypeMetadata = true;
+            orig.isInstrument = true;
+            orig.favorite = true;
+            orig.lastUsedMs = 1798378500000LL;
+            const auto roundTrip = FanfareEngine::deserializePluginInfo(
+                FanfareEngine::serializePluginInfo(orig));
+            check(roundTrip.name == orig.name &&
+                      roundTrip.manufacturer == "Spectrasonics" &&
+                      roundTrip.hasTypeMetadata && roundTrip.isInstrument &&
+                      roundTrip.favorite && roundTrip.lastUsedMs == orig.lastUsedMs,
+                  "SmartPicker: PluginInfo additive metadata round-trips cleanly through JSON");
+
+            const auto legacyVar = juce::JSON::parse(
+                R"({"name":"LegacyPlug","path":"C:/VST3/LegacyPlug.vst3","manufacturer":"Acme","enabled":true})");
+            const auto legacyInfo = FanfareEngine::deserializePluginInfo(legacyVar);
+            check(legacyInfo.name == "LegacyPlug" && legacyInfo.manufacturer == "Acme" &&
+                      legacyInfo.enabled && !legacyInfo.hasTypeMetadata &&
+                      !legacyInfo.favorite && legacyInfo.lastUsedMs == 0,
+                  "SmartPicker: legacy known_plugins.json entries deserialize with safe defaults");
+        }
         runOfflineRenderTest(check);
         runPatchRemainTests(check);
         runSoloRenderTest(check);

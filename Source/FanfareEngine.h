@@ -84,7 +84,13 @@ public:
     bool enabled = true;
     bool quarantined = false;
     juce::String quarantineReason;
+    bool isInstrument = false;
+    bool hasTypeMetadata = false;
+    bool favorite = false;
+    juce::int64 lastUsedMs = 0;
   };
+  static juce::var serializePluginInfo(const PluginInfo &p);
+  static PluginInfo deserializePluginInfo(const juce::var &v);
 FanfareEngine();
 ~FanfareEngine();
 // Call this BEFORE the engine is destroyed to release all VST3 plugins
@@ -260,6 +266,18 @@ void quarantinePluginByPath(const juce::String &rawPath,
                             const juce::String &reason);
 std::vector<Fanfare::PluginQuarantine::CrashedPluginRecord> consumeStartupQuarantinedPlugins();
 juce::String getAvailablePluginManufacturer(int index) const;
+bool getAvailablePluginIsInstrument(int index) const;
+bool getAvailablePluginHasType(int index) const;
+bool isPluginFavorite(int index) const;
+void setPluginFavorite(int index, bool favorite);
+void setPluginsFavorite(const std::vector<int> &indices, bool favorite);
+juce::int64 getPluginLastUsedMs(int index) const;
+void markPluginUsed(int index);
+bool isBuiltinFavorite(int builtinId) const;
+void toggleBuiltinFavorite(int builtinId);
+juce::int64 getBuiltinLastUsedMs(int builtinId) const;
+void markBuiltinUsed(int builtinId);
+void enrichAvailablePluginsMetadata();
 int addOrFindPluginByFile(const juce::File &file);
 
   
