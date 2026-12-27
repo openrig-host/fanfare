@@ -60,7 +60,7 @@ void MainComponent::setupSlotComponents() {
   rackViewport.setViewedComponent(&rackStripContainer, false);
   addStripColumn.owner = this;
   addStripColumn.setMouseCursor(juce::MouseCursor::PointingHandCursor);
-  addStripColumn.setTooltip(TR_ID("tooltip:ccf321de", "Add another mixer strip (right-click to hide empty trailing strips)"));
+  addStripColumn.setTooltip(TR_ID("tooltip:strip_visibility", "Right-click for strip visibility options."));
   rackStripContainer.addAndMakeVisible(addStripColumn);
   engine.setActiveSlotLimit(visibleChannelStrips + 1);
   rackViewport.setScrollBarsShown(false, false);
@@ -1366,6 +1366,16 @@ void MainComponent::setupSlotComponents() {
           });
     };
 
+    comp->onHideEmptyStrip = [this, comp, i] {
+      if (!comp->canHideEmptyStrip())
+        return;
+      comp->setManuallyHidden(true);
+      if (focusedStripIndex == i)
+        setFocusedStrip(-1);
+      else
+        resized();
+    };
+
     // Scene-aware collapse, horizontal scroll & resize callbacks
     comp->onCollapseChanged = [this, comp](bool collapsed) {
       resized();
@@ -1378,7 +1388,8 @@ void MainComponent::setupSlotComponents() {
       m.addSectionHeader("Expand Empty Strip");
       for (int sIdx = 1; sIdx < rackSlotComponents.size(); ++sIdx) {
         auto *sc = rackSlotComponents[sIdx];
-        if (sc != nullptr && sc->getIsCollapsed() && sc->isUnusedEmptyStrip()) {
+        if (sc != nullptr && !sc->isManuallyHidden() &&
+            sc->getIsCollapsed() && sc->isUnusedEmptyStrip()) {
           m.addItem(sIdx, "Expand Strip " + juce::String(sIdx + 1) +
                               (sc == comp ? " (Next)" : ""));
         }

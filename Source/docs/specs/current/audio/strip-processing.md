@@ -14,6 +14,12 @@ How several sounds and effects on one channel reach the strip’s common mixer p
 - Instrument positions filter MIDI for the layer, render into scratch audio, apply the layer level and add to the accumulated strip signal. An effect sees the signal accumulated up to its position. A series effect replaces that signal. Parallel processing adds a scaled processed copy to it. [Instrument rendering](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L834) · [Instrument summing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1230) · [Pedalboard routing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1136) · [Hosted effect routing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1256)
 - Shared gate, EQ and compression run after the chain. Strip meters sample the result before the engine routes the strip to the buses. If the rack cannot acquire the chain lock for a block, it can skip chain processing and still execute shared strip processing and metering. [Lock behavior](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L781) · [Shared processing and meters](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1328)
 
+## Desktop strip visibility
+
+- **Hide Empty Strip** in the strip actions menu hides a single channel in the desktop rack. A cleared strip can keep its name, colour and mixer settings. The action requires an unpinned channel without an input, instrument, plug-in, MIDI Out layer, pedalboard or media. Monitor In and aux returns are excluded. The strip timer restores visibility if the channel is put back into use.
+- **Show Hidden Strips** is in the Add Strip tile’s context menu. At rack capacity the tile shows this action directly. It restores the hidden channels as expanded strips. Manual hiding is view state for the currently open song and resets on a successful song load or New Song.
+- [Rack layout and recovery](../../../MainComponent.cpp) preserve strip indices and engine capacity when hiding a strip. [Eligibility and per-strip action](../../../RackSlotComponent.cpp) apply independently of Stage Compact. Song files, presets and Stage Setup MIDI targets retain their existing format and meaning.
+
 ## When changing this area
 
 Place a per-layer control at the chain position and a common processor at the established strip stage. Trace existing MIDI filtering and note release when moving or swapping a layer. Check effect order with real signal because moving an effect past a source changes its input.
@@ -21,6 +27,8 @@ Place a per-layer control at the chain position and a common processor at the es
 ## Verification
 
 Render two distinguishable instrument layers with overlapping and nonoverlapping ranges, an effect between them, and common strip processing. Observe layer and bus output while changing enable, order, series versus parallel, or the MIDI Out destination.
+
+Clear a named channel before a later active channel. Hide it with Stage Compact on and off, check the later channel’s index and engine capacity, then restore the hidden strip from Add Strip. Check that a pinned or routed strip cannot be hidden and that assigning an input or opening a song makes the corresponding strip visible again.
 
 ## Related contracts
 

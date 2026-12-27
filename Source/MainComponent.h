@@ -320,6 +320,9 @@ private:
   static constexpr int kAddStripColumnWidth = 76;
   int visibleChannelStrips = kDefaultVisibleChannelStrips;
   void syncVisibleStripsToRig(bool shrinkUnused = false);
+  bool hasHiddenEmptyStrips() const;
+  void showHiddenEmptyStrips();
+  void addNextStrip();
 
   juce::Component rackStripContainer;
   RackViewport rackViewport;

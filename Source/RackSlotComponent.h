@@ -50,6 +50,7 @@ public:
   std::function<void()> onSaveMultiStrip;
   std::function<void()> onLoadStrip;
   std::function<void()> onClearStrip;
+  std::function<void()> onHideEmptyStrip;
   std::function<void(const juce::File&)> onLoadStripFile;
   std::function<void(const juce::File&)> onLoadPresetFile;
   std::function<juce::String(int)> getSlotName;
@@ -60,6 +61,9 @@ public:
   void setCollapsed(bool shouldCollapse);
   bool getIsCollapsed() const { return isCollapsed; }
   bool isUnusedEmptyStrip() const;
+  bool canHideEmptyStrip() const;
+  bool isManuallyHidden() const { return manuallyHidden; }
+  void setManuallyHidden(bool hidden) { manuallyHidden = hidden; }
   std::function<void(bool)> onCollapseChanged;
   std::function<void(bool)> onBypassChanged;
 
@@ -242,6 +246,8 @@ private:
   int prevLowNote = -1;
   int prevHighNote = -1;
   bool cachedHasAnyPlugin = false;
+  bool hasConfiguredSourceOrLayer() const;
+  bool manuallyHidden = false;
   bool prevUnusedEmpty = false;
   bool prevSynthActive = false;
   bool prevMp3Loaded = false;

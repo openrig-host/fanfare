@@ -673,22 +673,17 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
     if (ThemeManager::isStudio() && rackSlotComponents.size() > 0) {
       if (key == juce::KeyPress::leftKey || key == juce::KeyPress::rightKey) {
         const int dir = (key == juce::KeyPress::rightKey) ? 1 : -1;
-        int cur = focusedStripIndex;
-        if (cur < 0)
-          cur = (dir > 0) ? 1 : 0;
-        else {
-          // Display order: 1..N-1, then 0
-          juce::Array<int> order;
-          for (int i = 1; i < rackSlotComponents.size(); ++i)
-            if (rackSlotComponents[i]->isVisible() &&
-                !rackSlotComponents[i]->isUnusedEmptyStrip())
-              order.add(i);
-          order.add(0);
-          int pos = order.indexOf(cur);
-          if (pos >= 0 && order.size() > 0)
-            cur = order[(pos + dir + order.size()) % order.size()];
-        }
-        setFocusedStrip(cur);
+        // Display order: 1..N-1, then 0
+        juce::Array<int> order;
+        for (int i = 1; i < rackSlotComponents.size(); ++i)
+          if (rackSlotComponents[i]->isVisible() &&
+              !rackSlotComponents[i]->isUnusedEmptyStrip())
+            order.add(i);
+        order.add(0);
+        const int pos = order.indexOf(focusedStripIndex);
+        const int next = pos < 0 ? (dir > 0 ? 0 : order.size() - 1)
+                                 : (pos + dir + order.size()) % order.size();
+        setFocusedStrip(order[next]);
         return true;
       }
       if (focusedStripIndex >= 0 &&

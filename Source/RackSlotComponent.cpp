@@ -1079,25 +1079,41 @@ void RackSlotComponent::lookAndFeelChanged() {
   repaint();
 }
 
-bool RackSlotComponent::isUnusedEmptyStrip() const {
-  if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100)
-    return false;
-  if (slot.isPersistent())
-    return false;
+bool RackSlotComponent::hasConfiguredSourceOrLayer() const {
   if (slot.getInputChannelIndex() >= 0)
-    return false;
+    return true;
   if (kMp3DecksEnabled && slot.getMp3Player().hasAnyTracks())
-    return false;
+    return true;
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     if (slot.getPluginInstance(i) != nullptr || slot.isChainSlotMidiOut(i) ||
         slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
         slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i) ||
         slot.isChainSlotGrand73(i))
-      return false;
+      return true;
   }
+  return false;
+}
+
+bool RackSlotComponent::isUnusedEmptyStrip() const {
+  if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100 ||
+      slot.isPersistent() || hasConfiguredSourceOrLayer())
+    return false;
   const auto n = slot.getName().trim();
   if (n.isNotEmpty() && !n.startsWithIgnoreCase("Slot "))
     return false;
+  return true;
+}
+
+bool RackSlotComponent::canHideEmptyStrip() const {
+  if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100 ||
+      slot.isPersistent() || hasConfiguredSourceOrLayer() || slot.hasActivePlugins())
+    return false;
+  for (int i = 0; i < RackSlot::kMaxChainSlots; ++i)
+    if (slot.isChainSlotPedalboard(i))
+      return false;
+  for (int i = 0; i < 8; ++i)
+    if (slot.getSampler().getSlotConfig(i).wavPath.isNotEmpty())
+      return false;
   return true;
 }
 
@@ -1364,7 +1380,12 @@ void RackSlotComponent::timerCallback() {
   }
 
   bool unusedNow = isUnusedEmptyStrip();
-  if (unusedNow != prevUnusedEmpty) {
+  const bool shouldReveal = manuallyHidden && !canHideEmptyStrip();
+  if (unusedNow != prevUnusedEmpty || shouldReveal) {
+    if (shouldReveal) {
+      manuallyHidden = false;
+      isCollapsed = false;
+    }
     prevUnusedEmpty = unusedNow;
     resized();
     stateChanged = true;
@@ -2964,6 +2985,8 @@ void RackSlotComponent::showStripActionsMenu() {
   menu.addSeparator();
   if (onClearStrip)
     menu.addItem(16, TR_ID("menu:364c65b9", "Clear strip (unload plugins + CCs)..."));
+  if (onHideEmptyStrip && canHideEmptyStrip())
+    menu.addItem(18, TR_ID("menu:hide_empty_strip", "Hide Empty Strip"));
 
   juce::Component::SafePointer<RackSlotComponent> safe(this);
   menu.showMenuAsync(
@@ -2985,6 +3008,7 @@ void RackSlotComponent::showStripActionsMenu() {
           case 10: safe->showRenameDialog(); break;
           case 11: safe->showColorPalette(); break;
           case 16: if (safe->onClearStrip) safe->onClearStrip(); break;
+          case 18: if (safe->onHideEmptyStrip) safe->onHideEmptyStrip(); break;
           case 12: if (safe->onShowFm) safe->onShowFm(); break;
           case 13: if (safe->onShowB3) safe->onShowB3(); break;
           case 14: if (safe->onShowEp) safe->onShowEp(); break;

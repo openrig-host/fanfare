@@ -484,6 +484,7 @@ void MainComponent::loadRigAsync(const juce::File &file,
                     safeThis->engine.isCurrentRigFreshBuild(),
                     juce::dontSendNotification);
                 for (auto *comp : safeThis->rackSlotComponents) {
+                  comp->setManuallyHidden(false);
                   comp->updateOutputSelector();
                   comp->repaint();
                 }
@@ -784,6 +785,7 @@ void MainComponent::resetToNewSong() {
       }
     }
     for (auto *c : rackSlotComponents) {
+      c->setManuallyHidden(false);
       c->updateOutputSelector();
       c->repaint();
     }
