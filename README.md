@@ -259,12 +259,19 @@ For architecture, internal contracts, and the engineering roadmap, see the **[Fa
 
 ---
 
-## Philosophy
+## Releases vs. Nightlies
 
-1. **Predictable beats flexible.** Slots are fixed. Routing is fixed. The same key makes the same sound every time.
-2. **When something fails, nothing changes.** A failed song switch leaves the current rig playing. A crashed plugin leaves the other slots playing. The panic button works in the next audio block.
-3. **Heavy lifting happens in the background.** Loading, preloading, and saving stay off the audio thread and out of your way.
-4. **Your files are yours.** Rigs are JSON. Backups are automatic. No cloud, no account, no telemetry. Your setlist is a folder you can open, edit, and back up however you like.
+- **Recommended Releases (roughly weekly):** Tagged `vX.Y.Z` builds that have been tested on real rigs and are signed/notarized on macOS (and published to the Microsoft Store on Windows). **For gigs, rehearsals, and performances, stick to Recommended Releases.**
+- **Nightly Builds (rolling pre-release):** Built automatically from `trunk` with the latest fixes and features. They are intended to be functional and safe, and you can roll back to the latest Recommended Release anytime (song files stay backwards-compatible), but use them for testing and dogfooding rather than show night.
+
+---
+
+## Built-In Diagnostics & Logging
+
+Fanfare writes local diagnostic logs (`OpenRig_log.txt` and `audio_underrun_log.txt`) that have been a core part of stabilizing the app over the last year — capturing real glitches, buffer underruns, quarantined plugins, and crashes both in testing and out on gigs.
+
+- When something hiccups or goes wrong, those logs let you pinpoint why instead of guessing (click `XRUNS:` in the bottom bar anytime to inspect underruns, or run **Rig Doctor** on a broken song file).
+- **Coming next — Audio & Crash Doctor:** an opt-in diagnostic screen that analyzes your log **only when you ask it to**, explains likely causes (driver stalls, DSP overload, bad plugins, or Fanfare bugs), and gives you the option to share a scrubbed report with the developers. Nothing is ever sent automatically, and every log you choose to share directly makes Fanfare more solid for everyone.
 
 ---
 
