@@ -73,7 +73,8 @@ public:
         };
         searchBox.onReturnKey = [this] { activateRow(selectedItemIndex); };
         searchBox.onEscapeKey = [this] { dismiss(); };
-        searchBox.onNavigate = [this](int delta) { moveSelection(delta); };
+        searchBox.onNavigateVertical = [this](int rowDelta) { moveSelection(rowDelta * getColumnCount()); };
+        searchBox.onNavigateHorizontal = [this](int colDelta) { moveSelection(colDelta); };
         searchBox.onToggleFavorite = [this] { toggleFavoriteForRow(selectedItemIndex); };
         addAndMakeVisible(searchBox);
 
@@ -328,7 +329,14 @@ public:
 
         area.removeFromBottom(8);
         listWellBounds = area;
+        const int prevCols = cachedColumnCount;
         listBox.setBounds(listWellBounds.reduced(3));
+        cachedColumnCount = computeColumnCount();
+        if (cachedColumnCount != prevCols) {
+            listBox.updateContent();
+            if (selectedItemIndex >= 0)
+                listBox.selectRow(selectedItemIndex / cachedColumnCount);
+        }
     }
 
     void mouseDown(const juce::MouseEvent& e) override {
@@ -342,11 +350,11 @@ public:
             return true;
         }
         if (key == juce::KeyPress::upKey) {
-            moveSelection(-2);
+            moveSelection(-getColumnCount());
             return true;
         }
         if (key == juce::KeyPress::downKey) {
-            moveSelection(2);
+            moveSelection(getColumnCount());
             return true;
         }
         if (key == juce::KeyPress::leftKey) {
@@ -369,29 +377,30 @@ private:
     // while preserving normal cursor editing when typing text.
     class PickerSearchBox : public juce::TextEditor {
     public:
-        std::function<void(int)> onNavigate;
+        std::function<void(int)> onNavigateVertical;
+        std::function<void(int)> onNavigateHorizontal;
         std::function<void()> onToggleFavorite;
 
         bool keyPressed(const juce::KeyPress& key) override {
             if (key == juce::KeyPress::upKey) {
-                if (onNavigate) onNavigate(-2);
+                if (onNavigateVertical) onNavigateVertical(-1);
                 return true;
             }
             if (key == juce::KeyPress::downKey) {
-                if (onNavigate) onNavigate(2);
+                if (onNavigateVertical) onNavigateVertical(1);
                 return true;
             }
             if (key == juce::KeyPress::pageUpKey) {
-                if (onNavigate) onNavigate(-12);
+                if (onNavigateVertical) onNavigateVertical(-6);
                 return true;
             }
             if (key == juce::KeyPress::pageDownKey) {
-                if (onNavigate) onNavigate(12);
+                if (onNavigateVertical) onNavigateVertical(6);
                 return true;
             }
             if ((key == juce::KeyPress::leftKey || key == juce::KeyPress::rightKey) &&
                 (isEmpty() || key.getModifiers().isAltDown())) {
-                if (onNavigate) onNavigate(key == juce::KeyPress::leftKey ? -1 : 1);
+                if (onNavigateHorizontal) onNavigateHorizontal(key == juce::KeyPress::leftKey ? -1 : 1);
                 return true;
             }
             if (key.getKeyCode() == 'D' && key.getModifiers().isCommandDown()) {
@@ -529,11 +538,26 @@ private:
         }
     };
 
-    static constexpr int kColGap = 10;
-    static constexpr int kRowHeight = 38;
-    static constexpr int kStarZoneW = 26;
-    static constexpr int kPillW = 42;
-    static constexpr int kPillGap = 4;
+    static constexpr int kColGap = 8;
+    static constexpr int kRowHeight = 36;
+    static constexpr int kStarZoneW = 22;
+    static constexpr int kPillW = 34;
+    static constexpr int kPillH = 15;
+    static constexpr int kPillGap = 3;
+
+    int computeColumnCount() const {
+        const int w = listBox.getVisibleContentWidth() > 0
+                          ? listBox.getVisibleContentWidth()
+                          : (listWellBounds.getWidth() > 0 ? listWellBounds.getWidth() - 16
+                                                           : cardBounds().getWidth() - 56);
+        if (w >= 720) return 3;
+        if (w >= 440) return 2;
+        return 1;
+    }
+
+    int getColumnCount() const {
+        return juce::jmax(1, cachedColumnCount);
+    }
 
     static void drawVectorStar(juce::Graphics& g, float cx, float cy, float outerR,
                                bool filled, juce::Colour fillCol, juce::Colour outlineCol) {
@@ -560,22 +584,31 @@ private:
         }
     }
 
-    int getNumRows() override { return ((int)rows.size() + 1) / 2; }
+    int getNumRows() override {
+        const int cols = getColumnCount();
+        return ((int)rows.size() + cols - 1) / cols;
+    }
 
     void paintListBoxItem(int row, juce::Graphics& g, int w, int h, bool) override {
         const int total = (int)rows.size();
-        const int leftPos = row * 2;
-        if (leftPos < 0 || leftPos >= total) return;
+        const int cols = getColumnCount();
+        const int firstPos = row * cols;
+        if (firstPos < 0 || firstPos >= total) return;
 
-        const int colW = (w - kColGap) / 2;
-        paintPickerCell(g, 0, colW, h, leftPos);
+        const int colW = (w - kColGap * (cols - 1)) / cols;
+        const auto& t = ThemeManager::getInstance().active();
 
-        const int rightPos = leftPos + 1;
-        if (rightPos < total) {
-            const auto& t = ThemeManager::getInstance().active();
-            g.setColour(t.hairline.withAlpha(0.35f));
-            g.drawVerticalLine(colW + kColGap / 2, 4.0f, (float)(h - 4));
-            paintPickerCell(g, colW + kColGap, w - (colW + kColGap), h, rightPos);
+        for (int c = 0; c < cols; ++c) {
+            const int pos = firstPos + c;
+            if (pos >= total)
+                break;
+            const int cellX = c * (colW + kColGap);
+            const int cellW = (c == cols - 1) ? (w - cellX) : colW;
+            if (c > 0) {
+                g.setColour(t.hairline.withAlpha(0.32f));
+                g.drawVerticalLine(cellX - kColGap / 2, 4.0f, (float)(h - 4));
+            }
+            paintPickerCell(g, cellX, cellW, h, pos);
         }
     }
 
@@ -591,81 +624,82 @@ private:
             g.fillRect(cellX + 1, 4, 2, h - 8);
         }
 
-        // Left: vector favorite star
-        const float starCx = (float)(cellX + 14);
+        // Left: compact vector favorite star
+        const float starCx = (float)(cellX + 12);
         const float starCy = (float)h * 0.5f;
-        drawVectorStar(g, starCx, starCy, 5.2f, r.favorite,
+        drawVectorStar(g, starCx, starCy, 4.7f, r.favorite,
                        juce::Colour(0xfff0b243u), t.textFaint.withAlpha(0.55f));
 
-        // Right: format pills (up to 3 pills for external, or single BUILT-IN pill)
-        int rightEdge = cellX + cellW - 6;
+        // Right: compact format pills (primary aligned flush-right, alternates to its left)
+        int rightEdge = cellX + cellW - 4;
         if (r.isBuiltIn) {
-            const int tagW = 54;
-            const juce::Rectangle<int> tagRect(rightEdge - tagW, (h - 17) / 2, tagW, 17);
+            const int tagW = 46;
+            const juce::Rectangle<int> tagRect(rightEdge - tagW, (h - kPillH) / 2, tagW, kPillH);
             g.setColour(r.builtinAccent.withAlpha(0.20f));
             g.fillRoundedRectangle(tagRect.toFloat(), 3.0f);
             g.setColour(r.builtinAccent);
-            g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, true));
+            g.setFont(BoutiqueLookAndFeel::monoFont(7.8f, true));
             g.drawText("BUILT-IN", tagRect, juce::Justification::centred, false);
-            rightEdge = tagRect.getX() - 6;
+            rightEdge = tagRect.getX() - 4;
         } else {
             const int maxPills = juce::jmin(3, (int)r.variants.size());
-            // Draw primary format pill flush-right so preferred formats align cleanly
-            // in a single vertical column, with alternate format pills to its left.
             for (int vi = 0; vi < maxPills; ++vi) {
                 const auto& var = r.variants[(size_t)vi];
                 const bool isPrimary = (vi == 0);
-                const juce::Rectangle<int> pillRect(rightEdge - kPillW, (h - 17) / 2, kPillW, 17);
+                const juce::Rectangle<int> pillRect(rightEdge - kPillW, (h - kPillH) / 2, kPillW, kPillH);
                 g.setColour(isPrimary ? t.panelAlt.brighter(0.08f) : t.sunken);
-                g.fillRoundedRectangle(pillRect.toFloat(), 3.0f);
+                g.fillRoundedRectangle(pillRect.toFloat(), 2.5f);
                 g.setColour(isPrimary ? t.borderStrong : t.border);
-                g.drawRoundedRectangle(pillRect.toFloat().reduced(0.5f), 3.0f, 1.0f);
+                g.drawRoundedRectangle(pillRect.toFloat().reduced(0.5f), 2.5f, 1.0f);
                 g.setColour(isPrimary ? t.text : t.textFaint);
-                g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, isPrimary));
+                g.setFont(BoutiqueLookAndFeel::monoFont(7.8f, isPrimary));
                 g.drawText(var.formatTag, pillRect, juce::Justification::centred, false);
                 rightEdge = pillRect.getX() - kPillGap;
             }
-            rightEdge -= 2;
+            rightEdge -= 1;
         }
 
-        // Subtle INST / FX micro-badge next to format pills when known
+        // Compact INST / FX micro-badge next to format pills when known
         if (r.hasTypeMetadata) {
-            const int badgeW = 30;
-            const juce::Rectangle<int> badgeRect(rightEdge - badgeW, (h - 15) / 2, badgeW, 15);
+            const int badgeW = 25;
+            const int badgeH = 14;
+            const juce::Rectangle<int> badgeRect(rightEdge - badgeW, (h - badgeH) / 2, badgeW, badgeH);
             const juce::Colour badgeCol = r.isInstrument ? juce::Colour(0xff4eb8a0u)
                                                          : juce::Colour(0xffd9954au);
             g.setColour(badgeCol.withAlpha(0.14f));
-            g.fillRoundedRectangle(badgeRect.toFloat(), 3.0f);
+            g.fillRoundedRectangle(badgeRect.toFloat(), 2.5f);
             g.setColour(badgeCol);
-            g.setFont(BoutiqueLookAndFeel::monoFont(8.0f, true));
+            g.setFont(BoutiqueLookAndFeel::monoFont(7.4f, true));
             g.drawText(r.isInstrument ? "INST" : "FX", badgeRect, juce::Justification::centred, false);
-            rightEdge = badgeRect.getX() - 6;
+            rightEdge = badgeRect.getX() - 4;
         }
 
-        // Two-line text block: crisp bold title on top, clean manufacturer/subtitle beneath
+        // Two-line text block: crisp title on top, clean manufacturer/subtitle beneath
         const int textX = cellX + kStarZoneW + 2;
-        const int textW = juce::jmax(40, rightEdge - textX);
+        const int textW = juce::jmax(36, rightEdge - textX);
         g.setColour(t.text);
-        g.setFont(BoutiqueLookAndFeel::uiFont(12.2f, isSel || r.isBuiltIn));
-        g.drawFittedText(r.title, textX, 3, textW, 17, juce::Justification::centredLeft, 1, 0.85f);
+        g.setFont(BoutiqueLookAndFeel::uiFont(11.8f, isSel || r.isBuiltIn));
+        g.drawFittedText(r.title, textX, 3, textW, 16, juce::Justification::centredLeft, 1, 0.82f);
 
         g.setColour(t.textDim);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
-        g.drawFittedText(r.subtitle, textX, 20, textW, 14, juce::Justification::centredLeft, 1, 0.85f);
+        g.setFont(BoutiqueLookAndFeel::uiFont(9.8f, false));
+        g.drawFittedText(r.subtitle, textX, 19, textW, 13, juce::Justification::centredLeft, 1, 0.82f);
 
-        g.setColour(t.hairline.withAlpha(0.42f));
-        g.drawHorizontalLine(h - 1, (float)(cellX + 6), (float)(cellX + cellW - 6));
+        g.setColour(t.hairline.withAlpha(0.40f));
+        g.drawHorizontalLine(h - 1, (float)(cellX + 4), (float)(cellX + cellW - 4));
     }
 
     void listBoxItemClicked(int row, const juce::MouseEvent& e) override {
         const int total = (int)rows.size();
+        const int cols = getColumnCount();
         const int contentW = juce::jmax(1, listBox.getVisibleContentWidth());
-        const int colW = (contentW - kColGap) / 2;
-        const bool isRightCol = (e.x >= colW + kColGap / 2);
-        const int cellX = isRightCol ? (colW + kColGap) : 0;
-        const int cellW = isRightCol ? (contentW - cellX) : colW;
+        const int colW = (contentW - kColGap * (cols - 1)) / cols;
+        const int stride = juce::jmax(1, colW + kColGap);
+        const int col = juce::jlimit(0, cols - 1, e.x / stride);
+        const int cellX = col * stride;
+        const int cellW = (col == cols - 1) ? (contentW - cellX) : colW;
         const int localX = e.x - cellX;
-        const int pos = row * 2 + (isRightCol ? 1 : 0);
+        const int pos = row * cols + col;
         if (pos < 0 || pos >= total) return;
 
         selectedItemIndex = pos;
@@ -679,7 +713,7 @@ private:
         // 2. Click on a specific format pill -> load that exact format variant!
         const auto& r = rows[(size_t)pos];
         if (!r.isBuiltIn && r.variants.size() > 1) {
-            int rightEdge = cellW - 6;
+            int rightEdge = cellW - 4;
             const int maxPills = juce::jmin(3, (int)r.variants.size());
             for (int vi = 0; vi < maxPills; ++vi) {
                 const int pillLeft = rightEdge - kPillW;
@@ -702,7 +736,7 @@ private:
         int next = selectedItemIndex < 0 ? 0 : selectedItemIndex + delta;
         next = juce::jlimit(0, total - 1, next);
         selectedItemIndex = next;
-        const int listRow = selectedItemIndex / 2;
+        const int listRow = selectedItemIndex / getColumnCount();
         listBox.selectRow(listRow);
         listBox.scrollToEnsureRowIsOnscreen(listRow);
         listBox.repaint();
@@ -1028,7 +1062,7 @@ private:
 
         listBox.updateContent();
         if (selectedItemIndex >= 0)
-            listBox.selectRow(selectedItemIndex / 2);
+            listBox.selectRow(selectedItemIndex / getColumnCount());
         repaint();
     }
 
@@ -1055,8 +1089,8 @@ private:
     }
 
     juce::Rectangle<int> cardBounds() const {
-        const int w = juce::jmin(940, juce::jmax(520, getWidth() - 40));
-        const int h = juce::jmin(640, juce::jmax(380, getHeight() - 40));
+        const int w = juce::jmin(1080, juce::jmax(520, getWidth() - 36));
+        const int h = juce::jmin(650, juce::jmax(380, getHeight() - 36));
         return getLocalBounds().withSizeKeepingCentre(w, h);
     }
 
@@ -1083,6 +1117,7 @@ private:
     std::vector<PluginPickerModel::DeduplicatedPluginGroup> externalGroups;
     std::vector<RowItem> rows;
     int selectedItemIndex = 0;
+    int cachedColumnCount = 3;
 
     juce::TextButton closeBtn, clearSlotBtn;
     PickerSearchBox searchBox;
