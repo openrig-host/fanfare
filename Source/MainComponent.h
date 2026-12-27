@@ -14,6 +14,7 @@
 #include "Synth/Fm/ui/FmSynthComponent.h"
 #include "Synth/B3/ui/B3OrganComponent.h"
 #include "Synth/EP/ui/EpPianoComponent.h"
+#include "Synth/Grand73/ui/Grand73Component.h"
 #include "Synth/SoundFont/ui/SoundFontComponent.h"
 #include "PedalboardComponent.h"
 #include "MasterWavRecorderModal.h"
@@ -338,6 +339,7 @@ private:
   std::unique_ptr<FmSynthComponent> fmOverlay;
   std::unique_ptr<B3OrganComponent> b3Overlay;
   std::unique_ptr<EpPianoComponent> epOverlay;
+  std::unique_ptr<Fanfare::Grand73Component> grand73Overlay;
   std::unique_ptr<SoundFontComponent> soundFontOverlay;
   std::unique_ptr<Fanfare::Sounds::Ui::SoundsBrowser> soundsOverlay;
   std::unique_ptr<Fanfare::PedalboardComponent> pedalboardOverlay;

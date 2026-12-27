@@ -21,6 +21,7 @@
 #include "Synth/Fm/FmSynthProcessor.h"
 #include "Synth/B3/B3OrganProcessor.h"
 #include "Synth/EP/EpPianoProcessor.h"
+#include "Synth/Grand73/Grand73Processor.h"
 #include "Synth/SoundFont/SoundFontProcessor.h"
 #include "PedalboardProcessor.h"
 #include <atomic>
@@ -57,6 +58,7 @@ public:
       chainB3s[i].prepare(sampleRate, maxBlockSize);
       chainEps[i].prepare(sampleRate, maxBlockSize);
       chainSoundFonts[i].prepare(sampleRate, maxBlockSize);
+      chainGrand73s[i].prepare(sampleRate, maxBlockSize);
     }
     for (int i = 0; i < kMaxChainSlots; ++i)
       chainPedalboards[i].prepareToPlay(sampleRate, maxBlockSize);
@@ -111,6 +113,12 @@ public:
   }
   const Fanfare::SoundFontProcessor& getSoundFont(int chainIdx = 0) const {
     return chainSoundFonts[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
+  }
+  Fanfare::Grand73Processor& getGrand73(int chainIdx = 0) {
+    return chainGrand73s[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
+  }
+  const Fanfare::Grand73Processor& getGrand73(int chainIdx = 0) const {
+    return chainGrand73s[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
   }
   Fanfare::PedalboardProcessor& getPedalboard(int chainIdx = 0) {
     return chainPedalboards[juce::jlimit(0, kMaxChainSlots - 1, chainIdx)];
@@ -471,6 +479,66 @@ public:
   }
   void clearChainSlotSoundFont(int i) { setChainSlotSoundFont(i, false); }
 
+  // --- Chain-slot Built-in Grand 73 Concert Piano ---
+  bool isChainSlotGrand73(int i) const {
+    return (i >= 0 && i < kMaxChainSlots) ? chainIsGrand73[i].load() : false;
+  }
+
+  void setChainSlotGrand73(int i, bool active,
+                           const juce::var &state = juce::var(),
+                           const juce::File &soundLibraryRoot = {}) {
+    if (i < 0 || i >= kMaxChainSlots)
+      return;
+    invalidateCachedCCParams(i);
+    if (active) {
+      clearChainSlotMidiOut(i);
+      clearChainSlotSynth(i);
+      clearChainSlotFm(i);
+      clearChainSlotB3(i);
+      clearChainSlotEp(i);
+      clearChainSlotPedalboard(i);
+      chainIsSoundFont[i].store(false);
+      std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
+      {
+        juce::SpinLock::ScopedLockType sl(pluginLock);
+        if (i < (int)pluginChain.size())
+          oldPlugin = std::move(pluginChain[i]);
+        updateCachedPluginMetaLocked();
+      }
+      if (oldPlugin) {
+        if (onBeforePluginDestroyed)
+          onBeforePluginDestroyed(oldPlugin.get());
+        FanfareLog::safeExecutePluginCall([&]() {
+          oldPlugin->releaseResources();
+          oldPlugin.reset();
+        }, "setChainSlotGrand73 releaseResources/reset");
+      }
+      if (state.isObject())
+        chainGrand73s[i].applyState(state);
+      else
+        chainGrand73s[i].applyFactoryPreset(0);
+      Fanfare::Grand73Processor::ensureConcertGrandLoaded(chainSoundFonts[i],
+                                                          soundLibraryRoot);
+      pendingChainGrand73Reset[i].store(false, std::memory_order_release);
+      chainGrand73s[i].enabled.store(true);
+      chainIsGrand73[i].store(true);
+      chainIsInstrument[i].store(true);
+      for (int cc : {1, 7, 11, 64, 67})
+        allowCC(cc);
+    } else {
+      chainIsGrand73[i].store(false);
+      chainGrand73s[i].enabled.store(false);
+      pendingChainGrand73Reset[i].store(true, std::memory_order_release);
+      if (!chainIsSoundFont[i].load())
+        chainSoundFonts[i].enabled.store(false);
+      if (getPluginInstance(i) == nullptr && !chainIsSynth[i].load() &&
+          !chainIsFm[i].load() && !chainIsB3[i].load() &&
+          !chainIsEp[i].load() && !chainIsSoundFont[i].load())
+        chainIsInstrument[i].store(false);
+    }
+  }
+  void clearChainSlotGrand73(int i) { setChainSlotGrand73(i, false); }
+
   // --- Chain-slot Built-in 12-Pedal FX Board ---
   bool isChainSlotPedalboard(int i) const {
     return (i >= 0 && i < kMaxChainSlots) ? chainIsPedalboard[i].load() : false;
@@ -487,6 +555,7 @@ public:
       clearChainSlotB3(i);
       clearChainSlotEp(i);
       clearChainSlotSoundFont(i);
+      clearChainSlotGrand73(i);
       clearChainSlotPedalboard(i);
       chainPedalboards[i].clearAll();
       std::unique_ptr<juce::AudioPluginInstance> oldPlugin;
@@ -595,6 +664,7 @@ public:
         chainB3s[i].reset();
         chainEps[i].reset();
         chainSoundFonts[i].reset();
+        chainGrand73s[i].reset();
       }
     }
     for (int i = 0; i < kMaxChainSlots; ++i) {
@@ -611,8 +681,11 @@ public:
           !chainIsEp[i].load())
         chainEps[i].reset();
       if (pendingChainSoundFontReset[i].exchange(false, std::memory_order_acq_rel) &&
-          !chainIsSoundFont[i].load())
+          !chainIsSoundFont[i].load() && !chainIsGrand73[i].load())
         chainSoundFonts[i].reset();
+      if (pendingChainGrand73Reset[i].exchange(false, std::memory_order_acq_rel) &&
+          !chainIsGrand73[i].load())
+        chainGrand73s[i].reset();
     }
 
     if (bypassed.load() && !patchRemain.isDraining()) {
@@ -1007,6 +1080,70 @@ public:
                                  : 0.0f;
             chainCpuUsage[i].store(0.92f * chainCpuUsage[i].load() +
                                    0.08f * plugLoad);
+          } else {
+            chainCpuUsage[i].store(0.92f * chainCpuUsage[i].load());
+          }
+          continue;
+        }
+
+        if (i < kMaxChainSlots && chainIsGrand73[i].load()) {
+          if (i == drainSlot.load() && !chainGrand73s[i].enabled.load())
+            drainSlot.store(-1);
+          if (chainGrand73s[i].enabled.load() &&
+              (chainSettings[i].enabled.load() || i == drainSlot.load())) {
+            auto plugStartTime = juce::Time::getHighResolutionTicks();
+            int numCh = juce::jmax(2, slotBuffer.getNumChannels());
+            int numSamp = slotBuffer.getNumSamples();
+            if (scratchBuffer.getNumChannels() != numCh ||
+                scratchBuffer.getNumSamples() != numSamp)
+              scratchBuffer.setSize(numCh, numSamp, false, false, true);
+            scratchBuffer.clear(0, numSamp);
+
+            filterMidiForLayer(i, midiMessages, filteredMidiScratch);
+            float instGain = chainSettings[i].level.load();
+
+            if (i == enablePanicSlot.load()) {
+              enablePanicSlot.store(-1);
+              chainGrand73s[i].requestPanic();
+              chainSoundFonts[i].requestPanic();
+            }
+            if (i == drainSlot.load() && !drainPanicSent.exchange(true)) {
+              chainGrand73s[i].requestPanic();
+              chainSoundFonts[i].requestPanic();
+            }
+
+            chainGrand73s[i].processBlock(chainSoundFonts[i], scratchBuffer,
+                                          filteredMidiScratch);
+            scratchBuffer.applyGain(instGain);
+
+            if (i == drainSlot.load()) {
+              scratchBuffer.applyGain(drainGain.load());
+              float step = (float)numSamp /
+                           (float)(0.08 * juce::jmax(8000.0, lastSampleRate));
+              float g = drainGain.load() - step;
+              if (g <= 0.0f) {
+                drainGain.store(0.0f);
+                drainSlot.store(-1);
+              } else {
+                drainGain.store(g);
+              }
+            }
+
+            for (int ch = 0; ch < slotBuffer.getNumChannels(); ++ch) {
+              if (ch < scratchBuffer.getNumChannels())
+                slotBuffer.addFrom(ch, 0, scratchBuffer, ch, 0, numSamp);
+            }
+
+            auto plugElapsed =
+                juce::Time::getHighResolutionTicks() - plugStartTime;
+            double plugElapsedSecs =
+                (double)plugElapsed /
+                juce::Time::getHighResolutionTicksPerSecond();
+            float plugLoad = (totalBlockSecs > 0.0)
+                                 ? (float)(plugElapsedSecs / totalBlockSecs)
+                                 : 0.0f;
+            chainCpuUsage[i].store(
+                0.85f * chainCpuUsage[i].load() + 0.15f * plugLoad);
           } else {
             chainCpuUsage[i].store(0.92f * chainCpuUsage[i].load());
           }
@@ -1948,6 +2085,7 @@ public:
       clearChainSlotB3(i);
       clearChainSlotEp(i);
       clearChainSlotSoundFont(i);
+      clearChainSlotGrand73(i);
       clearChainSlotPedalboard(i);
       chainPedalboards[i].clearAll();
       chainSettings[i].midiChannel.store(0);
@@ -1999,6 +2137,7 @@ public:
           (chainIsB3[i].load() && chainB3s[i].enabled.load()) ||
           (chainIsEp[i].load() && chainEps[i].enabled.load()) ||
           (chainIsSoundFont[i].load() && chainSoundFonts[i].enabled.load()) ||
+          (chainIsGrand73[i].load() && chainGrand73s[i].enabled.load()) ||
           chainMidiOut[i].isMidiOut.load())
         return true;
     }
@@ -2038,6 +2177,12 @@ public:
       const juce::String fName = sf.loadedFile().getFileNameWithoutExtension();
       return (sf.enabled.load() ? "QUADRA: " : "QUADRA (OFF): ") +
              (fName.isNotEmpty() ? fName : "no bank");
+    }
+    if (chainIndex >= 0 && chainIndex < kMaxChainSlots && chainIsGrand73[chainIndex].load()) {
+      const auto &g73 = chainGrand73s[chainIndex];
+      const juce::String pName = g73.presetName;
+      return (g73.enabled.load() ? "GRAND 73: " : "GRAND 73 (OFF): ") +
+             (pName.isNotEmpty() ? pName : "Concert Grand");
     }
     if (chainIndex >= 0 && chainIndex < kMaxChainSlots && chainIsPedalboard[chainIndex].load()) {
       const auto &pb = chainPedalboards[chainIndex];
@@ -3120,6 +3265,7 @@ private:
   std::atomic<bool> pendingChainB3Reset[kMaxChainSlots]{};
   std::atomic<bool> pendingChainEpReset[kMaxChainSlots]{};
   std::atomic<bool> pendingChainSoundFontReset[kMaxChainSlots]{};
+  std::atomic<bool> pendingChainGrand73Reset[kMaxChainSlots]{};
   std::atomic<bool> midiTraceLogged{false}; // one-shot MIDI flow trace
   std::atomic<bool> fadersLinked{true}; // Faders move together by default
 
@@ -3233,10 +3379,12 @@ private:
   B3OrganProcessor chainB3s[kMaxChainSlots];
   EpPianoProcessor chainEps[kMaxChainSlots];
   Fanfare::SoundFontProcessor chainSoundFonts[kMaxChainSlots];
+  Fanfare::Grand73Processor chainGrand73s[kMaxChainSlots];
   std::atomic<bool> chainIsFm[kMaxChainSlots]{};
   std::atomic<bool> chainIsB3[kMaxChainSlots]{};
   std::atomic<bool> chainIsEp[kMaxChainSlots]{};
   std::atomic<bool> chainIsSoundFont[kMaxChainSlots]{};
+  std::atomic<bool> chainIsGrand73[kMaxChainSlots]{};
   Fanfare::PedalboardProcessor chainPedalboards[kMaxChainSlots];
   std::atomic<bool> chainIsPedalboard[kMaxChainSlots]{};
   juce::MidiBuffer synthMidiScratch; // note-range-filtered MIDI for the synth

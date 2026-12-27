@@ -409,6 +409,10 @@ void processAudio(const float *const *inputData, int numInputs,
                 (c == 0 && slot->getSoundFont(0).enabled.load(std::memory_order_relaxed))) {
               slot->getSoundFont(c).requestPanic();
             }
+            if (slot->isChainSlotGrand73(c)) {
+              slot->getGrand73(c).requestPanic();
+              slot->getSoundFont(c).requestPanic();
+            }
           }
         }
       }

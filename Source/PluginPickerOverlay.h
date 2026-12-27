@@ -337,7 +337,8 @@ private:
         if (showBuiltins && !filterMfg && (activeTab == Tab::All || activeTab == Tab::BuiltIn)) {
             struct BuiltinSpec { int id; const char* title; const char* sub; };
             static constexpr BuiltinSpec kBuiltins[] = {
-                {-10, "Sounds", "Browse curated pianos, EPs, organs, brass, strings & synths across all 5 engines"},
+                {-10, "Sounds", "Browse curated pianos, EPs, organs, brass, strings & synths across all 6 engines"},
+                {-11, "Grand 73", "Concert Grand Piano in Fanfare Studio C (Tone EQ, Room Spaces & Expression)"},
                 {-6, "Doo-B Organ", "91-Tonewheel B3 + Dual Leslie"},
                 {-7, "HotelBar Electric Piano", "Room 73 Rhodes & Room 200A Wurli"},
                 {-4, "Hairspray Polysynth", "16-Voice Analog + Wavetable"},

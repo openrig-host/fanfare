@@ -53,6 +53,10 @@ struct PluginState {
     bool isSoundFont = false;
     juce::var soundFontState;
 
+    // Built-in Grand 73 Concert Piano instance in this chain slot (0..2).
+    bool isGrand73 = false;
+    juce::var grand73State;
+
     // Built-in 12-slot Pedalboard FX chain
     bool isPedalboard = false;
     juce::var pedalboardState;

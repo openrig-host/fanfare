@@ -2732,6 +2732,8 @@ void MainComponent::resized() {
     b3Overlay->updateForHostBounds(getLocalBounds());
   if (epOverlay && epOverlay->getParentComponent() == this)
     epOverlay->updateForHostBounds(getLocalBounds());
+  if (grand73Overlay && grand73Overlay->getParentComponent() == this)
+    grand73Overlay->updateForHostBounds(getLocalBounds());
   if (soundFontOverlay && soundFontOverlay->getParentComponent() == this)
     soundFontOverlay->updateForHostBounds(getLocalBounds());
   if (soundsOverlay && soundsOverlay->getParentComponent() == this)
@@ -3334,7 +3336,8 @@ bool MainComponent::hasDockedInstrumentOverlayOpen() const noexcept {
   auto isDocked = [this](const juce::Component *c) noexcept {
     return c != nullptr && c->isVisible() && c->getParentComponent() == this;
   };
-  return isDocked(soundFontOverlay.get()) || isDocked(soundsOverlay.get()) || isDocked(b3Overlay.get()) ||
+  return isDocked(soundFontOverlay.get()) || isDocked(grand73Overlay.get()) ||
+         isDocked(soundsOverlay.get()) || isDocked(b3Overlay.get()) ||
          isDocked(epOverlay.get()) || isDocked(synthOverlay.get()) ||
          isDocked(fmOverlay.get()) || isDocked(mp3Overlay.get()) ||
          isDocked(pedalboardOverlay.get());
