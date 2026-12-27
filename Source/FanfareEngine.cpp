@@ -1,3 +1,4 @@
+#include "StageSetupManager.h"
 // FanfareEngine.cpp - cold member-function definitions moved out of
 // FanfareEngine.h mechanically (see nov8mistral.md). Hot path (processAudio)
 // and small inline getters remain in the header.
@@ -1834,6 +1835,9 @@ void FanfareEngine::loadPluginList()
     rig->setProperty("fohOutputOffset", (int)fohOutputOffset);
     rig->setProperty("iemOutputOffset", (int)iemOutputOffset);
     rig->setProperty("defaultMidiChannel", defaultMidiChannel.load());
+    const auto stageControls = Fanfare::StageSetupManager::getInstance().exportSongControls();
+    if (stageControls.size() > 0)
+        rig->setProperty("stageControlOverrides", stageControls);
     Fanfare::RigSerializer::writeSongClickSettings(
         *rig, {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()});
     rig->setProperty("freshBuild", currentRigFreshBuild.load());
@@ -2273,6 +2277,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
     iemOutputOffset = rig.getProperty("iemOutputOffset", 2);
     defaultMidiChannel.store(
         (int)rig.getProperty("defaultMidiChannel", FanfareConstants::kDefaultMidiChannel));
+    Fanfare::StageSetupManager::getInstance().loadSongControls(rig.getProperty("stageControlOverrides", {}));
     const auto click = Fanfare::RigSerializer::readSongClickSettings(rig);
     // Arm the new song's click without carrying playback across the switch.
     // External MIDI clock remains the live clock source when it is selected.
@@ -2939,6 +2944,7 @@ Fanfare::Song FanfareEngine::getSongRepresentation(const juce::String& songName 
     song.fohOutputOffset = fohOutputOffset;
     song.iemOutputOffset = iemOutputOffset;
     song.defaultMidiChannel = defaultMidiChannel.load();
+    song.stageControlOverrides = Fanfare::StageSetupManager::getInstance().exportSongControls();
     song.click = {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()};
     song.freshBuild = currentRigFreshBuild.load();
 

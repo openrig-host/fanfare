@@ -1,3 +1,4 @@
+#include "StageMidiControlsEditor.h"
 // MainComponent_Menus.cpp - part of MainComponent (mechanical split, see
 // nov8mistral.md) Windows MMCSS for real-time audio thread priority
 #ifdef _WIN32
@@ -3050,6 +3051,44 @@ void MainComponent::showStageSetupsDialog() {
 
   cbs.activateSetup = [this](const Fanfare::StageSetupProfile &setup) {
     applyStageSetup(setup);
+  };
+
+  cbs.showMidiControls = [this](juce::Component& anchor) {
+    juce::Component::SafePointer<MainComponent> safe(this);
+    using Fanfare::StageControl;
+    Fanfare::StageMidiControlsEditor::Callbacks editor;
+    editor.stripLimit = [safe] { return safe == nullptr ? 1 : safe->engine.getActiveSlotLimit(); };
+    editor.stripName = [safe](int strip) { return safe == nullptr ? juce::String{} : safe->engine.getSlot(strip)->getName(); };
+    editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
+    editor.legacy = [safe](StageControl action, int strip) {
+      if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+        return -1;
+      const auto& slot = *safe->engine.getSlot(strip);
+      if (action == StageControl::foh) return slot.getFohCC();
+      if (action == StageControl::iem) return slot.getIemCC();
+      if (action == StageControl::mute) return slot.getMuteCC();
+      return -1;
+    };
+    editor.clearLegacy = [safe](StageControl action, int strip) {
+      if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+        return;
+      auto& slot = *safe->engine.getSlot(strip);
+      if (action == StageControl::foh) slot.setFohCC(-1);
+      else if (action == StageControl::iem) slot.setIemCC(-1);
+      else if (action == StageControl::mute) slot.setMuteCC(-1);
+    };
+    editor.showMonitor = [safe] {
+      if (safe != nullptr)
+        safe->setSidebarContext(Fanfare::ToolRail::Midi);
+    };
+    juce::DialogWindow::LaunchOptions options;
+    options.dialogTitle = "Stage Setup MIDI Mappings";
+    options.dialogBackgroundColour = ThemeManager::get(Theme::Role::panel);
+    options.content.setOwned(new Fanfare::StageMidiControlsEditor(std::move(editor)));
+    options.componentToCentreAround = &anchor;
+    options.useNativeTitleBar = true;
+    options.resizable = true;
+    options.launchAsync()->setResizeLimits(690, 360, 1300, 900);
   };
 
   Fanfare::showStageSetupsWindow(std::move(cbs));

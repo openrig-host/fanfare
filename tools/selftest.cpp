@@ -3734,6 +3734,109 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   "SetupMidiTrigger: toString renders 1-based PC (1-128) and optional channel");
         }
 
+        {
+            using Fanfare::StageControl;
+            using Fanfare::StageControlBinding;
+            using Fanfare::StageControlEdge;
+            using Fanfare::StageGesture;
+            using Fanfare::MissingMidiRole;
+            const juce::StringArray ports{"Yamaha CK88", "Arturia KeyLab 61", "nanoKONTROL2", "M-VAVE SMC-Mixer"};
+            sm.setEnabledMidiSources(ports);
+            sm.setActiveSetupById("s-2board");
+            check(sm.resolveInputRoute("@Main Keys", ports).device == "Yamaha CK88"
+                && sm.resolveInputRoute("@Upper Keys", ports).device == "Arturia KeyLab 61",
+                "Stage MIDI: two keyboards resolve to independent roles");
+            auto duplicate = ports;
+            duplicate.add("Arturia KeyLab 61");
+            check(sm.resolveInputRoute("@Upper Keys", duplicate).device.isEmpty(),
+                "Stage MIDI: a duplicate display name cannot silently play both endpoints");
+            auto setup = sm.getActiveSetup();
+            for (auto& role : setup.bindings)
+                if (role.aliasName == "Upper Keys")
+                    role.missing = MissingMidiRole::mainKeys;
+            sm.updateSetup(setup);
+            auto unplugged = ports;
+            unplugged.removeString("Arturia KeyLab 61");
+            check(sm.resolveInputRoute("@Upper Keys", unplugged).device == "Yamaha CK88",
+                "Stage MIDI: explicit missing Upper Keys fallback follows Main Keys");
+            check(sm.resolveInputRoute("@Missing Role", ports).legacyAllInputs,
+                "Stage MIDI: existing unresolved role retains legacy fallback");
+
+            StageControlBinding fader{StageControl::foh, 1, "Control Surface", 16, 1};
+            StageControlBinding mute{StageControl::mute, 1, "Control Surface", 37, 1, false, StageGesture::note};
+            check(sm.setControl("s-2board", fader) && sm.setControl("s-2board", mute),
+                "Stage MIDI: fader and note pad save in the shared setup");
+            check(!sm.setSongControl("s-2board", {StageControl::iem, 1, "Control Surface", 16, 1}),
+                "Stage MIDI: a song mapping cannot steal an unrelated shared command");
+
+            int hits = 0;
+            int lastValue = -1;
+            bool wasSong = false;
+            StageControlEdge lastEdge = StageControlEdge::none;
+            const auto accept = [&](const auto& binding, int value, StageControlEdge edge) {
+                ++hits;
+                lastValue = value;
+                wasSong = binding.songScoped;
+                lastEdge = edge;
+                return true;
+            };
+            const auto cc = [&](const juce::String& device, int number, int value, int channel = 1) {
+                return sm.dispatchControl(device, juce::MidiMessage::controllerEvent(channel, number, value),
+                    juce::MidiMessage::controllerEvent(7, 90, value), accept);
+            };
+            check(cc("nanoKONTROL2", 16, 65) && lastValue == 65 && !wasSong
+                && !cc("Arturia KeyLab 61", 16, 80) && !cc("nanoKONTROL2", 16, 80, 2),
+                "Stage MIDI: raw CC and exact source/channel match while the same keyboard CC is forwarded");
+            fader.cc = 17;
+            check(sm.setSongControl("s-2board", fader) && !cc("nanoKONTROL2", 16, 66)
+                && cc("nanoKONTROL2", 17, 67) && wasSong,
+                "Stage MIDI: song assignment wins for the target");
+            auto song = juce::JSON::parse(R"({"version":2,"channels":[{"name":"Monitor In"},{"name":"Keys"}]})");
+            song.getDynamicObject()->setProperty("stageControlOverrides", sm.exportSongControls());
+            Fanfare::Song typed;
+            check(Fanfare::RigSerializer::varToSong(song, typed)
+                && Fanfare::RigSerializer::songToVar(typed).getProperty("stageControlOverrides", {}).size() == 1,
+                "Stage MIDI: song overrides round-trip through the song serializer");
+            const auto snapshot = sm.exportSongControls();
+            fader.cc = -1;
+            fader.disabled = true;
+            check(sm.setSongControl("s-2board", fader) && !cc("nanoKONTROL2", 16, 68),
+                "Stage MIDI: explicit disable suppresses inheritance");
+            sm.loadSongControls({});
+            check(cc("nanoKONTROL2", 16, 69) && !wasSong,
+                "Stage MIDI: song with no overrides inherits the shared fader");
+            sm.loadSongControls(snapshot);
+            check(cc("nanoKONTROL2", 17, 70) && wasSong,
+                "Stage MIDI: reopening the song restores its override");
+            sm.loadSongControls({});
+
+            const auto on = juce::MidiMessage::noteOn(1, 37, static_cast<juce::uint8>(100));
+            const auto off = juce::MidiMessage::noteOff(1, 37);
+            const auto conditioned = juce::MidiMessage::noteOn(7, 39, static_cast<juce::uint8>(100));
+            check(sm.dispatchNote("nanoKONTROL2", "test-nano", on, conditioned, accept)
+                && lastEdge == StageControlEdge::press, "Stage MIDI: stage pad uses raw note before conditioning");
+            const int pressed = hits;
+            check(sm.dispatchNote("nanoKONTROL2", "test-nano", on, conditioned, accept) && hits == pressed,
+                "Stage MIDI: repeated pad note is consumed without another toggle");
+            sm.setActiveSetupById("s-1board");
+            check(!sm.dispatchNote("Arturia KeyLab 61", "test-keys", off, off, accept)
+                && sm.dispatchNote("nanoKONTROL2", "test-nano", off, off, accept) && hits == pressed,
+                "Stage MIDI: only the original endpoint owns the note release after a rig change");
+            check(sm.resolveInputRoute("@Upper Keys", ports).device == "Yamaha CK88",
+                "Stage MIDI: both roles map to the same keyboard in the one-board setup");
+
+            check(sm.setControl("s-1board", {StageControl::click, -1, "Control Surface", 44, 0, true})
+                && cc("M-VAVE SMC-Mixer", 44, 100, 1) && lastEdge == StageControlEdge::press
+                && cc("M-VAVE SMC-Mixer", 44, 100, 2) && lastEdge == StageControlEdge::press
+                && cc("M-VAVE SMC-Mixer", 44, 30, 1) && lastEdge == StageControlEdge::release,
+                "Stage MIDI: Follow CC edges stay independent across channels");
+            const auto persisted = sm.toJsonVar();
+            check(sm.fromJsonVar(persisted) && sm.getControl(StageControl::click, -1)->rawInput,
+                "Stage MIDI: new shared bindings preserve raw input policy on restart");
+            sm.setEnabledMidiSources({});
+            check(!cc("M-VAVE SMC-Mixer", 44, 100), "Stage MIDI: a missing device does not leave an active command");
+        }
+
         sm.fromJsonVar(savedBackup);
     }
 

@@ -226,6 +226,7 @@ struct Song {
     int iemOutputOffset = 2;
     int defaultMidiChannel = 1;
     SongClickSettings click;
+    juce::var stageControlOverrides;
     std::vector<PluginState> fohFx;
     std::vector<PluginState> iemFx;
     std::vector<SongSlot> slots;

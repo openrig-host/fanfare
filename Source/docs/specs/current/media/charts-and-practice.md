@@ -26,3 +26,7 @@ Switch songs while choosing a chart. Try a moved chart, a tab with plain text, a
 ## Related contracts
 
 [Backing playback](../media/backing-playback.md) · [Click and clock](../media/click-and-clock.md) · [MIDI ingress](../control/midi-ingress.md) · [Tablet HUD](../control/tablet-hud.md) · [Song documents](../song/documents.md)
+
+### Recover a key that was learned as a chart command
+
+When a chart command consumes a note, the MIDI monitor displays the source and action and offers to clear the exact Note binding. Its separate CC mapping remains assigned. The raw Note Off stays owned by the command until release even if the binding is cleared while held. [MIDI monitor verification](../control/midi-ingress.md#live-verification)

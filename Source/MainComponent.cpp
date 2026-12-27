@@ -1954,6 +1954,13 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
     }
   }
 
+  auto& stage = Fanfare::StageSetupManager::getInstance();
+  juce::StringArray activeNames;
+  for (int d = 0; d < devCount; ++d)
+    if (activeMidiInputIds.contains(idsCopy[static_cast<size_t>(d)]))
+      activeNames.add(namesCopy[static_cast<size_t>(d)]);
+  stage.setEnabledMidiSources(activeNames);
+
   for (int i = 0; i < engine.getNumSlots(); ++i) {
     auto *slot = engine.getSlot(i);
     if (!slot)
@@ -1964,28 +1971,18 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
       continue;
     }
     uint32_t mask = 0u;
-    bool hasUnresolvedAlias = false;
-    const auto &stageMgr = Fanfare::StageSetupManager::getInstance();
-    for (const auto &want : devs) {
-      if (stageMgr.isUnresolvedAlias(want)) {
-        hasUnresolvedAlias = true;
+    bool legacyFallback = false;
+    for (const auto& want : devs) {
+      const auto route = stage.resolveInputRoute(want, activeNames);
+      legacyFallback |= route.legacyAllInputs;
+      if (route.device.isEmpty())
         continue;
-      }
-      const auto resolvedNames = stageMgr.resolveDeviceName(want);
-      for (const auto &physWant : resolvedNames) {
-        for (int d = 0; d < devCount; ++d) {
-          if (!activeMidiInputIds.contains(idsCopy[(size_t)d]))
-            continue;
-          if (namesCopy[(size_t)d].equalsIgnoreCase(physWant)) {
-            mask |= (1u << d);
-          }
-        }
-      }
+      for (int d = 0; d < devCount; ++d)
+        if (activeMidiInputIds.contains(idsCopy[static_cast<size_t>(d)])
+            && namesCopy[static_cast<size_t>(d)].equalsIgnoreCase(route.device))
+          mask |= (1u << d);
     }
-    // Fail-safe for live performance: if a strip targets an unassigned/missing
-    // Stage Setup role and nothing else resolved, fall back to All MIDI Inputs
-    // rather than silently killing the strip on stage.
-    if (mask == 0u && hasUnresolvedAlias)
+    if (mask == 0u && legacyFallback)
       mask = RackSlot::kAllMidiDevicesMask;
     slot->setMidiInputDeviceMask(mask);
   }

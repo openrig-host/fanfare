@@ -764,6 +764,7 @@ void MainComponent::resetToNewSong() {
   auto performReset = [this] {
     closeNoteRangeOverlay();
     engine.clearAllRacks();
+    Fanfare::StageSetupManager::getInstance().loadSongControls({});
     closeOrphanedPluginWindows();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};

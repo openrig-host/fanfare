@@ -81,6 +81,14 @@ public:
         invertSusToggle.setToggleState(binding.invertSustain, juce::dontSendNotification);
         addAndMakeVisible(invertSusToggle);
 
+        styleLbl(missingLbl, "MISSING INPUT");
+        addAndMakeVisible(missingLbl);
+        missingCombo.addItem("All MIDI inputs (legacy)", 1);
+        missingCombo.addItem("Use Main Keys", 2);
+        missingCombo.addItem("Leave unassigned", 3);
+        missingCombo.setSelectedId(static_cast<int>(binding.missing) + 1, juce::dontSendNotification);
+        addAndMakeVisible(missingCombo);
+
         styleLbl(ccLbl, "CC REMAP (e.g. 7->11, 20->1)"); addAndMakeVisible(ccLbl);
         ccEditor.setTextToShowWhenEmpty("Leave blank for none (format: 7->11, 20->1)",
                                         ThemeManager::get(Theme::Role::textDim));
@@ -96,6 +104,7 @@ public:
             binding.forceChannel = chCombo.getSelectedId() - 1;
             binding.transposeSemis = (int)transSlider.getValue();
             binding.velocityCurve = velocityCurveFromInt(velCurveCombo.getSelectedId() - 1);
+            binding.missing = static_cast<MissingMidiRole>(missingCombo.getSelectedId() - 1);
             binding.invertSustain = invertSusToggle.getToggleState();
             binding.ccRemaps.clear();
             juce::StringArray toks;
@@ -118,7 +127,7 @@ public:
         };
         addAndMakeVisible(applyBtn);
 
-        setSize(330, 270);
+        setSize(330, 304);
     }
 
     void paint(juce::Graphics& g) override {
@@ -149,6 +158,10 @@ public:
         invertSusToggle.setBounds(r.removeFromTop(24));
         r.removeFromTop(8);
 
+        auto missingRow = r.removeFromTop(26);
+        missingLbl.setBounds(missingRow.removeFromLeft(115));
+        missingCombo.setBounds(missingRow);
+        r.removeFromTop(8);
         ccLbl.setBounds(r.removeFromTop(16));
         ccEditor.setBounds(r.removeFromTop(26));
         r.removeFromTop(10);
@@ -159,7 +172,8 @@ public:
 private:
     DeviceAliasBinding binding;
     std::function<void(const DeviceAliasBinding&)> applyCb;
-    juce::Label titleLbl, hintLbl, chLbl, transLbl, velCurveLbl, ccLbl;
+    juce::Label titleLbl, hintLbl, chLbl, transLbl, velCurveLbl, ccLbl, missingLbl;
+    juce::ComboBox missingCombo;
     juce::ComboBox chCombo, velCurveCombo;
     juce::Slider transSlider;
     juce::ToggleButton invertSusToggle;
@@ -242,6 +256,7 @@ public:
     struct Callbacks {
         std::function<AudioSetupSnapshot()> captureCurrentAudio;
         std::function<void(const StageSetupProfile&)> activateSetup;
+        std::function<void(juce::Component&)> showMidiControls;
         std::function<bool(const juce::String& deviceType, const juce::String& outputDeviceName)> isAudioDeviceAvailable;
     };
 
@@ -432,6 +447,10 @@ public:
         audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(audioSummaryLbl);
 
+        midiControlsBtn.setButtonText("MIDI Mappings");
+        midiControlsBtn.onClick = [this] { callbacks.showMidiControls(midiControlsBtn); };
+        addAndMakeVisible(midiControlsBtn);
+
         // Bottom actions
         helpGuideBtn.setButtonText(TR_ID("button:af17ae66", "? HOW IT WORKS"));
         Fanfare::setButtonRole(helpGuideBtn, Fanfare::ButtonRole::Standard);
@@ -538,6 +557,7 @@ public:
         auto bottomBar = r.removeFromBottom(32);
         r.removeFromBottom(10);
         helpGuideBtn.setBounds(bottomBar.removeFromLeft(130));
+        midiControlsBtn.setBounds(bottomBar.removeFromLeft(120).reduced(4, 0));
         activateBtn.setBounds(bottomBar.removeFromRight(180));
         bottomBar.removeFromRight(8);
         saveBtn.setBounds(bottomBar.removeFromRight(120));
@@ -982,7 +1002,7 @@ private:
     juce::ToggleButton includeAudioToggle;
     juce::TextButton captureAudioBtn;
 
-    juce::TextButton helpGuideBtn, saveBtn, activateBtn;
+    juce::TextButton helpGuideBtn, saveBtn, activateBtn, midiControlsBtn;
     std::unique_ptr<juce::FileChooser> fileChooser;
     std::map<juce::String, bool> audioAvailCache;
 };
