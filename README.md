@@ -262,7 +262,7 @@ For architecture, internal contracts, and the engineering roadmap, see the **[Fa
 ## Releases vs. Nightlies
 
 - **Recommended Releases (roughly weekly):** Tagged `vX.Y.Z` builds that have been tested on real rigs and are signed/notarized on macOS (and published to the Microsoft Store on Windows). **For gigs, rehearsals, and performances, stick to Recommended Releases.**
-- **Nightly Builds (rolling pre-release):** Built automatically from `trunk` with the latest fixes and features. They are intended to be functional and safe, and you can roll back to the latest Recommended Release anytime (song files stay backwards-compatible), but use them for testing and dogfooding rather than show night.
+- **Nightly Builds (rolling pre-release):** Built automatically from `trunk` with the latest fixes and features. They are intended to be functional and safe, and you can roll back to the latest Recommended Release anytime (song files stay backwards-compatible), but use them for early testing and rehearsals rather than show night.
 
 ---
 
