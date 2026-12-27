@@ -368,7 +368,8 @@ jobs:
           fi
 
           {
-            printf 'Rolling nightly build from `trunk` (`%s`).\n\n' "$SHORT_SHA"
+            BUILD_TIME="$(date -u '+%Y-%m-%d %H:%M UTC')"
+            printf 'Rolling nightly build from `trunk` (`%s`) — built %s.\n\n' "$SHORT_SHA" "$BUILD_TIME"
             printf '**Channel:** Nightly (pre-release, unsigned — for testing and dogfooding only; never pushed to Sparkle or Microsoft Store)\n'
             printf '**Safe to update mid-tour:** No — use the [Recommended Release](https://github.com/openrig-host/fanfare/releases/latest) for gigs.\n\n'
             if [[ "$HAS_MAC" != "true" ]]; then
@@ -381,12 +382,10 @@ jobs:
             printf 'Song files stay backwards-compatible with the current Recommended Release. To revert, reinstall the Recommended Release from [Releases](https://github.com/openrig-host/fanfare/releases).\n'
           } > nightly-notes.md
 
+          # Recreate the rolling nightly release object so GitHub refreshes its
+          # "released this X ago" timestamp (gh release edit freezes published_at).
+          # Only v* Recommended Release tags are immutable.
           if gh release view nightly --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release edit nightly --repo "${{ github.repository }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
-            if [[ "$HAS_MAC" != "true" ]]; then
-              gh release delete-asset nightly Fanfare-nightly-macOS-Universal.zip --repo "${{ github.repository }}" --yes 2>/dev/null || true
-            fi
-            gh release upload nightly nightly-assets/* --repo "${{ github.repository }}" --clobber
-          else
-            gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
+            gh release delete nightly --repo "${{ github.repository }}" --yes
           fi
+          gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
