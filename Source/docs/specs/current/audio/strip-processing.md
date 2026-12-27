@@ -16,9 +16,11 @@ How several sounds and effects on one channel reach the strip’s common mixer p
 
 ## Desktop strip visibility
 
-- **Hide Empty Strip** in the strip actions menu hides a single channel in the desktop rack. A cleared strip can keep its name, colour and mixer settings. The action requires an unpinned channel without an input, instrument, plug-in, MIDI Out layer, pedalboard or media. Monitor In and aux returns are excluded. The strip timer restores visibility if the channel is put back into use.
-- **Show Hidden Strips** is in the Add Strip tile’s context menu. At rack capacity the tile shows this action directly. It restores the hidden channels as expanded strips. Manual hiding is view state for the currently open song and resets on a successful song load or New Song.
-- [Rack layout and recovery](../../../MainComponent.cpp) preserve strip indices and engine capacity when hiding a strip. [Eligibility and per-strip action](../../../RackSlotComponent.cpp) apply independently of Stage Compact. Song files, presets and Stage Setup MIDI targets retain their existing format and meaning.
+- **Clear Plug-ins** unloads the chain and its parameter mappings while keeping the channel, mixer, media and other MIDI settings. Monitor In offers this action.
+- **Clear Strip** confirms removal and resets the channel’s processing, inputs, media, routing and song-specific MIDI controls. A cleared normal channel disappears from the rack and ruler. **Add Strip** reuses the first vacant position. A channel with an incoming subgroup or harmonizer feed stays available as a destination.
+- **New Song** clears unpinned song strips and starts with the remaining useful channels, Monitor In, returns and Add Strip. Ordinary song recall also omits vacant channels. A song with missing plug-ins retains the recovery layout.
+- The empty check includes a sampler with configured pads, an MP3 playlist or loaded deck, instruments, effects, MIDI Out and enabled MIDI transforms. The MP3 badge indicates loaded media. The MIDI button highlights when arpeggiation, harmony, transposition, velocity shaping or event filtering alters the signal.
+- [Rack layout](../../../MainComponent.cpp) retains strip indices and later channels’ engine positions. [Clear and recall](../../../FanfareEngine.cpp) reset state in the audio quiet window. Song and preset formats and Stage Setup target positions are stable.
 
 ## When changing this area
 
@@ -28,7 +30,7 @@ Place a per-layer control at the chain position and a common processor at the es
 
 Render two distinguishable instrument layers with overlapping and nonoverlapping ranges, an effect between them, and common strip processing. Observe layer and bus output while changing enable, order, series versus parallel, or the MIDI Out destination.
 
-Clear a named channel before a later active channel. Hide it with Stage Compact on and off, check the later channel’s index and engine capacity, then restore the hidden strip from Add Strip. Check that a pinned or routed strip cannot be hidden and that assigning an input or opening a song makes the corresponding strip visible again.
+Clear only the plug-in chain on a channel that also has media and MIDI transforms. Then clear a named channel before a later active channel. Check that it disappears with Stage Compact on and off and that the later channel keeps its index and engine capacity. Add a channel and check that it reuses the cleared position with default strip settings. Use a track and a MIDI transform on separate channels to verify their indicators and New Song reset.
 
 ## Related contracts
 

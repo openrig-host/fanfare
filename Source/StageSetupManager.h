@@ -333,6 +333,21 @@ public:
         sendChangeMessage();
     }
 
+    void clearSongControlsForStrip(int strip) {
+        {
+            const juce::SpinLock::ScopedLockType sl(lock);
+            const auto before = songControls.size();
+            songControls.erase(std::remove_if(songControls.begin(), songControls.end(),
+                [strip](const auto& binding) { return binding.strip == strip; }),
+                songControls.end());
+            if (songControls.size() == before)
+                return;
+            ++songControlGeneration;
+            rebuildControlCacheLocked();
+        }
+        sendChangeMessage();
+    }
+
     // A negative number without the disabled flag removes the song exception.
     bool setSongControl(const juce::String& setupId, const StageControlBinding& binding) {
         return changeControl(setupId, binding, true);

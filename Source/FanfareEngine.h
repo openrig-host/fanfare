@@ -1481,7 +1481,9 @@ bool findPrimaryPluginDescription(const juce::String &path,
                                   juce::PluginDescription &outDesc,
                                   juce::String &outError);
 void clearAllRacks(bool includePersistent = false);
-void clearSlotChain(int slotIdx);
+bool resetSongRack();
+enum class StripClear { plugins, wholeStrip };
+bool clearStrip(int slotIdx, StripClear clear);
 bool isSlotPersistent(int slotIdx) const noexcept {
   return (slotIdx >= 0 && slotIdx < (int)slots.size() && slots[(size_t)slotIdx])
              ? slots[(size_t)slotIdx]->isPersistent()
@@ -1789,6 +1791,8 @@ void resetScenesToDefault() {
   }
 
 private:
+  bool clearRack(bool includePersistent, bool resetSongStrips);
+
   void initializeDefaultScenes() {
     juce::ScopedLock sl(scenesLock);
     scenes.clear();

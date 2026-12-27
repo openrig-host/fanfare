@@ -516,7 +516,8 @@ void MainComponent::syncVisibleStripsToRig(bool shrinkUnused) {
   const int maxChannelStrips = juce::jmax(1, rackSlotComponents.size() - 1);
   int highestUsed = 0;
   for (int i = 1; i < rackSlotComponents.size(); ++i) {
-    if (!rackSlotComponents[i]->isUnusedEmptyStrip())
+    if (!rackSlotComponents[i]->isVacant() &&
+        (!rackSlotComponents[i]->isUnusedEmptyStrip() || hasStripFeed(i)))
       highestUsed = i;
   }
   const int minNeeded = juce::jlimit(kDefaultVisibleChannelStrips, maxChannelStrips, highestUsed);
@@ -528,31 +529,41 @@ void MainComponent::syncVisibleStripsToRig(bool shrinkUnused) {
   engine.setActiveSlotLimit(visibleChannelStrips + 1);
 }
 
-bool MainComponent::hasHiddenEmptyStrips() const {
-  return std::any_of(rackSlotComponents.begin(), rackSlotComponents.end(),
-                     [](const auto *strip) { return strip->isManuallyHidden(); });
+bool MainComponent::hasStripFeed(int index) {
+  for (int source = 0; source < engine.getNumSlots(); ++source) {
+    if (source == index)
+      continue;
+    auto *slot = engine.getSlot(source);
+    if (slot->getOutputTarget() == index)
+      return true;
+    const auto& harmony = slot->getHarmonizer();
+    if (harmony.enabled.load() && harmony.harmonyTargetSlot.load() == index)
+      return true;
+  }
+  return false;
 }
 
-void MainComponent::showHiddenEmptyStrips() {
-  juce::Array<RackSlotComponent *> restored;
+void MainComponent::updateVacantStrips() {
   for (int i = 1; i < rackSlotComponents.size(); ++i) {
     auto *strip = rackSlotComponents[i];
-    if (strip->isManuallyHidden()) {
-      strip->setManuallyHidden(false);
-      restored.add(strip);
-      visibleChannelStrips = juce::jmax(visibleChannelStrips, i);
-    }
+    strip->setVacant(strip->canHideEmptyStrip() && !hasStripFeed(i));
   }
-  for (auto *strip : restored)
-    strip->setCollapsed(false);
-  resized();
+}
+
+int MainComponent::nextStripToAdd() const {
+  for (int i = 1; i < rackSlotComponents.size(); ++i)
+    if (i > visibleChannelStrips || rackSlotComponents[i]->isVacant())
+      return i;
+  return -1;
 }
 
 void MainComponent::addNextStrip() {
-  if (visibleChannelStrips >= rackSlotComponents.size() - 1)
+  const int index = nextStripToAdd();
+  if (index < 0)
     return;
-  auto *strip = rackSlotComponents[++visibleChannelStrips];
-  strip->setManuallyHidden(false);
+  visibleChannelStrips = juce::jmax(visibleChannelStrips, index);
+  auto *strip = rackSlotComponents[index];
+  strip->setVacant(false);
   strip->setCollapsed(false);
   resized();
   ensureStripVisibleInRack(strip);
@@ -581,15 +592,17 @@ void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
 
   g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.10f));
   const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
-  const auto label = owner->visibleChannelStrips < maxCh
-                         ? TR_ID("drawtext:3274e8b8", "ADD STRIP")
-                         : TR_ID("menu:show_hidden_strips", "Show Hidden Strips");
+  const auto label = TR_ID("drawtext:3274e8b8", "ADD STRIP");
   g.drawFittedText(label, bounds.withY(cy + 22.0f).withHeight(24.0f).toNearestInt(),
                    juce::Justification::centred, 2);
 
   g.setColour(ThemeManager::get(Theme::Role::textFaint));
   g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
-  g.drawText(juce::String(owner->visibleChannelStrips) + " / " + juce::String(maxCh),
+  int shown = 0;
+  for (int i = 1; i <= owner->visibleChannelStrips; ++i)
+    if (owner->rackSlotComponents[i]->isVisible())
+      ++shown;
+  g.drawText(juce::String(shown) + " / " + juce::String(maxCh),
              bounds.withY(cy + 44.0f).withHeight(16.0f),
              juce::Justification::centred, false);
 }
@@ -597,13 +610,10 @@ void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
 void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
   if (owner == nullptr)
     return;
-  const bool canAdd = owner->visibleChannelStrips < owner->rackSlotComponents.size() - 1;
   if (e.mods.isPopupMenu()) {
     juce::PopupMenu menu;
-    menu.addItem(1, TR_ID("menu:f694ce06", "Add Next Strip"), canAdd);
+    menu.addItem(1, TR_ID("menu:f694ce06", "Add Next Strip"));
     menu.addItem(2, TR_ID("menu:350bca83", "Hide Empty Trailing Strips"));
-    if (owner->hasHiddenEmptyStrips())
-      menu.addItem(3, TR_ID("menu:show_hidden_strips", "Show Hidden Strips"));
     juce::Component::SafePointer<MainComponent> safe(owner);
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),
                        [safe](int res) {
@@ -614,16 +624,11 @@ void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
                          } else if (res == 2) {
                            safe->syncVisibleStripsToRig(true);
                            safe->resized();
-                         } else if (res == 3) {
-                           safe->showHiddenEmptyStrips();
                          }
                        });
     return;
   }
-  if (canAdd)
-    owner->addNextStrip();
-  else
-    owner->showHiddenEmptyStrips();
+  owner->addNextStrip();
 }
 
 void MainComponent::setRackScrollX(int newX) {
@@ -2603,19 +2608,22 @@ void MainComponent::resized() {
     // single
     //    "+ ADD" next-strip tile right after the last active/expanded strip.
     const bool compactOn = autoCollapseToggle.getToggleState();
+    for (int i = 1; i < rackSlotComponents.size(); ++i)
+      if (auto *strip = rackSlotComponents[i]; strip->isVacant() && hasStripFeed(i))
+        strip->setVacant(false);
     int nextEmptyIdx = -1;
     if (compactOn) {
       int lastUsedOrExpandedIdx = 0;
       for (int i = 1; i < rackSlotComponents.size(); ++i) {
         auto *comp = rackSlotComponents[i];
-        if (!comp->isManuallyHidden() &&
+        if (!comp->isVacant() &&
             !(comp->getIsCollapsed() && comp->isUnusedEmptyStrip()))
           lastUsedOrExpandedIdx = i;
       }
       for (int i = lastUsedOrExpandedIdx + 1; i < rackSlotComponents.size();
            ++i) {
         auto *comp = rackSlotComponents[i];
-        if (!comp->isManuallyHidden() && comp->getIsCollapsed() &&
+        if (!comp->isVacant() && comp->getIsCollapsed() &&
             comp->isUnusedEmptyStrip()) {
           nextEmptyIdx = i;
           break;
@@ -2624,7 +2632,7 @@ void MainComponent::resized() {
       if (nextEmptyIdx < 0) {
         for (int i = 1; i < rackSlotComponents.size(); ++i) {
           auto *comp = rackSlotComponents[i];
-          if (!comp->isManuallyHidden() && comp->getIsCollapsed() &&
+          if (!comp->isVacant() && comp->getIsCollapsed() &&
               comp->isUnusedEmptyStrip()) {
             nextEmptyIdx = i;
             break;
@@ -2636,12 +2644,11 @@ void MainComponent::resized() {
     syncVisibleStripsToRig(false);
 
     const int focusedWidth = juce::jmax(176, expandedWidth);
-    const bool showAddStrip = visibleChannelStrips < rackSlotComponents.size() - 1 ||
-                              hasHiddenEmptyStrips();
+    const bool showAddStrip = nextStripToAdd() >= 0;
     int totalStripsWidth = 0;
     for (int i = 1; i < rackSlotComponents.size(); ++i) {
       auto *comp = rackSlotComponents[i];
-      if (i > visibleChannelStrips || comp->isManuallyHidden()) {
+      if (i > visibleChannelStrips || comp->isVacant()) {
         comp->setVisible(false);
         continue;
       }
@@ -2813,22 +2820,8 @@ void MainComponent::updateStripCollapseStates() {
     if (!slot || !comp)
       continue;
 
-    bool hasPlugins = false;
-    for (int c = 0; c < 3; ++c) {
-      if (slot->getPluginInstance(c) != nullptr ||
-          slot->isChainSlotMidiOut(c) || slot->isChainSlotSynth(c) ||
-          slot->isChainSlotFm(c) || slot->isChainSlotB3(c) ||
-          slot->isChainSlotEp(c)) {
-        hasPlugins = true;
-        break;
-      }
-    }
-    bool hasInput = (slot->getInputChannelIndex() >= 0);
-    bool isBypassed = slot->isBypassed();
-
-    // Active if pinned, or not muted/bypassed AND has plugins, hardware input,
-    // or is the dedicated monitor channel (slot 0)
-    bool isActive = slot->isPersistent() || (!isBypassed && (hasPlugins || hasInput || i == 0));
+    const bool isActive = slot->isPersistent() ||
+        (!slot->isBypassed() && (!comp->canHideEmptyStrip() || hasStripFeed(i)));
 
     comp->setCollapsed(!isActive);
   }

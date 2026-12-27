@@ -2056,7 +2056,8 @@ public:
     }
   }
 
-  void clearChain(std::vector<std::unique_ptr<juce::AudioPluginInstance>> *deferredReap = nullptr) {
+  void clearChain(std::vector<std::unique_ptr<juce::AudioPluginInstance>> *deferredReap = nullptr,
+                  bool preserveMidiOut = false) {
     invalidateAllCachedCCParams();
     std::vector<std::unique_ptr<juce::AudioPluginInstance>> oldPlugins;
     {
@@ -2079,6 +2080,8 @@ public:
       }
     }
     for (int i = 0; i < kMaxChainSlots; ++i) {
+      if (preserveMidiOut && isChainSlotMidiOut(i))
+        continue;
       clearChainSlotMidiOut(i);
       clearChainSlotSynth(i);
       clearChainSlotFm(i);
