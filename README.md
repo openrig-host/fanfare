@@ -134,6 +134,7 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 - **Live USB Hotplug & ASIO Auto-Recovery.** Detects disconnected interfaces or MIDI controllers, kills stuck notes, protects `audio_settings.xml`, and reconnects automatically when plugged back in.
 - **Out-of-process Plugin Scanning & Rig Doctor.** Bad plugins are quarantined automatically; **Rig Doctor** (`Tools -> Rig doctor...` or `tools/rig_doctor.ps1`) diagnoses and repairs broken song files in place without losing scenes or routing.
 - **One-Click XRUNS Telemetry & Thermal Guard.** Click `XRUNS:` in the bottom bar anytime to inspect `audio_underrun_log.txt`, with background thermal/power throttle alerts.
+- **Built-In Diagnostics & Logging.** Local logs (`OpenRig_log.txt` and `audio_underrun_log.txt`) have been a key part of stabilizing Fanfare over the last year, capturing real glitches, buffer underruns, quarantined plugins, and crashes in testing and on gigs. Coming next: an opt-in **Audio & Crash Doctor** that diagnoses your log only when you ask it to and lets you share a scrubbed report with the developers — nothing is ever sent automatically, and every log shared makes Fanfare more stable.
 
 ### Where your data lives
 Everything is stored locally under `%APPDATA%/Fanfare/` (Windows) or `~/Library/Application Support/Fanfare/` (macOS):
@@ -261,17 +262,8 @@ For architecture, internal contracts, and the engineering roadmap, see the **[Fa
 
 ## Releases vs. Nightlies
 
-- **Recommended Releases (roughly weekly):** Tagged `vX.Y.Z` builds that have been tested on real rigs and are signed/notarized on macOS (and published to the Microsoft Store on Windows). **For gigs, rehearsals, and performances, stick to Recommended Releases.**
-- **Nightly Builds (rolling pre-release):** Built automatically from `trunk` with the latest fixes and features. They are intended to be functional and safe, and you can roll back to the latest Recommended Release anytime (song files stay backwards-compatible), but use them for early testing and rehearsals rather than show night.
-
----
-
-## Built-In Diagnostics & Logging
-
-Fanfare writes local diagnostic logs (`OpenRig_log.txt` and `audio_underrun_log.txt`) that have been a core part of stabilizing the app over the last year — capturing real glitches, buffer underruns, quarantined plugins, and crashes both in testing and out on gigs.
-
-- When something hiccups or goes wrong, those logs let you pinpoint why instead of guessing (click `XRUNS:` in the bottom bar anytime to inspect underruns, or run **Rig Doctor** on a broken song file).
-- **Coming next — Audio & Crash Doctor:** an opt-in diagnostic screen that analyzes your log **only when you ask it to**, explains likely causes (driver stalls, DSP overload, bad plugins, or Fanfare bugs), and gives you the option to share a scrubbed report with the developers. Nothing is ever sent automatically, and every log you choose to share directly makes Fanfare more solid for everyone.
+- **[Recommended Releases](https://github.com/openrig-host/fanfare/releases/latest) (roughly weekly):** Tagged `vX.Y.Z` builds that have been tested on real rigs and are signed/notarized on macOS (and published to the Microsoft Store on Windows). **For gigs, rehearsals, and performances, stick to Recommended Releases.**
+- **[Nightly Builds](https://github.com/openrig-host/fanfare/releases/tag/nightly) (rolling pre-release):** Built automatically from `trunk` with the latest fixes and features. They are intended to be functional and safe, and you can roll back to the latest Recommended Release anytime (song files stay backwards-compatible), but use them for early testing and rehearsals rather than show night.
 
 ---
 
