@@ -2,11 +2,18 @@
 // FanfareEngine.h mechanically (see nov8mistral.md). Hot path (processAudio)
 // and small inline getters remain in the header.
 #include "FanfareEngine.h"
+#include "PluginPickerModel.h"
 #include "SoundLibrary/SoundLibraryStore.h"
 #include "AppSettings.h"
 #include "OutOfProcessPluginScanner.h"
 #include "StripStateLive.h"
 #include "ClapPluginFormat.h"
+#ifdef _WIN32
+#include <winver.h>
+#ifdef _MSC_VER
+#pragma comment(lib, "Version.lib")
+#endif
+#endif
 
 namespace {
 juce::StringArray readMidiInputDevicesProp(const juce::var& v) {
@@ -609,19 +616,122 @@ void FanfareEngine::prepareToPlay(int samplesPerBlockExpected, double sampleRate
   
 
 namespace {
+#ifdef _WIN32
+// Reads PE VS_VERSION_INFO CompanyName directly from disk without loading or
+// executing any plugin DLL code.
+juce::String readWindowsBinaryCompanyName(const juce::File &pluginFileOrBundle) {
+  juce::File binaryFile = pluginFileOrBundle;
+  if (binaryFile.isDirectory()) {
+    const juce::File winDir = binaryFile.getChildFile("Contents").getChildFile("x86_64-win");
+    if (winDir.isDirectory()) {
+      const juce::File direct = winDir.getChildFile(binaryFile.getFileName());
+      if (direct.existsAsFile()) {
+        binaryFile = direct;
+      } else {
+        auto matches = winDir.findChildFiles(juce::File::findFiles, false, "*.vst3");
+        if (!matches.isEmpty())
+          binaryFile = matches[0];
+      }
+    }
+  }
+  if (!binaryFile.existsAsFile())
+    return {};
+
+  const juce::String fullPath = binaryFile.getFullPathName();
+  const wchar_t *wPath = fullPath.toWideCharPointer();
+  DWORD dummy = 0;
+  const DWORD verSize = GetFileVersionInfoSizeW(wPath, &dummy);
+  if (verSize == 0 || verSize > 2 * 1024 * 1024)
+    return {};
+
+  std::vector<BYTE> buffer(verSize);
+  if (!GetFileVersionInfoW(wPath, 0, verSize, buffer.data()))
+    return {};
+
+  auto queryCompany = [&](WORD lang, WORD cp) -> juce::String {
+    wchar_t subBlock[64];
+    swprintf(subBlock, 64, L"\\StringFileInfo\\%04x%04x\\CompanyName", lang, cp);
+    LPVOID valPtr = nullptr;
+    UINT valLen = 0;
+    if (VerQueryValueW(buffer.data(), subBlock, &valPtr, &valLen) && valPtr != nullptr && valLen > 0)
+      return juce::String(static_cast<const wchar_t *>(valPtr), (size_t)valLen).trim();
+    return {};
+  };
+
+  struct LangAndCodePage { WORD language; WORD codePage; };
+  LPVOID transPtr = nullptr;
+  UINT transBytes = 0;
+  if (VerQueryValueW(buffer.data(), L"\\VarFileInfo\\Translation", &transPtr, &transBytes) &&
+      transPtr != nullptr && transBytes >= sizeof(LangAndCodePage)) {
+    const auto *lcp = static_cast<const LangAndCodePage *>(transPtr);
+    const size_t count = transBytes / sizeof(LangAndCodePage);
+    for (size_t i = 0; i < count; ++i) {
+      const juce::String co = Fanfare::PluginPickerModel::cleanVendorName(
+          queryCompany(lcp[i].language, lcp[i].codePage));
+      if (!Fanfare::PluginPickerModel::isGenericManufacturer(co))
+        return co;
+    }
+  }
+
+  // Fallback to standard US-English Unicode / Multilingual codepages
+  for (WORD cp : {(WORD)0x04b0, (WORD)0x04e4}) {
+    const juce::String co = Fanfare::PluginPickerModel::cleanVendorName(queryCompany(0x0409, cp));
+    if (!Fanfare::PluginPickerModel::isGenericManufacturer(co))
+      return co;
+  }
+  return {};
+}
+#endif
+
 juce::String inferManufacturerFromPath(const juce::String &path) {
-  if (FanfareConstants::isAudioUnitIdentifier(path))
-    return "AudioUnit";
-  if (FanfareConstants::isLv2Identifier(path))
-    return "LV2";
-  const juce::File f(path);
-  const juce::File parent = f.getParentDirectory();
-  const juce::String pName = parent.getFileName().trim();
-  if (pName.isEmpty() || pName.equalsIgnoreCase("VST3") ||
-      pName.equalsIgnoreCase("Plug-Ins") || pName.equalsIgnoreCase("Common Files") ||
-      pName.equalsIgnoreCase("Audio"))
-    return "Other";
-  return pName;
+  return Fanfare::PluginPickerModel::inferManufacturerFromPathSmart(path);
+}
+
+void enrichPluginInfoFromDisk(FanfareEngine::PluginInfo &info) {
+  const juce::String baseName = Fanfare::PluginPickerModel::normalizePluginBaseName(info.name);
+  const bool needsMfg = Fanfare::PluginPickerModel::isGenericManufacturer(info.manufacturer) ||
+                        (baseName.isNotEmpty() && info.manufacturer.equalsIgnoreCase(baseName));
+  const bool needsType = !info.hasTypeMetadata;
+  if (!needsMfg && !needsType)
+    return;
+
+  const juce::String filePath = FanfareConstants::pluginFileFromIdentifier(info.path);
+  const juce::File f(filePath);
+  if (filePath.endsWithIgnoreCase(".vst3")) {
+    Fanfare::PluginPickerModel::Vst3ModuleMeta meta;
+    if (Fanfare::PluginPickerModel::readVst3ModuleInfo(f, meta)) {
+      if (needsMfg && !Fanfare::PluginPickerModel::isGenericManufacturer(meta.vendor))
+        info.manufacturer = meta.vendor;
+      if (needsType && meta.hasTypeMetadata) {
+        info.isInstrument = meta.isInstrument;
+        info.hasTypeMetadata = true;
+      }
+    }
+  }
+
+  const bool stillNeedsMfg = Fanfare::PluginPickerModel::isGenericManufacturer(info.manufacturer) ||
+                             (baseName.isNotEmpty() && info.manufacturer.equalsIgnoreCase(baseName));
+  if (stillNeedsMfg) {
+    const juce::String fromPath = inferManufacturerFromPath(info.path);
+    if (!Fanfare::PluginPickerModel::isGenericManufacturer(fromPath)) {
+      info.manufacturer = fromPath;
+    }
+#ifdef _WIN32
+    else if (f.exists()) {
+      const juce::String fromVer = readWindowsBinaryCompanyName(f);
+      if (!Fanfare::PluginPickerModel::isGenericManufacturer(fromVer))
+        info.manufacturer = fromVer;
+    }
+#endif
+  }
+
+  if (info.manufacturer.isNotEmpty()) {
+    const juce::String cleaned = Fanfare::PluginPickerModel::cleanVendorName(info.manufacturer);
+    if (cleaned.isNotEmpty())
+      info.manufacturer = cleaned;
+  }
+  if (info.manufacturer.isEmpty())
+    info.manufacturer = "Other";
 }
 
 void collectVst3Bundles(
@@ -638,8 +748,13 @@ void collectVst3Bundles(
     const juce::String name = f.getFileName();
     if (name.endsWithIgnoreCase(".vst3")) {
       const juce::String fullPath = f.getFullPathName();
-      out.push_back({f.getFileNameWithoutExtension(), fullPath,
-                     inferManufacturerFromPath(fullPath), true});
+      FanfareEngine::PluginInfo info;
+      info.name = f.getFileNameWithoutExtension();
+      info.path = fullPath;
+      info.manufacturer = inferManufacturerFromPath(fullPath);
+      info.enabled = true;
+      enrichPluginInfoFromDisk(info);
+      out.push_back(std::move(info));
     } else if (f.isDirectory() && !name.endsWithIgnoreCase(".component") &&
                !name.endsWithIgnoreCase(".app")) {
       collectVst3Bundles(f, out, alive);
@@ -816,12 +931,19 @@ void collectPluginsForFormat(
 
       const juce::String manufacturer =
           description->manufacturerName.isNotEmpty()
-              ? description->manufacturerName
+              ? Fanfare::PluginPickerModel::cleanVendorName(description->manufacturerName)
               : inferManufacturerFromPath(path);
 
       juce::String name = description->name.isNotEmpty() ? description->name
                                                          : juce::File(path).getFileNameWithoutExtension();
-      appendUniquePluginInfo(out, {name + " " + displayTag, path, manufacturer, true});
+      FanfareEngine::PluginInfo info;
+      info.name = name + " " + displayTag;
+      info.path = path;
+      info.manufacturer = manufacturer.isNotEmpty() ? manufacturer : juce::String("Other");
+      info.enabled = true;
+      info.isInstrument = description->isInstrument;
+      info.hasTypeMetadata = true;
+      appendUniquePluginInfo(out, info);
     }
   }
 }
@@ -1045,9 +1167,61 @@ void FanfareEngine::applyScanResults(const std::vector<PluginInfo> &toAdd,
               });
 
     savePluginList();
+    enrichAvailablePluginsMetadata();
   }
 
-  
+juce::var FanfareEngine::serializePluginInfo(const PluginInfo &p) {
+  auto *obj = new juce::DynamicObject();
+  obj->setProperty("name", p.name);
+  obj->setProperty("path", p.path);
+  obj->setProperty("manufacturer",
+                   p.manufacturer.isNotEmpty()
+                       ? p.manufacturer
+                       : inferManufacturerFromPath(p.path));
+  obj->setProperty("enabled", p.enabled);
+  if (p.quarantined) {
+    obj->setProperty("quarantined", true);
+    obj->setProperty("quarantineReason", p.quarantineReason);
+  }
+  if (p.hasTypeMetadata) {
+    obj->setProperty("hasTypeMetadata", true);
+    obj->setProperty("isInstrument", p.isInstrument);
+  }
+  if (p.favorite)
+    obj->setProperty("favorite", true);
+  if (p.lastUsedMs > 0)
+    obj->setProperty("lastUsedMs", p.lastUsedMs);
+  return juce::var(obj);
+}
+
+FanfareEngine::PluginInfo FanfareEngine::deserializePluginInfo(const juce::var &v) {
+  const juce::String pPath = v.getProperty("path", "").toString();
+  juce::String mfg = v.getProperty("manufacturer", "").toString().trim();
+  if (mfg.isEmpty())
+    mfg = inferManufacturerFromPath(pPath);
+  const bool en = v.hasProperty("enabled") ? (bool)v.getProperty("enabled", true) : true;
+  const bool quar = v.hasProperty("quarantined") ? (bool)v.getProperty("quarantined", false) : false;
+  PluginInfo info;
+  info.name = v.getProperty("name", "").toString();
+  info.path = pPath;
+  info.manufacturer = mfg;
+  info.enabled = quar ? false : en;
+  info.quarantined = quar;
+  info.quarantineReason = v.getProperty("quarantineReason", "").toString();
+  info.hasTypeMetadata = v.hasProperty("hasTypeMetadata")
+                             ? (bool)v.getProperty("hasTypeMetadata", false)
+                             : false;
+  info.isInstrument = v.hasProperty("isInstrument")
+                          ? (bool)v.getProperty("isInstrument", false)
+                          : false;
+  info.favorite = v.hasProperty("favorite")
+                      ? (bool)v.getProperty("favorite", false)
+                      : false;
+  info.lastUsedMs = v.hasProperty("lastUsedMs")
+                        ? (juce::int64)v.getProperty("lastUsedMs", (juce::int64)0)
+                        : 0;
+  return info;
+}
 
 void FanfareEngine::savePluginList() 
 {
@@ -1060,20 +1234,10 @@ void FanfareEngine::savePluginList()
       file.getParentDirectory().createDirectory();
 
     juce::Array<juce::var> pluginNodes;
-    for (const auto &p : availablePlugins) {
-      auto *obj = new juce::DynamicObject();
-      obj->setProperty("name", p.name);
-      obj->setProperty("path", p.path);
-      obj->setProperty("manufacturer",
-                       p.manufacturer.isNotEmpty()
-                           ? p.manufacturer
-                           : inferManufacturerFromPath(p.path));
-      obj->setProperty("enabled", p.enabled);
-      if (p.quarantined) {
-        obj->setProperty("quarantined", true);
-        obj->setProperty("quarantineReason", p.quarantineReason);
-      }
-      pluginNodes.add(juce::var(obj));
+    {
+      juce::ScopedLock sl(lock);
+      for (const auto &p : availablePlugins)
+        pluginNodes.add(serializePluginInfo(p));
     }
 
     juce::File tempFile = file.withFileExtension("tmp");
@@ -1263,6 +1427,265 @@ juce::String FanfareEngine::getAvailablePluginManufacturer(int index) const {
                                      : inferManufacturerFromPath(p.path);
 }
 
+bool FanfareEngine::getAvailablePluginIsInstrument(int index) const {
+  juce::ScopedLock sl(lock);
+  if (index < 0 || index >= (int)availablePlugins.size())
+    return false;
+  return availablePlugins[(size_t)index].isInstrument;
+}
+
+bool FanfareEngine::getAvailablePluginHasType(int index) const {
+  juce::ScopedLock sl(lock);
+  if (index < 0 || index >= (int)availablePlugins.size())
+    return false;
+  return availablePlugins[(size_t)index].hasTypeMetadata;
+}
+
+bool FanfareEngine::isPluginFavorite(int index) const {
+  juce::ScopedLock sl(lock);
+  if (index < 0 || index >= (int)availablePlugins.size())
+    return false;
+  return availablePlugins[(size_t)index].favorite;
+}
+
+void FanfareEngine::setPluginFavorite(int index, bool favorite) {
+  setPluginsFavorite({index}, favorite);
+}
+
+void FanfareEngine::setPluginsFavorite(const std::vector<int> &indices, bool favorite) {
+  bool changed = false;
+  {
+    juce::ScopedLock sl(lock);
+    for (int index : indices) {
+      if (index < 0 || index >= (int)availablePlugins.size())
+        continue;
+      if (availablePlugins[(size_t)index].favorite != favorite) {
+        availablePlugins[(size_t)index].favorite = favorite;
+        changed = true;
+      }
+    }
+  }
+  if (changed)
+    savePluginList();
+}
+
+juce::int64 FanfareEngine::getPluginLastUsedMs(int index) const {
+  juce::ScopedLock sl(lock);
+  if (index < 0 || index >= (int)availablePlugins.size())
+    return 0;
+  return availablePlugins[(size_t)index].lastUsedMs;
+}
+
+void FanfareEngine::markPluginUsed(int index) {
+  const juce::int64 nowMs = juce::Time::currentTimeMillis();
+  bool updated = false;
+  {
+    juce::ScopedLock sl(lock);
+    if (index >= 0 && index < (int)availablePlugins.size()) {
+      availablePlugins[(size_t)index].lastUsedMs = nowMs;
+      updated = true;
+    }
+  }
+  if (updated)
+    savePluginList();
+}
+
+bool FanfareEngine::isBuiltinFavorite(int builtinId) const {
+  const juce::String raw =
+      Fanfare::AppSettings::getInstance().getString("pickerFavoriteBuiltins");
+  juce::StringArray tokens;
+  tokens.addTokens(raw, ",", "");
+  const juce::String target(builtinId);
+  for (const auto &tok : tokens) {
+    if (tok.trim() == target)
+      return true;
+  }
+  return false;
+}
+
+void FanfareEngine::toggleBuiltinFavorite(int builtinId) {
+  const juce::String raw =
+      Fanfare::AppSettings::getInstance().getString("pickerFavoriteBuiltins");
+  juce::StringArray tokens;
+  tokens.addTokens(raw, ",", "");
+  tokens.removeEmptyStrings();
+  const juce::String target(builtinId);
+  bool found = false;
+  juce::StringArray next;
+  for (const auto &tok : tokens) {
+    const juce::String t = tok.trim();
+    if (t == target) {
+      found = true;
+      continue;
+    }
+    if (t.isNotEmpty() && !next.contains(t))
+      next.add(t);
+  }
+  if (!found)
+    next.add(target);
+  Fanfare::AppSettings::getInstance().setString("pickerFavoriteBuiltins",
+                                                next.joinIntoString(","));
+}
+
+juce::int64 FanfareEngine::getBuiltinLastUsedMs(int builtinId) const {
+  const juce::String raw =
+      Fanfare::AppSettings::getInstance().getString("pickerRecentBuiltins");
+  juce::StringArray entries;
+  entries.addTokens(raw, ",", "");
+  const juce::String target(builtinId);
+  for (const auto &entry : entries) {
+    const int colon = entry.indexOfChar(':');
+    if (colon <= 0)
+      continue;
+    if (entry.substring(0, colon).trim() == target)
+      return entry.substring(colon + 1).trim().getLargeIntValue();
+  }
+  return 0;
+}
+
+void FanfareEngine::markBuiltinUsed(int builtinId) {
+  const juce::int64 nowMs = juce::Time::currentTimeMillis();
+  const juce::String raw =
+      Fanfare::AppSettings::getInstance().getString("pickerRecentBuiltins");
+  juce::StringArray entries;
+  entries.addTokens(raw, ",", "");
+  const juce::String target(builtinId);
+  juce::StringArray next;
+  next.add(target + ":" + juce::String(nowMs));
+  for (const auto &entry : entries) {
+    const int colon = entry.indexOfChar(':');
+    if (colon <= 0)
+      continue;
+    const juce::String idStr = entry.substring(0, colon).trim();
+    if (idStr.isEmpty() || idStr == target)
+      continue;
+    next.add(idStr + ":" + entry.substring(colon + 1).trim());
+    if (next.size() >= 12)
+      break;
+  }
+  Fanfare::AppSettings::getInstance().setString("pickerRecentBuiltins",
+                                                next.joinIntoString(","));
+}
+
+void FanfareEngine::enrichAvailablePluginsMetadata() {
+  // 1. Snapshot cached JUCE descriptions without holding `lock`.
+  struct CachedMeta {
+    juce::String manufacturer;
+    bool isInstrument = false;
+  };
+  std::unordered_map<std::string, CachedMeta> descMap;
+  {
+    juce::ScopedLock cacheSl(pluginDescCacheLock);
+    loadPluginDescCacheFromDiskLocked();
+    descMap.reserve(pluginDescCache.size());
+    for (const auto &kv : pluginDescCache) {
+      descMap[kv.first.toStdString()] = {
+          Fanfare::PluginPickerModel::cleanVendorName(kv.second.manufacturerName),
+          kv.second.isInstrument};
+    }
+  }
+
+  // 2. Snapshot availablePlugins under `lock`, then enrich off-lock.
+  std::vector<PluginInfo> snapshot;
+  {
+    juce::ScopedLock sl(lock);
+    snapshot = availablePlugins;
+  }
+  if (snapshot.empty())
+    return;
+
+  bool anyChanged = false;
+  for (auto &p : snapshot) {
+    const juce::String origMfg = p.manufacturer;
+    const bool origHasType = p.hasTypeMetadata;
+    const bool origIsInst = p.isInstrument;
+
+    const juce::String normKey = normalizePath(resolvePluginPathForCurrentPlatform(p.path));
+    auto it = descMap.find(normKey.toStdString());
+    if (it != descMap.end()) {
+      const juce::String baseName = Fanfare::PluginPickerModel::normalizePluginBaseName(p.name);
+      const bool needsMfg = Fanfare::PluginPickerModel::isGenericManufacturer(p.manufacturer) ||
+                            (baseName.isNotEmpty() && p.manufacturer.equalsIgnoreCase(baseName));
+      if (needsMfg && !Fanfare::PluginPickerModel::isGenericManufacturer(it->second.manufacturer))
+        p.manufacturer = it->second.manufacturer;
+      if (!p.hasTypeMetadata) {
+        p.isInstrument = it->second.isInstrument;
+        p.hasTypeMetadata = true;
+      }
+    }
+
+    enrichPluginInfoFromDisk(p);
+
+    if (p.manufacturer != origMfg ||
+        p.hasTypeMetadata != origHasType ||
+        p.isInstrument != origIsInst) {
+      anyChanged = true;
+    }
+  }
+
+  // 3. Cross-pollinate manufacturer & Instrument/FX metadata across sibling formats
+  // (e.g. Omnisphere (VST2) -> Spectrasonics + Instrument feeds Omnisphere VST3).
+  struct SiblingMeta {
+    juce::String manufacturer;
+    bool hasType = false;
+    bool isInstrument = false;
+  };
+  std::unordered_map<std::string, SiblingMeta> siblingByBase;
+  for (const auto &p : snapshot) {
+    const std::string key =
+        Fanfare::PluginPickerModel::normalizePluginBaseName(p.name).toLowerCase().toStdString();
+    auto &meta = siblingByBase[key];
+    if (Fanfare::PluginPickerModel::isGenericManufacturer(meta.manufacturer) &&
+        !Fanfare::PluginPickerModel::isGenericManufacturer(p.manufacturer)) {
+      meta.manufacturer = p.manufacturer;
+    }
+    if (p.hasTypeMetadata) {
+      if (!meta.hasType || p.isInstrument)
+        meta.isInstrument = p.isInstrument;
+      meta.hasType = true;
+    }
+  }
+
+  for (auto &p : snapshot) {
+    const std::string key =
+        Fanfare::PluginPickerModel::normalizePluginBaseName(p.name).toLowerCase().toStdString();
+    auto it = siblingByBase.find(key);
+    if (it == siblingByBase.end())
+      continue;
+    const auto &meta = it->second;
+    if (Fanfare::PluginPickerModel::isGenericManufacturer(p.manufacturer) &&
+        !Fanfare::PluginPickerModel::isGenericManufacturer(meta.manufacturer)) {
+      p.manufacturer = meta.manufacturer;
+      anyChanged = true;
+    }
+    if (!p.hasTypeMetadata && meta.hasType) {
+      p.isInstrument = meta.isInstrument;
+      p.hasTypeMetadata = true;
+      anyChanged = true;
+    }
+  }
+
+  if (!anyChanged)
+    return;
+
+  {
+    juce::ScopedLock sl(lock);
+    std::unordered_map<std::string, const PluginInfo *> enrichedByPath;
+    enrichedByPath.reserve(snapshot.size());
+    for (const auto &s : snapshot)
+      enrichedByPath[s.path.toStdString()] = &s;
+    for (auto &p : availablePlugins) {
+      auto it = enrichedByPath.find(p.path.toStdString());
+      if (it == enrichedByPath.end())
+        continue;
+      p.manufacturer = it->second->manufacturer;
+      p.hasTypeMetadata = it->second->hasTypeMetadata;
+      p.isInstrument = it->second->isInstrument;
+    }
+  }
+  savePluginList();
+}
+
 int FanfareEngine::addOrFindPluginByFile(const juce::File &file) {
   const juce::String fullPath = file.getFullPathName().trim();
   if (fullPath.isEmpty() || !file.exists())
@@ -1280,6 +1703,7 @@ int FanfareEngine::addOrFindPluginByFile(const juce::File &file) {
     info.path = fullPath;
     info.manufacturer = inferManufacturerFromPath(fullPath);
     info.enabled = true;
+    enrichPluginInfoFromDisk(info);
     availablePlugins.push_back(std::move(info));
     std::sort(availablePlugins.begin(), availablePlugins.end(),
               [](const PluginInfo &a, const PluginInfo &b) {
@@ -1317,19 +1741,8 @@ void FanfareEngine::loadPluginList()
               juce::File(FanfareConstants::pluginFileFromIdentifier(pPath)).getFileName();
           if (leaf.containsIgnoreCase("vst3shell") || leaf.containsIgnoreCase("vsti3shell"))
             continue;
-          juce::String mfg = v.getProperty("manufacturer", "").toString().trim();
-          if (mfg.isEmpty())
-            mfg = inferManufacturerFromPath(pPath);
-          const bool en = v.hasProperty("enabled") ? (bool)v.getProperty("enabled", true) : true;
-          const bool quar = v.hasProperty("quarantined") ? (bool)v.getProperty("quarantined", false) : false;
-          const juce::String quarReason = v.getProperty("quarantineReason", "").toString();
-          PluginInfo info;
-          info.name = v.getProperty("name", "").toString();
-          info.path = pPath;
-          info.manufacturer = mfg;
-          info.enabled = quar ? false : en;
-          info.quarantined = quar;
-          info.quarantineReason = quarReason;
+          PluginInfo info = deserializePluginInfo(v);
+          const bool quar = info.quarantined;
           availablePlugins.push_back(std::move(info));
           if (quar)
             Fanfare::poisonPath(normalizePath(pPath));
@@ -1343,6 +1756,7 @@ void FanfareEngine::loadPluginList()
           juce::ScopedLock sl(lock);
           startupQuarantinedPlugins.push_back(rec);
         }
+        enrichAvailablePluginsMetadata();
         return; // Success
       }
     }
@@ -4296,6 +4710,32 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
       juce::ScopedLock cacheSl(pluginDescCacheLock);
       pluginDescCache[normKey] = outDesc;
       savePluginDescCacheToDiskLocked();
+    }
+    // Backfill discovered manufacturer & instrument/FX classification onto the
+    // matching availablePlugins entry so the Plugin Picker updates immediately.
+    {
+      bool metadataUpdated = false;
+      const juce::String cleanedMfg =
+          Fanfare::PluginPickerModel::cleanVendorName(outDesc.manufacturerName);
+      {
+        juce::ScopedLock sl(lock);
+        for (auto &p : availablePlugins) {
+          if (normalizePath(resolvePluginPathForCurrentPlatform(p.path)) == normKey) {
+            if (Fanfare::PluginPickerModel::isGenericManufacturer(p.manufacturer) &&
+                !Fanfare::PluginPickerModel::isGenericManufacturer(cleanedMfg)) {
+              p.manufacturer = cleanedMfg;
+              metadataUpdated = true;
+            }
+            if (!p.hasTypeMetadata || p.isInstrument != outDesc.isInstrument) {
+              p.isInstrument = outDesc.isInstrument;
+              p.hasTypeMetadata = true;
+              metadataUpdated = true;
+            }
+          }
+        }
+      }
+      if (metadataUpdated)
+        savePluginList();
     }
     return true;
   }
