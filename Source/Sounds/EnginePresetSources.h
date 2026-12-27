@@ -6,6 +6,7 @@
 #include "../SoundLibrary/SoundLibraryUserPatches.h"
 #include "../Synth/B3/B3OrganProcessor.h"
 #include "../Synth/EP/EpPianoProcessor.h"
+#include "../Synth/Grand73/Grand73Processor.h"
 #include "../Synth/Fm/FmPresets.h"
 #include "../Synth/Fm/FmSynthProcessor.h"
 #include "../Synth/SynthConstants.h"
@@ -50,6 +51,25 @@ inline std::vector<SoundEntry> collectAllSounds(const juce::File &soundLibraryRo
     e.needsDownload = !sf2.existsAsFile();
     applyCurationTag(e);
     out.push_back(std::move(e));
+  }
+
+  // 1b. Grand 73 Concert Piano (5 Studio C voicings of Chateau Grand)
+  {
+    const bool hasGrand =
+        Fanfare::Grand73Processor::locateConcertGrandSf2(soundLibraryRoot)
+            .existsAsFile();
+    for (const auto &name : Fanfare::Grand73Processor::factoryPresetNames()) {
+      SoundEntry e;
+      e.engine = EngineKind::Grand73;
+      e.category = SoundCategory::Piano;
+      e.displayName = name;
+      e.presetName = name;
+      e.subtitle = "Concert Grand Piano in Fanfare Studio C";
+      e.badge = "GRAND 73";
+      e.needsDownload = !hasGrand;
+      applyCurationTag(e);
+      out.push_back(std::move(e));
+    }
   }
 
   // 2. HotelBar Electric Piano (factory + user)

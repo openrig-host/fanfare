@@ -11,6 +11,7 @@ enum class EngineKind : int {
   HotelBar,
   Hairspray,
   Poloshirt,
+  Grand73,
   Count
 };
 
@@ -56,6 +57,7 @@ inline const char *engineLabel(EngineKind eng) noexcept {
   case EngineKind::HotelBar:  return "HotelBar Electric Piano";
   case EngineKind::Hairspray: return "Hairspray Polysynth";
   case EngineKind::Poloshirt: return "Poloshirt FM";
+  case EngineKind::Grand73:   return "Grand 73";
   default:                    return "Built-in";
   }
 }
@@ -67,6 +69,7 @@ inline const char *engineShortBadge(EngineKind eng) noexcept {
   case EngineKind::HotelBar:  return "HOTELBAR";
   case EngineKind::Hairspray: return "HAIRSPRAY";
   case EngineKind::Poloshirt: return "POLOSHIRT";
+  case EngineKind::Grand73:   return "GRAND 73";
   default:                    return "BUILT-IN";
   }
 }

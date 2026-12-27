@@ -1091,7 +1091,8 @@ bool RackSlotComponent::isUnusedEmptyStrip() const {
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     if (slot.getPluginInstance(i) != nullptr || slot.isChainSlotMidiOut(i) ||
         slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
-        slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i))
+        slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i) ||
+        slot.isChainSlotGrand73(i))
       return false;
   }
   const auto n = slot.getName().trim();
@@ -1335,7 +1336,7 @@ void RackSlotComponent::timerCallback() {
     }
     bool isSynth = slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) ||
                    slot.isChainSlotB3(i) || slot.isChainSlotEp(i) ||
-                   slot.isChainSlotSoundFont(i);
+                   slot.isChainSlotSoundFont(i) || slot.isChainSlotGrand73(i);
     bool hasPlugin = slot.getPluginInstance(i) != nullptr || isMidiOut || isSynth;
     if (hasPlugin)
       anyPlugin = true;
@@ -3056,7 +3057,8 @@ void RackSlotComponent::showPluginConfigMenu(int chainIndex) {
       !slot.isChainSlotFm(chainIndex) &&
       !slot.isChainSlotB3(chainIndex) &&
       !slot.isChainSlotEp(chainIndex) &&
-      !slot.isChainSlotSoundFont(chainIndex))
+      !slot.isChainSlotSoundFont(chainIndex) &&
+      !slot.isChainSlotGrand73(chainIndex))
     return;
 
   auto *comp = new PluginStackConfigComp(slot, chainIndex);
@@ -3176,7 +3178,8 @@ juce::String RackSlotComponent::getActiveNoteRangeString() const {
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     bool isInst = slot.isChainSlotMidiOut(i) || slot.isChainSlotSynth(i) ||
                   slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
-                  slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i);
+                  slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i) ||
+                  slot.isChainSlotGrand73(i);
     if (auto *p = slot.getPluginInstance(i))
       isInst = isInst || p->getPluginDescription().isInstrument;
     if (isInst && slot.getChainSlotSettings(i).enabled.load()) {

@@ -256,6 +256,7 @@ void MainComponent::setupSlotComponents() {
         else if (slot->isChainSlotFm(chainIndex)) currentName = "Poloshirt FM";
         else if (slot->isChainSlotB3(chainIndex)) currentName = "Doo-B Organ";
         else if (slot->isChainSlotEp(chainIndex)) currentName = "HotelBar Electric Piano";
+        else if (slot->isChainSlotGrand73(chainIndex)) currentName = "Grand 73";
         else if (slot->isChainSlotSoundFont(chainIndex)) currentName = "Quadra";
         else if (slot->isChainSlotPedalboard(chainIndex)) currentName = "Pedalboard FX Chain";
         else if (slot->isChainSlotMidiOut(chainIndex)) currentName = "MIDI OUT";
@@ -404,6 +405,25 @@ void MainComponent::setupSlotComponents() {
           safeThis->wirePopOutButton("HotelBar EP - " + slot->getName(), safeThis->epOverlay);
           safeThis->addAndMakeVisible(safeThis->epOverlay.get());
           safeThis->epOverlay->updateForHostBounds(safeThis->getLocalBounds());
+        } else if (result == -11) {
+          slot->setChainSlotGrand73(chainIndex, true, juce::var(),
+                                    Fanfare::SoundLibraryStore::getInstance().libraryRoot());
+          slot->refreshAutoNameIfSoleInstrument();
+          ensureExpanded();
+          safeThis->closeFloatingWindowFor(safeThis->grand73Overlay.get());
+          safeThis->grand73Overlay.reset(new Fanfare::Grand73Component(
+              *slot,
+              [safeThis] {
+                if (safeThis != nullptr) {
+                  safeThis->closeFloatingWindowFor(safeThis->grand73Overlay.get());
+                  safeThis->grand73Overlay.reset();
+                  safeThis->resized();
+                }
+              },
+              chainIndex));
+          safeThis->wirePopOutButton("Grand 73 - " + slot->getName(), safeThis->grand73Overlay);
+          safeThis->addAndMakeVisible(safeThis->grand73Overlay.get());
+          safeThis->grand73Overlay->updateForHostBounds(safeThis->getLocalBounds());
         } else if (result == -9) {
           slot->setChainSlotSoundFont(chainIndex, true);
           slot->refreshAutoNameIfSoleInstrument();
@@ -589,6 +609,21 @@ void MainComponent::setupSlotComponents() {
         wirePopOutButton("HotelBar EP - " + slot->getName(), epOverlay);
         addAndMakeVisible(epOverlay.get());
         epOverlay->updateForHostBounds(getLocalBounds());
+        return;
+      }
+      if (slot != nullptr && slot->isChainSlotGrand73(chainIndex)) {
+        closeFloatingWindowFor(grand73Overlay.get());
+        grand73Overlay.reset(new Fanfare::Grand73Component(
+            *slot,
+            [this] {
+              closeFloatingWindowFor(grand73Overlay.get());
+              grand73Overlay.reset();
+              resized();
+            },
+            chainIndex));
+        wirePopOutButton("Grand 73 - " + slot->getName(), grand73Overlay);
+        addAndMakeVisible(grand73Overlay.get());
+        grand73Overlay->updateForHostBounds(getLocalBounds());
         return;
       }
       if (slot != nullptr && slot->isChainSlotSoundFont(chainIndex)) {
@@ -1228,6 +1263,7 @@ void MainComponent::setupSlotComponents() {
               slot->isChainSlotFm(chainIdx) ||
               slot->isChainSlotB3(chainIdx) ||
               slot->isChainSlotEp(chainIdx) ||
+              slot->isChainSlotGrand73(chainIdx) ||
               slot->isChainSlotPedalboard(chainIdx)) {
             isSlotEmpty = false;
             break;

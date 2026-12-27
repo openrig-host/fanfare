@@ -293,6 +293,7 @@ set(FANFARE_SHARED_SOURCES
     Source/FanfareEngine.cpp
     Source/OutOfProcessPluginScanner.cpp
     Source/NamEngine.cpp
+    Source/Synth/Grand73/ui/Grand73Component.cpp
     Source/ClapHostModule.cpp
     Source/ClapPluginFormat.cpp
     Source/ClapPluginInstance.cpp

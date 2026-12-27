@@ -1056,6 +1056,14 @@
 							<span>WAV / FLAC / MP3 FOH RECORDER</span>
 						</div>
 						<div class="hero-chips">
+							<button type="button" class="chip-row" data-track="grand-73" data-src="audio/grand-73.mp3">
+								<span class="chip-play">&#9654;</span>
+								<div class="chip-info">
+									<div class="chip-name">Grand 73 (1973 Studio)</div>
+									<div class="chip-sub">Grand 73 &middot; Fanfare Studio C</div>
+								</div>
+								<span class="chip-len">0:43</span>
+							</button>
 							<button type="button" class="chip-row" data-track="quadra-fanfare-grand" data-src="audio/quadra-fanfare-grand.mp3">
 								<span class="chip-play">&#9654;</span>
 								<div class="chip-info">
@@ -1204,6 +1212,10 @@
 							<div class="inst-btn-title"><span data-i18n="instSection.items.4.btnTitle">Poloshirt FM</span><span class="inst-btn-badge">558 PATCHES</span></div>
 							<div class="inst-btn-sub" data-i18n="instSection.items.4.btnSub">FM 6-Op / 4-Op 32 vozes</div>
 						</button>
+						<button type="button" class="inst-btn" data-inst="5">
+							<div class="inst-btn-title"><span>Grand 73</span><span class="inst-btn-badge">STUDIO C</span></div>
+							<div class="inst-btn-sub">Concert Grand Piano &middot; Tone EQ &amp; Room Spaces</div>
+						</button>
 					</div>
 
 					<div class="inst-stage">
@@ -1232,6 +1244,14 @@
 				</div>
 
 				<div class="audio-grid" id="audio-grid">
+					<div class="track-card" data-track="grand-73" data-src="audio/grand-73.mp3">
+						<button type="button" class="track-play" aria-label="Play Grand 73">&#9654;</button>
+						<div class="track-body">
+							<div class="track-top"><span class="track-title">Grand 73 &mdash; Concert Grand (1973 Studio)</span><span class="track-time">0:43</span></div>
+							<div class="track-desc">Grand 73 &middot; Dedicated concert grand piano in Fanfare Studio C with 5-band Analog Tone EQ and Concert Hall room space.</div>
+							<div class="track-bar"><div class="track-bar-fill"></div></div>
+						</div>
+					</div>
 					<div class="track-card" data-track="quadra-fanfare-grand" data-src="audio/quadra-fanfare-grand.mp3">
 						<button type="button" class="track-play" aria-label="Play Fanfare Grand">&#9654;</button>
 						<div class="track-body">
@@ -1753,6 +1773,14 @@
 				desc: "Five hardware FM topologies (6-op DX7, 4-op DX21/DX100, 8-waveform TX81Z, plus Dual Layer modes) with redesigned PLAY mode (categories, search, 8 live stage macros) and EDIT view (visual operator strips, draggable envelopes, clickable algorithm diagram), 558+ categorized presets, BBD Chorus, Stereo Delay, and LushReverb.",
 				tracks: [
 					{ id: "poloshirt-fm-dx7-piano", src: "audio/poloshirt-fm-dx7-piano.mp3", label: "DX-7 Piano (0:22)" }
+				]
+			},
+			{
+				title: "Grand 73 — Concert Grand Piano in Fanfare Studio C",
+				img: "grand_73_piano.jpg",
+				desc: "One dedicated concert grand piano with zero sample-browser clutter, shaped entirely through a 5-band draggable Tone EQ with Analog warmth, four Room Spaces (Hall, Stage, Studio, Chamber) with Close/Room mic perspective, a 2-axis draggable Velocity Curve, CC64 Half-Pedal sustain, and 5 instant Studio C voicings.",
+				tracks: [
+					{ id: "grand-73", src: "audio/grand-73.mp3", label: "Concert Grand - 1973 Studio (0:43)" }
 				]
 			}
 		];

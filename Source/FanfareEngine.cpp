@@ -2,6 +2,7 @@
 // FanfareEngine.h mechanically (see nov8mistral.md). Hot path (processAudio)
 // and small inline getters remain in the header.
 #include "FanfareEngine.h"
+#include "SoundLibrary/SoundLibraryStore.h"
 #include "AppSettings.h"
 #include "OutOfProcessPluginScanner.h"
 #include "StripStateLive.h"
@@ -1650,6 +1651,12 @@ void FanfareEngine::loadPluginList()
           pObj->setProperty("soundFontState", s->getSoundFont(pIdx).getState());
           writeChainMeta(pObj, s->getChainSlotSettings(pIdx));
           chainNodes.add(juce::var(pObj));
+        } else if (pIdx < RackSlot::kMaxChainSlots && s->isChainSlotGrand73(pIdx)) {
+          auto* pObj = new juce::DynamicObject();
+          pObj->setProperty("isGrand73", true);
+          pObj->setProperty("grand73State", s->getGrand73(pIdx).getState());
+          writeChainMeta(pObj, s->getChainSlotSettings(pIdx));
+          chainNodes.add(juce::var(pObj));
         } else if (pIdx < RackSlot::kMaxChainSlots && s->isChainSlotPedalboard(pIdx)) {
           auto* pObj = new juce::DynamicObject();
           pObj->setProperty("isPedalboard", true);
@@ -2172,6 +2179,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
               bool isB3 = pv.getProperty("isB3", false);
               bool isEp = pv.getProperty("isEp", false);
               bool isSf = pv.getProperty("isSoundFont", false);
+              bool isG73 = pv.getProperty("isGrand73", false);
               if (isSy && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotSynth(p, true, pv.getProperty("synthState", juce::var()));
                 anyChainSynthRestored = true;
@@ -2184,6 +2192,9 @@ void FanfareEngine::applyRig(const juce::var &rig)
                 s->setChainSlotEp(p, true, pv.getProperty("epState", juce::var()));
               } else if (isSf && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotSoundFont(p, true, pv.getProperty("soundFontState", juce::var()));
+              } else if (isG73 && p < RackSlot::kMaxChainSlots) {
+                s->setChainSlotGrand73(p, true, pv.getProperty("grand73State", juce::var()),
+                                       Fanfare::SoundLibraryStore::getInstance().libraryRoot());
               } else if ((bool)pv.getProperty("isPedalboard", false) && p < RackSlot::kMaxChainSlots) {
                 s->setChainSlotPedalboard(p, true);
                 applyPedalboardState(i, p, pv.getProperty("pedalboardState", juce::var()));
@@ -2741,6 +2752,9 @@ Fanfare::SongSlot FanfareEngine::exportSlot(int slotIdx)
       ps.isSoundFont = s->isChainSlotSoundFont(pIdx);
       if (ps.isSoundFont)
         ps.soundFontState = s->getSoundFont(pIdx).getState();
+      ps.isGrand73 = s->isChainSlotGrand73(pIdx);
+      if (ps.isGrand73)
+        ps.grand73State = s->getGrand73(pIdx).getState();
       ps.isPedalboard = s->isChainSlotPedalboard(pIdx);
       if (ps.isPedalboard)
         ps.pedalboardState = s->getPedalboard(pIdx).getState();
@@ -2936,6 +2950,9 @@ void FanfareEngine::importSlot(int slotIdx, const Fanfare::SongSlot& songSlot)
         s->setChainSlotEp(p, true, songSlot.chain[p].epState);
       } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isSoundFont) {
         s->setChainSlotSoundFont(p, true, songSlot.chain[p].soundFontState);
+      } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isGrand73) {
+        s->setChainSlotGrand73(p, true, songSlot.chain[p].grand73State,
+                               Fanfare::SoundLibraryStore::getInstance().libraryRoot());
       } else if (p < RackSlot::kMaxChainSlots && songSlot.chain[p].isPedalboard) {
         s->setChainSlotPedalboard(p, true);
         applyPedalboardState(slotIdx, p, songSlot.chain[p].pedalboardState);

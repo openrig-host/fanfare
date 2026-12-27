@@ -23,6 +23,7 @@ inline bool isChainSlotEmpty(const RackSlot &slot, int chainIndex) noexcept {
          !slot.isChainSlotB3(chainIndex) &&
          !slot.isChainSlotEp(chainIndex) &&
          !slot.isChainSlotSoundFont(chainIndex) &&
+         !slot.isChainSlotGrand73(chainIndex) &&
          !slot.isChainSlotPedalboard(chainIndex) &&
          !slot.isChainSlotMidiOut(chainIndex) &&
          slot.getPluginName(chainIndex).isEmpty();
@@ -92,6 +93,20 @@ inline LoadResult loadSoundIntoSlot(RackSlot &slot, int chainIndex,
     slot.setChainSlotFromSounds(chainIndex, true);
     slot.refreshAutoNameIfSoleInstrument();
     outMessage = "Loaded " + entry.displayName + " (HotelBar EP)";
+    return LoadResult::Loaded;
+  }
+
+  case EngineKind::Grand73: {
+    if (!Fanfare::Grand73Processor::locateConcertGrandSf2(soundLibraryRoot)
+             .existsAsFile()) {
+      outMessage = "Requires the free Fanfare Sound Library download (Piano).";
+      return LoadResult::MissingDownload;
+    }
+    slot.setChainSlotGrand73(chainIndex, true, juce::var(), soundLibraryRoot);
+    slot.getGrand73(chainIndex).loadPresetByName(entry.presetName);
+    slot.setChainSlotFromSounds(chainIndex, true);
+    slot.refreshAutoNameIfSoleInstrument();
+    outMessage = "Loaded " + entry.displayName + " (Grand 73)";
     return LoadResult::Loaded;
   }
 

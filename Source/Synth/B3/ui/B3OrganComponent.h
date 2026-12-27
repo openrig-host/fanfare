@@ -19,11 +19,32 @@
 #include "../B3OrganProcessor.h"
 #include "../../SynthMidiLearn.h"
 #include "B3WalnutTextureData.h"
+#include "B3ConsoleAssetsData.h"
 #include "../../SynthFaceplatesData.h"
 
 namespace FanfareB3::Ui {
 
 // ---- Shared Vintage Hardware Drawing Helpers ----
+inline const juce::Image &getChassisCleanImage() {
+  static const juce::Image img = juce::ImageFileFormat::loadFrom(
+      b3_chassis_clean_jpg, (size_t)b3_chassis_clean_jpg_size);
+  return img;
+}
+inline const juce::Image &getKnobFlutedImage() {
+  static const juce::Image img = juce::ImageFileFormat::loadFrom(
+      b3_knob_fluted_png, (size_t)b3_knob_fluted_png_size);
+  return img;
+}
+inline const juce::Image &getVcDialImage() {
+  static const juce::Image img = juce::ImageFileFormat::loadFrom(
+      b3_vc_dial_png, (size_t)b3_vc_dial_png_size);
+  return img;
+}
+inline const juce::Image &getSliderCapImage() {
+  static const juce::Image img = juce::ImageFileFormat::loadFrom(
+      b3_slider_cap_png, (size_t)b3_slider_cap_png_size);
+  return img;
+}
 inline const juce::Image &getWalnutTexture() {
   static const juce::Image tex = juce::ImageFileFormat::loadFrom(
       b3_walnut_jpg, (size_t)b3_walnut_jpg_size);
@@ -225,64 +246,57 @@ public:
                         float rotaryEndAngle, juce::Slider &s) override {
     juce::ignoreUnused(s);
     const auto b = juce::Rectangle<float>((float)x, (float)y, (float)width, (float)height).reduced(2.0f);
-    const float rad = juce::jmax(8.0f, juce::jmin(b.getWidth(), b.getHeight()) * 0.45f);
+    const float fullDia = juce::jmax(16.0f, juce::jmin(b.getWidth(), b.getHeight()));
+    const float dia = fullDia * 0.88f;
+    const float rad = dia * 0.5f;
     const float cx = b.getCentreX();
     const float cy = b.getCentreY();
     const float angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
 
-    // Radial tick dots around sweep
-    const int numTicks = 9;
+    // Stationary radial vintage dial tick marks around the knob
+    const int numTicks = 11;
     for (int i = 0; i < numTicks; ++i) {
       const float t = (float)i / (float)(numTicks - 1);
       const float ta = rotaryStartAngle + t * (rotaryEndAngle - rotaryStartAngle);
-      const float tx = cx + std::sin(ta) * (rad + 2.6f);
-      const float ty = cy - std::cos(ta) * (rad + 2.6f);
+      const float r0 = rad + 1.5f;
+      const float r1 = rad + (i == 0 || i == 5 || i == 10 ? 4.8f : 3.4f);
       const bool lit = (t <= sliderPos + 0.01f);
-      g.setColour(lit ? juce::Colour(0xFFE0974A) : juce::Colour(0x55756654));
-      g.fillEllipse(tx - 1.1f, ty - 1.1f, 2.2f, 2.2f);
+      g.setColour(lit ? juce::Colour(0xFFE5B976) : juce::Colour(0x668C7D66));
+      g.drawLine(cx + std::sin(ta) * r0, cy - std::cos(ta) * r0,
+                 cx + std::sin(ta) * r1, cy - std::cos(ta) * r1, 1.0f);
     }
 
-    // Cast drop shadow
-    g.setColour(juce::Colour(0xAA060301));
-    g.fillEllipse(cx - rad + 0.5f, cy - rad + 2.2f, rad * 2.0f, rad * 2.0f);
+    // Stationary cast drop shadow
+    g.setColour(juce::Colour(0xAA050201));
+    g.fillEllipse(cx - rad + 0.5f, cy - rad + 2.8f, dia, dia);
 
-    // Fluted dark bakelite outer skirt
-    const auto skirt = juce::Rectangle<float>(cx - rad, cy - rad, rad * 2.0f, rad * 2.0f);
-    juce::ColourGradient skirtG(juce::Colour(0xFF3E291B), cx - rad * 0.6f, cy - rad * 0.6f,
-                                juce::Colour(0xFF140C07), cx + rad * 0.6f, cy + rad * 0.6f, true);
-    g.setGradientFill(skirtG);
+    const auto &sprite = getKnobFlutedImage();
+    if (sprite.isValid()) {
+      const float scale = dia / (float)sprite.getWidth();
+      const float sw = (float)sprite.getWidth() * 0.5f;
+      const float sh = (float)sprite.getHeight() * 0.5f;
+      auto tf = juce::AffineTransform::translation(-sw, -sh)
+                    .scaled(scale)
+                    .rotated(angle)
+                    .translated(cx, cy);
+      g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+      g.drawImageTransformed(sprite, tf, false);
+
+      // Stationary overhead studio key-light gradient so lighting never spins
+      juce::ColourGradient topLight(juce::Colour(0x28FFF6E0), cx - rad * 0.35f, cy - rad * 0.75f,
+                                    juce::Colour(0x30050201), cx + rad * 0.35f, cy + rad * 0.85f, false);
+      g.setGradientFill(topLight);
+      g.fillEllipse(cx - rad, cy - rad, dia, dia);
+      return;
+    }
+
+    // Fallback vector knob
+    const auto skirt = juce::Rectangle<float>(cx - rad, cy - rad, dia, dia);
+    g.setColour(juce::Colour(0xFF28190E));
     g.fillEllipse(skirt);
-    g.setColour(juce::Colour(0x55A07D53));
-    g.drawEllipse(skirt, 0.8f);
-
-    // Knurl flutes around perimeter
-    const int flutes = 12;
-    for (int i = 0; i < flutes; ++i) {
-      const float fa = angle + (float)i * (juce::MathConstants<float>::twoPi / (float)flutes);
-      const float r0 = rad * 0.72f;
-      const float r1 = rad * 0.96f;
-      g.setColour(juce::Colour(0x40050201));
-      g.drawLine(cx + std::sin(fa) * r0, cy - std::cos(fa) * r0,
-                 cx + std::sin(fa) * r1, cy - std::cos(fa) * r1, 1.2f);
-    }
-
-    // Conical brushed brass center cap
-    const float capR = rad * 0.64f;
-    const auto cap = juce::Rectangle<float>(cx - capR, cy - capR, capR * 2.0f, capR * 2.0f);
-    juce::ColourGradient capG(juce::Colour(0xFFDFBC7A), cx - capR * 0.6f, cy - capR * 0.7f,
-                              juce::Colour(0xFF5D421D), cx + capR * 0.7f, cy + capR * 0.7f, true);
-    g.setGradientFill(capG);
-    g.fillEllipse(cap);
-    g.setColour(juce::Colour(0x77FFF0CE));
-    g.drawEllipse(cap.reduced(0.4f), 0.7f);
-
-    // Crisp ivory indicator pointer
-    const float px0 = cx + std::sin(angle) * (capR * 0.25f);
-    const float py0 = cy - std::cos(angle) * (capR * 0.25f);
-    const float px1 = cx + std::sin(angle) * (rad * 0.93f);
-    const float py1 = cy - std::cos(angle) * (rad * 0.93f);
     g.setColour(juce::Colour(0xFFF6EBD4));
-    g.drawLine(px0, py0, px1, py1, juce::jlimit(1.6f, 2.6f, rad * 0.13f));
+    g.drawLine(cx, cy, cx + std::sin(angle) * rad * 0.85f,
+               cy - std::cos(angle) * rad * 0.85f, 2.0f);
   }
 
   void drawLinearSlider(juce::Graphics &g, int x, int y, int width, int height,
@@ -296,48 +310,28 @@ public:
     }
 
     const float cy = (float)y + (float)height * 0.5f;
-    const auto track = juce::Rectangle<float>((float)x + 5.0f, cy - 2.2f,
-                                              juce::jmax(8.0f, (float)width - 10.0f), 4.4f);
+    const auto &cap = getSliderCapImage();
+    const float th = juce::jlimit(12.0f, 20.0f, (float)height - 2.0f);
+    const float tw = cap.isValid()
+                         ? juce::jlimit(14.0f, 34.0f, th * ((float)cap.getWidth() / (float)juce::jmax(1, cap.getHeight())))
+                         : 14.0f;
+    const float tx = juce::jlimit((float)x, (float)(x + width) - tw, sliderPos - tw * 0.5f);
+    const auto thumb = juce::Rectangle<float>(tx, cy - th * 0.5f, tw, th);
 
-    // Subtle engraved tick notches along track
-    const int ticks = 9;
-    for (int i = 0; i < ticks; ++i) {
-      const float tx = track.getX() + ((float)i / (float)(ticks - 1)) * track.getWidth();
-      g.setColour(juce::Colour(0x44C2A67D));
-      g.drawVerticalLine((int)std::round(tx), cy - 5.5f, cy - 3.2f);
-      g.drawVerticalLine((int)std::round(tx), cy + 3.2f, cy + 5.5f);
+    g.setColour(juce::Colour(0xAA040201));
+    g.fillRoundedRectangle(thumb.translated(1.0f, 2.0f), 2.5f);
+
+    if (cap.isValid()) {
+      g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+      g.drawImage(cap, thumb, juce::RectanglePlacement::stretchToFit);
+    } else {
+      juce::ColourGradient capG(juce::Colour(0xFFC2BDB3), thumb.getX(), thumb.getY(),
+                                juce::Colour(0xFF565148), thumb.getX(), thumb.getBottom(), false);
+      g.setGradientFill(capG);
+      g.fillRoundedRectangle(thumb, 2.0f);
+      g.setColour(juce::Colour(0x88FFF6E4));
+      g.drawRoundedRectangle(thumb, 2.0f, 0.7f);
     }
-
-    g.setColour(juce::Colour(0xFF0A0806));
-    g.fillRoundedRectangle(track, 2.0f);
-    g.setColour(juce::Colour(0x5575634E));
-    g.drawRoundedRectangle(track, 2.0f, 0.7f);
-
-    // Warm filled portion up to thumb
-    const float fillW = juce::jlimit(0.0f, track.getWidth(), sliderPos - track.getX());
-    if (fillW > 1.0f) {
-      g.setColour(juce::Colour(0x88BA622B));
-      g.fillRoundedRectangle(track.withWidth(fillW), 2.0f);
-    }
-
-    // Machined brushed steel/pewter fader cap
-    const float tw = 11.0f;
-    const float th = juce::jlimit(12.0f, 16.0f, (float)height - 2.0f);
-    const auto thumb = juce::Rectangle<float>(
-        juce::jlimit(track.getX() - tw * 0.3f, track.getRight() - tw * 0.7f, sliderPos - tw * 0.5f),
-        cy - th * 0.5f, tw, th);
-
-    g.setColour(juce::Colour(0x99060301));
-    g.fillRoundedRectangle(thumb.translated(0.5f, 1.5f), 2.0f);
-    juce::ColourGradient capG(juce::Colour(0xFFC2BDB3), thumb.getX(), thumb.getY(),
-                              juce::Colour(0xFF565148), thumb.getX(), thumb.getBottom(), false);
-    g.setGradientFill(capG);
-    g.fillRoundedRectangle(thumb, 2.0f);
-    g.setColour(juce::Colour(0x88FFF6E4));
-    g.drawRoundedRectangle(thumb, 2.0f, 0.7f);
-
-    g.setColour(juce::Colour(0xFF1F1A15));
-    g.drawVerticalLine((int)std::round(thumb.getCentreX()), thumb.getY() + 2.0f, thumb.getBottom() - 2.0f);
   }
 
   void drawToggleButton(juce::Graphics &g, juce::ToggleButton &b,
@@ -348,83 +342,74 @@ public:
     const bool on = b.getToggleState();
 
     if (id == "black_rocker") {
-      // Big black Bakelite Fast/Slow rocker switch (left = SLOW, right = FAST)
-      const auto r = bounds.reduced(1.0f, 0.5f);
-      g.setColour(juce::Colour(0xFF070504));
-      g.fillRoundedRectangle(r, 4.0f);
-      g.setColour(juce::Colour(0xFF3E352D));
-      g.drawRoundedRectangle(r, 4.0f, 1.0f);
+      // Cream-ivory backlit SLOW | FAST rocker pair matching the v2 console
+      const auto r = bounds.reduced(0.5f);
+      const float gap = 4.0f;
+      const float halfW = (r.getWidth() - gap) * 0.5f;
+      const auto leftHalf = r.withWidth(halfW);
+      const auto rightHalf = r.withLeft(leftHalf.getRight() + gap);
 
-      const auto paddle = r.reduced(2.5f);
-      const float midX = paddle.getCentreX();
-      auto leftHalf = paddle.withWidth(paddle.getWidth() * 0.5f);
-      auto rightHalf = paddle.withLeft(midX);
-
-      // Sculpted black rocker gradient: pressed side is deeper/flatter, raised side catches highlight
-      auto leftTop  = on ? juce::Colour(0xFF35312E) : juce::Colour(0xFF151311);
-      auto leftBot  = on ? juce::Colour(0xFF1F1C1A) : juce::Colour(0xFF0D0B0A);
-      auto rightTop = on ? juce::Colour(0xFF151311) : juce::Colour(0xFF35312E);
-      auto rightBot = on ? juce::Colour(0xFF0D0B0A) : juce::Colour(0xFF1F1C1A);
-      if (highlighted) {
-        leftTop = leftTop.brighter(0.08f);
-        rightTop = rightTop.brighter(0.08f);
-      }
-
-      g.setGradientFill(juce::ColourGradient(leftTop, leftHalf.getX(), leftHalf.getY(),
-                                             leftBot, leftHalf.getX(), leftHalf.getBottom(), false));
-      g.fillRoundedRectangle(leftHalf, 2.5f);
-      g.setGradientFill(juce::ColourGradient(rightTop, rightHalf.getX(), rightHalf.getY(),
-                                             rightBot, rightHalf.getX(), rightHalf.getBottom(), false));
-      g.fillRoundedRectangle(rightHalf, 2.5f);
-
-      // Center fulcrum ridge
-      g.setColour(juce::Colour(0xFF050403));
-      g.drawLine(midX, paddle.getY() + 1.0f, midX, paddle.getBottom() - 1.0f, 2.0f);
-      g.setColour(juce::Colour(0xFF4A423A));
-      g.drawLine(midX + (on ? -1.2f : 1.2f), paddle.getY() + 1.5f,
-                 midX + (on ? -1.2f : 1.2f), paddle.getBottom() - 1.5f, 1.0f);
-
-      // Subtle amber edge glow on the active pressed side
-      auto activeHalf = on ? rightHalf : leftHalf;
-      g.setColour(juce::Colour(0xFFDF8B3B).withAlpha(0.75f));
-      g.fillRect(activeHalf.withY(activeHalf.getBottom() - 2.2f).withHeight(2.2f).reduced(3.0f, 0.0f));
-
-      g.setFont(condensedFont(11.5f, 0.05f));
-      g.setColour(on ? juce::Colour(0xFF8A8176) : juce::Colour(0xFFF6D08A));
-      g.drawText(TR_ID("drawtext:d30e0dec", "SLOW"), leftHalf, juce::Justification::centred, false);
-      g.setColour(on ? juce::Colour(0xFFF6D08A) : juce::Colour(0xFF8A8176));
-      g.drawText(TR_ID("drawtext:4c2bf52c", "FAST"), rightHalf, juce::Justification::centred, false);
+      auto paintIvoryTab = [&](juce::Rectangle<float> tab, const juce::String &txt, bool active) {
+        g.setColour(juce::Colour(0xAA050302));
+        g.fillRoundedRectangle(tab.translated(0.0f, 1.5f), 3.0f);
+        auto topC = active ? juce::Colour(0xFFFFF4DC) : juce::Colour(0xFFC9BEA8);
+        auto botC = active ? juce::Colour(0xFFE5CFA0) : juce::Colour(0xFF9A8E7A);
+        if (highlighted) topC = topC.brighter(0.06f);
+        g.setGradientFill(juce::ColourGradient(topC, tab.getX(), tab.getY(),
+                                               botC, tab.getX(), tab.getBottom(), false));
+        g.fillRoundedRectangle(tab, 3.0f);
+        g.setColour(active ? juce::Colour(0xFFDF9238) : juce::Colour(0xFF2B231B));
+        g.drawRoundedRectangle(tab.reduced(0.5f), 3.0f, active ? 1.4f : 0.9f);
+        g.setColour(active ? juce::Colour(0xFF1D1308) : juce::Colour(0xFF3E352B));
+        g.setFont(condensedFont(11.0f, 0.05f));
+        g.drawText(txt, tab, juce::Justification::centred, false);
+      };
+      paintIvoryTab(leftHalf, TR_ID("drawtext:d30e0dec", "SLOW"), !on);
+      paintIvoryTab(rightHalf, TR_ID("drawtext:4c2bf52c", "FAST"), on);
       return;
     }
 
     if (id == "rocker") {
-      // Classic Hammond cream/ivory tilting rocker tablet
+      // Tall vertical 3D cream-ivory Hammond tilting percussion tablet
       const auto r = bounds.reduced(1.5f, 1.0f);
-      g.setColour(juce::Colour(0xFF0E0A07));
-      g.fillRoundedRectangle(r, 3.0f);
-      const auto face = r.reduced(1.8f);
-      auto topC = on ? juce::Colour(0xFFF3E8CF) : juce::Colour(0xFF9F9078);
-      auto botC = on ? juce::Colour(0xFFD5C4A0) : juce::Colour(0xFF756752);
-      if (highlighted)
-        topC = topC.brighter(0.08f);
+      g.setColour(juce::Colour(0xFF0A0705));
+      g.fillRoundedRectangle(r, 3.5f);
+      const auto face = r.reduced(1.5f);
+
+      // ON = tilted DOWN (bright top slope, deep recessed bottom lip shadow)
+      // OFF = tilted UP (shaded top slope, protruding bright bottom bevel)
+      auto topC = on ? juce::Colour(0xFFF6EED9) : juce::Colour(0xFFCEC2AA);
+      auto midC = on ? juce::Colour(0xFFE6D9BC) : juce::Colour(0xFFE2D7BE);
+      auto botC = on ? juce::Colour(0xFFBCA987) : juce::Colour(0xFFF5ECD6);
+      if (highlighted) midC = midC.brighter(0.05f);
+
       juce::ColourGradient gTab(topC, face.getX(), face.getY(),
                                 botC, face.getX(), face.getBottom(), false);
+      gTab.addColour(0.52, midC);
       g.setGradientFill(gTab);
       g.fillRoundedRectangle(face, 2.5f);
 
-      // Tilted top/bottom shadow crease to convey physical rocker angle
-      g.setColour(on ? juce::Colour(0x453A2610) : juce::Colour(0x55FFF5DF));
-      if (on)
-        g.fillRect(face.withY(face.getBottom() - 3.5f).withHeight(3.5f));
-      else
-        g.fillRect(face.withHeight(3.0f));
+      if (on) {
+        // Tilted down: soft dark recess at bottom + bright top highlight
+        g.setColour(juce::Colour(0x88FFFFFF));
+        g.drawHorizontalLine((int)std::round(face.getY() + 1.0f), face.getX() + 2.0f, face.getRight() - 2.0f);
+        g.setColour(juce::Colour(0x662B1D0E));
+        g.fillRoundedRectangle(face.withTop(face.getBottom() - 7.0f), 2.0f);
+      } else {
+        // Tilted up: shadow at top + bright bottom front bevel lip
+        g.setColour(juce::Colour(0x5520160B));
+        g.fillRoundedRectangle(face.withHeight(8.0f), 2.0f);
+        g.setColour(juce::Colour(0xAAFFFFFF));
+        g.drawHorizontalLine((int)std::round(face.getBottom() - 6.0f), face.getX() + 2.0f, face.getRight() - 2.0f);
+      }
 
-      g.setColour(juce::Colour(0xFF2E2216));
+      g.setColour(juce::Colour(0xFF2B2014));
       g.drawRoundedRectangle(face, 2.5f, 0.9f);
 
-      g.setColour(on ? juce::Colour(0xFF281B0E) : juce::Colour(0xFF1F150B));
-      g.setFont(condensedFont(11.0f, 0.03f));
-      g.drawText(b.getButtonText(), face.reduced(2.0f), juce::Justification::centred, false);
+      g.setColour(on ? juce::Colour(0xFF1F150B) : juce::Colour(0xFF3A2E20));
+      g.setFont(condensedFont(11.5f, 0.04f));
+      g.drawText(b.getButtonText(), face.translated(0.0f, on ? 2.0f : -2.0f).reduced(2.0f),
+                 juce::Justification::centred, false);
       return;
     }
 
@@ -496,40 +481,55 @@ public:
     const auto b = getLocalBounds().toFloat();
     if (b.isEmpty())
       return;
-    const float rad = juce::jlimit(10.0f, 22.0f, juce::jmin(b.getWidth(), b.getHeight()) * 0.36f);
+    const float dia = juce::jmax(20.0f, juce::jmin(b.getWidth(), b.getHeight()) - 2.0f);
     const float cx = b.getCentreX();
-    const float cy = b.getCentreY() + 2.0f;
+    const float cy = b.getCentreY();
     const int mode = juce::jlimit(0, 6, proc.scannerMode.load(std::memory_order_relaxed));
 
-    constexpr float startA = -2.10f;
-    constexpr float endA = 2.10f;
-    for (int i = 0; i < 7; ++i) {
-      const float t = (float)i / 6.0f;
-      const float a = startA + t * (endA - startA);
-      const float tx = cx + std::sin(a) * (rad + 4.0f);
-      const float ty = cy - std::cos(a) * (rad + 4.0f);
-      g.setColour(i == mode ? juce::Colour(0xFFE58238) : juce::Colour(0x887C6A54));
-      g.fillEllipse(tx - (i == mode ? 1.8f : 1.1f),
-                    ty - (i == mode ? 1.8f : 1.1f),
-                    i == mode ? 3.6f : 2.2f,
-                    i == mode ? 3.6f : 2.2f);
+    // Exact angles matching the chassis radial legend:
+    // 0=OFF (6 o'clock), 1=V-1 (4 o'clock), 2=V-2 (8 o'clock), 3=V-3 (12 o'clock),
+    // 4=C-1 (6 o'clock), 5=C-2 (10 o'clock), 6=C-3 (2 o'clock).
+    // Note: b3_vc_dial_png's baked pointer points to ~10:30 (-0.95 rad).
+    static constexpr float kModeAngles[7] = {
+        3.1416f,  // 0: OFF (bottom)
+        2.0944f,  // 1: V-1 (4 o'clock)
+       -2.0944f,  // 2: V-2 (8 o'clock)
+        0.0f,     // 3: V-3 (12 o'clock)
+        3.1416f,  // 4: C-1 (6 o'clock)
+       -1.0472f,  // 5: C-2 (10 o'clock)
+        1.0472f,  // 6: C-3 (2 o'clock)
+    };
+    const float targetA = kModeAngles[mode];
+    const float spriteBaseA = 0.0f;
+
+    g.setColour(juce::Colour(0xAA050201));
+    g.fillEllipse(cx - dia * 0.5f + 1.0f, cy - dia * 0.5f + 3.0f, dia, dia);
+
+    const auto &sprite = getVcDialImage();
+    if (sprite.isValid()) {
+      const float scale = dia / (float)sprite.getWidth();
+      const float sw = (float)sprite.getWidth() * 0.5f;
+      const float sh = (float)sprite.getHeight() * 0.5f;
+      auto tf = juce::AffineTransform::translation(-sw, -sh)
+                    .scaled(scale)
+                    .rotated(targetA - spriteBaseA)
+                    .translated(cx, cy);
+      g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+      g.drawImageTransformed(sprite, tf, false);
+    } else {
+      g.setColour(juce::Colour(0xFF14110E));
+      g.fillEllipse(cx - dia * 0.5f, cy - dia * 0.5f, dia, dia);
+      g.setColour(juce::Colour(0xFFF3E4C9));
+      g.drawLine(cx, cy, cx + std::sin(targetA) * dia * 0.44f,
+                 cy - std::cos(targetA) * dia * 0.44f, 2.2f);
     }
 
-    g.setColour(juce::Colour(0xAA070402));
-    g.fillEllipse(cx - rad + 0.5f, cy - rad + 2.0f, rad * 2.0f, rad * 2.0f);
-
-    const auto knob = juce::Rectangle<float>(cx - rad, cy - rad, rad * 2.0f, rad * 2.0f);
-    juce::ColourGradient kg(juce::Colour(0xFF4F2B16), cx - rad * 0.5f, cy - rad * 0.5f,
-                            juce::Colour(0xFF1C0E06), cx + rad * 0.6f, cy + rad * 0.6f, true);
-    g.setGradientFill(kg);
-    g.fillEllipse(knob);
-    g.setColour(juce::Colour(0x77BA8D54));
-    g.drawEllipse(knob, 0.9f);
-
-    const float selA = startA + ((float)mode / 6.0f) * (endA - startA);
-    g.setColour(juce::Colour(0xFFF3E4C9));
-    g.drawLine(cx + std::sin(selA) * (rad * 0.18f), cy - std::cos(selA) * (rad * 0.18f),
-               cx + std::sin(selA) * (rad * 0.88f), cy - std::cos(selA) * (rad * 0.88f), 2.1f);
+    // Subtle amber active dot around the rim at the selected detent
+    const float rimR = dia * 0.46f;
+    const float dx = cx + std::sin(targetA) * rimR;
+    const float dy = cy - std::cos(targetA) * rimR;
+    g.setColour(mode == 0 ? juce::Colour(0xAA9A8F7E) : juce::Colour(0xFFFFB247));
+    g.fillEllipse(dx - 2.5f, dy - 2.5f, 5.0f, 5.0f);
   }
 
   void mouseDown(const juce::MouseEvent &e) override {
@@ -593,16 +593,6 @@ public:
     if (bounds.isEmpty())
       return;
 
-    const int iw = getWidth();
-    const int ih = getHeight();
-    if (!cachedBackdrop.isValid() || cachedBackdrop.getWidth() != iw ||
-        cachedBackdrop.getHeight() != ih) {
-      cachedBackdrop = juce::Image(juce::Image::ARGB, iw, ih, true);
-      juce::Graphics bg(cachedBackdrop);
-      drawBackdrop(bg, bounds);
-    }
-    g.drawImageAt(cachedBackdrop, 0, 0);
-
     static const juce::Colour kBarColors[9] = {
         juce::Colour(0xFF834420), // 0: 16' Brown
         juce::Colour(0xFF834420), // 1: 5 1/3' Brown
@@ -623,7 +613,7 @@ public:
           bounds.getX() + (float)i * colW, bounds.getY(), colW, bounds.getHeight());
       const auto well = trackRectForCol(col);
       const float cx = well.getCentreX();
-      const float capH = 26.0f;
+      const float capH = 24.0f;
       const float travel = juce::jmax(10.0f, well.getHeight() - capH);
 
       // Drawbar pull value (0 = pushed in at top, 8 = pulled out at bottom)
@@ -631,10 +621,53 @@ public:
       const int q = juce::jlimit(0, 8, (int)std::lround(val * 8.0f));
       const bool dimmedPerc = (i == 8 && percCancelActive);
 
-      const float capW = juce::jlimit(28.0f, 46.0f, colW * 0.56f);
+      const float capW = juce::jlimit(26.0f, 44.0f, colW * 0.56f);
+      const float shankW = juce::jlimit(12.0f, 20.0f, capW * 0.48f);
       const float capY = well.getY() + val * travel;
+      const float slotTop = well.getY() - 2.0f;
 
-      // Sculpted 3D Fluted Hammond Drawbar Cap
+      // Authentic sliding brushed-steel Hammond drawbar shank emerging from
+      // the top slot with engraved 1..8 numbers moving WITH the drawbar.
+      if (capY > slotTop + 1.0f) {
+        const auto shankR = juce::Rectangle<float>(
+            cx - shankW * 0.5f, slotTop, shankW, capY - slotTop + 2.0f);
+
+        // Cast shadow onto the dark recessed bakelite bed.
+        g.setColour(juce::Colours::black.withAlpha(0.62f));
+        g.fillRect(shankR.translated(2.0f, 1.5f));
+
+        // Brushed steel metallic gradient across the shank width.
+        juce::ColourGradient steelG(juce::Colour(0xFF7B7872), shankR.getX(), shankR.getY(),
+                                    juce::Colour(0xFF4F4C47), shankR.getRight(), shankR.getY(), false);
+        steelG.addColour(0.28, juce::Colour(0xFFC8C3B8));
+        steelG.addColour(0.55, juce::Colour(0xFFA7A298));
+        g.setGradientFill(steelG);
+        g.fillRect(shankR);
+
+        g.setColour(juce::Colour(0x66FFFFFF));
+        g.drawVerticalLine((int)std::round(shankR.getX() + 1.0f), shankR.getY(), shankR.getBottom());
+        g.setColour(juce::Colour(0x8814100C));
+        g.drawRect(shankR, 0.8f);
+
+        // Engraved 1..8 step ticks & numbers moving with the pulled bar
+        // (step 8 sits closest to the cap, step 1 emerges last near the top).
+        const float stepPx = travel / 8.0f;
+        g.setFont(BoutiqueLookAndFeel::monoFont(8.2f, true));
+        for (int step = 1; step <= 8; ++step) {
+          const float numY = capY - ((float)(9 - step) - 0.5f) * stepPx;
+          if (numY < slotTop + 4.0f || numY > capY - 4.0f)
+            continue;
+          g.setColour(juce::Colour(0x55221B14));
+          g.drawHorizontalLine((int)std::round(numY - stepPx * 0.45f),
+                               shankR.getX() + 2.0f, shankR.getRight() - 2.0f);
+          g.setColour(juce::Colour(0xDD1A1510));
+          g.drawText(juce::String(step),
+                     juce::Rectangle<float>(shankR.getX(), numY - 5.0f, shankR.getWidth(), 10.0f),
+                     juce::Justification::centred, false);
+        }
+      }
+
+      // Sculpted 3D Contoured Hammond Drawbar Cap (Brown / Ivory / Ebony)
       const auto capR = juce::Rectangle<float>(cx - capW * 0.5f, capY, capW, capH);
       juce::Colour baseCol = kBarColors[i];
       if (dimmedPerc)
@@ -642,44 +675,42 @@ public:
       if (i == activeCol || i == hoverCol)
         baseCol = baseCol.brighter(i == 4 || i == 6 || i == 7 ? 0.16f : 0.06f);
 
-      g.setColour(juce::Colours::black.withAlpha(0.58f));
-      g.fillRoundedRectangle(capR.translated(0.0f, 2.8f), 3.5f);
+      g.setColour(juce::Colours::black.withAlpha(0.70f));
+      g.fillRoundedRectangle(capR.translated(0.0f, 3.2f), 3.0f);
 
-      juce::ColourGradient capGrad(baseCol.brighter(0.16f), capR.getX(), capR.getY(),
-                                   baseCol.darker(0.32f), capR.getX(), capR.getBottom(), false);
+      juce::ColourGradient capGrad(baseCol.brighter(0.18f), capR.getX(), capR.getY(),
+                                   baseCol.darker(0.36f), capR.getX(), capR.getBottom(), false);
+      capGrad.addColour(0.35, baseCol.brighter(0.04f));
+      capGrad.addColour(0.78, baseCol.darker(0.18f));
       g.setGradientFill(capGrad);
-      g.fillRoundedRectangle(capR, 3.5f);
+      g.fillRoundedRectangle(capR, 3.0f);
 
       const bool isLightCap = (i == 2 || i == 3 || i == 5 || i == 8);
-      // Horizontal finger-grip flute grooves along upper/lower thirds of cap
-      for (float fy : {capR.getY() + 4.5f, capR.getBottom() - 5.0f}) {
-        g.setColour(isLightCap ? juce::Colour(0x2E000000) : juce::Colour(0x28FFFFFF));
-        g.drawLine(capR.getX() + 4.0f, fy, capR.getRight() - 4.0f, fy, 0.9f);
-      }
-      g.setColour(isLightCap ? juce::Colour(0x553A2A18) : juce::Colour(0x38FFF1D8));
-      g.drawRoundedRectangle(capR, 3.5f, 1.0f);
+      // Top bevel highlight + contoured thumb-lip ridge
+      g.setColour(isLightCap ? juce::Colour(0x99FFFFFF) : juce::Colour(0x3CFFF1D8));
+      g.drawLine(capR.getX() + 3.0f, capR.getY() + 1.2f,
+                 capR.getRight() - 3.0f, capR.getY() + 1.2f, 1.0f);
+      g.setColour(isLightCap ? juce::Colour(0x32000000) : juce::Colour(0x28FFFFFF));
+      g.drawLine(capR.getX() + 3.5f, capR.getBottom() - 5.0f,
+                 capR.getRight() - 3.5f, capR.getBottom() - 5.0f, 1.1f);
+      g.setColour(isLightCap ? juce::Colour(0x553A2A18) : juce::Colour(0x40FFF1D8));
+      g.drawRoundedRectangle(capR, 3.0f, 0.9f);
 
-      // Step number stamped on cap
-      g.setColour(isLightCap ? juce::Colour(0xFF201810) : juce::Colour(0xFFF3ECDC));
-      g.setFont(BoutiqueLookAndFeel::monoFont(11.0f, true));
-      g.drawText(juce::String(q), capR.reduced(1.0f), juce::Justification::centred, false);
+      // Step number stamped cleanly on cap
+      g.setColour(isLightCap ? juce::Colour(0xFF1F170F) : juce::Colour(0xFFF3ECDC));
+      g.setFont(BoutiqueLookAndFeel::monoFont(10.5f, true));
+      g.drawText(juce::String(q), capR.withTrimmedBottom(2.0f), juce::Justification::centred, false);
 
-      // Compact brass/ebony live value badge at bottom of walnut well
-      auto botArea = juce::Rectangle<float>(col.getX() + 6.0f,
-                                            bounds.getBottom() - 20.0f,
-                                            col.getWidth() - 12.0f, 15.0f);
+      // Subtle PERC cancel indicator at bottom of tray
       if (dimmedPerc) {
+        auto botArea = juce::Rectangle<float>(col.getX() + 6.0f,
+                                              bounds.getBottom() - 18.0f,
+                                              col.getWidth() - 12.0f, 14.0f);
         g.setColour(juce::Colour(0x99352110));
         g.fillRoundedRectangle(botArea, 2.5f);
         g.setColour(juce::Colour(0xFFE0974A));
-        g.setFont(BoutiqueLookAndFeel::monoFont(8.5f, true));
+        g.setFont(BoutiqueLookAndFeel::monoFont(8.2f, true));
         g.drawText(TR_ID("drawtext:7cdc15f5", "PERC"), botArea, juce::Justification::centred, false);
-      } else if (q > 0) {
-        g.setColour(juce::Colour(0x992C190D));
-        g.fillRoundedRectangle(botArea, 2.5f);
-        g.setColour(juce::Colour(0xFFE7AD63));
-        g.setFont(BoutiqueLookAndFeel::monoFont(10.0f, true));
-        g.drawText(juce::String(q), botArea, juce::Justification::centred, false);
       }
     }
   }
@@ -690,25 +721,29 @@ public:
     static constexpr const char *kHarmonicNames[9] = {
         "SUB", "5TH", "FUND", "OCT", "12TH", "15TH", "17TH", "19TH", "22ND"};
 
-    // Walnut wood plank backdrop inside the drawbar bay
-    drawWalnutWood(g, bounds, 4.0f, true);
+    // Recessed matte-black Hammond drawbar bed (authentic B3 console tray)
+    juce::ColourGradient trayG(juce::Colour(0xFF100E0D), bounds.getX(), bounds.getY(),
+                               juce::Colour(0xFF1B1714), bounds.getX(), bounds.getBottom(), false);
+    g.setGradientFill(trayG);
+    g.fillRoundedRectangle(bounds, 4.0f);
 
     // Top brushed dark-bronze header bezel strip for footages
     const auto topRail = bounds.withHeight(28.0f);
-    juce::ColourGradient railG(juce::Colour(0xFF282019), topRail.getX(), topRail.getY(),
+    juce::ColourGradient railG(juce::Colour(0xFF2B231C), topRail.getX(), topRail.getY(),
                                juce::Colour(0xFF17120E), topRail.getX(), topRail.getBottom(), false);
     g.setGradientFill(railG);
     g.fillRoundedRectangle(topRail, 4.0f);
     g.setColour(juce::Colour(0x887C6449));
     g.drawLine(topRail.getX(), topRail.getBottom(), topRail.getRight(), topRail.getBottom(), 1.2f);
-    g.setColour(juce::Colour(0xAA070301));
-    g.drawLine(topRail.getX(), topRail.getBottom() + 1.5f, topRail.getRight(), topRail.getBottom() + 1.5f, 2.0f);
+    g.setColour(juce::Colour(0xCC040201));
+    g.drawLine(topRail.getX(), topRail.getBottom() + 1.5f, topRail.getRight(), topRail.getBottom() + 1.5f, 3.0f);
 
     const float colW = bounds.getWidth() / 9.0f;
     for (int i = 0; i < 9; ++i) {
       const auto col = juce::Rectangle<float>(
           bounds.getX() + (float)i * colW, bounds.getY(), colW, bounds.getHeight());
       const auto well = trackRectForCol(col);
+      const float cx = well.getCentreX();
 
       // Top footage & harmonic subtitle
       auto topArea = juce::Rectangle<float>(col.getX(), col.getY() + 2.0f, col.getWidth(), 24.0f);
@@ -717,53 +752,29 @@ public:
       g.drawText(kFootages[i], topArea.removeFromTop(13.5f), juce::Justification::centred, false);
 
       g.setColour(juce::Colour(0xFFB39C7B));
-      g.setFont(BoutiqueLookAndFeel::monoFont(8.2f, false));
+      g.setFont(BoutiqueLookAndFeel::monoFont(8.0f, false));
       g.drawText(kHarmonicNames[i], topArea, juce::Justification::centred, false);
 
-      // Brushed steel drawbar track plate with top/bottom brass screws
-      const float cx = well.getCentreX();
-      const float plateW = juce::jlimit(16.0f, 24.0f, colW * 0.24f);
-      const auto plateR = juce::Rectangle<float>(
-          cx - plateW * 0.5f, well.getY() - 5.0f, plateW, well.getHeight() + 10.0f);
-
-      g.setColour(juce::Colour(0x99080402));
-      g.fillRoundedRectangle(plateR.translated(0.8f, 1.4f), 2.5f);
-
-      juce::ColourGradient plateG(juce::Colour(0xFFABA69C), plateR.getX(), plateR.getY(),
-                                  juce::Colour(0xFF5D5850), plateR.getRight(), plateR.getY(), false);
-      plateG.addColour(0.5, juce::Colour(0xFF8E897F));
-      g.setGradientFill(plateG);
-      g.fillRoundedRectangle(plateR, 2.5f);
-      g.setColour(juce::Colour(0x66FFFFFF));
-      g.drawRoundedRectangle(plateR, 2.5f, 0.8f);
-
-      // Dark center mechanical slot
-      const float slotW = juce::jlimit(4.0f, 7.0f, plateW * 0.30f);
-      const auto slotR = juce::Rectangle<float>(
-          cx - slotW * 0.5f, well.getY() + 5.0f, slotW, juce::jmax(10.0f, well.getHeight() - 10.0f));
-      g.setColour(juce::Colour(0xFF0B0907));
-      g.fillRoundedRectangle(slotR, 1.5f);
-
-      // Etched detent tick lines & 1..8 numbers along steel track
-      const float capH = 26.0f;
-      const float travel = juce::jmax(10.0f, well.getHeight() - capH);
-      g.setFont(BoutiqueLookAndFeel::monoFont(7.8f, true));
-      for (int step = 0; step <= 8; ++step) {
-        const float ty = well.getY() + capH * 0.5f + ((float)step / 8.0f) * travel;
-        g.setColour(juce::Colour(step == 0 || step == 8 ? 0xCC241C14 : 0x88352D24));
-        g.drawHorizontalLine((int)std::round(ty), plateR.getX() + 1.5f, slotR.getX() - 1.0f);
-        g.drawHorizontalLine((int)std::round(ty), slotR.getRight() + 1.0f, plateR.getRight() - 1.5f);
-        if (step >= 2 && step <= 8) {
-          g.setColour(juce::Colour(0xCC221A12));
-          g.drawText(juce::String(step),
-                     juce::Rectangle<float>(cx - 16.0f, ty - 5.0f, 8.0f, 10.0f),
-                     juce::Justification::centredRight, false);
-        }
+      // Subtle vertical separator groove between drawbar bays
+      if (i > 0) {
+        g.setColour(juce::Colour(0x28FFFFFF));
+        g.drawVerticalLine((int)std::round(col.getX()), topRail.getBottom() + 2.0f, bounds.getBottom() - 4.0f);
       }
 
-      // Slotted brass screws at top and bottom of steel channel
-      drawBrassScrew(g, cx, plateR.getY() + 5.5f, 2.3f, 0.5f);
-      drawBrassScrew(g, cx, plateR.getBottom() - 5.5f, 2.3f, -0.7f);
+      // Dark recessed emergence slot at the top of the drawbar bed
+      const float slotW = juce::jlimit(16.0f, 24.0f, colW * 0.30f);
+      const auto emergenceSlot = juce::Rectangle<float>(
+          cx - slotW * 0.5f, well.getY() - 3.0f, slotW, 6.0f);
+      g.setColour(juce::Colour(0xFF040302));
+      g.fillRoundedRectangle(emergenceSlot, 1.5f);
+      g.setColour(juce::Colour(0x448E7A62));
+      g.drawRoundedRectangle(emergenceSlot, 1.5f, 0.7f);
+
+      // Faint guide channel down the dark bed
+      const auto channelR = juce::Rectangle<float>(
+          cx - slotW * 0.38f, well.getY() + 3.0f, slotW * 0.76f, well.getHeight() - 4.0f);
+      g.setColour(juce::Colour(0xFF090807));
+      g.fillRoundedRectangle(channelR, 1.5f);
     }
 
     g.setColour(juce::Colour(0x777E613E));
@@ -841,9 +852,9 @@ private:
   juce::Image cachedBackdrop;
 
   juce::Rectangle<float> trackRectForCol(juce::Rectangle<float> col) const {
-    return juce::Rectangle<float>(col.getX(), col.getY() + 30.0f,
+    return juce::Rectangle<float>(col.getX(), col.getY() + 2.0f,
                                   col.getWidth(),
-                                  juce::jmax(30.0f, col.getHeight() - 56.0f));
+                                  juce::jmax(30.0f, col.getHeight() - 6.0f));
   }
 
   int colFromX(float x) const {
@@ -872,6 +883,366 @@ private:
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HammondDrawbarStrip)
 };
 
+// Animated Leslie Half-Moon Switch (SLOW / STOP / FAST) mounted on the left
+// walnut cheek block, with a smoothly swinging chrome bat lever.
+class LeslieHalfMoonSwitch : public juce::Component {
+public:
+  explicit LeslieHalfMoonSwitch(B3OrganProcessor &processor) : proc(processor) {
+    setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    const int m = proc.leslieMode.load(std::memory_order_relaxed);
+    animPos = modeToPos(m);
+  }
+
+  std::function<void(int)> onModeChanged;
+
+  void tick() {
+    const int m = proc.leslieMode.load(std::memory_order_relaxed);
+    const float target = modeToPos(m);
+    if (std::abs(animPos - target) > 0.004f) {
+      animPos += (target - animPos) * 0.28f;
+      if (std::abs(animPos - target) <= 0.004f)
+        animPos = target;
+      repaint();
+    } else if (m != lastPaintedMode) {
+      lastPaintedMode = m;
+      repaint();
+    }
+  }
+
+  void paint(juce::Graphics &g) override {
+    const auto b = getLocalBounds().toFloat();
+    if (b.isEmpty())
+      return;
+
+    const int mode = proc.leslieMode.load(std::memory_order_relaxed);
+    lastPaintedMode = mode;
+
+    // Chassis plate already paints the curved bakelite half-moon housing +
+    // engraved "LESLIE / SLOW · STOP · FAST"; we animate the 3D chrome bat
+    // lever + subtle active status glow cleanly on top.
+    const float cx = b.getCentreX();
+    const float pivotY = b.getY() + b.getHeight() * 0.48f;
+
+    // Smoothly animated chrome bat lever: animPos in [-1 (SLOW), 0 (STOP), +1 (FAST)]
+    const float angle = animPos * 0.56f;
+    const float len = juce::jmin(b.getHeight() * 0.30f, 34.0f);
+    const float tipX = cx + std::sin(angle) * len;
+    const float tipY = pivotY + std::cos(angle) * len;
+
+    // Lever drop shadow
+    g.setColour(juce::Colours::black.withAlpha(0.72f));
+    g.drawLine(cx + 1.5f, pivotY + 2.0f, tipX + 2.5f, tipY + 3.0f, 7.5f);
+
+    // Chrome lever shaft
+    juce::ColourGradient chrome(juce::Colour(0xFFF6F2EA), cx - 4.0f, pivotY,
+                                juce::Colour(0xFF6B665E), tipX + 4.0f, tipY, false);
+    g.setGradientFill(chrome);
+    g.drawLine(cx, pivotY, tipX, tipY, 6.8f);
+
+    // Glossy chrome bat tip
+    juce::ColourGradient tipG(juce::Colour(0xFFFFFEF8), tipX - 2.5f, tipY - 2.5f,
+                              juce::Colour(0xFF777066), tipX + 4.5f, tipY + 4.5f, true);
+    g.setGradientFill(tipG);
+    g.fillEllipse(tipX - 6.5f, tipY - 6.5f, 13.0f, 13.0f);
+    g.setColour(juce::Colour(0xCCFFFFFF));
+    g.fillEllipse(tipX - 3.2f, tipY - 3.4f, 3.5f, 2.5f);
+
+    // Center pivot collar
+    g.setColour(juce::Colour(0xFF282420));
+    g.fillEllipse(cx - 5.5f, pivotY - 5.5f, 11.0f, 11.0f);
+    g.setColour(juce::Colour(0x99D8D0C0));
+    g.drawEllipse(cx - 5.5f, pivotY - 5.5f, 11.0f, 11.0f, 1.0f);
+
+    // Subtle glowing indicator dot above the active position (SLOW / STOP / FAST)
+    const float dotY = b.getBottom() - 22.0f;
+    const float dotX = (mode == 2) ? (b.getX() + b.getWidth() * 0.78f)
+                     : (mode == 1) ? cx
+                                   : (b.getX() + b.getWidth() * 0.22f);
+    const juce::Colour dotC = (mode == 2) ? juce::Colour(0xFFFFAA3B)
+                            : (mode == 1) ? juce::Colour(0xFFB8B0A0)
+                                          : juce::Colour(0xFF7FC87A);
+    g.setColour(dotC.withAlpha(0.35f));
+    g.fillEllipse(dotX - 6.0f, dotY - 6.0f, 12.0f, 12.0f);
+    g.setColour(dotC);
+    g.fillEllipse(dotX - 2.2f, dotY - 2.2f, 4.4f, 4.4f);
+  }
+
+  void mouseDown(const juce::MouseEvent &e) override {
+    const float relX = e.position.x / juce::jmax(1.0f, (float)getWidth());
+    int nextMode = 0;
+    if (relX < 0.34f)
+      nextMode = 0; // SLOW
+    else if (relX < 0.66f)
+      nextMode = 1; // STOP
+    else
+      nextMode = 2; // FAST
+
+    proc.setLeslieMode(nextMode);
+    if (onModeChanged)
+      onModeChanged(nextMode);
+    repaint();
+  }
+
+private:
+  static float modeToPos(int mode) noexcept {
+    if (mode == 2) return 1.0f;
+    if (mode == 1) return 0.0f;
+    return -1.0f;
+  }
+
+  B3OrganProcessor &proc;
+  float animPos = -1.0f;
+  int lastPaintedMode = -1;
+
+  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LeslieHalfMoonSwitch)
+};
+
+// Realistic 61-key Hammond B3 Waterfall Manual (C2..C7, MIDI 36..96) with
+// authentic long ivory waterfall keys, crimson felt strip, beveled ebony
+// sharps, live MIDI key depression, and clickable/glissando mouse playability.
+class HammondWaterfallManual : public juce::Component {
+public:
+  static constexpr int kFirstNote = 36; // C2
+  static constexpr int kLastNote = 84;  // C6 (49 chunky realistic waterfall keys)
+  static constexpr int kNumWhiteKeys = 29;
+
+  explicit HammondWaterfallManual(B3OrganProcessor &processor) : proc(processor) {
+    setMouseCursor(juce::MouseCursor::PointingHandCursor);
+  }
+
+  ~HammondWaterfallManual() override { releaseMouseNote(); }
+
+  void tick() {
+    uint64_t sig = 0;
+    const int octShift = proc.octaveUp.load(std::memory_order_relaxed) ? 12 : 0;
+    for (int n = kFirstNote; n <= kLastNote; ++n) {
+      if (proc.isNoteActiveForUi(n + octShift) || proc.isNoteActiveForUi(n))
+        sig ^= (uint64_t(1) << ((n - kFirstNote) & 63));
+    }
+    if (sig != lastNoteSig) {
+      lastNoteSig = sig;
+      repaint();
+    }
+  }
+
+  void paint(juce::Graphics &g) override {
+    const auto bounds = getLocalBounds().toFloat();
+    if (bounds.isEmpty())
+      return;
+
+    const auto keybed = bounds;
+
+    // Dark recess behind keys
+    g.setColour(juce::Colour(0xFF0A0807));
+    g.fillRoundedRectangle(keybed, 2.0f);
+
+    // Classic Hammond crimson felt keybed strip across top edge of keys
+    const float feltH = 5.5f;
+    const auto feltR = keybed.withHeight(feltH).reduced(2.0f, 1.0f);
+    juce::ColourGradient feltG(juce::Colour(0xFF7B1A1E), feltR.getX(), feltR.getY(),
+                               juce::Colour(0xFF3E0A0C), feltR.getX(), feltR.getBottom(), false);
+    g.setGradientFill(feltG);
+    g.fillRect(feltR);
+
+    const auto keysArea = keybed.withTrimmedTop(feltH).reduced(2.0f, 2.0f);
+    const float whiteW = keysArea.getWidth() / (float)kNumWhiteKeys;
+    const float whiteH = keysArea.getHeight();
+    const float skirtH = juce::jlimit(6.0f, 10.0f, whiteH * 0.085f);
+
+    const int octShift = proc.octaveUp.load(std::memory_order_relaxed) ? 12 : 0;
+    auto isHeld = [&](int midiNote) {
+      return midiNote == mouseHeldNote ||
+             proc.isNoteActiveForUi(midiNote + octShift) ||
+             proc.isNoteActiveForUi(midiNote);
+    };
+
+    // 1. Paint all 36 ivory waterfall white keys
+    int whiteIdx = 0;
+    for (int n = kFirstNote; n <= kLastNote; ++n) {
+      if (isBlackKey(n))
+        continue;
+      const bool down = isHeld(n);
+      const float kx = keysArea.getX() + (float)whiteIdx * whiteW;
+      const auto kr = juce::Rectangle<float>(kx + 0.5f, keysArea.getY(),
+                                             whiteW - 1.0f, whiteH);
+
+      const float curSkirt = down ? skirtH * 0.55f : skirtH;
+      const auto topFace = kr.withTrimmedBottom(curSkirt);
+      const auto frontSkirt = kr.withTop(topFace.getBottom());
+
+      // Aged warm Hammond ivory gradient
+      juce::ColourGradient ivory(
+          down ? juce::Colour(0xFFD5C8A8) : juce::Colour(0xFFE7DEC6),
+          topFace.getX(), topFace.getY(),
+          down ? juce::Colour(0xFFE4D6B6) : juce::Colour(0xFFF6EFE0),
+          topFace.getX(), topFace.getBottom(), false);
+      if (down)
+        ivory.addColour(0.18, juce::Colour(0xFFC9BA97));
+      else
+        ivory.addColour(0.12, juce::Colour(0xFFF3ECDA));
+      g.setGradientFill(ivory);
+      g.fillRect(topFace);
+
+      // Subtle amber highlight tint when actively played
+      if (down) {
+        g.setColour(juce::Colour(0x28E09A3E));
+        g.fillRect(topFace);
+      }
+
+      // Waterfall vertical front apron (characteristic Hammond squared front)
+      juce::ColourGradient skirtG(
+          down ? juce::Colour(0xFFA99B7F) : juce::Colour(0xFFD5C8AE),
+          frontSkirt.getX(), frontSkirt.getY(),
+          down ? juce::Colour(0xFF7D715B) : juce::Colour(0xFFB1A38A),
+          frontSkirt.getX(), frontSkirt.getBottom(), false);
+      g.setGradientFill(skirtG);
+      g.fillRect(frontSkirt);
+
+      // Subtle bevel ridge between key top and waterfall front
+      g.setColour(down ? juce::Colour(0x44000000) : juce::Colour(0x88FFFFFF));
+      g.drawHorizontalLine((int)std::round(topFace.getBottom()), kr.getX(), kr.getRight());
+
+      // Top felt-strip cast shadow
+      juce::ColourGradient topSh(juce::Colour(0x66000000), kr.getX(), kr.getY(),
+                                 juce::Colours::transparentBlack, kr.getX(), kr.getY() + 7.0f, false);
+      g.setGradientFill(topSh);
+      g.fillRect(kr.withHeight(7.0f));
+
+      // Inter-key shadow line
+      g.setColour(juce::Colour(0xCC16120E));
+      g.drawVerticalLine((int)std::round(kr.getRight()), kr.getY(), kr.getBottom());
+
+      ++whiteIdx;
+    }
+
+    // 2. Paint ebony black keys with authentic Hammond proportions & offsets
+    const float blackW = whiteW * 0.60f;
+    const float blackH = whiteH * 0.61f;
+    for (int n = kFirstNote; n <= kLastNote; ++n) {
+      if (!isBlackKey(n))
+        continue;
+      const bool down = isHeld(n);
+      const auto br = blackKeyRect(n, keysArea, whiteW, blackW, blackH);
+
+      // Cast shadow onto adjacent white key
+      g.setColour(juce::Colours::black.withAlpha(down ? 0.30f : 0.48f));
+      g.fillRoundedRectangle(br.translated(down ? 1.5f : 2.8f, down ? 1.5f : 3.0f), 2.0f);
+
+      // Ebony key body
+      const auto body = down ? br.translated(0.0f, 1.5f) : br;
+      juce::ColourGradient ebG(
+          down ? juce::Colour(0xFF282522) : juce::Colour(0xFF332F2B),
+          body.getX(), body.getY(),
+          juce::Colour(0xFF0E0C0B), body.getX(), body.getBottom(), false);
+      g.setGradientFill(ebG);
+      g.fillRoundedRectangle(body, 2.0f);
+
+      // Chamfered top playing surface of black key
+      const auto topFacet = body.reduced(2.0f, 0.0f).withTrimmedBottom(down ? 6.0f : 9.0f);
+      juce::ColourGradient facetG(
+          down ? juce::Colour(0xFF3B352E) : juce::Colour(0xFF23201D),
+          topFacet.getX(), topFacet.getY(),
+          down ? juce::Colour(0xFF4D4234) : juce::Colour(0xFF3A3530),
+          topFacet.getX(), topFacet.getBottom(), false);
+      g.setGradientFill(facetG);
+      g.fillRect(topFacet);
+
+      // Specular lip highlight at front edge of black key
+      g.setColour(down ? juce::Colour(0x66E5A44D) : juce::Colour(0x40FFFFFF));
+      g.drawHorizontalLine((int)std::round(topFacet.getBottom()),
+                           topFacet.getX() + 1.0f, topFacet.getRight() - 1.0f);
+      g.setColour(juce::Colour(0xFF060504));
+      g.drawRoundedRectangle(body, 2.0f, 0.9f);
+    }
+
+    // Subtle outer border around keybed
+    g.setColour(juce::Colour(0x557A5C3B));
+    g.drawRoundedRectangle(keybed.reduced(0.5f), 3.0f, 1.0f);
+  }
+
+  void mouseDown(const juce::MouseEvent &e) override { playNoteAt(e.position); }
+  void mouseDrag(const juce::MouseEvent &e) override { playNoteAt(e.position); }
+  void mouseUp(const juce::MouseEvent &) override { releaseMouseNote(); }
+
+private:
+  static bool isBlackKey(int midiNote) noexcept {
+    const int pc = midiNote % 12;
+    return pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+  }
+
+  static juce::Rectangle<float> blackKeyRect(int midiNote, juce::Rectangle<float> keysArea,
+                                             float whiteW, float blackW, float blackH) {
+    // Count white keys strictly below midiNote starting from kFirstNote (C2)
+    int wIdx = 0;
+    for (int n = kFirstNote; n < midiNote; ++n)
+      if (!isBlackKey(n))
+        ++wIdx;
+    // Slight authentic piano/Hammond asymmetry per pitch class
+    const int pc = midiNote % 12;
+    float nudge = 0.0f;
+    if (pc == 1 || pc == 6) nudge = -0.07f * whiteW;
+    else if (pc == 3 || pc == 10) nudge = 0.07f * whiteW;
+    const float cx = keysArea.getX() + (float)wIdx * whiteW + nudge;
+    return {cx - blackW * 0.5f, keysArea.getY(), blackW, blackH};
+  }
+
+  int noteAt(juce::Point<float> pos) const {
+    const auto bounds = getLocalBounds().toFloat();
+    const auto keysArea = bounds.withTrimmedTop(5.5f).reduced(2.0f, 2.0f);
+    if (!keysArea.contains(pos))
+      return -1;
+    const float whiteW = keysArea.getWidth() / (float)kNumWhiteKeys;
+    const float blackW = whiteW * 0.60f;
+    const float blackH = keysArea.getHeight() * 0.61f;
+
+    // Hit-test black keys first (they sit on top of white keys)
+    for (int n = kFirstNote; n <= kLastNote; ++n) {
+      if (isBlackKey(n) && blackKeyRect(n, keysArea, whiteW, blackW, blackH).contains(pos))
+        return n;
+    }
+
+    const int targetW = juce::jlimit(0, kNumWhiteKeys - 1,
+                                     (int)((pos.x - keysArea.getX()) / whiteW));
+    int wIdx = 0;
+    for (int n = kFirstNote; n <= kLastNote; ++n) {
+      if (isBlackKey(n))
+        continue;
+      if (wIdx == targetW)
+        return n;
+      ++wIdx;
+    }
+    return -1;
+  }
+
+  void playNoteAt(juce::Point<float> pos) {
+    const int n = noteAt(pos);
+    if (n == mouseHeldNote)
+      return;
+    releaseMouseNote();
+    if (n >= kFirstNote && n <= kLastNote) {
+      mouseHeldNote = n;
+      const int octShift = proc.octaveUp.load(std::memory_order_relaxed) ? 12 : 0;
+      proc.injectNote(juce::jlimit(0, 127, n - octShift), true, 0.85f);
+      repaint();
+    }
+  }
+
+  void releaseMouseNote() {
+    if (mouseHeldNote >= 0) {
+      const int octShift = proc.octaveUp.load(std::memory_order_relaxed) ? 12 : 0;
+      proc.injectNote(juce::jlimit(0, 127, mouseHeldNote - octShift), false, 0.0f);
+      mouseHeldNote = -1;
+      repaint();
+    }
+  }
+
+  B3OrganProcessor &proc;
+  int mouseHeldNote = -1;
+  uint64_t lastNoteSig = 0;
+
+  JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HammondWaterfallManual)
+};
+
 // Animated dual-rotor Leslie 122 display (Treble Horn + Bass Scoop Drum)
 class LeslieRotorDisplay : public juce::Component {
 public:
@@ -883,41 +1254,21 @@ public:
     if (b.isEmpty())
       return;
 
-    // Brushed dark bronze bezel around rotor cabinet cutout
-    juce::ColourGradient cab(juce::Colour(0xFF2B211A), b.getX(), b.getY(),
-                             juce::Colour(0xFF17110C), b.getRight(), b.getBottom(), false);
-    g.setGradientFill(cab);
-    g.fillRoundedRectangle(b, 4.0f);
-    g.setColour(juce::Colour(0x777E6549));
-    g.drawRoundedRectangle(b.reduced(0.5f), 4.0f, 1.0f);
-
     const bool bypassed = proc.leslieBypass.load(std::memory_order_relaxed);
     const int mode = proc.leslieMode.load(std::memory_order_relaxed);
 
-    auto inner = b.reduced(5.0f);
-    auto topLabel = inner.removeFromBottom(15.0f);
-
-    const float radius = juce::jmax(13.0f, juce::jmin(inner.getWidth() * 0.44f,
-                                                      inner.getHeight() * 0.25f));
-    const float hornCy = inner.getY() + radius + 3.0f;
-    const float drumCy = inner.getBottom() - radius - 3.0f;
-    const float cx = inner.getCentreX();
+    // Transparent background: rotors sit inside the chassis's two circular
+    // dark portholes (upper horn rotor, lower bass drum rotor).
+    const float radius = juce::jmax(13.0f, juce::jmin(b.getWidth() * 0.42f,
+                                                      b.getHeight() * 0.22f));
+    const float hornCy = b.getY() + b.getHeight() * 0.24f;
+    const float drumCy = b.getY() + b.getHeight() * 0.77f;
+    const float cx = b.getCentreX();
 
     drawRotor(g, cx, hornCy, radius, proc.getHornAngle(),
               proc.getHornAngleB(), true, true, bypassed, mode);
     drawRotor(g, cx, drumCy, radius, -proc.getDrumAngle(),
               -proc.getDrumAngleB(), true, false, bypassed, mode);
-
-    g.setFont(BoutiqueLookAndFeel::monoFont(9.5f, true));
-    g.setColour(bypassed
-                    ? juce::Colour(0xFF6B5D4D)
-                    : (mode == 2 ? juce::Colour(0xFFF07B3A)
-                                 : (mode == 1 ? juce::Colour(0xFFB39E84)
-                                              : juce::Colour(0xFFE07D36))));
-    const char *txt = bypassed
-                          ? "BYPASS"
-                          : (mode == 2 ? "2x TREM" : (mode == 1 ? "2x BRAKE" : "2x CHOR"));
-    g.drawText(txt, topLabel, juce::Justification::centred, false);
   }
 
   void mouseDown(const juce::MouseEvent &) override {
@@ -1341,6 +1692,7 @@ public:
       : slotRef(slot), chainIndex(juce::jlimit(0, 2, chainIdx)),
         proc(slot.getB3Organ(chainIndex)), closeCallback(std::move(onClose)),
         drawbarStrip(proc), scannerDial(proc), leslieDisplay(proc),
+        halfMoonSwitch(proc), waterfallManual(proc),
         learnHelper(
             *this, slotRef, "Doo-B",
             [this](const juce::String &id) { return proc.getCCForParam(id); },
@@ -1678,6 +2030,10 @@ public:
     };
     addAndMakeVisible(leslieDisplay);
 
+    halfMoonSwitch.onModeChanged = [this](int) { syncLeslieButtons(); };
+    addAndMakeVisible(halfMoonSwitch);
+    addAndMakeVisible(waterfallManual);
+
     leslieSpeedRocker.setButtonText(TR_ID("button:facda626", "FAST"));
     leslieSpeedRocker.setComponentID("black_rocker");
     leslieSpeedRocker.setTooltip(TR_ID("tooltip:69ad0498", "Leslie rotary speed rocker: SLOW / FAST"));
@@ -1926,56 +2282,32 @@ public:
       return;
 
     if (!cachedBgImage.isValid() || cachedBgImage.getWidth() != w ||
-        cachedBgImage.getHeight() != h || cachedPreampRect != preampCardRect) {
+        cachedBgImage.getHeight() != h || cachedPreampRect != consoleRect) {
       cachedBgImage = juce::Image(juce::Image::ARGB, w, h, true);
-      cachedPreampRect = preampCardRect;
+      cachedPreampRect = consoleRect;
       juce::Graphics bg(cachedBgImage);
 
-      // Custom Doo-B Walnut & Aged Bronze Hardware Faceplate
-      const auto fp = FanfareFaceplates::get(FanfareFaceplates::Id::DooB);
-      if (fp.isValid()) {
-        bg.saveState();
-        juce::Path clip;
-        clip.addRoundedRectangle(bounds, 7.0f);
-        bg.reduceClipRegion(clip);
-        bg.drawImage(fp, bounds, juce::RectanglePlacement::stretchToFit);
-        bg.setColour(juce::Colour(0x280A0603));
-        bg.fillRect(bounds);
-        bg.restoreState();
-      } else {
-        FanfareB3::Ui::drawWalnutWood(bg, bounds, 7.0f, false);
-      }
+      // Dark walnut surround behind the top header rail
+      FanfareB3::Ui::drawWalnutWood(bg, bounds, 6.0f, true);
 
-      const auto deck = bounds.reduced(11.0f, 6.0f);
-      // Top bronze header rail strip (translucent so faceplate vents & lamp shine cleanly)
-      const auto hdr = juce::Rectangle<float>(deck.getX() + 4.0f, deck.getY() + 3.0f,
-                                              deck.getWidth() - 8.0f, 30.0f);
-      juce::ColourGradient hdrG(juce::Colour(0xC828201A), hdr.getX(), hdr.getY(),
-                                juce::Colour(0xD417120E), hdr.getX(), hdr.getBottom(), false);
+      // Top dark-bronze preset/MIDI header rail
+      const auto hdr = juce::Rectangle<float>(6.0f, 3.0f, (float)w - 12.0f, 30.0f);
+      juce::ColourGradient hdrG(juce::Colour(0xE8261E18), hdr.getX(), hdr.getY(),
+                                juce::Colour(0xF015100C), hdr.getX(), hdr.getBottom(), false);
       bg.setGradientFill(hdrG);
       bg.fillRoundedRectangle(hdr, 3.0f);
       bg.setColour(juce::Colour(0x66C89B54));
       bg.drawRoundedRectangle(hdr, 3.0f, 0.9f);
 
-      // Outer cabinet shadow & brass highlight
-      bg.setColour(juce::Colour(0x44D69D5E));
-      bg.drawRoundedRectangle(bounds.reduced(1.2f), 6.5f, 1.0f);
-      bg.setColour(juce::Colour(0xFF100703));
-      bg.drawRoundedRectangle(bounds.reduced(0.5f), 7.0f, 1.2f);
+      // Photorealistic Doo-B Walnut, Bakelite & Brushed-Bronze Console Chassis
+      const auto &chassis = FanfareB3::Ui::getChassisCleanImage();
+      if (chassis.isValid() && !consoleRect.isEmpty()) {
+        bg.setOpacity(1.0f);
+        bg.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+        bg.drawImage(chassis, consoleRect.toFloat(),
+                     juce::RectanglePlacement::stretchToFit);
+      }
 
-      // Brushed Dark-Bronze Hardware Module Panels with Slotted Brass Screws
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, percScanCardRect.toFloat(),
-          "HARMONIC PERCUSSION  &  SCANNER VIBRATO / CHORUS");
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, preampCardRect.toFloat(),
-          "AO-28 TUBE PREAMP  &  SWELL EXPRESSION");
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, leslieCardRect.toFloat(),
-          "LESLIE ROTARY SPEAKER");
-      FanfareB3::Ui::drawBrushedBronzePanel(
-          bg, studioCardRect.toFloat(),
-          "ONBOARD STUDIO FX");
       if (!extCardRect.isEmpty()) {
         FanfareB3::Ui::drawBrushedBronzePanel(
             bg, extCardRect.toFloat(),
@@ -1985,21 +2317,55 @@ public:
 
     g.drawImageAt(cachedBgImage, 0, 0);
 
-    // Warm Amber Jewel Pilot LEDs centered directly above each AO-28 knob
-    for (const auto *kp : {&driveKnob, &toneKnob, &clickKnob, &leakKnob, &volKnob}) {
-      if (kp->getWidth() > 0 && kp->getHeight() > 0) {
-        const auto kb = kp->getBounds().toFloat();
-        const float lx = kb.getCentreX();
-        const float ly = kb.getY() - 6.0f;
-        g.setColour(juce::Colour(0x48FF9933));
-        g.fillEllipse(lx - 5.5f, ly - 5.5f, 11.0f, 11.0f);
-        g.setColour(juce::Colour(0xFF3E240E));
-        g.fillEllipse(lx - 2.6f, ly - 2.6f, 5.2f, 5.2f);
-        g.setColour(juce::Colour(0xFFFFB247));
-        g.fillEllipse(lx - 2.0f, ly - 2.0f, 4.0f, 4.0f);
-        g.setColour(juce::Colour(0xFFFFF1C7));
-        g.fillEllipse(lx - 0.9f, ly - 1.1f, 1.5f, 1.5f);
-      }
+    // Coordinate mapper from native 1248x832 chassis pixels to consoleRect
+    const auto cr = consoleRect.toFloat();
+    auto cx = [&](float px) { return cr.getX() + (px / 1248.0f) * cr.getWidth(); };
+    auto cy = [&](float py) { return cr.getY() + (py / 832.0f) * cr.getHeight(); };
+    const float sx = cr.getWidth() / 1248.0f;
+    const float sy = cr.getHeight() / 832.0f;
+
+    // 1. Dynamic AO-28 Vacuum Tube Warmth behind louvers (brightens with DRIVE)
+    {
+      const float drv = juce::jlimit(0.0f, 1.0f, proc.drive.load(std::memory_order_relaxed) / 1.5f);
+      const float alpha = 0.08f + 0.34f * drv;
+      const auto louverR = juce::Rectangle<float>(cx(492.0f), cy(340.0f),
+                                                  (760.0f - 492.0f) * sx, 44.0f * sy);
+      juce::ColourGradient glow(juce::Colour(0xFFFF7A18).withAlpha(alpha),
+                                louverR.getCentreX(), louverR.getCentreY(),
+                                juce::Colours::transparentBlack,
+                                louverR.getX(), louverR.getY(), true);
+      g.setGradientFill(glow);
+      g.fillRoundedRectangle(louverR, 6.0f);
+    }
+
+    // 2. Live Swinging Backlit Analog VU Meter Needles
+    auto drawVuNeedle = [&](float pivotPxX, float pivotPxY, float lenPx, float normVal) {
+      const float px = cx(pivotPxX);
+      const float py = cy(pivotPxY);
+      const float len = lenPx * juce::jmin(sx, sy);
+      const float angle = juce::jmap(juce::jlimit(0.0f, 1.0f, normVal), -0.82f, 0.82f);
+      const float tx = px + std::sin(angle) * len;
+      const float ty = py - std::cos(angle) * len;
+      g.setColour(juce::Colour(0x44000000));
+      g.drawLine(px + 1.0f, py + 1.0f, tx + 1.0f, ty + 1.0f, 1.8f);
+      g.setColour(juce::Colour(0xFF1A120C));
+      g.drawLine(px, py, tx, ty, 1.5f);
+      g.setColour(juce::Colour(0xFF3A2C1E));
+      g.fillEllipse(px - 3.0f, py - 3.0f, 6.0f, 6.0f);
+    };
+    drawVuNeedle(325.0f, 188.0f, 42.0f, vuSmoothMain);
+    drawVuNeedle(904.0f, 173.0f, 26.0f, vuSmoothL);
+    drawVuNeedle(985.0f, 173.0f, 26.0f, vuSmoothR);
+
+    // 3. Live PERC Jewel Lamp on right walnut wing
+    if (proc.percOn.load(std::memory_order_relaxed)) {
+      const float jx = cx(1163.0f);
+      const float jy = cy(264.0f);
+      const float jr = 12.0f * juce::jmin(sx, sy);
+      juce::ColourGradient jGlow(juce::Colour(0x99FFAA33), jx, jy,
+                                 juce::Colours::transparentBlack, jx + jr, jy + jr, true);
+      g.setGradientFill(jGlow);
+      g.fillEllipse(jx - jr, jy - jr, jr * 2.0f, jr * 2.0f);
     }
 
     // Live stereo peak meter in header
@@ -2019,48 +2385,47 @@ public:
     if (!applyingHostBounds && resizer != nullptr && resizer->isMouseButtonDown())
       userDraggedCorner = true;
 
-    auto area = getLocalBounds().reduced(18, 10);
+    auto area = getLocalBounds();
 
-    // Header (30 px)
-    auto header = area.removeFromTop(30);
-    title.setBounds(header.removeFromLeft(142));
-    regBadge.setBounds(header.removeFromLeft(94).reduced(2, 3));
+    // Top Header Rail (34 px)
+    auto header = area.removeFromTop(34).reduced(10, 4);
+    title.setBounds(header.removeFromLeft(138));
+    regBadge.setBounds(header.removeFromLeft(90).reduced(2, 2));
     header.removeFromLeft(4);
-    prevPresetBtn.setBounds(header.removeFromLeft(24).reduced(1, 3));
-    presetBox.setBounds(header.removeFromLeft(182).reduced(2, 2));
-    nextPresetBtn.setBounds(header.removeFromLeft(24).reduced(1, 3));
-    saveBtn.setBounds(header.removeFromLeft(48).reduced(2, 2));
-    initBtn.setBounds(header.removeFromLeft(44).reduced(2, 2));
+    prevPresetBtn.setBounds(header.removeFromLeft(24).reduced(1, 2));
+    presetBox.setBounds(header.removeFromLeft(182).reduced(2, 1));
+    nextPresetBtn.setBounds(header.removeFromLeft(24).reduced(1, 2));
+    saveBtn.setBounds(header.removeFromLeft(48).reduced(2, 1));
+    initBtn.setBounds(header.removeFromLeft(44).reduced(2, 1));
 
-    closeBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
-    popOutBtn.setBounds(header.removeFromRight(56).reduced(2, 3));
-    minBtn.setBounds(header.removeFromRight(28).reduced(2, 3));
-    opacityBtn.setBounds(header.removeFromRight(42).reduced(2, 3));
-    meterRect = header.removeFromRight(36).reduced(3, 4);
-    storePresetKeyBtn.setBounds(header.removeFromRight(34).reduced(1, 3));
-    presetKeysToggle.setBounds(header.removeFromRight(58).reduced(2, 3));
-    midiBtn.setBounds(header.removeFromRight(48).reduced(2, 2));
-    invertToggle.setBounds(header.removeFromRight(62).reduced(2, 3));
-    octaveUpToggle.setBounds(header.removeFromRight(40).reduced(2, 3));
-    ccProfileBox.setBounds(header.removeFromRight(juce::jmin(146, juce::jmax(90, header.getWidth() - 4))).reduced(2, 2));
+    closeBtn.setBounds(header.removeFromRight(26).reduced(2, 2));
+    popOutBtn.setBounds(header.removeFromRight(54).reduced(2, 2));
+    minBtn.setBounds(header.removeFromRight(26).reduced(2, 2));
+    opacityBtn.setBounds(header.removeFromRight(42).reduced(2, 2));
+    meterRect = header.removeFromRight(34).reduced(3, 3);
+    storePresetKeyBtn.setBounds(header.removeFromRight(32).reduced(1, 2));
+    presetKeysToggle.setBounds(header.removeFromRight(66).reduced(2, 2));
+    midiBtn.setBounds(header.removeFromRight(46).reduced(2, 1));
+    invertToggle.setBounds(header.removeFromRight(62).reduced(2, 2));
+    octaveUpToggle.setBounds(header.removeFromRight(50).reduced(2, 2));
+    ccProfileBox.setBounds(header.removeFromRight(juce::jmin(136, juce::jmax(88, header.getWidth() - 4))).reduced(2, 1));
 
-    area.removeFromTop(6);
-
-    // Studio FX + External VST3 bar scales smoothly with window height (76..114 px).
-    // Hide the External VST3 Inserts panel when hosted inside a standalone/VST3
-    // instrument (e.g. Quadra) where onPickExtPlugin is unbound.
-    const int bottomH = juce::jlimit(76, 114, area.getHeight() * 16 / 100);
-    auto bottomBar = area.removeFromBottom(bottomH);
-    area.removeFromBottom(6);
-    const int gap = 6;
+    // Optional External VST3 Inserts bar (Fanfare host only; hidden in Quadra)
     const bool showExtInserts = static_cast<bool>(onPickExtPlugin);
     if (showExtInserts) {
-      const int studioW = (bottomBar.getWidth() - gap) * 48 / 100;
-      studioCardRect = bottomBar.removeFromLeft(studioW);
-      bottomBar.removeFromLeft(gap);
-      extCardRect = bottomBar;
+      extCardRect = area.removeFromBottom(66).reduced(10, 4);
+      auto c = extCardRect.reduced(8, 4);
+      c.removeFromTop(16);
+      const int rowH = juce::jlimit(18, 24, c.getHeight() / 2);
+      auto rows = c.withSizeKeepingCentre(c.getWidth(), rowH * 2);
+      for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
+        auto row = rows.removeFromTop(rowH).reduced(0, 1);
+        extSlotLabel[e].setBounds(row.removeFromLeft(66));
+        extBypBtn[e].setBounds(row.removeFromRight(42).reduced(1, 0));
+        extEditBtn[e].setBounds(row.removeFromRight(46).reduced(1, 0));
+        extPickBtn[e].setBounds(row.reduced(2, 0));
+      }
     } else {
-      studioCardRect = bottomBar;
       extCardRect = {};
     }
     for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
@@ -2070,161 +2435,96 @@ public:
       extBypBtn[e].setVisible(showExtInserts);
     }
 
-    // Layout Studio FX Card (6 knobs: EQ Low, Mid, High, Comp, Reverb, Delay)
+    // Main photorealistic console plate occupies the full remaining canvas
+    consoleRect = area.reduced(4, 2);
+
+    // Exact normalized socket mapper against the 1248x832 chassis image
+    auto sock = [&](float x0, float y0, float x1, float y1) {
+      const float x = (float)consoleRect.getX() + (x0 / 1248.0f) * (float)consoleRect.getWidth();
+      const float y = (float)consoleRect.getY() + (y0 / 832.0f) * (float)consoleRect.getHeight();
+      const float rw = ((x1 - x0) / 1248.0f) * (float)consoleRect.getWidth();
+      const float rh = ((y1 - y0) / 832.0f) * (float)consoleRect.getHeight();
+      return juce::Rectangle<int>((int)std::round(x), (int)std::round(y),
+                                  juce::jmax(8, (int)std::round(rw)),
+                                  juce::jmax(8, (int)std::round(rh)));
+    };
+    auto sockCenter = [&](float cxPx, float cyPx, float diaPx) {
+      const float cx = (float)consoleRect.getX() + (cxPx / 1248.0f) * (float)consoleRect.getWidth();
+      const float cy = (float)consoleRect.getY() + (cyPx / 832.0f) * (float)consoleRect.getHeight();
+      const float scale = juce::jmin((float)consoleRect.getWidth() / 1248.0f,
+                                     (float)consoleRect.getHeight() / 832.0f);
+      const int d = juce::jmax(22, (int)std::round(diaPx * scale));
+      return juce::Rectangle<int>((int)std::round(cx - d * 0.5f),
+                                  (int)std::round(cy - d * 0.5f), d, d);
+    };
+
+    // Hide duplicate JUCE text labels (baked cleanly onto the chassis plate)
+    for (auto *lbl : {&scannerDepthLabel, &driveLabel, &toneLabel, &clickLabel,
+                      &leakLabel, &volLabel, &swellLabel, &roomMixLabel,
+                      &micSpreadLabel, &leslieChorusLabel, &leslieWarmthLabel,
+                      &eqLowLabel, &eqMidLabel, &eqHighLabel, &compLabel,
+                      &revLabel, &delayLabel}) {
+      lbl->setVisible(false);
+    }
+    for (int i = 0; i < 7; ++i)
+      scannerButtons[(size_t)i]->setVisible(false);
+
+    // 1. Center 9-Drawbar Bay (exact channels under 16' SUB .. 1' 22ND)
+    drawbarStrip.setBounds(sock(440.0f, 84.0f, 808.0f, 294.0f));
+
+    // 2. Middle Left Panel: Big V/C Dial + 4 Vertical Percussion Rockers + Warble
+    scannerDial.setBounds(sockCenter(114.0f, 438.0f, 80.0f));
     {
-      auto c = studioCardRect.reduced(8, 6);
-      c.removeFromTop(18);
-      const int kw = c.getWidth() / 6;
-      const int kSize = juce::jlimit(32, 68, juce::jmin(kw - 4, c.getHeight() - 14));
-      auto placeFx = [&](juce::Slider &k, juce::Label &l, int idx) {
-        auto cell = c.withX(c.getX() + idx * kw).withWidth(kw);
-        const int blockH = 14 + kSize;
-        auto blk = cell.withSizeKeepingCentre(kw, juce::jmin(cell.getHeight(), blockH));
-        l.setBounds(blk.removeFromTop(14));
-        k.setBounds(blk.withSizeKeepingCentre(kSize, kSize));
-      };
-      placeFx(eqLowKnob,  eqLowLabel,  0);
-      placeFx(eqMidKnob,  eqMidLabel,  1);
-      placeFx(eqHighKnob, eqHighLabel, 2);
-      placeFx(compKnob,   compLabel,   3);
-      placeFx(revKnob,    revLabel,    4);
-      placeFx(delayKnob,  delayLabel,  5);
+      auto tray = sock(210.0f, 375.0f, 400.0f, 492.0f).reduced(2, 2);
+      const int tw = tray.getWidth() / 4;
+      percOnToggle.setComponentID("rocker");
+      percSoftToggle.setComponentID("rocker");
+      percFastToggle.setComponentID("rocker");
+      percThirdToggle.setComponentID("rocker");
+      percOnToggle.setButtonText("PERC");
+      percSoftToggle.setButtonText("SOFT");
+      percFastToggle.setButtonText("FAST");
+      percThirdToggle.setButtonText("3RD");
+      percOnToggle.setBounds(tray.removeFromLeft(tw));
+      percSoftToggle.setBounds(tray.removeFromLeft(tw));
+      percFastToggle.setBounds(tray.removeFromLeft(tw));
+      percThirdToggle.setBounds(tray);
     }
+    scannerDepthSlider.setBounds(sock(115.0f, 530.0f, 402.0f, 558.0f));
 
-    // Layout External VST3 Card (2 insert rows: SAT VST, LESLIE VST)
-    if (showExtInserts) {
-      auto c = extCardRect.reduced(8, 6);
-      c.removeFromTop(18);
-      const int rowH = juce::jlimit(20, 32, c.getHeight() / 2);
-      auto rows = c.withSizeKeepingCentre(c.getWidth(), rowH * 2);
-      for (int e = 0; e < B3OrganProcessor::kNumExtSlots; ++e) {
-        auto row = rows.removeFromTop(rowH).reduced(0, 2);
-        extSlotLabel[e].setBounds(row.removeFromLeft(66));
-        extBypBtn[e].setBounds(row.removeFromRight(42).reduced(1, 0));
-        extEditBtn[e].setBounds(row.removeFromRight(46).reduced(1, 0));
-        extPickBtn[e].setBounds(row.reduced(2, 0));
-      }
-    }
+    // 3. Middle Center Panel: AO-28 Tube Preamp & Swell
+    driveTypeBox.setBounds(sock(716.0f, 310.0f, 818.0f, 336.0f));
+    driveKnob.setBounds(sockCenter(480.0f, 460.0f, 70.0f));
+    toneKnob.setBounds(sockCenter(558.0f, 460.0f, 70.0f));
+    clickKnob.setBounds(sockCenter(636.0f, 460.0f, 70.0f));
+    leakKnob.setBounds(sockCenter(714.0f, 460.0f, 70.0f));
+    volKnob.setBounds(sockCenter(788.0f, 460.0f, 70.0f));
+    swellSlider.setBounds(sock(496.0f, 530.0f, 814.0f, 558.0f));
 
-    // Drawbars get generous tactile height (~54% of console deck, up to 340 px)
-    const int dbHeight = juce::jlimit(165, 340, area.getHeight() * 54 / 100);
-    drawbarStrip.setBounds(area.removeFromTop(dbHeight));
-    area.removeFromTop(6);
+    // 4. Middle Right Panel: Leslie Rotary Speaker
+    leslieDisplay.setBounds(sock(858.0f, 352.0f, 952.0f, 540.0f));
+    leslieSpeedRocker.setBounds(sock(966.0f, 374.0f, 1130.0f, 404.0f));
+    leslieBrakeBtn.setBounds(sock(1136.0f, 376.0f, 1208.0f, 402.0f));
+    leslieModelBox.setBounds(sock(966.0f, 420.0f, 1024.0f, 446.0f));
+    leslieOpenToggle.setBounds(sock(1030.0f, 420.0f, 1094.0f, 446.0f));
+    leslieBypassToggle.setBounds(sock(1100.0f, 420.0f, 1152.0f, 446.0f));
+    cc64LeslieToggle.setBounds(sock(1154.0f, 420.0f, 1214.0f, 446.0f));
+    roomMixSlider.setBounds(sock(1022.0f, 466.0f, 1084.0f, 492.0f));
+    micSpreadSlider.setBounds(sock(1152.0f, 466.0f, 1214.0f, 492.0f));
+    leslieChorusSlider.setBounds(sock(1022.0f, 505.0f, 1084.0f, 531.0f));
+    leslieWarmthSlider.setBounds(sock(1152.0f, 505.0f, 1214.0f, 531.0f));
 
-    // Lower deck split into 3 side-by-side cards
-    const int w = area.getWidth();
-    const int card1W = (w - gap * 2) * 34 / 100;
-    const int card2W = (w - gap * 2) * 34 / 100;
+    // 5. Aged Brushed-Bronze ONBOARD STUDIO FX Strip (6 fluted brass-cap knobs)
+    eqLowKnob.setBounds(sockCenter(130.0f, 640.0f, 46.0f));
+    eqMidKnob.setBounds(sockCenter(327.0f, 640.0f, 46.0f));
+    eqHighKnob.setBounds(sockCenter(525.0f, 640.0f, 46.0f));
+    compKnob.setBounds(sockCenter(723.0f, 640.0f, 46.0f));
+    revKnob.setBounds(sockCenter(920.0f, 640.0f, 46.0f));
+    delayKnob.setBounds(sockCenter(1118.0f, 640.0f, 46.0f));
 
-    percScanCardRect = area.removeFromLeft(card1W);
-    area.removeFromLeft(gap);
-    preampCardRect = area.removeFromLeft(card2W);
-    area.removeFromLeft(gap);
-    leslieCardRect = area;
-
-    // 1. Layout Percussion & Scanner Card
-    {
-      auto c = percScanCardRect.reduced(10, 6);
-      c.removeFromTop(18);
-      auto rPerc = c.removeFromTop(30);
-      const int pw = rPerc.getWidth() / 4;
-      percOnToggle.setBounds(rPerc.removeFromLeft(pw + 4).reduced(1, 0));
-      percSoftToggle.setBounds(rPerc.removeFromLeft(pw - 2).reduced(1, 0));
-      percFastToggle.setBounds(rPerc.removeFromLeft(pw + 4).reduced(1, 0));
-      percThirdToggle.setBounds(rPerc.reduced(2, 0));
-
-      c.removeFromTop(6);
-      auto rScan = c.removeFromTop(20);
-      for (int i = 0; i < 7; ++i)
-        scannerButtons[(size_t)i]->setBounds(
-            rScan.removeFromLeft(rScan.getWidth() / (7 - i)).reduced(1, 0));
-
-      auto rDepth = c.removeFromBottom(24);
-      scannerDepthLabel.setBounds(rDepth.removeFromLeft(74));
-      scannerDepthSlider.setBounds(rDepth.reduced(2, 1));
-
-      c.reduce(4, 4);
-      const int dialSize = juce::jlimit(58, 124, juce::jmin(c.getWidth(), c.getHeight()));
-      scannerDial.setBounds(c.withSizeKeepingCentre(dialSize, dialSize));
-    }
-
-    // 2. Layout AO-28 Preamp Card (labels + LEDs locked tightly above knobs!)
-    {
-      auto c = preampCardRect.reduced(10, 6);
-      auto hdrRow = c.removeFromTop(20);
-      driveTypeBox.setBounds(hdrRow.removeFromRight(104).reduced(0, 1));
-      auto swellRow = c.removeFromBottom(24);
-      swellLabel.setBounds(swellRow.removeFromLeft(48));
-      swellSlider.setBounds(swellRow.reduced(2, 1));
-      c.removeFromBottom(6);
-
-      const int kw = c.getWidth() / 5;
-      const int knobSize = juce::jlimit(46, 86, juce::jmin(kw - 6, c.getHeight() - 30));
-      const int unitH = 14 + 12 + knobSize;
-      auto knobRow = c.withSizeKeepingCentre(c.getWidth(), juce::jmin(c.getHeight(), unitH));
-      auto placeKnob = [&](juce::Slider &knob, juce::Label &lbl, int idx) {
-        auto cell = knobRow.withX(knobRow.getX() + idx * kw).withWidth(kw);
-        lbl.setBounds(cell.removeFromTop(14));
-        cell.removeFromTop(12); // glowing amber pilot LED right above knob
-        knob.setBounds(cell.withSizeKeepingCentre(knobSize, knobSize));
-      };
-      placeKnob(driveKnob, driveLabel, 0);
-      placeKnob(toneKnob, toneLabel, 1);
-      placeKnob(clickKnob, clickLabel, 2);
-      placeKnob(leakKnob, leakLabel, 3);
-      placeKnob(volKnob, volLabel, 4);
-    }
-
-    // 3. Layout Leslie 122 Card (balanced vertical distribution, zero dead void)
-    {
-      auto c = leslieCardRect.reduced(10, 6);
-      c.removeFromTop(18);
-      auto rotors = c.removeFromLeft(juce::jlimit(72, 102, c.getWidth() * 27 / 100));
-      leslieDisplay.setBounds(rotors.reduced(2));
-      c.removeFromLeft(8);
-
-      const int ctrlH = juce::jmin(c.getHeight(), 144);
-      auto ctrl = c.withSizeKeepingCentre(c.getWidth(), ctrlH);
-      const int rowGap = juce::jmax(4, (ctrl.getHeight() - (30 + 26 + 24 + 24)) / 3);
-
-      auto row1Sw = ctrl.removeFromTop(30);
-      const int rockerW = (row1Sw.getWidth() * 64) / 100;
-      leslieSpeedRocker.setBounds(row1Sw.removeFromLeft(rockerW).reduced(1, 1));
-      row1Sw.removeFromLeft(4);
-      leslieBrakeBtn.setBounds(row1Sw.reduced(1, 1));
-
-      ctrl.removeFromTop(rowGap);
-      auto row2Sw = ctrl.removeFromTop(26);
-      const int modW = 58;
-      const int openW = 66;
-      const int bypW = 46;
-      leslieModelBox.setBounds(row2Sw.removeFromLeft(modW).reduced(1, 1));
-      row2Sw.removeFromLeft(3);
-      leslieOpenToggle.setBounds(row2Sw.removeFromLeft(openW).reduced(1, 1));
-      row2Sw.removeFromLeft(4);
-      leslieBypassToggle.setBounds(row2Sw.removeFromLeft(bypW).reduced(1, 1));
-      cc64LeslieToggle.setBounds(row2Sw.reduced(1, 1));
-
-      ctrl.removeFromTop(rowGap);
-      auto row1 = ctrl.removeFromTop(24);
-      {
-        auto h = row1.removeFromLeft(row1.getWidth() / 2);
-        roomMixLabel.setBounds(h.removeFromLeft(48));
-        roomMixSlider.setBounds(h.reduced(2, 1));
-        micSpreadLabel.setBounds(row1.removeFromLeft(50));
-        micSpreadSlider.setBounds(row1.reduced(2, 1));
-      }
-
-      ctrl.removeFromTop(rowGap);
-      auto row2 = ctrl.removeFromTop(24);
-      {
-        auto h = row2.removeFromLeft(row2.getWidth() / 2);
-        leslieChorusLabel.setBounds(h.removeFromLeft(52));
-        leslieChorusSlider.setBounds(h.reduced(2, 1));
-        leslieWarmthLabel.setBounds(row2.removeFromLeft(54));
-        leslieWarmthSlider.setBounds(row2.reduced(2, 1));
-      }
-    }
+    // 6. Bottom Walnut Console: Animated Half-Moon Switch + 49-Key Waterfall Manual
+    halfMoonSwitch.setBounds(sock(24.0f, 682.0f, 134.0f, 814.0f));
+    waterfallManual.setBounds(sock(145.0f, 670.0f, 1208.0f, 824.0f));
 
     if (resizer != nullptr)
       resizer->setBounds(getWidth() - 16, getHeight() - 16, 16, 16);
@@ -2254,6 +2554,8 @@ private:
   FanfareB3::Ui::HammondDrawbarStrip drawbarStrip;
   FanfareB3::Ui::B3ScannerDial scannerDial;
   FanfareB3::Ui::LeslieRotorDisplay leslieDisplay;
+  FanfareB3::Ui::LeslieHalfMoonSwitch halfMoonSwitch;
+  FanfareB3::Ui::HammondWaterfallManual waterfallManual;
   juce::Image cachedBgImage;
   juce::Rectangle<int> cachedPreampRect;
 
@@ -2280,7 +2582,8 @@ private:
   std::array<juce::ToggleButton, B3OrganProcessor::kNumExtSlots> extBypBtn;
 
   juce::Rectangle<int> percScanCardRect, preampCardRect, leslieCardRect,
-      studioCardRect, extCardRect, meterRect;
+      studioCardRect, extCardRect, meterRect, consoleRect;
+  float vuSmoothL = 0.0f, vuSmoothR = 0.0f, vuSmoothMain = 0.0f;
   juce::ComponentBoundsConstrainer resizeLimits;
   std::unique_ptr<juce::ResizableCornerComponent> resizer;
   Fanfare::SynthMidiLearnHelper learnHelper;
@@ -2544,6 +2847,26 @@ private:
     if (!drawbarStrip.isUserDragging())
       drawbarStrip.repaint();
     leslieDisplay.repaint();
+    halfMoonSwitch.tick();
+    waterfallManual.tick();
+
+    // Smooth analog VU needle ballistics (fast attack, warm mechanical decay)
+    const float pkL = juce::jlimit(0.0f, 1.0f, std::sqrt(proc.getOutputPeakL()));
+    const float pkR = juce::jlimit(0.0f, 1.0f, std::sqrt(proc.getOutputPeakR()));
+    const float pkM = juce::jmax(pkL, pkR);
+    auto stepVu = [](float &cur, float tgt) {
+      cur = (tgt > cur) ? (cur + (tgt - cur) * 0.45f) : (cur * 0.84f);
+      if (cur < 0.002f) cur = 0.0f;
+    };
+    const float prevL = vuSmoothL, prevR = vuSmoothR, prevM = vuSmoothMain;
+    stepVu(vuSmoothL, pkL);
+    stepVu(vuSmoothR, pkR);
+    stepVu(vuSmoothMain, pkM);
+    if (std::abs(vuSmoothL - prevL) > 0.002f ||
+        std::abs(vuSmoothR - prevR) > 0.002f ||
+        std::abs(vuSmoothMain - prevM) > 0.002f) {
+      repaint(consoleRect.withHeight(consoleRect.getHeight() * 38 / 100));
+    }
     if (!meterRect.isEmpty())
       repaint(meterRect);
   }

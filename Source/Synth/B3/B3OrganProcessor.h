@@ -125,6 +125,16 @@ public:
     rawKeySoundingNote.fill(-1);
     pedalDown = false;
     wheels.panic();
+    uiNotesLo.store(0, std::memory_order_relaxed);
+    uiNotesHi.store(0, std::memory_order_relaxed);
+  }
+
+  bool isNoteActiveForUi(int midiNote) const noexcept {
+    if (midiNote < 0 || midiNote > 127)
+      return false;
+    if (midiNote < 64)
+      return (uiNotesLo.load(std::memory_order_relaxed) & (uint64_t(1) << midiNote)) != 0;
+    return (uiNotesHi.load(std::memory_order_relaxed) & (uint64_t(1) << (midiNote - 64))) != 0;
   }
 
   void allNotesOff() { requestPanic(); }
@@ -801,10 +811,10 @@ private:
     return false;
   }
   static inline constexpr const char *kFactoryPresetNames[] = {
+      "vibe coda",
       "Crowded Home",
       "Basic Ballad",
       "Tastefully Heavy",
-      "vibe coda",
       "Jimmy Jazz 888000000",
       "Full Gospel 888888888",
       "Green Onions",
@@ -847,6 +857,8 @@ private:
   std::atomic<bool> paramsDirty{false};
   std::atomic<bool> panicPending{false};
   std::atomic<bool> allNotesOffPending{false};
+  std::atomic<uint64_t> uiNotesLo{0};
+  std::atomic<uint64_t> uiNotesHi{0};
   std::atomic<int> uiLeslieModePending{-1};
   std::atomic<int> uiModWheelPending{-1};
   std::atomic<int> uiPitchBendPending{-1};
@@ -906,6 +918,18 @@ private:
     masterFx.setDelayMix(delayMix.load());
   }
 
+  void syncUiNotes() noexcept {
+    uint64_t lo = 0, hi = 0;
+    for (int i = 0; i < 64; ++i)
+      if (physHeld.test((size_t)i))
+        lo |= (uint64_t(1) << i);
+    for (int i = 64; i < 128; ++i)
+      if (physHeld.test((size_t)i))
+        hi |= (uint64_t(1) << (i - 64));
+    uiNotesLo.store(lo, std::memory_order_relaxed);
+    uiNotesHi.store(hi, std::memory_order_relaxed);
+  }
+
   void handleMidiMessage(const juce::MidiMessage &msg) {
     const int octShift = octaveUp.load(std::memory_order_relaxed) ? 12 : 0;
     if (msg.isNoteOn() && msg.getVelocity() > 0) {
@@ -929,6 +953,7 @@ private:
           sustHeld.reset((size_t)note);
           wheels.noteOn(note, msg.getFloatVelocity());
         }
+        syncUiNotes();
       }
     } else if (msg.isNoteOff() || (msg.isNoteOn() && msg.getVelocity() == 0)) {
       const int rawNote = msg.getNoteNumber();
@@ -950,6 +975,7 @@ private:
             wheels.noteOff(note);
           }
         }
+        syncUiNotes();
       }
     } else if (msg.isController()) {
       const int cc = msg.getControllerNumber();
@@ -1082,10 +1108,10 @@ inline void B3OrganProcessor::loadPresetByName(const juce::String &name) {
   };
 
   static const B3PresetSpec kPresets[] = {
+      {"vibe coda",              {6.929f,7.055f,5.858f,3.213f,1.890f,4.283f,4.535f,4.094f,0.189f}, true,  true,  true,  false, 4, 0.989f, 0.7568f, 0.90f, 0.02046f, 0, true,  0.85f, 1, 2, 0.22f, 0.840f, 0.800f, 0.400f,  1.5f, 0.0f, -0.5f, 0.28f, 0.45f, 0.1804f},
       {"Crowded Home",           {8.0f,8.0f,5.6f,3.6f,2.4f,0.0f,0.0f,0.4f,0.0f}, false, true,  true,  false, 4, 0.774f, 0.956f, 0.351f, 0.02046f, 0, true,  0.518f, 1, 1, 0.22f, 0.898f, 0.830f, 0.616f, -1.2f, 0.0f, 2.2f, 0.52f, 0.26f, 0.22f},
       {"Basic Ballad",           {6.0f,7.0f,5.0f,0.25f,0.0f,0.0f,0.0f,0.4f,0.0f}, false, false, true,  true,  4, 0.645f, 0.965f, 0.495f, 0.02046f, 0, true,  0.459f, 1, 0, 0.22f, 0.554f, 0.680f, 0.328f, -0.7f, 0.0f, 4.5f, 0.52f, 0.47f, 0.081f},
       {"Tastefully Heavy",       {8.0f,8.0f,4.0f,6.0f,5.0f,3.0f,0.0f,1.0f,0.0f}, true,  true,  false, true,  4, 0.740f, 0.918f, 0.495f, 0.02046f, 0, true,  0.459f, 2, 1, 0.22f, 0.554f, 0.744f, 0.616f, -0.7f, 0.0f, 4.5f, 0.52f, 0.47f, 0.278f},
-      {"vibe coda",              {8,8,8,0,4,6,6,6,6}, true,  true,  true,  false, 4, 0.7224f, 0.88f, 0.90f, 0.02046f, 0, true, 0.85f},
       {"Jimmy Jazz 888000000",   {8,8,8,0,0,0,0,0,0}, true,  true,  true,  true,  6, 0.22f, 0.64f, 0.58f, 0.020f, 0, false, 0.68f},
       {"Full Gospel 888888888",  {8,8,8,8,8,8,8,8,8}, false, true,  false, true,  6, 0.44f, 0.72f, 0.50f, 0.024f, 2, true,  0.78f},
       {"Green Onions",           {8,8,8,8,0,0,0,0,0}, true,  false, true,  false, 4, 0.34f, 0.66f, 0.55f, 0.020f, 0, false, 0.58f},
