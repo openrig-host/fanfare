@@ -146,6 +146,7 @@ Everything is stored locally under `%APPDATA%/Fanfare/` (Windows) or `~/Library/
 | `strips/` | Reusable channel strip bricks (`.orstrip`) |
 | `history/` & `backups/` | Timestamped version history snapshots & rotating `.bak` copies |
 | `settings/` | Preferences, audio setup, Stage Setups, and global `controller_profile.json` |
+| `OpenRig_log.txt` & `audio_underrun_log.txt` | Local session, crash, and audio underrun logs (plus rotated `OpenRig_log.bak.txt`) |
 
 ---
 
@@ -226,10 +227,10 @@ Fanfare handles the quirks of major plugin vendors automatically: Native Instrum
 
 ### Hardware
 
-Used on stage with:
+Used extensively on stage with:
 
-- **MIDI controllers:** Yamaha CK88, Roland RD-88, Nektar LX61+, Arturia KeyLab 88 Essential. Any class-compliant USB MIDI keyboard works.
-- **Audio interfaces (ASIO / CoreAudio):** Yamaha Steinberg USB ASIO (CK88), Behringer UMC1820, Behringer UMC204HD, AKAI EIE Pro. Any interface with an ASIO or CoreAudio driver works.
+- **MIDI controllers:** Yamaha CK88, Roland RD-88, Nektar LX61+, Arturia KeyLab 88 and 88 Essential, Casio PX-360M, M-Audio Keystation II 88. *(Any class-compliant USB MIDI keyboard works.)*
+- **Audio interfaces (multi-channel operation confirmed):** Behringer UMC1820, Tascam US-1800, Akai EIE Pro, Behringer UMC204HD. *(Any compliant ASIO or CoreAudio device works.)*
 
 ---
 
