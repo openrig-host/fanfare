@@ -84,7 +84,7 @@ jobs:
 
   build-macos-arch:
     name: "macOS (${{ matrix.arch }})"
-    runs-on: macos-15
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26' || 'macos-15' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
