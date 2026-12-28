@@ -52,7 +52,7 @@ public:
   std::function<void(bool removeStrip)> onClearStrip;
   std::function<void(const juce::File&)> onLoadStripFile;
   std::function<void(const juce::File&)> onLoadPresetFile;
-  std::function<juce::String(int)> getSlotName;
+  std::function<juce::String(int)> getStripTargetLabel;
   std::function<void()> onRename;
   void updateInputSelector();
   void updateOutputSelector();

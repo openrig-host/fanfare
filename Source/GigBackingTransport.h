@@ -4,6 +4,7 @@
 #include "I18n.h"
 #include "FanfareEngine.h"
 #include "GigNotepadMidiLearn.h"
+#include "MixerStripLabels.h"
 #include "Mp3PlayerComponent.h"
 
 namespace Fanfare {
@@ -137,7 +138,8 @@ private:
         for (int index = 1; index < engine.getActiveSlotLimit(); ++index) {
             if (!canBindToStrip(index))
                 continue;
-            menu.addItem(index, "Strip " + juce::String(index) + " / " + engine.getSlot(index)->getName());
+            const auto& slot = *engine.getSlot(index);
+            menu.addItem(index, mixerStripTargetLabel(index, slot.getName(), slot.isNameAuto()));
             last = index;
             ++count;
         }

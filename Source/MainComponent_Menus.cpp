@@ -483,15 +483,10 @@ void MainComponent::showMissingPluginsWarning(
       int slotIdx = fe.key.fromFirstOccurrenceOf("S:", false, false)
                         .upToFirstOccurrenceOf(":", false, false)
                         .getIntValue();
-      juce::String slotName;
-      if (slotIdx >= 0 && slotIdx < (int)engine.getSlots().size()) {
-        if (auto *s = engine.getSlot(slotIdx))
-          slotName = s->getName();
-      }
-      if (slotName.isNotEmpty() && !slotName.startsWithIgnoreCase("Slot "))
-        info.location = slotName + " (Strip " + juce::String(slotIdx + 1) + ")";
-      else
-        info.location = "Strip " + juce::String(slotIdx + 1);
+      const auto* slot = slotIdx >= 0 && slotIdx < engine.getNumSlots()
+          ? engine.getSlot(slotIdx) : nullptr;
+      info.location = slot == nullptr ? Fanfare::mixerStripPositionLabel(slotIdx)
+          : Fanfare::mixerStripTargetLabel(slotIdx, slot->getName(), slot->isNameAuto());
     } else if (fe.key.startsWith("A:")) {
       int auxIdx = fe.key.fromFirstOccurrenceOf("A:", false, false)
                        .upToFirstOccurrenceOf(":", false, false)
@@ -1654,8 +1649,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
       strip.reverbEnabled.store(false, std::memory_order_relaxed);
       strip.chorusEnabled.store(false, std::memory_order_relaxed);
       slot->refreshAutoNameIfSoleInstrument();
-      return "Loaded " + patch.displayName + " into Slot " +
-             juce::String(targetSlot + 1) + " / CHAIN " +
+      return "Loaded " + patch.displayName + " into " +
+             Fanfare::mixerStripPositionLabel(targetSlot) + " / CHAIN " +
              juce::String(targetChain + 1);
     }
 
@@ -1696,8 +1691,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
     slot->getSampler().enabled.store(true);
     Fanfare::applyCategoryFxRecipe(*slot, inst.category);
 
-    return "Loaded " + patch.displayName + " into Slot " +
-           juce::String(targetSlot + 1) + " / Pad " +
+    return "Loaded " + patch.displayName + " into " +
+           Fanfare::mixerStripPositionLabel(targetSlot) + " / Pad " +
            juce::String(targetPad + 1);
   };
 }
@@ -1842,8 +1837,8 @@ void MainComponent::showSoundLibraryOverlay() {
       strip.reverbEnabled.store(false, std::memory_order_relaxed);
       strip.chorusEnabled.store(false, std::memory_order_relaxed);
       slot->refreshAutoNameIfSoleInstrument();
-      return "Loaded " + up.name + " into Slot " +
-             juce::String(targetSlot + 1) + " / CHAIN " +
+      return "Loaded " + up.name + " into " +
+             Fanfare::mixerStripPositionLabel(targetSlot) + " / CHAIN " +
              juce::String(targetChain + 1);
     };
 
@@ -3053,7 +3048,12 @@ void MainComponent::showStageSetupsDialog() {
     using Fanfare::StageControl;
     Fanfare::StageMidiControlsEditor::Callbacks editor;
     editor.stripLimit = [safe] { return safe == nullptr ? 1 : safe->engine.getActiveSlotLimit(); };
-    editor.stripName = [safe](int strip) { return safe == nullptr ? juce::String{} : safe->engine.getSlot(strip)->getName(); };
+    editor.stripLabel = [safe](int strip) {
+      if (safe == nullptr || strip < 0 || strip >= safe->engine.getNumSlots())
+        return Fanfare::mixerStripPositionLabel(strip);
+      const auto& slot = *safe->engine.getSlot(strip);
+      return Fanfare::mixerStripTargetLabel(strip, slot.getName(), slot.isNameAuto());
+    };
     editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
     editor.legacy = [safe](StageControl action, int strip) {
       if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())

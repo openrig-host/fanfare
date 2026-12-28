@@ -13,6 +13,7 @@
 #include <limits>
 
 #include "I18n.h"
+#include "MixerStripLabels.h"
 
 #include "CCMappingComponent.h"
 #include "FanfareLogoData.h"
@@ -102,10 +103,10 @@ void MainComponent::setupSlotComponents() {
     auto *slot = engine.getSlot(i);
     auto *comp = new RackSlotComponent(*slot, i, boutiqueLookAndFeel);
 
-    comp->getSlotName = [this](int idx) {
+    comp->getStripTargetLabel = [this](int idx) {
       if (auto *s = engine.getSlot(idx))
-        return s->getName();
-      return juce::String();
+        return Fanfare::mixerStripTargetLabel(idx, s->getName(), s->isNameAuto());
+      return Fanfare::mixerStripPositionLabel(idx);
     };
 
     comp->onRename = [this]() {
@@ -1159,7 +1160,7 @@ void MainComponent::setupSlotComponents() {
             }
             if (!hasAnything) continue;
             auto tb = std::make_unique<juce::ToggleButton>(
-                "Strip " + juce::String(sIdx + 1) + ": " + s->getName());
+                Fanfare::mixerStripTargetLabel(sIdx, s->getName(), s->isNameAuto()));
             tb->setToggleState(sIdx == defaultIdx, juce::dontSendNotification);
             addAndMakeVisible(*tb);
             rows.push_back({sIdx, std::move(tb)});

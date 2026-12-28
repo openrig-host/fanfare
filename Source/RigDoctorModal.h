@@ -13,6 +13,7 @@
 #include "FanfareEngine.h"
 #include "HelpLauncher.h"
 #include "Logger.h"
+#include "MixerStripLabels.h"
 #include "PluginBuildGate.h"
 #include "RigLibrary.h"
 #include "RigSerializer.h"
@@ -315,14 +316,17 @@ public:
             numChannels = chans->size();
             for (int i = 0; i < chans->size(); ++i) {
                 const auto& ch = chans->getReference(i);
-                juce::String sName = ch.getProperty("name", "Slot " + juce::String(i + 1)).toString();
+                const auto stripLabel = mixerStripPositionLabel(i);
+                const auto rawName = ch.getProperty("name", juce::String()).toString();
+                const auto autoName = static_cast<bool>(ch.getProperty("nameIsAuto", true));
+                const auto sName = mixerStripDisplayName(i, rawName, autoName);
                 if (auto* chain = ch.getProperty("chain", juce::var()).getArray()) {
                     for (int c = 0; c < chain->size(); ++c) {
                         const auto& pv = chain->getReference(c);
                         if (!pv.isObject())
                             continue;
-                        juce::String loc = "Strip " + juce::String(i + 1) + " c" + juce::String(c + 1);
-                        if (sName.isNotEmpty() && sName != ("Slot " + juce::String(i + 1)))
+                        juce::String loc = stripLabel + " c" + juce::String(c + 1);
+                        if (sName != stripLabel)
                             loc << " (" << sName << ")";
                         addPluginRow(ContainerKind::ChannelSlot, i, c,
                                      "S:" + juce::String(i) + ":" + juce::String(c),
@@ -339,20 +343,20 @@ public:
                             if (slo.isObject()) {
                                 juce::String wavPath = slo.getProperty("wavPath", "").toString();
                                 if (wavPath.isNotEmpty() && !juce::File(wavPath).existsAsFile())
-                                    missingMediaSummary.add("Strip " + juce::String(i + 1) + " Sampler Slot " + juce::String(sIdx + 1) + " WAV missing: " + wavPath);
+                                    missingMediaSummary.add(stripLabel + " Sampler Slot " + juce::String(sIdx + 1) + " WAV missing: " + wavPath);
                             }
                         }
                     } else {
                         juce::String wavPath = samplerObj.getProperty("filePath", "").toString();
                         if (wavPath.isNotEmpty() && !juce::File(wavPath).existsAsFile())
-                            missingMediaSummary.add("Strip " + juce::String(i + 1) + " Sampler WAV missing: " + wavPath);
+                            missingMediaSummary.add(stripLabel + " Sampler WAV missing: " + wavPath);
                     }
                 }
                 auto stripObj = ch.getProperty("strip", juce::var());
                 if (stripObj.isObject()) {
                     juce::String irPath = stripObj.getProperty("irPath", "").toString();
                     if (irPath.isNotEmpty() && !juce::File(irPath).existsAsFile())
-                        missingMediaSummary.add("Strip " + juce::String(i + 1) + " Cabinet IR missing: " + irPath);
+                        missingMediaSummary.add(stripLabel + " Cabinet IR missing: " + irPath);
                 }
             }
         }
@@ -411,7 +415,7 @@ public:
                     for (int i = 0; i < states->size(); ++i) {
                         juce::String irPath = states->getReference(i).getProperty("irPath", "").toString();
                         if (irPath.isNotEmpty() && !juce::File(irPath).existsAsFile())
-                            missingMediaSummary.add("Scene '" + scName + "' Strip " + juce::String(i + 1) + " IR missing: " + irPath);
+                            missingMediaSummary.add("Scene '" + scName + "' " + mixerStripPositionLabel(i) + " IR missing: " + irPath);
                     }
                 }
             }
@@ -804,7 +808,7 @@ private:
         if (auto* chans = rig.getProperty("channels", juce::var()).getArray()) {
             for (int i = 0; i < chans->size(); ++i) {
                 const auto& ch = chans->getReference(i);
-                addFromChain("S:" + juce::String(i) + ":", "Strip " + juce::String(i + 1),
+                addFromChain("S:" + juce::String(i) + ":", mixerStripPositionLabel(i),
                              ch.getProperty("chain", juce::var()));
             }
         }

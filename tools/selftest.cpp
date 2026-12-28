@@ -19,6 +19,7 @@
 #include "HelpLauncher.h"
 #include "LiveMidiMonitorState.h"
 #include "MasterOutputLimiter.h"
+#include "MixerStripLabels.h"
 #include "NoteRangeComponent.h"
 #include "PianoKeyGeometry.h"
 #include "SamplerDragPayloads.h"
@@ -1686,6 +1687,12 @@ void runEvaluationRegressionTests(CheckFn&& check) {
         check(allFinite, "Eval-D21: LushReverb recovers to finite output after NaN input");
     }
 
+    check(Fanfare::mixerStripTargetLabel(0, "Slot 1", true) == "Monitor In"
+          && Fanfare::mixerStripTargetLabel(1, "Slot 2", true) == "Strip 1"
+          && Fanfare::mixerStripTargetLabel(2, "Keys", false) == "Strip 2 / Keys"
+          && Fanfare::mixerStripTargetLabel(3, "Slot 4", false) == "Strip 3 / Slot 4",
+          "Mixer strips: legacy defaults use mixer positions and custom names survive");
+
     // M6.3: FanfareEngine::applyRig resets slots on short or absent channels array
     {
         FanfareEngine eng;
@@ -1710,13 +1717,18 @@ void runEvaluationRegressionTests(CheckFn&& check) {
                                    eng.getSlot(3)->isBypassed();
         check(trailingReset, "Eval-D5: applyRig resets trailing slots when channels array is short");
 
-        // Absent channels key
+        // Absent channels key resets Monitor In and the first numbered strip.
+        eng.getSlot(1)->setNameManual("Old lead");
+        eng.getSlot(1)->setBypass(false);
         auto* emptyRig = new juce::DynamicObject();
         eng.applyRig(juce::var(emptyRig));
-        const bool slot0Reset = eng.getSlot(0) != nullptr &&
-                                eng.getSlot(0)->getName() == "Slot 1" &&
-                                eng.getSlot(0)->isBypassed();
-        check(slot0Reset, "Eval-D5: applyRig resets all slots when channels key is absent");
+        const auto& monitor = *eng.getSlot(0);
+        const auto& firstStrip = *eng.getSlot(1);
+        const bool monitorReset = monitor.getName() == "Monitor In" && monitor.isBypassed();
+        const bool firstStripReset = firstStrip.isNameAuto() && firstStrip.isBypassed()
+            && Fanfare::mixerStripDisplayName(1, firstStrip.getName(), firstStrip.isNameAuto()) == "Strip 1";
+        check(monitorReset && firstStripReset,
+              "Eval-D5: applyRig resets Monitor In and the first numbered strip when channels are absent");
     }
 
     // M6.4: FmSynthProcessor::prepare(0.0, 512) clamps sample rate safely

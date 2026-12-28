@@ -2,6 +2,7 @@
 #include "I18n.h"
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
+#include "MixerStripLabels.h"
 #include "PianoKeyGeometry.h"
 #include "SamplerDragPayloads.h"
 #include "ThemeManager.h"
@@ -209,11 +210,7 @@ void StageKeyboardDock::refreshToolbarState() {
   lastResolvedSlotIndex = idx;
 
   if (slot != nullptr) {
-    const juce::String rawName = slot->getName().trim();
-    const juce::String label =
-        "S" + juce::String(idx + 1) + ": " +
-        (rawName.isNotEmpty() ? rawName : "Strip " + juce::String(idx + 1));
-    stripPickerBtn.setButtonText(label);
+    stripPickerBtn.setButtonText(mixerStripTargetLabel(idx, slot->getName(), slot->isNameAuto()));
     stripPickerBtn.setEnabled(true);
   } else {
     stripPickerBtn.setButtonText(TR_ID("button:db8203a6", "NO STRIP"));
@@ -323,10 +320,7 @@ void StageKeyboardDock::showStripSelectorMenu() {
       continue;
     if (s->getInputChannelIndex() >= 0 && i == 0)
       continue; // skip Monitor In unless desired
-    juce::String name = s->getName().trim();
-    if (name.isEmpty())
-      name = "Strip " + juce::String(i + 1);
-    menu.addItem(i + 1, "S" + juce::String(i + 1) + " - " + name, true, i == cur);
+    menu.addItem(i + 1, mixerStripTargetLabel(i, s->getName(), s->isNameAuto()), true, i == cur);
   }
   juce::Component::SafePointer<StageKeyboardDock> safeThis(this);
   menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&stripPickerBtn),

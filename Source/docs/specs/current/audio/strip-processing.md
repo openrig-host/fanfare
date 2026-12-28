@@ -21,6 +21,7 @@ How several sounds and effects on one channel reach the strip’s common mixer p
 - **New Song** clears unpinned song strips and starts with the remaining useful channels, Monitor In, returns and Add Strip. Ordinary song recall also omits vacant channels. A song with missing plug-ins retains the recovery layout.
 - The empty check includes a sampler with configured pads, an MP3 playlist or loaded deck, instruments, effects, MIDI Out and enabled MIDI transforms. The MP3 badge indicates loaded media. The MIDI button highlights when arpeggiation, harmony, transposition, velocity shaping or event filtering alters the signal.
 - [Rack layout](../../../MainComponent.cpp) retains strip indices and later channels’ engine positions. [Clear and recall](../../../FanfareEngine.cpp) reset state in the audio quiet window. Song and preset formats and Stage Setup target positions are stable.
+- In the desktop mixer and its target pickers, engine position zero is **Monitor In** and position one is **Strip 1**. A hidden strip leaves a gap in the numbering. Older automatic names such as `Slot 2` at position one display as **Strip 1**. Custom names remain visible alongside the position. [Shared display labels](../../../MixerStripLabels.h)
 
 ## When changing this area
 
@@ -31,6 +32,8 @@ Place a per-layer control at the chain position and a common processor at the es
 Render two distinguishable instrument layers with overlapping and nonoverlapping ranges, an effect between them, and common strip processing. Observe layer and bus output while changing enable, order, series versus parallel, or the MIDI Out destination.
 
 Clear only the plug-in chain on a channel that also has media and MIDI transforms. Then clear a named channel before a later active channel. Check that it disappears with Stage Compact on and off and that the later channel keeps its index and engine capacity. Add a channel and check that it reuses the cleared position with default strip settings. Use a track and a MIDI transform on separate channels to verify their indicators and New Song reset.
+
+Check that the first numbered mixer strip is **Strip 1** in expanded and collapsed views and in **Stage Setup → MIDI Mappings**. Hide it and confirm the next strip still identifies as **Strip 2**. Recall a song with a legacy automatic `Slot 2` name at position one and one with a custom name there. Both should offer the same Stage Setup target.
 
 ## Related contracts
 

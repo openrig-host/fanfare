@@ -1,8 +1,8 @@
 #pragma once
 
 #include "ButtonRoles.h"
-#include "I18n.h"
 #include "MidiLearnBus.h"
+#include "MixerStripLabels.h"
 #include "StageSetupManager.h"
 
 namespace Fanfare {
@@ -11,7 +11,7 @@ class StageMidiControlsEditor final : public juce::Component, private juce::Chan
 public:
     struct Callbacks {
         std::function<int()> stripLimit;
-        std::function<juce::String(int)> stripName;
+        std::function<juce::String(int)> stripLabel;
         std::function<int(StageControl, int)> legacy;
         std::function<void(StageControl, int)> clearLegacy;
         std::function<void()> showMonitor;
@@ -99,19 +99,6 @@ private:
 
     int strip() const { return stageAction(command()).needsStrip ? target.getSelectedId() - 1 : -1; }
 
-    juce::String stripLabel(int index) const {
-        if (index == 0)
-            return TR_ID("stage-midi:monitor-in", "Monitor In");
-        const auto name = callbacks.stripName(index).trim();
-        const auto number = juce::String(index);
-        const auto label = TR_ID("stage-midi:strip-number", "Strip {number}").replace("{number}", number);
-        if (name.isEmpty() || name.equalsIgnoreCase("Slot " + number)
-            || name.equalsIgnoreCase("Slot " + juce::String(index + 1))
-            || name.equalsIgnoreCase("Channel " + number))
-            return label;
-        return label + " / " + name;
-    }
-
     void rebuildTargets() {
         const auto previous = target.getSelectedId();
         target.clear(juce::dontSendNotification);
@@ -127,9 +114,9 @@ private:
         }
         const auto limit = callbacks.stripLimit();
         for (int i = 1; i < limit; ++i)
-            target.addItem(stripLabel(i), i + 1);
+            target.addItem(callbacks.stripLabel(i), i + 1);
         if (limit > 0 && command() != StageControl::backingPlayPause)
-            target.addItem(stripLabel(0), 1);
+            target.addItem(callbacks.stripLabel(0), 1);
         const bool hasTargets = target.getNumItems() > 0;
         target.setEnabled(hasTargets);
         target.setTextWhenNothingSelected(hasTargets
@@ -199,12 +186,12 @@ private:
         text += "\n\nActive setup mappings\n";
         for (const auto& binding : setup.controls)
             text += juce::String(stageAction(binding.action).label)
-                + (binding.strip >= 0 ? " / Strip " + juce::String(binding.strip) : juce::String{})
+                + (binding.strip >= 0 ? " / " + mixerStripPositionLabel(binding.strip) : juce::String{})
                 + "  " + describes(binding) + "\n";
         text += "\nSong mappings\n";
         for (const auto& binding : overrides)
             text += juce::String(stageAction(binding.action).label)
-                + (binding.strip >= 0 ? " / Strip " + juce::String(binding.strip) : juce::String{})
+                + (binding.strip >= 0 ? " / " + mixerStripPositionLabel(binding.strip) : juce::String{})
                 + "  " + describes(binding) + "\n";
         readout.setText(text, false);
         const bool targetExists = !stageAction(command()).needsStrip || target.getSelectedId() > 0;

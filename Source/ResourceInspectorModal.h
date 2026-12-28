@@ -6,6 +6,7 @@
 #include "ButtonRoles.h"
 #include "FanfareEngine.h"
 #include "HelpLauncher.h"
+#include "MixerStripLabels.h"
 #include "ThemeManager.h"
 
 class ResourceInspectorModal : public juce::Component,
@@ -84,7 +85,7 @@ public:
         for (int i = 0; i < engine.getNumSlots(); ++i) {
             if (auto* slot = engine.getSlot(i)) {
                 RowData r;
-                r.componentName = TR("Slot") + " " + juce::String(i + 1) + " (" + slot->getName() + ")";
+                r.componentName = Fanfare::mixerStripTargetLabel(i, slot->getName(), slot->isNameAuto());
                 juce::String pName = slot->getPluginName(0);
                 if (pName.isEmpty()) pName = TR("(Empty / Passthrough)");
                 r.pluginName = pName;
