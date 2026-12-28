@@ -167,8 +167,12 @@ public:
     static constexpr const char* kAliasPrefix = "@";
 
     static StageSetupManager& getInstance() {
-        static StageSetupManager instance;
+        static StageSetupManager instance(settingsFile());
         return instance;
+    }
+
+    explicit StageSetupManager(juce::File store) : settingsPath(std::move(store)) {
+        load();
     }
 
     static juce::File settingsFile() {
@@ -860,13 +864,11 @@ public:
     }
 
     void save() const {
-        const auto f = settingsFile();
-        f.getParentDirectory().createDirectory();
-        f.replaceWithText(juce::JSON::toString(toJsonVar(), true));
+        writeSettings(toJsonVar());
     }
 
     void load() {
-        const auto f = settingsFile();
+        const auto& f = settingsPath;
         if (f.existsAsFile()) {
             const auto parsed = juce::JSON::parse(f.loadFileAsString());
             if (fromJsonVar(parsed))
@@ -888,9 +890,96 @@ public:
         return true;
     }
 
+    bool exportSetupToFile(const juce::String& setupId, const juce::File& target) const {
+        juce::var profile;
+        {
+            const juce::SpinLock::ScopedLockType sl(lock);
+            const auto setup = std::find_if(setups.begin(), setups.end(),
+                [&](const auto& item) { return item.id == setupId; });
+            if (setup == setups.end())
+                return false;
+            profile = profileToVar(*setup);
+        }
+        auto root = std::make_unique<juce::DynamicObject>();
+        root->setProperty("format", "fanfare-stage-setup");
+        root->setProperty("version", 1);
+        root->setProperty("setup", profile);
+        return target.replaceWithText(juce::JSON::toString(juce::var(root.release()), true));
+    }
+
+    // Import one portable profile as a new setup. The destination's active ID
+    // and existing setup records are carried through to the saved library.
+    juce::String importSetupFromFile(const juce::File& source) {
+        const auto document = juce::JSON::parse(source.loadFileAsString());
+        const auto profile = document.getProperty("setup", {});
+        if (document.getProperty("format", {}).toString() != "fanfare-stage-setup"
+            || document.getProperty("version", {}) != juce::var(1)
+            || !profile.isObject() || !profile.getProperty("bindings", {}).isArray())
+            return {};
+
+        auto imported = varToProfile(profile);
+        const auto baseName = imported.name.trim();
+        if (baseName.isEmpty())
+            return {};
+        imported.id = juce::Uuid().toString();
+        imported.name = baseName;
+
+        const auto library = toJsonVar();
+        auto savedSetups = library.getProperty("setups", {});
+        auto savedAliases = library.getProperty("globalAliases", {});
+        auto& setupsArray = *savedSetups.getArray();
+        auto& aliasesArray = *savedAliases.getArray();
+        const auto nameExists = [&](const juce::String& name) {
+            return std::any_of(setupsArray.begin(), setupsArray.end(), [&](const auto& setup) {
+                return setup.getProperty("name", {}).toString().equalsIgnoreCase(name);
+            });
+        };
+        for (int suffix = 2; nameExists(imported.name); ++suffix)
+            imported.name = baseName + " (" + juce::String(suffix) + ")";
+        for (const auto& binding : imported.bindings) {
+            const auto& role = binding.aliasName;
+            if (std::none_of(aliasesArray.begin(), aliasesArray.end(), [&](const auto& value) {
+                return value.toString().equalsIgnoreCase(role);
+            })) {
+                aliasesArray.add(role);
+                for (const auto& existing : setupsArray) {
+                    auto existingBindings = existing.getProperty("bindings", {});
+                    auto& bindings = *existingBindings.getArray();
+                    if (std::none_of(bindings.begin(), bindings.end(), [&](const auto& value) {
+                        return value.getProperty("aliasName", {}).toString().equalsIgnoreCase(role);
+                    })) {
+                        auto* placeholder = new juce::DynamicObject();
+                        placeholder->setProperty("aliasName", role);
+                        placeholder->setProperty("missingRole", static_cast<int>(MissingMidiRole::unassigned));
+                        bindings.add(juce::var(placeholder));
+                    }
+                }
+            }
+        }
+        for (const auto& alias : aliasesArray) {
+            const auto role = alias.toString();
+            if (std::none_of(imported.bindings.begin(), imported.bindings.end(), [&](const auto& binding) {
+                return binding.aliasName.equalsIgnoreCase(role);
+            })) {
+                DeviceAliasBinding binding;
+                binding.aliasName = role;
+                binding.missing = MissingMidiRole::unassigned;
+                imported.bindings.push_back(std::move(binding));
+            }
+        }
+        setupsArray.add(profileToVar(imported));
+
+        if (!writeSettings(library))
+            return {};
+        fromJsonVar(library);
+        sendChangeMessage();
+        return imported.id;
+    }
+
 private:
-    StageSetupManager() {
-        load();
+    bool writeSettings(const juce::var& library) const {
+        return settingsPath.getParentDirectory().createDirectory().wasOk()
+            && settingsPath.replaceWithText(juce::JSON::toString(library, true));
     }
 
     static juce::StringArray defaultAliasNames() {
@@ -1241,6 +1330,7 @@ private:
         return p;
     }
 
+    const juce::File settingsPath;
     mutable juce::SpinLock lock;
     juce::StringArray globalAliases;
     struct CachedStageControl {

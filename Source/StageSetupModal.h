@@ -312,38 +312,12 @@ public:
 
         exportBtn.setButtonText(TR_ID("button:397f0b45", "EXPORT..."));
         Fanfare::setButtonRole(exportBtn, Fanfare::ButtonRole::Standard);
-        exportBtn.onClick = [this] {
-            commitEditsToManager(false);
-            fileChooser = std::make_unique<juce::FileChooser>(
-                "Export Stage Setups",
-                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
-                    .getChildFile("Fanfare-Stage-Setups.json"),
-                "*.json");
-            fileChooser->launchAsync(
-                juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
-                [this](const juce::FileChooser& fc) {
-                    const auto f = fc.getResult();
-                    if (f != juce::File())
-                        StageSetupManager::getInstance().exportToFile(f);
-                });
-        };
+        exportBtn.onClick = [this] { showSetupTransferMenu(false); };
         addAndMakeVisible(exportBtn);
 
         importBtn.setButtonText(TR_ID("button:0784a638", "IMPORT..."));
         Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
-        importBtn.onClick = [this] {
-            fileChooser = std::make_unique<juce::FileChooser>(
-                "Import Stage Setups",
-                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory),
-                "*.json");
-            fileChooser->launchAsync(
-                juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-                [this](const juce::FileChooser& fc) {
-                    const auto f = fc.getResult();
-                    if (f.existsAsFile() && StageSetupManager::getInstance().importFromFile(f))
-                        selectSetupById(StageSetupManager::getInstance().getActiveSetupId());
-                });
-        };
+        importBtn.onClick = [this] { showSetupTransferMenu(true); };
         addAndMakeVisible(importBtn);
 
         // Right detail panel
@@ -603,6 +577,90 @@ public:
     }
 
 private:
+    void showSetupTransferMenu(bool importing) {
+        juce::PopupMenu menu;
+        menu.addItem(1, importing ? TR_ID("stage-transfer:import-one", "Import one setup...")
+                                 : TR_ID("stage-transfer:export-one", "Export selected setup..."));
+        menu.addItem(2, importing ? TR_ID("stage-transfer:restore-all", "Restore all setups...")
+                                 : TR_ID("stage-transfer:export-all", "Export all setups..."));
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(importing ? &importBtn : &exportBtn),
+            [safe, importing](int choice) {
+                if (safe != nullptr && choice > 0)
+                    safe->chooseSetupTransferFile(importing, choice == 1);
+            });
+    }
+
+    void chooseSetupTransferFile(bool importing, bool single) {
+        auto& manager = StageSetupManager::getInstance();
+        manager.cancelLearn();
+        auto start = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory);
+        juce::String title;
+        if (importing) {
+            title = single ? TR_ID("stage-transfer:import-one-title", "Import One Stage Setup")
+                           : TR_ID("stage-transfer:restore-all-title", "Restore All Stage Setups");
+        } else {
+            commitEditsToManager(false);
+            title = single ? TR_ID("stage-transfer:export-one-title", "Export Selected Stage Setup")
+                           : TR_ID("stage-transfer:export-all-title", "Export All Stage Setups");
+            const auto name = juce::File::createLegalFileName(editingSetup.name);
+            start = start.getChildFile(single && name.isNotEmpty() ? name + ".json"
+                                                                  : "Fanfare-Stage-Setups.json");
+        }
+        const auto setupId = editingSetup.id;
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        fileChooser = std::make_unique<juce::FileChooser>(title, start, "*.json");
+        const auto mode = importing ? juce::FileBrowserComponent::openMode
+            : juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::warnAboutOverwriting;
+        fileChooser->launchAsync(mode | juce::FileBrowserComponent::canSelectFiles,
+            [safe, importing, single, setupId](const juce::FileChooser& chooser) {
+                const auto file = chooser.getResult();
+                if (safe == nullptr || file == juce::File{})
+                    return;
+                auto& manager = StageSetupManager::getInstance();
+                if (!importing) {
+                    const bool ok = single ? manager.exportSetupToFile(setupId, file)
+                                           : manager.exportToFile(file);
+                    if (!ok)
+                        safe->showTransferError(TR_ID("stage-transfer:export-error",
+                            "Fanfare could not write the export file."));
+                } else if (single) {
+                    safe->commitEditsToManager(false);
+                    const auto importedId = manager.importSetupFromFile(file);
+                    if (importedId.isNotEmpty())
+                        safe->selectSetupById(importedId);
+                    else
+                        safe->showTransferError(TR_ID("stage-transfer:import-error",
+                            "Fanfare could not import this setup. Check the export and settings folder."));
+                } else {
+                    juce::AlertWindow::showAsync(juce::MessageBoxOptions()
+                        .withIconType(juce::MessageBoxIconType::WarningIcon)
+                        .withTitle(TR_ID("stage-transfer:restore-all-title", "Restore All Stage Setups"))
+                        .withMessage(TR_ID("stage-transfer:restore-confirm",
+                            "Restoring this backup replaces every Stage Setup on this computer."))
+                        .withButton(TR_ID("stage-transfer:replace-setups", "Replace setups"))
+                        .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+                        .withAssociatedComponent(safe.getComponent()),
+                        [safe, file](int result) {
+                            if (safe == nullptr || result != 1)
+                                return;
+                            auto& manager = StageSetupManager::getInstance();
+                            if (manager.importFromFile(file))
+                                safe->selectSetupById(manager.getActiveSetupId());
+                            else
+                                safe->showTransferError(TR_ID("stage-transfer:restore-error",
+                                    "Fanfare could not restore this backup. Choose a full Stage Setups export."));
+                        });
+                }
+            });
+    }
+
+    void showTransferError(const juce::String& message) {
+        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
+            TR_ID("stage-transfer:title", "Stage Setup Transfer"), message,
+            TR_ID("stage-transfer:ok", "OK"), this);
+    }
+
     void changeListenerCallback(juce::ChangeBroadcaster*) override {
         // Refresh if Click-to-Learn completed on MIDI thread
         for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
