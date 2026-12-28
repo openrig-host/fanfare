@@ -758,7 +758,12 @@ private:
     float tau0 = wurli
         ? juce::jmax(0.28f, 2.88f * std::pow(1.0f - 0.85f * noteNorm, 1.45f))
         : juce::jmax(0.55f, 4.8f * std::pow(1.0f - 0.78f * noteNorm, 1.35f));
-    tau0 *= (0.45f + 0.90f * decayParam) * decayVar;
+    // DECAY knob curve: unmistakable range across 0..1 without shifting the natural 0.5 sweet spot:
+    //   0.0 -> 0.18x (tight, dry, percussive plunk)
+    //   0.5 -> 1.00x (natural vintage reed/tine decay)
+    //   1.0 -> 2.40x (long, singing sustain)
+    const float decayScale = 0.18f * std::pow(2.40f / 0.18f, decayParam);
+    tau0 *= decayScale * decayVar;
     const float tauPrompt = juce::jmax(0.065f, tau0 * (wurli ? 0.12f : 0.22f));
     const float tauRel = (wurli ? 0.011f : 0.016f) * (1.22f - 0.40f * noteNorm);
     v->releaseDec = std::exp(-1.0f / (tauRel * (float)sr));
@@ -863,12 +868,12 @@ private:
 
       const float hiSweet = juce::jlimit(0.14f, 1.0f, wurliReg);
       const float biteV = v2 * velNorm; // steep soft->hard bark contrast
-      // 2: Warm woody 2f body (present softly at -14 dB, punches hard on attack then settles)
+      // 2: Warm woody 2f body (scales naturally with DECAY knob)
       setPartial(2, 2.0005f, (0.14f + 0.58f * biteV * (0.45f + 0.55f * barkParam)) * hiSweet,
-                 juce::jmin(tau0 * 0.55f, 0.160f + 0.20f * (1.0f - velNorm)), false);
-      // 3: Classic 200A reed 3rd harmonic (quiet on soft notes, explosive attack growl on forte, fast cleanup!)
+                 juce::jmin(tau0 * 0.58f, (0.18f + 0.22f * (1.0f - velNorm)) * (0.45f + 1.35f * decayParam)), false);
+      // 3: Classic 200A reed 3rd harmonic (explosive attack growl, scales with DECAY knob)
       setPartial(3, 3.0010f, (0.025f + 0.52f * biteV * (0.45f + 0.55f * barkParam)) * hiSweet * (0.78f + 0.28f * toneParam),
-                 juce::jmin(tau0 * 0.28f, 0.135f), false);
+                 juce::jmin(tau0 * 0.34f, 0.14f * (0.45f + 1.35f * decayParam)), false);
       // 4: 5th harmonic bite (forte attack snarl, decays fast so chords stay clean)
       setPartial(4, 5.0020f, (0.006f + 0.30f * biteV * (0.40f + 0.60f * barkParam)) * hiSweet * (0.72f + 0.32f * toneParam),
                  0.080f, true);
