@@ -671,21 +671,19 @@ private:
 
     float fundAmp = 1.0f;
     if (wurli) {
-      // Calibrated to 200A A/B recording:
-      // - Soft (pp-mp): sits in the linear pickup region (3f stays -18..-35 dB, warm woody 1f+2f).
-      // - Hard (f-ff): fast-decaying barkEnv (~105 ms) slams the electrostatic comb on attack
-      //   for explosive midrange 200A snarl through C5, then pulls back cleanly into warm sustain!
+      // Bark adds warm, throaty midrange 200A growl (2f/3f/comb saturation),
+      // NOT sharp treble edge or blinding filter opening.
       const float biteVel = std::pow(velNorm, 1.75f);
-      const float highVelRamp = juce::jlimit(0.0f, 1.0f, (velNorm - 0.46f) / 0.54f);
-      v->wurliEdge = 0.65f * highVelRamp * highVelRamp * (0.45f + 0.55f * barkParam) * juce::jlimit(0.25f, 1.0f, wurliReg);
-      v->wurliAsym = juce::jlimit(0.03f, 0.46f,
-          0.08f + 0.36f * biteVel * (0.45f + 0.55f * barkParam) * wurliReg);
-      v->barkEnv = (0.18f + 1.85f * highVelRamp * highVelRamp) * (0.45f + 0.75f * barkParam) * wurliReg;
+      const float highVelRamp = juce::jlimit(0.0f, 1.0f, (velNorm - 0.50f) / 0.50f);
+      v->wurliEdge = 0.28f * highVelRamp * highVelRamp * (0.35f + 0.65f * barkParam) * juce::jlimit(0.20f, 1.0f, wurliReg);
+      v->wurliAsym = juce::jlimit(0.03f, 0.42f,
+          0.07f + 0.30f * biteVel * (0.45f + 0.55f * barkParam) * wurliReg);
+      v->barkEnv = (0.14f + 1.15f * highVelRamp * highVelRamp) * (0.40f + 0.60f * barkParam) * wurliReg;
       const float tauBark = 0.085f + 0.045f * (1.0f - noteNorm);
       v->barkEnvDec = std::exp(-1.0f / (tauBark * (float)sr));
 
-      // Gentle sustain drive keeps pp-mf sweet & cleans up forte sustain after ~250 ms
-      const float susDrive = (0.46f + 0.68f * barkParam) * wurliReg * (0.95f + 0.10f * voiceVar);
+      // Keep sustain drive musical and warm across the whole bark knob sweep
+      const float susDrive = (0.42f + 0.52f * barkParam) * wurliReg * (0.95f + 0.10f * voiceVar);
       const float pickupSwing = 0.16f + 0.76f * velNorm;
       fundAmp = pickupSwing * susDrive;
       const float slope0 = 1.0f; // normalized to linear sustain slope (barkEnv adds dynamic bite!)
@@ -719,10 +717,10 @@ private:
     // Rhodes stays open & glassy in the upper octaves even at soft velocities.
     const float wuHiVelBright = juce::jlimit(0.0f, 1.0f, (velNorm - 0.50f) / 0.50f);
     float fcSus = wurli
-        ? (1550.0f + toneParam * 3300.0f) * (0.82f + 0.48f * velNorm + 0.45f * wuHiVelBright * wuHiVelBright)
+        ? (1280.0f + toneParam * 2400.0f) * (0.86f + 0.28f * velNorm + 0.16f * wuHiVelBright * wuHiVelBright)
         : (2050.0f + toneParam * 4500.0f) * (0.84f + 0.30f * velNorm) * (0.90f + 0.42f * rhHiOct);
     float fcAtk = wurli
-        ? fcSus * (1.45f + (1.35f + 1.40f * wuHiVelBright) * velNorm * (0.4f + 0.6f * barkParam))
+        ? fcSus * (1.18f + (0.42f + 0.28f * wuHiVelBright) * velNorm * (0.45f + 0.55f * barkParam))
         : fcSus * (1.40f + 0.95f * velNorm * (0.35f + 0.65f * barkParam) + 0.55f * rhHiOct);
     const float maxFc = juce::jmin(13000.0f, 0.40f * (float)sr);
     fcSus = juce::jlimit(850.0f, maxFc, fcSus);
@@ -869,18 +867,18 @@ private:
       // 3: Classic 200A reed 3rd harmonic (quiet on soft notes, explosive attack growl on forte, fast cleanup!)
       setPartial(3, 3.0010f, (0.025f + 0.52f * biteV * (0.45f + 0.55f * barkParam)) * hiSweet * (0.78f + 0.28f * toneParam),
                  juce::jmin(tau0 * 0.28f, 0.135f), false);
-      // 4: 5th harmonic bite (forte attack snarl only — decays fast so chords stay clean!)
-      setPartial(4, 5.0020f, (0.006f + 0.34f * biteV * (0.40f + 0.60f * barkParam)) * hiSweet * (0.72f + 0.32f * toneParam),
-                 0.082f, true);
-      // 5: 7th harmonic reed breakup (hard hits only, crisp 45 ms burst)
-      setPartial(5, 7.0035f, (0.003f + 0.16f * biteV * barkParam) * hiSweet * hiSweet,
-                 0.045f, true);
+      // 4: 5th harmonic bite (warm growl, capped so high bark never turns shrill!)
+      setPartial(4, 5.0020f, (0.006f + 0.20f * biteV * (0.40f + 0.60f * barkParam)) * hiSweet * (0.72f + 0.32f * toneParam),
+                 0.075f, true);
+      // 5: 7th harmonic reed breakup (subtle only — keeps bark woody, not glassy)
+      setPartial(5, 7.0035f, (0.002f + 0.065f * biteV * barkParam) * hiSweet * hiSweet,
+                 0.038f, true);
       // 6: Short felt-on-steel-reed chiff (~6.28f, 14 ms — crisp percussive plink, especially in upper register)
-      setPartial(6, 6.28f, (0.032f + 0.095f * velNorm) * (0.65f + 0.35f * toneParam),
-                 0.015f, true);
-      // 7: Crisp upper wood/reed strike transient on hard hits (14 ms)
-      setPartial(7, 9.005f, (0.008f + 0.055f * v2 * barkParam) * hiSweet,
+      setPartial(6, 6.28f, (0.024f + 0.068f * velNorm) * (0.65f + 0.35f * toneParam),
                  0.014f, true);
+      // 7: Crisp upper wood/reed strike transient on hard hits (14 ms)
+      setPartial(7, 9.005f, (0.004f + 0.022f * v2 * barkParam) * hiSweet,
+                 0.012f, true);
 
       // Subtle warm felt hammer on steel reed knock (musical & rounded — zero static crackle!)
       v->tockAmp = (0.006f + 0.014f * v2) * (0.65f + 0.35f * barkParam);
@@ -1146,7 +1144,15 @@ private:
   };
 
   Biquad rhHpfL, rhHpfR, rhChestL, rhChestR, rhScoopL, rhScoopR, rhCoilL, rhCoilR, rhLpfL, rhLpfR;
-  Biquad wuHpfL, wuHpfR, wuChestL, wuChestR, wuHonkL, wuHonkR, wuLpfL, wuLpfR, wuLpf2L, wuLpf2R;
+  Biquad wuHpfL, wuHpfR, wuChestL, wuChestR, wuHonkL, wuHonkR, wuDipL, wuDipR, wuLpfL, wuLpfR, wuLpf2L, wuLpf2R;
+
+  // Short damped early-reflection buffer for Wurli 200A vintage dual 4"x8" cabinet-in-a-room feel
+  static constexpr int kWuCabMask = 1023;
+  std::array<float, 1024> wuCabBufL{}, wuCabBufR{};
+  int wuCabWrite = 0;
+  int wuCabTapL = 487, wuCabTapR = 739;
+  float wuCabLpL = 0.0f, wuCabLpR = 0.0f;
+  float wuCabLpCoef = 0.25f;
 
   void setupCabinetEq() {
     const float fs = (float)sr;
@@ -1158,13 +1164,23 @@ private:
     rhCoilL.setPeak (fs, 2200.0f, 0.85f, 2.4f); rhCoilR  = rhCoilL;
     rhLpfL.setLowpass(fs, 9200.0f, 0.72f);      rhLpfR   = rhLpfL;
 
-    // Wurlitzer 200A dual 4"x8" ceramic speaker: warm 285 Hz body, focused 1.35 kHz midrange,
-    // steep 4-pole ~3.55 kHz speaker roll-off (eliminates harsh high-end transistor fizz on chords!).
-    wuHpfL.setHighpass(fs, 105.0f, 0.72f);      wuHpfR   = wuHpfL;
-    wuChestL.setPeak(fs, 285.0f, 0.85f,  3.2f); wuChestR = wuChestL;
-    wuHonkL.setPeak (fs, 1350.0f, 0.95f, 1.8f); wuHonkR  = wuHonkL;
-    wuLpfL.setLowpass(fs, 3650.0f, 0.78f);      wuLpfR   = wuLpfL;
-    wuLpf2L.setLowpass(fs, 3450.0f, 0.68f);     wuLpf2R  = wuLpf2L;
+    // Wurlitzer 200A vintage dual 4"x8" paper-cone speakers in a small wooden/lid enclosure:
+    // - 135 Hz HPF (small 4x8 cones don't push hi-fi sub-bass)
+    // - 420 Hz warm woody cabinet resonance
+    // - 1.15 kHz throaty paper-cone midrange punch
+    // - 2.2 kHz cone-breakup notch (kills DI/synth sheen!)
+    // - steep 4-pole ~2.65 kHz cone roll-off so raising bark adds growl, never ice-pick brightness.
+    wuHpfL.setHighpass(fs, 135.0f, 0.82f);       wuHpfR   = wuHpfL;
+    wuChestL.setPeak(fs, 420.0f, 1.25f,  2.8f);  wuChestR = wuChestL;
+    wuHonkL.setPeak (fs, 1150.0f, 1.15f, 2.6f);  wuHonkR  = wuHonkL;
+    wuDipL.setPeak  (fs, 2200.0f, 1.55f, -2.8f); wuDipR   = wuDipL;
+    wuLpfL.setLowpass(fs, 2850.0f, 0.76f);       wuLpfR   = wuLpfL;
+    wuLpf2L.setLowpass(fs, 2550.0f, 0.68f);      wuLpf2R  = wuLpf2L;
+
+    const float scale = (float)(sr / 44100.0);
+    wuCabTapL = juce::jlimit(64, kWuCabMask - 1, (int)(487 * scale));  // ~11 ms
+    wuCabTapR = juce::jlimit(64, kWuCabMask - 1, (int)(739 * scale));  // ~17 ms
+    wuCabLpCoef = 1.0f - std::exp(-kTwoPi * 1900.0f / fs);
   }
 
   static constexpr int kSympMask = 4095;
@@ -1185,8 +1201,11 @@ private:
 
   void clearCabinetState() {
     for (auto *bq : {&rhHpfL, &rhHpfR, &rhChestL, &rhChestR, &rhScoopL, &rhScoopR, &rhCoilL, &rhCoilR, &rhLpfL, &rhLpfR,
-                     &wuHpfL, &wuHpfR, &wuChestL, &wuChestR, &wuHonkL, &wuHonkR, &wuLpfL, &wuLpfR, &wuLpf2L, &wuLpf2R})
+                     &wuHpfL, &wuHpfR, &wuChestL, &wuChestR, &wuHonkL, &wuHonkR, &wuDipL, &wuDipR, &wuLpfL, &wuLpfR, &wuLpf2L, &wuLpf2R})
       bq->clear();
+    wuCabBufL.fill(0.0f); wuCabBufR.fill(0.0f);
+    wuCabWrite = 0;
+    wuCabLpL = wuCabLpR = 0.0f;
     sympBuf0.fill(0.0f); sympBuf1.fill(0.0f); sympBuf2.fill(0.0f); sympBuf3.fill(0.0f);
     sympWrite = 0;
     for (float &lp : sympLp) lp = 0.0f;
@@ -1419,8 +1438,23 @@ inline void EpPianoProcessor::processBlock(juce::AudioBuffer<float> &buffer,
       cabL = rhLpfL.process(rhCoilL.process(rhScoopL.process(rhChestL.process(rhHpfL.process(yL)))));
       cabR = rhLpfR.process(rhCoilR.process(rhScoopR.process(rhChestR.process(rhHpfR.process(yR)))));
     } else {
-      cabL = wuLpf2L.process(wuLpfL.process(wuHonkL.process(wuChestL.process(wuHpfL.process(yL)))));
-      cabR = wuLpf2R.process(wuLpfR.process(wuHonkR.process(wuChestR.process(wuHpfR.process(yR)))));
+      cabL = wuLpf2L.process(wuLpfL.process(wuDipL.process(wuHonkL.process(wuChestL.process(wuHpfL.process(yL))))));
+      cabR = wuLpf2R.process(wuLpfR.process(wuDipR.process(wuHonkR.process(wuChestR.process(wuHpfR.process(yR))))));
+      // Gentle paper-cone / output-transformer compression so it glues like vintage speakers, not sterile DI
+      constexpr float coneDrive = 1.38f;
+      constexpr float coneNorm = 1.0f / 0.88097f; // 1 / tanh(1.38)
+      cabL = FanfareSynth::Dsp::fastTanhf(cabL * coneDrive) * coneNorm;
+      cabR = FanfareSynth::Dsp::fastTanhf(cabR * coneDrive) * coneNorm;
+      // Subtle baked-in cabinet early reflection (tiny air around dual 4"x8" speakers even at ROOM = 0)
+      const float erL = wuCabBufL[(size_t)((wuCabWrite - wuCabTapL) & kWuCabMask)];
+      const float erR = wuCabBufR[(size_t)((wuCabWrite - wuCabTapR) & kWuCabMask)];
+      wuCabLpL += wuCabLpCoef * (erL - wuCabLpL);
+      wuCabLpR += wuCabLpCoef * (erR - wuCabLpR);
+      wuCabBufL[(size_t)wuCabWrite] = cabL + 0.14f * wuCabLpR;
+      wuCabBufR[(size_t)wuCabWrite] = cabR + 0.14f * wuCabLpL;
+      wuCabWrite = (wuCabWrite + 1) & kWuCabMask;
+      cabL = cabL * 0.90f + 0.15f * wuCabLpL;
+      cabR = cabR * 0.90f + 0.15f * wuCabLpR;
     }
 
     volSmoothed += volCoef * (volTarget - volSmoothed);
