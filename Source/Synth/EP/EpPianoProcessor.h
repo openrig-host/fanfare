@@ -737,8 +737,8 @@ private:
         : (0.18f - 0.125f * rhHiOct);
     v->filterEnvDec = std::exp(-1.0f / (juce::jmax(0.035f, filtDecSec) * (float)sr));
 
-    // Smooth hammer-contact bloom (rounded 2.6-4.2 ms rise eliminates electronic attack snap!)
-    const float atkSec = (wurli ? 0.0030f : 0.0036f) * (1.15f - 0.50f * velNorm) * (1.08f - 0.25f * noteNorm);
+    // Smooth hammer-contact bloom (Wurli edged back a tiny hair to ~4.4 ms -> zero digital click!)
+    const float atkSec = (wurli ? 0.0044f : 0.0036f) * (1.15f - 0.45f * velNorm) * (1.08f - 0.22f * noteNorm);
     v->attackCoef = 1.0f - std::exp(-1.0f / (juce::jmax(0.0005f, atkSec) * (float)sr));
     if (!isRestrike) {
       v->attackEnv = 0.0f;
@@ -753,16 +753,15 @@ private:
     }
 
     // ---- Register-Dependent Sustain & Snappy Damper Release ----
-    // Natural piano/reed decay: split the difference between the old long sustain
-    // and the tighter v3 curve so chords bloom without ringing like a celesta.
+    // Natural piano/reed decay: rich long bass reeds (~3.4s C2 -> ~2.4s C3 -> ~1.5s C4)
+    // tapering cleanly to crisp short upper steel reeds (~0.42s G5, ~0.34s C6).
     float tau0 = wurli
-        ? juce::jmax(0.28f, 2.88f * std::pow(1.0f - 0.85f * noteNorm, 1.45f))
-        : juce::jmax(0.55f, 4.8f * std::pow(1.0f - 0.78f * noteNorm, 1.35f));
-    // DECAY knob curve: unmistakable range across 0..1 without shifting the natural 0.5 sweet spot:
-    //   0.0 -> 0.18x (tight, dry, percussive plunk)
-    //   0.5 -> 1.00x (natural vintage reed/tine decay)
-    //   1.0 -> 2.40x (long, singing sustain)
-    const float decayScale = 0.18f * std::pow(2.40f / 0.18f, decayParam);
+        ? juce::jmax(0.32f, 4.60f * std::pow(1.0f - 0.86f * noteNorm, 1.85f))
+        : juce::jmax(0.55f, 4.80f * std::pow(1.0f - 0.78f * noteNorm, 1.35f));
+    // DECAY knob curve: 0.0 -> 0.25x (tight), 0.5 -> 1.00x (natural), 1.0 -> 2.20x (long sustain)
+    const float decayScale = (decayParam <= 0.5f)
+        ? (0.25f + 1.50f * decayParam)
+        : (1.00f + 2.40f * (decayParam - 0.5f));
     tau0 *= decayScale * decayVar;
     const float tauPrompt = juce::jmax(0.065f, tau0 * (wurli ? 0.12f : 0.22f));
     const float tauRel = (wurli ? 0.011f : 0.016f) * (1.22f - 0.40f * noteNorm);
@@ -1043,7 +1042,7 @@ private:
       const float by = v.bodyA1 * v.bodyY1 + v.bodyA2 * v.bodyY2;
       v.bodyY2 = v.bodyY1;
       v.bodyY1 = by;
-      o += v.bodyGain * by;
+      o += v.bodyGain * (v.isWurli ? v.attackEnv : 1.0f) * by;
     }
 
     if (v.tockAmp > 1.0e-6f) {
