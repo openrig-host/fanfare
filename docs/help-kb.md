@@ -1,4 +1,4 @@
-# Fanfare Live Performance Host - Official Help Knowledge Base (v2.0.2)
+# Fanfare Live Performance Host - Official Help Knowledge Base (v2.1.0)
 
 Official site: https://openrig-host.github.io/fanfare/
 Full manual: https://openrig-host.github.io/fanfare/manual.html
@@ -57,7 +57,7 @@ When answering, include 1-2 clickable Markdown links to the exact matching manua
 - Engine & CPU Core Optimization: https://openrig-host.github.io/fanfare/manual.html#engine-tuning
 - Rig Doctor: https://openrig-host.github.io/fanfare/manual.html#rig-doctor
 
-## 23 Bundled Languages & Localized Manuals (v2.0.2 / Nightly)
+## 23 Bundled Languages & Localized Manuals (v2.1.0 / Nightly)
 Fanfare supports live, zero-restart language switching (`View -> Language` or `Tools -> Settings`) across English plus **23 bundled languages** (1,993 UI strings each):
 - `bn` বাংলা, `de` Deutsch, `el` Ελληνικά, `es` Español, `fr` Français, `hi` हिन्दी, `hu` Magyar, `id` Bahasa Indonesia, `it` Italiano, `ja` 日本語, `ko` 한국어, `ms` Bahasa Melayu, `nl` Nederlands, `pa` ਪੰਜਾਬੀ, `pl` Polski, `pt` Português, `ru` Русский, `th` ไทย, `tl` Filipino, `tr` Türkçe, `uk` Українська, `vi` Tiếng Việt, `zh` 简体中文.
 
@@ -350,7 +350,7 @@ Click the DYN button at the bottom of any strip (or right-click a strip header a
 
 										- Noise Gate: Silences noisy analog inputs or vintage amp-sim hiss when you aren't playing.
 
-										- 10-Band Graphic EQ with Live RTA POST Spectrum (INDEPENDENT & CURVE LINK Modes, updated in v2.0.2): Classic octave bands from 31.25 Hz to 16 kHz (±12 dB per band), real-time `RTA POST` FFT spectrum overlay behind the EQ nodes, input VOL trim, output GAIN trim, DYN-style rotary knobs and side-ticked vertical faders, and a one-click FLAT reset button (double-click any slider to snap back to 0.0 dB). Click the mode toggle beside FLAT to switch between INDEPENDENT (each band moves strictly on its own for surgical room-ring notches) and CURVE LINK (dragging any slider proportionally pulls adjacent bands into a smooth, musical analog-style contour; hold Alt while dragging to move a single band independently without leaving Curve Link).
+										- 10-Band Graphic EQ with Live RTA POST Spectrum (INDEPENDENT & CURVE LINK Modes, updated in v2.1.0): Classic octave bands from 31.25 Hz to 16 kHz (±12 dB per band), real-time `RTA POST` FFT spectrum overlay behind the EQ nodes, input VOL trim, output GAIN trim, DYN-style rotary knobs and side-ticked vertical faders, and a one-click FLAT reset button (double-click any slider to snap back to 0.0 dB). Click the mode toggle beside FLAT to switch between INDEPENDENT (each band moves strictly on its own for surgical room-ring notches) and CURVE LINK (dragging any slider proportionally pulls adjacent bands into a smooth, musical analog-style contour; hold Alt while dragging to move a single band independently without leaving Curve Link).
 
 										- Compressor + Gain Reduction Meter: Includes 5 stage-tuned presets: Manual, MP3 / Track Leveler, Vocal / Lead Focus, Punchy Drums, and Brickwall Limiter, with live downward Gain Reduction metering (up to 24 dB) and Makeup Gain.
 
@@ -518,11 +518,11 @@ Every strip includes a built-in 8-Pad Sample Player (click SMP on the strip). Yo
 
 										Sample the record, drop the WAV into the pads, use the Waveform Splice Editor handles at the bottom to isolate each individual drum hit right on the transient, click L to map them to adjacent keys on your keyboard, and you'll be like a god.
 
-### 12b. Hairspray (BLEEP-216): Built-In 16-Voice Analog & Wavetable Synthesizer (Redesigned in v2.0.2)
+### 12b. Hairspray (BLEEP-216): Built-In 16-Voice Analog & Wavetable Synthesizer (Redesigned in v2.1.0)
 
-Every channel strip in Fanfare includes a built-in, zero-dependency 16-voice analog + wavetable synthesizer: Hairspray (BLEEP-216). Redesigned in v2.0.2 to share Quadra's compact widescreen brushed-metal chassis, `[ PERFORM | EDIT ]` segmented header (with collapsible Preset Sidebar), Fanfare/DYN rotary knobs, and side-ticked vertical faders. Click the SYN button on any strip (or open the strip ... menu → Hairspray / BLEEP-216 synth...) to open the synth console. Because it runs natively inside the real-time audio engine with zero third-party DLLs, it loads instantaneously, never fails a license check on stage, and saves its complete patch state inside your Song (.json), Scene, and Strip (.orstrip) files:
+Every channel strip in Fanfare includes a built-in, zero-dependency 16-voice analog + wavetable synthesizer: Hairspray (BLEEP-216). Redesigned in v2.1.0 to share Quadra's compact widescreen brushed-metal chassis, `[ PERFORM | EDIT ]` segmented header (with collapsible Preset Sidebar), Fanfare/DYN rotary knobs, and side-ticked vertical faders. Click the SYN button on any strip (or open the strip ... menu → Hairspray / BLEEP-216 synth...) to open the synth console. Because it runs natively inside the real-time audio engine with zero third-party DLLs, it loads instantaneously, never fails a license check on stage, and saves its complete patch state inside your Song (.json), Scene, and Strip (.orstrip) files:
 
-										- Compact 4-Zone Edit Mode & Stage Perform Mode (v2.0.2): Edit Mode organizes everything into four clean zones: DCO (compact waveform icon buttons + inline 20-bank wavetable picker + per-oscillator `Vol` slider and stereo `Pan` dial `o1Pan`/`o2Pan`), amber-focus Filter & Envelope (dual always-drawn Amp + Filter ADSR curves with live playhead, 4 ticked vertical faders, and 3 hero VCF dials), Voice & LFO (split Poly/Mono/Legato/Unison/Glide/Drift card + pulsing LFO scope with animated blue Cutoff modulation ring), and Effects (tabbed Stage FX for Chorus/Delay/Reverb + draggable 3-Band `RTA POST` FFT EQ). Perform Mode puts large stage faders, FX mix sliders, bypass chips, and live MIDI CC/Learn badges front and center.
+										- Compact 4-Zone Edit Mode & Stage Perform Mode (v2.1.0): Edit Mode organizes everything into four clean zones: DCO (compact waveform icon buttons + inline 20-bank wavetable picker + per-oscillator `Vol` slider and stereo `Pan` dial `o1Pan`/`o2Pan`), amber-focus Filter & Envelope (dual always-drawn Amp + Filter ADSR curves with live playhead, 4 ticked vertical faders, and 3 hero VCF dials), Voice & LFO (split Poly/Mono/Legato/Unison/Glide/Drift card + pulsing LFO scope with animated blue Cutoff modulation ring), and Effects (tabbed Stage FX for Chorus/Delay/Reverb + draggable 3-Band `RTA POST` FFT EQ). Perform Mode puts large stage faders, FX mix sliders, bypass chips, and live MIDI CC/Learn badges front and center.
 
 										- Dual PolyBLEP DCOs + 20-Bank 64-Frame Wavetable Engine (v1.7): Both OSC 1 and OSC 2 offer classic band-limited analog shapes (SAW, PUL, TRI, S+P) alongside 20 mipmapped 64-frame wavetable banks (CHOIR, GLASS, VSAIR, SHIMR, CELST, TINE, DX EP, CLAV, BELL, STEEL, FMCLG, SYNC, FOLD, RESO, SUPER, SUBGR, ORGAN, REED, FLUTE, BRASS) with 7 Nyquist-safe mip levels. When a wavetable is selected, the PWM / SHAPE slider sweeps smoothly across all 64 morphing frames via MAN, LFO, RATE, or ENV (Filter/Amp envelope), paired with Osc 2 semitone offset (±24 st), fine detune (±50 ct), Sub-Oscillator (-1SQ, -2SQ, -2PL), and Noise.
 
@@ -600,7 +600,7 @@ Quadra is Fanfare's built-in 4-part multi-timbral SF2 / SFZ hardware-style works
 
 												Performance View: Displays a clean 4-bay hardware rack (Parts A–D), each with a live waveform scope, warm backlit analog VU meter, clickable preset bar, per-part VOL slider (pulling all the way down displays VOL OFF and mutes cleanly), click-to-type TUNE slider, and a master output LED meter + scope. Click INIT SOUND in the header to reset all 4 parts to a clean slate.
 
-												- Edit View (v2.0.2 Tightened Brushed-Metal Layout): Brushed-metal chassis with an always-visible 4-part A–D mixer strip (per-part Vol slider, stereo Pan dial, and live peak meters), dual Amp/Filter ADSR envelope display with vertical faders, Cutoff/Reso/Env Amt knobs, click-to-type SEMI/FINE/OCT tuning sliders, per-part INIT button, tabbed shared FX, and a draggable 3-Band `RTA POST` FFT EQ.
+												- Edit View (v2.1.0 Tightened Brushed-Metal Layout): Brushed-metal chassis with an always-visible 4-part A–D mixer strip (per-part Vol slider, stereo Pan dial, and live peak meters), dual Amp/Filter ADSR envelope display with vertical faders, Cutoff/Reso/Env Amt knobs, click-to-type SEMI/FINE/OCT tuning sliders, per-part INIT button, tabbed shared FX, and a draggable 3-Band `RTA POST` FFT EQ.
 
 										- Non-Modal Key Range Learn & Per-Part Velocity: Click L: or H: on any part and play a key on your MIDI controller or the bottom Stage Keyboard Dock to set split points immediately without modal popups. Each part also has its own Velocity Curve (LIN, SOFT, HARD, FIX) and Velocity Sensitivity (0–100%).
 

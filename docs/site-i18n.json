@@ -14,11 +14,11 @@
       "download": "Download"
     },
     "hero": {
-      "badge": "NEU · V2.0.2",
+      "badge": "NEU · V2.1.0",
       "pillText": "23 Sprachen, Hairspray- & Quadra-Edit-Redesign, Stage Genie & RTA POST EQ",
       "titleHtml": "Ein Live-Keyboard-Rig, gebaut wie ein <span class=\"hl\">Mischpult.</span>",
       "sub": "Kostenloser Open-Source VST3 / VST2 / CLAP / LV2 / AU Host für Windows und macOS. Getrennte FOH- und IEM-Busse, knackfreies Song-Umschalten und fünf bühnenreife Instrumente direkt ab Werk.",
-      "ctaDownload": "Kostenlos laden (v2.0.2)",
+      "ctaDownload": "Kostenlos laden (v2.1.0)",
       "ctaListen": "Interne Sounds anhören",
       "ctaManual": "Handbuch lesen",
       "note": "Unter 25 MB Standalone-App · Dauerhaft kostenlos, und jeden Cent wert · Kein Konto nötig"
@@ -145,7 +145,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Neu in v2.0.2 · Fanfare Sounds & Praxis",
+      "eyebrow1": "Neu in v2.1.0 · Fanfare Sounds & Praxis",
       "h2_1": "Eine kuratierte Zentrale für alle fünf internen Instrumente.",
       "eyebrow2": "Neu in v2.0 · Stage Setups",
       "h2_2": "Keyboards oder Interfaces tauschen, ohne einen Song anzufassen.",
@@ -262,11 +262,11 @@
       "eyebrow": "Download",
       "h2Html": "Board anschließen und <span style=\"color:var(--accent);\">heute Abend spielen.</span>",
       "lead": "Dauerhaft kostenlos unter GPL v3. Keine Konten, keine Abos, keine Dongles. Deine Songs, Presets und Plug-ins bleiben auf deinem Rechner.",
-      "btnGithub": "v2.0.2 laden (GitHub)",
+      "btnGithub": "v2.1.0 laden (GitHub)",
       "btnMsi": "Windows-Installer (.msi)",
       "btnStore": "Microsoft Store (Signiert)",
       "btnManual": "Bühnen-Überlebenshandbuch",
-      "meta": "KOSTENLOS · KEIN KONTO NÖTIG · VERSION 2.0.2",
+      "meta": "KOSTENLOS · KEIN KONTO NÖTIG · VERSION 2.1.0",
       "communityEyebrow": "Community & Feedback",
       "communityH3": "Gemeinsam mit Live-Musikern auf Bühnen überall entwickelt.",
       "communityP": "Etwas Komisches an deinem Rig entdeckt, eine Controller-Vorlage im Sinn oder eine Idee für die Bühne? Nutze Hilfe → Feedback senden direkt in Fanfare oder schreib in GitHub Discussions.",
@@ -283,7 +283,7 @@
       "noCloud": "Keine Cloud · Kein Konto · Keine Telemetrie"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · LIVE-KONSOLE · GETRENNTE FOH / IEM-BUSSE · 4 AUX-RETURNS",
+      "console": "FANFARE v2.1.0 · LIVE-KONSOLE · GETRENNTE FOH / IEM-BUSSE · 4 AUX-RETURNS",
       "sounds": "FANFARE SOUNDS · ZENTRALER 5-ENGINE-BROWSER",
       "stageSetups": "STAGE SETUPS · HARDWARE-ALIASE & AUDIO-ROUTING",
       "midiFx": "MIDI-EFFEKTE · SKALEN-HARMONIE & AKKORD-TRIGGER",
@@ -308,11 +308,11 @@
       "download": "Descargar"
     },
     "hero": {
-      "badge": "NUEVO · V2.0.2",
+      "badge": "NUEVO · V2.1.0",
       "pillText": "23 idiomas, rediseño de Hairspray y Quadra Edit, Stage Genie y EQ RTA POST",
       "titleHtml": "Un rig de teclado en vivo construido como una <span class=\"hl\">consola.</span>",
       "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito y de código abierto para Windows y macOS. Buses FOH e IEM independientes, cambio de canciones sin cortes y cinco instrumentos integrados listos para el escenario.",
-      "ctaDownload": "Descargar gratis (v2.0.2)",
+      "ctaDownload": "Descargar gratis (v2.1.0)",
       "ctaListen": "Escuchar sonidos integrados",
       "ctaManual": "Leer manual",
       "note": "App standalone de ~25 MB · Gratis para siempre, y vale cada centavo · Sin cuenta"
@@ -439,7 +439,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Nuevo en v2.0.2 · Fanfare Sounds y práctica",
+      "eyebrow1": "Nuevo en v2.1.0 · Fanfare Sounds y práctica",
       "h2_1": "Un escaparate seleccionado para los cinco instrumentos internos.",
       "eyebrow2": "Nuevo en v2.0 · Stage Setups",
       "h2_2": "Cambia de teclado o interfaz sin tocar una sola canción.",
@@ -556,11 +556,11 @@
       "eyebrow": "Descargar",
       "h2Html": "Conecta tu teclado y <span style=\"color:var(--accent);\">toca esta noche.</span>",
       "lead": "Gratis para siempre bajo GPL v3. Sin cuentas, sin suscripciones ni llaves USB. Tus canciones, presets y plugins se quedan en tu máquina.",
-      "btnGithub": "Descargar v2.0.2 (GitHub)",
+      "btnGithub": "Descargar v2.1.0 (GitHub)",
       "btnMsi": "Instalador Windows (.msi)",
       "btnStore": "Microsoft Store (Firmado)",
       "btnManual": "Manual de Supervivencia",
-      "meta": "DESCARGA GRATUITA · SIN CUENTA · VERSIÓN 2.0.2",
+      "meta": "DESCARGA GRATUITA · SIN CUENTA · VERSIÓN 2.1.0",
       "communityEyebrow": "Comunidad y sugerencias",
       "communityH3": "Construido junto a músicos de directo de todo el mundo.",
       "communityP": "¿Viste algo raro en tu rig, quieres una plantilla de controlador nueva o tienes una idea para el escenario? Usa Ayuda → Enviar sugerencia dentro de Fanfare o participa en GitHub Discussions.",
@@ -577,7 +577,7 @@
       "noCloud": "Sin nube · Sin cuenta · Sin telemetría"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · CONSOLA EN VIVO · BUSES DUAL FOH / IEM · 4 RETORNOS AUX",
+      "console": "FANFARE v2.1.0 · CONSOLA EN VIVO · BUSES DUAL FOH / IEM · 4 RETORNOS AUX",
       "sounds": "FANFARE SOUNDS · NAVEGADOR UNIFICADO DE 5 MOTORES",
       "stageSetups": "STAGE SETUPS · ALIAS DE HARDWARE Y RUTEO DE AUDIO",
       "midiFx": "EFECTOS MIDI · SCALE HARMONY Y CHORD TRIGGER",
@@ -602,11 +602,11 @@
       "download": "Télécharger"
     },
     "hero": {
-      "badge": "NOUVEAU · V2.0.2",
+      "badge": "NOUVEAU · V2.1.0",
       "pillText": "23 langues, refonte Hairspray & Quadra Edit, Stage Genie & EQ RTA POST",
       "titleHtml": "Un rig clavier de scène conçu comme une <span class=\"hl\">console.</span>",
       "sub": "Hôte VST3 / VST2 / CLAP / LV2 / AU gratuit et open source pour Windows et macOS. Bus FOH et IEM séparés, changement de toune sans coupure et cinq instruments intégrés prêts pour le show.",
-      "ctaDownload": "Télécharger (v2.0.2)",
+      "ctaDownload": "Télécharger (v2.1.0)",
       "ctaListen": "Écouter les sons intégrés",
       "ctaManual": "Lire le manuel",
       "note": "App autonome de moins de 25 Mo · Gratuit pour toujours, et ça vaut chaque centime · Pas besoin de compte"
@@ -733,7 +733,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Nouveau dans v2.0.2 · Fanfare Sounds & pratique",
+      "eyebrow1": "Nouveau dans v2.1.0 · Fanfare Sounds & pratique",
       "h2_1": "Une porte d'entrée unique pour les cinq moteurs intégrés.",
       "eyebrow2": "Nouveau dans v2.0 · Stage Setups",
       "h2_2": "Change de clavier ou d'interface sans modifier une seule toune.",
@@ -850,11 +850,11 @@
       "eyebrow": "Télécharger",
       "h2Html": "Plogue ton clavier pis <span style=\"color:var(--accent);\">joue ce soir.</span>",
       "lead": "Gratuit pour toujours sous GPL v3. Pas de compte, pas d'abonnement, pas de dongle. Tes tounes, tes presets et tes plug-ins restent sur ta machine.",
-      "btnGithub": "Télécharger v2.0.2 (GitHub)",
+      "btnGithub": "Télécharger v2.1.0 (GitHub)",
       "btnMsi": "Installateur Windows (.msi)",
       "btnStore": "Microsoft Store (Signé)",
       "btnManual": "Manuel de survie",
-      "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.0.2",
+      "meta": "TÉLÉCHARGEMENT GRATUIT · SANS COMPTE · VERSION 2.1.0",
       "communityEyebrow": "Communauté & retours",
       "communityH3": "Bâti avec des musiciens de scène partout dans le monde.",
       "communityP": "Un pépin sur ton rig, envie d'une nouvelle map de contrôleur ou une idée pour la scène ? Passe par Aide → Envoyer un retour dans Fanfare ou sur GitHub Discussions.",
@@ -871,7 +871,7 @@
       "noCloud": "Sans cloud · Sans compte · Sans télémétrie"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · CONSOLE LIVE · BUS DUAL FOH / IEM · 4 RETOURS AUX",
+      "console": "FANFARE v2.1.0 · CONSOLE LIVE · BUS DUAL FOH / IEM · 4 RETOURS AUX",
       "sounds": "FANFARE SOUNDS · NAVIGATEUR UNIFIÉ 5 MOTEURS",
       "stageSetups": "STAGE SETUPS · ALIAS MATÉRIELS & ROUTAGE AUDIO",
       "midiFx": "EFFETS MIDI · SCALE HARMONY & CHORD TRIGGER",
@@ -896,11 +896,11 @@
       "download": "Download"
     },
     "hero": {
-      "badge": "NUOVO · V2.0.2",
+      "badge": "NUOVO · V2.1.0",
       "pillText": "23 lingue, restyling Hairspray e Quadra Edit, Stage Genie e RTA POST EQ",
       "titleHtml": "Un rig per tastiere dal vivo costruito come un <span class=\"hl\">mixer.</span>",
       "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito e open source per Windows e macOS. Bus FOH e IEM separati, cambi brano senza interruzioni e cinque strumenti nativi pronti per il palco già dal primo avvio.",
-      "ctaDownload": "Scarica gratis (v2.0.2)",
+      "ctaDownload": "Scarica gratis (v2.1.0)",
       "ctaListen": "Ascolta i suoni interni",
       "ctaManual": "Leggi il manuale",
       "note": "Eseguibile autonomo sotto i 25 MB · Gratis per sempre, e vale ogni centesimo · Nessun account"
@@ -1027,7 +1027,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Nuovo in v2.0.2 · Fanfare Sounds e Practice",
+      "eyebrow1": "Nuovo in v2.1.0 · Fanfare Sounds e Practice",
       "h2_1": "Un'unica vetrina per tutti e cinque gli strumenti integrati.",
       "eyebrow2": "Nuovo in v2.0 · Stage Setups",
       "h2_2": "Cambia tastiera o interfaccia senza toccare un solo brano.",
@@ -1144,11 +1144,11 @@
       "eyebrow": "Download",
       "h2Html": "Collega la tastiera e <span style=\"color:var(--accent);\">suona stasera.</span>",
       "lead": "Gratis per sempre sotto GPL v3. Nessun account, nessun abbonamento, nessun dongle. I tuoi brani, preset e plugin restano sulla tua macchina.",
-      "btnGithub": "Scarica v2.0.2 (GitHub)",
+      "btnGithub": "Scarica v2.1.0 (GitHub)",
       "btnMsi": "Installer Windows (.msi)",
       "btnStore": "Microsoft Store (Firmato)",
       "btnManual": "Manuale da palco",
-      "meta": "DOWNLOAD GRATUITO · NESSUN ACCOUNT · VERSIONE 2.0.2",
+      "meta": "DOWNLOAD GRATUITO · NESSUN ACCOUNT · VERSIONE 2.1.0",
       "communityEyebrow": "Community e feedback",
       "communityH3": "Costruito con musicisti dal vivo.",
       "communityP": "Hai trovato un comportamento strano sul tuo rig, vuoi un nuovo template per controller, o hai un'idea per il palco? Usa Aiuto → Invia feedback direttamente in Fanfare, oppure scrivilo su GitHub Discussions.",
@@ -1165,7 +1165,7 @@
       "noCloud": "No cloud · No account · No telemetria"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · CONSOLE LIVE · BUS FOH / IEM DOPPI · 4 RITORNI AUX",
+      "console": "FANFARE v2.1.0 · CONSOLE LIVE · BUS FOH / IEM DOPPI · 4 RITORNI AUX",
       "sounds": "FANFARE SOUNDS · BROWSER UNIFICATO 5 MOTORI",
       "stageSetups": "STAGE SETUPS · ALIAS HARDWARE E ROUTING AUDIO",
       "midiFx": "EFFETTI MIDI · SCALE HARMONY E CHORD TRIGGER",
@@ -1190,11 +1190,11 @@
       "download": "Baixar"
     },
     "hero": {
-      "badge": "NOVO · V2.0.2",
+      "badge": "NOVO · V2.1.0",
       "pillText": "23 idiomas, novo Hairspray e Quadra Edit, Stage Genie e EQ RTA POST",
       "titleHtml": "Um rig de teclado ao vivo feito como uma <span class=\"hl\">mesa.</span>",
       "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratuito e de código aberto para Windows e macOS. Barramentos FOH e IEM independentes, troca de músicas sem cortes e cinco instrumentos integrados prontos para o palco.",
-      "ctaDownload": "Baixar grátis (v2.0.2)",
+      "ctaDownload": "Baixar grátis (v2.1.0)",
       "ctaListen": "Ouvir sons integrados",
       "ctaManual": "Ler manual",
       "note": "Executável standalone de ~25 MB · Grátis para sempre, e vale cada centavo · Sem conta"
@@ -1321,7 +1321,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Novo na v2.0.2 · Fanfare Sounds e Prática",
+      "eyebrow1": "Novo na v2.1.0 · Fanfare Sounds e Prática",
       "h2_1": "Uma única porta de entrada selecionada para os cinco instrumentos internos.",
       "eyebrow2": "Novo na v2.0 · Stage Setups",
       "h2_2": "Troque de teclado ou interface sem mexer em nenhuma música.",
@@ -1438,11 +1438,11 @@
       "eyebrow": "Download",
       "h2Html": "Conecte seu teclado e <span style=\"color:var(--accent);\">toque hoje à noite.</span>",
       "lead": "Grátis para sempre sob GPL v3. Sem contas, sem assinaturas, sem dongles. Suas músicas, presets e plugins ficam na sua máquina.",
-      "btnGithub": "Baixar v2.0.2 (GitHub)",
+      "btnGithub": "Baixar v2.1.0 (GitHub)",
       "btnMsi": "Instalador Windows (.msi)",
       "btnStore": "Microsoft Store (Assinado)",
       "btnManual": "Manual de Palco",
-      "meta": "DOWNLOAD GRATUITO · SEM CONTA · VERSÃO 2.0.2",
+      "meta": "DOWNLOAD GRATUITO · SEM CONTA · VERSÃO 2.1.0",
       "communityEyebrow": "Comunidade e feedback",
       "communityH3": "Feito com músicos de palco do mundo todo.",
       "communityP": "Achou algo estranho no seu rig, quer um template de controlador novo ou tem uma ideia para o palco? Use Ajuda → Enviar feedback dentro do Fanfare ou deixe no GitHub Discussions.",
@@ -1459,7 +1459,7 @@
       "noCloud": "Sem nuvem · Sem conta · Sem telemetria"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · CONSOLE AO VIVO · BARRAMENTOS DUAL FOH / IEM · 4 RETORNOS AUX",
+      "console": "FANFARE v2.1.0 · CONSOLE AO VIVO · BARRAMENTOS DUAL FOH / IEM · 4 RETORNOS AUX",
       "sounds": "FANFARE SOUNDS · NAVEGADOR UNIFICADO DE 5 MOTORES",
       "stageSetups": "STAGE SETUPS · APELIDOS DE HARDWARE E ROTEAMENTO",
       "midiFx": "EFEITOS MIDI · SCALE HARMONY E CHORD TRIGGER",
@@ -1484,11 +1484,11 @@
       "download": "Download"
     },
     "hero": {
-      "badge": "NIEUW · V2.0.2",
+      "badge": "NIEUW · V2.1.0",
       "pillText": "23 talen, Hairspray & Quadra Edit herontwerp, Stage Genie & RTA POST EQ",
       "titleHtml": "Een live keyboard-rig gebouwd als een <span class=\"hl\">mengpaneel.</span>",
       "sub": "Gratis, open-source VST3 / VST2 / CLAP / LV2 / AU host voor Windows en macOS. Aparte FOH- en IEM-bussen, naadloos wisselen van nummers en vijf ingebouwde podiuminstrumenten die je zo uit de doos op het podium kunt gebruiken.",
-      "ctaDownload": "Gratis downloaden (v2.0.2)",
+      "ctaDownload": "Gratis downloaden (v2.1.0)",
       "ctaListen": "Beluister ingebouwde sounds →",
       "ctaManual": "Lees handleiding",
       "note": "~25 MB standalone · Altijd gratis, en elke cent waard · Geen account nodig"
@@ -1615,7 +1615,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Nieuw in v2.0.2 · Fanfare Sounds & oefenen",
+      "eyebrow1": "Nieuw in v2.1.0 · Fanfare Sounds & oefenen",
       "h2_1": "Eén gecureerde ingang voor alle vijf ingebouwde instrumenten.",
       "eyebrow2": "Nieuw in v2.0 · Stage Setups",
       "h2_2": "Wissel keyboards of interfaces zonder één nummer aan te passen.",
@@ -1732,11 +1732,11 @@
       "eyebrow": "Download",
       "h2Html": "Sluit je board aan en <span style=\"color:var(--accent);\">speel vanavond.</span>",
       "lead": "Voor altijd gratis onder GPL v3. Geen accounts, geen abonnementen, geen dongels. Je songs, patches en plug-ins blijven op jouw machine.",
-      "btnGithub": "Download v2.0.2 (GitHub)",
+      "btnGithub": "Download v2.1.0 (GitHub)",
       "btnMsi": "Windows-installatieprogramma (.msi)",
       "btnStore": "Microsoft Store (Gesigneerd)",
       "btnManual": "Podiumoverlevingsgids",
-      "meta": "GRATIS DOWNLOAD · GEEN ACCOUNT · VERSIE 2.0.2",
+      "meta": "GRATIS DOWNLOAD · GEEN ACCOUNT · VERSIE 2.1.0",
       "communityEyebrow": "Community & feedback",
       "communityH3": "Gebouwd met live muzikanten, waar ook ter wereld.",
       "communityP": "Een eigenaardigheid op je rig gevonden, wil je een controller-template toegevoegd zien, of heb je een idee voor het podium? Gebruik Help → Feedback sturen rechtstreeks in Fanfare of drop het in GitHub Discussions.",
@@ -1753,7 +1753,7 @@
       "noCloud": "Geen cloud · Geen account · Geen telemetrie"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · LIVE-CONSOLE · DUBBELE FOH / IEM-BUSSEN · 4 AUX-RETURNS",
+      "console": "FANFARE v2.1.0 · LIVE-CONSOLE · DUBBELE FOH / IEM-BUSSEN · 4 AUX-RETURNS",
       "sounds": "FANFARE SOUNDS · CENTRALE 5-ENGINE-BROWSER",
       "stageSetups": "STAGE SETUPS · HARDWARE-ALIASSEN & AUDIO-ROUTING",
       "midiFx": "MIDI-EFFECTEN · TOONLADDERHARMONIE & AKKOORDTRIGGER",
@@ -1778,11 +1778,11 @@
       "download": "Pobierz"
     },
     "hero": {
-      "badge": "NOWOŚĆ · V2.0.2",
+      "badge": "NOWOŚĆ · V2.1.0",
       "pillText": "23 języki, nowy Hairspray i Quadra Edit, Stage Genie i EQ RTA POST",
       "titleHtml": "Rig klawiszowy zbudowany jak <span class=\"hl\">mikser.</span>",
       "sub": "Darmowy host open-source VST3 / VST2 / CLAP / LV2 / AU dla Windows i macOS. Niezależne szyny FOH i IEM, płynna zmiana utworów i pięć wbudowanych instrumentów scenicznych.",
-      "ctaDownload": "Pobierz za darmo (v2.0.2)",
+      "ctaDownload": "Pobierz za darmo (v2.1.0)",
       "ctaListen": "Posłuchaj wbudowanych brzmień",
       "ctaManual": "Czytaj instrukcję",
       "note": "Samodzielna aplikacja ~25 MB · Zawsze za darmo, i warto każdą złotówkę · Bez konta"
@@ -1909,7 +1909,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Nowość w v2.0.2 · Fanfare Sounds i ćwiczenia",
+      "eyebrow1": "Nowość w v2.1.0 · Fanfare Sounds i ćwiczenia",
       "h2_1": "Jeden starannie dobrany przedsionek do wszystkich pięciu wbudowanych instrumentów.",
       "eyebrow2": "Nowość w v2.0 · Stage Setups",
       "h2_2": "Zmieniaj klawiatury i interfejsy bez edycji utworów.",
@@ -2026,11 +2026,11 @@
       "eyebrow": "Pobierz",
       "h2Html": "Podepnij klawiaturę i <span style=\"color:var(--accent);\">graj dziś wieczorem.</span>",
       "lead": "Zawsze za darmo na licencji GPL v3. Bez kont, subskrypcji i kluczy sprzętowych. Twoje utwory, presety i wtyczki zostają na twoim komputerze.",
-      "btnGithub": "Pobierz v2.0.2 (GitHub)",
+      "btnGithub": "Pobierz v2.1.0 (GitHub)",
       "btnMsi": "Instalator Windows (.msi)",
       "btnStore": "Microsoft Store (Podpisany)",
       "btnManual": "Instrukcja sceniczna",
-      "meta": "DARMOWE POBIERANIE · BEZ KONTA · WERSJA 2.0.2",
+      "meta": "DARMOWE POBIERANIE · BEZ KONTA · WERSJA 2.1.0",
       "communityEyebrow": "Społeczność i opinie",
       "communityH3": "Tworzone z koncertującymi muzykami z całego świata.",
       "communityP": "Coś dziwnego na twoim rigu? Chcesz nowy szablon kontrolera? Masz pomysł dla sceny? Użyj Pomoc → Wyślij opinię prosto we Fanfare albo napisz na GitHub Discussions.",
@@ -2047,7 +2047,7 @@
       "noCloud": "Bez chmury · Bez konta · Bez telemetrii"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · KONSOLA LIVE · PODWÓJNE SZYNY FOH / IEM · 4 ZWROTY AUX",
+      "console": "FANFARE v2.1.0 · KONSOLA LIVE · PODWÓJNE SZYNY FOH / IEM · 4 ZWROTY AUX",
       "sounds": "FANFARE SOUNDS · ZJEDNOCZONA PRZEGLĄDARKA 5 SILNIKÓW",
       "stageSetups": "STAGE SETUPS · ALIASY SPRZĘTU I ROUTING AUDIO",
       "midiFx": "EFEKTY MIDI · SCALE HARMONY I CHORD TRIGGER",
@@ -2072,11 +2072,11 @@
       "download": "Letöltés"
     },
     "hero": {
-      "badge": "ÚJ · V2.0.2",
+      "badge": "ÚJ · V2.1.0",
       "pillText": "23 nyelv, megújult Hairspray és Quadra Edit, Stage Genie és RTA POST EQ",
       "titleHtml": "Élő billentyűs rig, mint egy valódi <span class=\"hl\">keverő.</span>",
       "sub": "Ingyenes, nyílt forráskódú VST3 / VST2 / CLAP / LV2 / AU hoszt Windowsra és macOS-re. Külön FOH és IEM buszok, szaggatásmentes dalváltás és öt beépített színpadi hangszer, amelyek egyből koncertre valók.",
-      "ctaDownload": "Ingyenes letöltés (v2.0.2)",
+      "ctaDownload": "Ingyenes letöltés (v2.1.0)",
       "ctaListen": "Beépített hangok",
       "ctaManual": "Kézikönyv",
       "note": "~25 MB-os önálló alkalmazás · Örökre ingyenes, és minden fillért megér · Fiók nélkül"
@@ -2203,7 +2203,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Új a v2.0.2-ben · Fanfare Sounds és gyakorlás",
+      "eyebrow1": "Új a v2.1.0-ben · Fanfare Sounds és gyakorlás",
       "h2_1": "Egy közös böngésző mind az öt beépített hangszerhez.",
       "eyebrow2": "Új a v2.0-ban · Stage Setups",
       "h2_2": "Cserélj billentyűzetet vagy hangkártyát egyetlen dal módosítása nélkül.",
@@ -2320,11 +2320,11 @@
       "eyebrow": "Letöltés",
       "h2Html": "Dugj be egy billentyűzetet és <span style=\"color:var(--accent);\">játssz ma este.</span>",
       "lead": "Örökre ingyenes GPL v3 alatt. Nincs fiók, nincs előfizetés, nincs dongle. A dalaid, presetjeid és pluginjeid a saját gépeden maradnak.",
-      "btnGithub": "v2.0.2 letöltése (GitHub)",
+      "btnGithub": "v2.1.0 letöltése (GitHub)",
       "btnMsi": "Windows telepítő (.msi)",
       "btnStore": "Microsoft Store (Aláírt)",
       "btnManual": "Színpadi kézikönyv",
-      "meta": "INGYENES LETÖLTÉS · FIÓK NÉLKÜL · 2.0.2-ES VERZIÓ",
+      "meta": "INGYENES LETÖLTÉS · FIÓK NÉLKÜL · 2.1.0-ES VERZIÓ",
       "communityEyebrow": "Közösség és visszajelzés",
       "communityH3": "Élő zenészekkel együtt fejlesztve.",
       "communityP": "Hibát találtál a rigged, szeretnél egy kontroller-sablont, vagy színpadi ötleted van? Használd a Fanfareben közvetlenül a Súgó → Visszajelzés küldése menüt, vagy írd meg a GitHub Discussions-en.",
@@ -2341,7 +2341,7 @@
       "noCloud": "Nincs felhő · Nincs fiók · Nincs telemetria"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ÉLŐ KONZOL · DUPLA FOH / IEM BUSZOK · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · ÉLŐ KONZOL · DUPLA FOH / IEM BUSZOK · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · EGYSÉGES 5-MOTOROS BÖNGÉSZŐ",
       "stageSetups": "STAGE SETUPS · HARDVER-ALIASOK ÉS AUDIO-ROUTING",
       "midiFx": "MIDI EFFEKTEK · SCALE HARMONY ÉS CHORD TRIGGER",
@@ -2366,11 +2366,11 @@
       "download": "İndir"
     },
     "hero": {
-      "badge": "YENİ · V2.0.2",
+      "badge": "YENİ · V2.1.0",
       "pillText": "23 dil, yenilenen Hairspray ve Quadra Edit, Stage Genie ve RTA POST EQ",
       "titleHtml": "Gerçek bir <span class=\"hl\">mikser</span> gibi tasarlanmış canlı klavye sistemi.",
       "sub": "Windows ve macOS için ücretsiz, açık kaynaklı VST3 / VST2 / CLAP / LV2 / AU canlı performans hostu. Ayrı FOH ve IEM veriyolları, kesintisiz şarkı geçişi ve kutudan çıktığı gibi gig’e hazır beş yerleşik sahne enstrümanı.",
-      "ctaDownload": "Ücretsiz indir (v2.0.2)",
+      "ctaDownload": "Ücretsiz indir (v2.1.0)",
       "ctaListen": "Dahili sesleri dinle",
       "ctaManual": "Kılavuzu oku",
       "note": "~25 MB bağımsız uygulama · Sonsuza dek ücretsiz, üstelik her kuruşunu hak ediyor · Hesap gerekmez"
@@ -2497,7 +2497,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 Yeniliği · Fanfare Sounds ve Pratik",
+      "eyebrow1": "v2.1.0 Yeniliği · Fanfare Sounds ve Pratik",
       "h2_1": "Beş yerleşik enstrüman için tek küratörlü giriş.",
       "eyebrow2": "v2.0 Yeniliği · Stage Setups",
       "h2_2": "Tek bir şarkıya dokunmadan klavye veya ses kartı değiştirin.",
@@ -2614,11 +2614,11 @@
       "eyebrow": "İndir",
       "h2Html": "Klavyenizi bağlayın ve <span style=\"color:var(--accent);\">bu gece çalın.</span>",
       "lead": "GPL v3 altında sonsuza dek ücretsiz. Hesap yok, abonelik yok, dongle yok. Şarkılarınız, önayarlarınız ve eklentileriniz kendi makinenizde kalır.",
-      "btnGithub": "v2.0.2 İndir (GitHub)",
+      "btnGithub": "v2.1.0 İndir (GitHub)",
       "btnMsi": "Windows Yükleyici (.msi)",
       "btnStore": "Microsoft Store (İmzalı)",
       "btnManual": "Sahne Kılavuzu",
-      "meta": "ÜCRETSİZ İNDİR · HESAP GEREKMEZ · SÜRÜM 2.0.2",
+      "meta": "ÜCRETSİZ İNDİR · HESAP GEREKMEZ · SÜRÜM 2.1.0",
       "communityEyebrow": "Topluluk ve Geri Bildirim",
       "communityH3": "Canlı müzisyenlerle birlikte geliştirildi.",
       "communityP": "Rig’inizde bir pürüz mü buldunuz, bir kontrolcü şablonu mu ekletmek istiyorsunuz, yoksa sahne için bir fikriniz mi var? Fanfare içindeki Yardım → Geri bildirim gönder’i kullanın ya da GitHub Discussions’a yazın.",
@@ -2635,7 +2635,7 @@
       "noCloud": "Bulut yok · Hesap yok · Telemetri yok"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · CANLI KONSOL · ÇİFT FOH / IEM VERİYOLU · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · CANLI KONSOL · ÇİFT FOH / IEM VERİYOLU · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · 5 MOTORLU ORTAK TARAYICI",
       "stageSetups": "STAGE SETUPS · DONANIM ROLLERİ VE SES YÖNLENDİRME",
       "midiFx": "MIDI EFEKTLERİ · SCALE HARMONY VE CHORD TRIGGER",
@@ -2660,11 +2660,11 @@
       "download": "Λήψη"
     },
     "hero": {
-      "badge": "ΝΕΟ · V2.0.2",
+      "badge": "ΝΕΟ · V2.1.0",
       "pillText": "23 γλώσσες, νέο Hairspray & Quadra Edit, Stage Genie & EQ RTA POST",
       "titleHtml": "Ένα live rig πληκτροφόρων φτιαγμένο σαν <span class=\"hl\">κονσόλα μίξης.</span>",
       "sub": "Δωρεάν open-source host VST3 / VST2 / CLAP / LV2 / AU για Windows και macOS. Ξεχωριστοί δίαυλοι FOH και IEM, απρόσκοπτη αλλαγή τραγουδιών και πέντε ενσωματωμένα όργανα σκηνής.",
-      "ctaDownload": "Δωρεάν λήψη (v2.0.2)",
+      "ctaDownload": "Δωρεάν λήψη (v2.1.0)",
       "ctaListen": "Ακούστε τους ήχους",
       "ctaManual": "Εγχειρίδιο",
       "note": "Standalone εφαρμογή ~25 MB · Δωρεάν για πάντα, και αξίζει κάθε λεπτό · Χωρίς λογαριασμό"
@@ -2791,7 +2791,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Νέο στο v2.0.2 · Fanfare Sounds & εξάσκηση",
+      "eyebrow1": "Νέο στο v2.1.0 · Fanfare Sounds & εξάσκηση",
       "h2_1": "Μία ενιαία είσοδος για και τα πέντε όργανα.",
       "eyebrow2": "Νέο στο v2.0 · Stage Setups",
       "h2_2": "Αλλάξτε πλήκτρα ή κάρτα ήχου χωρίς να αγγίξετε κανένα τραγούδι.",
@@ -2908,11 +2908,11 @@
       "eyebrow": "Λήψη",
       "h2Html": "Συνδέστε τα πλήκτρα σας και <span style=\"color:var(--accent);\">παίξτε απόψε.</span>",
       "lead": "Δωρεάν για πάντα υπό GPL v3. Χωρίς λογαριασμούς, συνδρομές ή dongles. Τα τραγούδια, τα presets και τα plugins σας μένουν στον υπολογιστή σας.",
-      "btnGithub": "Λήψη v2.0.2 (GitHub)",
+      "btnGithub": "Λήψη v2.1.0 (GitHub)",
       "btnMsi": "Εγκαταστάτης Windows (.msi)",
       "btnStore": "Microsoft Store (Υπογεγραμμένο)",
       "btnManual": "Εγχειρίδιο Σκηνής",
-      "meta": "ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.0.2",
+      "meta": "ΔΩΡΕΑΝ ΛΗΨΗ · ΧΩΡΙΣ ΛΟΓΑΡΙΑΣΜΟ · ΕΚΔΟΣΗ 2.1.0",
       "communityEyebrow": "Κοινότητα & σχόλια",
       "communityH3": "Φτιαγμένο μαζί με μουσικούς σκηνής από όλο τον κόσμο.",
       "communityP": "Παρατηρήσατε κάτι περίεργο στο rig σας, θέλετε ένα νέο template controller ή έχετε ιδέα για τη σκηνή; Χρησιμοποιήστε Βοήθεια → Αποστολή σχολίων μέσα από το Fanfare ή γράψτε στο GitHub Discussions.",
@@ -2929,7 +2929,7 @@
       "noCloud": "Χωρίς cloud · Χωρίς λογαριασμό · Χωρίς τηλεμετρία"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ΚΟΝΣΟΛΑ LIVE · ΔΙΠΛΟΙ ΔΙΑΥΛΟΙ FOH / IEM · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · ΚΟΝΣΟΛΑ LIVE · ΔΙΠΛΟΙ ΔΙΑΥΛΟΙ FOH / IEM · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · ΕΝΟΠΟΙΗΜΕΝΟΣ ΠΕΡΙΗΓΗΤΗΣ 5 ΜΗΧΑΝΩΝ",
       "stageSetups": "STAGE SETUPS · ΡΟΛΟΙ ΥΛΙΚΟΥ & ΔΡΟΜΟΛΟΓΗΣΗ ΗΧΟΥ",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
@@ -2954,11 +2954,11 @@
       "download": "Скачать"
     },
     "hero": {
-      "badge": "НОВОЕ · V2.0.2",
+      "badge": "НОВОЕ · V2.1.0",
       "pillText": "23 языка, редизайн Hairspray и Quadra Edit, Stage Genie и RTA POST EQ",
       "titleHtml": "Концертный клавишный сетап в виде <span class=\"hl\">микшера.</span>",
       "sub": "Бесплатный open-source хост VST3 / VST2 / CLAP / LV2 / AU для Windows и macOS. Независимые шины FOH и IEM, переключение песен без обрывов и пять встроенных инструментов для сцены.",
-      "ctaDownload": "Скачать бесплатно (v2.0.2)",
+      "ctaDownload": "Скачать бесплатно (v2.1.0)",
       "ctaListen": "Послушать встроенные звуки",
       "ctaManual": "Руководство",
       "note": "Автономное приложение ~25 МБ · Бесплатно навсегда, и стоит каждой копейки · Без аккаунта"
@@ -3085,7 +3085,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Новое в v2.0.2 · Fanfare Sounds и репетиции",
+      "eyebrow1": "Новое в v2.1.0 · Fanfare Sounds и репетиции",
       "h2_1": "Единый тщательно отобранный каталог для всех пяти встроенных инструментов.",
       "eyebrow2": "Новое в v2.0 · Stage Setups",
       "h2_2": "Меняйте клавиши или карту без правки песен.",
@@ -3202,11 +3202,11 @@
       "eyebrow": "Скачать",
       "h2Html": "Подключайте клавиши и <span style=\"color:var(--accent);\">играйте сегодня вечером.</span>",
       "lead": "Бесплатно навсегда под GPL v3. Без аккаунтов, подписок и донглов. Ваши песни, пресеты и плагины остаются на вашем компьютере.",
-      "btnGithub": "Скачать v2.0.2 (GitHub)",
+      "btnGithub": "Скачать v2.1.0 (GitHub)",
       "btnMsi": "Установщик Windows (.msi)",
       "btnStore": "Microsoft Store (Подписан)",
       "btnManual": "Руководство",
-      "meta": "БЕСПЛАТНО · БЕЗ АККАУНТА · ВЕРСИЯ 2.0.2",
+      "meta": "БЕСПЛАТНО · БЕЗ АККАУНТА · ВЕРСИЯ 2.1.0",
       "communityEyebrow": "Сообщество и отзывы",
       "communityH3": "Создаётся вместе с концертными музыкантами со всего мира.",
       "communityP": "Заметили странность на своём риге, нужен новый шаблон контроллера или есть идея для сцены? Откройте Справка → Отправить отзыв прямо в Fanfare или напишите в GitHub Discussions.",
@@ -3223,7 +3223,7 @@
       "noCloud": "Без облака · Без аккаунта · Без телеметрии"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ЖИВАЯ КОНСОЛЬ · ДВОЙНЫЕ ШИНЫ FOH / IEM · 4 AUX-ВОЗВРАТА",
+      "console": "FANFARE v2.1.0 · ЖИВАЯ КОНСОЛЬ · ДВОЙНЫЕ ШИНЫ FOH / IEM · 4 AUX-ВОЗВРАТА",
       "sounds": "FANFARE SOUNDS · ЕДИНЫЙ БРАУЗЕР 5 ДВИЖКОВ",
       "stageSetups": "STAGE SETUPS · РОЛИ ОБОРУДОВАНИЯ И МАРШРУТИЗАЦИЯ",
       "midiFx": "MIDI-ЭФФЕКТЫ · SCALE HARMONY И CHORD TRIGGER",
@@ -3248,11 +3248,11 @@
       "download": "Завантажити"
     },
     "hero": {
-      "badge": "НОВЕ · V2.0.2",
+      "badge": "НОВЕ · V2.1.0",
       "pillText": "23 мови, редизайн Hairspray і Quadra Edit, Stage Genie та RTA POST EQ",
       "titleHtml": "Сценічний клавішний риг у вигляді <span class=\"hl\">мікшера.</span>",
       "sub": "Безкоштовний open-source хост VST3 / VST2 / CLAP / LV2 / AU для Windows і macOS. Окремі шини FOH та IEM, безшовне перемикання пісень і п'ять вбудованих сценічних інструментів, готових до виступу одразу з коробки.",
-      "ctaDownload": "Завантажити (v2.0.2)",
+      "ctaDownload": "Завантажити (v2.1.0)",
       "ctaListen": "Послухати звуки",
       "ctaManual": "Посібник",
       "note": "~25 МБ standalone-застосунок · Безкоштовно назавжди, і вартує кожної копійки · Без акаунту"
@@ -3379,7 +3379,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Нове у v2.0.2 · Fanfare Sounds і практика",
+      "eyebrow1": "Нове у v2.1.0 · Fanfare Sounds і практика",
       "h2_1": "Єдиний каталог для всіх п'яти вбудованих інструментів.",
       "eyebrow2": "Нове у v2.0 · Stage Setups",
       "h2_2": "Змінюйте клавіші або звукову карту, не чіпаючи жодної пісні.",
@@ -3496,11 +3496,11 @@
       "eyebrow": "Завантажити",
       "h2Html": "Підключайте клавіші й <span style=\"color:var(--accent);\">грайте сьогодні.</span>",
       "lead": "Безкоштовно назавжди під GPL v3. Без акаунтів, підписок і донглів. Ваші пісні, пресети й плагіни залишаються на вашій машині.",
-      "btnGithub": "Завантажити v2.0.2 (GitHub)",
+      "btnGithub": "Завантажити v2.1.0 (GitHub)",
       "btnMsi": "Інсталятор Windows (.msi)",
       "btnStore": "Microsoft Store (Підписаний)",
       "btnManual": "Посібник",
-      "meta": "БЕЗКОШТОВНО · БЕЗ АКАУНТУ · ВЕРСІЯ 2.0.2",
+      "meta": "БЕЗКОШТОВНО · БЕЗ АКАУНТУ · ВЕРСІЯ 2.1.0",
       "communityEyebrow": "Спільнота і відгуки",
       "communityH3": "Створюється разом із живими музикантами.",
       "communityP": "Знайшли дивакуватість на своєму ригу, хочете додати шаблон контролера або маєте ідею для сцени? Скористайтеся Довідка → Надіслати відгук просто у Fanfare або напишіть у GitHub Discussions.",
@@ -3517,7 +3517,7 @@
       "noCloud": "Без хмари · Без акаунту · Без телеметрії"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ЖИВА КОНСОЛЬ · ПОДВІЙНІ ШИНИ FOH / IEM · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · ЖИВА КОНСОЛЬ · ПОДВІЙНІ ШИНИ FOH / IEM · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · ЄДИНИЙ БРАУЗЕР 5 РУШІЇВ",
       "stageSetups": "STAGE SETUPS · РОЛІ ОБЛАДНАННЯ ТА МАРШРУТИЗАЦІЯ",
       "midiFx": "MIDI-ЕФЕКТИ · SCALE HARMONY ТА CHORD TRIGGER",
@@ -3543,11 +3543,11 @@
       "blog": "ブログ"
     },
     "hero": {
-      "badge": "新着 · V2.0.2",
+      "badge": "新着 · V2.1.0",
       "pillText": "23言語対応、Hairspray & Quadra Edit刷新、Stage Genie、RTA POST EQ",
       "titleHtml": "<span class=\"hl\">ミキサー</span>のように作ったライブキーボードリグ。",
       "sub": "Windows / macOS対応の無料オープンソース VST3 / VST2 / CLAP / LV2 / AU ホスト。独立したFOH/IEMバス、音の途切れない曲切り替え、そして箱から出したまま本番で使える5つの内蔵ステージ音源を搭載。",
-      "ctaDownload": "無料ダウンロード (v2.0.2)",
+      "ctaDownload": "無料ダウンロード (v2.1.0)",
       "ctaListen": "内蔵音源を聴く →",
       "ctaManual": "マニュアル",
       "note": "約25 MBの単体アプリ · 永久無料、それでも元は取れる · アカウント不要"
@@ -3674,7 +3674,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 新機能 · Fanfare Sounds & プラクティス",
+      "eyebrow1": "v2.1.0 新機能 · Fanfare Sounds & プラクティス",
       "h2_1": "5 つの内蔵音源のための、厳選されたひとつの玄関口。",
       "eyebrow2": "v2.0 新機能 · Stage Setups",
       "h2_2": "曲を書き換えずに鍵盤やI/Fを差し替え。",
@@ -3791,11 +3791,11 @@
       "eyebrow": "ダウンロード",
       "h2Html": "鍵盤を繋いで、<span style=\"color:var(--accent);\">今夜すぐ演奏しよう。</span>",
       "lead": "GPL v3で永久無料。アカウントもサブスクもドングルも不要。ソングもパッチもプラグインも、あなたのマシンから出ていくことはありません。",
-      "btnGithub": "v2.0.2をダウンロード (GitHub)",
+      "btnGithub": "v2.1.0をダウンロード (GitHub)",
       "btnMsi": "Windows インストーラー (.msi)",
       "btnStore": "Microsoft Store (署名済)",
       "btnManual": "ステージサバイバルマニュアル",
-      "meta": "無料ダウンロード · 登録不要 · VERSION 2.0.2",
+      "meta": "無料ダウンロード · 登録不要 · VERSION 2.1.0",
       "communityEyebrow": "コミュニティ & フィードバック",
       "communityH3": "世界中のライブ演奏者とともに作っています。",
       "communityP": "リグで不具合を見つけた、コントローラーテンプレートの追加を望む、ステージまわりのアイデアがある——そんなときは、Fanfare 内の「ヘルプ → フィードバックを送信」か、GitHub Discussions までお知らせください。",
@@ -3812,7 +3812,7 @@
       "noCloud": "クラウドなし · アカウント不要 · テレメトリなし"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ライブコンソール · デュアル FOH / IEM バス · 4 AUX リターン",
+      "console": "FANFARE v2.1.0 · ライブコンソール · デュアル FOH / IEM バス · 4 AUX リターン",
       "sounds": "FANFARE SOUNDS · 5 音源統合ブラウザ",
       "stageSetups": "STAGE SETUPS · ハードウェアエイリアス & オーディオ配線",
       "midiFx": "MIDI エフェクト · スケールハーモニー & コードトリガー",
@@ -3838,11 +3838,11 @@
       "blog": "블로그"
     },
     "hero": {
-      "badge": "신규 · V2.0.2",
+      "badge": "신규 · V2.1.0",
       "pillText": "23개 언어 지원, Hairspray & Quadra Edit 개편, Stage Genie & RTA POST EQ",
       "titleHtml": "실제 <span class=\"hl\">믹서</span>처럼 만든 라이브 건반 호스트.",
       "sub": "Windows와 macOS용 무료 오픈소스 VST3 / VST2 / CLAP / LV2 / AU 호스트. 독립된 FOH/IEM 버스, 끊김 없는 곡 전환, 그리고 설치하자마자 무대에 세울 수 있는 5종의 내장 악기를 제공합니다.",
-      "ctaDownload": "무료 다운로드 (v2.0.2)",
+      "ctaDownload": "무료 다운로드 (v2.1.0)",
       "ctaListen": "내장 사운드 듣기 →",
       "ctaManual": "매뉴얼 보기",
       "note": "약 25 MB 단독 실행 파일 · 평생 무료인데도 한 푼 안 아까운 가치 · 계정 불필요"
@@ -3969,7 +3969,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 신기능 · Fanfare Sounds & 연습",
+      "eyebrow1": "v2.1.0 신기능 · Fanfare Sounds & 연습",
       "h2_1": "내장 악기 다섯을 위한, 엄선된 단 하나의 현관.",
       "eyebrow2": "v2.0 신기능 · Stage Setups",
       "h2_2": "곡을 수정하지 않고 건반과 인터페이스를 교체하세요.",
@@ -4086,11 +4086,11 @@
       "eyebrow": "다운로드",
       "h2Html": "건반을 연결하고 <span style=\"color:var(--accent);\">오늘 밤 연주하세요.</span>",
       "lead": "GPL v3로 영원히 무료. 계정도, 구독도, 동글도 필요 없습니다. 곡과 패치, 플러그인은 모두 내 컴퓨터에 그대로 남습니다.",
-      "btnGithub": "v2.0.2 다운로드 (GitHub)",
+      "btnGithub": "v2.1.0 다운로드 (GitHub)",
       "btnMsi": "Windows 설치 관리자 (.msi)",
       "btnStore": "Microsoft Store (서명됨)",
       "btnManual": "무대 생존 매뉴얼",
-      "meta": "무료 다운로드 · 계정 불필요 · VERSION 2.0.2",
+      "meta": "무료 다운로드 · 계정 불필요 · VERSION 2.1.0",
       "communityEyebrow": "커뮤니티 & 피드백",
       "communityH3": "전 세계 공연하는 연주자들과 함께 만듭니다.",
       "communityP": "장비에서 이상한 점을 발견했거나, 컨트롤러 템플릿 추가를 원하거나, 무대에 관한 아이디어가 있나요? Fanfare 안의 도움말 → 피드백 보내기를 이용하거나 GitHub Discussions에 남겨 주세요.",
@@ -4107,7 +4107,7 @@
       "noCloud": "클라우드 없음 · 계정 없음 · 텔레메트리 없음"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · 라이브 콘솔 · 듀얼 FOH / IEM 버스 · 4 AUX 리턴",
+      "console": "FANFARE v2.1.0 · 라이브 콘솔 · 듀얼 FOH / IEM 버스 · 4 AUX 리턴",
       "sounds": "FANFARE SOUNDS · 5개 엔진 통합 브라우저",
       "stageSetups": "STAGE SETUPS · 하드웨어 별칭 및 오디오 라우팅",
       "midiFx": "MIDI 이펙트 · 스케일 하모니 & 코드 트리거",
@@ -4132,11 +4132,11 @@
       "download": "下载"
     },
     "hero": {
-      "badge": "新版 · V2.0.2",
+      "badge": "新版 · V2.1.0",
       "pillText": "23种语言、Hairspray 与 Quadra Edit 重设计、Stage Genie 及 RTA POST EQ",
       "titleHtml": "像真实<span class=\"hl\">调音台</span>一样的现场键盘宿主。",
       "sub": "免费开源的 Windows 与 macOS VST3 / VST2 / CLAP / LV2 / AU 宿主。独立 FOH 与 IEM 总线、无爆音切歌，以及五款开箱即演、拿来就能登台的内置舞台乐器。",
-      "ctaDownload": "免费下载 (v2.0.2)",
+      "ctaDownload": "免费下载 (v2.1.0)",
       "ctaListen": "试听内置音色",
       "ctaManual": "阅读手册",
       "note": "独立程序小于 25 MB · 永久免费，虽分文不收却值回票价 · 无需账号"
@@ -4263,7 +4263,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 新特性 · Fanfare Sounds 与练习",
+      "eyebrow1": "v2.1.0 新特性 · Fanfare Sounds 与练习",
       "h2_1": "五款内置乐器的统一精选入口。",
       "eyebrow2": "v2.0 新特性 · Stage Setups",
       "h2_2": "更换键盘或声卡，无需修改任何歌曲。",
@@ -4380,11 +4380,11 @@
       "eyebrow": "下载",
       "h2Html": "插上键盘，<span style=\"color:var(--accent);\">今晚就上台。</span>",
       "lead": "GPL v3 协议下永久免费。无账号、无订阅、无加密狗。你的歌曲、预设与插件都留在你自己的电脑上。",
-      "btnGithub": "下载 v2.0.2 (GitHub)",
+      "btnGithub": "下载 v2.1.0 (GitHub)",
       "btnMsi": "Windows 安装包 (.msi)",
       "btnStore": "Microsoft Store (已签名)",
       "btnManual": "舞台生存手册",
-      "meta": "免费下载 · 无需账号 · VERSION 2.0.2",
+      "meta": "免费下载 · 无需账号 · VERSION 2.1.0",
       "communityEyebrow": "社区与反馈",
       "communityH3": "与现场乐手共同打造。",
       "communityP": "在你的设备上遇到怪问题、想新增控制器模板，或对舞台有想法？直接在软件内点击 帮助 → 发送反馈，或前往 GitHub Discussions 留言。",
@@ -4401,7 +4401,7 @@
       "noCloud": "无云端 · 无账号 · 无遥测"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · 现场调音台 · 双 FOH / IEM 总线 · 4 路 AUX 返回",
+      "console": "FANFARE v2.1.0 · 现场调音台 · 双 FOH / IEM 总线 · 4 路 AUX 返回",
       "sounds": "FANFARE SOUNDS · 五引擎统一音色浏览器",
       "stageSetups": "STAGE SETUPS · 硬件角色与音频路由快照",
       "midiFx": "MIDI 效果 · 音阶和声与和弦触发",
@@ -4426,11 +4426,11 @@
       "download": "डाउनलोड"
     },
     "hero": {
-      "badge": "नया · V2.0.2",
+      "badge": "नया · V2.1.0",
       "pillText": "23 भाषाएँ, Hairspray और Quadra Edit का नया डिज़ाइन, Stage Genie और RTA POST EQ",
       "titleHtml": "एक असली <span class=\"hl\">मिक्सर</span> जैसा लाइव कीबोर्ड रिग।",
       "sub": "Windows और macOS के लिए मुफ़्त, ओपन-सोर्स VST3 / VST2 / CLAP / LV2 / AU होस्ट। अलग FOH और IEM बसें, बिना रुकावट गाने बदलना और पाँच ऐसे इनबिल्ट स्टेज इंस्ट्रूमेंट्स जो बॉक्स से निकालते ही शो के लिए तैयार हैं।",
-      "ctaDownload": "मुफ़्त डाउनलोड (v2.0.2)",
+      "ctaDownload": "मुफ़्त डाउनलोड (v2.1.0)",
       "ctaListen": "आवाज़ें सुनें",
       "ctaManual": "मैनुअल पढ़ें",
       "note": "~25 MB स्टैंडअलोन ऐप · हमेशा मुफ़्त, और हर पैसे के क़ाबिल · कोई खाता ज़रूरी नहीं"
@@ -4557,7 +4557,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 में नया · Fanfare Sounds और प्रैक्टिस",
+      "eyebrow1": "v2.1.0 में नया · Fanfare Sounds और प्रैक्टिस",
       "h2_1": "पाँचों इनबिल्ट इंस्ट्रूमेंट्स का एक ही ब्राउज़र।",
       "eyebrow2": "v2.0 में नया · Stage Setups",
       "h2_2": "बिना एक भी गाना बदले कीबोर्ड या ऑडियो इंटरफ़ेस बदलें।",
@@ -4674,11 +4674,11 @@
       "eyebrow": "डाउनलोड",
       "h2Html": "कीबोर्ड जोड़ें और <span style=\"color:var(--accent);\">आज रात बजाएँ।</span>",
       "lead": "GPL v3 के तहत हमेशा मुफ़्त। कोई खाता, सब्सक्रिप्शन या डोंगल नहीं। आपके गाने, प्रीसेट और प्लगइन्स आपकी मशीन पर ही रहते हैं।",
-      "btnGithub": "v2.0.2 डाउनलोड (GitHub)",
+      "btnGithub": "v2.1.0 डाउनलोड (GitHub)",
       "btnMsi": "Windows इंस्टॉलर (.msi)",
       "btnStore": "Microsoft Store (साइन किया हुआ)",
       "btnManual": "स्टेज मैनुअल",
-      "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.0.2",
+      "meta": "मुफ़्त डाउनलोड · कोई खाता नहीं · VERSION 2.1.0",
       "communityEyebrow": "कम्युनिटी और सुझाव",
       "communityH3": "हर जगह गिग करने वाले संगीतकारों के साथ बनाया गया।",
       "communityP": "आपके रिग पर कोई ख़राबी, कोई कंट्रोलर टेम्पलेट जुड़वाना है, या स्टेज के लिए कोई विचार? Fanfare के अंदर ही सहायता → सुझाव भेजें का उपयोग करें या GitHub Discussions में लिख दें।",
@@ -4695,7 +4695,7 @@
       "noCloud": "कोई क्लाउड नहीं · कोई अकाउंट नहीं · कोई टेलीमेट्री नहीं"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · लाइव कंसोल · डुअल FOH / IEM बसें · 4 AUX रिटर्न",
+      "console": "FANFARE v2.1.0 · लाइव कंसोल · डुअल FOH / IEM बसें · 4 AUX रिटर्न",
       "sounds": "FANFARE SOUNDS · 5-इंजन एकीकृत ब्राउज़र",
       "stageSetups": "STAGE SETUPS · हार्डवेयर रोल्स व ऑडियो रूटिंग",
       "midiFx": "MIDI इफेक्ट्स · SCALE HARMONY व CHORD TRIGGER",
@@ -4720,11 +4720,11 @@
       "download": "ਡਾਊਨਲੋਡ"
     },
     "hero": {
-      "badge": "ਨਵਾਂ · V2.0.2",
+      "badge": "ਨਵਾਂ · V2.1.0",
       "pillText": "23 ਭਾਸ਼ਾਵਾਂ, ਨਵਾਂ Hairspray ਤੇ Quadra Edit, Stage Genie ਅਤੇ RTA POST EQ",
       "titleHtml": "ਇੱਕ ਅਸਲੀ <span class=\"hl\">ਮਿਕਸਰ</span> ਵਰਗਾ ਲਾਈਵ ਕੀਬੋਰਡ ਰਿਗ।",
       "sub": "Windows ਤੇ macOS ਲਈ ਮੁਫ਼ਤ, ਓਪਨ-ਸੋਰਸ VST3 / VST2 / CLAP / LV2 / AU ਹੋਸਟ। ਵੱਖਰੀਆਂ FOH ਤੇ IEM ਬੱਸਾਂ, ਬਿਨਾਂ ਰੁਕਾਵਟ ਗਾਣੇ ਬਦਲਣਾ ਅਤੇ ਪੰਜ ਤਿਆਰ ਅੰਦਰੂਨੀ ਸਾਜ਼।",
-      "ctaDownload": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ (v2.0.2)",
+      "ctaDownload": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ (v2.1.0)",
       "ctaListen": "ਅੰਦਰੂਨੀ ਆਵਾਜ਼ਾਂ ਸੁਣੋ",
       "ctaManual": "ਮੈਨੂਅਲ ਪੜ੍ਹੋ",
       "note": "~25 MB ਸਟੈਂਡਅਲੋਨ ਐਪ · ਹਮੇਸ਼ਾਂ ਮੁਫ਼ਤ, ਪੂਰੇ ਪੈਸੇ ਵਸੂਲ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ"
@@ -4851,7 +4851,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2 ਵਿੱਚ ਨਵਾਂ · Fanfare Sounds ਤੇ ਅਭਿਆਸ",
+      "eyebrow1": "v2.1.0 ਵਿੱਚ ਨਵਾਂ · Fanfare Sounds ਤੇ ਅਭਿਆਸ",
       "h2_1": "ਪੰਜਾਂ ਅੰਦਰੂਨੀ ਸਾਜ਼ਾਂ ਲਈ ਇੱਕੋ ਚੁਣੇ-ਛੰਨੇ ਬ੍ਰਾਊਜ਼ਰ।",
       "eyebrow2": "v2.0 ਵਿੱਚ ਨਵਾਂ · Stage Setups",
       "h2_2": "ਗਾਣਾ ਬਦਲੇ ਬਿਨਾਂ ਕੀਬੋਰਡ ਜਾਂ ਇੰਟਰਫੇਸ ਬਦਲੋ।",
@@ -4968,11 +4968,11 @@
       "eyebrow": "ਡਾਊਨਲੋਡ",
       "h2Html": "ਕੀਬੋਰਡ ਜੋੜੋ ਤੇ <span style=\"color:var(--accent);\">ਅੱਜ ਰਾਤ ਵਜਾਓ।</span>",
       "lead": "GPL v3 ਹੇਠ ਹਮੇਸ਼ਾਂ ਮੁਫ਼ਤ। ਕੋਈ ਖਾਤਾ, ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਜਾਂ ਡੌਂਗਲ ਨਹੀਂ। ਤੁਹਾਡੇ ਗਾਣੇ, ਪ੍ਰੀਸੈੱਟ ਅਤੇ ਪਲੱਗਇਨ ਤੁਹਾਡੀ ਹੀ ਮਸ਼ੀਨ ਉੱਤੇ ਰਹਿੰਦੇ ਹਨ।",
-      "btnGithub": "v2.0.2 ਡਾਊਨਲੋਡ (GitHub)",
+      "btnGithub": "v2.1.0 ਡਾਊਨਲੋਡ (GitHub)",
       "btnMsi": "Windows ਇੰਸਟਾਲਰ (.msi)",
       "btnStore": "Microsoft Store",
       "btnManual": "ਸਟੇਜ ਸਰਵਾਈਵਲ ਮੈਨੂਅਲ",
-      "meta": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · ਵਰਜ਼ਨ 2.0.2",
+      "meta": "ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · ਵਰਜ਼ਨ 2.1.0",
       "communityEyebrow": "ਕਮਿਊਨਿਟੀ ਤੇ ਫੀਡਬੈਕ",
       "communityH3": "ਹਰ ਥਾਂ ਗਿੱਗ ਵਜਾਉਣ ਵਾਲੇ ਸੰਗੀਤਕਾਰਾਂ ਨਾਲ ਬਣਾਇਆ ਗਿਆ।",
       "communityP": "ਆਪਣੇ ਰਿਗ ਉੱਤੇ ਕੋਈ ਅਜੀਬ ਗੱਲ ਆਈ, ਕੰਟਰੋਲਰ ਟੈਂਪਲੇਟ ਚਾਹੀਦਾ ਹੈ ਜਾਂ ਸਟੇਜ ਲਈ ਸੁਝਾਅ ਹੈ? Fanfare ਵਿੱਚ ਹੀ ਮਦਦ → ਫੀਡਬੈਕ ਭੇਜੋ ਜਾਂ GitHub Discussions ਵਿੱਚ ਪਾਓ।",
@@ -4989,7 +4989,7 @@
       "noCloud": "ਕੋਈ ਕਲਾਊਡ ਨਹੀਂ · ਕੋਈ ਖਾਤਾ ਨਹੀਂ · ਕੋਈ ਟੈਲੀਮੈਟਰੀ ਨਹੀਂ"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · ਲਾਈਵ ਕੰਸੋਲ · DUAL FOH / IEM ਬੱਸਾਂ · 4 AUX ਰਿਟਰਨ",
+      "console": "FANFARE v2.1.0 · ਲਾਈਵ ਕੰਸੋਲ · DUAL FOH / IEM ਬੱਸਾਂ · 4 AUX ਰਿਟਰਨ",
       "sounds": "FANFARE SOUNDS · ਸਾਰੇ 5 ਇੰਜਣਾਂ ਲਈ ਇੱਕੋ ਬ੍ਰਾਊਜ਼ਰ",
       "stageSetups": "STAGE SETUPS · ਹਾਰਡਵੇਅਰ ਰੋਲ ਤੇ ਆਡੀਓ ਰੂਟਿੰਗ",
       "midiFx": "MIDI ਇਫੈਕਟਸ · SCALE HARMONY ਤੇ CHORD TRIGGER",
@@ -5014,11 +5014,11 @@
       "download": "ดาวน์โหลด"
     },
     "hero": {
-      "badge": "ใหม่ · V2.0.2",
+      "badge": "ใหม่ · V2.1.0",
       "pillText": "22 ภาษา, โฉมใหม่ Hairspray & Quadra Edit, Stage Genie และ DYN RTA EQ",
       "titleHtml": "ริกคีย์บอร์ดสดที่สร้างเหมือน<span class=\"hl\">มิกเซอร์</span>จริง",
       "sub": "โฮสต์ VST3 / VST2 / CLAP / LV2 / AU ฟรีและโอเพนซอร์สสำหรับ Windows และ macOS แยกบัส FOH และ IEM สลับเพลงไม่สะดุด พร้อมเครื่องดนตรีในตัว 5 ตัว",
-      "ctaDownload": "ดาวน์โหลดฟรี (v2.0.2)",
+      "ctaDownload": "ดาวน์โหลดฟรี (v2.1.0)",
       "ctaListen": "ฟังเสียงในตัว",
       "ctaManual": "อ่านคู่มือ",
       "note": "ไฟล์เดี่ยวต่ำกว่า 25 MB · ฟรีตลอดไป · ไม่ต้องสมัครบัญชี"
@@ -5145,7 +5145,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "ใหม่ใน v2.0.2 · Fanfare Sounds",
+      "eyebrow1": "ใหม่ใน v2.1.0 · Fanfare Sounds",
       "h2_1": "ศูนย์รวมเสียงของเครื่องดนตรีในตัวทั้ง 5",
       "eyebrow2": "Stage Setups",
       "h2_2": "เปลี่ยนคีย์บอร์ดหรือออดิโออินเทอร์เฟซโดยไม่ต้องแก้เพลง",
@@ -5262,11 +5262,11 @@
       "eyebrow": "ดาวน์โหลด",
       "h2Html": "เสียบคีย์บอร์ดแล้ว<span style=\"color:var(--accent);\">ขึ้นเล่นคืนนี้เลย</span>",
       "lead": "ฟรีตลอดไปภายใต้ GPL v3 ไม่มีบัญชี ไม่มีรายเดือน",
-      "btnGithub": "ดาวน์โหลด v2.0.2 (GitHub)",
+      "btnGithub": "ดาวน์โหลด v2.1.0 (GitHub)",
       "btnMsi": "ตัวติดตั้ง Windows (.msi)",
       "btnStore": "Microsoft Store (ลงนามแล้ว)",
       "btnManual": "คู่มือเวที",
-      "meta": "ดาวน์โหลดฟรี · ไม่ต้องใช้บัญชี · VERSION 2.0.2",
+      "meta": "ดาวน์โหลดฟรี · ไม่ต้องใช้บัญชี · VERSION 2.1.0",
       "communityEyebrow": "ชุมชนและข้อเสนอแนะ",
       "communityH3": "สร้างร่วมกับนักดนตรีเวที",
       "communityP": "พบปัญหาหรือมีไอเดีย? ใช้ ช่วย → ส่งข้อเสนอแนะ ในแอป หรือ GitHub Discussions",
@@ -5283,7 +5283,7 @@
       "noCloud": "ไม่ใช้คลาวด์ · ไม่ต้องมีบัญชี · ไม่เก็บข้อมูล"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · คอนโซลเล่นสด · บัส FOH / IEM · 4 AUX",
+      "console": "FANFARE v2.1.0 · คอนโซลเล่นสด · บัส FOH / IEM · 4 AUX",
       "sounds": "FANFARE SOUNDS · เบราว์เซอร์รวม 5 เอนจิน",
       "stageSetups": "STAGE SETUPS · บทบาทฮาร์ดแวร์ & การกำหนดเส้นทางเสียง",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY & CHORD TRIGGER",
@@ -5308,11 +5308,11 @@
       "download": "Tải về"
     },
     "hero": {
-      "badge": "MỚI · V2.0.2",
+      "badge": "MỚI · V2.1.0",
       "pillText": "23 ngôn ngữ, thiết kế mới Hairspray & Quadra Edit, Stage Genie & RTA POST EQ",
       "titleHtml": "Dàn phím diễn live được thiết kế như một <span class=\"hl\">bàn mixer.</span>",
       "sub": "Host VST3 / VST2 / CLAP / LV2 / AU miễn phí mã nguồn mở cho Windows & macOS. Tách bus FOH và IEM, chuyển bài không ngắt quãng và 5 nhạc cụ sân khấu tích hợp đủ tốt để lên show ngay khi cài xong.",
-      "ctaDownload": "Tải miễn phí (v2.0.2)",
+      "ctaDownload": "Tải miễn phí (v2.1.0)",
       "ctaListen": "Nghe thử âm thanh",
       "ctaManual": "Đọc hướng dẫn",
       "note": "Ứng dụng độc lập ~25 MB · Miễn phí mãi mãi, và đáng giá từng xu · Không cần tài khoản"
@@ -5439,7 +5439,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Mới trong v2.0.2 · Fanfare Sounds và Luyện tập",
+      "eyebrow1": "Mới trong v2.1.0 · Fanfare Sounds và Luyện tập",
       "h2_1": "Một cửa chung cho cả 5 nhạc cụ tích hợp.",
       "eyebrow2": "Mới trong v2.0 · Stage Setups",
       "h2_2": "Đổi đàn hoặc audio interface mà không sửa một bài nào.",
@@ -5556,11 +5556,11 @@
       "eyebrow": "Tải về",
       "h2Html": "Cắm đàn và <span style=\"color:var(--accent);\">diễn ngay tối nay.</span>",
       "lead": "Miễn phí mãi mãi theo GPL v3. Không tài khoản, không thuê bao, không dongle. Bài hát, preset và plugin của bạn vẫn nằm trên máy bạn.",
-      "btnGithub": "Tải v2.0.2 (GitHub)",
+      "btnGithub": "Tải v2.1.0 (GitHub)",
       "btnMsi": "Bộ cài Windows (.msi)",
       "btnStore": "Microsoft Store (Đã ký)",
       "btnManual": "Sổ tay sân khấu",
-      "meta": "TẢI MIỄN PHÍ · KHÔNG CẦN TÀI KHOẢN · PHIÊN BẢN 2.0.2",
+      "meta": "TẢI MIỄN PHÍ · KHÔNG CẦN TÀI KHOẢN · PHIÊN BẢN 2.1.0",
       "communityEyebrow": "Cộng đồng & Góp ý",
       "communityH3": "Xây dựng cùng nghệ sĩ biểu diễn.",
       "communityP": "Gặp hành vi lạ trên rig, muốn thêm mẫu điều khiển, hay có ý tưởng cho sân khấu? Dùng Trợ giúp → Gửi góp ý ngay trong Fanfare hoặc đăng lên GitHub Discussions.",
@@ -5577,7 +5577,7 @@
       "noCloud": "Không đám mây · Không tài khoản · Không theo dõi"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · BÀN MIXER LIVE · BUS FOH / IEM KÉP · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · BÀN MIXER LIVE · BUS FOH / IEM KÉP · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · TRÌNH DUYỆT HỢP NHẤT 5 BỘ MÁY",
       "stageSetups": "STAGE SETUPS · VAI TRÒ PHẦN CỨNG & ĐỊNH TUYẾN",
       "midiFx": "HIỆU ỨNG MIDI · SCALE HARMONY & CHORD TRIGGER",
@@ -5602,11 +5602,11 @@
       "download": "Unduh"
     },
     "hero": {
-      "badge": "BARU · V2.0.2",
+      "badge": "BARU · V2.1.0",
       "pillText": "23 bahasa, desain baru Hairspray & Quadra Edit, Stage Genie & RTA POST EQ",
       "titleHtml": "Rig keyboard panggung seperti <span class=\"hl\">mixer sungguhan.</span>",
       "sub": "Host VST3 / VST2 / CLAP / LV2 / AU gratis dan open-source untuk Windows & macOS. Bus FOH & IEM terpisah, pindah lagu tanpa jeda, dan lima instrumen bawaan yang langsung siap manggung.",
-      "ctaDownload": "Unduh gratis (v2.0.2)",
+      "ctaDownload": "Unduh gratis (v2.1.0)",
       "ctaListen": "Dengarkan suara",
       "ctaManual": "Baca panduan",
       "note": "Aplikasi mandiri ~25 MB · Gratis selamanya, dan sebanding dengan setiap rupiah · Tanpa akun"
@@ -5733,7 +5733,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Baru di v2.0.2 · Fanfare Sounds dan Latihan",
+      "eyebrow1": "Baru di v2.1.0 · Fanfare Sounds dan Latihan",
       "h2_1": "Satu pintu untuk kelima instrumen bawaan.",
       "eyebrow2": "Baru di v2.0 · Stage Setups",
       "h2_2": "Ganti keyboard atau interface tanpa menyentuh satu pun lagu.",
@@ -5850,11 +5850,11 @@
       "eyebrow": "Unduh",
       "h2Html": "Sambungkan keyboard dan <span style=\"color:var(--accent);\">main malam ini.</span>",
       "lead": "Gratis selamanya di bawah GPL v3. Tanpa akun, langganan, atau dongle. Lagu, preset, dan plugin Anda tetap di komputer Anda.",
-      "btnGithub": "Unduh v2.0.2 (GitHub)",
+      "btnGithub": "Unduh v2.1.0 (GitHub)",
       "btnMsi": "Installer Windows (.msi)",
       "btnStore": "Microsoft Store",
       "btnManual": "Panduan Panggung",
-      "meta": "UNDUHAN GRATIS · TANPA AKUN · VERSI 2.0.2",
+      "meta": "UNDUHAN GRATIS · TANPA AKUN · VERSI 2.1.0",
       "communityEyebrow": "Komunitas & Masukan",
       "communityH3": "Dibangun bersama musisi panggung.",
       "communityP": "Menemukan keanehan di rig Anda, ingin templat kontroler ditambahkan, atau punya ide untuk panggung? Gunakan Bantuan → Kirim masukan langsung di Fanfare, atau tulis di GitHub Discussions.",
@@ -5871,7 +5871,7 @@
       "noCloud": "Tanpa cloud · Tanpa akun · Tanpa telemetri"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · KONSOL LIVE · BUS FOH / IEM GANDA · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · KONSOL LIVE · BUS FOH / IEM GANDA · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · BROWSER TERPADU 5 MESIN",
       "stageSetups": "STAGE SETUPS · PERAN PERANGKAT & ROUTING AUDIO",
       "midiFx": "EFEK MIDI · SCALE HARMONY & CHORD TRIGGER",
@@ -5896,11 +5896,11 @@
       "download": "Muat turun"
     },
     "hero": {
-      "badge": "BAHARU · V2.0.2",
+      "badge": "BAHARU · V2.1.0",
       "pillText": "23 bahasa, reka bentuk baharu Hairspray & Quadra Edit, Stage Genie & RTA POST EQ",
       "titleHtml": "Rig papan kekunci langsung yang dibina seperti <span class=\"hl\">pengadun sebenar.</span>",
       "sub": "Hos VST3 / VST2 / CLAP / LV2 / AU percuma dan sumber terbuka untuk Windows & macOS. Bas FOH & IEM berasingan, tukar lagu tanpa gangguan dan lima instrumen terbina dalam yang sedia dibawa ke pentas sebaik sahaja dipasang.",
-      "ctaDownload": "Muat turun percuma (v2.0.2)",
+      "ctaDownload": "Muat turun percuma (v2.1.0)",
       "ctaListen": "Dengar bunyi terbina dalam →",
       "ctaManual": "Baca manual",
       "note": "Aplikasi mandiri ~25 MB · Percuma selamanya, dan berbaloi setiap sen · Tanpa akaun"
@@ -6027,7 +6027,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Baharu dalam v2.0.2 · Fanfare Sounds & Latihan",
+      "eyebrow1": "Baharu dalam v2.1.0 · Fanfare Sounds & Latihan",
       "h2_1": "Satu pintu depan terpilih untuk kesemua lima instrumen terbina dalam.",
       "eyebrow2": "Baharu dalam v2.0 · Stage Setups",
       "h2_2": "Tukar papan kekunci atau antara muka tanpa mengedit lagu.",
@@ -6144,11 +6144,11 @@
       "eyebrow": "Muat turun",
       "h2Html": "Sambung papan kekunci dan <span style=\"color:var(--accent);\">bermain malam ini.</span>",
       "lead": "Percuma selamanya di bawah GPL v3. Tiada akaun, tiada langganan, tiada dongle. Lagu, patch dan plugin anda kekal di mesin anda.",
-      "btnGithub": "Muat turun v2.0.2 (GitHub)",
+      "btnGithub": "Muat turun v2.1.0 (GitHub)",
       "btnMsi": "Pemasang Windows (.msi)",
       "btnStore": "Microsoft Store (Ditandatangani)",
       "btnManual": "Manual Survival Pentas",
-      "meta": "MUAT TURUN PERCUMA · TANPA AKAUN · VERSI 2.0.2",
+      "meta": "MUAT TURUN PERCUMA · TANPA AKAUN · VERSI 2.1.0",
       "communityEyebrow": "Komuniti & Maklum Balas",
       "communityH3": "Dibina bersama pemuzik pentas di merata tempat.",
       "communityP": "Jumpa keanehan pada rig anda, mahukan templat pengawal ditambah, atau ada idea untuk pentas? Gunakan Bantuan → Hantar Maklum Balas terus dalam Fanfare atau bubuh sahaja di GitHub Discussions.",
@@ -6165,7 +6165,7 @@
       "noCloud": "Tanpa awan · Tanpa akaun · Tanpa telemetri"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · KONSOL PENTAS · DUA BAS FOH / IEM · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · KONSOL PENTAS · DUA BAS FOH / IEM · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · PELAYAR BERSEPADU 5 ENJIN",
       "stageSetups": "STAGE SETUPS · ALIAS PERKAKASAN & PENGHALAAN AUDIO",
       "midiFx": "KESAN MIDI · HARMONI SKALA & PENCETUS KORD",
@@ -6190,11 +6190,11 @@
       "download": "I-download"
     },
     "hero": {
-      "badge": "BAGO · V2.0.2",
+      "badge": "BAGO · V2.1.0",
       "pillText": "23 wika, bagong Hairspray & Quadra Edit, Stage Genie & RTA POST EQ",
       "titleHtml": "Isang live keyboard rig na ginawang parang <span class=\"hl\">mixer.</span>",
       "sub": "Libreng open-source na VST3 / VST2 / CLAP / LV2 / AU host para sa Windows at macOS. Hiwalay na FOH at IEM bus, tuloy-tuloy na paglipat ng kanta, at limang built-in na instrumentong gig-ready out of the box.",
-      "ctaDownload": "I-download nang libre (v2.0.2)",
+      "ctaDownload": "I-download nang libre (v2.1.0)",
       "ctaListen": "Pakinggan ang tunog",
       "ctaManual": "Basahin ang manwal",
       "note": "~25 MB na standalone app · Libre habambuhay, at sulit sa bawat sentimo · Walang account"
@@ -6321,7 +6321,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "Bago sa v2.0.2 · Fanfare Sounds at Practice",
+      "eyebrow1": "Bago sa v2.1.0 · Fanfare Sounds at Practice",
       "h2_1": "Isang tahanan para sa lahat ng limang built-in na instrumento.",
       "eyebrow2": "Bago sa v2.0 · Stage Setups",
       "h2_2": "Magpalit ng keyboard o interface nang hindi binabago kahit isang kanta.",
@@ -6438,11 +6438,11 @@
       "eyebrow": "I-download",
       "h2Html": "Isaksak ang keyboard at <span style=\"color:var(--accent);\">tumugtog ngayong gabi.</span>",
       "lead": "Libre habambuhay sa ilalim ng GPL v3. Walang account, walang subscription, walang dongle. Nasa makina mo lang ang mga kanta, preset, at plugin mo.",
-      "btnGithub": "I-download ang v2.0.2 (GitHub)",
+      "btnGithub": "I-download ang v2.1.0 (GitHub)",
       "btnMsi": "Installer ng Windows (.msi)",
       "btnStore": "Microsoft Store",
       "btnManual": "Stage Manual",
-      "meta": "LIBRENG DOWNLOAD · WALANG ACCOUNT · VERSION 2.0.2",
+      "meta": "LIBRENG DOWNLOAD · WALANG ACCOUNT · VERSION 2.1.0",
       "communityEyebrow": "Komunidad at Feedback",
       "communityH3": "Ginagawa kasama ang mga live musician.",
       "communityP": "May na-encounter kang kakaiba sa rig mo, gusto magdagdag ng controller template, o may ideya para sa stage? Gamitin ang Tulong → Magpadala ng feedback mismo sa loob ng Fanfare o i-post sa GitHub Discussions.",
@@ -6459,7 +6459,7 @@
       "noCloud": "Walang cloud · Walang account · Walang telemetry"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · LIVE CONSOLE · DUAL FOH / IEM BUS · 4 AUX RETURN",
+      "console": "FANFARE v2.1.0 · LIVE CONSOLE · DUAL FOH / IEM BUS · 4 AUX RETURN",
       "sounds": "FANFARE SOUNDS · PINAG-ISANG 5-ENGINE BROWSER",
       "stageSetups": "STAGE SETUPS · HARDWARE ROLES AT AUDIO ROUTING",
       "midiFx": "MIDI EFFECTS · SCALE HARMONY AT CHORD TRIGGER",
@@ -6485,11 +6485,11 @@
       "blog": "ব্লগ"
     },
     "hero": {
-      "badge": "নতুন · V2.0.2",
+      "badge": "নতুন · V2.1.0",
       "pillText": "23টি ভাষা (বাংলা সহ), Hairspray ও Quadra Edit রিডিজাইন, Stage Genie ও DYN RTA EQ",
       "titleHtml": "একটি লাইভ কিবোর্ড রিগ, <span class=\"hl\">মিক্সারের</span> মতো সাজানো",
       "sub": "Windows ও macOS-এর জন্য ফ্রি, ওপেন-সোর্স VST3 / VST2 / CLAP / LV2 / AU হোস্ট। আলাদা FOH ও IEM বাস, নিরবচ্ছিন্ন গান বদল, আর পাঁচটি স্টেজ-রেডি বিল্ট-ইন ইন্সট্রুমেন্ট শুরু থেকেই।",
-      "ctaDownload": "ফ্রি ডাউনলোড (v2.0.2)",
+      "ctaDownload": "ফ্রি ডাউনলোড (v2.1.0)",
       "ctaListen": "বিল্ট-ইন সাউন্ড শুনুন",
       "ctaManual": "ম্যানুয়াল পড়ুন",
       "note": "25 MB-এর কম স্ট্যান্ডঅ্যালোন অ্যাপ · চিরদিন ফ্রি · অ্যাকাউন্ট লাগে না"
@@ -6616,7 +6616,7 @@
       ]
     },
     "stage": {
-      "eyebrow1": "v2.0.2-এ নতুন · Fanfare Sounds ও প্র্যাকটিস",
+      "eyebrow1": "v2.1.0-এ নতুন · Fanfare Sounds ও প্র্যাকটিস",
       "h2_1": "পাঁচটি বিল্ট-ইন ইন্সট্রুমেন্টের জন্য একটিই কিউরেটেড দরজা।",
       "eyebrow2": "স্টেজ সেটআপ",
       "h2_2": "কোনো গান এডিট না করেই কিবোর্ড বা ইন্টারফেস বদলান।",
@@ -6733,11 +6733,11 @@
       "eyebrow": "ডাউনলোড",
       "h2Html": "কিবোর্ড লাগান আর <span style=\"color:var(--accent);\">আজ রাতেই বাজান।</span>",
       "lead": "GPL v3 লাইসেন্সে চিরদিন ফ্রি। কোনো অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই, ডঙ্গল নেই।",
-      "btnGithub": "v2.0.2 ডাউনলোড (GitHub)",
+      "btnGithub": "v2.1.0 ডাউনলোড (GitHub)",
       "btnMsi": "Windows ইনস্টলার (.msi)",
       "btnStore": "Microsoft Store (সাইনড)",
       "btnManual": "Stage Survival ম্যানুয়াল",
-      "meta": "ফ্রি · অ্যাকাউন্ট লাগে না · ভার্সন 2.0.2",
+      "meta": "ফ্রি · অ্যাকাউন্ট লাগে না · ভার্সন 2.1.0",
       "communityEyebrow": "কমিউনিটি ও ফিডব্যাক",
       "communityH3": "লাইভ মিউজিশিয়ানদের সাথে মিলে তৈরি।",
       "communityP": "কোনো বাগ পেয়েছেন বা স্টেজের জন্য নতুন আইডিয়া আছে? Fanfare-এর Help → ফিডব্যাক পাঠান ব্যবহার করুন অথবা GitHub Discussions-এ লিখুন।",
@@ -6754,7 +6754,7 @@
       "noCloud": "ক্লাউড নেই · অ্যাকাউন্ট নেই · টেলিমেট্রি নেই"
     },
     "frames": {
-      "console": "FANFARE v2.0.2 · লাইভ কনসোল · FOH / IEM বাস · 4 AUX রিটার্ন",
+      "console": "FANFARE v2.1.0 · লাইভ কনসোল · FOH / IEM বাস · 4 AUX রিটার্ন",
       "sounds": "FANFARE SOUNDS · ইউনিফাইড 5-ইঞ্জিন ব্রাউজার",
       "stageSetups": "স্টেজ সেটআপ · হার্ডওয়্যার অ্যালিয়াস ও অডিও রাউটিং",
       "midiFx": "MIDI ইফেক্টস · স্কেল হারমনি ও কর্ড ট্রিগার",
