@@ -1011,17 +1011,6 @@ private:
       }
     }
 
-    if (msg.isNoteOn() && msg.getVelocity() > 0 && msg.getChannel() == 10) {
-      int note = msg.getNoteNumber();
-      if (note >= 36 && note < 36 + numSetupButtons) {
-        int setupIdx = note - 36;
-        juce::Component::SafePointer<MainComponent> safeThis(this);
-        juce::MessageManager::callAsync([safeThis, setupIdx]() {
-          if (safeThis != nullptr)
-            safeThis->loadRigFile(setupIdx);
-        });
-      }
-    }
 
     queuePlayableMidi(source, msg);
 
