@@ -3764,5 +3764,7 @@
   "picker:tab_all": "सभी",
   "picker:tab_effects": "इफ़ेक्ट्स",
   "picker:tab_favorites": "पसंदीदा",
-  "picker:tab_instruments": "वाद्य"
+  "picker:tab_instruments": "वाद्य",
+  "whatsnew:v210_detail": "नया Grand 73 कॉन्सर्ट पियानो, 4-सर्किट ADAA B3 प्रीएम्प + Leslie 122/147/760 ट्यूनिंग वाला Doo-B कंसोल, HotelBar Room 200A/73 UI, स्मार्ट प्लगइन पिकर (पसंदीदा, हाल के, खोज), Master MIDI Clock Out + 5 क्लिक टोन + मल्टीचैनल क्लिक रूटिंग, बंगाली (23वीं भाषा) और चैनल 10 ड्रम-पैड सुधार।",
+  "whatsnew:v210_title": "Grand 73, Doo-B व HotelBar कंसोल, स्मार्ट प्लगइन पिकर और Master MIDI Clock (v2.1.0)"
 }

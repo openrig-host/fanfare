@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Ολα",
   "picker:tab_effects": "Εφε",
   "picker:tab_favorites": "Αγαπημενα",
-  "picker:tab_instruments": "Οργανα"
+  "picker:tab_instruments": "Οργανα",
+  "whatsnew:v210_detail": "Νεο πιανο Grand 73, κονσολα Doo-B με προενισχυτη B3 ADAA 4 κυκλωματων + ρυθμιση Leslie 122/147/760, περιβαλλον HotelBar Room 200A/73, Smart Plugin Picker (αγαπημενα, προσφατα, αναζητηση), Master MIDI Clock Out + 5 ηχοι κλικ + πολυκαναλη δρομολογηση, Μπενγκαλι (23η γλωσσα) και διορθωση pad Καναλιου 10.",
+  "whatsnew:v210_title": "Κονσολες Grand 73, Doo-B & HotelBar, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

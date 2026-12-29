@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Alle",
   "picker:tab_effects": "Effecten",
   "picker:tab_favorites": "Favorieten",
-  "picker:tab_instruments": "Instrumenten"
+  "picker:tab_instruments": "Instrumenten",
+  "whatsnew:v210_detail": "Nieuwe Grand 73 concertvleugel, Doo-B console met 4-circuit ADAA B3 preamp + Leslie 122/147/760 afstelling, HotelBar Room 200A/73 UI, Smart Plugin Picker (favorieten, recent, zoeken), Master MIDI Clock Out + 5 kliktonen + meerkanaals klikrouting, Bengaals (23e taal) en Kanaal-10 drumpad-fix.",
+  "whatsnew:v210_title": "Grand 73, Doo-B & HotelBar Consoles, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

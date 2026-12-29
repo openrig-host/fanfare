@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Lahat",
   "picker:tab_effects": "Effects",
   "picker:tab_favorites": "Paborito",
-  "picker:tab_instruments": "Instrumento"
+  "picker:tab_instruments": "Instrumento",
+  "whatsnew:v210_detail": "Bagong Grand 73 concert piano, Doo-B console na may 4-circuit ADAA B3 preamp + Leslie 122/147/760 tuning, HotelBar Room 200A/73 UI, Smart Plugin Picker (paborito, kamakailan, paghahanap), Master MIDI Clock Out + 5 click tones + multichannel click routing, Bengali (ika-23 wika), at Channel 10 drum-pad fix.",
+  "whatsnew:v210_title": "Grand 73, Doo-B & HotelBar Consoles, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

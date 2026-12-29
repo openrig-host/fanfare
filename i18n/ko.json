@@ -3764,5 +3764,7 @@
   "picker:tab_all": "전체",
   "picker:tab_effects": "이펙트",
   "picker:tab_favorites": "즐겨찾기",
-  "picker:tab_instruments": "악기"
+  "picker:tab_instruments": "악기",
+  "whatsnew:v210_detail": "새 Grand 73 콘서트 피아노, 4회로 ADAA B3 프리앰프와 Leslie 122/147/760 튜닝의 Doo-B 콘솔, HotelBar Room 200A/73 UI, 스마트 플러그인 피커(즐겨찾기, 최근, 검색), Master MIDI Clock Out + 5종 클릭음 + 멀티채널 클릭 라우팅, 벵골어(23번째 언어), 채널 10 드럼 패드 수정.",
+  "whatsnew:v210_title": "Grand 73, Doo-B, HotelBar 콘솔, 스마트 플러그인 피커 & Master MIDI Clock (v2.1.0)"
 }

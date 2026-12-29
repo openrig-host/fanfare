@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Усі",
   "picker:tab_effects": "Ефекти",
   "picker:tab_favorites": "Обране",
-  "picker:tab_instruments": "Інструменти"
+  "picker:tab_instruments": "Інструменти",
+  "whatsnew:v210_detail": "Новий рояль Grand 73, консоль Doo-B з 4-схемним ADAA преампом B3 і налаштуванням Leslie 122/147/760, інтерфейс HotelBar Room 200A/73, Розумний вибір плагінів (обране, нещодавні, пошук), Master MIDI Clock Out + 5 тембрів кліку + багатоканальний вивід, бенгальська (23-тя мова) та виправлення педів 10 каналу.",
+  "whatsnew:v210_title": "Консолі Grand 73, Doo-B і HotelBar, Розумний вибір плагінів і Master MIDI Clock (v2.1.0)"
 }

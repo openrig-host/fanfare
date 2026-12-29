@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Tat ca",
   "picker:tab_effects": "Hieu ung",
   "picker:tab_favorites": "Yeu thich",
-  "picker:tab_instruments": "Nhac cu"
+  "picker:tab_instruments": "Nhac cu",
+  "whatsnew:v210_detail": "Piano hoa nhac Grand 73 moi, bang Doo-B voi preamp B3 ADAA 4 mach + tinh chinh Leslie 122/147/760, giao dien HotelBar Room 200A/73, Bo chon Plugin thong minh (yeu thich, gan day, tim kiem), Master MIDI Clock Out + 5 am click + dinh tuyen da kenh, tieng Bengal (ngon ngu thu 23), va sua loi pad Kenh 10.",
+  "whatsnew:v210_title": "Bang dieu khien Grand 73, Doo-B & HotelBar, Bo chon Plugin & Master MIDI Clock (v2.1.0)"
 }

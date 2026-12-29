@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Tumu",
   "picker:tab_effects": "Efektler",
   "picker:tab_favorites": "Favoriler",
-  "picker:tab_instruments": "Enstrumanlar"
+  "picker:tab_instruments": "Enstrumanlar",
+  "whatsnew:v210_detail": "Yeni Grand 73 konser piyanosu, 4 devreli ADAA B3 preamp + Leslie 122/147/760 ayarli Doo-B konsolu, HotelBar Room 200A/73 arayuzu, Akilli Eklenti Secici (favoriler, son kullanilanlar, arama), Master MIDI Clock Out + 5 klik tonu + cok kanalli cikis, Bengalce (23. dil) ve Kanal 10 pad duzeltmesi.",
+  "whatsnew:v210_title": "Grand 73, Doo-B ve HotelBar Konsollari, Akilli Eklenti Secici ve Master MIDI Clock (v2.1.0)"
 }

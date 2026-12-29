@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Osszes",
   "picker:tab_effects": "Effektek",
   "picker:tab_favorites": "Kedvencek",
-  "picker:tab_instruments": "Hangszerek"
+  "picker:tab_instruments": "Hangszerek",
+  "whatsnew:v210_detail": "Uj Grand 73 koncertzongora, Doo-B konzol 4-aramkoros ADAA B3 elofokkal + Leslie 122/147/760 hangolassal, HotelBar Room 200A/73 felulet, Okos Pluginvalaszto (kedvencek, legutobbi, kereses), Master MIDI Clock Out + 5 klikkhang + tobbcsatornas klikk, bengali (23. nyelv) es 10-es csatorna pad javitas.",
+  "whatsnew:v210_title": "Grand 73, Doo-B es HotelBar konzolok, Okos Pluginvalaszto es Master MIDI Clock (v2.1.0)"
 }

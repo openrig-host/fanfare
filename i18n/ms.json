@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Semua",
   "picker:tab_effects": "Kesan",
   "picker:tab_favorites": "Kegemaran",
-  "picker:tab_instruments": "Instrumen"
+  "picker:tab_instruments": "Instrumen",
+  "whatsnew:v210_detail": "Piano konsert Grand 73 baharu, konsol Doo-B dengan preamp B3 ADAA 4-litar + talaan Leslie 122/147/760, antara muka HotelBar Room 200A/73, Smart Plugin Picker (kegemaran, terkini, carian), Master MIDI Clock Out + 5 nada klik + penghalaan klik berbilang saluran, Bengali (bahasa ke-23), dan pembaikan pad Saluran 10.",
+  "whatsnew:v210_title": "Konsol Grand 73, Doo-B & HotelBar, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

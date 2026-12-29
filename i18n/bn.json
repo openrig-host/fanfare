@@ -3933,5 +3933,7 @@
   "picker:tab_all": "সব",
   "picker:tab_effects": "ইফেক্ট",
   "picker:tab_favorites": "প্রিয়",
-  "picker:tab_instruments": "বাদ্যযন্ত্র"
+  "picker:tab_instruments": "বাদ্যযন্ত্র",
+  "whatsnew:v210_detail": "নতুন Grand 73 কনসার্ট পিয়ানো, 4-সার্কিট ADAA B3 প্রিঅ্যাম্প + Leslie 122/147/760 টিউনিংসহ Doo-B কনসোল, HotelBar Room 200A/73 UI, স্মার্ট প্লাগইন পিকার (প্রিয়, সাম্প্রতিক, অনুসন্ধান), Master MIDI Clock Out + 5টি ক্লিক টোন + মাল্টিচ্যানেল ক্লিক রাউটিং, বাংলা (২৩তম ভাষা) এবং চ্যানেল ১০ ড্রাম-প্যাড ফিক্স।",
+  "whatsnew:v210_title": "Grand 73, Doo-B ও HotelBar কনসোল, স্মার্ট প্লাগইন পিকার এবং Master MIDI Clock (v2.1.0)"
 }

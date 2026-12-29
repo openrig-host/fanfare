@@ -3764,5 +3764,7 @@
   "picker:tab_all": "全部",
   "picker:tab_effects": "效果器",
   "picker:tab_favorites": "收藏",
-  "picker:tab_instruments": "乐器"
+  "picker:tab_instruments": "乐器",
+  "whatsnew:v210_detail": "新增 Grand 73 音乐会钢琴，Doo-B 控制台配备 4 电路 ADAA B3 前级与 Leslie 122/147/760 调校，全新 HotelBar Room 200A/73 界面，智能插件选择器（收藏、最近、模糊搜索），Master MIDI Clock 输出 + 5 种节拍器音色 + 多通道输出，新增孟加拉语（第 23 种语言），并修复第 10 通道打击垫问题。",
+  "whatsnew:v210_title": "Grand 73、Doo-B 与 HotelBar 控制台、智能插件选择器及 Master MIDI Clock (v2.1.0)"
 }

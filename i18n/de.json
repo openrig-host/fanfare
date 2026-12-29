@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Alle",
   "picker:tab_effects": "Effekte",
   "picker:tab_favorites": "Favoriten",
-  "picker:tab_instruments": "Instrumente"
+  "picker:tab_instruments": "Instrumente",
+  "whatsnew:v210_detail": "Neuer Grand 73 Konzertfluegel, Doo-B Konsole mit 4-Kreis ADAA B3 Preamp + Leslie 122/147/760 Tuning, HotelBar Room 200A/73 UI, Smart Plugin Picker (Favoriten, Zuletzt, Suche), Master MIDI Clock Out + 5 Klick-Toene + Mehrkanal-Klick, Bengalisch (23. Sprache) und Kanal-10 Drum-Pad Fix.",
+  "whatsnew:v210_title": "Grand 73, Doo-B & HotelBar Konsolen, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

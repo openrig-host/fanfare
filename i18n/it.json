@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Tutti",
   "picker:tab_effects": "Effetti",
   "picker:tab_favorites": "Preferiti",
-  "picker:tab_instruments": "Strumenti"
+  "picker:tab_instruments": "Strumenti",
+  "whatsnew:v210_detail": "Nuovo piano Grand 73, console Doo-B con preamp B3 ADAA a 4 circuiti + taratura Leslie 122/147/760, interfaccia HotelBar Room 200A/73, Smart Plugin Picker (preferiti, recenti, ricerca), Master MIDI Clock Out + 5 toni click + routing multicanale, bengalese (23a lingua) e fix pad Canale 10.",
+  "whatsnew:v210_title": "Console Grand 73, Doo-B & HotelBar, Smart Plugin Picker & Master MIDI Clock (v2.1.0)"
 }

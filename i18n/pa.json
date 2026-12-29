@@ -3764,5 +3764,7 @@
   "picker:tab_all": "ਸਾਰੇ",
   "picker:tab_effects": "ਇਫੈਕਟਸ",
   "picker:tab_favorites": "ਪਸੰਦੀਦਾ",
-  "picker:tab_instruments": "ਸਾਜ਼"
+  "picker:tab_instruments": "ਸਾਜ਼",
+  "whatsnew:v210_detail": "ਨਵਾਂ Grand 73 ਕਾਂਸਰਟ ਪਿਆਨੋ, 4-ਸਰਕਟ ADAA B3 ਪ੍ਰੀਐਂਪ + Leslie 122/147/760 ਟਿਊਨਿੰਗ ਵਾਲਾ Doo-B ਕੰਸੋਲ, HotelBar Room 200A/73 UI, ਸਮਾਰਟ ਪਲੱਗਇਨ ਪਿਕਰ (ਪਸੰਦੀਦਾ, ਹਾਲੀਆ, ਖੋਜ), Master MIDI Clock Out + 5 ਕਲਿੱਕ ਟੋਨ + ਮਲਟੀਚੈਨਲ ਕਲਿੱਕ ਰੂਟਿੰਗ, ਬੰਗਾਲੀ (23ਵੀਂ ਭਾਸ਼ਾ) ਅਤੇ ਚੈਨਲ 10 ਡਰੱਮ-ਪੈਡ ਸੁਧਾਰ।",
+  "whatsnew:v210_title": "Grand 73, Doo-B ਤੇ HotelBar ਕੰਸੋਲ, ਸਮਾਰਟ ਪਲੱਗਇਨ ਪਿਕਰ ਅਤੇ Master MIDI Clock (v2.1.0)"
 }

@@ -3764,5 +3764,7 @@
   "picker:tab_all": "ทั้งหมด",
   "picker:tab_effects": "เอฟเฟกต์",
   "picker:tab_favorites": "รายการโปรด",
-  "picker:tab_instruments": "เครื่องดนตรี"
+  "picker:tab_instruments": "เครื่องดนตรี",
+  "whatsnew:v210_detail": "เปียโนคอนเสิร์ต Grand 73 ใหม่, คอนโซล Doo-B พร้อมปรีแอมป์ B3 ADAA 4 วงจรและการปรับจูน Leslie 122/147/760, หน้าตา HotelBar Room 200A/73, ตัวเลือกปลั๊กอินอัจฉริยะ (รายการโปรด ล่าสุด ค้นหา), Master MIDI Clock Out + 5 เสียงคลิก + เส้นทางคลิกหลายแชนเนล, ภาษาเบงกาลี (ภาษาที่ 23) และแก้ปัญหาแพดแชนเนล 10",
+  "whatsnew:v210_title": "คอนโซล Grand 73, Doo-B & HotelBar, ตัวเลือกปลั๊กอินอัจฉริยะ และ Master MIDI Clock (v2.1.0)"
 }

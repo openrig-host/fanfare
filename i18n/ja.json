@@ -3764,5 +3764,7 @@
   "picker:tab_all": "すべて",
   "picker:tab_effects": "エフェクト",
   "picker:tab_favorites": "お気に入り",
-  "picker:tab_instruments": "音源"
+  "picker:tab_instruments": "音源",
+  "whatsnew:v210_detail": "新コンサートピアノ Grand 73、4回路ADAAプリアンプとLeslie 122/147/760調整の Doo-B コンソール、HotelBar Room 200A/73 UI、スマートプラグインピッカー（お気に入り・最近・検索）、Master MIDI Clock Out + 5種クリック音 + マルチチャンネル出力、ベンガル語（23言語目）、Ch10ドラムパッド修正。",
+  "whatsnew:v210_title": "Grand 73・Doo-B・HotelBarコンソール、スマートプラグインピッカー & Master MIDI Clock (v2.1.0)"
 }

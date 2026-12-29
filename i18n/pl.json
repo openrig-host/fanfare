@@ -3764,5 +3764,7 @@
   "picker:tab_all": "Wszystkie",
   "picker:tab_effects": "Efekty",
   "picker:tab_favorites": "Ulubione",
-  "picker:tab_instruments": "Instrumenty"
+  "picker:tab_instruments": "Instrumenty",
+  "whatsnew:v210_detail": "Nowy fortepian Grand 73, konsola Doo-B z 4-ukladowym preampem ADAA B3 + strojeniem Leslie 122/147/760, interfejs HotelBar Room 200A/73, Smart Plugin Picker (ulubione, ostatnie, wyszukiwanie), Master MIDI Clock Out + 5 brzmien klika + routing wielokanalowy, bengalski (23. jezyk) i poprawka padow Kanalu 10.",
+  "whatsnew:v210_title": "Konsole Grand 73, Doo-B i HotelBar, Smart Plugin Picker i Master MIDI Clock (v2.1.0)"
 }
