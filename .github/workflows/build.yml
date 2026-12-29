@@ -84,7 +84,7 @@ jobs:
 
   build-macos-arch:
     name: "macOS (${{ matrix.arch }})"
-    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26' || 'macos-15' }}
+    runs-on: macos-26
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -167,7 +167,7 @@ jobs:
     name: "macOS (Merge Universal, Sign & Package)"
     needs: build-macos-arch
     if: github.event_name != 'pull_request'
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: Checkout Fanfare

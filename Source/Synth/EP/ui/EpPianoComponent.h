@@ -328,6 +328,7 @@ public:
       if (img.isValid()) {
         g.saveState();
         g.reduceClipRegion(bannerRect);
+        g.setOpacity(1.0f);
         g.drawImage(img, br, juce::RectanglePlacement::fillDestination);
         // Subtle recessed shadow at top & bottom of studio banner
         g.setGradientFill(juce::ColourGradient(juce::Colour(0x70000000), 0.0f, br.getY(),
@@ -568,15 +569,17 @@ public:
     placeCluster(rightCluster, {4, 5, 6, 11, 12, 13});
 
     // Place DRIVE (3) top-center and CHORUS (10) bottom-center inside the diamond!
+    // Mirror the labels inward into the wide belly of the diamond so CHORUS never
+    // spills across the narrow bottom bezel point.
     const int dKnobSize = juce::jlimit(42, 54, centerSlot.getHeight() / 2 - 22);
-    auto topHalf = centerSlot.withHeight(centerSlot.getHeight() / 2).reduced(0, 4);
-    auto botHalf = centerSlot.withTop(centerSlot.getCentreY()).reduced(0, 4);
+    auto topHalf = centerSlot.withHeight(centerSlot.getHeight() / 2).reduced(0, 6);
+    auto botHalf = centerSlot.withTop(centerSlot.getCentreY()).reduced(0, 6);
 
     auto drvLbl = topHalf.removeFromBottom(14);
     knobs[3].setBounds(topHalf.withSizeKeepingCentre(dKnobSize, dKnobSize));
     knobLabels[3].setBounds(drvLbl);
 
-    auto choLbl = botHalf.removeFromBottom(14);
+    auto choLbl = botHalf.removeFromTop(14);
     knobs[10].setBounds(botHalf.withSizeKeepingCentre(dKnobSize, dKnobSize));
     knobLabels[10].setBounds(choLbl);
   }

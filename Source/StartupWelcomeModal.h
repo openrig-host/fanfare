@@ -504,6 +504,10 @@ private:
     void paintWhatsNew(juce::Graphics& g, juce::Rectangle<int> area, const Theme& t) const {
         struct Bullet { const char* titleId; const char* title; const char* detailId; const char* detail; };
         static constexpr Bullet kItems[] = {
+            {"whatsnew:v210_title",
+             "Grand 73, Doo-B & HotelBar Consoles, Smart Plugin Picker & Master MIDI Clock (v2.1.0)",
+             "whatsnew:v210_detail",
+             "New Grand 73 concert piano, Doo-B studio console with 4-circuit ADAA B3 preamp + Leslie 122/147/760 tuning, HotelBar Room 200A/73 console UI, Smart Plugin Picker (favorites, recents, fuzzy search), Master MIDI Clock Out + 5 click tones + multichannel click routing, Bangla (23rd language), and Channel 10 drum-pad fix."},
             {"whatsnew:v202_title",
              "22 Languages, Hairspray & Quadra Edit Redesign, and DYN RTA EQ (v2.0.2)",
              "whatsnew:v202_detail",
@@ -520,14 +524,14 @@ private:
              "Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
              nullptr,
              "Per-strip multi-select MIDI input device routing, right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager, and Pass All CC auto-retain."},
-            {nullptr,
-             "HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
-             nullptr,
-             "HALion 7 reliable loading, B3 Leslie 122/147/760 + Open/Closed cabinet resonance, slim VST Pass All CC bar, plus macOS Click MIDI Learn (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5), thanks to scottanious!"},
         };
 
+        g.saveState();
+        g.reduceClipRegion(area);
         int y = area.getY();
         for (const auto& item : kItems) {
+            if (y + 45 > area.getBottom())
+                break;
             const juce::String titleStr = item.titleId != nullptr
                 ? TR_ID(item.titleId, item.title) : juce::String(item.title);
             const juce::String detailStr = item.detailId != nullptr
@@ -548,6 +552,7 @@ private:
                              juce::Justification::topLeft, 2);
             y += 30;
         }
+        g.restoreState();
     }
 
     // ListBoxModel for Recent Songs

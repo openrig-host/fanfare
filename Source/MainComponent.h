@@ -1135,21 +1135,7 @@ private:
       }
     }
 
-    if (msg.isNoteOn() && msg.getVelocity() > 0 && msg.getChannel() == 10) {
-      int note = msg.getNoteNumber();
-      if (note >= 36 && note < 36 + numSetupButtons) {
-        trace.route = "Setlist shortcut + playable input";
-        int setupIdx = note - 36;
-        juce::Component::SafePointer<MainComponent> safeThis(this);
-        juce::MessageManager::callAsync([safeThis, setupIdx]() {
-          if (safeThis != nullptr)
-            safeThis->loadRigFile(setupIdx);
-        });
-      }
-    }
-
-    if (!trace.route.startsWith("Setlist shortcut"))
-      trace.route = "Playable input";
+    trace.route = "Playable input";
     queuePlayableMidi(source, msg);
 
     // Route note-on to active sampler overlay for learning
