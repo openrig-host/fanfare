@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CC Assignment Manager â€” Studio Console Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d0f12;
+      --card: #16181d;
+      --border: #2a2e37;
+      --foreground: #e6e9ef;
+      --muted-foreground: #8f97a6;
+      --primary: #c87424;
+      --primary-foreground: #fffaf2;
+    }
+    /* Authentic Fanfare Studio Hardware Surface inside the preview frame */
+    .fanfare-shell {
+      background: #141619;
+      color: #e6e9ef;
+      border: 1px solid #2b2f38;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+    .fanfare-surface {
+      background: #1b1e23;
+      border: 1px solid #2a2e37;
+    }
+    .fanfare-sunken {
+      background: #101215;
+      border: 1px solid #242830;
+    }
+    .fanfare-input {
+      background: #111317;
+      border: 1px solid #2e333d;
+      color: #e6e9ef;
+    }
+    .fanfare-input:focus {
+      outline: none;
+      border-color: #d9822b;
+    }
+    .fanfare-btn {
+      background: #22262d;
+      border: 1px solid #343944;
+      color: #d6dbe4;
+      transition: all 120ms ease;
+    }
+    .fanfare-btn:hover {
+      background: #2a2f38;
+      border-color: #4a5262;
+      color: #ffffff;
+    }
+    .fanfare-btn-primary {
+      background: #c87424;
+      border: 1px solid #df8b39;
+      color: #fffaf2;
+      transition: all 120ms ease;
+    }
+    .fanfare-btn-primary:hover {
+      background: #da812c;
+    }
+    .fanfare-btn-danger:hover {
+      border-color: #cf4a4a;
+      color: #ff8c8c;
+      background: rgba(207, 74, 74, 0.12);
+    }
+    .fader-track {
+      background: linear-gradient(180deg, #0b0d10 0%, #15181d 100%);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .fader-cap {
+      background: linear-gradient(180deg, #434956 0%, #2a2e37 50%, #1e2128 100%);
+      border: 1px solid #596172;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    #studioTooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      max-width: 270px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #0d0f13;
+      border: 1px solid #454c5c;
+      color: #edf0f5;
+      font-size: 11.5px;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 110ms ease, transform 110ms ease;
+    }
+    #studioTooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-4">
+
+    <!-- Prototype Sandbox Controls -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">Prototype Sandbox</span>
+        <span class="text-[var(--border)]">|</span>
+        <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+          Active Song:
+          <select id="songSwitcher" class="bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1 text-[var(--foreground)] text-xs focus:outline-none focus:border-[var(--primary)]">
+            <option value="superstition">Superstition (Strip 1 = B3 Organ)</option>
+            <option value="uptown">Uptown Funk (Strip 1 = Synth Bass)</option>
+            <option value="ballad">Slow Ballad (Strip 1 = Piano + Legacy CC 18)</option>
+          </select>
+        </label>
+      </div>
+      <span class="text-[var(--muted-foreground)]">Fanfare Studio Dark preview &middot; click any Learn button to simulate MIDI.</span>
+    </div>
+
+    <!-- Fanfare Studio Dialog Frame -->
+    <div class="fanfare-shell rounded-xl overflow-hidden">
+
+      <!-- Top Studio Header -->
+      <div class="px-5 py-3.5 border-b border-[#272b33] flex flex-wrap items-center justify-between gap-3" style="background: linear-gradient(180deg, #1f2329 0%, #16191d 100%);">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center border border-[#353b47]" style="background: linear-gradient(180deg, #272c35 0%, #191c22 100%);">
+            <svg class="w-5 h-5 text-[#e29542]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="2" y1="14" x2="6" y2="14"></line><line x1="10" y1="8" x2="14" y2="8"></line><line x1="18" y1="16" x2="22" y2="16"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-sm font-semibold tracking-wide text-[#f3f5f8]">CC Assignment Manager</h1>
+              <span id="stripBadge" class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#101215] border border-[#323742] text-[#e29542]">STRIP 1 &middot; B3 ORGAN</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5 text-xs text-[#8f97a6]">
+              <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#58c488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="6" y1="7" x2="6" y2="13"/><line x1="10" y1="7" x2="10" y2="13"/><line x1="14" y1="7" x2="14" y2="13"/><line x1="18" y1="7" x2="18" y2="13"/></svg>
+                Stage Setup: <strong class="text-[#d6dbe4] font-medium">Home KeyLab</strong>
+              </span>
+              <span class="text-[#3e4452]">&middot;</span>
+              <span>Song: <strong id="headerSong" class="text-[#d6dbe4] font-medium">Superstition</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <label class="flex items-center gap-1.5 text-[#8f97a6]" data-tip="Choose which MIDI channel this strip listens to. Global uses your app default; Omni listens to all 16 channels.">
+            <span>MIDI Ch</span>
+            <select id="midiChSelect" class="fanfare-input rounded px-2 py-1 text-xs">
+              <option>Global</option>
+              <option>Omni</option>
+              <option>Ch 1</option>
+              <option>Ch 2</option>
+              <option>Ch 3</option>
+              <option>None (Routed Only)</option>
+            </select>
+          </label>
+          <button type="button" id="helpBtn" data-tip="Open the CC Assignments &amp; Inverse Drawbars section of the User Manual." class="fanfare-btn px-2.5 py-1 rounded inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-[#8f97a6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Help
+          </button>
+          <button type="button" id="closeDialogBtn" data-tip="Close CC Assignment Manager (prompts if you have unsaved changes)." class="fanfare-btn fanfare-btn-danger px-2.5 py-1 rounded inline-flex items-center gap-1 font-medium">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Tab Bar with Icons -->
+      <div class="px-5 border-b border-[#252932] bg-[#121418] flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs">
+        <button type="button" data-tab="mixer" data-tip="Map FOH fader, IEM fader, Strip Mute, and Instrument A/B Swap for this strip." class="tab-btn inline-flex items-center gap-2 px-3.5 py-2.5 font-semibold border-b-2 border-[#e29542] text-[#f3f5f8]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+          Mixer &amp; Strip
+        </button>
+        <button type="button" data-tab="plugins" data-tip="Map hardware knobs, sliders, and drawbars to plugin parameters in this song." class="tab-btn inline-flex items-center gap-2 px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[#8f97a6] hover:text-[#e6e9ef]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="12" x2="16" y2="8"/></svg>
+          Plugin CCs
+          <span id="pluginCountBadge" class="px-1.5 py-0.5 rounded-full bg-[#22262e] text-[#c7cdd8] font-mono">2</span>
+        </button>
+        <button type="button" data-tab="advanced" data-tip="Forward or remap raw CCs straight to plugins, or filter MIDI Learn by channel." class="tab-btn inline-flex items-center gap-2 px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[#8f97a6] hover:text-[#e6e9ef]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Passthrough &amp; Advanced
+        </button>
+      </div>
+
+      <!-- Active Learn Banner -->
+      <div id="learnBanner" class="hidden px-5 py-3 border-b border-[#5b3d1e] bg-[#2b1e10] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#f09d42] animate-pulse"></span>
+          <span id="learnBannerText" class="font-medium text-[#ffdfb8]"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="simHardwareBtn" class="fanfare-btn-primary px-3 py-1 rounded font-semibold">
+            Simulate Hardware Move
+          </button>
+          <button type="button" id="cancelLearnBtn" class="fanfare-btn px-2.5 py-1 rounded">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: MIXER & STRIP (3-Column Vertical Console Modules!) -->
+      <section id="tab-mixer" class="p-5 space-y-4">
+
+        <!-- Controller + Scope Bar -->
+        <div class="fanfare-sunken rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <label class="flex items-center gap-2 text-[#9ba3b2]" data-tip="Choose which Stage Setup controller role to listen to when Learning FOH, IEM, or Mute.">
+            <svg class="w-4 h-4 text-[#8f97a6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="6" x2="6" y2="12"/><line x1="10" y1="6" x2="10" y2="12"/><line x1="14" y1="6" x2="14" y2="12"/><line x1="18" y1="6" x2="18" y2="12"/></svg>
+            <span>Controller</span>
+            <select id="stageRoleSelect" class="fanfare-input rounded px-2.5 py-1 text-xs">
+              <option value="Main Keys|KeyLab 88">Main Keys (KeyLab 88)</option>
+              <option value="Fader Bank|nanoKONTROL2">Fader Bank (nanoKONTROL2)</option>
+            </select>
+          </label>
+
+          <div class="flex items-center gap-2">
+            <span class="text-[#9ba3b2]">Learn saves to</span>
+            <div class="inline-flex rounded-md border border-[#323742] bg-[#16191e] p-0.5">
+              <button type="button" id="scopeSharedBtn" data-tip="Saves into your active Stage Setup (Home KeyLab) so this fader or button follows Strip 1 across every song." class="px-2.5 py-1 rounded text-xs font-semibold bg-[#c87424] text-[#fffaf2] whitespace-nowrap">
+                Every song
+              </button>
+              <button type="button" id="scopeSongBtn" data-tip="Saves only inside this song file, overriding your Stage Setup while this song is loaded." class="px-2.5 py-1 rounded text-xs font-medium text-[#8f97a6] hover:text-[#e6e9ef] max-w-[220px] truncate whitespace-nowrap">
+                Just this song (Superstition)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Console Modules: FOH / IEM / MUTE -->
+        <div id="mixerModules" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+
+        <!-- Instrument A/B Swap Module -->
+        <div class="fanfare-surface rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-md bg-[#121418] border border-[#2f3440] flex items-center justify-center text-[#5ca8e6]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-[#f0f2f5]">Instrument A / B Swap</div>
+                <div class="text-xs text-[#88909f]">Alternate between two loaded plugins with one pedal or button</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-xs bg-[#121418] border border-[#2f3440] text-[#9ba3b2]">This song</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center text-xs">
+            <select id="swapA" class="sm:col-span-4 fanfare-input rounded-md px-2.5 py-1.5">
+              <option value="">Plugin A (none)</option>
+              <option value="b3" selected>Chain 1: B3 Organ</option>
+              <option value="ep">Chain 2: HotelBar Wurli</option>
+            </select>
+            <div class="hidden sm:flex sm:col-span-1 justify-center text-[#596172]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg>
+            </div>
+            <select id="swapB" class="sm:col-span-4 fanfare-input rounded-md px-2.5 py-1.5">
+              <option value="">Plugin B (none)</option>
+              <option value="b3">Chain 1: B3 Organ</option>
+              <option value="ep" selected>Chain 2: HotelBar Wurli</option>
+            </select>
+            <div class="sm:col-span-3 flex items-center gap-2">
+              <input id="swapCC" type="text" value="64" placeholder="CC" class="w-14 fanfare-input rounded-md px-2 py-1.5 text-center font-mono" />
+              <button type="button" id="swapLearnBtn" data-tip="Click, then press a pedal or button to alternate between Plugin A and Plugin B with zero audio gap." class="fanfare-btn flex-1 py-1.5 px-2.5 rounded-md font-medium inline-flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#e29542]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+                Learn
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Link to Rig-Wide Stage Setup Overview -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs text-[#88909f]">
+          <span>Shared controls follow Strip 1 across every song using Home KeyLab.</span>
+          <button type="button" id="openRigOverviewBtn" data-tip="Open the rig-wide Stage Setup overview to see all shared strip faders plus Click and Backing Track controls." class="inline-flex items-center gap-1 text-[#e29542] hover:text-[#f5b064] font-medium">
+            <span>All Stage Setup controls (Click &amp; Backing)</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: PLUGIN CCs -->
+      <section id="tab-plugins" class="hidden p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#252932] text-xs">
+          <div>
+            <div class="font-semibold text-[#f0f2f5]">Plugin Parameter Mappings</div>
+            <div class="text-[#88909f]">Saved inside <strong id="pluginSongName" class="text-[#d6dbe4]">Superstition</strong></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="quickLearnBtn" data-tip="Click Quick Learn, wiggle any knob on your plugin UI, then move a knob or fader on your hardware controller." class="fanfare-btn-primary px-3 py-1.5 rounded-md font-semibold inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+              Quick Learn
+            </button>
+            <button type="button" id="toggleAddPluginBtn" data-tip="Pick a plugin, parameter, and CC number manually." class="fanfare-btn px-3 py-1.5 rounded-md font-medium">
+              + Manual Map
+            </button>
+          </div>
+        </div>
+
+        <div id="manualAddBox" class="hidden fanfare-sunken rounded-lg p-3.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-4">
+              <label class="block text-[#88909f] mb-1">Plugin</label>
+              <select id="manualPlugin" class="w-full fanfare-input rounded-md px-2.5 py-1.5">
+                <option>B3 Organ</option>
+                <option>HotelBar Wurli</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[#88909f] mb-1">Parameter</label>
+              <select id="manualParam" class="w-full fanfare-input rounded-md px-2.5 py-1.5">
+                <option>Drawbar 16'</option>
+                <option>Drawbar 8'</option>
+                <option>Leslie Speed</option>
+                <option>Overdrive</option>
+                <option>Expression Swell</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[#88909f] mb-1">CC #</label>
+              <input id="manualCC" type="text" value="14" class="w-full fanfare-input rounded-md px-2.5 py-1.5 font-mono" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" id="manualAddSubmit" class="fanfare-btn-primary w-full py-1.5 rounded-md font-semibold">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fanfare-sunken rounded-lg overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#252932] text-[#7f8796] uppercase tracking-wider">
+                <th class="py-2.5 px-3.5 font-medium">CC</th>
+                <th class="py-2.5 px-3.5 font-medium">Plugin &amp; Parameter</th>
+                <th class="py-2.5 px-3.5 font-medium">Range</th>
+                <th class="py-2.5 px-3.5 font-medium">Mode</th>
+                <th class="py-2.5 px-3.5 font-medium text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pluginRows" class="divide-y divide-[#20242c]"></tbody>
+          </table>
+        </div>
+
+        <div class="fanfare-surface rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <svg class="w-4 h-4 text-[#8f97a6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="6" x2="6" y2="12"/><line x1="10" y1="6" x2="10" y2="12"/><line x1="14" y1="6" x2="14" y2="12"/><line x1="18" y1="6" x2="18" y2="12"/></svg>
+            <span class="font-medium text-[#d6dbe4]">Controller Template</span>
+            <select class="fanfare-input rounded px-2 py-1">
+              <option>Arturia</option>
+              <option>Korg</option>
+              <option>Novation</option>
+              <option>Roland</option>
+            </select>
+            <select class="fanfare-input rounded px-2 py-1">
+              <option>KeyLab Series (Knob Banks)</option>
+              <option>KeyLab MkII (Drawbars)</option>
+            </select>
+          </div>
+          <button type="button" id="applyTemplateBtn" data-tip="Load pre-mapped CC assignments for the selected controller onto this strip." class="fanfare-btn px-3 py-1 rounded-md font-medium">
+            Apply Template
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: PASSTHROUGH & ADVANCED -->
+      <section id="tab-advanced" class="hidden p-5 space-y-4 text-xs">
+        <div class="fanfare-surface rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-[#f0f2f5]">CC Passthrough &amp; Remap</div>
+              <div class="text-[#88909f]">Forward a hardware CC straight to plugins on this strip, optionally remapping its number.</div>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-[#d6dbe4]">
+              <input type="checkbox" class="accent-[#e29542]" />
+              Pass all CCs direct
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <input type="text" placeholder="In CC" class="w-20 fanfare-input rounded px-2.5 py-1.5 font-mono" />
+            <span class="text-[#697282]">&rarr;</span>
+            <input type="text" placeholder="Out CC" class="w-20 fanfare-input rounded px-2.5 py-1.5 font-mono" />
+            <button type="button" class="fanfare-btn px-3 py-1.5 rounded-md font-medium">Add Passthrough</button>
+          </div>
+        </div>
+
+        <div class="fanfare-surface rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-[#f0f2f5]">Learn Channel Filter</div>
+            <div class="text-[#88909f]">Ignore other MIDI channels while MIDI Learn is armed in this window.</div>
+          </div>
+          <select class="fanfare-input rounded-md px-2.5 py-1.5">
+            <option>Any channel</option>
+            <option>Ch 1</option>
+            <option>Ch 2</option>
+            <option>Ch 3</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Studio Footer Bar -->
+      <div class="px-5 py-3 border-t border-[#252932] bg-[#101215] flex flex-wrap items-center justify-between gap-3 text-xs text-[#88909f]">
+        <span id="statusLine">Ready. Try learning a control, then click Close to see the save prompt.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="discardBtn" data-tip="Undo all unsaved changes made since opening this window." class="hidden fanfare-btn px-2.5 py-1 rounded text-xs">Discard</button>
+          <button type="button" id="saveSongBtn" data-tip="Save song-only overrides, plugin CCs, and swap settings into this song file." class="hidden fanfare-btn px-3 py-1 rounded text-xs font-semibold border-[#d9822b]/50 text-[#f5b064]">Save Song</button>
+          <button type="button" id="saveSetupBtn" data-tip="Write shared mapping changes to Home KeyLab (applies to every song using this Stage Setup)." class="hidden fanfare-btn-primary px-3 py-1 rounded text-xs font-semibold">Save to Home KeyLab</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save-Before-Closing Confirmation Modal -->
+    <div id="closeModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+      <div class="fanfare-shell rounded-xl max-w-md w-full overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-[#272b33] flex items-center gap-2.5" style="background:#1a1d22;">
+          <svg class="w-4 h-4 text-[#e29542] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h2 class="text-sm font-semibold text-[#f3f5f8]">Save changes before closing?</h2>
+        </div>
+        <div class="p-5 space-y-3 text-xs text-[#b5bcc9]">
+          <p>You have unsaved MIDI mapping changes:</p>
+          <ul id="closeSummaryList" class="space-y-1.5 fanfare-sunken rounded-md p-3 text-[#e6e9ef]"></ul>
+        </div>
+        <div class="px-5 py-3 border-t border-[#252932] bg-[#101215] flex flex-wrap items-center justify-end gap-2 text-xs">
+          <button type="button" id="modalCancelBtn" class="fanfare-btn px-3 py-1.5 rounded">Cancel</button>
+          <button type="button" id="modalDiscardBtn" class="fanfare-btn fanfare-btn-danger px-3 py-1.5 rounded">Discard Changes</button>
+          <button type="button" id="modalSaveBtn" class="fanfare-btn-primary px-3.5 py-1.5 rounded font-semibold">Save &amp; Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SONGS = {
+      superstition: {
+        name: "Superstition",
+        strip1: "B3 Organ",
+        pluginCCs: [
+          { cc: 12, plugin: "B3 Organ", param: "Drawbar 16'", min: "0.00", max: "1.00", inv: true, tog: false },
+          { cc: 1,  plugin: "B3 Organ", param: "Leslie Speed", min: "0.00", max: "1.00", inv: false, tog: true }
+        ]
+      },
+      uptown: {
+        name: "Uptown Funk",
+        strip1: "Synth Bass",
+        pluginCCs: [
+          { cc: 74, plugin: "Synth Bass", param: "Filter Cutoff", min: "0.10", max: "0.95", inv: false, tog: false }
+        ]
+      },
+      ballad: {
+        name: "Slow Ballad",
+        strip1: "Acoustic Piano",
+        pluginCCs: []
+      }
+    };
+
+    let stageStrip1 = {
+      foh:  { role: "Main Keys", device: "KeyLab 88", channel: 1, cc: 73 },
+      iem:  null,
+      mute: { role: "Fader Bank", device: "nanoKONTROL2", channel: 1, cc: 48 }
+    };
+
+    let songStrip1Overrides = {
+      superstition: {},
+      uptown: {
+        foh: { role: "Main Keys", device: "KeyLab 88", channel: 1, cc: 11 }
+      },
+      ballad: {
+        mute: { disabled: true }
+      }
+    };
+
+    let legacyStrip1 = {
+      superstition: { foh: null, iem: null, mute: null },
+      uptown: { foh: null, iem: null, mute: null },
+      ballad: { foh: 18, iem: null, mute: null }
+    };
+
+    let currentSong = "superstition";
+    let learnScope = "shared";
+    let armedTarget = null;
+    let simCC = 21;
+    let songDirty = false;
+    let setupDirty = false;
+
+    const snapshot = () => JSON.stringify({ stageStrip1, songStrip1Overrides, legacyStrip1, SONGS });
+    let savedSnapshot = snapshot();
+
+    const $ = (id) => document.getElementById(id);
+
+    const MODULE_DEFS = [
+      {
+        key: "foh",
+        label: "FOH Level",
+        sub: "House mix fader",
+        accent: "#4cc38a",
+        faderPos: "32%",
+        isToggle: false,
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><rect x="8" y="8" width="8" height="5" rx="1" fill="currentColor" fill-opacity="0.2"/></svg>`
+      },
+      {
+        key: "iem",
+        label: "IEM Level",
+        sub: "In-ear monitor fader",
+        accent: "#5aa9e6",
+        faderPos: "52%",
+        isToggle: false,
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`
+      },
+      {
+        key: "mute",
+        label: "Strip Mute",
+        sub: "On / off switch",
+        accent: "#e06c65",
+        isToggle: true,
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+      }
+    ];
+
+    function setTab(tab) {
+      ["mixer", "plugins", "advanced"].forEach(t => {
+        $(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "tab-btn inline-flex items-center gap-2 px-3.5 py-2.5 font-semibold border-b-2 border-[#e29542] text-[#f3f5f8]"
+          : "tab-btn inline-flex items-center gap-2 px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[#8f97a6] hover:text-[#e6e9ef]";
+      });
+    }
+
+    function setLearnScope(scope) {
+      learnScope = scope;
+      $("scopeSharedBtn").className = scope === "shared"
+        ? "px-2.5 py-1 rounded text-xs font-semibold bg-[#c87424] text-[#fffaf2] whitespace-nowrap"
+        : "px-2.5 py-1 rounded text-xs font-medium text-[#8f97a6] hover:text-[#e6e9ef] whitespace-nowrap";
+      $("scopeSongBtn").className = scope === "song"
+        ? "px-2.5 py-1 rounded text-xs font-semibold bg-[#c87424] text-[#fffaf2] max-w-[220px] truncate whitespace-nowrap"
+        : "px-2.5 py-1 rounded text-xs font-medium text-[#8f97a6] hover:text-[#e6e9ef] max-w-[220px] truncate whitespace-nowrap";
+    }
+
+    function armLearn(target) {
+      armedTarget = target;
+      const [role, device] = $("stageRoleSelect").value.split("|");
+      const scopeTxt = target.scope === "shared" ? "All songs (Home KeyLab)" : `${SONGS[currentSong].name} only`;
+      if (target.kind === "mixer") {
+        $("learnBannerText").textContent = `Listening on ${device} for Strip 1 ${target.label} (${scopeTxt})...`;
+      } else if (target.kind === "swap") {
+        $("learnBannerText").textContent = `Move a button or pedal to bind Instrument A/B Swap...`;
+      } else {
+        $("learnBannerText").textContent = `Wiggle a plugin knob, then move a hardware control on ${device}...`;
+      }
+      $("learnBanner").classList.remove("hidden");
+      render();
+    }
+
+    function cancelLearn() {
+      armedTarget = null;
+      $("learnBanner").classList.add("hidden");
+      render();
+    }
+
+    function simulateHardwareMove() {
+      if (!armedTarget) return;
+      const cc = simCC++;
+      const [role, device] = $("stageRoleSelect").value.split("|");
+
+      if (armedTarget.kind === "mixer") {
+        const key = armedTarget.key;
+        legacyStrip1[currentSong][key] = null;
+        if (armedTarget.scope === "shared") {
+          stageStrip1[key] = { role, device, channel: 1, cc };
+          delete songStrip1Overrides[currentSong][key];
+          setupDirty = true;
+          $("statusLine").textContent = `Previewing Strip 1 ${armedTarget.label} -> ${device} Ch 1 CC ${cc} (unsaved in Home KeyLab).`;
+        } else {
+          songStrip1Overrides[currentSong][key] = { role, device, channel: 1, cc };
+          songDirty = true;
+          $("statusLine").textContent = `Assigned Strip 1 ${armedTarget.label} -> ${device} Ch 1 CC ${cc} for ${SONGS[currentSong].name} only.`;
+        }
+      } else if (armedTarget.kind === "swap") {
+        $("swapCC").value = cc;
+        songDirty = true;
+        $("statusLine").textContent = `Bound Instrument A/B Swap to CC ${cc}.`;
+      } else if (armedTarget.kind === "plugin") {
+        SONGS[currentSong].pluginCCs.push({
+          cc, plugin: SONGS[currentSong].strip1, param: "Overdrive",
+          min: "0.00", max: "1.00", inv: false, tog: false
+        });
+        songDirty = true;
+        $("statusLine").textContent = `Quick Learned ${SONGS[currentSong].strip1} Overdrive -> CC ${cc}.`;
+      }
+      cancelLearn();
+    }
+
+    function renderMixerModules() {
+      const container = $("mixerModules");
+      container.innerHTML = "";
+
+      MODULE_DEFS.forEach(d => {
+        const shared = stageStrip1[d.key];
+        const over = songStrip1Overrides[currentSong][d.key];
+        const legacy = legacyStrip1[currentSong][d.key];
+        const isArmed = armedTarget && armedTarget.kind === "mixer" && armedTarget.key === d.key;
+
+        const isActive = (legacy != null) || (over && !over.disabled) || (!over && shared);
+
+        let badgeHtml = "";
+        let readoutMain = "";
+        let readoutSub = "";
+        let footerHtml = "";
+
+        if (isArmed) {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[#c87424]/20 text-[#f5b064] border border-[#c87424]/40">Listening...</span>`;
+          readoutMain = `<div class="text-sm font-semibold text-[#f5b064] animate-pulse">Move control</div>`;
+          readoutSub = `<div class="text-xs text-[#9ba3b2] mt-0.5">Waiting for MIDI input</div>`;
+          footerHtml = `<button type="button" data-cancel-learn class="fanfare-btn w-full py-1.5 rounded text-xs font-medium">Cancel</button>`;
+        } else if (legacy != null) {
+          badgeHtml = `<span data-tip="An older song-only CC mapping is taking priority over your Stage Setup. Click Use Stage Setup to inherit instead." class="cursor-help px-2 py-0.5 rounded-full text-xs font-medium bg-[#d9822b]/15 text-[#f0a854] border border-[#d9822b]/35">Legacy CC</span>`;
+          readoutMain = `<div class="text-xl font-mono font-bold text-[#f3f5f8]">CC ${legacy}</div>`;
+          readoutSub = `<div class="text-xs text-[#9ba3b2] mt-0.5">Song legacy${shared ? ` &middot; hides CC ${shared.cc}` : ""}</div>`;
+          footerHtml = `
+            <button type="button" data-use-stage="${d.key}" data-tip="Clear the older legacy CC so this strip inherits your Home KeyLab Stage Setup mapping." class="fanfare-btn-primary w-full py-1.5 rounded text-xs font-semibold">Use Stage Setup</button>
+            <button type="button" data-learn-mixer="${d.key}" data-tip="Click, then move a fader or button on your controller to replace this mapping." class="fanfare-btn w-full py-1.5 rounded text-xs">Re-learn</button>
+          `;
+        } else if (over && over.disabled) {
+          badgeHtml = `<span data-tip="This shared Stage Setup control is muted for ${SONGS[currentSong].name} only. Other songs still use it." class="cursor-help px-2 py-0.5 rounded-full text-xs font-medium bg-[#2a2f39] text-[#9ba3b2] border border-[#3a404e]">Muted in song</span>`;
+          readoutMain = `<div class="text-xl font-mono font-bold line-through text-[#5f6775]">${shared ? `CC ${shared.cc}` : "---"}</div>`;
+          readoutSub = `<div class="text-xs text-[#7f8796] mt-0.5">Disabled for ${SONGS[currentSong].name}</div>`;
+          footerHtml = `
+            <button type="button" data-revert-mixer="${d.key}" data-tip="Remove this song's mute override and go back to your Home KeyLab Stage Setup control." class="fanfare-btn w-full py-1.5 rounded text-xs font-medium inline-flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Revert to Stage Setup
+            </button>
+          `;
+        } else if (over) {
+          badgeHtml = `<span data-tip="Song-only override saved in ${SONGS[currentSong].name}. Switching to another song restores your Stage Setup default." class="cursor-help px-2 py-0.5 rounded-full text-xs font-medium bg-[#d9822b]/15 text-[#f0a854] border border-[#d9822b]/35">This song</span>`;
+          readoutMain = `<div class="text-xl font-mono font-bold text-[#f3f5f8]">CC ${over.cc}</div>`;
+          readoutSub = `<div class="text-xs text-[#9ba3b2] mt-0.5 truncate">${over.device} &middot; Ch ${over.channel}</div>`;
+          footerHtml = `
+            <div class="grid grid-cols-2 gap-1.5 w-full">
+              <button type="button" data-learn-mixer="${d.key}" data-tip="Click, then move a control on your hardware to re-learn this assignment." class="fanfare-btn py-1.5 rounded text-xs font-medium">Learn</button>
+              <button type="button" data-revert-mixer="${d.key}" data-tip="${shared ? "Remove this song override and restore the Home KeyLab Stage Setup control." : "Clear this song-only mapping."}" class="fanfare-btn py-1.5 rounded text-xs font-medium">${shared ? "Revert" : "Clear"}</button>
+            </div>
+          `;
+        } else if (shared) {
+          badgeHtml = `<span data-tip="Shared in Stage Setup Home KeyLab. Follows Strip 1 automatically in every song." class="cursor-help px-2 py-0.5 rounded-full text-xs font-medium bg-[#4cc38a]/15 text-[#66d9a3] border border-[#4cc38a]/30">All songs</span>`;
+          readoutMain = `<div class="text-xl font-mono font-bold text-[#f3f5f8]">CC ${shared.cc}</div>`;
+          readoutSub = `<div class="text-xs text-[#9ba3b2] mt-0.5 truncate">${shared.device} &middot; Ch ${shared.channel}</div>`;
+          footerHtml = `
+            <div class="grid grid-cols-2 gap-1.5 w-full">
+              <button type="button" data-learn-mixer="${d.key}" data-tip="Click, then move a control on your selected controller (saves to whichever scope is selected above)." class="fanfare-btn py-1.5 rounded text-xs font-medium">Learn</button>
+              <button type="button" data-override-mixer="${d.key}" data-tip="Learn a different hardware control for ${SONGS[currentSong].name} only without changing other songs." class="fanfare-btn py-1.5 rounded text-xs font-medium">Override</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 w-full">
+              <button type="button" data-mute-mixer="${d.key}" data-tip="Temporarily ignore this shared control in ${SONGS[currentSong].name} only." class="fanfare-btn py-1 rounded text-xs text-[#9ba3b2]">Mute in song</button>
+              <button type="button" data-clear-shared="${d.key}" data-tip="Remove this shared mapping from Home KeyLab (affects every song using this setup)." class="fanfare-btn fanfare-btn-danger py-1 rounded text-xs text-[#9ba3b2]">Clear</button>
+            </div>
+          `;
+        } else {
+          badgeHtml = `<span data-tip="No hardware control is mapped to ${d.label} yet." class="cursor-help px-2 py-0.5 rounded-full text-xs bg-[#14161a] text-[#737b8a] border border-[#282c35]">Unassigned</span>`;
+          readoutMain = `<div class="text-xl font-mono font-bold text-[#4a515e]">--</div>`;
+          readoutSub = `<div class="text-xs text-[#737b8a] mt-0.5">No hardware mapped</div>`;
+          footerHtml = `
+            <button type="button" data-learn-mixer="${d.key}" data-tip="Click, then move a fader or button on your selected controller to map ${d.label}." class="fanfare-btn-primary w-full py-1.5 rounded text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+              Learn Control
+            </button>
+          `;
+        }
+
+        // Mini hardware visual (vertical fader track OR illuminated mute pad)
+        const hardwareGraphic = d.isToggle
+          ? `<div class="w-10 h-14 rounded-md border flex flex-col items-center justify-center gap-1 ${isActive ? "border-[#e06c65]/50 bg-[#e06c65]/10" : "border-[#2a2e37] bg-[#121418]"}">
+               <span class="w-2.5 h-2.5 rounded-full" style="background:${isActive ? d.accent : "#383e4a"}; box-shadow:${isActive ? `0 0 8px ${d.accent}` : "none"}"></span>
+               <span class="text-[10px] font-mono tracking-wider ${isActive ? "text-[#f2a09b]" : "text-[#5a6270]"}">MUTE</span>
+             </div>`
+          : `<div class="w-8 h-14 relative flex items-center justify-center">
+               <div class="fader-track w-1.5 h-12 rounded-full"></div>
+               <div class="fader-cap absolute w-6 h-3.5 rounded-sm flex items-center justify-center" style="top:${isActive ? d.faderPos : "68%"}">
+                 <div class="w-4 h-0.5 rounded-full" style="background:${isActive ? d.accent : "#5a6270"}"></div>
+               </div>
+             </div>`;
+
+        const card = document.createElement("div");
+        card.className = `fanfare-surface rounded-lg overflow-hidden flex flex-col justify-between transition-all ${isArmed ? "ring-1 ring-[#e29542]" : ""}`;
+        card.innerHTML = `
+          <div>
+            <!-- Colored console top rail -->
+            <div class="h-1 w-full" style="background:${isActive ? d.accent : "#2a2e37"}"></div>
+            <div class="p-3.5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span style="color:${d.accent}">${d.icon}</span>
+                  <div>
+                    <div class="text-xs font-semibold text-[#f0f2f5] leading-tight">${d.label}</div>
+                    <div class="text-xs text-[#7f8796]">${d.sub}</div>
+                  </div>
+                </div>
+                ${badgeHtml}
+              </div>
+
+              <!-- Readout + Hardware mini-strip -->
+              <div class="fanfare-sunken rounded-md px-3 py-2.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  ${readoutMain}
+                  ${readoutSub}
+                </div>
+                ${hardwareGraphic}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 pb-3.5 space-y-1.5">
+            ${footerHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("[data-cancel-learn]").forEach(b => b.onclick = cancelLearn);
+      container.querySelectorAll("[data-learn-mixer]").forEach(b => {
+        b.onclick = () => {
+          const def = MODULE_DEFS.find(x => x.key === b.dataset.learnMixer);
+          armLearn({ kind: "mixer", key: def.key, label: def.label, scope: learnScope });
+        };
+      });
+      container.querySelectorAll("[data-override-mixer]").forEach(b => {
+        b.onclick = () => {
+          const def = MODULE_DEFS.find(x => x.key === b.dataset.overrideMixer);
+          armLearn({ kind: "mixer", key: def.key, label: def.label, scope: "song" });
+        };
+      });
+      container.querySelectorAll("[data-mute-mixer]").forEach(b => {
+        b.onclick = () => {
+          songStrip1Overrides[currentSong][b.dataset.muteMixer] = { disabled: true };
+          songDirty = true;
+          $("statusLine").textContent = `Muted Strip 1 control in ${SONGS[currentSong].name} only.`;
+          render();
+        };
+      });
+      container.querySelectorAll("[data-revert-mixer]").forEach(b => {
+        b.onclick = () => {
+          delete songStrip1Overrides[currentSong][b.dataset.revertMixer];
+          songDirty = true;
+          $("statusLine").textContent = `Reverted to Home KeyLab Stage Setup default.`;
+          render();
+        };
+      });
+      container.querySelectorAll("[data-use-stage]").forEach(b => {
+        b.onclick = () => {
+          legacyStrip1[currentSong][b.dataset.useStage] = null;
+          songDirty = true;
+          $("statusLine").textContent = `Cleared legacy CC. Strip 1 now inherits Home KeyLab Stage Setup.`;
+          render();
+        };
+      });
+      container.querySelectorAll("[data-clear-shared]").forEach(b => {
+        b.onclick = () => {
+          stageStrip1[b.dataset.clearShared] = null;
+          setupDirty = true;
+          $("statusLine").textContent = `Cleared shared mapping (unsaved in Home KeyLab).`;
+          render();
+        };
+      });
+    }
+
+    function renderPluginRows() {
+      const list = SONGS[currentSong].pluginCCs;
+      $("pluginCountBadge").textContent = list.length;
+      $("pluginSongName").textContent = SONGS[currentSong].name;
+      const tbody = $("pluginRows");
+      tbody.innerHTML = "";
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-[#7f8796]">No plugin CC mappings in ${SONGS[currentSong].name}. Click <strong class="text-[#d6dbe4]">Quick Learn</strong> to map a knob.</td></tr>`;
+        return;
+      }
+      list.forEach((m, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-[#1a1d23]";
+        tr.innerHTML = `
+          <td class="py-2.5 px-3.5 font-mono font-semibold text-[#e29542]">CC ${m.cc}</td>
+          <td class="py-2.5 px-3.5">
+            <span class="font-medium text-[#f0f2f5]">${m.plugin}</span>
+            <span class="text-[#88909f]"> &middot; ${m.param}</span>
+          </td>
+          <td class="py-2.5 px-3.5 font-mono text-[#9ba3b2]">${m.min} &rarr; ${m.max}</td>
+          <td class="py-2.5 px-3.5">
+            <div class="inline-flex gap-1">
+              <button type="button" data-inv="${idx}" data-tip="Invert direction (great for Hammond B3 drawbars where pulling down raises level)." class="px-2 py-0.5 rounded border text-xs ${m.inv ? "border-[#e29542] bg-[#e29542]/15 text-[#f5b064] font-medium" : "border-[#323742] text-[#7f8796]"}">Inv</button>
+              <button type="button" data-tog="${idx}" data-tip="Toggle mode: press once for max value, press again for min value." class="px-2 py-0.5 rounded border text-xs ${m.tog ? "border-[#e29542] bg-[#e29542]/15 text-[#f5b064] font-medium" : "border-[#323742] text-[#7f8796]"}">Tog</button>
+            </div>
+          </td>
+          <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
+            <button type="button" data-del-plugin="${idx}" class="fanfare-btn fanfare-btn-danger px-2 py-1 rounded text-xs">Remove</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-inv]").forEach(b => {
+        b.onclick = () => { list[b.dataset.inv].inv = !list[b.dataset.inv].inv; songDirty = true; render(); };
+      });
+      tbody.querySelectorAll("[data-tog]").forEach(b => {
+        b.onclick = () => { list[b.dataset.tog].tog = !list[b.dataset.tog].tog; songDirty = true; render(); };
+      });
+      tbody.querySelectorAll("[data-del-plugin]").forEach(b => {
+        b.onclick = () => { list.splice(b.dataset.delPlugin, 1); songDirty = true; render(); };
+      });
+    }
+
+    function render() {
+      const s = SONGS[currentSong];
+      $("stripBadge").textContent = `STRIP 1 Â· ${s.strip1.toUpperCase()}`;
+      $("headerSong").textContent = s.name;
+      const songScopeLabel = s.name ? `Just this song (${s.name})` : "Just this song";
+      $("scopeSongBtn").textContent = songScopeLabel;
+      $("scopeSongBtn").title = songScopeLabel;
+      $("saveSongBtn").classList.toggle("hidden", !songDirty);
+      $("saveSongBtn").textContent = `Save Song (${s.name})`;
+      $("saveSetupBtn").classList.toggle("hidden", !setupDirty);
+      $("discardBtn").classList.toggle("hidden", !songDirty && !setupDirty);
+      renderMixerModules();
+      renderPluginRows();
+    }
+
+    function commitSave(which) {
+      if (which === "song" || which === "all") songDirty = false;
+      if (which === "setup" || which === "all") setupDirty = false;
+      if (!songDirty && !setupDirty) savedSnapshot = snapshot();
+      $("statusLine").textContent = which === "setup"
+        ? "Saved shared mappings to Home KeyLab (applies to every song)."
+        : which === "song"
+          ? `Saved song-only mappings to ${SONGS[currentSong].name}.`
+          : "All changes saved.";
+      render();
+    }
+
+    function discardAll() {
+      const parsed = JSON.parse(savedSnapshot);
+      stageStrip1 = parsed.stageStrip1;
+      songStrip1Overrides = parsed.songStrip1Overrides;
+      legacyStrip1 = parsed.legacyStrip1;
+      Object.assign(SONGS, parsed.SONGS);
+      songDirty = false;
+      setupDirty = false;
+      $("statusLine").textContent = "Discarded unsaved changes.";
+      render();
+    }
+
+    $("saveSongBtn").onclick = () => commitSave("song");
+    $("saveSetupBtn").onclick = () => commitSave("setup");
+    $("discardBtn").onclick = discardAll;
+
+    $("closeDialogBtn").onclick = () => {
+      if (!songDirty && !setupDirty) {
+        $("statusLine").textContent = "No unsaved changes â€” window would close cleanly.";
+        return;
+      }
+      const items = [];
+      if (setupDirty) {
+        items.push(`<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#4cc38a]"></span><span><strong>Stage Setup: Home KeyLab</strong> (updates every song using this setup)</span></li>`);
+      }
+      if (songDirty) {
+        items.push(`<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#e29542]"></span><span><strong>Song: ${SONGS[currentSong].name}</strong> (saved in this song file only)</span></li>`);
+      }
+      $("closeSummaryList").innerHTML = items.join("");
+      $("closeModal").classList.remove("hidden");
+    };
+    $("modalCancelBtn").onclick = () => $("closeModal").classList.add("hidden");
+    $("modalDiscardBtn").onclick = () => { $("closeModal").classList.add("hidden"); discardAll(); };
+    $("modalSaveBtn").onclick = () => { $("closeModal").classList.add("hidden"); commitSave("all"); };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => setTab(btn.dataset.tab);
+    });
+    $("songSwitcher").onchange = (e) => {
+      currentSong = e.target.value;
+      songDirty = false;
+      cancelLearn();
+      render();
+    };
+    $("scopeSharedBtn").onclick = () => setLearnScope("shared");
+    $("scopeSongBtn").onclick = () => setLearnScope("song");
+    $("simHardwareBtn").onclick = simulateHardwareMove;
+    $("cancelLearnBtn").onclick = cancelLearn;
+    $("swapLearnBtn").onclick = () => armLearn({ kind: "swap", scope: "song" });
+    $("quickLearnBtn").onclick = () => armLearn({ kind: "plugin", scope: "song" });
+    $("toggleAddPluginBtn").onclick = () => $("manualAddBox").classList.toggle("hidden");
+    $("manualAddSubmit").onclick = () => {
+      const cc = parseInt($("manualCC").value, 10);
+      if (isNaN(cc)) return;
+      SONGS[currentSong].pluginCCs.push({
+        cc, plugin: $("manualPlugin").value, param: $("manualParam").value,
+        min: "0.00", max: "1.00", inv: false, tog: false
+      });
+      songDirty = true;
+      $("manualAddBox").classList.add("hidden");
+      render();
+    };
+    $("applyTemplateBtn").onclick = () => {
+      $("statusLine").textContent = `Applied KeyLab Series template to ${SONGS[currentSong].strip1}.`;
+    };
+    $("openRigOverviewBtn").onclick = () => {
+      $("statusLine").textContent = "Opens the rig-wide Stage Setup MIDI Mappings overview (Click, Backing Track, and all strips).";
+    };
+    $("helpBtn").onclick = () => {
+      $("statusLine").textContent = "Opens CC Assignments & Inverse Drawbars in the User Manual.";
+    };
+
+    render();
+
+    // Instant Studio Tooltip engine
+    const tipEl = document.createElement("div");
+    tipEl.id = "studioTooltip";
+    document.body.appendChild(tipEl);
+
+    let activeTipTarget = null;
+    function positionTip(target) {
+      const rect = target.getBoundingClientRect();
+      tipEl.style.left = "0px";
+      tipEl.style.top = "0px";
+      const tw = tipEl.offsetWidth;
+      const th = tipEl.offsetHeight;
+      let left = rect.left + (rect.width - tw) / 2;
+      left = Math.max(10, Math.min(window.innerWidth - tw - 10, left));
+      let top = rect.top - th - 8;
+      if (top < 10) top = rect.bottom + 8;
+      tipEl.style.left = `${left}px`;
+      tipEl.style.top = `${top}px`;
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-tip]");
+      if (!target) {
+        activeTipTarget = null;
+        tipEl.classList.remove("visible");
+        return;
+      }
+      if (target !== activeTipTarget) {
+        activeTipTarget = target;
+        tipEl.textContent = target.getAttribute("data-tip");
+        positionTip(target);
+        tipEl.classList.add("visible");
+      }
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (activeTipTarget && !activeTipTarget.contains(e.relatedTarget)) {
+        activeTipTarget = null;
+        tipEl.classList.remove("visible");
+      }
+    });
+    window.addEventListener("scroll", () => {
+      if (activeTipTarget) positionTip(activeTipTarget);
+    }, true);
+  </script>
+</body>
+</html>
