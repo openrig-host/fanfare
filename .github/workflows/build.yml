@@ -84,13 +84,13 @@ jobs:
 
   build-macos-arch:
     name: "macOS (${{ matrix.arch }})"
-    if: matrix.arch == 'arm64' || github.event_name != 'pull_request'
-    runs-on: macos-15
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26' || 'macos-15' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        arch: [arm64, x86_64]
+        # Pull requests build and test arm64. Packaging still needs both slices.
+        arch: ${{ fromJSON(github.event_name == 'pull_request' && '["arm64"]' || '["arm64", "x86_64"]') }}
     steps:
       - name: Checkout Fanfare
         uses: actions/checkout@v4
