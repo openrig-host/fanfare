@@ -504,6 +504,10 @@ private:
     void paintWhatsNew(juce::Graphics& g, juce::Rectangle<int> area, const Theme& t) const {
         struct Bullet { const char* titleId; const char* title; const char* detailId; const char* detail; };
         static constexpr Bullet kItems[] = {
+            {nullptr,
+             "Grand 73, Doo-B & HotelBar Consoles, Smart Plugin Picker & Master MIDI Clock (v2.1.0)",
+             nullptr,
+             "New Grand 73 concert piano, Doo-B studio console with 4-circuit ADAA B3 preamp + Leslie 122/147/760 tuning, HotelBar Room 200A/73 console UI, Smart Plugin Picker (favorites, recents, fuzzy search), Master MIDI Clock Out + 5 click tones + multichannel click routing, Bangla (23rd language), and Channel 10 drum-pad fix."},
             {"whatsnew:v202_title",
              "22 Languages, Hairspray & Quadra Edit Redesign, and DYN RTA EQ (v2.0.2)",
              "whatsnew:v202_detail",

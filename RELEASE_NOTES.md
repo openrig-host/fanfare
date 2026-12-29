@@ -8,20 +8,33 @@ For the detailed subsystem-by-subsystem engineering ledger, see **[CHANGELOG.md]
 
 ---
 
-## Upcoming in v2.1 (Rolling Nightly Preview)
+## v2.1.0 (Recommended Release)
 
-*Nightly builds (`prerelease: true`) publish automatically from `trunk` for real-rig testing and never push to Microsoft Store or macOS Sparkle.*
+```text
+Touches audio engine: Yes (Grand 73 & Doo-B B3 built-in synths, SoundFontProcessor, Master MIDI Clock/Click, reused-plugin state timing)
+Safe to update mid-tour: No (major feature release touching built-in synth DSP and MIDI Clock/Click; test in rehearsal before taking on tour)
+```
+
+For the full subsystem-by-subsystem engineering ledger, see **[CHANGELOG.md](CHANGELOG.md)**.
+
+### Play & Mix Without Fighting the Rig
+- **Hitting a drum pad on Channel 10 no longer pops open the Load Song dialog mid-song:** removed the legacy hardcoded Channel 10 quick-load shortcut so KeyLab, Akai, and Roland pads pass cleanly to playable and sampler routing.
+- **Hunting through a long flat plugin list no longer slows down soundcheck:** the new **Smart Plugin Picker** deduplicates formats, groups by real vendor, and adds Favorites, Recents, format pills, and fuzzy initial search (`k8`, `p5`, `g73`) across all 23 bundled languages.
+- **Switching songs no longer deadlocks reused plugins or drops variable-block SoundFont audio:** deferred reused-plugin state restoration past the audio quiet window and fixed `SoundFontProcessor` variable-block-size rendering.
+- **Swapping between B3, Rhodes, Wurli, and acoustic piano no longer feels disconnected:** added the **Grand 73** concert piano, the **Doo-B** studio console with 4-circuit ADAA tube overdrive and tuned Leslie 122/147/760 physics (with cleaner -9 dB headroom), and the new **HotelBar** Room 200A/73 studio console UI (keeping the proven v2.0.2 Wurli engine while further 200A DSP polish continues on the roadmap).
+- **Auditioning bundled patches no longer swamps your mix in reverb:** normalized patch categories and tamed excessive default reverb levels across bundled patches.
 
 ### Timing, Click & MIDI Clock That Stay Put on Stage
-- **Song switches now snap the transport cleanly back to Bar 1** instead of carrying leftover bar/beat phase into the next tune, and a live **EXT clock lock badge** (`INT MASTER` / `EXT WAITING` / `EXT LOCKED` / `EXT LOST (HOLD)`) tells you at a glance whether an external drummer track or hardware clock is actually locked.
-- **Count-in clicks now pitch up a major 3rd** so your band hears the count-in clearly over stage wash, and **MIDI Clock Start (`0xFA`) fires squarely on Beat 1** instead of jumping the gun during count-in.
-- **External gear and touch dynamics respond the way you set them:** added per-device **Velocity Curves** (`Soft`, `Linear`, `Hard`, `Max 127`) in Stage Setups, plus a dedicated **MIDI Program Change picker** (`1-128` + channel/Omni) for hands-free song and snapshot switching.
+- **Song switches no longer carry leftover bar/beat phase into the next tune:** the transport snaps cleanly back to Bar 1 on song change, and a live **EXT clock lock badge** (`INT MASTER` / `EXT WAITING` / `EXT LOCKED` / `EXT LOST (HOLD)`) shows whether external clock is locked.
+- **Count-in clicks no longer blend into the groove or fire MIDI Clock early:** count-in clicks pitch up a major 3rd, **MIDI Clock Start (`0xFA`)** fires squarely on Beat 1, and you now have 5 click tones plus per-channel multichannel click output routing.
+- **External gear and touch dynamics no longer fight your hands:** added per-device **Velocity Curves** (`Soft`, `Linear`, `Hard`, `Max 127`) in Stage Setups, plus an explicit **MIDI Program Change picker** (`1-128` + channel/Omni) for songs, setlist entries, and snapshots.
 
-### Languages, Manuals & Mobile Fixes
-- **Bangla (`বাংলা`, `bn`) joins the nightly lineup** as the 23rd translated language (24 total with English), using native OS complex-script shaping (`Nirmala UI` on Windows, `Kohinoor Bangla` on macOS).
-- **Shared action buttons no longer suffer from context bleed:** deleting a song or take in Simplified Chinese now says *"Delete"* (`删除`) instead of *"Delete preset"*, removing an item in Indonesian says *"Remove"* (`Hapus`) instead of *"Delete action"*, Russian *"Off"* now says `Выкл.` instead of *"No"*, and Ukrainian no longer translates your *"Rig"* menu as an animal horn (`Ріг` -> `Риг`).
-- **The Language Picker no longer scrambles Punjabi:** fixed a mixed-script UTF-8 escape that spliced Gujarati letters into `ਪੰਜਾਬੀ`, cleaned out three Hindi-spliced words in `pa.json`, and fixed six double-escaped multiline tooltip/scale keys across all catalogs so they actually translate at runtime.
-- **Reading the Stage Survival Manual on a phone no longer cuts off the chapter drawer or language picker:** the mobile sidebar now overlays cleanly within the screen width instead of shoving the page off-canvas, and wide reference tables scroll horizontally instead of blowing out the viewport.
+### Languages, Manuals & Smaller Downloads
+- **Bangla (`বাংলা`, `bn`) joins the lineup** as the 23rd translated language (24 total with English) across the desktop app, Stage Survival Manual, website, and Stage Genie.
+- **Shared action buttons no longer suffer from context bleed** across Simplified Chinese, Indonesian, Russian, Ukrainian, and Punjabi, and reading the manual on a phone no longer clips the chapter drawer or language picker.
+- **Fanfare downloads are no longer bloated by uncompressed bundled assets:** gzip-compressed `BundledAssetsData.h` trims ~3.88 MB off the binary.
+
+*Thanks to [@scottanious](https://github.com/scottanious/fanfare) for the macOS CI build-matrix fix (PR #60).*
 
 ---
 

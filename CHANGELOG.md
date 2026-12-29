@@ -4,6 +4,18 @@ Release history and version highlights for **Fanfare** ([latest releases](https:
 
 ---
 
+## v2.1.0: Grand 73, Doo-B & HotelBar Consoles, Smart Plugin Picker, Master MIDI Clock & 23 Languages
+
+*Thanks to [@scottanious](https://github.com/scottanious/fanfare) for the macOS build-matrix workflow fix (PR #60).*
+
+- **Built-In Instruments & Studio Consoles:** Added **Grand 73** Concert Piano, redesigned **Doo-B** B3 console with 4-circuit ADAA tube overdrive (122 Tube, 147 Grind, Lord Stack, Warm Iron), calibrated Leslie 122/147/760 physics and -9 dB headroom, and added the **HotelBar** Room 200A/73 studio UI (retaining the proven v2.0.2 Wurli/EP DSP engine). Fixed bundled patch categories and tamed excessive default reverb levels.
+- **Smart Plugin Picker:** New 3-column responsive picker with deduplication, real vendor grouping, Favorites, Recents, format filter pills, and fuzzy initial search (`k8`, `p5`, `g73`), localized across all 23 bundled languages.
+- **Master MIDI Clock & Click Routing:** Timestamped multi-port MIDI Clock Out, Beat-1 MIDI Clock Start (`0xFA`), major-3rd count-in click, EXT clock lock status badge, Tap Tempo sync, per-snapshot tempo, 5 selectable click tones (Woodblock, Rimshot, Cowbell, Beep, Soft Pulse), and per-channel multichannel click output routing.
+- **Stage MIDI Ergonomics & Stability:** Per-controller velocity curves (`Soft`, `Linear`, `Hard`, `Max 127`) in Stage Setups, explicit Program Change (`1-128` + channel/Omni) song/snapshot picker, deferred reused-plugin `setStateInformation` deadlock fix, `SoundFontProcessor` variable-block-size fix, classic strip layout QUADRA clearance fix, and removal of the legacy hardcoded Channel 10 quick-load shortcut.
+- **23 Languages & Smaller Binary:** Added **Bangla (`bn`)** across app, manual, website, and Stage Genie (24 total with English), fixed context-bleed translations across 22 locales, responsive mobile manual navigation, and gzip-compressed `BundledAssetsData.h` (-3.88 MB binary size).
+
+---
+
 ## v2.0.1: Fanfare Sounds, Quadra Crossfade, Poloshirt FM Overhaul & Gig Notepad Practice
 
 - **Fanfare Sounds (Unified 5-Engine Browser):** Browse curated stage patches across **Quadra**, **Doo-B**, **HotelBar**, **Hairspray**, and **Poloshirt FM** plus your own user presets from a single categorized browser, with empty-slot safety so you never accidentally overwrite a VST strip.
