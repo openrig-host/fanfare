@@ -524,14 +524,14 @@ private:
              "Per-Strip MIDI Routing, Built-In Synth Learn & On-Load MIDI Out (v1.88)",
              nullptr,
              "Per-strip multi-select MIDI input device routing, right-click MIDI Learn across all 4 built-in synths (incl. B3 drawbars), Backing Track Play/Pause & Fade Stop MIDI Learn (#6, thanks to scottanious!), On-Load outgoing MIDI (PC/CC/SysEx) per song & scene, 2-column Plugin Manager, and Pass All CC auto-retain."},
-            {nullptr,
-             "HALion 7 Fix, B3 Leslie 122/147/760 & VST Pass-All CC Bar (v1.86)",
-             nullptr,
-             "HALion 7 reliable loading, B3 Leslie 122/147/760 + Open/Closed cabinet resonance, slim VST Pass All CC bar, plus macOS Click MIDI Learn (#8), Analog Lab V message-thread (#7), and macOS Bluetooth MIDI (#5), thanks to scottanious!"},
         };
 
+        g.saveState();
+        g.reduceClipRegion(area);
         int y = area.getY();
         for (const auto& item : kItems) {
+            if (y + 45 > area.getBottom())
+                break;
             const juce::String titleStr = item.titleId != nullptr
                 ? TR_ID(item.titleId, item.title) : juce::String(item.title);
             const juce::String detailStr = item.detailId != nullptr
@@ -552,6 +552,7 @@ private:
                              juce::Justification::topLeft, 2);
             y += 30;
         }
+        g.restoreState();
     }
 
     // ListBoxModel for Recent Songs
