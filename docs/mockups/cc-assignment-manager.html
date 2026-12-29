@@ -399,6 +399,32 @@
         </div>
       </section>
 
+      <!-- Unified "All Assignments on This Strip" Overview (always visible across tabs) -->
+      <div class="px-5 py-4 border-t border-[#252932] bg-[#121418] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-[#e29542]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span class="font-semibold text-[#f0f2f5]">All Assignments on <span id="allStripLabel">Strip 1</span></span>
+            <span id="allCountBadge" class="px-1.5 py-0.5 rounded-full bg-[#22262e] text-[#c7cdd8] font-mono">5</span>
+          </div>
+          <span class="text-[#7f8796]">Everything mapped to this strip in one glance</span>
+        </div>
+        <div class="fanfare-sunken rounded-lg overflow-x-auto max-h-52 overflow-y-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#242830] text-[#7f8796] uppercase tracking-wider">
+                <th class="py-2 px-3 font-medium">Type</th>
+                <th class="py-2 px-3 font-medium">CC / Source</th>
+                <th class="py-2 px-3 font-medium">Target</th>
+                <th class="py-2 px-3 font-medium">Scope</th>
+                <th class="py-2 px-3 font-medium text-right">Jump</th>
+              </tr>
+            </thead>
+            <tbody id="allAssignmentsRows" class="divide-y divide-[#1e222a]"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Studio Footer Bar -->
       <div class="px-5 py-3 border-t border-[#252932] bg-[#101215] flex flex-wrap items-center justify-between gap-3 text-xs text-[#88909f]">
         <span id="statusLine">Ready. Try learning a control, then click Close to see the save prompt.</span>
@@ -822,6 +848,99 @@
       $("discardBtn").classList.toggle("hidden", !songDirty && !setupDirty);
       renderMixerModules();
       renderPluginRows();
+      renderAllAssignments();
+    }
+
+    function renderAllAssignments() {
+      const s = SONGS[currentSong];
+      $("allStripLabel").textContent = `Strip 1 (${s.strip1})`;
+      const rows = [];
+
+      MODULE_DEFS.forEach(d => {
+        const shared = stageStrip1[d.key];
+        const over = songStrip1Overrides[currentSong][d.key];
+        const legacy = legacyStrip1[currentSong][d.key];
+        if (legacy != null) {
+          rows.push({
+            type: "Mixer", typeColor: d.accent,
+            cc: `CC ${legacy}`, source: "Any controller",
+            target: d.label, scope: "Legacy CC", scopeCls: "text-[#f0a854]",
+            tab: "mixer"
+          });
+        } else if (over && over.disabled) {
+          rows.push({
+            type: "Mixer", typeColor: d.accent,
+            cc: shared ? `CC ${shared.cc}` : "---", source: shared ? shared.device : "",
+            target: `${d.label} (muted)`, scope: "Muted in song", scopeCls: "text-[#88909f]",
+            tab: "mixer"
+          });
+        } else if (over) {
+          rows.push({
+            type: "Mixer", typeColor: d.accent,
+            cc: `CC ${over.cc}`, source: `${over.device} Â· Ch ${over.channel}`,
+            target: d.label, scope: `Just ${s.name}`, scopeCls: "text-[#f0a854]",
+            tab: "mixer"
+          });
+        } else if (shared) {
+          rows.push({
+            type: "Mixer", typeColor: d.accent,
+            cc: `CC ${shared.cc}`, source: `${shared.device} Â· Ch ${shared.channel}`,
+            target: d.label, scope: "Every song", scopeCls: "text-[#66d9a3]",
+            tab: "mixer"
+          });
+        }
+      });
+
+      const swapCcVal = $("swapCC").value.trim();
+      if (swapCcVal) {
+        rows.push({
+          type: "Swap", typeColor: "#5ca8e6",
+          cc: `CC ${swapCcVal}`, source: "Toggle pedal / button",
+          target: "A/B Swap (B3 Organ <-> HotelBar Wurli)", scope: `Just ${s.name}`, scopeCls: "text-[#f0a854]",
+          tab: "mixer"
+        });
+      }
+
+      s.pluginCCs.forEach(m => {
+        const flags = [m.inv ? "Inv" : "", m.tog ? "Tog" : ""].filter(Boolean).join(", ");
+        rows.push({
+          type: "Plugin", typeColor: "#e29542",
+          cc: `CC ${m.cc}`, source: `${m.min} -> ${m.max}${flags ? ` (${flags})` : ""}`,
+          target: `${m.plugin} Â· ${m.param}`, scope: `Just ${s.name}`, scopeCls: "text-[#f0a854]",
+          tab: "plugins"
+        });
+      });
+
+      $("allCountBadge").textContent = rows.length;
+      const tbody = $("allAssignmentsRows");
+      tbody.innerHTML = "";
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-[#7f8796]">Nothing mapped to Strip 1 yet.</td></tr>`;
+        return;
+      }
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-[#1a1d23] cursor-pointer";
+        tr.innerHTML = `
+          <td class="py-2 px-3 whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5 font-medium text-[#d6dbe4]">
+              <span class="w-2 h-2 rounded-full" style="background:${r.typeColor}"></span>
+              ${r.type}
+            </span>
+          </td>
+          <td class="py-2 px-3 whitespace-nowrap">
+            <span class="font-mono font-semibold text-[#f3f5f8]">${r.cc}</span>
+            <span class="text-[#7f8796] ml-1.5">${r.source}</span>
+          </td>
+          <td class="py-2 px-3 text-[#d6dbe4]">${r.target}</td>
+          <td class="py-2 px-3 whitespace-nowrap font-medium ${r.scopeCls}">${r.scope}</td>
+          <td class="py-2 px-3 text-right whitespace-nowrap">
+            <button type="button" data-jump-tab="${r.tab}" data-tip="Jump to the ${r.type} controls to edit this assignment." class="fanfare-btn px-2 py-0.5 rounded text-xs">Edit</button>
+          </td>
+        `;
+        tr.onclick = () => setTab(r.tab);
+        tbody.appendChild(tr);
+      });
     }
 
     function commitSave(which) {
