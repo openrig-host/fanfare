@@ -3044,47 +3044,51 @@ void MainComponent::showStageSetupsDialog() {
   };
 
   cbs.showMidiControls = [this](juce::Component& anchor) {
-    juce::Component::SafePointer<MainComponent> safe(this);
-    using Fanfare::StageControl;
-    Fanfare::StageMidiControlsEditor::Callbacks editor;
-    editor.stripLimit = [safe] { return safe == nullptr ? 1 : safe->engine.getActiveSlotLimit(); };
-    editor.stripLabel = [safe](int strip) {
-      if (safe == nullptr || strip < 0 || strip >= safe->engine.getNumSlots())
-        return Fanfare::mixerStripPositionLabel(strip);
-      const auto& slot = *safe->engine.getSlot(strip);
-      return Fanfare::mixerStripTargetLabel(strip, slot.getName(), slot.isNameAuto());
-    };
-    editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
-    editor.legacy = [safe](StageControl action, int strip) {
-      if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
-        return -1;
-      const auto& slot = *safe->engine.getSlot(strip);
-      if (action == StageControl::foh) return slot.getFohCC();
-      if (action == StageControl::iem) return slot.getIemCC();
-      if (action == StageControl::mute) return slot.getMuteCC();
-      return -1;
-    };
-    editor.clearLegacy = [safe](StageControl action, int strip) {
-      if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
-        return;
-      auto& slot = *safe->engine.getSlot(strip);
-      if (action == StageControl::foh) slot.setFohCC(-1);
-      else if (action == StageControl::iem) slot.setIemCC(-1);
-      else if (action == StageControl::mute) slot.setMuteCC(-1);
-    };
-    editor.showMonitor = [safe] {
-      if (safe != nullptr)
-        safe->setSidebarContext(Fanfare::ToolRail::Midi);
-    };
-    juce::DialogWindow::LaunchOptions options;
-    options.dialogTitle = "Stage Setup MIDI Mappings";
-    options.dialogBackgroundColour = ThemeManager::get(Theme::Role::panel);
-    options.content.setOwned(new Fanfare::StageMidiControlsEditor(std::move(editor)));
-    options.componentToCentreAround = &anchor;
-    options.useNativeTitleBar = true;
-    options.resizable = true;
-    options.launchAsync()->setResizeLimits(690, 360, 1300, 900);
+    showStageMidiControlsDialog(&anchor);
   };
 
   Fanfare::showStageSetupsWindow(std::move(cbs));
+}
+
+void MainComponent::showStageMidiControlsDialog(juce::Component *anchor) {
+  juce::Component::SafePointer<MainComponent> safe(this);
+  using Fanfare::StageControl;
+  Fanfare::StageMidiControlsEditor::Callbacks editor;
+  editor.stripLimit = [safe] { return safe == nullptr ? 1 : safe->engine.getActiveSlotLimit(); };
+  editor.stripLabel = [safe](int strip) {
+    if (safe == nullptr || strip < 0 || strip >= safe->engine.getNumSlots())
+      return Fanfare::mixerStripPositionLabel(strip);
+    const auto& slot = *safe->engine.getSlot(strip);
+    return Fanfare::mixerStripTargetLabel(strip, slot.getName(), slot.isNameAuto());
+  };
+  editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
+  editor.legacy = [safe](StageControl action, int strip) {
+    if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+      return -1;
+    const auto& slot = *safe->engine.getSlot(strip);
+    if (action == StageControl::foh) return slot.getFohCC();
+    if (action == StageControl::iem) return slot.getIemCC();
+    if (action == StageControl::mute) return slot.getMuteCC();
+    return -1;
+  };
+  editor.clearLegacy = [safe](StageControl action, int strip) {
+    if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+      return;
+    auto& slot = *safe->engine.getSlot(strip);
+    if (action == StageControl::foh) slot.setFohCC(-1);
+    else if (action == StageControl::iem) slot.setIemCC(-1);
+    else if (action == StageControl::mute) slot.setMuteCC(-1);
+  };
+  editor.showMonitor = [safe] {
+    if (safe != nullptr)
+      safe->setSidebarContext(Fanfare::ToolRail::Midi);
+  };
+  juce::DialogWindow::LaunchOptions options;
+  options.dialogTitle = TR_ID("stage-midi:dialog-title", "Stage Setup MIDI Mappings");
+  options.dialogBackgroundColour = ThemeManager::get(Theme::Role::panel);
+  options.content.setOwned(new Fanfare::StageMidiControlsEditor(std::move(editor)));
+  options.componentToCentreAround = anchor != nullptr ? anchor : static_cast<juce::Component *>(this);
+  options.useNativeTitleBar = true;
+  options.resizable = true;
+  options.launchAsync()->setResizeLimits(640, 400, 1300, 900);
 }

@@ -169,6 +169,7 @@ public:
   void showPrePerformanceChecklist(bool fromLiveMode = false);
   void showBackupKeyboardDialog();
   void showStageSetupsDialog();
+  void showStageMidiControlsDialog(juce::Component *anchor = nullptr);
   void applyStageSetup(const Fanfare::StageSetupProfile &setup);
   void showConfigOverlay();
   void setActiveMidiNoteLearner(juce::Component* learner) {

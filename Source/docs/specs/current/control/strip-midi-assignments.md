@@ -6,7 +6,7 @@ How a learned knob or switch reaches one mixer or processor target inside the se
 
 ## Owners and callers
 
-`CCMappingComponent` edits and learns these assignments. `RackSlot` owns the fader and switch fields, the parameter map and passthrough rules. Song and strip capture and restore carry these assignments separately from app-wide triggers and device layouts.
+`CCMappingComponent` (with `CCMixerStripModule`) edits and learns both per-strip Stage Setup shared mixer controls (`Every song` vs `Just this song` overrides via `StageSetupManager`) and per-song plugin/passthrough/swap assignments (`RackSlot`). `RackSlot` owns the legacy fader/switch fields, parameter map, swap pair, and passthrough rules. Song and strip capture and restore carry song-local assignments separately from Stage Setup shared controls and controller layouts.
 
 ## Observed contract
 

@@ -421,12 +421,12 @@ public:
         audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(audioSummaryLbl);
 
-        midiControlsBtn.setButtonText("MIDI Mappings");
+        midiControlsBtn.setButtonText(TR_ID("stage-midi:button", "MIDI Mappings"));
         midiControlsBtn.onClick = [this] { callbacks.showMidiControls(midiControlsBtn); };
         addAndMakeVisible(midiControlsBtn);
 
         // Bottom actions
-        helpGuideBtn.setButtonText(TR_ID("button:af17ae66", "? HOW IT WORKS"));
+        helpGuideBtn.setButtonText(TR_ID("stage-setup:how-it-works", "How it works"));
         Fanfare::setButtonRole(helpGuideBtn, Fanfare::ButtonRole::Standard);
         helpGuideBtn.onClick = [this] { showHowItWorksDialog(); };
         addAndMakeVisible(helpGuideBtn);

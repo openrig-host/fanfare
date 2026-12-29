@@ -1101,10 +1101,22 @@ void MainComponent::setupSlotComponents() {
       openNoteRangeOverlay(slot, i);
     };
 
-    // MIDI CC Dialog Callback (Advanced UI with Learn). autoArmLearn:
-    // 0 = none, 1 = FOH fader, 2 = IEM fader, 3 = mute toggle (long-press).
-    comp->onShowCCDialog = [this, slot, comp](int autoArmLearn) {
-      showCCMappingWindow(this, *slot, autoArmLearn, slot->getName());
+    // MIDI CC Dialog Callback (Unified Stage Setup + Song CC Manager).
+    // autoArmLearn: 0 = none, 1 = FOH fader, 2 = IEM fader, 3 = mute toggle.
+    comp->onShowCCDialog = [this, slot, i](int autoArmLearn) {
+      juce::Component::SafePointer<MainComponent> safeThis(this);
+      CCMappingComponent::Context ctx;
+      ctx.stripIndex = i;
+      ctx.songName = currentRigFile.getFileNameWithoutExtension();
+      ctx.onSaveSong = [safeThis] {
+        if (safeThis != nullptr)
+          safeThis->saveCurrentSong();
+      };
+      ctx.onOpenStageOverview = [safeThis] {
+        if (safeThis != nullptr)
+          safeThis->showStageMidiControlsDialog(safeThis);
+      };
+      showCCMappingWindow(this, *slot, autoArmLearn, slot->getName(), std::move(ctx));
     };
 
     // Save Strip to File
