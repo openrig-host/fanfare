@@ -201,7 +201,11 @@ public:
               juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(
                   juce::ResizableWindow::backgroundColourId),
               DocumentWindow::allButtons) {
+#if JUCE_LINUX
+      setUsingNativeTitleBar(false);
+#else
       setUsingNativeTitleBar(true);
+#endif
       setIcon(Fanfare::getAppIconImage());
       setContentOwned(new MainComponent(), true);
 
