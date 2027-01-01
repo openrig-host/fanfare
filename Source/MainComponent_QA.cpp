@@ -641,9 +641,9 @@ void MainComponent::runQASuite(const juce::File &reportFile) {
       {"cc_manager", false,
        [this, ccHolder] {
          if (auto *s = engine.getSlot(1)) {
-           ccHolder->reset(new CCMappingComponent(*s, 0));
+           ccHolder->reset(new CCMappingComponent(*s, 0, buildCCMappingContext(1)));
            addAndMakeVisible(ccHolder->get());
-           (*ccHolder)->centreWithSize(700, 590);
+           (*ccHolder)->centreWithSize(700, 510);
          }
        },
        [ccHolder]() -> juce::Component * { return ccHolder->get(); }},

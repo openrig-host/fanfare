@@ -384,6 +384,14 @@ public:
         return (activePadNotesHi.load(std::memory_order_acquire) & (uint64_t{1} << (noteNum - 64))) != 0;
     }
     
+    bool hasConfiguredPads() const {
+        juce::SpinLock::ScopedLockType sl(configLock);
+        for (const auto& pad : configs)
+            if (pad.wavPath.isNotEmpty())
+                return true;
+        return false;
+    }
+
     SlotConfig getSlotConfig(int slotIdx) const {
         if (slotIdx < 0 || slotIdx >= 8) return {};
         juce::SpinLock::ScopedLockType sl(configLock);

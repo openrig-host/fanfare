@@ -1,18 +1,22 @@
 #pragma once
 
 #include "BoutiqueLookAndFeel.h"
-#include "I18n.h"
 #include "ButtonRoles.h"
+#include "CCMixerStripModule.h"
 #include "ControllerProfile.h"
-#include "HelpLauncher.h"
-#include "MidiLearnBus.h"
-#include "RackSlot.h"
-#include "ThemeManager.h"
 #include "FanfareThumbsBinaryData.h"
+#include "HelpLauncher.h"
+#include "I18n.h"
+#include "MidiLearnBus.h"
+#include "MixerStripLabels.h"
+#include "RackSlot.h"
+#include "StageSetupManager.h"
+#include "ThemeManager.h"
 #include <JuceHeader.h>
 #include <cmath>
+#include <cstdint>
 #include <map>
-
+#include <memory>
 
 /**
     Detects parameter value changes on a plugin. Used by Quick Learn to
@@ -37,16 +41,23 @@ public:
       const juce::AudioProcessorListener::ChangeDetails &) override {}
 };
 
-/**
-    CC Assignment Manager.
-    Manual CC assignment PLUS arm-then-wiggle Learn (mirrors
-   NoteRangeComponent), for both plugin parameters and slot FOH/IEM faders.
-   Min/max range editors, duplicate/conflict detection, and a per-slot MIDI
-   channel override.
+struct CCMappingContext {
+  int stripIndex = -1;
+  juce::String songName;
+  std::uint64_t songGeneration = 0;
+  // Async save callback: invokes onComplete(true) only after confirmed disk write.
+  std::function<void(std::function<void(bool)> onComplete)> onSaveSong;
+  std::function<void()> onOpenStageOverview;
+  std::function<void()> onOpenStageSetups;
+  std::function<void(Fanfare::StageControl, int legacyCC)> onClearLegacyControl;
+};
 
-    Lifetime safety: Learn targets bind directly to the stable RackSlot via the
-    MidiLearnBus; this component never holds itself into the bus except through
-    an owner token and a Component::SafePointer used only for async refresh.
+/**
+    Unified, laptop-compact CC Assignment Manager.
+    Tab 1: Mixer & Strip (Stage Setup shared FOH / IEM / Mute + per-song overrides)
+    Tab 2: Plugin CCs (Quick Learn, manual map, range/invert/toggle, keyboard templates)
+    Tab 3: Passthrough & Swap (CC remap + Instrument A/B swap + template request)
+    Bottom: Unified scrollable "All Assignments on Strip" overview list + Save Song footer.
 */
 class CCMappingComponent : public juce::Component,
                            public juce::ComboBox::Listener,
@@ -55,6 +66,7 @@ class CCMappingComponent : public juce::Component,
                            private juce::ChangeListener {
 public:
   using LearnBus = Fanfare::MidiLearnBus;
+  using Context = CCMappingContext;
 
   static int parseOptionalCC(const juce::TextEditor &ed) {
     auto txt = ed.getText().trim();
@@ -67,7 +79,75 @@ public:
     return (cc >= 0 && cc <= 127) ? juce::String(cc) : juce::String();
   }
 
-  // -1 = any channel, otherwise 1..16.
+  bool hasUnsavedSongChanges() const { return songDirty; }
+  bool canSaveSong() const { return static_cast<bool>(context.onSaveSong); }
+  int getStripIndex() const { return context.stripIndex; }
+  std::uint64_t getSongGeneration() const { return context.songGeneration; }
+
+  void saveSongNow(std::function<void(bool)> onDone = {}) {
+    if (!context.onSaveSong) {
+      if (onDone)
+        onDone(false);
+      return;
+    }
+    juce::Component::SafePointer<CCMappingComponent> safe(this);
+    const std::uint64_t expectedGen = context.songGeneration;
+    context.onSaveSong([safe, expectedGen, onDone = std::move(onDone)](bool saved) {
+      const bool validForSong =
+          (safe != nullptr && safe->context.songGeneration == expectedGen);
+      if (validForSong) {
+        if (saved) {
+          safe->songDirty = false;
+          safe->updateSaveButton();
+          safe->statusLabel.setText(
+              TR_ID("cc-stage:song-saved", "Song changes saved."),
+              juce::dontSendNotification);
+        } else {
+          safe->statusLabel.setText(
+              TR_ID("cc-stage:song-not-saved", "Song was not saved."),
+              juce::dontSendNotification);
+        }
+      }
+      if (onDone)
+        onDone(validForSong && saved);
+    });
+  }
+
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    disarmAllLearn();
+    context.songName = newSongName;
+    context.songGeneration = newSongGen;
+    songDirty = false;
+    {
+      int ov = slot.getMidiChannelOverride();
+      int id = (ov == -1) ? 1 : (ov == 0 ? 2 : (ov == -2 ? 3 : 3 + ov));
+      chSelector.setSelectedId(id, juce::dontSendNotification);
+    }
+    refreshPluginList();
+    refreshSwapCombos();
+    if (mixerModule)
+      mixerModule->syncToSongChange(newSongName, newSongGen);
+    updateSetupBadge();
+    updateMappingList();
+    mappingList.updateContent();
+    updateTabTitles();
+    updateSaveButton();
+    selectedRowsChanged(-1);
+    const juce::String display =
+        newSongName.isNotEmpty() ? newSongName : TR_ID("label:5404d7a3", "Untitled song");
+    statusLabel.setText(
+        TR_ID("cc-stage:song-switched", "Switched to song: {song}").replace("{song}", display),
+        juce::dontSendNotification);
+  }
+
+  void updateSongName(const juce::String &newSongName) {
+    context.songName = newSongName;
+    if (mixerModule)
+      mixerModule->updateSongName(newSongName);
+    updateSetupBadge();
+    repaint();
+  }
+
   int learnChannelFilter() const {
     const int id = learnChSelector.getSelectedId();
     return id > 1 ? id - 1 : -1;
@@ -87,20 +167,21 @@ public:
     return " Replaced CC" + juce::String(cc) + " (was " + target + ").";
   }
 
-  CCMappingComponent(RackSlot &s, int autoArmLearn = 0) : slot(s) {
+  CCMappingComponent(RackSlot &s, int autoArmLearn = 0, Context ctx = {})
+      : slot(s), context(std::move(ctx)) {
     paramDetector.safeOwner = this;
-    // --- Fader CC row ---
-    addAndMakeVisible(fohLabel);
+
+    // --- Header buttons ---
     Fanfare::styleHelpButton(helpBtn, "#cc-assignments",
                              "Open the CC Assignments & Inverse Drawbar "
                              "section of the User's Manual");
     addAndMakeVisible(helpBtn);
+
     closeBtn.setButtonText(TR_ID("button:0e1fd637", "CLOSE"));
     Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Danger);
     closeBtn.setTooltip(TR_ID("tooltip:bcbb783b", "Close CC Assignment Manager"));
     closeBtn.onClick = [this] {
-      disarmQuickLearn();
-      LearnBus::getInstance().disarm();
+      disarmAllLearn();
       if (auto *co = findParentComponentOfClass<juce::CallOutBox>()) {
         co->dismiss();
       } else if (auto *dw = findParentComponentOfClass<juce::DialogWindow>()) {
@@ -112,79 +193,8 @@ public:
       }
     };
     addAndMakeVisible(closeBtn);
-    fohLabel.setText(TR_ID("label:0a9773b8", "FOH CC:"), juce::dontSendNotification);
-    addAndMakeVisible(fohCCEditor);
-    fohCCEditor.setText(formatOptionalCC(slot.getFohCC()),
-                        juce::dontSendNotification);
-    fohCCEditor.setInputRestrictions(3, "0123456789");
-    fohCCEditor.onTextChange = [this] {
-      slot.setFohCC(parseOptionalCC(fohCCEditor));
-    };
-    addAndMakeVisible(fohLearnBtn);
-    fohLearnBtn.setButtonText("L");
-    fohLearnBtn.setClickingTogglesState(false);
-    Fanfare::setButtonRole(fohLearnBtn, Fanfare::ButtonRole::Primary);
-    fohLearnBtn.setTooltip(TR_ID("tooltip:7c2fb8fd", "Learn FOH fader CC"));
-    fohLearnBtn.onClick = [this] { armFaderLearn(true); };
 
-    addAndMakeVisible(iemLabel);
-    iemLabel.setText(TR_ID("label:7afd4746", "IEM CC:"), juce::dontSendNotification);
-    addAndMakeVisible(iemCCEditor);
-    iemCCEditor.setText(formatOptionalCC(slot.getIemCC()),
-                        juce::dontSendNotification);
-    iemCCEditor.setInputRestrictions(3, "0123456789");
-    iemCCEditor.onTextChange = [this] {
-      slot.setIemCC(parseOptionalCC(iemCCEditor));
-    };
-    addAndMakeVisible(iemLearnBtn);
-    iemLearnBtn.setButtonText("L");
-    iemLearnBtn.setClickingTogglesState(false);
-    Fanfare::setButtonRole(iemLearnBtn, Fanfare::ButtonRole::Primary);
-    iemLearnBtn.setTooltip(TR_ID("tooltip:6f7ff021", "Learn IEM fader CC"));
-    iemLearnBtn.onClick = [this] { armFaderLearn(false); };
-
-    addAndMakeVisible(muteLabel);
-    muteLabel.setText(TR_ID("label:1fe9ad53", "Mute:"), juce::dontSendNotification);
-    muteLabel.setTooltip(TR_ID("tooltip:055f8e53", "Mute toggle CC: press = mute, press again = unmute"));
-    addAndMakeVisible(muteCCEditor);
-    muteCCEditor.setText(formatOptionalCC(slot.getMuteCC()),
-                         juce::dontSendNotification);
-    muteCCEditor.setInputRestrictions(3, "0123456789");
-    muteCCEditor.onTextChange = [this] {
-      slot.setMuteCC(parseOptionalCC(muteCCEditor));
-    };
-    addAndMakeVisible(muteLearnBtn);
-    muteLearnBtn.setButtonText("L");
-    Fanfare::setButtonRole(muteLearnBtn, Fanfare::ButtonRole::Danger);
-    muteLearnBtn.setTooltip(
-        "Learn mute toggle CC (press = mute, press again = unmute)");
-    muteLearnBtn.onClick = [this] { armMuteLearn(); };
-
-    // --- Instrument swap row ---
-    addAndMakeVisible(swapLabel);
-    swapLabel.setText(TR_ID("label:f9f2515e", "Swap:"), juce::dontSendNotification);
-    swapLabel.setTooltip(TR("Instrument swap: one CC alternates which of the two "
-                         "plugins plays (both stay loaded)"));
-    addAndMakeVisible(swapACombo);
-    swapACombo.setTooltip(TR_ID("tooltip:3875a5f5", "First plugin of the swap pair"));
-    addAndMakeVisible(swapBCombo);
-    swapBCombo.setTooltip(TR_ID("tooltip:918db722", "Second plugin of the swap pair"));
-    addAndMakeVisible(swapCCEditor);
-    swapCCEditor.setInputRestrictions(3, "0123456789");
-    swapCCEditor.setTooltip(
-        TR("CC that toggles the swap (press = B plays, press again = A plays)"));
-    addAndMakeVisible(swapLearnBtn);
-    swapLearnBtn.setButtonText("L");
-    Fanfare::setButtonRole(swapLearnBtn, Fanfare::ButtonRole::Primary);
-    swapLearnBtn.setTooltip(
-        TR("Learn instrument swap CC (press = B plays, press again = A plays)"));
-    swapLearnBtn.onClick = [this] { armSwapLearn(); };
-    refreshSwapCombos();
-    swapACombo.onChange = [this] { applySwapBinding(); };
-    swapBCombo.onChange = [this] { applySwapBinding(); };
-    swapCCEditor.onTextChange = [this] { applySwapBinding(); };
-
-    // --- MIDI channel override ---
+    // --- Top context strip: MIDI Ch override + Active Stage Setup badge ---
     addAndMakeVisible(chLabel);
     chLabel.setText(TR_ID("label:71d1c0d8", "MIDI Ch:"), juce::dontSendNotification);
     addAndMakeVisible(chSelector);
@@ -202,41 +212,110 @@ public:
       int id = chSelector.getSelectedId();
       int ov = (id == 1) ? -1 : (id == 2 ? 0 : (id == 3 ? -2 : id - 3));
       slot.setMidiChannelOverride(ov);
+      markSongDirty();
     };
 
-    // --- Learn channel filter ---
-    addAndMakeVisible(learnChLabel);
-    learnChLabel.setText(TR_ID("label:a4fb12c2", "Learn Ch:"), juce::dontSendNotification);
-    learnChLabel.setTooltip(TR_ID("tooltip:03e9e5cc", "Only capture learn CCs from this MIDI channel."));
-    addAndMakeVisible(learnChSelector);
-    learnChSelector.addItem(TR_ID("menu:a042e5c7", "Any"), 1);
-    for (int ch = 1; ch <= 16; ++ch)
-      learnChSelector.addItem("Ch " + juce::String(ch), 1 + ch);
-    {
-      const int ov = slot.getMidiChannelOverride();
-      learnChSelector.setSelectedId(ov >= 1 && ov <= 16 ? 1 + ov : 1,
-                                    juce::dontSendNotification);
-    }
+    addAndMakeVisible(setupBadgeLabel);
+    setupBadgeLabel.setJustificationType(juce::Justification::centredRight);
+    setupBadgeLabel.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
+    setupBadgeLabel.setColour(juce::Label::textColourId,
+                              ThemeManager::get(Theme::Role::textDim));
 
-    // --- Mapping list ---
-    addAndMakeVisible(mappingList);
-    mappingList.setModel(this);
-    mappingList.setColour(juce::ListBox::backgroundColourId,
-                          ThemeManager::get(Theme::Role::sunken));
-    mappingList.setColour(juce::ListBox::outlineColourId,
-                          ThemeManager::get(Theme::Role::border));
-    mappingList.setOutlineThickness(1);
-    mappingList.setRowHeight(24);
+    // --- Tabs ---
+    tabMixerBtn.setButtonText(TR_ID("cc-stage:tab-mixer", "Mixer & Strip"));
+    tabPluginBtn.setButtonText(TR_ID("cc-stage:tab-plugins", "Plugin CCs"));
+    tabPassBtn.setButtonText(TR_ID("cc-stage:tab-pass", "Passthrough & Swap"));
+    tabMixerBtn.onClick = [this] { setActiveTab(0); };
+    tabPluginBtn.onClick = [this] { setActiveTab(1); };
+    tabPassBtn.onClick = [this] { setActiveTab(2); };
+    addAndMakeVisible(tabMixerBtn);
+    addAndMakeVisible(tabPluginBtn);
+    addAndMakeVisible(tabPassBtn);
 
-    // --- New mapping controls ---
+    // --- Tab 0: Stage Setup Mixer & Strip module ---
+    Fanfare::CCMixerStripModule::Callbacks mixerCbs;
+    mixerCbs.onStatus = [this](const juce::String &msg) {
+      statusLabel.setText(msg, juce::dontSendNotification);
+    };
+    mixerCbs.onSongDirty = [this] { markSongDirty(); };
+    mixerCbs.onBindingsChanged = [this] {
+      updateMappingList();
+      mappingList.updateContent();
+      updateTabTitles();
+    };
+    mixerCbs.onOpenStageOverview = [this] {
+      if (context.onOpenStageOverview)
+        context.onOpenStageOverview();
+    };
+    mixerCbs.onOpenStageSetups = [this] {
+      if (context.onOpenStageSetups)
+        context.onOpenStageSetups();
+    };
+    mixerCbs.onClearLegacyControl = [this](Fanfare::StageControl ctrl, int legacyCC) {
+      if (context.onClearLegacyControl) {
+        context.onClearLegacyControl(ctrl, legacyCC);
+      } else {
+        if (ctrl == Fanfare::StageControl::foh) slot.setFohCC(-1);
+        else if (ctrl == Fanfare::StageControl::iem) slot.setIemCC(-1);
+        else if (ctrl == Fanfare::StageControl::mute) slot.setMuteCC(-1);
+      }
+    };
+    mixerModule = std::make_unique<Fanfare::CCMixerStripModule>(
+        slot, context.stripIndex, context.songName, std::move(mixerCbs),
+        context.songGeneration);
+    addAndMakeVisible(*mixerModule);
+
+    // --- Tab 1: Plugin CCs ---
     addAndMakeVisible(pluginSelector);
-    pluginSelector.addItem(TR_ID("menu:6e347e92", "Select Plugin..."), 0);
+    pluginSelector.setTextWhenNothingSelected(
+        TR_ID("menu:6e347e92", "Select Plugin..."));
     pluginSelector.addListener(this);
     refreshPluginList();
 
     addAndMakeVisible(paramSelector);
-    paramSelector.addItem(TR_ID("menu:636a21ae", "Select Parameter..."), 0);
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("menu:636a21ae", "Select Parameter..."));
     paramSelector.setEnabled(false);
+
+    addAndMakeVisible(quickLearnBtn);
+    quickLearnBtn.setButtonText(TR_ID("button:1aee11d1", "QUICK"));
+    Fanfare::setButtonRole(quickLearnBtn, Fanfare::ButtonRole::Foh);
+    quickLearnBtn.setClickingTogglesState(true);
+    quickLearnBtn.setTooltip(TR("Quick Learn: wiggle a CC then wiggle a plugin "
+                                "parameter (either order). Binds instantly."));
+    quickLearnBtn.onClick = [this] {
+      if (quickLearnBtn.getToggleState())
+        armQuickLearn();
+      else
+        disarmQuickLearn();
+    };
+
+    addAndMakeVisible(ccLabel);
+    ccLabel.setText(TR_ID("label:d9340993", "CC#:"), juce::dontSendNotification);
+    addAndMakeVisible(ccEditor);
+    ccEditor.setInputRestrictions(3, "0123456789");
+
+    addAndMakeVisible(lastCCBtn);
+    lastCCBtn.setButtonText(TR_ID("button:e631dfd4", "LAST CC"));
+    Fanfare::setButtonRole(lastCCBtn, Fanfare::ButtonRole::Standard);
+    lastCCBtn.setTooltip(
+        TR("Fill in the last CC that was received. Move a knob/fader/pad first, "
+           "then press this and MAP."));
+    lastCCBtn.onClick = [this] {
+      const auto cap = LearnBus::getInstance().lastCapture();
+      if (cap.ccNum < 0) {
+        statusLabel.setText(
+            "No CC seen yet - move a controller knob or press a pad first.",
+            juce::dontSendNotification);
+        return;
+      }
+      ccEditor.setText(juce::String(cap.ccNum), true);
+      statusLabel.setText(
+          TR_ID("label:6639492e", "Using last CC") + juce::String(cap.ccNum) +
+              " (" +
+              (cap.label.isNotEmpty() ? cap.label : juce::String("live")) + ")",
+          juce::dontSendNotification);
+    };
 
     addAndMakeVisible(minLabel);
     minLabel.setText(TR_ID("label:38d56c0e", "Min:"), juce::dontSendNotification);
@@ -250,44 +329,6 @@ public:
     maxEditor.setText(TR_ID("label:5e32ac2c", "1.00"));
     maxEditor.setInputRestrictions(5, "0123456789.");
 
-    addAndMakeVisible(ccLabel);
-    ccLabel.setText(TR_ID("label:d9340993", "CC#:"), juce::dontSendNotification);
-    addAndMakeVisible(ccEditor);
-    ccEditor.setInputRestrictions(3, "0123456789");
-
-    addAndMakeVisible(lastCCBtn);
-    lastCCBtn.setButtonText(TR_ID("button:e631dfd4", "LAST CC"));
-    Fanfare::setButtonRole(lastCCBtn, Fanfare::ButtonRole::Standard);
-    lastCCBtn.setTooltip(
-        TR("Fill in the last CC that was received. Move a knob/fader/pad first, "
-        "then press this and MAP."));
-    lastCCBtn.onClick = [this] {
-      const auto cap = LearnBus::getInstance().lastCapture();
-      if (cap.ccNum < 0) {
-        statusLabel.setText(
-            "No CC seen yet - move a controller knob or press a pad first.",
-            juce::dontSendNotification);
-        return;
-      }
-      ccEditor.setText(juce::String(cap.ccNum), true);
-      statusLabel.setText(TR_ID("label:6639492e", "Using last CC") + juce::String(cap.ccNum) + "  (" +
-                              (cap.label.isNotEmpty() ? cap.label
-                                                      : juce::String("live")) +
-                              ")",
-                          juce::dontSendNotification);
-    };
-
-    addAndMakeVisible(learnBtn);
-    learnBtn.setButtonText(TR_ID("button:20203eed", "LEARN"));
-    Fanfare::setButtonRole(learnBtn, Fanfare::ButtonRole::Primary);
-    learnBtn.setTooltip(TR_ID("tooltip:e7c9b1e8", "Arm learn: wiggle a knob to bind the selected param"));
-    learnBtn.addListener(this);
-
-    addAndMakeVisible(mapBtn);
-    mapBtn.setButtonText(TR_ID("button:aaefcc35", "MAP"));
-    Fanfare::setButtonRole(mapBtn, Fanfare::ButtonRole::Standard);
-    mapBtn.addListener(this);
-
     addAndMakeVisible(invBtn);
     invBtn.setButtonText(TR_ID("button:bdcc4b83", "INV"));
     Fanfare::setButtonRole(invBtn, Fanfare::ButtonRole::Foh);
@@ -300,56 +341,26 @@ public:
     togBtn.setButtonText(TR_ID("button:8b7d6f68", "TOG"));
     Fanfare::setButtonRole(togBtn, Fanfare::ButtonRole::Foh);
     togBtn.setTooltip(TR("Toggle mode: each press flips the parameter between Min "
-                      "and Max (press = on, press again = off)"));
+                         "and Max (press = on, press again = off)"));
     togBtn.setClickingTogglesState(true);
     togBtn.addListener(this);
 
-    // --- CC Passthrough controls ---
-    addAndMakeVisible(passFromLabel);
-    passFromLabel.setText(TR_ID("label:3269acf2", "Pass:"), juce::dontSendNotification);
-    passFromLabel.setTooltip(TR("CC Passthrough: remap incoming CC to a different "
-                             "CC for plugin internal learn"));
-    addAndMakeVisible(passFromEditor);
-    passFromEditor.setInputRestrictions(3, "0123456789");
-    passFromEditor.setTooltip(TR_ID("tooltip:4f5dfa4c", "Incoming CC number"));
+    addAndMakeVisible(mapBtn);
+    mapBtn.setButtonText(TR_ID("button:aaefcc35", "MAP"));
+    Fanfare::setButtonRole(mapBtn, Fanfare::ButtonRole::Standard);
+    mapBtn.addListener(this);
 
-    addAndMakeVisible(passToLabel);
-    passToLabel.setText(">", juce::dontSendNotification);
-    addAndMakeVisible(passToEditor);
-    passToEditor.setInputRestrictions(3, "0123456789");
-    passToEditor.setTooltip(TR_ID("tooltip:de3d0d55", "Outgoing CC number (what the plugin receives)"));
+    addAndMakeVisible(learnBtn);
+    learnBtn.setButtonText(TR_ID("button:20203eed", "LEARN"));
+    Fanfare::setButtonRole(learnBtn, Fanfare::ButtonRole::Primary);
+    learnBtn.setTooltip(TR_ID("tooltip:e7c9b1e8",
+                              "Arm learn: wiggle a knob to bind the selected param"));
+    learnBtn.addListener(this);
 
-    addAndMakeVisible(passBtn);
-    passBtn.setButtonText(TR_ID("button:a29281cd", "PASS"));
-    Fanfare::setButtonRole(passBtn, Fanfare::ButtonRole::Standard);
-    passBtn.setTooltip(
-        TR("Add CC passthrough remap (for plugins with internal MIDI learn)"));
-    passBtn.addListener(this);
-
-    addAndMakeVisible(ck88PresetBtn);
-    {
-      const auto profName = Fanfare::ControllerProfile::get().getName().trim();
-      ck88PresetBtn.setButtonText(profName.isNotEmpty() ? (TR("Apply") + " " + profName)
-                                                        : TR("Apply keyboard"));
-    }
-    Fanfare::setButtonRole(ck88PresetBtn, Fanfare::ButtonRole::Standard);
-    ck88PresetBtn.setTooltip(
-        TR("Allow every control in your active keyboard profile on this strip "
-        "(click). Click 'Pick keyboard...' to choose from 65+ built-in templates."));
-    ck88PresetBtn.addListener(this);
-    ck88PresetBtn.addMouseListener(this, false);
-
-    addAndMakeVisible(editProfileBtn);
-    editProfileBtn.setButtonText(TR_ID("button:aec957ab", "Edit..."));
-    Fanfare::setButtonRole(editProfileBtn, Fanfare::ButtonRole::Subtle);
-    editProfileBtn.setTooltip(
-        TR("Open the two-pane Manufacturer/Keyboard picker and verify or Learn "
-        "individual CCs"));
-    editProfileBtn.onClick = [] { Fanfare::showControllerProfileEditor(); };
-
-    // --- Manufacturer & Keyboard pulldowns + Make a request ---
+    // Keyboard profile row (inside Tab 1)
     addAndMakeVisible(keyboardRowLabel);
-    keyboardRowLabel.setText(TR_ID("label:eb0661bb", "Keyboard:"), juce::dontSendNotification);
+    keyboardRowLabel.setText(TR_ID("label:eb0661bb", "Keyboard:"),
+                             juce::dontSendNotification);
 
     addAndMakeVisible(makerSelector);
     makerSelector.setTextWhenNothingSelected(TR("Manufacturer..."));
@@ -364,48 +375,33 @@ public:
     keyboardSelector.setTextWhenNothingSelected(TR("Select keyboard..."));
     keyboardSelector.onChange = [this] { applySelectedKeyboardTemplate(); };
 
-    addAndMakeVisible(requestTemplateBtn);
-    requestTemplateBtn.setButtonText(TR_ID("button:b59aff80", "Make a request..."));
-    Fanfare::setButtonRole(requestTemplateBtn, Fanfare::ButtonRole::Subtle);
-    requestTemplateBtn.setTooltip(
-        TR("Keyboard missing or needs verification? Send a controller request to "
-        "the developer."));
-    requestTemplateBtn.onClick = [] {
-      if (!Fanfare::FeedbackClient::enabled()) {
-        juce::AlertWindow::showMessageBoxAsync(
-            juce::MessageBoxIconType::InfoIcon, "Feedback unavailable",
-            "This build was compiled without the feedback feature.");
-        return;
-      }
-      Fanfare::showControllerSuggestDialog();
-    };
+    addAndMakeVisible(ck88PresetBtn);
+    Fanfare::setButtonRole(ck88PresetBtn, Fanfare::ButtonRole::Standard);
+    ck88PresetBtn.setTooltip(
+        TR("Allow every control in your active keyboard profile on this strip "
+           "(click). Right-click or press Edit to customize."));
+    ck88PresetBtn.addListener(this);
+    ck88PresetBtn.addMouseListener(this, false);
 
-    syncKeyboardSelectorsFromProfile();
-    Fanfare::ControllerProfile::get().addChangeListener(this);
+    addAndMakeVisible(editProfileBtn);
+    editProfileBtn.setButtonText(TR_ID("button:aec957ab", "Edit..."));
+    Fanfare::setButtonRole(editProfileBtn, Fanfare::ButtonRole::Subtle);
+    editProfileBtn.setTooltip(
+        TR("Open the two-pane Manufacturer/Keyboard picker and verify or Learn "
+           "individual CCs"));
+    editProfileBtn.onClick = [] { Fanfare::showControllerProfileEditor(); };
 
-    // --- Quick Learn ---
-    addAndMakeVisible(quickLearnBtn);
-    quickLearnBtn.setButtonText(TR_ID("button:1aee11d1", "QUICK"));
-    Fanfare::setButtonRole(quickLearnBtn, Fanfare::ButtonRole::Foh);
-    quickLearnBtn.setClickingTogglesState(true);
-    quickLearnBtn.setTooltip(TR("Quick Learn: wiggle a CC then wiggle a plugin "
-                             "parameter (either order). Binds instantly."));
-    quickLearnBtn.onClick = [this] {
-      if (quickLearnBtn.getToggleState())
-        armQuickLearn();
-      else
-        disarmQuickLearn();
-    };
-
-    // --- Selected-mapping editor row ---
+    // Selected plugin-mapping editor row (inside Tab 1)
     addAndMakeVisible(selMinLabel);
-    selMinLabel.setText(TR_ID("label:a3e5357f", "Sel Min:"), juce::dontSendNotification);
+    selMinLabel.setText(TR_ID("label:a3e5357f", "Sel Min:"),
+                        juce::dontSendNotification);
     addAndMakeVisible(selMinEditor);
     selMinEditor.setInputRestrictions(5, "0123456789.");
     selMinEditor.onTextChange = [this] { applySelectedRange(); };
 
     addAndMakeVisible(selMaxLabel);
-    selMaxLabel.setText(TR_ID("label:cdb76ff7", "Max:"), juce::dontSendNotification);
+    selMaxLabel.setText(TR_ID("label:cdb76ff7", "Max:"),
+                        juce::dontSendNotification);
     addAndMakeVisible(selMaxEditor);
     selMaxEditor.setInputRestrictions(5, "0123456789.");
     selMaxEditor.onTextChange = [this] { applySelectedRange(); };
@@ -418,7 +414,8 @@ public:
     addAndMakeVisible(selInvBtn);
     selInvBtn.setButtonText(TR_ID("button:bdcc4b83", "INV"));
     Fanfare::setButtonRole(selInvBtn, Fanfare::ButtonRole::Foh);
-    selInvBtn.setTooltip(TR_ID("tooltip:f7794e11", "Toggle invert on selected mapping"));
+    selInvBtn.setTooltip(
+        TR_ID("tooltip:f7794e11", "Toggle invert on selected mapping"));
     selInvBtn.setClickingTogglesState(true);
     selInvBtn.onClick = [this] { toggleSelectedInvert(); };
 
@@ -426,7 +423,7 @@ public:
     selTogBtn.setButtonText(TR_ID("button:8b7d6f68", "TOG"));
     Fanfare::setButtonRole(selTogBtn, Fanfare::ButtonRole::Foh);
     selTogBtn.setTooltip(TR("Toggle latch mode on selected mapping (press = on, "
-                         "press again = off)"));
+                            "press again = off)"));
     selTogBtn.setClickingTogglesState(true);
     selTogBtn.onClick = [this] { toggleSelectedToggleMode(); };
 
@@ -435,52 +432,181 @@ public:
     Fanfare::setButtonRole(delBtn, Fanfare::ButtonRole::Danger);
     delBtn.onClick = [this] { deleteSelected(); };
 
+    // --- Tab 2: Passthrough & Swap ---
+    addAndMakeVisible(passFromLabel);
+    passFromLabel.setText(TR_ID("label:3269acf2", "Pass:"),
+                          juce::dontSendNotification);
+    passFromLabel.setTooltip(
+        TR("CC Passthrough: remap incoming CC to a different "
+           "CC for plugin internal learn"));
+    addAndMakeVisible(passFromEditor);
+    passFromEditor.setInputRestrictions(3, "0123456789");
+    passFromEditor.setTooltip(TR_ID("tooltip:4f5dfa4c", "Incoming CC number"));
+
+    addAndMakeVisible(passToLabel);
+    passToLabel.setText(">", juce::dontSendNotification);
+    addAndMakeVisible(passToEditor);
+    passToEditor.setInputRestrictions(3, "0123456789");
+    passToEditor.setTooltip(
+        TR_ID("tooltip:de3d0d55", "Outgoing CC number (what the plugin receives)"));
+
+    addAndMakeVisible(passBtn);
+    passBtn.setButtonText(TR_ID("button:a29281cd", "PASS"));
+    Fanfare::setButtonRole(passBtn, Fanfare::ButtonRole::Standard);
+    passBtn.setTooltip(
+        TR("Add CC passthrough remap (for plugins with internal MIDI learn)"));
+    passBtn.addListener(this);
+
+    addAndMakeVisible(learnChLabel);
+    learnChLabel.setText(TR_ID("label:a4fb12c2", "Learn Ch:"),
+                         juce::dontSendNotification);
+    learnChLabel.setTooltip(
+        TR_ID("tooltip:03e9e5cc", "Only capture learn CCs from this MIDI channel."));
+    addAndMakeVisible(learnChSelector);
+    learnChSelector.addItem(TR_ID("menu:a042e5c7", "Any"), 1);
+    for (int ch = 1; ch <= 16; ++ch)
+      learnChSelector.addItem("Ch " + juce::String(ch), 1 + ch);
+    {
+      const int ov = slot.getMidiChannelOverride();
+      learnChSelector.setSelectedId(ov >= 1 && ov <= 16 ? 1 + ov : 1,
+                                    juce::dontSendNotification);
+    }
+
+    addAndMakeVisible(swapLabel);
+    swapLabel.setText(TR_ID("label:f9f2515e", "Swap:"),
+                      juce::dontSendNotification);
+    swapLabel.setTooltip(TR("Instrument swap: one CC alternates which of the two "
+                            "plugins plays (both stay loaded)"));
+    addAndMakeVisible(swapACombo);
+    swapACombo.setTooltip(
+        TR_ID("tooltip:3875a5f5", "First plugin of the swap pair"));
+    addAndMakeVisible(swapBCombo);
+    swapBCombo.setTooltip(
+        TR_ID("tooltip:918db722", "Second plugin of the swap pair"));
+    addAndMakeVisible(swapCCEditor);
+    swapCCEditor.setInputRestrictions(3, "0123456789");
+    swapCCEditor.setTooltip(
+        TR("CC that toggles the swap (press = B plays, press again = A plays)"));
+    addAndMakeVisible(swapLearnBtn);
+    swapLearnBtn.setButtonText("L");
+    Fanfare::setButtonRole(swapLearnBtn, Fanfare::ButtonRole::Primary);
+    swapLearnBtn.setTooltip(
+        TR("Learn instrument swap CC (press = B plays, press again = A plays)"));
+    swapLearnBtn.onClick = [this] { armSwapLearn(); };
+    refreshSwapCombos();
+    swapACombo.onChange = [this] { applySwapBinding(); };
+    swapBCombo.onChange = [this] { applySwapBinding(); };
+    swapCCEditor.onTextChange = [this] { applySwapBinding(); };
+
+    addAndMakeVisible(requestTemplateBtn);
+    requestTemplateBtn.setButtonText(
+        TR_ID("button:b59aff80", "Make a request..."));
+    Fanfare::setButtonRole(requestTemplateBtn, Fanfare::ButtonRole::Subtle);
+    requestTemplateBtn.setTooltip(
+        TR("Keyboard missing or needs verification? Send a controller request to "
+           "the developer."));
+    requestTemplateBtn.onClick = [] {
+      if (!Fanfare::FeedbackClient::enabled()) {
+        juce::AlertWindow::showMessageBoxAsync(
+            juce::MessageBoxIconType::InfoIcon, "Feedback unavailable",
+            "This build was compiled without the feedback feature.");
+        return;
+      }
+      Fanfare::showControllerSuggestDialog();
+    };
+
+    // --- Pinned "All Assignments on Strip" overview list ---
+    addAndMakeVisible(listHeaderLabel);
+    listHeaderLabel.setFont(BoutiqueLookAndFeel::uiFont(11.5f, true));
+    listHeaderLabel.setColour(juce::Label::textColourId,
+                              ThemeManager::get(Theme::Role::engrave));
+
+    addAndMakeVisible(listRemoveBtn);
+    listRemoveBtn.setButtonText(TR_ID("cc-stage:remove-selected", "Remove"));
+    Fanfare::setButtonRole(listRemoveBtn, Fanfare::ButtonRole::Danger);
+    listRemoveBtn.setTooltip(
+        TR_ID("cc-stage:remove-selected-tip",
+              "Remove the selected Plugin CC, Passthrough, or Swap assignment."));
+    listRemoveBtn.onClick = [this] { deleteSelected(); };
+    listRemoveBtn.setEnabled(false);
+
+    addAndMakeVisible(mappingList);
+    mappingList.setModel(this);
+    mappingList.setColour(juce::ListBox::backgroundColourId,
+                          ThemeManager::get(Theme::Role::sunken));
+    mappingList.setColour(juce::ListBox::outlineColourId,
+                          ThemeManager::get(Theme::Role::border));
+    mappingList.setOutlineThickness(1);
+    mappingList.setRowHeight(24);
+
+    // --- Footer status + Save Song ---
+    addAndMakeVisible(statusLabel);
+    statusLabel.setColour(juce::Label::textColourId,
+                          ThemeManager::get(Theme::Role::warn));
+    statusLabel.setFont(BoutiqueLookAndFeel::uiFont(11.5f));
+
+    addAndMakeVisible(saveSongBtn);
+    saveSongBtn.setButtonText(TR_ID("cc-stage:save-song", "Save Song"));
+    Fanfare::setButtonRole(saveSongBtn, Fanfare::ButtonRole::Primary);
+    saveSongBtn.setTooltip(
+        TR_ID("cc-stage:save-song-tip",
+              "Save song-only CC and override changes to the current song file."));
+    saveSongBtn.onClick = [this] { saveSongNow(); };
+    updateSaveButton();
+
+    // Label styling
     const auto lblFont =
         ThemeManager::isStudio()
             ? BoutiqueLookAndFeel::uiFont(12.0f, true)
             : juce::Font(juce::FontOptions("Barlow Condensed", 12.0f,
                                            juce::Font::bold));
-    for (auto *lbl : {&fohLabel, &iemLabel, &muteLabel, &swapLabel, &chLabel,
-                      &minLabel, &maxLabel, &ccLabel, &passFromLabel,
-                      &passToLabel, &selMinLabel, &selMaxLabel,
-                      &keyboardRowLabel}) {
+    for (auto *lbl : {&swapLabel, &chLabel, &minLabel, &maxLabel, &ccLabel,
+                      &passFromLabel, &passToLabel, &selMinLabel, &selMaxLabel,
+                      &learnChLabel, &keyboardRowLabel}) {
       lbl->setFont(lblFont);
       lbl->setColour(juce::Label::textColourId,
                      ThemeManager::get(Theme::Role::engrave));
     }
-    fohLabel.setColour(juce::Label::textColourId,
-                       ThemeManager::get(Theme::Role::foh));
-    iemLabel.setColour(juce::Label::textColourId,
-                       ThemeManager::get(Theme::Role::iem));
 
-    addAndMakeVisible(statusLabel);
-    statusLabel.setColour(juce::Label::textColourId,
-                          ThemeManager::get(Theme::Role::warn));
-    statusLabel.setFont(BoutiqueLookAndFeel::uiFont(12.0f));
+    syncKeyboardSelectorsFromProfile();
+    Fanfare::ControllerProfile::get().addChangeListener(this);
+    Fanfare::StageSetupManager::getInstance().addChangeListener(this);
 
+    updateSetupBadge();
     updateMappingList();
     mappingList.updateContent();
-    setSize(700, 560);
+    updateTabTitles();
+    setActiveTab(0);
+    selectedRowsChanged(-1);
+    setSize(700, 510);
 
-    // Opened via long-press on the strip's MUTE / FOH / IEM button - arm the
-    // matching learn right away so the next CC captured binds it.
-    if (autoArmLearn == 1)
-      armFaderLearn(true);
-    else if (autoArmLearn == 2)
-      armFaderLearn(false);
-    else if (autoArmLearn == 3)
-      armMuteLearn();
+    // Opened via long-press on the strip's FOH / IEM / MUTE button
+    if (autoArmLearn == 1) {
+      if (context.stripIndex >= 0)
+        mixerModule->armControl(Fanfare::StageControl::foh);
+      else
+        armFaderLearn(true);
+    } else if (autoArmLearn == 2) {
+      if (context.stripIndex >= 0)
+        mixerModule->armControl(Fanfare::StageControl::iem);
+      else
+        armFaderLearn(false);
+    } else if (autoArmLearn == 3) {
+      if (context.stripIndex >= 0)
+        mixerModule->armControl(Fanfare::StageControl::mute);
+      else
+        armMuteLearn();
+    }
   }
 
   ~CCMappingComponent() override {
     Fanfare::ControllerProfile::get().removeChangeListener(this);
-    // Disarm any target this dialog left armed.
-    disarmQuickLearn();
-    LearnBus::getInstance().disarm();
+    Fanfare::StageSetupManager::getInstance().removeChangeListener(this);
+    disarmAllLearn();
   }
 
   void refreshPluginList() {
-    pluginSelector.clear();
+    pluginSelector.clear(juce::dontSendNotification);
     bool hasPlugins = false;
     for (int i = 0; i < slot.getChainSize(); ++i) {
       auto name = slot.getPluginName(i);
@@ -490,26 +616,34 @@ public:
       }
     }
     if (!hasPlugins) {
-      pluginSelector.setText(TR_ID("label:e005b673", "No Plugins Loaded"));
+      pluginSelector.setTextWhenNothingSelected(
+          TR_ID("label:e005b673", "No Plugins Loaded"));
       pluginSelector.setEnabled(false);
     } else {
-      pluginSelector.setText(TR_ID("label:dd87ffbd", "Select Plugin..."));
+      pluginSelector.setTextWhenNothingSelected(
+          TR_ID("label:dd87ffbd", "Select Plugin..."));
       pluginSelector.setEnabled(true);
     }
+    paramSelector.clear(juce::dontSendNotification);
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("label:3f05d7d1", "Select Parameter..."));
+    paramSelector.setEnabled(false);
   }
 
   void updateParamSelector(int chainIndex) {
-    paramSelector.clear();
+    paramSelector.clear(juce::dontSendNotification);
     auto params = slot.getParameterNames(chainIndex);
     if (params.isEmpty()) {
-      paramSelector.setText(TR_ID("label:48a7712a", "No Params"));
+      paramSelector.setTextWhenNothingSelected(
+          TR_ID("label:48a7712a", "No Params"));
       paramSelector.setEnabled(false);
       return;
     }
     int id = 1;
     for (const auto &p : params)
       paramSelector.addItem(p, id++);
-    paramSelector.setText(TR_ID("label:3f05d7d1", "Select Parameter..."));
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("label:3f05d7d1", "Select Parameter..."));
     paramSelector.setEnabled(true);
   }
 
@@ -530,7 +664,7 @@ public:
       if (id > 0)
         updateParamSelector(id - 1);
       else {
-        paramSelector.clear();
+        paramSelector.clear(juce::dontSendNotification);
         paramSelector.setEnabled(false);
       }
     }
@@ -555,53 +689,55 @@ public:
     juce::Component::mouseDown(e);
   }
 
-  // ---- Learn wiring (uses the MidiLearnBus singleton + LearnTarget) ----
+  // ---- Fallback legacy fader/mute learn (used when stripIndex < 0) ----
   void armFaderLearn(bool isFoh) {
-    RackSlot *s = &slot;
-    bool foh = isFoh;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
     t.isFohFader = isFoh;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, foh, safe](int cc, int) {
-      if (foh) {
-        s->setFohCC(cc);
-        s->allowCC(cc);
-      } else {
-        s->setIemCC(cc);
-        s->allowCC(cc);
-      }
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
-    statusLabel.setText(TR_ID("label:f43af8df", "LEARNING: ") + (isFoh ? juce::String("FOH fader")
-                                              : juce::String("IEM fader")),
-                        juce::dontSendNotification);
+    LearnBus::getInstance().arm(t, this, [safe, isFoh, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      if (isFoh)
+        safe->slot.setFohCC(cc);
+      else
+        safe->slot.setIemCC(cc);
+      safe->slot.allowCC(cc);
+      safe->refreshAfterCapture(cc);
+    });
+    statusLabel.setText(
+        TR_ID("label:f43af8df", "LEARNING: ") +
+            (isFoh ? juce::String("FOH fader") : juce::String("IEM fader")),
+        juce::dontSendNotification);
   }
 
   void armMuteLearn() {
-    RackSlot *s = &slot;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, safe](int cc, int) {
-      s->setMuteCC(cc);
-      s->allowCC(cc);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
-    statusLabel.setText(TR_ID("label:b7ecfd1c", "LEARNING: mute toggle (press = mute, again = unmute)"),
-                        juce::dontSendNotification);
+    LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->slot.setMuteCC(cc);
+      safe->slot.allowCC(cc);
+      safe->refreshAfterCapture(cc);
+    });
+    statusLabel.setText(
+        TR_ID("label:b7ecfd1c",
+              "LEARNING: mute toggle (press = mute, again = unmute)"),
+        juce::dontSendNotification);
   }
 
   // ---- Instrument swap ----
@@ -624,24 +760,38 @@ public:
   }
 
   void applySwapBinding() {
+    const int prevCC = slot.getSwapCC();
     int a = swapACombo.getSelectedId() - 1;
     int b = swapBCombo.getSelectedId() - 1;
     if (a < 0 || b < 0) {
-      slot.setSwapPair(-1, a, b); // incomplete - clear any binding
+      slot.setSwapPair(-1, a, b);
+      if (prevCC >= 0)
+        markSongDirty();
+      updateMappingList();
+      mappingList.updateContent();
       return;
     }
     if (a == b) {
-      statusLabel.setText(TR_ID("label:ee2a31e5", "Swap: pick two different plugins."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:ee2a31e5", "Swap: pick two different plugins."),
+          juce::dontSendNotification);
       return;
     }
     int cc = parseOptionalCC(swapCCEditor);
     if (cc < 0) {
       slot.setSwapPair(-1, a, b);
+      if (prevCC >= 0)
+        markSongDirty();
+      updateMappingList();
+      mappingList.updateContent();
       return;
     }
     slot.setSwapPair(cc, a, b);
-    statusLabel.setText(TR_ID("label:c00a4315", "Swap bound: CC") + juce::String(cc) + " toggles " +
+    markSongDirty();
+    updateMappingList();
+    mappingList.updateContent();
+    statusLabel.setText(TR_ID("label:c00a4315", "Swap bound: CC") +
+                            juce::String(cc) + " toggles " +
                             slot.getPluginName(a) + " / " +
                             slot.getPluginName(b),
                         juce::dontSendNotification);
@@ -651,24 +801,27 @@ public:
     int a = swapACombo.getSelectedId() - 1;
     int b = swapBCombo.getSelectedId() - 1;
     if (a < 0 || b < 0 || a == b) {
-      statusLabel.setText(TR_ID("label:aa3c15a0", "Pick two different plugins for the swap first."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:aa3c15a0",
+                "Pick two different plugins for the swap first."),
+          juce::dontSendNotification);
       return;
     }
-    RackSlot *s = &slot;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, a, b, safe](int cc, int) {
-      s->setSwapPair(cc, a, b);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, a, b, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->slot.setSwapPair(cc, a, b);
+      safe->refreshAfterCapture(cc);
+    });
     statusLabel.setText(TR_ID("label:e9a1cd4e", "LEARNING: instrument swap"),
                         juce::dontSendNotification);
   }
@@ -677,8 +830,9 @@ public:
     int chainIdx = pluginSelector.getSelectedId() - 1;
     int paramIdx = paramSelector.getSelectedId() - 1;
     if (chainIdx < 0 || paramIdx < 0) {
-      statusLabel.setText(TR_ID("label:dc8203c9", "Select a plugin and parameter first."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:dc8203c9", "Select a plugin and parameter first."),
+          juce::dontSendNotification);
       return;
     }
     float mn = juce::jlimit(0.0f, 1.0f, minEditor.getText().getFloatValue());
@@ -691,16 +845,19 @@ public:
                      bool inv = false, bool tog = false) {
     auto names = slot.getParameterNames(chainIdx);
     if (paramIdx < 0 || paramIdx >= names.size()) {
-      statusLabel.setText(TR_ID("label:b27b210a", "Selected parameter is no longer available."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:b27b210a", "Selected parameter is no longer available."),
+          juce::dontSendNotification);
       return;
     }
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     mn = juce::jlimit(0.0f, 1.0f, mn);
     mx = juce::jlimit(0.0f, 1.0f, mx);
     juce::String paramId = getParamId(chainIdx, paramIdx);
     juce::String pname = names[paramIdx];
 
-    RackSlot *s = &slot;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = false;
@@ -709,15 +866,17 @@ public:
     t.parameterIndex = paramIdx;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, chainIdx, paramIdx, paramId, mn, mx,
-                                        inv, tog, safe](int cc, int) {
-      s->mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx, inv, tog);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
+    LearnBus::getInstance().arm(
+        t, this,
+        [safe, chainIdx, paramIdx, paramId, mn, mx, inv, tog, gen,
+         songGen](int cc, int) {
+          if (safe == nullptr || safe->learnGeneration != gen ||
+              safe->context.songGeneration != songGen)
+            return;
+          safe->slot.mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx,
+                                      inv, tog);
           safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+        });
     statusLabel.setText("LEARNING: " + slot.getName() + " -> " + pname,
                         juce::dontSendNotification);
   }
@@ -727,7 +886,7 @@ public:
     if (row < 0 || row >= (int)mappings.size())
       return;
     auto &m = mappings[row];
-    if (m.type == MappingItem::Passthrough)
+    if (m.type != MappingItem::Parameter)
       return;
     armParamLearn(m.mapping.chainIndex, m.mapping.parameterIndex,
                   m.mapping.minValue, m.mapping.maxValue, m.mapping.invert,
@@ -735,10 +894,10 @@ public:
   }
 
   // ---- Quick Learn ----
-  // Wiggle a CC on the controller, then wiggle a plugin parameter (or vice
-  // versa). The two captures can arrive in either order; when both are present,
-  // the binding is created instantly.
   void armQuickLearn() {
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     quickLearn.active = true;
     quickLearn.hasCC = false;
     quickLearn.hasParam = false;
@@ -748,6 +907,7 @@ public:
     quickLearn.bestChain = -1;
     quickLearn.bestParam = -1;
     quickLearn.commitPending = false;
+    quickLearnBtn.setToggleState(true, juce::dontSendNotification);
 
     for (int i = 0; i < slot.getChainSize(); ++i) {
       if (auto *p = slot.getPluginInstance(i)) {
@@ -762,9 +922,9 @@ public:
                                               int paramIdx) {
       if (!quickLearn.active || quickLearn.hasParam)
         return;
-
       if ((juce::int64)juce::Time::getMillisecondCounter() -
-              quickLearn.armedAtMs < 200)
+              quickLearn.armedAtMs <
+          200)
         return;
 
       int chainIdx = -1;
@@ -774,9 +934,8 @@ public:
           break;
         }
       }
-      if (chainIdx < 0)
-        return;
-      if (paramIdx < 0 || paramIdx >= (int)proc->getParameters().size())
+      if (chainIdx < 0 || paramIdx < 0 ||
+          paramIdx >= (int)proc->getParameters().size())
         return;
 
       const float now = proc->getParameters()[paramIdx]->getValue();
@@ -814,13 +973,12 @@ public:
     t.isFader = false;
     t.label = "QUICK LEARN";
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [safe](int cc, int) {
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->onCCWiggled(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->onCCWiggled(cc);
+    });
 
     statusLabel.setText(
         "QUICK LEARN: move a plugin knob, then a CC (either order).",
@@ -839,6 +997,7 @@ public:
   void disarmQuickLearn() {
     if (!quickLearn.active)
       return;
+    ++learnGeneration;
     quickLearn.active = false;
     quickLearn.hasCC = false;
     quickLearn.hasParam = false;
@@ -847,44 +1006,47 @@ public:
       if (auto *p = slot.getPluginInstance(i))
         p->removeListener(&paramDetector);
     }
-    LearnBus::getInstance().disarm();
+    LearnBus::getInstance().disarmIfOwner(this);
+  }
+
+  void disarmAllLearn() {
+    ++learnGeneration;
+    disarmQuickLearn();
+    if (mixerModule)
+      mixerModule->cancelLearn();
+    LearnBus::getInstance().disarmIfOwner(this);
   }
 
   void onCCWiggled(int cc) {
     if (!quickLearn.active)
       return;
-    // Re-arm for next wiggle if we're still waiting for a param
     if (!quickLearn.hasParam) {
       quickLearn.hasCC = true;
       quickLearn.cc = cc;
       statusLabel.setText("QUICK LEARN: CC" + juce::String(cc) +
                               " captured. Now move a plugin knob.",
                           juce::dontSendNotification);
-      // Re-arm the bus to stay in learn mode
+      const auto gen = ++learnGeneration;
+      const auto songGen = context.songGeneration;
       Fanfare::LearnTarget t;
       t.channelFilter = learnChannelFilter();
       t.isFader = false;
       t.label = "QUICK LEARN";
       juce::Component::SafePointer<CCMappingComponent> safe(this);
-      std::function<void(int, int)> cb = [safe](int cc2, int) {
-        juce::MessageManager::callAsync([safe, cc2] {
-          if (safe)
-            safe->onCCWiggled(cc2);
-        });
-      };
-      LearnBus::getInstance().arm(t, cb);
+      LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc2, int) {
+        if (safe == nullptr || safe->learnGeneration != gen ||
+            safe->context.songGeneration != songGen)
+          return;
+        safe->onCCWiggled(cc2);
+      });
       return;
     }
-
-    // Both captured - bind
     completeQuickLearn(cc, quickLearn.chainIndex, quickLearn.paramIndex,
                        quickLearn.paramId);
   }
 
   void onParamWiggled(int chainIdx, int paramIdx) {
-    if (!quickLearn.active)
-      return;
-    if (paramIdx < 0)
+    if (!quickLearn.active || paramIdx < 0)
       return;
 
     juce::String paramId;
@@ -910,8 +1072,6 @@ public:
                           juce::dontSendNotification);
       return;
     }
-
-    // Both captured - bind
     completeQuickLearn(quickLearn.cc, chainIdx, paramIdx, paramId);
   }
 
@@ -929,14 +1089,17 @@ public:
     slot.mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx, inv, tog);
 
     disarmQuickLearn();
+    markSongDirty();
     updateMappingList();
     mappingList.updateContent();
+    updateTabTitles();
     auto paramNames = slot.getParameterNames(chainIdx);
     const juce::String boundParamName =
         (paramIdx >= 0 && paramIdx < paramNames.size()) ? paramNames[paramIdx]
                                                         : "Unknown";
-    statusLabel.setText(TR_ID("label:1c70ba9a", "QUICK LEARN bound: CC") + juce::String(cc) + " -> " +
-                            slot.getPluginName(chainIdx) + " :" +
+    statusLabel.setText(TR_ID("label:1c70ba9a", "QUICK LEARN bound: CC") +
+                            juce::String(cc) + " -> " +
+                            slot.getPluginName(chainIdx) + " : " +
                             boundParamName + (inv ? " [INV]" : "") +
                             (tog ? " [TOG]" : "") + conflict,
                         juce::dontSendNotification);
@@ -947,11 +1110,13 @@ public:
     if (row < 0 || row >= (int)mappings.size())
       return;
     auto &m = mappings[row];
-    if (m.type == MappingItem::Passthrough)
+    if (m.type != MappingItem::Parameter)
       return;
     bool newState = selInvBtn.getToggleState();
     slot.setCCInvert(m.cc, newState);
     m.mapping.invert = newState;
+    markSongDirty();
+    updateMappingList();
     mappingList.repaintRow(row);
     statusLabel.setText(TR_ID("label:956bafa2", "CC") + juce::String(m.cc) +
                             (newState ? " inverted." : " normal."),
@@ -963,90 +1128,103 @@ public:
     if (row < 0 || row >= (int)mappings.size())
       return;
     auto &m = mappings[row];
-    if (m.type == MappingItem::Passthrough)
+    if (m.type != MappingItem::Parameter)
       return;
     bool newState = selTogBtn.getToggleState();
     slot.setCCToggle(m.cc, newState);
     m.mapping.toggle = newState;
+    markSongDirty();
+    updateMappingList();
     mappingList.repaintRow(row);
     statusLabel.setText("CC" + juce::String(m.cc) +
                             (newState ? " toggle mode." : " direct mode."),
                         juce::dontSendNotification);
   }
 
-  // ListBoxModel
+  // ---- Unified "All Assignments on Strip" ListBoxModel ----
   int getNumRows() override { return (int)mappings.size(); }
 
   void paintListBoxItem(int rowNumber, juce::Graphics &g, int width, int height,
                         bool rowIsSelected) override {
     if (rowNumber < 0 || rowNumber >= (int)mappings.size())
       return;
-    auto &m = mappings[rowNumber];
-    g.setColour(rowIsSelected
-                    ? ThemeManager::get(Theme::Role::accent).withAlpha(0.18f)
-                    : ((rowNumber % 2 == 0)
-                           ? ThemeManager::get(Theme::Role::sunken)
-                           : ThemeManager::get(Theme::Role::panelAlt)));
+    const auto &t = ThemeManager::getInstance().active();
+    const auto &m = mappings[rowNumber];
+    g.setColour(rowIsSelected ? t.accent.withAlpha(0.18f)
+                              : ((rowNumber % 2 == 0) ? t.sunken : t.panelAlt));
     g.fillRect(0, 0, width, height - 1);
 
-    g.setColour(ThemeManager::get(Theme::Role::text));
-    g.setFont(BoutiqueLookAndFeel::monoFont(12.0f));
+    // Left category pill
+    juce::Rectangle<int> rowRect(6, 3, width - 12, height - 6);
+    auto tagRect = rowRect.removeFromLeft(66);
+    g.setColour(m.tagColour.withAlpha(0.18f));
+    g.fillRoundedRectangle(tagRect.toFloat(), 4.0f);
+    g.setColour(m.tagColour);
+    g.setFont(BoutiqueLookAndFeel::uiFont(9.5f, true));
+    g.drawText(m.tagText, tagRect, juce::Justification::centred, true);
 
-    const auto ccDesc = Fanfare::ControllerProfile::get().describeCC(m.cc);
+    rowRect.removeFromLeft(8);
 
-    if (m.type == MappingItem::Passthrough) {
-      juce::String text = ccDesc + "  ->  CC" +
-                          juce::String(m.outgoingCC).paddedLeft('0', 3) +
-                          "  [PASSTHRU]";
-      g.setColour(ThemeManager::get(Theme::Role::foh));
-      g.drawText(text, 8, 0, width - 12, height,
-                 juce::Justification::centredLeft, true);
-    } else {
-      juce::String pluginName = slot.getPluginName(m.mapping.chainIndex);
-      auto params = slot.getParameterNames(m.mapping.chainIndex);
-      juce::String paramName = (m.mapping.parameterIndex >= 0 &&
-                                m.mapping.parameterIndex < params.size())
-                                   ? params[m.mapping.parameterIndex]
-                                   : "Unknown";
-      juce::String text = ccDesc + "   " + pluginName + " : " + paramName +
-                          "  [" + juce::String(m.mapping.minValue, 2) + "-" +
-                          juce::String(m.mapping.maxValue, 2) + "]" +
-                          (m.mapping.invert ? " [INV]" : "") +
-                          (m.mapping.toggle ? " [TOG]" : "");
-      g.drawText(text, 8, 0, width - 12, height,
-                 juce::Justification::centredLeft, true);
+    // Right scope badge
+    if (m.scopeText.isNotEmpty()) {
+      auto scopeRect = rowRect.removeFromRight(78);
+      g.setColour(m.scopeColour.withAlpha(0.15f));
+      g.fillRoundedRectangle(scopeRect.toFloat(), 4.0f);
+      g.setColour(m.scopeColour);
+      g.setFont(BoutiqueLookAndFeel::uiFont(9.5f, true));
+      g.drawText(m.scopeText, scopeRect, juce::Justification::centred, true);
+      rowRect.removeFromRight(6);
     }
+
+    // Main text
+    g.setColour(m.dimmed ? t.textDim : t.text);
+    g.setFont(BoutiqueLookAndFeel::monoFont(11.5f));
+    g.drawText(m.summaryText, rowRect, juce::Justification::centredLeft, true);
   }
 
   void selectedRowsChanged(int lastRowSelected) override {
-    bool hasSel =
+    const bool hasSel =
         (lastRowSelected >= 0 && lastRowSelected < (int)mappings.size());
-    selMinEditor.setEnabled(hasSel);
-    selMaxEditor.setEnabled(hasSel);
-    selLearnBtn.setEnabled(hasSel);
-    delBtn.setEnabled(hasSel);
-    selInvBtn.setEnabled(hasSel);
-    selTogBtn.setEnabled(hasSel);
+    const bool isParam =
+        hasSel && mappings[lastRowSelected].type == MappingItem::Parameter;
+    const bool isRemovable =
+        hasSel && (mappings[lastRowSelected].type == MappingItem::Parameter ||
+                   mappings[lastRowSelected].type == MappingItem::Passthrough ||
+                   mappings[lastRowSelected].type == MappingItem::Swap);
+
+    selMinEditor.setEnabled(isParam);
+    selMaxEditor.setEnabled(isParam);
+    selLearnBtn.setEnabled(isParam);
+    selInvBtn.setEnabled(isParam);
+    selTogBtn.setEnabled(isParam);
+    delBtn.setEnabled(isRemovable);
+    listRemoveBtn.setEnabled(isRemovable);
+
+    if (isParam) {
+      const auto &m = mappings[lastRowSelected];
+      selMinEditor.setText(juce::String(m.mapping.minValue, 2),
+                           juce::dontSendNotification);
+      selMaxEditor.setText(juce::String(m.mapping.maxValue, 2),
+                           juce::dontSendNotification);
+      selInvBtn.setToggleState(m.mapping.invert, juce::dontSendNotification);
+      selTogBtn.setToggleState(m.mapping.toggle, juce::dontSendNotification);
+    } else {
+      selMinEditor.setText(TR_ID("label:1ae8e3d3", "--"),
+                           juce::dontSendNotification);
+      selMaxEditor.setText("--", juce::dontSendNotification);
+      selInvBtn.setToggleState(false, juce::dontSendNotification);
+      selTogBtn.setToggleState(false, juce::dontSendNotification);
+    }
+
     if (hasSel) {
-      auto &m = mappings[lastRowSelected];
-      if (m.type == MappingItem::Passthrough) {
-        selMinEditor.setEnabled(false);
-        selMaxEditor.setEnabled(false);
-        selLearnBtn.setEnabled(false);
-        selInvBtn.setEnabled(false);
-        selTogBtn.setEnabled(false);
-        selMinEditor.setText(TR_ID("label:1ae8e3d3", "--"), juce::dontSendNotification);
-        selMaxEditor.setText("--", juce::dontSendNotification);
-        selInvBtn.setToggleState(false, juce::dontSendNotification);
-        selTogBtn.setToggleState(false, juce::dontSendNotification);
-      } else {
-        selMinEditor.setText(juce::String(m.mapping.minValue, 2),
-                             juce::dontSendNotification);
-        selMaxEditor.setText(juce::String(m.mapping.maxValue, 2),
-                             juce::dontSendNotification);
-        selInvBtn.setToggleState(m.mapping.invert, juce::dontSendNotification);
-        selTogBtn.setToggleState(m.mapping.toggle, juce::dontSendNotification);
-      }
+      const auto type = mappings[lastRowSelected].type;
+      if (type == MappingItem::Mixer && activeTab != 0)
+        setActiveTab(0);
+      else if (type == MappingItem::Parameter && activeTab != 1)
+        setActiveTab(1);
+      else if ((type == MappingItem::Passthrough || type == MappingItem::Swap) &&
+               activeTab != 2)
+        setActiveTab(2);
     }
   }
 
@@ -1059,8 +1237,10 @@ public:
                                   : juce::StringArray{};
     if (cc < 0 || cc > 127 || chainIdx < 0 || paramIdx < 0 ||
         paramIdx >= params.size()) {
-      statusLabel.setText(TR_ID("label:e307b135", "Select plugin, parameter, and a valid CC (0-127)."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:e307b135",
+                "Select plugin, parameter, and a valid CC (0-127)."),
+          juce::dontSendNotification);
       return;
     }
     float mn = juce::jlimit(0.0f, 1.0f, minEditor.getText().getFloatValue());
@@ -1070,12 +1250,15 @@ public:
     juce::String paramId = getParamId(chainIdx, paramIdx);
     const juce::String conflict = ccConflictNote(cc);
     slot.mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx, inv, tog);
+    markSongDirty();
     updateMappingList();
     mappingList.updateContent();
+    updateTabTitles();
     ccEditor.setText("");
     invBtn.setToggleState(false, juce::dontSendNotification);
     togBtn.setToggleState(false, juce::dontSendNotification);
-    statusLabel.setText(TR_ID("label:1e54f78f", "Mapped CC") + juce::String(cc) + (inv ? " [INV]" : "") +
+    statusLabel.setText(TR_ID("label:1e54f78f", "Mapped CC") +
+                            juce::String(cc) + (inv ? " [INV]" : "") +
                             (tog ? " [TOG]" : "") + "." + conflict,
                         juce::dontSendNotification);
   }
@@ -1086,17 +1269,22 @@ public:
     int inCC = inTxt.isEmpty() ? -1 : inTxt.getIntValue();
     int outCC = outTxt.isEmpty() ? -1 : outTxt.getIntValue();
     if (inCC < 0 || inCC > 127 || outCC < 0 || outCC > 127) {
-      statusLabel.setText(TR_ID("label:715a1d6a", "Enter valid CC numbers (0-127) for passthrough."),
-                          juce::dontSendNotification);
+      statusLabel.setText(
+          TR_ID("label:715a1d6a",
+                "Enter valid CC numbers (0-127) for passthrough."),
+          juce::dontSendNotification);
       return;
     }
     slot.addCCPassthrough(inCC, outCC);
+    markSongDirty();
     updateMappingList();
     mappingList.updateContent();
+    updateTabTitles();
     passFromEditor.setText("");
     passToEditor.setText("");
-    statusLabel.setText(TR_ID("label:3806b4ed", "Passthrough: CC") + juce::String(inCC) + " > CC" +
-                            juce::String(outCC) + ".",
+    statusLabel.setText(TR_ID("label:3806b4ed", "Passthrough: CC") +
+                            juce::String(inCC) + " > CC" + juce::String(outCC) +
+                            ".",
                         juce::dontSendNotification);
   }
 
@@ -1109,12 +1297,12 @@ public:
     }
     for (int cc : ccs)
       slot.allowCC(cc);
+    markSongDirty();
     const auto profName = prof.getName();
     const juce::String label =
         profName.isNotEmpty() ? profName : "Controller profile";
     statusLabel.setText(label + ": allowed " + juce::String((int)ccs.size()) +
-                            " controls on this strip (right-click Profile or "
-                            "press Edit to customize).",
+                            " controls on this strip.",
                         juce::dontSendNotification);
   }
 
@@ -1122,16 +1310,32 @@ public:
     int row = mappingList.getSelectedRow();
     if (row < 0 || row >= (int)mappings.size())
       return;
-    auto &m = mappings[row];
-    int cc = m.cc;
-    if (m.type == MappingItem::Passthrough)
-      slot.removeCCPassthrough(cc);
-    else
-      slot.unmapCC(cc);
+    const auto m = mappings[row];
+    if (m.type == MappingItem::Passthrough) {
+      slot.removeCCPassthrough(m.cc);
+      markSongDirty();
+      statusLabel.setText(TR_ID("label:9da730cb", "Removed CC") +
+                              juce::String(m.cc),
+                          juce::dontSendNotification);
+    } else if (m.type == MappingItem::Parameter) {
+      slot.unmapCC(m.cc);
+      markSongDirty();
+      statusLabel.setText(TR_ID("label:9da730cb", "Removed CC") +
+                              juce::String(m.cc),
+                          juce::dontSendNotification);
+    } else if (m.type == MappingItem::Swap) {
+      slot.setSwapPair(-1, slot.getSwapA(), slot.getSwapB());
+      swapCCEditor.setText("", juce::dontSendNotification);
+      markSongDirty();
+      statusLabel.setText(TR_ID("cc-stage:removed-swap", "Removed A/B swap binding."),
+                          juce::dontSendNotification);
+    } else {
+      return;
+    }
     updateMappingList();
     mappingList.updateContent();
-    statusLabel.setText(TR_ID("label:9da730cb", "Removed CC") + juce::String(cc),
-                        juce::dontSendNotification);
+    updateTabTitles();
+    selectedRowsChanged(mappingList.getSelectedRow());
   }
 
   void applySelectedRange() {
@@ -1139,55 +1343,189 @@ public:
     if (row < 0 || row >= (int)mappings.size())
       return;
     auto &m = mappings[row];
-    if (m.type == MappingItem::Passthrough)
+    if (m.type != MappingItem::Parameter)
       return;
     float mn = juce::jlimit(0.0f, 1.0f, selMinEditor.getText().getFloatValue());
     float mx = juce::jlimit(0.0f, 1.0f, selMaxEditor.getText().getFloatValue());
-    // Re-map with existing identity but updated range.
     slot.mapCCToParameter(m.cc, m.mapping.chainIndex, m.mapping.paramId,
                           m.mapping.parameterIndex, mn, mx, m.mapping.invert,
                           m.mapping.toggle);
     m.mapping.minValue = mn;
     m.mapping.maxValue = mx;
+    markSongDirty();
+    updateMappingList();
     mappingList.repaintRow(row);
   }
 
   void updateMappingList() {
     mappings.clear();
-    // Parameter mappings
+    const auto &t = ThemeManager::getInstance().active();
+    const juce::Colour fohCol(0xff4cc38a);
+    const juce::Colour iemCol(0xff5aa9e6);
+    const juce::Colour muteCol(0xffe06c65);
+    const juce::Colour amberCol(0xffe29542);
+
+    // 1. Strip Mixer controls (FOH / IEM / Mute)
+    auto &mgr = Fanfare::StageSetupManager::getInstance();
+    const auto overrides = mgr.getSongControlOverrides();
+    struct MixerSpec {
+      Fanfare::StageControl ctrl;
+      const char *tag;
+      juce::Colour col;
+      int legacyCC;
+    };
+    const MixerSpec specs[3] = {
+        {Fanfare::StageControl::foh, "FOH", fohCol, slot.getFohCC()},
+        {Fanfare::StageControl::iem, "IEM", iemCol, slot.getIemCC()},
+        {Fanfare::StageControl::mute, "MUTE", muteCol, slot.getMuteCC()}};
+
+    for (const auto &sp : specs) {
+      std::optional<Fanfare::StageControlBinding> shared;
+      std::optional<Fanfare::StageControlBinding> local;
+      if (context.stripIndex >= 0) {
+        shared = mgr.getControl(sp.ctrl, context.stripIndex);
+        for (const auto &ov : overrides) {
+          if (ov.action == sp.ctrl && ov.strip == context.stripIndex) {
+            local = ov;
+            break;
+          }
+        }
+      }
+
+      if (local.has_value()) {
+        MappingItem item;
+        item.type = MappingItem::Mixer;
+        item.tagText = sp.tag;
+        item.tagColour = sp.col;
+        if (local->disabled) {
+          item.summaryText =
+              TR_ID("cc-stage:muted-sub", "Disabled in this song");
+          item.scopeText = TR_ID("cc-stage:badge-muted", "Muted");
+          item.scopeColour = t.textDim;
+          item.dimmed = true;
+        } else {
+          const juce::String gStr =
+              (local->gesture == Fanfare::StageGesture::note ? "Note " : "CC ") +
+              juce::String(local->cc);
+          item.summaryText = gStr + "  (" + local->role +
+                             (local->channel > 0
+                                  ? (" / Ch " + juce::String(local->channel))
+                                  : " / Omni") +
+                             ")";
+          item.scopeText = TR_ID("cc-stage:badge-song", "This song");
+          item.scopeColour = amberCol;
+        }
+        mappings.push_back(std::move(item));
+      } else if (sp.legacyCC >= 0) {
+        MappingItem item;
+        item.type = MappingItem::Mixer;
+        item.cc = sp.legacyCC;
+        item.tagText = sp.tag;
+        item.tagColour = sp.col;
+        item.summaryText = Fanfare::ControllerProfile::get().describeCC(sp.legacyCC) +
+                           "  (" + TR_ID("cc-stage:legacy-sub", "Song legacy CC") + ")";
+        item.scopeText = TR_ID("cc-stage:badge-legacy", "Legacy CC");
+        item.scopeColour = amberCol;
+        mappings.push_back(std::move(item));
+      } else if (shared.has_value()) {
+        MappingItem item;
+        item.type = MappingItem::Mixer;
+        item.tagText = sp.tag;
+        item.tagColour = sp.col;
+        const juce::String gStr =
+            (shared->gesture == Fanfare::StageGesture::note ? "Note " : "CC ") +
+            juce::String(shared->cc);
+        item.summaryText = gStr + "  (" + shared->role +
+                           (shared->channel > 0
+                                ? (" / Ch " + juce::String(shared->channel))
+                                : " / Omni") +
+                           ")";
+        item.scopeText = TR_ID("cc-stage:badge-every", "Every song");
+        item.scopeColour = fohCol;
+        mappings.push_back(std::move(item));
+      }
+    }
+
+    // 2. Instrument A/B Swap
+    if (slot.getSwapCC() >= 0 && slot.getSwapA() >= 0 && slot.getSwapB() >= 0) {
+      MappingItem item;
+      item.type = MappingItem::Swap;
+      item.cc = slot.getSwapCC();
+      item.tagText = "SWAP";
+      item.tagColour = iemCol;
+      item.summaryText = Fanfare::ControllerProfile::get().describeCC(item.cc) +
+                         "  " + slot.getPluginName(slot.getSwapA()) + " <-> " +
+                         slot.getPluginName(slot.getSwapB());
+      item.scopeText = TR_ID("cc-stage:badge-song", "This song");
+      item.scopeColour = amberCol;
+      mappings.push_back(std::move(item));
+    }
+
+    // 3. Plugin Parameter mappings
     auto map = slot.getCCMappings();
     for (const auto &pair : map) {
       MappingItem item;
       item.type = MappingItem::Parameter;
       item.cc = pair.first;
       item.mapping = pair.second;
-      mappings.push_back(item);
+      item.tagText = "PLUGIN";
+      item.tagColour = t.accent;
+      juce::String pluginName = slot.getPluginName(item.mapping.chainIndex);
+      auto params = slot.getParameterNames(item.mapping.chainIndex);
+      juce::String paramName =
+          (item.mapping.parameterIndex >= 0 &&
+           item.mapping.parameterIndex < params.size())
+              ? params[item.mapping.parameterIndex]
+              : "Unknown";
+      item.summaryText = Fanfare::ControllerProfile::get().describeCC(item.cc) +
+                         "  " + pluginName + " : " + paramName + "  [" +
+                         juce::String(item.mapping.minValue, 2) + "-" +
+                         juce::String(item.mapping.maxValue, 2) + "]" +
+                         (item.mapping.invert ? " [INV]" : "") +
+                         (item.mapping.toggle ? " [TOG]" : "");
+      item.scopeText = TR_ID("cc-stage:badge-song", "This song");
+      item.scopeColour = amberCol;
+      mappings.push_back(std::move(item));
     }
-    // Passthrough mappings
+
+    // 4. Passthrough mappings
     auto ptMap = slot.getCCPassthroughMap();
     for (const auto &pair : ptMap) {
       MappingItem item;
       item.type = MappingItem::Passthrough;
       item.cc = pair.first;
       item.outgoingCC = pair.second;
-      mappings.push_back(item);
+      item.tagText = "PASS";
+      item.tagColour = fohCol;
+      item.summaryText = Fanfare::ControllerProfile::get().describeCC(item.cc) +
+                         "  ->  CC" +
+                         juce::String(item.outgoingCC).paddedLeft('0', 3);
+      item.scopeText = TR_ID("cc-stage:badge-song", "This song");
+      item.scopeColour = amberCol;
+      mappings.push_back(std::move(item));
     }
+
+    const juce::String stripLbl =
+        context.stripIndex >= 0
+            ? Fanfare::mixerStripPositionLabel(context.stripIndex)
+            : slot.getName();
+    listHeaderLabel.setText(
+        TR_ID("cc-stage:all-assignments-on",
+              "ALL ASSIGNMENTS ON {strip} ({count})")
+            .replace("{strip}", stripLbl.toUpperCase())
+            .replace("{count}", juce::String((int)mappings.size())),
+        juce::dontSendNotification);
   }
 
-  // Live refresh after a capture lands (called via SafePointer from the bus
-  // binding, on the message thread). Reports any conflict the captured CC now
-  // has with this slot's fader CCs.
   void refreshAfterCapture(int boundCC) {
+    markSongDirty();
     updateMappingList();
     mappingList.updateContent();
-    fohCCEditor.setText(formatOptionalCC(slot.getFohCC()),
-                        juce::dontSendNotification);
-    iemCCEditor.setText(formatOptionalCC(slot.getIemCC()),
-                        juce::dontSendNotification);
-    muteCCEditor.setText(formatOptionalCC(slot.getMuteCC()),
-                         juce::dontSendNotification);
+    updateTabTitles();
     swapCCEditor.setText(formatOptionalCC(slot.getSwapCC()),
                          juce::dontSendNotification);
+    if (mixerModule)
+      mixerModule->refresh();
 
     juce::String msg = "Learned CC" + juce::String(boundCC) + ".";
     bool hasParam = slot.getCCMappings().count(boundCC) > 0;
@@ -1204,262 +1542,310 @@ public:
     const bool inCallOut =
         (findParentComponentOfClass<juce::CallOutBox>() != nullptr);
     const juce::Image kHeaderBanner = juce::ImageCache::getFromMemory(
-        FanfareThumbsData::header_cc_manager_jpg, FanfareThumbsData::header_cc_manager_jpgSize);
+        FanfareThumbsData::header_cc_manager_jpg,
+        FanfareThumbsData::header_cc_manager_jpgSize);
     Fanfare::ModalFrame::paintOverlayScrimAndPanel(
         g, getLocalBounds(), getLocalBounds(),
-        TR("CC ASSIGNMENT MANAGER") + " // " + slot.getName().toUpperCase(), 40,
+        TR("CC ASSIGNMENT MANAGER") + " // " + slot.getName().toUpperCase(), 38,
         !inCallOut, kHeaderBanner);
+
+    if (!tabContentBounds.isEmpty()) {
+      const auto &t = ThemeManager::getInstance().active();
+      g.setColour(t.panelAlt.withAlpha(0.45f));
+      g.fillRoundedRectangle(tabContentBounds.toFloat(), 6.0f);
+      g.setColour(t.border.withAlpha(0.65f));
+      g.drawRoundedRectangle(tabContentBounds.toFloat(), 6.0f, 1.0f);
+    }
   }
 
   void resized() override {
-    auto r = getLocalBounds().reduced(12);
-    closeBtn.setBounds(getWidth() - 78, 8, 64, 24);
-    helpBtn.setBounds(getWidth() - 150, 8, 64, 24);
-    r.removeFromTop(38);
+    auto r = getLocalBounds().reduced(10);
+    closeBtn.setBounds(getWidth() - 74, 7, 62, 24);
+    helpBtn.setBounds(getWidth() - 144, 7, 62, 24);
+    r.removeFromTop(34);
+
+    // Context bar: MIDI Ch override left, Active Stage Setup right
+    {
+      auto topRow = r.removeFromTop(24);
+      chLabel.setJustificationType(juce::Justification::centredLeft);
+      chLabel.setBounds(topRow.removeFromLeft(54));
+      chSelector.setBounds(topRow.removeFromLeft(155));
+      setupBadgeLabel.setBounds(topRow);
+    }
+
+    r.removeFromTop(6);
+
+    // Tab strip
+    {
+      auto tabRow = r.removeFromTop(26);
+      const int tabW = 148;
+      tabMixerBtn.setBounds(tabRow.removeFromLeft(tabW).reduced(1, 0));
+      tabRow.removeFromLeft(4);
+      tabPluginBtn.setBounds(tabRow.removeFromLeft(tabW).reduced(1, 0));
+      tabRow.removeFromLeft(4);
+      tabPassBtn.setBounds(tabRow.removeFromLeft(166).reduced(1, 0));
+    }
+
+    r.removeFromTop(6);
+
+    // Footer bar (status left, Save Song right)
+    auto footer = r.removeFromBottom(26);
+    if (saveSongBtn.isVisible()) {
+      saveSongBtn.setBounds(footer.removeFromRight(96).reduced(0, 1));
+      footer.removeFromRight(8);
+    }
+    statusLabel.setBounds(footer);
+    r.removeFromBottom(6);
+
+    // Tab content box: 200px for Mixer & Strip gives 126px tall cards (zero overlap)
+    const int tabHeight = (activeTab == 0) ? 200 : (activeTab == 1 ? 148 : 96);
+    tabContentBounds = r.removeFromTop(tabHeight);
+    auto tabInner = tabContentBounds.reduced(8);
 
     const int rowH = 26;
-    const int gap = 8;
-    const int lblW = 52, edW = 48, sBtnW = 50, lBtnW = 78;
+    const int gap = 7;
 
-    for (auto *l : {&fohLabel, &iemLabel, &muteLabel, &swapLabel, &minLabel,
-                    &maxLabel, &selMinLabel, &selMaxLabel, &chLabel, &ccLabel,
-                    &passFromLabel, &passToLabel})
-      l->setJustificationType(juce::Justification::centredRight);
+    // Tab 0: Mixer & Strip
+    if (mixerModule)
+      mixerModule->setBounds(tabInner);
 
-    // ---- Row A: bus CCs - four balanced cells (FOH / IEM / MUTE / MIDI Ch)
-    // ----
+    // Tab 1: Plugin CCs
     {
-      auto row = r.removeFromTop(rowH);
-      int cw = (row.getWidth() - 3 * gap) / 4;
-      auto cell = row.removeFromLeft(cw);
-      row.removeFromLeft(gap);
-      fohLabel.setBounds(cell.removeFromLeft(lblW));
-      cell.removeFromLeft(4);
-      fohCCEditor.setBounds(cell.removeFromLeft(edW));
-      cell.removeFromLeft(4);
-      fohLearnBtn.setBounds(cell.removeFromLeft(30).reduced(0, 1));
+      auto pArea = tabInner;
+      // Row 1: Plugin + Param + Quick Learn
+      auto row1 = pArea.removeFromTop(rowH);
+      quickLearnBtn.setBounds(row1.removeFromRight(62).reduced(0, 1));
+      row1.removeFromRight(6);
+      const int plugW = juce::jmax(180, row1.getWidth() * 44 / 100);
+      pluginSelector.setBounds(row1.removeFromLeft(plugW));
+      row1.removeFromLeft(6);
+      paramSelector.setBounds(row1);
 
-      cell = row.removeFromLeft(cw);
-      row.removeFromLeft(gap);
-      iemLabel.setBounds(cell.removeFromLeft(lblW));
-      cell.removeFromLeft(4);
-      iemCCEditor.setBounds(cell.removeFromLeft(edW));
-      cell.removeFromLeft(4);
-      iemLearnBtn.setBounds(cell.removeFromLeft(30).reduced(0, 1));
+      pArea.removeFromTop(gap);
 
-      cell = row.removeFromLeft(cw);
-      row.removeFromLeft(gap);
-      muteLabel.setBounds(cell.removeFromLeft(lblW - 6));
-      cell.removeFromLeft(4);
-      muteCCEditor.setBounds(cell.removeFromLeft(edW));
-      cell.removeFromLeft(4);
-      muteLearnBtn.setBounds(cell.removeFromLeft(30).reduced(0, 1));
+      // Row 2: CC#, Last CC, Min, Max, TOG, INV, MAP, LEARN
+      auto row2 = pArea.removeFromTop(rowH);
+      learnBtn.setBounds(row2.removeFromRight(60).reduced(0, 1));
+      row2.removeFromRight(4);
+      mapBtn.setBounds(row2.removeFromRight(48).reduced(0, 1));
+      row2.removeFromRight(4);
+      invBtn.setBounds(row2.removeFromRight(36).reduced(0, 1));
+      row2.removeFromRight(4);
+      togBtn.setBounds(row2.removeFromRight(38).reduced(0, 1));
+      row2.removeFromRight(6);
 
-      chLabel.setBounds(row.removeFromLeft(lblW + 4));
-      row.removeFromLeft(4);
-      chSelector.setBounds(row);
+      ccLabel.setJustificationType(juce::Justification::centredRight);
+      minLabel.setJustificationType(juce::Justification::centredRight);
+      maxLabel.setJustificationType(juce::Justification::centredRight);
+
+      ccLabel.setBounds(row2.removeFromLeft(30));
+      row2.removeFromLeft(3);
+      ccEditor.setBounds(row2.removeFromLeft(38));
+      row2.removeFromLeft(4);
+      lastCCBtn.setBounds(row2.removeFromLeft(64).reduced(0, 1));
+      row2.removeFromLeft(6);
+      minLabel.setBounds(row2.removeFromLeft(30));
+      row2.removeFromLeft(3);
+      minEditor.setBounds(row2.removeFromLeft(42));
+      row2.removeFromLeft(6);
+      maxLabel.setBounds(row2.removeFromLeft(32));
+      row2.removeFromLeft(3);
+      maxEditor.setBounds(row2.removeFromLeft(42));
+
+      pArea.removeFromTop(gap);
+
+      // Row 3: Keyboard template picker + Apply + Edit
+      auto row3 = pArea.removeFromTop(rowH);
+      keyboardRowLabel.setJustificationType(juce::Justification::centredLeft);
+      keyboardRowLabel.setBounds(row3.removeFromLeft(64));
+      editProfileBtn.setBounds(row3.removeFromRight(56).reduced(0, 1));
+      row3.removeFromRight(4);
+      ck88PresetBtn.setBounds(row3.removeFromRight(124).reduced(0, 1));
+      row3.removeFromRight(6);
+      const int makerW = juce::jmax(110, row3.getWidth() * 40 / 100);
+      makerSelector.setBounds(row3.removeFromLeft(makerW));
+      row3.removeFromLeft(5);
+      keyboardSelector.setBounds(row3);
+
+      pArea.removeFromTop(gap);
+
+      // Row 4: Selected Plugin CC editor
+      auto row4 = pArea.removeFromTop(rowH);
+      selMinLabel.setJustificationType(juce::Justification::centredRight);
+      selMaxLabel.setJustificationType(juce::Justification::centredRight);
+      selMinLabel.setBounds(row4.removeFromLeft(54));
+      row4.removeFromLeft(3);
+      selMinEditor.setBounds(row4.removeFromLeft(46));
+      row4.removeFromLeft(6);
+      selMaxLabel.setBounds(row4.removeFromLeft(32));
+      row4.removeFromLeft(3);
+      selMaxEditor.setBounds(row4.removeFromLeft(46));
+      row4.removeFromLeft(8);
+      selLearnBtn.setBounds(row4.removeFromLeft(74).reduced(0, 1));
+      row4.removeFromLeft(5);
+      selInvBtn.setBounds(row4.removeFromLeft(38).reduced(0, 1));
+      row4.removeFromLeft(5);
+      selTogBtn.setBounds(row4.removeFromLeft(40).reduced(0, 1));
+      delBtn.setBounds(row4.removeFromRight(68).reduced(0, 1));
     }
 
-    r.removeFromTop(8);
-
-    // ---- Mapping list ----
-    auto listArea =
-        r.removeFromTop(r.getHeight() - 8 - 6 * rowH - 6 * gap - 22);
-    mappingList.setBounds(listArea);
-
-    r.removeFromTop(gap);
-
-    // ---- Row B: selected mapping - fields left, Delete docked right ----
+    // Tab 2: Passthrough & Swap
     {
-      auto row = r.removeFromTop(rowH);
-      selMinLabel.setBounds(row.removeFromLeft(lblW + 6));
-      row.removeFromLeft(4);
-      selMinEditor.setBounds(row.removeFromLeft(edW));
-      row.removeFromLeft(gap);
-      selMaxLabel.setBounds(row.removeFromLeft(34));
-      row.removeFromLeft(4);
-      selMaxEditor.setBounds(row.removeFromLeft(edW));
-      row.removeFromLeft(gap + 4);
-      selLearnBtn.setBounds(row.removeFromLeft(lBtnW).reduced(0, 1));
-      row.removeFromLeft(6);
-      selInvBtn.setBounds(row.removeFromLeft(40).reduced(0, 1));
-      row.removeFromLeft(6);
-      selTogBtn.setBounds(row.removeFromLeft(40).reduced(0, 1));
-      delBtn.setBounds(row.removeFromRight(72).reduced(0, 1));
-    }
+      auto pArea = tabInner;
+      // Row 1: Passthrough + Learn Ch
+      auto row1 = pArea.removeFromTop(rowH);
+      passFromLabel.setJustificationType(juce::Justification::centredRight);
+      passToLabel.setJustificationType(juce::Justification::centred);
+      learnChLabel.setJustificationType(juce::Justification::centredRight);
 
-    r.removeFromTop(gap);
+      requestTemplateBtn.setBounds(row1.removeFromRight(126).reduced(0, 1));
+      row1.removeFromRight(8);
+      learnChSelector.setBounds(row1.removeFromRight(72));
+      row1.removeFromRight(4);
+      learnChLabel.setBounds(row1.removeFromRight(58));
+      row1.removeFromRight(10);
 
-    // ---- Row C1: new mapping - plugin and parameter selectors (full width) ----
-    {
-      auto row = r.removeFromTop(rowH);
-      const int plugW = juce::jmax(220, row.getWidth() * 44 / 100);
-      pluginSelector.setBounds(row.removeFromLeft(plugW));
-      row.removeFromLeft(6);
-      paramSelector.setBounds(row);
-    }
+      passFromLabel.setBounds(row1.removeFromLeft(40));
+      row1.removeFromLeft(4);
+      passFromEditor.setBounds(row1.removeFromLeft(46));
+      row1.removeFromLeft(4);
+      passToLabel.setBounds(row1.removeFromLeft(16));
+      row1.removeFromLeft(4);
+      passToEditor.setBounds(row1.removeFromLeft(46));
+      row1.removeFromLeft(6);
+      passBtn.setBounds(row1.removeFromLeft(54).reduced(0, 1));
 
-    r.removeFromTop(gap);
+      pArea.removeFromTop(10);
 
-    // ---- Row C2: new mapping - CC, min, max; actions right ----
-    {
-      auto row = r.removeFromTop(rowH);
-      learnBtn.setBounds(row.removeFromRight(62).reduced(0, 1));
-      row.removeFromRight(5);
-      mapBtn.setBounds(row.removeFromRight(50).reduced(0, 1));
-      row.removeFromRight(5);
-      invBtn.setBounds(row.removeFromRight(38).reduced(0, 1));
-      row.removeFromRight(5);
-      togBtn.setBounds(row.removeFromRight(38).reduced(0, 1));
-      row.removeFromRight(6);
-
-      ccLabel.setBounds(row.removeFromLeft(32));
-      row.removeFromLeft(3);
-      ccEditor.setBounds(row.removeFromLeft(40));
-      row.removeFromLeft(4);
-      lastCCBtn.setBounds(row.removeFromLeft(66).reduced(0, 1));
-      row.removeFromLeft(6);
-      minLabel.setBounds(row.removeFromLeft(32));
-      row.removeFromLeft(3);
-      minEditor.setBounds(row.removeFromLeft(44));
-      row.removeFromLeft(6);
-      maxLabel.setBounds(row.removeFromLeft(32));
-      row.removeFromLeft(3);
-      maxEditor.setBounds(row.removeFromLeft(44));
-    }
-
-    r.removeFromTop(gap);
-
-    // ---- Row D: passthrough + controller profile + Quick Learn ----
-    {
-      auto row = r.removeFromTop(rowH);
-      quickLearnBtn.setBounds(row.removeFromRight(60).reduced(0, 1));
-      row.removeFromRight(6);
-      editProfileBtn.setBounds(row.removeFromRight(62).reduced(0, 1));
-      row.removeFromRight(4);
-      ck88PresetBtn.setBounds(row.removeFromRight(128).reduced(0, 1));
-      row.removeFromRight(10);
-      passBtn.setBounds(row.removeFromRight(sBtnW).reduced(0, 1));
-
-      passFromLabel.setBounds(row.removeFromLeft(42));
-      row.removeFromLeft(4);
-      passFromEditor.setBounds(row.removeFromLeft(48));
-      row.removeFromLeft(4);
-      passToLabel.setBounds(row.removeFromLeft(18));
-      row.removeFromLeft(4);
-      passToEditor.setBounds(row.removeFromLeft(48));
-
-      if (row.getWidth() > 60) {
-        row.removeFromLeft(10);
-        learnChLabel.setBounds(row.removeFromLeft(48));
-        row.removeFromLeft(3);
-        learnChSelector.setBounds(row.removeFromLeft(70));
-      } else {
-        learnChLabel.setBounds({});
-        learnChSelector.setBounds({});
-      }
-    }
-
-    r.removeFromTop(gap);
-
-    // ---- Row D2: Manufacturer + Keyboard pulldowns + Make a request ----
-    {
-      auto row = r.removeFromTop(rowH);
-      keyboardRowLabel.setBounds(row.removeFromLeft(66));
-      row.removeFromLeft(4);
-      requestTemplateBtn.setBounds(row.removeFromRight(128).reduced(0, 1));
-      row.removeFromRight(6);
-      const int makerW = juce::jmax(140, row.getWidth() * 38 / 100);
-      makerSelector.setBounds(row.removeFromLeft(makerW));
-      row.removeFromLeft(6);
-      keyboardSelector.setBounds(row);
-    }
-
-    r.removeFromTop(gap);
-
-    // ---- Row E: instrument swap - label left, two combos, CC, learn ----
-    {
-      auto row = r.removeFromTop(rowH);
-      swapLabel.setBounds(row.removeFromLeft(42));
-      row.removeFromLeft(4);
-      swapLearnBtn.setBounds(row.removeFromRight(32).reduced(0, 1));
-      row.removeFromRight(5);
-      swapCCEditor.setBounds(row.removeFromRight(46));
-      row.removeFromRight(6);
-      auto combos = row;
+      // Row 2: Instrument A/B Swap
+      auto row2 = pArea.removeFromTop(rowH);
+      swapLabel.setJustificationType(juce::Justification::centredRight);
+      swapLabel.setBounds(row2.removeFromLeft(40));
+      row2.removeFromLeft(4);
+      swapLearnBtn.setBounds(row2.removeFromRight(32).reduced(0, 1));
+      row2.removeFromRight(5);
+      swapCCEditor.setBounds(row2.removeFromRight(46));
+      row2.removeFromRight(6);
+      auto combos = row2;
       swapBCombo.setBounds(combos.removeFromRight(combos.getWidth() / 2 - 3));
       combos.removeFromRight(6);
       swapACombo.setBounds(combos);
     }
 
+    r.removeFromTop(8);
+
+    // Pinned All Assignments list header + ListBox
+    auto listHead = r.removeFromTop(22);
+    listRemoveBtn.setBounds(listHead.removeFromRight(70).reduced(0, 1));
+    listHead.removeFromRight(6);
+    listHeaderLabel.setBounds(listHead);
     r.removeFromTop(4);
-    statusLabel.setBounds(r);
+    mappingList.setBounds(r);
   }
 
 private:
-  RackSlot &slot;
+  void setActiveTab(int tabIdx) {
+    const int nextTab = juce::jlimit(0, 2, tabIdx);
+    if (nextTab != activeTab)
+      disarmAllLearn();
+    activeTab = nextTab;
+    Fanfare::setButtonRole(tabMixerBtn, activeTab == 0
+                                            ? Fanfare::ButtonRole::Primary
+                                            : Fanfare::ButtonRole::Standard);
+    Fanfare::setButtonRole(tabPluginBtn, activeTab == 1
+                                             ? Fanfare::ButtonRole::Primary
+                                             : Fanfare::ButtonRole::Standard);
+    Fanfare::setButtonRole(tabPassBtn, activeTab == 2
+                                           ? Fanfare::ButtonRole::Primary
+                                           : Fanfare::ButtonRole::Standard);
 
-  juce::Label fohLabel, iemLabel, muteLabel, swapLabel, minLabel, maxLabel,
-      selMinLabel, selMaxLabel, chLabel, ccLabel, statusLabel, passFromLabel,
-      passToLabel, learnChLabel, keyboardRowLabel;
-  juce::TextEditor fohCCEditor, iemCCEditor, muteCCEditor, swapCCEditor,
-      minEditor, maxEditor, selMinEditor, selMaxEditor, ccEditor,
-      passFromEditor, passToEditor;
-  juce::ComboBox pluginSelector, paramSelector, chSelector, swapACombo,
-      swapBCombo, learnChSelector, makerSelector, keyboardSelector;
-  juce::TextButton fohLearnBtn, iemLearnBtn, muteLearnBtn, swapLearnBtn,
-      learnBtn, mapBtn, selLearnBtn, delBtn, passBtn, ck88PresetBtn,
-      editProfileBtn, requestTemplateBtn, invBtn, togBtn, selInvBtn, selTogBtn,
-      quickLearnBtn, lastCCBtn, helpBtn, closeBtn;
-  juce::ListBox mappingList;
+    if (mixerModule)
+      mixerModule->setVisible(activeTab == 0);
 
-  struct MappingItem {
-    enum Type { Parameter, Passthrough };
-    Type type = Parameter;
-    int cc;                      // incoming CC (both types)
-    int outgoingCC = -1;         // for Passthrough only
-    RackSlot::CCMapping mapping; // for Parameter only
-  };
-  std::vector<MappingItem> mappings;
+    const bool showPlugins = (activeTab == 1);
+    for (juce::Component *c :
+         std::initializer_list<juce::Component *>{
+             &pluginSelector, &paramSelector, &quickLearnBtn, &ccLabel,
+             &ccEditor, &lastCCBtn, &minLabel, &minEditor, &maxLabel,
+             &maxEditor, &invBtn, &togBtn, &mapBtn, &learnBtn,
+             &keyboardRowLabel, &makerSelector, &keyboardSelector,
+             &ck88PresetBtn, &editProfileBtn, &selMinLabel, &selMinEditor,
+             &selMaxLabel, &selMaxEditor, &selLearnBtn, &selInvBtn, &selTogBtn,
+             &delBtn})
+      c->setVisible(showPlugins);
 
-  ParamChangeDetector paramDetector;
+    const bool showPass = (activeTab == 2);
+    for (juce::Component *c :
+         std::initializer_list<juce::Component *>{
+             &passFromLabel, &passFromEditor, &passToLabel, &passToEditor,
+             &passBtn, &learnChLabel, &learnChSelector, &swapLabel, &swapACombo,
+             &swapBCombo, &swapCCEditor, &swapLearnBtn, &requestTemplateBtn})
+      c->setVisible(showPass);
 
-  struct QuickLearnState {
-    bool active = false;
-    bool hasCC = false;
-    int cc = -1;
-    bool hasParam = false;
-    int chainIndex = -1;
-    int paramIndex = -1;
-    juce::String paramId;
-    juce::String paramName;
-    juce::int64 armedAtMs = 0;
-    std::map<int, float> baseline;
-    float bestDelta = 0.0f;
-    int bestChain = -1;
-    int bestParam = -1;
-    bool commitPending = false;
-  } quickLearn;
+    resized();
+    repaint();
+  }
+
+  void updateTabTitles() {
+    const int pluginCount = (int)slot.getCCMappings().size();
+    const juce::String pBase = TR_ID("cc-stage:tab-plugins", "Plugin CCs");
+    tabPluginBtn.setButtonText(pluginCount > 0
+                                   ? (pBase + " (" + juce::String(pluginCount) + ")")
+                                   : pBase);
+  }
+
+  void updateSetupBadge() {
+    const auto setup = Fanfare::StageSetupManager::getInstance().getActiveSetup();
+    const juce::String song =
+        context.songName.isNotEmpty() ? context.songName
+                                      : TR_ID("label:5404d7a3", "Untitled song");
+    setupBadgeLabel.setText(
+        TR_ID("cc-stage:setup-badge", "Stage Setup: {setup}  |  Song: {song}")
+            .replace("{setup}", setup.name)
+            .replace("{song}", song),
+        juce::dontSendNotification);
+  }
+
+  void markSongDirty() {
+    songDirty = true;
+    updateSaveButton();
+  }
+
+  void updateSaveButton() {
+    const bool show = static_cast<bool>(context.onSaveSong);
+    saveSongBtn.setVisible(show);
+    saveSongBtn.setEnabled(songDirty);
+    saveSongBtn.setButtonText(
+        songDirty ? TR_ID("cc-stage:save-song-dirty", "Save Song *")
+                  : TR_ID("cc-stage:save-song", "Save Song"));
+    resized();
+  }
 
   void changeListenerCallback(juce::ChangeBroadcaster *source) override {
     if (source == &Fanfare::ControllerProfile::get()) {
       syncKeyboardSelectorsFromProfile();
-      updateMappingList();
-      mappingList.updateContent();
+    } else if (source == &Fanfare::StageSetupManager::getInstance()) {
+      updateSetupBadge();
     }
+    updateMappingList();
+    mappingList.updateContent();
+    updateTabTitles();
   }
 
   void syncKeyboardSelectorsFromProfile() {
     const auto profName = Fanfare::ControllerProfile::get().getName().trim();
-    ck88PresetBtn.setButtonText(profName.isNotEmpty() ? (TR("Apply") + " " + profName)
-                                                      : TR("Apply keyboard"));
+    ck88PresetBtn.setButtonText(
+        profName.isNotEmpty() ? (TR("Apply") + " " + profName)
+                              : TR("Apply keyboard"));
     const auto makers = Fanfare::ControllerTemplateLibrary::makers();
     const auto &all = Fanfare::ControllerTemplateLibrary::all();
     for (size_t mi = 0; mi < makers.size(); ++mi) {
-      auto indices = Fanfare::ControllerTemplateLibrary::indicesForMaker(makers[mi]);
+      auto indices =
+          Fanfare::ControllerTemplateLibrary::indicesForMaker(makers[mi]);
       for (size_t ki = 0; ki < indices.size(); ++ki) {
         if (all[indices[ki]].fullName().equalsIgnoreCase(profName)) {
-          makerSelector.setSelectedId((int)(100 + mi), juce::dontSendNotification);
+          makerSelector.setSelectedId((int)(100 + mi),
+                                      juce::dontSendNotification);
           populateKeyboardSelector(makers[mi], (int)ki);
           return;
         }
@@ -1477,7 +1863,8 @@ private:
       keyboardSelector.addItem(t.modelAndModeDisplay(), (int)(200 + i));
     }
     if (selectRow >= 0 && selectRow < (int)filteredTemplateIndices.size())
-      keyboardSelector.setSelectedId(200 + selectRow, juce::dontSendNotification);
+      keyboardSelector.setSelectedId(200 + selectRow,
+                                     juce::dontSendNotification);
     else
       keyboardSelector.setTextWhenNothingSelected(TR("Select keyboard..."));
   }
@@ -1521,6 +1908,7 @@ private:
       if (c.cc >= 0 && c.cc <= 127)
         slot.allowCC(c.cc);
     }
+    markSongDirty();
     updateMappingList();
     mappingList.updateContent();
     statusLabel.setText(
@@ -1530,17 +1918,65 @@ private:
         juce::dontSendNotification);
   }
 
+  RackSlot &slot;
+  Context context;
+  int activeTab = 0;
+  bool songDirty = false;
+  std::uint64_t learnGeneration = 0;
+  juce::Rectangle<int> tabContentBounds;
+
+  std::unique_ptr<Fanfare::CCMixerStripModule> mixerModule;
+
+  juce::TextButton tabMixerBtn, tabPluginBtn, tabPassBtn;
+  juce::Label setupBadgeLabel, listHeaderLabel;
+  juce::TextButton listRemoveBtn, saveSongBtn;
+
+  juce::Label swapLabel, minLabel, maxLabel, selMinLabel, selMaxLabel, chLabel,
+      ccLabel, statusLabel, passFromLabel, passToLabel, learnChLabel,
+      keyboardRowLabel;
+  juce::TextEditor swapCCEditor, minEditor, maxEditor, selMinEditor,
+      selMaxEditor, ccEditor, passFromEditor, passToEditor;
+  juce::ComboBox pluginSelector, paramSelector, chSelector, swapACombo,
+      swapBCombo, learnChSelector, makerSelector, keyboardSelector;
+  juce::TextButton swapLearnBtn, learnBtn, mapBtn, selLearnBtn, delBtn, passBtn,
+      ck88PresetBtn, editProfileBtn, requestTemplateBtn, invBtn, togBtn,
+      selInvBtn, selTogBtn, quickLearnBtn, lastCCBtn, helpBtn, closeBtn;
+  juce::ListBox mappingList;
+
+  struct MappingItem {
+    enum Type { Mixer, Swap, Parameter, Passthrough };
+    Type type = Parameter;
+    int cc = -1;
+    int outgoingCC = -1;
+    RackSlot::CCMapping mapping;
+    juce::String tagText;
+    juce::Colour tagColour;
+    juce::String summaryText;
+    juce::String scopeText;
+    juce::Colour scopeColour;
+    bool dimmed = false;
+  };
+  std::vector<MappingItem> mappings;
   std::vector<size_t> filteredTemplateIndices;
 
-  // Detect duplicate/conflict for a candidate binding label. Returns a
-  // human-readable warning suffix (possibly empty).
-  juce::String findConflict(const juce::String &label) const {
-    (void)label;
-    // Conflict is detected at bind time against the slot's current mappings;
-    // since the CC is unknown until capture, we can't pre-check precisely.
-    // We surface a gentle reminder instead.
-    return "  (wiggle a knob now)";
-  }
+  ParamChangeDetector paramDetector;
+
+  struct QuickLearnState {
+    bool active = false;
+    bool hasCC = false;
+    int cc = -1;
+    bool hasParam = false;
+    int chainIndex = -1;
+    int paramIndex = -1;
+    juce::String paramId;
+    juce::String paramName;
+    juce::int64 armedAtMs = 0;
+    std::map<int, float> baseline;
+    float bestDelta = 0.0f;
+    int bestChain = -1;
+    int bestParam = -1;
+    bool commitPending = false;
+  } quickLearn;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CCMappingComponent)
 };
@@ -1549,19 +1985,64 @@ class CCMappingDialogWindow final : public juce::DialogWindow {
 public:
   CCMappingDialogWindow(CCMappingComponent *content, const juce::String &title)
       : juce::DialogWindow(title, ThemeManager::get(Theme::Role::panel), true,
-                           true) {
+                           true),
+        ccContent(content) {
     setUsingNativeTitleBar(true);
     setContentOwned(content, true);
     setResizable(true, false);
-    setResizeLimits(620, 460, 2000, 1600);
+    setResizeLimits(620, 440, 2000, 1600);
     centreWithSize(getWidth(), getHeight());
+  }
+
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    if (ccContent != nullptr)
+      ccContent->syncToSongChange(newSongName, newSongGen);
+  }
+
+  void updateSongName(const juce::String &newSongName) {
+    if (ccContent != nullptr)
+      ccContent->updateSongName(newSongName);
+  }
+
+  int getStripIndex() const {
+    return ccContent != nullptr ? ccContent->getStripIndex() : -1;
   }
 
   void closeButtonPressed() override {
     if (deleting)
       return;
-    deleting = true;
-    juce::MessageManager::callAsync([this] { delete this; });
+    if (ccContent != nullptr && ccContent->hasUnsavedSongChanges() &&
+        ccContent->canSaveSong()) {
+      const std::uint64_t promptSongGen = ccContent->getSongGeneration();
+      juce::Component::SafePointer<CCMappingDialogWindow> safeThis(this);
+      juce::AlertWindow::showAsync(
+          juce::MessageBoxOptions()
+              .withIconType(juce::MessageBoxIconType::QuestionIcon)
+              .withTitle(TR_ID("cc-stage:unsaved-title", "Save song changes?"))
+              .withMessage(TR_ID(
+                  "cc-stage:unsaved-body",
+                  "You made song-only CC changes in this dialog. Save them to the current song before closing? Closing without saving keeps them active in memory until you save or switch songs."))
+              .withButton(TR_ID("cc-stage:save-and-close", "Save & Close"))
+              .withButton(TR_ID("cc-stage:close-no-save", "Close (keep unsaved)"))
+              .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+              .withAssociatedComponent(this),
+          [safeThis, promptSongGen](int result) {
+            if (safeThis == nullptr || result == 0)
+              return;
+            if (result == 1 && safeThis->ccContent != nullptr) {
+              if (safeThis->ccContent->getSongGeneration() != promptSongGen)
+                return;
+              safeThis->ccContent->saveSongNow([safeThis](bool saved) {
+                if (safeThis != nullptr && saved)
+                  safeThis->finishClose();
+              });
+              return;
+            }
+            safeThis->finishClose();
+          });
+      return;
+    }
+    finishClose();
   }
 
   bool escapeKeyPressed() override {
@@ -1570,14 +2051,22 @@ public:
   }
 
 private:
+  void finishClose() {
+    if (deleting)
+      return;
+    deleting = true;
+    juce::MessageManager::callAsync([this] { delete this; });
+  }
+
+  CCMappingComponent *ccContent = nullptr;
   bool deleting = false;
 };
 
-inline void showCCMappingWindow(juce::Component * /*parent*/, RackSlot &slot,
-                                int autoArmLearn = 0,
-                                const juce::String &stripName = {}) {
-  auto *cc = new CCMappingComponent(slot, autoArmLearn);
-  cc->setSize(700, 590);
+inline CCMappingDialogWindow *showCCMappingWindow(
+    juce::Component * /*parent*/, RackSlot &slot, int autoArmLearn = 0,
+    const juce::String &stripName = {}, CCMappingComponent::Context ctx = {}) {
+  auto *cc = new CCMappingComponent(slot, autoArmLearn, std::move(ctx));
+  cc->setSize(700, 510);
   auto *d = new CCMappingDialogWindow(
       cc, stripName.isNotEmpty() ? (TR("CC Assignment") + " - " + stripName)
                                  : juce::String("CC Assignment"));
@@ -1590,4 +2079,5 @@ inline void showCCMappingWindow(juce::Component * /*parent*/, RackSlot &slot,
       safeD->grabKeyboardFocus();
     }
   });
+  return d;
 }

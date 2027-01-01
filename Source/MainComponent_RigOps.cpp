@@ -476,6 +476,8 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->suppressGlitchDetectionForMs(500);
                 safeThis->glitchTelemetry.resetUnderrunCounts();
                 safeThis->currentRigFile = file;
+                ++safeThis->songSessionGeneration;
+                safeThis->notifyCCMappingWindowsSongChanged();
                 safeThis->rememberLastSong(file);
                 Fanfare::RecentSongs::record(file);
                 safeThis->setupNameLabel.setText(fileName,
@@ -484,12 +486,19 @@ void MainComponent::loadRigAsync(const juce::File &file,
                     safeThis->engine.isCurrentRigFreshBuild(),
                     juce::dontSendNotification);
                 for (auto *comp : safeThis->rackSlotComponents) {
+                  comp->updateInputSelector();
                   comp->updateOutputSelector();
                   comp->repaint();
                 }
                 safeThis->repaint();
                 safeThis->refreshSceneButtons();
                 safeThis->refreshSnapshotRail();
+                if (failed.empty()) {
+                  safeThis->updateVacantStrips();
+                } else {
+                  for (auto *comp : safeThis->rackSlotComponents)
+                    comp->setVacant(false);
+                }
                 safeThis->engine.fireSongOnLoadMidi();
                 if (safeThis->autoCollapseToggle.getToggleState()) {
                   safeThis->syncVisibleStripsToRig(true);
@@ -748,41 +757,34 @@ void MainComponent::updateSetupButtonLabels() {
 // Loading overlay helpers (recovered after MainComponent.cpp truncation)
 void MainComponent::resetToNewSong() {
   bool anyLoaded = false;
-  for (int i = 0; i < engine.getNumSlots() && !anyLoaded; ++i)
-    if (auto *s = engine.getSlot(i))
-      for (int c = 0; c < RackSlot::kMaxChainSlots; ++c)
-        if (s->getPluginInstance(c) != nullptr || s->isChainSlotMidiOut(c) ||
-            s->isChainSlotSynth(c) || s->isChainSlotFm(c) ||
-            s->isChainSlotB3(c) || s->isChainSlotEp(c) ||
-            s->isChainSlotPedalboard(c))
-          anyLoaded = true;
+  for (int i = 1; i < rackSlotComponents.size() && !anyLoaded; ++i)
+    if (!engine.getSlot(i)->isPersistent() && !rackSlotComponents[i]->canHideEmptyStrip())
+      anyLoaded = true;
+  anyLoaded = anyLoaded || engine.getSlot(0)->hasActivePlugins();
   for (int i = 0; i < 3 && !anyLoaded; ++i)
     if (!engine.getMasterPluginName(true, i).isEmpty() ||
         !engine.getMasterPluginName(false, i).isEmpty())
       anyLoaded = true;
 
   auto performReset = [this] {
+    if (!engine.resetSongRack()) {
+      showSongStatus(TR_ID("status:rack_busy", "Audio is busy. Try again."));
+      return;
+    }
     closeNoteRangeOverlay();
-    engine.clearAllRacks();
+    Fanfare::StageSetupManager::getInstance().loadSongControls({});
     closeOrphanedPluginWindows();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};
+    ++songSessionGeneration;
+    notifyCCMappingWindowsSongChanged();
     Fanfare::SetlistManager::getInstance().setPlayingFile({});
     currentSetupIndex = -1;
     setupNameLabel.setText(TR_ID("label:5404d7a3", "Untitled song"), juce::dontSendNotification);
-    for (int i = 0; i < engine.getNumSlots(); ++i) {
-      if (auto *s = engine.getSlot(i)) {
-        if (s->isPersistent())
-          continue;
-        if (i == 0)
-          s->setName(TR_ID("chrome:monitor_in", "Monitor In"));
-        else if (i == 1)
-          s->setName("Keyboard");
-        else
-          s->setName("Slot " + juce::String(i + 1));
-      }
-    }
+    updateVacantStrips();
+    refreshSlotMidiDeviceRouting();
     for (auto *c : rackSlotComponents) {
+      c->updateInputSelector();
       c->updateOutputSelector();
       c->repaint();
     }
@@ -790,7 +792,7 @@ void MainComponent::resetToNewSong() {
     refreshSnapshotRail();
     updatePreloadStatus();
     syncVisibleStripsToRig(true);
-    resized();
+    setFocusedStrip(-1);
     repaint();
   };
 
@@ -804,8 +806,7 @@ void MainComponent::resetToNewSong() {
       juce::MessageBoxOptions()
           .withIconType(juce::MessageBoxIconType::QuestionIcon)
           .withTitle("New song")
-          .withMessage("Start a new empty song? Currently loaded plugins will "
-                       "be unloaded.")
+          .withMessage(TR_ID("dialog:new_song_rack", "Start a new song and clear the current song's strips? Pinned strips stay available."))
           .withButton("New song")
           .withButton("Cancel"),
       [safeThis, performReset](int result) {
@@ -829,6 +830,7 @@ bool MainComponent::saveRigToFile(const juce::File &targetFile) {
     rememberLastSong(file);
     setupNameLabel.setText(file.getFileNameWithoutExtension(),
                            juce::dontSendNotification);
+    updateCCMappingWindowsSongName();
     Fanfare::RecentSongs::record(file);
     LOG_INFO("Rig saved to: " + file.getFullPathName());
     return true;
@@ -837,7 +839,8 @@ bool MainComponent::saveRigToFile(const juce::File &targetFile) {
   return false;
 }
 
-void MainComponent::saveCurrentSong() {
+void MainComponent::saveCurrentSong(std::function<void(bool)> onComplete) {
+  const std::uint64_t expectedGen = songSessionGeneration;
   if (currentRigFile != juce::File() &&
       currentRigFile.getFullPathName().isNotEmpty()) {
     if (confirmOverwriteOnSave && currentRigFile.existsAsFile()) {
@@ -852,23 +855,39 @@ void MainComponent::saveCurrentSong() {
               .withButton("Overwrite")
               .withButton("Save As...")
               .withButton("Cancel"),
-          [safeThis, target](int result) {
-            if (safeThis == nullptr)
+          [safeThis, target, expectedGen, onComplete = std::move(onComplete)](int result) mutable {
+            if (safeThis == nullptr || safeThis->songSessionGeneration != expectedGen) {
+              if (onComplete)
+                onComplete(false);
               return;
-            if (result == 1)
-              safeThis->saveRigToFile(target);
-            else if (result == 2)
-              safeThis->saveSongAs();
+            }
+            if (result == 1) {
+              const bool ok = safeThis->saveRigToFile(target);
+              if (onComplete)
+                onComplete(ok);
+            } else if (result == 2) {
+              safeThis->saveSongAsForGeneration(expectedGen, std::move(onComplete));
+            } else {
+              if (onComplete)
+                onComplete(false);
+            }
           });
       return;
     }
-    saveRigToFile(currentRigFile);
+    const bool ok = saveRigToFile(currentRigFile);
+    if (onComplete)
+      onComplete(ok);
     return;
   }
-  saveSongAs();
+  saveSongAsForGeneration(expectedGen, std::move(onComplete));
 }
 
-void MainComponent::saveSongAs() {
+void MainComponent::saveSongAs(std::function<void(bool)> onComplete) {
+  saveSongAsForGeneration(songSessionGeneration, std::move(onComplete));
+}
+
+void MainComponent::saveSongAsForGeneration(std::uint64_t expectedGen,
+                                            std::function<void(bool)> onComplete) {
   juce::File initialTarget =
       (currentRigFile != juce::File() &&
        currentRigFile.getFullPathName().isNotEmpty())
@@ -881,11 +900,20 @@ void MainComponent::saveSongAs() {
   chooser->launchAsync(
       juce::FileBrowserComponent::saveMode |
           juce::FileBrowserComponent::canSelectFiles,
-      [safeThis, chooser](const juce::FileChooser &fc) {
-        if (safeThis == nullptr)
+      [safeThis, chooser, expectedGen, onComplete = std::move(onComplete)](const juce::FileChooser &fc) {
+        if (safeThis == nullptr || safeThis->songSessionGeneration != expectedGen) {
+          if (onComplete)
+            onComplete(false);
           return;
+        }
         auto file = fc.getResult();
-        if (file != juce::File())
-          safeThis->saveRigToFile(file);
+        if (file != juce::File()) {
+          const bool ok = safeThis->saveRigToFile(file);
+          if (onComplete)
+            onComplete(ok);
+        } else {
+          if (onComplete)
+            onComplete(false);
+        }
       });
 }

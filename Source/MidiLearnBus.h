@@ -25,6 +25,7 @@ public:
         // Optional learn filter: -1 = accept any MIDI channel, 1..16 = only that
         // channel. Stops a CC from another controller/zone binding by accident.
         int channelFilter = -1;
+        juce::String stageSource;
 
         // Optional per-target callback (alternative to Component-owner pattern)
         std::function<void(int cc)> onBind;
@@ -106,6 +107,34 @@ public:
         return lastCap;
     }
 
+    bool handleStageGesture(const juce::String& source, const juce::MidiMessage& msg) {
+        if (!isArmedFlag.load() || (!msg.isController() && !msg.isNoteOn()))
+            return false;
+        juce::SpinLock::ScopedLockType guard(learnLock);
+        if (!isArmedFlag.load() || currentTarget.stageSource.isEmpty()
+            || !currentTarget.stageSource.equalsIgnoreCase(source))
+            return false;
+        const int channel = msg.getChannel();
+        if (msg.isNoteOn()) {
+            if (!currentTarget.onBindNote)
+                return false;
+            auto bind = std::move(currentTarget.onBindNote);
+            disarmInternal();
+            juce::MessageManager::callAsync([bind = std::move(bind), note = msg.getNoteNumber(), channel] {
+                bind(note, channel);
+            });
+        } else {
+            if (msg.getControllerValue() < currentTarget.minimumValue || !legacyCallback)
+                return false;
+            auto bind = std::move(legacyCallback);
+            disarmInternal();
+            juce::MessageManager::callAsync([bind = std::move(bind), cc = msg.getControllerNumber(), channel] {
+                bind(cc, channel);
+            });
+        }
+        return true;
+    }
+
     bool handleMidiCC(int ccNum, int ccVal, int channel) {
         // Lock-free, allocation-free update so LAST CC always reflects the most
         // recently moved hardware control even when learn is not armed.
@@ -121,7 +150,7 @@ public:
         if (!isArmedFlag.load())
             return false;
 
-        if (ccVal < currentTarget.minimumValue
+        if (currentTarget.stageSource.isNotEmpty() || ccVal < currentTarget.minimumValue
             || (currentTarget.channelFilter > 0 && channel != currentTarget.channelFilter))
             return false;
 
@@ -148,7 +177,7 @@ public:
         if (!isArmedFlag.load())
             return false;
         juce::SpinLock::ScopedLockType lock(learnLock);
-        if (!isArmedFlag.load() || !currentTarget.onBindNote
+        if (!isArmedFlag.load() || !currentTarget.onBindNote || currentTarget.stageSource.isNotEmpty()
             || (currentTarget.channelFilter > 0 && channel != currentTarget.channelFilter))
             return false;
 

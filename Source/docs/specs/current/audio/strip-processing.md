@@ -14,6 +14,15 @@ How several sounds and effects on one channel reach the strip’s common mixer p
 - Instrument positions filter MIDI for the layer, render into scratch audio, apply the layer level and add to the accumulated strip signal. An effect sees the signal accumulated up to its position. A series effect replaces that signal. Parallel processing adds a scaled processed copy to it. [Instrument rendering](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L834) · [Instrument summing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1230) · [Pedalboard routing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1136) · [Hosted effect routing](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1256)
 - Shared gate, EQ and compression run after the chain. Strip meters sample the result before the engine routes the strip to the buses. If the rack cannot acquire the chain lock for a block, it can skip chain processing and still execute shared strip processing and metering. [Lock behavior](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L781) · [Shared processing and meters](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/RackSlot.h#L1328)
 
+## Desktop strip visibility
+
+- **Clear Plug-ins** unloads the chain and its parameter mappings while keeping the channel, mixer, media and other MIDI settings. Monitor In offers this action.
+- **Clear Strip** confirms removal and resets the channel’s processing, inputs, media, routing and song-specific MIDI controls. A cleared normal channel disappears from the rack and ruler. **Add Strip** reuses the first vacant position. A channel with an incoming subgroup or harmonizer feed stays available as a destination.
+- **New Song** clears unpinned song strips and starts with the remaining useful channels, Monitor In, returns and Add Strip. Ordinary song recall also omits vacant channels. A song with missing plug-ins retains the recovery layout.
+- The empty check includes a sampler with configured pads, an MP3 playlist or loaded deck, instruments, effects, MIDI Out and enabled MIDI transforms. The MP3 badge indicates loaded media. The MIDI button highlights when arpeggiation, harmony, transposition, velocity shaping or event filtering alters the signal.
+- [Rack layout](../../../MainComponent.cpp) retains strip indices and later channels’ engine positions. [Clear and recall](../../../FanfareEngine.cpp) reset state in the audio quiet window. Song and preset formats and Stage Setup target positions are stable.
+- In the desktop mixer and its target pickers, engine position zero is **Monitor In** and position one is **Strip 1**. A hidden strip leaves a gap in the numbering. Older automatic names such as `Slot 2` at position one display as **Strip 1**. Custom names remain visible alongside the position. [Shared display labels](../../../MixerStripLabels.h)
+
 ## When changing this area
 
 Place a per-layer control at the chain position and a common processor at the established strip stage. Trace existing MIDI filtering and note release when moving or swapping a layer. Check effect order with real signal because moving an effect past a source changes its input.
@@ -21,6 +30,10 @@ Place a per-layer control at the chain position and a common processor at the es
 ## Verification
 
 Render two distinguishable instrument layers with overlapping and nonoverlapping ranges, an effect between them, and common strip processing. Observe layer and bus output while changing enable, order, series versus parallel, or the MIDI Out destination.
+
+Clear only the plug-in chain on a channel that also has media and MIDI transforms. Then clear a named channel before a later active channel. Check that it disappears with Stage Compact on and off and that the later channel keeps its index and engine capacity. Add a channel and check that it reuses the cleared position with default strip settings. Use a track and a MIDI transform on separate channels to verify their indicators and New Song reset.
+
+Check that the first numbered mixer strip is **Strip 1** in expanded and collapsed views and in **Stage Setup → MIDI Mappings**. Hide it and confirm the next strip still identifies as **Strip 2**. Recall a song with a legacy automatic `Slot 2` name at position one and one with a custom name there. Both should offer the same Stage Setup target.
 
 ## Related contracts
 

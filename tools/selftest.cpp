@@ -19,6 +19,7 @@
 #include "HelpLauncher.h"
 #include "LiveMidiMonitorState.h"
 #include "MasterOutputLimiter.h"
+#include "MixerStripLabels.h"
 #include "NoteRangeComponent.h"
 #include "PianoKeyGeometry.h"
 #include "SamplerDragPayloads.h"
@@ -1686,6 +1687,12 @@ void runEvaluationRegressionTests(CheckFn&& check) {
         check(allFinite, "Eval-D21: LushReverb recovers to finite output after NaN input");
     }
 
+    check(Fanfare::mixerStripTargetLabel(0, "Slot 1", true) == "Monitor In"
+          && Fanfare::mixerStripTargetLabel(1, "Slot 2", true) == "Strip 1"
+          && Fanfare::mixerStripTargetLabel(2, "Keys", false) == "Strip 2 / Keys"
+          && Fanfare::mixerStripTargetLabel(3, "Slot 4", false) == "Strip 3 / Slot 4",
+          "Mixer strips: legacy defaults use mixer positions and custom names survive");
+
     // M6.3: FanfareEngine::applyRig resets slots on short or absent channels array
     {
         FanfareEngine eng;
@@ -1710,13 +1717,18 @@ void runEvaluationRegressionTests(CheckFn&& check) {
                                    eng.getSlot(3)->isBypassed();
         check(trailingReset, "Eval-D5: applyRig resets trailing slots when channels array is short");
 
-        // Absent channels key
+        // Absent channels key resets Monitor In and the first numbered strip.
+        eng.getSlot(1)->setNameManual("Old lead");
+        eng.getSlot(1)->setBypass(false);
         auto* emptyRig = new juce::DynamicObject();
         eng.applyRig(juce::var(emptyRig));
-        const bool slot0Reset = eng.getSlot(0) != nullptr &&
-                                eng.getSlot(0)->getName() == "Slot 1" &&
-                                eng.getSlot(0)->isBypassed();
-        check(slot0Reset, "Eval-D5: applyRig resets all slots when channels key is absent");
+        const auto& monitor = *eng.getSlot(0);
+        const auto& firstStrip = *eng.getSlot(1);
+        const bool monitorReset = monitor.getName() == "Monitor In" && monitor.isBypassed();
+        const bool firstStripReset = firstStrip.isNameAuto() && firstStrip.isBypassed()
+            && Fanfare::mixerStripDisplayName(1, firstStrip.getName(), firstStrip.isNameAuto()) == "Strip 1";
+        check(monitorReset && firstStripReset,
+              "Eval-D5: applyRig resets Monitor In and the first numbered strip when channels are absent");
     }
 
     // M6.4: FmSynthProcessor::prepare(0.0, 512) clamps sample rate safely
@@ -3613,8 +3625,8 @@ void runSoundFontSlotTests(CheckFn&& check) {
 
     // StageSetupManager: alias resolution, 1-board collapse, per-device conditioning, JSON round-trip
     {
-        auto& sm = Fanfare::StageSetupManager::getInstance();
-        const auto savedBackup = sm.toJsonVar();
+        const juce::TemporaryFile stageStore(".json");
+        Fanfare::StageSetupManager sm(stageStore.getFile());
 
         juce::var testJson = juce::JSON::parse(R"({
             "version": 1,
@@ -3734,7 +3746,371 @@ void runSoundFontSlotTests(CheckFn&& check) {
                   "SetupMidiTrigger: toString renders 1-based PC (1-128) and optional channel");
         }
 
-        sm.fromJsonVar(savedBackup);
+        {
+            using Fanfare::StageControl;
+            using Fanfare::StageControlBinding;
+            using Fanfare::StageControlEdge;
+            using Fanfare::StageGesture;
+            using Fanfare::MissingMidiRole;
+            const juce::StringArray ports{"Yamaha CK88", "Arturia KeyLab 61", "nanoKONTROL2", "M-VAVE SMC-Mixer"};
+            sm.setEnabledMidiSources(ports);
+            sm.setActiveSetupById("s-2board");
+            check(sm.resolveInputRoute("@Main Keys", ports).device == "Yamaha CK88"
+                && sm.resolveInputRoute("@Upper Keys", ports).device == "Arturia KeyLab 61",
+                "Stage MIDI: two keyboards resolve to independent roles");
+            auto duplicate = ports;
+            duplicate.add("Arturia KeyLab 61");
+            check(sm.resolveInputRoute("@Upper Keys", duplicate).device.isEmpty(),
+                "Stage MIDI: a duplicate display name cannot silently play both endpoints");
+            auto setup = sm.getActiveSetup();
+            for (auto& role : setup.bindings)
+                if (role.aliasName == "Upper Keys")
+                    role.missing = MissingMidiRole::mainKeys;
+            sm.updateSetup(setup);
+            auto unplugged = ports;
+            unplugged.removeString("Arturia KeyLab 61");
+            check(sm.resolveInputRoute("@Upper Keys", unplugged).device == "Yamaha CK88",
+                "Stage MIDI: explicit missing Upper Keys fallback follows Main Keys");
+            check(sm.resolveInputRoute("@Missing Role", ports).legacyAllInputs,
+                "Stage MIDI: existing unresolved role retains legacy fallback");
+
+            StageControlBinding fader{StageControl::foh, 1, "Control Surface", 16, 1};
+            StageControlBinding mute{StageControl::mute, 1, "Control Surface", 37, 1, false, StageGesture::note};
+            check(sm.setControl("s-2board", fader) && sm.setControl("s-2board", mute),
+                "Stage MIDI: fader and note pad save in the shared setup");
+            check(!sm.setSongControl("s-2board", {StageControl::iem, 1, "Control Surface", 16, 1}),
+                "Stage MIDI: a song mapping cannot steal an unrelated shared command");
+
+            int hits = 0;
+            int lastValue = -1;
+            bool wasSong = false;
+            StageControlEdge lastEdge = StageControlEdge::none;
+            const auto accept = [&](const auto& binding, int value, StageControlEdge edge) {
+                ++hits;
+                lastValue = value;
+                wasSong = binding.songScoped;
+                lastEdge = edge;
+                return true;
+            };
+            const auto cc = [&](const juce::String& device, int number, int value, int channel = 1) {
+                return sm.dispatchControl(device, juce::MidiMessage::controllerEvent(channel, number, value),
+                    juce::MidiMessage::controllerEvent(7, 90, value), accept);
+            };
+            check(cc("nanoKONTROL2", 16, 65) && lastValue == 65 && !wasSong
+                && !cc("Arturia KeyLab 61", 16, 80) && !cc("nanoKONTROL2", 16, 80, 2),
+                "Stage MIDI: raw CC and exact source/channel match while the same keyboard CC is forwarded");
+            fader.cc = 17;
+            check(sm.setSongControl("s-2board", fader) && !cc("nanoKONTROL2", 16, 66)
+                && cc("nanoKONTROL2", 17, 67) && wasSong,
+                "Stage MIDI: song assignment wins for the target");
+            auto song = juce::JSON::parse(R"({"version":2,"channels":[{"name":"Monitor In"},{"name":"Keys"}]})");
+            song.getDynamicObject()->setProperty("stageControlOverrides", sm.exportSongControls());
+            Fanfare::Song typed;
+            check(Fanfare::RigSerializer::varToSong(song, typed)
+                && Fanfare::RigSerializer::songToVar(typed).getProperty("stageControlOverrides", {}).size() == 1,
+                "Stage MIDI: song overrides round-trip through the song serializer");
+            const auto snapshot = sm.exportSongControls();
+            fader.cc = -1;
+            fader.disabled = true;
+            check(sm.setSongControl("s-2board", fader) && !cc("nanoKONTROL2", 16, 68),
+                "Stage MIDI: explicit disable suppresses inheritance");
+            sm.loadSongControls({});
+            check(cc("nanoKONTROL2", 16, 69) && !wasSong,
+                "Stage MIDI: song with no overrides inherits the shared fader");
+            sm.loadSongControls(snapshot);
+            check(cc("nanoKONTROL2", 17, 70) && wasSong,
+                "Stage MIDI: reopening the song restores its override");
+            sm.loadSongControls({});
+
+            const auto on = juce::MidiMessage::noteOn(1, 37, static_cast<juce::uint8>(100));
+            const auto off = juce::MidiMessage::noteOff(1, 37);
+            const auto conditioned = juce::MidiMessage::noteOn(7, 39, static_cast<juce::uint8>(100));
+            check(sm.dispatchNote("nanoKONTROL2", "test-nano", on, conditioned, accept)
+                && lastEdge == StageControlEdge::press, "Stage MIDI: stage pad uses raw note before conditioning");
+            const int pressed = hits;
+            check(sm.dispatchNote("nanoKONTROL2", "test-nano", on, conditioned, accept) && hits == pressed,
+                "Stage MIDI: repeated pad note is consumed without another toggle");
+            sm.setActiveSetupById("s-1board");
+            check(!sm.dispatchNote("Arturia KeyLab 61", "test-keys", off, off, accept)
+                && sm.dispatchNote("nanoKONTROL2", "test-nano", off, off, accept) && hits == pressed,
+                "Stage MIDI: only the original endpoint owns the note release after a rig change");
+            check(sm.resolveInputRoute("@Upper Keys", ports).device == "Yamaha CK88",
+                "Stage MIDI: both roles map to the same keyboard in the one-board setup");
+
+            check(sm.setControl("s-1board", {StageControl::click, -1, "Control Surface", 44, 0, true})
+                && cc("M-VAVE SMC-Mixer", 44, 100, 1) && lastEdge == StageControlEdge::press
+                && cc("M-VAVE SMC-Mixer", 44, 100, 2) && lastEdge == StageControlEdge::press
+                && cc("M-VAVE SMC-Mixer", 44, 30, 1) && lastEdge == StageControlEdge::release,
+                "Stage MIDI: Follow CC edges stay independent across channels");
+            const auto persisted = sm.toJsonVar();
+            check(sm.fromJsonVar(persisted) && sm.getControl(StageControl::click, -1)->rawInput,
+                "Stage MIDI: new shared bindings preserve raw input policy on restart");
+            sm.setEnabledMidiSources({});
+            check(!cc("M-VAVE SMC-Mixer", 44, 100), "Stage MIDI: a missing device does not leave an active command");
+
+            // Regression #1: Reverting a disabled shared mapping cannot re-expose a collision
+            sm.setActiveSetupById("s-2board");
+            sm.setEnabledMidiSources({"nanoKONTROL2", "M-VAVE SMC-Mixer"});
+            sm.loadSongControls({});
+            const StageControlBinding sharedFoh22{StageControl::foh, 1, "Control Surface", 22, 1, false, StageGesture::cc, false, true};
+            check(sm.setControl("s-2board", sharedFoh22),
+                "Stage MIDI regression: assign shared CC 22 to Strip 1 FOH");
+            StageControlBinding disableFoh{StageControl::foh, 1};
+            disableFoh.disabled = true;
+            check(sm.setSongControl("s-2board", disableFoh),
+                "Stage MIDI regression: disable Strip 1 FOH in current song");
+            const StageControlBinding songMute22{StageControl::mute, 2, "Control Surface", 22, 1, false, StageGesture::cc, false, true};
+            check(sm.setSongControl("s-2board", songMute22),
+                "Stage MIDI regression: reuse CC 22 for song-local Strip 2 Mute while Strip 1 FOH is disabled");
+            StageControlBinding revertFoh{StageControl::foh, 1};
+            revertFoh.disabled = false;
+            check(!sm.setSongControl("s-2board", revertFoh),
+                "Stage MIDI regression: reverting disabled Strip 1 FOH is rejected while CC 22 collides with Strip 2 Mute");
+            StageControlBinding clearMute2{StageControl::mute, 2};
+            check(sm.setSongControl("s-2board", clearMute2) && sm.setSongControl("s-2board", revertFoh),
+                "Stage MIDI regression: reverting Strip 1 FOH succeeds once the colliding song override is cleared");
+
+            // Regression #1b: Collapsing two controller roles onto one physical device flags collision
+            check(sm.addGlobalAlias("Second Faders"), "Stage MIDI regression: add second role");
+            auto collapsed = sm.getActiveSetup();
+            for (auto& b : collapsed.bindings)
+                if (b.aliasName == "Second Faders") b.physicalDeviceName = "M-VAVE SMC-Mixer";
+            sm.updateSetup(collapsed);
+            const StageControlBinding secondRole22{StageControl::mute, 3, "Second Faders", 22, 1, false, StageGesture::cc, false, true};
+            check(sm.setControl("s-2board", secondRole22),
+                "Stage MIDI regression: learn CC 22 on separate physical device");
+            collapsed = sm.getActiveSetup();
+            for (auto& b : collapsed.bindings)
+                if (b.aliasName == "Second Faders") b.physicalDeviceName = "nanoKONTROL2";
+            sm.updateSetup(collapsed);
+            check(sm.hasControlCollision(StageControl::foh, 1, false)
+                  && sm.hasControlCollision(StageControl::mute, 3, false),
+                "Stage MIDI regression: collapsing two roles onto one device surfaces collision on both bindings");
+            // Clean up the intentional collision and temporary role before subsequent binding tests.
+            check(sm.setControl("s-2board", StageControlBinding{StageControl::mute, 3}),
+                "Stage MIDI regression: clear colliding binding after verifying collision detection");
+            check(sm.removeGlobalAlias("Second Faders"),
+                "Stage MIDI regression: remove temporary Second Faders role");
+
+            // Regression (Mistral P1): Two simultaneous pre-existing collision pairs must NEVER
+            // freeze the mapping table (removing one colliding binding or editing an unrelated one works).
+            {
+                check(sm.addGlobalAlias("Dup A") && sm.addGlobalAlias("Dup B"),
+                    "Stage MIDI regression: add Dup A / Dup B roles");
+                auto twoRole = sm.getActiveSetup();
+                for (auto& b : twoRole.bindings) {
+                    if (b.aliasName == "Dup A") b.physicalDeviceName = "nanoKONTROL2";
+                    else if (b.aliasName == "Dup B") b.physicalDeviceName = "M-VAVE SMC-Mixer";
+                }
+                sm.updateSetup(twoRole);
+                check(sm.setControl("s-2board", {StageControl::foh, 5, "Dup A", 50, 1, false, StageGesture::cc, false, true})
+                      && sm.setControl("s-2board", {StageControl::foh, 6, "Dup B", 50, 1, false, StageGesture::cc, false, true})
+                      && sm.setControl("s-2board", {StageControl::mute, 5, "Dup A", 51, 1, false, StageGesture::cc, false, true})
+                      && sm.setControl("s-2board", {StageControl::mute, 6, "Dup B", 51, 1, false, StageGesture::cc, false, true}),
+                    "Stage MIDI regression: bind two pairs on separate physical devices");
+                // Collapse Dup B onto nanoKONTROL2 -> BOTH pairs (50 and 51) now collide simultaneously!
+                twoRole = sm.getActiveSetup();
+                for (auto& b : twoRole.bindings)
+                    if (b.aliasName == "Dup B") b.physicalDeviceName = "nanoKONTROL2";
+                sm.updateSetup(twoRole);
+                check(sm.hasControlCollision(StageControl::foh, 5, false)
+                      && sm.hasControlCollision(StageControl::mute, 5, false),
+                    "Stage MIDI regression: both collapsed pairs report collisions");
+                // Editing an unrelated target and removing one colliding binding must BOTH succeed!
+                check(sm.setControl("s-2board", {StageControl::iem, 7, "Dup A", 52, 1, false, StageGesture::cc, false, true}),
+                    "Stage MIDI regression: unrelated binding still succeeds despite two pre-existing collision pairs");
+                check(sm.setControl("s-2board", StageControlBinding{StageControl::foh, 6})
+                      && !sm.hasControlCollision(StageControl::foh, 5, false)
+                      && sm.hasControlCollision(StageControl::mute, 5, false),
+                    "Stage MIDI regression: removing one colliding binding succeeds without getting blocked by the second pair");
+                check(sm.setControl("s-2board", StageControlBinding{StageControl::mute, 6})
+                      && sm.setControl("s-2board", StageControlBinding{StageControl::foh, 5})
+                      && sm.setControl("s-2board", StageControlBinding{StageControl::mute, 5})
+                      && sm.setControl("s-2board", StageControlBinding{StageControl::iem, 7})
+                      && sm.removeGlobalAlias("Dup A") && sm.removeGlobalAlias("Dup B"),
+                    "Stage MIDI regression: clean up Dup A / Dup B test bindings and roles");
+            }
+
+            // Regression (Mistral P2): getSongSuppressMaskForStrip only suppresses legacy CCs when
+            // the song override is disabled (muted) OR its role resolves to an enabled device.
+            {
+                check(sm.addGlobalAlias("Maybe Surface"), "Stage MIDI regression: add Maybe Surface role");
+                auto s = sm.getActiveSetup();
+                for (auto& b : s.bindings)
+                    if (b.aliasName == "Maybe Surface") b.physicalDeviceName = "nanoKONTROL2";
+                sm.updateSetup(s);
+                check(sm.setSongControl("s-2board", {StageControl::foh, 8, "Maybe Surface", 60, 1, false, StageGesture::cc, false, true}),
+                    "Stage MIDI regression: assign song override on Maybe Surface");
+                check((sm.getSongSuppressMaskForStrip(8) & 1u) != 0,
+                    "Stage MIDI regression: resolved active song override suppresses legacy FOH CC");
+                // Unassign Maybe Surface (like moving to Setup B where that controller does not exist)
+                s = sm.getActiveSetup();
+                for (auto& b : s.bindings)
+                    if (b.aliasName == "Maybe Surface") b.physicalDeviceName.clear();
+                sm.updateSetup(s);
+                check((sm.getSongSuppressMaskForStrip(8) & 1u) == 0,
+                    "Stage MIDI regression: unassigned song override does NOT suppress legacy FOH CC");
+                // Explicitly disabled (muted) override ALWAYS suppresses legacy FOH CC even without a role
+                StageControlBinding muteFoh8{StageControl::foh, 8};
+                muteFoh8.disabled = true;
+                check(sm.setSongControl("s-2board", muteFoh8) && (sm.getSongSuppressMaskForStrip(8) & 1u) != 0,
+                    "Stage MIDI regression: explicitly muted song override always suppresses legacy FOH CC");
+                check(sm.setSongControl("s-2board", StageControlBinding{StageControl::foh, 8})
+                      && sm.removeGlobalAlias("Maybe Surface"),
+                    "Stage MIDI regression: clean up Maybe Surface test role");
+            }
+
+            // Regression #2: removeGlobalAlias immediately invalidates the live control dispatch cache
+            check(sm.addGlobalAlias("Temp Pad"), "Stage MIDI regression: add Temp Pad role");
+            auto withTemp = sm.getActiveSetup();
+            for (auto& b : withTemp.bindings)
+                if (b.aliasName == "Temp Pad") b.physicalDeviceName = "M-VAVE SMC-Mixer";
+            sm.updateSetup(withTemp);
+            const StageControlBinding tempFoh{StageControl::foh, 4, "Temp Pad", 27, 1, false, StageGesture::cc, false, true};
+            check(sm.setControl("s-2board", tempFoh) && cc("M-VAVE SMC-Mixer", 27, 90),
+                "Stage MIDI regression: Temp Pad binding dispatches before role removal");
+            check(sm.removeGlobalAlias("Temp Pad") && !cc("M-VAVE SMC-Mixer", 27, 90),
+                "Stage MIDI regression: removing a global role immediately stops its hardware dispatch");
+
+            // Regression #12: Disconnecting a controller while holding a pad retires heldNotes
+            const StageControlBinding noteClick{StageControl::click, -1, "Control Surface", 36, 1, false, StageGesture::note, false, true};
+            check(sm.setControl("s-2board", noteClick),
+                "Stage MIDI regression: bind Note 36 to Click");
+            auto dispatchNoteOn = [&](const juce::String& dev, const juce::String& ep, int noteNum) {
+                int hits = 0;
+                const auto msg = juce::MidiMessage::noteOn(1, noteNum, (juce::uint8)100);
+                sm.dispatchNote(dev, ep, msg, msg, [&](const StageControlBinding&, int, Fanfare::StageControlEdge) {
+                    ++hits;
+                    return true;
+                });
+                return hits;
+            };
+            check(dispatchNoteOn("nanoKONTROL2", "ep-nk2", 36) == 1,
+                "Stage MIDI regression: initial Note On triggers Click");
+            check(dispatchNoteOn("nanoKONTROL2", "ep-nk2", 36) == 0,
+                "Stage MIDI regression: held Note On repeat is suppressed");
+            sm.setEnabledMidiSources({});
+            sm.setEnabledMidiSources({"nanoKONTROL2"});
+            check(dispatchNoteOn("nanoKONTROL2", "ep-nk2", 36) == 1,
+                "Stage MIDI regression: first Note On after disconnect/reconnect fires cleanly");
+
+            // Regression #4: Unwritable settings destination rolls back shared mutation & reports write failure
+            const juce::File tempDir = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                           .getNonexistentChildFile("fanfare_unwritable_dir", "");
+            check(tempDir.createDirectory().wasOk(), "Stage MIDI regression: create directory as unwritable target");
+            {
+                Fanfare::StageSetupManager unwritableSm(tempDir);
+                const auto activeId = unwritableSm.getActiveSetupId();
+                auto setup = unwritableSm.getActiveSetup();
+                setup.bindings[0].physicalDeviceName = "nanoKONTROL2";
+                unwritableSm.updateSetup(setup);
+                unwritableSm.setEnabledMidiSources({"nanoKONTROL2"});
+                const StageControlBinding doomed{StageControl::foh, 1, setup.bindings[0].aliasName, 21, 1, false, StageGesture::cc, false, true};
+                check(!unwritableSm.setControl(activeId, doomed)
+                      && unwritableSm.didLastSaveFail()
+                      && !unwritableSm.getControl(StageControl::foh, 1).has_value(),
+                    "Stage MIDI regression: failed Stage Setup write rolls back in-memory binding and sets didLastSaveFail");
+            }
+            tempDir.deleteRecursively();
+
+            // Regression P3: Fresh default Stage Setup seeds roles as MissingMidiRole::unassigned
+            {
+                const juce::File freshPath = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                                 .getNonexistentChildFile("fanfare_fresh_stage_setup", ".json");
+                Fanfare::StageSetupManager freshSm(freshPath);
+                const auto defSetup = freshSm.getActiveSetup();
+                const bool allUnassigned = !defSetup.bindings.empty() && std::all_of(
+                    defSetup.bindings.begin(), defSetup.bindings.end(),
+                    [](const Fanfare::DeviceAliasBinding& b) {
+                        return b.missing == Fanfare::MissingMidiRole::unassigned;
+                    });
+                check(allUnassigned,
+                    "Stage Setup regression: fresh default installation seeds roles with MissingMidiRole::unassigned");
+            }
+
+            // Regression #6: Song-local Stage suppress mask blocks resurrected legacy CC & selective snapshot clear
+            {
+                FanfareEngine snapEng;
+                auto* s1 = snapEng.getSlot(1);
+                s1->setFohCC(7);
+                snapEng.saveCurrentStateToScene(0);
+                snapEng.createNewScene("Snap 2");
+                s1->setFohCC(7);
+                snapEng.saveCurrentStateToScene(1);
+                snapEng.createNewScene("Snap 3");
+                s1->setFohCC(11); // distinct snapshot-specific legacy CC
+                snapEng.saveCurrentStateToScene(2);
+                snapEng.loadScene(0);
+
+                // Suppress FOH via song-local Stage override/mute mask and recall Snap 2
+                s1->setStageControlSuppressMask(1u);
+                snapEng.loadScene(1);
+                s1->setFohLevel(0.25f);
+                juce::MidiBuffer cc7Buf;
+                cc7Buf.addEvent(juce::MidiMessage::controllerEvent(1, 7, 127), 0);
+                bool consumedCCs[128]{};
+                s1->applyCCMappings(cc7Buf, consumedCCs);
+                check(std::abs(s1->getFohLevel() - 0.25f) < 0.01f,
+                    "Stage MIDI regression: song-local Stage suppress mask blocks legacy fohCC even after snapshot recall");
+
+                // Selective snapshot migration clears CC 7 across Snap 1 & Snap 2 while preserving distinct CC 11 in Snap 3
+                s1->setStageControlSuppressMask(0u);
+                snapEng.clearLegacyMixerCCAcrossSnapshots(1, 0, 7);
+                snapEng.loadScene(0);
+                const int ccSnap1 = s1->getFohCC();
+                snapEng.loadScene(1);
+                const int ccSnap2 = s1->getFohCC();
+                snapEng.loadScene(2);
+                const int ccSnap3 = s1->getFohCC();
+                check(ccSnap1 == -1 && ccSnap2 == -1 && ccSnap3 == 11,
+                    "Stage MIDI regression: clearLegacyMixerCCAcrossSnapshots clears matching legacy CC across snapshots and preserves distinct snapshot CCs");
+            }
+        }
+
+        const juce::TemporaryFile singleFile(".json");
+        const juce::TemporaryFile libraryFile(".json");
+        const juce::TemporaryFile destinationStore(".json");
+        Fanfare::StageSetupManager destination(destinationStore.getFile());
+        check(destination.fromJsonVar(testJson) && sm.addGlobalAlias("Tour Faders"),
+            "Stage Setup transfer: destination and source can have different roles");
+        const auto originalActive = destination.getActiveSetupId();
+        auto audioProfile = sm.getAllSetups().front();
+        audioProfile.audio.includeAudio = true;
+        audioProfile.audio.outputDeviceName = "Stage Interface";
+        sm.updateSetup(audioProfile);
+        const auto sourceSetups = sm.getAllSetups();
+        const auto& source = sourceSetups.front();
+        check(!source.controls.empty() && sm.exportSetupToFile(source.id, singleFile.getFile()),
+            "Stage Setup transfer: export the selected setup with shared controls");
+        const auto importedId = destination.importSetupFromFile(singleFile.getFile());
+        const auto afterImport = destination.getAllSetups();
+        check(importedId.isNotEmpty() && importedId != source.id
+            && destination.getActiveSetupId() == originalActive
+            && afterImport.size() == 3 && afterImport[0].id == "s-2board"
+            && afterImport[0].name == "Cover Band 2-Board" && afterImport[1].id == "s-1board"
+            && afterImport.back().name == "Cover Band 2-Board (2)",
+            "Stage Setup transfer: a colliding import adds a copy and keeps the destination active");
+        check(sm.exportToFile(libraryFile.getFile())
+            && destination.importSetupFromFile(libraryFile.getFile()).isEmpty()
+            && !destination.importFromFile(singleFile.getFile())
+            && destination.getAllSetups().size() == afterImport.size(),
+            "Stage Setup transfer: single and full-library imports reject each other's files");
+        Fanfare::StageSetupManager reopened(destinationStore.getFile());
+        const auto savedSetups = reopened.getAllSetups();
+        const auto& copied = savedSetups.back();
+        const auto knownRole = std::find_if(copied.bindings.begin(), copied.bindings.end(), [](const auto& b) {
+            return b.aliasName == "Control Surface" && b.physicalDeviceName == "nanoKONTROL2";
+        });
+        const auto& destinationRoles = savedSetups.front().bindings;
+        check(reopened.getActiveSetupId() == originalActive && copied.id == importedId
+            && knownRole != copied.bindings.end() && !copied.controls.empty() && !source.controls.empty()
+            && copied.audio.includeAudio && copied.audio.outputDeviceName == "Stage Interface"
+            && copied.controls.front().cc == source.controls.front().cc
+            && copied.controls.front().targets(source.controls.front())
+            && std::any_of(destinationRoles.begin(), destinationRoles.end(), [](const auto& b) {
+                return b.aliasName == "Tour Faders" && b.physicalDeviceName.isEmpty()
+                    && b.missing == Fanfare::MissingMidiRole::unassigned;
+            }), "Stage Setup transfer: restart preserves controls and leaves new roles unassigned in other setups");
     }
 
     // Master MIDI Clock Engine: TapTempoTracker, MidiClockInTracker, MidiClockOutGenerator

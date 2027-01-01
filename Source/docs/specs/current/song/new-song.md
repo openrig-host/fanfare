@@ -10,9 +10,10 @@ The desktop menu and welcome flow call `MainComponent::resetToNewSong`. That met
 
 ## Observed contract
 
-- Confirmation checks for certain occupied chain positions and master plug-ins. This is a check for loaded processing. It can proceed automatically when that check finds nothing, regardless of whether the active song has authored changes such as notes or fader levels. [New Song confirmation](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L751) · [Prompt decision](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L796)
-- Reset closes editors, asks the engine to clear the rack and reset snapshots, clears the desktop file and button selection, then applies default strip names and the Untitled song label. It does not run the saved-song transition or apply a blank document. The reset function has no explicit chart, backing settings, click or app-wide trigger reset. [Reset sequence](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L766)
-- Rack clearing uses an audio quiet window and returns early if it cannot acquire one. The desktop proceeds from the void clear call to the rest of its reset. Visible Untitled state is therefore insufficient evidence that the rack was cleared. [Rack clear guard](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/FanfareEngine.cpp#L3672) · [Desktop reset](https://github.com/openrig-host/fanfare/blob/ba115287d23f9eddc8fbcab437d8e9a3d086f681/Source/MainComponent_RigOps.cpp#L766)
+- New Song confirms when an unpinned channel has configured processing, a source, media or MIDI transforms, or the master or Monitor In has loaded processing. Changes such as standalone fader levels or notes can still fall outside the prompt.
+- [Rack reset](../../../FanfareEngine.cpp) clears unpinned channels’ plug-ins, mixer and routing, sample pads, MP3 decks and playlists, and MIDI processing and mappings. A pinned strip keeps its configuration. Monitor In uses the default hardware input when unpinned.
+- [Desktop reset](../../../MainComponent_RigOps.cpp) clears song MIDI overrides and snapshots after the audio quiet window succeeds. The title, current file and visible rack are published only after success. If the engine cannot enter the quiet window, the prior song and rack stay active. Stage Setup mappings stay available.
+- This is a rack reset and a switch to Untitled. Chart and application-wide transport have separate owners and do not run through saved-song transition.
 
 ## When changing this area
 

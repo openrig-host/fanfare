@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include "AssetLoader.h"
 #include "BoutiqueLookAndFeel.h"
 #include "I18n.h"
@@ -63,6 +64,8 @@
 #include "StageSetupManager.h"
 #include "StageSetupModal.h"
 #include "Web/OpenRigWebServer.h"
+
+struct CCMappingContext;
 #include "Web/WebHostInterface.h"
 #include "Web/StageHotspotController.h"
 #include "Web/StageRemoteModalOverlay.h"
@@ -149,8 +152,10 @@ public:
   void rememberLastSong(const juce::File &file);
   void resetToNewSong();
   bool saveRigToFile(const juce::File &targetFile);
-  void saveCurrentSong();
-  void saveSongAs();
+  void saveCurrentSong(std::function<void(bool)> onComplete = {});
+  void saveSongAs(std::function<void(bool)> onComplete = {});
+  void saveSongAsForGeneration(std::uint64_t expectedGen,
+                               std::function<void(bool)> onComplete);
   void saveConfirmOverwritePreference() const;
   void saveProgramChangeModePreference() const;
   void saveMidiClockPreferences() const;
@@ -169,6 +174,12 @@ public:
   void showPrePerformanceChecklist(bool fromLiveMode = false);
   void showBackupKeyboardDialog();
   void showStageSetupsDialog();
+  void showStageMidiControlsDialog(juce::Component *anchor = nullptr);
+  CCMappingContext buildCCMappingContext(int stripIndex);
+  void openCCMappingDialog(int stripIndex, int autoArmLearn = 0);
+  void openCCMappingDialogForSlot(RackSlot *slot, int autoArmLearn = 0);
+  void notifyCCMappingWindowsSongChanged();
+  void updateCCMappingWindowsSongName();
   void applyStageSetup(const Fanfare::StageSetupProfile &setup);
   void showConfigOverlay();
   void setActiveMidiNoteLearner(juce::Component* learner) {
@@ -191,6 +202,8 @@ public:
 
 private:
   //==============================================================================
+  std::uint64_t songSessionGeneration = 0;
+  std::vector<juce::Component::SafePointer<juce::Component>> openCCMappingWindows;
   juce::AudioDeviceManager deviceManager;
   FanfareEngine engine;
   BoutiqueLookAndFeel boutiqueLookAndFeel;
@@ -320,6 +333,10 @@ private:
   static constexpr int kAddStripColumnWidth = 76;
   int visibleChannelStrips = kDefaultVisibleChannelStrips;
   void syncVisibleStripsToRig(bool shrinkUnused = false);
+  bool hasStripFeed(int index);
+  void updateVacantStrips();
+  int nextStripToAdd() const;
+  void addNextStrip();
 
   juce::Component rackStripContainer;
   RackViewport rackViewport;
@@ -721,6 +738,7 @@ private:
   juce::TextButton midiMonitorToggle{"MIDI MON"};
   std::unique_ptr<MidiMonitorComponent> midiMonitorPanel;
   bool midiMonitorVisible = false;
+  std::atomic<unsigned> clockMonitorDivider{0};
   // Last-MIDI-event summary for midiMonitorLabel: written by the MIDI thread
   // in handleIncomingMidiMessage, drained by timerCallback on the message
   // thread (no cross-thread UI calls).
@@ -756,22 +774,80 @@ private:
     });
   }
 
+  bool applyStageMidiAction(const Fanfare::StageControlBinding& binding, int value,
+                            Fanfare::StageControlEdge edge) {
+    using Fanfare::StageControl;
+    using Fanfare::StageControlEdge;
+    if (engine.isRigTransitioning())
+      return true;
+    const auto action = binding.action;
+    if (action == StageControl::click || action == StageControl::backingPlayPause) {
+      if (edge == StageControlEdge::press || (binding.follow && edge == StageControlEdge::release)) {
+        auto& stage = Fanfare::StageSetupManager::getInstance();
+        const auto generation = stage.getSongControlGeneration();
+        const auto setupId = stage.getActiveSetupId();
+        juce::Component::SafePointer<MainComponent> safe(this);
+        juce::MessageManager::callAsync([safe, binding, edge, generation, setupId] {
+          auto& current = Fanfare::StageSetupManager::getInstance();
+          if (safe == nullptr || safe->engine.isRigTransitioning()
+              || current.getSongControlGeneration() != generation
+              || current.getActiveSetupId() != setupId)
+            return;
+          if (binding.action == Fanfare::StageControl::click) {
+            if (binding.follow)
+              safe->setIemClickTrackEnabled(edge == Fanfare::StageControlEdge::press);
+            else
+              safe->toggleIemClickTrack();
+          } else if (binding.strip < safe->engine.getActiveSlotLimit()) {
+            auto& player = safe->engine.getSlot(binding.strip)->getMp3Player();
+            if (player.hasBackingTrackForMidi() && !player.isBackingTrackFadePending())
+              player.togglePlayPause();
+          }
+        });
+      }
+      return true;
+    }
+
+    if (binding.strip < 0 || binding.strip >= engine.getActiveSlotLimit())
+      return true;
+    auto& slot = *engine.getSlot(binding.strip);
+    // An existing song's unqualified mixer assignment remains authoritative until the
+    // user explicitly assigns or disables that target in the new editor.
+    const int legacy = action == StageControl::foh ? slot.getFohCC()
+        : action == StageControl::iem ? slot.getIemCC() : slot.getMuteCC();
+    if (!binding.songScoped && legacy >= 0)
+      return false;
+    if (action == StageControl::foh)
+      slot.setFohLevel(value / 127.0f);
+    else if (action == StageControl::iem)
+      slot.setIemLevel(value / 127.0f);
+    else if (edge == StageControlEdge::press)
+      slot.setBypass(!slot.isBypassed());
+    return true;
+  }
+
   void handleIncomingMidiMessage(juce::MidiInput *source,
                                  const juce::MidiMessage &incomingMsg) override {
-    // Skip SysEx messages - they can cause issues and we don't need them
-    if (incomingMsg.isSysEx())
-      return;
-
     const juce::String srcDevName = source ? source->getName() : juce::String();
+    if (incomingMsg.isSysEx()) {
+      if (midiMonitorPanel)
+        midiMonitorPanel->addMidiMessage(incomingMsg, srcDevName, "SysEx ignored");
+      return;
+    }
 
     // MIDI Clock In (24 PPQN) -> lock Host PlayHead, Arps, and Click BPM
     // Filtered by optional Clock In source device so multiple keyboards never collide.
     if (engine.isMidiClockInEnabled()) {
+      if (midiMonitorPanel && (incomingMsg.isMidiStart() || incomingMsg.isMidiStop() || incomingMsg.isMidiContinue()))
+        midiMonitorPanel->addMidiMessage(incomingMsg, srcDevName, "MIDI Clock transport");
       auto &clkIn = engine.getMidiClockInTracker();
       if (incomingMsg.isMidiClock()) {
         const double nowMs = juce::Time::getMillisecondCounterHiRes();
-        if (auto bpm = clkIn.processPulse(srcDevName, nowMs))
+        if (auto bpm = clkIn.processPulse(srcDevName, nowMs)) {
           engine.setMasterBpm(*bpm);
+          if (midiMonitorPanel && (clockMonitorDivider.fetch_add(1, std::memory_order_relaxed) % 24 == 0))
+            midiMonitorPanel->addMidiMessage(incomingMsg, srcDevName, "Clock in / " + juce::String(*bpm, 1) + " BPM");
+        }
         return;
       }
       if (incomingMsg.isMidiStart()) {
@@ -805,10 +881,37 @@ private:
     // Status-bar readout of the last playable event (see noteMidiStatus).
     noteMidiStatus(msg);
 
-    // Feed detailed monitor panel before any early returns so learned/triggered
-    // events (and [CAPTURED] CC learn states) are always visible in the monitor.
-    if (midiMonitorPanel) {
-      midiMonitorPanel->addMidiMessage(msg);
+    struct RouteTrace {
+      MidiMonitorComponent* monitor;
+      const juce::MidiMessage& raw;
+      const juce::MidiMessage& conditioned;
+      const juce::String& source;
+      juce::String route = "Playable input";
+      juce::String chartNoteAction;
+      ~RouteTrace() {
+        if (monitor) monitor->addMidiMessage(conditioned, source, route, &raw, chartNoteAction);
+      }
+    } trace{midiMonitorPanel.get(), incomingMsg, msg, srcDevName};
+
+    auto& stage = Fanfare::StageSetupManager::getInstance();
+    const auto endpoint = source ? source->getIdentifier() : srcDevName;
+    auto& learn = Fanfare::MidiLearnBus::getInstance();
+    const auto applyStage = [&](const auto& binding, int value, Fanfare::StageControlEdge edge) {
+      const bool used = applyStageMidiAction(binding, value, edge);
+      if (used && trace.monitor) {
+        trace.route = (engine.isRigTransitioning() ? "Held during song load: "
+            : binding.songScoped ? "Song: " : "Stage: ")
+            + juce::String(Fanfare::stageAction(binding.action).label);
+        if (binding.strip >= 0)
+          trace.route += " " + juce::String(binding.strip);
+      }
+      return used;
+    };
+    if (learn.handleStageGesture(srcDevName, incomingMsg)) {
+      if (incomingMsg.isNoteOn())
+        stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber(), srcDevName);
+      trace.route = "Stage Learn";
+      return;
     }
 
     auto ccEdge = SetupMidiTriggers::CcEdge::none;
@@ -819,6 +922,7 @@ private:
     // Intercept for Library MIDI Trigger Learning
     if (libraryPanel != nullptr && libraryPanel->isLearning()) {
       if (msg.isProgramChange()) {
+        trace.route = "Song trigger Learn";
         SetupMidiTrigger t;
         t.isProgramChange = true;
         t.number = msg.getProgramChangeNumber();
@@ -831,6 +935,7 @@ private:
         return;
       }
       if (msg.isController() && msg.getControllerValue() > 64) {
+        trace.route = "Song trigger Learn";
         SetupMidiTrigger t;
         t.isProgramChange = false;
         t.number = msg.getControllerNumber();
@@ -847,6 +952,7 @@ private:
     // Scene MIDI trigger learn - intercept next PC if armed
     const int armedScene = sceneMidiLearnArmed.load(std::memory_order_acquire);
     if (msg.isProgramChange() && armedScene >= 0) {
+      trace.route = "Snapshot Learn";
       int learnedPC = msg.getProgramChangeNumber();
       int learnedCh = msg.getChannel();
       sceneMidiLearnArmed.store(-1, std::memory_order_release);
@@ -871,19 +977,33 @@ private:
       int ccVal = msg.getControllerValue();
       int channel = msg.getChannel();
 
-      if (Fanfare::MidiLearnBus::getInstance().handleMidiCC(ccNum, ccVal, channel)) {
-        return; // Intercepted by learn mode
+      if (learn.handleMidiCC(ccNum, ccVal, channel)) {
+        trace.route = "CC Learn";
+        return;
       }
+      if (incomingMsg.isController() && stage.dispatchControl(srcDevName, incomingMsg, msg, applyStage))
+        return;
     }
 
     if (msg.isNoteOn() || msg.isNoteOff()) {
       const bool noteOn = msg.isNoteOn();
-      if (noteOn && Fanfare::MidiLearnBus::getInstance().handleMidiNoteOn(msg.getNoteNumber(), msg.getChannel()))
+      if (noteOn && learn.handleMidiNoteOn(msg.getNoteNumber(), msg.getChannel())) {
+        trace.route = "Note Learn";
         return;
+      }
+      if (stage.dispatchNote(srcDevName, endpoint, incomingMsg, msg, applyStage)) {
+        if (trace.route == "Playable input")
+          trace.route = "Reserved note release / repeat";
+        return;
+      }
       const auto action = SetupMidiTriggers::getInstance().findNotepadNote(msg.getNoteNumber(), msg.getChannel());
       if (action.isNotEmpty()) {
-        if (noteOn)
+        trace.route = "App: " + action.fromFirstOccurrenceOf("__fanfare_", false, false).replaceCharacter('_', ' ').trim();
+        if (noteOn) {
+          stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber(), srcDevName);
+          trace.chartNoteAction = action;
           dispatchNotepadMidiAction(action);
+        }
         return;
       }
     }
@@ -891,19 +1011,25 @@ private:
     // Program Change handling (Ignore All / Switch Songs & Scenes / Forward to Plugins)
     if (msg.isProgramChange()) {
       const int pcMode = engine.getProgramChangeMode();
-      if (pcMode == FanfareEngine::PcIgnoreAll)
+      if (pcMode == FanfareEngine::PcIgnoreAll) {
+        trace.route = "Program Change ignored";
         return;
+      }
       if (pcMode == FanfareEngine::PcForwardToPlugins) {
         queuePlayableMidi(source, msg);
         return;
       }
 
+      trace.route = "Program Change switch";
       int pgNum = msg.getProgramChangeNumber();
       int channel = msg.getChannel();
       juce::String setupFile = SetupMidiTriggers::getInstance().findSetupForTrigger(true, pgNum, channel);
       if (setupFile.isNotEmpty()) {
         juce::Component::SafePointer<MainComponent> safeThis(this);
         if (setupFile == SetupMidiTriggers::kClickToggleKey) {
+          trace.route = stage.hasClickControl() ? "App Click superseded" : "App: Click";
+          if (stage.hasClickControl())
+            return;
           juce::MessageManager::callAsync([safeThis]() {
             if (safeThis != nullptr)
               safeThis->toggleIemClickTrack();
@@ -944,7 +1070,7 @@ private:
       int value = msg.getControllerValue();
       auto &triggers = SetupMidiTriggers::getInstance();
       auto clickTrigger = triggers.getTrigger(SetupMidiTriggers::kClickToggleKey);
-      if (!clickTrigger.isProgramChange && clickTrigger.number == ccNum &&
+      if (!stage.hasClickControl() && !clickTrigger.isProgramChange && clickTrigger.number == ccNum &&
           (clickTrigger.channel == 0 || clickTrigger.channel == channel)) {
         const bool isPress = ccEdge == SetupMidiTriggers::CcEdge::press;
         const bool isRelease = ccEdge == SetupMidiTriggers::CcEdge::release;
@@ -960,10 +1086,16 @@ private:
               safeThis->toggleIemClickTrack();
           });
         }
-        if (follow || value >= SetupMidiTriggers::kCcPressValue)
+        if (follow || value >= SetupMidiTriggers::kCcPressValue) {
+          trace.route = "App: Click";
           return;
+        }
       }
       const auto setupFile = triggers.findSetupForTrigger(false, ccNum, channel);
+      if (setupFile.isNotEmpty() && setupFile != SetupMidiTriggers::kClickToggleKey)
+        trace.route = setupFile.startsWith("__fanfare_")
+            ? "App: " + setupFile.fromFirstOccurrenceOf("__fanfare_", false, false).replaceCharacter('_', ' ').trim()
+            : "App: Load song";
       if (setupFile == SetupMidiTriggers::kTapTempoKey) {
         if (ccEdge == SetupMidiTriggers::CcEdge::press)
           engine.registerTapTempo(juce::Time::getMillisecondCounterHiRes());
@@ -974,6 +1106,11 @@ private:
         return;
       }
       if (auto binding = SetupMidiTriggers::parseBackingTrigger(setupFile)) {
+        if (binding->action == SetupMidiTriggers::BackingAction::playPause &&
+            stage.suppressLegacyBackingPlayPause(binding->slotIndex)) {
+          trace.route = "App binding superseded by song";
+          return;
+        }
         if (binding->slotIndex < engine.getNumSlots() &&
             engine.getSlot(binding->slotIndex)->getMp3Player().hasBackingTrackForMidi()) {
           if (ccEdge == SetupMidiTriggers::CcEdge::press) {
@@ -1011,7 +1148,7 @@ private:
       }
     }
 
-
+    trace.route = "Playable input";
     queuePlayableMidi(source, msg);
 
     // Route note-on to active sampler overlay for learning

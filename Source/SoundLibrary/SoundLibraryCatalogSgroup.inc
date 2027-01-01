@@ -2,7 +2,8 @@
 // Source: tools/sgroup/sgroup_disks.json (Roland Sampler Users' Group archive (sgroup.ca))
 // 14 sets, 139 disks, 803 patches, scraped 2026-12-08T11:41:38Z.
 // Parsed by SoundLibraryCatalog::parseSgroupDiskManifest at load().
-const char* const kSgroupJson = R"FANFARESGROUP(
+constexpr std::initializer_list<const char*> kSgroupJsonChunks = {
+    R"FANFARESGROUP(
 {
  "source": "Roland Sampler Users' Group archive (sgroup.ca)",
  "source_url": "https://www.sgroup.ca/archive/samples/Roland/",
@@ -542,7 +543,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "patches": [
       {
        "slot": "P1",
-       "name": "N. Percussion"
+)FANFARESGROUP",
+    R"FANFARESGROUP(       "name": "N. Percussion"
       },
       {
        "slot": "P2",
@@ -1114,7 +1116,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "zip": "504_7.zip",
      "url": "https://www.sgroup.ca/archive/samples/Roland/S50/RSB-504/504_7.zip",
      "bytes": 570516,
-     "sha256": "5d8aa113faaee55045b5e06d5837323afdca8d6585d9f25c3cea70e6318bc68a",
+)FANFARESGROUP",
+    R"FANFARESGROUP(     "sha256": "5d8aa113faaee55045b5e06d5837323afdca8d6585d9f25c3cea70e6318bc68a",
      "patches": [
       {
        "slot": "P1",
@@ -1678,7 +1681,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "patches": [
       {
        "slot": "P1",
-       "name": "Cymbalom"
+)FANFARESGROUP",
+    R"FANFARESGROUP(       "name": "Cymbalom"
       },
       {
        "slot": "P2",
@@ -2270,7 +2274,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "patches": [
       {
        "slot": "P1",
-       "name": "Rainy Day"
+)FANFARESGROUP",
+    R"FANFARESGROUP(       "name": "Rainy Day"
       }
      ]
     },
@@ -2858,7 +2863,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
       },
       {
        "slot": "I27",
-       "name": "Nylon Bando 4"
+)FANFARESGROUP",
+    R"FANFARESGROUP(       "name": "Nylon Bando 4"
       }
      ]
     },
@@ -3435,7 +3441,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "sha256": "2ec37a2733761f120aa010a0159926069063294c2b5177127e29bbdf919405f9",
      "patches": [
       {
-       "slot": "I11",
+)FANFARESGROUP",
+    R"FANFARESGROUP(       "slot": "I11",
        "name": "Flute V-SW"
       },
       {
@@ -4030,7 +4037,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "zip": "5504_3.zip",
      "url": "https://www.sgroup.ca/archive/samples/Roland/S550/RSB-5504/5504_3.zip",
      "bytes": 409686,
-     "sha256": "773faa34b0ec735026bbb45d97bb99b77aa78e0d45a77e5e9b48073c9953b755",
+)FANFARESGROUP",
+    R"FANFARESGROUP(     "sha256": "773faa34b0ec735026bbb45d97bb99b77aa78e0d45a77e5e9b48073c9953b755",
      "patches": [
       {
        "slot": "I11",
@@ -4558,7 +4566,8 @@ const char* const kSgroupJson = R"FANFARESGROUP(
      "zip": "5506_3.zip",
      "url": "https://www.sgroup.ca/archive/samples/Roland/S550/RSB-5506/5506_3.zip",
      "bytes": 583073,
-     "sha256": "3cf0485fd8aff564a84b8b3476c63344d0fd1b241efe6cefba0c2dd41c460201",
+)FANFARESGROUP",
+    R"FANFARESGROUP(     "sha256": "3cf0485fd8aff564a84b8b3476c63344d0fd1b241efe6cefba0c2dd41c460201",
      "patches": [
       {
        "slot": "I11",
@@ -4728,4 +4737,5 @@ const char* const kSgroupJson = R"FANFARESGROUP(
  "disk_count": 139,
  "patch_count": 803
 }
-)FANFARESGROUP";
+)FANFARESGROUP",
+};

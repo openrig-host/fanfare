@@ -19,6 +19,26 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "sgroup", "sgroup_disks.json")
 OUT = os.path.join(HERE, "..", "Source", "SoundLibrary", "SoundLibraryCatalogSgroup.inc")
+RAW_STRING_END = ')FANFARESGROUP"'
+# Leave room below MSVC's 16,380-byte raw string literal limit.
+MAX_CHUNK_BYTES = 12000
+
+
+def raw_string_chunks(text):
+    chunk = []
+    chunk_bytes = 0
+    for line in text.splitlines(keepends=True):
+        line_bytes = len(line.encode("utf-8"))
+        if line_bytes > MAX_CHUNK_BYTES:
+            raise ValueError("catalog line exceeds the raw string chunk limit")
+        if chunk_bytes + line_bytes > MAX_CHUNK_BYTES:
+            yield "".join(chunk)
+            chunk = []
+            chunk_bytes = 0
+        chunk.append(line)
+        chunk_bytes += line_bytes
+    if chunk:
+        yield "".join(chunk)
 
 
 def main():
@@ -34,7 +54,7 @@ def main():
         for s in doc.get("sets", [])
         for d in s.get("disks", [])
     )
-    if ")FANFARESGROUP(" in text:
+    if RAW_STRING_END in text:
         print("payload contains the raw-string delimiter", file=sys.stderr)
         return 1
 
@@ -44,11 +64,11 @@ def main():
         f"// {len(doc.get('sets', []))} sets, {disks} disks, {patches} patches, scraped"
         f" {doc.get('scraped_at', 'unknown')}.",
         "// Parsed by SoundLibraryCatalog::parseSgroupDiskManifest at load().",
-        "const char* const kSgroupJson = R\"FANFARESGROUP(",
-        text.rstrip(),
-        ")FANFARESGROUP\";",
-        "",
+        "constexpr std::initializer_list<const char*> kSgroupJsonChunks = {",
     ]
+    lines.extend(f'    R"FANFARESGROUP({chunk}{RAW_STRING_END},'
+                 for chunk in raw_string_chunks("\n" + text.rstrip() + "\n"))
+    lines.extend(["};", ""])
 
     out = os.path.abspath(OUT)
     with io.open(out, "w", encoding="utf-8", newline="\n") as handle:

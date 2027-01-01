@@ -13,6 +13,7 @@
 
 #pragma comment(lib, "winmm.lib")
 #endif
+#include <algorithm>
 #include <limits>
 
 #include "AppSettings.h"
@@ -193,6 +194,7 @@ MainComponent::MainComponent() {
     if (currentRigFile == oldFile) {
       currentRigFile = newFile;
       rememberLastSong(newFile);
+      updateCCMappingWindowsSongName();
     }
     auto &list = Fanfare::SetlistManager::getInstance();
     list.songMoved(oldFile, newFile);
@@ -515,7 +517,8 @@ void MainComponent::syncVisibleStripsToRig(bool shrinkUnused) {
   const int maxChannelStrips = juce::jmax(1, rackSlotComponents.size() - 1);
   int highestUsed = 0;
   for (int i = 1; i < rackSlotComponents.size(); ++i) {
-    if (!rackSlotComponents[i]->isUnusedEmptyStrip())
+    if (!rackSlotComponents[i]->isVacant() &&
+        (!rackSlotComponents[i]->isUnusedEmptyStrip() || hasStripFeed(i)))
       highestUsed = i;
   }
   const int minNeeded = juce::jlimit(kDefaultVisibleChannelStrips, maxChannelStrips, highestUsed);
@@ -525,6 +528,46 @@ void MainComponent::syncVisibleStripsToRig(bool shrinkUnused) {
     visibleChannelStrips = juce::jlimit(minNeeded, maxChannelStrips, visibleChannelStrips);
 
   engine.setActiveSlotLimit(visibleChannelStrips + 1);
+}
+
+bool MainComponent::hasStripFeed(int index) {
+  for (int source = 0; source < engine.getNumSlots(); ++source) {
+    if (source == index)
+      continue;
+    auto *slot = engine.getSlot(source);
+    if (slot->getOutputTarget() == index)
+      return true;
+    const auto& harmony = slot->getHarmonizer();
+    if (harmony.enabled.load() && harmony.harmonyTargetSlot.load() == index)
+      return true;
+  }
+  return false;
+}
+
+void MainComponent::updateVacantStrips() {
+  for (int i = 1; i < rackSlotComponents.size(); ++i) {
+    auto *strip = rackSlotComponents[i];
+    strip->setVacant(strip->canHideEmptyStrip() && !hasStripFeed(i));
+  }
+}
+
+int MainComponent::nextStripToAdd() const {
+  for (int i = 1; i < rackSlotComponents.size(); ++i)
+    if (i > visibleChannelStrips || rackSlotComponents[i]->isVacant())
+      return i;
+  return -1;
+}
+
+void MainComponent::addNextStrip() {
+  const int index = nextStripToAdd();
+  if (index < 0)
+    return;
+  visibleChannelStrips = juce::jmax(visibleChannelStrips, index);
+  auto *strip = rackSlotComponents[index];
+  strip->setVacant(false);
+  strip->setCollapsed(false);
+  resized();
+  ensureStripVisibleInRack(strip);
 }
 
 void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
@@ -549,13 +592,18 @@ void MainComponent::AddStripColumn::paint(juce::Graphics &g) {
   g.fillRoundedRectangle(cx - 2.0f, cy - arm, 4.0f, arm * 2.0f, 2.0f);
 
   g.setFont(BoutiqueLookAndFeel::condensedFont(11.0f, 0.10f));
-  g.drawText(TR_ID("drawtext:3274e8b8", "ADD STRIP"), bounds.withY(cy + 24.0f).withHeight(18.0f),
-             juce::Justification::centred, false);
-
   const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
+  const auto label = TR_ID("drawtext:3274e8b8", "ADD STRIP");
+  g.drawFittedText(label, bounds.withY(cy + 22.0f).withHeight(24.0f).toNearestInt(),
+                   juce::Justification::centred, 2);
+
   g.setColour(ThemeManager::get(Theme::Role::textFaint));
   g.setFont(BoutiqueLookAndFeel::monoFont(9.5f));
-  g.drawText(juce::String(owner->visibleChannelStrips) + " / " + juce::String(maxCh),
+  int shown = 0;
+  for (int i = 1; i <= owner->visibleChannelStrips; ++i)
+    if (owner->rackSlotComponents[i]->isVisible())
+      ++shown;
+  g.drawText(juce::String(shown) + " / " + juce::String(maxCh),
              bounds.withY(cy + 44.0f).withHeight(16.0f),
              juce::Justification::centred, false);
 }
@@ -573,14 +621,7 @@ void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
                          if (safe == nullptr)
                            return;
                          if (res == 1) {
-                           const int maxCh = juce::jmax(1, safe->rackSlotComponents.size() - 1);
-                           if (safe->visibleChannelStrips < maxCh) {
-                             ++safe->visibleChannelStrips;
-                             safe->rackSlotComponents[safe->visibleChannelStrips]->setCollapsed(false);
-                             safe->engine.setActiveSlotLimit(safe->visibleChannelStrips + 1);
-                             safe->resized();
-                             safe->ensureStripVisibleInRack(safe->rackSlotComponents[safe->visibleChannelStrips]);
-                           }
+                           safe->addNextStrip();
                          } else if (res == 2) {
                            safe->syncVisibleStripsToRig(true);
                            safe->resized();
@@ -588,14 +629,7 @@ void MainComponent::AddStripColumn::mouseUp(const juce::MouseEvent &e) {
                        });
     return;
   }
-  const int maxCh = juce::jmax(1, owner->rackSlotComponents.size() - 1);
-  if (owner->visibleChannelStrips < maxCh) {
-    ++owner->visibleChannelStrips;
-    owner->rackSlotComponents[owner->visibleChannelStrips]->setCollapsed(false);
-    owner->engine.setActiveSlotLimit(owner->visibleChannelStrips + 1);
-    owner->resized();
-    owner->ensureStripVisibleInRack(owner->rackSlotComponents[owner->visibleChannelStrips]);
-  }
+  owner->addNextStrip();
 }
 
 void MainComponent::setRackScrollX(int newX) {
@@ -1081,6 +1115,8 @@ void MainComponent::syncHotplugMidiInputs(bool isInitialSetup) {
     }
   }
   if (anyDisconnected && !isInitialSetup) {
+    Fanfare::StageSetupManager::getInstance()
+        .retireHeldNotesForDisconnectedEndpoints(currentIds);
     engine.triggerPanic();
     liveMidiMonitor.clearNotes();
     if (auto *dev = deviceManager.getCurrentAudioDevice()) {
@@ -1954,38 +1990,37 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
     }
   }
 
+  auto& stage = Fanfare::StageSetupManager::getInstance();
+  juce::StringArray activeNames;
+  for (int d = 0; d < devCount; ++d)
+    if (activeMidiInputIds.contains(idsCopy[static_cast<size_t>(d)]))
+      activeNames.add(namesCopy[static_cast<size_t>(d)]);
+  stage.retireHeldNotesForDisconnectedEndpoints(activeMidiInputIds);
+  stage.setEnabledMidiSources(activeNames);
+
   for (int i = 0; i < engine.getNumSlots(); ++i) {
     auto *slot = engine.getSlot(i);
     if (!slot)
       continue;
+    slot->setStageControlSuppressMask(stage.getSongSuppressMaskForStrip(i));
     const auto devs = slot->getMidiInputDevices();
     if (devs.isEmpty()) {
       slot->setMidiInputDeviceMask(RackSlot::kAllMidiDevicesMask);
       continue;
     }
     uint32_t mask = 0u;
-    bool hasUnresolvedAlias = false;
-    const auto &stageMgr = Fanfare::StageSetupManager::getInstance();
-    for (const auto &want : devs) {
-      if (stageMgr.isUnresolvedAlias(want)) {
-        hasUnresolvedAlias = true;
+    bool legacyFallback = false;
+    for (const auto& want : devs) {
+      const auto route = stage.resolveInputRoute(want, activeNames);
+      legacyFallback |= route.legacyAllInputs;
+      if (route.device.isEmpty())
         continue;
-      }
-      const auto resolvedNames = stageMgr.resolveDeviceName(want);
-      for (const auto &physWant : resolvedNames) {
-        for (int d = 0; d < devCount; ++d) {
-          if (!activeMidiInputIds.contains(idsCopy[(size_t)d]))
-            continue;
-          if (namesCopy[(size_t)d].equalsIgnoreCase(physWant)) {
-            mask |= (1u << d);
-          }
-        }
-      }
+      for (int d = 0; d < devCount; ++d)
+        if (activeMidiInputIds.contains(idsCopy[static_cast<size_t>(d)])
+            && namesCopy[static_cast<size_t>(d)].equalsIgnoreCase(route.device))
+          mask |= (1u << d);
     }
-    // Fail-safe for live performance: if a strip targets an unassigned/missing
-    // Stage Setup role and nothing else resolved, fall back to All MIDI Inputs
-    // rather than silently killing the strip on stage.
-    if (mask == 0u && hasUnresolvedAlias)
+    if (mask == 0u && legacyFallback)
       mask = RackSlot::kAllMidiDevicesMask;
     slot->setMidiInputDeviceMask(mask);
   }
@@ -2578,18 +2613,23 @@ void MainComponent::resized() {
     // single
     //    "+ ADD" next-strip tile right after the last active/expanded strip.
     const bool compactOn = autoCollapseToggle.getToggleState();
+    for (int i = 1; i < rackSlotComponents.size(); ++i)
+      if (auto *strip = rackSlotComponents[i]; strip->isVacant() && hasStripFeed(i))
+        strip->setVacant(false);
     int nextEmptyIdx = -1;
     if (compactOn) {
       int lastUsedOrExpandedIdx = 0;
       for (int i = 1; i < rackSlotComponents.size(); ++i) {
         auto *comp = rackSlotComponents[i];
-        if (!(comp->getIsCollapsed() && comp->isUnusedEmptyStrip()))
+        if (!comp->isVacant() &&
+            !(comp->getIsCollapsed() && comp->isUnusedEmptyStrip()))
           lastUsedOrExpandedIdx = i;
       }
       for (int i = lastUsedOrExpandedIdx + 1; i < rackSlotComponents.size();
            ++i) {
         auto *comp = rackSlotComponents[i];
-        if (comp->getIsCollapsed() && comp->isUnusedEmptyStrip()) {
+        if (!comp->isVacant() && comp->getIsCollapsed() &&
+            comp->isUnusedEmptyStrip()) {
           nextEmptyIdx = i;
           break;
         }
@@ -2597,7 +2637,8 @@ void MainComponent::resized() {
       if (nextEmptyIdx < 0) {
         for (int i = 1; i < rackSlotComponents.size(); ++i) {
           auto *comp = rackSlotComponents[i];
-          if (comp->getIsCollapsed() && comp->isUnusedEmptyStrip()) {
+          if (!comp->isVacant() && comp->getIsCollapsed() &&
+              comp->isUnusedEmptyStrip()) {
             nextEmptyIdx = i;
             break;
           }
@@ -2608,11 +2649,11 @@ void MainComponent::resized() {
     syncVisibleStripsToRig(false);
 
     const int focusedWidth = juce::jmax(176, expandedWidth);
-    const bool showAddStrip = visibleChannelStrips < (rackSlotComponents.size() - 1);
+    const bool showAddStrip = nextStripToAdd() >= 0;
     int totalStripsWidth = 0;
     for (int i = 1; i < rackSlotComponents.size(); ++i) {
       auto *comp = rackSlotComponents[i];
-      if (i > visibleChannelStrips) {
+      if (i > visibleChannelStrips || comp->isVacant()) {
         comp->setVisible(false);
         continue;
       }
@@ -2680,6 +2721,7 @@ void MainComponent::resized() {
     }
 
     addStripColumn.setVisible(showAddStrip);
+    addStripColumn.repaint();
     if (showAddStrip) {
       addStripColumn.setBounds(xPos, 0, kAddStripColumnWidth, stripAreaH);
       xPos += kAddStripColumnWidth;
@@ -2783,22 +2825,8 @@ void MainComponent::updateStripCollapseStates() {
     if (!slot || !comp)
       continue;
 
-    bool hasPlugins = false;
-    for (int c = 0; c < 3; ++c) {
-      if (slot->getPluginInstance(c) != nullptr ||
-          slot->isChainSlotMidiOut(c) || slot->isChainSlotSynth(c) ||
-          slot->isChainSlotFm(c) || slot->isChainSlotB3(c) ||
-          slot->isChainSlotEp(c)) {
-        hasPlugins = true;
-        break;
-      }
-    }
-    bool hasInput = (slot->getInputChannelIndex() >= 0);
-    bool isBypassed = slot->isBypassed();
-
-    // Active if pinned, or not muted/bypassed AND has plugins, hardware input,
-    // or is the dedicated monitor channel (slot 0)
-    bool isActive = slot->isPersistent() || (!isBypassed && (hasPlugins || hasInput || i == 0));
+    const bool isActive = slot->isPersistent() ||
+        (!slot->isBypassed() && (!comp->canHideEmptyStrip() || hasStripFeed(i)));
 
     comp->setCollapsed(!isActive);
   }

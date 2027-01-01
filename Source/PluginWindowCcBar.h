@@ -26,12 +26,14 @@ public:
                         juce::AudioPluginInstance *pi,
                         RackSlot *rackSlot,
                         int chainIdx,
-                        const juce::String &stripTitle = {})
+                        const juce::String &stripTitle = {},
+                        std::function<void()> openCCCallback = {})
       : hostedEditor(editor),
         pluginInstance(pi),
         slot(rackSlot),
         chainIndex(chainIdx),
-        stripName(stripTitle) {
+        stripName(stripTitle),
+        onOpenCCDialog(std::move(openCCCallback)) {
     juce::ignoreUnused(pluginInstance, chainIndex);
 
     collapseBtn.setButtonText(TR_ID("button:8e065ddc", "> CC"));
@@ -54,7 +56,9 @@ public:
     ccMapBtn.setButtonText(TR_ID("button:d3e44f61", "CC Map"));
     ccMapBtn.setTooltip(TR_ID("tooltip:feab37f1", "Open this strip's full CC Assignment dialog"));
     ccMapBtn.onClick = [this] {
-      if (slot != nullptr)
+      if (onOpenCCDialog)
+        onOpenCCDialog();
+      else if (slot != nullptr)
         showCCMappingWindow(this, *slot, 0, stripName);
     };
     addChildComponent(ccMapBtn);
@@ -258,6 +262,7 @@ private:
   RackSlot *slot = nullptr;
   int chainIndex = 0;
   juce::String stripName;
+  std::function<void()> onOpenCCDialog;
 
   bool expanded = false;
   bool passAllActive = false;

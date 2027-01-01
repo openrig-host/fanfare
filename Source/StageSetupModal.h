@@ -81,6 +81,14 @@ public:
         invertSusToggle.setToggleState(binding.invertSustain, juce::dontSendNotification);
         addAndMakeVisible(invertSusToggle);
 
+        styleLbl(missingLbl, "MISSING INPUT");
+        addAndMakeVisible(missingLbl);
+        missingCombo.addItem("All MIDI inputs (legacy)", 1);
+        missingCombo.addItem("Use Main Keys", 2);
+        missingCombo.addItem("Leave unassigned", 3);
+        missingCombo.setSelectedId(static_cast<int>(binding.missing) + 1, juce::dontSendNotification);
+        addAndMakeVisible(missingCombo);
+
         styleLbl(ccLbl, "CC REMAP (e.g. 7->11, 20->1)"); addAndMakeVisible(ccLbl);
         ccEditor.setTextToShowWhenEmpty("Leave blank for none (format: 7->11, 20->1)",
                                         ThemeManager::get(Theme::Role::textDim));
@@ -96,6 +104,7 @@ public:
             binding.forceChannel = chCombo.getSelectedId() - 1;
             binding.transposeSemis = (int)transSlider.getValue();
             binding.velocityCurve = velocityCurveFromInt(velCurveCombo.getSelectedId() - 1);
+            binding.missing = static_cast<MissingMidiRole>(missingCombo.getSelectedId() - 1);
             binding.invertSustain = invertSusToggle.getToggleState();
             binding.ccRemaps.clear();
             juce::StringArray toks;
@@ -118,7 +127,7 @@ public:
         };
         addAndMakeVisible(applyBtn);
 
-        setSize(330, 270);
+        setSize(330, 304);
     }
 
     void paint(juce::Graphics& g) override {
@@ -149,6 +158,10 @@ public:
         invertSusToggle.setBounds(r.removeFromTop(24));
         r.removeFromTop(8);
 
+        auto missingRow = r.removeFromTop(26);
+        missingLbl.setBounds(missingRow.removeFromLeft(115));
+        missingCombo.setBounds(missingRow);
+        r.removeFromTop(8);
         ccLbl.setBounds(r.removeFromTop(16));
         ccEditor.setBounds(r.removeFromTop(26));
         r.removeFromTop(10);
@@ -159,7 +172,8 @@ public:
 private:
     DeviceAliasBinding binding;
     std::function<void(const DeviceAliasBinding&)> applyCb;
-    juce::Label titleLbl, hintLbl, chLbl, transLbl, velCurveLbl, ccLbl;
+    juce::Label titleLbl, hintLbl, chLbl, transLbl, velCurveLbl, ccLbl, missingLbl;
+    juce::ComboBox missingCombo;
     juce::ComboBox chCombo, velCurveCombo;
     juce::Slider transSlider;
     juce::ToggleButton invertSusToggle;
@@ -242,6 +256,7 @@ public:
     struct Callbacks {
         std::function<AudioSetupSnapshot()> captureCurrentAudio;
         std::function<void(const StageSetupProfile&)> activateSetup;
+        std::function<void(juce::Component&)> showMidiControls;
         std::function<bool(const juce::String& deviceType, const juce::String& outputDeviceName)> isAudioDeviceAvailable;
     };
 
@@ -297,38 +312,12 @@ public:
 
         exportBtn.setButtonText(TR_ID("button:397f0b45", "EXPORT..."));
         Fanfare::setButtonRole(exportBtn, Fanfare::ButtonRole::Standard);
-        exportBtn.onClick = [this] {
-            commitEditsToManager(false);
-            fileChooser = std::make_unique<juce::FileChooser>(
-                "Export Stage Setups",
-                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
-                    .getChildFile("Fanfare-Stage-Setups.json"),
-                "*.json");
-            fileChooser->launchAsync(
-                juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
-                [this](const juce::FileChooser& fc) {
-                    const auto f = fc.getResult();
-                    if (f != juce::File())
-                        StageSetupManager::getInstance().exportToFile(f);
-                });
-        };
+        exportBtn.onClick = [this] { showSetupTransferMenu(false); };
         addAndMakeVisible(exportBtn);
 
         importBtn.setButtonText(TR_ID("button:0784a638", "IMPORT..."));
         Fanfare::setButtonRole(importBtn, Fanfare::ButtonRole::Standard);
-        importBtn.onClick = [this] {
-            fileChooser = std::make_unique<juce::FileChooser>(
-                "Import Stage Setups",
-                juce::File::getSpecialLocation(juce::File::userDocumentsDirectory),
-                "*.json");
-            fileChooser->launchAsync(
-                juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-                [this](const juce::FileChooser& fc) {
-                    const auto f = fc.getResult();
-                    if (f.existsAsFile() && StageSetupManager::getInstance().importFromFile(f))
-                        selectSetupById(StageSetupManager::getInstance().getActiveSetupId());
-                });
-        };
+        importBtn.onClick = [this] { showSetupTransferMenu(true); };
         addAndMakeVisible(importBtn);
 
         // Right detail panel
@@ -432,8 +421,17 @@ public:
         audioSummaryLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::text));
         addAndMakeVisible(audioSummaryLbl);
 
+        midiControlsBtn.setButtonText(TR_ID("stage-midi:button", "MIDI Mappings"));
+        midiControlsBtn.onClick = [this] {
+            if (editingSetup.id != StageSetupManager::getInstance().getActiveSetupId())
+                return;
+            commitEditsToManager(false);
+            callbacks.showMidiControls(midiControlsBtn);
+        };
+        addAndMakeVisible(midiControlsBtn);
+
         // Bottom actions
-        helpGuideBtn.setButtonText(TR_ID("button:af17ae66", "? HOW IT WORKS"));
+        helpGuideBtn.setButtonText(TR_ID("stage-setup:how-it-works", "How it works"));
         Fanfare::setButtonRole(helpGuideBtn, Fanfare::ButtonRole::Standard);
         helpGuideBtn.onClick = [this] { showHowItWorksDialog(); };
         addAndMakeVisible(helpGuideBtn);
@@ -538,6 +536,7 @@ public:
         auto bottomBar = r.removeFromBottom(32);
         r.removeFromBottom(10);
         helpGuideBtn.setBounds(bottomBar.removeFromLeft(130));
+        midiControlsBtn.setBounds(bottomBar.removeFromLeft(120).reduced(4, 0));
         activateBtn.setBounds(bottomBar.removeFromRight(180));
         bottomBar.removeFromRight(8);
         saveBtn.setBounds(bottomBar.removeFromRight(120));
@@ -583,16 +582,123 @@ public:
     }
 
 private:
+    void showSetupTransferMenu(bool importing) {
+        juce::PopupMenu menu;
+        menu.addItem(1, importing ? TR_ID("stage-transfer:import-one", "Import one setup...")
+                                 : TR_ID("stage-transfer:export-one", "Export selected setup..."));
+        menu.addItem(2, importing ? TR_ID("stage-transfer:restore-all", "Restore all setups...")
+                                 : TR_ID("stage-transfer:export-all", "Export all setups..."));
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(importing ? &importBtn : &exportBtn),
+            [safe, importing](int choice) {
+                if (safe != nullptr && choice > 0)
+                    safe->chooseSetupTransferFile(importing, choice == 1);
+            });
+    }
+
+    void chooseSetupTransferFile(bool importing, bool single) {
+        auto& manager = StageSetupManager::getInstance();
+        manager.cancelLearn();
+        auto start = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory);
+        juce::String title;
+        if (importing) {
+            title = single ? TR_ID("stage-transfer:import-one-title", "Import One Stage Setup")
+                           : TR_ID("stage-transfer:restore-all-title", "Restore All Stage Setups");
+        } else {
+            commitEditsToManager(false);
+            title = single ? TR_ID("stage-transfer:export-one-title", "Export Selected Stage Setup")
+                           : TR_ID("stage-transfer:export-all-title", "Export All Stage Setups");
+            const auto name = juce::File::createLegalFileName(editingSetup.name);
+            start = start.getChildFile(single && name.isNotEmpty() ? name + ".json"
+                                                                  : "Fanfare-Stage-Setups.json");
+        }
+        const auto setupId = editingSetup.id;
+        juce::Component::SafePointer<StageSetupModalComponent> safe(this);
+        fileChooser = std::make_unique<juce::FileChooser>(title, start, "*.json");
+        const auto mode = importing ? juce::FileBrowserComponent::openMode
+            : juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::warnAboutOverwriting;
+        fileChooser->launchAsync(mode | juce::FileBrowserComponent::canSelectFiles,
+            [safe, importing, single, setupId](const juce::FileChooser& chooser) {
+                const auto file = chooser.getResult();
+                if (safe == nullptr || file == juce::File{})
+                    return;
+                auto& manager = StageSetupManager::getInstance();
+                if (!importing) {
+                    const bool ok = single ? manager.exportSetupToFile(setupId, file)
+                                           : manager.exportToFile(file);
+                    if (!ok)
+                        safe->showTransferError(TR_ID("stage-transfer:export-error",
+                            "Fanfare could not write the export file."));
+                } else if (single) {
+                    safe->commitEditsToManager(false);
+                    const auto importedId = manager.importSetupFromFile(file);
+                    if (importedId.isNotEmpty())
+                        safe->selectSetupById(importedId);
+                    else
+                        safe->showTransferError(TR_ID("stage-transfer:import-error",
+                            "Fanfare could not import this setup. Check the export and settings folder."));
+                } else {
+                    juce::AlertWindow::showAsync(juce::MessageBoxOptions()
+                        .withIconType(juce::MessageBoxIconType::WarningIcon)
+                        .withTitle(TR_ID("stage-transfer:restore-all-title", "Restore All Stage Setups"))
+                        .withMessage(TR_ID("stage-transfer:restore-confirm",
+                            "Restoring this backup replaces every Stage Setup on this computer."))
+                        .withButton(TR_ID("stage-transfer:replace-setups", "Replace setups"))
+                        .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+                        .withAssociatedComponent(safe.getComponent()),
+                        [safe, file](int result) {
+                            if (safe == nullptr || result != 1)
+                                return;
+                            auto& manager = StageSetupManager::getInstance();
+                            if (manager.importFromFile(file))
+                                safe->selectSetupById(manager.getActiveSetupId());
+                            else
+                                safe->showTransferError(TR_ID("stage-transfer:restore-error",
+                                    "Fanfare could not restore this backup. Choose a full Stage Setups export."));
+                        });
+                }
+            });
+    }
+
+    void showTransferError(const juce::String& message) {
+        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
+            TR_ID("stage-transfer:title", "Stage Setup Transfer"), message,
+            TR_ID("stage-transfer:ok", "OK"), this);
+    }
+
     void changeListenerCallback(juce::ChangeBroadcaster*) override {
-        // Refresh if Click-to-Learn completed on MIDI thread
-        for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
+        auto& mgr = StageSetupManager::getInstance();
+        // Refresh if Click-to-Learn completed on MIDI thread, preserving only
+        // aliases manually modified in this editor session.
+        for (const auto& s : mgr.getAllSetups()) {
             if (s.id == editingSetup.id) {
-                editingSetup.bindings = s.bindings;
+                for (const auto& incoming : s.bindings) {
+                    if (locallyEditedAliases.contains(incoming.aliasName, true))
+                        continue;
+                    auto it = std::find_if(editingSetup.bindings.begin(), editingSetup.bindings.end(),
+                        [&](const auto& cur) { return cur.aliasName.equalsIgnoreCase(incoming.aliasName); });
+                    if (it != editingSetup.bindings.end())
+                        *it = incoming;
+                    else
+                        editingSetup.bindings.push_back(incoming);
+                }
                 break;
             }
         }
+        if (mgr.didLastSaveFail())
+            showWriteFailedStatus();
+        updateMidiControlsButtonState();
         rebuildAliasRows();
         rebuildSetupList();
+    }
+
+    void showWriteFailedStatus() {
+        monitorLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::danger));
+        monitorLbl.setText(
+            TR_ID("cc-stage:write-failed",
+                  "Could not write Stage Setup file to disk. Check folder permissions."),
+            juce::dontSendNotification);
+        repaint();
     }
 
     void timerCallback() override {
@@ -610,6 +716,7 @@ private:
     }
 
     void selectSetupById(const juce::String& id) {
+        locallyEditedAliases.clear();
         for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
             if (s.id == id) {
                 editingSetup = s;
@@ -621,6 +728,7 @@ private:
     }
 
     void commitEditsToManager(bool alsoActivate) {
+        locallyEditedAliases.clear();
         editingSetup.name = nameEditor.getText().trim().isNotEmpty()
             ? nameEditor.getText().trim() : "Unnamed Stage Setup";
         editingSetup.description = descEditor.getText();
@@ -631,6 +739,8 @@ private:
             if (callbacks.activateSetup)
                 callbacks.activateSetup(editingSetup);
         }
+        if (mgr.didLastSaveFail())
+            showWriteFailedStatus();
     }
 
     void loadEditingSetupIntoUI() {
@@ -644,9 +754,18 @@ private:
         artCombo.setSelectedId(artId, juce::dontSendNotification);
         heroArt = loadStageSetupArtwork(editingSetup.artworkKey);
         includeAudioToggle.setToggleState(editingSetup.audio.includeAudio, juce::dontSendNotification);
+        updateMidiControlsButtonState();
         updateAudioSummary();
         rebuildAliasRows();
         repaint();
+    }
+
+    void updateMidiControlsButtonState() {
+        const bool isActive = editingSetup.id == StageSetupManager::getInstance().getActiveSetupId();
+        midiControlsBtn.setEnabled(isActive);
+        midiControlsBtn.setTooltip(isActive
+            ? TR_ID("stage-midi:open-active-tip", "Review and learn shared MIDI controls for this active Stage Setup.")
+            : TR_ID("stage-midi:activate-first-tip", "Activate this Stage Setup first to edit its MIDI Mappings."));
     }
 
     void updateAudioSummary() {
@@ -777,7 +896,12 @@ private:
             auto* row = new AliasRowComp();
 
             const bool isAssigned = b.physicalDeviceName.isNotEmpty();
-            const bool isConnected = isAssigned && availNames.contains(b.physicalDeviceName);
+            const int matchCount = isAssigned
+                ? static_cast<int>(std::count_if(availNames.begin(), availNames.end(),
+                      [&](const juce::String& nm) { return nm.equalsIgnoreCase(b.physicalDeviceName); }))
+                : 0;
+            const bool isConnected = matchCount == 1;
+            const bool isAmbiguous = matchCount > 1;
 
             row->statusPill.setJustificationType(juce::Justification::centred);
             row->statusPill.setFont(juce::FontOptions(10.0f, juce::Font::bold));
@@ -785,6 +909,10 @@ private:
                 row->statusPill.setText(TR_ID("label:7dd59ac7", "CONNECTED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::foh).withAlpha(0.22f));
                 row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+            } else if (isAmbiguous) {
+                row->statusPill.setText(TR_ID("stage-midi:status-ambiguous", "AMBIGUOUS"), juce::dontSendNotification);
+                row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::warn).withAlpha(0.22f));
+                row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
             } else if (isAssigned) {
                 row->statusPill.setText(TR_ID("label:67f6536d", "UNPLUGGED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
@@ -822,6 +950,7 @@ private:
                 } else if (id - 2 < availNames.size()) {
                     editingSetup.bindings[i].physicalDeviceName = availNames[id - 2];
                 }
+                locallyEditedAliases.addIfNotAlreadyThere(editingSetup.bindings[i].aliasName);
                 scheduleRebuildAliasRows();
             };
             row->addAndMakeVisible(row->deviceCombo);
@@ -954,6 +1083,7 @@ private:
 
     Callbacks callbacks;
     StageSetupProfile editingSetup;
+    juce::StringArray locallyEditedAliases;
     juce::Image heroArt;
     juce::Rectangle<int> heroRect;
     juce::Rectangle<int> audioCardRect;
@@ -982,7 +1112,7 @@ private:
     juce::ToggleButton includeAudioToggle;
     juce::TextButton captureAudioBtn;
 
-    juce::TextButton helpGuideBtn, saveBtn, activateBtn;
+    juce::TextButton helpGuideBtn, saveBtn, activateBtn, midiControlsBtn;
     std::unique_ptr<juce::FileChooser> fileChooser;
     std::map<juce::String, bool> audioAvailCache;
 };

@@ -1,3 +1,4 @@
+#include "StageMidiControlsEditor.h"
 // MainComponent_Menus.cpp - part of MainComponent (mechanical split, see
 // nov8mistral.md) Windows MMCSS for real-time audio thread priority
 #ifdef _WIN32
@@ -482,15 +483,10 @@ void MainComponent::showMissingPluginsWarning(
       int slotIdx = fe.key.fromFirstOccurrenceOf("S:", false, false)
                         .upToFirstOccurrenceOf(":", false, false)
                         .getIntValue();
-      juce::String slotName;
-      if (slotIdx >= 0 && slotIdx < (int)engine.getSlots().size()) {
-        if (auto *s = engine.getSlot(slotIdx))
-          slotName = s->getName();
-      }
-      if (slotName.isNotEmpty() && !slotName.startsWithIgnoreCase("Slot "))
-        info.location = slotName + " (Strip " + juce::String(slotIdx + 1) + ")";
-      else
-        info.location = "Strip " + juce::String(slotIdx + 1);
+      const auto* slot = slotIdx >= 0 && slotIdx < engine.getNumSlots()
+          ? engine.getSlot(slotIdx) : nullptr;
+      info.location = slot == nullptr ? Fanfare::mixerStripPositionLabel(slotIdx)
+          : Fanfare::mixerStripTargetLabel(slotIdx, slot->getName(), slot->isNameAuto());
     } else if (fe.key.startsWith("A:")) {
       int auxIdx = fe.key.fromFirstOccurrenceOf("A:", false, false)
                        .upToFirstOccurrenceOf(":", false, false)
@@ -672,22 +668,17 @@ bool MainComponent::keyPressed(const juce::KeyPress &key,
     if (ThemeManager::isStudio() && rackSlotComponents.size() > 0) {
       if (key == juce::KeyPress::leftKey || key == juce::KeyPress::rightKey) {
         const int dir = (key == juce::KeyPress::rightKey) ? 1 : -1;
-        int cur = focusedStripIndex;
-        if (cur < 0)
-          cur = (dir > 0) ? 1 : 0;
-        else {
-          // Display order: 1..N-1, then 0
-          juce::Array<int> order;
-          for (int i = 1; i < rackSlotComponents.size(); ++i)
-            if (rackSlotComponents[i]->isVisible() &&
-                !rackSlotComponents[i]->isUnusedEmptyStrip())
-              order.add(i);
-          order.add(0);
-          int pos = order.indexOf(cur);
-          if (pos >= 0 && order.size() > 0)
-            cur = order[(pos + dir + order.size()) % order.size()];
-        }
-        setFocusedStrip(cur);
+        // Display order: 1..N-1, then 0
+        juce::Array<int> order;
+        for (int i = 1; i < rackSlotComponents.size(); ++i)
+          if (rackSlotComponents[i]->isVisible() &&
+              !rackSlotComponents[i]->isUnusedEmptyStrip())
+            order.add(i);
+        order.add(0);
+        const int pos = order.indexOf(focusedStripIndex);
+        const int next = pos < 0 ? (dir > 0 ? 0 : order.size() - 1)
+                                 : (pos + dir + order.size()) % order.size();
+        setFocusedStrip(order[next]);
         return true;
       }
       if (focusedStripIndex >= 0 &&
@@ -1658,8 +1649,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
       strip.reverbEnabled.store(false, std::memory_order_relaxed);
       strip.chorusEnabled.store(false, std::memory_order_relaxed);
       slot->refreshAutoNameIfSoleInstrument();
-      return "Loaded " + patch.displayName + " into Slot " +
-             juce::String(targetSlot + 1) + " / CHAIN " +
+      return "Loaded " + patch.displayName + " into " +
+             Fanfare::mixerStripPositionLabel(targetSlot) + " / CHAIN " +
              juce::String(targetChain + 1);
     }
 
@@ -1700,8 +1691,8 @@ MainComponent::makeSoundLibraryLoadHandler() {
     slot->getSampler().enabled.store(true);
     Fanfare::applyCategoryFxRecipe(*slot, inst.category);
 
-    return "Loaded " + patch.displayName + " into Slot " +
-           juce::String(targetSlot + 1) + " / Pad " +
+    return "Loaded " + patch.displayName + " into " +
+           Fanfare::mixerStripPositionLabel(targetSlot) + " / Pad " +
            juce::String(targetPad + 1);
   };
 }
@@ -1846,8 +1837,8 @@ void MainComponent::showSoundLibraryOverlay() {
       strip.reverbEnabled.store(false, std::memory_order_relaxed);
       strip.chorusEnabled.store(false, std::memory_order_relaxed);
       slot->refreshAutoNameIfSoleInstrument();
-      return "Loaded " + up.name + " into Slot " +
-             juce::String(targetSlot + 1) + " / CHAIN " +
+      return "Loaded " + up.name + " into " +
+             Fanfare::mixerStripPositionLabel(targetSlot) + " / CHAIN " +
              juce::String(targetChain + 1);
     };
 
@@ -3052,5 +3043,155 @@ void MainComponent::showStageSetupsDialog() {
     applyStageSetup(setup);
   };
 
+  cbs.showMidiControls = [this](juce::Component& anchor) {
+    showStageMidiControlsDialog(&anchor);
+  };
+
   Fanfare::showStageSetupsWindow(std::move(cbs));
+}
+
+void MainComponent::showStageMidiControlsDialog(juce::Component *anchor) {
+  juce::Component::SafePointer<MainComponent> safe(this);
+  using Fanfare::StageControl;
+  Fanfare::StageMidiControlsEditor::Callbacks editor;
+  editor.stripLimit = [safe] { return safe == nullptr ? 1 : safe->engine.getActiveSlotLimit(); };
+  editor.stripLabel = [safe](int strip) {
+    if (safe == nullptr || strip < 0 || strip >= safe->engine.getNumSlots())
+      return Fanfare::mixerStripPositionLabel(strip);
+    const auto& slot = *safe->engine.getSlot(strip);
+    return Fanfare::mixerStripTargetLabel(strip, slot.getName(), slot.isNameAuto());
+  };
+  editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
+  editor.songSessionGen = [safe]() -> std::uint64_t {
+    return safe == nullptr ? 0 : safe->songSessionGeneration;
+  };
+  editor.legacy = [safe](StageControl action, int strip) {
+    if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+      return -1;
+    const auto& slot = *safe->engine.getSlot(strip);
+    if (action == StageControl::foh) return slot.getFohCC();
+    if (action == StageControl::iem) return slot.getIemCC();
+    if (action == StageControl::mute) return slot.getMuteCC();
+    return -1;
+  };
+  editor.clearLegacy = [safe](StageControl action, int strip, int expectedCC) {
+    if (safe == nullptr || expectedCC < 0 || strip < 0 || strip >= safe->engine.getNumSlots())
+      return;
+    if (action == StageControl::foh)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 0, expectedCC);
+    else if (action == StageControl::iem)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 1, expectedCC);
+    else if (action == StageControl::mute)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 2, expectedCC);
+  };
+  editor.onSaveSong = [safe](std::function<void(bool)> done) {
+    if (safe == nullptr) {
+      if (done) done(false);
+      return;
+    }
+    safe->saveCurrentSong(std::move(done));
+  };
+  editor.showMonitor = [safe] {
+    if (safe != nullptr)
+      safe->setSidebarContext(Fanfare::ToolRail::Midi);
+  };
+
+  auto *editorComp = new Fanfare::StageMidiControlsEditor(std::move(editor));
+  auto *dlg = new Fanfare::StageMidiControlsDialogWindow(
+      editorComp, TR_ID("stage-midi:dialog-title", "Stage Setup MIDI Mappings"));
+  dlg->setCentrePosition(
+      (anchor != nullptr ? anchor : static_cast<juce::Component *>(this))
+          ->getScreenBounds().getCentre());
+  dlg->setVisible(true);
+  dlg->toFront(true);
+  openCCMappingWindows.emplace_back(dlg);
+}
+
+CCMappingContext MainComponent::buildCCMappingContext(int stripIndex) {
+  juce::Component::SafePointer<MainComponent> safe(this);
+  CCMappingContext ctx;
+  ctx.stripIndex = stripIndex;
+  ctx.songName = currentRigFile.getFileNameWithoutExtension();
+  ctx.songGeneration = songSessionGeneration;
+  ctx.onSaveSong = [safe](std::function<void(bool)> done) {
+    if (safe == nullptr) {
+      if (done) done(false);
+      return;
+    }
+    safe->saveCurrentSong(std::move(done));
+  };
+  ctx.onOpenStageOverview = [safe] {
+    if (safe != nullptr)
+      safe->showStageMidiControlsDialog(safe);
+  };
+  ctx.onOpenStageSetups = [safe] {
+    if (safe != nullptr)
+      safe->showStageSetupsDialog();
+  };
+  ctx.onClearLegacyControl = [safe, stripIndex](Fanfare::StageControl ctrl, int legacyCC) {
+    if (safe == nullptr || stripIndex < 0 || legacyCC < 0)
+      return;
+    const int kind = (ctrl == Fanfare::StageControl::foh) ? 0
+                   : (ctrl == Fanfare::StageControl::iem ? 1 : 2);
+    safe->engine.clearLegacyMixerCCAcrossSnapshots(stripIndex, kind, legacyCC);
+  };
+  return ctx;
+}
+
+void MainComponent::openCCMappingDialog(int stripIndex, int autoArmLearn) {
+  if (stripIndex < 0 || stripIndex >= engine.getNumSlots())
+    return;
+  openCCMappingDialogForSlot(engine.getSlot(stripIndex), autoArmLearn);
+}
+
+void MainComponent::openCCMappingDialogForSlot(RackSlot *slot, int autoArmLearn) {
+  if (slot == nullptr)
+    return;
+  int stripIndex = -1;
+  for (int i = 0; i < engine.getNumSlots(); ++i) {
+    if (engine.getSlot(i) == slot) {
+      stripIndex = i;
+      break;
+    }
+  }
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  // Aux-return slots are not numbered mixer strips; keep Plugin CC editing working
+  // without wiring strip-position Stage Setup controls to stripIndex == -1.
+  CCMappingContext ctx = (stripIndex >= 0) ? buildCCMappingContext(stripIndex)
+                                           : CCMappingContext{};
+  if (auto *win = showCCMappingWindow(this, *slot, autoArmLearn, slot->getName(),
+                                      std::move(ctx))) {
+    openCCMappingWindows.emplace_back(win);
+  }
+}
+
+void MainComponent::notifyCCMappingWindowsSongChanged() {
+  const juce::String newSong = currentRigFile.getFileNameWithoutExtension();
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  for (auto &w : openCCMappingWindows) {
+    if (auto *ccWin = dynamic_cast<CCMappingDialogWindow *>(w.getComponent()))
+      ccWin->syncToSongChange(newSong, songSessionGeneration);
+    else if (auto *stageWin = dynamic_cast<Fanfare::StageMidiControlsDialogWindow *>(w.getComponent()))
+      stageWin->syncToSongChange(newSong, songSessionGeneration);
+  }
+}
+
+void MainComponent::updateCCMappingWindowsSongName() {
+  const juce::String newSong = currentRigFile.getFileNameWithoutExtension();
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  for (auto &w : openCCMappingWindows) {
+    if (auto *ccWin = dynamic_cast<CCMappingDialogWindow *>(w.getComponent()))
+      ccWin->updateSongName(newSong);
+    else if (auto *stageWin = dynamic_cast<Fanfare::StageMidiControlsDialogWindow *>(w.getComponent()))
+      stageWin->updateSongName();
+  }
 }

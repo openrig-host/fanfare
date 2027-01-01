@@ -1,3 +1,4 @@
+#include "StageSetupManager.h"
 // FanfareEngine.cpp - cold member-function definitions moved out of
 // FanfareEngine.h mechanically (see nov8mistral.md). Hot path (processAudio)
 // and small inline getters remain in the header.
@@ -243,6 +244,31 @@ void FanfareEngine::applyBackgroundThreadTuning() const noexcept
   }
 
   
+
+void FanfareEngine::clearLegacyMixerCCAcrossSnapshots(int slotIdx, int controlKind, int onlyIfMatchesCC) {
+    if (slotIdx < 0 || slotIdx >= (int)slots.size())
+      return;
+    if (auto *slot = slots[(size_t)slotIdx].get()) {
+      if (controlKind == 0 && (onlyIfMatchesCC < 0 || slot->getFohCC() == onlyIfMatchesCC))
+        slot->setFohCC(-1);
+      else if (controlKind == 1 && (onlyIfMatchesCC < 0 || slot->getIemCC() == onlyIfMatchesCC))
+        slot->setIemCC(-1);
+      else if (controlKind == 2 && (onlyIfMatchesCC < 0 || slot->getMuteCC() == onlyIfMatchesCC))
+        slot->setMuteCC(-1);
+    }
+    juce::ScopedLock sl(scenesLock);
+    for (auto &sc : scenes) {
+      if (slotIdx < (int)sc.slotStates.size()) {
+        auto &st = sc.slotStates[(size_t)slotIdx];
+        if (controlKind == 0 && (onlyIfMatchesCC < 0 || st.fohCC == onlyIfMatchesCC))
+          st.fohCC = -1;
+        else if (controlKind == 1 && (onlyIfMatchesCC < 0 || st.iemCC == onlyIfMatchesCC))
+          st.iemCC = -1;
+        else if (controlKind == 2 && (onlyIfMatchesCC < 0 || st.muteCC == onlyIfMatchesCC))
+          st.muteCC = -1;
+      }
+    }
+}
 
 void FanfareEngine::loadScene(int index) 
 {
@@ -1834,6 +1860,9 @@ void FanfareEngine::loadPluginList()
     rig->setProperty("fohOutputOffset", (int)fohOutputOffset);
     rig->setProperty("iemOutputOffset", (int)iemOutputOffset);
     rig->setProperty("defaultMidiChannel", defaultMidiChannel.load());
+    const auto stageControls = Fanfare::StageSetupManager::getInstance().exportSongControls();
+    if (stageControls.size() > 0)
+        rig->setProperty("stageControlOverrides", stageControls);
     Fanfare::RigSerializer::writeSongClickSettings(
         *rig, {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()});
     rig->setProperty("freshBuild", currentRigFreshBuild.load());
@@ -2210,6 +2239,74 @@ void FanfareEngine::loadPluginList()
 
   
 
+namespace {
+void resetSongStrip(RackSlot& slot, int index) {
+    slot.clearAllCCMappings();
+    slot.clearAllCCPassthroughs();
+    for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
+        auto& layer = slot.getChainSlotSettings(i);
+        layer.lowNote.store(0);
+        layer.highNote.store(127);
+        layer.level.store(1.0f);
+        layer.enabled.store(true);
+        layer.fromSounds.store(false);
+    }
+    slot.setFohCC(-1);
+    slot.setIemCC(-1);
+    slot.setMuteCC(-1);
+    slot.unmapLevelCC();
+    slot.setSwapPair(-1, -1, -1);
+    slot.setPassAllCCsDirect(false);
+    slot.setDefaultCCs();
+    slot.setMidiInputDevices({});
+    slot.setMidiChannelOverride(-1);
+    slot.setSharedSustain(false);
+    slot.setInputChannelIndex(index == 0 ? 0 : -1);
+    slot.setInputStereo(false);
+    slot.setOutputTarget(-1);
+    slot.setName(index == 0 ? "Monitor In" : "Slot " + juce::String(index + 1));
+    slot.setNameAuto(true);
+    slot.setIconIndex(0);
+    slot.setChannelColor(juce::Colour(0xff2a2a2a));
+    slot.setPersistent(false);
+    slot.setChannelLevel(0.8f);
+    slot.setFohEnabled(index != 0);
+    slot.setIemEnabled(true);
+    slot.setFadersLinked(true);
+    slot.setBypass(false);
+    slot.setSoloed(false);
+    slot.setAux1Send(0.0f);
+    slot.setAux2Send(0.0f);
+    slot.setAux3Send(0.0f);
+    slot.setAux4Send(0.0f);
+    slot.setIemOffset(1.0f);
+
+    slot.setNoteRange(0, 127);
+    slot.setTransposeSemitones(0);
+    slot.setTransposeOctaves(0);
+    slot.setVelocityCurve(0.0f);
+    slot.setVelocityCurveMidX(0.5f);
+    slot.setVelocityMin(1);
+    slot.setVelocityMax(127);
+    slot.setAllowSustain(true);
+    slot.setAllowModWheel(true);
+    slot.setAllowPitchBend(true);
+    slot.setAllowAftertouch(true);
+    slot.setAllowProgramChange(true);
+    Fanfare::applyArp(slot.getArpeggiator(), {});
+    Fanfare::applyHarm(slot.getHarmonizer(), {});
+    slot.getArpeggiator().reset();
+    slot.getHarmonizer().reset();
+    auto& sampler = slot.getSampler();
+    sampler.enabled.store(false);
+    sampler.reset();
+    for (int pad = 0; pad < 8; ++pad)
+        sampler.setSlotConfig(pad, {});
+    slot.getMp3Player().clearPlaylist();
+    Fanfare::applyStrip(slot.getStrip(), {}, true, true, true);
+}
+}
+
 void FanfareEngine::applyRig(const juce::var &rig) 
 {
     if (!rig.isObject())
@@ -2273,6 +2370,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
     iemOutputOffset = rig.getProperty("iemOutputOffset", 2);
     defaultMidiChannel.store(
         (int)rig.getProperty("defaultMidiChannel", FanfareConstants::kDefaultMidiChannel));
+    Fanfare::StageSetupManager::getInstance().loadSongControls(rig.getProperty("stageControlOverrides", {}));
     const auto click = Fanfare::RigSerializer::readSongClickSettings(rig);
     // Arm the new song's click without carrying playback across the switch.
     // External MIDI clock remains the live clock source when it is selected.
@@ -2684,40 +2782,24 @@ void FanfareEngine::applyRig(const juce::var &rig)
         auto s = slots[i].get();
         if (s->isPersistent())
           continue;
-        s->setName("Slot " + juce::String(i + 1));
-        s->setNameAuto(true);
-        s->setIconIndex(0);
-        s->setChannelColor(juce::Colour::fromString("#2a2a2a"));
+        s->clearChain(&pendingReapPlugins);
+        resetSongStrip(*s, i);
         s->setChannelLevel(0.0f);
         s->setFohEnabled(false);
         s->setIemEnabled(false);
-        s->setFadersLinked(true);
         s->setBypass(true);
-        s->setSoloed(false);
-        s->clearChain(&pendingReapPlugins);
-        s->clearAllCCMappings();
-        s->clearAllCCPassthroughs();
-        s->getMp3Player().clearPlaylist();
       }
     } else {
       for (int i = 0; i < (int)slots.size(); ++i) {
         auto s = slots[i].get();
         if (s->isPersistent())
           continue;
-        s->setName("Slot " + juce::String(i + 1));
-        s->setNameAuto(true);
-        s->setIconIndex(0);
-        s->setChannelColor(juce::Colour::fromString("#2a2a2a"));
+        s->clearChain(&pendingReapPlugins);
+        resetSongStrip(*s, i);
         s->setChannelLevel(0.0f);
         s->setFohEnabled(false);
         s->setIemEnabled(false);
-        s->setFadersLinked(true);
         s->setBypass(true);
-        s->setSoloed(false);
-        s->clearChain(&pendingReapPlugins);
-        s->clearAllCCMappings();
-        s->clearAllCCPassthroughs();
-        s->getMp3Player().clearPlaylist();
       }
     }
 
@@ -2939,6 +3021,7 @@ Fanfare::Song FanfareEngine::getSongRepresentation(const juce::String& songName 
     song.fohOutputOffset = fohOutputOffset;
     song.iemOutputOffset = iemOutputOffset;
     song.defaultMidiChannel = defaultMidiChannel.load();
+    song.stageControlOverrides = Fanfare::StageSetupManager::getInstance().exportSongControls();
     song.click = {getSongClickBpm(), iemClick.getBeatsPerBar(), iemClick.getMode()};
     song.freshBuild = currentRigFreshBuild.load();
 
@@ -4251,8 +4334,15 @@ void FanfareEngine::clearMasterChains()
 
   
 
-void FanfareEngine::clearAllRacks(bool includePersistent) 
-{
+void FanfareEngine::clearAllRacks(bool includePersistent) {
+    clearRack(includePersistent, false);
+}
+
+bool FanfareEngine::resetSongRack() {
+    return clearRack(false, true);
+}
+
+bool FanfareEngine::clearRack(bool includePersistent, bool resetSongStrips) {
     struct ReapFlushOnExit {
       FanfareEngine &eng;
       bool prevDefer = false;
@@ -4270,12 +4360,18 @@ void FanfareEngine::clearAllRacks(bool includePersistent)
 
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
-      return;
+      return false;
 
     juce::ScopedLock sl(lock);
-    for (auto &slot : slots) {
-      if (slot && (includePersistent || !slot->isPersistent()))
+    if (resetSongStrips)
+      requestExternalAllNotesOff();
+    for (int i = 0; i < (int)slots.size(); ++i) {
+      if (auto *slot = slots[(size_t)i].get();
+          slot && (includePersistent || !slot->isPersistent())) {
         slot->clearChain(&pendingReapPlugins);
+        if (resetSongStrips)
+          resetSongStrip(*slot, i);
+      }
     }
     for (auto &slot : auxReturns) {
       if (slot)
@@ -4287,11 +4383,15 @@ void FanfareEngine::clearAllRacks(bool includePersistent)
       lastAppliedPluginStates.clear();
     }
     logToFile("TRACE: clearAllRacks() completed - all slot and master plugins unloaded.");
+    return true;
   }
 
-void FanfareEngine::clearSlotChain(int slotIdx) {
-    if (slotIdx < 0 || slotIdx >= (int)slots.size())
-      return;
+bool FanfareEngine::clearStrip(int slotIdx, StripClear clear) {
+    if (slotIdx < 0 || slotIdx >= getNumSlots())
+      return false;
+    auto *slot = getSlot(slotIdx);
+    if (slot == nullptr)
+      return false;
 
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -4310,13 +4410,23 @@ void FanfareEngine::clearSlotChain(int slotIdx) {
 
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
-      return;
+      return false;
 
     juce::ScopedLock sl(lock);
-    if (auto *s = slots[(size_t)slotIdx].get())
-      s->clearChain(&pendingReapPlugins);
-
-    logToFile("TRACE: clearSlotChain(" + juce::String(slotIdx) + ") completed.");
+    if (clear == StripClear::wholeStrip && slotIdx != 0) {
+      for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
+        if (slot->isChainSlotMidiOut(i)) {
+          requestExternalAllNotesOff();
+          break;
+        }
+      }
+      slot->clearChain(&pendingReapPlugins);
+      resetSongStrip(*slot, slotIdx);
+    } else {
+      slot->clearChain(&pendingReapPlugins, /*preserveMidiOut=*/true);
+      slot->clearAllCCMappings();
+    }
+    return true;
   }
 
   

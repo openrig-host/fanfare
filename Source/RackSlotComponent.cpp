@@ -1,5 +1,6 @@
 #include "RackSlotComponent.h"
 #include "I18n.h"
+#include "MixerStripLabels.h"
 #include "StageSetupManager.h"
 #include "ButtonRoles.h"
 #include "ThemeManager.h"
@@ -1079,26 +1080,48 @@ void RackSlotComponent::lookAndFeelChanged() {
   repaint();
 }
 
-bool RackSlotComponent::isUnusedEmptyStrip() const {
-  if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100)
-    return false;
-  if (slot.isPersistent())
-    return false;
+bool RackSlotComponent::hasConfiguredSourceOrLayer() const {
   if (slot.getInputChannelIndex() >= 0)
-    return false;
+    return true;
   if (kMp3DecksEnabled && slot.getMp3Player().hasAnyTracks())
-    return false;
+    return true;
   for (int i = 0; i < RackSlot::kMaxChainSlots; ++i) {
     if (slot.getPluginInstance(i) != nullptr || slot.isChainSlotMidiOut(i) ||
         slot.isChainSlotSynth(i) || slot.isChainSlotFm(i) || slot.isChainSlotB3(i) ||
         slot.isChainSlotEp(i) || slot.isChainSlotSoundFont(i) ||
         slot.isChainSlotGrand73(i))
-      return false;
+      return true;
   }
+  return false;
+}
+
+bool RackSlotComponent::isUnusedEmptyStrip() const {
+  if (!canHideEmptyStrip())
+    return false;
   const auto n = slot.getName().trim();
   if (n.isNotEmpty() && !n.startsWithIgnoreCase("Slot "))
     return false;
   return true;
+}
+
+bool RackSlotComponent::hasMidiTransform() const {
+  return slot.getArpeggiator().enabled.load() || slot.getHarmonizer().enabled.load() ||
+         slot.getTransposeSemis() != 0 || std::abs(slot.getVelocityCurve()) >= 0.001f ||
+         std::abs(slot.getVelocityCurveMidX() - 0.5f) >= 0.001f ||
+         slot.getVelocityMin() != 1 || slot.getVelocityMax() != 127 ||
+         !slot.getAllowSustain() || !slot.getAllowModWheel() || !slot.getAllowPitchBend() ||
+         !slot.getAllowAftertouch() || !slot.getAllowProgramChange();
+}
+
+bool RackSlotComponent::canHideEmptyStrip() const {
+  if (isMonitorIn || isReturn || slotIndex == 0 || slotIndex >= 100 ||
+      slot.isPersistent() || hasConfiguredSourceOrLayer() ||
+      slot.hasActivePlugins() || hasMidiTransform())
+    return false;
+  for (int i = 0; i < RackSlot::kMaxChainSlots; ++i)
+    if (slot.isChainSlotPedalboard(i))
+      return false;
+  return !slot.getSampler().hasConfiguredPads();
 }
 
 void RackSlotComponent::Mp3BadgeButton::paintButton(juce::Graphics &g,
@@ -1364,7 +1387,19 @@ void RackSlotComponent::timerCallback() {
   }
 
   bool unusedNow = isUnusedEmptyStrip();
-  if (unusedNow != prevUnusedEmpty) {
+  const bool midiTransform = hasMidiTransform();
+  if (midiTransform != prevMidiTransform) {
+    prevMidiTransform = midiTransform;
+    Fanfare::setButtonRole(arpButton, midiTransform ? Fanfare::ButtonRole::Primary
+                                                  : Fanfare::ButtonRole::Standard);
+    arpButton.setToggleState(midiTransform, juce::dontSendNotification);
+  }
+  const bool shouldReveal = vacant && !canHideEmptyStrip();
+  if (unusedNow != prevUnusedEmpty || shouldReveal) {
+    if (shouldReveal) {
+      vacant = false;
+      isCollapsed = false;
+    }
     prevUnusedEmpty = unusedNow;
     resized();
     stateChanged = true;
@@ -1458,6 +1493,12 @@ void RackSlotComponent::setCollapsed(bool shouldCollapse) {
 }
 
 void RackSlotComponent::paint(juce::Graphics &g) {
+  const auto rawName = slot.getName().trim();
+  const bool usesDefaultName = !isReturn && slot.isNameAuto()
+      && Fanfare::isDefaultMixerStripName(slotIndex, rawName);
+  const auto displayName = isReturn ? TR(rawName)
+      : Fanfare::mixerStripDisplayName(slotIndex, rawName, slot.isNameAuto());
+  const bool showTrackTitle = kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty();
   const auto &t = ThemeManager::getInstance().active();
   const juce::Colour categoryCol =
       resolveStripCategoryColor(slot, slotIndex, isMonitorIn, isAccordion, isReturn);
@@ -1486,7 +1527,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       g.setFont(t.isStudio() ? BoutiqueLookAndFeel::monoFont(10.5f, false)
                              : BoutiqueLookAndFeel::condensedFont(10.5f, 0.04f));
       g.setColour(hovered ? t.text : t.textDim);
-      g.drawText(juce::String(slotIndex + 1),
+      g.drawText(juce::String(slotIndex),
                  juce::Rectangle<float>(bounds.getX(), bounds.getY() + 4.0f, bounds.getWidth(), 14.0f),
                  juce::Justification::centred, false);
 
@@ -1541,16 +1582,8 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       float cy = textArea.getCentreY();
       g.addTransform(juce::AffineTransform::rotation(juce::MathConstants<float>::halfPi, cx, cy));
 
-      juce::String nameText = TR(slot.getName().trim());
-      const bool nameIsDefault = nameText.isEmpty() ||
-          nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
-          nameText.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
-          nameText.equalsIgnoreCase("Channel " + juce::String(slotIndex));
-      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && nameIsDefault)
-        nameText = prevMp3Title;
-      else if (nameText.isEmpty())
-        nameText = "Slot " + juce::String(slotIndex + 1);
-      juce::String label = (isReturn || isMonitorIn)
+      const auto nameText = showTrackTitle && usesDefaultName ? prevMp3Title : displayName;
+      juce::String label = (isReturn || isMonitorIn || (usesDefaultName && !showTrackTitle))
                                ? nameText
                                : (juce::String(slotIndex) + ". " + nameText);
       if (slot.isPersistent()) label += " [PIN]";
@@ -1723,15 +1756,7 @@ void RackSlotComponent::paint(juce::Graphics &g) {
       }
 
       // Strip title
-      juce::String title = TR(slot.getName().trim());
-      const bool titleIsDefault = title.isEmpty() ||
-          title.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
-          title.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
-          title.equalsIgnoreCase("Channel " + juce::String(slotIndex));
-      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && titleIsDefault)
-        title = prevMp3Title;
-      else if (title.isEmpty())
-        title = "Slot " + juce::String(slotIndex + 1);
+      const auto title = showTrackTitle && usesDefaultName ? prevMp3Title : displayName;
       int titleLeft = studioStripNumBounds.isEmpty() ? (int)plateF.getX() + 5 : studioStripNumBounds.getRight() + 3;
       int titleRight = studioSetupBtnBounds.isEmpty() ? (int)plateF.getRight() - 4 : studioSetupBtnBounds.getX() - 2;
       g.setColour(slot.isBypassed() ? t.textDim : (slot.isSoloCut() ? t.faderCapFoh : t.text));
@@ -1926,17 +1951,8 @@ void RackSlotComponent::paint(juce::Graphics &g) {
     // 5. Vertical console scribble tape along the left of the fader (sized to fit label)
     if (!studioTapeBounds.isEmpty()) {
       const bool dimmed = slot.isBypassed();
-      juce::String tapeLabel = TR(slot.getName().trim());
-      bool isDefaultName = tapeLabel.isEmpty() ||
-          tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
-          tapeLabel.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
-          tapeLabel.equalsIgnoreCase("Channel " + juce::String(slotIndex));
-      if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty()) {
-        tapeLabel = prevMp3Title;
-        isDefaultName = false;
-      } else if (tapeLabel.isEmpty()) {
-        tapeLabel = "Strip " + juce::String(slotIndex);
-      }
+      const auto tapeLabel = showTrackTitle ? prevMp3Title : displayName;
+      const bool isDefaultName = usesDefaultName && !showTrackTitle;
 
       static const juce::String kTapeFontName = []() -> juce::String {
         auto names = juce::Font::findAllTypefaceNames();
@@ -2004,14 +2020,8 @@ void RackSlotComponent::paint(juce::Graphics &g) {
 
     g.setColour(slot.isBypassed() ? t.textDim : (slot.isSoloCut() ? t.faderCapFoh : t.text));
     g.setFont(BoutiqueLookAndFeel::condensedFont(12.5f, 0.03f));
-    juce::String plateTitle = TR(slot.getName().trim());
-    const bool plateIsDefault = plateTitle.isEmpty() ||
-        plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex)) ||
-        plateTitle.equalsIgnoreCase("Slot " + juce::String(slotIndex + 1)) ||
-        plateTitle.equalsIgnoreCase("Channel " + juce::String(slotIndex));
-    if (kMp3DecksEnabled && prevMp3Loaded && prevMp3Title.isNotEmpty() && plateIsDefault)
-      plateTitle = prevMp3Title;
-    if (!isReturn && !isMonitorIn)
+    juce::String plateTitle = showTrackTitle && usesDefaultName ? prevMp3Title : displayName;
+    if (!isReturn && !isMonitorIn && (!usesDefaultName || showTrackTitle))
       plateTitle = juce::String(slotIndex) + " " + plateTitle;
     g.drawFittedText(plateTitle.toUpperCase(),
                      (int)nameplateRect.getX() + 4, (int)nameplateRect.getY() + 2,
@@ -2105,7 +2115,7 @@ void RackSlotComponent::resized() {
       midiLed.setVisible(false);
       mp3BadgeBtn.setVisible(false);
       cachedMeterArea = {};
-      setTooltip("Empty Strip " + juce::String(slotIndex + 1) +
+      setTooltip(Fanfare::mixerStripPositionLabel(slotIndex) +
                  " - Click to expand next strip (Right-click to choose any empty strip)");
       return;
     }
@@ -2935,9 +2945,8 @@ void RackSlotComponent::showRenameDialog() {
 
 void RackSlotComponent::showStripActionsMenu() {
   juce::PopupMenu menu;
-  const juce::String hdr = slot.getName().isNotEmpty()
-                               ? slot.getName()
-                               : ("Strip " + juce::String(slotIndex + 1));
+  const auto hdr = isReturn ? slot.getName()
+      : Fanfare::mixerStripTargetLabel(slotIndex, slot.getName(), slot.isNameAuto());
   menu.addSectionHeader(hdr);
   // Note range (KEY), DYN and CC now have their own buttons in the strip's
   // control row, so the menu carries the buried tools only, grouped:
@@ -2962,8 +2971,11 @@ void RackSlotComponent::showStripActionsMenu() {
   menu.addItem(10, TR_ID("menu:29ff48a6", "Rename strip..."));
   menu.addItem(11, TR_ID("menu:33a8b852", "Strip colour..."));
   menu.addSeparator();
-  if (onClearStrip)
-    menu.addItem(16, TR_ID("menu:364c65b9", "Clear strip (unload plugins + CCs)..."));
+  if (onClearStrip) {
+    menu.addItem(16, TR_ID("menu:clear_strip_plugins", "Clear Plug-ins") + "...");
+    if (!isMonitorIn)
+      menu.addItem(18, TR_ID("menu:clear_rack_strip", "Clear Strip") + "...");
+  }
 
   juce::Component::SafePointer<RackSlotComponent> safe(this);
   menu.showMenuAsync(
@@ -2984,7 +2996,8 @@ void RackSlotComponent::showStripActionsMenu() {
           case 9: safe->showLoadStripMenu(); break;
           case 10: safe->showRenameDialog(); break;
           case 11: safe->showColorPalette(); break;
-          case 16: if (safe->onClearStrip) safe->onClearStrip(); break;
+          case 16: if (safe->onClearStrip) safe->onClearStrip(false); break;
+          case 18: if (safe->onClearStrip) safe->onClearStrip(true); break;
           case 12: if (safe->onShowFm) safe->onShowFm(); break;
           case 13: if (safe->onShowB3) safe->onShowB3(); break;
           case 14: if (safe->onShowEp) safe->onShowEp(); break;
@@ -3203,6 +3216,12 @@ juce::String RackSlotComponent::getActiveNoteRangeString() const {
   return midiNoteName(activeLow) + " - " + midiNoteName(activeHigh);
 }
 
+void RackSlotComponent::updateInputSelector() {
+  const int input = slot.getInputChannelIndex();
+  const int id = input < 0 ? 1 : input + (slot.isInputStereo() ? 1002 : 2);
+  inputSelector.setSelectedId(id, juce::dontSendNotification);
+}
+
 void RackSlotComponent::updateOutputSelector() {
   outputSelector.clear(juce::dontSendNotification);
   outputSelector.addItem(TR_ID("menu:4c5f6b44", "Main FOH/IEM"), 1);
@@ -3233,13 +3252,9 @@ void RackSlotComponent::updateOutputSelector() {
           rootMenu->addSectionHeader("Subgroup to Strip");
         headerAdded = true;
       }
-      juce::String name = "Strip " + juce::String(i + 1);
-      if (getSlotName) {
-        juce::String customName = getSlotName(i);
-        if (customName.isNotEmpty()) {
-          name += ": " + customName;
-        }
-      }
+      const auto name = getStripTargetLabel
+          ? getStripTargetLabel(i)
+          : Fanfare::mixerStripPositionLabel(i);
       outputSelector.addItem(name, i + 2);
     }
   }

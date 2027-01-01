@@ -9,7 +9,7 @@ namespace {
 bool isKnownSongKey(const juce::Identifier& id) {
     static const juce::Identifier known[] = {
         "version",         "schemaVersion",       "name",
-        "fohMasterLevel",  "iemMasterLevel",      "fohOutputOffset",
+        "stageControlOverrides", "fohMasterLevel",  "iemMasterLevel",      "fohOutputOffset",
         "iemOutputOffset", "defaultMidiChannel",  "fohFx",
         "iemFx",           "channels",            "scenes",
         "currentSceneIndex", "notes",             "activeNoteTabIndex",
@@ -219,6 +219,7 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
     out.defaultMidiChannel = rig.getProperty("defaultMidiChannel",
                                              FanfareConstants::kDefaultMidiChannel);
     out.click = readSongClickSettings(rig);
+    out.stageControlOverrides = rig.getProperty("stageControlOverrides", {});
 
     auto readPluginState = [](const juce::var& v) {
         PluginState ps;
@@ -496,6 +497,8 @@ juce::var RigSerializer::songToVar(const Song& song) {
     rig->setProperty("iemOutputOffset", song.iemOutputOffset);
     rig->setProperty("defaultMidiChannel", song.defaultMidiChannel);
     writeSongClickSettings(*rig, song.click);
+    if (const auto* controls = song.stageControlOverrides.getArray(); controls && !controls->isEmpty())
+        rig->setProperty("stageControlOverrides", song.stageControlOverrides);
 
     auto writePluginState = [](const PluginState& ps) {
         auto* o = new juce::DynamicObject();

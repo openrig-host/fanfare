@@ -2,7 +2,9 @@
 #include "FanfareConstants.h"
 
 #include <algorithm>
+#include <initializer_list>
 #include <mutex>
+#include <string>
 
 namespace Fanfare {
 
@@ -24,7 +26,9 @@ namespace {
 // archive are not curated yet, so they surface as "awaiting mirror" and the
 // loader stays reachable through the browser's "Import disk image..." action,
 // which runs the same 12-bit extractor against a user's own disk dump.
-const char* const kCatalogJson = R"FANFAREJSON(
+// Keep each raw string below MSVC's 16,380-byte literal limit.
+constexpr std::initializer_list<const char*> kCatalogJsonChunks = {
+    R"FANFAREJSON(
 {
   "$schema": "https://fanfare.audio/schemas/catalog.v1.json",
   "version": "1.0.4",
@@ -295,7 +299,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "bytes": 531786,
       "target_tone": { "bank_index": 0, "preset_index": 55 },
       "attribution": {
-        "source": "Florestan-subset bank",
+)FANFAREJSON",
+    R"FANFAREJSON(        "source": "Florestan-subset bank",
         "author": "Nando Florestan",
         "license": "Public Domain",
         "license_terms": "Released to the public domain by the author; free to redistribute and perform.",
@@ -564,7 +569,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "hardware": "GM",
       "format": "sf2",
       "url": "https://raw.githubusercontent.com/schellingb/TinySoundFont/master/examples/florestan-subset.sf2",
-      "sha256": "1d890349a4bf0ae8d932000f0157633c03b81e127e479e069238ff382db44a32",
+)FANFAREJSON",
+    R"FANFAREJSON(      "sha256": "1d890349a4bf0ae8d932000f0157633c03b81e127e479e069238ff382db44a32",
       "bytes": 531786,
       "target_tone": { "bank_index": 0, "preset_index": 116 },
       "attribution": {
@@ -853,7 +859,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
             "preset_index": 0
           },
           "attribution": {
-            "source": "Creative SoundFont CD II",
+)FANFAREJSON",
+    R"FANFAREJSON(            "source": "Creative SoundFont CD II",
             "author": "Creative Technology Ltd",
             "license": "Freely distributable with attribution (community archive copy)",
             "license_terms": "Historic Creative CD-ROM banks, distributed via archive.org. Fanfare links rather than redistributes.",
@@ -1155,7 +1162,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
           "attribution": {
             "source": "Creative SoundFont CD II",
             "author": "Creative Technology Ltd",
-            "license": "Freely distributable with attribution (community archive copy)",
+)FANFAREJSON",
+    R"FANFAREJSON(            "license": "Freely distributable with attribution (community archive copy)",
             "license_terms": "Historic Creative CD-ROM banks, distributed via archive.org. Fanfare links rather than redistributes.",
             "source_url": "https://archive.org/details/sfcd-ii-l-7",
             "media_title": "NYLNGTRL.SF2"
@@ -1456,7 +1464,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
             "source": "Creative SoundFont CD II",
             "author": "Creative Technology Ltd",
             "license": "Freely distributable with attribution (community archive copy)",
-            "license_terms": "Historic Creative CD-ROM banks, distributed via archive.org. Fanfare links rather than redistributes.",
+)FANFAREJSON",
+    R"FANFAREJSON(            "license_terms": "Historic Creative CD-ROM banks, distributed via archive.org. Fanfare links rather than redistributes.",
             "source_url": "https://archive.org/details/sfcd-ii-l-7",
             "media_title": "SYNTH02S.SF2"
           }
@@ -1740,7 +1749,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "target_tone": { "bank_index": 0, "preset_index": 0 },
       "attribution": {
         "source": "SGM v2.01",
-        "author": "SonicLover and contributors",
+)FANFAREJSON",
+    R"FANFAREJSON(        "author": "SonicLover and contributors",
         "license": "Freely distributable community soundfont",
         "license_terms": "Free community GM bank. Fanfare links rather than redistributes; the download is served by archive.org.",
         "source_url": "https://musical-artifacts.com/artifacts/855",
@@ -1956,7 +1966,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
       "name": "Timbres Of Heaven V3.4 (GM/GS/XG/SFX bank)",
       "category": "piano_keys",
       "tags": ["gm", "gs", "xg", "timbres of heaven", "soundfont", "bank"],
-      "artwork": "icon_badge_sf2",
+)FANFAREJSON",
+    R"FANFAREJSON(      "artwork": "icon_badge_sf2",
       "hardware": "General MIDI",
       "format": "sf2",
       "url": "https://archive.org/download/free-soundfonts-sf2-2019-04/Timbres%20Of%20Heaven%20GM_GS_XG_SFX%20V%203.4%20Final.sf2",
@@ -1995,7 +2006,8 @@ const char* const kCatalogJson = R"FANFAREJSON(
     }
   ]
 }
-)FANFAREJSON";
+)FANFAREJSON",
+};
 
 //==============================================================================
 // The S-Group Roland S-50/S-550 user-group index (tools/sgroup/sgroup_disks.json),
@@ -2003,6 +2015,13 @@ const char* const kCatalogJson = R"FANFAREJSON(
 // real mirror URL and pinned SHA-256 (see parseSgroupDiskManifest). Regenerate
 // the .inc with `python tools/generate_soundlibrary_catalog.py` after a re-scrape.
 #include "SoundLibrary/SoundLibraryCatalogSgroup.inc"
+
+std::string joinManifest(std::initializer_list<const char*> chunks) {
+    std::string json;
+    for (const char* chunk : chunks)
+        json += chunk;
+    return json;
+}
 
 juce::String joinTags(const juce::StringArray& tags) { return tags.joinIntoString(" "); }
 
@@ -2198,12 +2217,15 @@ SoundLibraryCatalog& SoundLibraryCatalog::getInstance() {
     return instance;
 }
 
-const char* SoundLibraryCatalog::embeddedManifestJson() { return kCatalogJson; }
+const char* SoundLibraryCatalog::embeddedManifestJson() {
+    static const auto json = joinManifest(kCatalogJsonChunks);
+    return json.c_str();
+}
 
 bool SoundLibraryCatalog::load() {
     items.clear();
     juce::String error;
-    if (!parseManifest(juce::String::fromUTF8(kCatalogJson), items, catalogVersion,
+    if (!parseManifest(juce::String::fromUTF8(embeddedManifestJson()), items, catalogVersion,
                        catalogGeneratedAt, error)) {
         DBG("SoundLibraryCatalog: bundled manifest failed to parse: " << error);
         items.clear();
@@ -2217,7 +2239,8 @@ bool SoundLibraryCatalog::load() {
     {
         juce::String sgroupError;
         std::vector<SoundInstrument> sgroup;
-        if (parseSgroupDiskManifest(kSgroupJson, sgroup, sgroupError)) {
+        static const auto json = juce::String::fromUTF8(joinManifest(kSgroupJsonChunks).c_str());
+        if (parseSgroupDiskManifest(json, sgroup, sgroupError)) {
             appendInstrumentsDedup(items, sgroup);
         } else {
             DBG("SoundLibraryCatalog: embedded sgroup manifest rejected: " << sgroupError);

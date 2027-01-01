@@ -56,7 +56,8 @@ public:
   PluginWindow(const juce::String &name, juce::Component *content,
                juce::AudioPluginInstance *pi, juce::Component *owner = nullptr,
                RackSlot *rackSlot = nullptr, int chainIdx = 0,
-               const juce::String &stripTitle = {})
+               const juce::String &stripTitle = {},
+               std::function<void()> onOpenCCDialog = {})
       : DocumentWindow(name, ThemeManager::get(Theme::Role::panel),
                        DocumentWindow::closeButton |
                            DocumentWindow::minimiseButton),
@@ -72,7 +73,8 @@ public:
     if (rackSlot != nullptr && content != nullptr) {
       ccBarWrapper = new Fanfare::PluginEditorWithCcBar(
           content, pi, rackSlot, chainIdx,
-          stripTitle.isNotEmpty() ? stripTitle : name);
+          stripTitle.isNotEmpty() ? stripTitle : name,
+          std::move(onOpenCCDialog));
       windowContent = ccBarWrapper;
     }
     setContentOwned(windowContent, true);

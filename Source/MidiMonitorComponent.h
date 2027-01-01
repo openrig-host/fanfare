@@ -6,13 +6,15 @@
 #include "ButtonRoles.h"
 #include "ControllerProfile.h"
 #include "MidiLearnBus.h"
+#include "SetupMidiTriggers.h"
 #include "ThemeManager.h"
 #include "FanfareConstants.h"
 
 class MidiMonitorComponent : public juce::Component, public juce::Timer {
 public:
   struct MidiEvent {
-    juce::String text;
+    juce::String text, routing, chartNoteAction;
+    int channel = 0;
     juce::Colour colour;
     juce::int64 timestamp = 0;
     bool isNoteOn = false;
@@ -24,63 +26,59 @@ public:
 
   MidiMonitorComponent() {
     startTimer(30);
-    setInterceptsMouseClicks(false, false);
+    setInterceptsMouseClicks(false, true);
+    addChildComponent(clearChartNote);
+    clearChartNote.onClick = [this] { confirmClearChartNote(); };
   }
 
   ~MidiMonitorComponent() override { stopTimer(); }
 
-  void addMidiMessage(const juce::MidiMessage &msg) {
-    juce::int64 now = juce::Time::getCurrentTime().toMilliseconds();
+  void addMidiMessage(const juce::MidiMessage& msg, const juce::String& source = {},
+                      const juce::String& route = {}, const juce::MidiMessage* raw = nullptr,
+                      const juce::String& chartNoteAction = {}) {
+    const auto describe = [](const juce::MidiMessage& m) -> juce::String {
+      if (m.isNoteOn() || m.isNoteOff())
+        return juce::String(m.isNoteOn() ? "Note On " : "Note Off ")
+            + juce::MidiMessage::getMidiNoteName(m.getNoteNumber(), true, true, 4)
+            + " (" + juce::String(m.getNoteNumber()) + ")"
+            + (m.isNoteOn() ? "  vel " + juce::String(m.getVelocity()) : juce::String{});
+      if (m.isController())
+        return "CC " + juce::String(m.getControllerNumber()) + "  value " + juce::String(m.getControllerValue());
+      if (m.isProgramChange())
+        return "PC " + juce::String(m.getProgramChangeNumber() + 1);
+      if (m.isPitchWheel())
+        return "Pitch bend " + juce::String(m.getPitchWheelValue());
+      if (m.isChannelPressure())
+        return "Channel pressure " + juce::String(m.getChannelPressureValue());
+      if (m.isAftertouch())
+        return "Poly pressure " + juce::String(m.getNoteNumber()) + "  value "
+            + juce::String(m.getAfterTouchValue());
+      if (m.isSysEx()) return "SysEx / " + juce::String(m.getSysExDataSize()) + " bytes";
+      return m.getDescription();
+    };
+    const auto withChannel = [&](const juce::MidiMessage& m) {
+      return describe(m) + (m.getChannel() > 0 ? "  ch " + juce::String(m.getChannel()) : juce::String{});
+    };
+    MidiEvent ev;
+    ev.text = withChannel(msg);
+    if (raw && withChannel(*raw) != ev.text)
+      ev.text = withChannel(*raw) + " -> " + ev.text;
+    ev.chartNoteAction = chartNoteAction;
+    ev.channel = msg.getChannel();
+    ev.routing = source + (source.isNotEmpty() && route.isNotEmpty() ? " / " : "") + route;
+    ev.timestamp = juce::Time::getCurrentTime().toMilliseconds();
+    ev.colour = ThemeManager::get(msg.isNoteOn() ? Theme::Role::midiNote
+        : msg.isController() ? Theme::Role::midiCC : Theme::Role::midiOther);
+    ev.isNoteOn = msg.isNoteOn();
+    ev.noteNumber = msg.isNoteOnOrOff() ? msg.getNoteNumber() : -1;
+    ev.velocity = msg.isNoteOn() ? msg.getVelocity() : 0;
+    ev.ccNumber = msg.isController() ? msg.getControllerNumber() : -1;
+    ev.ccValue = msg.isController() ? msg.getControllerValue() : 0;
+    pushEvent(ev);
+  }
 
-    if (msg.isNoteOn()) {
-      MidiEvent ev;
-      ev.text = "NOTE ON   " +
-                juce::MidiMessage::getMidiNoteName(msg.getNoteNumber(), true, true, 4).paddedRight(' ', 4) +
-                "  VEL " + juce::String(msg.getVelocity()).paddedLeft('0', 3);
-      ev.colour = ThemeManager::get(Theme::Role::midiNote);
-      ev.timestamp = now;
-      ev.isNoteOn = true;
-      ev.noteNumber = msg.getNoteNumber();
-      ev.velocity = msg.getVelocity();
-      pushEvent(ev);
-    } else if (msg.isNoteOff()) {
-      MidiEvent ev;
-      ev.text = "NOTE OFF  " +
-                juce::MidiMessage::getMidiNoteName(msg.getNoteNumber(), true, true, 4);
-      ev.colour = ThemeManager::get(Theme::Role::textDim);
-      ev.timestamp = now;
-      ev.noteNumber = msg.getNoteNumber();
-      pushEvent(ev);
-    } else if (msg.isController()) {
-      MidiEvent ev;
-      bool armed = Fanfare::MidiLearnBus::getInstance().isArmed();
-      const int ccNum = msg.getControllerNumber();
-      const auto desc = Fanfare::ControllerProfile::get().describeCC(ccNum);
-      juce::String text = desc.paddedRight(' ', 16) +
-                          "  VAL " + juce::String(msg.getControllerValue()).paddedLeft('0', 3);
-      if (armed)
-        text += "  [CAPTURED]";
-      ev.text = text;
-      ev.colour = armed ? ThemeManager::get(Theme::Role::foh)
-                        : ThemeManager::get(Theme::Role::midiCC);
-      ev.timestamp = now;
-      ev.ccNumber = msg.getControllerNumber();
-      ev.ccValue = msg.getControllerValue();
-      pushEvent(ev);
-    } else if (msg.isPitchWheel()) {
-      MidiEvent ev;
-      ev.text = "PITCH     " + juce::String(msg.getPitchWheelValue());
-      ev.colour = ThemeManager::get(Theme::Role::midiOther);
-      ev.timestamp = now;
-      pushEvent(ev);
-    } else if (msg.isAftertouch()) {
-      MidiEvent ev;
-      ev.text = "AFTERTCH  CH " + juce::String(msg.getChannel()) +
-                "  VAL " + juce::String(msg.getAfterTouchValue());
-      ev.colour = ThemeManager::get(Theme::Role::midiPC);
-      ev.timestamp = now;
-      pushEvent(ev);
-    }
+  void resized() override {
+    clearChartNote.setBounds(getLocalBounds().reduced(12, 4).removeFromTop(26));
   }
 
   void paint(juce::Graphics &g) override {
@@ -88,7 +86,7 @@ public:
     Fanfare::ModalFrame::paintRecessedWell(g, getLocalBounds().toFloat().reduced(4.0f, 0.0f), 2.5f);
 
     int rowH = 18;
-    int topOffset = 4;
+    int topOffset = clearChartNote.isVisible() ? 34 : 4;
 
     // CC-learn banner (zero emoji)
     if (armedLabelNow.isNotEmpty()) {
@@ -106,9 +104,8 @@ public:
       topOffset += rowH;
     }
 
-    int visibleRows = (getHeight() - topOffset - 4) / rowH;
-    g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
-
+    const int eventHeight = rowH * 2 + 2;
+    const int visibleRows = (getHeight() - topOffset - 4) / eventHeight;
     juce::GenericScopedLock<juce::CriticalSection> sl(lock);
     if (displayEvents.empty() && armedLabelNow.isEmpty()) {
       g.setColour(t.textFaint);
@@ -117,34 +114,15 @@ public:
                  juce::Justification::centred, false);
       return;
     }
-    for (int i = 0; i < visibleRows && i < (int)displayEvents.size(); ++i) {
-      auto &ev = displayEvents[i];
-      float age = (float)(juce::Time::getCurrentTime().toMilliseconds() - ev.timestamp) / 2200.0f;
-      float alpha = juce::jmax(0.32f, 1.0f - age);
-
-      int y = topOffset + i * rowH;
-      juce::Rectangle<int> row(12, y, getWidth() - 24, rowH - 1);
-      bool isCapture = (lastCap.ccNum >= 0 && ev.ccNumber == lastCap.ccNum);
-
-      if (ev.isNoteOn && ev.noteNumber >= 0) {
-        float keyPos = (float)ev.noteNumber / 127.0f * (float)(row.getWidth() - 180);
-        g.setColour(ev.colour.withAlpha(alpha * 0.22f));
-        g.fillRect(row.getX() + 180 + (int)keyPos, row.getY() + 2, 6, row.getHeight() - 4);
-        g.setColour(ev.colour.withAlpha(alpha));
-        g.drawText(ev.text, row, juce::Justification::centredLeft, false);
-      } else if (ev.ccNumber >= 0) {
-        float barWidth = (float)ev.ccValue / 127.0f * (float)(row.getWidth() - 180);
-        juce::Colour barCol = isCapture ? t.foh.withAlpha(0.28f)
-                                        : ev.colour.withAlpha(alpha * 0.18f);
-        g.setColour(barCol);
-        g.fillRect(row.getX() + 180, row.getY() + 2, (int)barWidth, row.getHeight() - 4);
-
-        g.setColour(isCapture ? t.foh : ev.colour.withAlpha(alpha));
-        g.drawText(ev.text, row, juce::Justification::centredLeft, false);
-      } else {
-        g.setColour(ev.colour.withAlpha(alpha));
-        g.drawText(ev.text, row, juce::Justification::centredLeft, false);
-      }
+    for (int i = 0; i < visibleRows && i < static_cast<int>(displayEvents.size()); ++i) {
+      const auto& event = displayEvents[static_cast<size_t>(i)];
+      juce::Rectangle<int> row(12, topOffset + i * eventHeight, getWidth() - 24, eventHeight);
+      g.setColour(event.colour);
+      g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
+      g.drawText(event.text, row.removeFromTop(rowH), juce::Justification::centredLeft, true);
+      g.setColour(t.textDim);
+      g.setFont(BoutiqueLookAndFeel::uiFont(11.0f, false));
+      g.drawText(event.routing, row, juce::Justification::centredLeft, true);
     }
   }
 
@@ -153,6 +131,9 @@ public:
     {
       juce::GenericScopedLock<juce::CriticalSection> sl(lock);
       if (!pendingEvents.empty()) {
+        for (const auto& event : pendingEvents)
+          if (event.chartNoteAction.isNotEmpty())
+            lastChartNote = event;
         displayEvents.insert(displayEvents.begin(), pendingEvents.begin(), pendingEvents.end());
         pendingEvents.clear();
 
@@ -161,11 +142,6 @@ public:
         changed = true;
       }
 
-      juce::int64 now = juce::Time::getCurrentTime().toMilliseconds();
-      while (!displayEvents.empty() && now - displayEvents.back().timestamp > 3000) {
-        displayEvents.pop_back();
-        changed = true;
-      }
     }
 
     {
@@ -187,6 +163,13 @@ public:
       wasBoundBannerVisible = boundBannerVisible;
     }
 
+    const bool canClear = chartNoteStillAssigned(lastChartNote);
+    if (clearChartNote.isVisible() != canClear) {
+      clearChartNote.setVisible(canClear);
+      changed = true;
+    }
+    if (canClear)
+      clearChartNote.setButtonText("Clear chart note " + juce::String(lastChartNote.noteNumber));
     if (changed)
       repaint();
   }
@@ -194,9 +177,38 @@ public:
   juce::CriticalSection &getLock() { return lock; }
 
 private:
+  static bool chartNoteStillAssigned(const MidiEvent& event) {
+    if (event.chartNoteAction.isEmpty())
+      return false;
+    const auto key = SetupMidiTriggers::notepadNoteKey(event.chartNoteAction);
+    const auto binding = SetupMidiTriggers::getInstance().getTrigger(key);
+    return binding.number == event.noteNumber && (binding.channel == 0 || binding.channel == event.channel);
+  }
+
+  void confirmClearChartNote() {
+    const auto event = lastChartNote;
+    if (!chartNoteStillAssigned(event))
+      return;
+    const auto action = event.chartNoteAction.fromFirstOccurrenceOf("__fanfare_", false, false)
+        .replaceCharacter('_', ' ').trim();
+    juce::Component::SafePointer<MidiMonitorComponent> safe(this);
+    juce::AlertWindow::showAsync(juce::MessageBoxOptions()
+        .withTitle("Clear chart note binding")
+        .withMessage("Remove MIDI note " + juce::String(event.noteNumber)
+                     + " from " + action + "? The CC binding stays assigned.")
+        .withButton("Clear note").withButton("Cancel").withAssociatedComponent(this),
+        [safe, event](int result) {
+          if (safe != nullptr && result == 1 && chartNoteStillAssigned(event))
+            SetupMidiTriggers::getInstance().clearTrigger(SetupMidiTriggers::notepadNoteKey(event.chartNoteAction));
+        });
+  }
+
+  MidiEvent lastChartNote;
+  juce::TextButton clearChartNote;
   void pushEvent(const MidiEvent &ev) {
     juce::GenericScopedLock<juce::CriticalSection> sl(lock);
-    pendingEvents.push_back(ev);
+    if (pendingEvents.size() < 128)
+      pendingEvents.push_back(ev);
   }
 
   juce::CriticalSection lock;
