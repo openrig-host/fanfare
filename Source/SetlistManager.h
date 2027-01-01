@@ -31,13 +31,20 @@ public:
     void preloadSetup(const juce::File& file) {
         if (engine == nullptr) return;
         const std::uint64_t gen = engine->beginPreloadGeneration();
+        bool accepted = false;
         {
             const juce::ScopedLock sl(targetLock);
-            cancelFlag.store(true);          // any in-flight build result is now stale
-            pendingGeneration = gen;
-            pendingTarget = file;
-            hasPendingTarget = file.existsAsFile();
+            if (gen > highestGeneration) {
+                highestGeneration = gen;
+                cancelFlag.store(true);          // any in-flight build result is now stale
+                pendingGeneration = gen;
+                pendingTarget = file;
+                hasPendingTarget = file.existsAsFile();
+                accepted = true;
+            }
         }
+        if (!accepted)
+            return;
         isPreloaded = false;
         isPreloadFailed = false;
         requestSignal();
@@ -49,17 +56,26 @@ public:
     // Cancel the current/queued preload. Does not kill the worker thread (the
     // destructor does that), so re-preloading later never races a restart.
     void stopPreloading() {
+        std::uint64_t gen = 0;
         if (engine != nullptr)
-            engine->invalidatePreloadGeneration();
+            gen = engine->invalidatePreloadGeneration();
+        bool accepted = false;
         {
             const juce::ScopedLock sl(targetLock);
-            cancelFlag.store(true);
-            pendingGeneration = 0;
-            activeGeneration = 0;
-            hasPendingTarget = false;
-            pendingTarget = juce::File{};
-            setupFile = juce::File{};
+            if (gen == 0 || gen > highestGeneration) {
+                if (gen > highestGeneration)
+                    highestGeneration = gen;
+                cancelFlag.store(true);
+                pendingGeneration = 0;
+                activeGeneration = 0;
+                hasPendingTarget = false;
+                pendingTarget = juce::File{};
+                setupFile = juce::File{};
+                accepted = true;
+            }
         }
+        if (!accepted)
+            return;
         isPreloaded = false;
         isPreloadFailed = false;
         requestSignal();
@@ -187,6 +203,7 @@ private:
 
     FanfareEngine* engine;
     mutable juce::CriticalSection targetLock;
+    std::uint64_t highestGeneration = 0;
     std::uint64_t pendingGeneration = 0;
     std::uint64_t activeGeneration = 0;
     juce::File pendingTarget;

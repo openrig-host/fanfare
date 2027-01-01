@@ -2228,7 +2228,9 @@ juce::String getAvailablePluginPath(int index) const {
   bool buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
                           juce::String &error,
-                          bool *outStateRestoreOk = nullptr);
+                          bool *outStateRestoreOk = nullptr,
+                          double *outPreparedSampleRate = nullptr,
+                          int *outPreparedBlockSize = nullptr);
 // Silent processBlock validation. Returns false if processing throws.
   bool validatePluginInstance(juce::AudioPluginInstance &inst);
 // Staging cache: pre-built plugin instances keyed by rack location.
@@ -2314,14 +2316,16 @@ juce::String getAvailablePluginPath(int index) const {
     return gen;
   }
 
-  void invalidatePreloadGeneration() {
+  std::uint64_t invalidatePreloadGeneration() {
     PreloadBatch displaced;
+    std::uint64_t gen = 0;
     {
       juce::ScopedLock sl(stagingLock);
-      ++activePreloadGeneration;
+      gen = ++activePreloadGeneration;
       displaced = std::move(preloadedBatch);
       preloadedBatch = {};
     }
+    return gen;
   }
 
   bool commitPreloadedBatch(PreloadBatch &&batch) {

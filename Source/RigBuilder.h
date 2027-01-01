@@ -372,7 +372,9 @@ public:
         logToFile("TRACE: rebuildOnMessageThread starting for key: " + entry.key);
         std::unique_ptr<juce::AudioPluginInstance> inst;
         bool stateRestoreOk = true;
-        if (!engine.buildPluginFromVar(entry.pluginVar, inst, error, &stateRestoreOk) || !inst) {
+        double preparedSr = 0.0;
+        int preparedBs = 0;
+        if (!engine.buildPluginFromVar(entry.pluginVar, inst, error, &stateRestoreOk, &preparedSr, &preparedBs) || !inst) {
             logToFile("TRACE: rebuildOnMessageThread failed to build for key: " + entry.key + ", error: " + error);
             return false;
         }
@@ -387,8 +389,8 @@ public:
         staged.instance = std::move(inst);
         staged.normalizedPath = engine.normalizePath(resolvedPath);
         staged.stateBase64 = entry.pluginVar.getProperty("state", "").toString();
-        staged.sampleRate = engine.getCurrentSampleRate();
-        staged.maxBlockSize = engine.getCurrentBlockSize();
+        staged.sampleRate = preparedSr > 0.0 ? preparedSr : engine.getCurrentSampleRate();
+        staged.maxBlockSize = preparedBs > 0 ? preparedBs : engine.getCurrentBlockSize();
         staged.stateRestoreOk = stateRestoreOk;
         engine.pushStagedPlugin(entry.key, std::move(staged));
         logToFile("TRACE: rebuildOnMessageThread succeeded and staged key: " + entry.key);
@@ -489,6 +491,8 @@ private:
         juce::String err;
         bool ok = false;
         bool stateRestoreOk = true;
+        double preparedSr = 0.0;
+        int preparedBs = 0;
 
         if (!requiresMessageThread) {
             // Serialize per path: wait out any earlier build of this same
@@ -512,6 +516,8 @@ private:
                 juce::String err;
                 bool ok = false;
                 bool stateOk = true;
+                double preparedSr = 0.0;
+                int preparedBs = 0;
                 std::atomic<bool> done{false};
                 std::atomic<bool> abandoned{false};
             };
@@ -530,9 +536,11 @@ private:
                 juce::String tmpErr;
                 bool tmpOk = false;
                 bool tmpStateOk = true;
+                double tmpSr = 0.0;
+                int tmpBs = 0;
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) && (bool)tmpInst;
+                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk, &tmpSr, &tmpBs) && (bool)tmpInst;
                 }
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
@@ -540,6 +548,8 @@ private:
                     bctx->err = tmpErr;
                     bctx->ok = tmpOk;
                     bctx->stateOk = tmpStateOk;
+                    bctx->preparedSr = tmpSr;
+                    bctx->preparedBs = tmpBs;
                 } else {
                     tmpInst = nullptr; // Destroy instance on worker BEFORE releasing gate
                 }
@@ -579,6 +589,8 @@ private:
             err = bctx->err;
             ok = bctx->ok;
             stateRestoreOk = bctx->stateOk;
+            preparedSr = bctx->preparedSr;
+            preparedBs = bctx->preparedBs;
 
             if (!ok) {
                 logToFile("TRACE: buildOne off-thread build failed for " + label + ". Error: " + err);
@@ -608,6 +620,8 @@ private:
                 juce::String err;
                 bool ok = false;
                 bool stateOk = true;
+                double preparedSr = 0.0;
+                int preparedBs = 0;
                 juce::WaitableEvent done;
                 std::atomic<bool> timedOut{false};
             };
@@ -623,9 +637,11 @@ private:
                     juce::String tmpErr;
                     bool tmpOk = false;
                     bool tmpStateOk = true;
+                    double tmpSr = 0.0;
+                    int tmpBs = 0;
                     if (!ctx->timedOut.load(std::memory_order_acquire) &&
                         (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) &&
+                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk, &tmpSr, &tmpBs) &&
                                 (bool)tmpInst;
                     }
                     if (!ctx->timedOut.load(std::memory_order_acquire)) {
@@ -633,6 +649,8 @@ private:
                         ctx->err = tmpErr;
                         ctx->ok = tmpOk;
                         ctx->stateOk = tmpStateOk;
+                        ctx->preparedSr = tmpSr;
+                        ctx->preparedBs = tmpBs;
                     } else {
                         tmpInst.reset();
                     }
@@ -676,6 +694,8 @@ private:
             }
             inst = std::move(ctx->inst);
             stateRestoreOk = ctx->stateOk;
+            preparedSr = ctx->preparedSr;
+            preparedBs = ctx->preparedBs;
             ok = true;
         }
 
@@ -684,8 +704,8 @@ private:
         entry.instance = std::move(inst);
         entry.normalizedPath = newPath;
         entry.stateBase64 = stateBase64;
-        entry.sampleRate = engine.getCurrentSampleRate();
-        entry.maxBlockSize = engine.getCurrentBlockSize();
+        entry.sampleRate = preparedSr > 0.0 ? preparedSr : engine.getCurrentSampleRate();
+        entry.maxBlockSize = preparedBs > 0 ? preparedBs : engine.getCurrentBlockSize();
         entry.stateRestoreOk = stateRestoreOk;
         storeBuilt(engine, sink, isPreload, key, std::move(entry));
         ++r.builtCount;
@@ -740,6 +760,8 @@ private:
         juce::String err;
         bool ok = false;
         bool stateRestoreOk = true;
+        double preparedSr = 0.0;
+        int preparedBs = 0;
 
         if (!requiresMessageThread) {
             if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
@@ -761,6 +783,8 @@ private:
                 juce::String err;
                 bool ok = false;
                 bool stateOk = true;
+                double preparedSr = 0.0;
+                int preparedBs = 0;
                 std::atomic<bool> done{false};
                 std::atomic<bool> abandoned{false};
             };
@@ -779,9 +803,11 @@ private:
                 juce::String tmpErr;
                 bool tmpOk = false;
                 bool tmpStateOk = true;
+                double tmpSr = 0.0;
+                int tmpBs = 0;
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) && (bool)tmpInst;
+                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk, &tmpSr, &tmpBs) && (bool)tmpInst;
                 }
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
@@ -789,6 +815,8 @@ private:
                     bctx->err = tmpErr;
                     bctx->ok = tmpOk;
                     bctx->stateOk = tmpStateOk;
+                    bctx->preparedSr = tmpSr;
+                    bctx->preparedBs = tmpBs;
                 } else {
                     tmpInst = nullptr;
                 }
@@ -828,6 +856,8 @@ private:
             err = bctx->err;
             ok = bctx->ok;
             stateRestoreOk = bctx->stateOk;
+            preparedSr = bctx->preparedSr;
+            preparedBs = bctx->preparedBs;
 
             if (!ok) {
                 logToFile("TRACE: buildMaster off-thread build failed for " + label + ". Error: " + err);
@@ -857,6 +887,8 @@ private:
                 juce::String err;
                 bool ok = false;
                 bool stateOk = true;
+                double preparedSr = 0.0;
+                int preparedBs = 0;
                 juce::WaitableEvent done;
                 std::atomic<bool> timedOut{false};
             };
@@ -872,9 +904,11 @@ private:
                     juce::String tmpErr;
                     bool tmpOk = false;
                     bool tmpStateOk = true;
+                    double tmpSr = 0.0;
+                    int tmpBs = 0;
                     if (!ctx->timedOut.load(std::memory_order_acquire) &&
                         (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) &&
+                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk, &tmpSr, &tmpBs) &&
                                 (bool)tmpInst;
                     }
                     if (!ctx->timedOut.load(std::memory_order_acquire)) {
@@ -882,6 +916,8 @@ private:
                         ctx->err = tmpErr;
                         ctx->ok = tmpOk;
                         ctx->stateOk = tmpStateOk;
+                        ctx->preparedSr = tmpSr;
+                        ctx->preparedBs = tmpBs;
                     } else {
                         tmpInst.reset();
                     }
@@ -925,6 +961,8 @@ private:
             }
             inst = std::move(ctx->inst);
             stateRestoreOk = ctx->stateOk;
+            preparedSr = ctx->preparedSr;
+            preparedBs = ctx->preparedBs;
             ok = true;
         }
 
@@ -933,8 +971,8 @@ private:
         entry.instance = std::move(inst);
         entry.normalizedPath = newPath;
         entry.stateBase64 = stateBase64;
-        entry.sampleRate = engine.getCurrentSampleRate();
-        entry.maxBlockSize = engine.getCurrentBlockSize();
+        entry.sampleRate = preparedSr > 0.0 ? preparedSr : engine.getCurrentSampleRate();
+        entry.maxBlockSize = preparedBs > 0 ? preparedBs : engine.getCurrentBlockSize();
         entry.stateRestoreOk = stateRestoreOk;
         storeBuilt(engine, sink, isPreload, key, std::move(entry));
         ++r.builtCount;
