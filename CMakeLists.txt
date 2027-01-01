@@ -99,8 +99,11 @@ add_library(shine_mp3 STATIC ${SHINE_LIB_SOURCES})
 target_include_directories(shine_mp3 PUBLIC "${shine_src_SOURCE_DIR}/src/lib")
 if(MSVC)
     target_compile_options(shine_mp3 PRIVATE /W0)
-else()
+elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
     target_compile_options(shine_mp3 PRIVATE -fsigned-char -Wno-everything)
+else()
+    # GCC does not understand -Wno-everything; -w silences all warnings.
+    target_compile_options(shine_mp3 PRIVATE -fsigned-char -w)
 endif()
 
 # Native SFZ streaming engine (sfizz, BSD-2-Clause)
@@ -261,6 +264,7 @@ juce_add_gui_app(Fanfare
     LOCAL_NETWORK_PERMISSION_ENABLED  TRUE
     LOCAL_NETWORK_PERMISSION_TEXT     "Fanfare hosts a local Stage HUD web server for tablet remote control."
     PLIST_TO_MERGE                    "<plist><dict><key>NSHighResolutionCapable</key><true/>${_fanfare_extra_plist}</dict></plist>"
+    NEEDS_CURL                        TRUE
 )
 
 # The juceaide-generated resources.rc (embedded VERSIONINFO) only re-fires on
@@ -341,6 +345,7 @@ target_sources(Fanfare PRIVATE
 juce_add_console_app(selftest
     PRODUCT_NAME    "selftest"
     COMPANY_NAME    "Fanfare"
+    NEEDS_CURL      TRUE
 )
 
 target_sources(selftest PRIVATE
@@ -353,6 +358,7 @@ target_sources(selftest PRIVATE
 juce_add_console_app(pkcubed_piano_test
     PRODUCT_NAME    "pkcubed_piano_test"
     COMPANY_NAME    "Fanfare"
+    NEEDS_CURL      TRUE
 )
 
 target_sources(pkcubed_piano_test PRIVATE
@@ -396,6 +402,17 @@ if(WIN32 AND EXISTS "${JUCE_ROOT}/modules/juce_audio_devices/native/asio")
     list(APPEND FANFARE_COMPILE_DEFS JUCE_ASIO=1)
 endif()
 
+# Linux (x86_64): ALSA + JACK audio backends, curl for HTTPS downloads, and no
+# WebBrowserComponent (avoids the WebKitGTK dependency; Fanfare never uses it).
+if(UNIX AND NOT APPLE)
+    list(APPEND FANFARE_COMPILE_DEFS
+        JUCE_ALSA=1
+        JUCE_JACK=1
+        JUCE_USE_CURL=1
+        JUCE_WEB_BROWSER=0
+    )
+endif()
+
 target_compile_definitions(Fanfare PUBLIC ${FANFARE_COMPILE_DEFS})
 target_compile_definitions(selftest PRIVATE ${FANFARE_COMPILE_DEFS})
 target_compile_definitions(pkcubed_piano_test PRIVATE ${FANFARE_COMPILE_DEFS})
@@ -430,6 +447,14 @@ if(NOT WIN32)
     else()
         list(APPEND FANFARE_LINK_LIBS SQLite::SQLite3)
     endif()
+endif()
+
+# Linux: Fanfare's own POSIX code (dlopen plugin scanning, crash handlers,
+# pthread RT priority) needs libdl and pthreads explicitly; JUCE's module
+# targets already link X11/ALSA/JACK/freetype/curl themselves.
+if(UNIX AND NOT APPLE)
+    find_package(Threads REQUIRED)
+    list(APPEND FANFARE_LINK_LIBS Threads::Threads ${CMAKE_DL_LIBS})
 endif()
 
 set_source_files_properties(Source/NamEngine.cpp PROPERTIES CXX_STANDARD 20)
@@ -506,6 +531,17 @@ if(WIN32)
     )
     add_custom_command(TARGET selftest POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:selftest>" "${CMAKE_CURRENT_BINARY_DIR}/selftest.exe"
+    )
+endif()
+
+# Vendored PKCubed Piano engine (BNK4 Upright + BNK5 Yamaha Grand): suppress
+# third-party warnings on GCC/Clang, mirroring the MSVC block above.
+if(UNIX AND NOT APPLE)
+    set_source_files_properties(
+        Source/Synth/PKCubedPiano/Bank.cpp
+        Source/Synth/PKCubedPiano/PKCubedPianoEngine.cpp
+        Source/Synth/PKCubedPiano/PKCubedPianoProcessor.cpp
+        PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter;-Wno-sign-compare;-Wno-reorder;-Wno-unused-variable;-Wno-unused-but-set-variable"
     )
 endif()
 
