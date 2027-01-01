@@ -360,7 +360,7 @@ public:
     useBuiltInBtn.onClick = [this] { setStep(2); };
     addChildComponent(useBuiltInBtn);
 
-    quadraStarterBtn.setButtonText(TR_ID("button:89dd930e", "Choose Folder & Download Quadra 2-Pack (~2 GB)..."));
+    quadraStarterBtn.setButtonText(TR_ID("button:89dd930e", "Choose Folder & Download Quadra 2-Pack (~2.3 GB)..."));
     setButtonRole(quadraStarterBtn, ButtonRole::Primary);
     quadraStarterBtn.onClick = [this] { promptQuadraStarterDownload(); };
     addChildComponent(quadraStarterBtn);
@@ -504,15 +504,16 @@ public:
       auto bi = box.reduced(14, 10);
       g.setColour(t.accent);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
-      g.drawText(TR_ID("drawtext:554da3ce", "RECOMMENDED: TWO FREE COMMERCIAL-SAFE SOUND PACKS (~2 GB)"),
+      g.drawText(TR_ID("drawtext:554da3ce", "RECOMMENDED: TWO FREE COMMERCIAL-SAFE SOUND PACKS (~2.3 GB)"),
                  bi.removeFromTop(18), juce::Justification::centredLeft);
       bi.removeFromTop(4);
       g.setColour(t.textDim);
       g.setFont(BoutiqueLookAndFeel::uiFont(12.2f));
       g.drawFittedText(
-          TR("Two free, commercial-safe sound packs (Fanfare Core + Orchestra & Guitars) loaded with Chateau Grand, "
-          "6-layer Salamander C5, No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. Do you have to? No. "
-          "Should you? Totally - 2 GB is modest for sampled instruments and they punch way above their weight."),
+          TR("Two balanced, free, commercial-safe sound packs (Fanfare Core + Orchestra, Guitars & PKCubed Pianos) "
+          "featuring Chateau Grand, 6-layer Salamander C5, Peter/PKCubed's gorgeous Yamaha Church Grand and intimate "
+          "Family Upright (with felt), No Budget Orchestra strings/brass/winds, EPs, organs, accordions, and guitars. "
+          "Do you have to? No. Should you? Totally - 2.3 GB is modest for sampled instruments and these pianos are extraordinary."),
           bi.removeFromTop(52), juce::Justification::topLeft, 3);
       if (quadraDownloading) {
         bi.removeFromTop(4);
@@ -686,7 +687,7 @@ private:
   void promptQuadraStarterDownload() {
     auto initial = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory);
     auto fcPtr = std::make_shared<juce::FileChooser>(
-        "Choose a Roomy Folder for Your Quadra Sound Library (~2 GB)", initial);
+        "Choose a Roomy Folder for Your Quadra Sound Library (~2.3 GB)", initial);
     juce::Component::SafePointer<OnboardingModal> safe(this);
     fcPtr->launchAsync(
         juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
@@ -712,7 +713,7 @@ private:
           if (queued > 0) {
             safe->quadraDownloading = true;
             safe->quadraAllDone = false;
-            safe->quadraProgressText = "Starting background download (0 MB / ~1,973 MB)...";
+            safe->quadraProgressText = "Starting background download (0 MB / ~2,293 MB)...";
             safe->quadraStarterBtn.setButtonText(TR_ID("button:c5b18966", "Downloading in Background (you can click Next)..."));
             safe->quadraStarterBtn.setEnabled(false);
             safe->startTimerHz(10);
@@ -730,7 +731,7 @@ private:
     const auto s1 = mgr.snapshot("bank-fanfare-core-v1");
     const auto s2 = mgr.snapshot("bank-fanfare-orchestra-guitars-v1");
     const juce::int64 t1 = s1.bytesTotal > 0 ? s1.bytesTotal : 1289779902LL;
-    const juce::int64 t2 = s2.bytesTotal > 0 ? s2.bytesTotal : 781633862LL;
+    const juce::int64 t2 = s2.bytesTotal > 0 ? s2.bytesTotal : 1115074743LL;
     const juce::int64 d1 = (s1.stage == SoundDownloadStage::Complete) ? t1 : s1.bytesDone;
     const juce::int64 d2 = (s2.stage == SoundDownloadStage::Complete) ? t2 : s2.bytesDone;
     quadraDoneBytes = d1 + d2;
