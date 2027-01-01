@@ -371,6 +371,19 @@ void runPreloadTransactionTests(CheckFn&& check) {
                   !engine.isStagedBuildFailed("S:2:0"),
               "PreloadTx: discarded preload batch failures do not poison foreground staging");
     }
+
+    // 6. Monotonic generation invalidation returns new generation > prior generation
+    {
+        const auto gen1 = engine.beginPreloadGeneration();
+        const auto gen2 = engine.invalidatePreloadGeneration();
+        const auto gen3 = engine.beginPreloadGeneration();
+        check(gen1 > 0 && gen2 > gen1 && gen3 > gen2,
+              "PreloadTx: begin/invalidate preload generations strictly increase");
+        FanfareEngine::PreloadBatch oldBatch;
+        oldBatch.generation = gen1;
+        check(!engine.commitPreloadedBatch(std::move(oldBatch)),
+              "PreloadTx: superseded generation cannot commit after invalidation");
+    }
 }
 
 template <typename CheckFn>

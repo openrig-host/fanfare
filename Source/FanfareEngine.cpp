@@ -5504,10 +5504,16 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
   bool FanfareEngine::buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
                           juce::String &error,
-                          bool *outStateRestoreOk) 
+                          bool *outStateRestoreOk,
+                          double *outPreparedSampleRate,
+                          int *outPreparedBlockSize) 
 {
     if (outStateRestoreOk != nullptr)
       *outStateRestoreOk = true;
+    if (outPreparedSampleRate != nullptr)
+      *outPreparedSampleRate = 0.0;
+    if (outPreparedBlockSize != nullptr)
+      *outPreparedBlockSize = 0;
     juce::String path = resolvePluginPathForCurrentPlatform(vt.getProperty("path", "").toString());
     juce::String stateBase64 = vt.getProperty("state", "").toString();
     if (path.isEmpty()) {
@@ -5584,6 +5590,10 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
 
       if (outStateRestoreOk != nullptr)
         *outStateRestoreOk = stateOk;
+      if (outPreparedSampleRate != nullptr)
+        *outPreparedSampleRate = safeSr;
+      if (outPreparedBlockSize != nullptr)
+        *outPreparedBlockSize = safeBs;
       logToFile("TRACE: buildPluginFromVar successfully built: " + instance->getName());
       out = std::move(instance);
       return true;
