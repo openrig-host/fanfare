@@ -155,7 +155,7 @@ inline bool readWavInfo(const juce::File &wav, WavInfo &info, juce::String &erro
 
         if (std::memcmp(chunkHeader, "fmt ", 4) == 0) {
             juce::uint8 fmt[WavConst::FmtReadBytes] = {};
-            const int toRead = (int)juce::jmin<juce::int64>(available, WavConst::FmtReadBytes);
+            const int toRead = (int)juce::jmin(available, (juce::int64)WavConst::FmtReadBytes);
             const int got = in.read(fmt, toRead);
             haveFmt = WavDetail::parseFmt(fmt, got, info);
         } else if (std::memcmp(chunkHeader, "data", 4) == 0) {
@@ -164,7 +164,7 @@ inline bool readWavInfo(const juce::File &wav, WavInfo &info, juce::String &erro
         } else if (std::memcmp(chunkHeader, "smpl", 4) == 0) {
             juce::uint8 smpl[WavConst::SmplChunkReadBytes] = {};
             const int toRead =
-                (int)juce::jmin<juce::int64>(available, WavConst::SmplChunkReadBytes);
+                (int)juce::jmin(available, (juce::int64)WavConst::SmplChunkReadBytes);
             const int got = in.read(smpl, toRead);
             WavDetail::parseSmpl(smpl, got, info);
         }
@@ -207,7 +207,7 @@ inline bool streamWavAsPcm16(const juce::File &wav, const WavInfo &info, juce::O
 
     juce::int64 remaining = info.frames;
     while (remaining > 0) {
-        const int blockFrames = (int)juce::jmin<juce::int64>(remaining, WavConst::BlockFrames);
+        const int blockFrames = (int)juce::jmin(remaining, (juce::int64)WavConst::BlockFrames);
         const int wantBytes = blockFrames * info.bytesPerFrame;
         const int gotBytes = in.read(raw.data(), wantBytes);
         if (gotBytes < wantBytes)

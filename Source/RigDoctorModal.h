@@ -913,7 +913,7 @@ private:
         const juce::int64 len = in.getTotalLength();
         if (len <= 0)
             return {};
-        const juce::int64 startOffset = juce::jmax<juce::int64>(0, len - maxBytes);
+        const juce::int64 startOffset = juce::jmax((juce::int64)0, len - maxBytes);
         in.setPosition(startOffset);
         juce::MemoryBlock mb;
         in.readIntoMemoryBlock(mb);

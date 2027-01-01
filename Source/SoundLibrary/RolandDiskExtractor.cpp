@@ -383,12 +383,12 @@ std::vector<DirectoryEntry> scanDirectory(const juce::MemoryBlock& image, juce::
             total += e.lengthBytes;
         if (payloadStart + total > size) {
             warnings.add("directory lengths exceed the image; clamping to the dump size");
-            const juce::int64 available = juce::jmax<juce::int64>(0, size - payloadStart);
+            const juce::int64 available = juce::jmax((juce::int64)0, size - payloadStart);
             const double scale = total > 0 ? (double)available / (double)total : 0.0;
             juce::int64 offset = 0;
             for (auto& e : entries) {
                 e.startByte = payloadStart + offset;
-                e.lengthBytes = juce::jmax<juce::int64>(3, (juce::int64)((double)e.lengthBytes * scale));
+                e.lengthBytes = juce::jmax((juce::int64)3, (juce::int64)((double)e.lengthBytes * scale));
                 offset += e.lengthBytes;
             }
         } else {
@@ -442,7 +442,7 @@ bool parseDiskImageData(const juce::MemoryBlock& data, const juce::String& fallb
         return true;
     }
 
-    const juce::int64 header = juce::jmin<juce::int64>(out.sizeBytes, 0x400);
+    const juce::int64 header = juce::jmin(out.sizeBytes, (juce::int64)0x400);
     ToneBlock tone;
     tone.toneIndex = 0;
     tone.name = fallbackName.toUpperCase();
@@ -538,7 +538,7 @@ bool decodeToneToInt16(const juce::MemoryBlock& diskData, const ToneBlock& tone,
         return false;
 
     const juce::int64 available = fileSize - tone.dataOffset;
-    const juce::int64 usableBytes = juce::jmax<juce::int64>(0, juce::jmin(tone.dataBytes, available));
+    const juce::int64 usableBytes = juce::jmax((juce::int64)0, juce::jmin(tone.dataBytes, available));
     if (usableBytes < 3)
         return false;
 
@@ -740,7 +740,7 @@ bool writeWav24WithLoop(const juce::File& outputWav, const std::vector<float>& s
     appendU32(chunk, hasLoop ? 1u : 0u);
     appendU32(chunk, 0);
     if (hasLoop) {
-        const juce::int64 maxFrame = juce::jmax<juce::int64>(0, (juce::int64)numFrames - 1);
+        const juce::int64 maxFrame = juce::jmax((juce::int64)0, (juce::int64)numFrames - 1);
         const juce::uint32 start = (juce::uint32)juce::jlimit<juce::int64>(0, maxFrame, loopStart);
         const juce::uint32 end = (juce::uint32)juce::jlimit<juce::int64>(start, maxFrame, loopEnd);
         appendU32(chunk, 0);
@@ -831,7 +831,7 @@ bool extractTone(const juce::File& image, int toneIndex, const juce::File& outpu
 
     const auto* bytes = static_cast<const juce::uint8*>(data.getData());
     const juce::int64 available = (juce::int64)data.getSize() - tone.dataOffset;
-    const juce::int64 usable = juce::jmax<juce::int64>(0, juce::jmin(tone.dataBytes, available));
+    const juce::int64 usable = juce::jmax((juce::int64)0, juce::jmin(tone.dataBytes, available));
     if (usable < 3) {
         error = "tone payload is empty";
         return false;
@@ -851,8 +851,8 @@ bool extractTone(const juce::File& image, int toneIndex, const juce::File& outpu
         const juce::int64 end = juce::jlimit<juce::int64>(start + 1, totalFrames, tone.endPoint);
         samples.assign(samples.begin() + (std::ptrdiff_t)start,
                        samples.begin() + (std::ptrdiff_t)end);
-        relLoopStart = juce::jmax<juce::int64>(0, tone.loopStart - start);
-        relLoopEnd = juce::jmax<juce::int64>(relLoopStart, tone.loopEnd - start);
+        relLoopStart = juce::jmax((juce::int64)0, tone.loopStart - start);
+        relLoopEnd = juce::jmax(relLoopStart, tone.loopEnd - start);
     }
 
     if (!writeWav24WithLoop(outputWav, samples, tone.sampleRate, tone.rootNote, tone.hasLoop,

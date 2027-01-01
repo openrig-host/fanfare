@@ -165,7 +165,7 @@ inline bool filesIdenticalChunked(const juce::File& a, const juce::File& b) {
     char bufB[kChunkBytes];
     juce::int64 remaining = sizeA;
     while (remaining > 0) {
-        const int toRead = (int)juce::jmin<juce::int64>(remaining, (juce::int64)kChunkBytes);
+        const int toRead = (int)juce::jmin(remaining, (juce::int64)kChunkBytes);
         const int readA = streamA.read(bufA, toRead);
         const int readB = streamB.read(bufB, toRead);
         if (readA != toRead || readB != toRead)
