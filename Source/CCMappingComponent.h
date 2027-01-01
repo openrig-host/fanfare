@@ -40,6 +40,13 @@ public:
       const juce::AudioProcessorListener::ChangeDetails &) override {}
 };
 
+struct CCMappingContext {
+  int stripIndex = -1;
+  juce::String songName;
+  std::function<void()> onSaveSong;
+  std::function<void()> onOpenStageOverview;
+};
+
 /**
     Unified, laptop-compact CC Assignment Manager.
     Tab 1: Mixer & Strip (Stage Setup shared FOH / IEM / Mute + per-song overrides)
@@ -54,13 +61,7 @@ class CCMappingComponent : public juce::Component,
                            private juce::ChangeListener {
 public:
   using LearnBus = Fanfare::MidiLearnBus;
-
-  struct Context {
-    int stripIndex = -1;
-    juce::String songName;
-    std::function<void()> onSaveSong;
-    std::function<void()> onOpenStageOverview;
-  };
+  using Context = CCMappingContext;
 
   static int parseOptionalCC(const juce::TextEditor &ed) {
     auto txt = ed.getText().trim();
