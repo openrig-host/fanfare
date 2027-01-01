@@ -180,6 +180,11 @@ None of these is committed to a date:
 - **Rig edit undo.**
 - **WiringView** read-only routing diagram.
 - **In-app feedback/template requests** to the existing server endpoint.
+- **MP3 player passage slow-down / time-stretch & A-B loop:**
+  pitch-preserving tempo reduction and quick A-B passage looping right in
+  the MP3 player for woodshedding and learning tricky sections during
+  rehearsal (extending the existing Gig Notepad A-B loop / 75%/85%
+  key-lock controls).
 - **Master MIDI Clock Phase 2/3:** internal synth/delay/arp tempo sync,
   optional per-song tempo maps and MTC output.
 
@@ -187,7 +192,8 @@ None of these is committed to a date:
 
 - **Linux.** macOS Universal is already supported; revisit if enough players ask.
 - **A patch-cable node graph.** The mixer is the identity of the app.
-- **Practice mode and gamified warmups.** Fanfare is a gig tool.
+- **Gamified warmups and lesson modes.** No streaks, scores, or tutor
+  gimmicks — Fanfare is a gig and rehearsal tool.
 - **Multitrack per-strip recording.** The FOH WAV recorder covers the gig.
 
 ## Releases
