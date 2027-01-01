@@ -215,6 +215,116 @@ void runSongRecallOutcomeTests(CheckFn&& check) {
 }
 
 template <typename CheckFn>
+void runGrand73AndCCPassthroughHotfixTests(CheckFn&& check) {
+    // G2: Grand 73 persistence across getChainSize() and RigSerializer typed song + strip codecs
+    {
+        auto slotPtr = std::make_unique<RackSlot>("Grand73HotfixTest");
+        auto& slot = *slotPtr;
+        slot.setChainSlotGrand73(3, true);
+        check(slot.getChainSize() == 4,
+              "G2: Grand 73 only in slot 4 reports getChainSize() == 4");
+
+        auto* stateObj = new juce::DynamicObject();
+        stateObj->setProperty("body", "concert");
+        stateObj->setProperty("volume", 0.82);
+        const juce::var g73State(stateObj);
+
+        Fanfare::Song song;
+        song.name = "Grand73RoundTrip";
+        Fanfare::SongSlot ss;
+        ss.name = "Piano";
+        ss.chain.resize(4);
+        ss.chain[3].isGrand73 = true;
+        ss.chain[3].grand73State = g73State;
+        ss.chain[3].name = "Grand 73";
+        song.slots.push_back(ss);
+
+        const juce::String songJson = Fanfare::RigSerializer::serializeSong(song);
+        Fanfare::Song parsedSong;
+        const bool songOk = Fanfare::RigSerializer::varToSong(juce::JSON::parse(songJson), parsedSong) &&
+                            !parsedSong.slots.empty() &&
+                            parsedSong.slots[0].chain.size() == 4 &&
+                            parsedSong.slots[0].chain[3].isGrand73 &&
+                            parsedSong.slots[0].chain[3].grand73State.isObject() &&
+                            parsedSong.slots[0].chain[3].grand73State
+                                .getProperty("body", "").toString() == "concert";
+        check(songOk, "G2: typed Song round-trip preserves Grand 73 in slot 4");
+
+        const juce::String stripJson = Fanfare::RigSerializer::serializeStrip(ss);
+        const juce::var stripVar = juce::JSON::parse(stripJson);
+        Fanfare::SongSlot parsedStrip;
+        const bool stripOk = Fanfare::RigSerializer::parseStripVar(stripVar, parsedStrip) &&
+                             parsedStrip.chain.size() == 4 &&
+                             parsedStrip.chain[3].isGrand73 &&
+                             parsedStrip.chain[3].grand73State.isObject() &&
+                             parsedStrip.chain[3].grand73State
+                                 .getProperty("body", "").toString() == "concert";
+        check(stripOk, "G2: .orstrip round-trip preserves Grand 73 in slot 4");
+
+        // Legacy fixture without isGrand73/grand73State still defaults cleanly
+        Fanfare::Song legacy;
+        check(Fanfare::RigSerializer::varToSong(
+                  juce::JSON::parse(R"({"version":2,"channels":[{"name":"Old","chain":[{"name":"Synth","isSynth":true}]}]})"),
+                  legacy) &&
+                  legacy.slots.size() == 1 &&
+                  legacy.slots[0].chain.size() == 1 &&
+                  !legacy.slots[0].chain[0].isGrand73,
+              "G2: legacy song without Grand 73 fields deserializes cleanly");
+    }
+
+    // G1: Lock-free atomic CC passthrough remap table
+    {
+        auto slotPtr = std::make_unique<RackSlot>("CCPassthroughHotfixTest");
+        auto& slot = *slotPtr;
+        slot.addCCPassthrough(11, 74);
+        auto map = slot.getCCPassthroughMap();
+        check(map.size() == 1 && map.at(11) == 74 && slot.isCCAllowed(11),
+              "G1: addCCPassthrough records remap and auto-allows incoming CC");
+
+        juce::MidiBuffer buf;
+        buf.addEvent(juce::MidiMessage::controllerEvent(1, 11, 100), 0);
+        slot.applyCCPassthrough(buf);
+        bool saw74 = false;
+        for (const auto meta : buf) {
+            const auto m = meta.getMessage();
+            if (m.isController() && m.getControllerNumber() == 74 && m.getControllerValue() == 100)
+                saw74 = true;
+        }
+        check(saw74, "G1: applyCCPassthrough remaps CC11 -> CC74");
+
+        // Concurrent mutation vs applyCCMappings + applyCCPassthrough stress (no cross-lock UB)
+        slot.mapCCToParameter(11, 0, "test_param", 0, 0.0f, 1.0f, false, false);
+        std::atomic<bool> stop{false};
+        std::thread writer([&] {
+            for (int i = 0; i < 2000; ++i) {
+                if ((i & 3) == 0)
+                    slot.clearAllCCPassthroughs();
+                else if ((i & 1) == 0)
+                    slot.addCCPassthrough(11, 70 + (i % 10));
+                else
+                    slot.removeCCPassthrough(11);
+            }
+            stop.store(true, std::memory_order_release);
+        });
+        int blocks = 0;
+        while (!stop.load(std::memory_order_acquire)) {
+            juce::MidiBuffer stress;
+            stress.addEvent(juce::MidiMessage::controllerEvent(1, 11, 64), 0);
+            bool consumed[128] = {};
+            slot.applyCCMappings(stress, consumed);
+            slot.applyCCPassthrough(stress);
+            ++blocks;
+        }
+        writer.join();
+        check(blocks > 0, "G1: concurrent CC passthrough mutation and audio reads complete cleanly");
+
+        slot.clearAllCCPassthroughs();
+        check(slot.getCCPassthroughMap().empty(),
+              "G1: clearAllCCPassthroughs clears all entries");
+    }
+}
+
+template <typename CheckFn>
 void runDefectRegressionTests(CheckFn&& check) {
     // MasterOutputLimiter: brickwall ceiling, NaN safety, stereo linking, unity passthrough
     {
@@ -4876,8 +4986,14 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         return failures ? 1 : 0;
     }
 
+    if (juce::String(argv[1]) == "--hotfix-g1-g2") {
+        runGrand73AndCCPassthroughHotfixTests(check);
+        return failures ? 1 : 0;
+    }
+
     if (juce::String(argv[1]) == "--unit") {
         runSongRecallOutcomeTests(check);
+        runGrand73AndCCPassthroughHotfixTests(check);
         auto& triggers = SetupMidiTriggers::getInstance();
         using CcEdge = SetupMidiTriggers::CcEdge;
         check(triggers.trackCcEdge(104, 0, 3) == CcEdge::none &&
@@ -5131,7 +5247,7 @@ int main(int argc, char** argv) {
     // Unbuffered so a crash never hides the checks that came before it.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
-        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall\n"
+        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall | --hotfix-g1-g2\n"
                     "       selftest --soundlib-fetch <instrument-id>\n"
                     "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;

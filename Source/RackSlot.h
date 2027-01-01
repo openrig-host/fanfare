@@ -24,6 +24,7 @@
 #include "Synth/Grand73/Grand73Processor.h"
 #include "Synth/SoundFont/SoundFontProcessor.h"
 #include "PedalboardProcessor.h"
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <map>
@@ -39,6 +40,8 @@ class RackSlot {
 public:
   RackSlot(const juce::String &name) : slotName(name) {
     setDefaultCCs();
+    for (auto &v : ccPassthroughTable)
+      v.store(-1, std::memory_order_relaxed);
     mp3Player.addListener(&mp3AutoUnbypassListener);
   }
   ~RackSlot() {
@@ -2240,7 +2243,8 @@ public:
     for (int i = 0; i < kMaxChainSlots; ++i) {
       if (chainMidiOut[i].isMidiOut.load() || chainIsSynth[i].load() ||
           chainIsFm[i].load() || chainIsB3[i].load() ||
-          chainIsEp[i].load() || chainIsSoundFont[i].load()) {
+          chainIsEp[i].load() || chainIsSoundFont[i].load() ||
+          chainIsGrand73[i].load()) {
         if (i >= sz) sz = i + 1;
       }
       if (chainIsPedalboard[i].load() && i >= sz)
@@ -2308,28 +2312,35 @@ public:
   // --- CC Passthrough (Remap) ---
   // For plugins with their own internal MIDI learn: remap incoming CC to a
   // different CC number and forward it in the MIDI buffer without binding to
-  // any JUCE parameter. The outgoing CC is auto-allowed.
+  // any JUCE parameter. Backed by a bounded lock-free atomic table (-1 = none)
+  // so applyCCMappings() and applyCCPassthrough() read coherently without
+  // cross-lock data races.
   void addCCPassthrough(int incomingCC, int outgoingCC) {
     if (incomingCC < 0 || incomingCC > 127 || outgoingCC < 0 || outgoingCC > 127)
       return;
-    juce::SpinLock::ScopedLockType lock(ccPassthroughLock);
-    ccPassthroughMap[incomingCC] = outgoingCC;
-    allowedCCs[incomingCC].store(true);
+    ccPassthroughTable[(size_t)incomingCC].store(outgoingCC, std::memory_order_release);
+    allowedCCs[incomingCC].store(true, std::memory_order_release);
   }
 
   void removeCCPassthrough(int incomingCC) {
-    juce::SpinLock::ScopedLockType lock(ccPassthroughLock);
-    ccPassthroughMap.erase(incomingCC);
+    if (incomingCC < 0 || incomingCC > 127)
+      return;
+    ccPassthroughTable[(size_t)incomingCC].store(-1, std::memory_order_release);
   }
 
   void clearAllCCPassthroughs() {
-    juce::SpinLock::ScopedLockType lock(ccPassthroughLock);
-    ccPassthroughMap.clear();
+    for (auto &v : ccPassthroughTable)
+      v.store(-1, std::memory_order_release);
   }
 
   std::map<int, int> getCCPassthroughMap() const {
-    juce::SpinLock::ScopedLockType lock(ccPassthroughLock);
-    return ccPassthroughMap;
+    std::map<int, int> snapshot;
+    for (int i = 0; i < 128; ++i) {
+      const int out = ccPassthroughTable[(size_t)i].load(std::memory_order_acquire);
+      if (out >= 0)
+        snapshot[i] = out;
+    }
+    return snapshot;
   }
 
   // --- CC to Parameter Mapping ---
@@ -2881,19 +2892,32 @@ public:
   // (parameter bindings use the original CC number) and BEFORE plugins consume
   // the buffer.
   void applyCCPassthrough(juce::MidiBuffer &midiMessages) {
-    juce::SpinLock::ScopedTryLockType lock(ccPassthroughLock);
-    if (!lock.isLocked() || ccPassthroughMap.empty())
+    bool anyRemap = false;
+    for (const auto &meta : midiMessages) {
+      const auto msg = meta.getMessage();
+      if (msg.isController()) {
+        const int ccNum = msg.getControllerNumber();
+        if (ccNum >= 0 && ccNum < 128 &&
+            ccPassthroughTable[(size_t)ccNum].load(std::memory_order_acquire) >= 0) {
+          anyRemap = true;
+          break;
+        }
+      }
+    }
+    if (!anyRemap)
       return;
 
     passthroughScratch.clear();
     for (const auto &meta : midiMessages) {
       auto msg = meta.getMessage();
       if (msg.isController()) {
-        int ccNum = msg.getControllerNumber();
-        auto it = ccPassthroughMap.find(ccNum);
-        if (it != ccPassthroughMap.end()) {
-          msg = juce::MidiMessage::controllerEvent(
-              msg.getChannel(), it->second, msg.getControllerValue());
+        const int ccNum = msg.getControllerNumber();
+        if (ccNum >= 0 && ccNum < 128) {
+          const int outCC = ccPassthroughTable[(size_t)ccNum].load(std::memory_order_acquire);
+          if (outCC >= 0) {
+            msg = juce::MidiMessage::controllerEvent(
+                msg.getChannel(), outCC, msg.getControllerValue());
+          }
         }
       }
       passthroughScratch.addEvent(msg, meta.samplePosition);
@@ -3012,7 +3036,7 @@ public:
 
           if (targetParam != nullptr || isBuiltin) {
             if (ccNum >= 0 && ccNum < 128 &&
-                ccPassthroughMap.find(ccNum) == ccPassthroughMap.end()) {
+                ccPassthroughTable[(size_t)ccNum].load(std::memory_order_acquire) < 0) {
               consumedParamCCs[ccNum] = true;
             }
             if (map.toggle) {
@@ -3327,9 +3351,8 @@ private:
   std::map<int, CCMapping> ccParameterMappings;
   mutable juce::SpinLock ccMappingLock; // Thread-safe access for audio thread
 
-  // CC passthrough remap (incoming CC -> outgoing CC)
-  std::map<int, int> ccPassthroughMap;
-  mutable juce::SpinLock ccPassthroughLock;
+  // CC passthrough remap (incoming CC -> outgoing CC, -1 = unmapped)
+  std::array<std::atomic<int>, 128> ccPassthroughTable;
   juce::MidiBuffer passthroughScratch; // pre-allocated to avoid per-block alloc
   juce::MidiBuffer mixerCCScratch;     // scratch for mixer-CC stripping (FOH/IEM)
 

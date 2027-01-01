@@ -247,6 +247,8 @@ bool RigSerializer::varToSong(const juce::var& rig, Song& out) {
             ps.epState = v.getProperty("epState", juce::var());
             ps.isSoundFont = (bool)v.getProperty("isSoundFont", false);
             ps.soundFontState = v.getProperty("soundFontState", juce::var());
+            ps.isGrand73 = (bool)v.getProperty("isGrand73", false);
+            ps.grand73State = v.getProperty("grand73State", juce::var());
             ps.isPedalboard = (bool)v.getProperty("isPedalboard", false);
             ps.pedalboardState = v.getProperty("pedalboardState", juce::var());
             ps.fromSounds = (bool)v.getProperty("fromSounds", false);
@@ -532,6 +534,9 @@ juce::var RigSerializer::songToVar(const Song& song) {
         o->setProperty("isSoundFont", ps.isSoundFont);
         if (ps.soundFontState.isObject())
             o->setProperty("soundFontState", ps.soundFontState);
+        o->setProperty("isGrand73", ps.isGrand73);
+        if (ps.grand73State.isObject())
+            o->setProperty("grand73State", ps.grand73State);
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
@@ -669,7 +674,7 @@ juce::var RigSerializer::songToVar(const Song& song) {
 
         juce::Array<juce::var> chainNodes;
         for (const auto& ps : s.chain) {
-            if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isPedalboard)
+            if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isGrand73 || ps.isPedalboard)
                 chainNodes.add(writePluginState(ps));
             else
                 chainNodes.add(juce::var());
@@ -796,6 +801,9 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
         o->setProperty("isSoundFont", ps.isSoundFont);
         if (ps.soundFontState.isObject())
             o->setProperty("soundFontState", ps.soundFontState);
+        o->setProperty("isGrand73", ps.isGrand73);
+        if (ps.grand73State.isObject())
+            o->setProperty("grand73State", ps.grand73State);
         o->setProperty("isPedalboard", ps.isPedalboard);
         if (ps.pedalboardState.isObject())
             o->setProperty("pedalboardState", ps.pedalboardState);
@@ -913,7 +921,7 @@ juce::var RigSerializer::serializeStripVar(const SongSlot& slot) {
 
     juce::Array<juce::var> chainNodes;
     for (const auto& ps : slot.chain) {
-        if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isPedalboard)
+        if (ps.path.isNotEmpty() || ps.isMidiOut || ps.isSynth || ps.isFm || ps.isB3 || ps.isEp || ps.isSoundFont || ps.isGrand73 || ps.isPedalboard)
             chainNodes.add(writePluginState(ps));
         else
             chainNodes.add(juce::var());
@@ -1091,6 +1099,8 @@ bool RigSerializer::parseStripVar(const juce::var& cv, SongSlot& outSlot) {
                 ps.epState = pv.getProperty("epState", juce::var());
                 ps.isSoundFont = (bool)pv.getProperty("isSoundFont", false);
                 ps.soundFontState = pv.getProperty("soundFontState", juce::var());
+                ps.isGrand73 = (bool)pv.getProperty("isGrand73", false);
+                ps.grand73State = pv.getProperty("grand73State", juce::var());
                 ps.isPedalboard = (bool)pv.getProperty("isPedalboard", false);
                 ps.pedalboardState = pv.getProperty("pedalboardState", juce::var());
             }
