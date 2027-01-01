@@ -76,9 +76,6 @@ MainComponent::MainComponent() {
     }
   }
 
-  loadEngineTuningSettings();
-  applyEngineTuningSettings();
-
   if constexpr (FanfareConstants::kWorkingSetLockEnabled) {
     // Lock a generous working set minimum so Windows cannot page out VST sample
     // libraries when other applications demand RAM. The 2 GB max we used before
@@ -107,6 +104,11 @@ MainComponent::MainComponent() {
       " mmcss=" + (FanfareConstants::kMmcssEnabled ? "1" : "0") +
       " execstate=" + (FanfareConstants::kExecStateLockEnabled ? "1" : "0"));
 #endif
+  // Engine tuning settings are portable: on Windows they also drive affinity /
+  // MMCSS / EcoQoS (inside applyEngineTuningSettings); everywhere else the
+  // portable tail applies the parallel-processing pipeline choice.
+  loadEngineTuningSettings();
+  applyEngineTuningSettings();
   // Initialize MIDI collector with default rate
   midiCollector.reset(FanfareConstants::kDefaultSampleRate);
   incomingMidiScratch.ensureSize(FanfareConstants::kMidiScratchBytes);
@@ -1061,7 +1063,7 @@ void MainComponent::stopUsbDeviceWatcher() {
     usbNotifyHwnd = nullptr;
   }
 }
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_LINUX
 void MainComponent::startUsbDeviceWatcher() {
   midiHotplugConnection = juce::MidiDeviceListConnection::make([this]() {
     usbTopologyDirty.store(true, std::memory_order_release);
@@ -1243,7 +1245,7 @@ void MainComponent::checkAndRecoverAudioDevice() {
   const bool probeWinMm = nowCheckMs < midiProbeUntilMs;
   const int winMmCount = probeWinMm ? (int)::midiInGetNumDevs() : lastWinMmMidiInCount;
   const bool midiCountChanged = (winMmCount != lastWinMmMidiInCount);
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_LINUX
   const bool midiCountChanged = topologyChanged;
 #else
   const bool midiCountChanged = false;
@@ -1472,6 +1474,8 @@ void MainComponent::loadAudioSettings() {
         Fanfare::AudioSettingsXml::dropInputDeviceWithoutChannels(*xml);
 #if JUCE_MAC
         desiredAudioDeviceType = xml->getStringAttribute("deviceType", "CoreAudio");
+#elif JUCE_LINUX
+        desiredAudioDeviceType = xml->getStringAttribute("deviceType", "ALSA");
 #else
         desiredAudioDeviceType = xml->getStringAttribute("deviceType", "ASIO");
 #endif

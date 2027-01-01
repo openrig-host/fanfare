@@ -451,7 +451,7 @@ private:
 #ifdef _WIN32
   void *usbNotifyHwnd = nullptr;
   void *usbNotifyHandle = nullptr;
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_LINUX
   juce::MidiDeviceListConnection midiHotplugConnection;
 #endif
   juce::Component::SafePointer<juce::Component> activeAudioSelector;
