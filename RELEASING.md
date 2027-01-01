@@ -19,15 +19,13 @@ Items marked **[CONFIRM]** were inferred from the repo, not verified against the
 
 ## Version naming
 
-Two forms are in play. Keep them in sync.
+Follow semantic versioning per [release-policy.md](Source/docs/specs/current/platform/release-policy.md) — feature promotions bump minor (`v2.1.0`, `v2.2.0`), fixes bump patch (`v2.1.1`). Keep all forms in sync:
 
 | Form | Example | Used in |
 |---|---|---|
-| Marketing version `X.Y` | `1.88` | git tag `v1.88`, zip names, release title, manual |
-| Project version `X.Y.Z` | `1.8.80` | `project(Fanfare VERSION ...)` in `CMakeLists.txt`, exe VERSIONINFO, mac bundle |
-| Installer version | `1.88.0` | `-Version` for the installer script: MSI `1.88.0`, MSIX `1.88.0.0` |
-
-Fixes-only releases use a third number, for example `1.8.41`. See the Releases section of [ROADMAP.md](ROADMAP.md).
+| Git tag & release title | `v2.1.0` | immutable `refs/tags/v*` tag, GitHub Release title, manual |
+| Project version `X.Y.Z` | `2.1.0` | `project(Fanfare VERSION ...)` in `CMakeLists.txt`, exe VERSIONINFO, mac bundle |
+| Installer version | `2.1.0` | `-Version` for the installer script: MSI `2.1.0`, MSIX `2.1.0.0` |
 
 ## 0. Prerequisites (Windows machine)
 
@@ -62,6 +60,12 @@ Use `"Visual Studio 17 2022"` on VS 2022. The `build-win` folder is already conf
 Output: `build-win\Fanfare_artefacts\Release\Fanfare.exe`. Copy it to the repo root as `Fanfare.exe`. The installer script expects it there by default, and `*.exe` is gitignored so it won't be committed.
 
 Smoke test: launch it, confirm the About/version text matches, confirm the audio device list shows ASIO.
+
+Before promoting any `v*` Recommended Release tag, run the local 3-tier QA suite and attach the resulting `qa-report.json` to the GitHub Release as the verification receipt:
+
+```powershell
+python tools/run_release_qa.py
+```
 
 ## 3. Build MSI and MSIX
 
@@ -119,10 +123,8 @@ One-paragraph stage summary.
 
 ## Downloads
 - Windows installer: Fanfare-2.1.0-x64.msi
-- Windows portable: Fanfare.exe / Fanfare-v2.1-win64-full.zip
-- macOS (Universal, Apple Silicon + Intel, signed & notarized): Fanfare-v2.1-macOS-Universal.zip
-```
-- Source: Fanfare-v1.88-win64-full.zip
+- Windows portable: Fanfare.exe / Fanfare-v2.1.0-win64-full.zip
+- macOS (Universal, Apple Silicon + Intel, signed & notarized): Fanfare-v2.1.0-macOS-Universal.zip
 - Microsoft Store: https://apps.microsoft.com/detail/9mw95413hg69
 
 Known issues / upgrade notes.
@@ -133,20 +135,20 @@ Source the bullets from `git log <previous-tag>..HEAD --oneline` and the ROADMAP
 ## 8. Tag, push, create the GitHub release
 
 ```powershell
-git tag v1.88
+git tag v2.1.0
 git push origin trunk --tags
 ```
 
-Pushing to `trunk` triggers CI, which builds macOS and runs tests on both platforms. The Windows CI job produces no artifact on purpose: runners lack ASIO, so a CI exe would be misleading.
+Pushing to `trunk` triggers CI (`build-windows` with bundled JUCE 8.0.12 ASIO headers + `build-macos-arch` / `package-macos-universal`) and updates the rolling `nightly` pre-release. Pushing a `v*` tag builds, signs, and notarizes the Universal macOS bundle as well. Published `v*` tags are immutable via GitHub Tag Rulesets.
 
-Create the release (web UI at https://github.com/openrig-host/fanfare/releases/new, or `gh release create v1.88`). Generate `SHA256SUMS.txt` for every uploaded binary first:
+Create the release (web UI at https://github.com/openrig-host/fanfare/releases/new, or `gh release create v2.1.0`). Generate `SHA256SUMS.txt` for every uploaded binary first:
 
 ```powershell
 $assets = @(
     "Fanfare.exe",
-    "installer\output\Fanfare-1.88.0-x64.msi",
-    "installer\output\Fanfare-v1.88-win64-full.zip",
-    "build-mac\Fanfare-v1.88-macOS-Universal.zip"
+    "installer\output\Fanfare-2.1.0-x64.msi",
+    "installer\output\Fanfare-v2.1.0-win64-full.zip",
+    "build-mac\Fanfare-v2.1.0-macOS-Universal.zip"
 ) | Where-Object { Test-Path $_ }
 $assets | ForEach-Object {
     $h = (Get-FileHash -Path $_ -Algorithm SHA256).Hash.ToLower()
@@ -157,20 +159,19 @@ $assets | ForEach-Object {
 Attach:
 
 1. `Fanfare.exe`
-2. `installer\output\Fanfare-1.88.0-x64.msi`
-3. `installer\output\Fanfare-v1.88-win64-full.zip`
-4. `Fanfare-v1.88-Manual.html` (copy of `docs\manual.html`)
+2. `installer\output\Fanfare-2.1.0-x64.msi`
+3. `installer\output\Fanfare-v2.1.0-win64-full.zip`
+4. `Fanfare-v2.1.0-Manual.html` (copy of `docs\manual.html`)
 5. `installer\output\SHA256SUMS.txt`
+6. `qa-report.json` (from `python tools/run_release_qa.py`)
 
 Do **not** attach the `.msix`, `.msixupload`, `.appxsym` or `.pdb`.
 
 ## 9. Add the macOS build
 
-1. In GitHub, open Actions, then the "Build Fanfare (Windows & macOS)" run for the release commit, and download the `Fanfare-macOS` artifact. It contains `Fanfare-macOS-Universal.zip`.
-2. Rename it to `Fanfare-v1.88-macOS-Universal.zip`.
-3. Upload it to the release.
-
-Caveat: the CI mac build is signed ad hoc or unsigned. No Apple notarization step exists in the workflow. **[CONFIRM]** If that's true, mention the Gatekeeper workaround (right-click, Open) in the release notes.
+1. In GitHub, open Actions, then the "Build Fanfare (Windows & macOS)" run for the `v*` tag, and download the signed & notarized `Fanfare-macOS` artifact (`Fanfare-macOS-Universal.zip`).
+2. Rename it to `Fanfare-v2.1.0-macOS-Universal.zip` and include it in `SHA256SUMS.txt`.
+3. Upload it to the release and update the macOS Sparkle appcast per [tools/SPARKLE_RELEASE.md](tools/SPARKLE_RELEASE.md).
 
 ## 10. Post-release checklist
 
