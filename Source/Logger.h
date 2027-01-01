@@ -2,6 +2,8 @@
 
 #include <JuceHeader.h>
 #include <cmath>
+#include <cstdio>
+#include <cstring>
 #include <exception>
 #include <cstdlib>
 
@@ -12,13 +14,15 @@
 #include <psapi.h>
 #pragma comment(lib, "dbghelp.lib")
 #pragma comment(lib, "psapi.lib")
-#elif defined(__APPLE__)
+#elif defined(__APPLE__) || defined(__linux__)
 #include <csignal>
 #include <execinfo.h>
 #include <fcntl.h>
+#include <unistd.h>
+#if defined(__APPLE__)
 #include <mach/mach.h>
 #include <sys/sysctl.h>
-#include <unistd.h>
+#endif
 #endif
 
 inline std::atomic<uint32_t> g_audioThreadId{0};
@@ -73,6 +77,38 @@ inline ProcessMemoryStats getMemoryStats() {
       stats.freeSystemRamBytes = (size_t)freeBytes;
       const uint64_t usedBytes = totalMem > freeBytes ? (totalMem - freeBytes) : 0;
       stats.systemRamLoadPercent = (int)((usedBytes * 100ULL) / totalMem);
+    }
+  }
+#elif defined(__linux__)
+  // Linux: resident set from /proc/self/statm, system memory from /proc/meminfo.
+  {
+    FILE* statm = ::fopen("/proc/self/statm", "r");
+    if (statm != nullptr) {
+      long totalPages = 0, residentPages = 0;
+      if (::fscanf(statm, "%ld %ld", &totalPages, &residentPages) == 2 && residentPages > 0) {
+        const long pageSize = ::sysconf(_SC_PAGESIZE);
+        stats.workingSetBytes = (size_t)(residentPages * pageSize);
+        stats.privateCommitBytes = stats.workingSetBytes;
+      }
+      ::fclose(statm);
+    }
+    FILE* meminfo = ::fopen("/proc/meminfo", "r");
+    if (meminfo != nullptr) {
+      char key[64];
+      long valueKb = 0;
+      long totalKb = 0, availableKb = 0;
+      while (::fscanf(meminfo, "%63[^:]: %ld kB\n", key, &valueKb) == 2) {
+        if (std::strcmp(key, "MemTotal") == 0) totalKb = valueKb;
+        else if (std::strcmp(key, "MemAvailable") == 0) availableKb = valueKb;
+        if (totalKb > 0 && availableKb > 0) break;
+      }
+      ::fclose(meminfo);
+      if (totalKb > 0) {
+        stats.totalSystemRamBytes = (size_t)totalKb * 1024;
+        stats.freeSystemRamBytes = (size_t)(availableKb > 0 ? availableKb : 0) * 1024;
+        const long usedKb = availableKb > 0 ? (totalKb - availableKb) : 0;
+        stats.systemRamLoadPercent = (int)((usedKb * 100) / totalKb);
+      }
     }
   }
 #endif
@@ -630,12 +666,12 @@ inline void setupCrashHandlers() {
     ::ExitProcess(1);
   });
 }
-#elif defined(__APPLE__)
-inline char g_macCrashLogPath[1024] = {0};
+#elif defined(__APPLE__) || defined(__linux__)
+inline char g_posixCrashLogPath[1024] = {0};
 
 inline void fanfarePosixSignalHandler(int sig) {
-  if (g_macCrashLogPath[0] != '\0') {
-    int fd = ::open(g_macCrashLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (g_posixCrashLogPath[0] != '\0') {
+    int fd = ::open(g_posixCrashLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
     if (fd >= 0) {
       const char *sigName = "UNKNOWN";
       switch (sig) {
@@ -646,7 +682,11 @@ inline void fanfarePosixSignalHandler(int sig) {
         case SIGFPE:  sigName = "SIGFPE (Floating Point Exception)"; break;
         default: break;
       }
+#if defined(__APPLE__)
       const char hdr[] = "\n=== FANFARE MACOS CRASH REPORT ===\nSignal: ";
+#else
+      const char hdr[] = "\n=== FANFARE LINUX CRASH REPORT ===\nSignal: ";
+#endif
       (void)::write(fd, hdr, sizeof(hdr) - 1);
       (void)::write(fd, sigName, std::strlen(sigName));
       const char btHdr[] = "\nBacktrace:\n";
@@ -659,7 +699,8 @@ inline void fanfarePosixSignalHandler(int sig) {
       ::close(fd);
     }
   }
-  // Re-raise with default handler so macOS CrashReporter still captures a full .ips report.
+  // Re-raise with the default handler so the OS crash reporter (macOS
+  // CrashReporter / Linux core-dump handler) still captures a full report.
   ::raise(sig);
 }
 
@@ -667,8 +708,8 @@ inline void setupCrashHandlers() {
   auto crashFile = FanfareLog::getLogFile().getSiblingFile("OpenRig_crash.txt");
   crashFile.getParentDirectory().createDirectory();
   auto utf8 = crashFile.getFullPathName().toRawUTF8();
-  std::strncpy(g_macCrashLogPath, utf8, sizeof(g_macCrashLogPath) - 1);
-  g_macCrashLogPath[sizeof(g_macCrashLogPath) - 1] = '\0';
+  std::strncpy(g_posixCrashLogPath, utf8, sizeof(g_posixCrashLogPath) - 1);
+  g_posixCrashLogPath[sizeof(g_posixCrashLogPath) - 1] = '\0';
 
   struct sigaction sa{};
   sa.sa_handler = fanfarePosixSignalHandler;
@@ -690,7 +731,7 @@ namespace FanfareLog {
   using ::amplitudeToLogScale;
   using ::safeExecutePluginCall;
   using ::crashHandler;
-#if defined(_WIN32) || defined(__APPLE__)
+#if defined(_WIN32) || defined(__APPLE__) || defined(__linux__)
   using ::setupCrashHandlers;
 #endif
 }
