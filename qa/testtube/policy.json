@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "fanfare-dev-pr",
+  "tier": "pr",
+  "require_clean_tree": false,
+  "allow_known_failures": false,
+  "require_release_eligible": false,
+  "required_tiers": ["pr"],
+  "required_tags": ["smoke", "critical"],
+  "known_failures": [],
+  "global_budget_seconds": 600
+}
