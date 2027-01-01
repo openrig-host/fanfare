@@ -19,6 +19,39 @@ ctest --test-dir build-mac --output-on-failure
 
 This produces `build-mac/Fanfare_artefacts/Release/Fanfare.app`. If you have a code-signing certificate named `Fanfare Local Dev` in your Keychain (or pass `-DFANFARE_CODESIGN_IDENTITY="..."`), CMake automatically signs the bundle with `installer/macos/entitlements.plist`.
 
+## Linux Build (x86_64, Phase 1)
+
+Requirements: CMake, Ninja, GCC (or Clang), JUCE 8.0.12 (e.g. `~/JUCE`), and the JUCE Linux development packages:
+
+```bash
+sudo apt-get install ninja-build pkg-config \
+  libasound2-dev libjack-jackd2-dev \
+  libfreetype6-dev libfontconfig1-dev \
+  libx11-dev libxext-dev libxrender-dev libxrandr-dev \
+  libxinerama-dev libxcursor-dev libxcomposite-dev \
+  libgl1-mesa-dev libglu1-mesa-dev \
+  libcurl4-openssl-dev libsqlite3-dev
+```
+
+```bash
+cmake -B build-linux -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DJUCE_ROOT="$HOME/JUCE"
+cmake --build build-linux --parallel 4
+ctest --test-dir build-linux --output-on-failure
+```
+
+This produces `build-linux/Fanfare_artefacts/Fanfare`. Linux uses ALSA (JACK when available) instead of ASIO/CoreAudio. User data lives under `~/.config/Fanfare` (settings) and `~/.local/share/Fanfare` (downloaded sound-library payloads), honoring `XDG_CONFIG_HOME` / `XDG_DATA_HOME` / `XDG_CACHE_HOME`. Plugin search paths follow the Linux conventions: `~/.vst3`, `/usr/local/lib/vst3`, `/usr/lib/vst3`, `~/.clap`, `/usr/local/lib/clap`, `/usr/lib/clap`, `~/.vst`, `/usr/local/lib/vst`, `/usr/lib/vst`, plus JUCE's LV2 defaults (`~/.lv2`, `/usr/local/lib/lv2`, `/usr/lib/lv2`).
+
+Phase 1 scope and known Linux limitations:
+
+- Plugin hosting: VST3, LV2, VST 2.4 and CLAP load and process audio. CLAP plugin GUIs are **not embedded yet** — the host uses its generic parameter editor (X11 GUI embedding is Phase 2).
+- Gig Notepad PDF charts open in the **system PDF viewer** (via `xdg-open`) instead of an embedded viewer (poppler-cpp viewer is Phase 2).
+- Stage Hotspot is **unsupported** — the UI says so and points at NetworkManager (`nm-connection-editor`) or a stage router; it never pretends to start a hotspot.
+- Plugin mirror native-window capture/input is unsupported; JUCE-component mirroring still works (X11 capture/injection is Phase 2).
+- Thermal badge reads `/sys/class/thermal/thermal_zone*/temp` when the machine exposes thermal zones; no reading is shown when none exist (common in VMs).
+- No AppImage packaging yet (Phase 2); no Linux artifacts are published to `nightly` until the port is verified on real hardware.
+
 ## Sparkle releases (macOS)
 
 The [release runbook](tools/SPARKLE_RELEASE.md) covers signing, publishing, and testing stable and nightly updates.
