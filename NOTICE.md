@@ -28,10 +28,11 @@ Files: `aligned_buf.h`, `controllers.h`, `env.cc/h`, `exp2.cc/h`,
 - Licensed under the **Apache License 2.0** (see the license header in each
   file). Dexed's README states the msfa component remains Apache 2.0 so it
   can be shared between projects. Apache 2.0 is compatible with GPL v3.
-- These files are vendored **unmodified**. Fanfare's note/voice layer
-  (`FmVoice.h`, `FmEngine.h`) is Fanfare's own code built on top of these
-  modules and is GPL v3. `FmSupport.cpp` provides the `dexed_trace` stub the
-  core expects.
+- These files are vendored **unmodified**. `FmVoice.h` adapts msfa's
+  `Dx7Note` (Apache 2.0, Copyright 2012 Google Inc. / Pascal Gauthier) for
+  Fanfare's voice layer; the remaining FM engine, presets, and UI files are
+  original Fanfare code under GPL v3. `FmSupport.cpp` provides the
+  `dexed_trace` stub the core expects.
 
 ## DX7 voice/sysex data layout — `Source/Synth/Fm/FmVoiceData.h`
 
@@ -75,6 +76,34 @@ Fanfare code under GPL v3.
   Fanfare is a CLAP **host**, not a CLAP plug-in.
 - Hosting implementation (`Source/Clap*.{h,cpp}`) is original Fanfare code
   under GPL v3.
+
+## sfizz SFZ synthesis engine — fetched at build time via `CMakeLists.txt`
+
+- Copyright (c) 2021-2023, sfizz contributors.
+- From [sfztools/sfizz](https://github.com/sfztools/sfizz) (tag `1.2.3`).
+- Licensed under the **BSD 2-Clause License** (compatible with GPL v3).
+- Linked statically (`sfizz::static`) for native SFZ playback in Quadra and
+  Grand 73. `sfizz` bundles permissive third-party sub-libraries including
+  Abseil (Apache 2.0), pugixml (MIT), KissFFT (BSD-3-Clause), WavPack
+  (BSD-3-Clause), and audio file decoders (MIT / BSD / Unlicense).
+
+## shine fixed-point MP3 encoder — fetched at build time via `CMakeLists.txt`
+
+- From [toots/shine](https://github.com/toots/shine) (commit `1fbbe00843feece1166cc06b6599b91c5401edfa`).
+- Licensed under the **GNU Library General Public License v2 (LGPL-2.0)**
+  (compatible with GPL v3).
+- Used for built-in FOH Mains MP3 recording (`192 kbps` / `320 kbps`).
+
+## JUCE 8 & optional macOS Sparkle 2 — linked at build time
+
+- **[JUCE](https://juce.com) (`8.0.12`):** Cross-platform audio/GUI framework
+  linked under the **GPL v3** license. Steinberg ASIO SDK headers bundled in
+  JUCE's audio module are used under the GPL v3 option of Steinberg's dual
+  license.
+- **[Sparkle 2](https://sparkle-project.org/) (macOS direct-download builds
+  only, optional):** Auto-update framework licensed under the **MIT License**,
+  bundled only when configured with `FANFARE_SPARKLE_RELEASE=ON` or
+  `FANFARE_SPARKLE_DEMO=ON`.
 
 ## VST 2.x interface headers — in-repo, clean-room
 
