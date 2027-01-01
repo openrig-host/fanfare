@@ -2307,10 +2307,10 @@ void resetSongStrip(RackSlot& slot, int index) {
 }
 }
 
-void FanfareEngine::applyRig(const juce::var &rig) 
+bool FanfareEngine::applyRig(const juce::var &rig) 
 {
     if (!rig.isObject())
-      return;
+      return false;
 
     struct ReapFlushOnExit {
       FanfareEngine &eng;
@@ -2329,7 +2329,7 @@ void FanfareEngine::applyRig(const juce::var &rig)
 
     ScopedAudioQuietWindow quietWindow(*this);
     if (!quietWindow.acquired())
-      return;
+      return false;
     juce::ScopedLock sl(lock);
 
     // Note: ScopedAudioQuietWindow pauses audio processing cleanly without spinning or priority inversions.
@@ -2962,6 +2962,8 @@ void FanfareEngine::applyRig(const juce::var &rig)
       fadeSamples = currentBlockSize;
     postLoadFadeTotal.store(fadeSamples);
     postLoadFadeRemaining.store(fadeSamples);
+    committedRackId.fetch_add(1, std::memory_order_acq_rel);
+    return true;
   }
 
   
@@ -4334,8 +4336,8 @@ void FanfareEngine::clearMasterChains()
 
   
 
-void FanfareEngine::clearAllRacks(bool includePersistent) {
-    clearRack(includePersistent, false);
+bool FanfareEngine::clearAllRacks(bool includePersistent) {
+    return clearRack(includePersistent, false);
 }
 
 bool FanfareEngine::resetSongRack() {
@@ -4382,6 +4384,7 @@ bool FanfareEngine::clearRack(bool includePersistent, bool resetSongStrips) {
       juce::ScopedLock sLock(stagingLock);
       lastAppliedPluginStates.clear();
     }
+    committedRackId.fetch_add(1, std::memory_order_acq_rel);
     logToFile("TRACE: clearAllRacks() completed - all slot and master plugins unloaded.");
     return true;
   }

@@ -1409,7 +1409,11 @@ void importRigFromJson(const juce::String &json) {
     }
   }
   void flushPendingReusedStateRestores();
-void applyRig(const juce::var &rig);
+  // applyRig and clearAllRacks return false if the requested mutation cannot start.
+  bool applyRig(const juce::var &rig);
+  std::uint64_t getCommittedRackId() const noexcept {
+    return committedRackId.load(std::memory_order_acquire);
+  }
 void performLegacyMigration();
 Fanfare::Song getSongRepresentation(const juce::String& songName = "Current Rig");
 void importRigFromSong(const Fanfare::Song& song) {
@@ -1485,7 +1489,7 @@ void clearMasterChains();
 bool findPrimaryPluginDescription(const juce::String &path,
                                   juce::PluginDescription &outDesc,
                                   juce::String &outError);
-void clearAllRacks(bool includePersistent = false);
+bool clearAllRacks(bool includePersistent = false);
 bool resetSongRack();
 enum class StripClear { plugins, wholeStrip };
 bool clearStrip(int slotIdx, StripClear clear);
@@ -2061,6 +2065,7 @@ double stressTestPhase = 0.0;
 int stressTestLastNote[FanfareConstants::kNumSlots];
 public:
   std::atomic<bool> stressTestActive{false};
+  std::atomic<std::uint64_t> committedRackId{0};
 // Staging cache for async rig transitions: plugin instances built off-thread
   // by RigBuilder, keyed by rack location (see stagingKeyFor()).
   juce::CriticalSection stagingLock;
