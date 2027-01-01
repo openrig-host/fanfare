@@ -1,6 +1,8 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <atomic>
+#include <cstdint>
 #include "Logger.h"
 #include "FanfareEngine.h"
 #include "RigBuilder.h"
@@ -11,30 +13,28 @@ namespace Fanfare {
 /**
     RigTransitioner
     ---------------
-    Orchestrates trustworthy song-to-song switching with rollback-by-
-    construction: the live rack is NEVER touched until a fully validated
-    replacement is ready.
-
-    Pipeline (all off the audio thread; the message thread stays responsive):
-      1. Load + migrate the rig JSON (RigSerializer).
-      2. Build changed plugins off-thread into the staging cache, with silent
-         processBlock validation (RigBuilder). Reuse-by-path = zero cost.
-      3. If off-thread build failed, retry ONLY the failed plugins on the
-         message thread (some VST3s require message-thread instantiation).
-      4. Acquire the engine callback lock once and applyRig() (fast: heavy
-         work already done, cached instances just swap in).
-      5. Clear the staging cache and notify the UI.
-
-    At no point is the current rig partially replaced: any failure before step
-    4 leaves the live rack 100% intact.
+    Loads and prepares a song off the audio thread. Mutations run on the
+    message thread and report their actual outcome. Clean Slate clears the
+    previous rack before preparation, so a later failure may leave it unavailable.
 */
 class RigTransitioner : public juce::Thread {
 public:
+    enum class Outcome { applied, failed, cancelled };
+    enum class PreviousRack { retained, cleared, unknown };
+
+    struct Result {
+        Outcome outcome;
+        juce::String message;
+        PreviousRack previousRack = PreviousRack::retained;
+        std::vector<RigBuilder::FailedEntry> failedPlugins{};
+        std::uint64_t requestId = 0;
+        std::uint64_t committedRackId = 0;
+    };
+
     struct Callbacks {
-        // Invoked on the message thread.
+        // Both callbacks run on the message thread.
         std::function<void(juce::String)> onProgress;
-        // Invoked on the message thread when the transition finishes.
-        std::function<void(bool ok, juce::String message, int builtCount, const std::vector<RigBuilder::FailedEntry>& failedPlugins)> onComplete;
+        std::function<void(const Result&)> onComplete;
     };
 
     RigTransitioner(FanfareEngine &e)
@@ -47,8 +47,11 @@ public:
 
     bool isBusy() const { return isThreadRunning(); }
 
-    /** Non-blocking cancel request safe to call from the message thread UI. */
+    /** Request cancellation from the UI without waiting for the transition to finish. */
     void requestCancel() {
+        const juce::ScopedLock sl(stateLock);
+        if (currentRun)
+            currentRun->cancelRequested.store(true, std::memory_order_release);
         signalThreadShouldExit();
     }
 
@@ -58,6 +61,7 @@ public:
         if (isThreadRunning())
             return;
         auto st = std::make_shared<RunState>();
+        st->requestId = nextRequestId.fetch_add(1, std::memory_order_acq_rel);
         st->engine = &engine;
         st->engineAlive = engine.getAliveToken();
         st->alive = aliveFlag;
@@ -77,6 +81,7 @@ public:
         if (isThreadRunning())
             return;
         auto st = std::make_shared<RunState>();
+        st->requestId = nextRequestId.fetch_add(1, std::memory_order_acq_rel);
         st->engine = &engine;
         st->engineAlive = engine.getAliveToken();
         st->alive = aliveFlag;
@@ -92,7 +97,7 @@ public:
 
     void stopTransition() {
         if (isThreadRunning()) {
-            signalThreadShouldExit();
+            requestCancel();
             waitForThreadToExit(-1);
         }
         if (aliveFlag->load(std::memory_order_acquire))
@@ -126,131 +131,185 @@ public:
 
         if (!loaded.ok) {
             logToFile("TRACE: RigTransitioner load failed: " + loaded.errorMessage);
-            postComplete(st, false, loaded.errorMessage, 0);
+            eng.clearStagingCache();
+            postComplete(st, {Outcome::failed, loaded.errorMessage, PreviousRack::retained,
+                              {}, st->requestId, eng.getCommittedRackId()});
             return;
         }
 
-        // Clean Slate (freshBuild): If requested by the setup, completely unload
-        // all existing plugins from the live rack first so that complex setups
-        // (multi-Omnisphere, Kontakt + Zenology, heavy VSTs) build with full isolation.
-        bool isFreshBuild = (bool)loaded.rig.getProperty("freshBuild", false);
-        if (isFreshBuild) {
-            logToFile("TRACE: RigTransitioner freshBuild=true detected. Unloading all current plugins before build.");
+        auto previousRack = PreviousRack::retained;
+
+        // Clean Slate (freshBuild): unload existing plugins from the live rack
+        // first so heavy setups build with full isolation.
+        if ((bool)loaded.rig.getProperty("freshBuild", false)) {
             postProgress(st, "Unloading previous rig (Clean Slate)...");
             eng.clearStagingCache();
             eng.clearPreloadedCache();
 
-            auto clearDone = std::make_shared<juce::WaitableEvent>();
-            juce::MessageManager::getInstance()->callAsync([st, clearDone]() {
-                if (st->alive->load(std::memory_order_acquire) &&
-                    (!st->engineAlive || st->engineAlive->load(std::memory_order_acquire)))
-                    st->engine->clearAllRacks();
-                clearDone->signal();
+            const auto clear = mutateOnMessageThread(st, 30000, [](FanfareEngine& e) {
+                return e.clearAllRacks();
             });
-            bool cleared = false;
-            for (int w = 0; w < 150; ++w) {
-                if (clearDone->wait(200)) { cleared = true; break; }
-                if (threadShouldExit() || !st->alive->load(std::memory_order_acquire)) break;
+            if (clear != MutationResult::completed) {
+                postMutationFailure(st, clear, "clearing the rack for Clean Slate",
+                                    previousRack, eng.getCommittedRackId());
+                return;
             }
-            if (!cleared && !threadShouldExit()) {
-                logToFile("WARNING: clearAllRacks timed out (30s) waiting on message thread.");
-            }
+            previousRack = PreviousRack::cleared;
         }
 
-        if (threadShouldExit() || !st->alive->load(std::memory_order_acquire)) {
-            logToFile("TRACE: RigTransitioner exit requested after clear.");
-            postComplete(st, false, "Cancelled", 0, {});
+        if (shouldCancel(*st)) {
+            eng.clearStagingCache();
+            postComplete(st, {Outcome::cancelled, "Cancelled", previousRack,
+                              {}, st->requestId, eng.getCommittedRackId()});
             return;
         }
 
-        // 2. Build on this worker thread (keeps UI responsive; heavy plugins
-        //    like Kontakt won't freeze the app). Reuse-by-path ensures we
-        //    never create a second instance of the same plugin. Exception
-        //    guards in buildPluginFromVar catch any plugin that throws.
+        // 2. Build on this worker thread (reuse-by-path keeps single-instance
+        //    plugins safe; exception guards catch plugin build faults).
         postProgress(st, "Building plugins...");
         RigBuilder::Result build = RigBuilder::build(
             eng, loaded.rig,
             [st](const juce::String &msg) { postProgress(st, msg); },
             false,
-            [this, st]() { return threadShouldExit() || !st->alive->load(std::memory_order_acquire); });
+            [this, st]() { return shouldCancel(*st); });
         logToFile("TRACE: RigBuilder finished. ok=" + juce::String((int)build.ok) +
                   ", built=" + juce::String(build.builtCount) +
                   ", reused=" + juce::String(build.reusedCount) +
                   ", failed=" + juce::String((int)build.failedEntries.size()));
 
-        // 3. If some plugins failed, log the error but CONTINUE — the staging
-        //    cache has the successful ones, and failed slots stay empty.
-        //    We do NOT retry on the message thread: heavy plugins like Kontakt
-        //    can hang the message thread for minutes, freezing the UI.
+        // 3. Log missing/failed plugins and continue; failed sockets stay empty.
         if (!build.ok) {
             logToFile("WARNING: " + juce::String((int)build.failedEntries.size()) +
                       " plugin(s) failed to build: " + build.error);
         }
 
-        if (threadShouldExit() || !st->alive->load(std::memory_order_acquire)) {
-            logToFile("TRACE: RigTransitioner exit requested before apply.");
-            eng.clearStagingCache();
-            postComplete(st, false, "Cancelled", 0, {});
-            return;
-        }
-
-        // 4. Atomic apply under the callback lock on the message thread.
-        //    Timeout prevents hanging if a plugin blocks during state restore.
         postProgress(st, "Applying...");
-        logToFile("TRACE: RigTransitioner dispatching applyRig to main thread.");
-        auto sharedRig = std::make_shared<juce::var>(std::move(loaded.rig));
-        auto doneEvent = std::make_shared<juce::WaitableEvent>();
-        auto cancelledFlag = std::make_shared<std::atomic<bool>>(false);
-        juce::MessageManager::getInstance()->callAsync([st, sharedRig, doneEvent, cancelledFlag]() {
-            if (!cancelledFlag->load(std::memory_order_acquire) &&
-                st->alive->load(std::memory_order_acquire) &&
-                (!st->engineAlive || st->engineAlive->load(std::memory_order_acquire))) {
-                logToFile("TRACE: RigTransitioner applying rig on main thread.");
-                st->engine->applyRig(*sharedRig);
-            }
-            doneEvent->signal();
-        });
-        bool applied = false;
-        for (int w = 0; w < 600; ++w) {
-            if (doneEvent->wait(200)) { applied = true; break; }
-            if (threadShouldExit() || !st->alive->load(std::memory_order_acquire)) {
-                cancelledFlag->store(true, std::memory_order_release);
-                break;
-            }
-        }
-        if (!applied) {
-            cancelledFlag->store(true, std::memory_order_release);
-            eng.clearStagingCache();
-            if (threadShouldExit() || !st->alive->load(std::memory_order_acquire)) {
-                logToFile("TRACE: RigTransitioner apply cancelled.");
-                postComplete(st, false, "Cancelled", 0, {});
-                return;
-            }
-            logToFile("ERROR: applyRig timed out (120s)");
-            postComplete(st, false, "Apply timed out (120s) - possible plugin hang", 0, {});
+        const auto apply = mutateOnMessageThread(st, 120000,
+            [rig = std::move(loaded.rig)](FanfareEngine& e) { return e.applyRig(rig); });
+        eng.clearStagingCache();
+
+        if (apply != MutationResult::completed) {
+            postMutationFailure(st, apply, "switching songs",
+                                previousRack, eng.getCommittedRackId());
             return;
         }
-        logToFile("TRACE: RigTransitioner applyRig finished.");
 
-        // 5. Clean up and notify.
-        eng.clearStagingCache();
-        int total = build.builtCount + build.reusedCount;
-        juce::String msg = "Loaded (" + juce::String(build.builtCount) + " built, " +
-                           juce::String(build.reusedCount) + " reused)";
+        juce::String msg = "Loaded (" + juce::String(build.builtCount) +
+                           " built, " + juce::String(build.reusedCount) + " reused)";
         logToFile("TRACE: RigTransitioner completed successfully: " + msg);
-        postComplete(st, true, msg, total, build.failedEntries);
+        postComplete(st, {Outcome::applied, msg, previousRack, std::move(build.failedEntries),
+                          st->requestId, eng.getCommittedRackId()});
     }
 
 private:
     struct RunState {
+        std::uint64_t requestId = 0;
         FanfareEngine *engine = nullptr;
         std::shared_ptr<std::atomic<bool>> engineAlive;
         std::shared_ptr<std::atomic<bool>> alive;
+        std::atomic<bool> cancelRequested{false};
         bool useFile = true;
         juce::File sourceFile;
         juce::String sourceJson;
         Callbacks callbacks;
     };
+
+    enum class MutationResult {
+        waiting, running, completed, rejected, cancelled, timedOut, unavailable, interrupted
+    };
+
+    bool shouldCancel(const RunState& st) const {
+        return threadShouldExit() || st.cancelRequested.load(std::memory_order_acquire) ||
+               !st.alive->load(std::memory_order_acquire);
+    }
+
+    template <typename Mutation>
+    MutationResult mutateOnMessageThread(const std::shared_ptr<RunState>& st, int timeoutMs,
+                                         Mutation mutate) {
+        if (shouldCancel(*st))
+            return MutationResult::cancelled;
+
+        struct PendingMutation {
+            std::atomic<MutationResult> result{MutationResult::waiting};
+            juce::WaitableEvent finished;
+        };
+        auto pending = std::make_shared<PendingMutation>();
+        const auto deadline = juce::Time::getMillisecondCounterHiRes() + timeoutMs;
+        const bool posted = juce::MessageManager::callAsync([st, pending, deadline, mutate = std::move(mutate)] {
+            auto expected = MutationResult::waiting;
+            if (!pending->result.compare_exchange_strong(expected, MutationResult::running))
+                return;
+
+            auto result = MutationResult::unavailable;
+            if (st->alive->load(std::memory_order_acquire) &&
+                (!st->engineAlive || st->engineAlive->load(std::memory_order_acquire))) {
+                if (st->cancelRequested.load(std::memory_order_acquire)) {
+                    result = MutationResult::cancelled;
+                } else if (juce::Time::getMillisecondCounterHiRes() >= deadline) {
+                    result = MutationResult::timedOut;
+                } else {
+                    try {
+                        result = mutate(*st->engine) ? MutationResult::completed
+                                                     : MutationResult::rejected;
+                    } catch (...) {
+                        result = MutationResult::interrupted;
+                    }
+                }
+            }
+            pending->result.store(result, std::memory_order_release);
+            pending->finished.signal();
+        });
+        if (!posted)
+            return MutationResult::unavailable;
+
+        for (;;) {
+            auto result = pending->result.load(std::memory_order_acquire);
+            if (result == MutationResult::waiting) {
+                auto stop = MutationResult::waiting;
+                if (shouldCancel(*st))
+                    stop = MutationResult::cancelled;
+                else if (juce::Time::getMillisecondCounterHiRes() >= deadline)
+                    stop = MutationResult::timedOut;
+                if (stop != MutationResult::waiting &&
+                    pending->result.compare_exchange_strong(result, stop))
+                    return stop;
+            } else if (result != MutationResult::running) {
+                return result;
+            }
+            // Once the message thread claims the mutation, wait for its actual
+            // result before clearing staging or reporting completion.
+            pending->finished.wait(200);
+        }
+    }
+
+    static void postMutationFailure(const std::shared_ptr<RunState>& st, MutationResult result,
+                                    const juce::String& operation, PreviousRack previousRack,
+                                    std::uint64_t committedRackId) {
+        if (result == MutationResult::cancelled) {
+            postComplete(st, {Outcome::cancelled, "Cancelled", previousRack, {},
+                              st->requestId, committedRackId});
+            return;
+        }
+
+        juce::String message;
+        switch (result) {
+            case MutationResult::rejected:
+                message = "The audio engine was busy before " + operation + ". Try again.";
+                break;
+            case MutationResult::timedOut:
+                message = "Timed out before " + operation + ". Try again.";
+                break;
+            case MutationResult::interrupted:
+                message = "An error interrupted " + operation + ".";
+                previousRack = PreviousRack::unknown;
+                break;
+            default:
+                message = "Could not start " + operation + ". Try again.";
+                break;
+        }
+        postComplete(st, {Outcome::failed, message, previousRack, {},
+                          st->requestId, committedRackId});
+    }
 
     static void postProgress(const std::shared_ptr<RunState> &st, const juce::String &msg) {
         if (st && st->callbacks.onProgress && st->alive->load(std::memory_order_acquire)) {
@@ -263,19 +322,19 @@ private:
         }
     }
 
-    static void postComplete(const std::shared_ptr<RunState> &st, bool ok, const juce::String &msg,
-                             int builtCount, const std::vector<RigBuilder::FailedEntry> &failed = {}) {
-        if (st && st->callbacks.onComplete && st->alive->load(std::memory_order_acquire)) {
+    static void postComplete(const std::shared_ptr<RunState>& st, Result result) {
+        if (st->callbacks.onComplete && st->alive->load(std::memory_order_acquire)) {
             auto cb = st->callbacks.onComplete;
             auto alive = st->alive;
-            juce::MessageManager::callAsync([alive, cb, ok, msg, builtCount, failed]() {
+            juce::MessageManager::callAsync([alive, cb, result = std::move(result)]() {
                 if (alive->load(std::memory_order_acquire))
-                    cb(ok, msg, builtCount, failed);
+                    cb(result);
             });
         }
     }
 
     std::shared_ptr<std::atomic<bool>> aliveFlag = std::make_shared<std::atomic<bool>>(true);
+    std::atomic<std::uint64_t> nextRequestId{1};
     FanfareEngine &engine;
     juce::CriticalSection stateLock;
     std::shared_ptr<RunState> currentRun;

@@ -423,6 +423,7 @@ void MainComponent::loadRigAsync(const juce::File &file,
   }
 
   songLoadScheduled = true;
+  const auto cancelledBeforeStart = std::make_shared<bool>(false);
   bool anyPinned = false;
   for (int i = 0; i < engine.getNumSlots(); ++i) {
     if (engine.isSlotPersistent(i)) {
@@ -439,8 +440,12 @@ void MainComponent::loadRigAsync(const juce::File &file,
                      "Loading " + file.getFileNameWithoutExtension() + "...");
   if (loadingOverlay) {
     juce::Component::SafePointer<MainComponent> cancelSafeThis(this);
-    loadingOverlay->setOnCancel([cancelSafeThis]() {
-      if (cancelSafeThis != nullptr && cancelSafeThis->transitioner)
+    loadingOverlay->setOnCancel([cancelSafeThis, cancelledBeforeStart]() {
+      if (cancelSafeThis == nullptr || !cancelSafeThis->transitioner)
+        return;
+      if (cancelSafeThis->songLoadScheduled)
+        *cancelledBeforeStart = true;
+      else
         cancelSafeThis->transitioner->requestCancel();
     });
   }
@@ -450,11 +455,17 @@ void MainComponent::loadRigAsync(const juce::File &file,
   // Defer the transition slightly to guarantee that the message thread paints
   // the LoadingOverlay before heavy VST builds block the event loop.
   juce::Component::SafePointer<MainComponent> safeThis(this);
-  juce::Timer::callAfterDelay(50, [safeThis, file, highlight,
-                                   targetEntry]() {
+  juce::Timer::callAfterDelay(50, [safeThis, file, highlight, targetEntry,
+                                   cancelledBeforeStart]() {
     if (safeThis == nullptr || !safeThis->transitioner)
       return;
     safeThis->songLoadScheduled = false;
+    if (*cancelledBeforeStart) {
+      safeThis->hideLoadingOverlay();
+      Fanfare::SetlistManager::getInstance().finishRigLoad();
+      safeThis->showSongStatus("SONG: Switch cancelled (current song unchanged)");
+      return;
+    }
 
     safeThis->transitioner->transitionToFile(
         file,
@@ -465,14 +476,15 @@ void MainComponent::loadRigAsync(const juce::File &file,
             },
             [safeThis, highlight, file, targetEntry,
              fileName = file.getFileNameWithoutExtension()](
-                bool ok, juce::String message, int builtCount,
-                const std::vector<Fanfare::RigBuilder::FailedEntry> &failed) {
-              juce::ignoreUnused(highlight, builtCount);
+                const Fanfare::RigTransitioner::Result &result) {
+              using Outcome = Fanfare::RigTransitioner::Outcome;
+              using PreviousRack = Fanfare::RigTransitioner::PreviousRack;
+              juce::ignoreUnused(highlight);
               if (safeThis == nullptr)
                 return;
               safeThis->hideLoadingOverlay();
               safeThis->closeOrphanedPluginWindows();
-              if (ok) {
+              if (result.outcome == Outcome::applied) {
                 safeThis->suppressGlitchDetectionForMs(500);
                 safeThis->glitchTelemetry.resetUnderrunCounts();
                 safeThis->currentRigFile = file;
@@ -493,7 +505,7 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->repaint();
                 safeThis->refreshSceneButtons();
                 safeThis->refreshSnapshotRail();
-                if (failed.empty()) {
+                if (result.failedPlugins.empty()) {
                   safeThis->updateVacantStrips();
                 } else {
                   for (auto *comp : safeThis->rackSlotComponents)
@@ -509,10 +521,10 @@ void MainComponent::loadRigAsync(const juce::File &file,
                     comp->setCollapsed(false);
                   safeThis->resized();
                 }
-                safeThis->showSongStatus("SONG: " + message);
+                safeThis->showSongStatus("SONG: " + result.message);
 
-                if (!failed.empty()) {
-                  safeThis->showMissingPluginsWarning(failed);
+                if (!result.failedPlugins.empty()) {
+                  safeThis->showMissingPluginsWarning(result.failedPlugins);
                 }
 
                 auto &sm = Fanfare::SetlistManager::getInstance();
@@ -523,29 +535,52 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->updatePreloadStatus();
                 safeThis->persistSetlistSession();
               } else {
-                // The current song and cursor survive a failed switch.
-                Fanfare::SetlistManager::getInstance().finishRigLoad();
-                if (message == "Cancelled") {
+                auto &sm = Fanfare::SetlistManager::getInstance();
+                juce::String recovery = "The current song is unchanged.";
+                if (result.previousRack != PreviousRack::retained) {
+                  // Keep cursor and startup path as recovery references, but
+                  // bump songSessionGeneration so stale async save prompts cannot
+                  // overwrite the previous song with an empty/unknown rack.
+                  sm.setPlayingFile({});
+                  safeThis->currentRigFile = juce::File{};
+                  ++safeThis->songSessionGeneration;
+                  safeThis->notifyCCMappingWindowsSongChanged();
+                  safeThis->setupNameLabel.setText(
+                      TR_ID("label:no_song_loaded", "No song loaded"),
+                      juce::dontSendNotification);
+                  safeThis->syncVisibleStripsToRig(true);
+                  safeThis->refreshSceneButtons();
+                  safeThis->refreshSnapshotRail();
+                  safeThis->repaint();
+                  recovery = result.previousRack == PreviousRack::cleared
+                      ? "Clean Slate cleared the previous instrument and effect rack. Reopen a song to restore its rack."
+                      : "The state of the rack could not be confirmed. Reopen a song to restore its rack.";
+                }
+                sm.finishRigLoad();
+                if (result.outcome == Outcome::cancelled &&
+                    result.previousRack == PreviousRack::retained) {
                   safeThis->showSongStatus(
                       "SONG: Switch cancelled (current song unchanged)");
                   LOG_INFO("Rig transition cancelled by user for: " + fileName);
                 } else {
-                  juce::AlertWindow::showAsync(
-                      juce::MessageBoxOptions()
-                          .withIconType(juce::MessageBoxIconType::WarningIcon)
-                          .withTitle("Song Load Failed")
-                          .withMessage(
-                              message +
-                              "\n\nThe current song is unchanged. Open Rig "
-                              "Doctor to diagnose and repair this setup?")
-                          .withButton("Open Rig Doctor")
-                          .withButton("Close"),
-                      [safeThis, file](int result) {
-                        if (result == 1 && safeThis != nullptr)
+                  const bool cancelled = result.outcome == Outcome::cancelled;
+                  auto options = juce::MessageBoxOptions()
+                      .withIconType(juce::MessageBoxIconType::WarningIcon)
+                      .withTitle(cancelled ? "Song Load Cancelled" : "Song Load Failed");
+                  if (cancelled) {
+                    options = options.withMessage(recovery);
+                  } else {
+                    options = options.withMessage(result.message + "\n\n" + recovery +
+                        " Open Rig Doctor to diagnose and repair this setup?")
+                        .withButton("Open Rig Doctor");
+                  }
+                  juce::AlertWindow::showAsync(options.withButton("Close"),
+                      [safeThis, file, cancelled](int choice) {
+                        if (!cancelled && choice == 1 && safeThis != nullptr)
                           safeThis->showRigDoctorModal(file);
                       });
-                  LOG_ERROR("Failed to load rig: " + message +
-                            " file: " + fileName);
+                  LOG_ERROR("Rig transition did not apply: " + fileName +
+                            " - " + result.message);
                 }
               }
             }});
