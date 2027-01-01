@@ -8,7 +8,8 @@ namespace {
 
 juce::Typeface::Ptr loadGzippedTypeface(const unsigned char* gzData, size_t gzLen) {
   juce::MemoryInputStream mis(gzData, gzLen, false);
-  juce::GZIPDecompressorInputStream gz(mis);
+  juce::GZIPDecompressorInputStream gz(
+      &mis, false, juce::GZIPDecompressorInputStream::gzipFormat);
   juce::MemoryBlock uncompressed;
   gz.readIntoMemoryBlock(uncompressed);
   if (uncompressed.getSize() == 0)
