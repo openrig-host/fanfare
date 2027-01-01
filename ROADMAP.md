@@ -2,161 +2,166 @@
 
 The README says what Fanfare is. This file says what comes next. Statuses
 are honest and dated. **Done** means it shipped in a release. **In flight**
-means the code exists but is not on trunk. **Planned** means decided and
-not started. **Open** questions get answered when the work starts.
+means a PR or branch exists but is not yet merged on `trunk`. **Planned**
+means decided and not started. **Open** questions get answered when the
+work starts.
 
-Audited against trunk v1.90 (`1.9.0`) on 2026-12-09.
+Audited against `origin/trunk` @ `f5f688d4b` (`v2.1.0` + PR #59) on 2027-01-01.
 
-## 0. Reliability first
+---
 
-Players will not risk a gig on an app that can drop the show, however good
-the extras. The reliability package comes before the new features below.
+## 0. Current focus — `2.1.x` stabilization (keep the engine, harden ownership)
 
-| What players need | Status | Where it stands |
-|---|---|---|
-| A failed load never stops the current rig | **Done** | Song changes are atomic with automatic rollback; setlists preload; a failed transition leaves the current rig playing |
-| A panic button that works | **Done** | All held MIDI off within one audio block |
-| A plugin scan that cannot hang | **Done** | Out-of-process `--scan-plugin` worker with watchdog timeout and auto-quarantine, layered on top of the persistent plugin description cache (v1.89). |
-| A crashing plugin cannot take the show down | **Partly** | Load-time dead-man's-pedal quarantine and out-of-process scan shipped in v1.89. Mid-set runtime sandboxing is a separate future architecture project. |
-| The speakers are safe no matter what happens | **Done** | Zero-latency stereo-linked brickwall `MasterOutputLimiter` on FOH (`-0.3 dBFS`) and IEM (`-0.5 dBFS`) with pre-limiter NaN/Inf guard (v1.89). |
-| A slow load never opens a silent gap | **Partly** | Loading overlays paint instantly, but NAM and IR loads still hold the audio lock (2026-12-03 evaluation) |
+A full source audit of `v2.1.0` (`f5f688d4b`) confirmed the core engine
+design is worth keeping: quiet-window synchronization, parallel DSP with
+inline participation and hang containment, patch-remain draining, isolated
+plugin scanning/quarantine, independent FOH/IEM buses, and predecoded
+backing-track playback. The defects found are distributed ownership gaps
+where two subsystems independently decide song identity, worker lifetime,
+chain occupancy, MIDI release ownership, or buffer capacity.
 
-## 1. Out-of-process plugin scanning, load quarantine, and master limiter
+**Policy:** Avoid a broad monolithic `2.1.1` rewrite. Ship small,
+independently verifiable, rollback-safe patch PRs that preserve song/strip
+JSON compatibility, routing/MIDI semantics, persistent strips, and
+Windows/macOS support. Every release follows
+[release-policy.md](Source/docs/specs/current/platform/release-policy.md)
+(mandatory Gig Risk Header, CTest + offline probes, CI green, bidirectional
+`v2.1.0` <-> `v2.1.x` JSON readability).
 
-**The idea:** a plugin that misbehaves misbehaves alone. Scan hangs and
-crashes stay in a disposable worker process, load-time crashes are
-quarantined automatically on next start, and a brickwall limiter protects
-FOH and IEM outputs.
+### Execution queue
 
-- **Done (v1.89):** out-of-process plugin scanning (`Fanfare.exe --scan-plugin`)
-  with a per-plugin watchdog timeout and automatic quarantine on crash or
-  hang (`OutOfProcessPluginScanner`).
-- **Done (v1.89):** dead-man's-pedal crash-on-load quarantine
-  (`PluginQuarantine` + `loading_plugin_pedal.json`). A plugin that crashes
-  while loading is automatically disabled and marked `QUARANTINED` in the
-  Plugin Manager on the next start, skipped by `Enable All`, and never
-  loaded again until explicitly re-enabled.
-- **Done (v1.89):** zero-latency stereo-linked brickwall `MasterOutputLimiter`
-  on FOH and IEM with pre-limiter NaN/Inf protection.
-- **Planned (separate architecture project):** true mid-set runtime crash
-  isolation (out-of-process live audio hosting with shared-memory IPC and
-  reparented plugin UIs). Kept separate from the scan/load/limiter package
-  so it does not risk the real-time audio engine or delay shipping.
+| Batch / Target | Scope | Status | Tracking |
+|---|---|---|---|
+| **A0 — Baseline** | Verify every audit finding against `f5f688d4b`, record toolchain/deps (MSVC 19.51, JUCE 8.0.12 + ASIO), run CTest (3/3 pass) + isolated MIDI & `RackSlot` probes | **Done** | Verified 2027-01-01; Appendix A MIDI probe reproduced 3/3 failures live, `RackSlot` probe reproduced 2/2 failures live |
+| **A1a (`v2.1.1`)** | Truthful song recall outcome: `applyRig()`/`clearAllRacks()` return `bool` + `committedRackId`, `RigTransitioner::Result` + `PendingMutation` CAS, `cancelledBeforeStart`, `songSessionGeneration` bump on Clean Slate clear-then-fail, `--song-recall` tests & contract updates | **CI green** | [PR #62](https://github.com/openrig-host/fanfare/pull/62) (`fix/a1a-song-recall-outcome`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--song-recall` 7/7 pass) |
+| **Hotfix G2 + G1 (`v2.1.1` fast-lane)** | **G2:** Grand 73 persistence in `RackSlot::getChainSize()` and all 6 `RigSerializer.cpp` typed song/strip codec paths.<br>**G1:** Bounded lock-free 128-entry `std::array<std::atomic<int>, 128>` CC passthrough remap table eliminating cross-lock UB. | **CI green** | [PR #63](https://github.com/openrig-host/fanfare/pull/63) (`fix/v211-grand73-persistence-and-cc-race`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--hotfix-g1-g2` 8/8 pass) |
+| **A1b** | Generation-scoped private `PreloadBatch`, content-hash matching on promotion, consumption metadata validation (`path`, `state`, `sampleRate`, `maxBlockSize`), and stop caching failed `setStateInformation` restores | **Planned** | `SetlistManager.h`, `RigBuilder.h`, `RigTransitioner.h`, `FanfareEngine.{h,cpp}` |
+| **A2 (`v2.1.2`)** | **A2a:** Cancel/join preloader & scanner before teardown and retain shared host services for abandoned timed-out plugin builds (reproduced live during A1a test timeout).<br>**A2b:** Copy hardware inputs to owned scratch before worker dispatch; validate buffer capacity before bus clears or MIDI consumption; eliminate in-render `masterFxScratch.setSize`. | **Planned** | Prior art: `origin/codex/refactor-preload-shutdown` (`fa5e30ca3`) |
+| **A3 remainder (`v2.1.3`)** | Single-owner module exclusivity (eliminate zombie built-ins & render shadowing, respect Grand 73/SoundFont shared backing); complete remaining 3-to-4 chain migration sites (panic, `setSwapPair`, preloader, aux restore, orphan editors, key nav, swap picker). *Strip collapse is already 4-slot clean on `f5f688d4b`.* | **Planned** | G1 & G2 split out into fast-lane PR #63 |
+| **A4 (`v2.1.4`)** | Unified bounded per-strip MIDI release ledger keyed by `(deviceBit, channel, rawNote) -> emittedPitch`; per-device sustain rescue; stall recovery parity; preserve releases across quiet windows; extend `OfflineProbes` to per-device MIDI streams | **Planned** | `SlotPatchRemain.h`, `FanfareEngine.h`, `MainComponent.cpp` |
+| **A5 (`v2.1.5`)** | Five independent P1/race PRs:<br>• **A5a:** Remote media-bank snapshot race (`Mp3PlayerProcessor.h`, `OpenRigWebServer.cpp`)<br>• **A5b:** MIDI feedback selector/swap/dedup, Pedalboard param label, locked catalog snapshots, serialized `known_plugins.tmp` writeback, plugin metadata off `pluginLock`<br>• **A5c:** Nested subgroup serial/parallel parity, overlapping FOH/IEM offset warning, click scratch > 2048 frames, meter tap clarity<br>• **A5d:** Modal shortcut isolation (Space behind overlays) + dormant Windows power scheme teardown (`FANFARE_POWER_SCHEME_MGMT`)<br>• **A5e:** Outbound MIDI delivery & clock reliability — decouple MIDI output open/close from RT send (`midiOutputLock` try-lock in `FanfareEngine.h:1015-1058` currently drops external note-offs, sustain, CC/PC, and skips `clockOutGen.generateBlock`), add bounded preallocated outbound queue with per-event-category delivery/overflow/disconnect policies and drop/late telemetry (verified via MIDI loopback) | **Planned** | Partial prior art for A5c: `origin/codex/refactor-output-routing` (`7f0a1ee41`). A5e added from 4th-reviewer (Qwen) audit & verified on `f5f688d4b` |
 
-## 2. Curated SF2 / SFZ Sample Player
+---
 
-**The idea:** turn great open-source and community SF2/SFZ banks into a
-curated, lightweight, gig-useful sample workstation right inside Fanfare —
-no multi-gigabyte bloatware required, just fast-loading, playable sounds
-with real shaping tools.
+## 1. Next minor — `2.2.0` resource ownership & deterministic transitions
 
-- **Done (v1.90):**
-  - Unified Player + Local Library + Cloud Catalog + Download Queue with
-    pausable/resumable HTTP Range transfers.
-  - Dual-layer **Part A + Part B** stacking architecture with per-part
-    ADSR faders, Filter faders, **Coarse (`-24..+24 st`)** and **Fine
-    (`-100..+100 ct`)** tuning, and layer mix levels.
-  - Shared onboard FX chain: **Juno Chorus**, **Stereo Delay**, **Lush
-    Reverb**, and **3-Band Sweepable EQ**, plus savable **User Patches**
-    tracked against their parent SF2 bank.
-  - SF2 `pmod`/`imod` filter modulator support, per-sample envelope
-    ramping (click-free attack/release), and CC-gated SFZ region filtering.
-- **Planned (next builds):**
-  - **Full MIDI Learn & CC mapping** on every player parameter (Part A/B,
-    tuning, filter, delay, 3-band EQ, and FX).
-  - **Curated pack catalog & gig ratings:** 2-sentence pack loglines
-    highlighting each library's strengths, curated patch ratings to surface
-    the stage-ready gems over filler GM slots, and offline DSP/LLM-assisted
-    default recipes.
-  - **Native SFZ streaming engine** alongside SF2 compilation so large
-    multi-velocity/round-robin SFZ libraries play directly from disk without
-    hitting SF2's 65,535-generator or 4 GB limits.
-  - **Signature naming:** name the 4-part SoundFont/SFZ workstation **Quadra** alongside
-    Doo-B Organ, HotelBar EP, Poloshirt FM, and Hairspray, and rename the
-    backing-track player to **Mixtape** (keeping the `MP3` strip button).
+Starts after `2.1.x` P0/P1 gates pass and before-benchmarks are captured
+(startup time, working set/private bytes, idle thread count, DB query count,
+bank scans, callback p99/p99.9/max):
 
-## 3. Next up: Master MIDI Clock & Tempo Sync (separate core branch)
+- **Shared media catalog & lazy decks:** single `LibraryDatabase`/bank cache
+  owner (no startup settings writes during hydration), lazy per-strip
+  `Mp3PlayerProcessor` creation (removing 56 idle startup threads and ~35 MiB
+  idle buffers), audio-owned playback timeline with block-boundary commands
+  (eliminating `AudioTransportSource` contention and message-thread marker
+  jitter), and retiring unlocked `getPlaylist()`.
+- **Lazy chain modules & negotiated scratch:** off-thread first-use
+  allocation replacing 784 eagerly constructed module objects across 28
+  strips; negotiated capacities + non-allocating views.
+- **Deterministic warm song preparation:** explicit `Prepared | ReusePending |
+  Degraded | Committed` statuses; dual-instance preload for changed
+  same-plugin patches when RAM permits, or per-strip isolation during
+  unavoidable reuse.
+- **Indirect callback & callable lifetime audit (from 4th-reviewer audit):**
+  inspect all indirect calls originating on the audio thread (starting with
+  `RackSlot::midiRouteCallback` -> `FanfareEngine.cpp:104` `slots[targetSlot]->injectMidi(buffer)`),
+  confirm zero alloc/block/IO and safe lifetime/replacement, document the
+  RT contract, and strengthen `tools/scan_audio_path.py` beyond regexes.
+- **Transition telemetry & tablet polling:** measure callback deadlines and
+  underruns independently of the 500 ms post-load suppression window; gate
+  5 Hz mixer signature checks on active client count; clarify
+  `getCallbackLock()` ownership.
 
-**The idea:** make Fanfare the rock-solid tempo authority on stage — driving external delay pedals, loopers, drum machines, and internal synths/FX from one jitter-free master clock, controlled cleanly from the top-bar click console.
+---
 
-- **Planned (Phase 1 — Master Clock Engine, separate PR touching core):**
-  - Replace bursty `sendBlockOfMessagesNow` dispatch with JUCE's background high-priority MIDI scheduler (`startBackgroundThread` + `sendBlockOfMessages`) with automatic audio-output latency lead + user ms offset so external gear (Strymon, Boss, loopers) locks cleanly to the perceived downbeat.
-  - Full transport (`Start 0xFA`, `Stop 0xFC`, `Continue 0xFB`) decoupled from the audible IEM click, plus Stop Hygiene (`All Notes Off` on clock-enabled ports on Stop, Panic, and Song Change).
-  - Per-port MIDI Out clock filtering (send clock to pedals/loopers while blocking controller keyboards), persisted in `AppSettings`.
-  - Median-filtered 6-tap Tap Tempo with outlier rejection, auto-reset, hold-to-reset, and MIDI footswitch Learn, in an extracted `ClickClockPopover.h` + `MasterClockEngine.h` with `click-and-clock.md` contract & CTest coverage.
-- **Planned (Phase 2 — Internal Synth, Delay & Arp Tempo Sync):**
-  - Sync Hairspray LFO/Delay, Quadra Delay/Mod, Channel Strip Delay, and MIDI Arpeggiator to the Master Clock with musical note divisions (`1/1`..`1/16T`, `1/8D`, etc.), defaulting to `Free` for 100% preset compatibility.
-- **Planned (Phase 3 — Optional):** per-song 2-section tempo maps (e.g. Verse/Chorus or Half-Time bridge) and MTC quarter-frame output.
+## 2. Follow-up — `2.3.x` incremental architecture consolidation
 
-## 4. Next up: Stage Setup / Stage Manager Promotion & Overhaul
+Behavior-preserving cleanups strictly after `2.2.0`:
 
-**The idea:** Stage Setups (`StageSetupModal`) is one of Fanfare's strongest live-rig features (logical hardware roles, keyboard conditioning, sustain/transpose remapping across venues), but it is currently buried in a menu and underused.
+- **Incremental decomposition of `FanfareEngine` and `MainComponent`
+  (expanded from 4th-reviewer audit):** separate subsystem ownership and
+  interfaces — not just splitting lines into `.cpp` files — toward clear
+  owners for Audio Render, MIDI Router, Rig Transition Manager, Plugin
+  Lifecycle, Mixer & Output Router, Media Service, Engine Telemetry, and
+  State Persistence.
+- Single tagged/owned `ChainSlot` entry with unified metadata, parameter,
+  and editor lifecycle (preserving JSON formats).
+- Factor shared chain render preamble/postamble in `RackSlot.h` with
+  bit-exact parity tests.
+- Replace shared mutable static invalid-slot fallback in
+  `RackSlot::getChainSlotSettings`.
+- Deduplicate scene capture and first-free-slot lookup; fix MIDI Out
+  indentation; replace biased per-call shuffle RNG with uniform `N-1`
+  selection; progressively move heavyweight header bodies to `.cpp` files.
 
-- **Planned:**
-  - Promote Stage Manager to a **first-class icon button on the left tool rail** so players see and reach it immediately alongside Songs, Setlists, Queue, and Settings.
-  - Deepen its live-rig functionality (faster hardware-role switching between home studio, rehearsal, and gig rigs, clearer active-setup indicator on the console, and tighter integration with song/strip routing).
+---
 
-## 5. Done: per-strip solo (v1.85)
+## 3. Ongoing — Engineering maturity & permanent regression programme
 
-Shipped in v1.85 (`ebf4bfa`). An `S` beside `MUTE` on every strip. Only bus
-sums are gated, so release is instant. Group rules follow the audible path.
-Solo hits FOH and IEM together, so it lands in the main WAV recording;
-direct hardware outs are untouched.
+Continuous investment alongside feature and stabilization work (elevated
+from the 4th-reviewer audit):
 
-## 4. Done: controller template library (v1.85)
+- **Permanent automated suite covering:** MIDI routing (device isolation,
+  sustain, transpose, note ownership), Patch Remain (held notes, scene
+  changes, release rescue), scene transitions (cancellation, failed loads,
+  stale preload), serialization (every instrument & chain position), plugin
+  hosting (failed init, timeouts, shutdown), parallel DSP (serial vs
+  parallel equivalence), RT safety (allocations, contention, buffer
+  capacity), MIDI output (clock timing, note delivery, disconnect
+  recovery), media playback (loop boundaries, seeking, concurrency), web
+  API (auth, concurrent requests, state consistency), and performance
+  (startup time, idle memory, CPU, transition latency).
+- Long-duration reliability soaks, performance regression tracking, and
+  physical live-rig validation before Recommended Releases.
 
-Shipped in v1.85 (`ebf4bfa`, `ControllerTemplateLibrary.h`): JSON v1 schema,
-75 embedded factory templates, plus user drop-in folders in
-`<appdata>/Fanfare/controller_templates/` and `controller_templates/` next
-to the executable.
+---
 
-## 5. On-Load MIDI and the feedback channel
+## 4. Shipped milestones (summary through `v2.1.0` + PR #59)
 
-Shipped: outgoing MIDI (Program Change, CC, SysEx) fires per song and per
-scene on load, from the Rig menu or a scene tile's right click.
+- **Reliability & hosting (`v1.89`):** Out-of-process plugin scanner
+  (`--scan-plugin`) with watchdog timeout and auto-quarantine, dead-man's-pedal
+  crash-on-load quarantine, zero-latency stereo-linked brickwall
+  `MasterOutputLimiter` on FOH/IEM, VST3/LV2/VST2.4/CLAP (+ AU on macOS).
+- **Mixing & stage workflows (`v1.85`–`v2.1.0`):** Per-strip solo, 75+
+  embedded controller templates, On-Load MIDI (PC/CC/SysEx), bidirectional
+  MIDI CC feedback, Stage Setup shared MIDI controls unified across songs
+  (PR #59), 23-language UI localization, Smart Plugin Picker, Master MIDI
+  Clock & tap tempo.
+- **Built-in instruments (`v1.90`–`v2.1.0`):** Grand 73 Concert Piano,
+  Doo-B Organ studio console, HotelBar EP studio console, Quadra SF2/SFZ
+  workstation (Cloud Sound Library + dual-layer Part A/B + FX), Poloshirt
+  FM, Hairspray synth, Pedalboard + NAM.
 
-Next: template requests and feature requests through the feedback endpoint
-that is already live server side. The app side has not started.
+---
 
-## 6. Worth taking from the fork
+## 5. Longer-term product ideas (not started)
 
-The `surface` fork branch carries three clean ideas:
+None of these is committed to a date:
 
-- **Two-way MIDI CC feedback** (`MidiFeedbackBus`, 96 lines) so motor
-  faders and LEDs follow the app.
-- **WiringView**, read only: the routing as a diagram, for "what is this
-  strip actually connected to".
-- **Settings tabs** with accent and font pickers.
-
-Do not port its IEM to FOH fold. It puts the click on FOH and writes to
-outputs 1+2 instead of `fohOff`.
-
-## 7. Ideas, not started
-
-None of these is committed to a date.
-
-- **Chord and lyric charts.** The sheet on the music stand moves into the
-  app: a ChordPro chart per song, shown large, following the song as it
-  plays. The gig notepad is the natural home for it.
-- **Stems.** Backing tracks today are the dual-deck player. The
-  MultiTracks way is one song split into stems (click, drums, bass, pads),
-  locked together, each with its own level, mute and output. Open
-  question: memory versus streaming. Holding 45 minutes of audio in RAM is
-  not the Fanfare way.
-- **Undo.** Every rig edit steps back one move. Nothing in a live rig
-  should be irreversible.
+- **Native SFZ streaming engine** alongside SF2 compilation.
+- **True mid-set runtime plugin crash isolation** (out-of-process live
+  audio hosting with shared-memory IPC — separate architecture project).
+- **ChordPro lyric/chord charts** synced to song playback.
+- **Multi-track stems** (streaming, not RAM-resident).
+- **Rig edit undo.**
+- **WiringView** read-only routing diagram.
+- **In-app feedback/template requests** to the existing server endpoint.
+- **Master MIDI Clock Phase 2/3:** internal synth/delay/arp tempo sync,
+  optional per-song tempo maps and MTC output.
 
 ## Not planned (for now, with reasons)
 
-- **Linux.** macOS Universal just landed. Revisit if enough players ask.
+- **Linux.** macOS Universal is already supported; revisit if enough players ask.
 - **A patch-cable node graph.** The mixer is the identity of the app.
-  WiringView above is the diagram people actually ask for.
 - **Practice mode and gamified warmups.** Fanfare is a gig tool.
 - **Multitrack per-strip recording.** The FOH WAV recorder covers the gig.
 
 ## Releases
 
-No fixed day. A version bumps when something real lands; patch numbers
-like 1.8.41 stay reserved for fixes-only releases. Windows ships from the
-Microsoft Store (signed) and GitHub Releases. macOS ships from GitHub
-Releases as `Fanfare-v<version>-macOS-Universal.zip`.
+Channel and version rules live in
+[release-policy.md](Source/docs/specs/current/platform/release-policy.md):
+`trunk` feeds the rolling `nightly` pre-release; public Recommended
+Releases (`vX.Y.Z`) are promoted from rig-tested commits; crash/data-loss
+patches (`vX.Y.Z+1`) ship any day. Windows ships from the Microsoft Store
+and GitHub Releases; macOS ships from GitHub Releases as
+`Fanfare-v<version>-macOS-Universal.zip`.
