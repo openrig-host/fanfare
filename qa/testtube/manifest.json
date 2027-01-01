@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "project": "fanfare",
+  "contracts": [
+    {
+      "id": "FF.BUILD.SELFTEST.001",
+      "owner": "Source/docs/specs/current/platform/build-test-release.md",
+      "intent": "Headless unit test harness passes all registered unit, song recall, persistence, and regression checks.",
+      "status": "approved",
+      "risk": "critical"
+    },
+    {
+      "id": "FF.AUDIO.RENDER.OFFLINE.001",
+      "owner": "Source/docs/specs/current/audio/render-loop.md",
+      "intent": "Offline render harness exercises live audio processing paths, patch-remain, and panic decay cleanly.",
+      "status": "approved",
+      "risk": "critical"
+    },
+    {
+      "id": "FF.AUDIO.RT.STATIC.001",
+      "owner": "Source/docs/specs/current/audio/render-loop.md",
+      "intent": "Static scan of audio-thread processBlock/processAudio bodies reports zero forbidden blocking or allocation patterns.",
+      "status": "approved",
+      "risk": "high",
+      "notes": "Static regex scan supplements but does not prove runtime real-time safety."
+    },
+    {
+      "id": "FF.SONG.RECALL.001",
+      "owner": "Source/docs/specs/current/song/transition.md",
+      "intent": "Desktop song identity and save destination reflect only the actually committed rack outcome.",
+      "status": "approved",
+      "risk": "critical",
+      "notes": "Batch A1a merged in PR #62; covered inside selftest_unit (runSongRecallOutcomeTests)."
+    },
+    {
+      "id": "FF.MIDI.RELEASE.001",
+      "owner": "Source/docs/specs/current/audio/notes-and-sustain.md",
+      "intent": "Note and pedal releases terminate the original emitted voice for the matching input source and channel.",
+      "status": "approved",
+      "risk": "critical",
+      "notes": "Dedicated native multi-device/channel tests planned under Milestone 2+."
+    }
+  ],
+  "tests": [
+    {
+      "id": "FF-CTEST-UNIT",
+      "contracts": ["FF.BUILD.SELFTEST.001", "FF.SONG.RECALL.001", "FF.MIDI.RELEASE.001"],
+      "adapter": "ctest",
+      "native_selector": "^selftest_unit$",
+      "paths": [
+        "tools/selftest.cpp",
+        "Source/FanfareEngine.cpp",
+        "Source/FanfareEngine.h",
+        "Source/RackSlot.h",
+        "Source/RigBuilder.h",
+        "Source/RigTransitioner.h",
+        "Source/RigSerializer.cpp",
+        "Source/SlotPatchRemain.h"
+      ],
+      "tags": ["smoke", "unit", "native", "critical"],
+      "tier": "pr",
+      "required_capabilities": ["ctest", "native-build"],
+      "exclusive_resources": [],
+      "timeout_seconds": 180,
+      "required": true,
+      "enabled": true,
+      "description": "Runs Fanfare CTest target selftest_unit (selftest --unit)."
+    },
+    {
+      "id": "FF-CTEST-OFFLINE-RENDER",
+      "contracts": ["FF.AUDIO.RENDER.OFFLINE.001"],
+      "adapter": "ctest",
+      "native_selector": "^selftest_offline_render$",
+      "paths": [
+        "tools/selftest.cpp",
+        "Source/FanfareEngine.h",
+        "Source/RackSlot.h",
+        "Source/SlotPatchRemain.h",
+        "Source/Synth/"
+      ],
+      "tags": ["dsp", "offline", "native", "critical"],
+      "tier": "pr",
+      "required_capabilities": ["ctest", "native-build"],
+      "exclusive_resources": ["audio-offline"],
+      "timeout_seconds": 180,
+      "required": true,
+      "enabled": true,
+      "description": "Runs Fanfare CTest target selftest_offline_render (selftest --offline-render)."
+    },
+    {
+      "id": "FF-CTEST-AUDIO-SCAN",
+      "contracts": ["FF.AUDIO.RT.STATIC.001"],
+      "adapter": "ctest",
+      "native_selector": "^audio_path_scan$",
+      "paths": [
+        "tools/scan_audio_path.py",
+        "Source/"
+      ],
+      "tags": ["smoke", "static", "real-time"],
+      "tier": "pr",
+      "required_capabilities": ["ctest", "native-build", "python"],
+      "exclusive_resources": [],
+      "timeout_seconds": 60,
+      "required": true,
+      "enabled": true,
+      "description": "Runs Fanfare CTest target audio_path_scan (tools/scan_audio_path.py)."
+    }
+  ]
+}

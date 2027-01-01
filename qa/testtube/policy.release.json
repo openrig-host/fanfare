@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "fanfare-release-gate",
+  "tier": "release",
+  "require_clean_tree": true,
+  "allow_known_failures": false,
+  "require_release_eligible": true,
+  "required_tiers": ["pr"],
+  "required_tags": ["smoke", "critical"],
+  "known_failures": [],
+  "global_budget_seconds": 900
+}
