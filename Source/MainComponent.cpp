@@ -194,6 +194,7 @@ MainComponent::MainComponent() {
     if (currentRigFile == oldFile) {
       currentRigFile = newFile;
       rememberLastSong(newFile);
+      updateCCMappingWindowsSongName();
     }
     auto &list = Fanfare::SetlistManager::getInstance();
     list.songMoved(oldFile, newFile);
@@ -1114,6 +1115,8 @@ void MainComponent::syncHotplugMidiInputs(bool isInitialSetup) {
     }
   }
   if (anyDisconnected && !isInitialSetup) {
+    Fanfare::StageSetupManager::getInstance()
+        .retireHeldNotesForDisconnectedEndpoints(currentIds);
     engine.triggerPanic();
     liveMidiMonitor.clearNotes();
     if (auto *dev = deviceManager.getCurrentAudioDevice()) {
@@ -1992,12 +1995,14 @@ void MainComponent::refreshSlotMidiDeviceRouting() {
   for (int d = 0; d < devCount; ++d)
     if (activeMidiInputIds.contains(idsCopy[static_cast<size_t>(d)]))
       activeNames.add(namesCopy[static_cast<size_t>(d)]);
+  stage.retireHeldNotesForDisconnectedEndpoints(activeMidiInputIds);
   stage.setEnabledMidiSources(activeNames);
 
   for (int i = 0; i < engine.getNumSlots(); ++i) {
     auto *slot = engine.getSlot(i);
     if (!slot)
       continue;
+    slot->setStageControlSuppressMask(stage.getSongSuppressMaskForStrip(i));
     const auto devs = slot->getMidiInputDevices();
     if (devs.isEmpty()) {
       slot->setMidiInputDeviceMask(RackSlot::kAllMidiDevicesMask);

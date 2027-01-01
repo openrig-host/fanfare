@@ -2,11 +2,14 @@
 
 #include "BoutiqueLookAndFeel.h"
 #include "ButtonRoles.h"
+#include "FanfareConstants.h"
 #include "I18n.h"
 #include "MidiLearnBus.h"
 #include "MixerStripLabels.h"
 #include "StageSetupManager.h"
 #include "ThemeManager.h"
+#include <cstdint>
+#include <vector>
 
 namespace Fanfare {
 
@@ -20,9 +23,11 @@ public:
     std::function<int()> stripLimit;
     std::function<juce::String(int)> stripLabel;
     std::function<int(StageControl, int)> legacy;
-    std::function<void(StageControl, int)> clearLegacy;
+    std::function<void(StageControl, int strip, int expectedCC)> clearLegacy;
     std::function<void()> showMonitor;
     std::function<juce::String()> songName;
+    std::function<std::uint64_t()> songSessionGen;
+    std::function<void(std::function<void(bool)> onComplete)> onSaveSong;
   };
 
   explicit StageMidiControlsEditor(Callbacks c) : callbacks(std::move(c)) {
@@ -101,6 +106,10 @@ public:
     setButtonRole(remove, ButtonRole::Danger);
     remove.onClick = [this] { removeShared(); };
 
+    saveSongBtn.setButtonText(TR_ID("cc-stage:save-song", "Save Song"));
+    setButtonRole(saveSongBtn, ButtonRole::Primary);
+    saveSongBtn.onClick = [this] { saveSongNow(); };
+
     monitor.setButtonText(TR_ID("stage-midi:monitor", "MIDI Monitor"));
     monitor.onClick = [this] {
       if (callbacks.showMonitor)
@@ -116,18 +125,70 @@ public:
     for (auto *child : std::initializer_list<juce::Component *>{
              &actionLabel, &targetLabel, &scopeLabel, &sourceLabel, &action,
              &target, &scope, &source, &follow, &learn, &tableHeader, &list,
-             &inherit, &disable, &remove, &monitor, &status})
+             &inherit, &disable, &remove, &saveSongBtn, &monitor, &status})
       addAndMakeVisible(*child);
 
+    trackedSongGeneration = currentSongSessionGen();
     StageSetupManager::getInstance().addChangeListener(this);
     rebuildTargets();
+    updateSaveButton();
     refresh();
-    setSize(720, 460);
+    setSize(740, 470);
   }
 
   ~StageMidiControlsEditor() override {
     cancelLearn();
     StageSetupManager::getInstance().removeChangeListener(this);
+  }
+
+  bool hasUnsavedSongChanges() const { return songDirty; }
+  bool canSaveSong() const { return static_cast<bool>(callbacks.onSaveSong); }
+  std::uint64_t getSongGeneration() const { return trackedSongGeneration; }
+
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    trackedSongGeneration = newSongGen;
+    cancelLearn();
+    songDirty = false;
+    updateSaveButton();
+    const juce::String display =
+        newSongName.isNotEmpty() ? newSongName : TR_ID("label:5404d7a3", "Untitled song");
+    status.setText(
+        TR_ID("cc-stage:song-switched", "Switched to song: {song}").replace("{song}", display),
+        juce::dontSendNotification);
+    rebuildTargets();
+    refresh();
+  }
+
+  void updateSongName() {
+    refresh();
+  }
+
+  void saveSongNow(std::function<void(bool)> onDone = {}) {
+    if (!callbacks.onSaveSong) {
+      if (onDone)
+        onDone(false);
+      return;
+    }
+    juce::Component::SafePointer<StageMidiControlsEditor> safe(this);
+    const std::uint64_t expectedGen = trackedSongGeneration;
+    callbacks.onSaveSong([safe, expectedGen, onDone = std::move(onDone)](bool saved) {
+      const bool validForSong =
+          (safe != nullptr && safe->trackedSongGeneration == expectedGen &&
+           safe->currentSongSessionGen() == expectedGen);
+      if (validForSong) {
+        if (saved) {
+          safe->songDirty = false;
+          safe->updateSaveButton();
+          safe->status.setText(TR_ID("cc-stage:song-saved", "Song changes saved."),
+                               juce::dontSendNotification);
+        } else {
+          safe->status.setText(TR_ID("cc-stage:song-not-saved", "Song was not saved."),
+                               juce::dontSendNotification);
+        }
+      }
+      if (onDone)
+        onDone(validForSong && saved);
+    });
   }
 
   void paint(juce::Graphics &g) override {
@@ -180,9 +241,13 @@ public:
     area.removeFromBottom(4);
 
     auto buttons = area.removeFromBottom(28);
-    monitor.setBounds(buttons.removeFromRight(108).reduced(2, 0));
-    buttons.removeFromRight(8);
-    const int bw = juce::jmin(138, buttons.getWidth() / 3);
+    monitor.setBounds(buttons.removeFromRight(104).reduced(2, 0));
+    buttons.removeFromRight(4);
+    if (saveSongBtn.isVisible()) {
+      saveSongBtn.setBounds(buttons.removeFromRight(96).reduced(2, 0));
+      buttons.removeFromRight(6);
+    }
+    const int bw = juce::jmin(132, buttons.getWidth() / 3);
     inherit.setBounds(buttons.removeFromLeft(bw).reduced(2, 0));
     disable.setBounds(buttons.removeFromLeft(bw).reduced(2, 0));
     remove.setBounds(buttons.removeFromLeft(bw).reduced(2, 0));
@@ -219,7 +284,7 @@ public:
     juce::Rectangle<int> r(8, 3, width - 16, height - 6);
 
     // Scope badge on right
-    auto scopeRect = r.removeFromRight(94);
+    auto scopeRect = r.removeFromRight(98);
     g.setColour(item.scopeColour.withAlpha(0.16f));
     g.fillRoundedRectangle(scopeRect.toFloat(), 4.0f);
     g.setColour(item.scopeColour);
@@ -228,8 +293,8 @@ public:
     r.removeFromRight(8);
 
     // Target on left
-    auto targetRect = r.removeFromLeft(juce::jmin(240, r.getWidth() * 48 / 100));
-    g.setColour(t.text);
+    auto targetRect = r.removeFromLeft(juce::jmin(240, r.getWidth() * 46 / 100));
+    g.setColour(item.dimmed ? t.textDim : t.text);
     g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, true));
     g.drawText(item.targetText, targetRect, juce::Justification::centredLeft, true);
     r.removeFromLeft(8);
@@ -244,21 +309,34 @@ public:
     if (syncingSelection || rows.empty() || lastRowSelected < 0 ||
         lastRowSelected >= (int)rows.size())
       return;
+    cancelLearn();
     const auto &item = rows[lastRowSelected];
     syncingSelection = true;
-    action.setSelectedId(static_cast<int>(item.action) + 1, juce::dontSendNotification);
+    action.setSelectedId(static_cast<int>(item.binding.action) + 1,
+                         juce::dontSendNotification);
     rebuildTargets();
-    if (stageAction(item.action).needsStrip && item.strip >= 0)
-      target.setSelectedId(item.strip + 1, juce::dontSendNotification);
+    if (stageAction(item.binding.action).needsStrip && item.binding.strip >= 0)
+      target.setSelectedId(item.binding.strip + 1, juce::dontSendNotification);
     scope.setSelectedId(item.isSongOverride ? 2 : 1, juce::dontSendNotification);
+    if (item.binding.role.isNotEmpty()) {
+      for (size_t i = 0; i < roleNames.size(); ++i) {
+        if (roleNames[i].equalsIgnoreCase(item.binding.role)) {
+          source.setSelectedId((int)(i + 1), juce::dontSendNotification);
+          break;
+        }
+      }
+    }
+    follow.setVisible(stageAction(item.binding.action).allowsFollow);
+    follow.setToggleState(item.binding.follow, juce::dontSendNotification);
     syncingSelection = false;
     updateSelectionButtons();
+    resized();
+    repaint();
   }
 
 private:
   struct RowItem {
-    StageControl action = StageControl::foh;
-    int strip = -1;
+    StageControlBinding binding;
     bool isSongOverride = false;
     bool dimmed = false;
     juce::String targetText;
@@ -275,6 +353,22 @@ private:
     return stageAction(command()).needsStrip ? target.getSelectedId() - 1 : -1;
   }
 
+  juce::String selectedRoleName() const {
+    const int idx = source.getSelectedId() - 1;
+    if (idx >= 0 && idx < (int)roleNames.size())
+      return roleNames[(size_t)idx];
+    return {};
+  }
+
+  void updateSaveButton() {
+    saveSongBtn.setVisible(static_cast<bool>(callbacks.onSaveSong));
+    saveSongBtn.setEnabled(songDirty);
+    saveSongBtn.setButtonText(
+        songDirty ? TR_ID("cc-stage:save-song-dirty", "Save Song *")
+                  : TR_ID("cc-stage:save-song", "Save Song"));
+    resized();
+  }
+
   void rebuildTargets() {
     const auto previous = target.getSelectedId();
     target.clear(juce::dontSendNotification);
@@ -288,11 +382,15 @@ private:
       target.setEnabled(false);
       return;
     }
-    const auto limit = callbacks.stripLimit ? callbacks.stripLimit() : 0;
-    for (int i = 1; i < limit; ++i)
-      target.addItem(callbacks.stripLabel(i), i + 1);
-    if (limit > 0 && command() != StageControl::backingPlayPause)
-      target.addItem(callbacks.stripLabel(0), 1);
+    const auto activeLimit = callbacks.stripLimit ? callbacks.stripLimit() : FanfareConstants::kNumSlots;
+    for (int i = 1; i < FanfareConstants::kNumSlots; ++i) {
+      juce::String lbl = callbacks.stripLabel ? callbacks.stripLabel(i) : mixerStripPositionLabel(i);
+      if (i >= activeLimit)
+        lbl += " (" + TR_ID("stage-midi:strip-unused", "unused") + ")";
+      target.addItem(lbl, i + 1);
+    }
+    if (command() != StageControl::backingPlayPause)
+      target.addItem(callbacks.stripLabel ? callbacks.stripLabel(0) : mixerStripPositionLabel(0), 1);
     const bool hasTargets = target.getNumItems() > 0;
     target.setEnabled(hasTargets);
     target.setTextWhenNothingSelected(
@@ -316,19 +414,27 @@ private:
   void refresh() {
     auto &manager = StageSetupManager::getInstance();
     const auto setup = manager.getActiveSetup();
-    const auto chosen = source.getText().upToFirstOccurrenceOf(" / ", false, false);
+    const juce::String chosenRole = selectedRoleName();
     source.clear(juce::dontSendNotification);
+    roleNames.clear();
     int id = 1;
     int firstAvailable = 0;
     for (const auto &role : setup.bindings) {
       if (role.physicalDeviceName.isEmpty())
         continue;
-      source.addItem(role.aliasName + " / " + role.physicalDeviceName, id);
-      const bool available = manager.isControlSourceAvailable(role.physicalDeviceName);
+      roleNames.push_back(role.aliasName);
+      const int matches = manager.countEnabledSourceMatches(role.physicalDeviceName);
+      const bool available = (matches == 1);
+      juce::String itemText = role.aliasName + " / " + role.physicalDeviceName;
+      if (matches > 1)
+        itemText += " [" + TR_ID("stage-midi:status-ambiguous", "AMBIGUOUS") + "]";
+      else if (matches == 0)
+        itemText += " [" + TR_ID("stage-midi:status-offline", "offline") + "]";
+      source.addItem(itemText, id);
       source.setItemEnabled(id, available);
       if (available && firstAvailable == 0)
         firstAvailable = id;
-      if (available && chosen == role.aliasName)
+      if (available && role.aliasName.equalsIgnoreCase(chosenRole))
         source.setSelectedId(id, juce::dontSendNotification);
       ++id;
     }
@@ -336,9 +442,11 @@ private:
       source.setSelectedId(firstAvailable, juce::dontSendNotification);
 
     const auto song = callbacks.songName ? callbacks.songName() : juce::String();
+    const juce::String displaySong =
+        song.isEmpty() ? TR_ID("label:5404d7a3", "Untitled song") : song;
     context.setText(TR_ID("stage-midi:active-setup", "Active setup") + ": " + setup.name +
                         "   |   " + TR_ID("stage-midi:song-label", "Song") + ": " +
-                        (song.isEmpty() ? "Untitled" : song),
+                        displaySong,
                     juce::dontSendNotification);
 
     follow.setVisible(stageAction(command()).allowsFollow);
@@ -367,27 +475,53 @@ private:
       return s;
     };
 
+    auto appendStatusSuffix = [&](RowItem &r, const StageControlBinding &b, bool isSong) {
+      if (b.disabled)
+        return;
+      const auto devices = manager.resolveDeviceName(StageSetupManager::toAliasToken(b.role));
+      if (devices.size() != 1) {
+        r.bindingText += "  [" + TR_ID("stage-midi:status-offline", "offline") + "]";
+        r.dimmed = true;
+      } else {
+        const int matches = manager.countEnabledSourceMatches(devices[0]);
+        if (matches == 0) {
+          r.bindingText += "  [" + TR_ID("stage-midi:status-offline", "offline") + "]";
+          r.dimmed = true;
+        } else if (matches > 1) {
+          r.bindingText += "  [" + TR_ID("stage-midi:status-ambiguous", "AMBIGUOUS") + "]";
+          r.dimmed = true;
+        }
+      }
+      if (!r.dimmed && manager.hasControlCollision(b.action, b.strip, isSong)) {
+        r.bindingText += "  [" + TR_ID("stage-midi:badge-conflict", "Conflict") + "]";
+        r.scopeLabel = TR_ID("stage-midi:badge-conflict", "Conflict");
+        r.scopeColour = t.warn;
+      }
+    };
+
     for (const auto &binding : setup.controls) {
+      const bool shadowed = std::any_of(overrides.begin(), overrides.end(),
+          [&](const auto &ov) { return ov.targets(binding); });
       RowItem r;
-      r.action = binding.action;
-      r.strip = binding.strip;
+      r.binding = binding;
       r.isSongOverride = false;
       r.targetText = makeTargetText(binding.action, binding.strip);
       r.bindingText = describes(binding);
-      const auto devices = manager.resolveDeviceName(StageSetupManager::toAliasToken(binding.role));
-      if (devices.size() != 1 || !manager.isControlSourceAvailable(devices[0])) {
-        r.bindingText += "  [offline]";
+      if (shadowed) {
         r.dimmed = true;
+        r.scopeLabel = TR_ID("stage-midi:badge-overridden", "Overridden");
+        r.scopeColour = t.textDim;
+      } else {
+        r.scopeLabel = TR_ID("cc-stage:badge-every", "Every song");
+        r.scopeColour = greenCol;
+        appendStatusSuffix(r, binding, false);
       }
-      r.scopeLabel = TR_ID("cc-stage:badge-every", "Every song");
-      r.scopeColour = greenCol;
       rows.push_back(std::move(r));
     }
 
     for (const auto &binding : overrides) {
       RowItem r;
-      r.action = binding.action;
-      r.strip = binding.strip;
+      r.binding = binding;
       r.isSongOverride = true;
       r.dimmed = binding.disabled;
       r.targetText = makeTargetText(binding.action, binding.strip);
@@ -395,6 +529,7 @@ private:
       r.scopeLabel = binding.disabled ? TR_ID("cc-stage:badge-muted", "Muted")
                                       : TR_ID("cc-stage:badge-song", "This song");
       r.scopeColour = binding.disabled ? t.textDim : amberCol;
+      appendStatusSuffix(r, binding, true);
       rows.push_back(std::move(r));
     }
 
@@ -440,7 +575,9 @@ private:
       return;
     }
     auto &manager = StageSetupManager::getInstance();
-    const auto role = source.getText().upToFirstOccurrenceOf(" / ", false, false);
+    const juce::String role = selectedRoleName();
+    if (role.isEmpty())
+      return;
     const auto devices = manager.resolveDeviceName(StageSetupManager::toAliasToken(role));
     if (devices.size() != 1 || !manager.isControlSourceAvailable(devices[0]))
       return;
@@ -472,16 +609,29 @@ private:
       binding.channel = channel;
       binding.gesture = gesture;
       const bool ok = song ? m.setSongControl(setupId, binding) : m.setControl(setupId, binding);
-      if (ok && song && safe->callbacks.clearLegacy)
-        safe->callbacks.clearLegacy(binding.action, binding.strip);
-      safe->status.setText(
-          ok ? (song ? TR_ID("cc-stage:saved-song",
-                             "Assigned for this song only. Save the song to keep it.")
-                     : TR_ID("cc-stage:saved-setup",
-                             "Saved to Stage Setup (applies to every song)."))
-             : TR_ID("cc-stage:conflict",
-                     "That gesture conflicts with another active mapping."),
-          juce::dontSendNotification);
+      if (ok && song) {
+        const int liveLegacy = safe->callbacks.legacy ? safe->callbacks.legacy(binding.action, binding.strip) : -1;
+        if (liveLegacy >= 0 && safe->callbacks.clearLegacy)
+          safe->callbacks.clearLegacy(binding.action, binding.strip, liveLegacy);
+        safe->songDirty = true;
+        safe->updateSaveButton();
+      }
+      if (ok) {
+        safe->status.setText(
+            song ? TR_ID("cc-stage:saved-song",
+                         "Assigned for this song only. Save the song to keep it.")
+                 : TR_ID("cc-stage:saved-setup",
+                         "Saved to Stage Setup (applies to every song)."),
+            juce::dontSendNotification);
+      } else {
+        safe->status.setText(
+            (!song && m.didLastSaveFail())
+                ? TR_ID("cc-stage:write-failed",
+                        "Could not write Stage Setup file to disk. Check folder permissions.")
+                : TR_ID("cc-stage:conflict",
+                        "That gesture conflicts with another active mapping."),
+            juce::dontSendNotification);
+      }
       safe->refresh();
     };
 
@@ -511,15 +661,80 @@ private:
   void editSong(bool isDisabled) {
     cancelLearn();
     auto &manager = StageSetupManager::getInstance();
-    StageControlBinding binding{command(), strip()};
+    const auto cmd = command();
+    const int st = strip();
+    const auto overrides = manager.getSongControlOverrides();
+    const auto shared = manager.getControl(cmd, st);
+    const auto local = std::find_if(overrides.begin(), overrides.end(),
+                                    [cmd, st](const auto &b) {
+                                      return b.action == cmd && b.strip == st;
+                                    });
+    const int legacy = callbacks.legacy ? callbacks.legacy(cmd, st) : -1;
+
+    // Legacy-only strip with no song override and no shared replacement:
+    // confirm before clearing the only working CC across snapshots.
+    if (!isDisabled && local == overrides.end() && legacy >= 0 && !shared.has_value()) {
+      const std::uint64_t expectedSongGen = currentSongSessionGen();
+      const int expectedLegacyCC = legacy;
+      juce::Component::SafePointer<StageMidiControlsEditor> safe(this);
+      juce::AlertWindow::showAsync(
+          juce::MessageBoxOptions()
+              .withIconType(juce::MessageBoxIconType::WarningIcon)
+              .withTitle(TR_ID("cc-stage:clear-legacy-title", "Clear legacy CC?"))
+              .withMessage(TR_ID(
+                  "cc-stage:clear-legacy-body",
+                  "No shared Stage Setup mapping exists for this control yet. Removing legacy CC {cc} will leave this control unassigned until you Learn a new one.")
+                               .replace("{cc}", juce::String(expectedLegacyCC)))
+              .withButton(TR_ID("cc-stage:clear", "Clear"))
+              .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+              .withAssociatedComponent(this),
+          [safe, cmd, st, expectedSongGen, expectedLegacyCC](int result) {
+            if (safe == nullptr || result != 1)
+              return;
+            const int liveLegacy = safe->callbacks.legacy ? safe->callbacks.legacy(cmd, st) : -1;
+            if (safe->currentSongSessionGen() != expectedSongGen ||
+                liveLegacy != expectedLegacyCC) {
+              safe->status.setText(
+                  TR_ID("cc-stage:changed-relearn",
+                        "The setup, song, or controller changed. Try Learn again."),
+                  juce::dontSendNotification);
+              safe->refresh();
+              return;
+            }
+            if (safe->callbacks.clearLegacy)
+              safe->callbacks.clearLegacy(cmd, st, expectedLegacyCC);
+            safe->songDirty = true;
+            safe->updateSaveButton();
+            safe->status.setText(TR_ID("cc-stage:cleared-legacy",
+                                       "Cleared legacy CC. Save the song to keep this change."),
+                                 juce::dontSendNotification);
+            safe->refresh();
+          });
+      return;
+    }
+
+    const bool hadLocal = (local != overrides.end());
+    StageControlBinding binding{cmd, st};
     binding.disabled = isDisabled;
     if (manager.setSongControl(manager.getActiveSetupId(), binding)) {
-      if (callbacks.clearLegacy)
-        callbacks.clearLegacy(binding.action, binding.strip);
-      status.setText(TR_ID("cc-stage:reverted",
-                           "Updated song override. Save the song to keep this change."),
-                     juce::dontSendNotification);
+      if (legacy >= 0 && callbacks.clearLegacy)
+        callbacks.clearLegacy(binding.action, binding.strip, legacy);
+      songDirty = true;
+      updateSaveButton();
+      if (!isDisabled && !hadLocal && legacy >= 0) {
+        status.setText(TR_ID("cc-stage:cleared-legacy",
+                             "Cleared legacy CC. Save the song to keep this change."),
+                       juce::dontSendNotification);
+      } else {
+        status.setText(TR_ID("cc-stage:reverted",
+                             "Updated song override. Save the song to keep this change."),
+                       juce::dontSendNotification);
+      }
       refresh();
+    } else {
+      status.setText(TR_ID("cc-stage:revert-conflict",
+                           "Cannot revert: the Stage Setup mapping conflicts with another active control in this song."),
+                     juce::dontSendNotification);
     }
   }
 
@@ -542,17 +757,35 @@ private:
             .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
             .withAssociatedComponent(this),
         [safe, id, binding](int result) {
-          if (safe != nullptr && result == 1 &&
-              StageSetupManager::getInstance().setControl(id, binding)) {
+          if (safe == nullptr || result != 1)
+            return;
+          auto &m = StageSetupManager::getInstance();
+          if (m.setControl(id, binding)) {
             safe->status.setText(TR_ID("cc-stage:cleared-shared",
                                        "Removed shared mapping from Stage Setup."),
                                  juce::dontSendNotification);
             safe->refresh();
+          } else if (m.didLastSaveFail()) {
+            safe->status.setText(TR_ID("cc-stage:write-failed",
+                                       "Could not write Stage Setup file to disk. Check folder permissions."),
+                                 juce::dontSendNotification);
           }
         });
   }
 
+  std::uint64_t currentSongSessionGen() const {
+    return callbacks.songSessionGen ? callbacks.songSessionGen() : trackedSongGeneration;
+  }
+
   void changeListenerCallback(juce::ChangeBroadcaster *) override {
+    // Only reset songDirty when MainComponent's song session actually switches
+    // (NOT on same-song strip removal, which bumps StageSetupManager's control generation).
+    const auto liveSongGen = currentSongSessionGen();
+    if (liveSongGen != trackedSongGeneration) {
+      const auto song = callbacks.songName ? callbacks.songName() : juce::String();
+      syncToSongChange(song, liveSongGen);
+      return;
+    }
     rebuildTargets();
     refresh();
   }
@@ -564,10 +797,90 @@ private:
   juce::ComboBox action, target, scope, source;
   juce::ToggleButton follow;
   juce::ListBox list;
-  juce::TextButton learn, inherit, disable, remove, monitor;
+  juce::TextButton learn, inherit, disable, remove, saveSongBtn, monitor;
+  std::vector<juce::String> roleNames;
   std::vector<RowItem> rows;
   bool syncingSelection = false;
+  bool songDirty = false;
+  std::uint64_t trackedSongGeneration = 0;
   unsigned learnGeneration = 0;
+};
+
+class StageMidiControlsDialogWindow final : public juce::DialogWindow {
+public:
+  StageMidiControlsDialogWindow(StageMidiControlsEditor *content,
+                                const juce::String &title)
+      : juce::DialogWindow(title, ThemeManager::get(Theme::Role::panel), true, true),
+        editorContent(content) {
+    setUsingNativeTitleBar(true);
+    setContentOwned(content, true);
+    setResizable(true, false);
+    setResizeLimits(640, 400, 1300, 900);
+    centreWithSize(getWidth(), getHeight());
+  }
+
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    if (editorContent != nullptr)
+      editorContent->syncToSongChange(newSongName, newSongGen);
+  }
+
+  void updateSongName() {
+    if (editorContent != nullptr)
+      editorContent->updateSongName();
+  }
+
+  void closeButtonPressed() override {
+    if (deleting)
+      return;
+    if (editorContent != nullptr && editorContent->hasUnsavedSongChanges() &&
+        editorContent->canSaveSong()) {
+      const std::uint64_t promptSongGen = editorContent->getSongGeneration();
+      juce::Component::SafePointer<StageMidiControlsDialogWindow> safeThis(this);
+      juce::AlertWindow::showAsync(
+          juce::MessageBoxOptions()
+              .withIconType(juce::MessageBoxIconType::QuestionIcon)
+              .withTitle(TR_ID("cc-stage:unsaved-title", "Save song changes?"))
+              .withMessage(TR_ID(
+                  "cc-stage:unsaved-body",
+                  "You made song-only CC changes in this dialog. Save them to the current song before closing? Closing without saving keeps them active in memory until you save or switch songs."))
+              .withButton(TR_ID("cc-stage:save-and-close", "Save & Close"))
+              .withButton(TR_ID("cc-stage:close-no-save", "Close (keep unsaved)"))
+              .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+              .withAssociatedComponent(this),
+          [safeThis, promptSongGen](int result) {
+            if (safeThis == nullptr || result == 0)
+              return;
+            if (result == 1 && safeThis->editorContent != nullptr) {
+              if (safeThis->editorContent->getSongGeneration() != promptSongGen)
+                return;
+              safeThis->editorContent->saveSongNow([safeThis](bool saved) {
+                if (safeThis != nullptr && saved)
+                  safeThis->finishClose();
+              });
+              return;
+            }
+            safeThis->finishClose();
+          });
+      return;
+    }
+    finishClose();
+  }
+
+  bool escapeKeyPressed() override {
+    closeButtonPressed();
+    return true;
+  }
+
+private:
+  void finishClose() {
+    if (deleting)
+      return;
+    deleting = true;
+    juce::MessageManager::callAsync([this] { delete this; });
+  }
+
+  StageMidiControlsEditor *editorContent = nullptr;
+  bool deleting = false;
 };
 
 } // namespace Fanfare

@@ -245,6 +245,31 @@ void FanfareEngine::applyBackgroundThreadTuning() const noexcept
 
   
 
+void FanfareEngine::clearLegacyMixerCCAcrossSnapshots(int slotIdx, int controlKind, int onlyIfMatchesCC) {
+    if (slotIdx < 0 || slotIdx >= (int)slots.size())
+      return;
+    if (auto *slot = slots[(size_t)slotIdx].get()) {
+      if (controlKind == 0 && (onlyIfMatchesCC < 0 || slot->getFohCC() == onlyIfMatchesCC))
+        slot->setFohCC(-1);
+      else if (controlKind == 1 && (onlyIfMatchesCC < 0 || slot->getIemCC() == onlyIfMatchesCC))
+        slot->setIemCC(-1);
+      else if (controlKind == 2 && (onlyIfMatchesCC < 0 || slot->getMuteCC() == onlyIfMatchesCC))
+        slot->setMuteCC(-1);
+    }
+    juce::ScopedLock sl(scenesLock);
+    for (auto &sc : scenes) {
+      if (slotIdx < (int)sc.slotStates.size()) {
+        auto &st = sc.slotStates[(size_t)slotIdx];
+        if (controlKind == 0 && (onlyIfMatchesCC < 0 || st.fohCC == onlyIfMatchesCC))
+          st.fohCC = -1;
+        else if (controlKind == 1 && (onlyIfMatchesCC < 0 || st.iemCC == onlyIfMatchesCC))
+          st.iemCC = -1;
+        else if (controlKind == 2 && (onlyIfMatchesCC < 0 || st.muteCC == onlyIfMatchesCC))
+          st.muteCC = -1;
+      }
+    }
+}
+
 void FanfareEngine::loadScene(int index) 
 {
     Scene sceneCopy("");

@@ -161,6 +161,11 @@ RackSlot *getAuxReturn(int index) { return auxReturns[index].get(); }
 
   
 void loadScene(int index);
+// Clears a legacy strip mixer CC on the live RackSlot and on any saved
+// snapshot whose matching field equals onlyIfMatchesCC (or all snapshots when
+// onlyIfMatchesCC < 0), preserving distinct snapshot-specific CCs.
+// controlKind: 0 = FOH, 1 = IEM, 2 = Mute.
+void clearLegacyMixerCCAcrossSnapshots(int slotIdx, int controlKind, int onlyIfMatchesCC = -1);
 int getNumScenes() const {
     juce::ScopedLock sl(scenesLock);
     return (int)scenes.size();

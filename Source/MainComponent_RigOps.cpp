@@ -476,6 +476,8 @@ void MainComponent::loadRigAsync(const juce::File &file,
                 safeThis->suppressGlitchDetectionForMs(500);
                 safeThis->glitchTelemetry.resetUnderrunCounts();
                 safeThis->currentRigFile = file;
+                ++safeThis->songSessionGeneration;
+                safeThis->notifyCCMappingWindowsSongChanged();
                 safeThis->rememberLastSong(file);
                 Fanfare::RecentSongs::record(file);
                 safeThis->setupNameLabel.setText(fileName,
@@ -774,6 +776,8 @@ void MainComponent::resetToNewSong() {
     closeOrphanedPluginWindows();
     engine.resetScenesToDefault();
     currentRigFile = juce::File{};
+    ++songSessionGeneration;
+    notifyCCMappingWindowsSongChanged();
     Fanfare::SetlistManager::getInstance().setPlayingFile({});
     currentSetupIndex = -1;
     setupNameLabel.setText(TR_ID("label:5404d7a3", "Untitled song"), juce::dontSendNotification);
@@ -826,6 +830,7 @@ bool MainComponent::saveRigToFile(const juce::File &targetFile) {
     rememberLastSong(file);
     setupNameLabel.setText(file.getFileNameWithoutExtension(),
                            juce::dontSendNotification);
+    updateCCMappingWindowsSongName();
     Fanfare::RecentSongs::record(file);
     LOG_INFO("Rig saved to: " + file.getFullPathName());
     return true;
@@ -834,7 +839,8 @@ bool MainComponent::saveRigToFile(const juce::File &targetFile) {
   return false;
 }
 
-void MainComponent::saveCurrentSong() {
+void MainComponent::saveCurrentSong(std::function<void(bool)> onComplete) {
+  const std::uint64_t expectedGen = songSessionGeneration;
   if (currentRigFile != juce::File() &&
       currentRigFile.getFullPathName().isNotEmpty()) {
     if (confirmOverwriteOnSave && currentRigFile.existsAsFile()) {
@@ -849,23 +855,39 @@ void MainComponent::saveCurrentSong() {
               .withButton("Overwrite")
               .withButton("Save As...")
               .withButton("Cancel"),
-          [safeThis, target](int result) {
-            if (safeThis == nullptr)
+          [safeThis, target, expectedGen, onComplete = std::move(onComplete)](int result) mutable {
+            if (safeThis == nullptr || safeThis->songSessionGeneration != expectedGen) {
+              if (onComplete)
+                onComplete(false);
               return;
-            if (result == 1)
-              safeThis->saveRigToFile(target);
-            else if (result == 2)
-              safeThis->saveSongAs();
+            }
+            if (result == 1) {
+              const bool ok = safeThis->saveRigToFile(target);
+              if (onComplete)
+                onComplete(ok);
+            } else if (result == 2) {
+              safeThis->saveSongAsForGeneration(expectedGen, std::move(onComplete));
+            } else {
+              if (onComplete)
+                onComplete(false);
+            }
           });
       return;
     }
-    saveRigToFile(currentRigFile);
+    const bool ok = saveRigToFile(currentRigFile);
+    if (onComplete)
+      onComplete(ok);
     return;
   }
-  saveSongAs();
+  saveSongAsForGeneration(expectedGen, std::move(onComplete));
 }
 
-void MainComponent::saveSongAs() {
+void MainComponent::saveSongAs(std::function<void(bool)> onComplete) {
+  saveSongAsForGeneration(songSessionGeneration, std::move(onComplete));
+}
+
+void MainComponent::saveSongAsForGeneration(std::uint64_t expectedGen,
+                                            std::function<void(bool)> onComplete) {
   juce::File initialTarget =
       (currentRigFile != juce::File() &&
        currentRigFile.getFullPathName().isNotEmpty())
@@ -878,11 +900,20 @@ void MainComponent::saveSongAs() {
   chooser->launchAsync(
       juce::FileBrowserComponent::saveMode |
           juce::FileBrowserComponent::canSelectFiles,
-      [safeThis, chooser](const juce::FileChooser &fc) {
-        if (safeThis == nullptr)
+      [safeThis, chooser, expectedGen, onComplete = std::move(onComplete)](const juce::FileChooser &fc) {
+        if (safeThis == nullptr || safeThis->songSessionGeneration != expectedGen) {
+          if (onComplete)
+            onComplete(false);
           return;
+        }
         auto file = fc.getResult();
-        if (file != juce::File())
-          safeThis->saveRigToFile(file);
+        if (file != juce::File()) {
+          const bool ok = safeThis->saveRigToFile(file);
+          if (onComplete)
+            onComplete(ok);
+        } else {
+          if (onComplete)
+            onComplete(false);
+        }
       });
 }

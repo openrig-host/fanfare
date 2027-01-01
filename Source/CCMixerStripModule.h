@@ -9,12 +9,15 @@
 #include "RackSlot.h"
 #include "StageSetupManager.h"
 #include "ThemeManager.h"
+#include <array>
+#include <cstdint>
+#include <vector>
 
 namespace Fanfare {
 
 // Compact 3-column studio console module for Strip FOH / IEM / Mute MIDI
 // controls inside CCMappingComponent, backed by StageSetupManager (Every song)
-// with per-song overrides (Just this song) and legacy RackSlot CC migration.
+// with per-song overrides (Just this song) and explicit legacy CC migration.
 class CCMixerStripModule final : public juce::Component,
                                  private juce::ChangeListener {
 public:
@@ -23,12 +26,14 @@ public:
     std::function<void()> onSongDirty;
     std::function<void()> onBindingsChanged;
     std::function<void()> onOpenStageOverview;
+    std::function<void()> onOpenStageSetups;
+    std::function<void(StageControl, int legacyCC)> onClearLegacyControl;
   };
 
   CCMixerStripModule(RackSlot &slotRef, int stripIdx, juce::String songTitle,
-                     Callbacks cbs)
+                     Callbacks cbs, std::uint64_t initialSongGen = 0)
       : slot(slotRef), stripIndex(stripIdx), songName(std::move(songTitle)),
-        callbacks(std::move(cbs)) {
+        callbacks(std::move(cbs)), songSessionGeneration(initialSongGen) {
     roleLabel.setText(TR_ID("cc-stage:controller", "Controller:"),
                       juce::dontSendNotification);
     roleLabel.setJustificationType(juce::Justification::centredLeft);
@@ -39,8 +44,23 @@ public:
     roleCombo.setTooltip(TR_ID(
         "cc-stage:controller-tip",
         "Choose which Stage Setup controller role to listen to when Learning FOH, IEM, or Mute."));
-    roleCombo.onChange = [this] { cancelLearn(); refresh(); };
+    roleCombo.onChange = [this] {
+      cancelLearn();
+      refresh();
+    };
     addAndMakeVisible(roleCombo);
+
+    setupControllerBtn.setButtonText(
+        TR_ID("cc-stage:setup-controller", "Set up..."));
+    setButtonRole(setupControllerBtn, ButtonRole::Primary);
+    setupControllerBtn.setTooltip(TR_ID(
+        "cc-stage:setup-controller-tip",
+        "Open Stage Setups to assign your keyboard or fader controller to a role."));
+    setupControllerBtn.onClick = [this] {
+      if (callbacks.onOpenStageSetups)
+        callbacks.onOpenStageSetups();
+    };
+    addChildComponent(setupControllerBtn);
 
     scopeLabel.setText(TR_ID("cc-stage:learn-saves-to", "Learn saves to:"),
                        juce::dontSendNotification);
@@ -59,12 +79,6 @@ public:
     };
     addAndMakeVisible(scopeEveryBtn);
 
-    const juce::String songLabel =
-        songName.isNotEmpty()
-            ? TR_ID("cc-stage:just-this-song-named", "Just this song ({song})")
-                  .replace("{song}", songName)
-            : TR_ID("cc-stage:just-this-song", "Just this song");
-    scopeSongBtn.setButtonText(songLabel);
     scopeSongBtn.setTooltip(TR_ID(
         "cc-stage:just-this-song-tip",
         "Saves only inside this song file, overriding your Stage Setup while this song is loaded."));
@@ -75,6 +89,7 @@ public:
       refresh();
     };
     addAndMakeVisible(scopeSongBtn);
+    updateSongScopeLabel();
 
     for (size_t i = 0; i < 3; ++i) {
       auto &c = cards[i];
@@ -116,6 +131,21 @@ public:
     StageSetupManager::getInstance().removeChangeListener(this);
   }
 
+  void syncToSongChange(const juce::String &newSongTitle, std::uint64_t newSongGen) {
+    cancelLearn();
+    songName = newSongTitle;
+    songSessionGeneration = newSongGen;
+    updateSongScopeLabel();
+    refresh();
+  }
+
+  void updateSongName(const juce::String &newSongTitle) {
+    songName = newSongTitle;
+    updateSongScopeLabel();
+    resized();
+    repaint();
+  }
+
   void armControl(StageControl control) {
     for (size_t i = 0; i < 3; ++i) {
       if (kControls[i] == control) {
@@ -135,19 +165,28 @@ public:
   void refresh() {
     auto &manager = StageSetupManager::getInstance();
     const auto setup = manager.getActiveSetup();
-    const auto chosen = roleCombo.getText().upToFirstOccurrenceOf(" / ", false, false);
+    const juce::String chosenRole = selectedRoleName();
+
     roleCombo.clear(juce::dontSendNotification);
+    roleNames.clear();
     int id = 1;
     int firstAvailableId = 0;
     for (const auto &binding : setup.bindings) {
       if (binding.physicalDeviceName.isEmpty())
         continue;
-      roleCombo.addItem(binding.aliasName + " / " + binding.physicalDeviceName, id);
-      const bool available = manager.isControlSourceAvailable(binding.physicalDeviceName);
+      roleNames.push_back(binding.aliasName);
+      const int matches = manager.countEnabledSourceMatches(binding.physicalDeviceName);
+      const bool available = (matches == 1);
+      juce::String itemText = binding.aliasName + " / " + binding.physicalDeviceName;
+      if (matches > 1)
+        itemText += " [" + TR_ID("stage-midi:status-ambiguous", "AMBIGUOUS") + "]";
+      else if (matches == 0)
+        itemText += " [" + TR_ID("stage-midi:status-offline", "offline") + "]";
+      roleCombo.addItem(itemText, id);
       roleCombo.setItemEnabled(id, available);
       if (available && firstAvailableId == 0)
         firstAvailableId = id;
-      if (available && binding.aliasName.equalsIgnoreCase(chosen))
+      if (available && binding.aliasName.equalsIgnoreCase(chosenRole))
         roleCombo.setSelectedId(id, juce::dontSendNotification);
       ++id;
     }
@@ -155,6 +194,9 @@ public:
       roleCombo.setSelectedId(firstAvailableId, juce::dontSendNotification);
 
     const bool hasRole = roleCombo.getSelectedId() > 0 && stripIndex >= 0;
+    setupControllerBtn.setVisible(!hasRole && static_cast<bool>(callbacks.onOpenStageSetups));
+    overviewBtn.setEnabled(static_cast<bool>(callbacks.onOpenStageOverview));
+
     for (size_t i = 0; i < 3; ++i) {
       auto &c = cards[i];
       const auto state = inspectState(c.control);
@@ -165,8 +207,11 @@ public:
         c.primaryBtn.setEnabled(true);
         c.secondaryBtn.setVisible(false);
       } else if (state.kind == StateKind::Legacy) {
-        c.primaryBtn.setButtonText(TR_ID("cc-stage:use-stage", "Use Stage"));
-        setButtonRole(c.primaryBtn, ButtonRole::Primary);
+        c.primaryBtn.setButtonText(
+            state.hasShared ? TR_ID("cc-stage:use-stage", "Use Stage")
+                            : TR_ID("cc-stage:clear-legacy", "Clear legacy"));
+        setButtonRole(c.primaryBtn,
+                      state.hasShared ? ButtonRole::Primary : ButtonRole::Standard);
         c.primaryBtn.setEnabled(true);
         c.secondaryBtn.setButtonText(TR_ID("cc-stage:learn", "Learn"));
         c.secondaryBtn.setEnabled(hasRole);
@@ -211,6 +256,8 @@ public:
         TR_ID("cc-stage:strip-mute", "Strip Mute")
     };
 
+    auto &manager = StageSetupManager::getInstance();
+
     for (size_t i = 0; i < 3; ++i) {
       const auto &c = cards[i];
       auto r = c.bounds.toFloat();
@@ -221,32 +268,45 @@ public:
       const bool isActive = (state.kind == StateKind::Shared ||
                              state.kind == StateKind::SongOverride ||
                              state.kind == StateKind::Legacy);
+      const bool hasCollision =
+          (state.kind == StateKind::Shared || state.kind == StateKind::SongOverride) &&
+          manager.hasControlCollision(c.control, stripIndex,
+                                      state.kind == StateKind::SongOverride);
 
       // Card body
       g.setColour(t.panelAlt);
       g.fillRoundedRectangle(r, 6.0f);
-      g.setColour(isArmed ? t.accent : t.border);
-      g.drawRoundedRectangle(r, 6.0f, isArmed ? 1.5f : 1.0f);
+      g.setColour(isArmed ? t.accent : (hasCollision ? t.warn : t.border));
+      g.drawRoundedRectangle(r, 6.0f, (isArmed || hasCollision) ? 1.5f : 1.0f);
 
       // Top colored accent rail
       g.setColour(isActive || isArmed ? accents[i] : t.border);
-      g.fillRoundedRectangle(r.getX() + 1.0f, r.getY() + 1.0f, r.getWidth() - 2.0f, 3.0f, 1.5f);
+      g.fillRoundedRectangle(r.getX() + 1.0f, r.getY() + 1.0f,
+                             r.getWidth() - 2.0f, 3.0f, 1.5f);
 
-      auto inner = c.bounds.reduced(10, 8);
+      // Reserve header and button row FIRST so readout well can never overlap buttons.
+      auto inner = c.bounds.reduced(10, 7);
       inner.removeFromTop(2);
+      inner.removeFromBottom(24 + 5); // button row + spacing
 
       // Header row: title + scope pill
       auto headRow = inner.removeFromTop(18);
+      const int pillW = juce::jmin(74, headRow.getWidth() / 2);
+      auto pillRect = headRow.removeFromRight(pillW);
+      headRow.removeFromRight(4);
+
       g.setColour(t.text);
-      g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
-      g.drawText(titles[i], headRow.removeFromLeft(headRow.getWidth() - 78),
-                 juce::Justification::centredLeft, true);
+      g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, true));
+      g.drawText(titles[i], headRow, juce::Justification::centredLeft, true);
 
       juce::String badgeText;
       juce::Colour badgeCol = t.textDim;
       if (isArmed) {
         badgeText = TR_ID("cc-stage:listening", "Listening");
         badgeCol = t.accent;
+      } else if (hasCollision) {
+        badgeText = TR_ID("stage-midi:badge-conflict", "Conflict");
+        badgeCol = t.warn;
       } else if (state.kind == StateKind::Shared) {
         badgeText = TR_ID("cc-stage:badge-every", "Every song");
         badgeCol = accents[0];
@@ -264,65 +324,67 @@ public:
         badgeCol = t.textFaint;
       }
       g.setColour(badgeCol.withAlpha(0.16f));
-      g.fillRoundedRectangle(headRow.toFloat(), 8.0f);
+      g.fillRoundedRectangle(pillRect.toFloat(), 8.0f);
       g.setColour(badgeCol);
-      g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, true));
-      g.drawText(badgeText, headRow, juce::Justification::centred, true);
+      g.setFont(BoutiqueLookAndFeel::uiFont(9.5f, true));
+      g.drawText(badgeText, pillRect, juce::Justification::centred, true);
 
-      inner.removeFromTop(6);
+      inner.removeFromTop(4);
 
-      // Sunken readout well
-      auto well = inner.removeFromTop(52);
+      // Sunken readout well fills remaining space cleanly (no overlap)
+      auto well = inner;
+      if (well.getHeight() < 26)
+        continue;
       g.setColour(t.sunken);
       g.fillRoundedRectangle(well.toFloat(), 5.0f);
       g.setColour(t.border.withAlpha(0.7f));
       g.drawRoundedRectangle(well.toFloat(), 5.0f, 1.0f);
 
-      auto wellText = well.reduced(8, 5);
+      auto wellText = well.reduced(8, 3);
+      auto primaryLine = wellText.removeFromTop(juce::jmax(16, wellText.getHeight() * 54 / 100));
+      auto subLine = wellText;
+
       if (isArmed) {
         g.setColour(t.accent);
-        g.setFont(BoutiqueLookAndFeel::uiFont(12.5f, true));
+        g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, true));
         g.drawText(TR_ID("cc-stage:move-control", "Move control..."),
-                   wellText.removeFromTop(22), juce::Justification::centredLeft, true);
+                   primaryLine, juce::Justification::centredLeft, true);
         g.setColour(t.textDim);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.5f, false));
-        g.drawText(roleCombo.getText().fromFirstOccurrenceOf(" / ", false, false),
-                   wellText, juce::Justification::centredLeft, true);
+        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
+        g.drawText(selectedRoleName(), subLine, juce::Justification::centredLeft, true);
       } else if (state.kind == StateKind::Legacy) {
         g.setColour(t.text);
-        g.setFont(BoutiqueLookAndFeel::monoFont(16.0f, true));
-        g.drawText("CC " + juce::String(state.legacyCC), wellText.removeFromTop(24),
+        g.setFont(BoutiqueLookAndFeel::monoFont(15.0f, true));
+        g.drawText("CC " + juce::String(state.legacyCC), primaryLine,
                    juce::Justification::centredLeft, true);
         g.setColour(t.textDim);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.5f, false));
+        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
         g.drawText(TR_ID("cc-stage:legacy-sub", "Song legacy CC"),
-                   wellText, juce::Justification::centredLeft, true);
+                   subLine, juce::Justification::centredLeft, true);
       } else if (state.kind == StateKind::Muted) {
         g.setColour(t.textDim);
-        g.setFont(BoutiqueLookAndFeel::monoFont(15.0f, true));
+        g.setFont(BoutiqueLookAndFeel::monoFont(14.5f, true));
         g.drawText(state.hasShared ? formatGesture(state.shared) : "--",
-                   wellText.removeFromTop(24), juce::Justification::centredLeft, true);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.5f, false));
+                   primaryLine, juce::Justification::centredLeft, true);
+        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
         g.drawText(TR_ID("cc-stage:muted-sub", "Disabled in this song"),
-                   wellText, juce::Justification::centredLeft, true);
+                   subLine, juce::Justification::centredLeft, true);
       } else if (state.kind == StateKind::Shared || state.kind == StateKind::SongOverride) {
         const auto &b = (state.kind == StateKind::SongOverride) ? state.songOverride : state.shared;
         g.setColour(t.text);
-        g.setFont(BoutiqueLookAndFeel::monoFont(16.0f, true));
-        g.drawText(formatGesture(b), wellText.removeFromTop(24),
-                   juce::Justification::centredLeft, true);
-        g.setColour(t.textDim);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.5f, false));
+        g.setFont(BoutiqueLookAndFeel::monoFont(15.0f, true));
+        g.drawText(formatGesture(b), primaryLine, juce::Justification::centredLeft, true);
+        g.setColour(hasCollision ? t.warn : t.textDim);
+        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
         const juce::String chStr = b.channel > 0 ? ("Ch " + juce::String(b.channel)) : "Omni";
-        g.drawText(b.role + " / " + chStr, wellText, juce::Justification::centredLeft, true);
+        g.drawText(b.role + " / " + chStr, subLine, juce::Justification::centredLeft, true);
       } else {
         g.setColour(t.textFaint);
-        g.setFont(BoutiqueLookAndFeel::monoFont(16.0f, true));
-        g.drawText("--", wellText.removeFromTop(24),
-                   juce::Justification::centredLeft, true);
-        g.setFont(BoutiqueLookAndFeel::uiFont(10.5f, false));
+        g.setFont(BoutiqueLookAndFeel::monoFont(15.0f, true));
+        g.drawText("--", primaryLine, juce::Justification::centredLeft, true);
+        g.setFont(BoutiqueLookAndFeel::uiFont(10.0f, false));
         g.drawText(TR_ID("cc-stage:unassigned-sub", "Not assigned"),
-                   wellText, juce::Justification::centredLeft, true);
+                   subLine, juce::Justification::centredLeft, true);
       }
     }
   }
@@ -330,17 +392,23 @@ public:
   void resized() override {
     auto r = getLocalBounds();
     auto topBar = r.removeFromTop(26);
-    roleLabel.setBounds(topBar.removeFromLeft(66));
-    roleCombo.setBounds(topBar.removeFromLeft(juce::jmin(210, topBar.getWidth() / 2)));
+    roleLabel.setBounds(topBar.removeFromLeft(64));
 
-    const int songBtnW = juce::jlimit(115, 190, topBar.getWidth() - 185);
+    const int songBtnW = juce::jlimit(108, 178, topBar.getWidth() - 250);
     scopeSongBtn.setBounds(topBar.removeFromRight(songBtnW).reduced(1, 0));
-    scopeEveryBtn.setBounds(topBar.removeFromRight(84).reduced(1, 0));
-    scopeLabel.setBounds(topBar.removeFromRight(92));
+    scopeEveryBtn.setBounds(topBar.removeFromRight(82).reduced(1, 0));
+    scopeLabel.setBounds(topBar.removeFromRight(86));
+    topBar.removeFromRight(6);
 
-    r.removeFromTop(8);
+    if (setupControllerBtn.isVisible()) {
+      setupControllerBtn.setBounds(topBar.removeFromRight(72).reduced(1, 0));
+      topBar.removeFromRight(4);
+    }
+    roleCombo.setBounds(topBar);
+
+    r.removeFromTop(7);
     auto bottomLink = r.removeFromBottom(20);
-    overviewBtn.setBounds(bottomLink.removeFromRight(290));
+    overviewBtn.setBounds(bottomLink.removeFromRight(juce::jmin(310, bottomLink.getWidth())));
 
     r.removeFromBottom(6);
     const int gap = 8;
@@ -350,11 +418,11 @@ public:
       if (i < 2)
         r.removeFromLeft(gap);
       cards[i].bounds = cardRect;
-      auto btnRow = cardRect.reduced(10, 8).removeFromBottom(24);
+      auto btnRow = cardRect.reduced(10, 7).removeFromBottom(24);
       if (cards[i].secondaryBtn.isVisible()) {
-        const int secW = (cards[i].secondaryBtn.getButtonText() == "...") ? 34 : 62;
+        const int secW = (cards[i].secondaryBtn.getButtonText() == "...") ? 32 : 58;
         cards[i].secondaryBtn.setBounds(btnRow.removeFromRight(secW));
-        btnRow.removeFromRight(5);
+        btnRow.removeFromRight(4);
         cards[i].primaryBtn.setBounds(btnRow);
       } else {
         cards[i].primaryBtn.setBounds(btnRow);
@@ -381,6 +449,22 @@ private:
     juce::TextButton primaryBtn, secondaryBtn;
   };
 
+  void updateSongScopeLabel() {
+    const juce::String songLabel =
+        songName.isNotEmpty()
+            ? TR_ID("cc-stage:just-this-song-named", "Just this song ({song})")
+                  .replace("{song}", songName)
+            : TR_ID("cc-stage:just-this-song", "Just this song");
+    scopeSongBtn.setButtonText(songLabel);
+  }
+
+  juce::String selectedRoleName() const {
+    const int idx = roleCombo.getSelectedId() - 1;
+    if (idx >= 0 && idx < (int)roleNames.size())
+      return roleNames[(size_t)idx];
+    return {};
+  }
+
   static juce::String formatGesture(const StageControlBinding &b) {
     return (b.gesture == StageGesture::note ? "Note " : "CC ") + juce::String(b.cc);
   }
@@ -392,10 +476,17 @@ private:
     return -1;
   }
 
-  void clearLegacyCC(StageControl control) {
-    if (control == StageControl::foh) slot.setFohCC(-1);
-    else if (control == StageControl::iem) slot.setIemCC(-1);
-    else if (control == StageControl::mute) slot.setMuteCC(-1);
+  void clearLegacyCC(StageControl control, int expectedCC = -1) {
+    const int prevCC = (expectedCC >= 0) ? expectedCC : getLegacyCC(control);
+    if (prevCC < 0)
+      return;
+    if (callbacks.onClearLegacyControl) {
+      callbacks.onClearLegacyControl(control, prevCC);
+    } else {
+      if (control == StageControl::foh && slot.getFohCC() == prevCC) slot.setFohCC(-1);
+      else if (control == StageControl::iem && slot.getIemCC() == prevCC) slot.setIemCC(-1);
+      else if (control == StageControl::mute && slot.getMuteCC() == prevCC) slot.setMuteCC(-1);
+    }
   }
 
   ControlState inspectState(StageControl control) const {
@@ -440,15 +531,53 @@ private:
         callbacks.onStatus(TR_ID("cc-stage:learn-cancelled", "Learn cancelled."));
       return;
     }
-    const auto state = inspectState(cards[idx].control);
+    const auto control = cards[idx].control;
+    const auto state = inspectState(control);
     if (state.kind == StateKind::Legacy) {
-      clearLegacyCC(cards[idx].control);
-      if (callbacks.onSongDirty) callbacks.onSongDirty();
-      if (callbacks.onBindingsChanged) callbacks.onBindingsChanged();
-      if (callbacks.onStatus)
-        callbacks.onStatus(TR_ID("cc-stage:migrated-legacy",
-            "Cleared legacy CC. This strip now inherits your Stage Setup mapping."));
-      refresh();
+      if (state.hasShared) {
+        clearLegacyCC(control);
+        if (callbacks.onSongDirty) callbacks.onSongDirty();
+        if (callbacks.onBindingsChanged) callbacks.onBindingsChanged();
+        if (callbacks.onStatus)
+          callbacks.onStatus(TR_ID("cc-stage:migrated-legacy",
+              "Cleared legacy CC. This strip now inherits your Stage Setup mapping."));
+        refresh();
+        return;
+      }
+      // No shared Stage Setup mapping exists yet: confirm before removing the only working CC.
+      const std::uint64_t expectedSongGen = songSessionGeneration;
+      const int expectedLegacyCC = state.legacyCC;
+      juce::Component::SafePointer<CCMixerStripModule> safe(this);
+      juce::AlertWindow::showAsync(
+          juce::MessageBoxOptions()
+              .withIconType(juce::MessageBoxIconType::WarningIcon)
+              .withTitle(TR_ID("cc-stage:clear-legacy-title", "Clear legacy CC?"))
+              .withMessage(TR_ID(
+                  "cc-stage:clear-legacy-body",
+                  "No shared Stage Setup mapping exists for this control yet. Removing legacy CC {cc} will leave this control unassigned until you Learn a new one.")
+                               .replace("{cc}", juce::String(expectedLegacyCC)))
+              .withButton(TR_ID("cc-stage:clear", "Clear"))
+              .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
+              .withAssociatedComponent(this),
+          [safe, control, expectedSongGen, expectedLegacyCC](int result) {
+            if (safe == nullptr || result != 1)
+              return;
+            if (safe->songSessionGeneration != expectedSongGen ||
+                safe->getLegacyCC(control) != expectedLegacyCC) {
+              if (safe->callbacks.onStatus)
+                safe->callbacks.onStatus(TR_ID("cc-stage:changed-relearn",
+                    "The setup, song, or controller changed. Try Learn again."));
+              safe->refresh();
+              return;
+            }
+            safe->clearLegacyCC(control, expectedLegacyCC);
+            if (safe->callbacks.onSongDirty) safe->callbacks.onSongDirty();
+            if (safe->callbacks.onBindingsChanged) safe->callbacks.onBindingsChanged();
+            if (safe->callbacks.onStatus)
+              safe->callbacks.onStatus(TR_ID("cc-stage:cleared-legacy",
+                  "Cleared legacy CC. Save the song to keep this change."));
+            safe->refresh();
+          });
       return;
     }
     armCardLearn(idx, saveToStageSetup);
@@ -464,13 +593,20 @@ private:
     if (state.kind == StateKind::Muted || state.kind == StateKind::SongOverride) {
       StageControlBinding clearBinding{control, stripIndex};
       clearBinding.disabled = false;
-      StageSetupManager::getInstance().setSongControl(
+      const bool ok = StageSetupManager::getInstance().setSongControl(
           StageSetupManager::getInstance().getActiveSetupId(), clearBinding);
+      if (!ok) {
+        if (callbacks.onStatus)
+          callbacks.onStatus(TR_ID("cc-stage:revert-conflict",
+              "Cannot revert: the Stage Setup mapping conflicts with another active control in this song."));
+        refresh();
+        return;
+      }
       if (callbacks.onSongDirty) callbacks.onSongDirty();
       if (callbacks.onBindingsChanged) callbacks.onBindingsChanged();
       if (callbacks.onStatus)
         callbacks.onStatus(TR_ID("cc-stage:reverted",
-            "Reverted to Stage Setup default. Save the song to keep this change."));
+            "Updated song override. Save the song to keep this change."));
       refresh();
       return;
     }
@@ -490,15 +626,16 @@ private:
                            } else if (res == 2) {
                              StageControlBinding muteB{control, safe->stripIndex};
                              muteB.disabled = true;
-                             StageSetupManager::getInstance().setSongControl(
-                                 StageSetupManager::getInstance().getActiveSetupId(), muteB);
-                             safe->clearLegacyCC(control);
-                             if (safe->callbacks.onSongDirty) safe->callbacks.onSongDirty();
-                             if (safe->callbacks.onBindingsChanged) safe->callbacks.onBindingsChanged();
-                             if (safe->callbacks.onStatus)
-                               safe->callbacks.onStatus(TR_ID("cc-stage:muted-status",
-                                   "Muted this control for the current song only."));
-                             safe->refresh();
+                             if (StageSetupManager::getInstance().setSongControl(
+                                     StageSetupManager::getInstance().getActiveSetupId(), muteB)) {
+                               safe->clearLegacyCC(control);
+                               if (safe->callbacks.onSongDirty) safe->callbacks.onSongDirty();
+                               if (safe->callbacks.onBindingsChanged) safe->callbacks.onBindingsChanged();
+                               if (safe->callbacks.onStatus)
+                                 safe->callbacks.onStatus(TR_ID("cc-stage:muted-status",
+                                     "Muted this control for the current song only."));
+                               safe->refresh();
+                             }
                            } else if (res == 3) {
                              safe->confirmClearShared(control);
                            }
@@ -524,23 +661,27 @@ private:
         [safe, setupId, control](int result) {
           if (safe == nullptr || result != 1)
             return;
+          auto &m = StageSetupManager::getInstance();
           StageControlBinding emptyB{control, safe->stripIndex};
-          if (StageSetupManager::getInstance().setControl(setupId, emptyB)) {
+          if (m.setControl(setupId, emptyB)) {
             if (safe->callbacks.onBindingsChanged) safe->callbacks.onBindingsChanged();
             if (safe->callbacks.onStatus)
               safe->callbacks.onStatus(TR_ID("cc-stage:cleared-shared",
                   "Removed shared mapping from Stage Setup."));
             safe->refresh();
+          } else if (m.didLastSaveFail() && safe->callbacks.onStatus) {
+            safe->callbacks.onStatus(TR_ID("cc-stage:write-failed",
+                "Could not write Stage Setup file to disk. Check folder permissions."));
           }
         });
   }
 
   void armCardLearn(size_t idx, bool toStageSetup) {
     cancelLearn();
-    if (stripIndex < 0 || roleCombo.getSelectedId() <= 0)
+    const juce::String role = selectedRoleName();
+    if (stripIndex < 0 || role.isEmpty())
       return;
     auto &manager = StageSetupManager::getInstance();
-    const auto role = roleCombo.getText().upToFirstOccurrenceOf(" / ", false, false);
     const auto devices = manager.resolveDeviceName(StageSetupManager::toAliasToken(role));
     if (devices.size() != 1 || !manager.isControlSourceAvailable(devices[0])) {
       if (callbacks.onStatus)
@@ -577,19 +718,36 @@ private:
           const bool ok = toStageSetup ? m.setControl(setupId, binding)
                                        : m.setSongControl(setupId, binding);
           if (ok) {
-            safe->clearLegacyCC(binding.action);
-            if (!toStageSetup && safe->callbacks.onSongDirty)
-              safe->callbacks.onSongDirty();
+            if (!toStageSetup) {
+              safe->clearLegacyCC(binding.action);
+              if (safe->callbacks.onSongDirty)
+                safe->callbacks.onSongDirty();
+            }
             if (safe->callbacks.onBindingsChanged)
               safe->callbacks.onBindingsChanged();
-            if (safe->callbacks.onStatus)
-              safe->callbacks.onStatus(
-                  toStageSetup
-                      ? TR_ID("cc-stage:saved-setup", "Saved to Stage Setup (applies to every song).")
-                      : TR_ID("cc-stage:saved-song", "Assigned for this song only. Save the song to keep it."));
+            if (safe->callbacks.onStatus) {
+              if (toStageSetup) {
+                const bool hasLegacy = safe->getLegacyCC(binding.action) >= 0;
+                safe->callbacks.onStatus(
+                    hasLegacy
+                        ? TR_ID("cc-stage:saved-setup-legacy-note",
+                                "Saved to Stage Setup. Click Use Stage to switch this song off its legacy CC.")
+                        : TR_ID("cc-stage:saved-setup",
+                                "Saved to Stage Setup (applies to every song)."));
+              } else {
+                safe->callbacks.onStatus(TR_ID("cc-stage:saved-song",
+                    "Assigned for this song only. Save the song to keep it."));
+              }
+            }
           } else if (safe->callbacks.onStatus) {
-            safe->callbacks.onStatus(TR_ID("cc-stage:conflict",
-                "That gesture conflicts with another active mapping."));
+            safe->callbacks.onStatus(
+                (!toStageSetup ? TR_ID("cc-stage:conflict",
+                                       "That gesture conflicts with another active mapping.")
+                               : (m.didLastSaveFail()
+                                      ? TR_ID("cc-stage:write-failed",
+                                              "Could not write Stage Setup file to disk. Check folder permissions.")
+                                      : TR_ID("cc-stage:conflict",
+                                              "That gesture conflicts with another active mapping."))));
           }
           safe->refresh();
         };
@@ -622,11 +780,13 @@ private:
   Callbacks callbacks;
   bool saveToStageSetup = true;
   int armedCard = -1;
+  std::uint64_t songSessionGeneration = 0;
   unsigned learnGeneration = 0;
 
+  std::vector<juce::String> roleNames;
   juce::Label roleLabel, scopeLabel;
   juce::ComboBox roleCombo;
-  juce::TextButton scopeEveryBtn, scopeSongBtn, overviewBtn;
+  juce::TextButton setupControllerBtn, scopeEveryBtn, scopeSongBtn, overviewBtn;
   std::array<Card, 3> cards;
 };
 

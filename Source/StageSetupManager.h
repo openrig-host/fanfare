@@ -3,6 +3,7 @@
 #include <JuceHeader.h>
 #include <atomic>
 #include <algorithm>
+#include <cstdint>
 #include <optional>
 #include <cmath>
 #include <vector>
@@ -302,20 +303,107 @@ public:
         return hasSingleEnabledSource(source);
     }
 
-    void setEnabledMidiSources(juce::StringArray sources) {
+    int countEnabledSourceMatches(const juce::String& source) const {
         const juce::SpinLock::ScopedLockType guard(lock);
-        if (enabledSources == sources)
-            return;
-        enabledSources = std::move(sources);
-        rebuildControlCacheLocked();
+        if (source.isEmpty())
+            return 0;
+        return static_cast<int>(std::count_if(enabledSources.begin(), enabledSources.end(),
+            [&](const auto& item) { return item.equalsIgnoreCase(source); }));
     }
 
-    void consumeLearnedNote(const juce::String& device, int channel, int note) {
+    bool didLastSaveFail() const noexcept {
+        return lastSaveWriteFailed.load(std::memory_order_acquire);
+    }
+
+    uint8_t getSongSuppressMaskForStrip(int strip) const {
+        const juce::SpinLock::ScopedLockType sl(lock);
+        const auto setup = std::find_if(setups.begin(), setups.end(),
+            [&](const auto& item) { return item.id == activeSetupId; });
+        uint8_t mask = 0;
+        for (const auto& b : songControls) {
+            if (b.strip != strip)
+                continue;
+            // Explicitly muted song controls always suppress legacy CCs.
+            // Active song overrides only suppress legacy CCs when their role
+            // resolves to a uniquely-enabled device in the active setup, so
+            // switching to a rig where that role is unassigned does not leave
+            // the strip silently dead.
+            bool shouldSuppress = b.disabled;
+            if (!shouldSuppress && setup != setups.end()) {
+                const auto source = physicalDeviceForRole(*setup, b.role);
+                shouldSuppress = source.isNotEmpty() && hasSingleEnabledSource(source);
+            }
+            if (!shouldSuppress)
+                continue;
+            if (b.action == StageControl::foh) mask |= 1u;
+            else if (b.action == StageControl::iem) mask |= 2u;
+            else if (b.action == StageControl::mute) mask |= 4u;
+        }
+        return mask;
+    }
+
+    bool hasControlCollision(StageControl action, int strip, bool songScoped) const {
+        const juce::SpinLock::ScopedLockType sl(lock);
+        const auto setup = std::find_if(setups.begin(), setups.end(),
+            [&](const auto& item) { return item.id == activeSetupId; });
+        if (setup == setups.end())
+            return false;
+        const auto effective = buildEffectiveBindingsLocked(*setup, setup->controls, songControls);
+        const StageControlBinding* self = nullptr;
+        for (const auto& e : effective) {
+            if (e.action == action && e.strip == strip && e.songScoped == songScoped) {
+                self = &e;
+                break;
+            }
+        }
+        if (self == nullptr)
+            return false;
+        for (const auto& other : effective) {
+            if (&other == self)
+                continue;
+            if (overlaps(*setup, *self, other))
+                return true;
+        }
+        return false;
+    }
+
+    void setEnabledMidiSources(juce::StringArray sources) {
+        bool changed = false;
+        {
+            const juce::SpinLock::ScopedLockType guard(lock);
+            if (enabledSources == sources)
+                return;
+            enabledSources = std::move(sources);
+            changed = true;
+            {
+                const juce::SpinLock::ScopedLockType csl(controlLock);
+                for (auto& held : heldNotes) {
+                    if (held.note >= 0 && held.source.isNotEmpty()
+                        && !enabledSources.contains(held.source, true))
+                        held = {};
+                }
+            }
+            rebuildControlCacheLocked();
+        }
+        if (changed)
+            sendChangeMessage();
+    }
+
+    void retireHeldNotesForDisconnectedEndpoints(const juce::StringArray& activeEndpoints) {
+        const juce::SpinLock::ScopedLockType guard(controlLock);
+        for (auto& held : heldNotes) {
+            if (held.note >= 0 && !activeEndpoints.contains(held.endpoint, true))
+                held = {};
+        }
+    }
+
+    void consumeLearnedNote(const juce::String& device, int channel, int note,
+                            const juce::String& sourceName = {}) {
         const juce::SpinLock::ScopedLockType guard(controlLock);
         if (findHeldNote(device, channel, note) != heldNotes.end())
             return;
         if (auto free = findFreeNote(); free != heldNotes.end())
-            *free = {device, channel, note};
+            *free = {sourceName.isNotEmpty() ? sourceName : device, device, channel, note};
     }
 
     bool suppressLegacyBackingPlayPause(int strip) const {
@@ -424,7 +512,7 @@ public:
                 if (!input.isNoteOn() ||
                     !matches(entry, source, input.getChannel(), input.getNoteNumber(), StageGesture::note))
                     continue;
-                *free = {endpoint, channel, note};
+                *free = {source, endpoint, channel, note};
                 matched = entry.binding;
                 break;
             }
@@ -610,6 +698,7 @@ public:
                                    }),
                     s.bindings.end());
             }
+            rebuildConditioningCacheLocked();
         }
         save();
         sendChangeMessage();
@@ -863,8 +952,10 @@ public:
         return true;
     }
 
-    void save() const {
-        writeSettings(toJsonVar());
+    bool save() const {
+        const bool ok = writeSettings(toJsonVar());
+        lastSaveWriteFailed.store(!ok, std::memory_order_release);
+        return ok;
     }
 
     void load() {
@@ -996,7 +1087,7 @@ private:
         def.name = "Default Stage Setup";
         def.description = "Assign your keyboards, fader controllers (like nanoKONTROL2 or Bluetooth), and audio interface here. Create additional setups to switch between bands or studio rigs in one click.";
         def.artworkKey = "single_board";
-        ensureAllGlobalAliasesPresentLocked(def);
+        ensureAllGlobalAliasesPresentLocked(def, MissingMidiRole::unassigned);
         setups.push_back(std::move(def));
         activeSetupId = setups.front().id;
         rebuildConditioningCacheLocked();
@@ -1041,7 +1132,71 @@ private:
             && source.isNotEmpty() && source.equalsIgnoreCase(physicalDeviceForRole(setup, b.role));
     }
 
+    static std::vector<StageControlBinding> buildEffectiveBindingsLocked(
+        const StageSetupProfile& setup,
+        const std::vector<StageControlBinding>& sharedControls,
+        const std::vector<StageControlBinding>& localControls) {
+        juce::ignoreUnused(setup);
+        std::vector<StageControlBinding> effective;
+        effective.reserve(localControls.size() + sharedControls.size());
+        for (auto binding : localControls) {
+            if (!binding.disabled) {
+                binding.songScoped = true;
+                effective.push_back(std::move(binding));
+            }
+        }
+        for (auto binding : sharedControls) {
+            const bool shadowed = std::any_of(localControls.begin(), localControls.end(),
+                [&](const auto& local) { return local.targets(binding); });
+            if (!shadowed && !binding.disabled) {
+                binding.songScoped = false;
+                effective.push_back(std::move(binding));
+            }
+        }
+        return effective;
+    }
+
+    static bool hasNewCollisionForTargetLocked(
+        const StageSetupProfile& setup,
+        const std::vector<StageControlBinding>& sharedBefore,
+        const std::vector<StageControlBinding>& localBefore,
+        const std::vector<StageControlBinding>& sharedAfter,
+        const std::vector<StageControlBinding>& localAfter,
+        const StageControlBinding& mutatedTarget) {
+        const auto effectiveBefore = buildEffectiveBindingsLocked(setup, sharedBefore, localBefore);
+        const auto effectiveAfter = buildEffectiveBindingsLocked(setup, sharedAfter, localAfter);
+
+        auto pairExistedBefore = [&](const StageControlBinding& a, const StageControlBinding& b) {
+            for (size_t i = 0; i < effectiveBefore.size(); ++i) {
+                for (size_t j = i + 1; j < effectiveBefore.size(); ++j) {
+                    const auto& x = effectiveBefore[i];
+                    const auto& y = effectiveBefore[j];
+                    const bool sameOrder = x.targets(a) && y.targets(b);
+                    const bool revOrder = x.targets(b) && y.targets(a);
+                    if ((sameOrder || revOrder) && overlaps(setup, x, y))
+                        return true;
+                }
+            }
+            return false;
+        };
+
+        for (size_t i = 0; i < effectiveAfter.size(); ++i) {
+            for (size_t j = i + 1; j < effectiveAfter.size(); ++j) {
+                const auto& a = effectiveAfter[i];
+                const auto& b = effectiveAfter[j];
+                if (!a.targets(mutatedTarget) && !b.targets(mutatedTarget))
+                    continue;
+                if (overlaps(setup, a, b) && !pairExistedBefore(a, b))
+                    return true;
+            }
+        }
+        return false;
+    }
+
     bool changeControl(const juce::String& setupId, const StageControlBinding& binding, bool song) {
+        if (!song)
+            lastSaveWriteFailed.store(false, std::memory_order_release);
+        std::vector<StageControlBinding> previousSharedControls;
         {
             const juce::SpinLock::ScopedLockType sl(lock);
             const auto setup = std::find_if(setups.begin(), setups.end(),
@@ -1049,7 +1204,7 @@ private:
             if (setup == setups.end() || setupId != activeSetupId
                 || !validTarget(binding.action, binding.strip) || (binding.disabled && !song))
                 return false;
-            auto& bindings = song ? songControls : setup->controls;
+            const auto& currentBindings = song ? songControls : setup->controls;
             if (binding.cc >= 0 && !binding.disabled) {
                 const auto& action = stageAction(binding.action);
                 if (binding.cc > 127 || binding.channel < 0 || binding.channel > 16
@@ -1057,25 +1212,45 @@ private:
                     || (binding.follow && !action.allowsFollow)
                     || physicalDeviceForRole(*setup, binding.role).isEmpty())
                     return false;
-                for (const auto& existing : bindings)
-                    if (!existing.targets(binding) && overlaps(*setup, existing, binding))
-                        return false;
-                const auto& otherScope = song ? setup->controls : songControls;
-                for (const auto& existing : otherScope) {
-                    const bool shadowed = song && std::any_of(songControls.begin(), songControls.end(),
-                        [&](const auto& local) { return local.targets(existing); });
-                    if (!shadowed && !existing.targets(binding) && overlaps(*setup, existing, binding))
-                        return false;
-                }
             }
-            bindings.erase(std::remove_if(bindings.begin(), bindings.end(),
-                [&](const auto& existing) { return existing.targets(binding); }), bindings.end());
+            auto nextBindings = currentBindings;
+            nextBindings.erase(std::remove_if(nextBindings.begin(), nextBindings.end(),
+                [&](const auto& existing) { return existing.targets(binding); }), nextBindings.end());
             if (binding.cc >= 0 || binding.disabled)
-                bindings.push_back(binding);
+                nextBindings.push_back(binding);
+
+            // Reject only if this mutation introduces a NEW collision involving
+            // the mutated target (covers adds, edits, and reverting a disabled
+            // override, while keeping removal/cleanup always unblocked even when
+            // unrelated pre-existing collisions exist).
+            const auto& sharedAfter = song ? setup->controls : nextBindings;
+            const auto& localAfter = song ? nextBindings : songControls;
+            if (hasNewCollisionForTargetLocked(*setup, setup->controls, songControls,
+                                               sharedAfter, localAfter, binding))
+                return false;
+
+            if (song) {
+                songControls = std::move(nextBindings);
+            } else {
+                previousSharedControls = setup->controls;
+                setup->controls = std::move(nextBindings);
+            }
             rebuildControlCacheLocked();
         }
-        if (!song)
-            save();
+        if (!song && !save()) {
+            // Note: all mutations run on the message thread; restore previous shared controls.
+            {
+                const juce::SpinLock::ScopedLockType sl(lock);
+                const auto setup = std::find_if(setups.begin(), setups.end(),
+                    [&](const auto& item) { return item.id == setupId; });
+                if (setup != setups.end()) {
+                    setup->controls = std::move(previousSharedControls);
+                    rebuildControlCacheLocked();
+                }
+            }
+            sendChangeMessage();
+            return false;
+        }
         sendChangeMessage();
         return true;
     }
@@ -1142,29 +1317,20 @@ private:
     }
 
     void rebuildControlCacheLocked() {
-        const juce::SpinLock::ScopedLockType csl(controlLock);
-        auto previous = std::move(controlCache);
-        controlCache.clear();
+        std::vector<CachedStageControl> nextCache;
         bool foundClick = false;
         for (const auto& setup : setups) {
             if (setup.id != activeSetupId)
                 continue;
+            nextCache.reserve(songControls.size() + setup.controls.size());
             const auto add = [&](StageControlBinding binding, bool song) {
                 binding.songScoped = song;
                 auto source = physicalDeviceForRole(setup, binding.role);
                 const bool available = source.isNotEmpty() && hasSingleEnabledSource(source);
                 if (binding.action == StageControl::click && (song || available))
                     foundClick = true;
-                if (!binding.disabled && available) {
-                    auto held = std::find_if(previous.begin(), previous.end(), [&](const auto& entry) {
-                        return entry.device.equalsIgnoreCase(source) && entry.binding.targets(binding)
-                            && entry.binding.cc == binding.cc && entry.binding.channel == binding.channel
-                            && entry.binding.gesture == binding.gesture && entry.binding.follow == binding.follow
-                            && entry.binding.rawInput == binding.rawInput;
-                    });
-                    controlCache.push_back({binding, std::move(source),
-                        held != previous.end() ? held->pressed : std::array<bool, 16>{}});
-                }
+                if (!binding.disabled && available)
+                    nextCache.push_back({binding, std::move(source), {}});
             };
             for (const auto& binding : songControls)
                 add(binding, true);
@@ -1177,7 +1343,27 @@ private:
             }
             break;
         }
-        hasStageControls.store(!controlCache.empty(), std::memory_order_release);
+        const bool anyControls = !nextCache.empty();
+        {
+            // Keep controlLock free of heap allocations/deallocations: copy pressed
+            // state into pre-allocated nextCache, swap, then destroy old buffer outside lock.
+            const juce::SpinLock::ScopedLockType csl(controlLock);
+            for (auto& entry : nextCache) {
+                auto held = std::find_if(controlCache.begin(), controlCache.end(), [&](const auto& prev) {
+                    return prev.device.equalsIgnoreCase(entry.device)
+                        && prev.binding.targets(entry.binding)
+                        && prev.binding.cc == entry.binding.cc
+                        && prev.binding.channel == entry.binding.channel
+                        && prev.binding.gesture == entry.binding.gesture
+                        && prev.binding.follow == entry.binding.follow
+                        && prev.binding.rawInput == entry.binding.rawInput;
+                });
+                if (held != controlCache.end())
+                    entry.pressed = held->pressed;
+            }
+            controlCache.swap(nextCache);
+        }
+        hasStageControls.store(anyControls, std::memory_order_release);
         stageClickConfigured.store(foundClick, std::memory_order_release);
     }
 
@@ -1212,7 +1398,9 @@ private:
         hasAnyActiveConditioning.store(condCacheCount > 0, std::memory_order_release);
     }
 
-    void ensureAllGlobalAliasesPresentLocked(StageSetupProfile& s) const {
+    void ensureAllGlobalAliasesPresentLocked(
+        StageSetupProfile& s,
+        MissingMidiRole defaultMissing = MissingMidiRole::legacyAllInputs) const {
         for (const auto& a : globalAliases) {
             bool found = false;
             for (const auto& b : s.bindings) {
@@ -1221,6 +1409,7 @@ private:
             if (!found) {
                 DeviceAliasBinding b;
                 b.aliasName = a;
+                b.missing = defaultMissing;
                 s.bindings.push_back(std::move(b));
             }
         }
@@ -1346,12 +1535,12 @@ private:
             && entry.device.equalsIgnoreCase(source);
     }
 
-    struct HeldStageNote { juce::String device; int channel = 0; int note = -1; };
+    struct HeldStageNote { juce::String source; juce::String endpoint; int channel = 0; int note = -1; };
     std::array<HeldStageNote, 256> heldNotes{};
     using HeldIterator = std::array<HeldStageNote, 256>::iterator;
     HeldIterator findHeldNote(const juce::String& endpoint, int channel, int note) {
         return std::find_if(heldNotes.begin(), heldNotes.end(), [&](const auto& key) {
-            return key.note == note && key.channel == channel && key.device == endpoint;
+            return key.note == note && key.channel == channel && key.endpoint == endpoint;
         });
     }
     HeldIterator findFreeNote() {
@@ -1360,6 +1549,7 @@ private:
     juce::StringArray enabledSources;
     std::vector<StageControlBinding> songControls;
     std::atomic<std::uint64_t> songControlGeneration{0};
+    mutable std::atomic<bool> lastSaveWriteFailed{false};
     juce::SpinLock controlLock;
     std::vector<CachedStageControl> controlCache;
     std::atomic<bool> hasStageControls{false};

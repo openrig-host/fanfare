@@ -422,7 +422,12 @@ public:
         addAndMakeVisible(audioSummaryLbl);
 
         midiControlsBtn.setButtonText(TR_ID("stage-midi:button", "MIDI Mappings"));
-        midiControlsBtn.onClick = [this] { callbacks.showMidiControls(midiControlsBtn); };
+        midiControlsBtn.onClick = [this] {
+            if (editingSetup.id != StageSetupManager::getInstance().getActiveSetupId())
+                return;
+            commitEditsToManager(false);
+            callbacks.showMidiControls(midiControlsBtn);
+        };
         addAndMakeVisible(midiControlsBtn);
 
         // Bottom actions
@@ -662,15 +667,38 @@ private:
     }
 
     void changeListenerCallback(juce::ChangeBroadcaster*) override {
-        // Refresh if Click-to-Learn completed on MIDI thread
-        for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
+        auto& mgr = StageSetupManager::getInstance();
+        // Refresh if Click-to-Learn completed on MIDI thread, preserving only
+        // aliases manually modified in this editor session.
+        for (const auto& s : mgr.getAllSetups()) {
             if (s.id == editingSetup.id) {
-                editingSetup.bindings = s.bindings;
+                for (const auto& incoming : s.bindings) {
+                    if (locallyEditedAliases.contains(incoming.aliasName, true))
+                        continue;
+                    auto it = std::find_if(editingSetup.bindings.begin(), editingSetup.bindings.end(),
+                        [&](const auto& cur) { return cur.aliasName.equalsIgnoreCase(incoming.aliasName); });
+                    if (it != editingSetup.bindings.end())
+                        *it = incoming;
+                    else
+                        editingSetup.bindings.push_back(incoming);
+                }
                 break;
             }
         }
+        if (mgr.didLastSaveFail())
+            showWriteFailedStatus();
+        updateMidiControlsButtonState();
         rebuildAliasRows();
         rebuildSetupList();
+    }
+
+    void showWriteFailedStatus() {
+        monitorLbl.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::danger));
+        monitorLbl.setText(
+            TR_ID("cc-stage:write-failed",
+                  "Could not write Stage Setup file to disk. Check folder permissions."),
+            juce::dontSendNotification);
+        repaint();
     }
 
     void timerCallback() override {
@@ -688,6 +716,7 @@ private:
     }
 
     void selectSetupById(const juce::String& id) {
+        locallyEditedAliases.clear();
         for (const auto& s : StageSetupManager::getInstance().getAllSetups()) {
             if (s.id == id) {
                 editingSetup = s;
@@ -699,6 +728,7 @@ private:
     }
 
     void commitEditsToManager(bool alsoActivate) {
+        locallyEditedAliases.clear();
         editingSetup.name = nameEditor.getText().trim().isNotEmpty()
             ? nameEditor.getText().trim() : "Unnamed Stage Setup";
         editingSetup.description = descEditor.getText();
@@ -709,6 +739,8 @@ private:
             if (callbacks.activateSetup)
                 callbacks.activateSetup(editingSetup);
         }
+        if (mgr.didLastSaveFail())
+            showWriteFailedStatus();
     }
 
     void loadEditingSetupIntoUI() {
@@ -722,9 +754,18 @@ private:
         artCombo.setSelectedId(artId, juce::dontSendNotification);
         heroArt = loadStageSetupArtwork(editingSetup.artworkKey);
         includeAudioToggle.setToggleState(editingSetup.audio.includeAudio, juce::dontSendNotification);
+        updateMidiControlsButtonState();
         updateAudioSummary();
         rebuildAliasRows();
         repaint();
+    }
+
+    void updateMidiControlsButtonState() {
+        const bool isActive = editingSetup.id == StageSetupManager::getInstance().getActiveSetupId();
+        midiControlsBtn.setEnabled(isActive);
+        midiControlsBtn.setTooltip(isActive
+            ? TR_ID("stage-midi:open-active-tip", "Review and learn shared MIDI controls for this active Stage Setup.")
+            : TR_ID("stage-midi:activate-first-tip", "Activate this Stage Setup first to edit its MIDI Mappings."));
     }
 
     void updateAudioSummary() {
@@ -855,7 +896,12 @@ private:
             auto* row = new AliasRowComp();
 
             const bool isAssigned = b.physicalDeviceName.isNotEmpty();
-            const bool isConnected = isAssigned && availNames.contains(b.physicalDeviceName);
+            const int matchCount = isAssigned
+                ? static_cast<int>(std::count_if(availNames.begin(), availNames.end(),
+                      [&](const juce::String& nm) { return nm.equalsIgnoreCase(b.physicalDeviceName); }))
+                : 0;
+            const bool isConnected = matchCount == 1;
+            const bool isAmbiguous = matchCount > 1;
 
             row->statusPill.setJustificationType(juce::Justification::centred);
             row->statusPill.setFont(juce::FontOptions(10.0f, juce::Font::bold));
@@ -863,6 +909,10 @@ private:
                 row->statusPill.setText(TR_ID("label:7dd59ac7", "CONNECTED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::foh).withAlpha(0.22f));
                 row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::foh));
+            } else if (isAmbiguous) {
+                row->statusPill.setText(TR_ID("stage-midi:status-ambiguous", "AMBIGUOUS"), juce::dontSendNotification);
+                row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::warn).withAlpha(0.22f));
+                row->statusPill.setColour(juce::Label::textColourId, ThemeManager::get(Theme::Role::warn));
             } else if (isAssigned) {
                 row->statusPill.setText(TR_ID("label:67f6536d", "UNPLUGGED"), juce::dontSendNotification);
                 row->statusPill.setColour(juce::Label::backgroundColourId, ThemeManager::get(Theme::Role::sunken));
@@ -900,6 +950,7 @@ private:
                 } else if (id - 2 < availNames.size()) {
                     editingSetup.bindings[i].physicalDeviceName = availNames[id - 2];
                 }
+                locallyEditedAliases.addIfNotAlreadyThere(editingSetup.bindings[i].aliasName);
                 scheduleRebuildAliasRows();
             };
             row->addAndMakeVisible(row->deviceCombo);
@@ -1032,6 +1083,7 @@ private:
 
     Callbacks callbacks;
     StageSetupProfile editingSetup;
+    juce::StringArray locallyEditedAliases;
     juce::Image heroArt;
     juce::Rectangle<int> heroRect;
     juce::Rectangle<int> audioCardRect;

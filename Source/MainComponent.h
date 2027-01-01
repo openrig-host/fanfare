@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include "AssetLoader.h"
 #include "BoutiqueLookAndFeel.h"
 #include "I18n.h"
@@ -63,6 +64,8 @@
 #include "StageSetupManager.h"
 #include "StageSetupModal.h"
 #include "Web/OpenRigWebServer.h"
+
+struct CCMappingContext;
 #include "Web/WebHostInterface.h"
 #include "Web/StageHotspotController.h"
 #include "Web/StageRemoteModalOverlay.h"
@@ -149,8 +152,10 @@ public:
   void rememberLastSong(const juce::File &file);
   void resetToNewSong();
   bool saveRigToFile(const juce::File &targetFile);
-  void saveCurrentSong();
-  void saveSongAs();
+  void saveCurrentSong(std::function<void(bool)> onComplete = {});
+  void saveSongAs(std::function<void(bool)> onComplete = {});
+  void saveSongAsForGeneration(std::uint64_t expectedGen,
+                               std::function<void(bool)> onComplete);
   void saveConfirmOverwritePreference() const;
   void saveProgramChangeModePreference() const;
   void saveMidiClockPreferences() const;
@@ -170,6 +175,11 @@ public:
   void showBackupKeyboardDialog();
   void showStageSetupsDialog();
   void showStageMidiControlsDialog(juce::Component *anchor = nullptr);
+  CCMappingContext buildCCMappingContext(int stripIndex);
+  void openCCMappingDialog(int stripIndex, int autoArmLearn = 0);
+  void openCCMappingDialogForSlot(RackSlot *slot, int autoArmLearn = 0);
+  void notifyCCMappingWindowsSongChanged();
+  void updateCCMappingWindowsSongName();
   void applyStageSetup(const Fanfare::StageSetupProfile &setup);
   void showConfigOverlay();
   void setActiveMidiNoteLearner(juce::Component* learner) {
@@ -192,6 +202,8 @@ public:
 
 private:
   //==============================================================================
+  std::uint64_t songSessionGeneration = 0;
+  std::vector<juce::Component::SafePointer<juce::Component>> openCCMappingWindows;
   juce::AudioDeviceManager deviceManager;
   FanfareEngine engine;
   BoutiqueLookAndFeel boutiqueLookAndFeel;
@@ -897,7 +909,7 @@ private:
     };
     if (learn.handleStageGesture(srcDevName, incomingMsg)) {
       if (incomingMsg.isNoteOn())
-        stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber());
+        stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber(), srcDevName);
       trace.route = "Stage Learn";
       return;
     }
@@ -988,7 +1000,7 @@ private:
       if (action.isNotEmpty()) {
         trace.route = "App: " + action.fromFirstOccurrenceOf("__fanfare_", false, false).replaceCharacter('_', ' ').trim();
         if (noteOn) {
-          stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber());
+          stage.consumeLearnedNote(endpoint, incomingMsg.getChannel(), incomingMsg.getNoteNumber(), srcDevName);
           trace.chartNoteAction = action;
           dispatchNotepadMidiAction(action);
         }

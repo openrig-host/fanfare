@@ -25,6 +25,7 @@
 #include "Synth/SoundFont/SoundFontProcessor.h"
 #include "PedalboardProcessor.h"
 #include <atomic>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <set>
@@ -2942,6 +2943,7 @@ public:
                        bool (&consumedParamCCs)[128]) {
     // Faders, mute and swap only touch atomics, so process them before taking
     // the mapping lock so a CC arriving during a UI edit is never dropped.
+    const uint8_t stageSupp = stageControlSuppressMask.load(std::memory_order_relaxed);
     for (const auto &meta : midiMessages) {
       auto msg = meta.getMessage();
       if (!msg.isController())
@@ -2949,20 +2951,20 @@ public:
       int ccNum = msg.getControllerNumber();
       int ccVal = msg.getControllerValue();
 
-      // FOH Level Control
-      if (fohCC.load() >= 0 && ccNum == fohCC.load()) {
+      // FOH Level Control (suppressed when song has an explicit Stage Setup override/mute)
+      if ((stageSupp & 1u) == 0 && fohCC.load() >= 0 && ccNum == fohCC.load()) {
         fohLevel.store(ccVal / 127.0f);
       }
 
       // IEM Level Control: drives the IEM fader directly (the IEM trim
       // knob stays independent so learned CCs and trims don't fight)
-      if (iemCC.load() >= 0 && ccNum == iemCC.load()) {
+      if ((stageSupp & 2u) == 0 && iemCC.load() >= 0 && ccNum == iemCC.load()) {
         iemLevel.store(ccVal / 127.0f);
       }
 
       // Mute toggle: press (value > 64, same convention as setup
       // triggers) flips bypass; release just re-arms the edge detector.
-      if (muteCC.load() >= 0 && ccNum == muteCC.load()) {
+      if ((stageSupp & 4u) == 0 && muteCC.load() >= 0 && ccNum == muteCC.load()) {
         bool pressed = ccVal > 64;
         if (pressed && !muteCCArmed.load()) {
           muteCCArmed.store(true);
@@ -3156,6 +3158,13 @@ public:
       allowedCCs[cc].store(true);
   }
 
+  void setStageControlSuppressMask(uint8_t mask) noexcept {
+    stageControlSuppressMask.store(mask, std::memory_order_relaxed);
+  }
+  uint8_t getStageControlSuppressMask() const noexcept {
+    return stageControlSuppressMask.load(std::memory_order_relaxed);
+  }
+
   int getMuteCC() const { return muteCC.load(); }
   void setMuteCC(int cc) {
     muteCC.store(cc);
@@ -3275,6 +3284,7 @@ private:
   std::atomic<int> fohCC{-1};   // CC for FOH level
   std::atomic<int> iemCC{-1};   // CC for IEM level
   std::atomic<int> muteCC{-1};  // CC that toggles strip mute (press-edge)
+  std::atomic<uint8_t> stageControlSuppressMask{0}; // bit0=FOH, bit1=IEM, bit2=Mute suppressed by song Stage override/mute
   std::atomic<bool> muteCCArmed{false}; // mute press-edge detector (transient)
 
   std::atomic<float> velocityCurve{0.0f};

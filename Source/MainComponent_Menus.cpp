@@ -3062,6 +3062,9 @@ void MainComponent::showStageMidiControlsDialog(juce::Component *anchor) {
     return Fanfare::mixerStripTargetLabel(strip, slot.getName(), slot.isNameAuto());
   };
   editor.songName = [safe] { return safe == nullptr ? juce::String{} : safe->currentRigFile.getFileNameWithoutExtension(); };
+  editor.songSessionGen = [safe]() -> std::uint64_t {
+    return safe == nullptr ? 0 : safe->songSessionGeneration;
+  };
   editor.legacy = [safe](StageControl action, int strip) {
     if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
       return -1;
@@ -3071,24 +3074,124 @@ void MainComponent::showStageMidiControlsDialog(juce::Component *anchor) {
     if (action == StageControl::mute) return slot.getMuteCC();
     return -1;
   };
-  editor.clearLegacy = [safe](StageControl action, int strip) {
-    if (safe == nullptr || strip < 0 || strip >= safe->engine.getActiveSlotLimit())
+  editor.clearLegacy = [safe](StageControl action, int strip, int expectedCC) {
+    if (safe == nullptr || expectedCC < 0 || strip < 0 || strip >= safe->engine.getNumSlots())
       return;
-    auto& slot = *safe->engine.getSlot(strip);
-    if (action == StageControl::foh) slot.setFohCC(-1);
-    else if (action == StageControl::iem) slot.setIemCC(-1);
-    else if (action == StageControl::mute) slot.setMuteCC(-1);
+    if (action == StageControl::foh)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 0, expectedCC);
+    else if (action == StageControl::iem)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 1, expectedCC);
+    else if (action == StageControl::mute)
+      safe->engine.clearLegacyMixerCCAcrossSnapshots(strip, 2, expectedCC);
+  };
+  editor.onSaveSong = [safe](std::function<void(bool)> done) {
+    if (safe == nullptr) {
+      if (done) done(false);
+      return;
+    }
+    safe->saveCurrentSong(std::move(done));
   };
   editor.showMonitor = [safe] {
     if (safe != nullptr)
       safe->setSidebarContext(Fanfare::ToolRail::Midi);
   };
-  juce::DialogWindow::LaunchOptions options;
-  options.dialogTitle = TR_ID("stage-midi:dialog-title", "Stage Setup MIDI Mappings");
-  options.dialogBackgroundColour = ThemeManager::get(Theme::Role::panel);
-  options.content.setOwned(new Fanfare::StageMidiControlsEditor(std::move(editor)));
-  options.componentToCentreAround = anchor != nullptr ? anchor : static_cast<juce::Component *>(this);
-  options.useNativeTitleBar = true;
-  options.resizable = true;
-  options.launchAsync()->setResizeLimits(640, 400, 1300, 900);
+
+  auto *editorComp = new Fanfare::StageMidiControlsEditor(std::move(editor));
+  auto *dlg = new Fanfare::StageMidiControlsDialogWindow(
+      editorComp, TR_ID("stage-midi:dialog-title", "Stage Setup MIDI Mappings"));
+  dlg->setCentrePosition(
+      (anchor != nullptr ? anchor : static_cast<juce::Component *>(this))
+          ->getScreenBounds().getCentre());
+  dlg->setVisible(true);
+  dlg->toFront(true);
+  openCCMappingWindows.emplace_back(dlg);
+}
+
+CCMappingContext MainComponent::buildCCMappingContext(int stripIndex) {
+  juce::Component::SafePointer<MainComponent> safe(this);
+  CCMappingContext ctx;
+  ctx.stripIndex = stripIndex;
+  ctx.songName = currentRigFile.getFileNameWithoutExtension();
+  ctx.songGeneration = songSessionGeneration;
+  ctx.onSaveSong = [safe](std::function<void(bool)> done) {
+    if (safe == nullptr) {
+      if (done) done(false);
+      return;
+    }
+    safe->saveCurrentSong(std::move(done));
+  };
+  ctx.onOpenStageOverview = [safe] {
+    if (safe != nullptr)
+      safe->showStageMidiControlsDialog(safe);
+  };
+  ctx.onOpenStageSetups = [safe] {
+    if (safe != nullptr)
+      safe->showStageSetupsDialog();
+  };
+  ctx.onClearLegacyControl = [safe, stripIndex](Fanfare::StageControl ctrl, int legacyCC) {
+    if (safe == nullptr || stripIndex < 0 || legacyCC < 0)
+      return;
+    const int kind = (ctrl == Fanfare::StageControl::foh) ? 0
+                   : (ctrl == Fanfare::StageControl::iem ? 1 : 2);
+    safe->engine.clearLegacyMixerCCAcrossSnapshots(stripIndex, kind, legacyCC);
+  };
+  return ctx;
+}
+
+void MainComponent::openCCMappingDialog(int stripIndex, int autoArmLearn) {
+  if (stripIndex < 0 || stripIndex >= engine.getNumSlots())
+    return;
+  openCCMappingDialogForSlot(engine.getSlot(stripIndex), autoArmLearn);
+}
+
+void MainComponent::openCCMappingDialogForSlot(RackSlot *slot, int autoArmLearn) {
+  if (slot == nullptr)
+    return;
+  int stripIndex = -1;
+  for (int i = 0; i < engine.getNumSlots(); ++i) {
+    if (engine.getSlot(i) == slot) {
+      stripIndex = i;
+      break;
+    }
+  }
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  // Aux-return slots are not numbered mixer strips; keep Plugin CC editing working
+  // without wiring strip-position Stage Setup controls to stripIndex == -1.
+  CCMappingContext ctx = (stripIndex >= 0) ? buildCCMappingContext(stripIndex)
+                                           : CCMappingContext{};
+  if (auto *win = showCCMappingWindow(this, *slot, autoArmLearn, slot->getName(),
+                                      std::move(ctx))) {
+    openCCMappingWindows.emplace_back(win);
+  }
+}
+
+void MainComponent::notifyCCMappingWindowsSongChanged() {
+  const juce::String newSong = currentRigFile.getFileNameWithoutExtension();
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  for (auto &w : openCCMappingWindows) {
+    if (auto *ccWin = dynamic_cast<CCMappingDialogWindow *>(w.getComponent()))
+      ccWin->syncToSongChange(newSong, songSessionGeneration);
+    else if (auto *stageWin = dynamic_cast<Fanfare::StageMidiControlsDialogWindow *>(w.getComponent()))
+      stageWin->syncToSongChange(newSong, songSessionGeneration);
+  }
+}
+
+void MainComponent::updateCCMappingWindowsSongName() {
+  const juce::String newSong = currentRigFile.getFileNameWithoutExtension();
+  openCCMappingWindows.erase(
+      std::remove_if(openCCMappingWindows.begin(), openCCMappingWindows.end(),
+                     [](const auto &w) { return w == nullptr; }),
+      openCCMappingWindows.end());
+  for (auto &w : openCCMappingWindows) {
+    if (auto *ccWin = dynamic_cast<CCMappingDialogWindow *>(w.getComponent()))
+      ccWin->updateSongName(newSong);
+    else if (auto *stageWin = dynamic_cast<Fanfare::StageMidiControlsDialogWindow *>(w.getComponent()))
+      stageWin->updateSongName();
+  }
 }

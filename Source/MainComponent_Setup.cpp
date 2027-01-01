@@ -376,11 +376,9 @@ void MainComponent::setupSlotComponents() {
             if (safeThis != nullptr)
               safeThis->openNoteRangeOverlay(slot, i, chainIndex);
           };
-          safeThis->b3Overlay->onOpenCCDialog = [safeThis, slot, safeComp] {
-            if (safeThis == nullptr)
-              return;
-            showCCMappingWindow(safeThis.getComponent(), *slot, 0,
-                                slot->getName());
+          safeThis->b3Overlay->onOpenCCDialog = [safeThis, i] {
+            if (safeThis != nullptr)
+              safeThis->openCCMappingDialog(i, 0);
           };
           if (safeComp != nullptr)
             safeThis->b3Overlay->onOpenMidiEffects = safeComp->onShowArpeggiator;
@@ -601,8 +599,8 @@ void MainComponent::setupSlotComponents() {
         b3Overlay->onOpenNoteRange = [this, slot, i, chainIndex] {
           openNoteRangeOverlay(slot, i, chainIndex);
         };
-        b3Overlay->onOpenCCDialog = [this, slot, comp] {
-          showCCMappingWindow(this, *slot, 0, slot->getName());
+        b3Overlay->onOpenCCDialog = [this, i] {
+          openCCMappingDialog(i, 0);
         };
         b3Overlay->onOpenMidiEffects = comp->onShowArpeggiator;
         wireB3Ext(chainIndex);
@@ -705,7 +703,11 @@ void MainComponent::setupSlotComponents() {
           auto *w =
               new PluginWindow(slot->getPluginName(chainIndex), editor, plugin,
                                safeThis.getComponent(), slot, chainIndex,
-                               slot->getPluginName(chainIndex));
+                               slot->getPluginName(chainIndex),
+                               [safeThis, slot] {
+                                 if (safeThis != nullptr)
+                                   safeThis->openCCMappingDialogForSlot(slot, 0);
+                               });
           juce::Component::SafePointer<PluginWindow> safeW(w);
           w->onWindowClosed = [safeThis, safeW] {
             if (safeThis != nullptr && safeW != nullptr &&
@@ -886,8 +888,8 @@ void MainComponent::setupSlotComponents() {
         openNoteRangeOverlay(slot, i, targetChain);
       };
 
-      synthOverlay->onOpenCCDialog = [this, slot, comp] {
-        showCCMappingWindow(this, *slot, 0, slot->getName());
+      synthOverlay->onOpenCCDialog = [this, i] {
+        openCCMappingDialog(i, 0);
       };
 
       synthOverlay->onOpenMidiEffects = comp->onShowArpeggiator;
@@ -941,8 +943,8 @@ void MainComponent::setupSlotComponents() {
         openNoteRangeOverlay(slot, i, targetChain);
       };
 
-      fmOverlay->onOpenCCDialog = [this, slot, comp] {
-        showCCMappingWindow(this, *slot, 0, slot->getName());
+      fmOverlay->onOpenCCDialog = [this, i] {
+        openCCMappingDialog(i, 0);
       };
 
       fmOverlay->onOpenMidiEffects = comp->onShowArpeggiator;
@@ -996,8 +998,8 @@ void MainComponent::setupSlotComponents() {
         openNoteRangeOverlay(slot, i, targetChain);
       };
 
-      b3Overlay->onOpenCCDialog = [this, slot, comp] {
-        showCCMappingWindow(this, *slot, 0, slot->getName());
+      b3Overlay->onOpenCCDialog = [this, i] {
+        openCCMappingDialog(i, 0);
       };
 
       b3Overlay->onOpenMidiEffects = comp->onShowArpeggiator;
@@ -1103,20 +1105,8 @@ void MainComponent::setupSlotComponents() {
 
     // MIDI CC Dialog Callback (Unified Stage Setup + Song CC Manager).
     // autoArmLearn: 0 = none, 1 = FOH fader, 2 = IEM fader, 3 = mute toggle.
-    comp->onShowCCDialog = [this, slot, i](int autoArmLearn) {
-      juce::Component::SafePointer<MainComponent> safeThis(this);
-      CCMappingComponent::Context ctx;
-      ctx.stripIndex = i;
-      ctx.songName = currentRigFile.getFileNameWithoutExtension();
-      ctx.onSaveSong = [safeThis] {
-        if (safeThis != nullptr)
-          safeThis->saveCurrentSong();
-      };
-      ctx.onOpenStageOverview = [safeThis] {
-        if (safeThis != nullptr)
-          safeThis->showStageMidiControlsDialog(safeThis);
-      };
-      showCCMappingWindow(this, *slot, autoArmLearn, slot->getName(), std::move(ctx));
+    comp->onShowCCDialog = [this, i](int autoArmLearn) {
+      openCCMappingDialog(i, autoArmLearn);
     };
 
     // Save Strip to File
@@ -1559,7 +1549,11 @@ void MainComponent::setupSlotComponents() {
           auto *w =
               new PluginWindow(slot->getPluginName(chainIndex), editor, plugin,
                                safeThis.getComponent(), slot, chainIndex,
-                               slot->getPluginName(chainIndex));
+                               slot->getPluginName(chainIndex),
+                               [safeThis, slot] {
+                                 if (safeThis != nullptr)
+                                   safeThis->openCCMappingDialogForSlot(slot, 0);
+                               });
           juce::Component::SafePointer<PluginWindow> safeW(w);
           w->onWindowClosed = [safeThis, safeW] {
             if (safeThis != nullptr && safeW != nullptr &&

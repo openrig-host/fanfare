@@ -14,6 +14,7 @@
 #include "ThemeManager.h"
 #include <JuceHeader.h>
 #include <cmath>
+#include <cstdint>
 #include <map>
 #include <memory>
 
@@ -43,8 +44,12 @@ public:
 struct CCMappingContext {
   int stripIndex = -1;
   juce::String songName;
-  std::function<void()> onSaveSong;
+  std::uint64_t songGeneration = 0;
+  // Async save callback: invokes onComplete(true) only after confirmed disk write.
+  std::function<void(std::function<void(bool)> onComplete)> onSaveSong;
   std::function<void()> onOpenStageOverview;
+  std::function<void()> onOpenStageSetups;
+  std::function<void(Fanfare::StageControl, int legacyCC)> onClearLegacyControl;
 };
 
 /**
@@ -76,15 +81,71 @@ public:
 
   bool hasUnsavedSongChanges() const { return songDirty; }
   bool canSaveSong() const { return static_cast<bool>(context.onSaveSong); }
+  int getStripIndex() const { return context.stripIndex; }
+  std::uint64_t getSongGeneration() const { return context.songGeneration; }
 
-  void saveSongNow() {
-    if (context.onSaveSong) {
-      context.onSaveSong();
-      songDirty = false;
-      updateSaveButton();
-      statusLabel.setText(TR_ID("cc-stage:song-saved", "Song changes saved."),
-                          juce::dontSendNotification);
+  void saveSongNow(std::function<void(bool)> onDone = {}) {
+    if (!context.onSaveSong) {
+      if (onDone)
+        onDone(false);
+      return;
     }
+    juce::Component::SafePointer<CCMappingComponent> safe(this);
+    const std::uint64_t expectedGen = context.songGeneration;
+    context.onSaveSong([safe, expectedGen, onDone = std::move(onDone)](bool saved) {
+      const bool validForSong =
+          (safe != nullptr && safe->context.songGeneration == expectedGen);
+      if (validForSong) {
+        if (saved) {
+          safe->songDirty = false;
+          safe->updateSaveButton();
+          safe->statusLabel.setText(
+              TR_ID("cc-stage:song-saved", "Song changes saved."),
+              juce::dontSendNotification);
+        } else {
+          safe->statusLabel.setText(
+              TR_ID("cc-stage:song-not-saved", "Song was not saved."),
+              juce::dontSendNotification);
+        }
+      }
+      if (onDone)
+        onDone(validForSong && saved);
+    });
+  }
+
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    disarmAllLearn();
+    context.songName = newSongName;
+    context.songGeneration = newSongGen;
+    songDirty = false;
+    {
+      int ov = slot.getMidiChannelOverride();
+      int id = (ov == -1) ? 1 : (ov == 0 ? 2 : (ov == -2 ? 3 : 3 + ov));
+      chSelector.setSelectedId(id, juce::dontSendNotification);
+    }
+    refreshPluginList();
+    refreshSwapCombos();
+    if (mixerModule)
+      mixerModule->syncToSongChange(newSongName, newSongGen);
+    updateSetupBadge();
+    updateMappingList();
+    mappingList.updateContent();
+    updateTabTitles();
+    updateSaveButton();
+    selectedRowsChanged(-1);
+    const juce::String display =
+        newSongName.isNotEmpty() ? newSongName : TR_ID("label:5404d7a3", "Untitled song");
+    statusLabel.setText(
+        TR_ID("cc-stage:song-switched", "Switched to song: {song}").replace("{song}", display),
+        juce::dontSendNotification);
+  }
+
+  void updateSongName(const juce::String &newSongName) {
+    context.songName = newSongName;
+    if (mixerModule)
+      mixerModule->updateSongName(newSongName);
+    updateSetupBadge();
+    repaint();
   }
 
   int learnChannelFilter() const {
@@ -186,18 +247,34 @@ public:
       if (context.onOpenStageOverview)
         context.onOpenStageOverview();
     };
+    mixerCbs.onOpenStageSetups = [this] {
+      if (context.onOpenStageSetups)
+        context.onOpenStageSetups();
+    };
+    mixerCbs.onClearLegacyControl = [this](Fanfare::StageControl ctrl, int legacyCC) {
+      if (context.onClearLegacyControl) {
+        context.onClearLegacyControl(ctrl, legacyCC);
+      } else {
+        if (ctrl == Fanfare::StageControl::foh) slot.setFohCC(-1);
+        else if (ctrl == Fanfare::StageControl::iem) slot.setIemCC(-1);
+        else if (ctrl == Fanfare::StageControl::mute) slot.setMuteCC(-1);
+      }
+    };
     mixerModule = std::make_unique<Fanfare::CCMixerStripModule>(
-        slot, context.stripIndex, context.songName, std::move(mixerCbs));
+        slot, context.stripIndex, context.songName, std::move(mixerCbs),
+        context.songGeneration);
     addAndMakeVisible(*mixerModule);
 
     // --- Tab 1: Plugin CCs ---
     addAndMakeVisible(pluginSelector);
-    pluginSelector.addItem(TR_ID("menu:6e347e92", "Select Plugin..."), 0);
+    pluginSelector.setTextWhenNothingSelected(
+        TR_ID("menu:6e347e92", "Select Plugin..."));
     pluginSelector.addListener(this);
     refreshPluginList();
 
     addAndMakeVisible(paramSelector);
-    paramSelector.addItem(TR_ID("menu:636a21ae", "Select Parameter..."), 0);
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("menu:636a21ae", "Select Parameter..."));
     paramSelector.setEnabled(false);
 
     addAndMakeVisible(quickLearnBtn);
@@ -501,7 +578,7 @@ public:
     updateTabTitles();
     setActiveTab(0);
     selectedRowsChanged(-1);
-    setSize(700, 495);
+    setSize(700, 510);
 
     // Opened via long-press on the strip's FOH / IEM / MUTE button
     if (autoArmLearn == 1) {
@@ -529,7 +606,7 @@ public:
   }
 
   void refreshPluginList() {
-    pluginSelector.clear();
+    pluginSelector.clear(juce::dontSendNotification);
     bool hasPlugins = false;
     for (int i = 0; i < slot.getChainSize(); ++i) {
       auto name = slot.getPluginName(i);
@@ -539,26 +616,34 @@ public:
       }
     }
     if (!hasPlugins) {
-      pluginSelector.setText(TR_ID("label:e005b673", "No Plugins Loaded"));
+      pluginSelector.setTextWhenNothingSelected(
+          TR_ID("label:e005b673", "No Plugins Loaded"));
       pluginSelector.setEnabled(false);
     } else {
-      pluginSelector.setText(TR_ID("label:dd87ffbd", "Select Plugin..."));
+      pluginSelector.setTextWhenNothingSelected(
+          TR_ID("label:dd87ffbd", "Select Plugin..."));
       pluginSelector.setEnabled(true);
     }
+    paramSelector.clear(juce::dontSendNotification);
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("label:3f05d7d1", "Select Parameter..."));
+    paramSelector.setEnabled(false);
   }
 
   void updateParamSelector(int chainIndex) {
-    paramSelector.clear();
+    paramSelector.clear(juce::dontSendNotification);
     auto params = slot.getParameterNames(chainIndex);
     if (params.isEmpty()) {
-      paramSelector.setText(TR_ID("label:48a7712a", "No Params"));
+      paramSelector.setTextWhenNothingSelected(
+          TR_ID("label:48a7712a", "No Params"));
       paramSelector.setEnabled(false);
       return;
     }
     int id = 1;
     for (const auto &p : params)
       paramSelector.addItem(p, id++);
-    paramSelector.setText(TR_ID("label:3f05d7d1", "Select Parameter..."));
+    paramSelector.setTextWhenNothingSelected(
+        TR_ID("label:3f05d7d1", "Select Parameter..."));
     paramSelector.setEnabled(true);
   }
 
@@ -579,7 +664,7 @@ public:
       if (id > 0)
         updateParamSelector(id - 1);
       else {
-        paramSelector.clear();
+        paramSelector.clear(juce::dontSendNotification);
         paramSelector.setEnabled(false);
       }
     }
@@ -606,28 +691,26 @@ public:
 
   // ---- Fallback legacy fader/mute learn (used when stripIndex < 0) ----
   void armFaderLearn(bool isFoh) {
-    RackSlot *s = &slot;
-    bool foh = isFoh;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
     t.isFohFader = isFoh;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, foh, safe](int cc, int) {
-      if (foh) {
-        s->setFohCC(cc);
-        s->allowCC(cc);
-      } else {
-        s->setIemCC(cc);
-        s->allowCC(cc);
-      }
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, isFoh, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      if (isFoh)
+        safe->slot.setFohCC(cc);
+      else
+        safe->slot.setIemCC(cc);
+      safe->slot.allowCC(cc);
+      safe->refreshAfterCapture(cc);
+    });
     statusLabel.setText(
         TR_ID("label:f43af8df", "LEARNING: ") +
             (isFoh ? juce::String("FOH fader") : juce::String("IEM fader")),
@@ -635,21 +718,22 @@ public:
   }
 
   void armMuteLearn() {
-    RackSlot *s = &slot;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, safe](int cc, int) {
-      s->setMuteCC(cc);
-      s->allowCC(cc);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->slot.setMuteCC(cc);
+      safe->slot.allowCC(cc);
+      safe->refreshAfterCapture(cc);
+    });
     statusLabel.setText(
         TR_ID("label:b7ecfd1c",
               "LEARNING: mute toggle (press = mute, again = unmute)"),
@@ -676,10 +760,13 @@ public:
   }
 
   void applySwapBinding() {
+    const int prevCC = slot.getSwapCC();
     int a = swapACombo.getSelectedId() - 1;
     int b = swapBCombo.getSelectedId() - 1;
     if (a < 0 || b < 0) {
       slot.setSwapPair(-1, a, b);
+      if (prevCC >= 0)
+        markSongDirty();
       updateMappingList();
       mappingList.updateContent();
       return;
@@ -693,6 +780,8 @@ public:
     int cc = parseOptionalCC(swapCCEditor);
     if (cc < 0) {
       slot.setSwapPair(-1, a, b);
+      if (prevCC >= 0)
+        markSongDirty();
       updateMappingList();
       mappingList.updateContent();
       return;
@@ -718,20 +807,21 @@ public:
           juce::dontSendNotification);
       return;
     }
-    RackSlot *s = &slot;
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = true;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, a, b, safe](int cc, int) {
-      s->setSwapPair(cc, a, b);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, a, b, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->slot.setSwapPair(cc, a, b);
+      safe->refreshAfterCapture(cc);
+    });
     statusLabel.setText(TR_ID("label:e9a1cd4e", "LEARNING: instrument swap"),
                         juce::dontSendNotification);
   }
@@ -760,12 +850,14 @@ public:
           juce::dontSendNotification);
       return;
     }
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     mn = juce::jlimit(0.0f, 1.0f, mn);
     mx = juce::jlimit(0.0f, 1.0f, mx);
     juce::String paramId = getParamId(chainIdx, paramIdx);
     juce::String pname = names[paramIdx];
 
-    RackSlot *s = &slot;
     Fanfare::LearnTarget t;
     t.channelFilter = learnChannelFilter();
     t.isFader = false;
@@ -774,15 +866,17 @@ public:
     t.parameterIndex = paramIdx;
 
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [s, chainIdx, paramIdx, paramId, mn, mx,
-                                        inv, tog, safe](int cc, int) {
-      s->mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx, inv, tog);
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
+    LearnBus::getInstance().arm(
+        t, this,
+        [safe, chainIdx, paramIdx, paramId, mn, mx, inv, tog, gen,
+         songGen](int cc, int) {
+          if (safe == nullptr || safe->learnGeneration != gen ||
+              safe->context.songGeneration != songGen)
+            return;
+          safe->slot.mapCCToParameter(cc, chainIdx, paramId, paramIdx, mn, mx,
+                                      inv, tog);
           safe->refreshAfterCapture(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+        });
     statusLabel.setText("LEARNING: " + slot.getName() + " -> " + pname,
                         juce::dontSendNotification);
   }
@@ -801,6 +895,9 @@ public:
 
   // ---- Quick Learn ----
   void armQuickLearn() {
+    disarmAllLearn();
+    const auto gen = ++learnGeneration;
+    const auto songGen = context.songGeneration;
     quickLearn.active = true;
     quickLearn.hasCC = false;
     quickLearn.hasParam = false;
@@ -810,6 +907,7 @@ public:
     quickLearn.bestChain = -1;
     quickLearn.bestParam = -1;
     quickLearn.commitPending = false;
+    quickLearnBtn.setToggleState(true, juce::dontSendNotification);
 
     for (int i = 0; i < slot.getChainSize(); ++i) {
       if (auto *p = slot.getPluginInstance(i)) {
@@ -875,13 +973,12 @@ public:
     t.isFader = false;
     t.label = "QUICK LEARN";
     juce::Component::SafePointer<CCMappingComponent> safe(this);
-    std::function<void(int, int)> cb = [safe](int cc, int) {
-      juce::MessageManager::callAsync([safe, cc] {
-        if (safe)
-          safe->onCCWiggled(cc);
-      });
-    };
-    LearnBus::getInstance().arm(t, cb);
+    LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc, int) {
+      if (safe == nullptr || safe->learnGeneration != gen ||
+          safe->context.songGeneration != songGen)
+        return;
+      safe->onCCWiggled(cc);
+    });
 
     statusLabel.setText(
         "QUICK LEARN: move a plugin knob, then a CC (either order).",
@@ -900,6 +997,7 @@ public:
   void disarmQuickLearn() {
     if (!quickLearn.active)
       return;
+    ++learnGeneration;
     quickLearn.active = false;
     quickLearn.hasCC = false;
     quickLearn.hasParam = false;
@@ -908,14 +1006,15 @@ public:
       if (auto *p = slot.getPluginInstance(i))
         p->removeListener(&paramDetector);
     }
-    LearnBus::getInstance().disarm();
+    LearnBus::getInstance().disarmIfOwner(this);
   }
 
   void disarmAllLearn() {
+    ++learnGeneration;
     disarmQuickLearn();
     if (mixerModule)
       mixerModule->cancelLearn();
-    LearnBus::getInstance().disarm();
+    LearnBus::getInstance().disarmIfOwner(this);
   }
 
   void onCCWiggled(int cc) {
@@ -927,18 +1026,19 @@ public:
       statusLabel.setText("QUICK LEARN: CC" + juce::String(cc) +
                               " captured. Now move a plugin knob.",
                           juce::dontSendNotification);
+      const auto gen = ++learnGeneration;
+      const auto songGen = context.songGeneration;
       Fanfare::LearnTarget t;
       t.channelFilter = learnChannelFilter();
       t.isFader = false;
       t.label = "QUICK LEARN";
       juce::Component::SafePointer<CCMappingComponent> safe(this);
-      std::function<void(int, int)> cb = [safe](int cc2, int) {
-        juce::MessageManager::callAsync([safe, cc2] {
-          if (safe)
-            safe->onCCWiggled(cc2);
-        });
-      };
-      LearnBus::getInstance().arm(t, cb);
+      LearnBus::getInstance().arm(t, this, [safe, gen, songGen](int cc2, int) {
+        if (safe == nullptr || safe->learnGeneration != gen ||
+            safe->context.songGeneration != songGen)
+          return;
+        safe->onCCWiggled(cc2);
+      });
       return;
     }
     completeQuickLearn(cc, quickLearn.chainIndex, quickLearn.paramIndex,
@@ -1016,6 +1116,7 @@ public:
     slot.setCCInvert(m.cc, newState);
     m.mapping.invert = newState;
     markSongDirty();
+    updateMappingList();
     mappingList.repaintRow(row);
     statusLabel.setText(TR_ID("label:956bafa2", "CC") + juce::String(m.cc) +
                             (newState ? " inverted." : " normal."),
@@ -1033,6 +1134,7 @@ public:
     slot.setCCToggle(m.cc, newState);
     m.mapping.toggle = newState;
     markSongDirty();
+    updateMappingList();
     mappingList.repaintRow(row);
     statusLabel.setText("CC" + juce::String(m.cc) +
                             (newState ? " toggle mode." : " direct mode."),
@@ -1495,8 +1597,8 @@ public:
     statusLabel.setBounds(footer);
     r.removeFromBottom(6);
 
-    // Tab content box (compact height so list always gets generous room)
-    const int tabHeight = (activeTab == 0) ? 186 : (activeTab == 1 ? 148 : 96);
+    // Tab content box: 200px for Mixer & Strip gives 126px tall cards (zero overlap)
+    const int tabHeight = (activeTab == 0) ? 200 : (activeTab == 1 ? 148 : 96);
     tabContentBounds = r.removeFromTop(tabHeight);
     auto tabInner = tabContentBounds.reduced(8);
 
@@ -1643,7 +1745,10 @@ public:
 
 private:
   void setActiveTab(int tabIdx) {
-    activeTab = juce::jlimit(0, 2, tabIdx);
+    const int nextTab = juce::jlimit(0, 2, tabIdx);
+    if (nextTab != activeTab)
+      disarmAllLearn();
+    activeTab = nextTab;
     Fanfare::setButtonRole(tabMixerBtn, activeTab == 0
                                             ? Fanfare::ButtonRole::Primary
                                             : Fanfare::ButtonRole::Standard);
@@ -1692,7 +1797,8 @@ private:
   void updateSetupBadge() {
     const auto setup = Fanfare::StageSetupManager::getInstance().getActiveSetup();
     const juce::String song =
-        context.songName.isNotEmpty() ? context.songName : "Untitled";
+        context.songName.isNotEmpty() ? context.songName
+                                      : TR_ID("label:5404d7a3", "Untitled song");
     setupBadgeLabel.setText(
         TR_ID("cc-stage:setup-badge", "Stage Setup: {setup}  |  Song: {song}")
             .replace("{setup}", setup.name)
@@ -1816,6 +1922,7 @@ private:
   Context context;
   int activeTab = 0;
   bool songDirty = false;
+  std::uint64_t learnGeneration = 0;
   juce::Rectangle<int> tabContentBounds;
 
   std::unique_ptr<Fanfare::CCMixerStripModule> mixerModule;
@@ -1887,11 +1994,26 @@ public:
     centreWithSize(getWidth(), getHeight());
   }
 
+  void syncToSongChange(const juce::String &newSongName, std::uint64_t newSongGen) {
+    if (ccContent != nullptr)
+      ccContent->syncToSongChange(newSongName, newSongGen);
+  }
+
+  void updateSongName(const juce::String &newSongName) {
+    if (ccContent != nullptr)
+      ccContent->updateSongName(newSongName);
+  }
+
+  int getStripIndex() const {
+    return ccContent != nullptr ? ccContent->getStripIndex() : -1;
+  }
+
   void closeButtonPressed() override {
     if (deleting)
       return;
     if (ccContent != nullptr && ccContent->hasUnsavedSongChanges() &&
         ccContent->canSaveSong()) {
+      const std::uint64_t promptSongGen = ccContent->getSongGeneration();
       juce::Component::SafePointer<CCMappingDialogWindow> safeThis(this);
       juce::AlertWindow::showAsync(
           juce::MessageBoxOptions()
@@ -1899,16 +2021,23 @@ public:
               .withTitle(TR_ID("cc-stage:unsaved-title", "Save song changes?"))
               .withMessage(TR_ID(
                   "cc-stage:unsaved-body",
-                  "You made song-only CC changes in this dialog. Save them to the current song before closing?"))
+                  "You made song-only CC changes in this dialog. Save them to the current song before closing? Closing without saving keeps them active in memory until you save or switch songs."))
               .withButton(TR_ID("cc-stage:save-and-close", "Save & Close"))
-              .withButton(TR_ID("cc-stage:close-no-save", "Close without saving"))
+              .withButton(TR_ID("cc-stage:close-no-save", "Close (keep unsaved)"))
               .withButton(TR_ID("stage-transfer:cancel", "Cancel"))
               .withAssociatedComponent(this),
-          [safeThis](int result) {
+          [safeThis, promptSongGen](int result) {
             if (safeThis == nullptr || result == 0)
               return;
-            if (result == 1 && safeThis->ccContent != nullptr)
-              safeThis->ccContent->saveSongNow();
+            if (result == 1 && safeThis->ccContent != nullptr) {
+              if (safeThis->ccContent->getSongGeneration() != promptSongGen)
+                return;
+              safeThis->ccContent->saveSongNow([safeThis](bool saved) {
+                if (safeThis != nullptr && saved)
+                  safeThis->finishClose();
+              });
+              return;
+            }
             safeThis->finishClose();
           });
       return;
@@ -1933,12 +2062,11 @@ private:
   bool deleting = false;
 };
 
-inline void showCCMappingWindow(juce::Component * /*parent*/, RackSlot &slot,
-                                int autoArmLearn = 0,
-                                const juce::String &stripName = {},
-                                CCMappingComponent::Context ctx = {}) {
+inline CCMappingDialogWindow *showCCMappingWindow(
+    juce::Component * /*parent*/, RackSlot &slot, int autoArmLearn = 0,
+    const juce::String &stripName = {}, CCMappingComponent::Context ctx = {}) {
   auto *cc = new CCMappingComponent(slot, autoArmLearn, std::move(ctx));
-  cc->setSize(700, 495);
+  cc->setSize(700, 510);
   auto *d = new CCMappingDialogWindow(
       cc, stripName.isNotEmpty() ? (TR("CC Assignment") + " - " + stripName)
                                  : juce::String("CC Assignment"));
@@ -1951,4 +2079,5 @@ inline void showCCMappingWindow(juce::Component * /*parent*/, RackSlot &slot,
       safeD->grabKeyboardFocus();
     }
   });
+  return d;
 }
