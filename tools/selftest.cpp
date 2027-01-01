@@ -215,6 +215,165 @@ void runSongRecallOutcomeTests(CheckFn&& check) {
 }
 
 template <typename CheckFn>
+void runPreloadTransactionTests(CheckFn&& check) {
+    struct TestDoublePlugin : juce::AudioPluginInstance {
+        juce::String pluginName;
+        juce::String pluginPath;
+        explicit TestDoublePlugin(juce::String n, juce::String p)
+            : pluginName(std::move(n)), pluginPath(std::move(p)) {}
+        void fillInPluginDescription(juce::PluginDescription& d) const override {
+            d.name = pluginName;
+            d.fileOrIdentifier = pluginPath;
+            d.pluginFormatName = "TestDouble";
+            d.isInstrument = true;
+        }
+        const juce::String getName() const override { return pluginName; }
+        void prepareToPlay(double, int) override {}
+        void releaseResources() override {}
+        void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override {}
+        double getTailLengthSeconds() const override { return 0.0; }
+        bool acceptsMidi() const override { return true; }
+        bool producesMidi() const override { return false; }
+        juce::AudioProcessorEditor* createEditor() override { return nullptr; }
+        bool hasEditor() const override { return false; }
+        int getNumPrograms() override { return 1; }
+        int getCurrentProgram() override { return 0; }
+        void setCurrentProgram(int) override {}
+        const juce::String getProgramName(int) override { return {}; }
+        void changeProgramName(int, const juce::String&) override {}
+        void getStateInformation(juce::MemoryBlock&) override {}
+        void setStateInformation(const void*, int) override {}
+    };
+
+    FanfareEngine engine;
+    engine.prepareToPlay(512, 48000.0);
+
+    const juce::String key = FanfareEngine::stagingKeyFor(0, 0, true);
+    const juce::String pathA = engine.normalizePath("C:/Plugins/PianoA.vst3");
+    const juce::String pathB = engine.normalizePath("C:/Plugins/OrganB.vst3");
+    const juce::String stateA = "c3RhdGVB";
+    const juce::String stateB = "c3RhdGVC";
+
+    // 1. Barrier stale-publication race: Preload B pauses before commit, Song C
+    //    advances generation, B resumes -> commit must reject B and C sees empty cache.
+    {
+        const juce::TemporaryFile songB(".json");
+        const bool wroteB = songB.getFile().replaceWithText(R"({"version":2,"channels":[]})");
+        check(wroteB, "PreloadTx: wrote Song B fixture");
+
+        Fanfare::SetlistPreloaderThread preloader(&engine);
+        juce::WaitableEvent enteredBarrier;
+        juce::WaitableEvent releaseBarrier;
+        preloader.onBeforeCommitBatch = [&]() {
+            enteredBarrier.signal();
+            releaseBarrier.wait(5000);
+        };
+
+        preloader.preloadSetup(songB.getFile());
+        const bool hitBarrier = enteredBarrier.wait(5000);
+        // Song C arrives while B is paused right before commitPreloadedBatch
+        const auto genC = engine.beginPreloadGeneration();
+        releaseBarrier.signal();
+        // Wait for preloader worker to finish its rejected commit attempt
+        const auto deadline = juce::Time::getMillisecondCounterHiRes() + 5000.0;
+        while (preloader.isPreloading() && juce::Time::getMillisecondCounterHiRes() < deadline)
+            juce::Thread::sleep(5);
+
+        const juce::String hashB = FanfareEngine::computeRigContentHash(songB.getFile().loadFileAsString());
+        const bool promotedStaleB = engine.promotePreloadedToStagedIfMatch(songB.getFile(), hashB);
+        check(hitBarrier && genC > 0 && !promotedStaleB && !preloader.getIsPreloaded(),
+              "PreloadTx: stale Preload B paused at barrier is rejected after Song C supersedes generation");
+        preloader.stopThread(5000);
+    }
+
+    // 2. Direct generation-scoped batch commit + in-place file edit invalidation
+    {
+        const juce::TemporaryFile songB(".json");
+        const juce::String v1 = R"({"version":2,"fohMasterLevel":0.5,"channels":[]})";
+        const juce::String v2 = R"({"version":2,"fohMasterLevel":0.9,"channels":[]})";
+        songB.getFile().replaceWithText(v1);
+        const juce::String hash1 = FanfareEngine::computeRigContentHash(v1);
+        const juce::String hash2 = FanfareEngine::computeRigContentHash(v2);
+
+        const auto genB = engine.beginPreloadGeneration();
+        FanfareEngine::PreloadBatch batch;
+        batch.generation = genB;
+        batch.sourceFile = songB.getFile();
+        batch.contentHash = hash1;
+        batch.plugins[key] = {std::make_unique<TestDoublePlugin>("PianoA", pathA),
+                              pathA, stateA, 48000.0, 512, true};
+        batch.failedKeys.insert("S:1:0");
+        check(engine.commitPreloadedBatch(std::move(batch)),
+              "PreloadTx: active generation batch commits cleanly");
+
+        // Edit Song B in place on disk -> content hash changes -> promotion must reject
+        songB.getFile().replaceWithText(v2);
+        check(hash1 != hash2 &&
+                  !engine.promotePreloadedToStagedIfMatch(songB.getFile(), hash2) &&
+                  !engine.stagingHasKey(key) &&
+                  !engine.isStagedBuildFailed("S:1:0"),
+              "PreloadTx: in-place file edit invalidates preloaded batch and scoped failures");
+    }
+
+    // 3. Consumption metadata validation (path, state, sampleRate, maxBlockSize)
+    {
+        auto stage = [&](const juce::String& p, const juce::String& st, double sr, int bs, bool stateOk) {
+            engine.pushStagedPlugin(key, {std::make_unique<TestDoublePlugin>("Plug", p),
+                                          p, st, sr, bs, stateOk});
+        };
+
+        std::unique_ptr<juce::AudioPluginInstance> out;
+        bool restoreOk = true;
+
+        stage(pathA, stateA, 48000.0, 512, true);
+        check(!engine.popStagedPlugin(key, pathB, stateA, out, &restoreOk) && out == nullptr &&
+                  !engine.stagingHasKey(key),
+              "PreloadTx: mismatched plugin path is rejected and discarded on pop");
+
+        stage(pathA, stateA, 48000.0, 512, true);
+        check(!engine.popStagedPlugin(key, pathA, stateB, out, &restoreOk) && out == nullptr,
+              "PreloadTx: mismatched state blob is rejected on pop");
+
+        stage(pathA, stateA, 44100.0, 512, true);
+        check(!engine.popStagedPlugin(key, pathA, stateA, out, &restoreOk) && out == nullptr,
+              "PreloadTx: mismatched sample rate is rejected on pop");
+
+        stage(pathA, stateA, 48000.0, 128, true);
+        check(!engine.popStagedPlugin(key, pathA, stateA, out, &restoreOk) && out == nullptr,
+              "PreloadTx: insufficient block size is rejected on pop");
+
+        stage(pathA, stateA, 48000.0, 512, false);
+        check(engine.popStagedPlugin(key, pathA, stateA, out, &restoreOk) &&
+                  out != nullptr && !restoreOk,
+              "PreloadTx: exact metadata match pops instance and preserves stateRestoreOk=false");
+    }
+
+    // 4. Failed-state-cache guard (#3): failed setStateInformation must NOT be cached
+    {
+        engine.pushStagedPlugin(key, {std::make_unique<TestDoublePlugin>("PianoA", pathA),
+                                      pathA, stateA, 48000.0, 512, false});
+        auto* pvObj = new juce::DynamicObject();
+        pvObj->setProperty("path", pathA);
+        pvObj->setProperty("state", stateA);
+        engine.loadPluginFromVarSmart(0, 0, juce::var(pvObj), true);
+        check(!engine.isPluginStateIdentical(key, stateA),
+              "PreloadTx: failed setStateInformation is not cached in lastAppliedPluginStates");
+    }
+
+    // 5. Scoped failure isolation: discarded preload batch failures do not poison Song C
+    {
+        const auto genB = engine.beginPreloadGeneration();
+        FanfareEngine::PreloadBatch staleBatch;
+        staleBatch.generation = genB;
+        staleBatch.failedKeys.insert("S:2:0");
+        engine.invalidatePreloadGeneration();
+        check(!engine.commitPreloadedBatch(std::move(staleBatch)) &&
+                  !engine.isStagedBuildFailed("S:2:0"),
+              "PreloadTx: discarded preload batch failures do not poison foreground staging");
+    }
+}
+
+template <typename CheckFn>
 void runGrand73AndCCPassthroughHotfixTests(CheckFn&& check) {
     // G2: Grand 73 persistence across getChainSize() and RigSerializer typed song + strip codecs
     {
@@ -4991,9 +5150,15 @@ int runSelftestBody(int argc, char** argv, std::atomic<bool>& run) {
         return failures ? 1 : 0;
     }
 
+    if (juce::String(argv[1]) == "--preload-tx") {
+        runPreloadTransactionTests(check);
+        return failures ? 1 : 0;
+    }
+
     if (juce::String(argv[1]) == "--unit") {
         runSongRecallOutcomeTests(check);
         runGrand73AndCCPassthroughHotfixTests(check);
+        runPreloadTransactionTests(check);
         auto& triggers = SetupMidiTriggers::getInstance();
         using CcEdge = SetupMidiTriggers::CcEdge;
         check(triggers.trackCcEdge(104, 0, 3) == CcEdge::none &&
@@ -5247,7 +5412,7 @@ int main(int argc, char** argv) {
     // Unbuffered so a crash never hides the checks that came before it.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc < 2) {
-        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall | --hotfix-g1-g2\n"
+        std::printf("usage: selftest <song.json> [--parse-only] | --web <port> | --unit | --offline-render | --song-recall | --hotfix-g1-g2 | --preload-tx\n"
                     "       selftest --soundlib-fetch <instrument-id>\n"
                     "       selftest --soundlib-snapshot <out.png> [active-instrument-id]\n");
         return 2;

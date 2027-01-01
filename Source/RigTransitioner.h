@@ -115,19 +115,30 @@ public:
 
         FanfareEngine &eng = *st->engine;
         logToFile("TRACE: RigTransitioner run() started.");
-        if (eng.hasPreloadedPlugins()) {
-            logToFile("TRACE: Promoting preloaded plugins to staging cache.");
-            eng.promotePreloadedToStaged();
-        } else {
-            eng.clearStagingCache();
-        }
 
-        // 1. Load + migrate.
+        // 1. Load + migrate (read file text once so contentHash matches the
+        //    exact document being applied, defeating in-place file edits).
         postProgress(st, "Loading rig...");
         logToFile("TRACE: RigTransitioner loading setup data.");
-        RigSerializer::LoadResult loaded =
-            st->useFile ? RigSerializer::load(st->sourceFile)
-                        : RigSerializer::loadFromString(st->sourceJson);
+        RigSerializer::LoadResult loaded;
+        juce::String contentHash;
+        if (st->useFile) {
+            if (!st->sourceFile.existsAsFile()) {
+                loaded.ok = false;
+                loaded.errorMessage = "File does not exist: " + st->sourceFile.getFullPathName();
+            } else {
+                const juce::String rawJson = st->sourceFile.loadFileAsString();
+                if (rawJson.trim().isEmpty()) {
+                    loaded.ok = false;
+                    loaded.errorMessage = "File is empty: " + st->sourceFile.getFullPathName();
+                } else {
+                    contentHash = FanfareEngine::computeRigContentHash(rawJson);
+                    loaded = RigSerializer::loadFromString(rawJson);
+                }
+            }
+        } else {
+            loaded = RigSerializer::loadFromString(st->sourceJson);
+        }
 
         if (!loaded.ok) {
             logToFile("TRACE: RigTransitioner load failed: " + loaded.errorMessage);
@@ -135,6 +146,14 @@ public:
             postComplete(st, {Outcome::failed, loaded.errorMessage, PreviousRack::retained,
                               {}, st->requestId, eng.getCommittedRackId()});
             return;
+        }
+
+        if (st->useFile) {
+            if (eng.promotePreloadedToStagedIfMatch(st->sourceFile, contentHash)) {
+                logToFile("TRACE: Promoted matching preloaded batch to staging cache.");
+            }
+        } else {
+            eng.clearStagingCache();
         }
 
         auto previousRack = PreviousRack::retained;

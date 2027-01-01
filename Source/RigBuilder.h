@@ -63,10 +63,15 @@ public:
     static Result build(FanfareEngine &engine, const juce::var &rig,
                         std::function<void(const juce::String&)> onProgress = nullptr,
                         bool isPreload = false,
-                        std::function<bool()> shouldAbort = nullptr) {
+                        std::function<bool()> shouldAbort = nullptr,
+                        FanfareEngine::PreloadBatch *preloadBatch = nullptr) {
         Result r;
         if (!rig.isObject())
             return r; // nothing to build
+
+        BatchSink sink;
+        sink.batch = isPreload ? preloadBatch : nullptr;
+        BatchSink *sinkPtr = sink.batch != nullptr ? &sink : nullptr;
 
         auto snap = engine.snapshotPluginPaths();
 
@@ -241,11 +246,11 @@ public:
             auto res = std::make_unique<Result>();
             if (e.slotIdx >= 0)
                 buildOne(engine, e.pv, e.key, snap.slotChains, snap.auxChains,
-                         e.slotIdx, e.chainIdx, e.label, *res, isPreload, shouldAbort);
+                         e.slotIdx, e.chainIdx, e.label, *res, isPreload, shouldAbort, sinkPtr);
             else
                 buildMaster(engine, e.pv, e.isFoh, e.masterIdx,
                             e.isFoh ? snap.fohChain : snap.iemChain,
-                            e.label, *res, isPreload, shouldAbort);
+                            e.label, *res, isPreload, shouldAbort, sinkPtr);
             results.push_back(std::move(res));
             completedCount.fetch_add(1, std::memory_order_relaxed);
             // Let the message loop paint LoadingOverlay & process pending Win32 messages
@@ -278,7 +283,7 @@ public:
                 WorkerTrack *trk = tracks[idx].get();
 
                 workers.emplace_back([&engine, &snap, e, res, trk, &completedCount,
-                                      isPreload, shouldAbort]() {
+                                      isPreload, shouldAbort, sinkPtr]() {
                     engine.applyBackgroundThreadTuning();
                     if (shouldAbort && shouldAbort()) {
                         trk->finished.store(true, std::memory_order_release);
@@ -289,11 +294,11 @@ public:
                     if (e.slotIdx >= 0)
                         buildOne(engine, e.pv, e.key, snap.slotChains,
                                  snap.auxChains, e.slotIdx, e.chainIdx, e.label,
-                                 *res, isPreload, shouldAbort);
+                                 *res, isPreload, shouldAbort, sinkPtr);
                     else
                         buildMaster(engine, e.pv, e.isFoh, e.masterIdx,
                                     e.isFoh ? snap.fohChain : snap.iemChain,
-                                    e.label, *res, isPreload, shouldAbort);
+                                    e.label, *res, isPreload, shouldAbort, sinkPtr);
                     trk->active.store(false, std::memory_order_release);
                     completedCount.fetch_add(1, std::memory_order_relaxed);
                     trk->finished.store(true, std::memory_order_release);
@@ -366,7 +371,8 @@ public:
                                        juce::String &error) {
         logToFile("TRACE: rebuildOnMessageThread starting for key: " + entry.key);
         std::unique_ptr<juce::AudioPluginInstance> inst;
-        if (!engine.buildPluginFromVar(entry.pluginVar, inst, error) || !inst) {
+        bool stateRestoreOk = true;
+        if (!engine.buildPluginFromVar(entry.pluginVar, inst, error, &stateRestoreOk) || !inst) {
             logToFile("TRACE: rebuildOnMessageThread failed to build for key: " + entry.key + ", error: " + error);
             return false;
         }
@@ -375,31 +381,78 @@ public:
             logToFile("TRACE: rebuildOnMessageThread validation failed for key: " + entry.key);
             return false;
         }
-        engine.pushStagedPlugin(entry.key, std::move(inst));
+        const juce::String resolvedPath =
+            engine.resolvePluginPathForCurrentPlatform(entry.pluginVar.getProperty("path", "").toString());
+        FanfareEngine::StagedPluginEntry staged;
+        staged.instance = std::move(inst);
+        staged.normalizedPath = engine.normalizePath(resolvedPath);
+        staged.stateBase64 = entry.pluginVar.getProperty("state", "").toString();
+        staged.sampleRate = engine.getCurrentSampleRate();
+        staged.maxBlockSize = engine.getCurrentBlockSize();
+        staged.stateRestoreOk = stateRestoreOk;
+        engine.pushStagedPlugin(entry.key, std::move(staged));
         logToFile("TRACE: rebuildOnMessageThread succeeded and staged key: " + entry.key);
         return true;
     }
 
 private:
+    struct BatchSink {
+        FanfareEngine::PreloadBatch *batch = nullptr;
+        std::mutex mutex;
+    };
+
+    static void recordFailure(FanfareEngine &engine, BatchSink *sink,
+                              bool isPreload, const juce::String &key) {
+        if (sink != nullptr && sink->batch != nullptr) {
+            std::lock_guard<std::mutex> g(sink->mutex);
+            sink->batch->failedKeys.insert(key);
+        } else if (!isPreload) {
+            engine.markStagedBuildFailed(key);
+        }
+    }
+
+    static bool alreadyBuilt(FanfareEngine &engine, BatchSink *sink, bool isPreload,
+                             const juce::String &key, const juce::String &normPath,
+                             const juce::String &stateBase64) {
+        if (sink != nullptr && sink->batch != nullptr) {
+            std::lock_guard<std::mutex> g(sink->mutex);
+            return sink->batch->plugins.count(key) > 0;
+        }
+        return !isPreload && engine.stagingHasMatchingKey(key, normPath, stateBase64);
+    }
+
+    static void storeBuilt(FanfareEngine &engine, BatchSink *sink, bool isPreload,
+                           const juce::String &key, FanfareEngine::StagedPluginEntry entry) {
+        if (sink != nullptr && sink->batch != nullptr) {
+            std::lock_guard<std::mutex> g(sink->mutex);
+            sink->batch->plugins[key] = std::move(entry);
+        } else if (!isPreload) {
+            engine.pushStagedPlugin(key, std::move(entry));
+        }
+    }
+
     static bool buildOne(FanfareEngine &engine, const juce::var &pv,
                          const juce::String &key,
                          const std::vector<juce::StringArray> &slotPaths,
                          const std::vector<juce::StringArray> &auxPaths,
                          int slotIdx, int chainIdx, const juce::String &label,
                          Result &r, bool isPreload = false,
-                         std::function<bool()> shouldAbort = nullptr) {
+                         std::function<bool()> shouldAbort = nullptr,
+                         BatchSink *sink = nullptr) {
         if (shouldAbort && shouldAbort())
             return false;
-        if (isPreload ? engine.hasPreloadedPlugin(key) : engine.stagingHasKey(key)) {
-            logToFile("TRACE: buildOne " + label + " already staged/preloaded, skipping build.");
-            return true;
-        }
 
         const juce::String resolvedPath =
             engine.resolvePluginPathForCurrentPlatform(pv.getProperty("path", "").toString());
         juce::String newPath = engine.normalizePath(resolvedPath);
         if (newPath.isEmpty())
             return true; // empty slot, nothing to build
+        const juce::String stateBase64 = pv.getProperty("state", "").toString();
+
+        if (alreadyBuilt(engine, sink, isPreload, key, newPath, stateBase64)) {
+            logToFile("TRACE: buildOne " + label + " already staged/preloaded, skipping build.");
+            return true;
+        }
 
         juce::String curPath;
         if (slotIdx >= 100) {
@@ -426,7 +479,7 @@ private:
             r.ok = false;
             r.error = label + ": skipped (plugin stalled earlier this session)";
             r.failedEntries.push_back({key, pv, "stalled earlier this session"});
-            engine.markStagedBuildFailed(key);
+            recordFailure(engine, sink, isPreload, key);
             return false;
         }
 
@@ -435,6 +488,7 @@ private:
         std::unique_ptr<juce::AudioPluginInstance> inst;
         juce::String err;
         bool ok = false;
+        bool stateRestoreOk = true;
 
         if (!requiresMessageThread) {
             // Serialize per path: wait out any earlier build of this same
@@ -446,7 +500,7 @@ private:
                 r.ok = false;
                 r.error = label + ": previous plugin build still wedged";
                 r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 return false;
             }
             logToFile("TRACE: buildOne " + label + " building off-thread...");
@@ -457,6 +511,7 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> inst;
                 juce::String err;
                 bool ok = false;
+                bool stateOk = true;
                 std::atomic<bool> done{false};
                 std::atomic<bool> abandoned{false};
             };
@@ -474,15 +529,17 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> tmpInst;
                 juce::String tmpErr;
                 bool tmpOk = false;
+                bool tmpStateOk = true;
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr) && (bool)tmpInst;
+                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) && (bool)tmpInst;
                 }
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
                     bctx->inst = std::move(tmpInst);
                     bctx->err = tmpErr;
                     bctx->ok = tmpOk;
+                    bctx->stateOk = tmpStateOk;
                 } else {
                     tmpInst = nullptr; // Destroy instance on worker BEFORE releasing gate
                 }
@@ -509,7 +566,7 @@ private:
                     return false;
                 }
                 Fanfare::poisonPath(gatePath);
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("WARNING: buildOne " + label + " off-thread build stalled (60s) — poisoning path and skipping concurrent retry while worker is still inside plugin.");
                 r.ok = false;
                 r.error = label + ": off-thread build stalled (60s)";
@@ -521,6 +578,7 @@ private:
             inst = std::move(bctx->inst);
             err = bctx->err;
             ok = bctx->ok;
+            stateRestoreOk = bctx->stateOk;
 
             if (!ok) {
                 logToFile("TRACE: buildOne off-thread build failed for " + label + ". Error: " + err);
@@ -537,7 +595,7 @@ private:
                 r.ok = false;
                 r.error = label + ": previous plugin build still wedged";
                 r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 return false;
             }
             logToFile("TRACE: buildOne " + label + " building/retrying on message thread...");
@@ -549,6 +607,7 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> inst;
                 juce::String err;
                 bool ok = false;
+                bool stateOk = true;
                 juce::WaitableEvent done;
                 std::atomic<bool> timedOut{false};
             };
@@ -563,15 +622,17 @@ private:
                     std::unique_ptr<juce::AudioPluginInstance> tmpInst;
                     juce::String tmpErr;
                     bool tmpOk = false;
+                    bool tmpStateOk = true;
                     if (!ctx->timedOut.load(std::memory_order_acquire) &&
                         (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr) &&
+                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) &&
                                 (bool)tmpInst;
                     }
                     if (!ctx->timedOut.load(std::memory_order_acquire)) {
                         ctx->inst = std::move(tmpInst);
                         ctx->err = tmpErr;
                         ctx->ok = tmpOk;
+                        ctx->stateOk = tmpStateOk;
                     } else {
                         tmpInst.reset();
                     }
@@ -596,7 +657,7 @@ private:
                     return false;
                 }
                 Fanfare::poisonPath(newPath);
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("TRACE: buildOne timed out (60s) on message-thread build/retry: " + label);
                 r.ok = false;
                 r.error = label + ": build timed out (60s)";
@@ -605,7 +666,7 @@ private:
             }
 
             if (!ctx->ok) {
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("TRACE: buildOne message-thread build/retry failed for " + label + ": " + ctx->err);
                 r.ok = false;
                 r.error = label + ": " + ctx->err;
@@ -614,14 +675,19 @@ private:
                 return false;
             }
             inst = std::move(ctx->inst);
+            stateRestoreOk = ctx->stateOk;
             ok = true;
         }
 
         logToFile("TRACE: buildOne staging " + label);
-        if (isPreload)
-            engine.pushPreloadedPlugin(key, std::move(inst));
-        else
-            engine.pushStagedPlugin(key, std::move(inst));
+        FanfareEngine::StagedPluginEntry entry;
+        entry.instance = std::move(inst);
+        entry.normalizedPath = newPath;
+        entry.stateBase64 = stateBase64;
+        entry.sampleRate = engine.getCurrentSampleRate();
+        entry.maxBlockSize = engine.getCurrentBlockSize();
+        entry.stateRestoreOk = stateRestoreOk;
+        storeBuilt(engine, sink, isPreload, key, std::move(entry));
         ++r.builtCount;
         return true;
     }
@@ -629,20 +695,23 @@ private:
     static bool buildMaster(FanfareEngine &engine, const juce::var &pv, bool isFoh,
                             int chainIdx, const juce::StringArray &masterPaths,
                             const juce::String &label, Result &r, bool isPreload = false,
-                            std::function<bool()> shouldAbort = nullptr) {
+                            std::function<bool()> shouldAbort = nullptr,
+                            BatchSink *sink = nullptr) {
         if (shouldAbort && shouldAbort())
             return false;
         juce::String key = FanfareEngine::stagingKeyFor(-1, chainIdx, isFoh);
-        if (isPreload ? engine.hasPreloadedPlugin(key) : engine.stagingHasKey(key)) {
-            logToFile("TRACE: buildMaster " + label + " already staged/preloaded, skipping build.");
-            return true;
-        }
 
         const juce::String resolvedPath =
             engine.resolvePluginPathForCurrentPlatform(pv.getProperty("path", "").toString());
         juce::String newPath = engine.normalizePath(resolvedPath);
         if (newPath.isEmpty())
             return true;
+        const juce::String stateBase64 = pv.getProperty("state", "").toString();
+
+        if (alreadyBuilt(engine, sink, isPreload, key, newPath, stateBase64)) {
+            logToFile("TRACE: buildMaster " + label + " already staged/preloaded, skipping build.");
+            return true;
+        }
 
         juce::String curPath =
             (chainIdx < masterPaths.size()) ? masterPaths[chainIdx] : "";
@@ -661,7 +730,7 @@ private:
             r.ok = false;
             r.error = label + ": skipped (plugin stalled earlier this session)";
             r.failedEntries.push_back({key, pv, "stalled earlier this session"});
-            engine.markStagedBuildFailed(key);
+            recordFailure(engine, sink, isPreload, key);
             return false;
         }
 
@@ -670,6 +739,7 @@ private:
         std::unique_ptr<juce::AudioPluginInstance> inst;
         juce::String err;
         bool ok = false;
+        bool stateRestoreOk = true;
 
         if (!requiresMessageThread) {
             if (!Fanfare::tryAcquirePathBuildGate(newPath, 120000, shouldAbort)) {
@@ -679,7 +749,7 @@ private:
                 r.ok = false;
                 r.error = label + ": previous plugin build still wedged";
                 r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 return false;
             }
             logToFile("TRACE: buildMaster " + label + " building off-thread...");
@@ -690,6 +760,7 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> inst;
                 juce::String err;
                 bool ok = false;
+                bool stateOk = true;
                 std::atomic<bool> done{false};
                 std::atomic<bool> abandoned{false};
             };
@@ -707,15 +778,17 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> tmpInst;
                 juce::String tmpErr;
                 bool tmpOk = false;
+                bool tmpStateOk = true;
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
-                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr) && (bool)tmpInst;
+                    tmpOk = bctx->engine->buildPluginFromVar(bctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) && (bool)tmpInst;
                 }
                 if (!bctx->abandoned.load(std::memory_order_acquire) &&
                     (!bctx->engineAlive || bctx->engineAlive->load(std::memory_order_acquire))) {
                     bctx->inst = std::move(tmpInst);
                     bctx->err = tmpErr;
                     bctx->ok = tmpOk;
+                    bctx->stateOk = tmpStateOk;
                 } else {
                     tmpInst = nullptr;
                 }
@@ -742,7 +815,7 @@ private:
                     return false;
                 }
                 Fanfare::poisonPath(gatePath);
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("WARNING: buildMaster " + label + " off-thread build stalled (60s) — poisoning path and skipping concurrent retry while worker is still inside plugin.");
                 r.ok = false;
                 r.error = label + ": off-thread build stalled (60s)";
@@ -754,6 +827,7 @@ private:
             inst = std::move(bctx->inst);
             err = bctx->err;
             ok = bctx->ok;
+            stateRestoreOk = bctx->stateOk;
 
             if (!ok) {
                 logToFile("TRACE: buildMaster off-thread build failed for " + label + ". Error: " + err);
@@ -770,7 +844,7 @@ private:
                 r.ok = false;
                 r.error = label + ": previous plugin build still wedged";
                 r.failedEntries.push_back({key, pv, "previous build still wedged"});
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 return false;
             }
             logToFile("TRACE: buildMaster " + label + " building/retrying on message thread...");
@@ -782,6 +856,7 @@ private:
                 std::unique_ptr<juce::AudioPluginInstance> inst;
                 juce::String err;
                 bool ok = false;
+                bool stateOk = true;
                 juce::WaitableEvent done;
                 std::atomic<bool> timedOut{false};
             };
@@ -796,15 +871,17 @@ private:
                     std::unique_ptr<juce::AudioPluginInstance> tmpInst;
                     juce::String tmpErr;
                     bool tmpOk = false;
+                    bool tmpStateOk = true;
                     if (!ctx->timedOut.load(std::memory_order_acquire) &&
                         (!ctx->engineAlive || ctx->engineAlive->load(std::memory_order_acquire))) {
-                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr) &&
+                        tmpOk = ctx->engine->buildPluginFromVar(ctx->pluginVar, tmpInst, tmpErr, &tmpStateOk) &&
                                 (bool)tmpInst;
                     }
                     if (!ctx->timedOut.load(std::memory_order_acquire)) {
                         ctx->inst = std::move(tmpInst);
                         ctx->err = tmpErr;
                         ctx->ok = tmpOk;
+                        ctx->stateOk = tmpStateOk;
                     } else {
                         tmpInst.reset();
                     }
@@ -829,7 +906,7 @@ private:
                     return false;
                 }
                 Fanfare::poisonPath(newPath);
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("TRACE: buildMaster timed out (60s) on message-thread build/retry: " + label);
                 r.ok = false;
                 r.error = label + ": build timed out (60s)";
@@ -838,7 +915,7 @@ private:
             }
 
             if (!ctx->ok) {
-                engine.markStagedBuildFailed(key);
+                recordFailure(engine, sink, isPreload, key);
                 logToFile("TRACE: buildMaster message-thread build/retry failed for " + label + ": " + ctx->err);
                 r.ok = false;
                 r.error = label + ": " + ctx->err;
@@ -847,14 +924,19 @@ private:
                 return false;
             }
             inst = std::move(ctx->inst);
+            stateRestoreOk = ctx->stateOk;
             ok = true;
         }
 
         logToFile("TRACE: buildMaster staging " + label);
-        if (isPreload)
-            engine.pushPreloadedPlugin(key, std::move(inst));
-        else
-            engine.pushStagedPlugin(key, std::move(inst));
+        FanfareEngine::StagedPluginEntry entry;
+        entry.instance = std::move(inst);
+        entry.normalizedPath = newPath;
+        entry.stateBase64 = stateBase64;
+        entry.sampleRate = engine.getCurrentSampleRate();
+        entry.maxBlockSize = engine.getCurrentBlockSize();
+        entry.stateRestoreOk = stateRestoreOk;
+        storeBuilt(engine, sink, isPreload, key, std::move(entry));
         ++r.builtCount;
         return true;
     }
