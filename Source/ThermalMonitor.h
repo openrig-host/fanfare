@@ -442,6 +442,81 @@ private:
     if (query != nullptr) {
       ::PdhCloseQuery(query);
     }
+#elif JUCE_LINUX
+    // Linux: temperature from sysfs thermal zones (millidegrees C) and clock
+    // ratio from cpufreq. There is no PDH/ACPI equivalent, so only genuine
+    // over-temperature is evaluated - no firmware-clamp verdicts are faked.
+    // If the machine exposes no thermal zones (common in VMs), the temperature
+    // simply stays unavailable (-1) and the badge shows no reading.
+    bool wasLoggedThrottle = false;
+    while (!threadShouldExit()) {
+      int sampleTempC = -1;
+      for (int zone = 0; zone < 32; ++zone) {
+        const juce::File tempFile("/sys/class/thermal/thermal_zone" +
+                                  juce::String(zone) + "/temp");
+        if (!tempFile.existsAsFile())
+          continue;
+        const int milliC = tempFile.loadFileAsString().trim().getIntValue();
+        if (milliC > 0) {
+          const int c = milliC / 1000;
+          if (c > sampleTempC)
+            sampleTempC = c; // hottest zone is the CPU-representative reading
+        }
+      }
+      if (sampleTempC > 0) {
+        currentTempC.store(sampleTempC, std::memory_order_relaxed);
+        int prevPeak = peakTempC.load(std::memory_order_relaxed);
+        if (sampleTempC > prevPeak)
+          peakTempC.store(sampleTempC, std::memory_order_relaxed);
+      }
+
+      // cpufreq (kHz in sysfs): cpu0 is representative for the badge.
+      int sampleEffectiveMhz = 0;
+      int sampleNominalMhz = 0;
+      const juce::File curFreqFile("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq");
+      const juce::File maxFreqFile("/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq");
+      if (curFreqFile.existsAsFile())
+        sampleEffectiveMhz = curFreqFile.loadFileAsString().trim().getIntValue() / 1000;
+      if (maxFreqFile.existsAsFile())
+        sampleNominalMhz = maxFreqFile.loadFileAsString().trim().getIntValue() / 1000;
+      if (sampleEffectiveMhz > 0)
+        effectiveClockMhz.store(sampleEffectiveMhz, std::memory_order_relaxed);
+      if (sampleNominalMhz > 0) {
+        nominalMhz.store(sampleNominalMhz, std::memory_order_relaxed);
+        if (sampleEffectiveMhz > 0)
+          maxFreqPct.store(juce::jlimit(0, 100, (sampleEffectiveMhz * 100) / sampleNominalMhz),
+                           std::memory_order_relaxed);
+      }
+
+      const bool overTemp = (sampleTempC >= kHighTempTriggerC);
+      activelyThrottledFlag.store(overTemp, std::memory_order_relaxed);
+      const juce::int64 nowMs =
+          (juce::int64)juce::Time::getMillisecondCounterHiRes();
+      if (overTemp) {
+        latchedUntilMs.store(nowMs + kLatchDurationMs, std::memory_order_relaxed);
+        {
+          const juce::ScopedLock sl(reasonLock);
+          lastReason = "High CPU temperature (" + juce::String(sampleTempC) + " C)";
+        }
+        if (!wasLoggedThrottle) {
+          wasLoggedThrottle = true;
+          LOG_WARN("CPU THERMAL THROTTLE DETECTED: High CPU temperature (" +
+                   juce::String(sampleTempC) + " C)");
+        }
+      } else if (wasLoggedThrottle &&
+                 nowMs >= latchedUntilMs.load(std::memory_order_relaxed)) {
+        wasLoggedThrottle = false;
+        LOG_INFO("CPU thermal throttle cleared" +
+                 (sampleTempC > 0
+                      ? " (Temp: " + juce::String(sampleTempC) + " C)"
+                      : juce::String()));
+      }
+      warningActiveFlag.store(
+          overTemp || nowMs < latchedUntilMs.load(std::memory_order_relaxed),
+          std::memory_order_relaxed);
+
+      wait(5000);
+    }
 #else
     while (!threadShouldExit()) {
       wait(5000);
