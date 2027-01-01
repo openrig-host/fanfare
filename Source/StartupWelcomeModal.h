@@ -103,7 +103,7 @@ public:
         if (timeMs <= 0)
             return {};
         const juce::int64 nowMs = juce::Time::getCurrentTime().toMilliseconds();
-        const juce::int64 diffSec = juce::jmax<juce::int64>(0, (nowMs - timeMs) / 1000);
+        const juce::int64 diffSec = juce::jmax((juce::int64)0, (nowMs - timeMs) / 1000);
         if (diffSec < 90)
             return "Just now";
         if (diffSec < 3600)

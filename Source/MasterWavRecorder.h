@@ -273,7 +273,7 @@ public:
 
     // Cap in-memory audition buffer to 15 minutes to keep RAM bounded.
     const double targetSr = currentSampleRate.load(std::memory_order_relaxed);
-    const int64_t maxSrcSamples = (int64_t)(reader->sampleRate * 900.0);
+    const juce::int64 maxSrcSamples = (juce::int64)(reader->sampleRate * 900.0);
     const int srcLen = (int)juce::jmin(reader->lengthInSamples, maxSrcSamples);
 
     juce::AudioBuffer<float> raw(2, srcLen);

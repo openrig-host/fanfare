@@ -53,7 +53,7 @@ inline juce::String copyWithProgress(const juce::File& source, const juce::File&
 
     const auto partial = target.getSiblingFile(target.getFileName() + ".part");
     partial.deleteFile();
-    const auto total = juce::jmax<juce::int64>(1, source.getSize());
+    const auto total = juce::jmax((juce::int64)1, source.getSize());
     {
         juce::FileOutputStream out(partial);
         if (!out.openedOk())

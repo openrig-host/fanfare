@@ -130,7 +130,7 @@ inline void applyOpcode(OpcodeState &s, const juce::String &key, const juce::Str
     else if (key == "loop_end" || key == "loopend")
         s.loopEnd = value.getLargeIntValue();
     else if (key == "offset")
-        s.offset = juce::jmax<juce::int64>(0, value.getLargeIntValue());
+        s.offset = juce::jmax((juce::int64)0, value.getLargeIntValue());
     else if (key == "end")
         s.endFrame = value.getLargeIntValue();
     else if (key == "pan")
