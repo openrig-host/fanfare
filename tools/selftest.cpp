@@ -4421,12 +4421,19 @@ void runSoundFontSlotTests(CheckFn&& check) {
             check(dispatchNoteOn("nanoKONTROL2", "ep-nk2", 36) == 1,
                 "Stage MIDI regression: first Note On after disconnect/reconnect fires cleanly");
 
-            // Regression #4: Unwritable settings destination rolls back shared mutation & reports write failure
-            const juce::File tempDir = juce::File::getSpecialLocation(juce::File::tempDirectory)
-                                           .getNonexistentChildFile("fanfare_unwritable_dir", "");
-            check(tempDir.createDirectory().wasOk(), "Stage MIDI regression: create directory as unwritable target");
+            // Regression #4: Unwritable settings destination rolls back shared mutation & reports write failure.
+            // The settings path's parent directory is a regular file, so no settings file can
+            // ever be created beneath it on any platform. (An earlier version pointed the
+            // settings path at an existing empty directory, which only fails on Windows/macOS:
+            // JUCE's POSIX replaceWithText deletes an empty target directory via remove() and
+            // recreates it as a regular file, so the write silently succeeds on Linux.)
+            const juce::File blockerFile = juce::File::getSpecialLocation(juce::File::tempDirectory)
+                                               .getNonexistentChildFile("fanfare_unwritable_blocker", ".tmp");
+            check(blockerFile.replaceWithText("blocker"),
+                  "Stage MIDI regression: create blocking file as unwritable target");
+            const juce::File unwritablePath = blockerFile.getChildFile("stage_settings.json");
             {
-                Fanfare::StageSetupManager unwritableSm(tempDir);
+                Fanfare::StageSetupManager unwritableSm(unwritablePath);
                 const auto activeId = unwritableSm.getActiveSetupId();
                 auto setup = unwritableSm.getActiveSetup();
                 setup.bindings[0].physicalDeviceName = "nanoKONTROL2";
@@ -4438,7 +4445,7 @@ void runSoundFontSlotTests(CheckFn&& check) {
                       && !unwritableSm.getControl(StageControl::foh, 1).has_value(),
                     "Stage MIDI regression: failed Stage Setup write rolls back in-memory binding and sets didLastSaveFail");
             }
-            tempDir.deleteRecursively();
+            blockerFile.deleteFile();
 
             // Regression P3: Fresh default Stage Setup seeds roles as MissingMidiRole::unassigned
             {
