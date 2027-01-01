@@ -6,15 +6,15 @@ This directory holds Fanfare-owned TestTube manifests and verification policies.
 
 ```powershell
 # Out-of-tree build of the headless selftest target
-cmake -S . -B ..\fanfare-testtube-build -G "Visual Studio 18 2026" -DJUCE_ROOT=C:/JUCE
-cmake --build ..\fanfare-testtube-build --config Release --target selftest -- /m
+cmake -S . -B <fanfare-build-dir> -G "Visual Studio 18 2026" -DJUCE_ROOT=<juce-root>
+cmake --build <fanfare-build-dir> --config Release --target selftest -- /m
 
 # Run TestTube checks (replace path with your TestTube checkout)
-$env:PYTHONPATH = "y:\Antigravity\TestTube\src"
+$env:PYTHONPATH = "<testtube-checkout>\src"
 python -m testtube doctor `
   --project . `
   --manifest qa/testtube/manifest.json `
-  --build-dir ..\fanfare-testtube-build `
+  --build-dir <fanfare-build-dir> `
   --config Release
 
 python -m testtube check `
@@ -22,7 +22,7 @@ python -m testtube check `
   --manifest qa/testtube/manifest.json `
   --policy qa/testtube/policy.json `
   --tier pr `
-  --build-dir ..\fanfare-testtube-build `
+  --build-dir <fanfare-build-dir> `
   --config Release
 ```
 
