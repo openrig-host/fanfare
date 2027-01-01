@@ -33,13 +33,13 @@ Windows/macOS support. Every release follows
 | Batch / Target | Scope | Status | Tracking |
 |---|---|---|---|
 | **A0 — Baseline** | Verify every audit finding against `f5f688d4b`, record toolchain/deps (MSVC 19.51, JUCE 8.0.12 + ASIO), run CTest (3/3 pass) + isolated MIDI & `RackSlot` probes | **Done** | Verified 2027-01-01; Appendix A MIDI probe reproduced 3/3 failures live, `RackSlot` probe reproduced 2/2 failures live |
-| **A1a (`v2.1.1`)** | Truthful song recall outcome: `applyRig()`/`clearAllRacks()` return `bool` + `committedRackId`, `RigTransitioner::Result` + `PendingMutation` CAS, `cancelledBeforeStart`, `songSessionGeneration` bump on Clean Slate clear-then-fail, `--song-recall` tests & contract updates | **In flight** | [PR #62](https://github.com/openrig-host/fanfare/pull/62) (`fix/a1a-song-recall-outcome`, local CTest 3/3 + `--song-recall` 7/7 pass) |
-| **Hotfix G2 + G1 (`v2.1.1` fast-lane)** | **G2:** Grand 73 persistence in `RackSlot::getChainSize()` and all 6 `RigSerializer.cpp` typed song/strip codec paths.<br>**G1:** Bounded lock-free 128-entry `std::array<std::atomic<int>, 128>` CC passthrough remap table eliminating cross-lock UB. | **In flight** | [PR #63](https://github.com/openrig-host/fanfare/pull/63) (`fix/v211-grand73-persistence-and-cc-race`, local CTest 3/3 + `--hotfix-g1-g2` 8/8 pass) |
+| **A1a (`v2.1.1`)** | Truthful song recall outcome: `applyRig()`/`clearAllRacks()` return `bool` + `committedRackId`, `RigTransitioner::Result` + `PendingMutation` CAS, `cancelledBeforeStart`, `songSessionGeneration` bump on Clean Slate clear-then-fail, `--song-recall` tests & contract updates | **CI green** | [PR #62](https://github.com/openrig-host/fanfare/pull/62) (`fix/a1a-song-recall-outcome`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--song-recall` 7/7 pass) |
+| **Hotfix G2 + G1 (`v2.1.1` fast-lane)** | **G2:** Grand 73 persistence in `RackSlot::getChainSize()` and all 6 `RigSerializer.cpp` typed song/strip codec paths.<br>**G1:** Bounded lock-free 128-entry `std::array<std::atomic<int>, 128>` CC passthrough remap table eliminating cross-lock UB. | **CI green** | [PR #63](https://github.com/openrig-host/fanfare/pull/63) (`fix/v211-grand73-persistence-and-cc-race`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--hotfix-g1-g2` 8/8 pass) |
 | **A1b** | Generation-scoped private `PreloadBatch`, content-hash matching on promotion, consumption metadata validation (`path`, `state`, `sampleRate`, `maxBlockSize`), and stop caching failed `setStateInformation` restores | **Planned** | `SetlistManager.h`, `RigBuilder.h`, `RigTransitioner.h`, `FanfareEngine.{h,cpp}` |
 | **A2 (`v2.1.2`)** | **A2a:** Cancel/join preloader & scanner before teardown and retain shared host services for abandoned timed-out plugin builds (reproduced live during A1a test timeout).<br>**A2b:** Copy hardware inputs to owned scratch before worker dispatch; validate buffer capacity before bus clears or MIDI consumption; eliminate in-render `masterFxScratch.setSize`. | **Planned** | Prior art: `origin/codex/refactor-preload-shutdown` (`fa5e30ca3`) |
 | **A3 remainder (`v2.1.3`)** | Single-owner module exclusivity (eliminate zombie built-ins & render shadowing, respect Grand 73/SoundFont shared backing); complete remaining 3-to-4 chain migration sites (panic, `setSwapPair`, preloader, aux restore, orphan editors, key nav, swap picker). *Strip collapse is already 4-slot clean on `f5f688d4b`.* | **Planned** | G1 & G2 split out into fast-lane PR #63 |
 | **A4 (`v2.1.4`)** | Unified bounded per-strip MIDI release ledger keyed by `(deviceBit, channel, rawNote) -> emittedPitch`; per-device sustain rescue; stall recovery parity; preserve releases across quiet windows; extend `OfflineProbes` to per-device MIDI streams | **Planned** | `SlotPatchRemain.h`, `FanfareEngine.h`, `MainComponent.cpp` |
-| **A5 (`v2.1.5`)** | Four independent P1/race PRs:<br>• **A5a:** Remote media-bank snapshot race (`Mp3PlayerProcessor.h`, `OpenRigWebServer.cpp`)<br>• **A5b:** MIDI feedback selector/swap/dedup, Pedalboard param label, locked catalog snapshots, serialized `known_plugins.tmp` writeback, plugin metadata off `pluginLock`<br>• **A5c:** Nested subgroup serial/parallel parity, overlapping FOH/IEM offset warning, click scratch > 2048 frames, meter tap clarity<br>• **A5d:** Modal shortcut isolation (Space behind overlays) + dormant Windows power scheme teardown (`FANFARE_POWER_SCHEME_MGMT`) | **Planned** | Partial prior art for A5c: `origin/codex/refactor-output-routing` (`7f0a1ee41`) |
+| **A5 (`v2.1.5`)** | Five independent P1/race PRs:<br>• **A5a:** Remote media-bank snapshot race (`Mp3PlayerProcessor.h`, `OpenRigWebServer.cpp`)<br>• **A5b:** MIDI feedback selector/swap/dedup, Pedalboard param label, locked catalog snapshots, serialized `known_plugins.tmp` writeback, plugin metadata off `pluginLock`<br>• **A5c:** Nested subgroup serial/parallel parity, overlapping FOH/IEM offset warning, click scratch > 2048 frames, meter tap clarity<br>• **A5d:** Modal shortcut isolation (Space behind overlays) + dormant Windows power scheme teardown (`FANFARE_POWER_SCHEME_MGMT`)<br>• **A5e:** Outbound MIDI delivery & clock reliability — decouple MIDI output open/close from RT send (`midiOutputLock` try-lock in `FanfareEngine.h:1015-1058` currently drops external note-offs, sustain, CC/PC, and skips `clockOutGen.generateBlock`), add bounded preallocated outbound queue with per-event-category delivery/overflow/disconnect policies and drop/late telemetry (verified via MIDI loopback) | **Planned** | Partial prior art for A5c: `origin/codex/refactor-output-routing` (`7f0a1ee41`). A5e added from 4th-reviewer (Qwen) audit & verified on `f5f688d4b` |
 
 ---
 
@@ -62,6 +62,11 @@ bank scans, callback p99/p99.9/max):
   Degraded | Committed` statuses; dual-instance preload for changed
   same-plugin patches when RAM permits, or per-strip isolation during
   unavoidable reuse.
+- **Indirect callback & callable lifetime audit (from 4th-reviewer audit):**
+  inspect all indirect calls originating on the audio thread (starting with
+  `RackSlot::midiRouteCallback` -> `FanfareEngine.cpp:104` `slots[targetSlot]->injectMidi(buffer)`),
+  confirm zero alloc/block/IO and safe lifetime/replacement, document the
+  RT contract, and strengthen `tools/scan_audio_path.py` beyond regexes.
 - **Transition telemetry & tablet polling:** measure callback deadlines and
   underruns independently of the 500 ms post-load suppression window; gate
   5 Hz mixer signature checks on active client count; clarify
@@ -73,6 +78,12 @@ bank scans, callback p99/p99.9/max):
 
 Behavior-preserving cleanups strictly after `2.2.0`:
 
+- **Incremental decomposition of `FanfareEngine` and `MainComponent`
+  (expanded from 4th-reviewer audit):** separate subsystem ownership and
+  interfaces — not just splitting lines into `.cpp` files — toward clear
+  owners for Audio Render, MIDI Router, Rig Transition Manager, Plugin
+  Lifecycle, Mixer & Output Router, Media Service, Engine Telemetry, and
+  State Persistence.
 - Single tagged/owned `ChainSlot` entry with unified metadata, parameter,
   and editor lifecycle (preserving JSON formats).
 - Factor shared chain render preamble/postamble in `RackSlot.h` with
@@ -85,7 +96,27 @@ Behavior-preserving cleanups strictly after `2.2.0`:
 
 ---
 
-## 3. Shipped milestones (summary through `v2.1.0` + PR #59)
+## 3. Ongoing — Engineering maturity & permanent regression programme
+
+Continuous investment alongside feature and stabilization work (elevated
+from the 4th-reviewer audit):
+
+- **Permanent automated suite covering:** MIDI routing (device isolation,
+  sustain, transpose, note ownership), Patch Remain (held notes, scene
+  changes, release rescue), scene transitions (cancellation, failed loads,
+  stale preload), serialization (every instrument & chain position), plugin
+  hosting (failed init, timeouts, shutdown), parallel DSP (serial vs
+  parallel equivalence), RT safety (allocations, contention, buffer
+  capacity), MIDI output (clock timing, note delivery, disconnect
+  recovery), media playback (loop boundaries, seeking, concurrency), web
+  API (auth, concurrent requests, state consistency), and performance
+  (startup time, idle memory, CPU, transition latency).
+- Long-duration reliability soaks, performance regression tracking, and
+  physical live-rig validation before Recommended Releases.
+
+---
+
+## 4. Shipped milestones (summary through `v2.1.0` + PR #59)
 
 - **Reliability & hosting (`v1.89`):** Out-of-process plugin scanner
   (`--scan-plugin`) with watchdog timeout and auto-quarantine, dead-man's-pedal
@@ -103,7 +134,7 @@ Behavior-preserving cleanups strictly after `2.2.0`:
 
 ---
 
-## 4. Longer-term product ideas (not started)
+## 5. Longer-term product ideas (not started)
 
 None of these is committed to a date:
 
