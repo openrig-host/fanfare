@@ -310,6 +310,7 @@ public:
         }
        #endif
 
+       #if JUCE_WINDOWS || JUCE_MAC
         auto* clapGui = instance.getGuiExtension();
         const auto* clapPlugin = instance.getClapPlugin();
 
@@ -320,8 +321,6 @@ public:
         windowApi = CLAP_WINDOW_API_WIN32;
        #elif JUCE_MAC
         windowApi = CLAP_WINDOW_API_COCOA;
-       #else
-        windowApi = CLAP_WINDOW_API_X11;
        #endif
 
         if (clapGui->is_api_supported != nullptr
@@ -370,6 +369,7 @@ public:
             embedder->setBounds (getLocalBounds());
         }
        #endif
+       #endif // JUCE_WINDOWS || JUCE_MAC (Phase 1: no X11 embedding on Linux)
     }
 
     ~Editor() override
@@ -782,6 +782,11 @@ private:
    #elif JUCE_MAC
     std::unique_ptr<juce::Component> embedder;
     void* cocoaView = nullptr;
+   #else
+    // Phase 1 Linux: no X11 embedding, so the Editor is never constructed
+    // (createEditor returns nullptr) and this stays null; declared so the
+    // shared editor code paths compile.
+    std::unique_ptr<juce::Component> embedder;
    #endif
 };
 
@@ -790,7 +795,13 @@ juce::AudioProcessorEditor* PluginInstance::createEditor()
     if (guiExtension == nullptr)
         return nullptr;
 
+   #if ! (JUCE_WINDOWS || JUCE_MAC)
+    // Phase 1 Linux: no X11 GUI embedding yet - never create an editor that
+    // cannot be parented (it would show as a rogue top-level window).
+    return nullptr;
+   #else
     return new Editor (*this);
+   #endif
 }
 
 void PluginInstance::refreshEditorResizeConstraints()

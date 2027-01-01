@@ -151,7 +151,16 @@ public:
     void changeProgramName (int, const juce::String&) override {}
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
-    bool hasEditor() const override { return guiExtension != nullptr; }
+    bool hasEditor() const override {
+       #if JUCE_WINDOWS || JUCE_MAC
+        return guiExtension != nullptr;
+       #else
+        // Phase 1 Linux: CLAP GUI embedding (X11 set_parent) is not implemented
+        // yet, so report no editor. The host falls back to its generic
+        // parameter editor instead of spawning an unparented plugin window.
+        return false;
+       #endif
+    }
     juce::AudioProcessorEditor* createEditor() override;
     bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
     void fillInPluginDescription (juce::PluginDescription& description) const override;
