@@ -28,6 +28,29 @@ constexpr float kGrandDefaultKeyGainDb[128] = {
     +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f,
     +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f,
 };
+
+// Measured 88-key transient/voicing trims (dB) for Family Upright (BNK4).
+// Tames the sharp hammer-transient peak spikes from C6/D#6 upward (-15.4 dB
+// peaks at D#6/E6 and A#6/B6, and -17.0 dB across C7-F7 vs ~-19.5 dB midband)
+// so the top octaves sit evenly without sounding shouty.
+constexpr float kUprightDefaultKeyGainDb[128] = {
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 0..7
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 8..15
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 16..23
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 24..31
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 32..39
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 40..47
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 48..55
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 56..63
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 64..71
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 72..79
+    +0.00f, +0.00f, +0.00f, +0.00f, -0.50f, -0.50f, -0.50f, -3.50f, // 80..87 (C6..D#6)
+    -3.50f, -1.00f, -1.80f, -1.80f, -1.80f, -1.80f, -4.00f, -4.00f, // 88..95 (E6..B6)
+    -3.50f, -3.50f, -3.50f, -3.50f, -3.50f, -3.50f, -2.50f, -2.50f, // 96..103 (C7..G7)
+    -2.50f, -2.50f, -2.50f, -2.50f, -2.50f, +0.00f, +0.00f, +0.00f, // 104..111 (G#7..C8)
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 112..119
+    +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, +0.00f, // 120..127
+};
 } // namespace
 
 PKCubedPianoEngine::PKCubedPianoEngine() {
@@ -39,6 +62,9 @@ void PKCubedPianoEngine::applyDefaultVoicing(BankFormat format) {
     if (format == BankFormat::GrandBNK5) {
         for (int i = 0; i < 128; ++i)
             keyGainDb_[i].store(kGrandDefaultKeyGainDb[i], std::memory_order_release);
+    } else if (format == BankFormat::UprightBNK4) {
+        for (int i = 0; i < 128; ++i)
+            keyGainDb_[i].store(kUprightDefaultKeyGainDb[i], std::memory_order_release);
     } else {
         resetKeyGain();
     }

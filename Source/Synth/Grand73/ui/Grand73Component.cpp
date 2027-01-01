@@ -853,15 +853,60 @@ void Grand73Component::paint(juce::Graphics &g) {
       g.drawText(creditText, pill, juce::Justification::centred, false);
 
       if (engine.isBankLoading()) {
-        const juce::String loadText = "Loading piano bank...";
-        const float lw =
-            juce::GlyphArrangement::getStringWidth(creditFont, loadText) + 20.0f;
-        const auto lPill = juce::Rectangle<float>(
-            bf.getX() + 10.0f, bf.getBottom() - 22.0f, lw, 18.0f);
-        g.setColour(juce::Colour(0xcc1a140c));
-        g.fillRoundedRectangle(lPill, 3.0f);
+        g.setColour(juce::Colour(0xb80b0907));
+        g.fillRect(bf);
+
+        const int bodyId = engine.pianoBody.load(std::memory_order_acquire);
+        juce::String bodyLabel = "Piano";
+        if (bodyId == static_cast<int>(Fanfare::Grand73Processor::PianoBody::YamahaGrand))
+          bodyLabel = "Yamaha Church Grand";
+        else if (bodyId == static_cast<int>(Fanfare::Grand73Processor::PianoBody::FamilyUpright))
+          bodyLabel = "Family Upright";
+        else if (bodyId == static_cast<int>(Fanfare::Grand73Processor::PianoBody::FamilyUprightFelt))
+          bodyLabel = "Family Upright (Felt)";
+        else if (bodyId == static_cast<int>(Fanfare::Grand73Processor::PianoBody::ChateauGrand))
+          bodyLabel = "Chateau Grand";
+
+        const float cardW = juce::jmin(300.0f, bf.getWidth() - 28.0f);
+        const float cardH = 66.0f;
+        const auto card = juce::Rectangle<float>(
+            bf.getCentreX() - cardW * 0.5f, bf.getCentreY() - cardH * 0.5f,
+            cardW, cardH);
+
+        g.setColour(juce::Colour(0xf017120d));
+        g.fillRoundedRectangle(card, 6.0f);
+        g.setColour(juce::Colour(0xffd48f2a));
+        g.drawRoundedRectangle(card, 6.0f, 1.4f);
+
+        const juce::Font titleFont(juce::FontOptions(13.5f).withStyle("Bold"));
+        g.setFont(titleFont);
         g.setColour(juce::Colour(0xfff5b242));
-        g.drawText(loadText, lPill, juce::Justification::centred, false);
+        g.drawText("Loading " + bodyLabel + "...",
+                   card.getX() + 14.0f, card.getY() + 9.0f,
+                   card.getWidth() - 28.0f, 18.0f,
+                   juce::Justification::centred, true);
+
+        const juce::Font subFont(juce::FontOptions(11.0f));
+        g.setFont(subFont);
+        g.setColour(juce::Colour(0xccd9ccb8));
+        g.drawText("Loading sample bank into memory",
+                   card.getX() + 14.0f, card.getY() + 27.0f,
+                   card.getWidth() - 28.0f, 15.0f,
+                   juce::Justification::centred, true);
+
+        const auto track = juce::Rectangle<float>(
+            card.getX() + 18.0f, card.getBottom() - 16.0f,
+            card.getWidth() - 36.0f, 6.0f);
+        g.setColour(juce::Colour(0x44f5b242));
+        g.fillRoundedRectangle(track, 3.0f);
+
+        const float segW = track.getWidth() * 0.32f;
+        const float travel = track.getWidth() - segW;
+        const float phase = 0.5f - 0.5f * std::cos(animPhase * 1.4f);
+        const auto bar = juce::Rectangle<float>(
+            track.getX() + travel * phase, track.getY(), segW, track.getHeight());
+        g.setColour(juce::Colour(0xfff5b242));
+        g.fillRoundedRectangle(bar, 3.0f);
       }
 
       g.setColour(juce::Colour(0xaa000000));

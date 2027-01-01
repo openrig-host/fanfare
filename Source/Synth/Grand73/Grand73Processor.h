@@ -54,7 +54,7 @@ public:
 
   static const std::array<FactoryPreset, kNumFactoryPresets> &factoryPresets() {
     static const std::array<FactoryPreset, kNumFactoryPresets> kPresets = {{
-        {"Concert Grand - 1973 Studio", true, true, 1.8f, -1.2f, 2.4f, 0.5f, 2.1f,
+        {"1973 Studio", true, true, 1.8f, -1.2f, 2.4f, 0.5f, 2.1f,
          3, 0.36f, 0.32f, 10.0f, 0.58f, 0.11f, false, 1, 0.0f, 1, 127, true, 0},
         {"Intimate Felt Stage", true, true, 1.2f, 0.8f, -1.4f, -3.2f, -2.5f,
          1, 0.44f, 0.40f, 12.0f, 0.68f, 0.22f, false, 0, -0.35f, 1, 118, true, 48},
@@ -347,6 +347,10 @@ public:
   }
 
   bool loadPresetByName(const juce::String &name) {
+    if (name.equalsIgnoreCase("Concert Grand - 1973 Studio")) {
+      applyFactoryPreset(0);
+      return true;
+    }
     const auto &all = factoryPresets();
     for (int i = 0; i < kNumFactoryPresets; ++i) {
       if (name.equalsIgnoreCase(all[static_cast<size_t>(i)].name)) {
@@ -819,7 +823,7 @@ public:
 
   std::atomic<bool> enabled{false};
   std::atomic<int> pianoBody{static_cast<int>(PianoBody::ChateauGrand)};
-  juce::String presetName{"Concert Grand - 1973 Studio"};
+  juce::String presetName{"1973 Studio"};
 
   std::atomic<bool> eqEnabled{true};
   std::atomic<bool> eqAnalog{true};
