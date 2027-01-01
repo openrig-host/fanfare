@@ -218,8 +218,13 @@ public:
 
       const int maxClientW = juce::jmax(760, workArea.getWidth() - 16);
       const int maxClientH = juce::jmax(520, workArea.getHeight() - 48);
+#if JUCE_LINUX
+      int initW = maxClientW;
+      int initH = maxClientH;
+#else
       int initW = juce::jmin(getWidth(), maxClientW);
       int initH = juce::jmin(getHeight(), maxClientH);
+#endif
 
       bool restoredSavedBounds = false;
       bool wantMaximised = false;
