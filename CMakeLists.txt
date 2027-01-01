@@ -320,6 +320,9 @@ set(FANFARE_SHARED_SOURCES
     Source/Web/StageRemoteModalOverlay.cpp
     Source/Synth/Fm/FmSupport.cpp
     Source/Synth/SoundFont/SoundFontEngine.cpp
+    Source/Synth/PKCubedPiano/Bank.cpp
+    Source/Synth/PKCubedPiano/PKCubedPianoEngine.cpp
+    Source/Synth/PKCubedPiano/PKCubedPianoProcessor.cpp
     Source/Synth/Fm/msfa/sin.cc
     Source/Synth/Fm/msfa/exp2.cc
     Source/Synth/Fm/msfa/freqlut.cc
@@ -345,6 +348,19 @@ target_sources(selftest PRIVATE
     ${FANFARE_SHARED_SOURCES}
 )
 
+# Standalone PKCubed Piano engine verification harness (no JUCE dependency for
+# the core DSP tests; links JUCE only for the processor wrapper).
+juce_add_console_app(pkcubed_piano_test
+    PRODUCT_NAME    "pkcubed_piano_test"
+    COMPANY_NAME    "Fanfare"
+)
+
+target_sources(pkcubed_piano_test PRIVATE
+    tools/pkcubed_piano_test.cpp
+    Source/Synth/PKCubedPiano/Bank.cpp
+    Source/Synth/PKCubedPiano/PKCubedPianoEngine.cpp
+)
+
 set(FANFARE_INCLUDE_DIRS
     Source
     ${FANFARE_VST2_SDK_DIR}
@@ -355,6 +371,7 @@ endif()
 
 target_include_directories(Fanfare PRIVATE ${FANFARE_INCLUDE_DIRS})
 target_include_directories(selftest PRIVATE ${FANFARE_INCLUDE_DIRS})
+target_include_directories(pkcubed_piano_test PRIVATE ${FANFARE_INCLUDE_DIRS})
 
 if(FANFARE_CLAP_HOSTING)
     target_include_directories(Fanfare PRIVATE ${FANFARE_CLAP_INCLUDE_DIR})
@@ -381,6 +398,7 @@ endif()
 
 target_compile_definitions(Fanfare PUBLIC ${FANFARE_COMPILE_DEFS})
 target_compile_definitions(selftest PRIVATE ${FANFARE_COMPILE_DEFS})
+target_compile_definitions(pkcubed_piano_test PRIVATE ${FANFARE_COMPILE_DEFS})
 
 set(FANFARE_LINK_LIBS
     juce::juce_audio_basics
@@ -462,6 +480,7 @@ juce_add_binary_data(FanfareThumbs
 
 target_link_libraries(Fanfare PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static shine_mp3)
 target_link_libraries(selftest PRIVATE ${FANFARE_LINK_LIBS} FanfareThumbs nam_core sfizz::static shine_mp3)
+target_link_libraries(pkcubed_piano_test PRIVATE juce::juce_core juce::juce_events)
 
 if(WIN32)
     set_property(TARGET Fanfare PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -472,6 +491,14 @@ if(WIN32)
         target_link_options(Fanfare PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
         target_compile_options(selftest PRIVATE $<$<CONFIG:Release>:/Zi>)
         target_link_options(selftest PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
+
+        # Vendored PKCubed Piano engine (BNK4 Upright + BNK5 Yamaha Grand): suppress warnings from third-party code.
+        set_source_files_properties(
+            Source/Synth/PKCubedPiano/Bank.cpp
+            Source/Synth/PKCubedPiano/PKCubedPianoEngine.cpp
+            Source/Synth/PKCubedPiano/PKCubedPianoProcessor.cpp
+            PROPERTIES COMPILE_OPTIONS "/W3;/wd4244;/wd4267;/wd4456;/wd4457;/wd4459"
+        )
     endif()
 
     add_custom_command(TARGET Fanfare POST_BUILD
@@ -542,11 +569,13 @@ endif()
 if(NOT WIN32)
     juce_generate_juce_header(Fanfare)
     juce_generate_juce_header(selftest)
+    juce_generate_juce_header(pkcubed_piano_test)
 endif()
 
 enable_testing()
 add_test(NAME selftest_unit COMMAND $<TARGET_FILE:selftest> --unit)
 add_test(NAME selftest_offline_render COMMAND $<TARGET_FILE:selftest> --offline-render)
+add_test(NAME pkcubed_piano_curve COMMAND $<TARGET_FILE:pkcubed_piano_test>)
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_FOUND)
     add_test(NAME audio_path_scan COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/scan_audio_path.py")

@@ -42,9 +42,10 @@ private:
   void refreshFromEngine();
   int keyAtPoint(juce::Point<int> p) const;
   void paintKeyboard(juce::Graphics &g, juce::Rectangle<int> area) const;
+  int velPointAtPoint(juce::Point<float> p) const;
   void applyVelocityDrag(juce::Point<float> localPt);
   int eqBandAtPoint(juce::Point<float> p) const;
-  void applyEqDrag(int band, float localY);
+  void applyEqDrag(int band, juce::Point<float> localPt);
 
   RackSlot &slotRef;
   const int chainIndex;
@@ -52,8 +53,11 @@ private:
   std::function<void()> closeCallback;
   std::unique_ptr<Grand73LookAndFeel> laf;
   juce::Image studioBanner;
+  juce::Image churchBanner;
+  juce::Image uprightBanner;
 
   // Header controls
+  juce::ComboBox pianoBodyBox;
   juce::ComboBox presetBox;
   juce::TextButton initButton;
   juce::TextButton popOutBtn;
@@ -80,7 +84,7 @@ private:
   float vuRSmooth = 0.0f;
   float animPhase = 0.0f;
   int mouseHeldNote = -1;
-  bool draggingVelCurve = false;
+  int draggingVelPoint = -1;
   int draggingEqBand = -1;
 
   // Layout bounds

@@ -3,6 +3,7 @@
 #include "../../../BoutiqueLookAndFeel.h"
 #include "../../../I18n.h"
 #include "Grand73AssetsData.h"
+#include "Grand73PkBannersData.h"
 #include "Grand73SpritesData.h"
 
 #include <cmath>
@@ -529,6 +530,41 @@ Grand73Component::Grand73Component(RackSlot &slot,
   studioBanner = juce::ImageFileFormat::loadFrom(
       quadra::assets::kGrand73StudioBannerJpg,
       quadra::assets::kGrand73StudioBannerJpgSize);
+  churchBanner = juce::ImageFileFormat::loadFrom(
+      quadra::assets::kGrand73ChurchGrandBannerJpg,
+      quadra::assets::kGrand73ChurchGrandBannerJpgSize);
+  uprightBanner = juce::ImageFileFormat::loadFrom(
+      quadra::assets::kGrand73UprightBannerJpg,
+      quadra::assets::kGrand73UprightBannerJpgSize);
+
+  const auto libRoot = engine.getSoundLibraryRoot();
+  const bool hasYamaha = Grand73Processor::isPkCubedBankAvailable(
+      libRoot, Grand73Processor::PianoBody::YamahaGrand);
+  const bool hasUpright = Grand73Processor::isPkCubedBankAvailable(
+      libRoot, Grand73Processor::PianoBody::FamilyUpright);
+
+  pianoBodyBox.addItem("Chateau Grand", 1);
+  pianoBodyBox.addItem(hasYamaha ? "Yamaha Church Grand"
+                                 : "Yamaha Church Grand (not installed)",
+                       2);
+  pianoBodyBox.setItemEnabled(2, hasYamaha);
+  pianoBodyBox.addItem(
+      hasUpright ? "Family Upright" : "Family Upright (not installed)", 3);
+  pianoBodyBox.setItemEnabled(3, hasUpright);
+  pianoBodyBox.addItem(hasUpright ? "Family Upright (Felt)"
+                                  : "Family Upright (Felt) (not installed)",
+                       4);
+  pianoBodyBox.setItemEnabled(4, hasUpright);
+  pianoBodyBox.setSelectedId(engine.pianoBody.load() + 1,
+                             juce::dontSendNotification);
+  pianoBodyBox.onChange = [this] {
+    const int idx = pianoBodyBox.getSelectedId() - 1;
+    if (idx >= 0 && idx < static_cast<int>(Grand73Processor::PianoBody::Count)) {
+      engine.selectPianoBody(static_cast<Grand73Processor::PianoBody>(idx));
+      refreshFromEngine();
+    }
+  };
+  addAndMakeVisible(pianoBodyBox);
 
   const auto &presets = Grand73Processor::factoryPresets();
   for (int i = 0; i < Grand73Processor::kNumFactoryPresets; ++i)
@@ -659,6 +695,7 @@ Grand73Component::Grand73Component(RackSlot &slot,
     b.setRadioGroupId(8402);
     b.onClick = [this, i] {
       engine.velCurveMode.store(i, std::memory_order_release);
+      engine.resetVelPointsFromCurve();
       repaint();
     };
   }
@@ -667,18 +704,27 @@ Grand73Component::Grand73Component(RackSlot &slot,
   velKnobs[0].onValueChange = [this] {
     engine.velCurve.store(static_cast<float>(velKnobs[0].getValue()),
                           std::memory_order_release);
+    engine.resetVelPointsFromCurve();
     repaint();
   };
   cfgKnob(velKnobs[1], 1.0, 64.0, 1.0, 1.0);
   velKnobs[1].onValueChange = [this] {
     engine.velMin.store(static_cast<int>(velKnobs[1].getValue()),
                         std::memory_order_release);
+    if (engine.velCustomPoints.load(std::memory_order_relaxed))
+      engine.rebuildVelLut();
+    else
+      engine.resetVelPointsFromCurve();
     repaint();
   };
   cfgKnob(velKnobs[2], 64.0, 127.0, 1.0, 127.0);
   velKnobs[2].onValueChange = [this] {
     engine.velMax.store(static_cast<int>(velKnobs[2].getValue()),
                         std::memory_order_release);
+    if (engine.velCustomPoints.load(std::memory_order_relaxed))
+      engine.rebuildVelLut();
+    else
+      engine.resetVelPointsFromCurve();
     repaint();
   };
 
@@ -755,25 +801,72 @@ void Grand73Component::paint(juce::Graphics &g) {
     g.drawText("MASTER OUTPUT", masterLblBounds, juce::Justification::centred);
   }
 
-  // 2. Exact raster Studio Banner cropped from mockup (Fanfare Studio C sign,
-  //    ashtray, Neumann mics, B3 & Leslie) with recessed inner shadow frame.
-  if (studioBanner.isValid()) {
-    const auto bf = bannerBounds.toFloat();
-    g.setOpacity(1.0f);
-    g.drawImage(studioBanner, bf, juce::RectanglePlacement::fillDestination);
-    // Subtle recessed inner shadow frame
-    juce::ColourGradient topSh(juce::Colour(0x88000000), bf.getX(), bf.getY(),
-                               juce::Colour(0x00000000), bf.getX(),
-                               bf.getY() + 10.0f, false);
-    g.setGradientFill(topSh);
-    g.fillRect(bf.withHeight(10.0f));
-    juce::ColourGradient botSh(juce::Colour(0x00000000), bf.getX(),
-                               bf.getBottom() - 10.0f, juce::Colour(0x88000000),
-                               bf.getX(), bf.getBottom(), false);
-    g.setGradientFill(botSh);
-    g.fillRect(bf.withTop(bf.getBottom() - 10.0f));
-    g.setColour(juce::Colour(0xaa000000));
-    g.drawRect(bf, 1.5f);
+  // 2. Dynamic panoramic banner for the active piano body (Studio C for
+  //    Chateau Grand, wooden church sanctuary for Yamaha Church Grand, cozy
+  //    living room for Family Upright) with recessed shadow frame & attribution.
+  {
+    const auto activeBody = static_cast<Grand73Processor::PianoBody>(
+        engine.pianoBody.load(std::memory_order_relaxed));
+    const juce::Image *activeImg = &studioBanner;
+    juce::String creditText =
+        "Chateau Grand (Salamander C5)  |  Samples: Alexander Holm; voicing: John Nebauer & GD Craft (CC BY 3.0)";
+    if (activeBody == Grand73Processor::PianoBody::YamahaGrand) {
+      if (churchBanner.isValid())
+        activeImg = &churchBanner;
+      creditText = "Yamaha Church Grand  |  Samples & engine by PKCubed (CC BY 4.0)";
+    } else if (activeBody == Grand73Processor::PianoBody::FamilyUpright) {
+      if (uprightBanner.isValid())
+        activeImg = &uprightBanner;
+      creditText = "Family Upright  |  Samples & engine by PKCubed (CC BY 4.0)";
+    } else if (activeBody == Grand73Processor::PianoBody::FamilyUprightFelt) {
+      if (uprightBanner.isValid())
+        activeImg = &uprightBanner;
+      creditText = "Family Upright (Felt)  |  Samples & engine by PKCubed (CC BY 4.0)";
+    }
+
+    if (activeImg->isValid()) {
+      const auto bf = bannerBounds.toFloat();
+      g.setOpacity(1.0f);
+      g.drawImage(*activeImg, bf, juce::RectanglePlacement::fillDestination);
+      // Subtle recessed inner shadow frame
+      juce::ColourGradient topSh(juce::Colour(0x88000000), bf.getX(), bf.getY(),
+                                 juce::Colour(0x00000000), bf.getX(),
+                                 bf.getY() + 10.0f, false);
+      g.setGradientFill(topSh);
+      g.fillRect(bf.withHeight(10.0f));
+      juce::ColourGradient botSh(juce::Colour(0x00000000), bf.getX(),
+                                 bf.getBottom() - 24.0f, juce::Colour(0xaa000000),
+                                 bf.getX(), bf.getBottom(), false);
+      g.setGradientFill(botSh);
+      g.fillRect(bf.withTop(bf.getBottom() - 24.0f));
+
+      // Attribution credit in bottom-right corner
+      const juce::Font creditFont(juce::FontOptions(11.0f));
+      g.setFont(creditFont);
+      const float textW =
+          juce::GlyphArrangement::getStringWidth(creditFont, creditText) + 14.0f;
+      const auto pill = juce::Rectangle<float>(
+          bf.getRight() - textW - 8.0f, bf.getBottom() - 20.0f, textW, 16.0f);
+      g.setColour(juce::Colour(0x88100d0a));
+      g.fillRoundedRectangle(pill, 3.0f);
+      g.setColour(juce::Colour(0xdde6dac4));
+      g.drawText(creditText, pill, juce::Justification::centred, false);
+
+      if (engine.isBankLoading()) {
+        const juce::String loadText = "Loading piano bank...";
+        const float lw =
+            juce::GlyphArrangement::getStringWidth(creditFont, loadText) + 20.0f;
+        const auto lPill = juce::Rectangle<float>(
+            bf.getX() + 10.0f, bf.getBottom() - 22.0f, lw, 18.0f);
+        g.setColour(juce::Colour(0xcc1a140c));
+        g.fillRoundedRectangle(lPill, 3.0f);
+        g.setColour(juce::Colour(0xfff5b242));
+        g.drawText(loadText, lPill, juce::Justification::centred, false);
+      }
+
+      g.setColour(juce::Colour(0xaa000000));
+      g.drawRect(bf, 1.5f);
+    }
   }
 
   // 3. Three walnut-divided hardware bays.
@@ -877,7 +970,12 @@ void Grand73Component::paint(juce::Graphics &g) {
     g.setColour(eqCol);
     g.strokePath(curve, juce::PathStrokeType(1.8f));
 
-    const float nodeX[5] = {0.12f, 0.30f, 0.54f, 0.76f, 0.92f};
+    const float lmHz = juce::jlimit(120.0f, 1200.0f, engine.eqLowMidHz.load());
+    const float hmHz = juce::jlimit(1000.0f, 6000.0f, engine.eqHighMidHz.load());
+    auto hzToX = [](float hz) {
+      return juce::jlimit(0.05f, 0.95f, std::log2(hz / 31.25f) / 9.0f);
+    };
+    const float nodeX[5] = {0.12f, hzToX(lmHz), hzToX(hmHz), 0.78f, 0.92f};
     const float nodeDb[5] = {l, lm, hm, hi, air};
     for (int b = 0; b < 5; ++b) {
       const float nx = plot.getX() + nodeX[b] * plot.getWidth();
@@ -890,6 +988,24 @@ void Grand73Component::paint(juce::Graphics &g) {
       g.fillEllipse(nx - 3.6f, ny - 3.6f, 7.2f, 7.2f);
       g.setColour(eqCol.brighter(active ? 0.45f : 0.2f));
       g.drawEllipse(nx - 3.6f, ny - 3.6f, 7.2f, 7.2f, active ? 2.0f : 1.5f);
+    }
+    if (draggingEqBand >= 0 && draggingEqBand < 5) {
+      const float db = nodeDb[draggingEqBand];
+      juce::String lbl;
+      if (draggingEqBand == 1)
+        lbl = juce::String(static_cast<int>(std::round(lmHz))) + " Hz  " +
+              (db >= 0.0f ? "+" : "") + juce::String(db, 1) + " dB";
+      else if (draggingEqBand == 2)
+        lbl = juce::String(hmHz / 1000.0f, 2) + " kHz  " +
+              (db >= 0.0f ? "+" : "") + juce::String(db, 1) + " dB";
+      else
+        lbl = (db >= 0.0f ? "+" : "") + juce::String(db, 1) + " dB";
+      g.setFont(grandFont(10.0f, true));
+      g.setColour(juce::Colour(0xbb100d0a));
+      const auto tip = juce::Rectangle<float>(plot.getRight() - 104.0f, plot.getY() + 2.0f, 102.0f, 16.0f);
+      g.fillRoundedRectangle(tip, 3.0f);
+      g.setColour(juce::Colour(0xfff6d28e));
+      g.drawText(lbl, tip.toNearestInt(), juce::Justification::centred);
     }
     drawDiagonalGlassSheen(g, inner);
   }
@@ -979,15 +1095,34 @@ void Grand73Component::paint(juce::Graphics &g) {
     g.setColour(juce::Colour(0xfff5b242));
     g.strokePath(curve, juce::PathStrokeType(2.0f));
 
-    // 2-axis draggable glowing knee node at (velMidX, shapeVelocityNorm(velMidX))
-    const float mxNorm = juce::jlimit(0.15f, 0.85f, engine.velMidX.load());
-    const float midX = plot.getX() + mxNorm * plot.getWidth();
-    const float midY = plot.getBottom() - engine.shapeVelocityNorm(mxNorm) * plot.getHeight();
-    const float haloR = draggingVelCurve ? 9.5f : 7.5f;
-    g.setColour(juce::Colour(draggingVelCurve ? 0x65ffbe48 : 0x45ffbe48));
-    g.fillEllipse(midX - haloR, midY - haloR, haloR * 2.0f, haloR * 2.0f);
-    g.setColour(juce::Colour(0xffffe2a0));
-    g.fillEllipse(midX - 3.6f, midY - 3.6f, 7.2f, 7.2f);
+    // 5 draggable glowing control points on the Velocity Curve spline
+    for (int i = 0; i < Grand73Processor::kNumVelPoints; ++i) {
+      const float pxNorm = engine.velPtsX[static_cast<size_t>(i)].load(std::memory_order_relaxed);
+      const float pyNorm = engine.velPtsY[static_cast<size_t>(i)].load(std::memory_order_relaxed);
+      const float nx = plot.getX() + pxNorm * plot.getWidth();
+      const float ny = plot.getBottom() - pyNorm * plot.getHeight();
+      const bool active = (draggingVelPoint == i);
+      const float haloR = active ? 9.0f : 6.5f;
+      g.setColour(juce::Colour(active ? 0x65ffbe48 : 0x38ffbe48));
+      g.fillEllipse(nx - haloR, ny - haloR, haloR * 2.0f, haloR * 2.0f);
+      g.setColour(juce::Colour(0xff14110c));
+      g.fillEllipse(nx - 3.5f, ny - 3.5f, 7.0f, 7.0f);
+      g.setColour(juce::Colour(active ? 0xfffff0c4 : 0xffffd88a));
+      g.drawEllipse(nx - 3.5f, ny - 3.5f, 7.0f, 7.0f, active ? 2.0f : 1.4f);
+    }
+    if (draggingVelPoint >= 0 && draggingVelPoint < Grand73Processor::kNumVelPoints) {
+      const int inV = juce::jlimit(1, 127, static_cast<int>(std::round(
+          engine.velPtsX[static_cast<size_t>(draggingVelPoint)].load() * 127.0f)));
+      const int outV = juce::jlimit(1, 127, static_cast<int>(std::round(
+          engine.velPtsY[static_cast<size_t>(draggingVelPoint)].load() * 127.0f)));
+      g.setFont(grandFont(9.5f, true));
+      g.setColour(juce::Colour(0xbb100d0a));
+      const auto tip = juce::Rectangle<float>(plot.getX() + 2.0f, plot.getY() + 2.0f, 84.0f, 15.0f);
+      g.fillRoundedRectangle(tip, 3.0f);
+      g.setColour(juce::Colour(0xfff6d28e));
+      g.drawText("IN " + juce::String(inV) + " > " + juce::String(outV),
+                 tip.toNearestInt(), juce::Justification::centred);
+    }
     drawDiagonalGlassSheen(g, inner);
   }
 
@@ -1172,19 +1307,37 @@ int Grand73Component::keyAtPoint(juce::Point<int> p) const {
   return -1;
 }
 
-void Grand73Component::applyVelocityDrag(juce::Point<float> localPt) {
+int Grand73Component::velPointAtPoint(juce::Point<float> p) const {
+  if (!velOledBounds.toFloat().contains(p))
+    return -1;
   const auto plot = velOledBounds.toFloat().reduced(10.0f, 10.0f);
-  const float mx = juce::jlimit(0.15f, 0.85f,
+  int best = 0;
+  float bestDistSq = 1.0e9f;
+  for (int i = 0; i < Grand73Processor::kNumVelPoints; ++i) {
+    const float nx = plot.getX() + engine.velPtsX[static_cast<size_t>(i)].load() * plot.getWidth();
+    const float ny = plot.getBottom() - engine.velPtsY[static_cast<size_t>(i)].load() * plot.getHeight();
+    const float dx = p.x - nx;
+    const float dy = p.y - ny;
+    const float d2 = dx * dx + dy * dy;
+    if (d2 < bestDistSq) {
+      bestDistSq = d2;
+      best = i;
+    }
+  }
+  return best;
+}
+
+void Grand73Component::applyVelocityDrag(juce::Point<float> localPt) {
+  if (draggingVelPoint < 0 || draggingVelPoint >= Grand73Processor::kNumVelPoints)
+    return;
+  const auto plot = velOledBounds.toFloat().reduced(10.0f, 10.0f);
+  const float xn = juce::jlimit(0.06f, 0.94f,
                                 (localPt.x - plot.getX()) /
                                     juce::jmax(1.0f, plot.getWidth()));
-  const float norm = 1.0f - juce::jlimit(0.05f, 0.95f,
-                                         (localPt.y - plot.getY()) /
-                                             juce::jmax(1.0f, plot.getHeight()));
-  // Map vertical drag into velCurve [-1..+1] (higher y -> softer / convex).
-  const float curveVal = juce::jlimit(-1.0f, 1.0f, (0.5f - norm) * 2.2f);
-  engine.velMidX.store(mx, std::memory_order_release);
-  engine.velCurve.store(curveVal, std::memory_order_release);
-  velKnobs[0].setValue(curveVal, juce::dontSendNotification);
+  const float yn = 1.0f - juce::jlimit(0.01f, 0.99f,
+                                       (localPt.y - plot.getY()) /
+                                           juce::jmax(1.0f, plot.getHeight()));
+  engine.setVelPoint(draggingVelPoint, xn, yn);
   repaint();
 }
 
@@ -1194,7 +1347,14 @@ int Grand73Component::eqBandAtPoint(juce::Point<float> p) const {
   const auto inner = eqOledBounds.toFloat().reduced(3.0f);
   const auto plot = inner.withTrimmedLeft(38.0f).withTrimmedRight(8.0f)
                          .withTrimmedTop(10.0f).withTrimmedBottom(20.0f);
-  const float nodeX[5] = {0.12f, 0.30f, 0.54f, 0.76f, 0.92f};
+  auto hzToX = [](float hz) {
+    return juce::jlimit(0.05f, 0.95f, std::log2(hz / 31.25f) / 9.0f);
+  };
+  const float nodeX[5] = {
+      0.12f,
+      hzToX(juce::jlimit(120.0f, 1200.0f, engine.eqLowMidHz.load())),
+      hzToX(juce::jlimit(1000.0f, 6000.0f, engine.eqHighMidHz.load())),
+      0.78f, 0.92f};
   int best = 0;
   float bestDist = 1.0e9f;
   for (int b = 0; b < 5; ++b) {
@@ -1208,7 +1368,7 @@ int Grand73Component::eqBandAtPoint(juce::Point<float> p) const {
   return best;
 }
 
-void Grand73Component::applyEqDrag(int band, float localY) {
+void Grand73Component::applyEqDrag(int band, juce::Point<float> localPt) {
   if (band < 0 || band >= 5)
     return;
   const auto inner = eqOledBounds.toFloat().reduced(3.0f);
@@ -1216,7 +1376,7 @@ void Grand73Component::applyEqDrag(int band, float localY) {
                          .withTrimmedTop(10.0f).withTrimmedBottom(20.0f);
   const float halfSpan = juce::jmax(1.0f, plot.getHeight() * 0.45f);
   const float db =
-      juce::jlimit(-12.0f, 12.0f, ((plot.getCentreY() - localY) / halfSpan) * 12.0f);
+      juce::jlimit(-12.0f, 12.0f, ((plot.getCentreY() - localPt.y) / halfSpan) * 12.0f);
   const float snapped = std::round(db * 10.0f) * 0.1f;
   std::atomic<float> *targets[5] = {&engine.eqLowDb, &engine.eqLowMidDb,
                                     &engine.eqHighMidDb, &engine.eqHighDb,
@@ -1224,6 +1384,19 @@ void Grand73Component::applyEqDrag(int band, float localY) {
   targets[band]->store(snapped, std::memory_order_release);
   eqKnobs[static_cast<size_t>(band)].setValue(snapped,
                                               juce::dontSendNotification);
+  // 2-axis sweepable frequencies for LO-MID (120-1200 Hz) and HI-MID (1k-6k Hz).
+  if (band == 1 || band == 2) {
+    const float xn = juce::jlimit(0.05f, 0.95f,
+                                  (localPt.x - plot.getX()) /
+                                      juce::jmax(1.0f, plot.getWidth()));
+    const float hz = 31.25f * std::pow(2.0f, xn * 9.0f);
+    if (band == 1)
+      engine.eqLowMidHz.store(juce::jlimit(120.0f, 1200.0f, hz),
+                              std::memory_order_release);
+    else
+      engine.eqHighMidHz.store(juce::jlimit(1000.0f, 6000.0f, hz),
+                               std::memory_order_release);
+  }
   repaint();
 }
 
@@ -1231,11 +1404,12 @@ void Grand73Component::mouseDown(const juce::MouseEvent &e) {
   const int eqBand = eqBandAtPoint(e.position);
   if (eqBand >= 0) {
     draggingEqBand = eqBand;
-    applyEqDrag(eqBand, e.position.y);
+    applyEqDrag(eqBand, e.position);
     return;
   }
-  if (velOledBounds.contains(e.getPosition())) {
-    draggingVelCurve = true;
+  const int vp = velPointAtPoint(e.position);
+  if (vp >= 0) {
+    draggingVelPoint = vp;
     applyVelocityDrag(e.position);
     return;
   }
@@ -1249,10 +1423,10 @@ void Grand73Component::mouseDown(const juce::MouseEvent &e) {
 
 void Grand73Component::mouseDrag(const juce::MouseEvent &e) {
   if (draggingEqBand >= 0) {
-    applyEqDrag(draggingEqBand, e.position.y);
+    applyEqDrag(draggingEqBand, e.position);
     return;
   }
-  if (draggingVelCurve) {
+  if (draggingVelPoint >= 0) {
     applyVelocityDrag(e.position);
     return;
   }
@@ -1270,7 +1444,10 @@ void Grand73Component::mouseUp(const juce::MouseEvent &) {
     draggingEqBand = -1;
     repaint();
   }
-  draggingVelCurve = false;
+  if (draggingVelPoint >= 0) {
+    draggingVelPoint = -1;
+    repaint();
+  }
   if (mouseHeldNote >= 0) {
     engine.pushUiNote(mouseHeldNote, false);
     mouseHeldNote = -1;
@@ -1282,6 +1459,7 @@ void Grand73Component::mouseDoubleClick(const juce::MouseEvent &e) {
   if (velOledBounds.contains(e.getPosition())) {
     engine.velMidX.store(0.5f, std::memory_order_release);
     engine.velCurve.store(0.0f, std::memory_order_release);
+    engine.resetVelPointsFromCurve();
     velKnobs[0].setValue(0.0, juce::dontSendNotification);
     repaint();
     return;
@@ -1292,6 +1470,10 @@ void Grand73Component::mouseDoubleClick(const juce::MouseEvent &e) {
                                       &engine.eqHighMidDb, &engine.eqHighDb,
                                       &engine.eqAirDb};
     targets[eqBand]->store(0.0f, std::memory_order_release);
+    if (eqBand == 1)
+      engine.eqLowMidHz.store(320.0f, std::memory_order_release);
+    else if (eqBand == 2)
+      engine.eqHighMidHz.store(2400.0f, std::memory_order_release);
     eqKnobs[static_cast<size_t>(eqBand)].setValue(0.0,
                                                   juce::dontSendNotification);
     repaint();
@@ -1323,9 +1505,13 @@ void Grand73Component::resized() {
     rightCluster.removeFromRight(8);
     vuLBounds = rightCluster.removeFromRight(vuSize + 8).withSizeKeepingCentre(vuSize + 8, vuSize);
 
-    plaqueBounds = hIn.removeFromLeft(142).withSizeKeepingCentre(142, 30);
-    hIn.removeFromLeft(14);
-    const int comboW = juce::jlimit(160, 230, hIn.getWidth() - 170);
+    plaqueBounds = hIn.removeFromLeft(132).withSizeKeepingCentre(132, 30);
+    hIn.removeFromLeft(10);
+    const int availCombos = juce::jmax(220, hIn.getWidth() - 166);
+    const int bodyW = juce::jlimit(120, 175, availCombos / 2);
+    const int comboW = juce::jlimit(100, 185, availCombos - bodyW - 6);
+    pianoBodyBox.setBounds(hIn.removeFromLeft(bodyW).withSizeKeepingCentre(bodyW, 28));
+    hIn.removeFromLeft(6);
     presetBox.setBounds(hIn.removeFromLeft(comboW).withSizeKeepingCentre(comboW, 28));
     hIn.removeFromLeft(6);
     initButton.setBounds(hIn.removeFromLeft(46).withSizeKeepingCentre(46, 28));
@@ -1472,6 +1658,9 @@ void Grand73Component::resized() {
 }
 
 void Grand73Component::refreshFromEngine() {
+  pianoBodyBox.setSelectedId(engine.pianoBody.load() + 1,
+                             juce::dontSendNotification);
+  pianoBodyBox.setAlpha(engine.isBankLoading() ? 0.65f : 1.0f);
   if (!masterKnob.isMouseButtonDown())
     masterKnob.setValue(engine.masterOutput.load(), juce::dontSendNotification);
   eqEnableBtn.setToggleState(engine.eqEnabled.load(), juce::dontSendNotification);
@@ -1510,6 +1699,7 @@ void Grand73Component::refreshFromEngine() {
 }
 
 void Grand73Component::timerCallback() {
+  pianoBodyBox.setAlpha(engine.isBankLoading() ? 0.65f : 1.0f);
   vuLSmooth = juce::jmax(engine.peakL.load(std::memory_order_relaxed), vuLSmooth * 0.86f);
   vuRSmooth = juce::jmax(engine.peakR.load(std::memory_order_relaxed), vuRSmooth * 0.86f);
   if (vuLSmooth < 0.0005f) vuLSmooth = 0.0f;

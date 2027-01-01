@@ -49,9 +49,11 @@ bool isCuratedCloudPack(const SoundInstrument& inst) {
     if (showRolandCloudCatalog() && inst.isRolandDisk())
         return true;
     if (!kCuratedThreePackCloudOnly)
-        return showRolandCloudCatalog() || inst.isSoundFont();
+        return showRolandCloudCatalog() || inst.isSoundFont() || inst.isPkCubedBank();
     return inst.id == "bank-fanfare-core-v1" ||
            inst.id == "bank-fanfare-orchestra-guitars-v1" ||
+           inst.id == "pkcubed-yamaha-grand" ||
+           inst.id == "pkcubed-family-upright" ||
            inst.id == "bank-nice-instruments-v13" ||
            inst.id == "bank-essential-keys-v96" ||
            inst.id == "bank-fazioli-f308-v26" ||
@@ -65,14 +67,16 @@ bool isCuratedCloudPack(const SoundInstrument& inst) {
 int curatedPackSortRank(const juce::String& id) {
     if (id == "bank-fanfare-core-v1")              return 0;
     if (id == "bank-fanfare-orchestra-guitars-v1") return 1;
-    if (id == "bank-essential-keys-v96")           return 2;
-    if (id == "bank-fazioli-f308-v26")             return 3;
-    if (id == "bank-nice-instruments-v13")         return 4;
-    if (id == "bank-sgm-sal-guit-bass-v13")        return 5;
-    if (id == "bank-guitars-universal-v15")        return 6;
-    if (id == "sfcd-ii-synth02s")                  return 7;
-    if (id == "bank-yamaha-tyros-4")               return 8;
-    if (id == "bank-dsoundfont-v4")                return 9;
+    if (id == "pkcubed-yamaha-grand")              return 2;
+    if (id == "pkcubed-family-upright")            return 3;
+    if (id == "bank-essential-keys-v96")           return 4;
+    if (id == "bank-fazioli-f308-v26")             return 5;
+    if (id == "bank-nice-instruments-v13")         return 6;
+    if (id == "bank-sgm-sal-guit-bass-v13")        return 7;
+    if (id == "bank-guitars-universal-v15")        return 8;
+    if (id == "sfcd-ii-synth02s")                  return 9;
+    if (id == "bank-yamaha-tyros-4")               return 10;
+    if (id == "bank-dsoundfont-v4")                return 11;
     return 99;
 }
 constexpr int kFooterHeight = 34;

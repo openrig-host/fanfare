@@ -65,6 +65,16 @@ bool fileLooksLikeSoundFont(const juce::File& file) {
     return std::memcmp(magic, "RIFF", 4) == 0;
 }
 
+bool fileLooksLikePkCubedBank(const juce::File& file) {
+    juce::FileInputStream in(file);
+    if (!in.openedOk())
+        return false;
+    char magic[4] = {0, 0, 0, 0};
+    if (in.read(magic, 4) < 4)
+        return false;
+    return std::memcmp(magic, "BNK4", 4) == 0 || std::memcmp(magic, "BNK5", 4) == 0;
+}
+
 juce::String hashFileSha256(const juce::File& file, std::atomic<bool>& cancelFlag) {
     return SoundLibrarySha256::hashFile(file, cancelFlag);
 }
@@ -492,6 +502,35 @@ public:
             details.sampleRate = compiled.sampleRate;
             details.bytes = patchFile.getSize();
             rolandDiskSource = sourceFile;
+        } else if (inst.isPkCubedBank()) {
+            if (!fileLooksLikePkCubedBank(sourceFile)) {
+                partFile.deleteFile();
+                fail("payload is not a valid PKCubed piano bank (expected BNK4/BNK5)");
+                return jobHasFinished;
+            }
+            state->setStage(SoundDownloadStage::Extracting, "Installing piano bank");
+            const auto destDir = patchFile.getParentDirectory();
+            if (!destDir.isDirectory() && !destDir.createDirectory()) {
+                partFile.deleteFile();
+                fail("cannot create pkcubed library folder");
+                return jobHasFinished;
+            }
+            const auto partial = patchFile.getSiblingFile(patchFile.getFileName() + ".part");
+            partial.deleteFile();
+            if (!sourceFile.copyFileTo(partial) || partial.getSize() != sourceFile.getSize()) {
+                partial.deleteFile();
+                partFile.deleteFile();
+                fail("cannot copy piano bank into library");
+                return jobHasFinished;
+            }
+            patchFile.deleteFile();
+            if (!partial.moveFileTo(patchFile)) {
+                partial.deleteFile();
+                partFile.deleteFile();
+                fail("cannot finalise piano bank in library");
+                return jobHasFinished;
+            }
+            details.bytes = patchFile.getSize();
         } else {
             // SoundFont payload: a bare .sf2, or a bank shipped as a zip /
             // ISO wrapper (unwrap the wanted member; the cached payload keeps

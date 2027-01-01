@@ -127,6 +127,12 @@ juce::String SoundLibraryStore::sharedBankKey(const SoundInstrument& inst) {
 }
 
 juce::File SoundLibraryStore::patchFileFor(const SoundInstrument& inst) const {
+    if (inst.isPkCubedBank()) {
+        const auto fileName = inst.attribution.mediaTitle.isNotEmpty()
+                                  ? inst.attribution.mediaTitle
+                                  : (sanitiseFolderName(inst.id) + ".bin");
+        return libraryRoot().getChildFile("pkcubed").getChildFile(fileName);
+    }
     if (usesSharedBank(inst))
         return banksDirectory().getChildFile(sharedBankKey(inst) + ".sf2");
     return directoryFor(inst).getChildFile("patch.sf2");

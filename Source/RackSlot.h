@@ -521,13 +521,13 @@ public:
         chainGrand73s[i].applyState(state);
       else
         chainGrand73s[i].applyFactoryPreset(0);
-      Fanfare::Grand73Processor::ensureConcertGrandLoaded(chainSoundFonts[i],
-                                                          soundLibraryRoot);
+      chainGrand73s[i].ensureActiveBodyLoaded(chainSoundFonts[i],
+                                              soundLibraryRoot);
       pendingChainGrand73Reset[i].store(false, std::memory_order_release);
       chainGrand73s[i].enabled.store(true);
       chainIsGrand73[i].store(true);
       chainIsInstrument[i].store(true);
-      for (int cc : {1, 7, 11, 64, 67})
+      for (int cc : {1, 7, 11, 64, 66, 67})
         allowCC(cc);
     } else {
       chainIsGrand73[i].store(false);
