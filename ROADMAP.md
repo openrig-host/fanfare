@@ -33,13 +33,47 @@ Windows/macOS support. Every release follows
 | Batch / Target | Scope | Status | Tracking |
 |---|---|---|---|
 | **A0 — Baseline** | Verify every audit finding against `f5f688d4b`, record toolchain/deps (MSVC 19.51, JUCE 8.0.12 + ASIO), run CTest (3/3 pass) + isolated MIDI & `RackSlot` probes | **Done** | Verified 2027-01-01; Appendix A MIDI probe reproduced 3/3 failures live, `RackSlot` probe reproduced 2/2 failures live |
-| **A1a (`v2.1.1`)** | Truthful song recall outcome: `applyRig()`/`clearAllRacks()` return `bool` + `committedRackId`, `RigTransitioner::Result` + `PendingMutation` CAS, `cancelledBeforeStart`, `songSessionGeneration` bump on Clean Slate clear-then-fail, `--song-recall` tests & contract updates | **CI green** | [PR #62](https://github.com/openrig-host/fanfare/pull/62) (`fix/a1a-song-recall-outcome`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--song-recall` 7/7 pass) |
+| **A1a (`v2.1.1`)** | Truthful song recall outcome: `applyRig()`/`clearAllRacks()` return `bool` + `committedRackId`, `RigTransitioner::Result` + `PendingMutation` CAS, `cancelledBeforeStart`, `songSessionGeneration` bump on Clean Slate clear-then-fail, `--song-recall` tests & contract updates | **Merged on trunk** | [PR #62](https://github.com/openrig-host/fanfare/pull/62) (merged `732524c17`; Windows ASIO + macOS arm64 green) |
 | **Hotfix G2 + G1 (`v2.1.1` fast-lane)** | **G2:** Grand 73 persistence in `RackSlot::getChainSize()` and all 6 `RigSerializer.cpp` typed song/strip codec paths.<br>**G1:** Bounded lock-free 128-entry `std::array<std::atomic<int>, 128>` CC passthrough remap table eliminating cross-lock UB. | **CI green** | [PR #63](https://github.com/openrig-host/fanfare/pull/63) (`fix/v211-grand73-persistence-and-cc-race`, Windows ASIO + macOS arm64 green; local CTest 3/3 + `--hotfix-g1-g2` 8/8 pass) |
 | **A1b** | Generation-scoped private `PreloadBatch`, content-hash matching on promotion, consumption metadata validation (`path`, `state`, `sampleRate`, `maxBlockSize`), and stop caching failed `setStateInformation` restores | **Planned** | `SetlistManager.h`, `RigBuilder.h`, `RigTransitioner.h`, `FanfareEngine.{h,cpp}` |
 | **A2 (`v2.1.2`)** | **A2a:** Cancel/join preloader & scanner before teardown and retain shared host services for abandoned timed-out plugin builds (reproduced live during A1a test timeout).<br>**A2b:** Copy hardware inputs to owned scratch before worker dispatch; validate buffer capacity before bus clears or MIDI consumption; eliminate in-render `masterFxScratch.setSize`. | **Planned** | Prior art: `origin/codex/refactor-preload-shutdown` (`fa5e30ca3`) |
 | **A3 remainder (`v2.1.3`)** | Single-owner module exclusivity (eliminate zombie built-ins & render shadowing, respect Grand 73/SoundFont shared backing); complete remaining 3-to-4 chain migration sites (panic, `setSwapPair`, preloader, aux restore, orphan editors, key nav, swap picker). *Strip collapse is already 4-slot clean on `f5f688d4b`.* | **Planned** | G1 & G2 split out into fast-lane PR #63 |
 | **A4 (`v2.1.4`)** | Unified bounded per-strip MIDI release ledger keyed by `(deviceBit, channel, rawNote) -> emittedPitch`; per-device sustain rescue; stall recovery parity; preserve releases across quiet windows; extend `OfflineProbes` to per-device MIDI streams | **Planned** | `SlotPatchRemain.h`, `FanfareEngine.h`, `MainComponent.cpp` |
 | **A5 (`v2.1.5`)** | Five independent P1/race PRs:<br>• **A5a:** Remote media-bank snapshot race (`Mp3PlayerProcessor.h`, `OpenRigWebServer.cpp`)<br>• **A5b:** MIDI feedback selector/swap/dedup, Pedalboard param label, locked catalog snapshots, serialized `known_plugins.tmp` writeback, plugin metadata off `pluginLock`<br>• **A5c:** Nested subgroup serial/parallel parity, overlapping FOH/IEM offset warning, click scratch > 2048 frames, meter tap clarity<br>• **A5d:** Modal shortcut isolation (Space behind overlays) + dormant Windows power scheme teardown (`FANFARE_POWER_SCHEME_MGMT`)<br>• **A5e:** Outbound MIDI delivery & clock reliability — decouple MIDI output open/close from RT send (`midiOutputLock` try-lock in `FanfareEngine.h:1015-1058` currently drops external note-offs, sustain, CC/PC, and skips `clockOutGen.generateBlock`), add bounded preallocated outbound queue with per-event-category delivery/overflow/disconnect policies and drop/late telemetry (verified via MIDI loopback) | **Planned** | Partial prior art for A5c: `origin/codex/refactor-output-routing` (`7f0a1ee41`). A5e added from 4th-reviewer (Qwen) audit & verified on `f5f688d4b` |
+
+### 0.1 Continuous verification and engine reliability
+
+**Status:** In development
+
+Fanfare is undertaking a comprehensive architectural hardening programme
+informed by four independent engine audits. Alongside this work, we are
+developing [TestTube](https://github.com/openrig-host/TestTube), an
+independent, open-source software verification framework designed for
+continuous testing in both conventional and AI-assisted development
+workflows. Fanfare serves as its first reference implementation.
+
+Planned and in-progress verification capabilities:
+
+- Automated unit, integration and regression testing.
+- Real-time audio safety and concurrency verification.
+- Adaptive test selection based on code changes.
+- Deterministic audio and MIDI correctness testing.
+- Plugin failure and recovery testing.
+- Performance and resource consumption benchmarking.
+- Long-duration simulated live performances.
+- Independent pass/fail verification and release acceptance criteria.
+
+TestTube complements — it does not replace — physical rig testing before
+Recommended Releases. The goal is not merely to fix existing defects, but
+to prevent their reintroduction as Fanfare evolves, publishing measurable
+verification results as the infrastructure matures.
+
+| What players need | Status |
+|---|---|
+| Updates don't reintroduce previously fixed bugs | **In development** |
+| Engine changes undergo automated regression testing | **In development** |
+| Performance regressions are detected before release | **Planned** |
+| Releases have documented, reproducible verification results | **Planned** |
 
 ---
 
