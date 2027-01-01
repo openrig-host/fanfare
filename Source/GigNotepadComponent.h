@@ -16,11 +16,19 @@
 #elif JUCE_WINDOWS
 #include "WindowsPdfChartViewer.h"
 #else
+// Phase 1 Linux fallback: no embedded PDF viewer yet (Phase 2: poppler-cpp).
+// Honest behavior: hand the chart to the system PDF viewer via xdg-open
+// (juce::File::startAsProcess) and say so, instead of pretending an embedded
+// viewer exists.
 class PdfChartViewer : public juce::Component {
 public:
     std::function<void(int, int)> onPageChanged;
-    void loadPdf(const juce::File&, int) {}
-    void clear() {}
+    void loadPdf(const juce::File& f, int) {
+        currentPdf = f;
+        openedExternally = f.existsAsFile() && f.startAsProcess();
+        repaint();
+    }
+    void clear() { currentPdf = juce::File(); openedExternally = false; repaint(); }
     void nextPage() {}
     void prevPage() {}
     void setNightMode(bool) {}
@@ -31,9 +39,16 @@ public:
     void paint(juce::Graphics& g) override {
         g.fillAll(ThemeManager::get(Theme::Role::sunken));
         g.setColour(ThemeManager::get(Theme::Role::textDim));
-        g.drawFittedText("PDF charts are unavailable on this platform.", getLocalBounds(),
-                         juce::Justification::centred, 2);
+        const juce::String msg = openedExternally
+            ? TR_ID("label:linux-pdf-opened-external",
+                    "Opened in the system PDF viewer. Embedded chart viewing arrives in a future Linux update.")
+            : TR_ID("label:linux-pdf-no-chart", "No chart loaded.");
+        g.drawFittedText(msg, getLocalBounds(), juce::Justification::centred, 2);
     }
+
+private:
+    juce::File currentPdf;
+    bool openedExternally = false;
 };
 #endif
 
@@ -820,7 +835,9 @@ public:
 #elif JUCE_MAC
                 accept(PdfChartViewer::canOpen(f));
 #else
-                accept(true);
+                // Linux Phase 1: no embedded viewer to validate against - do a
+                // real existence/extension check instead of fake-accepting.
+                accept(f.existsAsFile() && f.hasFileExtension("pdf"));
 #endif
             });
     }
