@@ -1448,7 +1448,8 @@ juce::String getMasterPluginPath(bool isFoh, int chainIndex) const;
 void loadPluginFromVarSmart(int slotIdx, int chainIdx, const juce::var &vt,
                               bool isFohOrChannel);
 bool loadPluginFromVar(int slotIdx, int chainIdx, const juce::var &vt,
-                         bool isFohOrChannel);
+                         bool isFohOrChannel,
+                         bool *outStateRestoreOk = nullptr);
 juce::AudioPluginFormat *findVst3Format();
 juce::AudioPluginFormat *findFormatForPath(const juce::String &path);
 juce::String resolvePluginPathForCurrentPlatform(const juce::String &rawPath) const;
@@ -2066,13 +2067,48 @@ int stressTestLastNote[FanfareConstants::kNumSlots];
 public:
   std::atomic<bool> stressTestActive{false};
   std::atomic<std::uint64_t> committedRackId{0};
+  struct StagedPluginEntry {
+    std::unique_ptr<juce::AudioPluginInstance> instance;
+    juce::String normalizedPath;
+    juce::String stateBase64;
+    double sampleRate = 0.0;
+    int maxBlockSize = 0;
+    bool stateRestoreOk = true;
+  };
+
+  struct PreloadBatch {
+    std::uint64_t generation = 0;
+    juce::File sourceFile;
+    juce::String contentHash;
+    std::map<juce::String, StagedPluginEntry> plugins;
+    std::set<juce::String> failedKeys;
+  };
+
+  static juce::String computeRigContentHash(const juce::String &rawJson) {
+    const char *bytes = rawJson.toRawUTF8();
+    const size_t len = rawJson.getNumBytesAsUTF8();
+    std::uint64_t h1 = 14695981039346656037ULL;
+    std::uint64_t h2 = 1099511628211ULL ^ 0x9E3779B97F4A7C15ULL;
+    for (size_t i = 0; i < len; ++i) {
+      const std::uint64_t b = (unsigned char)bytes[i];
+      h1 ^= b;
+      h1 *= 1099511628211ULL;
+      h2 ^= (b + 0x9E3779B97F4A7C15ULL + (h2 << 6) + (h2 >> 2));
+      h2 *= 14695981039346656037ULL;
+    }
+    return juce::String::toHexString((juce::int64)h1) + "-" +
+           juce::String::toHexString((juce::int64)h2) + "-" +
+           juce::String((juce::int64)len);
+  }
+
 // Staging cache for async rig transitions: plugin instances built off-thread
   // by RigBuilder, keyed by rack location (see stagingKeyFor()).
   juce::CriticalSection stagingLock;
-std::map<juce::String, std::unique_ptr<juce::AudioPluginInstance>> stagedPlugins;
-std::map<juce::String, std::unique_ptr<juce::AudioPluginInstance>> preloadedPlugins;
-std::set<juce::String> stagedFailedKeys;
-std::map<juce::String, juce::String> lastAppliedPluginStates;
+  std::map<juce::String, StagedPluginEntry> stagedPlugins;
+  std::uint64_t activePreloadGeneration = 0;
+  PreloadBatch preloadedBatch;
+  std::set<juce::String> stagedFailedKeys;
+  std::map<juce::String, juce::String> lastAppliedPluginStates;
 public:
   std::vector<PluginInfo> availablePlugins = {
 #if JUCE_WINDOWS
@@ -2191,67 +2227,127 @@ juce::String getAvailablePluginPath(int index) const {
   // thread. Used off-thread by RigBuilder and on-thread as a fallback.
   bool buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
-                          juce::String &error);
+                          juce::String &error,
+                          bool *outStateRestoreOk = nullptr);
 // Silent processBlock validation. Returns false if processing throws.
   bool validatePluginInstance(juce::AudioPluginInstance &inst);
 // Staging cache: pre-built plugin instances keyed by rack location.
   static juce::String stagingKeyFor(int slotIdx, int chainIdx, bool isFoh);
-void pushStagedPlugin(const juce::String &key,
-                        std::unique_ptr<juce::AudioPluginInstance> inst) {
-    juce::ScopedLock sl(stagingLock);
-    stagedPlugins[key] = std::move(inst);
+
+  void pushStagedPlugin(const juce::String &key, StagedPluginEntry entry) {
+    StagedPluginEntry displaced;
+    {
+      juce::ScopedLock sl(stagingLock);
+      auto it = stagedPlugins.find(key);
+      if (it != stagedPlugins.end())
+        displaced = std::move(it->second);
+      stagedPlugins[key] = std::move(entry);
+    }
   }
-  
-bool popStagedPlugin(const juce::String &key,
-                       std::unique_ptr<juce::AudioPluginInstance> &out);
-void clearStagingCache() {
-    juce::ScopedLock sl(stagingLock);
-    stagedPlugins.clear();
-    stagedFailedKeys.clear();
+
+  bool popStagedPlugin(const juce::String &key,
+                       const juce::String &expectedNormalizedPath,
+                       const juce::String &expectedStateBase64,
+                       std::unique_ptr<juce::AudioPluginInstance> &out,
+                       bool *outStateRestoreOk = nullptr);
+
+  void clearStagingCache() {
+    std::map<juce::String, StagedPluginEntry> toDestroy;
+    {
+      juce::ScopedLock sl(stagingLock);
+      toDestroy.swap(stagedPlugins);
+      stagedFailedKeys.clear();
+    }
   }
-  
-void markStagedBuildFailed(const juce::String &key) {
+
+  void markStagedBuildFailed(const juce::String &key) {
     juce::ScopedLock sl(stagingLock);
     stagedFailedKeys.insert(key);
   }
-  
-bool isStagedBuildFailed(const juce::String &key) {
+
+  bool isStagedBuildFailed(const juce::String &key) {
     juce::ScopedLock sl(stagingLock);
     return stagedFailedKeys.count(key) > 0;
   }
-  
-bool stagingHasKey(const juce::String &key) {
+
+  bool stagingHasKey(const juce::String &key) {
     juce::ScopedLock sl(stagingLock);
     return stagedPlugins.find(key) != stagedPlugins.end();
   }
-  
-bool hasStagedPlugins() {
+
+  bool stagingHasMatchingKey(const juce::String &key,
+                             const juce::String &expectedNormalizedPath,
+                             const juce::String &expectedStateBase64) const {
+    juce::ScopedLock sl(const_cast<juce::CriticalSection &>(stagingLock));
+    auto it = stagedPlugins.find(key);
+    if (it == stagedPlugins.end() || !it->second.instance)
+      return false;
+    const auto &e = it->second;
+    if (e.normalizedPath != expectedNormalizedPath ||
+        e.stateBase64 != expectedStateBase64)
+      return false;
+    if (currentSampleRate > 0.0 && e.sampleRate > 0.0 &&
+        std::abs(e.sampleRate - currentSampleRate) >= 1.0)
+      return false;
+    if (currentBlockSize > 0 && e.maxBlockSize > 0 &&
+        e.maxBlockSize < currentBlockSize)
+      return false;
+    return true;
+  }
+
+  bool hasStagedPlugins() {
     juce::ScopedLock sl(stagingLock);
     return !stagedPlugins.empty();
   }
 
-  
-bool isPluginStateIdentical(const juce::String &key, const juce::String &stateBase64) const;
-void pushPreloadedPlugin(const juce::String &key,
-                           std::unique_ptr<juce::AudioPluginInstance> inst) {
-    juce::ScopedLock sl(stagingLock);
-    preloadedPlugins[key] = std::move(inst);
+  bool isPluginStateIdentical(const juce::String &key, const juce::String &stateBase64) const;
+
+  std::uint64_t beginPreloadGeneration() {
+    PreloadBatch displaced;
+    std::uint64_t gen = 0;
+    {
+      juce::ScopedLock sl(stagingLock);
+      gen = ++activePreloadGeneration;
+      displaced = std::move(preloadedBatch);
+      preloadedBatch = {};
+    }
+    return gen;
   }
-  
-void clearPreloadedCache() {
-    juce::ScopedLock sl(stagingLock);
-    preloadedPlugins.clear();
+
+  void invalidatePreloadGeneration() {
+    PreloadBatch displaced;
+    {
+      juce::ScopedLock sl(stagingLock);
+      ++activePreloadGeneration;
+      displaced = std::move(preloadedBatch);
+      preloadedBatch = {};
+    }
   }
-  
-bool hasPreloadedPlugin(const juce::String &key) {
-    juce::ScopedLock sl(stagingLock);
-    return preloadedPlugins.find(key) != preloadedPlugins.end();
+
+  bool commitPreloadedBatch(PreloadBatch &&batch) {
+    PreloadBatch toDestroy;
+    bool accepted = false;
+    {
+      juce::ScopedLock sl(stagingLock);
+      if (batch.generation != 0 && batch.generation == activePreloadGeneration) {
+        toDestroy = std::move(preloadedBatch);
+        preloadedBatch = std::move(batch);
+        accepted = true;
+      } else {
+        toDestroy = std::move(batch);
+      }
+    }
+    return accepted;
   }
-  
-void promotePreloadedToStaged();
-bool hasPreloadedPlugins() {
+
+  void clearPreloadedCache() { invalidatePreloadGeneration(); }
+
+  bool promotePreloadedToStagedIfMatch(const juce::File &file,
+                                       const juce::String &contentHash);
+
+  bool hasPreloadedPlugins() {
     juce::ScopedLock sl(stagingLock);
-    return !preloadedPlugins.empty();
+    return preloadedBatch.generation != 0 && !preloadedBatch.plugins.empty();
   }
 
   

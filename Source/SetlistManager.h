@@ -30,9 +30,11 @@ public:
     // once the current build finishes. Never restarts a running thread.
     void preloadSetup(const juce::File& file) {
         if (engine == nullptr) return;
+        const std::uint64_t gen = engine->beginPreloadGeneration();
         {
             const juce::ScopedLock sl(targetLock);
             cancelFlag.store(true);          // any in-flight build result is now stale
+            pendingGeneration = gen;
             pendingTarget = file;
             hasPendingTarget = file.existsAsFile();
         }
@@ -47,9 +49,13 @@ public:
     // Cancel the current/queued preload. Does not kill the worker thread (the
     // destructor does that), so re-preloading later never races a restart.
     void stopPreloading() {
+        if (engine != nullptr)
+            engine->invalidatePreloadGeneration();
         {
             const juce::ScopedLock sl(targetLock);
             cancelFlag.store(true);
+            pendingGeneration = 0;
+            activeGeneration = 0;
             hasPendingTarget = false;
             pendingTarget = juce::File{};
             setupFile = juce::File{};
@@ -65,17 +71,20 @@ public:
             engine->applyBackgroundThreadTuning();
         while (!threadShouldExit()) {
             juce::File target;
+            std::uint64_t myGen = 0;
             {
                 const juce::ScopedLock sl(targetLock);
                 if (hasPendingTarget) {
                     target = pendingTarget;
                     setupFile = target;
+                    myGen = pendingGeneration;
+                    activeGeneration = myGen;
                     hasPendingTarget = false;
                     cancelFlag.store(false); // fresh build
                 }
             }
 
-            if (target == juce::File{}) {
+            if (target == juce::File{} || myGen == 0) {
                 targetChanged.wait(100); // idle until a new target arrives
                 continue;
             }
@@ -85,10 +94,23 @@ public:
             isBuilding = true;
             triggerChangeCallback();
 
-            engine->clearPreloadedCache();
             if (threadShouldExit() || cancelFlag.load()) { isBuilding = false; continue; }
 
-            auto loaded = RigSerializer::load(target);
+            if (!target.existsAsFile()) {
+                isPreloadFailed = true;
+                isBuilding = false;
+                triggerChangeCallback();
+                continue;
+            }
+            const juce::String rawJson = target.loadFileAsString();
+            if (rawJson.trim().isEmpty()) {
+                isPreloadFailed = true;
+                isBuilding = false;
+                triggerChangeCallback();
+                continue;
+            }
+            const juce::String contentHash = FanfareEngine::computeRigContentHash(rawJson);
+            auto loaded = RigSerializer::loadFromString(rawJson);
             if (threadShouldExit() || cancelFlag.load()) { isBuilding = false; continue; }
             if (!loaded.ok) {
                 isPreloadFailed = true;
@@ -106,15 +128,30 @@ public:
                 continue;
             }
 
-            // Build with isPreload = true so instances are stored in preloadedPlugins
+            // Build into a private per-request PreloadBatch so an aborted or
+            // superseded build can never mutate or poison the engine cache.
+            FanfareEngine::PreloadBatch batch;
+            batch.generation = myGen;
+            batch.sourceFile = target;
+            batch.contentHash = contentHash;
             auto buildResult = RigBuilder::build(*engine, loaded.rig, nullptr, true,
-                [this]() { return threadShouldExit() || cancelFlag.load(); });
-            if (threadShouldExit() || cancelFlag.load()) { isBuilding = false; continue; }
+                [this]() { return threadShouldExit() || cancelFlag.load(); }, &batch);
 
-            if (!buildResult.ok)
-                isPreloadFailed = true;
-            else
-                isPreloaded = true;
+            if (onBeforeCommitBatch)
+                onBeforeCommitBatch();
+
+            if (threadShouldExit() || cancelFlag.load()) {
+                isBuilding = false;
+                continue;
+            }
+
+            const bool committed = engine->commitPreloadedBatch(std::move(batch));
+            if (committed) {
+                if (!buildResult.ok)
+                    isPreloadFailed = true;
+                else
+                    isPreloaded = true;
+            }
             isBuilding = false;
             triggerChangeCallback();
         }
@@ -134,6 +171,7 @@ public:
     }
 
     std::function<void()> onStateChanged;
+    std::function<void()> onBeforeCommitBatch; // Optional test barrier before atomic batch commit
 
 private:
     void requestSignal() { targetChanged.signal(); }
@@ -149,6 +187,8 @@ private:
 
     FanfareEngine* engine;
     mutable juce::CriticalSection targetLock;
+    std::uint64_t pendingGeneration = 0;
+    std::uint64_t activeGeneration = 0;
     juce::File pendingTarget;
     bool hasPendingTarget = false;
     juce::File setupFile;

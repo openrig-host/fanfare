@@ -3712,9 +3712,10 @@ void FanfareEngine::loadPluginFromVarSmart(int slotIdx, int chainIdx, const juce
     // calling setStateInformation on the live instance under the callback lock.
     auto key = stagingKeyFor(slotIdx, chainIdx, isFohOrChannel);
     if (stagingHasKey(key)) {
-      const bool ok = loadPluginFromVar(slotIdx, chainIdx, vt, isFohOrChannel);
+      bool stateRestoreOk = true;
+      const bool ok = loadPluginFromVar(slotIdx, chainIdx, vt, isFohOrChannel, &stateRestoreOk);
       juce::ScopedLock sLock(stagingLock);
-      if (ok)
+      if (ok && stateRestoreOk)
         lastAppliedPluginStates[key] = newStateBase64;
       else
         lastAppliedPluginStates.erase(key);
@@ -3792,9 +3793,10 @@ void FanfareEngine::loadPluginFromVarSmart(int slotIdx, int chainIdx, const juce
     }
 
     // Different plugin or no plugin - load new one
-    const bool loaded = loadPluginFromVar(slotIdx, chainIdx, vt, isFohOrChannel);
+    bool stateRestoreOk = true;
+    const bool loaded = loadPluginFromVar(slotIdx, chainIdx, vt, isFohOrChannel, &stateRestoreOk);
     juce::ScopedLock sLock(stagingLock);
-    if (loaded)
+    if (loaded && stateRestoreOk)
       lastAppliedPluginStates[key] = newStateBase64;
     else
       lastAppliedPluginStates.erase(key);
@@ -3870,19 +3872,23 @@ void FanfareEngine::flushPendingReusedStateRestores() {
   
 
 bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var &vt,
-                         bool isFohOrChannel) 
+                         bool isFohOrChannel, bool *outStateRestoreOk) 
 {
+    if (outStateRestoreOk != nullptr)
+      *outStateRestoreOk = true;
     juce::String path = resolvePluginPathForCurrentPlatform(vt.getProperty("path", "").toString());
     if (path.isEmpty())
       return false;
 
+    const juce::String normPath = normalizePath(path);
+    const juce::String expectedState = vt.getProperty("state", "").toString();
     std::unique_ptr<juce::AudioPluginInstance> instance;
+    bool stateRestoreOk = true;
 
     // 1. Prefer a pre-built instance from the staging cache (async transition
-    //    path). buildPluginFromVar already prepared it and restored state.
+    //    path) ONLY when plugin identity, state, sample rate, and block size match.
     auto key = stagingKeyFor(slotIdx, chainIdx, isFohOrChannel);
-    if (!popStagedPlugin(key, instance)) {
-      const juce::String normPath = normalizePath(path);
+    if (!popStagedPlugin(key, normPath, expectedState, instance, &stateRestoreOk)) {
       if (Fanfare::isPathPoisoned(normPath)) {
         logToFile("WARNING: cold-path plugin build skipped for key " + key +
                   " — plugin path already stalled earlier this session (" + normPath + ").");
@@ -3906,7 +3912,7 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
       if (Fanfare::pluginRequiresMessageThread(normPath) &&
           juce::MessageManager::getInstance()->isThisTheMessageThread()) {
         juce::String buildErr;
-        const bool builtOk = buildPluginFromVar(vt, instance, buildErr) && (bool)instance;
+        const bool builtOk = buildPluginFromVar(vt, instance, buildErr, &stateRestoreOk) && (bool)instance;
         Fanfare::releasePathBuildGate(normPath);
         if (!builtOk) {
           logToFile("WARNING: cold-path message-thread build failed for key " + key +
@@ -3922,6 +3928,7 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
           std::unique_ptr<juce::AudioPluginInstance> inst;
           juce::String err;
           bool ok = false;
+          bool stateOk = true;
           std::atomic<bool> done{false};
           std::atomic<bool> abandoned{false};
         };
@@ -3938,14 +3945,16 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
           std::unique_ptr<juce::AudioPluginInstance> tmp;
           juce::String tmpErr;
           bool tmpOk = false;
+          bool tmpStateOk = true;
           if (! ctx->abandoned.load(std::memory_order_acquire) &&
               ctx->alive && ctx->alive->load(std::memory_order_acquire))
-            tmpOk = ctx->engine->buildPluginFromVar(ctx->vt, tmp, tmpErr) && (bool)tmp;
+            tmpOk = ctx->engine->buildPluginFromVar(ctx->vt, tmp, tmpErr, &tmpStateOk) && (bool)tmp;
           if (! ctx->abandoned.load(std::memory_order_acquire) &&
               ctx->alive && ctx->alive->load(std::memory_order_acquire)) {
             ctx->inst = std::move(tmp);
             ctx->err = tmpErr;
             ctx->ok = tmpOk;
+            ctx->stateOk = tmpStateOk;
           } else {
             tmp.reset();
           }
@@ -3974,6 +3983,7 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
         if (ctx->done.load(std::memory_order_acquire)) {
           t.join();
           instance = std::move(ctx->inst);
+          stateRestoreOk = ctx->stateOk;
         } else {
           ctx->abandoned.store(true, std::memory_order_release);
           Fanfare::poisonPath(normPath);
@@ -3984,6 +3994,9 @@ bool FanfareEngine::loadPluginFromVar(int slotIdx, int chainIdx, const juce::var
         }
       }
     }
+
+    if (outStateRestoreOk != nullptr)
+      *outStateRestoreOk = stateRestoreOk;
 
     const bool installedOk = (instance != nullptr);
     if (!installedOk)
@@ -5490,8 +5503,11 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
   // thread. Used off-thread by RigBuilder and on-thread as a fallback.
   bool FanfareEngine::buildPluginFromVar(const juce::var &vt,
                           std::unique_ptr<juce::AudioPluginInstance> &out,
-                          juce::String &error) 
+                          juce::String &error,
+                          bool *outStateRestoreOk) 
 {
+    if (outStateRestoreOk != nullptr)
+      *outStateRestoreOk = true;
     juce::String path = resolvePluginPathForCurrentPlatform(vt.getProperty("path", "").toString());
     juce::String stateBase64 = vt.getProperty("state", "").toString();
     if (path.isEmpty()) {
@@ -5555,9 +5571,10 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
 
       juce::MemoryBlock blob;
       blob.fromBase64Encoding(stateBase64);
+      bool stateOk = true;
       if (blob.getSize() > 0) {
         logToFile("TRACE: buildPluginFromVar setting state information (" + juce::String(blob.getSize()) + " bytes) for " + instance->getName());
-        bool stateOk = FanfareLog::safeExecutePluginCall([&]() {
+        stateOk = FanfareLog::safeExecutePluginCall([&]() {
           instance->setStateInformation(blob.getData(), (int)blob.getSize());
         }, "setStateInformation (" + instance->getName() + ")");
         if (!stateOk) {
@@ -5565,6 +5582,8 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
         }
       }
 
+      if (outStateRestoreOk != nullptr)
+        *outStateRestoreOk = stateOk;
       logToFile("TRACE: buildPluginFromVar successfully built: " + instance->getName());
       out = std::move(instance);
       return true;
@@ -5601,14 +5620,39 @@ bool FanfareEngine::findPrimaryPluginDescription(const juce::String &rawPath,
   
 
 bool FanfareEngine::popStagedPlugin(const juce::String &key,
-                       std::unique_ptr<juce::AudioPluginInstance> &out) 
+                       const juce::String &expectedNormalizedPath,
+                       const juce::String &expectedStateBase64,
+                       std::unique_ptr<juce::AudioPluginInstance> &out,
+                       bool *outStateRestoreOk)
 {
-    juce::ScopedLock sl(stagingLock);
-    auto it = stagedPlugins.find(key);
-    if (it == stagedPlugins.end())
+    StagedPluginEntry entry;
+    {
+      juce::ScopedLock sl(stagingLock);
+      auto it = stagedPlugins.find(key);
+      if (it == stagedPlugins.end())
+        return false;
+      entry = std::move(it->second);
+      stagedPlugins.erase(it);
+    }
+    if (!entry.instance)
       return false;
-    out = std::move(it->second);
-    stagedPlugins.erase(it);
+    const bool pathMatch = (entry.normalizedPath == expectedNormalizedPath);
+    const bool stateMatch = (entry.stateBase64 == expectedStateBase64);
+    const bool srMatch = (currentSampleRate <= 0.0 || entry.sampleRate <= 0.0 ||
+                          std::abs(entry.sampleRate - currentSampleRate) < 1.0);
+    const bool bsMatch = (currentBlockSize <= 0 || entry.maxBlockSize <= 0 ||
+                          entry.maxBlockSize >= currentBlockSize);
+    if (!pathMatch || !stateMatch || !srMatch || !bsMatch) {
+      logToFile("TRACE: Discarding mismatched staged plugin for key " + key +
+                " (pathMatch=" + juce::String((int)pathMatch) +
+                ", stateMatch=" + juce::String((int)stateMatch) +
+                ", srMatch=" + juce::String((int)srMatch) +
+                ", bsMatch=" + juce::String((int)bsMatch) + ")");
+      return false;
+    }
+    if (outStateRestoreOk != nullptr)
+      *outStateRestoreOk = entry.stateRestoreOk;
+    out = std::move(entry.instance);
     return true;
   }
   
@@ -5624,13 +5668,30 @@ bool FanfareEngine::isPluginStateIdentical(const juce::String &key, const juce::
 
   
 
-void FanfareEngine::promotePreloadedToStaged() 
+bool FanfareEngine::promotePreloadedToStagedIfMatch(const juce::File &file,
+                                                    const juce::String &contentHash)
 {
-    juce::ScopedLock sl(stagingLock);
-    for (auto &pair : preloadedPlugins) {
-      stagedPlugins[pair.first] = std::move(pair.second);
+    std::map<juce::String, StagedPluginEntry> oldStaged;
+    PreloadBatch discardedPreload;
+    bool promoted = false;
+    {
+      juce::ScopedLock sl(stagingLock);
+      oldStaged.swap(stagedPlugins);
+      stagedFailedKeys.clear();
+      if (preloadedBatch.generation != 0 &&
+          file != juce::File{} &&
+          preloadedBatch.sourceFile == file &&
+          preloadedBatch.contentHash == contentHash) {
+        stagedPlugins = std::move(preloadedBatch.plugins);
+        stagedFailedKeys = std::move(preloadedBatch.failedKeys);
+        preloadedBatch = {};
+        promoted = true;
+      } else if (preloadedBatch.generation != 0) {
+        discardedPreload = std::move(preloadedBatch);
+        preloadedBatch = {};
+      }
     }
-    preloadedPlugins.clear();
+    return promoted;
   }
   
 
