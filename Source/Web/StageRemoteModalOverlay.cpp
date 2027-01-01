@@ -246,8 +246,15 @@ void StageRemoteModalOverlay::updateQrCodes() {
     }
 
     auto ips = StageHotspotController::getAvailableIpAddresses();
+    if (ips.isEmpty()) {
+        primaryUrlLabel.setText(TR_ID("label:linux-no-lan-ip", "No LAN IP address available"), juce::dontSendNotification);
+        otherIpsLabel.setText("", juce::dontSendNotification);
+        return;
+    }
     juce::String primaryIp = ips[0];
+#if JUCE_WINDOWS
     if (hotspotController.isActive()) primaryIp = "192.168.137.1";
+#endif
     juce::String url = "http://" + primaryIp + ":" + juce::String(port);
     if (sessionToken.isNotEmpty())
         url += "/?token=" + juce::URL::addEscapeChars(sessionToken, true);
@@ -273,6 +280,20 @@ void StageRemoteModalOverlay::updateStatusDisplay(StageHotspotController::State 
         "1. Select 'LAN / Stage Wi-Fi' on the right.\n"
         "2. Scan the Web HUD QR on your iPad/phone.\n\n"
         "For off-grid gigs without Wi-Fi, enable Internet Sharing (over Wi-Fi) in Mac Sharing Settings above or use a stage travel router.",
+        juce::dontSendNotification);
+    hotspotStatusLabel.setJustificationType(juce::Justification::topLeft);
+    hotspotStatusLabel.setColour(juce::Label::textColourId, t.textDim);
+    return;
+#elif JUCE_LINUX
+    juce::ignoreUnused(state, msg);
+    hotspotToggleBtn.setButtonText(TR_ID("button:linux-hotspot-unsupported", "HOTSPOT UNSUPPORTED ON LINUX"));
+    hotspotToggleBtn.setEnabled(false);
+    Fanfare::setButtonRole(hotspotToggleBtn, Fanfare::ButtonRole::Primary);
+    hotspotStatusLabel.setText(
+        TR_ID("label:linux-hotspot-help",
+              "Stage hotspot is not supported on Linux yet.\n"
+              "Use your stage router, or create a Wi-Fi hotspot with NetworkManager\n"
+              "(nm-connection-editor) and connect your tablet to it."),
         juce::dontSendNotification);
     hotspotStatusLabel.setJustificationType(juce::Justification::topLeft);
     hotspotStatusLabel.setColour(juce::Label::textColourId, t.textDim);

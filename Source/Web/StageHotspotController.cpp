@@ -303,7 +303,11 @@ bool StageHotspotController::executeWindowsHotspotScript(bool enable,
     outMessage = "Could not launch PowerShell process.";
     return false;
 #else
+#if JUCE_LINUX
+    outMessage = "Stage Hotspot is not supported on Linux yet. Use your stage router or a NetworkManager hotspot (nm-connection-editor).";
+#else
     outMessage = "Stage Hotspot controller is supported on Windows.";
+#endif
     return false;
 #endif
 }
@@ -335,7 +339,9 @@ juce::StringArray StageHotspotController::getAvailableIpAddresses() {
     ips.addArray(preferredLanIps);
     ips.addArray(otherUnicastIps);
     if (ips.isEmpty()) {
+#if JUCE_WINDOWS
         ips.add("192.168.137.1"); // Windows default hotspot IP
+#endif
     }
     return ips;
 }
