@@ -73,6 +73,7 @@ struct SoundInstrument {
 
     bool isSoundFont() const { return format.equalsIgnoreCase("sf2"); }
     bool isRolandDisk() const { return format.equalsIgnoreCase("roland_s50"); }
+    bool isPkCubedBank() const { return format.equalsIgnoreCase("pkcubed"); }
     bool hasRemoteSource() const {
         return url.startsWithIgnoreCase("http://") || url.startsWithIgnoreCase("https://") ||
                url.startsWithIgnoreCase("file:");
@@ -91,6 +92,14 @@ inline juce::String packDescriptionFor(const SoundInstrument& inst) {
                       inst.attribution.mediaTitle)
                          .toLowerCase();
 
+    if (key.contains("pkcubed-yamaha") || key.contains("yamaha church grand"))
+        return "PKCubed's 214 MB church Yamaha Grand Piano for Grand 73 (FLAC-streaming BNK5, CC BY 4.0): "
+               "44 sampled keys (avg 5 velocity layers / 8 takes), 3-band measured damper curves, real IR sympathetic string "
+               "resonance, half-pedaling, sostenuto, mechanical noises, and Fanfare's 88-key regulated voicing. Commercial OK with credit to PKCubed.";
+    if (key.contains("pkcubed-family-upright") || key.contains("family upright"))
+        return "PKCubed's 104 MB intimate Family Upright Piano for Grand 73 (FLAC-streaming BNK4, CC BY 4.0): "
+               "warm vintage upright character with recorded normal and felt/quiet-pedal sets, auto-tuned equal temperament "
+               "with authentic mechanical noises. Commercial OK with credit to PKCubed.";
     if (key.contains("fanfare-core"))
         return "Recommended first download: Fanfare's 1.2 GB commercial-safe flagship bank (271 presets) - "
                "Chateau Grand + 6-layer Salamander C5, 5-layer 1977 Rhodes MkI, Wurlitzer EP200, Yamaha CP80, "

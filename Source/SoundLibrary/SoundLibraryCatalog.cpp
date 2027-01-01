@@ -1758,6 +1758,46 @@ constexpr std::initializer_list<const char*> kCatalogJsonChunks = {
       }
     },
     {
+      "id": "pkcubed-yamaha-grand",
+      "name": "Yamaha Church Grand (PKCubed)",
+      "category": "piano_keys",
+      "tags": ["piano", "grand", "yamaha", "acoustic", "grand 73", "pkcubed", "flac", "recommended"],
+      "artwork": "icon_piano_keys",
+      "hardware": "RECOMMENDED",
+      "format": "pkcubed",
+      "url": "https://github.com/openrig-host/Fanfare-Core-Library/releases/download/v1.1-pkcubed/yamaha_grand_bank.bin",
+      "bytes": 224830878,
+      "sha256": "80df045936cc5c83bf33c262f368839019270e1366e2e8cce0fbbceefb41766e",
+      "attribution": {
+        "source": "PKCubed VST-Yamaha-Grand-Piano (via Fanfare Core Library)",
+        "author": "PKCubed",
+        "license": "CC BY 4.0 / MIT (Commercial OK)",
+        "license_terms": "Recordings & samples Copyright (c) 2026 PKCubed, CC BY 4.0 (commercial use & modification allowed with credit to PKCubed). Engine code MIT. Used with permission.",
+        "source_url": "https://github.com/PKCubed/VST-Yamaha-Grand-Piano",
+        "media_title": "yamaha_grand_bank.bin"
+      }
+    },
+    {
+      "id": "pkcubed-family-upright",
+      "name": "Family Upright & Felt Piano (PKCubed)",
+      "category": "piano_keys",
+      "tags": ["piano", "upright", "felt", "acoustic", "vintage", "grand 73", "pkcubed", "flac", "recommended"],
+      "artwork": "icon_piano_keys",
+      "hardware": "RECOMMENDED",
+      "format": "pkcubed",
+      "url": "https://github.com/openrig-host/Fanfare-Core-Library/releases/download/v1.1-pkcubed/upright_bank.bin",
+      "bytes": 108609615,
+      "sha256": "7e31147dbce41d1231f5661b60bad50e13d0814c035f2467383c89aee75764ee",
+      "attribution": {
+        "source": "PKCubed VST-Upright-Piano (via Fanfare Core Library)",
+        "author": "PKCubed",
+        "license": "CC BY 4.0 / MIT (Commercial OK)",
+        "license_terms": "Recordings & samples Copyright (c) 2026 PKCubed, CC BY 4.0 (commercial use & modification allowed with credit to PKCubed). Engine code MIT. Used with permission.",
+        "source_url": "https://github.com/PKCubed/VST-Upright-Piano",
+        "media_title": "upright_bank.bin"
+      }
+    },
+    {
       "id": "bank-fanfare-core-v1",
       "name": "Fanfare Core v1.0 (Flagship Stage Bank)",
       "category": "piano_keys",
