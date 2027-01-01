@@ -2,7 +2,7 @@ name: Build Fanfare (Windows & macOS)
 
 on:
   push:
-    branches: [trunk, main, mac-port, 'exp/**']
+    branches: [trunk, main, mac-port, feat/linux-port, 'exp/**']
     tags: ['v*']
     paths-ignore:
       - '**.md'
@@ -81,6 +81,58 @@ jobs:
           name: Fanfare-Windows-x64
           path: build-win/Fanfare_artefacts/Release/Fanfare.exe
           if-no-files-found: error
+
+  build-linux:
+    name: "Linux (x86_64 Release, ALSA/JACK, headless CTest)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Fanfare
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ninja-build pkg-config \
+            libasound2-dev libjack-jackd2-dev \
+            libfreetype6-dev libfontconfig1-dev \
+            libx11-dev libxext-dev libxrender-dev libxrandr-dev \
+            libxinerama-dev libxcursor-dev libxcomposite-dev \
+            libgl1-mesa-dev libglu1-mesa-dev \
+            libcurl4-openssl-dev libsqlite3-dev
+
+      - name: Cache JUCE 8.0.12
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: ~/JUCE
+          key: juce-8.0.12-linux
+
+      - name: Clone JUCE 8.0.12
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git ~/JUCE
+
+      - name: Configure CMake
+        run: |
+          cmake -B build-linux -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJUCE_ROOT="$HOME/JUCE"
+
+      - name: Build Fanfare, selftest & pkcubed_piano_test
+        # Bounded parallelism: the big Fanfare translation units need ~1-1.5 GB
+        # each, and hosted runners must not OOM.
+        run: |
+          cmake --build build-linux --parallel 4
+
+      - name: Run CTest
+        run: |
+          ctest --test-dir build-linux --output-on-failure
+
+      # NOTE: no artifact upload and no nightly publishing for Linux yet.
+      # Linux artifacts join the rolling nightly only after the port is
+      # verified on real hardware (Phase 2).
 
   build-macos-arch:
     name: "macOS (${{ matrix.arch }})"
