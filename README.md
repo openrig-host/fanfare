@@ -2,13 +2,13 @@
 
 # Fanfare
 
-### A Windows & macOS VST3 / VST2 / CLAP / AU / LV2 host for live performance
+### A Windows, macOS & Linux (Experimental) VST3 / VST2 / CLAP / AU / LV2 host for live performance
 
 [![Latest Release](https://img.shields.io/github/v/release/openrig-host/fanfare?sort=date&cacheSeconds=900&color=ed786a&label=Latest%20Release)](https://github.com/openrig-host/fanfare/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20Universal-blue.svg)](https://github.com/openrig-host/fanfare/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20Universal%20%7C%20Linux%20x86__64%20(Experimental)-blue.svg)](https://github.com/openrig-host/fanfare/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 
-A mixer-based Windows & macOS VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI router engineered for live stage performance.
+A mixer-based Windows, macOS & Linux (Experimental) VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI router engineered for live stage performance.
 
 [Download](#download) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Manual](https://openrig-host.github.io/fanfare/manual.html) · [Stage Genie](https://openrig-host.github.io/fanfare/help.html) · [Features](#features) · [Release Notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions)
 
@@ -54,7 +54,7 @@ Zero external VSTs in these recordings. Every clip below was captured straight o
 
 ## What is Fanfare?
 
-Fanfare is a native **Windows & macOS** live-performance host built around a real mixer console (**strips, buses, and mains**) rather than blank patch-cable canvases. Load your VST3, VST2, CLAP, AudioUnit (macOS), or LV2 instruments alongside Fanfare's onboard instruments, shape them with per-strip audio and MIDI processors, and send independent mixes to Front of House and your In-Ears.
+Fanfare is a native **Windows, macOS & Linux (Experimental)** live-performance host built around a real mixer console (**strips, buses, and mains**) rather than blank patch-cable canvases. Load your VST3, VST2, CLAP, AudioUnit (macOS), or LV2 instruments alongside Fanfare's onboard instruments, shape them with per-strip audio and MIDI processors, and send independent mixes to Front of House and your In-Ears.
 
 ### Mixer Architecture: Strips, Buses & Mains
 
@@ -98,7 +98,7 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
    - **Windows:** Install with no SmartScreen warning from the **[Microsoft Store](https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&gl=CA)**, or grab the latest `.msi` / `.exe` / portable `.zip` from **[GitHub Releases](https://github.com/openrig-host/fanfare/releases/latest)** (most current; Store certification trails by a few days).
    - **macOS (Signed & Notarized):** Grab the **Universal (`arm64` Apple Silicon + `x86_64` Intel)** `Fanfare.app` bundle from **[GitHub Releases](https://github.com/openrig-host/fanfare/releases/latest)** and drop it into Applications. It is Apple Developer ID signed, notarized, and stapled with Sparkle auto-updates, so it opens cleanly with zero Gatekeeper warnings.
      - **macOS Microphone Authorization:** Click **Allow** when macOS prompts *"Fanfare would like to access the microphone"* so CoreAudio can read audio interface inputs (or toggle **Fanfare** ON under **System Settings -> Privacy & Security -> Microphone**).
-2. **Set up audio, MIDI & your keyboard CC map.** From the Startup Welcome screen or **`Rig -> Audio & MIDI settings...`**, pick your **ASIO** driver (Windows) or **CoreAudio** interface (macOS) and enable your MIDI controller. Then click **`Keyboard CC maps...`** (or **`Rig -> Controller profile...`**) to select from 78 built-in controller templates.
+2. **Set up audio, MIDI & your keyboard CC map.** From the Startup Welcome screen or **`Rig -> Audio & MIDI settings...`**, pick your **ASIO** driver (Windows), **CoreAudio** interface (macOS), or **ALSA / JACK** device (Linux) and enable your MIDI controller. Then click **`Keyboard CC maps...`** (or **`Rig -> Controller profile...`**) to select from 78 built-in controller templates.
 3. **Load a song or fill a slot.** Pick a recent song on the Welcome screen, double-click a song in the left **Songs** sidebar, or click **`+`** on any channel strip slot to open **Fanfare Sounds**, load a built-in instrument, or add a VST3 / VST2 / CLAP / LV2 / AU plugin.
 4. **Set key ranges and MIDI mappings.** Open the strip **`...`** menu for **Note range & transpose**, or click **`CC`** to open the CC Assignment Manager.
 
@@ -136,7 +136,7 @@ Fanfare is a native **Windows & macOS** live-performance host built around a rea
 - **One-Click XRUNS Telemetry & Thermal Guard.** Click `XRUNS:` in the bottom bar anytime to inspect `audio_underrun_log.txt`, with background thermal/power throttle alerts.
 
 ### Where your data lives
-Everything is stored locally under `%APPDATA%/Fanfare/` (Windows) or `~/Library/Application Support/Fanfare/` (macOS):
+Everything is stored locally under `%APPDATA%/Fanfare/` (Windows), `~/Library/Application Support/Fanfare/` (macOS), or `~/.config/Fanfare/` & `~/.local/share/Fanfare/` (Linux):
 
 | Folder | Contents |
 |---|---|
@@ -237,6 +237,7 @@ Used on stage with:
 - **Windows 10/11 (x64), Microsoft Store (Signed):** [**Get Fanfare Live on Microsoft Store**](https://apps.microsoft.com/detail/9mw95413hg69?hl=en-US&gl=CA) *(zero SmartScreen warnings; Store certification trails GitHub by a few days)*
 - **Windows 10/11 (x64), GitHub Releases (Most Current):** [**Download Latest from GitHub Releases**](https://github.com/openrig-host/fanfare/releases/latest) *(`.msi` installer, standalone `Fanfare.exe`, and portable `.zip`; unsigned, click More info -> Run anyway)*
 - **macOS Universal (Apple Silicon + Intel, Signed & Notarized):** [**Download Latest from GitHub Releases**](https://github.com/openrig-host/fanfare/releases/latest) *(Apple Developer ID signed and notarized with Sparkle auto-updates; zero Gatekeeper warnings)*
+- **Linux (x86_64, Experimental):** [**Download Experimental Nightly**](https://github.com/openrig-host/fanfare/releases/tag/nightly) *(`Fanfare-nightly-Linux-x86_64-Experimental.tar.gz`, Ubuntu 24.04+, ALSA/JACK, VST3/LV2/CLAP hosting; unpack and run `./run-fanfare.sh`)*
 
 > GitHub Actions CI runs Windows and macOS verification builds and unit tests on every push to `trunk`. Official ASIO-enabled Windows releases and signed/notarized macOS Universal releases are published directly to [GitHub Releases](https://github.com/openrig-host/fanfare/releases).
 
