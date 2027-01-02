@@ -10,7 +10,7 @@
 
 A mixer-based Windows, macOS & Linux (Experimental) VST3 / VST2 / CLAP / AudioUnit / LV2 host and MIDI router engineered for live stage performance.
 
-[Download](#download) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Manual](https://openrig-host.github.io/fanfare/manual.html) · [Stage Genie](https://openrig-host.github.io/fanfare/help.html) · [Features](#features) · [Release Notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions)
+[Download](#download) · [Quadraq Plugin](https://openrig-host.github.io/Quadraq/) · [Audio Demos](#hear-the-built-in-instruments--quadra-library) · [Getting Started](GETTING_STARTED.md) · [Manual](https://openrig-host.github.io/fanfare/manual.html) · [Stage Genie](https://openrig-host.github.io/fanfare/help.html) · [Features](#features) · [TestTube QA](#automated-verification-with-testtube) · [Release Notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [How It Works](#how-it-works) · [Tested Plugins](#tested-third-party-plugins-vst3-vst2-clap-lv2--au) · [Discuss](https://github.com/openrig-host/fanfare/discussions)
 
 <br/>
 
@@ -55,6 +55,9 @@ Zero external VSTs in these recordings. Every clip below was captured straight o
 ## What is Fanfare?
 
 Fanfare is a native **Windows, macOS & Linux (Experimental)** live-performance host built around a real mixer console (**strips, buses, and mains**) rather than blank patch-cable canvases. Load your VST3, VST2, CLAP, AudioUnit (macOS), or LV2 instruments alongside Fanfare's onboard instruments, shape them with per-strip audio and MIDI processors, and send independent mixes to Front of House and your In-Ears.
+
+> **Just want the onboard instruments in your DAW? Check out [Quadraq](https://openrig-host.github.io/Quadraq/).**
+> We spun Fanfare's six onboard instruments (Grand 73 with Chateau Grand + PKCubed's Yamaha Church Grand & Family Upright/Felt, Tapedeck SF2/SFZ workstation, Doo-B B3 Organ, HotelBar Rhodes/Wurli EP, Poloshirt 6-op FM, and Hairspray VA) into a standalone **4-slot workstation plugin** (**VST3 · CLAP · AU · Standalone** for Windows, macOS Universal, and Linux). Same free GPL v3 license, zero DRM, and shares the optional ~2.3 GB Sound Library with Fanfare. **[Website & audio demos](https://openrig-host.github.io/Quadraq/)** · **[Download installers](https://github.com/openrig-host/Quadraq/releases)**.
 
 ### Mixer Architecture: Strips, Buses & Mains
 
@@ -273,6 +276,18 @@ Fanfare writes local diagnostic logs (`OpenRig_log.txt` and `audio_underrun_log.
 
 - When something hiccups or goes wrong, those logs let you pinpoint why instead of guessing (click `XRUNS:` in the bottom bar anytime to inspect underruns, or run **Rig Doctor** on a broken song file).
 - **Coming next — Audio & Crash Doctor:** an opt-in diagnostic screen that analyzes your log **only when you ask it to**, explains likely causes (driver stalls, DSP overload, bad plugins, or Fanfare bugs), and gives you the option to share a scrubbed report with the developers. Nothing is ever sent automatically, and every log you choose to share directly makes Fanfare more solid for everyone.
+
+---
+
+## Automated Verification with TestTube
+
+Fanfare's regression and release checks are backed by **[TestTube](https://github.com/openrig-host/TestTube)** — our companion open-source (GPL v3) verification framework.
+
+TestTube brings existing test tools together (including Fanfare's CTest targets, offline audio render harness, real-time audio-path scanner, and persistence/preload tests), identifies tests relevant to a code change, and records repeatable pass/fail/unverified evidence against the code and requirements being checked.
+
+- **Change-aware & fail-closed:** Maps git diffs to affected tests and contracts, retains mandatory smoke/critical tiers, and falls back conservatively to the full suite whenever build or policy files change.
+- **Clear evidence:** Every run produces structured JSON receipts, JUnit XML, and Markdown reports showing exactly what was tested, what passed or failed, and what still requires hardware verification.
+- **Fanfare integration:** Manifest and policy definitions live in [`qa/testtube/`](qa/testtube/README.md).
 
 ---
 
