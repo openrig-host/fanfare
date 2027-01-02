@@ -386,6 +386,8 @@ jobs:
           # "released this X ago" timestamp (gh release edit freezes published_at).
           # Only v* Recommended Release tags are immutable.
           if gh release view nightly --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            # Preserve any manually uploaded experimental Linux tarball across nightly refreshes.
+            gh release download nightly --repo "${{ github.repository }}" --pattern 'Fanfare-nightly-Linux-*.tar.gz' -D nightly-assets 2>/dev/null || true
             gh release delete nightly --repo "${{ github.repository }}" --yes
           fi
           gh release create nightly nightly-assets/* --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "Nightly (${SHORT_SHA})" --notes-file nightly-notes.md
