@@ -45,7 +45,7 @@ public:
         proc(slot.getSoundFont(chainIndex)), closeCallback(std::move(onClose)) {
     setWantsKeyboardFocus(true);
 
-    titleLbl.setText(TR_ID("label:e86b46a2", "QUADRA"), juce::dontSendNotification);
+    titleLbl.setText(TR_ID("label:e86b46a2", "QUADRAQ"), juce::dontSendNotification);
     titleLbl.setFont(BoutiqueLookAndFeel::condensedFont(16.5f, 0.08f));
     titleLbl.setColour(juce::Label::textColourId, juce::Colour(0xFFE8C882));
     titleLbl.setJustificationType(juce::Justification::bottomLeft);
