@@ -264,6 +264,62 @@ bool extractSoundFontFromArchive(const juce::File& archive, const juce::File& ta
     return true;
 }
 
+int extractPkCubedBanksFromArchive(const juce::File& archive,
+                                   const juce::File& pkCubedDir,
+                                   juce::String& error) {
+    juce::ZipFile zip(archive);
+    if (zip.getNumEntries() <= 0)
+        return 0;
+
+    int extracted = 0;
+    for (int i = 0; i < zip.getNumEntries(); ++i) {
+        auto* entry = zip.getEntry(i);
+        if (entry == nullptr || entry->filename.endsWithChar('/'))
+            continue;
+        if (entry->filename.containsIgnoreCase("__MACOSX"))
+            continue;
+        const auto name = juce::File(entry->filename).getFileName();
+        if (name.isEmpty() || name.startsWith("._") ||
+            !name.toLowerCase().endsWith(".bin"))
+            continue;
+
+        std::unique_ptr<juce::InputStream> stream(zip.createStreamForEntry(i));
+        if (stream == nullptr) {
+            error = "cannot stream piano bank member " + name;
+            return -1;
+        }
+        if (!pkCubedDir.isDirectory() && !pkCubedDir.createDirectory()) {
+            error = "cannot create " + pkCubedDir.getFullPathName();
+            return -1;
+        }
+
+        const auto part = pkCubedDir.getChildFile(name + ".part");
+        const auto target = pkCubedDir.getChildFile(name);
+        part.deleteFile();
+        {
+            juce::FileOutputStream out(part);
+            if (!out.openedOk()) {
+                error = "cannot write " + part.getFullPathName();
+                return -1;
+            }
+            out.writeFromInputStream(*stream, -1);
+            out.flush();
+        }
+        if (!fileLooksLikePkCubedBank(part)) {
+            part.deleteFile();
+            continue;
+        }
+        target.deleteFile();
+        if (!part.moveFileTo(target)) {
+            part.deleteFile();
+            error = "cannot finalise piano bank " + name;
+            return -1;
+        }
+        ++extracted;
+    }
+    return extracted;
+}
+
 } // namespace
 
 //==============================================================================
@@ -608,6 +664,16 @@ public:
                     for (const auto& f : destDir.findChildFiles(juce::File::findFiles, true))
                         treeBytes += f.getSize();
                     details.bytes = treeBytes;
+                }
+                if (!patchFile.hasFileExtension(".sfz")) {
+                    const auto pkDir = SoundLibraryStore::getInstance().libraryRoot().getChildFile("pkcubed");
+                    juce::String pkErr;
+                    if (extractPkCubedBanksFromArchive(sourceFile, pkDir, pkErr) < 0) {
+                        unwrapDir.deleteRecursively();
+                        partFile.deleteFile();
+                        fail(pkErr);
+                        return jobHasFinished;
+                    }
                 }
             } else if (fileLooksLikeIso(bankFile)) {
                 state->setStage(SoundDownloadStage::Extracting, "Mounting CD image");

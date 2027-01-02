@@ -20,7 +20,7 @@ namespace {
 constexpr int kCardWidth = 410;
 constexpr int kCardMaxWidth = 560;
 constexpr int kCardHeight = 172;
-constexpr int kCloudCardHeight = 244;
+constexpr int kCloudCardHeight = 192;
 constexpr int kCardGap = 16;
 constexpr int kGridPadding = 18;
 constexpr int kPanelInset = 22;
@@ -225,36 +225,43 @@ struct CardRects {
         CardRects r;
         r.card = card;
 
-        auto body = card.reduced(16, 14);
-        auto leftColumn = body.removeFromLeft(132);
-        r.artWell = leftColumn.removeFromTop(96);
-        body.removeFromLeft(16);
+        auto body = card.reduced(14, 12);
+        auto leftColumn = body.removeFromLeft(124);
+        r.artWell = leftColumn.removeFromTop(86);
+        body.removeFromLeft(14);
 
-        auto top = body.removeFromTop(74);
-        auto titleRow = top.removeFromTop(32);
+        auto top = body.removeFromTop(86);
+        auto titleRow = top.removeFromTop(26);
         r.favorite = titleRow.removeFromRight(kFavoriteHitSize)
                          .withSizeKeepingCentre(kFavoriteStarSize, kFavoriteStarSize);
         titleRow.removeFromRight(4);
         r.title = titleRow;
-        r.pills = top.removeFromTop(22);
-        r.tags = top.removeFromTop(20);
-        r.status = body.removeFromTop(kStatusRowHeight);
 
-        auto bottom = card.reduced(16, 0).withTrimmedBottom(14);
-        auto buttonRow = bottom.removeFromBottom(30);
-        r.action = buttonRow.removeFromRight(104);
-        buttonRow.removeFromRight(6);
-        r.remove = buttonRow.removeFromRight(kRemoveButtonWidth).reduced(0, 4);
-        r.info = buttonRow.removeFromRight(18).withSizeKeepingCentre(14, 14);
-        buttonRow.removeFromRight(6);
-        r.attribution = buttonRow;
+        auto metaAndActions = top;
+        auto actionCol = metaAndActions.removeFromRight(108);
+        metaAndActions.removeFromRight(8);
 
-        r.divider = juce::Rectangle<int>(card.getX() + 16, buttonRow.getY() - 8, card.getWidth() - 32, 1);
-        r.progress = juce::Rectangle<int>(card.getX() + 16, card.getBottom() - 9, card.getWidth() - 32, 3);
+        r.pills = metaAndActions.removeFromTop(20);
+        r.tags = metaAndActions.removeFromTop(18);
+        r.status = metaAndActions.removeFromTop(kStatusRowHeight);
+
+        r.action = actionCol.removeFromTop(28);
+        actionCol.removeFromTop(4);
+        r.remove = actionCol.removeFromTop(22).withTrimmedLeft(
+            juce::jmax(0, actionCol.getWidth() - kRemoveButtonWidth));
+
+        auto bottom = card.reduced(14, 0).withTrimmedBottom(10);
+        auto footerRow = bottom.removeFromBottom(20);
+        r.info = footerRow.removeFromRight(18).withSizeKeepingCentre(14, 14);
+        footerRow.removeFromRight(6);
+        r.attribution = footerRow;
+
+        r.divider = juce::Rectangle<int>(card.getX() + 14, footerRow.getY() - 6, card.getWidth() - 28, 1);
+        r.progress = juce::Rectangle<int>(card.getX() + 14, card.getBottom() - 7, card.getWidth() - 28, 3);
         if (card.getHeight() > kCardHeight + 10)
-            r.description = juce::Rectangle<int>(card.getX() + 16, r.artWell.getBottom() + 6,
-                                                card.getWidth() - 32,
-                                                juce::jmax(0, r.divider.getY() - (r.artWell.getBottom() + 10)));
+            r.description = juce::Rectangle<int>(card.getX() + 14, r.artWell.getBottom() + 6,
+                                                card.getWidth() - 28,
+                                                juce::jmax(0, r.divider.getY() - (r.artWell.getBottom() + 8)));
         return r;
     }
 };
