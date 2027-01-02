@@ -82,15 +82,10 @@ jobs:
           path: build-win/Fanfare_artefacts/Release/Fanfare.exe
           if-no-files-found: error
 
-  build-macos-arch:
-    name: "macOS (${{ matrix.arch }})"
-    runs-on: macos-26
+  build-macos:
+    name: ${{ github.event_name == 'pull_request' && 'macOS (arm64)' || 'macOS (Universal, Sign & Package)' }}
+    runs-on: macos-15
     timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        # Pull requests build and test arm64. Packaging still needs both slices.
-        arch: ${{ fromJSON(github.event_name == 'pull_request' && '["arm64"]' || '["arm64", "x86_64"]') }}
     steps:
       - name: Checkout Fanfare
         uses: actions/checkout@v4
@@ -98,13 +93,14 @@ jobs:
       - name: Install Ninja & ccache
         run: brew install ninja ccache
 
-      - name: Cache ccache (${{ matrix.arch }})
+      - name: Cache ccache (macOS)
         uses: actions/cache@v4
         with:
           path: ~/Library/Caches/ccache
-          key: ccache-macos-${{ matrix.arch }}-${{ github.sha }}
+          key: ccache-macos-universal-${{ github.sha }}
           restore-keys: |
-            ccache-macos-${{ matrix.arch }}-
+            ccache-macos-universal-
+            ccache-macos-arm64-
 
       - name: Cache JUCE 8.0.12
         id: cache-juce
@@ -118,89 +114,61 @@ jobs:
         run: |
           git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git ~/JUCE
 
-      - name: Configure CMake (${{ matrix.arch }})
+      - name: Configure CMake (arm64)
         run: |
-          cmake -B build-mac -G Ninja \
+          cmake -B build-mac-arm64 -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DJUCE_ROOT="$HOME/JUCE" \
             -DFANFARE_MAC_UNIVERSAL=OFF \
-            -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}" \
+            -DCMAKE_OSX_ARCHITECTURES="arm64" \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Build Fanfare & selftest (arm64)
-        if: matrix.arch == 'arm64'
         run: |
           echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
           ccache --zero-stats
-          cmake --build build-mac --parallel 2
-          ccache --show-stats
-
-      - name: Build Fanfare (x86_64)
-        if: matrix.arch == 'x86_64'
-        run: |
-          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
-          ccache --zero-stats
-          cmake --build build-mac --target Fanfare --parallel 2
+          cmake --build build-mac-arm64 --parallel 2
           ccache --show-stats
 
       - name: Run CTest (arm64)
-        if: matrix.arch == 'arm64'
         run: |
-          ctest --test-dir build-mac --output-on-failure
+          ctest --test-dir build-mac-arm64 --output-on-failure
 
-      - name: Archive Fanfare.app (${{ matrix.arch }})
+      - name: Configure CMake (x86_64)
         if: github.event_name != 'pull_request'
         run: |
-          tar -cf "fanfare-${{ matrix.arch }}.tar" -C build-mac/Fanfare_artefacts/Release Fanfare.app
+          cmake -B build-mac-x86_64 -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJUCE_ROOT="$HOME/JUCE" \
+            -DFANFARE_MAC_UNIVERSAL=OFF \
+            -DCMAKE_OSX_ARCHITECTURES="x86_64" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
-      - name: Upload ${{ matrix.arch }} app bundle
+      - name: Build Fanfare (x86_64)
         if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: fanfare-app-${{ matrix.arch }}
-          path: fanfare-${{ matrix.arch }}.tar
-          retention-days: 5
-          if-no-files-found: error
-
-  package-macos-universal:
-    name: "macOS (Merge Universal, Sign & Package)"
-    needs: build-macos-arch
-    if: github.event_name != 'pull_request'
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - name: Checkout Fanfare
-        uses: actions/checkout@v4
-
-      - name: Download arm64 app bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: fanfare-app-arm64
-          path: pkg/downloads
-
-      - name: Download x86_64 app bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: fanfare-app-x86_64
-          path: pkg/downloads
+        run: |
+          ccache --zero-stats
+          cmake --build build-mac-x86_64 --target Fanfare --parallel 2
+          ccache --show-stats
 
       - name: Merge Universal Fanfare.app with lipo
+        if: github.event_name != 'pull_request'
         run: |
-          mkdir -p pkg/arm64 pkg/x86_64 pkg/universal
-          tar -xf pkg/downloads/fanfare-arm64.tar -C pkg/arm64
-          tar -xf pkg/downloads/fanfare-x86_64.tar -C pkg/x86_64
-          ditto pkg/arm64/Fanfare.app pkg/universal/Fanfare.app
+          mkdir -p pkg/universal
+          ditto build-mac-arm64/Fanfare_artefacts/Release/Fanfare.app pkg/universal/Fanfare.app
           lipo -create \
             -output pkg/universal/Fanfare.app/Contents/MacOS/Fanfare \
-            pkg/arm64/Fanfare.app/Contents/MacOS/Fanfare \
-            pkg/x86_64/Fanfare.app/Contents/MacOS/Fanfare
+            build-mac-arm64/Fanfare_artefacts/Release/Fanfare.app/Contents/MacOS/Fanfare \
+            build-mac-x86_64/Fanfare_artefacts/Release/Fanfare.app/Contents/MacOS/Fanfare
           lipo -info pkg/universal/Fanfare.app/Contents/MacOS/Fanfare
           lipo -archs pkg/universal/Fanfare.app/Contents/MacOS/Fanfare | grep -qw arm64
           lipo -archs pkg/universal/Fanfare.app/Contents/MacOS/Fanfare | grep -qw x86_64
 
       - name: Resolve version label & signing eligibility
         id: meta
+        if: github.event_name != 'pull_request'
         env:
           APPLE_CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
           APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
@@ -231,7 +199,7 @@ jobs:
           fi
 
       - name: Import Apple Developer ID certificate
-        if: steps.meta.outputs.should_sign == 'true'
+        if: github.event_name != 'pull_request' && steps.meta.outputs.should_sign == 'true'
         env:
           APPLE_CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
           APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
@@ -252,7 +220,7 @@ jobs:
           echo "KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
 
       - name: Sign, notarize & staple Fanfare.app
-        if: steps.meta.outputs.should_sign == 'true'
+        if: github.event_name != 'pull_request' && steps.meta.outputs.should_sign == 'true'
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -269,12 +237,13 @@ jobs:
         run: |
           security delete-keychain "$KEYCHAIN_PATH" || true
 
-      - name: Package unsigned Fanfare.app.zip (PR / non-release verification)
-        if: steps.meta.outputs.should_sign != 'true'
+      - name: Package unsigned Fanfare.app.zip (non-release verification)
+        if: github.event_name != 'pull_request' && steps.meta.outputs.should_sign != 'true'
         run: |
           ditto -c -k --sequesterRsrc --keepParent pkg/universal/Fanfare.app "${{ steps.meta.outputs.out_zip }}"
 
       - name: Upload macOS Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: Fanfare-macOS
@@ -282,7 +251,7 @@ jobs:
           if-no-files-found: error
 
       - name: Attach signed macOS zip to GitHub Release
-        if: steps.meta.outputs.should_sign == 'true' && steps.meta.outputs.tag != ''
+        if: github.event_name != 'pull_request' && steps.meta.outputs.should_sign == 'true' && steps.meta.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -296,7 +265,7 @@ jobs:
 
   publish-nightly:
     name: "Publish Rolling Nightly Pre-Release"
-    needs: [build-windows, package-macos-universal]
+    needs: [build-windows, build-macos]
     # Windows is the gate. A flaky or queue-starved macOS runner must not
     # block the nightly; the notes state when the Mac build is missing.
     if: >-
@@ -323,7 +292,7 @@ jobs:
 
       - name: Download macOS artifact
         id: mac-artifact
-        if: needs.package-macos-universal.result == 'success'
+        if: needs.build-macos.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
