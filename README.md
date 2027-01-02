@@ -80,7 +80,7 @@ Fanfare is a native **Windows, macOS & Linux (Experimental)** live-performance h
 - **Gig Notepad & Wireless Tablet Stage HUD.** Per-song PDF chart viewer with Dark-Stage Night Mode, MIDI pedal/pad page turns, A-B Practice Loop, 75%/85%/100% Key-Lock slow-down, and built-in Wi-Fi web server mirroring live charts, touch faders, songs, scenes, and Plugin Mirror straight to any iPad, tablet, or phone.
 - **5-Format FOH Mains Recorder & Take Audition Player.** Lock-free, one-click recording straight off the FOH main bus to **16-bit WAV, 24-bit WAV, 16-bit FLAC, 192 kbps MP3, or 320 kbps MP3**, with built-in take audition playback.
 - **Break music & IEM click built in.** Dual-deck in-RAM MP3 player with Auto-DJ crossfades, playlists, BPM sync, Broadcast Auto-Leveler, and cue trimming, plus an IEM-only click/count-in with MIDI Learn.
-- **~25 MB standalone executable.** All 6 onboard instruments, strip DSP, 78 controller templates, bundled language catalogs, offline manual, and tablet HUD live inside a single portable executable (Windows `.exe` or signed & notarized Universal macOS `.app`) with zero external DLLs or bloat.
+- **Compact standalone executable (under 50 MB).** All 6 onboard instruments, strip DSP, 78 controller templates, bundled language catalogs, offline manual, and tablet HUD live inside a single portable executable (Windows `.exe`, signed & notarized Universal macOS `.app`, or Linux binary) with zero external DLLs or bloat.
 
 ### Languages, Localized Manuals & Stage Genie
 
