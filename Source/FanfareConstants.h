@@ -113,6 +113,23 @@ inline juce::File getAppDirectory() {
     return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
         .getChildFile("Fanfare");
 }
+// Mutable app payloads (downloaded sample libraries, archives) live in the XDG
+// data home on Linux (~/.local/share/Fanfare, honoring $XDG_DATA_HOME) so
+// multi-GB payloads stay out of ~/.config. Everywhere else this is the same
+// directory as getAppDirectory().
+inline juce::File getAppDataDirectory() {
+#if JUCE_LINUX
+    const juce::String xdgData = juce::SystemStats::getEnvironmentVariable("XDG_DATA_HOME", {});
+    if (xdgData.isNotEmpty())
+        return juce::File(xdgData.unquoted()).getChildFile("Fanfare");
+    return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+        .getChildFile(".local")
+        .getChildFile("share")
+        .getChildFile("Fanfare");
+#else
+    return getAppDirectory();
+#endif
+}
 inline juce::File getVst3Directory() {
 #if JUCE_MAC
     return juce::File("/Library/Audio/Plug-Ins/VST3");
@@ -132,6 +149,11 @@ inline juce::Array<juce::File> getVst3SearchDirectories() {
     dirs.add(juce::File("/Library/Audio/Plug-Ins/VST3"));
     dirs.add(juce::File::getSpecialLocation(juce::File::userHomeDirectory)
                  .getChildFile("Library/Audio/Plug-Ins/VST3"));
+#elif JUCE_LINUX
+    dirs.add(juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+                 .getChildFile(".vst3"));
+    dirs.add(juce::File("/usr/local/lib/vst3"));
+    dirs.add(juce::File("/usr/lib/vst3"));
 #else
     dirs.add(getVst3Directory());
 #endif
@@ -284,6 +306,7 @@ inline juce::Array<juce::File> getClapSearchDirectories() {
                  .getChildFile("Library/Audio/Plug-Ins/CLAP"));
 #elif JUCE_LINUX
     dirs.add(juce::File("/usr/lib/clap"));
+    dirs.add(juce::File("/usr/local/lib/clap"));
     dirs.add(juce::File::getSpecialLocation(juce::File::userHomeDirectory)
                  .getChildFile(".clap"));
 #else
@@ -316,7 +339,11 @@ inline juce::File getSettingsDirectory() {
 // Permanent Sound Library archive cache: downloaded .sf2 / .zip payloads live
 // here, keyed by source URL (not per patch), until the user deletes them.
 inline juce::File getSoundLibraryCacheDirectory() {
+#if JUCE_LINUX
+    return getAppDataDirectory().getChildFile("sound_library");
+#else
     return getAppDirectory().getChildFile("sound_library");
+#endif
 }
 
 } // namespace FanfareConstants

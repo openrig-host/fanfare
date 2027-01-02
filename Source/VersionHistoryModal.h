@@ -141,7 +141,7 @@ private:
 
         const auto snapTime = SaveHistory::parseVersionTime(f);
         const auto age = juce::RelativeTime::milliseconds(
-            juce::jmax<juce::int64>(0, (juce::Time::getCurrentTime() - snapTime).inMilliseconds()));
+            juce::jmax((juce::int64)0, (juce::Time::getCurrentTime() - snapTime).inMilliseconds()));
 
         g.setColour(row == 0 ? t.foh : t.textDim);
         g.setFont(BoutiqueLookAndFeel::uiFont(12.0f, row == 0));
@@ -150,7 +150,7 @@ private:
 
         g.setColour(t.textFaint);
         g.setFont(BoutiqueLookAndFeel::monoFont(11.5f, false));
-        const auto kb = juce::jmax<juce::int64>(1, (f.getSize() + 512) / 1024);
+        const auto kb = juce::jmax((juce::int64)1, (f.getSize() + 512) / 1024);
         g.drawText(juce::String(kb) + " KB", width - 92, 0, 80, height,
                    juce::Justification::centredRight, false);
     }

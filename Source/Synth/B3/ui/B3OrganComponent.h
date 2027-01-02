@@ -1842,9 +1842,11 @@ public:
 
     closeBtn.setButtonText("X");
     Fanfare::setButtonRole(closeBtn, Fanfare::ButtonRole::Standard);
-    closeBtn.onClick = [this] {
-      if (closeCallback)
-        closeCallback();
+    closeBtn.onClick = [safe = juce::Component::SafePointer<B3OrganComponent>(this)] {
+      if (safe != nullptr && safe->closeCallback) {
+        auto cb = safe->closeCallback;
+        juce::MessageManager::callAsync([cb = std::move(cb)] { cb(); });
+      }
     };
     addAndMakeVisible(closeBtn);
 

@@ -12,7 +12,7 @@ public:
                        double releaseTimeSecs,
                        double maxSampleLengthSeconds)
         : sourceSampleRate(reader.sampleRate),
-          length((int)juce::jmin<juce::int64>(
+          length((int)juce::jmin(
               reader.lengthInSamples,
               (juce::int64)(maxSampleLengthSeconds * sourceSampleRate)))
     {

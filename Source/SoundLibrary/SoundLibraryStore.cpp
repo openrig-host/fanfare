@@ -25,6 +25,10 @@ juce::File scratchRoot() {
         .getChildFile("Fanfare")
         .getChildFile("tmp");
 #else
+    // Linux/other POSIX: honor XDG_CACHE_HOME, default ~/.cache/fanfare/tmp.
+    const auto xdgCache = juce::SystemStats::getEnvironmentVariable("XDG_CACHE_HOME", {});
+    if (xdgCache.isNotEmpty())
+        return juce::File(xdgCache.unquoted()).getChildFile("fanfare").getChildFile("tmp");
     return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
         .getChildFile(".cache")
         .getChildFile("fanfare")
@@ -83,9 +87,22 @@ juce::File SoundLibraryStore::libraryRoot() const {
     const auto root = soundLibraryStorageRoot();
     if (root.getFullPathName().isNotEmpty())
         return root.getFileName().equalsIgnoreCase("Library") ? root : root.getChildFile("Library");
+#if JUCE_LINUX
+    // XDG data home keeps multi-GB sample payloads out of ~/.config and does
+    // not depend on xdg-user-dirs (which is often unset on stage/headless boxes).
+    const auto xdgData = juce::SystemStats::getEnvironmentVariable("XDG_DATA_HOME", {});
+    if (xdgData.isNotEmpty())
+        return juce::File(xdgData.unquoted()).getChildFile("Fanfare").getChildFile("Library");
+    return juce::File::getSpecialLocation(juce::File::userHomeDirectory)
+        .getChildFile(".local")
+        .getChildFile("share")
+        .getChildFile("Fanfare")
+        .getChildFile("Library");
+#else
     return juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
         .getChildFile("Fanfare")
         .getChildFile("Library");
+#endif
 }
 
 juce::File SoundLibraryStore::banksDirectory() const {

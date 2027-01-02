@@ -1797,7 +1797,7 @@ void FanfareEngine::loadPluginList()
                        }),
         availablePlugins.end());
 
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_LINUX
     if (availablePlugins.empty()) {
       for (const auto &vstFolder : FanfareConstants::getVst3SearchDirectories()) {
         std::vector<PluginInfo> dirFound;
