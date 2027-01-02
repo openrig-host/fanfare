@@ -83,8 +83,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    name: ${{ github.event_name == 'pull_request' && 'macOS (arm64)' || 'macOS (Universal, Sign & Package)' }}
-    runs-on: macos-15
+    name: ${{ github.event_name == 'pull_request' && 'macOS (x86_64)' || 'macOS (Universal, Sign & Package)' }}
+    runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
       - name: Checkout Fanfare
@@ -97,10 +97,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/Library/Caches/ccache
-          key: ccache-macos-universal-${{ github.sha }}
+          key: ccache-macos-intel-universal-${{ github.sha }}
           restore-keys: |
-            ccache-macos-universal-
-            ccache-macos-arm64-
+            ccache-macos-intel-universal-
 
       - name: Cache JUCE 8.0.12
         id: cache-juce
@@ -114,29 +113,7 @@ jobs:
         run: |
           git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git ~/JUCE
 
-      - name: Configure CMake (arm64)
-        run: |
-          cmake -B build-mac-arm64 -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DJUCE_ROOT="$HOME/JUCE" \
-            -DFANFARE_MAC_UNIVERSAL=OFF \
-            -DCMAKE_OSX_ARCHITECTURES="arm64" \
-            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-
-      - name: Build Fanfare & selftest (arm64)
-        run: |
-          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
-          ccache --zero-stats
-          cmake --build build-mac-arm64 --parallel 2
-          ccache --show-stats
-
-      - name: Run CTest (arm64)
-        run: |
-          ctest --test-dir build-mac-arm64 --output-on-failure
-
       - name: Configure CMake (x86_64)
-        if: github.event_name != 'pull_request'
         run: |
           cmake -B build-mac-x86_64 -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -146,11 +123,33 @@ jobs:
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
-      - name: Build Fanfare (x86_64)
+      - name: Build Fanfare & selftest (x86_64)
+        run: |
+          echo "Runner CPUs: $(sysctl -n hw.ncpu), RAM bytes: $(sysctl -n hw.memsize)"
+          ccache --zero-stats
+          cmake --build build-mac-x86_64 --parallel 2
+          ccache --show-stats
+
+      - name: Run CTest (x86_64)
+        run: |
+          ctest --test-dir build-mac-x86_64 --output-on-failure
+
+      - name: Configure CMake (arm64 cross-compile)
+        if: github.event_name != 'pull_request'
+        run: |
+          cmake -B build-mac-arm64 -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJUCE_ROOT="$HOME/JUCE" \
+            -DFANFARE_MAC_UNIVERSAL=OFF \
+            -DCMAKE_OSX_ARCHITECTURES="arm64" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+      - name: Build Fanfare (arm64 cross-compile)
         if: github.event_name != 'pull_request'
         run: |
           ccache --zero-stats
-          cmake --build build-mac-x86_64 --target Fanfare --parallel 2
+          cmake --build build-mac-arm64 --target Fanfare --parallel 2
           ccache --show-stats
 
       - name: Merge Universal Fanfare.app with lipo
